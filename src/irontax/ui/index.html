@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IronTax</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1b1f24; --muted:#5b6470; --line:#dde1e6; --accent:#1f5fbf;
+          --ok:#1d7a46; --cond:#9a6a00; --unc:#b4531a; --bad:#b42318; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:14px 24px; background:var(--card); border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:14px; }
+  header h1 { margin:0; font-size:18px; } header span { color:var(--muted); }
+  main { display:grid; grid-template-columns:360px 1fr; gap:20px; padding:20px 24px; align-items:start; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; }
+  label { display:block; font-size:12px; color:var(--muted); margin:10px 0 3px; }
+  input, select, textarea { width:100%; padding:7px 8px; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; }
+  textarea { font-family:ui-monospace, Consolas, monospace; font-size:12px; min-height:90px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  button { margin-top:14px; padding:8px 14px; border:0; border-radius:6px; background:var(--accent); color:#fff; font:inherit; cursor:pointer; }
+  button.secondary { background:#e8edf5; color:var(--accent); }
+  h2 { font-size:15px; margin:22px 0 8px; } h2:first-child { margin-top:0; }
+  table { width:100%; border-collapse:collapse; } th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; color:var(--muted); font-weight:600; } td.num { font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; font-weight:600; color:#fff; }
+  .established { background:var(--ok); } .conditional { background:var(--cond); } .uncertain { background:var(--unc); } .unsupported { background:var(--bad); }
+  ul { margin:4px 0; padding-left:20px; } li { margin:3px 0; }
+  .muted { color:var(--muted); } .small { font-size:12px; }
+  code { font-family:ui-monospace, Consolas, monospace; font-size:12px; }
+  details { margin-top:10px; } summary { cursor:pointer; color:var(--accent); }
+  #status { margin-top:10px; color:var(--muted); min-height:1em; }
+  @media (max-width: 900px) { main { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header><h1>IronTax</h1><span>Local-first tax intelligence · nothing leaves this machine</span></header>
+<main>
+  <section class="card">
+    <h2>Case</h2>
+    <label for="question">Question (optional)</label>
+    <input id="question" placeholder="e.g. What is our 2024 federal tax?">
+    <div class="row">
+      <div><label for="year">Tax year</label><input id="year" type="number" value="2024"></div>
+      <div><label for="filing_status">Filing status</label>
+        <select id="filing_status"><option value="single">Single</option><option value="mfj">Married filing jointly</option>
+          <option value="mfs">Married filing separately</option><option value="hoh">Head of household</option>
+          <option value="qss">Qualifying surviving spouse</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="wages">Wages (1040 line 1z)</label><input id="wages" type="number" step="0.01"></div>
+      <div><label for="federal_withholding">Federal withholding</label><input id="federal_withholding" type="number" step="0.01"></div>
+      <div><label for="taxable_interest">Taxable interest</label><input id="taxable_interest" type="number" step="0.01"></div>
+      <div><label for="ordinary_dividends">Ordinary dividends</label><input id="ordinary_dividends" type="number" step="0.01"></div>
+      <div><label for="schedule_c_net_profit">Schedule C net profit</label><input id="schedule_c_net_profit" type="number" step="0.01"></div>
+      <div><label for="qualifying_children_under_17">Children under 17</label><input id="qualifying_children_under_17" type="number" min="0"></div>
+    </div>
+    <label for="more">More facts (JSON) — see the fact list below</label>
+    <textarea id="more" placeholder='{"ss_wages": 50000, "qbi_deduction": 4000}'></textarea>
+    <button id="resolve">Resolve</button>
+    <button id="plan" class="secondary">Plan alternatives</button>
+    <div id="status"></div>
+    <details><summary>Available facts</summary><div id="facts" class="small"></div></details>
+  </section>
+  <section class="card" id="out"><p class="muted">Enter facts and press Resolve. Every number comes with its trace,
+    its authority, and a classification; anything IronTax does not implement is named, never guessed.</p></section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === "class") e.className = v; else e.setAttribute(k, v); }
+  for (const k of kids) e.append(k instanceof Node ? k : document.createTextNode(k == null ? "" : String(k)));
+  return e;
+};
+const money = v => (typeof v === "number") ? v.toLocaleString("en-US", {style: "currency", currency: "USD"}) : (v == null ? "—" : String(v));
+const LABELS = {established: "Established", conditional: "Conditional", uncertain: "Uncertain", unsupported: "Unsupported"};
+const badge = c => el("span", {class: "badge " + c}, LABELS[c] || c);
+
+function gatherFacts() {
+  const facts = {filing_status: $("filing_status").value};
+  for (const id of ["wages", "federal_withholding", "taxable_interest", "ordinary_dividends", "schedule_c_net_profit", "qualifying_children_under_17"]) {
+    const v = $(id).value.trim(); if (v !== "") facts[id] = Number(v);
+  }
+  const more = $("more").value.trim();
+  if (more) Object.assign(facts, JSON.parse(more));
+  return facts;
+}
+
+async function post(path, body) {
+  const r = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error || r.statusText);
+  return data;
+}
+
+function list(title, items, render) {
+  if (!items || !items.length) return [];
+  return [el("h2", {}, title), el("ul", {}, ...items.map(i => el("li", {}, render(i))))];
+}
+
+function showWork(wp) {
+  const out = $("out"); out.replaceChildren();
+  out.append(el("h2", {}, "Work product · tax year " + wp.meta.tax_year, " "), badge(wp.classification),
+    el("p", {class: "small muted"}, wp.releasable ? "Releasable under firm policy." : "Not releasable: blocked by firm policy until the escalations are resolved."));
+  const t = el("table", {}, el("tr", {}, el("th", {}, "Conclusion"), el("th", {}, "Result"), el("th", {}, "Class"), el("th", {}, "Why")));
+  for (const c of wp.conclusions)
+    t.append(el("tr", {}, el("td", {}, c.name), el("td", {class: "num"}, money(c.value)), el("td", {}, badge(c.classification)),
+      el("td", {class: "small"}, c.reasons.join("; ") || (c.conditions.length ? c.conditions.length + " condition(s)" : ""))));
+  out.append(t);
+  out.append(...list("Escalations", wp.escalations, e => `[${e.level}] ${e.kind}: ${e.action}`));
+  out.append(...list("Not supported in this case", wp.unsupported, u => `${u.provision || u.name}: ${u.message || u.reason}`));
+  const conds = [...new Set(wp.conclusions.flatMap(c => c.conditions))];
+  out.append(...list("Conditions assumed", conds, c => c));
+  out.append(...list("Alternatives (client elections)", wp.alternatives, a => `${a.election} = ${a.value}: total tax ${money(a.values.total_tax)}${a.total_tax_change != null ? " (change " + money(a.total_tax_change) + ")" : ""}`));
+  out.append(...list("Independent challenge", wp.challenges, c => `${c.ok ? "PASS" : "FAIL"} ${c.id}: ${c.detail}`));
+  const tr = el("table", {}, el("tr", {}, el("th", {}, "Line"), el("th", {}, "Expression"), el("th", {}, "Result")));
+  for (const s of wp.calculation.trace) tr.append(el("tr", {}, el("td", {class: "small"}, s.line || s.step), el("td", {}, el("code", {}, s.expr)), el("td", {class: "num"}, money(s.result))));
+  out.append(el("details", {}, el("summary", {}, `Calculation trace (${wp.calculation.trace.length} steps)`), tr));
+  out.append(el("details", {}, el("summary", {}, `Authorities (${wp.authorities.length})`),
+    el("ul", {}, ...wp.authorities.map(a => el("li", {}, `${a.citation} — ${a.title} `, el("span", {class: "muted small"}, `(${a.type}, ${a.binding ? "binding" : "interpretive"}, ${a.verification})`))))));
+}
+
+function showPlan(p) {
+  const out = $("out"); out.replaceChildren();
+  out.append(el("h2", {}, "Planning alternatives · objective: " + p.objective),
+    el("p", {class: "small muted"}, p.notice));
+  const t = el("table", {}, el("tr", {}, el("th", {}, "#"), el("th", {}, "Proposed steps"), el("th", {}, "Total tax"), el("th", {}, "Change"), el("th", {}, "Risk / complexity")));
+  p.ranked.forEach((c, i) => t.append(el("tr", {}, el("td", {}, i + 1), el("td", {}, c.actions.map(a => a.title).join(" + ") || "Baseline (no change)"),
+    el("td", {class: "num"}, money(c.result.total_tax)), el("td", {class: "num"}, money(c.change)), el("td", {class: "small"}, `${c.risk} / ${c.complexity}`))));
+  out.append(t);
+  out.append(...list("Not permitted or not evaluable", p.rejected, r => `${r.actions.join(" + ")}: ${r.reason}`));
+  out.append(...list("Evaluated with no effect on the result", p.no_effect, ids => ids.join(" + ")));
+  out.append(...list("Strategies IronTax does not model yet", p.not_yet_modeled, s => `${s.title} (TODO ${s.todo})`));
+}
+
+async function run(kind) {
+  $("status").textContent = "Working…";
+  try {
+    const body = {tax_year: Number($("year").value), facts: gatherFacts(), question: $("question").value};
+    if (kind === "plan") showPlan(await post("/api/plan", body)); else showWork(await post("/api/resolve", body));
+    $("status").textContent = "";
+  } catch (e) { $("status").textContent = "Error: " + e.message; }
+}
+$("resolve").onclick = () => run("resolve");
+$("plan").onclick = () => run("plan");
+fetch("/api/facts").then(r => r.json()).then(schema => {
+  const t = el("table", {}, el("tr", {}, el("th", {}, "Fact"), el("th", {}, "Type"), el("th", {}, "Meaning")));
+  for (const [k, v] of Object.entries(schema)) t.append(el("tr", {}, el("td", {}, el("code", {}, k)), el("td", {}, v.type), el("td", {}, v.description)));
+  $("facts").replaceChildren(t);
+});
+</script>
+</body>
+</html>

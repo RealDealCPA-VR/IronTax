@@ -1,0 +1,203 @@
+[
+  {
+    "id": "fed.ind.guard.additional_medicare",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2024
+    ],
+    "title": "Additional Medicare Tax may apply",
+    "authorities": [
+      "irc-1401-b-2",
+      "f1040s2-2024"
+    ],
+    "condition": "wages + max(0, net_earnings_from_se) > 125000",
+    "provision": "Additional Medicare Tax (Form 8959, Schedule 2 line 11)",
+    "message": "Wages plus self-employment earnings exceed $125,000, the lowest threshold (married filing separately) used as a screen; Form 8959 is not computed.",
+    "todo": "12.6",
+    "affects": [
+      "total_tax"
+    ]
+  },
+  {
+    "id": "fed.ind.guard.niit",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2024
+    ],
+    "title": "Net investment income tax may apply",
+    "authorities": [
+      "irc-1411",
+      "f1040s2-2024"
+    ],
+    "condition": "taxable_interest + ordinary_dividends + max(0, capital_gain_or_loss) > 0 and agi > 125000",
+    "provision": "Net investment income tax (Form 8960, Schedule 2 line 12)",
+    "message": "There is investment income and AGI exceeds $125,000, the lowest threshold used as a screen; Form 8960 is not computed.",
+    "todo": "12.6",
+    "affects": [
+      "total_tax"
+    ]
+  },
+  {
+    "id": "fed.ind.guard.amt",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2024
+    ],
+    "title": "AMT adjustments or preferences present",
+    "authorities": [
+      "irc-55"
+    ],
+    "inputs": {
+      "amt_items_present": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No AMT adjustments or preference items (e.g. incentive stock option exercises, private activity bond interest)",
+        "description": "Any alternative minimum tax adjustments or preference items"
+      }
+    },
+    "condition": "amt_items_present",
+    "provision": "Alternative minimum tax (Form 6251, Schedule 2 line 2)",
+    "message": "AMT is not computed.",
+    "todo": "12.12",
+    "affects": [
+      "tax_before_credits"
+    ]
+  },
+  {
+    "id": "fed.ind.guard.k1",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2024
+    ],
+    "title": "Schedule K-1 income present",
+    "authorities": [
+      "irc-702"
+    ],
+    "inputs": {
+      "has_k1_income": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No Schedule K-1 income from partnerships, S corporations, estates or trusts",
+        "description": "Any Schedule K-1 received"
+      }
+    },
+    "condition": "has_k1_income",
+    "provision": "Flow-through income (Schedule E Part II/III, K-1 self-employment and QBI items)",
+    "message": "K-1 items (income character, self-employment earnings, basis/at-risk/passive limits) are not computed.",
+    "todo": "13.3",
+    "affects": [
+      "total_income",
+      "se_tax"
+    ]
+  },
+  {
+    "id": "fed.ind.guard.social_security",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2024
+    ],
+    "title": "Social security benefits received",
+    "authorities": [
+      "irc-86",
+      "f1040-2024"
+    ],
+    "inputs": {
+      "social_security_benefits": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No social security benefits (Form SSA-1099)",
+        "description": "Form 1040 line 6a"
+      }
+    },
+    "condition": "social_security_benefits > 0",
+    "provision": "Taxable social security benefits (Form 1040 line 6b)",
+    "message": "The taxable portion of benefits is not computed or included in income.",
+    "todo": "12.11",
+    "affects": [
+      "total_income"
+    ]
+  },
+  {
+    "id": "fed.ind.guard.retirement_distributions",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2024
+    ],
+    "title": "Retirement distributions received",
+    "authorities": [
+      "irc-72",
+      "f1040-2024"
+    ],
+    "inputs": {
+      "retirement_distributions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No IRA, pension or annuity distributions (Forms 1099-R)",
+        "description": "Form 1040 lines 4a and 5a"
+      }
+    },
+    "condition": "retirement_distributions > 0",
+    "provision": "Taxable IRA/pension distributions and early-distribution tax (Form 1040 lines 4b, 5b; Form 5329)",
+    "message": "Taxable amounts and any additional tax are not computed or included.",
+    "todo": "12.10",
+    "affects": [
+      "total_income",
+      "total_tax"
+    ]
+  },
+  {
+    "id": "fed.ind.guard.ptc",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2024
+    ],
+    "title": "Marketplace coverage (premium tax credit reconciliation)",
+    "authorities": [
+      "irc-36b"
+    ],
+    "inputs": {
+      "received_form_1095a": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No marketplace health coverage (Form 1095-A)",
+        "description": "Received Form 1095-A"
+      }
+    },
+    "condition": "received_form_1095a",
+    "provision": "Premium tax credit (Form 8962)",
+    "message": "Reconciliation of advance payments is not computed; tax or refundable credit may be missing.",
+    "todo": "12.9",
+    "affects": [
+      "tax_before_credits",
+      "total_payments"
+    ]
+  }
+]

@@ -1,0 +1,137 @@
+{
+  "actions": [
+    {
+      "id": "elect-itemize",
+      "title": "Elect to itemize deductions",
+      "kind": "election",
+      "years": [
+        2024,
+        2024
+      ],
+      "precondition": "itemized_deductions > 0",
+      "set": {
+        "deduction_method": "'itemize'"
+      },
+      "excludes": [
+        "elect-standard"
+      ],
+      "authority": [
+        "f1040-2024"
+      ],
+      "deadline": "Made on the timely filed return (including extensions)",
+      "complexity": 1,
+      "risk": "low",
+      "cost": 0,
+      "documentation": [
+        "Schedule A with substantiation for each itemized deduction"
+      ],
+      "deadline_anchor": "return_due_date_with_extension"
+    },
+    {
+      "id": "elect-standard",
+      "title": "Take the standard deduction",
+      "kind": "election",
+      "years": [
+        2024,
+        2024
+      ],
+      "precondition": "true",
+      "set": {
+        "deduction_method": "'standard'"
+      },
+      "excludes": [
+        "elect-itemize"
+      ],
+      "authority": [
+        "f1040-2024"
+      ],
+      "deadline": "Made on the timely filed return (including extensions)",
+      "complexity": 0,
+      "risk": "low",
+      "cost": 0,
+      "deadline_anchor": "return_due_date_with_extension"
+    },
+    {
+      "id": "decline-actc",
+      "title": "Decline the additional child tax credit",
+      "kind": "election",
+      "years": [
+        2024,
+        2024
+      ],
+      "precondition": "qualifying_children_under_17 > 0",
+      "set": {
+        "decline_actc": "true"
+      },
+      "authority": [
+        "f1040s8-2024"
+      ],
+      "deadline": "Made on the return (Schedule 8812 line 15)",
+      "complexity": 0,
+      "risk": "low",
+      "cost": 0
+    },
+    {
+      "id": "file-separately",
+      "title": "File married-filing-separately returns instead of a joint return",
+      "kind": "election",
+      "years": [
+        2024,
+        2024
+      ],
+      "precondition": "filing_status == 'mfj'",
+      "set": {
+        "filing_status": "'mfs'"
+      },
+      "requires_facts": [
+        "spouse_separate_income"
+      ],
+      "authority": [
+        "f1040-2024"
+      ],
+      "deadline": "Made on the timely filed return",
+      "complexity": 2,
+      "risk": "medium",
+      "cost": 300,
+      "notes": "Needs each spouse's own income and deductions; IronTax does not split joint facts by itself."
+    },
+    {
+      "id": "elect-eic-combat-pay",
+      "title": "Include nontaxable combat pay in earned income for the EIC",
+      "kind": "election",
+      "years": [
+        2024,
+        2024
+      ],
+      "precondition": "nontaxable_combat_pay > 0",
+      "set": {
+        "eic_include_combat_pay": "true"
+      },
+      "authority": [
+        "i1040gi-2024-eic"
+      ],
+      "deadline": "Made on the return (Form 1040 line 1i)",
+      "complexity": 0,
+      "risk": "low",
+      "cost": 0
+    }
+  ],
+  "not_yet_modeled": [
+    {
+      "title": "SEP-IRA or solo 401(k) contribution for self-employment income",
+      "todo": "9.6"
+    },
+    {
+      "title": "Traditional IRA deduction",
+      "todo": "9.6 / 12.10"
+    },
+    {
+      "title": "S corporation election for a sole proprietorship",
+      "todo": "9.7"
+    },
+    {
+      "title": "Timing of income and deductions across tax years",
+      "todo": "3.7"
+    }
+  ]
+}

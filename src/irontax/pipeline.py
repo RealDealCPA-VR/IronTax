@@ -1,0 +1,363 @@
+"""Case resolution pipeline: ten stages from facts to a classified, evidence-backed work product.
+
+ 1 facts        normalize; optionally a language model proposes facts from free text (marked as
+                assumptions to confirm, never as documents)
+ 2 issues       deterministic triggers from supplied facts (+ optional model suggestions, validated
+                against the catalog)
+ 3 authority    every authority behind the governing rules, with verification status
+ 4 rules        the governing rules for the tax year (validated? effective?)
+ 5 facts check  missing facts and conflicting facts
+ 6 calculate    the engine, with a full trace
+ 7 alternatives each available election re-run and compared (client decisions, not advice)
+ 8 challenge    independent recomputation + invariants + coverage guards (+ optional model critic
+                that can only raise questions)
+ 9 validate     authorities exist, are verified and effective; rules validated and effective
+10 work product classified conclusions, escalations, firm-policy actions
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from decimal import Decimal
+from typing import Any
+
+from . import __version__
+from .compliance import (LABELS, Conclusion, apply_policies, classify, record_client_decisions, worst)
+from .engine import Evaluation, Fact, Result
+from .issues import alternatives_for, find_conflicts, spot_issues
+from .knowledge import KnowledgeBase, load_knowledge
+from .money import to_jsonable
+
+CHALLENGE_TABLE_TOLERANCE = Decimal(6)  # half of a $50 Tax Table row at 22%, plus rounding
+
+
+@dataclass
+class WorkProduct:
+    meta: dict
+    facts: dict
+    issues: list[dict]
+    authorities: list[dict]
+    rules: list[dict]
+    missing_facts: list[dict]
+    conflicts: list[dict]
+    calculation: dict
+    alternatives: list[dict]
+    challenges: list[dict]
+    validation: list[dict]
+    conclusions: list[Conclusion]
+    classification: str
+    escalations: list[dict]
+    policy_actions: list[dict]
+    client_decisions: list[dict]
+    unsupported: list[dict]
+    reviewer_questions: list[str] = field(default_factory=list)
+    stages: list[dict] = field(default_factory=list)
+    inference: dict = field(default_factory=dict)
+
+    @property
+    def releasable(self) -> bool:
+        return not any(p["action"] == "block" for p in self.policy_actions)
+
+    def to_dict(self) -> dict:
+        return {
+            "meta": self.meta, "classification": self.classification,
+            "classification_label": LABELS[self.classification], "releasable": self.releasable,
+            "conclusions": [c.to_dict() for c in self.conclusions],
+            "escalations": self.escalations, "policy_actions": self.policy_actions,
+            "missing_facts": self.missing_facts, "conflicts": self.conflicts,
+            "unsupported": self.unsupported, "issues": self.issues,
+            "alternatives": to_jsonable(self.alternatives), "challenges": to_jsonable(self.challenges),
+            "validation": self.validation, "authorities": self.authorities, "rules": self.rules,
+            "facts": self.facts, "client_decisions": self.client_decisions,
+            "reviewer_questions": self.reviewer_questions, "calculation": self.calculation,
+            "stages": self.stages, "inference": self.inference,
+        }
+
+    def to_markdown(self) -> str:
+        return render_markdown(self)
+
+
+def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) -> WorkProduct:
+    kb = kb or load_knowledge()
+    reg = kb.registry
+    year = int(case["tax_year"])
+    stages: list[dict] = []
+
+    # 1 ── facts
+    facts = {k: Fact.of(v) for k, v in (case.get("facts") or {}).items()}
+    model_facts: dict[str, Any] = {}
+    if case.get("text") and assistant is not None:
+        for name, value in assistant.extract_facts(case["text"], reg.inputs).items():
+            if name not in facts:
+                facts[name] = Fact(value, "assumption", "proposed by a language model from the case text; confirm")
+                model_facts[name] = value
+    stages.append({"stage": "facts", "detail": f"{len(facts)} facts ({len(model_facts)} model-proposed)"})
+
+    # 2 ── issues
+    issues = spot_issues(kb.issues, reg, facts)
+    if assistant is not None and (case.get("question") or case.get("text")):
+        known = {i.id: i for i in kb.issues.issues}
+        for iid in assistant.discover_issues(case.get("question", "") + "\n" + case.get("text", ""),
+                                             [(i.id, i.title) for i in kb.issues.issues]):
+            if iid in known and known[iid] not in issues:
+                issues.append(known[iid])
+    targets = _unique(t for i in issues for t in i.targets)
+    stages.append({"stage": "issues", "detail": f"{len(issues)} issues, {len(targets)} conclusions to reach"})
+
+    # 5 ── conflicts (needed by classification), 6 ── calculate
+    conflicts = find_conflicts(kb.issues, reg, facts)
+    full = Evaluation(reg, year, facts)
+    result = full.run(targets)
+    stages.append({"stage": "calculate", "detail": f"{len(result.trace)} traced steps, "
+                   f"{len(result.missing)} missing facts, {len(result.abstained)} abstentions"})
+
+    # 3/4 ── authority and governing rules
+    rule_rows = [{**reg.rules[r].summary(), "covers_year": reg.rules[r].covers(year)} for r in result.rules_applied]
+    auth_ids = _unique(result.authorities + [a for g in result.guards_fired for a in g["authorities"]]
+                       + [a for e in result.exceptions_applied for a in e["authority"]])
+    authorities = [kb.store.get(a).to_dict() for a in auth_ids if a in kb.store.authorities]
+    stages.append({"stage": "authority", "detail": f"{len(authorities)} authorities, "
+                   f"{sum(1 for a in authorities if a['verification'] == 'verified')} verified"})
+
+    # 7 ── alternatives (elections)
+    alternatives = _alternatives(kb, year, facts, issues, result)
+    stages.append({"stage": "alternatives", "detail": f"{len(alternatives)} election alternatives evaluated"})
+
+    # 8 ── challenge
+    challenges = _challenges(kb, year, facts, result)
+    reviewer_questions: list[str] = []
+    if assistant is not None:
+        reviewer_questions = assistant.challenge(_summary_for_model(case, result, issues))
+    stages.append({"stage": "challenge", "detail": f"{sum(1 for c in challenges if not c['ok'])} of "
+                   f"{len(challenges)} checks failed; {len(result.guards_fired)} unsupported provisions may apply"})
+
+    # 9 ── validation
+    validation = _validate(kb, year, result, auth_ids)
+    stages.append({"stage": "validate", "detail": f"{sum(1 for v in validation if not v['ok'])} problems"})
+
+    # 10 ── conclusions and work product
+    conclusions = []
+    failed = [c for c in challenges if not c["ok"]]
+    for t in targets:
+        ev = Evaluation(reg, year, facts)
+        r = ev.run([t], guards=False)
+        touched = ev.touched() | {t}
+        # A step leans on unverified authority only if none of the authorities behind it is verified.
+        unverified = _unique(a for s in r.trace if s.authorities
+                             and not any(kb.store.get(x).verified for x in s.authorities)
+                             for a in s.authorities)
+        level, reasons, conditions = classify(
+            abstained=r.abstained.get(t), missing=r.unresolved.get(t, []),
+            failed_challenges=[c["detail"] for c in failed if set(c["affects"]) & touched],
+            guards=[g for g in result.guards_fired if set(g["affects"]) & touched],
+            conflicts=[c for c in conflicts if set(c["facts"]) & touched],
+            unvalidated_rules=[x for x in r.rules_applied if reg.rules[x].status != "validated"],
+            assumptions=r.assumptions, unverified_authorities=unverified)
+        conclusions.append(Conclusion(t, r.values.get(t), level, reasons, conditions, r.authorities, r.rules_applied))
+    overall = worst(c.classification for c in conclusions) if conclusions else "uncertain"
+
+    missing = [{"name": n, "description": reg.inputs[n].description if n in reg.inputs else "",
+                "needed_for": sorted(t for t, names in result.unresolved.items() if n in names)}
+               for n in result.missing]
+    unsupported = ([{"kind": "provision may apply", **g} for g in result.guards_fired]
+                   + [{"kind": "abstained", "name": k, "reason": v} for k, v in result.abstained.items()])
+    counts = {c: sum(1 for x in conclusions if x.classification == c) for c in LABELS}
+    summary = {f"{c}_count": n for c, n in counts.items()}
+    summary.update({"model_facts": len(model_facts)})
+    for k in ("refund", "amount_owed", "total_tax"):
+        if k in result.values:
+            summary[k] = result.values[k]
+    policy_actions = apply_policies(kb.policies, summary)
+    escalations = _escalations(missing, result, failed, conflicts, conclusions, authorities, policy_actions)
+
+    return WorkProduct(
+        meta={"irontax_version": __version__, "tax_year": year, "jurisdiction": case.get("jurisdiction", "US"),
+              "question": case.get("question", ""), "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+              "case_id": case.get("id", "")},
+        facts={"provided": {k: v.to_dict() for k, v in facts.items() if k not in model_facts},
+               "model_proposed": to_jsonable(model_facts), "unknown": result.unknown_facts,
+               "assumed": to_jsonable(result.assumptions)},
+        issues=[{"id": i.id, "title": i.title} for i in issues]
+               + [{"id": g["rule"], "title": g["provision"], "status": "not implemented; may apply"} for g in result.guards_fired],
+        authorities=authorities, rules=rule_rows, missing_facts=missing, conflicts=conflicts,
+        calculation=result.to_dict(), alternatives=alternatives, challenges=challenges, validation=validation,
+        conclusions=conclusions, classification=overall, escalations=escalations, policy_actions=policy_actions,
+        client_decisions=record_client_decisions(case.get("client_decisions")), unsupported=unsupported,
+        reviewer_questions=reviewer_questions, stages=stages,
+        inference=assistant.stats() if assistant is not None else {"calls": 0, "cached": 0, "model": None})
+
+
+# ---------------------------------------------------------------------------- stages
+def _alternatives(kb, year, facts, issues, base: Result) -> list[dict]:
+    out = []
+    keys = ["total_tax", "refund", "amount_owed"]
+    for issue in issues:
+        for alt in alternatives_for(issue, kb.registry, facts):
+            for value in alt["values"]:
+                if alt["input"] in facts and facts[alt["input"]].value == value:
+                    continue
+                r = Evaluation(kb.registry, year, {**facts, alt["input"]: Fact(value, "user", "alternative election")}).run(
+                    _unique(issue.targets + keys), guards=False)
+                row = {"issue": issue.id, "election": alt["input"], "value": value,
+                       "values": {k: r.values.get(k) for k in _unique(issue.targets + keys)},
+                       "note": "an election available to the client; shown for an informed decision, not as a recommendation"}
+                if "total_tax" in r.values and "total_tax" in base.values:
+                    row["total_tax_change"] = r.values["total_tax"] - base.values["total_tax"]
+                out.append(row)
+    return out
+
+
+def _challenges(kb, year, facts, result: Result) -> list[dict]:
+    v = dict(result.values)
+    out = []
+    if "regular_tax" in v and "taxable_income" in v:
+        chk = Evaluation(kb.registry, year, facts).run(
+            ["regular_tax_check", "check_method", "tax_on_taxable_income", "uses_tax_table"], guards=False)
+        for k in ("tax_on_taxable_income", "uses_tax_table"):
+            if k in chk.values:
+                v.setdefault(k, chk.values[k])
+        if "regular_tax_check" in chk.values:
+            other = chk.values["regular_tax_check"]
+            diff = abs(v["regular_tax"] - other)
+            exact = not v.get("uses_tax_table", v["taxable_income"] < 100000)
+            ok = diff == 0 if exact else diff <= CHALLENGE_TABLE_TOLERANCE
+            out.append({"id": "regular-tax-independent", "ok": ok, "affects": ["regular_tax"],
+                        "detail": f"regular tax {v['regular_tax']} vs {chk.values['check_method']} {other} "
+                                  f"(difference {diff}, {'must match exactly' if exact else f'Tax Table tolerance {CHALLENGE_TABLE_TOLERANCE}'})"})
+    invariants = [
+        ("total-tax-nonnegative", ["total_tax"], lambda: v["total_tax"] >= 0, "total tax is not negative"),
+        ("refund-or-balance", ["refund", "amount_owed"], lambda: not (v["refund"] > 0 and v["amount_owed"] > 0),
+         "a return cannot show both a refund and a balance due"),
+        ("credit-limited-by-tax", ["ctc_odc_nonrefundable"], lambda: v["ctc_odc_nonrefundable"] <= v["regular_tax"],
+         "nonrefundable child credits do not exceed the tax"),
+        ("preferential-not-above-ordinary", ["regular_tax"], lambda: v["regular_tax"] <= v["tax_on_taxable_income"],
+         "line 16 does not exceed the tax on all taxable income as ordinary income"),
+        ("taxable-within-agi", ["taxable_income"], lambda: v["taxable_income"] <= max(v["agi"], 0),
+         "taxable income does not exceed AGI"),
+        ("se-tax-nonnegative", ["se_tax"], lambda: v["se_tax"] >= 0, "self-employment tax is not negative"),
+    ]
+    for cid, affects, test, text in invariants:
+        try:
+            ok = bool(test())
+        except KeyError:
+            continue  # not computed in this case
+        out.append({"id": cid, "ok": ok, "affects": affects, "detail": text if ok else f"violated: {text}"})
+    return out
+
+
+def _validate(kb, year, result: Result, auth_ids: list[str]) -> list[dict]:
+    out = []
+    for a in auth_ids:
+        if a not in kb.store.authorities:
+            out.append({"check": f"authority {a} exists", "ok": False, "detail": "cited but not in the store"})
+            continue
+        rec = kb.store.get(a)
+        out.append({"check": f"{rec.citation} verified against source", "ok": rec.verified,
+                    "detail": rec.locator if rec.verified else f"unverified; check {rec.url}"})
+        if not rec.applies_to_year(year):
+            out.append({"check": f"{rec.citation} effective for {year}", "ok": False, "detail": "not effective"})
+    for r in result.rules_applied:
+        rule = kb.registry.rules[r]
+        out.append({"check": f"rule {r} v{rule.version} validated and effective for {year}",
+                    "ok": rule.status == "validated" and rule.covers(year), "detail": rule.status})
+    if result.unknown_facts:
+        out.append({"check": "all supplied facts recognized", "ok": False,
+                    "detail": "unrecognized (ignored): " + ", ".join(result.unknown_facts)})
+    return out
+
+
+def _escalations(missing, result, failed, conflicts, conclusions, authorities, policy_actions) -> list[dict]:
+    out = []
+    for m in missing:
+        out.append({"level": "required", "kind": "missing fact", "action": f"Obtain {m['name']}: {m['description']}"})
+    for g in result.guards_fired:
+        out.append({"level": "required", "kind": "unsupported provision",
+                    "action": f"A preparer must evaluate {g['provision']} (IronTax TODO {g['todo']}): {g['message']}"})
+    for k, why in result.abstained.items():
+        out.append({"level": "required", "kind": "abstention", "action": f"{k}: {why}"})
+    for c in failed:
+        out.append({"level": "required", "kind": "failed challenge", "action": f"Do not rely on the result: {c['detail']}"})
+    for c in conflicts:
+        out.append({"level": "required", "kind": "conflicting facts", "action": c["message"]})
+    conds = _unique(x for c in conclusions for x in c.conditions)
+    if conds:
+        out.append({"level": "recommended", "kind": "confirm conditions",
+                    "action": f"Confirm {len(conds)} stated conditions with the client (listed under each conclusion)."})
+    unv = [a["citation"] for a in authorities if a["verification"] != "verified"]
+    if unv:
+        out.append({"level": "recommended", "kind": "verify authority",
+                    "action": "Verify against the official text: " + ", ".join(unv)})
+    for p in policy_actions:
+        out.append({"level": "required" if p["action"] == "block" else "review", "kind": f"policy {p['policy']}",
+                    "action": p["reason"]})
+    return out
+
+
+def _summary_for_model(case, result: Result, issues) -> str:
+    vals = ", ".join(f"{k}={to_jsonable(v)}" for k, v in result.values.items())
+    return (f"Question: {case.get('question', '')}\nIssues considered: {', '.join(i.title for i in issues)}\n"
+            f"Results: {vals}\nMissing facts: {', '.join(result.missing) or 'none'}")
+
+
+def _unique(items) -> list:
+    seen, out = set(), []
+    for i in items:
+        if i not in seen:
+            seen.add(i)
+            out.append(i)
+    return out
+
+
+# ---------------------------------------------------------------------------- markdown
+def _fmt(v: Any) -> str:
+    if isinstance(v, Decimal):
+        return f"${v:,.2f}" if v != v.to_integral_value() else f"${int(v):,}"
+    return str(v)
+
+
+def render_markdown(wp: WorkProduct) -> str:
+    m = wp.meta
+    lines = [f"# IronTax work product — tax year {m['tax_year']}", ""]
+    if m.get("question"):
+        lines += [f"**Question:** {m['question']}", ""]
+    lines += [f"**Overall:** {LABELS[wp.classification]}  ",
+              f"**Releasable to client:** {'yes' if wp.releasable else 'no (blocked by firm policy)'}  ",
+              f"IronTax {m['irontax_version']} · generated {m['generated_at']}", ""]
+    lines += ["## Conclusions", "", "| Item | Result | Classification |", "|---|---|---|"]
+    for c in wp.conclusions:
+        lines.append(f"| {c.name} | {_fmt(c.value) if c.value is not None else '—'} | {LABELS[c.classification]} |")
+    lines.append("")
+    for c in wp.conclusions:
+        if c.reasons:
+            lines.append(f"- **{c.name}**: " + "; ".join(c.reasons))
+    if wp.escalations:
+        lines += ["", "## Escalations", ""]
+        lines += [f"- [{e['level']}] {e['kind']}: {e['action']}" for e in wp.escalations]
+    if wp.unsupported:
+        lines += ["", "## Not supported by IronTax in this case", ""]
+        for u in wp.unsupported:
+            lines.append(f"- {u.get('provision') or u.get('name')}: {u.get('message') or u.get('reason')}")
+    conds = _unique(x for c in wp.conclusions for x in c.conditions)
+    if conds:
+        lines += ["", "## Conditions (assumed unless the client says otherwise)", ""] + [f"- {x}" for x in conds]
+    if wp.alternatives:
+        lines += ["", "## Alternatives (client elections)", ""]
+        for a in wp.alternatives:
+            change = a.get("total_tax_change")
+            lines.append(f"- {a['election']} = {a['value']}: total tax "
+                         f"{_fmt(a['values'].get('total_tax'))}" + (f" (change {_fmt(change)})" if change is not None else ""))
+    lines += ["", "## Independent challenge", ""]
+    lines += [f"- {'PASS' if c['ok'] else 'FAIL'} {c['id']}: {c['detail']}" for c in wp.challenges] or ["- none applicable"]
+    lines += ["", "## Calculation trace", "", "| Rule | Line | Step | Expression | Result |", "|---|---|---|---|---|"]
+    for s in wp.calculation["trace"]:
+        lines.append(f"| {s['rule']} | {s['line']} | {s['step']} | `{s['expr']}` | {s['result']} |")
+    lines += ["", "## Authorities", ""]
+    for a in wp.authorities:
+        lines.append(f"- {a['citation']} — {a['title']} ({a['type']}, "
+                     f"{'binding' if a['binding'] else 'interpretive'}, {a['verification']})")
+    if wp.client_decisions:
+        lines += ["", "## Client decisions (documentation only)", ""]
+        lines += [f"- {d['decision']} — disclosed: {', '.join(d['disclosed']) or 'nothing recorded'}" for d in wp.client_decisions]
+    if wp.reviewer_questions:
+        lines += ["", "## Questions raised for the reviewer (model critic)", ""] + [f"- {q}" for q in wp.reviewer_questions]
+    return "\n".join(lines) + "\n"

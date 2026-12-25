@@ -1,0 +1,595 @@
+[
+  {
+    "id": "fed.ind.child_tax_credit",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Child tax credit, credit for other dependents, additional child tax credit (Schedule 8812 Parts I and II-A)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2024
+    ],
+    "authorities": [
+      "f1040s8-2024",
+      "i1040s8-2024",
+      "rp-2023-34-3.05",
+      "irc-24"
+    ],
+    "forms": [
+      "Schedule 8812 (Form 1040)",
+      "Form 1040, line 19",
+      "Form 1040, line 28"
+    ],
+    "documentation": [
+      "For each qualifying child: under age 17 at the end of 2024, claimed as your dependent, with the required social security number (Schedule 8812 instructions)",
+      "For each other dependent: identification and dependency support"
+    ],
+    "notes": "Line 13 uses Form 1040 line 16 minus Schedule 3 nonrefundable credits as Credit Limit Worksheet A; Credit Limit Worksheet B and Part II-B (three or more children) are not implemented: Part II-B makes the engine abstain.",
+    "inputs": {
+      "qualifying_children_under_17": {
+        "type": "count",
+        "default": 0,
+        "assumption": "No qualifying children under 17 with the required SSN",
+        "description": "Number of qualifying children under age 17 with the required social security number (Schedule 8812 line 4)"
+      },
+      "other_dependents": {
+        "type": "count",
+        "default": 0,
+        "assumption": "No other dependents",
+        "description": "Number of other dependents (Schedule 8812 line 6)"
+      },
+      "magi_additions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No excluded Puerto Rico income or Form 2555 / Form 4563 amounts",
+        "description": "Schedule 8812 line 2d"
+      },
+      "schedule3_nonrefundable_credits": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Schedule 3 nonrefundable credits",
+        "description": "Schedule 3 line 8 nonrefundable credits (Form 1040 line 20)"
+      },
+      "decline_actc": {
+        "type": "bool",
+        "default": false,
+        "election": true,
+        "description": "Elect not to claim the additional child tax credit (Schedule 8812 line 15)"
+      }
+    },
+    "params": {
+      "ctc_per_child": {
+        "authority": [
+          "f1040s8-2024"
+        ],
+        "by_year": {
+          "2024": 2000
+        }
+      },
+      "odc_per_dependent": {
+        "authority": [
+          "f1040s8-2024"
+        ],
+        "by_year": {
+          "2024": 500
+        }
+      },
+      "phaseout_threshold": {
+        "authority": [
+          "f1040s8-2024",
+          "i1040s8-2024"
+        ],
+        "by_year": {
+          "2024": {
+            "mfj": 400000,
+            "other": 200000
+          }
+        }
+      },
+      "actc_per_child": {
+        "authority": [
+          "rp-2023-34-3.05",
+          "f1040s8-2024"
+        ],
+        "by_year": {
+          "2024": 1700
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "line3",
+        "expr": "agi + magi_additions",
+        "line": "Schedule 8812, line 3",
+        "authority": [
+          "f1040s8-2024",
+          "i1040s8-2024"
+        ]
+      },
+      {
+        "name": "line5",
+        "expr": "qualifying_children_under_17 * ctc_per_child",
+        "line": "Schedule 8812, line 5"
+      },
+      {
+        "name": "line7",
+        "expr": "other_dependents * odc_per_dependent",
+        "line": "Schedule 8812, line 7"
+      },
+      {
+        "name": "line8",
+        "expr": "line5 + line7",
+        "line": "Schedule 8812, line 8"
+      },
+      {
+        "name": "line9",
+        "expr": "phaseout_threshold['mfj'] if filing_status == 'mfj' else phaseout_threshold['other']",
+        "line": "Schedule 8812, line 9"
+      },
+      {
+        "name": "line10",
+        "expr": "ceil_to(max(0, line3 - line9), 1000)",
+        "line": "Schedule 8812, line 10"
+      },
+      {
+        "name": "line11",
+        "expr": "line10 * 0.05",
+        "line": "Schedule 8812, line 11"
+      },
+      {
+        "name": "line12",
+        "expr": "0 if line8 <= 0 else max(0, line8 - line11)",
+        "line": "Schedule 8812, line 12"
+      },
+      {
+        "name": "line13",
+        "expr": "max(0, regular_tax - schedule3_nonrefundable_credits)",
+        "line": "Schedule 8812, line 13 (Credit Limit Worksheet A)"
+      },
+      {
+        "name": "ctc_odc_nonrefundable",
+        "expr": "0 if line12 <= 0 else min(line12, line13)",
+        "line": "Schedule 8812, line 14"
+      },
+      {
+        "name": "line16a",
+        "expr": "line12 - ctc_odc_nonrefundable",
+        "line": "Schedule 8812, line 16a"
+      },
+      {
+        "name": "line16b",
+        "expr": "qualifying_children_under_17 * actc_per_child",
+        "line": "Schedule 8812, line 16b"
+      },
+      {
+        "name": "line17",
+        "expr": "min(line16a, line16b)",
+        "line": "Schedule 8812, line 17"
+      },
+      {
+        "name": "line19",
+        "expr": "max(0, earned_income - 2500)",
+        "line": "Schedule 8812, lines 18a-19"
+      },
+      {
+        "name": "line20",
+        "expr": "line19 * 0.15",
+        "line": "Schedule 8812, line 20"
+      },
+      {
+        "name": "additional_child_tax_credit",
+        "expr": "0 if (line16b <= 0 or line16a <= 0 or decline_actc) else (min(line17, line20) if line16b < 5100 else (line17 if line20 >= line17 else unsupported('Schedule 8812 Part II-B (three or more qualifying children) is not implemented (TODO 12.8)')))",
+        "line": "Schedule 8812, line 27"
+      }
+    ],
+    "outputs": [
+      "ctc_odc_nonrefundable",
+      "additional_child_tax_credit"
+    ]
+  },
+  {
+    "id": "fed.ind.earned_income_credit",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Earned income credit (Form 1040 line 27; EIC Worksheets A and B)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2024
+    ],
+    "authorities": [
+      "i1040gi-2024-eic",
+      "rp-2023-34-3.06",
+      "irc-32",
+      "f1040sei-2024"
+    ],
+    "forms": [
+      "Form 1040, line 27",
+      "Schedule EIC (Form 1040)"
+    ],
+    "documentation": [
+      "Schedule EIC for each qualifying child (attach even if the child has no valid SSN)",
+      "Records that each qualifying child lived with you in the United States for more than half of 2024 (school, child care or medical records)",
+      "Social security cards valid for employment for you, your spouse and each qualifying child counted",
+      "Form 8862 if an EIC for a year after 1996 was reduced or disallowed",
+      "Paid preparers: Form 8867 due diligence for the EIC"
+    ],
+    "notes": "Earned income follows Worksheet B: Form 1040 line 1z, plus nontaxable combat pay only if elected, plus Schedule C net profit less the Schedule SE line 13 deduction. Clergy, church employee, statutory employee, farm and Medicaid waiver amounts are not modeled. Pub. 596 Worksheet 1 (rents, royalties, passive activities, Form 8814, Form 4797) makes the engine abstain. The EIC Table method is checked cell by cell against the 2024 table in benchmarks.",
+    "inputs": {
+      "eic_qualifying_children": {
+        "type": "count",
+        "default": 0,
+        "assumption": "No qualifying children for the EIC who have a valid SSN",
+        "description": "Children who meet every EIC qualifying child test (relationship; under 19, or under 24 and a student, or permanently and totally disabled; lived with you in the United States for more than half of 2024; not filing a joint return) and have an SSN valid for employment (Schedule EIC)"
+      },
+      "eic_include_combat_pay": {
+        "type": "bool",
+        "default": false,
+        "election": true,
+        "description": "Elect to include nontaxable combat pay in earned income for the EIC (Form 1040 line 1i)"
+      },
+      "tax_exempt_interest": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No tax-exempt interest (Form 1040 line 2a)",
+        "description": "Form 1040 line 2a"
+      },
+      "eic_worksheet1_items": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No rents or royalties from personal property, Form 8814 election, passive activity income or loss, or Form 4797 amounts",
+        "description": "Any of: income from renting personal property not used in a trade or business, Form 8814, passive activity income or loss, Form 4797 amounts on line 7 (Pub. 596 Worksheet 1 then applies)"
+      },
+      "eic_valid_ssn": {
+        "type": "bool",
+        "description": "You, and your spouse if filing jointly, have an SSN valid for employment issued on or before the return due date (including extensions)"
+      },
+      "nonresident_alien": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Neither spouse was a nonresident alien during 2024, or they elected to be treated as U.S. residents",
+        "description": "You or your spouse were a nonresident alien for any part of 2024 and did not elect to be treated as U.S. residents for the whole year"
+      },
+      "files_form_2555": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No Form 2555 (foreign earned income)",
+        "description": "Filing Form 2555"
+      },
+      "eic_barred": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The EIC is not barred by a prior disallowance, and Form 8862 is attached if required",
+        "description": "The EIC may not be claimed for 2024 (2-year or 10-year ban, or Form 8862 required but not filed)"
+      },
+      "married_at_year_end": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Head of household filer was not married at the end of 2024",
+        "description": "Married at the end of 2024 (asked of head of household filers)"
+      },
+      "eic_separated_spouse_rule": {
+        "type": "bool",
+        "description": "Married filing separately (or married head of household): you lived apart from your spouse for the last 6 months of 2024, or were legally separated under a written separation agreement or decree of separate maintenance and lived apart at the end of 2024"
+      },
+      "eic_qualifying_child_of_another": {
+        "type": "bool",
+        "description": "You could be the qualifying child of another person for 2024 (answer no if that person is not required to file and files only to claim a refund)"
+      },
+      "eic_age_25_to_64": {
+        "type": "bool",
+        "description": "You, or your spouse if filing jointly, were at least 25 but under 65 at the end of 2024"
+      },
+      "eic_main_home_us": {
+        "type": "bool",
+        "description": "Your main home, and your spouse's if filing jointly, was in the United States for more than half of 2024"
+      }
+    },
+    "params": {
+      "eic_rates": {
+        "authority": [
+          "irc-32"
+        ],
+        "by_year": {
+          "2024": {
+            "one": {
+              "credit": 0.34,
+              "phaseout": 0.1598
+            },
+            "two": {
+              "credit": 0.40,
+              "phaseout": 0.2106
+            },
+            "three": {
+              "credit": 0.45,
+              "phaseout": 0.2106
+            },
+            "none": {
+              "credit": 0.0765,
+              "phaseout": 0.0765
+            }
+          }
+        }
+      },
+      "eic_amounts": {
+        "authority": [
+          "rp-2023-34-3.06"
+        ],
+        "by_year": {
+          "2024": {
+            "one": {
+              "earned_income_amount": 12390,
+              "maximum_credit": 4213
+            },
+            "two": {
+              "earned_income_amount": 17400,
+              "maximum_credit": 6960
+            },
+            "three": {
+              "earned_income_amount": 17400,
+              "maximum_credit": 7830
+            },
+            "none": {
+              "earned_income_amount": 8260,
+              "maximum_credit": 632
+            }
+          }
+        }
+      },
+      "eic_limits": {
+        "authority": [
+          "rp-2023-34-3.06",
+          "i1040gi-2024-eic"
+        ],
+        "by_year": {
+          "2024": {
+            "mfj": {
+              "one": {
+                "threshold": 29640,
+                "completed": 56004
+              },
+              "two": {
+                "threshold": 29640,
+                "completed": 62688
+              },
+              "three": {
+                "threshold": 29640,
+                "completed": 66819
+              },
+              "none": {
+                "threshold": 17250,
+                "completed": 25511
+              }
+            },
+            "other": {
+              "one": {
+                "threshold": 22720,
+                "completed": 49084
+              },
+              "two": {
+                "threshold": 22720,
+                "completed": 55768
+              },
+              "three": {
+                "threshold": 22720,
+                "completed": 59899
+              },
+              "none": {
+                "threshold": 10330,
+                "completed": 18591
+              }
+            }
+          }
+        }
+      },
+      "eic_investment_limit": {
+        "authority": [
+          "rp-2023-34-3.06",
+          "i1040gi-2024-eic"
+        ],
+        "by_year": {
+          "2024": 11600
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "eic_children",
+        "expr": "min(eic_qualifying_children, 3)",
+        "line": "Schedule EIC (number of qualifying children with a valid SSN)"
+      },
+      {
+        "name": "eic_column",
+        "expr": "'none' if eic_children == 0 else ('one' if eic_children == 1 else ('two' if eic_children == 2 else 'three'))",
+        "line": "EIC Table column"
+      },
+      {
+        "name": "eic_status",
+        "expr": "'mfj' if filing_status == 'mfj' else 'other'",
+        "line": "EIC Table column"
+      },
+      {
+        "name": "eic_earned_income",
+        "expr": "wages + (nontaxable_combat_pay if eic_include_combat_pay else 0) + schedule_c_net_profit - se_tax_deduction",
+        "line": "EIC Worksheet B, line 4b (Step 5 earned income + Schedule SE line 3 - line 13)",
+        "authority": [
+          "i1040gi-2024-eic"
+        ]
+      },
+      {
+        "name": "eic_line2",
+        "expr": "eic_table(eic_earned_income, eic_rates[eic_column], eic_amounts[eic_column], eic_limits[eic_status][eic_column])",
+        "line": "Worksheet A line 2 / Worksheet B line 7 (EIC Table on earned income)",
+        "authority": [
+          "i1040gi-2024-eic",
+          "irc-32"
+        ]
+      },
+      {
+        "name": "eic_before_eligibility",
+        "expr": "eic_line2 if (agi == eic_earned_income or agi < eic_limits[eic_status][eic_column]['threshold']) else min(eic_line2, eic_table(agi, eic_rates[eic_column], eic_amounts[eic_column], eic_limits[eic_status][eic_column]))",
+        "line": "Worksheet A lines 3-6 / Worksheet B lines 8-11 (EIC Table on AGI)",
+        "authority": [
+          "i1040gi-2024-eic",
+          "irc-32"
+        ]
+      },
+      {
+        "name": "eic_investment_income",
+        "expr": "tax_exempt_interest + taxable_interest + ordinary_dividends + max(0, capital_gain_or_loss)",
+        "line": "Step 2, question 1",
+        "authority": [
+          "i1040gi-2024-eic"
+        ]
+      },
+      {
+        "name": "eic_status_ok",
+        "expr": "(eic_children > 0 and eic_separated_spouse_rule) if (filing_status == 'mfs' or (filing_status == 'hoh' and married_at_year_end)) else true",
+        "line": "Step 3, questions 3-5; Step 4, question 1",
+        "authority": [
+          "i1040gi-2024-eic"
+        ]
+      },
+      {
+        "name": "eic_common_ok",
+        "expr": "every(eic_valid_ssn, filing_status == 'mfj' or not eic_qualifying_child_of_another)",
+        "line": "Step 1, question 2; Step 3, question 6; Step 4, question 5",
+        "authority": [
+          "i1040gi-2024-eic",
+          "irc-32"
+        ]
+      },
+      {
+        "name": "eic_no_child_ok",
+        "expr": "every(eic_age_25_to_64, eic_main_home_us, filing_status == 'mfj' or not can_be_claimed_as_dependent)",
+        "line": "Step 4, questions 2, 3 and 6",
+        "authority": [
+          "i1040gi-2024-eic",
+          "irc-32"
+        ]
+      },
+      {
+        "name": "eic_allowed",
+        "expr": "false if (eic_investment_income > eic_investment_limit or nonresident_alien or files_form_2555 or eic_barred) else (unsupported('Pub. 596 Worksheet 1 (investment income with rents, royalties, passive activities, Form 8814 or Form 4797) is not implemented') if eic_worksheet1_items else (eic_status_ok and every(eic_common_ok, eic_children > 0 or eic_no_child_ok)))",
+        "line": "Steps 1-4 (eligibility)",
+        "authority": [
+          "i1040gi-2024-eic",
+          "p596-2024"
+        ]
+      },
+      {
+        "name": "earned_income_credit",
+        "expr": "0 if eic_before_eligibility <= 0 else (eic_before_eligibility if eic_allowed else 0)",
+        "line": "Form 1040, line 27"
+      }
+    ],
+    "outputs": [
+      "earned_income_credit"
+    ]
+  },
+  {
+    "id": "fed.ind.total_tax",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Total tax, payments, refund or amount owed (Form 1040 lines 18-37)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2024
+    ],
+    "authorities": [
+      "f1040-2024",
+      "f1040s2-2024"
+    ],
+    "forms": [
+      "Form 1040"
+    ],
+    "timing": [
+      "Form 1040 for 2024 is due April 15, 2025 unless extended (calendar-year individual)"
+    ],
+    "notes": "Line 17 (Schedule 2 line 3: AMT, excess advance premium tax credit) is not computed; coverage guards flag both.",
+    "inputs": {
+      "other_taxes": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Schedule 2 taxes other than self-employment tax",
+        "description": "Schedule 2 lines 7-19 total (e.g. Additional Medicare Tax, NIIT, additional tax on retirement plans)"
+      },
+      "federal_withholding": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No federal income tax withheld",
+        "description": "Form 1040 line 25d (W-2 box 2, 1099 withholding)"
+      },
+      "estimated_payments": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No 2024 estimated tax payments",
+        "description": "Form 1040 line 26"
+      },
+      "other_refundable_credits": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other refundable credits (AOTC, Schedule 3 line 15)",
+        "description": "Form 1040 lines 29 and 31 already determined by the preparer"
+      }
+    },
+    "steps": [
+      {
+        "name": "tax_before_credits",
+        "expr": "regular_tax",
+        "line": "Form 1040, line 18"
+      },
+      {
+        "name": "nonrefundable_credits",
+        "expr": "ctc_odc_nonrefundable + schedule3_nonrefundable_credits",
+        "line": "Form 1040, line 21"
+      },
+      {
+        "name": "income_tax_after_credits",
+        "expr": "max(0, tax_before_credits - nonrefundable_credits)",
+        "line": "Form 1040, line 22"
+      },
+      {
+        "name": "other_taxes_total",
+        "expr": "se_tax + other_taxes",
+        "line": "Form 1040, line 23 (Schedule 2, line 21)",
+        "authority": [
+          "f1040-2024",
+          "f1040s2-2024"
+        ]
+      },
+      {
+        "name": "total_tax",
+        "expr": "income_tax_after_credits + other_taxes_total",
+        "line": "Form 1040, line 24"
+      },
+      {
+        "name": "total_payments",
+        "expr": "federal_withholding + estimated_payments + earned_income_credit + additional_child_tax_credit + other_refundable_credits",
+        "line": "Form 1040, line 33 (lines 25d, 26, 27, 28, 29, 31)"
+      },
+      {
+        "name": "refund",
+        "expr": "max(0, total_payments - total_tax)",
+        "line": "Form 1040, line 34"
+      },
+      {
+        "name": "amount_owed",
+        "expr": "max(0, total_tax - total_payments)",
+        "line": "Form 1040, line 37"
+      }
+    ],
+    "outputs": [
+      "tax_before_credits",
+      "income_tax_after_credits",
+      "total_tax",
+      "total_payments",
+      "refund",
+      "amount_owed"
+    ]
+  }
+]

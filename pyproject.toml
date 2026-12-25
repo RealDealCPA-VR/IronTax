@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "irontax"
+version = "0.1.0"
+description = "Local-first tax intelligence engine: authorities, executable rules, traced calculations, planning."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "IronTax contributors" }]
+# Runtime: Python standard library only. Optional extras are imported lazily.
+dependencies = []
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4"]
+llm = ["anthropic>=0.109"]  # only for the optional Anthropic provider
+crypto = ["cryptography>=42"]  # only for encrypted client workspaces
+dev = ["pytest>=8"]
+
+[project.scripts]
+irontax = "irontax.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+irontax = ["knowledge/**/*", "ui/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

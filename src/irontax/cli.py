@@ -1,0 +1,448 @@
+"""IronTax command line. Every data command supports --json.
+
+Exit codes: 0 ok · 1 error · 2 validation problems or a failed benchmark · 3 work product not releasable
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+from . import __version__
+from .money import to_jsonable
+
+
+def _out(data: Any, as_json: bool, text: str | None = None) -> None:
+    if as_json or text is None:
+        print(json.dumps(to_jsonable(data), indent=2, default=str))
+    else:
+        print(text)
+
+
+def _load_json_arg(value: str) -> Any:
+    """A JSON literal, or a path to a JSON file."""
+    p = Path(value)
+    if p.exists():
+        return json.loads(p.read_text(encoding="utf-8"))
+    return json.loads(value)
+
+
+def _assistant(args):
+    if not getattr(args, "model", None):
+        return None
+    from .llm import Assistant, make_model
+    return Assistant(make_model(args.model))
+
+
+def cmd_calc(args) -> int:
+    from .engine import evaluate
+    from .knowledge import load_knowledge
+    kb = load_knowledge()
+    res = evaluate(kb.registry, args.year, _load_json_arg(args.facts), args.target)
+    d = res.to_dict()
+    if not args.trace:
+        d.pop("trace")
+    lines = [f"{k}: {v}" for k, v in to_jsonable(res.values).items()]
+    lines += [f"{k}: abstained ({v})" for k, v in res.abstained.items()]
+    if res.missing:
+        lines.append("missing facts: " + ", ".join(res.missing))
+    for g in res.guards_fired:
+        lines.append(f"not implemented but may apply: {g['provision']}")
+    if args.trace:
+        lines += ["", "trace:"] + [f"  {s.rule} {s.line or s.step}: {s.expr} = {to_jsonable(s.result)}" for s in res.trace]
+    _out(d, args.json, "\n".join(lines))
+    return 0
+
+
+def cmd_resolve(args) -> int:
+    from .pipeline import resolve
+    case = _load_json_arg(args.case)
+    if args.year:
+        case["tax_year"] = args.year
+    wp = resolve(case, assistant=_assistant(args))
+    text = wp.to_markdown()
+    if args.client:
+        from .workspace import Workspace, case_name
+        ws = Workspace(args.client)
+        name = case_name(case, Path(args.case).stem if Path(args.case).exists() else "case")
+        ws.save_case(name, case)
+        paths = ws.save_work_product(name, wp)
+        print(f"saved to workspace {args.client}: " + ", ".join(p.name for p in paths), file=sys.stderr)
+    if args.out:
+        Path(args.out).write_text(json.dumps(wp.to_dict(), indent=2, default=str) if args.json else text,
+                                  encoding="utf-8")
+        print(f"wrote {args.out} ({wp.classification}; releasable={wp.releasable})")
+    else:
+        _out(wp.to_dict(), args.json, text)
+    return 0 if wp.releasable else 3
+
+
+def cmd_ask(args) -> int:
+    from .pipeline import resolve
+    case = {"tax_year": args.year, "question": args.question, "text": args.question,
+            "facts": _load_json_arg(args.facts) if args.facts else {}}
+    assistant = _assistant(args)
+    if assistant is None and not case["facts"]:
+        print("No facts were given and no model is configured (--model) to extract them from the question.\n"
+              "Give facts with --facts '{\"filing_status\": \"single\", \"wages\": 50000}' "
+              "or a model, e.g. --model ollama:llama3.1", file=sys.stderr)
+        return 1
+    wp = resolve(case, assistant=assistant)
+    _out(wp.to_dict(), args.json, wp.to_markdown())
+    return 0 if wp.releasable else 3
+
+
+def cmd_plan(args) -> int:
+    from .planner import plan
+    case = _load_json_arg(args.case)
+    res = plan(case, objective=args.objective, max_actions=args.max_actions)
+    _out(res.to_dict(), args.json, res.to_markdown())
+    return 0
+
+
+def cmd_rules(args) -> int:
+    from .knowledge import load_knowledge
+    kb = load_knowledge()
+    if args.action == "validate":
+        problems = kb.validate()
+        _out({"problems": problems}, args.json, "\n".join(problems) or
+             f"OK: {len(kb.registry.rules)} rules, {len(kb.store.authorities)} authorities, "
+             f"{len(kb.issues.issues)} issues")
+        return 2 if problems else 0
+    if args.action in ("tree", "constraints"):
+        from .explain import constraints, decision_tree, decision_tree_text
+        ids = [args.id] if args.id else ([] if args.action == "tree" else sorted(kb.registry.rules))
+        if not ids or any(i not in kb.registry.rules for i in ids):
+            print(f"unknown or missing rule id {args.id!r}", file=sys.stderr)
+            return 1
+        if args.action == "tree":
+            r = kb.registry.rules[ids[0]]
+            _out(decision_tree(r), args.json, decision_tree_text(r))
+        else:
+            rows = [c for i in ids for c in constraints(kb.registry.rules[i])]
+            _out(rows, args.json, "\n".join(f"{c['rule']:<34} {c['kind']:<15} {c['where']:<28} {c['predicate']}"
+                                            for c in rows))
+        return 0
+    if args.action == "show":
+        r = kb.registry.rules.get(args.id)
+        if r is None:
+            print(f"unknown rule {args.id}", file=sys.stderr)
+            return 1
+        data = {**r.summary(), "notes": r.notes, "inputs": {k: v.description for k, v in r.inputs.items()},
+                "steps": [{"name": s.name, "line": s.line, "expr": s.expr.source} for s in r.steps.values()],
+                "params": {k: {str(y): to_jsonable(v) for y, v in p.by_year.items()} for k, p in r.params.items()},
+                "exceptions": [{"id": e.id, "when": e.when.source, "value": e.value.source} for e in r.exceptions]}
+        _out(data, args.json, json.dumps(to_jsonable(data), indent=2))
+        return 0
+    rows = [r.summary() for r in sorted(kb.registry.rules.values(), key=lambda r: r.id)]
+    _out(rows, args.json, "\n".join(f"{r['id']:<40} {r['kind']:<11} {r['years'][0]}-{r['years'][1]}  {r['title']}"
+                                    for r in rows))
+    return 0
+
+
+def cmd_authorities(args) -> int:
+    from .knowledge import load_knowledge
+    kb = load_knowledge()
+    store = kb.store
+    if args.action == "verify":
+        problems = store.verify()
+        n = sum(1 for a in store.authorities.values() if a.verified)
+        _out({"problems": problems}, args.json, "\n".join(problems) or
+             f"OK: {n} verified excerpts match their source snapshots; "
+             f"{len(store.authorities) - n} records are marked unverified")
+        return 2 if problems else 0
+    if args.action == "show":
+        a = store.get(args.ids[0]).to_dict()
+        _out(a, args.json, json.dumps(a, indent=2, ensure_ascii=False))
+        return 0
+    if args.action == "conflict":
+        r = store.resolve_conflict(args.ids, args.year, args.jurisdiction, args.circuit)
+        _out(r, args.json, "\n".join(r["reasoning"]) or "no applicable authority")
+        return 0
+    rows = [{"id": a.id, "citation": a.citation, "type": a.type, "verification": a.verification}
+            for a in store.authorities.values()]
+    _out(rows, args.json, "\n".join(f"{r['id']:<24} {r['verification']:<10} {r['citation']}" for r in rows))
+    return 0
+
+
+def cmd_bench(args) -> int:
+    from .bench import run
+    cases = Path(args.cases)
+    out = run(cases, include_tax_table=not args.no_table)
+    m = out["metrics"]
+    lines = [f"{k}: {v}" for k, v in m.items() if k != "evidence"]
+    lines.append(f"evidence: {m['evidence']['source_proven_cases']} source-proven, "
+                 f"{m['evidence']['hand_worked_cases']} hand-worked, {len(m['evidence']['invalid_cases'])} invalid")
+    lines += [f"FAIL {r['id']}" for r in out["cases"] if not r["ok"]]
+    _out(out if args.json else m, args.json, "\n".join(lines))
+    ok = m["cases_passed"] == m["cases_run"] and not m["evidence"]["invalid_cases"]
+    return 0 if ok else 2
+
+
+def cmd_capabilities(args) -> int:
+    from .capabilities import capabilities, capabilities_markdown
+    from .knowledge import load_knowledge
+    kb = load_knowledge()
+    md = capabilities_markdown(kb)
+    if args.write:
+        path = Path(args.write if isinstance(args.write, str) else "docs/CAPABILITIES.md")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(md, encoding="utf-8")
+        print(f"wrote {path}")
+        return 0
+    _out(capabilities(kb), args.json, md)
+    return 0
+
+
+def cmd_knowledge(args) -> int:
+    from . import assets
+    if args.action == "save":
+        case = _load_json_arg(args.case)
+        path = assets.save_asset(case, verified_by=args.verified_by, issue=args.issue,
+                                 counterexamples=_load_json_arg(args.counterexamples) if args.counterexamples else [])
+        print(f"saved {path}")
+        return 0
+    if args.action == "regress":
+        report = assets.regress()
+        drift = [r for r in report if not r["ok"]]
+        _out(report, args.json, "\n".join(f"{'OK  ' if r['ok'] else 'DRIFT'} {r['id']} {r.get('detail', '')}"
+                                          for r in report) or "no knowledge assets")
+        return 2 if drift else 0
+    rows = assets.list_assets()
+    _out(rows, args.json, "\n".join(f"{r['id']}  {r['issue']}  (verified by {r['verified_by']})" for r in rows)
+         or "no knowledge assets")
+    return 0
+
+
+def cmd_export(args) -> int:
+    from .integrations import to_irontrace, to_workpaper_csv
+    from .pipeline import resolve
+    wp = resolve(_load_json_arg(args.case))
+    if args.format == "html":
+        from .review import to_html
+        text = to_html(wp.to_dict())
+    else:
+        text = to_irontrace(wp) if args.format == "irontrace" else to_workpaper_csv(wp)
+    if args.out:
+        Path(args.out).write_text(text, encoding="utf-8")
+        print(f"wrote {args.out}")
+    else:
+        sys.stdout.write(text)
+    return 0
+
+
+def cmd_sources(args) -> int:
+    from .knowledge import KnowledgeBase
+    from . import sources
+    kb = KnowledgeBase.load()
+    if args.action == "add":
+        if not (args.location and args.id):
+            print("usage: irontax sources add <file|url> --id <id> --title <title> --url <official url>", file=sys.stderr)
+            return 1
+        rep = sources.add_source(args.location, args.id, args.title or "", kb, url=args.url or "",
+                                 publisher=args.publisher or "", replace=args.replace, mode=args.mode)
+        _out(rep, args.json, json.dumps(rep, indent=2))
+        print("Next: quote it in an authority record, then run `irontax authorities verify`.", file=sys.stderr)
+        return 0
+    if args.action == "impact":
+        rep = sources.impact(args.location or "", kb)
+        _out(rep, args.json, json.dumps(rep, indent=2))
+        return 0
+    if args.action == "check":
+        changed = sources.check(kb)
+        _out(changed, args.json, json.dumps(changed, indent=2) if changed else
+             f"OK: {len(kb.store.sources)} snapshots match their recorded hashes")
+        return 2 if changed else 0
+    rows = [{"id": s.id, "title": s.title, "retrieved": s.retrieved, "url": s.url} for s in kb.store.sources.values()]
+    _out(rows, args.json, "\n".join(f"{r['id']:<26} {r['retrieved']}  {r['title']}" for r in rows))
+    return 0
+
+
+def _load_wp(args) -> tuple[dict, Any]:
+    """A work product dict from a JSON file, or from a client workspace; plus a save function."""
+    if args.client:
+        from .workspace import Workspace
+        ws = Workspace(args.client)
+        return ws.load_work_product(args.target), (lambda d: ws.update_work_product(args.target, d))
+    path = Path(args.target)
+    wp = json.loads(path.read_text(encoding="utf-8"))
+    return wp, (lambda d: [path.write_text(json.dumps(d, indent=2, default=str), encoding="utf-8") and path])
+
+
+def cmd_signoff(args) -> int:
+    from .review import sign_off, signoff_status
+    wp, save = _load_wp(args)
+    if args.status:
+        rows = signoff_status(wp)
+        _out(rows, args.json, "\n".join(f"{'valid' if r['valid'] else 'STALE'}  {r['at']}  {r['reviewer']}  "
+                                        f"{r['decision']}  {', '.join(r['scope'])}" for r in rows) or "no sign-offs")
+        return 0 if all(r["valid"] for r in rows) else 2
+    rec = sign_off(wp, args.reviewer, args.decision, role=args.role or "", notes=args.notes or "",
+                   scope=[x.strip() for x in args.scope.split(",")] if args.scope else None)
+    save(wp)
+    _out(rec, args.json, f"recorded: {rec['reviewer']} {rec['decision']} at {rec['at']}")
+    return 0
+
+
+def cmd_memo(args) -> int:
+    from .review import to_html
+    wp, _ = _load_wp(args)
+    text = to_html(wp)
+    if args.out:
+        Path(args.out).write_text(text, encoding="utf-8")
+        print(f"wrote {args.out}")
+    else:
+        sys.stdout.write(text)
+    return 0
+
+
+def cmd_client(args) -> int:
+    from .workspace import Workspace, generate_key, list_clients
+    if args.action == "keygen":
+        print(generate_key())
+        print("Keep this key outside the workspace; set IRONTAX_KEY to use it.", file=sys.stderr)
+        return 0
+    if args.action == "list":
+        rows = list_clients()
+        _out(rows, args.json, "\n".join(rows) or "no client workspaces")
+        return 0
+    if not args.id:
+        print("give a client id", file=sys.stderr)
+        return 1
+    ws = Workspace(args.id)
+    if args.action == "init":
+        print(f"workspace {ws.init()} ({'encrypted' if ws.encrypted else 'not encrypted'})")
+        return 0
+    _out(ws.files(), args.json, json.dumps(ws.files(), indent=2))
+    return 0
+
+
+def cmd_serve(args) -> int:
+    from .rest import serve
+    serve(args.host, args.port)
+    return 0
+
+
+def cmd_mcp(args) -> int:
+    from .mcp_server import main
+    main()
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="irontax", description="Local-first tax intelligence engine")
+    p.add_argument("--version", action="version", version=f"irontax {__version__}")
+    sub = p.add_subparsers(dest="command", required=True)
+
+    def add(name, fn, help_):
+        sp = sub.add_parser(name, help=help_)
+        sp.add_argument("--json", action="store_true", help="machine-readable output")
+        sp.set_defaults(fn=fn)
+        return sp
+
+    sp = add("calc", cmd_calc, "deterministic calculation with trace")
+    sp.add_argument("--year", type=int, required=True)
+    sp.add_argument("--facts", required=True, help="JSON object or path to a JSON file")
+    sp.add_argument("--target", action="append", required=True, help="output to compute (repeatable)")
+    sp.add_argument("--trace", action="store_true")
+
+    sp = add("resolve", cmd_resolve, "full ten-stage resolution of a case file -> work product")
+    sp.add_argument("case", help="case JSON file or literal: {tax_year, facts, question?, text?}")
+    sp.add_argument("--year", type=int)
+    sp.add_argument("--out")
+    sp.add_argument("--client", help="also save the case and work product in this client workspace")
+    sp.add_argument("--model", help="optional LLM: anthropic[:model] (default claude-opus-5-6; needs IRONTAX_ALLOW_REMOTE=1), ollama:<model>, local:<model>")
+
+    sp = add("ask", cmd_ask, "ask a question (facts via --facts, or extracted by --model)")
+    sp.add_argument("question")
+    sp.add_argument("--year", type=int, default=2024)
+    sp.add_argument("--facts")
+    sp.add_argument("--model")
+
+    sp = add("plan", cmd_plan, "search planning alternatives for an objective")
+    sp.add_argument("case")
+    sp.add_argument("--objective", default="minimize_total_tax")
+    sp.add_argument("--max-actions", type=int, default=2)
+
+    sp = add("rules", cmd_rules, "list, show, validate rules; tree = decision tree; constraints = predicates")
+    sp.add_argument("action", choices=["list", "show", "validate", "tree", "constraints"], nargs="?", default="list")
+    sp.add_argument("id", nargs="?")
+
+    sp = add("authorities", cmd_authorities, "list, show, verify authorities or resolve a conflict")
+    sp.add_argument("action", choices=["list", "show", "verify", "conflict"], nargs="?", default="list")
+    sp.add_argument("ids", nargs="*")
+    sp.add_argument("--year", type=int, default=2024)
+    sp.add_argument("--jurisdiction", default="US")
+    sp.add_argument("--circuit")
+
+    sp = add("bench", cmd_bench, "run the benchmark corpus and metrics")
+    sp.add_argument("--cases", default="benchmarks/cases")
+    sp.add_argument("--no-table", action="store_true", help="skip the full IRS Tax Table check")
+
+    sp = add("capabilities", cmd_capabilities, "capability matrix generated from the registry")
+    sp.add_argument("--write", nargs="?", const=True, help="write docs/CAPABILITIES.md (or the given path)")
+
+    sp = add("knowledge", cmd_knowledge, "knowledge assets: list, save (human-verified), regress")
+    sp.add_argument("action", choices=["list", "save", "regress"], nargs="?", default="list")
+    sp.add_argument("case", nargs="?")
+    sp.add_argument("--verified-by")
+    sp.add_argument("--issue")
+    sp.add_argument("--counterexamples")
+
+    sp = add("export", cmd_export, "export a resolved case (irontrace JSONL, IronXL workpaper CSV, or HTML memo)")
+    sp.add_argument("case")
+    sp.add_argument("--format", choices=["irontrace", "workpaper", "html"], default="irontrace")
+    sp.add_argument("--out")
+
+    sp = add("signoff", cmd_signoff, "record a reviewer's sign-off on a work product (or --status)")
+    sp.add_argument("target", help="work product JSON file, or its name with --client")
+    sp.add_argument("--client")
+    sp.add_argument("--reviewer")
+    sp.add_argument("--decision", choices=["approved", "changes_requested", "rejected"])
+    sp.add_argument("--role")
+    sp.add_argument("--notes")
+    sp.add_argument("--scope", help="comma-separated conclusion names (default: all)")
+    sp.add_argument("--status", action="store_true", help="list sign-offs and whether they are still valid")
+
+    sp = add("memo", cmd_memo, "printable HTML memo of a stored work product (with its sign-offs)")
+    sp.add_argument("target", help="work product JSON file, or its name with --client")
+    sp.add_argument("--client")
+    sp.add_argument("--out")
+
+    sp = add("sources", cmd_sources, "source snapshots: list, add <file|url>, check (changed?), impact <id>")
+    sp.add_argument("action", choices=["list", "add", "check", "impact"], nargs="?", default="list")
+    sp.add_argument("location", nargs="?", help="file or URL to add, or the source id for impact")
+    sp.add_argument("--id")
+    sp.add_argument("--title")
+    sp.add_argument("--url", help="official URL of the document (required for a local file)")
+    sp.add_argument("--publisher")
+    sp.add_argument("--replace", action="store_true", help="record a new version of an existing source")
+    sp.add_argument("--mode", choices=["layout", "flow", "raw"], default="layout",
+                    help="PDF text extraction: layout (forms, tables), flow (multi-column text), raw (row per line)")
+
+    sp = add("client", cmd_client, "client workspaces under clients/ (git-ignored; IRONTAX_KEY encrypts)")
+    sp.add_argument("action", choices=["list", "init", "show", "keygen"], nargs="?", default="list")
+    sp.add_argument("id", nargs="?")
+
+    sp = add("serve", cmd_serve, "REST API + local GUI (127.0.0.1)")
+    sp.add_argument("--host", default="127.0.0.1")
+    sp.add_argument("--port", type=int, default=8765)
+
+    add("mcp", cmd_mcp, "MCP server over stdio")
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    args = build_parser().parse_args(argv)
+    try:
+        return args.fn(args)
+    except Exception as exc:  # report, don't dump a traceback on the user
+        from .errors import IronTaxError
+        if isinstance(exc, (IronTaxError, ValueError, KeyError, json.JSONDecodeError, FileNotFoundError)):
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        raise

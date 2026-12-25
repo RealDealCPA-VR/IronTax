@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "irontax-gui",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "irontax", "serve", "--port", "8765"],
+      "env": {"PYTHONPATH": "src"},
+      "port": 8765
+    }
+  ]
+}

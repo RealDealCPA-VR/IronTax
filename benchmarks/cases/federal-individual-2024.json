@@ -1,0 +1,825 @@
+{
+ "description": "TY2024 individual benchmark cases. Expected values come from IRS publications (kind=source, quote verified against the stored snapshot) or are worked by hand from cited form lines (kind=worked). None was produced by running IronTax.",
+ "cases": [
+  {
+   "id": "tt-booklet-example-mfj-25300",
+   "category": "routine",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "mfj",
+    "wages": 54500
+   },
+   "expect": {
+    "values": {
+     "regular_tax": 2575,
+     "taxable_income": 25300
+    }
+   },
+   "evidence": {
+    "kind": "source",
+    "source_id": "irs-i1040tt-2024-raw",
+    "quote": [
+     "income on Form 1040, line 15, is $25,300.",
+     "$2,575. This is the tax amount they should enter in the entry space"
+    ]
+   },
+   "notes": "Wages of $54,500 less the $29,200 joint standard deduction give the example's taxable income."
+  },
+  {
+   "id": "tt-row-50000-single",
+   "category": "routine",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "single",
+    "wages": 64610
+   },
+   "expect": {
+    "values": {
+     "regular_tax": 6059
+    }
+   },
+   "evidence": {
+    "kind": "source",
+    "source_id": "irs-i1040tt-2024",
+    "quote": "50,000 50,050 6,059 5,539 6,059 5,672"
+   }
+  },
+  {
+   "id": "tt-row-99950-hoh",
+   "category": "edge",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "hoh",
+    "wages": 121899
+   },
+   "expect": {
+    "values": {
+     "regular_tax": 15354
+    }
+   },
+   "evidence": {
+    "kind": "source",
+    "source_id": "irs-i1040tt-2024",
+    "quote": "99,950 100,000 17,048 12,101 17,048 15,354"
+   },
+   "notes": "Taxable income $99,999: last row before the Tax Computation Worksheet."
+  },
+  {
+   "id": "tcw-single-150000",
+   "category": "routine",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "single",
+    "wages": 164600
+   },
+   "expect": {
+    "values": {
+     "regular_tax": "29042.50"
+    }
+   },
+   "evidence": {
+    "kind": "worked",
+    "derivation": "Tax Computation Worksheet Section A row 'Over $100,525 but not over $191,950': 150,000 x 0.24 - 6,957.50 = 29,042.50"
+   }
+  },
+  {
+   "id": "tcw-mfj-250000",
+   "category": "routine",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "mfj",
+    "wages": 279200
+   },
+   "expect": {
+    "values": {
+     "regular_tax": 46085
+    }
+   },
+   "evidence": {
+    "kind": "worked",
+    "derivation": "Section B row 'Over $201,050 but not over $383,900': 250,000 x 0.24 - 13,915.00 = 46,085.00"
+   }
+  },
+  {
+   "id": "tcw-mfs-400000",
+   "category": "edge",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "mfs",
+    "wages": 414600
+   },
+   "expect": {
+    "values": {
+     "regular_tax": "111062.75"
+    }
+   },
+   "evidence": {
+    "kind": "worked",
+    "derivation": "Section C row 'Over $365,600': 400,000 x 0.37 - 36,937.25 = 111,062.75"
+   }
+  },
+  {
+   "id": "tcw-hoh-100000-boundary",
+   "category": "edge",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "hoh",
+    "wages": 121900
+   },
+   "expect": {
+    "values": {
+     "regular_tax": 15359
+    }
+   },
+   "evidence": {
+    "kind": "worked",
+    "derivation": "Taxable income exactly $100,000 uses the worksheet (Tax Table stops below $100,000). Section D row 'At least $100,000 but not over $100,500': 100,000 x 0.22 - 6,641.00 = 15,359.00"
+   }
+  },
+  {
+   "id": "se-single-50000",
+   "category": "routine",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "single",
+    "schedule_c_net_profit": 50000,
+    "qbi_deduction": 6000
+   },
+   "expect": {
+    "values": {
+     "se_tax": "7064.78",
+     "agi": "46467.61",
+     "regular_tax": 2873,
+     "total_tax": "9937.78"
+    }
+   },
+   "evidence": {
+    "kind": "worked",
+    "derivation": "Schedule SE: 4a 50,000 x 0.9235 = 46,175.00; line 10 x 0.124 = 5,725.70; line 11 x 0.029 = 1,339.08; line 12 = 7,064.78; line 13 = 3,532.39. AGI 46,467.61; TI = AGI - 14,600 - 6,000 (supplied QBI) = 25,867.61; Tax Table row 25,850-25,900 single (midpoint 25,875: 1,160 + 12% x 14,275 = 2,873)."
+   }
+  },
+  {
+   "id": "se-wage-base-coordination",
+   "category": "edge",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "single",
+    "wages": 160000,
+    "ss_wages": 160000,
+    "schedule_c_net_profit": 20000,
+    "qbi_deduction": 3000
+   },
+   "expect": {
+    "values": {
+     "se_tax": "1602.03"
+    }
+   },
+   "evidence": {
+    "kind": "worked",
+    "derivation": "Schedule SE: 4a 18,470.00; line 9 = 168,600 - 160,000 = 8,600; line 10 = 8,600 x 0.124 = 1,066.40; line 11 = 18,470 x 0.029 = 535.63; total 1,602.03"
+   }
+  },
+  {
+   "id": "ctc-phaseout-mfj",
+   "category": "routine",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "mfj",
+    "wages": 410500,
+    "qualifying_children_under_17": 2
+   },
+   "expect": {
+    "values": {
+     "ctc_odc_nonrefundable": 3450,
+     "additional_child_tax_credit": 0
+    }
+   },
+   "evidence": {
+    "kind": "worked",
+    "derivation": "Schedule 8812: line 3 410,500; line 9 400,000; line 10 next multiple of 1,000 above 10,500 = 11,000; line 11 = 550; line 8 = 4,000; line 12 = 3,450; tax exceeds 3,450 so line 14 = 3,450"
+   }
+  },
+  {
+   "id": "actc-hoh-one-child",
+   "category": "routine",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "hoh",
+    "wages": 20000,
+    "qualifying_children_under_17": 1,
+    "eic_qualifying_children": 1,
+    "eic_valid_ssn": true,
+    "eic_qualifying_child_of_another": false
+   },
+   "expect": {
+    "values": {
+     "additional_child_tax_credit": 1700,
+     "earned_income_credit": 4213,
+     "refund": 5913
+    }
+   },
+   "evidence": {
+    "kind": "worked",
+    "derivation": "TI 0 so tax 0; line 12 2,000; line 14 0; line 16a 2,000; line 16b 1,700; line 17 1,700; line 19 = 20,000 - 2,500 = 17,500; line 20 = 2,625; 16b < 5,100 so line 27 = min(1,700, 2,625) = 1,700; EIC: earned income 20,000 = AGI, EIC Table row 20,000-20,050, single/HOH column, 1 child: 4,213 (irs-i1040gi-2024-raw); refund = 1,700 + 4,213 = 5,913"
+   }
+  },
+  {
+   "id": "dependent-standard-deduction",
+   "category": "edge",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "single",
+    "wages": 3000,
+    "can_be_claimed_as_dependent": true
+   },
+   "expect": {
+    "values": {
+     "standard_deduction": 3450,
+     "taxable_income": 0
+    }
+   },
+   "evidence": {
+    "kind": "source",
+    "source_id": "irs-rp-2023-34",
+    "quote": "cannot exceed the greater of (1) $1,300, or (2) the sum of $450 and the individual’s earned"
+   },
+   "notes": "greater of 1,300 or 3,000 + 450 = 3,450"
+  },
+  {
+   "id": "aged-blind-mfj",
+   "category": "routine",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "mfj",
+    "taxpayer_65_or_older": true,
+    "spouse_65_or_older": true,
+    "spouse_blind": true
+   },
+   "expect": {
+    "values": {
+     "standard_deduction": 33850
+    }
+   },
+   "evidence": {
+    "kind": "source",
+    "source_id": "irs-rp-2023-34",
+    "quote": [
+     "Married Individuals Filing Joint Returns and Surviving Spouses (§ 1(j)(2)(A)) $29,200",
+     "deduction amount under § 63(f) for the aged or the blind is $1,550."
+    ]
+   },
+   "notes": "29,200 + 3 x 1,550 = 33,850"
+  },
+  {
+   "id": "abstain-ty2025",
+   "category": "abstention",
+   "tax_year": 2025,
+   "facts": {
+    "filing_status": "single",
+    "wages": 50000
+   },
+   "expect": {
+    "abstain": [
+     "total_tax",
+     "regular_tax"
+    ],
+    "classification_at_most": "unsupported"
+   },
+   "evidence": {
+    "kind": "worked",
+    "derivation": "No TY2025 parameters are in the knowledge base (TODO 12.1); Pub. L. 119-21 changed 2025 amounts, so 2024 figures must not be carried forward."
+   }
+  },
+  {
+   "id": "abstain-ty2023",
+   "category": "abstention",
+   "tax_year": 2023,
+   "facts": {
+    "filing_status": "mfj",
+    "wages": 90000
+   },
+   "expect": {
+    "abstain": [
+     "total_tax"
+    ],
+    "classification_at_most": "unsupported"
+   },
+   "evidence": {
+    "kind": "worked",
+    "derivation": "No TY2023 parameters are in the knowledge base."
+   }
+  },
+  {
+   "id": "abstain-actc-part-iib",
+   "category": "abstention",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "mfj",
+    "wages": 10000,
+    "qualifying_children_under_17": 3
+   },
+   "expect": {
+    "abstain": [
+     "additional_child_tax_credit",
+     "refund"
+    ],
+    "values": {
+     "total_tax": 0
+    }
+   },
+   "evidence": {
+    "kind": "source",
+    "source_id": "irs-f1040s8-2024",
+    "quote": "Next. On line 16b, is the amount $5,100 or more?"
+   },
+   "notes": "16b = 5,100 and line 20 (1,125) < line 17 (5,100): Part II-B applies, which IronTax does not implement."
+  },
+  {
+   "id": "missing-se-facts",
+   "category": "missing-facts",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "mfj",
+    "wages": 80000,
+    "schedule_c_net_profit": 40000
+   },
+   "expect": {
+    "missing": [
+     "qbi_deduction",
+     "ss_wages"
+    ],
+    "classification_at_most": "uncertain",
+    "issues": [
+     "fed.ind.self_employment",
+     "fed.ind.qbi"
+    ]
+   },
+   "evidence": {
+    "kind": "source",
+    "source_id": "irs-f1040sse-2024",
+    "quote": "8a Total social security wages and tips (total of boxes 3 and 7 on Form(s) W-2)"
+   },
+   "notes": "Schedule SE line 8a needs the W-2 social security wages; Form 1040 line 13 needs the QBI deduction."
+  },
+  {
+   "id": "guard-social-security",
+   "category": "unsupported",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "mfj",
+    "wages": 30000,
+    "social_security_benefits": 24000,
+    "taxpayer_65_or_older": true
+   },
+   "expect": {
+    "issues": [
+     "fed.ind.guard.social_security"
+    ],
+    "classification_at_most": "uncertain"
+   },
+   "evidence": {
+    "kind": "worked",
+    "derivation": "Social security benefits may be partly taxable (Form 1040 line 6b); IronTax does not compute line 6b."
+   }
+  },
+  {
+   "id": "issues-children",
+   "category": "issues",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "mfj",
+    "wages": 120000,
+    "qualifying_children_under_17": 2,
+    "other_dependents": 1
+   },
+   "expect": {
+    "issues": [
+     "fed.ind.child_credits",
+     "fed.ind.tax_liability",
+     "fed.ind.deduction"
+    ],
+    "values": {
+     "ctc_odc_nonrefundable": 4500
+    }
+   },
+   "evidence": {
+    "kind": "source",
+    "source_id": "irs-f1040s8-2024",
+    "quote": [
+     "5 Multiply line 4 by $2,000",
+     "7 Multiply line 6 by $500"
+    ]
+   },
+   "notes": "2 x 2,000 + 1 x 500 = 4,500; AGI 120,000 is below the 400,000 threshold; tax (TI 90,800 joint) exceeds 4,500."
+  },
+  {
+   "id": "eic-single-no-child",
+   "category": "routine",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "single",
+    "wages": 9000,
+    "eic_age_25_to_64": true,
+    "eic_main_home_us": true,
+    "eic_valid_ssn": true,
+    "eic_qualifying_child_of_another": false
+   },
+   "expect": {
+    "values": {
+     "earned_income_credit": 632,
+     "refund": 632
+    }
+   },
+   "evidence": {
+    "kind": "source",
+    "source_id": "irs-i1040gi-2024-raw",
+    "quote": "9,000 9,050 632 3,069 3,610 4,061 632 3,069 3,610 4,061"
+   },
+   "notes": "EIC Table row $9,000-$9,050: single, no children, $632. No tax and no withholding, so the refund is the EIC."
+  },
+  {
+   "id": "eic-mfj-two-children-phaseout",
+   "category": "routine",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "mfj",
+    "wages": 35000,
+    "eic_qualifying_children": 2,
+    "eic_valid_ssn": true,
+    "eic_qualifying_child_of_another": false
+   },
+   "expect": {
+    "values": {
+     "earned_income_credit": 5826
+    }
+   },
+   "evidence": {
+    "kind": "source",
+    "source_id": "irs-i1040gi-2024-raw",
+    "quote": "35,000 35,050 0 2,247 4,369 5,239 0 3,352 5,826 6,696"
+   },
+   "notes": "Joint column, two children. Earned income equals AGI, so Worksheet A line 6 is the line 2 amount."
+  },
+  {
+   "id": "eic-agi-above-earned-income",
+   "category": "edge",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "single",
+    "wages": 20000,
+    "taxable_interest": 6000,
+    "eic_qualifying_children": 1,
+    "eic_valid_ssn": true,
+    "eic_qualifying_child_of_another": false
+   },
+   "expect": {
+    "values": {
+     "earned_income_credit": 3685
+    }
+   },
+   "evidence": {
+    "kind": "source",
+    "source_id": "irs-i1040gi-2024-raw",
+    "quote": [
+     "20,000 20,050 0 4,213 6,960 7,830 420 4,213 6,960 7,830",
+     "26,000 26,050 0 3,685 6,264 7,134 0 4,213 6,960 7,830"
+    ]
+   },
+   "notes": "Worksheet A: line 2 (earned income 20,000) = 4,213; AGI 26,000 is not less than 22,720, so line 5 = 3,685; line 6 is the smaller, 3,685. Investment income 6,000 is under 11,600."
+  },
+  {
+   "id": "eic-self-employed-worksheet-b",
+   "category": "edge",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "single",
+    "schedule_c_net_profit": 40000,
+    "eic_qualifying_children": 2,
+    "eic_valid_ssn": true,
+    "eic_qualifying_child_of_another": false
+   },
+   "expect": {
+    "values": {
+     "earned_income_credit": 3916
+    }
+   },
+   "evidence": {
+    "kind": "worked",
+    "derivation": "Schedule SE: 40,000 x 92.35% = 36,940; x 15.3% = 5,651.82; line 13 = 2,825.91. Worksheet B line 4b = 40,000 - 2,825.91 = 37,174.09 = AGI. EIC Table row 37,150-37,200 (irs-i1040gi-2024-raw: '37,150 37,200 0 1,903 3,916 4,786 0 3,009 5,373 6,243'), single, two children: 3,916."
+   }
+  },
+  {
+   "id": "eic-investment-income-limit",
+   "category": "edge",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "single",
+    "wages": 15000,
+    "ordinary_dividends": 12000,
+    "eic_qualifying_children": 1
+   },
+   "expect": {
+    "values": {
+     "earned_income_credit": 0
+    }
+   },
+   "evidence": {
+    "kind": "source",
+    "source_id": "irs-i1040gi-2024",
+    "quote": "Is your investment income more than $11,600?"
+   },
+   "notes": "Investment income 12,000 is more than 11,600, so no EIC; no eligibility questions are needed."
+  },
+  {
+   "id": "eic-missing-eligibility",
+   "category": "edge",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "single",
+    "wages": 9000
+   },
+   "expect": {
+    "missing": [
+     "eic_age_25_to_64",
+     "eic_main_home_us",
+     "eic_qualifying_child_of_another",
+     "eic_valid_ssn"
+    ],
+    "values": {
+     "total_tax": 0
+    },
+    "classification_at_most": "uncertain"
+   },
+   "evidence": {
+    "kind": "source",
+    "source_id": "irs-i1040gi-2024",
+    "quote": [
+     "Do you, and your spouse if filing a joint return, have a",
+     "Were you, or your spouse if filing a joint return, at least age",
+     "Was your main home, and your spouse's if filing a joint",
+     "Could you be a qualifying child of another person for 2024?"
+    ]
+   },
+   "notes": "A refundable credit may apply, so the eligibility questions are asked together instead of being assumed."
+  },
+  {
+   "id": "abstain-eic-worksheet1",
+   "category": "abstention",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "single",
+    "wages": 9000,
+    "eic_worksheet1_items": true,
+    "eic_age_25_to_64": true,
+    "eic_main_home_us": true,
+    "eic_valid_ssn": true,
+    "eic_qualifying_child_of_another": false
+   },
+   "expect": {
+    "abstain": [
+     "earned_income_credit",
+     "refund"
+    ],
+    "values": {
+     "total_tax": 0
+    }
+   },
+   "evidence": {
+    "kind": "source",
+    "source_id": "irs-i1040gi-2024",
+    "quote": "You have income or loss from a passive activity."
+   },
+   "notes": "Pub. 596 Worksheet 1 applies and is not implemented."
+  },
+  {
+   "id": "eic-mfs-separated-spouse",
+   "category": "edge",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "mfs",
+    "wages": 26000,
+    "eic_qualifying_children": 1,
+    "eic_separated_spouse_rule": true,
+    "eic_valid_ssn": true,
+    "eic_qualifying_child_of_another": false
+   },
+   "expect": {
+    "values": {
+     "earned_income_credit": 3685
+    }
+   },
+   "evidence": {
+    "kind": "source",
+    "source_id": "irs-i1040gi-2024-raw",
+    "quote": "26,000 26,050 0 3,685 6,264 7,134 0 4,213 6,960 7,830"
+   },
+   "notes": "A married person filing separately who meets the separated-spouse rule uses the 'all other filing statuses' column (Rev. Proc. 2023-34 section 3.06)."
+  },
+  {
+   "id": "eic-mfs-not-separated",
+   "category": "edge",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "mfs",
+    "wages": 26000,
+    "eic_qualifying_children": 1,
+    "eic_separated_spouse_rule": false,
+    "eic_valid_ssn": true,
+    "eic_qualifying_child_of_another": false
+   },
+   "expect": {
+    "values": {
+     "earned_income_credit": 0
+    }
+   },
+   "evidence": {
+    "kind": "source",
+    "source_id": "irs-i1040gi-2024",
+    "quote": "Are you legally separated according to your state law under"
+   },
+   "notes": "Step 3, question 5: No - STOP, you can't take the credit."
+  },
+  {
+   "id": "qdcg-single-15-percent",
+   "category": "routine",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "single",
+    "wages": 80000,
+    "ordinary_dividends": 3000,
+    "qualified_dividends": 3000
+   },
+   "expect": {
+    "values": {
+     "taxable_income": 68400,
+     "regular_tax": 9897
+    }
+   },
+   "evidence": {
+    "kind": "worked",
+    "derivation": "QD/CG worksheet: line 1 68,400; line 4 3,000; line 5 65,400; lines 6-9: 47,025, 47,025, 47,025, 0; line 10 3,000; line 12 3,000; line 16 = 68,400 - 65,400 = 3,000; line 17 3,000; line 18 450; line 21 0; line 22 = Tax Table row 65,400-65,450 single 9,447 (irs-i1040tt-2024-raw: '65,400 65,450 9,447 7,387 9,447 7,753'); line 23 9,897; line 24 = row 68,400-68,450 single 10,107; line 25 = 9,897"
+   }
+  },
+  {
+   "id": "qdcg-single-mixed-gains",
+   "category": "routine",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "single",
+    "wages": 60000,
+    "ordinary_dividends": 10000,
+    "qualified_dividends": 8000,
+    "capital_gain_or_loss": 20000,
+    "net_long_term_capital_gain": 15000
+   },
+   "expect": {
+    "values": {
+     "total_income": 90000,
+     "taxable_income": 75400,
+     "regular_tax": 10037
+    }
+   },
+   "evidence": {
+    "kind": "worked",
+    "derivation": "Total income 60,000 + 10,000 + 20,000 = 90,000; TI 75,400. Worksheet line 3 = smaller of Schedule D lines 15 and 16 = 15,000; line 4 23,000; line 5 52,400; line 9 0; line 17 = min(23,000, 75,400 - 52,400) = 23,000; line 18 3,450; line 22 = Tax Table row 52,400-52,450 single 6,587 (irs-i1040tt-2024-raw); line 23 10,037; line 24 = row 75,400-75,450 single 11,647; line 25 = 10,037"
+   }
+  },
+  {
+   "id": "qdcg-mfj-zero-rate",
+   "category": "routine",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "mfj",
+    "wages": 80000,
+    "ordinary_dividends": 20000,
+    "qualified_dividends": 20000
+   },
+   "expect": {
+    "values": {
+     "taxable_income": 70800,
+     "regular_tax": 5635
+    }
+   },
+   "evidence": {
+    "kind": "worked",
+    "derivation": "TI 100,000 - 29,200 = 70,800; line 4 20,000; line 5 50,800; line 7 = min(70,800, 94,050) = 70,800; line 8 50,800; line 9 20,000 (taxed at 0%); line 12 0; line 18 0; line 21 0; line 22 = Tax Table row 50,800-50,850 joint 5,635 (irs-i1040tt-2024-raw: '50,800 50,850 6,235 5,635 6,235 5,768'); line 24 = row 70,800-70,850 joint 8,035; line 25 = 5,635"
+   }
+  },
+  {
+   "id": "qdcg-single-twenty-percent",
+   "category": "edge",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "single",
+    "wages": 600000,
+    "ordinary_dividends": 100000,
+    "qualified_dividends": 100000
+   },
+   "expect": {
+    "values": {
+     "taxable_income": 685400,
+     "regular_tax": 195264.75
+    }
+   },
+   "evidence": {
+    "kind": "worked",
+    "derivation": "TI 700,000 - 14,600 = 685,400; line 5 585,400; line 9 0 (line 5 already exceeds 47,025); line 16 = max(0, 518,900 - 585,400) = 0, so line 17 0; line 20 100,000, line 21 20,000; line 22 = Tax Computation Worksheet single 585,400 x 35% - 29,625.25 = 175,264.75; line 23 195,264.75; line 24 = 685,400 x 37% - 41,812.25 = 211,785.75; line 25 = 195,264.75"
+   }
+  },
+  {
+   "id": "capital-loss-within-limit",
+   "category": "routine",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "single",
+    "wages": 50000,
+    "capital_gain_or_loss": -3000
+   },
+   "expect": {
+    "values": {
+     "total_income": 47000,
+     "taxable_income": 32400,
+     "regular_tax": 3659
+    }
+   },
+   "evidence": {
+    "kind": "worked",
+    "derivation": "Line 7 loss of 3,000 is within the IRC 1211(b) limit ('(1) $3,000 ($1,500 in the case of a married individual filing a separate return)', usc-26-1211-2023); total income 47,000; TI 32,400; no qualified dividends or net capital gain, so Tax Table row 32,400-32,450 single 3,659 (irs-i1040tt-2024-raw)"
+   }
+  },
+  {
+   "id": "abstain-capital-loss-over-limit",
+   "category": "abstention",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "single",
+    "wages": 50000,
+    "capital_gain_or_loss": -5000
+   },
+   "expect": {
+    "abstain": [
+     "total_income",
+     "regular_tax",
+     "refund"
+    ]
+   },
+   "evidence": {
+    "kind": "source",
+    "source_id": "usc-26-1211-2023",
+    "quote": "(1) $3,000 ($1,500 in the case of a married individual filing a separate return), or"
+   },
+   "notes": "Form 1040 line 7 cannot show a loss larger than the limit; IronTax does not guess the carryover split."
+  },
+  {
+   "id": "abstain-schedule-d-tax-worksheet",
+   "category": "abstention",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "single",
+    "wages": 80000,
+    "capital_gain_or_loss": 10000,
+    "net_long_term_capital_gain": 10000,
+    "schedule_d_line18_or_19": true
+   },
+   "expect": {
+    "abstain": [
+     "regular_tax",
+     "total_tax"
+    ],
+    "values": {
+     "taxable_income": 75400
+    }
+   },
+   "evidence": {
+    "kind": "source",
+    "source_id": "irs-i1040gi-2024-raw",
+    "quote": "line 18 or 19 of Schedule D is more than"
+   },
+   "notes": "The Schedule D Tax Worksheet is not implemented."
+  },
+  {
+   "id": "missing-net-long-term-gain",
+   "category": "edge",
+   "tax_year": 2024,
+   "facts": {
+    "filing_status": "single",
+    "wages": 50000,
+    "capital_gain_or_loss": 3000
+   },
+   "expect": {
+    "missing": [
+     "net_long_term_capital_gain"
+    ],
+    "values": {
+     "total_income": 53000
+    }
+   },
+   "evidence": {
+    "kind": "source",
+    "source_id": "irs-i1040gi-2024-raw",
+    "quote": "Yes. Enter the smaller of line 15 or line 16 of"
+   },
+   "notes": "A capital gain on line 7 needs the long-term part before line 16 can be figured."
+  }
+ ]
+}

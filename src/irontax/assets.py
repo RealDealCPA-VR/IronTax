@@ -1,0 +1,94 @@
+"""Knowledge assets: a resolved fact pattern a named person has verified, kept as a regression test.
+
+The engine cannot certify its own output, so an asset is saved only with ``verified_by``. Each
+asset stores the fact pattern, the issue, the executable rules and authorities it relied on, the
+conclusion, counterexamples (fact variations that must lead elsewhere) and the tax years the
+rules cover. ``regress()`` re-runs every asset and reports drift.
+"""
+from __future__ import annotations
+
+import datetime as _dt
+import hashlib
+import json
+from pathlib import Path
+from typing import Any
+
+from . import __version__
+from .engine import evaluate
+from .errors import IronTaxError
+from .knowledge import KnowledgeBase, load_knowledge
+from .money import to_jsonable
+
+
+def _dir(directory: str | Path | None, kb: KnowledgeBase) -> Path:
+    return Path(directory) if directory else kb.root / "assets"
+
+
+def save_asset(case: dict, verified_by: str | None, issue: str | None, counterexamples: list[dict] | None = None,
+               directory: str | Path | None = None, kb: KnowledgeBase | None = None) -> Path:
+    from .pipeline import resolve
+    kb = kb or load_knowledge()
+    if not (verified_by or "").strip():
+        raise IronTaxError("a knowledge asset needs a named human verifier (--verified-by); "
+                           "the engine cannot certify its own output")
+    issue_ids = {i.id for i in kb.issues.issues}
+    if issue not in issue_ids:
+        raise IronTaxError(f"unknown issue {issue!r}; choose from {sorted(issue_ids)}")
+    wp = resolve(case, kb)
+    calc = wp.calculation
+    if not calc["complete"]:
+        raise IronTaxError("the case does not resolve completely (missing facts or abstentions); "
+                           "an incomplete result cannot become a knowledge asset")
+    rules = calc["rules_applied"]
+    years = [kb.registry.rules[r].years for r in rules]
+    window = [max(y[0] for y in years), min(y[1] for y in years)] if years else [case["tax_year"]] * 2
+    facts = to_jsonable(case.get("facts") or {})
+    digest = hashlib.sha256(json.dumps([issue, case["tax_year"], facts], sort_keys=True, default=str)
+                            .encode()).hexdigest()[:10]
+    asset = {
+        "id": f"{issue}-{case['tax_year']}-{digest}", "issue": issue, "tax_year": int(case["tax_year"]),
+        "question": case.get("question", ""), "facts": facts, "rules": rules, "authorities": calc["authorities"],
+        "conclusion": {c.name: {"value": to_jsonable(c.value), "classification": c.classification}
+                       for c in wp.conclusions},
+        "expected": calc["values"], "counterexamples": counterexamples or [], "applies_to": window,
+        "verified_by": verified_by.strip(), "verified_on": _dt.date.today().isoformat(),
+        "engine_version": __version__,
+    }
+    out = _dir(directory, kb)
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / f"{asset['id']}.json"
+    path.write_text(json.dumps(asset, indent=2), encoding="utf-8")
+    return path
+
+
+def list_assets(directory: str | Path | None = None, kb: KnowledgeBase | None = None) -> list[dict]:
+    kb = kb or load_knowledge()
+    d = _dir(directory, kb)
+    return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(d.glob("*.json"))] if d.exists() else []
+
+
+def _check(asset: dict, kb: KnowledgeBase) -> tuple[bool, str]:
+    year = asset["tax_year"]
+    expected: dict[str, Any] = asset["expected"]
+    res = evaluate(kb.registry, year, asset["facts"], list(expected))
+    if not res.complete:
+        return False, "no longer resolves: " + "; ".join(
+            [f"missing {', '.join(res.missing)}"] * bool(res.missing) + [f"{k}: {v}" for k, v in res.abstained.items()])
+    got = to_jsonable(res.values)
+    diffs = [f"{k}: expected {v}, got {got.get(k)}" for k, v in expected.items() if got.get(k) != v]
+    if diffs:
+        return False, "; ".join(diffs)
+    for i, cx in enumerate(asset.get("counterexamples", [])):
+        r2 = evaluate(kb.registry, year, {**asset["facts"], **cx.get("facts", {})}, list(expected))
+        if r2.complete and to_jsonable(r2.values) == got:
+            return False, f"counterexample {i + 1} ({cx.get('note', '')}) no longer leads to a different result"
+    return True, ""
+
+
+def regress(directory: str | Path | None = None, kb: KnowledgeBase | None = None) -> list[dict]:
+    kb = kb or load_knowledge()
+    report = []
+    for a in list_assets(directory, kb):
+        ok, detail = _check(a, kb)
+        report.append({"id": a["id"], "ok": ok, "detail": detail, "verified_by": a["verified_by"]})
+    return report

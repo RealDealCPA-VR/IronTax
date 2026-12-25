@@ -1,0 +1,135 @@
+"""REST API and local GUI on the standard library's http.server.
+
+Binds to 127.0.0.1 by default and rejects requests whose Host header is not local, so a web
+page elsewhere cannot reach it through DNS rebinding. No authentication: it is a local tool.
+
+  GET  /                      the GUI
+  GET  /api/health | /api/capabilities | /api/facts | /api/rules | /api/rules/<id> | /api/authorities/<id>
+  POST /api/calculate  {tax_year, facts, targets, include_trace?}
+  POST /api/resolve    {tax_year, facts, question?, format?: "json"|"markdown"}
+  POST /api/plan       {tax_year, facts, objective?, max_actions?}
+"""
+from __future__ import annotations
+
+import json
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from . import __version__
+from .money import to_jsonable
+
+MAX_BODY = 1_000_000
+UI_FILE = Path(__file__).parent / "ui" / "index.html"
+LOCAL_HOSTS = {"127.0.0.1", "localhost", "[::1]"}
+
+
+def route(method: str, path: str, body: dict | None) -> tuple[int, dict | str]:
+    from .capabilities import capabilities, fact_schema
+    from .knowledge import load_knowledge
+    kb = load_knowledge()
+    if method == "GET":
+        if path == "/api/health":
+            return 200, {"ok": True, "version": __version__}
+        if path == "/api/capabilities":
+            return 200, capabilities(kb)
+        if path == "/api/facts":
+            return 200, fact_schema(kb)
+        if path == "/api/rules":
+            return 200, {"rules": [r.summary() for r in kb.registry.rules.values()]}
+        if path.startswith("/api/rules/"):
+            r = kb.registry.rules.get(path.split("/", 3)[3])
+            if r is None:
+                return 404, {"error": "unknown rule"}
+            return 200, {**r.summary(), "notes": r.notes,
+                         "steps": [{"name": s.name, "line": s.line, "expr": s.expr.source} for s in r.steps.values()]}
+        if path.startswith("/api/authorities/"):
+            aid = path.split("/", 3)[3]
+            if aid not in kb.store.authorities:
+                return 404, {"error": "unknown authority"}
+            return 200, kb.store.get(aid).to_dict()
+        return 404, {"error": "not found"}
+    if method == "POST":
+        body = body or {}
+        if "tax_year" not in body or "facts" not in body:
+            return 400, {"error": "tax_year and facts are required"}
+        if path == "/api/calculate":
+            from .engine import evaluate
+            d = evaluate(kb.registry, int(body["tax_year"]), body["facts"], list(body.get("targets") or [])).to_dict()
+            if not body.get("include_trace"):
+                d.pop("trace")
+            return 200, d
+        if path == "/api/resolve":
+            from .pipeline import resolve
+            wp = resolve({"tax_year": body["tax_year"], "facts": body["facts"],
+                          "question": body.get("question", "")}, kb)
+            return 200, ({"markdown": wp.to_markdown()} if body.get("format") == "markdown" else wp.to_dict())
+        if path == "/api/plan":
+            from .planner import plan
+            return 200, plan({"tax_year": body["tax_year"], "facts": body["facts"]}, kb,
+                             objective=body.get("objective", "minimize_total_tax"),
+                             max_actions=int(body.get("max_actions", 2))).to_dict()
+        return 404, {"error": "not found"}
+    return 405, {"error": "method not allowed"}
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = f"IronTax/{__version__}"
+
+    def log_message(self, fmt, *args):  # keep client data out of console logs
+        pass
+
+    def _local(self) -> bool:
+        host = (self.headers.get("Host") or "").rsplit(":", 1)[0]
+        return host in LOCAL_HOSTS
+
+    def _send(self, status: int, payload, content_type: str = "application/json") -> None:
+        data = payload.encode("utf-8") if isinstance(payload, str) else \
+            json.dumps(to_jsonable(payload), default=str).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", f"{content_type}; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        if not self._local():
+            return self._send(403, {"error": "non-local Host header refused"})
+        if self.path in ("/", "/index.html"):
+            return self._send(200, UI_FILE.read_text(encoding="utf-8"), "text/html")
+        self._dispatch("GET", None)
+
+    def do_POST(self):
+        if not self._local():
+            return self._send(403, {"error": "non-local Host header refused"})
+        length = int(self.headers.get("Content-Length") or 0)
+        if length > MAX_BODY:
+            return self._send(413, {"error": "request too large"})
+        try:
+            body = json.loads(self.rfile.read(length) or b"{}")
+        except ValueError:
+            return self._send(400, {"error": "body is not JSON"})
+        self._dispatch("POST", body)
+
+    def _dispatch(self, method, body):
+        try:
+            status, payload = route(method, self.path.split("?")[0], body)
+        except Exception as exc:  # report errors as JSON; never crash the server
+            status, payload = 400, {"error": f"{type(exc).__name__}: {exc}"}
+        self._send(status, payload)
+
+
+def make_server(host: str = "127.0.0.1", port: int = 8765) -> ThreadingHTTPServer:
+    return ThreadingHTTPServer((host, port), Handler)
+
+
+def serve(host: str = "127.0.0.1", port: int = 8765) -> None:
+    srv = make_server(host, port)
+    print(f"IronTax {__version__} on http://{host}:{port}  (Ctrl+C to stop)")
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        srv.server_close()

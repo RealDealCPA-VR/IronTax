@@ -1,0 +1,219 @@
+[
+  {
+    "id": "fed.ind.income",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Total income (Form 1040 line 9) for the supported income types",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2024
+    ],
+    "authorities": [
+      "f1040-2024",
+      "f1040s1-2024",
+      "irc-61",
+      "f1040sd-2024",
+      "irc-1211-b"
+    ],
+    "forms": [
+      "Form 1040",
+      "Schedule 1 (Form 1040)"
+    ],
+    "documentation": [
+      "Form W-2 from every employer",
+      "Forms 1099-INT and 1099-DIV",
+      "Schedule C books and records: gross receipts and substantiation of each expense",
+      "Forms 1099-B and Form 8949 / Schedule D for capital gains and losses"
+    ],
+    "notes": "Lines 4b-6b (IRA/pension distributions, social security) are not computed; coverage guards flag them. Line 7 is taken as entered on Form 1040; Schedule D and Form 8949 are not prepared.",
+    "inputs": {
+      "filing_status": {
+        "type": "enum",
+        "values": [
+          "single",
+          "mfj",
+          "mfs",
+          "hoh",
+          "qss"
+        ],
+        "description": "Filing status: single, mfj (married filing jointly), mfs (married filing separately), hoh (head of household), qss (qualifying surviving spouse)"
+      },
+      "wages": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No wages (Form 1040 line 1z)",
+        "description": "Form 1040 line 1z: wages, salaries and tips (W-2 box 1 and the other line 1 items)"
+      },
+      "taxable_interest": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No taxable interest",
+        "description": "Form 1040 line 2b"
+      },
+      "ordinary_dividends": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No ordinary dividends",
+        "description": "Form 1040 line 3b (Form 1099-DIV box 1a)"
+      },
+      "schedule_c_net_profit": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Schedule C business",
+        "description": "Schedule C line 31 net profit or (loss), carried to Schedule 1 line 3"
+      },
+      "other_income": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other Schedule 1 income",
+        "description": "Other Schedule 1 additional income already determined by the preparer (e.g. unemployment compensation)"
+      },
+      "qualified_dividends": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified dividends (Form 1040 line 3a)",
+        "description": "Form 1040 line 3a (Form 1099-DIV box 1b)"
+      },
+      "capital_gain_or_loss": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No capital gain or loss (Form 1040 line 7)",
+        "description": "Form 1040 line 7: Schedule D line 16 if a gain, line 21 if a loss; or capital gain distributions (Form 1099-DIV box 2a) if Schedule D is not required"
+      }
+    },
+    "steps": [
+      {
+        "name": "line7",
+        "expr": "capital_gain_or_loss if capital_gain_or_loss >= -(capital_loss_limit['mfs'] if filing_status == 'mfs' else capital_loss_limit['other']) else unsupported('Form 1040 line 7 shows a capital loss larger than the IRC 1211(b) limit; enter the limited loss from Schedule D line 21')",
+        "line": "Form 1040, line 7",
+        "authority": [
+          "f1040sd-2024",
+          "irc-1211-b"
+        ]
+      },
+      {
+        "name": "additional_income",
+        "expr": "schedule_c_net_profit + other_income",
+        "line": "Schedule 1, line 10",
+        "authority": [
+          "f1040s1-2024"
+        ]
+      },
+      {
+        "name": "total_income",
+        "expr": "wages + taxable_interest + ordinary_dividends + line7 + additional_income",
+        "line": "Form 1040, line 9",
+        "authority": [
+          "f1040-2024"
+        ]
+      }
+    ],
+    "outputs": [
+      "total_income"
+    ],
+    "params": {
+      "capital_loss_limit": {
+        "authority": [
+          "irc-1211-b",
+          "f1040sd-2024"
+        ],
+        "by_year": {
+          "2024": {
+            "mfs": 1500,
+            "other": 3000
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "fed.ind.agi",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Adjusted gross income (Form 1040 line 11)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2024
+    ],
+    "authorities": [
+      "f1040-2024",
+      "f1040s1-2024",
+      "irc-62"
+    ],
+    "forms": [
+      "Form 1040"
+    ],
+    "inputs": {
+      "other_adjustments": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No adjustments to income other than the deductible part of self-employment tax",
+        "description": "Schedule 1 Part II adjustments other than line 15, already determined by the preparer"
+      }
+    },
+    "steps": [
+      {
+        "name": "adjustments",
+        "expr": "se_tax_deduction + other_adjustments",
+        "line": "Schedule 1, line 26",
+        "authority": [
+          "f1040s1-2024"
+        ]
+      },
+      {
+        "name": "agi",
+        "expr": "total_income - adjustments",
+        "line": "Form 1040, line 11",
+        "authority": [
+          "f1040-2024"
+        ]
+      }
+    ],
+    "outputs": [
+      "agi"
+    ]
+  },
+  {
+    "id": "fed.ind.earned_income",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Earned income (Schedule 8812 Earned Income Worksheet)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2024
+    ],
+    "authorities": [
+      "i1040s8-2024-eiw"
+    ],
+    "notes": "Statutory employee income, farm income and Medicaid waiver payments (worksheet lines 2a, 2c-2e, 4) are not modeled. The same figure is used for the dependent standard deduction limit.",
+    "inputs": {
+      "nontaxable_combat_pay": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No nontaxable combat pay",
+        "description": "Nontaxable combat pay (W-2 box 12 code Q)"
+      }
+    },
+    "steps": [
+      {
+        "name": "line3",
+        "expr": "wages + nontaxable_combat_pay + schedule_c_net_profit",
+        "line": "Earned Income Worksheet, line 3"
+      },
+      {
+        "name": "earned_income",
+        "expr": "line3 - se_tax_deduction if line3 > 0 else 0",
+        "line": "Earned Income Worksheet, line 7"
+      }
+    ],
+    "outputs": [
+      "earned_income"
+    ]
+  }
+]

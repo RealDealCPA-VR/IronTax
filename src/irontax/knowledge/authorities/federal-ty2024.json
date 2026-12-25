@@ -1,0 +1,808 @@
+[
+  {
+    "id": "rp-2023-34-3.01-t1",
+    "citation": "Rev. Proc. 2023-34, §3.01, Table 1",
+    "title": "2024 tax rate table: married filing jointly and surviving spouses (IRC §1(j)(2)(A))",
+    "type": "revenue_procedure",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-rp-2023-34",
+    "locator": "Section 3.01, Table 1",
+    "excerpts": [
+      "For taxable years beginning in 2024, the tax rate tables under § 1",
+      "TABLE 1 - Section 1(j)(2)(A) –Married Individuals Filing Joint Returns and Surviving",
+      "Not over $23,200 10% of the taxable income",
+      "Over $23,200 but $2,320 plus 12% of",
+      "Over $94,300 but $10,852 plus 22% of",
+      "Over $201,050 but $34,337 plus 24% of",
+      "Over $383,900 but $78,221 plus 32% of",
+      "Over $487,450 but $111,357 plus 35% of",
+      "Over $731,200 $196,669.50 plus 37% of"
+    ],
+    "verification": "verified",
+    "notes": "Applies to taxable years beginning in 2024; IronTax models calendar-year individuals."
+  },
+  {
+    "id": "rp-2023-34-3.01-t2",
+    "citation": "Rev. Proc. 2023-34, §3.01, Table 2",
+    "title": "2024 tax rate table: heads of households (IRC §1(j)(2)(B))",
+    "type": "revenue_procedure",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-rp-2023-34",
+    "locator": "Section 3.01, Table 2",
+    "excerpts": [
+      "TABLE 2 - Section 1(j)(2)(B) – Heads of Households",
+      "Not over $16,550 10% of the taxable income",
+      "Over $16,550 but $1,655 plus 12% of",
+      "Over $63,100 but $7,241 plus 22% of",
+      "Over $100,500 but $15,469 plus 24% of",
+      "Over $191,950 but $37,417 plus 32% of",
+      "Over $243,700 but $53,977 plus 35% of",
+      "Over $609,350 $181,954.50 plus 37% of"
+    ],
+    "verification": "verified",
+    "errata": [
+      {
+        "printed": "the excess over $191,150",
+        "correct": "the excess over $191,950",
+        "evidence": "The row begins 'Over $191,950'; the published base $37,417 = $15,469 + 24% x ($191,950 - $100,500). IronTax's schedule validator confirms the base amounts."
+      }
+    ]
+  },
+  {
+    "id": "rp-2023-34-3.01-t3",
+    "citation": "Rev. Proc. 2023-34, §3.01, Table 3",
+    "title": "2024 tax rate table: unmarried individuals (IRC §1(j)(2)(C))",
+    "type": "revenue_procedure",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-rp-2023-34",
+    "locator": "Section 3.01, Table 3",
+    "excerpts": [
+      "TABLE 3 - Section 1(j)(2)(C) – Unmarried Individuals (other than Surviving Spouses and",
+      "Not over $11,600 10% of the taxable income",
+      "Over $11,600 but $1,160 plus 12% of",
+      "Over $47,150 but $5,426 plus 22% of",
+      "Over $100,525 but $17,168.50 plus 24% of",
+      "Over $191,950 but $39,110.50 plus 32% of",
+      "Over $243,725 but $55,678.50 plus 35% of",
+      "Over $609,350 $183,647.25 plus 37% of"
+    ],
+    "verification": "verified",
+    "errata": [
+      {
+        "printed": "the excess over $191,150",
+        "correct": "the excess over $191,950",
+        "evidence": "The row begins 'Over $191,950'; the published base $39,110.50 = $17,168.50 + 24% x ($191,950 - $100,525)."
+      }
+    ]
+  },
+  {
+    "id": "rp-2023-34-3.01-t4",
+    "citation": "Rev. Proc. 2023-34, §3.01, Table 4",
+    "title": "2024 tax rate table: married filing separately (IRC §1(j)(2)(D))",
+    "type": "revenue_procedure",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-rp-2023-34",
+    "locator": "Section 3.01, Table 4",
+    "excerpts": [
+      "TABLE 4 - Section 1(j)(2)(D) – Married Individuals Filing Separate Returns",
+      "Over $191,950 but $39,110.50 plus 32% of",
+      "Over $243,725 but $55,678.50 plus 35% of",
+      "$98,334.75 plus 37% of",
+      "the excess over $365,600"
+    ],
+    "verification": "verified",
+    "notes": "Rows below $191,950 are printed identically to Table 3.",
+    "errata": [
+      {
+        "printed": "the excess over $191,150",
+        "correct": "the excess over $191,950",
+        "evidence": "The row begins 'Over $191,950'; the published base $39,110.50 = $17,168.50 + 24% x ($191,950 - $100,525)."
+      }
+    ]
+  },
+  {
+    "id": "rp-2023-34-3.05",
+    "citation": "Rev. Proc. 2023-34, §3.05",
+    "title": "2024 child tax credit: refundable amount per qualifying child (IRC §24(d)(1)(A))",
+    "type": "revenue_procedure",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-rp-2023-34",
+    "locator": "Section 3.05",
+    "excerpts": [
+      ".05 Child Tax Credit. For taxable years beginning in 2024, the amount used in",
+      "§ 24(d)(1)(A) to determine the amount of credit under § 24 that may be refundable is",
+      "$1,700."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "rp-2023-34-3.06",
+    "citation": "Rev. Proc. 2023-34, §3.06",
+    "title": "2024 earned income credit amounts (IRC §32(b), §32(i))",
+    "type": "revenue_procedure",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-rp-2023-34",
+    "locator": "Section 3.06(1)-(2)",
+    "excerpts": [
+      "Number of Qualifying Children Item One Two Three or More None",
+      "Earned Income Amount $12,390 $17,400 $17,400 $8,260",
+      "$4,213 $6,960 $7,830 $632",
+      "Threshold Phaseout Amount $56,004 $62,688 $66,819 $25,511",
+      "income tax credit is not allowed under § 32(i) if the aggregate amount of certain investment",
+      "income exceeds $11,600."
+    ],
+    "verification": "verified",
+    "notes": "The PDF text layer scrambles the table's row labels. Columns are One, Two, Three or More, None. The earned income amounts keep their label; the maximum credits ($4,213 $6,960 $7,830 $632) print on the next line, and the threshold and completed phaseout amounts are read by label from the 2024 Form 1040 instructions (i1040gi-2024-eic). The 2024 EIC Table benchmark checks all of them together."
+  },
+  {
+    "id": "rp-2023-34-3.15",
+    "citation": "Rev. Proc. 2023-34, §3.15",
+    "title": "2024 standard deduction amounts (IRC §63(c)(2), §63(c)(5), §63(f))",
+    "type": "revenue_procedure",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-rp-2023-34",
+    "locator": "Section 3.15(1)-(3)",
+    "excerpts": [
+      "Married Individuals Filing Joint Returns and Surviving Spouses (§ 1(j)(2)(A)) $29,200",
+      "Heads of Households (§ 1(j)(2)(B)) $21,900",
+      "Households) (§ 1(j)(2)(C))",
+      "Unmarried Individuals (other than Surviving Spouses and Heads of $14,600",
+      "Married Individuals Filing Separate Returns (§ 1(j)(2)(D)) $14,600",
+      "cannot exceed the greater of (1) $1,300, or (2) the sum of $450 and the individual’s earned",
+      "deduction amount under § 63(f) for the aged or the blind is $1,550. The additional standard",
+      "deduction amount is increased to $1,950 if the individual is also unmarried and not a",
+      "surviving spouse."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f1040sse-2024",
+    "citation": "2024 Schedule SE (Form 1040), Part I",
+    "title": "Self-employment tax computation, tax year 2024",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f1040sse-2024",
+    "locator": "Part I, lines 2-13",
+    "excerpts": [
+      "4a If line 3 is more than zero, multiply line 3 by 92.35% (0.9235). Otherwise, enter amount from line 3",
+      "Combine lines 4a and 4b. If less than $400, stop; you don’t owe self-employment tax.",
+      "the 6.2% portion of the 7.65% railroad retirement (tier 1) tax for 2024",
+      "168,600",
+      "8a Total social security wages and tips (total of boxes 3 and 7 on Form(s) W-2)",
+      "9 Subtract line 8d from line 7. If zero or less, enter -0- here and on line 10 and go to line 11",
+      "10 Multiply the smaller of line 6 or line 9 by 12.4% (0.124)",
+      "11 Multiply line 6 by 2.9% (0.029)",
+      "12 Self-employment tax. Add lines 10 and 11.",
+      "Multiply line 12 by 50% (0.50). Enter here and on Schedule 1 (Form 1040),"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f1040s8-2024",
+    "citation": "2024 Schedule 8812 (Form 1040)",
+    "title": "Credits for qualifying children and other dependents, tax year 2024",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f1040s8-2024",
+    "locator": "Parts I, II-A",
+    "excerpts": [
+      "5 Multiply line 4 by $2,000",
+      "7 Multiply line 6 by $500",
+      "Married filing jointly—$400,000",
+      "All other filing statuses—$200,000",
+      "If more than zero and not a multiple of $1,000, enter the next multiple of $1,000.",
+      "11 Multiply line 10 by 5% (0.05)",
+      "14 Enter the smaller of line 12 or line 13. This is your child tax credit and credit for other dependents",
+      "x $1,700.",
+      "19 Is the amount on line 18a more than $2,500?",
+      "20 Multiply the amount on line 19 by 15% (0.15) and enter the result",
+      "Next. On line 16b, is the amount $5,100 or more?"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1040s8-2024",
+    "citation": "2024 Instructions for Schedule 8812",
+    "title": "Who qualifies for the child tax credit, tax year 2024",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1040s8-2024",
+    "locator": "Qualifying Child; Modified AGI",
+    "excerpts": [
+      "the CTC and ACTC, the child must be your dependent, under age 17",
+      "Modified AGI. For purposes of the CTC and ODC, your modified",
+      "AGI is the amount on line 3 of Schedule 8812."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1040tt-2024-table",
+    "citation": "2024 Instructions for Form 1040, Tax Table",
+    "title": "2024 Tax Table (taxable income under $100,000)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1040tt-2024",
+    "locator": "2024 Tax Table, pp. 3-15",
+    "excerpts": [
+      "This booklet only contains Tax and Earned Income",
+      "$100,000",
+      "or over",
+      "use the Tax",
+      "Computation",
+      "50,000 50,050 6,059 5,539 6,059 5,672"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1040tt-2024-tcw",
+    "citation": "2024 Instructions for Form 1040, Tax Computation Worksheet",
+    "title": "2024 Tax Computation Worksheet (taxable income $100,000 or more)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1040tt-2024",
+    "locator": "2024 Tax Computation Worksheet--Line 16, Sections A-D",
+    "excerpts": [
+      "2024 Tax Computation Worksheet—Line 16",
+      "Section A—Use if your filing status is Single.",
+      "At least $100,000 but not over $100,525 $ × 22% (0.22) $ $ 4,947.00 $",
+      "Over $100,525 but not over $191,950 $ × 24% (0.24) $ $ 6,957.50 $",
+      "Over $191,950 but not over $243,725 $ × 32% (0.32) $ $ 22,313.50 $",
+      "Over $243,725 but not over $609,350 $ × 35% (0.35) $ $ 29,625.25 $",
+      "Over $609,350 $ × 37% (0.37) $ $ 41,812.25 $",
+      "At least $100,000 but not over $201,050 $ × 22% (0.22) $ $ 9,894.00 $",
+      "Over $201,050 but not over $383,900 $ × 24% (0.24) $ $ 13,915.00 $",
+      "Over $383,900 but not over $487,450 $ × 32% (0.32) $ $ 44,627.00 $",
+      "Over $487,450 but not over $731,200 $ × 35% (0.35) $ $ 59,250.50 $",
+      "Over $731,200 $ × 37% (0.37) $ $ 73,874.50 $",
+      "Over $243,725 but not over $365,600 $ × 35% (0.35) $ $ 29,625.25 $",
+      "Over $365,600 $ × 37% (0.37) $ $ 36,937.25 $",
+      "At least $100,000 but not over $100,500 $ × 22% (0.22) $ $ 6,641.00 $",
+      "Over $100,500 but not over $191,950 $ × 24% (0.24) $ $ 8,651.00 $",
+      "Over $191,950 but not over $243,700 $ × 32% (0.32) $ $ 24,007.00 $",
+      "Over $243,700 but not over $609,350 $ × 35% (0.35) $ $ 31,318.00 $",
+      "Over $609,350 $ × 37% (0.37) $ $ 43,505.00 $"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f1040-2024",
+    "citation": "2024 Form 1040",
+    "title": "U.S. Individual Income Tax Return, tax year 2024 (line structure)",
+    "type": "form",
+    "source_id": "irs-f1040-2024",
+    "locator": "Lines 1z-37",
+    "excerpts": [
+      "z Add lines 1a through 1h",
+      "b Taxable interest",
+      "b Ordinary dividends",
+      "3a Qualified dividends",
+      "9 Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7, and 8. This is your total income",
+      "11 Subtract line 10 from line 9. This is your adjusted gross income",
+      "12 Standard deduction or itemized deductions (from Schedule A)",
+      "13 Qualified business income deduction from Form 8995 or Form 8995-A",
+      "15 Subtract line 14 from line 11. If zero or less, enter -0-. This is your taxable income",
+      "18 Add lines 16 and 17",
+      "19 Child tax credit or credit for other dependents from Schedule 8812",
+      "20 Amount from Schedule 3, line 8",
+      "22 Subtract line 21 from line 18. If zero or less, enter -0-",
+      "23 Other taxes, including self-employment tax, from Schedule 2, line 21",
+      "24 Add lines 22 and 23. This is your total tax",
+      "26 2024 estimated tax payments and amount applied from 2023 return",
+      "28 Additional child tax credit from Schedule 8812",
+      "33 Add lines 25d, 26, and 32. These are your total payments",
+      "34 If line 33 is more than line 24, subtract line 24 from line 33. This is the amount you overpaid",
+      "37 Subtract line 33 from line 24. This is the amount you owe."
+    ],
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "verification": "verified"
+  },
+  {
+    "id": "f1040s1-2024",
+    "citation": "2024 Schedule 1 (Form 1040)",
+    "title": "Additional income and adjustments to income, tax year 2024",
+    "type": "form",
+    "source_id": "irs-f1040s1-2024",
+    "locator": "Lines 3, 10, 15, 26",
+    "excerpts": [
+      "3 Business income or (loss). Attach Schedule C",
+      "10 Combine lines 1 through 7 and 9. This is your additional income.",
+      "15 Deductible part of self-employment tax. Attach Schedule SE",
+      "26 Add lines 11 through 23 and 25. These are your adjustments to income."
+    ],
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "verification": "verified"
+  },
+  {
+    "id": "f1040s2-2024",
+    "citation": "2024 Schedule 2 (Form 1040)",
+    "title": "Additional taxes, tax year 2024",
+    "type": "form",
+    "source_id": "irs-f1040s2-2024",
+    "locator": "Lines 4, 11, 12, 21",
+    "excerpts": [
+      "4 Self-employment tax. Attach Schedule SE",
+      "11 Additional Medicare Tax. Attach Form 8959",
+      "12 Net investment income tax. Attach Form 8960",
+      "21 Add lines 4, 7 through 16, 18, and 19. These are your total other taxes."
+    ],
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "verification": "verified"
+  },
+  {
+    "id": "i1040s8-2024-eiw",
+    "citation": "2024 Instructions for Schedule 8812, Earned Income Worksheet",
+    "title": "Earned income for Schedule 8812 line 18a, tax year 2024",
+    "type": "form_instructions",
+    "source_id": "irs-i1040s8-2024",
+    "locator": "Earned Income Worksheet, lines 1a-7",
+    "excerpts": [
+      "1. a. Enter the amount from line 1z of Form 1040, 1040-SR, or 1040-NR",
+      "b. Enter the amount of any nontaxable combat pay received.",
+      "b. Enter any net profit or (loss) from Schedule C, line 31, and Schedule K-1 (Form",
+      "3. Combine lines 1a, 1b, 2a, 2b, and 2e. If zero or less, stop.",
+      "5. Enter the amount from Schedule 1 (Form 1040), line 15",
+      "7. Subtract line 6 from line 3"
+    ],
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "verification": "verified"
+  },
+  {
+    "id": "irc-1-j",
+    "citation": "IRC §1(j)",
+    "title": "Modifications to rate tables for taxable years beginning after 2017",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/1?link-type=pdf&year=2023",
+    "verification": "verified",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), the text in force for tax year 2024. Later amendments (e.g. Pub. L. 119-21, July 4, 2025) are not reflected in this snapshot. TY2024 dollar figures come from Rev. Proc. 2023-34 and the 2024 forms.",
+    "source_id": "usc-26-1-2023",
+    "locator": "26 U.S.C. §1(j)(1)",
+    "excerpts": [
+      "(j) Modifications for taxable years 2018 through 2025 (1) In general In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026— (A) subsection (i) shall not apply, and (B) this section (other than subsection (i)) shall be applied as provided in paragraphs (2) through (6)."
+    ]
+  },
+  {
+    "id": "irc-24",
+    "citation": "IRC §24",
+    "title": "Child tax credit",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/24?link-type=pdf&year=2023",
+    "verification": "verified",
+    "amendments": [
+      {
+        "date": "2025-07-04",
+        "by": "Pub. L. 119-21, §70104",
+        "summary": "Amended §24(h): per-child amount substituted '$2,200' for '$2,000'; removed the 2025 end date of subsection (h). Not yet checked against the stored Pub. L. 119-21 text (TODO 12.1)."
+      }
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), the text in force for tax year 2024. Later amendments (e.g. Pub. L. 119-21, July 4, 2025) are not reflected in this snapshot. TY2024 dollar figures come from Rev. Proc. 2023-34 and the 2024 forms.",
+    "source_id": "usc-26-24-2023",
+    "locator": "26 U.S.C. §24(a), §24(h)(2)",
+    "excerpts": [
+      "(a) Allowance of credit There shall be allowed as a credit against the tax imposed by this chapter for the taxable year with respect to each qualifying child of the taxpayer for which the taxpayer is allowed a deduction under section 151 an amount equal to $1,000.",
+      "(2) Credit amount Subsection (a) shall be applied by substituting ‘‘$2,000’’ for ‘‘$1,000’’."
+    ]
+  },
+  {
+    "id": "irc-63-c-5",
+    "citation": "IRC §63(c)(5)",
+    "title": "Standard deduction of an individual claimed as a dependent",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/63?link-type=pdf&year=2023",
+    "verification": "verified",
+    "source_id": "usc-26-63-2023",
+    "locator": "26 U.S.C. §63(c)(5)",
+    "excerpts": [
+      "(5) Limitation on basic standard deduction in the case of certain dependents"
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), the text in force for tax year 2024. Later amendments (e.g. Pub. L. 119-21, July 4, 2025) are not reflected in this snapshot."
+  },
+  {
+    "id": "irc-63-c-6-a",
+    "citation": "IRC §63(c)(6)(A)",
+    "title": "No standard deduction for a married individual filing separately where either spouse itemizes",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/63?link-type=pdf&year=2023",
+    "verification": "verified",
+    "source_id": "usc-26-63-2023",
+    "locator": "26 U.S.C. §63(c)(6)(A)",
+    "excerpts": [
+      "(A) a married individual filing a separate return where either spouse itemizes deductions",
+      "the standard deduction shall be zero."
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), the text in force for tax year 2024. Later amendments (e.g. Pub. L. 119-21, July 4, 2025) are not reflected in this snapshot."
+  },
+  {
+    "id": "irc-63-f",
+    "citation": "IRC §63(f)",
+    "title": "Additional standard deduction for the aged and the blind",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/63?link-type=pdf&year=2023",
+    "verification": "verified",
+    "source_id": "usc-26-63-2023",
+    "locator": "26 U.S.C. §63(f)(1)",
+    "excerpts": [
+      "(f) Aged or blind additional amounts (1) Additional amounts for the aged The taxpayer shall be entitled to an additional amount of $600—"
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), the text in force for tax year 2024. Later amendments (e.g. Pub. L. 119-21, July 4, 2025) are not reflected in this snapshot."
+  },
+  {
+    "id": "irc-164-f",
+    "citation": "IRC §164(f)",
+    "title": "Deduction for one-half of self-employment taxes",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/164?link-type=pdf&year=2023",
+    "verification": "verified",
+    "source_id": "usc-26-164-2023",
+    "locator": "26 U.S.C. §164(f)(1)",
+    "excerpts": [
+      "one-half of self-employment taxes (1) In general In the case of an individual, in addition to the taxes described in subsection (a), there shall be allowed as a deduction for the taxable year an amount equal to one-half of the taxes imposed by section 1401 (other than the taxes imposed by section 1401(b)(2)) for such taxable year."
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), the text in force for tax year 2024. Later amendments (e.g. Pub. L. 119-21, July 4, 2025) are not reflected in this snapshot."
+  },
+  {
+    "id": "irc-1401",
+    "citation": "IRC §1401",
+    "title": "Rate of tax on self-employment income (12.4% OASDI, 2.9% HI)",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/1401?link-type=pdf&year=2023",
+    "verification": "verified",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), the text in force for tax year 2024. Later amendments (e.g. Pub. L. 119-21, July 4, 2025) are not reflected in this snapshot.",
+    "source_id": "usc-26-1401-2023",
+    "locator": "26 U.S.C. §1401(a), §1401(b)(1)",
+    "excerpts": [
+      "(a) Old-age, survivors, and disability insurance In addition to other taxes, there shall be imposed for each taxable year, on the self-employment income of every individual, a tax equal to 12.4 percent of the amount of the self-employment income for such taxable year.",
+      "each taxable year, on the self-employment income of every individual, a tax equal to 2.9 percent of the amount of the self-employment income for such taxable year."
+    ]
+  },
+  {
+    "id": "irc-1402",
+    "citation": "IRC §1402",
+    "title": "Definitions: net earnings from self-employment, self-employment income",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/1402?link-type=pdf&year=2023",
+    "verification": "verified",
+    "source_id": "usc-26-1402-2023",
+    "locator": "26 U.S.C. §1402(a), §1402(b)",
+    "excerpts": [
+      "(a) Net earnings from self-employment The term ‘‘net earnings from self-employment’’ means the gross income derived by an individual from any trade or business carried on by such individual, less the deductions allowed by this subtitle which are attributable to such trade or business,",
+      "(b) Self-employment income The term ‘‘self-employment income’’ means the net earnings from self-employment derived by an individual (other than a nonresident alien individual, except as provided by an agreement under section 233 of the Social Security Act) during any taxable year"
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), the text in force for tax year 2024. Later amendments (e.g. Pub. L. 119-21, July 4, 2025) are not reflected in this snapshot."
+  },
+  {
+    "id": "irc-199a",
+    "citation": "IRC §199A",
+    "title": "Qualified business income deduction",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/199A?link-type=pdf&year=2023",
+    "verification": "verified",
+    "source_id": "usc-26-199a-2023",
+    "locator": "26 U.S.C. §199A(a)",
+    "excerpts": [
+      "(a) Allowance of deduction In the case of a taxpayer other than a corporation, there shall be allowed as a deduction for any taxable year an amount equal to the lesser of—"
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), the text in force for tax year 2024. Later amendments (e.g. Pub. L. 119-21, July 4, 2025) are not reflected in this snapshot."
+  },
+  {
+    "id": "irc-1-h",
+    "citation": "IRC §1(h)",
+    "title": "Maximum capital gains rate",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/1?link-type=pdf&year=2023",
+    "verification": "verified",
+    "source_id": "usc-26-1-2023",
+    "locator": "26 U.S.C. §1(h)(1)",
+    "excerpts": [
+      "(h) Maximum capital gains rate (1) In general If a taxpayer has a net capital gain for any taxable year, the tax imposed by this section for such taxable year shall not exceed the sum of—"
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), the text in force for tax year 2024. Later amendments (e.g. Pub. L. 119-21, July 4, 2025) are not reflected in this snapshot. The 2024 breakpoints come from Rev. Proc. 2023-34 §3.03 and the line 16 worksheet."
+  },
+  {
+    "id": "irc-32",
+    "citation": "IRC §32",
+    "title": "Earned income credit",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/32?link-type=pdf&year=2023",
+    "verification": "verified",
+    "source_id": "usc-26-32-2023",
+    "locator": "26 U.S.C. §32(a), §32(b)(1)",
+    "excerpts": [
+      "(a) Allowance of credit (1) In general In the case of an eligible individual, there shall be allowed as a credit against the tax imposed by this subtitle for the taxable year an amount equal to the credit percentage of so much of the taxpayer’s earned income for the taxable year as does not exceed the earned income amount.",
+      "(2) Limitation The amount of the credit allowable to a taxpayer under paragraph (1) for any taxable year shall not exceed the excess (if any) of— (A) the credit percentage of the earned income amount, over (B) the phaseout percentage of so much of the adjusted gross income (or, if greater, the earned income) of the taxpayer for the taxable year as exceeds the phaseout amount.",
+      "(1) Percentages The credit percentage and the phaseout per- centage shall be determined as follows:",
+      "34 ................ 40 ................ 45 ................ 7.65 .............. 15.98 21.06 21.06 7.65"
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), the text in force for tax year 2024. Later amendments (e.g. Pub. L. 119-21, July 4, 2025) are not reflected in this snapshot. In §32(b)(1) the columns are 1 qualifying child, 2, 3 or more, and none: credit percentages 34, 40, 45, 7.65; phaseout percentages 15.98, 21.06, 21.06, 7.65."
+  },
+  {
+    "id": "irc-1401-b-2",
+    "citation": "IRC §1401(b)(2)",
+    "title": "Additional Medicare Tax (0.9%)",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/1401?link-type=pdf&year=2023",
+    "verification": "verified",
+    "source_id": "usc-26-1401-2023",
+    "locator": "26 U.S.C. §1401(b)(2)(A)",
+    "excerpts": [
+      "(2) Additional tax (A) In general In addition to the tax imposed by paragraph (1) and the preceding subsection, there is hereby imposed on every taxpayer (other than a corporation, estate, or trust) for each taxable year beginning after December 31, 2012, a tax equal to 0.9 percent of the selfemployment income for such taxable year which is in excess of—"
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), the text in force for tax year 2024. Later amendments (e.g. Pub. L. 119-21, July 4, 2025) are not reflected in this snapshot. The parallel employee-side tax in §3101(b)(2) is not snapshotted."
+  },
+  {
+    "id": "irc-1411",
+    "citation": "IRC §1411",
+    "title": "Net investment income tax",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/1411?link-type=pdf&year=2023",
+    "verification": "verified",
+    "source_id": "usc-26-1411-2023",
+    "locator": "26 U.S.C. §1411(a)(1)",
+    "excerpts": [
+      "(1) Application to individuals In the case of an individual, there is hereby imposed (in addition to any other tax imposed by this subtitle) for each taxable year a tax equal to 3.8 percent of the lesser of— (A) net investment income for such taxable year, or (B) the excess (if any) of— (i) the modified adjusted gross income for such taxable year, over (ii) the threshold amount."
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), the text in force for tax year 2024. Later amendments (e.g. Pub. L. 119-21, July 4, 2025) are not reflected in this snapshot."
+  },
+  {
+    "id": "irc-61",
+    "citation": "IRC §61",
+    "title": "Gross income defined",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/61?link-type=pdf&year=2023",
+    "verification": "verified",
+    "source_id": "usc-26-61-2023",
+    "locator": "26 U.S.C. §61(a)",
+    "excerpts": [
+      "Except as otherwise provided in this subtitle, gross income means all income from whatever source derived,"
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), the text in force for tax year 2024. Later amendments (e.g. Pub. L. 119-21, July 4, 2025) are not reflected in this snapshot."
+  },
+  {
+    "id": "irc-62",
+    "citation": "IRC §62",
+    "title": "Adjusted gross income defined",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/62?link-type=pdf&year=2023",
+    "verification": "verified",
+    "source_id": "usc-26-62-2023",
+    "locator": "26 U.S.C. §62(a)",
+    "excerpts": [
+      "(a) General rule For purposes of this subtitle, the term ‘‘adjusted gross income’’ means, in the case of an individual, gross income minus the following deductions:"
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), the text in force for tax year 2024. Later amendments (e.g. Pub. L. 119-21, July 4, 2025) are not reflected in this snapshot."
+  },
+  {
+    "id": "irc-55",
+    "citation": "IRC §55",
+    "title": "Alternative minimum tax imposed",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/55?link-type=pdf&year=2023",
+    "verification": "verified",
+    "source_id": "usc-26-55-2023",
+    "locator": "26 U.S.C. §55(a)",
+    "excerpts": [
+      "There is hereby imposed (in addition to any other tax imposed by this subtitle) a tax equal to the excess (if any) of— (1) the tentative minimum tax for the taxable year, over (2) the regular tax for the taxable year plus, in the case of an applicable corporation, the tax imposed by section 59A."
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), the text in force for tax year 2024. Later amendments (e.g. Pub. L. 119-21, July 4, 2025) are not reflected in this snapshot."
+  },
+  {
+    "id": "irc-86",
+    "citation": "IRC §86",
+    "title": "Social security and tier 1 railroad retirement benefits",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/86?link-type=pdf&year=2023",
+    "verification": "verified",
+    "source_id": "usc-26-86-2023",
+    "locator": "26 U.S.C. §86(a)(1)",
+    "excerpts": [
+      "Except as provided in paragraph (2), gross income for the taxable year of any taxpayer described in subsection (b) (notwithstanding section 207 of the Social Security Act) includes social security benefits in an amount equal to the lesser of—"
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), the text in force for tax year 2024. Later amendments (e.g. Pub. L. 119-21, July 4, 2025) are not reflected in this snapshot."
+  },
+  {
+    "id": "irc-72",
+    "citation": "IRC §72",
+    "title": "Annuities; certain proceeds of endowment and life insurance contracts",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/72?link-type=pdf&year=2023",
+    "verification": "verified",
+    "source_id": "usc-26-72-2023",
+    "locator": "26 U.S.C. §72(a)(1)",
+    "excerpts": [
+      "(a) General rules for annuities (1) Income inclusion Except as otherwise provided in this chapter, gross income includes any amount received as an annuity (whether for a period certain or during one or more lives) under an annuity, endowment, or life insurance contract."
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), the text in force for tax year 2024. Later amendments (e.g. Pub. L. 119-21, July 4, 2025) are not reflected in this snapshot."
+  },
+  {
+    "id": "irc-36b",
+    "citation": "IRC §36B",
+    "title": "Refundable credit for coverage under a qualified health plan",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/36B?link-type=pdf&year=2023",
+    "verification": "verified",
+    "source_id": "usc-26-36b-2023",
+    "locator": "26 U.S.C. §36B(a)",
+    "excerpts": [
+      "(a) In general In the case of an applicable taxpayer, there shall be allowed as a credit against the tax imposed by this subtitle for any taxable year an amount equal to the premium assistance credit amount of the taxpayer for the taxable year."
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), the text in force for tax year 2024. Later amendments (e.g. Pub. L. 119-21, July 4, 2025) are not reflected in this snapshot."
+  },
+  {
+    "id": "irc-702",
+    "citation": "IRC §702",
+    "title": "Income and credits of partner",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/702?link-type=pdf&year=2023",
+    "verification": "verified",
+    "source_id": "usc-26-702-2023",
+    "locator": "26 U.S.C. §702(a)",
+    "excerpts": [
+      "(a) General rule In determining his income tax, each partner shall take into account separately his distributive share of the partnership’s—"
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), the text in force for tax year 2024. Later amendments (e.g. Pub. L. 119-21, July 4, 2025) are not reflected in this snapshot."
+  },
+  {
+    "id": "i1040gi-2024-eic",
+    "citation": "2024 Instructions for Form 1040, line 27",
+    "title": "Earned income credit: eligibility steps, Worksheets A and B, and the 2024 EIC Table",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1040gi-2024",
+    "locator": "Line 27, Steps 1-6, Worksheets A and B, EIC Table",
+    "excerpts": [
+      "Do you, and your spouse if filing a joint return, have a",
+      "Are you filing Form 2555 (relating to foreign earned",
+      "Were you or your spouse a nonresident alien for any part of",
+      "Is your investment income more than $11,600?",
+      "You have income or loss from a passive activity.",
+      "Are you legally separated according to your state law under",
+      "Could you be a qualifying child of another person for 2024?",
+      "Were you, or your spouse if filing a joint return, at least age",
+      "25 but under age 65 at the end of 2024?",
+      "Was your main home, and your spouse's if filing a joint",
+      "Can you be claimed as a dependent on someone else's 2024",
+      "Enter all of your nontaxable combat pay if you elect",
+      "Figure the credit with and without your nontaxable",
+      "1a. Enter the amount from Schedule SE, Part I, line 3.",
+      "d. Enter the amount from Schedule SE, Part I, line 13.",
+      "Are the amounts on lines 3 and 1 the same?",
+      "less than $10,330 ($17,250 if married",
+      "less than $22,720 ($29,640 if married",
+      "Look at the amounts on lines 5 and 2.",
+      "Then, enter the smaller amount on line 6.",
+      "than $59,899 ($66,819 if married filing jointly)?",
+      "$55,768 ($62,688 if married filing jointly)?",
+      "$49,084 ($56,004 if married filing jointly)?",
+      "$18,591 ($25,511 if married filing jointly)?",
+      "If the amount you are looking up from the worksheet is at least $18,550 but less than $18,591, and you have no qualifying children who have valid SSNs, your credit is $2.",
+      "Form 8862, who must file. You must file Form 8862 if your"
+    ],
+    "verification": "verified",
+    "notes": "The PDF drops the 'fi' ligature in some lines ('married ling jointly'), so those quotes stop before the broken word."
+  },
+  {
+    "id": "f1040sei-2024",
+    "citation": "2024 Schedule EIC (Form 1040)",
+    "title": "Earned income credit: qualifying child information",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f1040sei-2024",
+    "locator": "Schedule EIC",
+    "excerpts": [
+      "Qualifying Child Information"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "p596-2024",
+    "citation": "IRS Publication 596 (2024)",
+    "title": "Earned Income Credit (EIC)",
+    "type": "publication",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-p596-2024",
+    "locator": "Worksheet 1",
+    "excerpts": [
+      "Worksheet 1. Investment Income"
+    ],
+    "verification": "verified",
+    "notes": "Worksheet 1 (investment income with rents, royalties, passive activities, Form 8814 or Form 4797) is not implemented; the EIC rule abstains when it applies."
+  },
+  {
+    "id": "rp-2023-34-3.03",
+    "citation": "Rev. Proc. 2023-34, §3.03",
+    "title": "2024 maximum zero rate and 15 percent rate amounts (IRC §1(h), §1(j)(5))",
+    "type": "revenue_procedure",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-rp-2023-34",
+    "locator": "Section 3.03",
+    "excerpts": [
+      "the maximum zero rate amounts and maximum 15 percent rate amounts under § 1(j)(5)(B),",
+      "Married Individuals Filing Joint Returns and Surviving Spouse $94,050 $583,750",
+      "Married Individuals Filing Separate Returns $47,025 $291,850",
+      "Heads of Household $63,000 $551,350",
+      "All Other Individuals $47,025 $518,900"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1040gi-2024-qdcg",
+    "citation": "2024 Instructions for Form 1040, line 16",
+    "title": "Qualified Dividends and Capital Gain Tax Worksheet, and when another tax method must be used",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1040gi-2024-raw",
+    "locator": "Line 16; Qualified Dividends and Capital Gain Tax Worksheet, lines 1-25",
+    "excerpts": [
+      "Enter the amount from Form 1040 or 1040-SR, line 15.",
+      "Yes. Enter the smaller of line 15 or line 16 of",
+      "Subtract line 4 from line 1. If zero or less, enter -0-",
+      "$47,025 if single or married filing separately,",
+      "$94,050 if married filing jointly or qualifying surviving spouse,",
+      "$63,000 if head of household.",
+      "$518,900 if single,",
+      "$291,850 if married filing separately,",
+      "$583,750 if married filing jointly or qualifying surviving spouse,",
+      "$551,350 if head of household.",
+      "Multiply line 17 by 15% (0.15)",
+      "Multiply line 20 by 20% (0.20)",
+      "Tax on all taxable income. Enter the smaller of line 23 or line 24.",
+      "line 18 or 19 of Schedule D is more than",
+      "You have to file Form 4952 and",
+      "you have an amount on line 4g, even if",
+      "Form 8615 must generally",
+      "But if you are filing Form 2555, you must use the Foreign Earned Income Tax Worksheet instead."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "irc-1211-b",
+    "citation": "IRC §1211(b)",
+    "title": "Limitation on capital losses of taxpayers other than corporations",
+    "type": "statute",
+    "source_id": "usc-26-1211-2023",
+    "locator": "26 U.S.C. §1211(b)",
+    "url": "https://www.govinfo.gov/link/uscode/26/1211?link-type=pdf&year=2023",
+    "excerpts": [
+      "In the case of a taxpayer other than a corporation, losses from sales or exchanges of capital assets shall be allowed only to the extent of the gains from such sales or exchanges",
+      "(1) $3,000 ($1,500 in the case of a married individual filing a separate return), or"
+    ],
+    "verification": "verified",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo)."
+  },
+  {
+    "id": "f1040sd-2024",
+    "citation": "2024 Schedule D (Form 1040)",
+    "title": "Capital gains and losses, tax year 2024",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f1040sd-2024",
+    "locator": "Part III, lines 15-21",
+    "excerpts": [
+      "15 Net long-term capital gain or (loss).",
+      "16 Combine lines 7 and 15 and enter the result",
+      "If line 16 is a loss, enter here and on Form 1040, 1040-SR, or 1040-NR, line 7, the smaller of:"
+    ],
+    "verification": "verified"
+  }
+]

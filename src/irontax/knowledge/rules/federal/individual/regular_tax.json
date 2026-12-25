@@ -1,0 +1,793 @@
+[
+  {
+    "id": "fed.ind.regular_tax",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Regular income tax on taxable income (Form 1040 line 16)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2024
+    ],
+    "authorities": [
+      "rp-2023-34-3.01-t1",
+      "rp-2023-34-3.01-t2",
+      "rp-2023-34-3.01-t3",
+      "rp-2023-34-3.01-t4",
+      "i1040tt-2024-table",
+      "i1040tt-2024-tcw",
+      "irc-1-j",
+      "i1040gi-2024-qdcg",
+      "rp-2023-34-3.03",
+      "irc-1-h"
+    ],
+    "forms": [
+      "Form 1040, line 16"
+    ],
+    "notes": "Under $100,000 the Tax Table amount (row midpoint, whole dollars); from $100,000 the exact schedule amount in cents. Qualifying surviving spouses use Table 1. Qualified dividends and net capital gain use the Qualified Dividends and Capital Gain Tax Worksheet. The engine abstains where the Schedule D Tax Worksheet, the Foreign Earned Income Tax Worksheet or Form 8615 is required.",
+    "params": {
+      "rate_schedule": {
+        "authority": [
+          "rp-2023-34-3.01-t1",
+          "rp-2023-34-3.01-t2",
+          "rp-2023-34-3.01-t3",
+          "rp-2023-34-3.01-t4"
+        ],
+        "by_year": {
+          "2024": {
+            "mfj": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 23200,
+                "rate": 0.12
+              },
+              {
+                "over": 94300,
+                "rate": 0.22
+              },
+              {
+                "over": 201050,
+                "rate": 0.24
+              },
+              {
+                "over": 383900,
+                "rate": 0.32
+              },
+              {
+                "over": 487450,
+                "rate": 0.35
+              },
+              {
+                "over": 731200,
+                "rate": 0.37
+              }
+            ],
+            "hoh": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 16550,
+                "rate": 0.12
+              },
+              {
+                "over": 63100,
+                "rate": 0.22
+              },
+              {
+                "over": 100500,
+                "rate": 0.24
+              },
+              {
+                "over": 191950,
+                "rate": 0.32
+              },
+              {
+                "over": 243700,
+                "rate": 0.35
+              },
+              {
+                "over": 609350,
+                "rate": 0.37
+              }
+            ],
+            "single": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 11600,
+                "rate": 0.12
+              },
+              {
+                "over": 47150,
+                "rate": 0.22
+              },
+              {
+                "over": 100525,
+                "rate": 0.24
+              },
+              {
+                "over": 191950,
+                "rate": 0.32
+              },
+              {
+                "over": 243725,
+                "rate": 0.35
+              },
+              {
+                "over": 609350,
+                "rate": 0.37
+              }
+            ],
+            "mfs": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 11600,
+                "rate": 0.12
+              },
+              {
+                "over": 47150,
+                "rate": 0.22
+              },
+              {
+                "over": 100525,
+                "rate": 0.24
+              },
+              {
+                "over": 191950,
+                "rate": 0.32
+              },
+              {
+                "over": 243725,
+                "rate": 0.35
+              },
+              {
+                "over": 365600,
+                "rate": 0.37
+              }
+            ]
+          }
+        },
+        "published_base": {
+          "2024": {
+            "mfj": [
+              "0",
+              "2320",
+              "10852",
+              "34337",
+              "78221",
+              "111357",
+              "196669.50"
+            ],
+            "hoh": [
+              "0",
+              "1655",
+              "7241",
+              "15469",
+              "37417",
+              "53977",
+              "181954.50"
+            ],
+            "single": [
+              "0",
+              "1160",
+              "5426",
+              "17168.50",
+              "39110.50",
+              "55678.50",
+              "183647.25"
+            ],
+            "mfs": [
+              "0",
+              "1160",
+              "5426",
+              "17168.50",
+              "39110.50",
+              "55678.50",
+              "98334.75"
+            ]
+          }
+        }
+      },
+      "qd_zero_rate_max": {
+        "authority": [
+          "rp-2023-34-3.03",
+          "i1040gi-2024-qdcg"
+        ],
+        "by_year": {
+          "2024": {
+            "single": 47025,
+            "mfs": 47025,
+            "mfj": 94050,
+            "hoh": 63000
+          }
+        }
+      },
+      "qd_fifteen_rate_max": {
+        "authority": [
+          "rp-2023-34-3.03",
+          "i1040gi-2024-qdcg"
+        ],
+        "by_year": {
+          "2024": {
+            "single": 518900,
+            "mfs": 291850,
+            "mfj": 583750,
+            "hoh": 551350
+          }
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "table_status",
+        "expr": "'mfj' if filing_status == 'qss' else filing_status",
+        "note": "Table 1 covers joint returns and surviving spouses"
+      },
+      {
+        "name": "tax_on_taxable_income",
+        "expr": "(tax_table(taxable_income, rate_schedule[table_status]) if taxable_income < 100000 else round_cents(bracket_tax(taxable_income, rate_schedule[table_status])))",
+        "line": "Tax on line 15 (QD/CG worksheet line 24)",
+        "authority": [
+          "i1040tt-2024-table",
+          "i1040tt-2024-tcw"
+        ]
+      },
+      {
+        "name": "qd_line3",
+        "expr": "0 if capital_gain_or_loss <= 0 else max(0, min(net_long_term_capital_gain, capital_gain_or_loss))",
+        "line": "QD/CG worksheet, line 3",
+        "authority": [
+          "i1040gi-2024-qdcg",
+          "f1040sd-2024"
+        ]
+      },
+      {
+        "name": "qd_line4",
+        "expr": "qualified_dividends + qd_line3",
+        "line": "QD/CG worksheet, line 4",
+        "authority": [
+          "i1040gi-2024-qdcg"
+        ]
+      },
+      {
+        "name": "qd_line5",
+        "expr": "max(0, taxable_income - qd_line4)",
+        "line": "QD/CG worksheet, line 5",
+        "authority": [
+          "i1040gi-2024-qdcg"
+        ]
+      },
+      {
+        "name": "qd_line7",
+        "expr": "min(taxable_income, qd_zero_rate_max[table_status])",
+        "line": "QD/CG worksheet, lines 6-7",
+        "authority": [
+          "i1040gi-2024-qdcg",
+          "rp-2023-34-3.03"
+        ]
+      },
+      {
+        "name": "qd_line9",
+        "expr": "qd_line7 - min(qd_line5, qd_line7)",
+        "line": "QD/CG worksheet, lines 8-9 (taxed at 0%)",
+        "authority": [
+          "i1040gi-2024-qdcg"
+        ]
+      },
+      {
+        "name": "qd_line10",
+        "expr": "min(taxable_income, qd_line4)",
+        "line": "QD/CG worksheet, line 10",
+        "authority": [
+          "i1040gi-2024-qdcg"
+        ]
+      },
+      {
+        "name": "qd_line12",
+        "expr": "qd_line10 - qd_line9",
+        "line": "QD/CG worksheet, lines 11-12",
+        "authority": [
+          "i1040gi-2024-qdcg"
+        ]
+      },
+      {
+        "name": "qd_line16",
+        "expr": "max(0, min(taxable_income, qd_fifteen_rate_max[table_status]) - (qd_line5 + qd_line9))",
+        "line": "QD/CG worksheet, lines 13-16",
+        "authority": [
+          "i1040gi-2024-qdcg",
+          "rp-2023-34-3.03"
+        ]
+      },
+      {
+        "name": "qd_line17",
+        "expr": "min(qd_line12, qd_line16)",
+        "line": "QD/CG worksheet, line 17",
+        "authority": [
+          "i1040gi-2024-qdcg"
+        ]
+      },
+      {
+        "name": "qd_line18",
+        "expr": "round_cents(qd_line17 * 0.15)",
+        "line": "QD/CG worksheet, line 18",
+        "authority": [
+          "i1040gi-2024-qdcg"
+        ]
+      },
+      {
+        "name": "qd_line21",
+        "expr": "round_cents((qd_line10 - (qd_line9 + qd_line17)) * 0.20)",
+        "line": "QD/CG worksheet, lines 19-21",
+        "authority": [
+          "i1040gi-2024-qdcg"
+        ]
+      },
+      {
+        "name": "qd_line22",
+        "expr": "(tax_table(qd_line5, rate_schedule[table_status]) if qd_line5 < 100000 else round_cents(bracket_tax(qd_line5, rate_schedule[table_status])))",
+        "line": "QD/CG worksheet, line 22",
+        "authority": [
+          "i1040gi-2024-qdcg",
+          "i1040tt-2024-table",
+          "i1040tt-2024-tcw"
+        ]
+      },
+      {
+        "name": "qd_line25",
+        "expr": "min(qd_line18 + qd_line21 + qd_line22, tax_on_taxable_income)",
+        "line": "QD/CG worksheet, lines 23-25",
+        "authority": [
+          "i1040gi-2024-qdcg"
+        ]
+      },
+      {
+        "name": "uses_preferential_rates",
+        "expr": "unsupported('Schedule D Tax Worksheet (28% rate gain, unrecaptured section 1250 gain, or Form 4952 line 4g) is not implemented') if ((schedule_d_line18_or_19 and capital_gain_or_loss > 0) or form_4952_line4g > 0) else qd_line4 > 0",
+        "line": "Line 16 instructions: which worksheet applies",
+        "authority": [
+          "i1040gi-2024-qdcg"
+        ]
+      },
+      {
+        "name": "tax_method",
+        "expr": "unsupported('Foreign Earned Income Tax Worksheet (Form 2555) is not implemented') if files_form_2555 else (unsupported('Form 8615 (tax for certain children who have unearned income) is not implemented') if files_form_8615 else ('Qualified Dividends and Capital Gain Tax Worksheet' if uses_preferential_rates else ('Tax Table' if taxable_income < 100000 else 'Tax Computation Worksheet')))",
+        "authority": [
+          "i1040gi-2024-qdcg",
+          "i1040tt-2024-table"
+        ]
+      },
+      {
+        "name": "uses_tax_table",
+        "expr": "(qd_line5 < 100000 or taxable_income < 100000) if tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else taxable_income < 100000",
+        "note": "Tells the challenge stage whether whole-dollar Tax Table amounts are involved"
+      },
+      {
+        "name": "regular_tax",
+        "expr": "qd_line25 if tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else tax_on_taxable_income",
+        "line": "Form 1040, line 16"
+      }
+    ],
+    "outputs": [
+      "regular_tax",
+      "tax_method",
+      "tax_on_taxable_income",
+      "uses_tax_table"
+    ],
+    "inputs": {
+      "net_long_term_capital_gain": {
+        "type": "money",
+        "description": "Schedule D line 15 (net long-term capital gain or loss); if Schedule D is not required, the capital gain distributions reported on Form 1040 line 7"
+      },
+      "schedule_d_line18_or_19": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Schedule D lines 18 (28% rate gain) and 19 (unrecaptured section 1250 gain) are zero",
+        "description": "Schedule D line 18 or line 19 is more than zero"
+      },
+      "form_4952_line4g": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Form 4952 line 4g election to treat qualified dividends or net capital gain as investment income",
+        "description": "Form 4952 line 4g amount"
+      },
+      "files_form_8615": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Form 8615 (tax for certain children who have unearned income) does not apply",
+        "description": "Form 8615 must be filed (see the line 16 instructions: unearned income over $2,600 and the age and support tests)"
+      }
+    }
+  },
+  {
+    "id": "fed.ind.regular_tax_check",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Independent recomputation of regular tax (challenge method)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2024
+    ],
+    "authorities": [
+      "i1040tt-2024-tcw",
+      "rp-2023-34-3.01-t1",
+      "rp-2023-34-3.01-t2",
+      "rp-2023-34-3.01-t3",
+      "rp-2023-34-3.01-t4",
+      "irc-1-h",
+      "rp-2023-34-3.03"
+    ],
+    "notes": "Used by the pipeline's challenge stage. From $100,000 it uses the IRS Tax Computation Worksheet's multiplication and subtraction amounts; below that, the printed base amounts of Rev. Proc. 2023-34. Neither uses the bracket arithmetic of fed.ind.regular_tax. With qualified dividends or net capital gain it applies the statute's ordering instead of the worksheet's lines: ordinary income is taxed first, then the adjusted net capital gain fills the 0% band up to the maximum zero rate amount, then the 15% band up to the maximum 15 percent rate amount, and the rest is taxed at 20%; the result is capped at the tax on all taxable income as ordinary income.",
+    "params": {
+      "tcw_rows": {
+        "authority": [
+          "i1040tt-2024-tcw"
+        ],
+        "by_year": {
+          "2024": {
+            "single": [
+              {
+                "over": 100000,
+                "rate": 0.22,
+                "subtract": 4947.0
+              },
+              {
+                "over": 100525,
+                "rate": 0.24,
+                "subtract": 6957.5
+              },
+              {
+                "over": 191950,
+                "rate": 0.32,
+                "subtract": 22313.5
+              },
+              {
+                "over": 243725,
+                "rate": 0.35,
+                "subtract": 29625.25
+              },
+              {
+                "over": 609350,
+                "rate": 0.37,
+                "subtract": 41812.25
+              }
+            ],
+            "mfj": [
+              {
+                "over": 100000,
+                "rate": 0.22,
+                "subtract": 9894.0
+              },
+              {
+                "over": 201050,
+                "rate": 0.24,
+                "subtract": 13915.0
+              },
+              {
+                "over": 383900,
+                "rate": 0.32,
+                "subtract": 44627.0
+              },
+              {
+                "over": 487450,
+                "rate": 0.35,
+                "subtract": 59250.5
+              },
+              {
+                "over": 731200,
+                "rate": 0.37,
+                "subtract": 73874.5
+              }
+            ],
+            "mfs": [
+              {
+                "over": 100000,
+                "rate": 0.22,
+                "subtract": 4947.0
+              },
+              {
+                "over": 100525,
+                "rate": 0.24,
+                "subtract": 6957.5
+              },
+              {
+                "over": 191950,
+                "rate": 0.32,
+                "subtract": 22313.5
+              },
+              {
+                "over": 243725,
+                "rate": 0.35,
+                "subtract": 29625.25
+              },
+              {
+                "over": 365600,
+                "rate": 0.37,
+                "subtract": 36937.25
+              }
+            ],
+            "hoh": [
+              {
+                "over": 100000,
+                "rate": 0.22,
+                "subtract": 6641.0
+              },
+              {
+                "over": 100500,
+                "rate": 0.24,
+                "subtract": 8651.0
+              },
+              {
+                "over": 191950,
+                "rate": 0.32,
+                "subtract": 24007.0
+              },
+              {
+                "over": 243700,
+                "rate": 0.35,
+                "subtract": 31318.0
+              },
+              {
+                "over": 609350,
+                "rate": 0.37,
+                "subtract": 43505.0
+              }
+            ]
+          }
+        }
+      },
+      "base_rows": {
+        "authority": [
+          "rp-2023-34-3.01-t1",
+          "rp-2023-34-3.01-t2",
+          "rp-2023-34-3.01-t3",
+          "rp-2023-34-3.01-t4"
+        ],
+        "by_year": {
+          "2024": {
+            "mfj": [
+              {
+                "over": 0,
+                "rate": 0.1,
+                "base": 0
+              },
+              {
+                "over": 23200,
+                "rate": 0.12,
+                "base": 2320
+              },
+              {
+                "over": 94300,
+                "rate": 0.22,
+                "base": 10852
+              },
+              {
+                "over": 201050,
+                "rate": 0.24,
+                "base": 34337
+              },
+              {
+                "over": 383900,
+                "rate": 0.32,
+                "base": 78221
+              },
+              {
+                "over": 487450,
+                "rate": 0.35,
+                "base": 111357
+              },
+              {
+                "over": 731200,
+                "rate": 0.37,
+                "base": 196669.5
+              }
+            ],
+            "hoh": [
+              {
+                "over": 0,
+                "rate": 0.1,
+                "base": 0
+              },
+              {
+                "over": 16550,
+                "rate": 0.12,
+                "base": 1655
+              },
+              {
+                "over": 63100,
+                "rate": 0.22,
+                "base": 7241
+              },
+              {
+                "over": 100500,
+                "rate": 0.24,
+                "base": 15469
+              },
+              {
+                "over": 191950,
+                "rate": 0.32,
+                "base": 37417
+              },
+              {
+                "over": 243700,
+                "rate": 0.35,
+                "base": 53977
+              },
+              {
+                "over": 609350,
+                "rate": 0.37,
+                "base": 181954.5
+              }
+            ],
+            "single": [
+              {
+                "over": 0,
+                "rate": 0.1,
+                "base": 0
+              },
+              {
+                "over": 11600,
+                "rate": 0.12,
+                "base": 1160
+              },
+              {
+                "over": 47150,
+                "rate": 0.22,
+                "base": 5426
+              },
+              {
+                "over": 100525,
+                "rate": 0.24,
+                "base": 17168.5
+              },
+              {
+                "over": 191950,
+                "rate": 0.32,
+                "base": 39110.5
+              },
+              {
+                "over": 243725,
+                "rate": 0.35,
+                "base": 55678.5
+              },
+              {
+                "over": 609350,
+                "rate": 0.37,
+                "base": 183647.25
+              }
+            ],
+            "mfs": [
+              {
+                "over": 0,
+                "rate": 0.1,
+                "base": 0
+              },
+              {
+                "over": 11600,
+                "rate": 0.12,
+                "base": 1160
+              },
+              {
+                "over": 47150,
+                "rate": 0.22,
+                "base": 5426
+              },
+              {
+                "over": 100525,
+                "rate": 0.24,
+                "base": 17168.5
+              },
+              {
+                "over": 191950,
+                "rate": 0.32,
+                "base": 39110.5
+              },
+              {
+                "over": 243725,
+                "rate": 0.35,
+                "base": 55678.5
+              },
+              {
+                "over": 365600,
+                "rate": 0.37,
+                "base": 98334.75
+              }
+            ]
+          }
+        }
+      },
+      "zero_rate_max": {
+        "authority": [
+          "rp-2023-34-3.03"
+        ],
+        "by_year": {
+          "2024": {
+            "single": 47025,
+            "mfs": 47025,
+            "mfj": 94050,
+            "hoh": 63000
+          }
+        }
+      },
+      "fifteen_rate_max": {
+        "authority": [
+          "rp-2023-34-3.03"
+        ],
+        "by_year": {
+          "2024": {
+            "single": 518900,
+            "mfs": 291850,
+            "mfj": 583750,
+            "hoh": 551350
+          }
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "check_status",
+        "expr": "'mfj' if filing_status == 'qss' else filing_status"
+      },
+      {
+        "name": "check_method",
+        "expr": "(('IRC 1(h) ordering, Tax Computation Worksheet amounts' if check_ordinary_income >= 100000 else 'IRC 1(h) ordering, Rev. Proc. 2023-34 printed base amounts') if check_ancg > 0 else ('Tax Computation Worksheet amounts' if taxable_income >= 100000 else 'Rev. Proc. 2023-34 printed base amounts'))"
+      },
+      {
+        "name": "check_all_ordinary",
+        "expr": "(round_cents(worksheet_tax(taxable_income, tcw_rows[check_status])) if taxable_income >= 100000 else round_cents(base_tax(taxable_income, base_rows[check_status])))"
+      },
+      {
+        "name": "check_net_capital_gain",
+        "expr": "0 if capital_gain_or_loss <= 0 else max(0, min(net_long_term_capital_gain, capital_gain_or_loss))",
+        "authority": [
+          "irc-1-h",
+          "f1040sd-2024"
+        ]
+      },
+      {
+        "name": "check_ancg",
+        "expr": "min(qualified_dividends + check_net_capital_gain, max(0, taxable_income))",
+        "authority": [
+          "irc-1-h"
+        ]
+      },
+      {
+        "name": "check_ordinary_income",
+        "expr": "taxable_income - check_ancg"
+      },
+      {
+        "name": "check_zero_band",
+        "expr": "max(0, min(taxable_income, zero_rate_max[check_status]) - check_ordinary_income)"
+      },
+      {
+        "name": "check_fifteen_band",
+        "expr": "max(0, min(taxable_income, fifteen_rate_max[check_status]) - check_ordinary_income - check_zero_band)"
+      },
+      {
+        "name": "check_twenty_band",
+        "expr": "check_ancg - check_zero_band - check_fifteen_band"
+      },
+      {
+        "name": "regular_tax_check",
+        "expr": "check_all_ordinary if check_ancg <= 0 else min(check_all_ordinary, (round_cents(worksheet_tax(check_ordinary_income, tcw_rows[check_status])) if check_ordinary_income >= 100000 else round_cents(base_tax(check_ordinary_income, base_rows[check_status]))) + round_cents(check_fifteen_band * 0.15) + round_cents(check_twenty_band * 0.20))"
+      }
+    ],
+    "outputs": [
+      "regular_tax_check",
+      "check_method"
+    ]
+  }
+]

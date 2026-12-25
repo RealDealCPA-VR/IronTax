@@ -1,0 +1,216 @@
+# IronTax — Master TODO
+
+The ordered work queue and the source of truth for what is **done**. A box is checked only when
+the code exists, tests pass, and the acceptance criterion is met. Anything unchecked is **not
+supported**, and IronTax must say so at runtime rather than guess.
+
+Legend: `[x]` done and verified · `[~]` partially done (the note says what is missing) · `[ ]` not started
+
+Global acceptance rules (apply to every task):
+
+- `python -m pytest -q` passes with only the standard library and pytest installed.
+- No tax figure enters `src/irontax/knowledge/` unless it was read from a stored source snapshot,
+  and the snapshot is referenced by an authority record (`irontax authorities verify` passes).
+- No mock implementations. If something is not built, it is listed here unchecked and the engine
+  abstains or reports it as unsupported.
+
+---
+
+## Phase 0 — Foundations
+
+- [x] 0.1 Inspect sibling projects and reuse conventions (IronTools CONVENTIONS, IronTrace, IronXL MCP pattern)
+- [x] 0.2 Repo, `.gitignore`, `pyproject.toml` (Python ≥ 3.11, zero runtime dependencies), src layout
+- [x] 0.3 `README.md`, `TODO.md`, `CLAUDE.md` (session operating guide), `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`
+- [x] 0.4 Test harness (`tests/conftest.py` puts `src/` on the path; no install step required)
+- [ ] 0.5 CI workflow (GitHub Actions: Windows + Linux, Python 3.11–3.13) — needs a remote first
+
+## Phase 1 — Authority knowledge infrastructure
+
+- [x] 1.1 Source snapshots: verbatim text of each fetched official document + SHA-256 of the original bytes + URL + retrieval date (`knowledge/sources/`)
+- [x] 1.2 Authority record model: citation, type, jurisdiction, binding/interpretive, effective dates, source locator, verbatim excerpt, amendment history, verification status
+- [x] 1.3 Authority hierarchy (statute > regulations > rulings/procedures > cases by court > forms/instructions > publications) and binding vs. interpretive classification
+- [x] 1.4 Conflict resolution: filter by jurisdiction and date, then rank by hierarchy, then later-in-time; return controlling authority plus the reasoning
+- [x] 1.5 Citation verification: every excerpt must appear in its source snapshot (whitespace-normalized); unknown/unverified authorities fail validation
+- [x] 1.6 Record source errata found during verification (e.g. Rev. Proc. 2023-34 misprints "$191,150")
+- [x] 1.7 Ingestion tool: `irontax sources add <url|file>` stores the snapshot + hash (PDF text via optional `pypdf`)
+- [x] 1.8 Amendment tracking: when a source changes (hash differs), list every affected authority, rule and knowledge asset
+- [ ] 1.9 Judicial decisions: case records with court, circuit, precedential status, subsequent history (affirmed/reversed/overruled)
+- [ ] 1.10 Circuit-aware precedent (Golsen rule): Tax Court follows the taxpayer's circuit
+- [ ] 1.11 State authority records (first state: California) with state-specific hierarchy
+
+## Phase 2 — Executable rule compiler (IR → Python)
+
+- [x] 2.1 Safe expression language (Python-syntax subset parsed with `ast`, whitelist of nodes and functions, Decimal arithmetic, no `eval`)
+- [x] 2.2 Compile expressions once into closures that record a trace of every value used
+- [x] 2.3 Rule IR: definitions, inputs (typed facts, defaults flagged as assumptions, elections), parameters by tax year with their authority, steps, exceptions with nested `unless` (exceptions to exceptions), outputs, applicability, forms, documentation, timing, dependencies
+- [x] 2.4 Rule validator: unknown names, type conflicts between rules, missing parameter years, unknown authorities, duplicate outputs, dependency cycles
+- [x] 2.5 Bracket schedules validated against the published base amounts (catches source errata and typos)
+- [x] 2.6 Rule versioning (`version` + `status`: draft / validated / deprecated); only `validated` rules can produce an "established" conclusion
+- [x] 2.7 Decision-tree export of a rule (for review by a human preparer)
+- [x] 2.8 Constraint-expression export of a rule's predicates (for the planner's solver)
+
+## Phase 3 — Calculation engine
+
+- [x] 3.1 Lazy dataflow evaluation: a name resolves to a fact, a rule output, or a declared default; only facts actually needed are demanded
+- [x] 3.2 Fact provenance (document / client statement / assumption / computed) carried through to conclusions
+- [x] 3.3 Missing facts are reported, never guessed; outputs that depend on them are unresolved
+- [x] 3.4 Tax-year selection: a rule or parameter that is not effective for the year makes the engine abstain (no extrapolation)
+- [x] 3.5 Inspectable mathematical trace: each step's expression, the values it used, its result, and its authorities
+- [x] 3.6 Collect forms, documentation and substantiation requirements, and elections from every rule that applied
+- [ ] 3.7 Multiyear simulation: carry state (carryforwards, basis, holding periods) from one year's result into the next year's facts
+- [ ] 3.8 Federal/state interaction (state starts from federal AGI with modifications)
+
+## Phase 4 — Vertical slice 1: TY2024 Form 1040 core (individual)
+
+- [x] 4.1 Filing status, gross income from wages, taxable interest, ordinary (non-qualified) dividends, Schedule C net profit, other income
+- [x] 4.2 Self-employment tax (Schedule SE Part I, lines 3–13) incl. SS wage base coordination with W-2 wages
+- [x] 4.3 Deduction for one-half of SE tax; AGI
+- [x] 4.4 Standard deduction incl. aged/blind additions, dependent limitation, MFS-spouse-itemizes exception
+- [x] 4.5 Itemized deductions accepted as a documented total (Schedule A itself is not computed — see 12.3)
+- [x] 4.6 Regular tax: Tax Table method (< $100,000) and Tax Computation (≥ $100,000)
+- [x] 4.7 Child tax credit, credit for other dependents, MAGI phaseout, Credit Limit Worksheet A, additional child tax credit (Schedule 8812 Part II-A)
+- [x] 4.8 Payments (withholding, estimated tax) → refund or amount owed
+- [x] 4.9 Coverage guards: the engine flags provisions that may apply but are not implemented (QBI deduction, qualified dividends/capital gains, EITC, Additional Medicare Tax, NIIT, Part II-B ACTC)
+- [x] 4.10 Benchmarks from the IRS 2024 Tax Table, checked independently of the engine
+
+## Phase 5 — Case resolution pipeline and work product
+
+- [x] 5.1 Ten-stage pipeline: facts → issues → authority → rules → missing/conflicting facts → calculations → alternatives → challenge → validation → work product
+- [x] 5.2 Deterministic issue spotting from facts (issue catalog with triggers)
+- [x] 5.3 Alternatives: evaluate elections (itemize vs. standard) and report both outcomes
+- [x] 5.4 Independent challenge: recompute regular tax by a second method (published base amounts), invariants (credits ≤ tax, no negative tax), unsupported-provision guards
+- [x] 5.5 Validation: every cited authority exists, is verified, and is effective for the year; every rule used is validated
+- [x] 5.6 Work product as JSON and Markdown (issues, authorities, calculations with traces, missing facts, conclusions, escalations, unsupported items)
+- [x] 5.7 Work product as a PDF/HTML memo for client files
+
+## Phase 6 — Professional compliance and risk engine
+
+- [x] 6.1 Conclusion classes: established / supported subject to conditions / uncertain / unsupported
+- [x] 6.2 Escalations for missing facts, unsupported provisions, assumptions, and unvalidated rules
+- [x] 6.3 Firm policies as data (`knowledge/policies/`): conditions that require reviewer approval or block release
+- [x] 6.4 Client decision log: informed decisions recorded with what was disclosed; never changes a classification
+- [ ] 6.5 Circular 230 / AICPA SSTS checklist encoded as policies (reasonable basis, substantial authority, disclosure on Form 8275)
+- [x] 6.6 Reviewer sign-off workflow (who approved what, when) stored with the work product
+
+## Phase 7 — Interfaces
+
+- [x] 7.1 Python SDK (`irontax.calculate`, `irontax.resolve`, `irontax.plan`, `irontax.load_knowledge`)
+- [x] 7.2 CLI (`irontax calc | resolve | plan | rules | authorities | bench | capabilities | serve | mcp`) with `--json`
+- [x] 7.3 MCP server (JSON-RPC over stdio, dependency-free)
+- [x] 7.4 REST API (stdlib `http.server`, local-only bind)
+- [x] 7.5 Local-first GUI (single HTML page served by the REST server): ask a question / submit facts → work product
+- [ ] 7.6 Document upload: W-2 / 1099 PDF and image extraction into facts with provenance (optional `pypdf`; LLM-assisted for unstructured documents)
+
+## Phase 8 — Benchmarks and measurement
+
+- [x] 8.1 Benchmark case format with independently sourced expected values (each value names its source)
+- [x] 8.2 Runner and metrics: calculation accuracy, abstention correctness, false-certification rate, issue completeness, citation validity, deterministic coverage, inference calls
+- [x] 8.3 `docs/CAPABILITIES.md` generated from the rule registry (never hand-written claims)
+- [ ] 8.4 Grow the corpus: IRS publication worked examples (Pub 17, Pub 334, Pub 501, Pub 972 successor), prior-year returns reviewed by a professional
+- [ ] 8.5 Historical tax-law cases (pre-TCJA, sunsets) and conflicting-authority cases
+- [ ] 8.6 Multiyear planning scenarios with professionally reviewed expected outcomes
+
+## Phase 9 — Transaction graph and planner (backward reasoning)
+
+- [x] 9.1 Graph model: entities, assets, transactions, ownership, events, obligations; each transaction is `completed` or `proposed` (never conflated)
+- [x] 9.2 Planning action catalog as data: preconditions, effects on facts, mutual exclusions, deadlines, substance/business-purpose requirements, authority
+- [x] 9.3 Bounded search over action combinations; each candidate is simulated by the engine
+- [x] 9.4 Ranking by tax result, complexity, documented risk, cost, compliance burden; infeasible or impermissible candidates are reported with the reason, never ranked
+- [x] 9.5 Order-of-operations and timing (deadlines relative to the tax year; prerequisites)
+- [ ] 9.6 Retirement-contribution actions (SEP-IRA, traditional IRA) — needs Pub 560 / Notice snapshots and the deduction worksheets
+- [ ] 9.7 Entity-structure actions (S election, partnership) — needs the entity slices (Phase 13)
+
+## Phase 10 — LLM layer (optional, pluggable)
+
+- [x] 10.1 `Model` protocol; `NullModel` default (no inference, engine abstains where it would be needed)
+- [~] 10.2 Providers: Anthropic Messages API (official `anthropic` SDK, optional extra `irontax[llm]`) and any OpenAI-compatible local server (Ollama, LM Studio, vLLM) over stdlib HTTP. Code and offline tests done; open until each provider has one live run on a real server
+- [x] 10.3 Confidentiality: remote providers require explicit opt-in; identifiers (SSN, EIN, ITIN, account numbers, emails, phones) are redacted before any remote call
+- [x] 10.4 Response cache keyed by content hash, so a resolved question never consumes inference twice; inference counter
+- [x] 10.5 LLM uses: fact extraction from free text, issue discovery, and adversarial challenge; every LLM output is validated against known fact names / issue ids and can only add questions, never certify
+- [ ] 10.6 Research synthesis over stored source snapshots for questions no rule covers (cites only stored authorities, verified by substring match)
+
+## Phase 11 — Continuous knowledge accumulation
+
+- [x] 11.1 Knowledge asset: fact pattern, issue, authorities, executable rule ids, conclusion, counterexamples, regression test, applicability window
+- [x] 11.2 An asset is saved as verified only with a named human verifier (the engine cannot certify its own output)
+- [x] 11.3 `irontax knowledge regress` re-runs every asset and reports drift
+- [ ] 11.4 Pattern mining: recurring LLM-resolved questions proposed as new draft rules
+- [x] 11.5 Revalidation trigger when a cited authority is amended (ties to 1.8)
+
+## Phase 12 — Individual coverage expansion (federal)
+
+- [ ] 12.1 TY2025 parameters (Rev. Proc. 2024-40) **and** Pub. L. 119-21 (July 4, 2025) changes: standard deduction, CTC $2,200, new deductions (tips, overtime, car-loan interest, seniors) — each from source snapshots
+- [ ] 12.2 TY2026 parameters (Rev. Proc. 2025-32)
+- [ ] 12.3 Schedule A itemized deductions (SALT cap by year, medical 7.5% floor, mortgage interest limits, charitable limits)
+- [~] 12.4 Qualified Dividends and Capital Gain Tax Worksheet; Schedule D / Form 8949; holding periods; §1211 loss limit and carryforward
+  (done: the worksheet, line 7 in total income, the §1211(b) limit check, abstention for the Schedule D Tax Worksheet;
+  open: preparing Schedule D / Form 8949 from transactions, holding periods, loss carryforward)
+- [ ] 12.5 QBI deduction (Form 8995, then 8995-A with W-2/UBIA limits and SSTB phase-in)
+- [ ] 12.6 Additional Medicare Tax (Form 8959) and NIIT (Form 8960)
+- [x] 12.7 Earned income credit (incl. investment-income limit)
+- [ ] 12.8 ACTC Part II-B (three or more children)
+- [ ] 12.9 Education credits, dependent care credit, saver's credit, premium tax credit
+- [ ] 12.10 Retirement: IRA deduction phaseouts, SEP/SIMPLE/solo 401(k), RMDs, early-distribution penalty
+- [ ] 12.11 Social Security benefits taxability worksheet
+- [ ] 12.12 AMT (Form 6251)
+- [ ] 12.13 Estimated tax penalty (Form 2210) and safe harbors
+- [ ] 12.14 Kiddie tax (Form 8615) — the engine abstains when `files_form_8615` is true
+- [ ] 12.15 Foreign Earned Income Tax Worksheet (Form 2555) — the engine abstains when `files_form_2555` is true
+- [ ] 12.16 Other Form 1040 line 16 taxes (Form 8814, Form 4972, section 962, education credit recapture, Form 8621)
+- [ ] 12.17 Pub. 596 Worksheet 1 (EIC investment income with rents, royalties, passive activities, Form 8814, Form 4797)
+
+## Phase 13 — Business, entity, and property coverage
+
+- [ ] 13.1 Depreciation: MACRS tables, conventions, §179, bonus by placed-in-service date, listed property; amortization (§197)
+- [ ] 13.2 Property transactions: basis tracking, §1231, recapture (§1245/§1250), like-kind exchanges (§1031), installment sales
+- [ ] 13.3 Partnerships (Form 1065): K-1 items, outside basis, at-risk and passive limits (§465, §469), §704(d)
+- [ ] 13.4 S corporations (Form 1120-S): shareholder basis and debt basis, distributions, reasonable compensation flag
+- [ ] 13.5 C corporations (Form 1120): 21% rate, dividends-received deduction, NOLs (80% limit), E&P
+- [ ] 13.6 Estates and trusts (Form 1041): DNI, distribution deduction, compressed brackets (Table 5 already snapshotted)
+- [ ] 13.7 Entity-level ↔ owner-level flow-through in one simulation
+- [ ] 13.8 Carryforwards/carrybacks across years (NOL, capital loss, charitable, credit carryforwards)
+
+## Phase 14 — State and local
+
+- [ ] 14.1 State framework (conformity to federal by date, additions/subtractions)
+- [ ] 14.2 California resident individual (Form 540) as first state slice
+- [ ] 14.3 Multistate apportionment / credits for taxes paid to other states
+
+## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
+
+- [x] 15.1 IronTrace (IronTools) export of every resolution run, for independent verification and workflow distillation
+- [x] 15.2 IronXL workpaper export (calculation trace as a CSV/JSON workpaper)
+- [ ] 15.3 LacerteMCP proposal export (map outputs to LacerteMCP's verified field dictionary; human approval required there)
+- [ ] 15.4 Ironbooks import (trial balance → Schedule C facts with account-level provenance)
+- [ ] 15.5 Iron-Jarvis orchestration contract (task in → work product out, via MCP)
+
+## Phase 16 — Security and confidentiality
+
+- [x] 16.1 Local-only by default (REST binds 127.0.0.1; no network calls unless a remote LLM is explicitly enabled)
+- [x] 16.2 Client workspace separation (`clients/<id>/`, git-ignored), optional encryption at rest
+- [x] 16.3 Audit log of every external inference call (what was sent after redaction, when, to which provider)
+
+---
+
+## Progress log
+
+- **2026-12-25:** Phases 0–6 foundations, TY2024 federal individual slice, pipeline, compliance and
+  benchmarks (20/20 cases, 8,248/8,248 Tax Table values). Interfaces (SDK, CLI, MCP, REST, GUI) tested,
+  the GUI checked in a browser. Planner (graph, action catalog, bounded search, ranking) tested. Optional LLM
+  layer (redaction, opt-in, cache, audit log, validated outputs) tested offline. Knowledge assets
+  with a named verifier and regression added. IronTrace export validated by the IronTools Flight Recorder.
+  IronXL workpaper CSV added. 116 tests pass.
+  Next: live provider runs (10.2), statute snapshots (1.7) to lift "conditional" conclusions, TY2025 and
+  Pub. L. 119-21 (12.1), EIC (12.7), the QD/CG worksheet (12.4).
+- **2026-12-25 (offline batch):** Rule decision trees and constraint export (2.7, 2.8); planner
+  deadlines and due-date ordering, with filing dates taken only from the case calendar (9.5); client
+  workspaces with optional Fernet encryption (16.2); source ingestion from file or URL and change
+  impact across authorities, rules, planning actions and assets (1.7, 1.8, 11.5); reviewer sign-off
+  with stale detection and a printable HTML memo (5.7, 6.6). 141 tests pass.
+- **2026-12-25 (sources batch):** 30 official documents snapshotted with `irontax sources add` (2024 and 2025
+  IRS forms and instructions, Rev. Proc. 2024-40, Schedule D, Pub. 596, Pub. L. 119-21 and 17 U.S. Code
+  sections; `--mode flow|raw` added for multi-column statutes and tables). All 20 statute records now quote
+  stored text: 43 verified, 0 unverified. Earned income credit (12.7), checked against every cell of the
+  2024 EIC Table (10,712 points). Qualified Dividends and Capital Gain Tax Worksheet with an independent
+  IRC 1(h) check (12.4 partial). Abstentions for Form 2555, Form 8615 and the Schedule D Tax Worksheet
+  close silent gaps. 36/36 benchmark cases; 159 tests pass. Next: TY2025 (12.1) from the stored 2025 sources.

@@ -1,0 +1,172 @@
+{
+  "issues": [
+    {
+      "id": "fed.ind.tax_liability",
+      "title": "Federal income tax liability, refund or balance due",
+      "trigger": "true",
+      "targets": [
+        "total_income",
+        "agi",
+        "taxable_income",
+        "regular_tax",
+        "total_tax",
+        "total_payments",
+        "refund",
+        "amount_owed"
+      ],
+      "keywords": [
+        "tax",
+        "owe",
+        "refund",
+        "liability",
+        "1040"
+      ]
+    },
+    {
+      "id": "fed.ind.deduction",
+      "title": "Standard deduction or itemized deductions",
+      "trigger": "true",
+      "targets": [
+        "standard_deduction",
+        "deduction",
+        "uses_itemized"
+      ],
+      "alternatives": [
+        {
+          "input": "deduction_method",
+          "values": [
+            "standard",
+            "itemize"
+          ],
+          "when": "itemized_deductions > 0"
+        }
+      ],
+      "keywords": [
+        "standard deduction",
+        "itemize",
+        "schedule a"
+      ]
+    },
+    {
+      "id": "fed.ind.self_employment",
+      "title": "Self-employment tax and the deduction for one-half of it",
+      "trigger": "schedule_c_net_profit != 0",
+      "targets": [
+        "se_tax",
+        "se_tax_deduction",
+        "net_earnings_from_se"
+      ],
+      "keywords": [
+        "self-employ",
+        "schedule c",
+        "1099-nec",
+        "freelance",
+        "contractor",
+        "business income"
+      ]
+    },
+    {
+      "id": "fed.ind.qbi",
+      "title": "Qualified business income deduction (supplied, not computed)",
+      "trigger": "schedule_c_net_profit > 0",
+      "targets": [
+        "taxable_income"
+      ],
+      "keywords": [
+        "qbi",
+        "199a",
+        "8995"
+      ]
+    },
+    {
+      "id": "fed.ind.child_credits",
+      "title": "Child tax credit, credit for other dependents, additional child tax credit",
+      "trigger": "qualifying_children_under_17 > 0 or other_dependents > 0",
+      "targets": [
+        "ctc_odc_nonrefundable",
+        "additional_child_tax_credit"
+      ],
+      "alternatives": [
+        {
+          "input": "decline_actc",
+          "values": [
+            true
+          ],
+          "when": "qualifying_children_under_17 > 0"
+        }
+      ],
+      "keywords": [
+        "child tax credit",
+        "ctc",
+        "actc",
+        "dependent",
+        "kids",
+        "children"
+      ]
+    },
+    {
+      "id": "fed.ind.eic",
+      "title": "Earned income credit",
+      "trigger": "true",
+      "targets": [
+        "earned_income_credit"
+      ],
+      "alternatives": [
+        {
+          "input": "eic_include_combat_pay",
+          "values": [
+            true
+          ],
+          "when": "nontaxable_combat_pay > 0"
+        }
+      ],
+      "keywords": [
+        "earned income credit",
+        "eic",
+        "eitc",
+        "schedule eic",
+        "low income",
+        "working family"
+      ]
+    },
+    {
+      "id": "fed.ind.dependent_taxpayer",
+      "title": "Standard deduction of a taxpayer who can be claimed as a dependent",
+      "trigger": "can_be_claimed_as_dependent",
+      "targets": [
+        "standard_deduction"
+      ],
+      "keywords": [
+        "claimed as a dependent",
+        "parents claim"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "qualified-exceeds-ordinary",
+      "when": "qualified_dividends > ordinary_dividends",
+      "message": "Qualified dividends (line 3a) cannot exceed ordinary dividends (line 3b)."
+    },
+    {
+      "id": "spouse-facts-without-spouse",
+      "when": "filing_status in ['single', 'hoh'] and (spouse_65_or_older or spouse_blind)",
+      "message": "Spouse facts were given but the filing status has no spouse on the return."
+    },
+    {
+      "id": "dependent-claiming-dependents",
+      "when": "can_be_claimed_as_dependent and (qualifying_children_under_17 > 0 or other_dependents > 0)",
+      "message": "A taxpayer who can be claimed as a dependent generally cannot claim dependents; confirm both facts."
+    },
+    {
+      "id": "mfs-spouse-itemizes-but-standard-elected",
+      "when": "filing_status == 'mfs' and spouse_itemizes and deduction_method == 'standard'",
+      "message": "The spouse itemizes, so the standard deduction is zero; electing it has no benefit."
+    },
+    {
+      "id": "both-spouses-se-not-joint",
+      "when": "both_spouses_self_employed and filing_status != 'mfj'",
+      "message": "'Both spouses self-employed' only matters on a joint return."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "example-mfj-two-children",
+  "tax_year": 2024,
+  "question": "Joint return with two children under 17: tax, child tax credit, refund or balance due?",
+  "facts": {
+    "filing_status": "mfj",
+    "wages": 150000,
+    "itemized_deductions": 32000,
+    "qualifying_children_under_17": 2,
+    "federal_withholding": 12000
+  }
+}

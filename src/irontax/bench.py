@@ -1,0 +1,244 @@
+"""Benchmarks: measure IronTax against answers established outside IronTax.
+
+Every case carries evidence for its expected values:
+  {"kind": "source", "source_id": ..., "quote": ...}  the quote must appear in the stored snapshot
+  {"kind": "worked", "derivation": ...}               worked by hand from cited form lines; counted
+                                                      separately so the share of source-proven
+                                                      expectations is always visible
+The full 2024 Tax Table (2,062 rows x 4 statuses) is parsed straight from the IRS booklet.
+"""
+from __future__ import annotations
+
+import json
+import re
+import time
+from decimal import Decimal
+from pathlib import Path
+from typing import Any
+
+from .authority import normalize
+from .engine import evaluate
+from .knowledge import KnowledgeBase, load_knowledge
+from .money import D, to_jsonable
+from .pipeline import resolve
+
+TABLE_STATUSES = ("single", "mfj", "mfs", "hoh")
+STD_2024 = {"single": 14600, "mfj": 29200, "mfs": 14600, "hoh": 21900}  # from rp-2023-34-3.15
+
+
+def parse_tax_table(text: str) -> dict[int, tuple[int, list[int]]]:
+    """Rows of the published Tax Table: {lower: (upper, [single, mfj, mfs, hoh])}."""
+    text = text.split("2024 Tax Computation Worksheet")[0]
+    n = r"(\d{1,3}(?:,\d{3})*)"
+    pat = re.compile(r"^" + r" ".join([n] * 6) + r"$")
+    rows = {}
+    for line in text.splitlines():
+        m = pat.match(line.strip())
+        if m:
+            lo, hi, *taxes = [int(x.replace(",", "")) for x in m.groups()]
+            if hi - lo in (5, 10, 25, 50) and lo < 100000:
+                rows[lo] = (hi, taxes)
+    return rows
+
+
+def tax_table_benchmark(kb: KnowledgeBase) -> dict:
+    """Every row of the 2024 Tax Table, every filing status, through the full engine."""
+    rows = parse_tax_table(kb.store.source_text("irs-i1040tt-2024-raw"))
+    mismatches = []
+    for lo, (hi, taxes) in sorted(rows.items()):
+        ti = Decimal(lo) + Decimal(hi - lo) / 2
+        for status, expected in zip(TABLE_STATUSES, taxes):
+            r = evaluate(kb.registry, 2024, {"filing_status": status, "wages": ti + STD_2024[status]}, ["regular_tax"])
+            got = r.values.get("regular_tax")
+            if got != expected:
+                mismatches.append({"row": f"{lo}-{hi}", "status": status, "expected": expected, "got": to_jsonable(got)})
+    total = len(rows) * len(TABLE_STATUSES)
+    return {"id": "irs-2024-tax-table", "rows": len(rows), "points": total,
+            "matched": total - len(mismatches), "mismatches": mismatches[:20],
+            "source": "irs-i1040tt-2024-raw"}
+
+
+EIC_COLUMNS = [("single", 0), ("single", 1), ("single", 2), ("single", 3), ("mfj", 0), ("mfj", 1), ("mfj", 2), ("mfj", 3)]
+EIC_ELIGIBLE = {"eic_valid_ssn": True, "eic_qualifying_child_of_another": False,
+                "eic_age_25_to_64": True, "eic_main_home_us": True}
+
+
+def parse_eic_table(text: str) -> tuple[dict[int, tuple[int, list]], dict[tuple[int, int], tuple[int, int]]]:
+    """Rows of the published EIC Table and its footnotes.
+
+    rows: {lower: (upper, [8 cells])}, columns as in EIC_COLUMNS; a cell is an int or "*"/"**".
+    notes: {(lower, children): (upper, credit)} for the shortened last rows the footnotes describe.
+    """
+    start = text.index("2024 Earned Income Credit (EIC) Table")
+    end = text.index("you can’t take", text.index("is $66,819 or more")) + 20
+    text = text[start:end]
+    n = r"(\d{1,3}(?:,\d{3})*)"
+    cell = r"(\d{1,3}(?:,\d{3})*|\*\*?)"
+    group = re.compile(n + r"\s+" + n + r"\s+" + r"\s+".join([cell] * 8) + r"(?=\s|$)")
+    rows: dict[int, tuple[int, list]] = {}
+    for line in text.splitlines():
+        for m in group.finditer(line):
+            lo, hi = (int(x.replace(",", "")) for x in m.groups()[:2])
+            if not ((lo == 1 and hi == 50) or (hi - lo == 50 and lo % 50 == 0)):
+                continue
+            cells = [c if c.startswith("*") else int(c.replace(",", "")) for c in m.groups()[2:]]
+            rows[lo] = (hi, cells)
+    kids = {"no": 0, "one": 1, "two": 2, "three": 3}
+    note = re.compile(r"at least \$([\d,]+) but less than \$([\d,]+), and you have (no|one|two|three) qualifying "
+                      r"child(?:ren)? who ha(?:ve|s) (?:a )?valid SSNs?, your credit is \$(\d+)\.")
+    notes = {}
+    for m in note.finditer(normalize(text)):
+        a, b, k, c = m.groups()
+        notes[(int(a.replace(",", "")), kids[k])] = (int(b.replace(",", "")), int(c))
+    return rows, notes
+
+
+def eic_table_benchmark(kb: KnowledgeBase) -> dict:
+    """Every cell of the 2024 EIC Table (single and joint columns, 0-3 children) through the full engine.
+
+    Each row is checked at its lower bound; a starred cell is checked against its footnote at the
+    row's lower bound and just below the completed phaseout amount, and for no credit at that amount."""
+    rows, notes = parse_eic_table(kb.store.source_text("irs-i1040gi-2024-raw"))
+
+    def credit(status: str, kids: int, amount: Decimal):
+        facts = {"filing_status": status, "wages": amount, "eic_qualifying_children": kids, **EIC_ELIGIBLE}
+        return evaluate(kb.registry, 2024, facts, ["earned_income_credit"]).values.get("earned_income_credit")
+
+    points, mismatches = 0, []
+    for lo, (hi, cells) in sorted(rows.items()):
+        for (status, kids), want in zip(EIC_COLUMNS, cells):
+            checks = [(Decimal(lo), want)]
+            if isinstance(want, str):
+                if (lo, kids) not in notes:
+                    mismatches.append({"row": f"{lo}-{hi}", "column": f"{status}/{kids}", "problem": "starred cell without a footnote"})
+                    continue
+                upper, c = notes[(lo, kids)]
+                checks = [(Decimal(lo), c), (Decimal(upper) - Decimal("0.01"), c), (Decimal(upper), 0)]
+            for amount, expected in checks:
+                points += 1
+                got = credit(status, kids, amount)
+                if got != expected:
+                    mismatches.append({"row": f"{lo}-{hi}", "column": f"{status}/{kids}", "amount": to_jsonable(amount),
+                                       "expected": expected, "got": to_jsonable(got)})
+    return {"id": "irs-2024-eic-table", "rows": len(rows), "footnotes": len(notes), "points": points,
+            "matched": points - len(mismatches), "mismatches": mismatches[:20], "source": "irs-i1040gi-2024-raw"}
+
+
+# ---------------------------------------------------------------------------- cases
+def load_cases(cases_dir: Path) -> list[dict]:
+    cases = []
+    for path in sorted(cases_dir.glob("*.json")):
+        for c in json.loads(path.read_text(encoding="utf-8")).get("cases", []):
+            c["_file"] = path.name
+            cases.append(c)
+    return cases
+
+
+def check_evidence(case: dict, kb: KnowledgeBase) -> tuple[str, str]:
+    """Return (kind, problem). kind is 'source' or 'worked'; problem is '' when the evidence holds."""
+    ev = case.get("evidence") or {}
+    kind = ev.get("kind")
+    if kind == "source":
+        sid = ev.get("source_id")
+        if sid not in kb.store.sources:
+            return "source", f"unknown source {sid!r}"
+        quotes = ev["quote"] if isinstance(ev.get("quote"), list) else [ev.get("quote", "")]
+        text = normalize(kb.store.source_text(sid))
+        for q in quotes:
+            if not q or normalize(q) not in text:
+                return "source", f"quote not found in {sid}: {q!r}"
+        return "source", ""
+    if kind == "worked":
+        return ("worked", "") if ev.get("derivation") else ("worked", "worked evidence needs a derivation")
+    return "none", "case has no evidence for its expected values"
+
+
+def run_case(case: dict, kb: KnowledgeBase) -> dict:
+    exp = case.get("expect", {})
+    wp = resolve({"tax_year": case["tax_year"], "facts": case.get("facts", {}), "question": case.get("question", ""),
+                  "id": case["id"]}, kb)
+    concl = {c.name: c for c in wp.conclusions}
+    calc = wp.calculation
+    values = {**calc["values"]}
+    tol = D(exp.get("tolerance", 0))
+    checks: list[dict] = []
+    for name, want in exp.get("values", {}).items():
+        c = concl.get(name)
+        got = c.value if c else None
+        if got is None and name in values:
+            got = D(values[name])
+        ok = got is not None and abs(D(got) - D(want)) <= tol
+        certified = c is not None and c.classification in ("established", "conditional")
+        checks.append({"type": "value", "name": name, "expected": want, "got": to_jsonable(got), "ok": ok,
+                       "certified": certified, "false_certification": bool(certified and not ok)})
+    for name in exp.get("abstain", []):
+        checks.append({"type": "abstain", "name": name, "ok": name in calc["abstained"]})
+    if "missing" in exp:
+        checks.append({"type": "missing", "expected": sorted(exp["missing"]), "got": calc["missing_facts"],
+                       "ok": sorted(exp["missing"]) == calc["missing_facts"]})
+    found_issues = {i["id"] for i in wp.issues}
+    for iid in exp.get("issues", []):
+        checks.append({"type": "issue", "name": iid, "ok": iid in found_issues})
+    if "classification_at_most" in exp:  # e.g. a case with gaps must not come out "established"
+        order = ["established", "conditional", "uncertain", "unsupported"]
+        checks.append({"type": "classification", "expected_at_least": exp["classification_at_most"],
+                       "got": wp.classification,
+                       "ok": order.index(wp.classification) >= order.index(exp["classification_at_most"])})
+    unexpected_abstain = [k for k in calc["abstained"] if k in exp.get("values", {})]
+    return {"id": case["id"], "category": case.get("category", ""), "ok": all(c["ok"] for c in checks),
+            "checks": checks, "unexpected_abstentions": unexpected_abstain,
+            "authorities": [a["id"] for a in wp.authorities], "validation": wp.validation,
+            "inference_calls": wp.inference.get("calls", 0), "conclusions": len(wp.conclusions)}
+
+
+def run(cases_dir: Path, kb: KnowledgeBase | None = None, include_tax_table: bool = True) -> dict:
+    kb = kb or load_knowledge()
+    t0 = time.perf_counter()
+    cases = load_cases(cases_dir)
+    evidence = {"source": 0, "worked": 0, "invalid": []}
+    results = []
+    for case in cases:
+        kind, problem = check_evidence(case, kb)
+        if problem:
+            evidence["invalid"].append({"id": case["id"], "problem": problem})
+            continue
+        evidence[kind] += 1
+        results.append(run_case(case, kb))
+
+    def rate(num, den):
+        return round(num / den, 4) if den else None
+
+    vals = [c for r in results for c in r["checks"] if c["type"] == "value"]
+    abst = [c for r in results for c in r["checks"] if c["type"] == "abstain"]
+    issues = [c for r in results for c in r["checks"] if c["type"] == "issue"]
+    certified = [c for c in vals if c["certified"]]
+    cited = {a for r in results for a in r["authorities"]}
+    problems = kb.store.verify()
+    bad_citations = {a for a in cited if a not in kb.store.authorities or any(a in p for p in problems)}
+    unverified = {a for a in cited if a in kb.store.authorities and not kb.store.get(a).verified}
+    year_checks = [v for r in results for v in r["validation"] if v["check"].startswith("rule ")]
+    metrics = {
+        "cases_run": len(results),
+        "cases_passed": sum(1 for r in results if r["ok"]),
+        "calculation_accuracy": rate(sum(c["ok"] for c in vals), len(vals)),
+        "appropriate_abstention_rate": rate(sum(c["ok"] for c in abst), len(abst)),
+        "unexpected_abstentions": sum(len(r["unexpected_abstentions"]) for r in results),
+        "false_certification_rate": rate(sum(c["false_certification"] for c in vals), len(certified)),
+        "issue_identification_completeness": rate(sum(c["ok"] for c in issues), len(issues)),
+        "citation_validity": rate(len(cited) - len(bad_citations), len(cited)),
+        "unverified_citation_share": rate(len(unverified), len(cited)),
+        "tax_year_applicability": rate(sum(v["ok"] for v in year_checks), len(year_checks)),
+        "deterministic_execution_coverage": 1.0 if results else None,
+        "inference_calls": sum(r["inference_calls"] for r in results),
+        "transaction_dependency_correctness": "not measured (planner benchmarks pending, TODO 8.6)",
+        "evidence": {"source_proven_cases": evidence["source"], "hand_worked_cases": evidence["worked"],
+                     "invalid_cases": evidence["invalid"]},
+    }
+    out = {"metrics": metrics, "cases": results}
+    if include_tax_table:
+        out["tax_table"] = tax_table_benchmark(kb)
+        metrics["tax_table_accuracy"] = rate(out["tax_table"]["matched"], out["tax_table"]["points"])
+        out["eic_table"] = eic_table_benchmark(kb)
+        metrics["eic_table_accuracy"] = rate(out["eic_table"]["matched"], out["eic_table"]["points"])
+    metrics["seconds"] = round(time.perf_counter() - t0, 2)
+    return out
