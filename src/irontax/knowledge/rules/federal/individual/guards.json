@@ -7,13 +7,14 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2025
+      2026
     ],
     "title": "Additional Medicare Tax may apply",
     "authorities": [
       "irc-1401-b-2",
       "f1040s2-2024",
-      "f1040s2-2025"
+      "f1040s2-2025",
+      "f1040s2-2026"
     ],
     "condition": "wages + max(0, net_earnings_from_se) > 125000",
     "provision": "Additional Medicare Tax (Form 8959, Schedule 2 line 11)",
@@ -31,13 +32,14 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2025
+      2026
     ],
     "title": "Net investment income tax may apply",
     "authorities": [
       "irc-1411",
       "f1040s2-2024",
-      "f1040s2-2025"
+      "f1040s2-2025",
+      "f1040s2-2026"
     ],
     "condition": "taxable_interest + ordinary_dividends + max(0, capital_gain_or_loss) > 0 and agi > 125000",
     "provision": "Net investment income tax (Form 8960, Schedule 2 line 12)",
@@ -55,7 +57,7 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2025
+      2026
     ],
     "title": "AMT adjustments or preferences present",
     "authorities": [
@@ -85,7 +87,7 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2025
+      2026
     ],
     "title": "Schedule K-1 income present",
     "authorities": [
@@ -116,13 +118,14 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2025
+      2026
     ],
     "title": "Social security benefits received",
     "authorities": [
       "irc-86",
       "f1040-2024",
-      "f1040-2025"
+      "f1040-2025",
+      "f1040-2026"
     ],
     "inputs": {
       "social_security_benefits": {
@@ -148,13 +151,14 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2025
+      2026
     ],
     "title": "Retirement distributions received",
     "authorities": [
       "irc-72",
       "f1040-2024",
-      "f1040-2025"
+      "f1040-2025",
+      "f1040-2026"
     ],
     "inputs": {
       "retirement_distributions": {
@@ -181,7 +185,7 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2025
+      2026
     ],
     "title": "Marketplace coverage (premium tax credit reconciliation)",
     "authorities": [
@@ -202,6 +206,40 @@
     "affects": [
       "tax_before_credits",
       "total_payments"
+    ]
+  },
+  {
+    "id": "fed.ind.guard.federal_public_benefit",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2026,
+      2026
+    ],
+    "title": "Federal public benefit (Schedule 3-A) may reduce refundable credits",
+    "authorities": [
+      "f1040-2026",
+      "f1040s3a-2026",
+      "i1040gi-2026-s3a"
+    ],
+    "inputs": {
+      "federal_public_benefit_eligible": {
+        "type": "bool",
+        "default": true,
+        "assumption": "You, or your spouse on a joint return, are a U.S. citizen, U.S. national or qualified alien (Schedule 3-A line 8 'Yes')",
+        "description": "You, or your spouse on a joint return, are a U.S. citizen, U.S. national or qualified alien on the date the return is filed (Schedule 3-A line 8)"
+      }
+    },
+    "condition": "decline_actc or (not federal_public_benefit_eligible and earned_income_credit + additional_child_tax_credit + other_refundable_credits > 0)",
+    "provision": "Federal public benefit: refunded portion of certain refundable credits (Schedule 3-A, Form 1040 line 32b)",
+    "message": "From 2026 the refunded part of the EIC, ACTC, refundable AOTC and refundable adoption credit is not paid if neither you nor your spouse is a U.S. citizen, U.S. national or qualified alien, or if you choose not to receive it (Schedule 3-A). Schedule 3-A is not computed (only an IRS draft exists); line 32b is taken as zero.",
+    "todo": "12.18",
+    "affects": [
+      "total_payments",
+      "refund",
+      "amount_owed"
     ]
   }
 ]

@@ -5,8 +5,8 @@
   "kind": "calculation",
   "title": "Self-employment tax and the deduction for one-half of it (Schedule SE Part I)",
   "jurisdiction": "US",
-  "years": [2024, 2025],
-  "authorities": ["f1040sse-2024", "f1040sse-2025", "irc-1401", "irc-1402", "irc-164-f"],
+  "years": [2024, 2026],
+  "authorities": ["f1040sse-2024", "f1040sse-2025", "f1040sse-2026", "irc-1401", "irc-1402", "irc-164-f"],
   "forms": ["Schedule SE (Form 1040)", "Schedule 2 (Form 1040), line 4", "Schedule 1 (Form 1040), line 15"],
   "notes": "Farm income (lines 1a-1b), optional methods (Part II), church employee income (line 5) and Forms 4137/8919 wages (lines 8b-8c) are not modeled. Cents are kept on each line.",
   "inputs": {
@@ -14,7 +14,7 @@
     "both_spouses_self_employed": {"type": "bool", "default": false, "assumption": "Only one spouse has self-employment income", "description": "Married filing jointly and both spouses have self-employment income (each needs a separate Schedule SE)"}
   },
   "params": {
-    "wage_base": {"authority": ["f1040sse-2024", "f1040sse-2025"], "by_year": {"2024": 168600, "2025": 176100}}
+    "wage_base": {"authority": ["f1040sse-2024", "f1040sse-2025", "f1040sse-2026"], "by_year": {"2024": 168600, "2025": 176100, "2026": 184500}}
   },
   "steps": [
     {"name": "line3", "expr": "schedule_c_net_profit if (schedule_c_net_profit == 0 or filing_status != 'mfj' or not both_spouses_self_employed) else unsupported('Two Schedules SE (both spouses self-employed) are not implemented')", "line": "Schedule SE, line 3"},
@@ -25,7 +25,7 @@
     {"name": "line10", "expr": "round_cents(min(line6, line9) * 0.124)", "line": "Schedule SE, line 10"},
     {"name": "line11", "expr": "round_cents(line6 * 0.029)", "line": "Schedule SE, line 11"},
     {"name": "se_tax", "expr": "line10 + line11 if line6 > 0 else 0", "line": "Schedule SE, line 12"},
-    {"name": "se_tax_deduction", "expr": "round_cents(se_tax * 0.50)", "line": "Schedule SE, line 13", "authority": ["f1040sse-2024", "f1040sse-2025", "irc-164-f"]},
+    {"name": "se_tax_deduction", "expr": "round_cents(se_tax * 0.50)", "line": "Schedule SE, line 13", "authority": ["f1040sse-2024", "f1040sse-2025", "f1040sse-2026", "irc-164-f"]},
     {"name": "net_earnings_from_se", "expr": "line6", "line": "Schedule SE, line 6"}
   ],
   "outputs": ["se_tax", "se_tax_deduction", "net_earnings_from_se"]

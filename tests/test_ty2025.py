@@ -122,7 +122,7 @@ def test_validator_requires_an_authority_for_each_year(kb):
     assert "rule x: parameter p has no authority effective for 2025" in problems
 
 
-def test_schedule_1a_issue_is_limited_to_2025(kb):
+def test_schedule_1a_issue_starts_in_2025(kb):
     facts = {"filing_status": "single", "taxpayer_65_or_older": Fact(True)}
     facts = {k: Fact.of(v) for k, v in facts.items()}
     ids25 = {i.id for i in spot_issues(kb.issues, kb.registry, facts, 2025)}

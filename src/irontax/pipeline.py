@@ -113,7 +113,10 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
 
     # 3/4 ── authority and governing rules
     rule_rows = [{**reg.rules[r].summary(), "covers_year": reg.rules[r].covers(year)} for r in result.rules_applied]
-    auth_ids = _unique(result.authorities + [a for g in result.guards_fired for a in g["authorities"]]
+    # A guard that could not be decided (a fact it needs is missing, or a value it reads abstained) is treated
+    # like one that fired: the provision cannot be ruled out, so it is never silently dropped.
+    guards = result.guards_fired + result.guards_undetermined
+    auth_ids = _unique(result.authorities + [a for g in guards for a in g["authorities"]]
                        + [a for e in result.exceptions_applied for a in e["authority"]])
     authorities = [kb.store.get(a).to_dict() for a in auth_ids if a in kb.store.authorities]
     stages.append({"stage": "authority", "detail": f"{len(authorities)} authorities, "
@@ -129,7 +132,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     if assistant is not None:
         reviewer_questions = assistant.challenge(_summary_for_model(case, result, issues))
     stages.append({"stage": "challenge", "detail": f"{sum(1 for c in challenges if not c['ok'])} of "
-                   f"{len(challenges)} checks failed; {len(result.guards_fired)} unsupported provisions may apply"})
+                   f"{len(challenges)} checks failed; {len(result.guards_fired)} unsupported provisions may apply, "
+                   f"{len(result.guards_undetermined)} cannot be ruled out"})
 
     # 9 ── validation
     validation = _validate(kb, year, result, auth_ids)
@@ -149,7 +153,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         level, reasons, conditions = classify(
             abstained=r.abstained.get(t), missing=r.unresolved.get(t, []),
             failed_challenges=[c["detail"] for c in failed if set(c["affects"]) & touched],
-            guards=[g for g in result.guards_fired if set(g["affects"]) & touched],
+            guards=[g for g in guards if set(g["affects"]) & touched],
             conflicts=[c for c in conflicts if set(c["facts"]) & touched],
             unvalidated_rules=[x for x in r.rules_applied if reg.rules[x].status != "validated"],
             assumptions=r.assumptions, unverified_authorities=unverified)
@@ -159,7 +163,15 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     missing = [{"name": n, "description": reg.inputs[n].description if n in reg.inputs else "",
                 "needed_for": sorted(t for t, names in result.unresolved.items() if n in names)}
                for n in result.missing]
+    for g in result.guards_undetermined:
+        for n in g["missing"]:
+            row = next((m for m in missing if m["name"] == n), None)
+            if row is None:
+                row = {"name": n, "description": reg.inputs[n].description if n in reg.inputs else "", "needed_for": []}
+                missing.append(row)
+            row["needed_for"] = sorted(set(row["needed_for"]) | {f"ruling out {g['provision']}"})
     unsupported = ([{"kind": "provision may apply", **g} for g in result.guards_fired]
+                   + [{"kind": "provision cannot be ruled out", **g} for g in result.guards_undetermined]
                    + [{"kind": "abstained", "name": k, "reason": v} for k, v in result.abstained.items()])
     counts = {c: sum(1 for x in conclusions if x.classification == c) for c in LABELS}
     summary = {f"{c}_count": n for c, n in counts.items()}
@@ -178,7 +190,9 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                "model_proposed": to_jsonable(model_facts), "unknown": result.unknown_facts,
                "assumed": to_jsonable(result.assumptions)},
         issues=[{"id": i.id, "title": i.title} for i in issues]
-               + [{"id": g["rule"], "title": g["provision"], "status": "not implemented; may apply"} for g in result.guards_fired],
+               + [{"id": g["rule"], "title": g["provision"], "status": "not implemented; may apply"} for g in result.guards_fired]
+               + [{"id": g["rule"], "title": g["provision"], "status": "not implemented; cannot be ruled out"}
+                  for g in result.guards_undetermined],
         authorities=authorities, rules=rule_rows, missing_facts=missing, conflicts=conflicts,
         calculation=result.to_dict(), alternatives=alternatives, challenges=challenges, validation=validation,
         conclusions=conclusions, classification=overall, escalations=escalations, policy_actions=policy_actions,
@@ -273,6 +287,11 @@ def _escalations(missing, result, failed, conflicts, conclusions, authorities, p
     for g in result.guards_fired:
         out.append({"level": "required", "kind": "unsupported provision",
                     "action": f"A preparer must evaluate {g['provision']} (IronTax TODO {g['todo']}): {g['message']}"})
+    for g in result.guards_undetermined:
+        why = ("facts needed to decide are missing: " + ", ".join(g["missing"])) if g["missing"] else g.get("reason", "")
+        out.append({"level": "required", "kind": "unsupported provision",
+                    "action": f"IronTax cannot rule out {g['provision']} ({why}); a preparer must evaluate it "
+                              f"(IronTax TODO {g['todo']}): {g['message']}"})
     for k, why in result.abstained.items():
         out.append({"level": "required", "kind": "abstention", "action": f"{k}: {why}"})
     for c in failed:

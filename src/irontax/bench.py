@@ -5,8 +5,9 @@ Every case carries evidence for its expected values:
   {"kind": "worked", "derivation": ...}               worked by hand from cited form lines; counted
                                                       separately so the share of source-proven
                                                       expectations is always visible
-The full 2024 and 2025 Tax Tables (2,062 rows x 4 statuses each) and EIC Tables are parsed straight
-from the IRS booklets.
+The full 2024, 2025 and 2026 Tax Tables (2,062 rows x 4 statuses each) and EIC Tables are parsed straight
+from the IRS booklets. The 2026 Tax Table comes from the IRS early-release draft of the 2026 Form 1040
+instructions (the final release was not yet published); the 2026 EIC Table from the final Pub. 596 (2026).
 """
 from __future__ import annotations
 
@@ -25,15 +26,18 @@ from .pipeline import resolve
 
 TABLE_STATUSES = ("single", "mfj", "mfs", "hoh")
 # Basic standard deductions, used only to turn a taxable income into wages: 2024 from rp-2023-34-3.15,
-# 2025 from i1040gi-2025-std (Pub. L. 119-21 amounts).
+# 2025 from i1040gi-2025-std (Pub. L. 119-21 amounts), 2026 from rp-2025-32-4.14.
 STANDARD_DEDUCTION = {2024: {"single": 14600, "mfj": 29200, "mfs": 14600, "hoh": 21900},
-                      2025: {"single": 15750, "mfj": 31500, "mfs": 15750, "hoh": 23625}}
+                      2025: {"single": 15750, "mfj": 31500, "mfs": 15750, "hoh": 23625},
+                      2026: {"single": 16100, "mfj": 32200, "mfs": 16100, "hoh": 24150}}
 STD_2024 = STANDARD_DEDUCTION[2024]
 # Where each year's tables are printed: (source id, text that starts the table, text that ends it).
 TAX_TABLES = {2024: ("irs-i1040tt-2024-raw", "", "2024 Tax Computation Worksheet"),
-              2025: ("irs-i1040gi-2025-raw", "Sample Table", "2025 Tax Computation Worksheet—Line 16")}
+              2025: ("irs-i1040gi-2025-raw", "Sample Table", "2025 Tax Computation Worksheet—Line 16"),
+              2026: ("irs-i1040gi-2026-draft-raw", "Sample Table", "2026 Tax Computation Worksheet—Line 16")}
 EIC_TABLES = {2024: ("irs-i1040gi-2024-raw", "2024 Earned Income Credit (EIC) Table", "is $66,819 or more"),
-              2025: ("irs-i1040gi-2025-raw", "2025 Earned Income Credit (EIC) Table", "is $68,675 or more")}
+              2025: ("irs-i1040gi-2025-raw", "2025 Earned Income Credit (EIC) Table", "is $68,675 or more"),
+              2026: ("irs-p596-2026-raw", "Your credit is– Your credit is–", "is $70,244 or more")}
 
 
 def parse_tax_table(text: str, start: str = "", end: str = "2024 Tax Computation Worksheet") -> dict[int, tuple[int, list[int]]]:
@@ -254,9 +258,10 @@ def run(cases_dir: Path, kb: KnowledgeBase | None = None, include_tax_table: boo
         metrics["tax_table_accuracy"] = rate(out["tax_table"]["matched"], out["tax_table"]["points"])
         out["eic_table"] = eic_table_benchmark(kb, 2024)
         metrics["eic_table_accuracy"] = rate(out["eic_table"]["matched"], out["eic_table"]["points"])
-        out["tax_table_2025"] = tax_table_benchmark(kb, 2025)
-        metrics["tax_table_2025_accuracy"] = rate(out["tax_table_2025"]["matched"], out["tax_table_2025"]["points"])
-        out["eic_table_2025"] = eic_table_benchmark(kb, 2025)
-        metrics["eic_table_2025_accuracy"] = rate(out["eic_table_2025"]["matched"], out["eic_table_2025"]["points"])
+        for year in (2025, 2026):
+            for name, bench in (("tax_table", tax_table_benchmark), ("eic_table", eic_table_benchmark)):
+                key = f"{name}_{year}"
+                out[key] = bench(kb, year)
+                metrics[f"{key}_accuracy"] = rate(out[key]["matched"], out[key]["points"])
     metrics["seconds"] = round(time.perf_counter() - t0, 2)
     return out

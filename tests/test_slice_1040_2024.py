@@ -124,7 +124,7 @@ def test_guards(kb):
 
 
 def test_other_years_abstain(kb):
-    for year in (2023, 2026):
+    for year in (2023, 2027):
         r = evaluate(kb.registry, year, {"filing_status": "single", "wages": 1}, ["total_tax"])
         assert "total_tax" in r.abstained
 

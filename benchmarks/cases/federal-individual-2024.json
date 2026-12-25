@@ -271,9 +271,9 @@
    "notes": "29,200 + 3 x 1,550 = 33,850"
   },
   {
-   "id": "abstain-ty2026",
+   "id": "abstain-ty2027",
    "category": "abstention",
-   "tax_year": 2026,
+   "tax_year": 2027,
    "facts": {
     "filing_status": "single",
     "wages": 50000
@@ -287,7 +287,7 @@
    },
    "evidence": {
     "kind": "worked",
-    "derivation": "No TY2026 parameters are in the knowledge base (Rev. Proc. 2025-32 is not snapshotted, TODO 12.2); Pub. L. 119-21 changes the rate brackets and other amounts from 2026, so 2025 figures must not be carried forward."
+    "derivation": "No TY2027 parameters are in the knowledge base: the rules cover 2024-2026 only, and inflation-adjusted amounts change every year, so 2026 figures must not be carried forward."
    }
   },
   {

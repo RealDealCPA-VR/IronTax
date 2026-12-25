@@ -60,7 +60,7 @@ def test_missing_facts_escalated(kb):
 
 
 def test_abstention_is_unsupported(kb):
-    wp = resolve({"tax_year": 2026, "facts": {"filing_status": "single", "wages": 50000}}, kb)
+    wp = resolve({"tax_year": 2027, "facts": {"filing_status": "single", "wages": 50000}}, kb)
     assert wp.classification == "unsupported"
     assert all(c.value is None for c in wp.conclusions)
 
@@ -128,3 +128,36 @@ def test_policies(kb):
 
 def test_record_client_decisions_skips_empty():
     assert record_client_decisions([{"decision": ""}, {"decision": "x"}])[0]["decision"] == "x"
+
+
+def test_undetermined_guard_is_reported_not_dropped(kb):
+    """A guard that cannot be decided (its fact is missing) makes the affected conclusions uncertain."""
+    import dataclasses
+
+    from irontax.rules import Registry, parse_rule
+    guard = parse_rule({"id": "test.guard.undecided", "kind": "guard", "version": "1", "status": "validated",
+                        "years": [2024, 2024], "authorities": ["f1040-2024"], "provision": "Test provision",
+                        "message": "not built", "todo": "0.0", "affects": ["agi"],
+                        "inputs": {"test_guard_fact": {"type": "bool", "description": "Does the test provision apply?"}},
+                        "condition": "test_guard_fact"})
+    registry = Registry(list(kb.registry.rules.values()) + [guard])
+    registry.bind_authorities(kb.store.authorities)
+    kb2 = dataclasses.replace(kb, registry=registry)
+    facts = complete_facts(kb2, filing_status="single", wages=120000)
+    facts.pop("test_guard_fact", None)
+
+    wp = resolve({"tax_year": 2024, "facts": facts}, kb2)
+    c = by_name(wp)
+    assert c["agi"].classification == "uncertain"
+    assert any("cannot be ruled out (missing test_guard_fact): Test provision" in r for r in c["agi"].reasons)
+    assert c["total_income"].classification == "established"  # not in the guard's "affects"
+    assert {"name": "test_guard_fact", "description": "Does the test provision apply?",
+            "needed_for": ["ruling out Test provision"]} in wp.missing_facts
+    assert any(u["kind"] == "provision cannot be ruled out" and u["rule"] == "test.guard.undecided" for u in wp.unsupported)
+    assert any(i["id"] == "test.guard.undecided" and "cannot be ruled out" in i["status"] for i in wp.issues)
+    assert any(e["kind"] == "unsupported provision" and "cannot rule out Test provision" in e["action"]
+               for e in wp.escalations)
+
+    facts["test_guard_fact"] = {"value": False, "source": "client_statement", "ref": "organizer"}
+    wp = resolve({"tax_year": 2024, "facts": facts}, kb2)
+    assert by_name(wp)["agi"].classification == "established" and not wp.unsupported

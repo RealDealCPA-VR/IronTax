@@ -1,47 +1,161 @@
 # IronTax
 
-A local-first tax reasoning engine. It calculates with a full trace, cites only authority it can
-quote from a stored source, classifies every conclusion, and says plainly what it cannot do.
+**A tax engine that shows its work, cites its sources, and says so when it doesn't know.**
+
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab)
+![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
+![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
+![benchmark](https://img.shields.io/badge/benchmark-83%2F83-brightgreen)
+![offline](https://img.shields.io/badge/runs-fully%20offline-555)
+
+Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
+it, the official text behind every figure (quoted from a stored, hashed copy of the IRS document), a
+classification of how far you can rely on it, and a list of what a preparer still has to check. When it
+can't do something, it says so. It does not guess.
+
+* 🧾 **Every figure has a source.** No amount, citation or quote enters the knowledge base from memory.
+  Each one is quoted from an official document stored with its SHA-256, and re-verified on every run.
+* 🔍 **Every result has a trace.** Each step names its form line, its expression, its value and its authority.
+* ⚖️ **Every conclusion is classified:** *established*, *conditional*, *uncertain* or *unsupported*, with the reasons.
+* 🛑 **No silent gaps.** A provision that isn't built yet is a *guard*. If it may apply, or can't be ruled
+  out, the affected results are marked and a preparer escalation is raised. Where a different method is
+  required, the engine abstains instead of guessing.
+* 🧪 **Proven against the published tables.** Every row of the IRS Tax Table and every cell of the EIC Table,
+  for every supported year, is re-run through the full engine on every benchmark run.
+* 🔌 **Zero runtime dependencies.** Pure Python standard library, fully offline. CLI, Python SDK, MCP
+  server, REST API and a local GUI.
+
+## By the numbers
+
+| | |
+|---|---|
+| IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
+| EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
+| Benchmark cases (expected values from outside the engine) | **83 / 83**, false certification **0.0** |
+| Authority excerpts verified against stored sources | **104 / 104**, 0 unverified |
+| Official source snapshots, hash-checked | **63** |
+| Tests | **184** passing |
+| Language-model calls needed | **0** |
+
+## See it work
+
+A 2026 joint return with two children, $98,000 in wages and $1,500 given to charity without itemizing:
+
+```
+$ irontax calc --year 2026 --target total_tax --target refund --trace \
+    --facts '{"filing_status":"mfj","wages":98000,"federal_withholding":6100,
+              "qualifying_children_under_17":2,"taxpayer_valid_ssn":true,
+              "nonitemizer_cash_contributions":1500}'
+total_tax: 2823
+refund: 3277
+
+trace (excerpt):
+  fed.ind.charitable_nonitemizer Form 1040, line 12f: min(nonitemizer_cash_contributions, nonitemizer_charitable_cap['mfj' if filing_status == 'mfj' else 'other']) = 1500
+  fed.ind.taxable_income Form 1040, line 15: max(0, agi - deduction - charitable_deduction_12f - qbi - schedule_1a) = 64300
+  fed.ind.regular_tax Form 1040, line 16: ... = 7223
+  fed.ind.total_tax Form 1040, line 22: max(0, tax_before_credits - nonrefundable_credits) = 2823
+  fed.ind.total_tax Form 1040, line 34: max(0, total_payments - total_tax) = 3277
+```
+
+`irontax resolve` turns a case into a full **work product**. Here a 2024 joint return with $150,000 of
+wages comes back *not releasable*, and the work product says why:
+
+```
+| total_tax  | $12,066 | Uncertain or dependent on additional facts |
+| amount_owed| $66     | Uncertain or dependent on additional facts |
+
+- [required] unsupported provision: A preparer must evaluate Additional Medicare Tax (Form 8959,
+  Schedule 2 line 11) (IronTax TODO 12.6): Wages plus self-employment earnings exceed $125,000, ...
+- [recommended] confirm conditions: Confirm 23 stated conditions with the client.
+```
+
+The work product also contains the cited authorities with their verification status, an independent
+re-computation that the result must survive, the elections the client could make, and the full trace.
+
+## How it thinks
 
 * **Forward (compliance):** facts → issues → governing rules → traced calculation → authority →
-  independent challenge → validation → classified conclusions and escalations (a *work product*).
+  independent challenge → validation → classified conclusions and escalations.
 * **Backward (planning):** an objective → permitted elections and actions, each simulated by the
-  engine, ranked, and always reported as **proposed**, never as completed. Steps are ordered by
+  engine, ranked, and always reported as **proposed**, never as done. Steps are ordered by
   prerequisites and deadlines. Filing due dates come from the case's `calendar`, never guessed,
   and a step whose deadline has passed (`as_of`) is rejected.
 
-IronTax runs fully offline on the Python standard library. A language model is optional and can
-only propose facts (with quotes checked against the text), point at catalog issues and raise
-reviewer questions. It never computes tax and never certifies a result.
+A language model is **optional** and kept on a short leash. It can propose facts (its quotes are checked
+against the case text), point to issues in the catalog and raise reviewer questions. It never
+computes tax and never certifies a result.
 
 ## What it covers today
 
-**Federal individual income tax, tax years 2024 and 2025**, as a first vertical slice: Form 1040 income and
-AGI (including line 7 / 7a capital gain or loss within the §1211(b) limit), Schedule SE, standard or itemized
-deduction (amount supplied), Tax Table, Tax Computation Worksheet and the Qualified Dividends and Capital
-Gain Tax Worksheet, child tax credit and ACTC (Schedule 8812 Parts I and II-A), earned income credit
-(eligibility steps, Worksheets A and B, the EIC Table method), total tax, refund or balance due.
+**Federal individual income tax (Form 1040), tax years 2024, 2025 and 2026.** One rule per provision,
+with year-keyed parameters. A return cites only the authorities in effect for its year.
 
-For 2025 the amounts come from Rev. Proc. 2024-40 and the 2025 forms and instructions, with the
-Pub. L. 119-21 (July 4, 2025) changes: the higher standard deduction ($15,750 / $31,500 / $23,625), the
-$2,200 child tax credit with its new filer SSN requirement, and Schedule 1-A (qualified tips, qualified
-overtime, car loan interest and the enhanced deduction for seniors). The qualifying amounts on Schedule 1-A
-are entered by the preparer; IronTax computes the limits, the MAGI phaseouts and the senior deduction.
+| | 2024 | 2025 | 2026 |
+|---|---|---|---|
+| Amounts from | Rev. Proc. 2023-34 | Rev. Proc. 2024-40 + Pub. L. 119-21 | Rev. Proc. 2025-32 + Pub. L. 119-21 |
+| Standard deduction (single / MFJ / HOH) | $14,600 / $29,200 / $21,900 | $15,750 / $31,500 / $23,625 | $16,100 / $32,200 / $24,150 |
+| Child tax credit | $2,000 | $2,200, filer SSN required | $2,200, filer SSN required |
+| Schedule 1-A (tips, overtime, car-loan interest, seniors) | — | ✓ | ✓ |
+| Line 12f charitable deduction for non-itemizers | — | — | ✓ (up to $1,000 / $2,000 joint, included when deciding whether to itemize) |
+| Tax Table / EIC Table match | 100% / 100% | 100% / 100% | 100% / 100% |
 
-Provisions it does not implement yet are *guards*: when one may apply (NIIT, Additional Medicare Tax,
-AMT, K-1s, Social Security benefits, retirement distributions, PTC), the affected conclusions are marked
-**uncertain** and a preparer escalation is raised. Where a different method is required (Schedule D Tax
-Worksheet, Form 2555, Form 8615, Pub. 596 Worksheet 1, Schedule 8812 Part II-B, and a 2025 child tax
-credit claimed by a filer without a valid SSN) the engine abstains. Other years (2023 and earlier, 2026
-and later) abstain.
+All three years include:
+* **Income and AGI:** wages, interest, dividends, capital gain or loss on line 7 within the §1211(b) limit.
+* **Self-employment tax:** Schedule SE, with each year's Social Security wage base.
+* **Deduction:** standard or itemized (the itemized amount is supplied, not computed).
+* **Tax:** the Tax Table, the Tax Computation Worksheet, and the Qualified Dividends and Capital Gain Tax Worksheet.
+* **Child credits:** child tax credit, credit for other dependents and ACTC (Schedule 8812 Parts I and II-A).
+* **Earned income credit:** eligibility steps, Worksheets A and B, and the EIC Table method.
+* **Bottom line:** total tax, refund or balance due.
 
-The authoritative list is generated from the rule registry, never written by hand:
-[docs/CAPABILITIES.md](docs/CAPABILITIES.md). The work queue is [TODO.md](TODO.md).
+**What it does when it can't compute something:**
+* **Guards.** When a provision IronTax doesn't implement yet may apply (NIIT, Additional Medicare Tax, AMT,
+  K-1s, Social Security benefits, retirement distributions, PTC, and from 2026 the Schedule 3-A federal
+  public benefit rule), the affected results become **uncertain** and a preparer escalation is raised. The
+  same happens when a guard can't be decided because a fact is missing: the missing fact is listed and the
+  provision is reported as "cannot be ruled out".
+* **Abstention.** Where a different method is required, the engine abstains: the Schedule D Tax Worksheet,
+  Form 2555, Form 8615, Pub. 596 Worksheet 1, Schedule 8812 Part II-B, and, from 2025, a child tax credit
+  claimed by a filer without a valid SSN. Years before 2024 and after 2026 also abstain.
+* **2026 drafts.** The final 2026 Form 1040 instructions are not published yet. Every 2026 amount comes from
+  a final document. The Tax Table, the worksheet layouts and the Schedule 3-A text come from the IRS
+  early-release draft. They are cited as `form_draft` authorities, ranked below final forms, until the
+  final release replaces them (TODO 12.19).
 
-Every figure in the knowledge base comes from an official document stored under
-`src/irontax/knowledge/sources/` with the SHA-256 of the original file. Verified excerpts are checked
-against those snapshots on every run (`irontax authorities verify`). Statute records not yet
-snapshotted are marked *unverified*, and conclusions that rest on them are at most *conditional*.
+The full list of capabilities is generated from the rule registry, never written by hand:
+[docs/CAPABILITIES.md](docs/CAPABILITIES.md). The work queue is [TODO.md](TODO.md), and the reasoning
+behind the design choices is in [docs/DECISIONS.md](docs/DECISIONS.md).
+
+## Conclusions are classified
+
+| Class | Meaning |
+|---|---|
+| **established** | Validated rules, verified authority and stated facts, with nothing open |
+| **conditional** | Holds if the stated assumptions hold (for example a default fact the client hasn't confirmed), or relies on authority not yet verified against a stored source |
+| **uncertain** | Facts are missing or conflict, a provision IronTax doesn't implement may apply or can't be ruled out, or a rule isn't validated |
+| **unsupported** | IronTax abstained (unsupported year or method), or an independent challenge contradicted the result |
+
+The most serious problem decides the class. Firm policies (`knowledge/policies/`) decide what blocks
+release and what needs review. A client's acknowledgment is recorded, but it never upgrades a class.
+
+## The chain of trust
+
+```
+official document ──► knowledge/sources/  (text + SHA-256 of the original bytes)    irontax sources check
+        │
+        ▼
+authority record   ──► an exact quote, a locator, a type and rank, years in effect   irontax authorities verify
+        │
+        ▼
+rule (JSON IR)     ──► parameters and steps, each citing its authorities             irontax rules validate
+        │
+        ▼
+benchmark case     ──► expected values from the source or worked by hand, never     irontax bench
+                       from running IronTax
+```
+
+An omitted fact that has a default is recorded as an **assumption** and shown to the reviewer. An omitted
+fact without a default is reported as missing. Nothing is guessed.
 
 ## Install
 
@@ -115,18 +229,6 @@ Tools: `irontax_fact_schema`, `irontax_calculate`, `irontax_resolve`, `irontax_p
 single-page GUI at `/`. Endpoints: `GET /api/health | capabilities | facts | rules | rules/<id> | authorities/<id>`,
 `POST /api/calculate | resolve | plan`.
 
-## Conclusions are classified
-
-| Class | Meaning |
-|---|---|
-| established | Supported by verified authority and stated facts, nothing open |
-| conditional | Holds if stated assumptions, elections or unverified authority hold |
-| uncertain | A provision IronTax does not implement may change it, facts conflict, or a check failed |
-| unsupported | Cannot be reached: missing facts, an unsupported year, or an abstention |
-
-Firm policies (`knowledge/policies/`) decide what blocks release and what needs review. A client's
-acknowledgment is recorded but never changes a classification.
-
 ## Optional language model
 
 ```
@@ -147,11 +249,18 @@ IRONTAX_ALLOW_REMOTE=1 irontax resolve case.json --model anthropic              
 
 ## Benchmarks
 
-`benchmarks/cases/` holds cases whose expected values come from outside the engine: quoted from a
-stored IRS source (checked against the snapshot) or hand-worked with the derivation written down.
-`irontax bench` reports calculation accuracy, appropriate abstention, false certification, issue
-coverage, citation validity, tax-year applicability and inference calls, and re-checks every row of
-the 2024 and 2025 IRS Tax Tables and every cell of the 2024 and 2025 EIC Tables through the full engine.
+`benchmarks/cases/` holds cases whose expected values come from outside the engine: quoted from a stored
+IRS source (and checked against that snapshot), or worked by hand with the derivation written down.
+`irontax bench` reports:
+* calculation accuracy and appropriate abstention;
+* false certification;
+* issue coverage;
+* citation validity and tax-year applicability;
+* inference calls.
+
+It also re-runs every row of the 2024, 2025 and 2026 IRS Tax Tables and every cell of the 2024, 2025 and
+2026 EIC Tables through the full engine. The 2026 Tax Table comes from the IRS draft instructions, and the
+2026 EIC Table from the final Pub. 596. A full run takes about 25 seconds.
 
 ## Layout
 
@@ -172,5 +281,5 @@ benchmarks/  docs/  examples/  tests/
 
 Contributors and agents: read [CLAUDE.md](CLAUDE.md) before adding anything to `knowledge/`.
 
-IronTax supports professional judgment and does not replace it. Nothing it produces is tax advice
-until a qualified preparer has reviewed it.
+> IronTax supports professional judgment and does not replace it. Nothing it produces is tax advice
+> until a qualified preparer has reviewed it.

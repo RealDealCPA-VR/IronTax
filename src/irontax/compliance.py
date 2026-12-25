@@ -69,7 +69,11 @@ def classify(*, abstained: str | None, missing: list[str], failed_challenges: li
             reasons.append("missing facts: " + ", ".join(missing))
             level = "uncertain"
         for g in guards:
-            reasons.append(f"not implemented but may apply: {g['provision']}")
+            if "missing" in g:  # an undetermined guard: the facts or values needed to rule it out are absent
+                why = ("missing " + ", ".join(g["missing"])) if g["missing"] else g.get("reason", "")
+                reasons.append(f"not implemented and cannot be ruled out ({why}): {g['provision']}")
+            else:
+                reasons.append(f"not implemented but may apply: {g['provision']}")
             level = "uncertain"
         for c in conflicts:
             reasons.append(f"conflicting facts: {c['message']}")

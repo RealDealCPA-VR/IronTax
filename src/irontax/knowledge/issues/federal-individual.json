@@ -24,12 +24,13 @@
     },
     {
       "id": "fed.ind.deduction",
-      "title": "Standard deduction or itemized deductions",
+      "title": "Standard deduction or itemized deductions (and, from 2026, the line 12f charitable deduction)",
       "trigger": "true",
       "targets": [
         "standard_deduction",
         "deduction",
-        "uses_itemized"
+        "uses_itemized",
+        "charitable_deduction_12f"
       ],
       "alternatives": [
         {
@@ -44,7 +45,9 @@
       "keywords": [
         "standard deduction",
         "itemize",
-        "schedule a"
+        "schedule a",
+        "charitable",
+        "line 12f"
       ]
     },
     {
@@ -146,7 +149,7 @@
       "title": "Additional deductions on Schedule 1-A: qualified tips, overtime, car loan interest, seniors (from 2025)",
       "years": [
         2025,
-        2025
+        2026
       ],
       "trigger": [
         "qualified_tips > 0",

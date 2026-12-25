@@ -50,6 +50,9 @@ def cmd_calc(args) -> int:
         lines.append("missing facts: " + ", ".join(res.missing))
     for g in res.guards_fired:
         lines.append(f"not implemented but may apply: {g['provision']}")
+    for g in res.guards_undetermined:
+        why = ("missing " + ", ".join(g["missing"])) if g["missing"] else g.get("reason", "")
+        lines.append(f"not implemented and cannot be ruled out ({why}): {g['provision']}")
     if args.trace:
         lines += ["", "trace:"] + [f"  {s.rule} {s.line or s.step}: {s.expr} = {to_jsonable(s.result)}" for s in res.trace]
     _out(d, args.json, "\n".join(lines))

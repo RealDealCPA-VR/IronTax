@@ -806,5 +806,19 @@
       "If line 16 is a loss, enter here and on Form 1040, 1040-SR, or 1040-NR, line 7, the smaller of:"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i1040gi-2024-file",
+    "citation": "2024 Instructions for Form 1040, When and Where Should You File?",
+    "title": "Due date of the 2024 Form 1040",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1040gi-2024-raw",
+    "locator": "When and Where Should You File?",
+    "excerpts": [
+      "File Form 1040 or 1040-SR by April 15, 2025."
+    ],
+    "verification": "verified"
   }
 ]

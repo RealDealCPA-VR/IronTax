@@ -37,6 +37,7 @@ AUTHORITY_TYPES: dict[str, tuple[int, bool]] = {
     "district_court": (40, False),
     "form": (30, False),  # forms and their instructions are procedural, not substantive authority
     "form_instructions": (30, False),
+    "form_draft": (25, False),  # an IRS early-release draft ("not for filing"): replace with the final release
     "publication": (20, False),
     "private_letter_ruling": (10, False),  # no precedential value (IRC §6110(k)(3))
 }

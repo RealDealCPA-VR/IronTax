@@ -143,7 +143,11 @@ Global acceptance rules (apply to every task):
   (every federal individual rule covers 2024–2025; Schedule 1-A computed from preparer-entered qualifying
   amounts on lines 6, 14c and 23; 2025 Tax Table 8,248/8,248 and EIC Table 10,998/10,998; a 2025 CTC claimed by a
   filer without a valid SSN abstains, because the ODC treatment of those children is not modeled)
-- [ ] 12.2 TY2026 parameters (Rev. Proc. 2025-32)
+- [x] 12.2 TY2026 parameters (Rev. Proc. 2025-32)
+  (every federal individual rule covers 2024–2026; all amounts from the final Rev. Proc. 2025-32, Pub. L. 119-21 and
+  the final 2026 forms and Pub. 596; new line 12f charitable deduction for non-itemizers; Schedule 1-A extended to
+  2026; 2026 Tax Table 8,248/8,248 (from the IRS draft instructions) and EIC Table 11,256/11,256 (final Pub. 596);
+  Schedule 3-A is a guard (12.18); draft-sourced records are typed `form_draft` (12.19))
 - [ ] 12.3 Schedule A itemized deductions (SALT cap by year, medical 7.5% floor, mortgage interest limits, charitable limits)
 - [~] 12.4 Qualified Dividends and Capital Gain Tax Worksheet; Schedule D / Form 8949; holding periods; §1211 loss limit and carryforward
   (done: the worksheet, line 7 in total income, the §1211(b) limit check, abstention for the Schedule D Tax Worksheet;
@@ -161,6 +165,10 @@ Global acceptance rules (apply to every task):
 - [ ] 12.15 Foreign Earned Income Tax Worksheet (Form 2555) — the engine abstains when `files_form_2555` is true
 - [ ] 12.16 Other Form 1040 line 16 taxes (Form 8814, Form 4972, section 962, education credit recapture, Form 8621)
 - [ ] 12.17 Pub. 596 Worksheet 1 (EIC investment income with rents, royalties, passive activities, Form 8814, Form 4797)
+- [ ] 12.18 Schedule 3-A (2026): federal public benefit — the refunded part of the EIC, ACTC, refundable AOTC and
+  refundable adoption credit (Form 1040 line 32b); a guard flags it until the final form is published
+- [ ] 12.19 Replace the 2026 IRS early-release drafts (Form 1040 instructions, Schedule 8812 instructions,
+  Schedule 3-A) with the final releases, re-verify the `form_draft` records and re-run `irontax bench`
 
 ## Phase 13 — Business, entity, and property coverage
 
@@ -225,3 +233,14 @@ Global acceptance rules (apply to every task):
   and Schedule 1-A (tips, overtime, car loan interest, seniors). The 2025 Tax Table (8,248 values) and EIC Table
   (10,998 points) match in full; 56/56 benchmark cases (20 for 2025); the abstention case moved to TY2026.
   Next: TY2026 (12.2, Rev. Proc. 2025-32), Schedule A with the 2025 SALT cap (12.3).
+- **2026-12-25 (TY2026):** TY2026 (12.2). Snapshots of Rev. Proc. 2025-32, the final 2026 Form 1040 and Schedules 1,
+  1-A, 2, 8812, D, EIC and SE, Pub. 596 (2026), and three IRS early-release drafts (2026 Form 1040 instructions,
+  Schedule 8812 instructions, Schedule 3-A); 27 authority records, plus "when to file" records for 2024–2026. Every
+  federal individual rule covers 2024–2026. New for 2026: the line 12f charitable deduction for non-itemizers
+  (Pub. L. 119-21 §70424) counted in the itemize-or-not choice; Form 1040 lines 13a/13b swapped; Schedule 1-A from the
+  final 2026 form; a guard for Schedule 3-A (12.18). Drafts are a new authority type, `form_draft`, ranked below
+  final forms. The 2026 Tax Table (8,248 values) and EIC Table (11,256 points) match in full; 83/83 benchmark
+  cases (27 for 2026); the abstention case moved to TY2027.
+  Fixed in the same pass: the pipeline dropped guards it could not decide (`guards_undetermined`); they now make
+  the affected conclusions uncertain, list their missing facts and raise an escalation. 184 tests pass.
+  Next: final 2026 instructions (12.19), Schedule A with the SALT cap (12.3).

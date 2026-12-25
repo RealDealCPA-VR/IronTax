@@ -670,5 +670,19 @@
     ],
     "verification": "verified",
     "notes": "The PDF drops the 'fi' ligature in some lines ('married ling jointly'), so those quotes stop before the broken word."
+  },
+  {
+    "id": "i1040gi-2025-file",
+    "citation": "2025 Instructions for Form 1040, When and Where Should You File?",
+    "title": "Due date of the 2025 Form 1040",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1040gi-2025-raw",
+    "locator": "When and Where Should You File?",
+    "excerpts": [
+      "File Form 1040 or 1040-SR by April 15, 2026."
+    ],
+    "verification": "verified"
   }
 ]

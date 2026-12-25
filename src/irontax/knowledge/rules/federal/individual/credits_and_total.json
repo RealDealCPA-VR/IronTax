@@ -8,15 +8,18 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2025
+      2026
     ],
     "authorities": [
       "f1040s8-2024",
       "f1040s8-2025",
+      "f1040s8-2026",
       "i1040s8-2024",
       "i1040s8-2025",
+      "i1040s8-2026",
       "rp-2023-34-3.05",
       "rp-2024-40-3.05",
+      "rp-2025-32-4.05",
       "irc-24",
       "pl-119-21-70104"
     ],
@@ -28,9 +31,9 @@
     "documentation": [
       "For each qualifying child: under age 17 at the end of the tax year, claimed as your dependent, with the required social security number (Schedule 8812 instructions)",
       "For each other dependent: identification and dependency support",
-      "From 2025: a valid social security number for you, or for at least one spouse on a joint return (2025 Schedule 8812 instructions)"
+      "From 2025: a valid social security number for you, or for at least one spouse on a joint return (Schedule 8812 instructions)"
     ],
-    "notes": "Line 13 uses Form 1040 line 16 minus Schedule 3 nonrefundable credits as Credit Limit Worksheet A; Credit Limit Worksheet B and Part II-B (three or more children) are not implemented: Part II-B makes the engine abstain. From 2025 the CTC and ACTC also require a valid SSN for the filer (one spouse on a joint return); when that test fails the engine abstains, because whether those children then count for the credit for other dependents is not modeled.",
+    "notes": "Line 13 uses Form 1040 line 16 minus Schedule 3 nonrefundable credits as Credit Limit Worksheet A; Credit Limit Worksheet B and Part II-B (three or more children) are not implemented: Part II-B makes the engine abstain. From 2025 the CTC and ACTC also require a valid SSN for the filer (one spouse on a joint return); when that test fails (2025 and later) the engine abstains, because whether those children then count for the credit for other dependents is not modeled.",
     "inputs": {
       "qualifying_children_under_17": {
         "type": "count",
@@ -48,7 +51,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No excluded Puerto Rico income or Form 2555 / Form 4563 amounts",
-        "description": "Excluded Puerto Rico income, Form 2555 lines 45 and 50, and Form 4563 line 15 (Schedule 8812 line 2d; Schedule 1-A line 2e for 2025)"
+        "description": "Excluded Puerto Rico income, Form 2555 lines 45 and 50, and Form 4563 line 15 (Schedule 8812 line 2d; Schedule 1-A line 2e from 2025)"
       },
       "schedule3_nonrefundable_credits": {
         "type": "money",
@@ -60,7 +63,7 @@
         "type": "bool",
         "default": false,
         "election": true,
-        "description": "Elect not to claim the additional child tax credit (Schedule 8812 line 15 for 2024; the Form 1040 line 28 check box for 2025)"
+        "description": "Elect not to claim the additional child tax credit (Schedule 8812 line 15 for 2024; the Form 1040 line 28 check box for 2025). For 2026 the choice moves to Schedule 3-A line 7 and gives up the refunded part of every credit listed there; IronTax flags it (guard fed.ind.guard.federal_public_benefit)"
       },
       "taxpayer_valid_ssn": {
         "type": "bool",
@@ -76,29 +79,35 @@
         "authority": [
           "f1040s8-2024",
           "f1040s8-2025",
+          "f1040s8-2026",
           "pl-119-21-70104"
         ],
         "by_year": {
           "2024": 2000,
-          "2025": 2200
+          "2025": 2200,
+          "2026": 2200
         }
       },
       "odc_per_dependent": {
         "authority": [
           "f1040s8-2024",
-          "f1040s8-2025"
+          "f1040s8-2025",
+          "f1040s8-2026"
         ],
         "by_year": {
           "2024": 500,
-          "2025": 500
+          "2025": 500,
+          "2026": 500
         }
       },
       "phaseout_threshold": {
         "authority": [
           "f1040s8-2024",
           "f1040s8-2025",
+          "f1040s8-2026",
           "i1040s8-2024",
-          "i1040s8-2025"
+          "i1040s8-2025",
+          "i1040s8-2026"
         ],
         "by_year": {
           "2024": {
@@ -108,6 +117,10 @@
           "2025": {
             "mfj": 400000,
             "other": 200000
+          },
+          "2026": {
+            "mfj": 400000,
+            "other": 200000
           }
         }
       },
@@ -115,23 +128,28 @@
         "authority": [
           "rp-2023-34-3.05",
           "rp-2024-40-3.05",
+          "rp-2025-32-4.05",
           "f1040s8-2024",
-          "f1040s8-2025"
+          "f1040s8-2025",
+          "f1040s8-2026"
         ],
         "by_year": {
           "2024": 1700,
-          "2025": 1700
+          "2025": 1700,
+          "2026": 1700
         }
       },
       "filer_ssn_required": {
         "authority": [
           "irc-24",
           "pl-119-21-70104",
-          "i1040s8-2025"
+          "i1040s8-2025",
+          "i1040s8-2026"
         ],
         "by_year": {
           "2024": false,
-          "2025": true
+          "2025": true,
+          "2026": true
         }
       }
     },
@@ -143,19 +161,23 @@
         "authority": [
           "f1040s8-2024",
           "f1040s8-2025",
+          "f1040s8-2026",
           "i1040s8-2024",
-          "i1040s8-2025"
+          "i1040s8-2025",
+          "i1040s8-2026"
         ]
       },
       {
         "name": "ctc_children",
-        "expr": "qualifying_children_under_17 if (qualifying_children_under_17 == 0 or not filer_ssn_required or taxpayer_valid_ssn or (filing_status == 'mfj' and spouse_valid_ssn)) else unsupported('Neither you nor your spouse has a valid SSN: the 2025 CTC and ACTC are not allowed, and whether the children count for the credit for other dependents is not modeled')",
+        "expr": "qualifying_children_under_17 if (qualifying_children_under_17 == 0 or not filer_ssn_required or taxpayer_valid_ssn or (filing_status == 'mfj' and spouse_valid_ssn)) else unsupported('Neither you nor your spouse has a valid SSN: the CTC and ACTC are not allowed from 2025, and whether the children count for the credit for other dependents is not modeled')",
         "line": "Schedule 8812, line 4",
         "authority": [
           "f1040s8-2024",
           "f1040s8-2025",
+          "f1040s8-2026",
           "pl-119-21-70104",
-          "i1040s8-2025"
+          "i1040s8-2025",
+          "i1040s8-2026"
         ],
         "note": "From 2025 the filer (one spouse on a joint return) must have a valid SSN"
       },
@@ -249,16 +271,19 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2025
+      2026
     ],
     "authorities": [
       "i1040gi-2024-eic",
       "i1040gi-2025-eic",
+      "p596-2026-eic",
       "rp-2023-34-3.06",
       "rp-2024-40-3.06",
+      "rp-2025-32-4.06",
       "irc-32",
       "f1040sei-2024",
-      "f1040sei-2025"
+      "f1040sei-2025",
+      "f1040sei-2026"
     ],
     "forms": [
       "Form 1040, line 27",
@@ -271,7 +296,7 @@
       "Form 8862 if an EIC for a year after 1996 was reduced or disallowed",
       "Paid preparers: Form 8867 due diligence for the EIC"
     ],
-    "notes": "Earned income follows Worksheet B: Form 1040 line 1z, plus nontaxable combat pay only if elected, plus Schedule C net profit less the Schedule SE line 13 deduction. Clergy, church employee, statutory employee, farm and Medicaid waiver amounts are not modeled. Pub. 596 Worksheet 1 (rents, royalties, passive activities, Form 8814, Form 4797) makes the engine abstain. The EIC Table method is checked cell by cell against the 2024 and 2025 tables in benchmarks.",
+    "notes": "Earned income follows Worksheet B: Form 1040 line 1z, plus nontaxable combat pay only if elected, plus Schedule C net profit less the Schedule SE line 13 deduction. Clergy, church employee, statutory employee, farm and Medicaid waiver amounts are not modeled. Pub. 596 Worksheet 1 (rents, royalties, passive activities, Form 8814, Form 4797) makes the engine abstain. The EIC Table method is checked cell by cell against the 2024, 2025 and 2026 tables in benchmarks.",
     "inputs": {
       "eic_qualifying_children": {
         "type": "count",
@@ -383,13 +408,32 @@
               "credit": 0.0765,
               "phaseout": 0.0765
             }
+          },
+          "2026": {
+            "one": {
+              "credit": 0.34,
+              "phaseout": 0.1598
+            },
+            "two": {
+              "credit": 0.4,
+              "phaseout": 0.2106
+            },
+            "three": {
+              "credit": 0.45,
+              "phaseout": 0.2106
+            },
+            "none": {
+              "credit": 0.0765,
+              "phaseout": 0.0765
+            }
           }
         }
       },
       "eic_amounts": {
         "authority": [
           "rp-2023-34-3.06",
-          "rp-2024-40-3.06"
+          "rp-2024-40-3.06",
+          "rp-2025-32-4.06"
         ],
         "by_year": {
           "2024": {
@@ -427,6 +471,24 @@
               "earned_income_amount": 8490,
               "maximum_credit": 649
             }
+          },
+          "2026": {
+            "one": {
+              "earned_income_amount": 13020,
+              "maximum_credit": 4427
+            },
+            "two": {
+              "earned_income_amount": 18290,
+              "maximum_credit": 7316
+            },
+            "three": {
+              "earned_income_amount": 18290,
+              "maximum_credit": 8231
+            },
+            "none": {
+              "earned_income_amount": 8680,
+              "maximum_credit": 664
+            }
           }
         }
       },
@@ -434,8 +496,10 @@
         "authority": [
           "rp-2023-34-3.06",
           "rp-2024-40-3.06",
+          "rp-2025-32-4.06",
           "i1040gi-2024-eic",
-          "i1040gi-2025-eic"
+          "i1040gi-2025-eic",
+          "p596-2026-eic"
         ],
         "by_year": {
           "2024": {
@@ -513,6 +577,44 @@
                 "completed": 19104
               }
             }
+          },
+          "2026": {
+            "mfj": {
+              "one": {
+                "threshold": 31160,
+                "completed": 58863
+              },
+              "two": {
+                "threshold": 31160,
+                "completed": 65899
+              },
+              "three": {
+                "threshold": 31160,
+                "completed": 70244
+              },
+              "none": {
+                "threshold": 18140,
+                "completed": 26820
+              }
+            },
+            "other": {
+              "one": {
+                "threshold": 23890,
+                "completed": 51593
+              },
+              "two": {
+                "threshold": 23890,
+                "completed": 58629
+              },
+              "three": {
+                "threshold": 23890,
+                "completed": 62974
+              },
+              "none": {
+                "threshold": 10860,
+                "completed": 19540
+              }
+            }
           }
         }
       },
@@ -520,12 +622,15 @@
         "authority": [
           "rp-2023-34-3.06",
           "rp-2024-40-3.06",
+          "rp-2025-32-4.06",
           "i1040gi-2024-eic",
-          "i1040gi-2025-eic"
+          "i1040gi-2025-eic",
+          "p596-2026-eic"
         ],
         "by_year": {
           "2024": 11600,
-          "2025": 11950
+          "2025": 11950,
+          "2026": 12200
         }
       }
     },
@@ -551,7 +656,8 @@
         "line": "EIC Worksheet B, line 4b (Step 5 earned income + Schedule SE line 3 - line 13)",
         "authority": [
           "i1040gi-2024-eic",
-          "i1040gi-2025-eic"
+          "i1040gi-2025-eic",
+          "p596-2026-eic"
         ]
       },
       {
@@ -561,6 +667,7 @@
         "authority": [
           "i1040gi-2024-eic",
           "i1040gi-2025-eic",
+          "p596-2026-eic",
           "irc-32"
         ]
       },
@@ -571,6 +678,7 @@
         "authority": [
           "i1040gi-2024-eic",
           "i1040gi-2025-eic",
+          "p596-2026-eic",
           "irc-32"
         ]
       },
@@ -580,7 +688,8 @@
         "line": "Step 2, question 1",
         "authority": [
           "i1040gi-2024-eic",
-          "i1040gi-2025-eic"
+          "i1040gi-2025-eic",
+          "p596-2026-eic"
         ]
       },
       {
@@ -589,7 +698,8 @@
         "line": "Step 3, questions 3-5; Step 4, question 1",
         "authority": [
           "i1040gi-2024-eic",
-          "i1040gi-2025-eic"
+          "i1040gi-2025-eic",
+          "p596-2026-eic"
         ]
       },
       {
@@ -599,6 +709,7 @@
         "authority": [
           "i1040gi-2024-eic",
           "i1040gi-2025-eic",
+          "p596-2026-eic",
           "irc-32"
         ]
       },
@@ -609,6 +720,7 @@
         "authority": [
           "i1040gi-2024-eic",
           "i1040gi-2025-eic",
+          "p596-2026-eic",
           "irc-32"
         ]
       },
@@ -619,14 +731,16 @@
         "authority": [
           "i1040gi-2024-eic",
           "i1040gi-2025-eic",
+          "p596-2026-eic",
           "p596-2024",
-          "p596-2025"
+          "p596-2025",
+          "p596-2026"
         ]
       },
       {
         "name": "earned_income_credit",
         "expr": "0 if eic_before_eligibility <= 0 else (eic_before_eligibility if eic_allowed else 0)",
-        "line": "Form 1040, line 27 (2025: line 27a)"
+        "line": "Form 1040, line 27 (line 27a from 2025)"
       }
     ],
     "outputs": [
@@ -642,27 +756,32 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2025
+      2026
     ],
     "authorities": [
       "f1040-2024",
       "f1040-2025",
+      "f1040-2026",
       "f1040s2-2024",
-      "f1040s2-2025"
+      "f1040s2-2025",
+      "f1040s2-2026",
+      "i1040gi-2024-file",
+      "i1040gi-2025-file",
+      "i1040gi-2026-file"
     ],
     "forms": [
       "Form 1040"
     ],
     "timing": [
-      "Form 1040 is due April 15 after the tax year unless extended (calendar-year individual): April 15, 2025 for 2024, April 15, 2026 for 2025"
+      "Form 1040 is due April 15 after the tax year unless extended (calendar-year individual): April 15, 2025 for 2024, April 15, 2026 for 2025, April 15, 2027 for 2026"
     ],
-    "notes": "Line 17 (Schedule 2 line 3: AMT, excess advance premium tax credit) is not computed; coverage guards flag both.",
+    "notes": "Line 17 (Schedule 2 line 3: AMT, excess advance premium tax credit) is not computed; coverage guards flag both. For 2026: total tax is line 24a; line 24b (the Form 1062 installment of tax on a sale of farmland to a qualified farmer, an election) is not modeled, so line 24c equals line 24a; line 32b (Schedule 3-A, the refunded part of the EIC, ACTC, refundable AOTC and refundable adoption credit that is not received) is taken as zero and flagged by guard fed.ind.guard.federal_public_benefit.",
     "inputs": {
       "other_taxes": {
         "type": "money",
         "default": 0,
         "assumption": "No Schedule 2 taxes other than self-employment tax",
-        "description": "Schedule 2 lines 7-19 total (e.g. Additional Medicare Tax, NIIT, additional tax on retirement plans)"
+        "description": "Schedule 2 line 21 less line 4 (self-employment tax): e.g. Additional Medicare Tax, NIIT, additional tax on retirement plans"
       },
       "federal_withholding": {
         "type": "money",
@@ -680,7 +799,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No other refundable credits (AOTC, Schedule 3 line 15)",
-        "description": "Form 1040 lines 29 and 31 already determined by the preparer"
+        "description": "Form 1040 lines 29, 30 (from 2025) and 31, already determined by the preparer"
       }
     },
     "steps": [
@@ -706,19 +825,21 @@
         "authority": [
           "f1040-2024",
           "f1040-2025",
+          "f1040-2026",
           "f1040s2-2024",
-          "f1040s2-2025"
+          "f1040s2-2025",
+          "f1040s2-2026"
         ]
       },
       {
         "name": "total_tax",
         "expr": "income_tax_after_credits + other_taxes_total",
-        "line": "Form 1040, line 24"
+        "line": "Form 1040, line 24 (2026: line 24a)"
       },
       {
         "name": "total_payments",
         "expr": "federal_withholding + estimated_payments + earned_income_credit + additional_child_tax_credit + other_refundable_credits",
-        "line": "Form 1040, line 33 (lines 25d, 26, 27 (2025: 27a), 28, 29, 31)"
+        "line": "Form 1040, line 33 (lines 25d, 26, 27/27a, 28, 29, 30, 31; 2026: line 32c with line 32b taken as zero)"
       },
       {
         "name": "refund",

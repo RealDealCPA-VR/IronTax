@@ -18,6 +18,8 @@ def test_benchmark_corpus(kb, repo_root):
     assert out["tax_table"]["matched"] == out["tax_table"]["points"] == 8248
     assert out["tax_table_2025"]["matched"] == out["tax_table_2025"]["points"] == 8248
     assert out["eic_table_2025"]["matched"] == out["eic_table_2025"]["points"] == 10998
+    assert out["tax_table_2026"]["matched"] == out["tax_table_2026"]["points"] == 8248
+    assert out["eic_table_2026"]["matched"] == out["eic_table_2026"]["points"] == 11256
     json.dumps(out, default=str)
 
 
