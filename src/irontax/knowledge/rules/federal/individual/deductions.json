@@ -6,10 +6,10 @@
     "kind": "calculation",
     "title": "Standard deduction incl. aged/blind additions and the dependent limitation",
     "jurisdiction": "US",
-    "years": [2024, 2024],
-    "authorities": ["rp-2023-34-3.15", "irc-63-c-5", "irc-63-f", "f1040-2024"],
+    "years": [2024, 2025],
+    "authorities": ["rp-2023-34-3.15", "rp-2024-40-3.15", "pl-119-21-70102", "i1040gi-2025-std", "irc-63-c-5", "irc-63-f", "f1040-2024", "f1040-2025"],
     "forms": ["Form 1040, line 12"],
-    "notes": "Spouse aged/blind boxes are counted for joint returns only; the married-filing-separately case where the spouse had no income and was not a dependent is not modeled.",
+    "notes": "65 or older at the end of the year means born before January 2, 1960 for 2024 and before January 2, 1961 for 2025 (the 2025 Form 1040 asks the birth date). Spouse aged/blind boxes are counted for joint returns only; the married-filing-separately case where the spouse had no income and was not a dependent is not modeled.",
     "inputs": {
       "taxpayer_65_or_older": {"type": "bool", "default": false, "assumption": "Taxpayer was under 65 at the end of the year", "description": "Taxpayer was 65 or older at the end of the tax year"},
       "taxpayer_blind": {"type": "bool", "default": false, "assumption": "Taxpayer is not blind", "description": "Taxpayer is blind"},
@@ -19,19 +19,19 @@
       "spouse_itemizes": {"type": "bool", "default": false, "assumption": "The spouse filing separately does not itemize", "description": "Married filing separately and the spouse itemizes deductions"}
     },
     "params": {
-      "basic_amount": {"authority": ["rp-2023-34-3.15"], "by_year": {"2024": {"single": 14600, "mfj": 29200, "mfs": 14600, "hoh": 21900, "qss": 29200}}},
-      "dependent_minimum": {"authority": ["rp-2023-34-3.15"], "by_year": {"2024": 1300}},
-      "dependent_addition": {"authority": ["rp-2023-34-3.15"], "by_year": {"2024": 450}},
-      "additional_married": {"authority": ["rp-2023-34-3.15"], "by_year": {"2024": 1550}},
-      "additional_unmarried": {"authority": ["rp-2023-34-3.15"], "by_year": {"2024": 1950}}
+      "basic_amount": {"authority": ["rp-2023-34-3.15", "pl-119-21-70102", "i1040gi-2025-std"], "by_year": {"2024": {"single": 14600, "mfj": 29200, "mfs": 14600, "hoh": 21900, "qss": 29200}, "2025": {"single": 15750, "mfj": 31500, "mfs": 15750, "hoh": 23625, "qss": 31500}}},
+      "dependent_minimum": {"authority": ["rp-2023-34-3.15", "rp-2024-40-3.15", "i1040gi-2025-std"], "by_year": {"2024": 1300, "2025": 1350}},
+      "dependent_addition": {"authority": ["rp-2023-34-3.15", "rp-2024-40-3.15", "i1040gi-2025-std"], "by_year": {"2024": 450, "2025": 450}},
+      "additional_married": {"authority": ["rp-2023-34-3.15", "rp-2024-40-3.15", "i1040gi-2025-std"], "by_year": {"2024": 1550, "2025": 1600}},
+      "additional_unmarried": {"authority": ["rp-2023-34-3.15", "rp-2024-40-3.15", "i1040gi-2025-std"], "by_year": {"2024": 1950, "2025": 2000}}
     },
     "steps": [
-      {"name": "basic", "expr": "basic_amount[filing_status]", "authority": ["rp-2023-34-3.15"]},
-      {"name": "dependent_limit", "expr": "max(dependent_minimum, earned_income + dependent_addition)", "authority": ["rp-2023-34-3.15", "irc-63-c-5"]},
+      {"name": "basic", "expr": "basic_amount[filing_status]", "authority": ["rp-2023-34-3.15", "pl-119-21-70102", "i1040gi-2025-std"]},
+      {"name": "dependent_limit", "expr": "max(dependent_minimum, earned_income + dependent_addition)", "authority": ["rp-2023-34-3.15", "rp-2024-40-3.15", "i1040gi-2025-std", "irc-63-c-5"]},
       {"name": "limited", "expr": "min(basic, dependent_limit) if can_be_claimed_as_dependent else basic", "authority": ["irc-63-c-5"]},
       {"name": "boxes", "expr": "(1 if taxpayer_65_or_older else 0) + (1 if taxpayer_blind else 0) + ((1 if spouse_65_or_older else 0) + (1 if spouse_blind else 0) if filing_status == 'mfj' else 0)", "authority": ["irc-63-f"]},
-      {"name": "additional_each", "expr": "additional_unmarried if filing_status in ['single', 'hoh'] else additional_married", "authority": ["rp-2023-34-3.15"]},
-      {"name": "standard_deduction", "expr": "limited + boxes * additional_each", "line": "Form 1040, line 12 (standard deduction)"}
+      {"name": "additional_each", "expr": "additional_unmarried if filing_status in ['single', 'hoh'] else additional_married", "authority": ["rp-2023-34-3.15", "rp-2024-40-3.15", "i1040gi-2025-std"]},
+      {"name": "standard_deduction", "expr": "limited + boxes * additional_each", "line": "Form 1040, line 12 (2025: line 12e) (standard deduction)"}
     ],
     "exceptions": [
       {
@@ -52,9 +52,9 @@
     "kind": "calculation",
     "title": "Standard or itemized deduction (Form 1040 line 12)",
     "jurisdiction": "US",
-    "years": [2024, 2024],
-    "authorities": ["f1040-2024"],
-    "forms": ["Form 1040, line 12"],
+    "years": [2024, 2025],
+    "authorities": ["f1040-2024", "f1040-2025"],
+    "forms": ["Form 1040, line 12 (2025: line 12e)"],
     "notes": "Schedule A itself is not computed (TODO 12.3); a documented Schedule A total is accepted.",
     "inputs": {
       "itemized_deductions": {"type": "money", "default": 0, "assumption": "No itemized deductions (no Schedule A total provided)", "description": "Schedule A line 17 total itemized deductions, determined by the preparer"},
@@ -62,7 +62,7 @@
     },
     "steps": [
       {"name": "uses_itemized", "expr": "itemized_deductions > standard_deduction if deduction_method == 'auto' else deduction_method == 'itemize'"},
-      {"name": "deduction", "expr": "itemized_deductions if uses_itemized else standard_deduction", "line": "Form 1040, line 12"}
+      {"name": "deduction", "expr": "itemized_deductions if uses_itemized else standard_deduction", "line": "Form 1040, line 12 (2025: line 12e)"}
     ],
     "outputs": ["deduction", "uses_itemized"]
   },
@@ -73,15 +73,19 @@
     "kind": "calculation",
     "title": "Taxable income (Form 1040 line 15)",
     "jurisdiction": "US",
-    "years": [2024, 2024],
-    "authorities": ["f1040-2024"],
-    "forms": ["Form 1040, line 15"],
+    "years": [2024, 2025],
+    "authorities": ["f1040-2024", "f1040-2025"],
+    "forms": ["Form 1040, line 15", "Schedule 1-A (Form 1040), from 2025"],
+    "params": {
+      "form_has_line_13b": {"authority": ["f1040-2024", "f1040-2025"], "by_year": {"2024": false, "2025": true}}
+    },
     "inputs": {
       "qbi_deduction": {"type": "money", "description": "Qualified business income deduction from a prepared Form 8995 or 8995-A (Form 1040 line 13). IronTax does not compute it yet (TODO 12.5); it is asked for only when there is Schedule C profit."}
     },
     "steps": [
-      {"name": "qbi", "expr": "qbi_deduction if schedule_c_net_profit > 0 else 0", "line": "Form 1040, line 13", "authority": ["f1040-2024", "irc-199a"]},
-      {"name": "taxable_income", "expr": "max(0, agi - deduction - qbi)", "line": "Form 1040, line 15"}
+      {"name": "qbi", "expr": "qbi_deduction if schedule_c_net_profit > 0 else 0", "line": "Form 1040, line 13 (2025: line 13a)", "authority": ["f1040-2024", "f1040-2025", "irc-199a"]},
+      {"name": "schedule_1a", "expr": "schedule_1a_deductions if form_has_line_13b else 0", "line": "Form 1040, line 13b (from 2025)", "authority": ["f1040-2024", "f1040-2025", "f1040s1a-2025"], "note": "The 2024 Form 1040 has no Schedule 1-A line"},
+      {"name": "taxable_income", "expr": "max(0, agi - deduction - qbi - schedule_1a)", "line": "Form 1040, line 15"}
     ],
     "outputs": ["taxable_income"]
   }

@@ -1,7 +1,8 @@
 """Issue catalog and deterministic issue spotting.
 
 An issue is triggered by the facts the caller actually supplied (defaults are not consulted:
-an issue is spotted from evidence, not from an assumption). Conflict checks flag fact
+an issue is spotted from evidence, not from an assumption). ``trigger`` is one expression or a list
+of them (any one true spots the issue); ``years`` limits an issue to the tax years its rules cover. Conflict checks flag fact
 combinations that cannot both be true or that need confirmation.
 """
 from __future__ import annotations
@@ -21,10 +22,14 @@ from .rules import Registry
 class Issue:
     id: str
     title: str
-    trigger: Compiled
+    triggers: list[Compiled]
     targets: list[str]
     alternatives: list[dict] = field(default_factory=list)
     keywords: list[str] = field(default_factory=list)
+    years: tuple[int, int] | None = None
+
+    def covers(self, tax_year: int | None) -> bool:
+        return self.years is None or tax_year is None or self.years[0] <= int(tax_year) <= self.years[1]
 
 
 @dataclass
@@ -47,8 +52,10 @@ class IssueCatalog:
             for i in data.get("issues", []):
                 alts = [{**a, "when": compile_expr(a["when"]) if a.get("when") else None}
                         for a in i.get("alternatives", [])]
-                issues.append(Issue(i["id"], i["title"], compile_expr(i["trigger"]), list(i["targets"]),
-                                    alts, list(i.get("keywords", []))))
+                raw = i["trigger"] if isinstance(i["trigger"], list) else [i["trigger"]]
+                years = tuple(i["years"]) if i.get("years") else None
+                issues.append(Issue(i["id"], i["title"], [compile_expr(t) for t in raw], list(i["targets"]),
+                                    alts, list(i.get("keywords", [])), years))
             for c in data.get("conflicts", []):
                 conflicts.append(Conflict(c["id"], compile_expr(c["when"]), c["message"]))
         return cls(issues, conflicts)
@@ -60,8 +67,13 @@ class IssueCatalog:
             for t in i.targets:
                 if t not in registry.producers:
                     problems.append(f"issue {i.id}: target {t!r} is not a rule output")
-            for n in i.trigger.names - set(registry.inputs):
+            for n in sorted(set().union(*(t.names for t in i.triggers)) - set(registry.inputs)):
                 problems.append(f"issue {i.id}: trigger uses {n!r}, which is not an input fact")
+            if i.years:
+                for t in i.targets:
+                    r = registry.producers.get(t)
+                    if r and not (r.years[0] <= i.years[0] and i.years[1] <= r.years[1]):
+                        problems.append(f"issue {i.id}: target {t!r} is not computed for every year {i.years}")
             for a in i.alternatives:
                 spec = registry.inputs.get(a["input"])
                 if spec is None or not spec.election:
@@ -90,9 +102,10 @@ def _true(expr: Compiled, resolve) -> bool:
         return False
 
 
-def spot_issues(catalog: IssueCatalog, registry: Registry, facts: dict[str, Fact]) -> list[Issue]:
+def spot_issues(catalog: IssueCatalog, registry: Registry, facts: dict[str, Fact],
+                tax_year: int | None = None) -> list[Issue]:
     resolve = _fact_resolver(registry, facts, use_defaults=False)
-    return [i for i in catalog.issues if _true(i.trigger, resolve)]
+    return [i for i in catalog.issues if i.covers(tax_year) and any(_true(t, resolve) for t in i.triggers)]
 
 
 def find_conflicts(catalog: IssueCatalog, registry: Registry, facts: dict[str, Fact]) -> list[dict]:

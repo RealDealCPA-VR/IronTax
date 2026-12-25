@@ -5,7 +5,8 @@ Every case carries evidence for its expected values:
   {"kind": "worked", "derivation": ...}               worked by hand from cited form lines; counted
                                                       separately so the share of source-proven
                                                       expectations is always visible
-The full 2024 Tax Table (2,062 rows x 4 statuses) is parsed straight from the IRS booklet.
+The full 2024 and 2025 Tax Tables (2,062 rows x 4 statuses each) and EIC Tables are parsed straight
+from the IRS booklets.
 """
 from __future__ import annotations
 
@@ -23,12 +24,22 @@ from .money import D, to_jsonable
 from .pipeline import resolve
 
 TABLE_STATUSES = ("single", "mfj", "mfs", "hoh")
-STD_2024 = {"single": 14600, "mfj": 29200, "mfs": 14600, "hoh": 21900}  # from rp-2023-34-3.15
+# Basic standard deductions, used only to turn a taxable income into wages: 2024 from rp-2023-34-3.15,
+# 2025 from i1040gi-2025-std (Pub. L. 119-21 amounts).
+STANDARD_DEDUCTION = {2024: {"single": 14600, "mfj": 29200, "mfs": 14600, "hoh": 21900},
+                      2025: {"single": 15750, "mfj": 31500, "mfs": 15750, "hoh": 23625}}
+STD_2024 = STANDARD_DEDUCTION[2024]
+# Where each year's tables are printed: (source id, text that starts the table, text that ends it).
+TAX_TABLES = {2024: ("irs-i1040tt-2024-raw", "", "2024 Tax Computation Worksheet"),
+              2025: ("irs-i1040gi-2025-raw", "Sample Table", "2025 Tax Computation Worksheet—Line 16")}
+EIC_TABLES = {2024: ("irs-i1040gi-2024-raw", "2024 Earned Income Credit (EIC) Table", "is $66,819 or more"),
+              2025: ("irs-i1040gi-2025-raw", "2025 Earned Income Credit (EIC) Table", "is $68,675 or more")}
 
 
-def parse_tax_table(text: str) -> dict[int, tuple[int, list[int]]]:
+def parse_tax_table(text: str, start: str = "", end: str = "2024 Tax Computation Worksheet") -> dict[int, tuple[int, list[int]]]:
     """Rows of the published Tax Table: {lower: (upper, [single, mfj, mfs, hoh])}."""
-    text = text.split("2024 Tax Computation Worksheet")[0]
+    text = text[text.index(start) if start else 0:]
+    text = text.split(end)[0]
     n = r"(\d{1,3}(?:,\d{3})*)"
     pat = re.compile(r"^" + r" ".join([n] * 6) + r"$")
     rows = {}
@@ -41,21 +52,22 @@ def parse_tax_table(text: str) -> dict[int, tuple[int, list[int]]]:
     return rows
 
 
-def tax_table_benchmark(kb: KnowledgeBase) -> dict:
-    """Every row of the 2024 Tax Table, every filing status, through the full engine."""
-    rows = parse_tax_table(kb.store.source_text("irs-i1040tt-2024-raw"))
+def tax_table_benchmark(kb: KnowledgeBase, year: int = 2024) -> dict:
+    """Every row of the year's Tax Table, every filing status, through the full engine."""
+    source, start, end = TAX_TABLES[year]
+    rows = parse_tax_table(kb.store.source_text(source), start, end)
+    std = STANDARD_DEDUCTION[year]
     mismatches = []
     for lo, (hi, taxes) in sorted(rows.items()):
         ti = Decimal(lo) + Decimal(hi - lo) / 2
         for status, expected in zip(TABLE_STATUSES, taxes):
-            r = evaluate(kb.registry, 2024, {"filing_status": status, "wages": ti + STD_2024[status]}, ["regular_tax"])
+            r = evaluate(kb.registry, year, {"filing_status": status, "wages": ti + std[status]}, ["regular_tax"])
             got = r.values.get("regular_tax")
             if got != expected:
                 mismatches.append({"row": f"{lo}-{hi}", "status": status, "expected": expected, "got": to_jsonable(got)})
     total = len(rows) * len(TABLE_STATUSES)
-    return {"id": "irs-2024-tax-table", "rows": len(rows), "points": total,
-            "matched": total - len(mismatches), "mismatches": mismatches[:20],
-            "source": "irs-i1040tt-2024-raw"}
+    return {"id": f"irs-{year}-tax-table", "rows": len(rows), "points": total,
+            "matched": total - len(mismatches), "mismatches": mismatches[:20], "source": source}
 
 
 EIC_COLUMNS = [("single", 0), ("single", 1), ("single", 2), ("single", 3), ("mfj", 0), ("mfj", 1), ("mfj", 2), ("mfj", 3)]
@@ -63,15 +75,16 @@ EIC_ELIGIBLE = {"eic_valid_ssn": True, "eic_qualifying_child_of_another": False,
                 "eic_age_25_to_64": True, "eic_main_home_us": True}
 
 
-def parse_eic_table(text: str) -> tuple[dict[int, tuple[int, list]], dict[tuple[int, int], tuple[int, int]]]:
+def parse_eic_table(text: str, start: str = "2024 Earned Income Credit (EIC) Table",
+                    last: str = "is $66,819 or more") -> tuple[dict[int, tuple[int, list]], dict[tuple[int, int], tuple[int, int]]]:
     """Rows of the published EIC Table and its footnotes.
 
     rows: {lower: (upper, [8 cells])}, columns as in EIC_COLUMNS; a cell is an int or "*"/"**".
     notes: {(lower, children): (upper, credit)} for the shortened last rows the footnotes describe.
     """
-    start = text.index("2024 Earned Income Credit (EIC) Table")
-    end = text.index("you can’t take", text.index("is $66,819 or more")) + 20
-    text = text[start:end]
+    begin = text.index(start)
+    end = text.index("you can’t take", text.index(last, begin)) + 20
+    text = text[begin:end]
     n = r"(\d{1,3}(?:,\d{3})*)"
     cell = r"(\d{1,3}(?:,\d{3})*|\*\*?)"
     group = re.compile(n + r"\s+" + n + r"\s+" + r"\s+".join([cell] * 8) + r"(?=\s|$)")
@@ -93,16 +106,17 @@ def parse_eic_table(text: str) -> tuple[dict[int, tuple[int, list]], dict[tuple[
     return rows, notes
 
 
-def eic_table_benchmark(kb: KnowledgeBase) -> dict:
-    """Every cell of the 2024 EIC Table (single and joint columns, 0-3 children) through the full engine.
+def eic_table_benchmark(kb: KnowledgeBase, year: int = 2024) -> dict:
+    """Every cell of the year's EIC Table (single and joint columns, 0-3 children) through the full engine.
 
     Each row is checked at its lower bound; a starred cell is checked against its footnote at the
     row's lower bound and just below the completed phaseout amount, and for no credit at that amount."""
-    rows, notes = parse_eic_table(kb.store.source_text("irs-i1040gi-2024-raw"))
+    source, start, last = EIC_TABLES[year]
+    rows, notes = parse_eic_table(kb.store.source_text(source), start, last)
 
     def credit(status: str, kids: int, amount: Decimal):
         facts = {"filing_status": status, "wages": amount, "eic_qualifying_children": kids, **EIC_ELIGIBLE}
-        return evaluate(kb.registry, 2024, facts, ["earned_income_credit"]).values.get("earned_income_credit")
+        return evaluate(kb.registry, year, facts, ["earned_income_credit"]).values.get("earned_income_credit")
 
     points, mismatches = 0, []
     for lo, (hi, cells) in sorted(rows.items()):
@@ -120,8 +134,8 @@ def eic_table_benchmark(kb: KnowledgeBase) -> dict:
                 if got != expected:
                     mismatches.append({"row": f"{lo}-{hi}", "column": f"{status}/{kids}", "amount": to_jsonable(amount),
                                        "expected": expected, "got": to_jsonable(got)})
-    return {"id": "irs-2024-eic-table", "rows": len(rows), "footnotes": len(notes), "points": points,
-            "matched": points - len(mismatches), "mismatches": mismatches[:20], "source": "irs-i1040gi-2024-raw"}
+    return {"id": f"irs-{year}-eic-table", "rows": len(rows), "footnotes": len(notes), "points": points,
+            "matched": points - len(mismatches), "mismatches": mismatches[:20], "source": source}
 
 
 # ---------------------------------------------------------------------------- cases
@@ -236,9 +250,13 @@ def run(cases_dir: Path, kb: KnowledgeBase | None = None, include_tax_table: boo
     }
     out = {"metrics": metrics, "cases": results}
     if include_tax_table:
-        out["tax_table"] = tax_table_benchmark(kb)
+        out["tax_table"] = tax_table_benchmark(kb, 2024)
         metrics["tax_table_accuracy"] = rate(out["tax_table"]["matched"], out["tax_table"]["points"])
-        out["eic_table"] = eic_table_benchmark(kb)
+        out["eic_table"] = eic_table_benchmark(kb, 2024)
         metrics["eic_table_accuracy"] = rate(out["eic_table"]["matched"], out["eic_table"]["points"])
+        out["tax_table_2025"] = tax_table_benchmark(kb, 2025)
+        metrics["tax_table_2025_accuracy"] = rate(out["tax_table_2025"]["matched"], out["tax_table_2025"]["points"])
+        out["eic_table_2025"] = eic_table_benchmark(kb, 2025)
+        metrics["eic_table_2025_accuracy"] = rate(out["eic_table_2025"]["matched"], out["eic_table_2025"]["points"])
     metrics["seconds"] = round(time.perf_counter() - t0, 2)
     return out

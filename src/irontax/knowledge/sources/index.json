@@ -490,5 +490,89 @@
   "text_sha256": "e87140257ea13b58809bc8f684ef61495622c5462157331c15f068b7ed2f41ac",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i1040gi-2025-raw",
+  "title": "2025 Instructions for Form 1040 (raw text order: Tax Table and EIC Table rows)",
+  "url": "https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf",
+  "retrieved": "2026-12-25",
+  "original_sha256": "482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a",
+  "original_bytes": 4434643,
+  "file": "irs-i1040gi-2025-raw.txt",
+  "text_sha256": "e11b8b8f9bb50a0249551836a469b383996d010d133b298671adf7638b860f87",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1040s1a-2025",
+  "title": "2025 Schedule 1-A (Form 1040)",
+  "url": "https://www.irs.gov/pub/irs-prior/f1040s1a--2025.pdf",
+  "retrieved": "2026-12-25",
+  "original_sha256": "64f97b38ff4218e2f188fd55a8aab7043556687487c82bbefe0b6dd1a956ecd4",
+  "original_bytes": 94224,
+  "file": "irs-f1040s1a-2025.txt",
+  "text_sha256": "0230d78a824a218b93b303b008ea7b1470432879dcc20f4eed1e7e550b5a4d40",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1040s1-2025",
+  "title": "2025 Schedule 1 (Form 1040)",
+  "url": "https://www.irs.gov/pub/irs-prior/f1040s1--2025.pdf",
+  "retrieved": "2026-12-25",
+  "original_sha256": "8dafec719f6a4716c259a2bdaca546d9bb9e262d1eabef885fe116a7327458fa",
+  "original_bytes": 99940,
+  "file": "irs-f1040s1-2025.txt",
+  "text_sha256": "853c2e8bc8e399eb23752490deadd562d7685b1eb9fc80bdf5a20ed069d58f59",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1040s2-2025",
+  "title": "2025 Schedule 2 (Form 1040)",
+  "url": "https://www.irs.gov/pub/irs-prior/f1040s2--2025.pdf",
+  "retrieved": "2026-12-25",
+  "original_sha256": "64d867b683334cfc533993e37ccb0d143449ec29428a78206be2e4de333941e8",
+  "original_bytes": 96526,
+  "file": "irs-f1040s2-2025.txt",
+  "text_sha256": "0373baea5a930a6710ddb464e202cd55ddcbe2ef8dc2d6516290cbc4ff832901",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1040sd-2025",
+  "title": "2025 Schedule D (Form 1040)",
+  "url": "https://www.irs.gov/pub/irs-prior/f1040sd--2025.pdf",
+  "retrieved": "2026-12-25",
+  "original_sha256": "90564c8b7e49280363612639b804d113ebedb516c2e87c70649f29c844da1d2e",
+  "original_bytes": 97968,
+  "file": "irs-f1040sd-2025.txt",
+  "text_sha256": "71ba5e4ccb5d78806253c2ad9b9fd306ae68b27ac602ac8e3fcfb2e00b318f00",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1040sei-2025",
+  "title": "2025 Schedule EIC (Form 1040)",
+  "url": "https://www.irs.gov/pub/irs-prior/f1040sei--2025.pdf",
+  "retrieved": "2026-12-25",
+  "original_sha256": "b6dab52511ece16e710899542d952db578bf6c872d2580ee6760fb88ed77c4ba",
+  "original_bytes": 112439,
+  "file": "irs-f1040sei-2025.txt",
+  "text_sha256": "76a1fc6e96e59a3c5304cf5a0f354f5102e4a7629f74122274cca1537b5a9619",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p596-2025",
+  "title": "Publication 596 (2025), Earned Income Credit",
+  "url": "https://www.irs.gov/pub/irs-prior/p596--2025.pdf",
+  "retrieved": "2026-12-25",
+  "original_sha256": "29e8c6695912318253743210fcd68aaa10ad874c76edcab4aa7dc4b23ff51dbf",
+  "original_bytes": 2093863,
+  "file": "irs-p596-2025.txt",
+  "text_sha256": "7f2e9f6edbc7afb4ee5c14b37e4728e3a6146c0f122f2530792416c1d9269fff",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

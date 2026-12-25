@@ -16,17 +16,24 @@ reviewer questions. It never computes tax and never certifies a result.
 
 ## What it covers today
 
-**Federal individual income tax, tax year 2024**, as a first vertical slice: Form 1040 income and AGI
-(including line 7 capital gain or loss within the §1211(b) limit), Schedule SE, standard or itemized
+**Federal individual income tax, tax years 2024 and 2025**, as a first vertical slice: Form 1040 income and
+AGI (including line 7 / 7a capital gain or loss within the §1211(b) limit), Schedule SE, standard or itemized
 deduction (amount supplied), Tax Table, Tax Computation Worksheet and the Qualified Dividends and Capital
 Gain Tax Worksheet, child tax credit and ACTC (Schedule 8812 Parts I and II-A), earned income credit
 (eligibility steps, Worksheets A and B, the EIC Table method), total tax, refund or balance due.
 
+For 2025 the amounts come from Rev. Proc. 2024-40 and the 2025 forms and instructions, with the
+Pub. L. 119-21 (July 4, 2025) changes: the higher standard deduction ($15,750 / $31,500 / $23,625), the
+$2,200 child tax credit with its new filer SSN requirement, and Schedule 1-A (qualified tips, qualified
+overtime, car loan interest and the enhanced deduction for seniors). The qualifying amounts on Schedule 1-A
+are entered by the preparer; IronTax computes the limits, the MAGI phaseouts and the senior deduction.
+
 Provisions it does not implement yet are *guards*: when one may apply (NIIT, Additional Medicare Tax,
 AMT, K-1s, Social Security benefits, retirement distributions, PTC), the affected conclusions are marked
 **uncertain** and a preparer escalation is raised. Where a different method is required (Schedule D Tax
-Worksheet, Form 2555, Form 8615, Pub. 596 Worksheet 1, Schedule 8812 Part II-B) the engine abstains.
-Other years abstain.
+Worksheet, Form 2555, Form 8615, Pub. 596 Worksheet 1, Schedule 8812 Part II-B, and a 2025 child tax
+credit claimed by a filer without a valid SSN) the engine abstains. Other years (2023 and earlier, 2026
+and later) abstain.
 
 The authoritative list is generated from the rule registry, never written by hand:
 [docs/CAPABILITIES.md](docs/CAPABILITIES.md). The work queue is [TODO.md](TODO.md).
@@ -144,7 +151,7 @@ IRONTAX_ALLOW_REMOTE=1 irontax resolve case.json --model anthropic              
 stored IRS source (checked against the snapshot) or hand-worked with the derivation written down.
 `irontax bench` reports calculation accuracy, appropriate abstention, false certification, issue
 coverage, citation validity, tax-year applicability and inference calls, and re-checks every row of
-the 2024 IRS Tax Table and every cell of the 2024 EIC Table through the full engine.
+the 2024 and 2025 IRS Tax Tables and every cell of the 2024 and 2025 EIC Tables through the full engine.
 
 ## Layout
 

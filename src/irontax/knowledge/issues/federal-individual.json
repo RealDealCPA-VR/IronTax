@@ -140,6 +140,38 @@
         "claimed as a dependent",
         "parents claim"
       ]
+    },
+    {
+      "id": "fed.ind.schedule_1a",
+      "title": "Additional deductions on Schedule 1-A: qualified tips, overtime, car loan interest, seniors (from 2025)",
+      "years": [
+        2025,
+        2025
+      ],
+      "trigger": [
+        "qualified_tips > 0",
+        "qualified_overtime > 0",
+        "qualified_vehicle_loan_interest > 0",
+        "taxpayer_65_or_older",
+        "spouse_65_or_older"
+      ],
+      "targets": [
+        "schedule_1a_deductions",
+        "tips_deduction",
+        "overtime_deduction",
+        "vehicle_loan_interest_deduction",
+        "senior_deduction"
+      ],
+      "keywords": [
+        "tips",
+        "overtime",
+        "car loan",
+        "auto loan",
+        "vehicle loan",
+        "senior",
+        "65",
+        "schedule 1-a"
+      ]
     }
   ],
   "conflicts": [

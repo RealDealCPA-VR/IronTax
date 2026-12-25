@@ -1,0 +1,51 @@
+{
+  "id": "fed.ind.schedule_1a",
+  "version": "1.0.0",
+  "status": "validated",
+  "kind": "calculation",
+  "title": "Additional deductions: qualified tips, overtime, car loan interest, enhanced deduction for seniors (Schedule 1-A)",
+  "jurisdiction": "US",
+  "years": [2025, 2025],
+  "authorities": ["f1040s1a-2025", "i1040gi-2025-s1a", "pl-119-21-70201", "pl-119-21-70202", "pl-119-21-70203", "pl-119-21-70103", "f1040-2025"],
+  "forms": ["Schedule 1-A (Form 1040)", "Form 1040, line 13b"],
+  "documentation": [
+    "Qualified tips: Forms W-2, 1099-NEC, 1099-MISC or 1099-K (or Form 4137) and records showing the tips were received in an occupation on the IRS list of occupations that customarily and regularly received tips on or before December 31, 2024",
+    "Qualified overtime: records of the overtime premium paid under the Fair Labor Standards Act included in Form W-2 box 1 or Forms 1099",
+    "Car loan interest: the loan statement and the vehicle identification number (VIN) of each applicable passenger vehicle, which must be entered on the return",
+    "Enhanced deduction for seniors: date of birth and a valid social security number for each qualifying individual"
+  ],
+  "notes": "The amounts that qualify (Schedule 1-A lines 6, 14c and 23) are entered by the preparer: IronTax does not apply the tipped-occupation list, the FLSA overtime rules, the net income limitation for self-employed tips, or the vehicle tests. Parts I-VI arithmetic, the joint-return requirement and the senior SSN test are computed. A taxpayer born before January 2, 1961 who died in 2025 before reaching age 65 does not qualify; enter taxpayer_65_or_older = false in that case.",
+  "inputs": {
+    "qualified_tips": {"type": "money", "default": 0, "assumption": "No qualified tips (Schedule 1-A Part II)", "description": "Schedule 1-A line 6: qualified tips received in 2025 as an employee (line 4c) or in a trade or business (line 5, not more than its net profit), by you or your spouse who has a valid SSN, in an occupation on the IRS list of tipped occupations"},
+    "qualified_overtime": {"type": "money", "default": 0, "assumption": "No qualified overtime compensation (Schedule 1-A Part III)", "description": "Schedule 1-A line 14c: qualified overtime compensation (the FLSA overtime premium) received in 2025 by you or your spouse who has a valid SSN"},
+    "qualified_vehicle_loan_interest": {"type": "money", "default": 0, "assumption": "No qualified passenger vehicle loan interest (Schedule 1-A Part IV)", "description": "Schedule 1-A line 23: qualified passenger vehicle loan interest paid or accrued in 2025, less any amount deducted on Schedule C, E or F"}
+  },
+  "params": {
+    "tips_cap": {"authority": ["f1040s1a-2025", "i1040gi-2025-s1a"], "by_year": {"2025": 25000}},
+    "tips_overtime_threshold": {"authority": ["f1040s1a-2025", "i1040gi-2025-s1a"], "by_year": {"2025": {"mfj": 300000, "other": 150000}}},
+    "overtime_cap": {"authority": ["f1040s1a-2025", "i1040gi-2025-s1a"], "by_year": {"2025": {"mfj": 25000, "other": 12500}}},
+    "vehicle_interest_cap": {"authority": ["f1040s1a-2025", "i1040gi-2025-s1a"], "by_year": {"2025": 10000}},
+    "vehicle_threshold": {"authority": ["f1040s1a-2025", "i1040gi-2025-s1a"], "by_year": {"2025": {"mfj": 200000, "other": 100000}}},
+    "senior_amount": {"authority": ["f1040s1a-2025", "pl-119-21-70103"], "by_year": {"2025": 6000}},
+    "senior_threshold": {"authority": ["f1040s1a-2025", "pl-119-21-70103"], "by_year": {"2025": {"mfj": 150000, "other": 75000}}}
+  },
+  "steps": [
+    {"name": "magi", "expr": "agi + magi_additions", "line": "Schedule 1-A, lines 1-3"},
+    {"name": "joint_status", "expr": "'mfj' if filing_status == 'mfj' else 'other'"},
+    {"name": "married_separately", "expr": "filing_status == 'mfs'", "line": "Parts II, III and V: if married, you must file jointly", "authority": ["i1040gi-2025-s1a", "f1040s1a-2025"]},
+    {"name": "tips_line7", "expr": "min(qualified_tips, tips_cap)", "line": "Schedule 1-A, lines 6-7"},
+    {"name": "tips_line12", "expr": "floor_to(max(0, magi - tips_overtime_threshold[joint_status]), 1000) / 10", "line": "Schedule 1-A, lines 8-12"},
+    {"name": "tips_deduction", "expr": "0 if married_separately else max(0, tips_line7 - tips_line12)", "line": "Schedule 1-A, line 13"},
+    {"name": "overtime_line15", "expr": "min(qualified_overtime, overtime_cap[joint_status])", "line": "Schedule 1-A, lines 14c-15"},
+    {"name": "overtime_line20", "expr": "floor_to(max(0, magi - tips_overtime_threshold[joint_status]), 1000) / 10", "line": "Schedule 1-A, lines 16-20"},
+    {"name": "overtime_deduction", "expr": "0 if married_separately else max(0, overtime_line15 - overtime_line20)", "line": "Schedule 1-A, line 21"},
+    {"name": "vehicle_line24", "expr": "min(qualified_vehicle_loan_interest, vehicle_interest_cap)", "line": "Schedule 1-A, lines 23-24"},
+    {"name": "vehicle_line29", "expr": "ceil_to(max(0, magi - vehicle_threshold[joint_status]), 1000) / 5", "line": "Schedule 1-A, lines 25-29"},
+    {"name": "vehicle_loan_interest_deduction", "expr": "max(0, vehicle_line24 - vehicle_line29)", "line": "Schedule 1-A, line 30"},
+    {"name": "senior_line35", "expr": "max(0, senior_amount - round_cents(max(0, magi - senior_threshold[joint_status]) * 0.06))", "line": "Schedule 1-A, lines 31-35", "authority": ["f1040s1a-2025", "pl-119-21-70103"]},
+    {"name": "senior_individuals", "expr": "(1 if (taxpayer_65_or_older and taxpayer_valid_ssn) else 0) + (1 if (filing_status == 'mfj' and spouse_65_or_older and spouse_valid_ssn) else 0)", "line": "Schedule 1-A, lines 36a-36b (born before January 2, 1961, with a valid SSN)", "authority": ["f1040s1a-2025", "i1040gi-2025-s1a", "pl-119-21-70103"]},
+    {"name": "senior_deduction", "expr": "0 if married_separately else senior_line35 * senior_individuals", "line": "Schedule 1-A, line 37", "authority": ["f1040s1a-2025", "i1040gi-2025-s1a", "pl-119-21-70103"]},
+    {"name": "schedule_1a_deductions", "expr": "tips_deduction + overtime_deduction + vehicle_loan_interest_deduction + senior_deduction", "line": "Schedule 1-A, line 38 (Form 1040, line 13b)"}
+  ],
+  "outputs": ["schedule_1a_deductions", "tips_deduction", "overtime_deduction", "vehicle_loan_interest_deduction", "senior_deduction"]
+}

@@ -16,6 +16,8 @@ def test_benchmark_corpus(kb, repo_root):
     assert failed == []
     assert m["false_certification_rate"] == 0
     assert out["tax_table"]["matched"] == out["tax_table"]["points"] == 8248
+    assert out["tax_table_2025"]["matched"] == out["tax_table_2025"]["points"] == 8248
+    assert out["eic_table_2025"]["matched"] == out["eic_table_2025"]["points"] == 10998
     json.dumps(out, default=str)
 
 

@@ -42,6 +42,10 @@ def save_asset(case: dict, verified_by: str | None, issue: str | None, counterex
     rules = calc["rules_applied"]
     years = [kb.registry.rules[r].years for r in rules]
     window = [max(y[0] for y in years), min(y[1] for y in years)] if years else [case["tax_year"]] * 2
+    if any(kb.registry.rules[r].params for r in rules):
+        # The expected values rest on that year's parameters (rates, amounts), so a rule that also
+        # covers other years does not carry the asset's conclusion to them.
+        window = [int(case["tax_year"])] * 2
     facts = to_jsonable(case.get("facts") or {})
     digest = hashlib.sha256(json.dumps([issue, case["tax_year"], facts], sort_keys=True, default=str)
                             .encode()).hexdigest()[:10]

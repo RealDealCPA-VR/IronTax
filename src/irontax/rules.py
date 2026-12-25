@@ -208,6 +208,9 @@ def parse_rule(raw: dict, path: str = "") -> Rule:
 # ---------------------------------------------------------------------------- registry
 class Registry:
     def __init__(self, rules: list[Rule]):
+        # authority id -> predicate "effective for tax year"; set by bind_authorities. Until then
+        # every cited authority counts for every year (rules tested without an authority store).
+        self.authority_years: dict[str, Any] = {}
         self.rules: dict[str, Rule] = {}
         self.producers: dict[str, Rule] = {}
         self.inputs: dict[str, InputSpec] = {}
@@ -237,6 +240,15 @@ class Registry:
             for raw in data if isinstance(data, list) else [data]:
                 rules.append(parse_rule(raw, str(path.relative_to(rules_dir))))
         return cls(rules)
+
+    def bind_authorities(self, authorities: dict) -> None:
+        """Know which tax years each authority speaks to (``Authority.applies_to_year``)."""
+        self.authority_years = {aid: a.applies_to_year for aid, a in authorities.items()}
+
+    def for_year(self, ids: list[str], tax_year: int) -> list[str]:
+        """The cited authorities that are effective for the tax year (a 2024 form is not cited
+        for 2025). Authorities the registry does not know are kept, so validation reports them."""
+        return [a for a in ids if a not in self.authority_years or self.authority_years[a](tax_year)]
 
     def guards(self) -> list[Rule]:
         return [r for r in self.rules.values() if r.kind == "guard"]
@@ -299,7 +311,29 @@ class Registry:
                     problems.append(f"{where}: unknown authority {a!r}")
                 if not r.authorities:
                     problems.append(f"{where}: no authority")
+                problems += self._year_coverage(r)
         problems += self._cycles()
+        return problems
+
+    def _year_coverage(self, r: Rule) -> list[str]:
+        """Every authority list in the rule needs at least one authority effective for each year
+        the rule covers; otherwise a year's figures would rest on another year's documents."""
+        if not self.authority_years:
+            return []
+        lists = [("the rule", r.authorities)]
+        lists += [(f"parameter {p.name}", p.authority) for p in r.params.values()]
+        lists += [(f"step {s.name}", s.authority) for s in r.steps.values() if s.authority]
+
+        def collect(excs):
+            for e in excs:
+                lists.append((f"exception {e.id}", e.authority))
+                collect(e.unless)
+        collect(r.exceptions)
+        problems = []
+        for y in range(r.years[0], r.years[1] + 1):
+            for what, ids in lists:
+                if ids and not self.for_year(ids, y):
+                    problems.append(f"rule {r.id}: {what} has no authority effective for {y}")
         return problems
 
     def dependencies(self, rule: Rule) -> set[str]:

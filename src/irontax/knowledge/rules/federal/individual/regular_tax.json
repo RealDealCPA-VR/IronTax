@@ -8,18 +8,26 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2024
+      2025
     ],
     "authorities": [
       "rp-2023-34-3.01-t1",
+      "rp-2024-40-3.01-t1",
       "rp-2023-34-3.01-t2",
+      "rp-2024-40-3.01-t2",
       "rp-2023-34-3.01-t3",
+      "rp-2024-40-3.01-t3",
       "rp-2023-34-3.01-t4",
+      "rp-2024-40-3.01-t4",
       "i1040tt-2024-table",
+      "i1040gi-2025-table",
       "i1040tt-2024-tcw",
+      "i1040gi-2025-tcw",
       "irc-1-j",
       "i1040gi-2024-qdcg",
+      "i1040gi-2025-qdcg",
       "rp-2023-34-3.03",
+      "rp-2024-40-3.03",
       "irc-1-h"
     ],
     "forms": [
@@ -30,9 +38,13 @@
       "rate_schedule": {
         "authority": [
           "rp-2023-34-3.01-t1",
+          "rp-2024-40-3.01-t1",
           "rp-2023-34-3.01-t2",
+          "rp-2024-40-3.01-t2",
           "rp-2023-34-3.01-t3",
-          "rp-2023-34-3.01-t4"
+          "rp-2024-40-3.01-t3",
+          "rp-2023-34-3.01-t4",
+          "rp-2024-40-3.01-t4"
         ],
         "by_year": {
           "2024": {
@@ -156,6 +168,128 @@
                 "rate": 0.37
               }
             ]
+          },
+          "2025": {
+            "mfj": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 23850,
+                "rate": 0.12
+              },
+              {
+                "over": 96950,
+                "rate": 0.22
+              },
+              {
+                "over": 206700,
+                "rate": 0.24
+              },
+              {
+                "over": 394600,
+                "rate": 0.32
+              },
+              {
+                "over": 501050,
+                "rate": 0.35
+              },
+              {
+                "over": 751600,
+                "rate": 0.37
+              }
+            ],
+            "hoh": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 17000,
+                "rate": 0.12
+              },
+              {
+                "over": 64850,
+                "rate": 0.22
+              },
+              {
+                "over": 103350,
+                "rate": 0.24
+              },
+              {
+                "over": 197300,
+                "rate": 0.32
+              },
+              {
+                "over": 250500,
+                "rate": 0.35
+              },
+              {
+                "over": 626350,
+                "rate": 0.37
+              }
+            ],
+            "single": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 11925,
+                "rate": 0.12
+              },
+              {
+                "over": 48475,
+                "rate": 0.22
+              },
+              {
+                "over": 103350,
+                "rate": 0.24
+              },
+              {
+                "over": 197300,
+                "rate": 0.32
+              },
+              {
+                "over": 250525,
+                "rate": 0.35
+              },
+              {
+                "over": 626350,
+                "rate": 0.37
+              }
+            ],
+            "mfs": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 11925,
+                "rate": 0.12
+              },
+              {
+                "over": 48475,
+                "rate": 0.22
+              },
+              {
+                "over": 103350,
+                "rate": 0.24
+              },
+              {
+                "over": 197300,
+                "rate": 0.32
+              },
+              {
+                "over": 250525,
+                "rate": 0.35
+              },
+              {
+                "over": 375800,
+                "rate": 0.37
+              }
+            ]
           }
         },
         "published_base": {
@@ -196,13 +330,53 @@
               "55678.50",
               "98334.75"
             ]
+          },
+          "2025": {
+            "mfj": [
+              "0",
+              "2385",
+              "11157",
+              "35302",
+              "80398",
+              "114462",
+              "202154.50"
+            ],
+            "hoh": [
+              "0",
+              "1700",
+              "7442",
+              "15912",
+              "38460",
+              "55484",
+              "187031.50"
+            ],
+            "single": [
+              "0",
+              "1192.50",
+              "5578.50",
+              "17651",
+              "40199",
+              "57231",
+              "188769.75"
+            ],
+            "mfs": [
+              "0",
+              "1192.50",
+              "5578.50",
+              "17651",
+              "40199",
+              "57231",
+              "101077.25"
+            ]
           }
         }
       },
       "qd_zero_rate_max": {
         "authority": [
           "rp-2023-34-3.03",
-          "i1040gi-2024-qdcg"
+          "rp-2024-40-3.03",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg"
         ],
         "by_year": {
           "2024": {
@@ -210,13 +384,21 @@
             "mfs": 47025,
             "mfj": 94050,
             "hoh": 63000
+          },
+          "2025": {
+            "single": 48350,
+            "mfs": 48350,
+            "mfj": 96700,
+            "hoh": 64750
           }
         }
       },
       "qd_fifteen_rate_max": {
         "authority": [
           "rp-2023-34-3.03",
-          "i1040gi-2024-qdcg"
+          "rp-2024-40-3.03",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg"
         ],
         "by_year": {
           "2024": {
@@ -224,6 +406,12 @@
             "mfs": 291850,
             "mfj": 583750,
             "hoh": 551350
+          },
+          "2025": {
+            "single": 533400,
+            "mfs": 300000,
+            "mfj": 600050,
+            "hoh": 566700
           }
         }
       }
@@ -240,7 +428,9 @@
         "line": "Tax on line 15 (QD/CG worksheet line 24)",
         "authority": [
           "i1040tt-2024-table",
-          "i1040tt-2024-tcw"
+          "i1040gi-2025-table",
+          "i1040tt-2024-tcw",
+          "i1040gi-2025-tcw"
         ]
       },
       {
@@ -249,7 +439,9 @@
         "line": "QD/CG worksheet, line 3",
         "authority": [
           "i1040gi-2024-qdcg",
-          "f1040sd-2024"
+          "i1040gi-2025-qdcg",
+          "f1040sd-2024",
+          "f1040sd-2025"
         ]
       },
       {
@@ -257,7 +449,8 @@
         "expr": "qualified_dividends + qd_line3",
         "line": "QD/CG worksheet, line 4",
         "authority": [
-          "i1040gi-2024-qdcg"
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg"
         ]
       },
       {
@@ -265,7 +458,8 @@
         "expr": "max(0, taxable_income - qd_line4)",
         "line": "QD/CG worksheet, line 5",
         "authority": [
-          "i1040gi-2024-qdcg"
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg"
         ]
       },
       {
@@ -274,7 +468,9 @@
         "line": "QD/CG worksheet, lines 6-7",
         "authority": [
           "i1040gi-2024-qdcg",
-          "rp-2023-34-3.03"
+          "i1040gi-2025-qdcg",
+          "rp-2023-34-3.03",
+          "rp-2024-40-3.03"
         ]
       },
       {
@@ -282,7 +478,8 @@
         "expr": "qd_line7 - min(qd_line5, qd_line7)",
         "line": "QD/CG worksheet, lines 8-9 (taxed at 0%)",
         "authority": [
-          "i1040gi-2024-qdcg"
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg"
         ]
       },
       {
@@ -290,7 +487,8 @@
         "expr": "min(taxable_income, qd_line4)",
         "line": "QD/CG worksheet, line 10",
         "authority": [
-          "i1040gi-2024-qdcg"
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg"
         ]
       },
       {
@@ -298,7 +496,8 @@
         "expr": "qd_line10 - qd_line9",
         "line": "QD/CG worksheet, lines 11-12",
         "authority": [
-          "i1040gi-2024-qdcg"
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg"
         ]
       },
       {
@@ -307,7 +506,9 @@
         "line": "QD/CG worksheet, lines 13-16",
         "authority": [
           "i1040gi-2024-qdcg",
-          "rp-2023-34-3.03"
+          "i1040gi-2025-qdcg",
+          "rp-2023-34-3.03",
+          "rp-2024-40-3.03"
         ]
       },
       {
@@ -315,7 +516,8 @@
         "expr": "min(qd_line12, qd_line16)",
         "line": "QD/CG worksheet, line 17",
         "authority": [
-          "i1040gi-2024-qdcg"
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg"
         ]
       },
       {
@@ -323,7 +525,8 @@
         "expr": "round_cents(qd_line17 * 0.15)",
         "line": "QD/CG worksheet, line 18",
         "authority": [
-          "i1040gi-2024-qdcg"
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg"
         ]
       },
       {
@@ -331,7 +534,8 @@
         "expr": "round_cents((qd_line10 - (qd_line9 + qd_line17)) * 0.20)",
         "line": "QD/CG worksheet, lines 19-21",
         "authority": [
-          "i1040gi-2024-qdcg"
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg"
         ]
       },
       {
@@ -340,8 +544,11 @@
         "line": "QD/CG worksheet, line 22",
         "authority": [
           "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
           "i1040tt-2024-table",
-          "i1040tt-2024-tcw"
+          "i1040gi-2025-table",
+          "i1040tt-2024-tcw",
+          "i1040gi-2025-tcw"
         ]
       },
       {
@@ -349,7 +556,8 @@
         "expr": "min(qd_line18 + qd_line21 + qd_line22, tax_on_taxable_income)",
         "line": "QD/CG worksheet, lines 23-25",
         "authority": [
-          "i1040gi-2024-qdcg"
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg"
         ]
       },
       {
@@ -357,7 +565,8 @@
         "expr": "unsupported('Schedule D Tax Worksheet (28% rate gain, unrecaptured section 1250 gain, or Form 4952 line 4g) is not implemented') if ((schedule_d_line18_or_19 and capital_gain_or_loss > 0) or form_4952_line4g > 0) else qd_line4 > 0",
         "line": "Line 16 instructions: which worksheet applies",
         "authority": [
-          "i1040gi-2024-qdcg"
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg"
         ]
       },
       {
@@ -365,7 +574,9 @@
         "expr": "unsupported('Foreign Earned Income Tax Worksheet (Form 2555) is not implemented') if files_form_2555 else (unsupported('Form 8615 (tax for certain children who have unearned income) is not implemented') if files_form_8615 else ('Qualified Dividends and Capital Gain Tax Worksheet' if uses_preferential_rates else ('Tax Table' if taxable_income < 100000 else 'Tax Computation Worksheet')))",
         "authority": [
           "i1040gi-2024-qdcg",
-          "i1040tt-2024-table"
+          "i1040gi-2025-qdcg",
+          "i1040tt-2024-table",
+          "i1040gi-2025-table"
         ]
       },
       {
@@ -388,7 +599,7 @@
     "inputs": {
       "net_long_term_capital_gain": {
         "type": "money",
-        "description": "Schedule D line 15 (net long-term capital gain or loss); if Schedule D is not required, the capital gain distributions reported on Form 1040 line 7"
+        "description": "Schedule D line 15 (net long-term capital gain or loss); if Schedule D is not required, the capital gain distributions reported on Form 1040 line 7 (line 7a for 2025)"
       },
       "schedule_d_line18_or_19": {
         "type": "bool",
@@ -406,7 +617,7 @@
         "type": "bool",
         "default": false,
         "assumption": "Form 8615 (tax for certain children who have unearned income) does not apply",
-        "description": "Form 8615 must be filed (see the line 16 instructions: unearned income over $2,600 and the age and support tests)"
+        "description": "Form 8615 must be filed (see the line 16 instructions: unearned income over $2,600 for 2024 or $2,700 for 2025, and the age and support tests)"
       }
     }
   },
@@ -419,22 +630,29 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2024
+      2025
     ],
     "authorities": [
       "i1040tt-2024-tcw",
+      "i1040gi-2025-tcw",
       "rp-2023-34-3.01-t1",
+      "rp-2024-40-3.01-t1",
       "rp-2023-34-3.01-t2",
+      "rp-2024-40-3.01-t2",
       "rp-2023-34-3.01-t3",
+      "rp-2024-40-3.01-t3",
       "rp-2023-34-3.01-t4",
+      "rp-2024-40-3.01-t4",
       "irc-1-h",
-      "rp-2023-34-3.03"
+      "rp-2023-34-3.03",
+      "rp-2024-40-3.03"
     ],
-    "notes": "Used by the pipeline's challenge stage. From $100,000 it uses the IRS Tax Computation Worksheet's multiplication and subtraction amounts; below that, the printed base amounts of Rev. Proc. 2023-34. Neither uses the bracket arithmetic of fed.ind.regular_tax. With qualified dividends or net capital gain it applies the statute's ordering instead of the worksheet's lines: ordinary income is taxed first, then the adjusted net capital gain fills the 0% band up to the maximum zero rate amount, then the 15% band up to the maximum 15 percent rate amount, and the rest is taxed at 20%; the result is capped at the tax on all taxable income as ordinary income.",
+    "notes": "Used by the pipeline's challenge stage. From $100,000 it uses the IRS Tax Computation Worksheet's multiplication and subtraction amounts; below that, the printed base amounts of the year's revenue procedure (Rev. Proc. 2023-34 for 2024, Rev. Proc. 2024-40 for 2025). Neither uses the bracket arithmetic of fed.ind.regular_tax. With qualified dividends or net capital gain it applies the statute's ordering instead of the worksheet's lines: ordinary income is taxed first, then the adjusted net capital gain fills the 0% band up to the maximum zero rate amount, then the 15% band up to the maximum 15 percent rate amount, and the rest is taxed at 20%; the result is capped at the tax on all taxable income as ordinary income.",
     "params": {
       "tcw_rows": {
         "authority": [
-          "i1040tt-2024-tcw"
+          "i1040tt-2024-tcw",
+          "i1040gi-2025-tcw"
         ],
         "by_year": {
           "2024": {
@@ -546,15 +764,129 @@
                 "subtract": 43505.0
               }
             ]
+          },
+          "2025": {
+            "single": [
+              {
+                "over": 100000,
+                "rate": 0.22,
+                "subtract": 5086.0
+              },
+              {
+                "over": 103350,
+                "rate": 0.24,
+                "subtract": 7153.0
+              },
+              {
+                "over": 197300,
+                "rate": 0.32,
+                "subtract": 22937.0
+              },
+              {
+                "over": 250525,
+                "rate": 0.35,
+                "subtract": 30452.75
+              },
+              {
+                "over": 626350,
+                "rate": 0.37,
+                "subtract": 42979.75
+              }
+            ],
+            "mfj": [
+              {
+                "over": 100000,
+                "rate": 0.22,
+                "subtract": 10172.0
+              },
+              {
+                "over": 206700,
+                "rate": 0.24,
+                "subtract": 14306.0
+              },
+              {
+                "over": 394600,
+                "rate": 0.32,
+                "subtract": 45874.0
+              },
+              {
+                "over": 501050,
+                "rate": 0.35,
+                "subtract": 60905.5
+              },
+              {
+                "over": 751600,
+                "rate": 0.37,
+                "subtract": 75937.5
+              }
+            ],
+            "mfs": [
+              {
+                "over": 100000,
+                "rate": 0.22,
+                "subtract": 5086.0
+              },
+              {
+                "over": 103350,
+                "rate": 0.24,
+                "subtract": 7153.0
+              },
+              {
+                "over": 197300,
+                "rate": 0.32,
+                "subtract": 22937.0
+              },
+              {
+                "over": 250525,
+                "rate": 0.35,
+                "subtract": 30452.75
+              },
+              {
+                "over": 375800,
+                "rate": 0.37,
+                "subtract": 37968.75
+              }
+            ],
+            "hoh": [
+              {
+                "over": 100000,
+                "rate": 0.22,
+                "subtract": 6825.0
+              },
+              {
+                "over": 103350,
+                "rate": 0.24,
+                "subtract": 8892.0
+              },
+              {
+                "over": 197300,
+                "rate": 0.32,
+                "subtract": 24676.0
+              },
+              {
+                "over": 250500,
+                "rate": 0.35,
+                "subtract": 32191.0
+              },
+              {
+                "over": 626350,
+                "rate": 0.37,
+                "subtract": 44718.0
+              }
+            ]
           }
         }
       },
       "base_rows": {
         "authority": [
           "rp-2023-34-3.01-t1",
+          "rp-2024-40-3.01-t1",
           "rp-2023-34-3.01-t2",
+          "rp-2024-40-3.01-t2",
           "rp-2023-34-3.01-t3",
-          "rp-2023-34-3.01-t4"
+          "rp-2024-40-3.01-t3",
+          "rp-2023-34-3.01-t4",
+          "rp-2024-40-3.01-t4"
         ],
         "by_year": {
           "2024": {
@@ -706,12 +1038,163 @@
                 "base": 98334.75
               }
             ]
+          },
+          "2025": {
+            "mfj": [
+              {
+                "over": 0,
+                "rate": 0.1,
+                "base": 0
+              },
+              {
+                "over": 23850,
+                "rate": 0.12,
+                "base": 2385
+              },
+              {
+                "over": 96950,
+                "rate": 0.22,
+                "base": 11157
+              },
+              {
+                "over": 206700,
+                "rate": 0.24,
+                "base": 35302
+              },
+              {
+                "over": 394600,
+                "rate": 0.32,
+                "base": 80398
+              },
+              {
+                "over": 501050,
+                "rate": 0.35,
+                "base": 114462
+              },
+              {
+                "over": 751600,
+                "rate": 0.37,
+                "base": 202154.5
+              }
+            ],
+            "hoh": [
+              {
+                "over": 0,
+                "rate": 0.1,
+                "base": 0
+              },
+              {
+                "over": 17000,
+                "rate": 0.12,
+                "base": 1700
+              },
+              {
+                "over": 64850,
+                "rate": 0.22,
+                "base": 7442
+              },
+              {
+                "over": 103350,
+                "rate": 0.24,
+                "base": 15912
+              },
+              {
+                "over": 197300,
+                "rate": 0.32,
+                "base": 38460
+              },
+              {
+                "over": 250500,
+                "rate": 0.35,
+                "base": 55484
+              },
+              {
+                "over": 626350,
+                "rate": 0.37,
+                "base": 187031.5
+              }
+            ],
+            "single": [
+              {
+                "over": 0,
+                "rate": 0.1,
+                "base": 0
+              },
+              {
+                "over": 11925,
+                "rate": 0.12,
+                "base": 1192.5
+              },
+              {
+                "over": 48475,
+                "rate": 0.22,
+                "base": 5578.5
+              },
+              {
+                "over": 103350,
+                "rate": 0.24,
+                "base": 17651
+              },
+              {
+                "over": 197300,
+                "rate": 0.32,
+                "base": 40199
+              },
+              {
+                "over": 250525,
+                "rate": 0.35,
+                "base": 57231
+              },
+              {
+                "over": 626350,
+                "rate": 0.37,
+                "base": 188769.75
+              }
+            ],
+            "mfs": [
+              {
+                "over": 0,
+                "rate": 0.1,
+                "base": 0
+              },
+              {
+                "over": 11925,
+                "rate": 0.12,
+                "base": 1192.5
+              },
+              {
+                "over": 48475,
+                "rate": 0.22,
+                "base": 5578.5
+              },
+              {
+                "over": 103350,
+                "rate": 0.24,
+                "base": 17651
+              },
+              {
+                "over": 197300,
+                "rate": 0.32,
+                "base": 40199
+              },
+              {
+                "over": 250525,
+                "rate": 0.35,
+                "base": 57231
+              },
+              {
+                "over": 375800,
+                "rate": 0.37,
+                "base": 101077.25
+              }
+            ]
           }
         }
       },
       "zero_rate_max": {
         "authority": [
-          "rp-2023-34-3.03"
+          "rp-2023-34-3.03",
+          "rp-2024-40-3.03"
         ],
         "by_year": {
           "2024": {
@@ -719,12 +1202,19 @@
             "mfs": 47025,
             "mfj": 94050,
             "hoh": 63000
+          },
+          "2025": {
+            "single": 48350,
+            "mfs": 48350,
+            "mfj": 96700,
+            "hoh": 64750
           }
         }
       },
       "fifteen_rate_max": {
         "authority": [
-          "rp-2023-34-3.03"
+          "rp-2023-34-3.03",
+          "rp-2024-40-3.03"
         ],
         "by_year": {
           "2024": {
@@ -732,6 +1222,12 @@
             "mfs": 291850,
             "mfj": 583750,
             "hoh": 551350
+          },
+          "2025": {
+            "single": 533400,
+            "mfs": 300000,
+            "mfj": 600050,
+            "hoh": 566700
           }
         }
       }
@@ -743,7 +1239,7 @@
       },
       {
         "name": "check_method",
-        "expr": "(('IRC 1(h) ordering, Tax Computation Worksheet amounts' if check_ordinary_income >= 100000 else 'IRC 1(h) ordering, Rev. Proc. 2023-34 printed base amounts') if check_ancg > 0 else ('Tax Computation Worksheet amounts' if taxable_income >= 100000 else 'Rev. Proc. 2023-34 printed base amounts'))"
+        "expr": "(('IRC 1(h) ordering, Tax Computation Worksheet amounts' if check_ordinary_income >= 100000 else 'IRC 1(h) ordering, revenue procedure printed base amounts') if check_ancg > 0 else ('Tax Computation Worksheet amounts' if taxable_income >= 100000 else 'revenue procedure printed base amounts'))"
       },
       {
         "name": "check_all_ordinary",
@@ -754,7 +1250,8 @@
         "expr": "0 if capital_gain_or_loss <= 0 else max(0, min(net_long_term_capital_gain, capital_gain_or_loss))",
         "authority": [
           "irc-1-h",
-          "f1040sd-2024"
+          "f1040sd-2024",
+          "f1040sd-2025"
         ]
       },
       {

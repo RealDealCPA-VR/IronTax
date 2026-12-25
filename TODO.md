@@ -139,7 +139,10 @@ Global acceptance rules (apply to every task):
 
 ## Phase 12 — Individual coverage expansion (federal)
 
-- [ ] 12.1 TY2025 parameters (Rev. Proc. 2024-40) **and** Pub. L. 119-21 (July 4, 2025) changes: standard deduction, CTC $2,200, new deductions (tips, overtime, car-loan interest, seniors) — each from source snapshots
+- [x] 12.1 TY2025 parameters (Rev. Proc. 2024-40) **and** Pub. L. 119-21 (July 4, 2025) changes: standard deduction, CTC $2,200, new deductions (tips, overtime, car-loan interest, seniors) — each from source snapshots
+  (every federal individual rule covers 2024–2025; Schedule 1-A computed from preparer-entered qualifying
+  amounts on lines 6, 14c and 23; 2025 Tax Table 8,248/8,248 and EIC Table 10,998/10,998; a 2025 CTC claimed by a
+  filer without a valid SSN abstains, because the ODC treatment of those children is not modeled)
 - [ ] 12.2 TY2026 parameters (Rev. Proc. 2025-32)
 - [ ] 12.3 Schedule A itemized deductions (SALT cap by year, medical 7.5% floor, mortgage interest limits, charitable limits)
 - [~] 12.4 Qualified Dividends and Capital Gain Tax Worksheet; Schedule D / Form 8949; holding periods; §1211 loss limit and carryforward
@@ -214,3 +217,11 @@ Global acceptance rules (apply to every task):
   2024 EIC Table (10,712 points). Qualified Dividends and Capital Gain Tax Worksheet with an independent
   IRC 1(h) check (12.4 partial). Abstentions for Form 2555, Form 8615 and the Schedule D Tax Worksheet
   close silent gaps. 36/36 benchmark cases; 159 tests pass. Next: TY2025 (12.1) from the stored 2025 sources.
+- **2026-12-25 (TY2025):** TY2025 (12.1). Eight more 2025 snapshots (raw-order Form 1040 instructions with the
+  Tax and EIC Tables, Schedules 1, 1-A, 2, D and EIC, Pub. 596) and 31 authority records quoting Rev. Proc. 2024-40,
+  Pub. L. 119-21 §§70102-70104 and 70201-70203 and the 2025 forms. Every federal individual rule now covers
+  2024–2025; the engine cites only the authorities effective for the tax year, and the validator rejects a rule
+  whose authorities leave a year uncovered. Pub. L. 119-21 standard deduction, $2,200 CTC with the filer SSN test,
+  and Schedule 1-A (tips, overtime, car loan interest, seniors). The 2025 Tax Table (8,248 values) and EIC Table
+  (10,998 points) match in full; 56/56 benchmark cases (20 for 2025); the abstention case moved to TY2026.
+  Next: TY2026 (12.2, Rev. Proc. 2025-32), Schedule A with the 2025 SALT cap (12.3).

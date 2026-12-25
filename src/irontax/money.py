@@ -1,7 +1,7 @@
 """Decimal helpers. All tax arithmetic in IronTax is Decimal; floats never enter a calculation."""
 from __future__ import annotations
 
-from decimal import ROUND_CEILING, ROUND_HALF_UP, Decimal, InvalidOperation
+from decimal import ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP, Decimal, InvalidOperation
 from typing import Any
 
 ZERO = Decimal(0)
@@ -40,6 +40,13 @@ def ceil_to_multiple(value: Decimal, multiple: Decimal) -> Decimal:
     if multiple <= 0:
         raise ValueError("multiple must be positive")
     return (value / multiple).to_integral_value(rounding=ROUND_CEILING) * multiple
+
+
+def floor_to_multiple(value: Decimal, multiple: Decimal) -> Decimal:
+    """Largest multiple of ``multiple`` that is <= value (e.g. Schedule 1-A line 11)."""
+    if multiple <= 0:
+        raise ValueError("multiple must be positive")
+    return (value / multiple).to_integral_value(rounding=ROUND_FLOOR) * multiple
 
 
 def to_jsonable(value: Any) -> Any:

@@ -387,16 +387,18 @@
       {
         "date": "2025-07-04",
         "by": "Pub. L. 119-21, §70104",
-        "summary": "Amended §24(h): per-child amount substituted '$2,200' for '$2,000'; removed the 2025 end date of subsection (h). Not yet checked against the stored Pub. L. 119-21 text (TODO 12.1)."
+        "summary": "For taxable years beginning after December 31, 2024: §24(h)(2) per-child amount '$2,200' replaces '$2,000'; §24(h)(7) also requires the taxpayer's SSN (one spouse on a joint return). Checked against the stored Pub. L. 119-21 text: record pl-119-21-70104 governs 2025."
       }
     ],
-    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), the text in force for tax year 2024. Later amendments (e.g. Pub. L. 119-21, July 4, 2025) are not reflected in this snapshot. TY2024 dollar figures come from Rev. Proc. 2023-34 and the 2024 forms.",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), the text in force for tax year 2024. Pub. L. 119-21 §70104 amended §24(h) for taxable years beginning after December 31, 2024, so this record is limited to tax years through 2024 (effective_to). TY2024 dollar figures come from Rev. Proc. 2023-34 and the 2024 forms.",
     "source_id": "usc-26-24-2023",
     "locator": "26 U.S.C. §24(a), §24(h)(2)",
     "excerpts": [
       "(a) Allowance of credit There shall be allowed as a credit against the tax imposed by this chapter for the taxable year with respect to each qualifying child of the taxpayer for which the taxpayer is allowed a deduction under section 151 an amount equal to $1,000.",
-      "(2) Credit amount Subsection (a) shall be applied by substituting ‘‘$2,000’’ for ‘‘$1,000’’."
-    ]
+      "(2) Credit amount Subsection (a) shall be applied by substituting ‘‘$2,000’’ for ‘‘$1,000’’.",
+      "(7) Social security number required"
+    ],
+    "effective_to": "2024-12-31"
   },
   {
     "id": "irc-63-c-5",

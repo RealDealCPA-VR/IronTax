@@ -94,12 +94,12 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     stages.append({"stage": "facts", "detail": f"{len(facts)} facts ({len(model_facts)} model-proposed)"})
 
     # 2 ── issues
-    issues = spot_issues(kb.issues, reg, facts)
+    issues = spot_issues(kb.issues, reg, facts, year)
     if assistant is not None and (case.get("question") or case.get("text")):
         known = {i.id: i for i in kb.issues.issues}
         for iid in assistant.discover_issues(case.get("question", "") + "\n" + case.get("text", ""),
                                              [(i.id, i.title) for i in kb.issues.issues]):
-            if iid in known and known[iid] not in issues:
+            if iid in known and known[iid] not in issues and known[iid].covers(year):
                 issues.append(known[iid])
     targets = _unique(t for i in issues for t in i.targets)
     stages.append({"stage": "issues", "detail": f"{len(issues)} issues, {len(targets)} conclusions to reach"})

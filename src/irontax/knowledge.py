@@ -24,8 +24,9 @@ class KnowledgeBase:
     @classmethod
     def load(cls, root: Path | None = None) -> "KnowledgeBase":
         root = Path(root) if root else KNOWLEDGE_DIR
-        return cls(AuthorityStore.load(root), Registry.load(root / "rules"),
-                   IssueCatalog.load(root / "issues"), load_policies(root / "policies"), root)
+        store, registry = AuthorityStore.load(root), Registry.load(root / "rules")
+        registry.bind_authorities(store.authorities)
+        return cls(store, registry, IssueCatalog.load(root / "issues"), load_policies(root / "policies"), root)
 
     def validate(self) -> list[str]:
         """Authority verification + rule validation + issue catalog + planning action checks."""

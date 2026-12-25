@@ -167,7 +167,7 @@ class Evaluation:
         res.forms = _unique(f for r in applied for f in r.forms)
         res.documentation = _unique(d for r in applied for d in r.documentation)
         res.timing = _unique(t for r in applied for t in r.timing)
-        res.authorities = _unique([a for r in applied for a in r.authorities]
+        res.authorities = _unique(self._auth([a for r in applied for a in r.authorities])
                                   + [a for s in res.trace for a in s.authorities])
         return res
 
@@ -216,6 +216,9 @@ class Evaluation:
             raise Missing({name})
         raise RuleError(f"unknown name {name!r}")
 
+    def _auth(self, ids: list[str]) -> list[str]:
+        return self.registry.for_year(ids, self.tax_year)
+
     def _covers(self, rule: Rule, name: str) -> None:
         if not rule.covers(self.tax_year):
             raise Abstain(name, f"rule {rule.id} is written for tax years {rule.years[0]}-{rule.years[1]}, "
@@ -226,7 +229,7 @@ class Evaluation:
         if not self._rule_applies(rule):
             value = rule.otherwise.get(name, D(0))
             self.result.trace.append(TraceStep(rule.id, rule.version, name, "", "not applicable",
-                                               {}, value, rule.authorities, note="rule does not apply"))
+                                               {}, value, self._auth(rule.authorities), note="rule does not apply"))
             return value
         return self._step(rule, name)
 
@@ -276,11 +279,11 @@ class Evaluation:
                 value = applied.value.evaluate(resolve)
                 self.result.exceptions_applied.append({"rule": rule.id, "exception": applied.id,
                                                        "description": applied.description,
-                                                       "authority": applied.authority})
-                expr, auth, exc_id = applied.value.source, applied.authority, applied.id
+                                                       "authority": self._auth(applied.authority)})
+                expr, auth, exc_id = applied.value.source, self._auth(applied.authority), applied.id
             else:
                 value = step.expr.evaluate(resolve)
-                expr, auth, exc_id = step.expr.source, step.authority or rule.authorities, None
+                expr, auth, exc_id = step.expr.source, self._auth(step.authority or rule.authorities), None
         except (Missing, Abstain) as exc:
             self._step_failed[key] = exc
             raise
@@ -308,7 +311,7 @@ class Evaluation:
             if not rule.covers(self.tax_year):
                 continue
             entry = {"rule": rule.id, "provision": rule.provision, "message": rule.message,
-                     "todo": rule.todo, "authorities": rule.authorities, "affects": rule.affects}
+                     "todo": rule.todo, "authorities": self._auth(rule.authorities), "affects": rule.affects}
             try:
                 fired = bool(rule.condition.evaluate(self._resolver(rule, {})))
             except Missing as m:

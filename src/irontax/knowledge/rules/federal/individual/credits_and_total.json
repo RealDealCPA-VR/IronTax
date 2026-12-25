@@ -8,13 +8,17 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2024
+      2025
     ],
     "authorities": [
       "f1040s8-2024",
+      "f1040s8-2025",
       "i1040s8-2024",
+      "i1040s8-2025",
       "rp-2023-34-3.05",
-      "irc-24"
+      "rp-2024-40-3.05",
+      "irc-24",
+      "pl-119-21-70104"
     ],
     "forms": [
       "Schedule 8812 (Form 1040)",
@@ -22,10 +26,11 @@
       "Form 1040, line 28"
     ],
     "documentation": [
-      "For each qualifying child: under age 17 at the end of 2024, claimed as your dependent, with the required social security number (Schedule 8812 instructions)",
-      "For each other dependent: identification and dependency support"
+      "For each qualifying child: under age 17 at the end of the tax year, claimed as your dependent, with the required social security number (Schedule 8812 instructions)",
+      "For each other dependent: identification and dependency support",
+      "From 2025: a valid social security number for you, or for at least one spouse on a joint return (2025 Schedule 8812 instructions)"
     ],
-    "notes": "Line 13 uses Form 1040 line 16 minus Schedule 3 nonrefundable credits as Credit Limit Worksheet A; Credit Limit Worksheet B and Part II-B (three or more children) are not implemented: Part II-B makes the engine abstain.",
+    "notes": "Line 13 uses Form 1040 line 16 minus Schedule 3 nonrefundable credits as Credit Limit Worksheet A; Credit Limit Worksheet B and Part II-B (three or more children) are not implemented: Part II-B makes the engine abstain. From 2025 the CTC and ACTC also require a valid SSN for the filer (one spouse on a joint return); when that test fails the engine abstains, because whether those children then count for the credit for other dependents is not modeled.",
     "inputs": {
       "qualifying_children_under_17": {
         "type": "count",
@@ -43,7 +48,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No excluded Puerto Rico income or Form 2555 / Form 4563 amounts",
-        "description": "Schedule 8812 line 2d"
+        "description": "Excluded Puerto Rico income, Form 2555 lines 45 and 50, and Form 4563 line 15 (Schedule 8812 line 2d; Schedule 1-A line 2e for 2025)"
       },
       "schedule3_nonrefundable_credits": {
         "type": "money",
@@ -55,33 +60,52 @@
         "type": "bool",
         "default": false,
         "election": true,
-        "description": "Elect not to claim the additional child tax credit (Schedule 8812 line 15)"
+        "description": "Elect not to claim the additional child tax credit (Schedule 8812 line 15 for 2024; the Form 1040 line 28 check box for 2025)"
+      },
+      "taxpayer_valid_ssn": {
+        "type": "bool",
+        "description": "You have a social security number valid for employment, issued by the Social Security Administration before the due date of the return (including extensions)"
+      },
+      "spouse_valid_ssn": {
+        "type": "bool",
+        "description": "Your spouse (joint return) has a social security number valid for employment, issued by the Social Security Administration before the due date of the return (including extensions)"
       }
     },
     "params": {
       "ctc_per_child": {
         "authority": [
-          "f1040s8-2024"
+          "f1040s8-2024",
+          "f1040s8-2025",
+          "pl-119-21-70104"
         ],
         "by_year": {
-          "2024": 2000
+          "2024": 2000,
+          "2025": 2200
         }
       },
       "odc_per_dependent": {
         "authority": [
-          "f1040s8-2024"
+          "f1040s8-2024",
+          "f1040s8-2025"
         ],
         "by_year": {
-          "2024": 500
+          "2024": 500,
+          "2025": 500
         }
       },
       "phaseout_threshold": {
         "authority": [
           "f1040s8-2024",
-          "i1040s8-2024"
+          "f1040s8-2025",
+          "i1040s8-2024",
+          "i1040s8-2025"
         ],
         "by_year": {
           "2024": {
+            "mfj": 400000,
+            "other": 200000
+          },
+          "2025": {
             "mfj": 400000,
             "other": 200000
           }
@@ -90,10 +114,24 @@
       "actc_per_child": {
         "authority": [
           "rp-2023-34-3.05",
-          "f1040s8-2024"
+          "rp-2024-40-3.05",
+          "f1040s8-2024",
+          "f1040s8-2025"
         ],
         "by_year": {
-          "2024": 1700
+          "2024": 1700,
+          "2025": 1700
+        }
+      },
+      "filer_ssn_required": {
+        "authority": [
+          "irc-24",
+          "pl-119-21-70104",
+          "i1040s8-2025"
+        ],
+        "by_year": {
+          "2024": false,
+          "2025": true
         }
       }
     },
@@ -104,12 +142,26 @@
         "line": "Schedule 8812, line 3",
         "authority": [
           "f1040s8-2024",
-          "i1040s8-2024"
+          "f1040s8-2025",
+          "i1040s8-2024",
+          "i1040s8-2025"
         ]
       },
       {
+        "name": "ctc_children",
+        "expr": "qualifying_children_under_17 if (qualifying_children_under_17 == 0 or not filer_ssn_required or taxpayer_valid_ssn or (filing_status == 'mfj' and spouse_valid_ssn)) else unsupported('Neither you nor your spouse has a valid SSN: the 2025 CTC and ACTC are not allowed, and whether the children count for the credit for other dependents is not modeled')",
+        "line": "Schedule 8812, line 4",
+        "authority": [
+          "f1040s8-2024",
+          "f1040s8-2025",
+          "pl-119-21-70104",
+          "i1040s8-2025"
+        ],
+        "note": "From 2025 the filer (one spouse on a joint return) must have a valid SSN"
+      },
+      {
         "name": "line5",
-        "expr": "qualifying_children_under_17 * ctc_per_child",
+        "expr": "ctc_children * ctc_per_child",
         "line": "Schedule 8812, line 5"
       },
       {
@@ -159,7 +211,7 @@
       },
       {
         "name": "line16b",
-        "expr": "qualifying_children_under_17 * actc_per_child",
+        "expr": "ctc_children * actc_per_child",
         "line": "Schedule 8812, line 16b"
       },
       {
@@ -197,13 +249,16 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2024
+      2025
     ],
     "authorities": [
       "i1040gi-2024-eic",
+      "i1040gi-2025-eic",
       "rp-2023-34-3.06",
+      "rp-2024-40-3.06",
       "irc-32",
-      "f1040sei-2024"
+      "f1040sei-2024",
+      "f1040sei-2025"
     ],
     "forms": [
       "Form 1040, line 27",
@@ -211,18 +266,18 @@
     ],
     "documentation": [
       "Schedule EIC for each qualifying child (attach even if the child has no valid SSN)",
-      "Records that each qualifying child lived with you in the United States for more than half of 2024 (school, child care or medical records)",
+      "Records that each qualifying child lived with you in the United States for more than half of the tax year (school, child care or medical records)",
       "Social security cards valid for employment for you, your spouse and each qualifying child counted",
       "Form 8862 if an EIC for a year after 1996 was reduced or disallowed",
       "Paid preparers: Form 8867 due diligence for the EIC"
     ],
-    "notes": "Earned income follows Worksheet B: Form 1040 line 1z, plus nontaxable combat pay only if elected, plus Schedule C net profit less the Schedule SE line 13 deduction. Clergy, church employee, statutory employee, farm and Medicaid waiver amounts are not modeled. Pub. 596 Worksheet 1 (rents, royalties, passive activities, Form 8814, Form 4797) makes the engine abstain. The EIC Table method is checked cell by cell against the 2024 table in benchmarks.",
+    "notes": "Earned income follows Worksheet B: Form 1040 line 1z, plus nontaxable combat pay only if elected, plus Schedule C net profit less the Schedule SE line 13 deduction. Clergy, church employee, statutory employee, farm and Medicaid waiver amounts are not modeled. Pub. 596 Worksheet 1 (rents, royalties, passive activities, Form 8814, Form 4797) makes the engine abstain. The EIC Table method is checked cell by cell against the 2024 and 2025 tables in benchmarks.",
     "inputs": {
       "eic_qualifying_children": {
         "type": "count",
         "default": 0,
         "assumption": "No qualifying children for the EIC who have a valid SSN",
-        "description": "Children who meet every EIC qualifying child test (relationship; under 19, or under 24 and a student, or permanently and totally disabled; lived with you in the United States for more than half of 2024; not filing a joint return) and have an SSN valid for employment (Schedule EIC)"
+        "description": "Children who meet every EIC qualifying child test (relationship; under 19, or under 24 and a student, or permanently and totally disabled; lived with you in the United States for more than half of the tax year; not filing a joint return) and have an SSN valid for employment (Schedule EIC)"
       },
       "eic_include_combat_pay": {
         "type": "bool",
@@ -249,8 +304,8 @@
       "nonresident_alien": {
         "type": "bool",
         "default": false,
-        "assumption": "Neither spouse was a nonresident alien during 2024, or they elected to be treated as U.S. residents",
-        "description": "You or your spouse were a nonresident alien for any part of 2024 and did not elect to be treated as U.S. residents for the whole year"
+        "assumption": "Neither spouse was a nonresident alien during the tax year, or they elected to be treated as U.S. residents",
+        "description": "You or your spouse were a nonresident alien for any part of the tax year and did not elect to be treated as U.S. residents for the whole year"
       },
       "files_form_2555": {
         "type": "bool",
@@ -262,29 +317,29 @@
         "type": "bool",
         "default": false,
         "assumption": "The EIC is not barred by a prior disallowance, and Form 8862 is attached if required",
-        "description": "The EIC may not be claimed for 2024 (2-year or 10-year ban, or Form 8862 required but not filed)"
+        "description": "The EIC may not be claimed for the tax year (2-year or 10-year ban, or Form 8862 required but not filed)"
       },
       "married_at_year_end": {
         "type": "bool",
         "default": false,
-        "assumption": "Head of household filer was not married at the end of 2024",
-        "description": "Married at the end of 2024 (asked of head of household filers)"
+        "assumption": "Head of household filer was not married at the end of the tax year",
+        "description": "Married at the end of the tax year (asked of head of household filers)"
       },
       "eic_separated_spouse_rule": {
         "type": "bool",
-        "description": "Married filing separately (or married head of household): you lived apart from your spouse for the last 6 months of 2024, or were legally separated under a written separation agreement or decree of separate maintenance and lived apart at the end of 2024"
+        "description": "Married filing separately (or married head of household): you lived apart from your spouse for the last 6 months of the tax year, or were legally separated under a written separation agreement or decree of separate maintenance and lived apart at the end of the tax year"
       },
       "eic_qualifying_child_of_another": {
         "type": "bool",
-        "description": "You could be the qualifying child of another person for 2024 (answer no if that person is not required to file and files only to claim a refund)"
+        "description": "You could be the qualifying child of another person for the tax year (answer no if that person is not required to file and files only to claim a refund)"
       },
       "eic_age_25_to_64": {
         "type": "bool",
-        "description": "You, or your spouse if filing jointly, were at least 25 but under 65 at the end of 2024"
+        "description": "You, or your spouse if filing jointly, were at least 25 but under 65 at the end of the tax year"
       },
       "eic_main_home_us": {
         "type": "bool",
-        "description": "Your main home, and your spouse's if filing jointly, was in the United States for more than half of 2024"
+        "description": "Your main home, and your spouse's if filing jointly, was in the United States for more than half of the tax year"
       }
     },
     "params": {
@@ -299,7 +354,25 @@
               "phaseout": 0.1598
             },
             "two": {
-              "credit": 0.40,
+              "credit": 0.4,
+              "phaseout": 0.2106
+            },
+            "three": {
+              "credit": 0.45,
+              "phaseout": 0.2106
+            },
+            "none": {
+              "credit": 0.0765,
+              "phaseout": 0.0765
+            }
+          },
+          "2025": {
+            "one": {
+              "credit": 0.34,
+              "phaseout": 0.1598
+            },
+            "two": {
+              "credit": 0.4,
               "phaseout": 0.2106
             },
             "three": {
@@ -315,7 +388,8 @@
       },
       "eic_amounts": {
         "authority": [
-          "rp-2023-34-3.06"
+          "rp-2023-34-3.06",
+          "rp-2024-40-3.06"
         ],
         "by_year": {
           "2024": {
@@ -335,13 +409,33 @@
               "earned_income_amount": 8260,
               "maximum_credit": 632
             }
+          },
+          "2025": {
+            "one": {
+              "earned_income_amount": 12730,
+              "maximum_credit": 4328
+            },
+            "two": {
+              "earned_income_amount": 17880,
+              "maximum_credit": 7152
+            },
+            "three": {
+              "earned_income_amount": 17880,
+              "maximum_credit": 8046
+            },
+            "none": {
+              "earned_income_amount": 8490,
+              "maximum_credit": 649
+            }
           }
         }
       },
       "eic_limits": {
         "authority": [
           "rp-2023-34-3.06",
-          "i1040gi-2024-eic"
+          "rp-2024-40-3.06",
+          "i1040gi-2024-eic",
+          "i1040gi-2025-eic"
         ],
         "by_year": {
           "2024": {
@@ -381,16 +475,57 @@
                 "completed": 18591
               }
             }
+          },
+          "2025": {
+            "mfj": {
+              "one": {
+                "threshold": 30470,
+                "completed": 57554
+              },
+              "two": {
+                "threshold": 30470,
+                "completed": 64430
+              },
+              "three": {
+                "threshold": 30470,
+                "completed": 68675
+              },
+              "none": {
+                "threshold": 17730,
+                "completed": 26214
+              }
+            },
+            "other": {
+              "one": {
+                "threshold": 23350,
+                "completed": 50434
+              },
+              "two": {
+                "threshold": 23350,
+                "completed": 57310
+              },
+              "three": {
+                "threshold": 23350,
+                "completed": 61555
+              },
+              "none": {
+                "threshold": 10620,
+                "completed": 19104
+              }
+            }
           }
         }
       },
       "eic_investment_limit": {
         "authority": [
           "rp-2023-34-3.06",
-          "i1040gi-2024-eic"
+          "rp-2024-40-3.06",
+          "i1040gi-2024-eic",
+          "i1040gi-2025-eic"
         ],
         "by_year": {
-          "2024": 11600
+          "2024": 11600,
+          "2025": 11950
         }
       }
     },
@@ -415,7 +550,8 @@
         "expr": "wages + (nontaxable_combat_pay if eic_include_combat_pay else 0) + schedule_c_net_profit - se_tax_deduction",
         "line": "EIC Worksheet B, line 4b (Step 5 earned income + Schedule SE line 3 - line 13)",
         "authority": [
-          "i1040gi-2024-eic"
+          "i1040gi-2024-eic",
+          "i1040gi-2025-eic"
         ]
       },
       {
@@ -424,6 +560,7 @@
         "line": "Worksheet A line 2 / Worksheet B line 7 (EIC Table on earned income)",
         "authority": [
           "i1040gi-2024-eic",
+          "i1040gi-2025-eic",
           "irc-32"
         ]
       },
@@ -433,6 +570,7 @@
         "line": "Worksheet A lines 3-6 / Worksheet B lines 8-11 (EIC Table on AGI)",
         "authority": [
           "i1040gi-2024-eic",
+          "i1040gi-2025-eic",
           "irc-32"
         ]
       },
@@ -441,7 +579,8 @@
         "expr": "tax_exempt_interest + taxable_interest + ordinary_dividends + max(0, capital_gain_or_loss)",
         "line": "Step 2, question 1",
         "authority": [
-          "i1040gi-2024-eic"
+          "i1040gi-2024-eic",
+          "i1040gi-2025-eic"
         ]
       },
       {
@@ -449,7 +588,8 @@
         "expr": "(eic_children > 0 and eic_separated_spouse_rule) if (filing_status == 'mfs' or (filing_status == 'hoh' and married_at_year_end)) else true",
         "line": "Step 3, questions 3-5; Step 4, question 1",
         "authority": [
-          "i1040gi-2024-eic"
+          "i1040gi-2024-eic",
+          "i1040gi-2025-eic"
         ]
       },
       {
@@ -458,6 +598,7 @@
         "line": "Step 1, question 2; Step 3, question 6; Step 4, question 5",
         "authority": [
           "i1040gi-2024-eic",
+          "i1040gi-2025-eic",
           "irc-32"
         ]
       },
@@ -467,6 +608,7 @@
         "line": "Step 4, questions 2, 3 and 6",
         "authority": [
           "i1040gi-2024-eic",
+          "i1040gi-2025-eic",
           "irc-32"
         ]
       },
@@ -476,13 +618,15 @@
         "line": "Steps 1-4 (eligibility)",
         "authority": [
           "i1040gi-2024-eic",
-          "p596-2024"
+          "i1040gi-2025-eic",
+          "p596-2024",
+          "p596-2025"
         ]
       },
       {
         "name": "earned_income_credit",
         "expr": "0 if eic_before_eligibility <= 0 else (eic_before_eligibility if eic_allowed else 0)",
-        "line": "Form 1040, line 27"
+        "line": "Form 1040, line 27 (2025: line 27a)"
       }
     ],
     "outputs": [
@@ -498,17 +642,19 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2024
+      2025
     ],
     "authorities": [
       "f1040-2024",
-      "f1040s2-2024"
+      "f1040-2025",
+      "f1040s2-2024",
+      "f1040s2-2025"
     ],
     "forms": [
       "Form 1040"
     ],
     "timing": [
-      "Form 1040 for 2024 is due April 15, 2025 unless extended (calendar-year individual)"
+      "Form 1040 is due April 15 after the tax year unless extended (calendar-year individual): April 15, 2025 for 2024, April 15, 2026 for 2025"
     ],
     "notes": "Line 17 (Schedule 2 line 3: AMT, excess advance premium tax credit) is not computed; coverage guards flag both.",
     "inputs": {
@@ -527,7 +673,7 @@
       "estimated_payments": {
         "type": "money",
         "default": 0,
-        "assumption": "No 2024 estimated tax payments",
+        "assumption": "No estimated tax payments for the tax year",
         "description": "Form 1040 line 26"
       },
       "other_refundable_credits": {
@@ -559,7 +705,9 @@
         "line": "Form 1040, line 23 (Schedule 2, line 21)",
         "authority": [
           "f1040-2024",
-          "f1040s2-2024"
+          "f1040-2025",
+          "f1040s2-2024",
+          "f1040s2-2025"
         ]
       },
       {
@@ -570,7 +718,7 @@
       {
         "name": "total_payments",
         "expr": "federal_withholding + estimated_payments + earned_income_credit + additional_child_tax_credit + other_refundable_credits",
-        "line": "Form 1040, line 33 (lines 25d, 26, 27, 28, 29, 31)"
+        "line": "Form 1040, line 33 (lines 25d, 26, 27 (2025: 27a), 28, 29, 31)"
       },
       {
         "name": "refund",

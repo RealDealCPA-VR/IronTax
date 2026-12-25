@@ -8,13 +8,16 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2024
+      2025
     ],
     "authorities": [
       "f1040-2024",
+      "f1040-2025",
       "f1040s1-2024",
+      "f1040s1-2025",
       "irc-61",
       "f1040sd-2024",
+      "f1040sd-2025",
       "irc-1211-b"
     ],
     "forms": [
@@ -80,16 +83,17 @@
         "type": "money",
         "default": 0,
         "assumption": "No capital gain or loss (Form 1040 line 7)",
-        "description": "Form 1040 line 7: Schedule D line 16 if a gain, line 21 if a loss; or capital gain distributions (Form 1099-DIV box 2a) if Schedule D is not required"
+        "description": "Form 1040 line 7 (line 7a for 2025): Schedule D line 16 if a gain, line 21 if a loss; or capital gain distributions (Form 1099-DIV box 2a) if Schedule D is not required"
       }
     },
     "steps": [
       {
         "name": "line7",
         "expr": "capital_gain_or_loss if capital_gain_or_loss >= -(capital_loss_limit['mfs'] if filing_status == 'mfs' else capital_loss_limit['other']) else unsupported('Form 1040 line 7 shows a capital loss larger than the IRC 1211(b) limit; enter the limited loss from Schedule D line 21')",
-        "line": "Form 1040, line 7",
+        "line": "Form 1040, line 7 (2025: line 7a)",
         "authority": [
           "f1040sd-2024",
+          "f1040sd-2025",
           "irc-1211-b"
         ]
       },
@@ -98,7 +102,8 @@
         "expr": "schedule_c_net_profit + other_income",
         "line": "Schedule 1, line 10",
         "authority": [
-          "f1040s1-2024"
+          "f1040s1-2024",
+          "f1040s1-2025"
         ]
       },
       {
@@ -106,7 +111,8 @@
         "expr": "wages + taxable_interest + ordinary_dividends + line7 + additional_income",
         "line": "Form 1040, line 9",
         "authority": [
-          "f1040-2024"
+          "f1040-2024",
+          "f1040-2025"
         ]
       }
     ],
@@ -117,10 +123,15 @@
       "capital_loss_limit": {
         "authority": [
           "irc-1211-b",
-          "f1040sd-2024"
+          "f1040sd-2024",
+          "f1040sd-2025"
         ],
         "by_year": {
           "2024": {
+            "mfs": 1500,
+            "other": 3000
+          },
+          "2025": {
             "mfs": 1500,
             "other": 3000
           }
@@ -137,11 +148,13 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2024
+      2025
     ],
     "authorities": [
       "f1040-2024",
+      "f1040-2025",
       "f1040s1-2024",
+      "f1040s1-2025",
       "irc-62"
     ],
     "forms": [
@@ -161,15 +174,17 @@
         "expr": "se_tax_deduction + other_adjustments",
         "line": "Schedule 1, line 26",
         "authority": [
-          "f1040s1-2024"
+          "f1040s1-2024",
+          "f1040s1-2025"
         ]
       },
       {
         "name": "agi",
         "expr": "total_income - adjustments",
-        "line": "Form 1040, line 11",
+        "line": "Form 1040, line 11 (2025: line 11a)",
         "authority": [
-          "f1040-2024"
+          "f1040-2024",
+          "f1040-2025"
         ]
       }
     ],
@@ -186,10 +201,11 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2024
+      2025
     ],
     "authorities": [
-      "i1040s8-2024-eiw"
+      "i1040s8-2024-eiw",
+      "i1040s8-2025-eiw"
     ],
     "notes": "Statutory employee income, farm income and Medicaid waiver payments (worksheet lines 2a, 2c-2e, 4) are not modeled. The same figure is used for the dependent standard deduction limit.",
     "inputs": {

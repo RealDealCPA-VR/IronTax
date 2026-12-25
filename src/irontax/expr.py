@@ -22,7 +22,7 @@ from decimal import Decimal, DivisionByZero, InvalidOperation
 from typing import Any, Callable
 
 from .errors import Abstain, ExprError, Missing
-from .money import ZERO, ceil_to_multiple, round_half_up
+from .money import ZERO, ceil_to_multiple, floor_to_multiple, round_half_up
 
 Resolver = Callable[[str], Any]
 Closure = Callable[[Resolver], Any]
@@ -103,13 +103,14 @@ def eic_table(amount: Decimal, rates: dict, amounts: dict, limits: dict) -> Deci
     """Earned Income Credit Table amount for one column (filing status x number of children).
 
     The table is read in $50 rows starting at $1; each row is valued at its midpoint and rounded
-    half up. Three exceptions, all read from the printed 2024 table and its footnotes:
+    half up. Three exceptions, all read from the printed 2024 table and its footnotes (the 2025 table
+    follows the same pattern):
       * a row with the earned income amount or the threshold phaseout amount strictly inside it
         shows the maximum credit (e.g. $12,350-$12,400 and $22,700-$22,750 for one child);
       * the last row stops at the completed phaseout amount and is valued at the midpoint of that
         shorter row; at or above the completed phaseout amount there is no credit;
       * the phaseout starts from the published (rounded) maximum credit.
-    Checked against every printed cell of the 2024 table (benchmarks/).
+    Checked against every printed cell of the 2024 and 2025 tables (benchmarks/).
     """
     amount = _num(amount, "eic_table")
     completed = Decimal(limits["completed"])
@@ -152,6 +153,7 @@ FUNCTIONS: dict[str, Callable[..., Any]] = {
     "round_dollar": lambda x: round_half_up(_num(x, "round_dollar"), 0),
     "round_cents": lambda x: round_half_up(_num(x, "round_cents"), 2),
     "ceil_to": lambda x, m: ceil_to_multiple(_num(x, "ceil_to"), _num(m, "ceil_to")),
+    "floor_to": lambda x, m: floor_to_multiple(_num(x, "floor_to"), _num(m, "floor_to")),
     "bracket_tax": bracket_tax,
     "tax_table": tax_table,
     "worksheet_tax": worksheet_tax,

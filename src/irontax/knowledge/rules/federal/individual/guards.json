@@ -7,12 +7,13 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2024
+      2025
     ],
     "title": "Additional Medicare Tax may apply",
     "authorities": [
       "irc-1401-b-2",
-      "f1040s2-2024"
+      "f1040s2-2024",
+      "f1040s2-2025"
     ],
     "condition": "wages + max(0, net_earnings_from_se) > 125000",
     "provision": "Additional Medicare Tax (Form 8959, Schedule 2 line 11)",
@@ -30,12 +31,13 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2024
+      2025
     ],
     "title": "Net investment income tax may apply",
     "authorities": [
       "irc-1411",
-      "f1040s2-2024"
+      "f1040s2-2024",
+      "f1040s2-2025"
     ],
     "condition": "taxable_interest + ordinary_dividends + max(0, capital_gain_or_loss) > 0 and agi > 125000",
     "provision": "Net investment income tax (Form 8960, Schedule 2 line 12)",
@@ -53,7 +55,7 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2024
+      2025
     ],
     "title": "AMT adjustments or preferences present",
     "authorities": [
@@ -83,7 +85,7 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2024
+      2025
     ],
     "title": "Schedule K-1 income present",
     "authorities": [
@@ -114,12 +116,13 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2024
+      2025
     ],
     "title": "Social security benefits received",
     "authorities": [
       "irc-86",
-      "f1040-2024"
+      "f1040-2024",
+      "f1040-2025"
     ],
     "inputs": {
       "social_security_benefits": {
@@ -145,12 +148,13 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2024
+      2025
     ],
     "title": "Retirement distributions received",
     "authorities": [
       "irc-72",
-      "f1040-2024"
+      "f1040-2024",
+      "f1040-2025"
     ],
     "inputs": {
       "retirement_distributions": {
@@ -177,7 +181,7 @@
     "jurisdiction": "US",
     "years": [
       2024,
-      2024
+      2025
     ],
     "title": "Marketplace coverage (premium tax credit reconciliation)",
     "authorities": [

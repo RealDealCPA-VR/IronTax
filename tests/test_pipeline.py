@@ -60,7 +60,7 @@ def test_missing_facts_escalated(kb):
 
 
 def test_abstention_is_unsupported(kb):
-    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 50000}}, kb)
+    wp = resolve({"tax_year": 2026, "facts": {"filing_status": "single", "wages": 50000}}, kb)
     assert wp.classification == "unsupported"
     assert all(c.value is None for c in wp.conclusions)
 

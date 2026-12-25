@@ -1,0 +1,238 @@
+{
+ "description": "TY2025 individual benchmark cases (Rev. Proc. 2024-40 and Pub. L. 119-21 amounts). Expected values come from the 2025 IRS forms and instructions (kind=source, quote verified against the stored snapshot) or are worked by hand from cited form lines (kind=worked). None was produced by running IronTax.",
+ "cases": [
+  {
+   "id": "tt-booklet-example-mfj-25300-2025",
+   "category": "routine",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfj", "wages": 56800},
+   "expect": {"values": {"regular_tax": 2562, "taxable_income": 25300}},
+   "evidence": {
+    "kind": "source",
+    "source_id": "irs-i1040gi-2025-raw",
+    "quote": [
+     "income on Form 1040, line 15, is $25,300.",
+     "$2,562. This is the tax amount they should enter in the entry space"
+    ]
+   },
+   "notes": "Wages of $56,800 less the $31,500 joint standard deduction (Pub. L. 119-21) give the example's taxable income."
+  },
+  {
+   "id": "tt-row-50000-single-2025",
+   "category": "routine",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 65775},
+   "expect": {"values": {"regular_tax": 5920, "taxable_income": 50025}},
+   "evidence": {"kind": "source", "source_id": "irs-i1040gi-2025-raw", "quote": "50,000 50,050 5,920 5,526 5,920 5,663"},
+   "notes": "65,775 - 15,750 = 50,025, inside the $50,000-$50,050 row."
+  },
+  {
+   "id": "tt-row-99950-hoh-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "hoh", "wages": 123600},
+   "expect": {"values": {"regular_tax": 15170, "taxable_income": 99975}},
+   "evidence": {"kind": "source", "source_id": "irs-i1040gi-2025-raw", "quote": "99,950 100,000 16,909 11,823 16,909 15,170"},
+   "notes": "Last Tax Table row: 123,600 - 23,625 = 99,975."
+  },
+  {
+   "id": "tcw-single-150000-2025",
+   "category": "routine",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 165750},
+   "expect": {"values": {"taxable_income": 150000, "regular_tax": 28847}},
+   "evidence": {
+    "kind": "worked",
+    "derivation": "2025 Tax Computation Worksheet, Section A, row 'Over $103,350 but not over $197,300': 150,000 x 0.24 = 36,000.00 - 7,153.00 = 28,847.00. Cross-check with Rev. Proc. 2024-40 Table 3: 17,651 + 24% x (150,000 - 103,350) = 17,651 + 11,196 = 28,847."
+   }
+  },
+  {
+   "id": "tcw-mfs-top-bracket-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfs", "wages": 415750},
+   "expect": {"values": {"taxable_income": 400000, "regular_tax": 110031.25}},
+   "evidence": {
+    "kind": "worked",
+    "derivation": "2025 Tax Computation Worksheet, Section C, row 'Over $375,800': 400,000 x 0.37 = 148,000.00 - 37,968.75 = 110,031.25. Cross-check with Rev. Proc. 2024-40 Table 4: 101,077.25 + 37% x (400,000 - 375,800) = 101,077.25 + 8,954 = 110,031.25."
+   }
+  },
+  {
+   "id": "std-ded-mfj-both-65-2025",
+   "category": "routine",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfj", "wages": 100000, "taxpayer_65_or_older": true, "spouse_65_or_older": true,
+             "taxpayer_valid_ssn": true, "spouse_valid_ssn": true},
+   "expect": {"values": {"standard_deduction": 34700}},
+   "evidence": {
+    "kind": "source",
+    "source_id": "irs-i1040gi-2025",
+    "quote": [
+     "• Married filing jointly—$31,500",
+     "b. If born before January 2, 1961, or blind, multiply the number on line 1 by $1,600 ($2,000 if single or head of"
+    ]
+   },
+   "notes": "31,500 + 2 x 1,600 = 34,700. (Chart A's 65-or-older-both-spouses filing threshold is the same $34,700.)"
+  },
+  {
+   "id": "std-ded-dependent-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 3000, "can_be_claimed_as_dependent": true},
+   "expect": {"values": {"standard_deduction": 3450, "taxable_income": 0}},
+   "evidence": {
+    "kind": "source",
+    "source_id": "irs-i1040gi-2025",
+    "quote": ["Yes. Add $450 to your earned income. Enter the total.", "No. Enter $1,350.", "• Single or married filing separately—$15,750"]
+   },
+   "notes": "Earned income $3,000 is more than $900: 3,000 + 450 = 3,450, smaller than $15,750."
+  },
+  {
+   "id": "senior-deduction-single-2025",
+   "category": "routine",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 85000, "taxpayer_65_or_older": true, "taxpayer_valid_ssn": true},
+   "expect": {"values": {"standard_deduction": 17750, "senior_deduction": 5400, "schedule_1a_deductions": 5400, "taxable_income": 61850}},
+   "evidence": {
+    "kind": "worked",
+    "derivation": "Standard deduction (2025 Standard Deduction Worksheet amounts): 15,750 + 2,000 = 17,750. Schedule 1-A Part V: line 31 MAGI 85,000; line 32 75,000; line 33 10,000; line 34 x 6% = 600; line 35 6,000 - 600 = 5,400; line 36a 5,400 (born before January 2, 1961, valid SSN); line 37 and line 38 5,400. Form 1040 line 15: 85,000 - 17,750 - 5,400 = 61,850."
+   }
+  },
+  {
+   "id": "senior-deduction-mfj-phased-out-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfj", "wages": 260000, "taxpayer_65_or_older": true, "spouse_65_or_older": true,
+             "taxpayer_valid_ssn": true, "spouse_valid_ssn": true},
+   "expect": {"values": {"senior_deduction": 0}},
+   "evidence": {
+    "kind": "worked",
+    "derivation": "Schedule 1-A Part V: line 33 = 260,000 - 150,000 = 110,000; line 34 = 6,600; line 35 = 6,000 - 6,600, zero or less, so -0-; lines 36a, 36b and 37 are 0."
+   }
+  },
+  {
+   "id": "senior-deduction-mfs-not-allowed-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfs", "wages": 40000, "taxpayer_65_or_older": true},
+   "expect": {"values": {"senior_deduction": 0, "standard_deduction": 17350}},
+   "evidence": {
+    "kind": "source",
+    "source_id": "irs-f1040s1a-2025",
+    "quote": "You and/or your spouse must have a valid social security number. If married, you must file jointly to claim this deduction."
+   },
+   "notes": "Married filing separately cannot take the enhanced deduction for seniors; the additional standard deduction for age still applies: 15,750 + 1,600 = 17,350."
+  },
+  {
+   "id": "tips-deduction-mfj-phaseout-2025",
+   "category": "routine",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfj", "wages": 320000, "qualified_tips": 30000},
+   "expect": {"values": {"tips_deduction": 23000, "schedule_1a_deductions": 23000}},
+   "evidence": {
+    "kind": "worked",
+    "derivation": "Schedule 1-A Part II: line 6 30,000; line 7 smaller of 30,000 or 25,000 = 25,000; line 8 MAGI 320,000; line 9 300,000; line 10 20,000; line 11 20,000 / 1,000 = 20; line 12 20 x 100 = 2,000; line 13 25,000 - 2,000 = 23,000."
+   }
+  },
+  {
+   "id": "tips-deduction-mfs-not-allowed-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfs", "wages": 50000, "qualified_tips": 8000},
+   "expect": {"values": {"tips_deduction": 0}},
+   "evidence": {
+    "kind": "source",
+    "source_id": "irs-f1040s1a-2025",
+    "quote": "claim the deduction. If married, you must file jointly to claim this deduction. See instructions."
+   }
+  },
+  {
+   "id": "overtime-deduction-single-2025",
+   "category": "routine",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 155500, "qualified_overtime": 14000},
+   "expect": {"values": {"overtime_deduction": 12000}},
+   "evidence": {
+    "kind": "worked",
+    "derivation": "Schedule 1-A Part III: line 14c 14,000; line 15 smaller of 14,000 or 12,500 = 12,500; line 16 MAGI 155,500; line 17 150,000; line 18 5,500; line 19 5,500 / 1,000 = 5.5, decreased to 5; line 20 5 x 100 = 500; line 21 12,500 - 500 = 12,000."
+   }
+  },
+  {
+   "id": "car-loan-interest-single-2025",
+   "category": "routine",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 103500, "qualified_vehicle_loan_interest": 12000},
+   "expect": {"values": {"vehicle_loan_interest_deduction": 9200}},
+   "evidence": {
+    "kind": "worked",
+    "derivation": "Schedule 1-A Part IV: line 23 12,000; line 24 smaller of 12,000 or 10,000 = 10,000; line 25 MAGI 103,500; line 26 100,000; line 27 3,500; line 28 3,500 / 1,000 = 3.5, increased to 4; line 29 4 x 200 = 800; line 30 10,000 - 800 = 9,200."
+   }
+  },
+  {
+   "id": "ctc-mfj-two-children-2025",
+   "category": "routine",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfj", "wages": 120000, "qualifying_children_under_17": 2, "taxpayer_valid_ssn": true},
+   "expect": {"values": {"taxable_income": 88500, "regular_tax": 10146, "ctc_odc_nonrefundable": 4400, "additional_child_tax_credit": 0, "total_tax": 5746}},
+   "evidence": {
+    "kind": "worked",
+    "derivation": "Taxable income 120,000 - 31,500 = 88,500; 2025 Tax Table row '88,500 88,550 14,390 10,146 14,390 12,651', married filing jointly: 10,146. 2025 Schedule 8812: line 5 = 2 x $2,200 = 4,400; line 3 120,000 is under the $400,000 line 9 amount, so line 12 = 4,400; line 13 = 10,146; line 14 = 4,400; line 16a = 0, so no ACTC. Total tax 10,146 - 4,400 = 5,746."
+   }
+  },
+  {
+   "id": "ctc-filer-without-ssn-abstains-2025",
+   "category": "abstention",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 40000, "qualifying_children_under_17": 1, "taxpayer_valid_ssn": false},
+   "expect": {"abstain": ["ctc_odc_nonrefundable", "total_tax"], "classification_at_most": "unsupported"},
+   "evidence": {
+    "kind": "source",
+    "source_id": "irs-i1040s8-2025",
+    "quote": ["Beginning in tax year 2025, you must have a valid SSN to claim", "the CTC or ACTC. If you are filing a joint return, only one filer"]
+   },
+   "notes": "The CTC and ACTC are not allowed; whether the child then counts for the credit for other dependents is not modeled, so the engine abstains."
+  },
+  {
+   "id": "eic-hoh-one-child-2025",
+   "category": "routine",
+   "tax_year": 2025,
+   "facts": {"filing_status": "hoh", "wages": 30000, "eic_qualifying_children": 1, "eic_valid_ssn": true,
+             "eic_qualifying_child_of_another": false},
+   "expect": {"values": {"earned_income_credit": 3261}},
+   "evidence": {"kind": "source", "source_id": "irs-i1040gi-2025-raw", "quote": "30,000 30,050 0 3,261 5,746 6,640 0 4,328 7,152 8,046"},
+   "notes": "2025 EIC Table, single/head of household column with one child; AGI equals earned income, so Worksheet A line 2 is the credit."
+  },
+  {
+   "id": "eic-investment-income-limit-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 20000, "taxable_interest": 12000, "eic_qualifying_children": 1,
+             "eic_valid_ssn": true, "eic_qualifying_child_of_another": false},
+   "expect": {"values": {"earned_income_credit": 0}},
+   "evidence": {"kind": "source", "source_id": "irs-i1040gi-2025", "quote": "2. Is your investment income more than $11,950?"},
+   "notes": "Investment income of $12,000 exceeds the 2025 limit, so no EIC (the table would otherwise give a credit)."
+  },
+  {
+   "id": "se-tax-wage-base-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 170000, "ss_wages": 170000, "schedule_c_net_profit": 50000, "qbi_deduction": 0},
+   "expect": {"values": {"se_tax": 2095.48, "se_tax_deduction": 1047.74}},
+   "evidence": {
+    "kind": "worked",
+    "derivation": "2025 Schedule SE: line 4a 50,000 x 0.9235 = 46,175.00 (line 6); line 7 176,100; line 8d 170,000; line 9 6,100; line 10 6,100 x 0.124 = 756.40; line 11 46,175 x 0.029 = 1,339.075, 1,339.08 in cents; line 12 2,095.48; line 13 x 50% = 1,047.74."
+   }
+  },
+  {
+   "id": "qdcg-single-dividends-2025",
+   "category": "routine",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 60000, "ordinary_dividends": 10000, "qualified_dividends": 10000},
+   "expect": {"values": {"taxable_income": 54250, "regular_tax": 5960}},
+   "evidence": {
+    "kind": "worked",
+    "derivation": "2025 Qualified Dividends and Capital Gain Tax Worksheet: line 1 70,000 - 15,750 = 54,250; line 4 10,000; line 5 44,250; line 6 48,350; line 7 48,350; line 8 44,250; line 9 4,100 (0%); line 10 10,000; line 12 5,900; line 13 533,400; line 14 54,250; line 15 48,350; line 16 5,900; line 17 5,900; line 18 885; line 20 0; line 22 Tax Table row '44,250 44,300 5,075 4,836 5,075 4,973', single: 5,075; line 23 5,960; line 24 Tax Table row '54,250 54,300 6,855 6,036 6,855 6,173': 6,855; line 25 smaller = 5,960."
+   }
+  }
+ ]
+}
