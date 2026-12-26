@@ -57,3 +57,49 @@ def test_taxable_amount_is_asked_and_basis_is_flagged(kb):
 def test_no_retirement_facts_changes_nothing(kb):
     r = run(kb, 2025, {"filing_status": "single", "wages": 40000})
     assert r.values["retirement_taxable"] == 0 and r.values["retirement_additional_tax"] == 0 and not r.missing
+
+
+# IRA Deduction Worksheet (Schedule 1 line 20)
+
+IRA = ["ira_deduction", "agi"]
+
+
+@pytest.mark.parametrize("year,facts,deduction", [
+    (2025, {"filing_status": "single", "wages": 50000, "ira_covered_you": False, "ira_age_50_you": False}, 7000),
+    (2025, {"filing_status": "single", "wages": 80000, "ira_covered_you": True, "ira_age_50_you": False}, 6300),
+    (2025, {"filing_status": "single", "wages": 89000, "ira_covered_you": True, "ira_age_50_you": False}, 0),
+    (2025, {"filing_status": "single", "wages": 79000, "ira_covered_you": True, "ira_age_50_you": True}, 8000),
+    (2024, {"filing_status": "hoh", "wages": 86000, "ira_covered_you": True, "ira_age_50_you": False}, 700),
+    (2026, {"filing_status": "single", "wages": 90950, "ira_covered_you": True, "ira_age_50_you": True}, 200),
+    (2026, {"filing_status": "qss", "wages": 139000, "ira_covered_you": True, "ira_age_50_you": False}, 3750),
+    (2025, {"filing_status": "mfs", "wages": 5000, "ira_covered_you": False, "ira_covered_spouse": True,
+            "ira_mfs_lived_apart": False, "ira_age_50_you": False}, 3500),
+    (2025, {"filing_status": "mfs", "wages": 50000, "ira_covered_you": False, "ira_covered_spouse": True,
+            "ira_mfs_lived_apart": True, "ira_age_50_you": False}, 7000),
+    (2025, {"filing_status": "single", "wages": 3000, "ira_covered_you": False, "ira_age_50_you": False}, 3000),
+])
+def test_ira_worksheet(kb, year, facts, deduction):
+    r = run(kb, year, {"ira_contributions_you": 9000 if facts.get("ira_age_50_you") else 7000, **facts}, IRA)
+    assert r.values["ira_deduction"] == deduction
+
+
+def test_joint_return_columns(kb):
+    r = run(kb, 2024, {"filing_status": "mfj", "wages": 150000, "ira_contributions_you": 7000, "ira_contributions_spouse": 8000,
+                       "ira_covered_you": True, "ira_covered_spouse": False, "ira_age_50_you": False,
+                       "ira_age_50_spouse": True}, IRA)
+    assert r.values["ira_deduction"] == 8000 and r.values["agi"] == 142000
+    r = run(kb, 2026, {"filing_status": "mfj", "wages": 140000, "ira_contributions_you": 7500, "ira_covered_you": True,
+                       "ira_covered_spouse": True, "ira_age_50_you": False}, IRA)
+    assert r.values["ira_deduction"] == 3380
+
+
+def test_ira_questions_and_pub_590a_cases(kb):
+    r = run(kb, 2025, {"filing_status": "single", "wages": 50000, "ira_contributions_you": 7000}, IRA)
+    assert sorted(r.missing) == ["ira_age_50_you", "ira_covered_you"]
+    base = {"wages": 100000, "ira_contributions_you": 7000, "ira_covered_you": True, "ira_covered_spouse": False,
+            "ira_age_50_you": False}
+    assert run(kb, 2025, {**base, "filing_status": "mfj", "ira_roth_contributions_too": True}, IRA).abstained
+    assert run(kb, 2025, {**base, "filing_status": "single", "files_form_2555": True}, IRA).abstained
+    r = run(kb, 2025, {**base, "filing_status": "mfj", "wages": 10000, "ira_age_50_spouse": False}, IRA)
+    assert r.abstained  # line 10 under 14,000 on a joint return
+    assert run(kb, 2025, {"filing_status": "single", "wages": 50000}, IRA).values["ira_deduction"] == 0

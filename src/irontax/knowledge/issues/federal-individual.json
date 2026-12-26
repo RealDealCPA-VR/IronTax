@@ -459,6 +459,25 @@
         "required minimum distribution",
         "rmd"
       ]
+    },
+    {
+      "id": "fed.ind.ira_deduction",
+      "title": "Traditional IRA deduction (Schedule 1 line 20)",
+      "trigger": [
+        "ira_contributions_you > 0",
+        "ira_contributions_spouse > 0"
+      ],
+      "targets": [
+        "ira_deduction",
+        "agi",
+        "total_tax"
+      ],
+      "keywords": [
+        "ira contribution",
+        "traditional ira",
+        "ira deduction",
+        "retirement contribution"
+      ]
     }
   ],
   "conflicts": [

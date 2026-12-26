@@ -1474,5 +1474,40 @@
       "8 Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i1040gi-2025-ira",
+    "citation": "2025 Instructions for Form 1040, Schedule 1, line 20",
+    "title": "IRA Deduction Worksheet (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1040gi-2025-raw",
+    "locator": "IRA Deduction Worksheet—Schedule 1, Line 20",
+    "excerpts": [
+      "skip lines 2 through 6, enter the applicable amount below on line 7a",
+      "result. But if it is less than $200, enter $200.",
+      "example, increase $490.30 to $500). If the result is $200 or more, enter the",
+      "and the result is $20,000 or more ($10,000 or more in the",
+      "If the result is less than $10,000, go to line 7.",
+      "4. Enter the total of the amounts from Schedule 1,",
+      "lines 11 through 19a, plus 23 and 25",
+      "11. Enter traditional IRA contributions made, or that will be made by the due date",
+      "12. On line 12a, enter the smallest of line 7a, 10, or 11a. On line 12b, enter the",
+      "Nontaxable combat pay. This amount should be",
+      "material income-producing factor, minus any",
+      "deductions on Schedule 1, lines 15 and 16.",
+      "$7,000 if under age 50 at the end of 2025.",
+      "$8,000 if age 50 or older at the end of 2025.",
+      "lived apart from your spouse for all of 2025, enter $89,000.",
+      "Married filing jointly, enter $146,000 in both columns. But if you checked",
+      "enter $246,000 for the person who",
+      "2025, enter $10,000.",
+      "by 70% (0.70) (or by 80% (0.80) in the column for the IRA of a person who",
+      "Married filing jointly or qualifying surviving spouse, multiply by 35%",
+      "(0.35) (or by 40% (0.40) in the column for the IRA of a person",
+      "If married filing jointly and line 10 is less than $14,000 ($15,000 if"
+    ],
+    "verification": "verified"
   }
 ]

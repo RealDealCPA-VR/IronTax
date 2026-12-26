@@ -1293,6 +1293,32 @@
         "kind": "worked",
         "derivation": "Form 1040 (2024) line 5b = 18,000, so total income = AGI = 68,000. Form 5329 line 1 = 18,000; line 2 = 8,000; line 3 = 10,000; line 4 = 10% = 1,000 (Schedule 2 line 8). Tax on 38,800 (68,000 - 29,200), Tax Table row 38,800-38,850 married filing jointly = 4,195 (irs-i1040gi-2024-raw). Total tax 4,195 + 1,000 = 5,195."
       }
+    },
+    {
+      "id": "ira-deduction-spousal-not-covered-2024",
+      "category": "edge",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 150000,
+        "ira_contributions_you": 7000,
+        "ira_contributions_spouse": 8000,
+        "ira_covered_you": true,
+        "ira_covered_spouse": false,
+        "ira_age_50_you": false,
+        "ira_age_50_spouse": true
+      },
+      "expect": {
+        "values": {
+          "ira_deduction": 8000,
+          "agi": 142000,
+          "total_tax": 14922
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "IRA Deduction Worksheet (2024): line 1a Yes, 1b No; line 2a = 143,000, line 2b = 240,000 (spouse not covered); line 5 = 150,000. Line 6a: 143,000 - 150,000 is not positive, so nothing deductible in column (a); line 6b = 90,000, at least 10,000, so line 7b = 8,000 (age 50). Line 10 = 150,000; line 12a = 0; line 12b = 8,000. AGI 142,000; tax on 112,800 by the 2024 Tax Computation Worksheet, married filing jointly: 112,800 x 22% - 9,894 = 14,922."
+      }
     }
   ]
 }

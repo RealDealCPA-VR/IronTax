@@ -54,5 +54,59 @@
       {"name": "retirement_additional_tax", "expr": "f5329_line4 + f5329_line54a + f5329_line54b", "line": "Form 5329, lines 4 and 55; Schedule 2, line 8 (2026: line 5)", "authority": ["f5329-2024", "f5329-2025", "f5329-2026", "f1040s2-2024-5329", "f1040s2-2025-5329", "f1040s2-2026-5329"]}
     ],
     "outputs": ["f5329_line4", "f5329_line54a", "f5329_line54b", "retirement_additional_tax"]
+  },
+  {
+    "id": "fed.ind.ira_deduction",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "IRA deduction (Schedule 1 line 20, IRA Deduction Worksheet)",
+    "jurisdiction": "US",
+    "years": [2024, 2026],
+    "authorities": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"],
+    "forms": ["Schedule 1 (Form 1040), line 20", "IRA Deduction Worksheet"],
+    "notes": "Column (a) is yours, column (b) your spouse's on a joint return. Married filing separately, you are treated as covered when your spouse was, unless you lived apart all year. The cases the instructions send to Pub. 590-A abstain: contributions to both a traditional and a Roth IRA on a joint return, coverage with Form 2555, Form 8815 or excluded adoption benefits, and a joint return whose line 10 is under the two limits. Line 8 takes wages (including taxable dependent care benefits) and nontaxable combat pay, plus alimony on Schedule 1 line 2a when stated.",
+    "inputs": {
+      "ira_contributions_you": {"type": "money", "description": "IRA Deduction Worksheet line 11a: traditional IRA contributions for the year to your IRA (made by the return due date, not counting rollovers)", "default": 0, "assumption": "No traditional IRA contributions by you"},
+      "ira_contributions_spouse": {"type": "money", "description": "IRA Deduction Worksheet line 11b: traditional IRA contributions to your spouse's IRA (joint return)", "default": 0, "assumption": "No traditional IRA contributions to your spouse's IRA"},
+      "ira_covered_you": {"type": "bool", "description": "IRA Deduction Worksheet line 1a: you were covered by a retirement plan at work or through self-employment (W-2 box 13 'Retirement plan', or a SEP, SIMPLE or qualified plan)"},
+      "ira_covered_spouse": {"type": "bool", "description": "Your spouse was covered by a retirement plan (line 1b on a joint return; married filing separately, it makes you covered unless you lived apart all year)"},
+      "ira_age_50_you": {"type": "bool", "description": "You were age 50 or older at the end of the year"},
+      "ira_age_50_spouse": {"type": "bool", "description": "Your spouse was age 50 or older at the end of the year"},
+      "ira_mfs_lived_apart": {"type": "bool", "description": "Married filing separately: you lived apart from your spouse for all of the year (the box on Schedule 1 line 20)"},
+      "ira_roth_contributions_too": {"type": "bool", "description": "On a joint return, you or your spouse also contributed to a Roth IRA for the year (then Pub. 590-A figures the deduction)", "default": false, "assumption": "No Roth IRA contributions alongside the traditional IRA contributions"},
+      "ira_8815_or_adoption_exclusion": {"type": "bool", "description": "You file Form 8815 or exclude employer-provided adoption benefits", "default": false, "assumption": "No Form 8815 and no excluded employer-provided adoption benefits"},
+      "ira_alimony_compensation": {"type": "money", "description": "Alimony and separate maintenance reported on Schedule 1 line 2a (included in other income): compensation for the IRA Deduction Worksheet line 8", "default": 0, "assumption": "No alimony on Schedule 1 line 2a"}
+    },
+    "params": {
+      "ira_limit": {"authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"], "by_year": {"2024": {"u50": 7000, "a50": 8000}, "2025": {"u50": 7000, "a50": 8000}, "2026": {"u50": 7500, "a50": 8600}}},
+      "ira_start": {"authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"], "by_year": {"2024": {"single": 87000, "joint": 143000, "joint_not_covered": 240000, "mfs_together": 10000}, "2025": {"single": 89000, "joint": 146000, "joint_not_covered": 246000, "mfs_together": 10000}, "2026": {"single": 91000, "joint": 149000, "joint_not_covered": 252000, "mfs_together": 10000}}},
+      "ira_range": {"authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"], "by_year": {"2024": {"single": 10000, "joint": 20000}, "2025": {"single": 10000, "joint": 20000}, "2026": {"single": 10000, "joint": 20000}}},
+      "ira_mult": {"authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"], "by_year": {"2024": {"single": {"u50": 0.7, "a50": 0.8}, "joint": {"u50": 0.35, "a50": 0.4}}, "2025": {"single": {"u50": 0.7, "a50": 0.8}, "joint": {"u50": 0.35, "a50": 0.4}}, "2026": {"single": {"u50": 0.75, "a50": 0.86}, "joint": {"u50": 0.375, "a50": 0.43}}}}
+    },
+    "steps": [
+      {"name": "ira_mfj", "expr": "filing_status == 'mfj'"},
+      {"name": "ira_any", "expr": "ira_contributions_you > 0 or (ira_mfj and ira_contributions_spouse > 0)"},
+      {"name": "ira_questions", "expr": "every(ira_covered_you or True, (ira_age_50_you or True) if ira_contributions_you > 0 else True, (ira_covered_spouse or True) if ira_mfj else True, (ira_age_50_spouse or True) if ira_mfj and ira_contributions_spouse > 0 else True)", "line": "Lines 1a-1b and the age-50 limits (asked together)"},
+      {"name": "ira_supported", "expr": "unsupported('A joint return with contributions to both a traditional and a Roth IRA: the IRA deduction comes from Pub. 590-A') if ira_mfj and ira_roth_contributions_too else True", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
+      {"name": "ira_you_covered", "expr": "ira_covered_you or (filing_status == 'mfs' and not ira_mfs_lived_apart and ira_covered_spouse)", "line": "Line 1a (married filing separately: covered through the spouse unless living apart)", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
+      {"name": "ira_any_covered", "expr": "ira_you_covered or (ira_mfj and ira_covered_spouse)", "line": "Lines 1a-1b"},
+      {"name": "ira_cov_check", "expr": "unsupported('Covered by a retirement plan with Form 2555, Form 8815 or excluded adoption benefits: the IRA deduction comes from Pub. 590-A') if ira_any_covered and (files_form_2555 or ira_8815_or_adoption_exclusion) else True", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
+      {"name": "ira_line5", "expr": "total_income - (se_tax_deduction + self_employed_plan_deduction + other_adjustments)", "line": "Lines 3-5", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
+      {"name": "ira_bucket_a", "expr": "'joint' if filing_status == 'qss' or (ira_mfj and ira_covered_you) else 'single'"},
+      {"name": "ira_line2a", "expr": "ira_start['joint'] if filing_status == 'qss' else (ira_start['joint' if ira_covered_you else 'joint_not_covered'] if ira_mfj else (ira_start['mfs_together'] if filing_status == 'mfs' and not ira_mfs_lived_apart else ira_start['single']))", "line": "Line 2a", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
+      {"name": "ira_limit_a", "expr": "ira_limit['a50' if ira_age_50_you else 'u50']", "line": "Line 7a when line 6a is large enough", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
+      {"name": "ira_line7a", "expr": "ira_limit_a if not ira_any_covered else (0 if ira_line2a - ira_line5 <= 0 else (ira_limit_a if ira_line2a - ira_line5 >= (ira_range['joint'] if ira_bucket_a == 'joint' else ira_range['single']) else max(200, ceil_to((ira_line2a - ira_line5) * ira_mult[ira_bucket_a]['a50' if ira_age_50_you else 'u50'], 10))))", "line": "Lines 6a-7a", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
+      {"name": "ira_bucket_b", "expr": "'joint' if ira_covered_spouse else 'single'"},
+      {"name": "ira_line2b", "expr": "ira_start['joint' if ira_covered_spouse else 'joint_not_covered']", "line": "Line 2b", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
+      {"name": "ira_limit_b", "expr": "ira_limit['a50' if ira_age_50_spouse else 'u50']", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
+      {"name": "ira_line7b", "expr": "ira_limit_b if not ira_any_covered else (0 if ira_line2b - ira_line5 <= 0 else (ira_limit_b if ira_line2b - ira_line5 >= (ira_range['joint'] if ira_bucket_b == 'joint' else ira_range['single']) else max(200, ceil_to((ira_line2b - ira_line5) * ira_mult[ira_bucket_b]['a50' if ira_age_50_spouse else 'u50'], 10))))", "line": "Lines 6b-7b", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
+      {"name": "ira_line10", "expr": "max(0, wages + dc_wages_added + ira_alimony_compensation + nontaxable_combat_pay) + max(0, schedule_c_net_profit - se_tax_deduction - self_employed_plan_deduction)", "line": "Lines 8-10", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
+      {"name": "ira_joint_check", "expr": "unsupported('Joint return with line 10 under the two IRA limits: the IRA deduction comes from Pub. 590-A') if ira_mfj and ira_line10 < 2 * ira_limit['a50'] and ira_line10 < ira_limit_a + ira_limit_b else True", "line": "Caution after line 10", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
+      {"name": "ira_line12a", "expr": "0 if ira_contributions_you <= 0 else min(ira_line7a, ira_line10, ira_contributions_you)", "line": "Line 12a", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
+      {"name": "ira_line12b", "expr": "0 if not ira_mfj or ira_contributions_spouse <= 0 else min(ira_line7b, ira_line10, ira_contributions_spouse)", "line": "Line 12b", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
+      {"name": "ira_deduction", "expr": "0 if not ira_any else (ira_line12a + ira_line12b if ira_questions and ira_supported and ira_cov_check and ira_joint_check else 0)", "line": "Schedule 1, line 20", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]}
+    ],
+    "outputs": ["ira_deduction"]
   }
 ]

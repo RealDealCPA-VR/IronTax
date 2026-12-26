@@ -1255,6 +1255,51 @@
         "kind": "worked",
         "derivation": "Form 5329 (2026 draft) Part IX with a reasonable-cause waiver of 6,000 (i5329, Waiver of tax): 5,000 waived on line 54a, which becomes 0; 1,000 on line 54b: (6,000 - 1,000) x 25% = 1,250; line 55 = 1,250."
       }
+    },
+    {
+      "id": "ira-deduction-joint-phaseout-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 140000,
+        "ira_contributions_you": 7500,
+        "ira_covered_you": true,
+        "ira_covered_spouse": true,
+        "ira_age_50_you": false
+      },
+      "expect": {
+        "values": {
+          "ira_deduction": 3380,
+          "total_tax": 12396.4
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "IRA Deduction Worksheet (2026 draft): both covered; line 2a = 149,000; line 5 = 140,000; line 6a = 9,000, under 20,000; line 7a = 9,000 x 37.5% = 3,375, increased to the next multiple of $10 = 3,380; line 12a = 3,380. AGI 136,620; taxable 104,420 (less 32,200); 2026 Tax Computation Worksheet, married filing jointly: 104,420 x 22% - 10,576 = 12,396.40 (irs-i1040gi-2026-draft-raw)."
+      }
+    },
+    {
+      "id": "ira-deduction-200-minimum-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 90950,
+        "ira_contributions_you": 8600,
+        "ira_covered_you": true,
+        "ira_age_50_you": true
+      },
+      "expect": {
+        "values": {
+          "ira_deduction": 200,
+          "total_tax": 11141
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "IRA Deduction Worksheet (2026 draft): covered, age 50; line 2 = 91,000; line 5 = 90,950; line 6 = 50; line 7 = 50 x 86% = 43, rounded up to 50, less than $200, so 200; line 12 = 200. AGI 90,750; tax on 74,650, Tax Table row 74,650-74,700 single = 11,141 (irs-i1040gi-2026-draft-raw)."
+      }
     }
   ]
 }

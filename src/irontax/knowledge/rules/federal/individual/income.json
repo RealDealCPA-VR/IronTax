@@ -412,7 +412,7 @@
   },
   {
     "id": "fed.ind.agi",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Adjusted gross income (Form 1040 line 11)",
@@ -434,18 +434,30 @@
       "Form 1040"
     ],
     "inputs": {
+      "self_employed_plan_deduction": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No self-employed SEP, SIMPLE or qualified plan deduction (Schedule 1 line 16)",
+        "description": "Schedule 1 line 16: deduction for your own contributions to a self-employed SEP, SIMPLE or qualified plan"
+      },
+      "student_loan_interest_deduction": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No student loan interest deduction (Schedule 1 line 21)",
+        "description": "Schedule 1 line 21: student loan interest deduction, already figured by the preparer"
+      },
       "other_adjustments": {
         "type": "money",
         "default": 0,
-        "assumption": "No adjustments to income other than the deductible part of self-employment tax",
-        "description": "Schedule 1 Part II adjustments other than line 15, already determined by the preparer"
+        "assumption": "No other adjustments to income",
+        "description": "Schedule 1 Part II adjustments other than line 15 (deductible part of self-employment tax), line 16, line 20 (IRA deduction) and line 21, which IronTax computes or asks for separately; already determined by the preparer"
       }
     },
     "steps": [
       {
         "name": "adjustments",
-        "expr": "se_tax_deduction + other_adjustments",
-        "line": "Schedule 1, line 26",
+        "expr": "se_tax_deduction + self_employed_plan_deduction + ira_deduction + student_loan_interest_deduction + other_adjustments",
+        "line": "Schedule 1, line 26 (lines 15, 16, 20, 21 and the rest)",
         "authority": [
           "f1040s1-2024",
           "f1040s1-2025",

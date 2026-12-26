@@ -178,8 +178,8 @@ Global acceptance rules (apply to every task):
   separately; Form 8962 Parts IV-V, amounts that change by month, a filer who can be claimed as a dependent, social
   security benefits until 12.11, and the 2026 income-based special enrollment period)
 - [ ] 12.10 Retirement: IRA deduction phaseouts, SEP/SIMPLE/solo 401(k), RMDs, early-distribution penalty
-  (done: lines 4a-5b, Form 5329 Part I early-distribution tax and Part IX missed-RMD tax. Still open: the IRA
-  deduction worksheet and the self-employed SEP/SIMPLE/solo 401(k) deduction)
+  (done: lines 4a-5b, Form 5329 Part I early-distribution tax and Part IX missed-RMD tax, and the IRA Deduction
+  Worksheet. Still open: the self-employed SEP/SIMPLE/solo 401(k) deduction, Schedule 1 line 16, now an input)
 - [ ] 12.11 Social Security benefits taxability worksheet
 - [ ] 12.12 AMT (Form 6251)
 - [ ] 12.13 Estimated tax penalty (Form 2210) and safe harbors
@@ -354,3 +354,7 @@ Global acceptance rules (apply to every task):
   (10% / 25% of the shortfall, less a reasonable-cause waiver) into Schedule 2 line 8 (2026: line 5). The old
   retirement guard is replaced by two narrower guards (Form 8606 / Simplified Method basis; Form 5329 Parts II-VIII),
   tracked as new item 12.22. 159/159 benchmark cases; 349 tests pass.
+- **2026-12-26 (IRA deduction):** 12.10, second part. The IRA Deduction Worksheet (Schedule 1 line 20) for 2024–2026
+  from the stored Form 1040 instructions: limits by age, phase-out starts by filing status and coverage, the 70%/35%
+  (2026: 75%/37.5%) multipliers, $10 rounding and the $200 minimum, compensation on line 10, and the cases sent to
+  Pub. 590-A abstain. Schedule 1 lines 16 and 21 are now their own inputs. 166/166 benchmark cases; 361 tests pass.
