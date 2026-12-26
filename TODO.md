@@ -22,7 +22,9 @@ Global acceptance rules (apply to every task):
 - [x] 0.2 Repo, `.gitignore`, `pyproject.toml` (Python ≥ 3.11, zero runtime dependencies), src layout
 - [x] 0.3 `README.md`, `TODO.md`, `CLAUDE.md` (session operating guide), `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`
 - [x] 0.4 Test harness (`tests/conftest.py` puts `src/` on the path; no install step required)
-- [ ] 0.5 CI workflow (GitHub Actions: Windows + Linux, Python 3.11–3.13) — needs a remote first
+- [~] 0.5 CI workflow (GitHub Actions: Windows + Linux, Python 3.11–3.13)
+  (done: `.github/workflows/ci.yml` runs the tests, `rules validate`, `authorities verify`, `sources check`, `bench`
+  and a `CAPABILITIES.md` drift check; every step passes locally. Open: tick after the first green run on GitHub)
 
 ## Phase 1 — Authority knowledge infrastructure
 
@@ -156,6 +158,7 @@ Global acceptance rules (apply to every task):
   open: preparing Schedule D / Form 8949 from transactions, holding periods, loss carryforward)
 - [ ] 12.5 QBI deduction (Form 8995, then 8995-A with W-2/UBIA limits and SSTB phase-in)
 - [ ] 12.6 Additional Medicare Tax (Form 8959) and NIIT (Form 8960)
+  (guarded until then; the NIIT screen counts other income, which may hold rents, royalties or annuities)
 - [x] 12.7 Earned income credit (incl. investment-income limit)
 - [ ] 12.8 ACTC Part II-B (three or more children)
 - [ ] 12.9 Education credits, dependent care credit, saver's credit, premium tax credit
@@ -163,6 +166,8 @@ Global acceptance rules (apply to every task):
 - [ ] 12.11 Social Security benefits taxability worksheet
 - [ ] 12.12 AMT (Form 6251)
 - [ ] 12.13 Estimated tax penalty (Form 2210) and safe harbors
+  (guarded until then: `fed.ind.guard.estimated_tax_penalty` fires when line 37 is at least $1,000 or estimated
+  payments missed a required installment)
 - [ ] 12.14 Kiddie tax (Form 8615) — the engine abstains when `files_form_8615` is true
 - [ ] 12.15 Foreign Earned Income Tax Worksheet (Form 2555) — the engine abstains when `files_form_2555` is true
 - [ ] 12.16 Other Form 1040 line 16 taxes (Form 8814, Form 4972, section 962, education credit recapture, Form 8621)
@@ -252,3 +257,8 @@ Global acceptance rules (apply to every task):
   records, 112 verified excerpts): the 2026 itemized-deduction limits (Pub. L. 119-21 §§70111 and 70425, screened by
   charitable contributions or AGI above the 37% bracket start), the Form 1062 installment (2026 line 24b, TODO 12.20),
   and a net qualified disaster loss claimed with the standard deduction (2024–2026). 88/88 benchmark cases; 186 tests pass.
+- **2026-12-26 (screens and CI):** Two more silent gaps closed. The NIIT screen now counts other income (rents and
+  royalties are net investment income, IRC §1411(c)(1)); a new guard flags the estimated tax penalty (Form 2210,
+  line 38) from each year's line 38 instructions. `irontax bench` now exits 2 when any Tax Table or EIC Table value
+  differs, not only on a failed case. GitHub Actions workflow added (0.5, pending its first run). 91/91 benchmark
+  cases; 189 tests pass.

@@ -725,5 +725,24 @@
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19). Not computed by IronTax; guard fed.ind.guard.net_qualified_disaster_loss."
+  },
+  {
+    "id": "i1040gi-2026-38",
+    "citation": "2026 Instructions for Form 1040, line 38 (draft)",
+    "title": "Estimated tax penalty: when it may be owed and how it changes lines 34-37",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040gi-2026-draft-raw",
+    "locator": "Line 38, Estimated Tax Penalty",
+    "excerpts": [
+      "You may owe this penalty if:",
+      "Line 37 is at least $1,000 and it is more than 10% of the tax shown on your return, or",
+      "tax by any of the due dates. This is true even if you are due a refund.",
+      "If you choose to figure the penalty your",
+      "Enter any penalty on line 38. Add the penalty to any tax due and enter the total on line 37."
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19). Not computed by IronTax; guard fed.ind.guard.estimated_tax_penalty (TODO 12.13)."
   }
 ]

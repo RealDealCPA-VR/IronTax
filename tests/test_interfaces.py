@@ -52,8 +52,9 @@ def test_cli_resolve_exit_code_reflects_releasability(capsys):
     code = cli.main(["resolve", json.dumps({"tax_year": 2024, "facts": {"filing_status": "single", "wages": 9000}})])
     assert code == 3
     assert "#" in capsys.readouterr().out
-    # only assumptions remain: they require review but do not block -> exit 0
-    assert cli.main(["resolve", json.dumps({"tax_year": 2024, "facts": SINGLE_50K})]) == 0
+    # only assumptions remain: they require review but do not block -> exit 0 (withholding covers the tax, so the
+    # estimated tax penalty guard does not fire)
+    assert cli.main(["resolve", json.dumps({"tax_year": 2024, "facts": {**SINGLE_50K, "federal_withholding": 6000}})]) == 0
 
 
 def test_cli_ask_without_facts_or_model_refuses(capsys):

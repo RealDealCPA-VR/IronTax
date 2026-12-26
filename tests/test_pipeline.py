@@ -143,7 +143,7 @@ def test_undetermined_guard_is_reported_not_dropped(kb):
     registry = Registry(list(kb.registry.rules.values()) + [guard])
     registry.bind_authorities(kb.store.authorities)
     kb2 = dataclasses.replace(kb, registry=registry)
-    facts = complete_facts(kb2, filing_status="single", wages=120000)
+    facts = complete_facts(kb2, filing_status="single", wages=120000, federal_withholding=25000)
     facts.pop("test_guard_fact", None)
 
     wp = resolve({"tax_year": 2024, "facts": facts}, kb2)

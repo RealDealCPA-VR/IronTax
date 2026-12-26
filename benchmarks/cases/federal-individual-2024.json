@@ -844,6 +844,32 @@
         ]
       },
       "notes": "A standard-deduction filer who elects to increase the standard deduction by a net qualified disaster loss. IronTax does not compute it and must flag it."
+    },
+    {
+      "id": "estimated-tax-penalty-refund-guard-2024",
+      "category": "unsupported",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "single",
+        "wages": 60000,
+        "federal_withholding": 5000,
+        "estimated_payments": 4000,
+        "estimated_tax_installments_sufficient": false
+      },
+      "expect": {
+        "issues": [
+          "fed.ind.guard.estimated_tax_penalty"
+        ],
+        "classification_at_most": "uncertain"
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-i1040gi-2024-raw",
+        "quote": [
+          "tax by any of the due dates. This is true even if you are due a refund."
+        ]
+      },
+      "notes": "A wage earner whose withholding and $4,000 of estimated payments exceed the tax (a refund is due), but whose estimated payments were not made in the required installments: the penalty can apply even with a refund. IronTax does not compute Form 2210 and must flag it."
     }
   ]
 }

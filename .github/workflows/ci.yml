@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.12", "3.13"]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+
+      - name: Tests
+        run: python -m pytest -q -p no:asyncio
+
+      - name: Rule registry is valid
+        run: python -m irontax rules validate
+
+      - name: Every authority excerpt matches its stored source
+        run: python -m irontax authorities verify
+
+      - name: Every source snapshot matches its recorded hash
+        run: python -m irontax sources check
+
+      - name: Benchmark (exit code 2 on any failed case or table value)
+        run: python -m irontax bench
+
+      - name: docs/CAPABILITIES.md is up to date
+        run: |
+          python -m irontax capabilities --write
+          git diff --ignore-cr-at-eol --exit-code -- docs/CAPABILITIES.md

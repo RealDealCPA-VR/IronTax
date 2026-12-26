@@ -159,3 +159,26 @@ def test_form_1062_and_disaster_loss_guards(kb):
     r = evaluate(kb.registry, 2024, {**base, "has_net_qualified_disaster_loss": True}, ["refund"])
     g = {x["rule"]: x for x in r.guards_fired}["fed.ind.guard.net_qualified_disaster_loss"]
     assert g["authorities"] == ["i1040gi-2024-ndl"]  # only the authority effective for the tax year is cited
+
+
+def test_niit_screen_includes_other_income(kb):
+    # rents and royalties reported as other income are net investment income (IRC 1411(c)(1)(A)(i))
+    for year in (2024, 2025, 2026):
+        assert "niit" in _guards(kb, year, {"filing_status": "single", "other_income": 400000})
+        assert "niit" not in _guards(kb, year, {"filing_status": "single", "wages": 400000})
+        assert "niit" not in _guards(kb, year, {"filing_status": "single", "other_income": 100000})
+
+
+def test_estimated_tax_penalty_guard(kb):
+    for year in (2024, 2025, 2026):
+        assert "estimated_tax_penalty" in _guards(kb, year, {"filing_status": "single", "wages": 60000})
+        covered = {"filing_status": "single", "wages": 60000, "federal_withholding": 9000}
+        assert "estimated_tax_penalty" not in _guards(kb, year, covered)
+        # late or short installments can cost a penalty even with a refund
+        payer = {"filing_status": "single", "wages": 60000, "federal_withholding": 5000, "estimated_payments": 4000}
+        assert "estimated_tax_penalty" not in _guards(kb, year, payer)
+        assert evaluate(kb.registry, year, payer, ["refund"]).values["refund"] > 0
+        assert "estimated_tax_penalty" in _guards(kb, year, {**payer, "estimated_tax_installments_sufficient": False})
+    # a W-2 filer with no estimated payments is never asked about installments
+    r = evaluate(kb.registry, 2026, {"filing_status": "single", "wages": 60000, "federal_withholding": 9000}, ["refund"])
+    assert not any(a["name"] == "estimated_tax_installments_sufficient" for a in r.assumptions)

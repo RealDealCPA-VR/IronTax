@@ -17,8 +17,9 @@ def complete_facts(kb, **overrides):
 
 @pytest.fixture()
 def releasable_wp(kb):
-    # stated facts above the EIC screen, so no guard fires and nothing blocks release
-    wp = resolve({"tax_year": 2024, "facts": complete_facts(kb, filing_status="single", wages=120000)}, kb)
+    # stated facts above the EIC screen, with withholding that covers the tax: no guard fires, nothing blocks release
+    wp = resolve({"tax_year": 2024, "facts": complete_facts(kb, filing_status="single", wages=120000,
+                                                            federal_withholding=25000)}, kb)
     assert wp.releasable
     return json.loads(json.dumps(wp.to_dict(), default=str))
 

@@ -179,8 +179,11 @@ def cmd_bench(args) -> int:
     lines.append(f"evidence: {m['evidence']['source_proven_cases']} source-proven, "
                  f"{m['evidence']['hand_worked_cases']} hand-worked, {len(m['evidence']['invalid_cases'])} invalid")
     lines += [f"FAIL {r['id']}" for r in out["cases"] if not r["ok"]]
+    # every published Tax Table and EIC Table value must match: a table accuracy below 1.0 fails the run
+    tables = {k: v for k, v in m.items() if "table" in k and k.endswith("_accuracy") and isinstance(v, (int, float))}
+    lines += [f"FAIL {k}: {v}" for k, v in tables.items() if v != 1]
     _out(out if args.json else m, args.json, "\n".join(lines))
-    ok = m["cases_passed"] == m["cases_run"] and not m["evidence"]["invalid_cases"]
+    ok = m["cases_passed"] == m["cases_run"] and not m["evidence"]["invalid_cases"] and all(v == 1 for v in tables.values())
     return 0 if ok else 2
 
 

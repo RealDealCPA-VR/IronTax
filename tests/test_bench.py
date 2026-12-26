@@ -29,3 +29,18 @@ def test_fabricated_benchmark_evidence_rejected(kb):
     kind, problem = check_evidence(case, kb)
     assert kind == "source" and "quote not found" in problem
     assert check_evidence({"id": "y"}, kb)[1] == "case has no evidence for its expected values"
+
+
+def test_bench_command_fails_on_any_table_mismatch(monkeypatch, capsys):
+    import irontax.bench
+    from irontax import cli
+
+    def fake(metrics_extra):
+        metrics = {"cases_run": 1, "cases_passed": 1, "tax_table_accuracy": 1.0,
+                   "evidence": {"source_proven_cases": 1, "hand_worked_cases": 0, "invalid_cases": []}, **metrics_extra}
+        return lambda *a, **k: {"metrics": metrics, "cases": [{"id": "c", "ok": True}]}
+    monkeypatch.setattr(irontax.bench, "run", fake({}))
+    assert cli.main(["bench"]) == 0
+    monkeypatch.setattr(irontax.bench, "run", fake({"eic_table_2026_accuracy": 0.9999}))
+    assert cli.main(["bench"]) == 2
+    assert "FAIL eic_table_2026_accuracy" in capsys.readouterr().out

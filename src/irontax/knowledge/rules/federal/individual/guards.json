@@ -26,7 +26,7 @@
   },
   {
     "id": "fed.ind.guard.niit",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -41,9 +41,9 @@
       "f1040s2-2025",
       "f1040s2-2026"
     ],
-    "condition": "taxable_interest + ordinary_dividends + max(0, capital_gain_or_loss) > 0 and agi > 125000",
+    "condition": "taxable_interest + ordinary_dividends + max(0, capital_gain_or_loss) + max(0, other_income) > 0 and agi > 125000",
     "provision": "Net investment income tax (Form 8960, Schedule 2 line 12)",
-    "message": "There is investment income and AGI exceeds $125,000, the lowest threshold used as a screen; Form 8960 is not computed.",
+    "message": "There is investment income, or other income that may include rents, royalties or annuities (IRC §1411(c)(1)), and AGI exceeds $125,000, the lowest threshold used as a screen; Form 8960 is not computed.",
     "todo": "12.6",
     "affects": [
       "total_tax"
@@ -366,6 +366,39 @@
       "deduction",
       "uses_itemized",
       "taxable_income"
+    ]
+  },
+  {
+    "id": "fed.ind.guard.estimated_tax_penalty",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Estimated tax penalty (Form 2210) may apply",
+    "authorities": [
+      "i1040gi-2024-38",
+      "i1040gi-2025-38",
+      "i1040gi-2026-38"
+    ],
+    "inputs": {
+      "estimated_tax_installments_sufficient": {
+        "type": "bool",
+        "default": true,
+        "assumption": "Withholding and estimated tax payments covered each required installment by its due date (no underpayment for any period)",
+        "description": "Withholding and estimated tax payments covered each required installment by its due date (Form 2210)"
+      }
+    },
+    "condition": "(estimated_payments > 0 and not estimated_tax_installments_sufficient) or amount_owed >= 1000",
+    "provision": "Estimated tax penalty (Form 2210, Form 1040 line 38)",
+    "message": "The balance due is at least $1,000, or estimated tax was not paid in full by a due date (which can apply even with a refund). Form 2210 and its exceptions (no tax for the prior year, or payments of at least the prior-year tax) are not computed: any penalty belongs on line 38, added to line 37 or subtracted from the overpayment.",
+    "todo": "12.13",
+    "affects": [
+      "refund",
+      "amount_owed"
     ]
   }
 ]
