@@ -2256,5 +2256,56 @@
       "Include on line 1 any repayment of a qualified reservist distribution."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f5329-2024-other",
+    "citation": "Form 5329 (2024), Parts II-VIII",
+    "title": "Additional tax on education and ABLE distributions and on excess contributions (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f5329-2024",
+    "locator": "Parts II-VIII",
+    "excerpts": [
+      "5 Distributions included in income from a Coverdell ESA, a QTP, or an ABLE account",
+      "7 Amount subject to additional tax. Subtract line 6 from line 5",
+      "8 Additional tax. Enter 10% (0.10) of line 7.",
+      "13 Add lines 10, 11, and 12",
+      "14 Prior year excess contributions. Subtract line 13 from line 9. If zero or less, enter -0-",
+      "16 Total excess contributions. Add lines 14 and 15",
+      "17 Additional tax. Enter 6% (0.06) of the smaller of line 16 or the value of your traditional IRAs on December 31,",
+      "21 Add lines 19 and 20",
+      "22 Prior year excess contributions. Subtract line 21 from line 18. If zero or less, enter -0-",
+      "24 Total excess contributions. Add lines 22 and 23",
+      "25 Additional tax. Enter 6% (0.06) of the smaller of line 24 or the value of your Roth IRAs on December 31,",
+      "29 Add lines 27 and 28",
+      "30 Prior year excess contributions. Subtract line 29 from line 26. If zero or less, enter -0-",
+      "32 Total excess contributions. Add lines 30 and 31",
+      "33 Additional tax. Enter 6% (0.06) of the smaller of line 32 or the value of your Coverdell ESAs on December 31,",
+      "37 Add lines 35 and 36",
+      "38 Prior year excess contributions. Subtract line 37 from line 34. If zero or less, enter -0-",
+      "40 Total excess contributions. Add lines 38 and 39",
+      "41 Additional tax. Enter 6% (0.06) of the smaller of line 40 or the value of your Archer MSAs on",
+      "45 Add lines 43 and 44",
+      "46 Prior year excess contributions. Subtract line 45 from line 42. If zero or less, enter -0-",
+      "48 Total excess contributions. Add lines 46 and 47",
+      "49 Additional tax. Enter 6% (0.06) of the smaller of line 48 or the value of your HSAs on December 31,",
+      "51 Additional tax. Enter 6% (0.06) of the smaller of line 50 or the value of your ABLE account on December"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i2210-2024-line2",
+    "citation": "Instructions for Form 2210 (2024), line 2",
+    "title": "Other taxes on Form 2210 line 2 (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i2210-2024",
+    "locator": "Line 2",
+    "excerpts": [
+      "Line 8 (additional tax on distributions only),"
+    ],
+    "verification": "verified"
   }
 ]

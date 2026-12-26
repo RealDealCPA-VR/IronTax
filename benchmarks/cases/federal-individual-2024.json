@@ -1587,6 +1587,27 @@
           "see Are Distributions Taxable? in chapter 1 of Pub. 590-B."
         ]
       }
+    },
+    {
+      "id": "form-5329-qtp-distribution-2024",
+      "category": "routine",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "single",
+        "wages": 50000,
+        "f5329_part2": true,
+        "f5329_line5": 4000,
+        "f5329_line6": 1000
+      },
+      "expect": {
+        "values": {
+          "retirement_additional_tax": 300
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 5329 (2024) Part II: line 5 4,000 of QTP earnings included in income; line 6 1,000 excepted; line 7 3,000; line 8 10% = 300."
+      }
     }
   ]
 }

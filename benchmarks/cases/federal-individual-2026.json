@@ -1675,6 +1675,50 @@
         "kind": "worked",
         "derivation": "Form 8606 (2026): nondeductible contribution 7,000 (line 1), converted the same 7,000 to a Roth IRA (line 8); no other traditional IRAs (line 6 0). Line 3 7,000; line 5 7,000; line 9 7,000; line 10 1.000; line 11 7,000; line 14 = 7,000 - 7,000 = 0. Part II: line 16 7,000, line 17 7,000, line 18 0 on line 4b."
       }
+    },
+    {
+      "id": "form-5329-hsa-excess-carryover-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 50000,
+        "f5329_part7": true,
+        "f5329_line42": 2000,
+        "f5329_line43": 500,
+        "f5329_line47": 1000,
+        "f5329_hsa_value": 2000
+      },
+      "expect": {
+        "values": {
+          "retirement_additional_tax": 120
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 5329 (2026 draft) Part VII: line 42 2,000 from last year; line 43 500 (contributions under the maximum); line 44 0; line 45 500; line 46 1,500; line 47 1,000; line 48 2,500; line 49 = 6% of the smaller of 2,500 or the 2,000 HSA value = 120."
+      }
+    },
+    {
+      "id": "form-5329-able-excess-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 50000,
+        "f5329_part8": true,
+        "f5329_line50": 3000,
+        "f5329_able_value": 2500
+      },
+      "expect": {
+        "values": {
+          "retirement_additional_tax": 150
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 5329 (2026 draft) Part VIII: line 50 3,000 excess ABLE contributions; line 51 = 6% of the smaller of 3,000 or the 2,500 account value = 150."
+      }
     }
   ]
 }

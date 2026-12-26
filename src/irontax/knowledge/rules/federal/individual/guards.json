@@ -31,33 +31,31 @@
     ]
   },
   {
-    "id": "fed.ind.guard.form_5329_other_parts",
+    "id": "fed.ind.guard.trump_account_excess",
     "version": "1.0.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
     "years": [
-      2024,
+      2026,
       2026
     ],
-    "title": "Form 5329 Parts II-VIII (education and ABLE distributions, excess contributions)",
+    "title": "Excess contributions to a Trump account (Form 5329 Part X, 2026)",
     "authorities": [
-      "f5329-2024",
-      "f5329-2025",
-      "f5329-2026"
+      "f5329-2026-other"
     ],
     "inputs": {
-      "form_5329_other_parts": {
+      "trump_account_excess": {
         "type": "bool",
         "default": false,
-        "assumption": "No taxable Coverdell, QTP or ABLE distributions and no excess contributions to IRAs, Coverdell ESAs, Archer MSAs, HSAs or ABLE accounts (Form 5329 Parts II-VIII)",
-        "description": "A taxable distribution from a Coverdell ESA, QTP or ABLE account, or excess contributions to a traditional or Roth IRA, Coverdell ESA, Archer MSA, HSA or ABLE account (Form 5329 Parts II-VIII)"
+        "assumption": "No excess contributions to a Trump account (Form 5329 Part X)",
+        "description": "Contributions to a Trump account for a beneficiary under 18 were more than allowed (Form 5329 Part X)"
       }
     },
-    "condition": "form_5329_other_parts",
-    "provision": "Form 5329 Parts II-VIII",
-    "message": "The 10% tax on education and ABLE distributions and the 6% taxes on excess contributions are not computed.",
-    "todo": "12.22",
+    "condition": "trump_account_excess",
+    "provision": "Form 5329 Part X (Trump accounts)",
+    "message": "The additional tax on excess contributions to a Trump account (Form 5329 Part X) is not computed.",
+    "todo": "12.23",
     "affects": [
       "total_tax"
     ]

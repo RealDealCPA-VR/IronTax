@@ -708,6 +708,33 @@
         "backdoor roth",
         "roth distribution"
       ]
+    },
+    {
+      "id": "fed.ind.form_5329_other_parts",
+      "title": "Additional tax on education and ABLE distributions and on excess contributions (Form 5329 Parts II-VIII)",
+      "trigger": [
+        "f5329_part2",
+        "f5329_part3",
+        "f5329_part4",
+        "f5329_part5",
+        "f5329_part6",
+        "f5329_part7",
+        "f5329_part8"
+      ],
+      "targets": [
+        "retirement_additional_tax",
+        "total_tax"
+      ],
+      "keywords": [
+        "form 5329",
+        "excess contributions",
+        "6% tax",
+        "529 plan",
+        "coverdell",
+        "able account",
+        "hsa excess",
+        "archer msa"
+      ]
     }
   ],
   "conflicts": [

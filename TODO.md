@@ -239,11 +239,15 @@ Global acceptance rules (apply to every task):
 - [x] 12.21 Schedule D Tax Worksheet: 28% rate gain (collectibles, §1202 exclusion) and unrecaptured section 1250 gain
   worksheets, and the Form 4952 line 4g election
   (lines 9-12 of the §1250 worksheet come from Form 4797/6252, which 13.2 will prepare: until then they are inputs)
-- [ ] 12.22 Form 8606 (nondeductible IRA basis, Roth distributions and conversions), the Simplified Method Worksheet for
+- [x] 12.22 Form 8606 (nondeductible IRA basis, Roth distributions and conversions), the Simplified Method Worksheet for
   pensions, and Form 5329 Parts II-VIII (education and ABLE distributions, excess contributions) — guards flag them
   (Simplified Method Worksheet done for 2024-2026: lines 1-11 with Tables 1 and 2; the General Rule and several
   partially taxable pensions abstain. Form 8606 Parts I-III done for 2024-2026 (one form; the Pub. 590-B special
-  computation, several Forms 8606 and Form 8915-F amounts abstain). Form 5329 Parts II-VIII are still guarded)
+  computation, several Forms 8606 and Form 8915-F amounts abstain). Form 5329 Parts II-VIII done for 2024-2026: the
+  10% tax on education and ABLE distributions and the 6% excess-contribution taxes, capped by the year-end value; Part
+  II counts on Form 2210 line 2 and, for 2026, Parts III-VIII are in Schedule 3-A line 4. The guards are removed)
+- [ ] 12.23 Form 5329 Part X (2026): the additional tax on excess contributions to a Trump account during the growth
+  period — a guard flags it
 
 ## Phase 13 — Business, entity, and property coverage
 
@@ -448,6 +452,10 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (Form 5329 Parts II-VIII, 12.22 done):** Parts II-VIII for 2024-2026 from the stored forms (2026
+  draft). Form 2210 line 2 now counts Part II ("additional tax on distributions only"), and the 2026 Schedule 3-A
+  line 4 counts Parts III-VIII (Schedule 2 line 18). The new 2026 Part X (Trump accounts) is guarded as 12.23.
+  241/241 benchmark cases; 549 tests pass.
 - **2026-12-26 (Form 8606, 12.22 part 2):** Form 8606 Parts I-III for 2024-2026 from the stored final forms and
   instructions (the 2026 instructions are a draft): line 4b comes from lines 15c, 18 and 25c, line 14 carries the
   basis forward. The retirement-basis guard is removed. 237/237 benchmark cases; 530 tests pass.

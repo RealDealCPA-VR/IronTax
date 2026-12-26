@@ -848,6 +848,14 @@
    "facts": {"filing_status": "single", "wages": 50000, "ira_distributions": 10000, "ira_basis_form_8606": true, "f8606_line2": 20000, "f8606_line6": 190000, "f8606_line7": 10000},
    "expect": {"values": {"retirement_taxable": 9000, "form_8606_line14": 19000}},
    "evidence": {"kind": "worked", "derivation": "Form 8606 (2025): line 3 = 0 + 20,000; line 5 20,000; line 9 = 190,000 + 10,000 + 0 = 200,000; line 10 = 20,000 / 200,000 = 0.100; line 12 = 10,000 x 0.100 = 1,000; line 13 1,000; line 14 = 20,000 - 1,000 = 19,000; line 15a = 10,000 - 1,000 = 9,000 = line 15c on Form 1040 line 4b."}
+  },
+  {
+   "id": "form-5329-traditional-ira-excess-2025",
+   "category": "routine",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 50000, "f5329_part3": true, "f5329_line15": 1000, "f5329_trad_value": 50000},
+   "expect": {"values": {"retirement_additional_tax": 60}},
+   "evidence": {"kind": "worked", "derivation": "Form 5329 (2025) Part III: no prior-year excess (line 9 0), so lines 10-14 are 0; line 15 1,000; line 16 1,000; line 17 = 6% of the smaller of 1,000 or the 50,000 year-end value = 60."}
   }
  ]
 }
