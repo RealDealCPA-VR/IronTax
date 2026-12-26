@@ -143,3 +143,9 @@ def test_line_15_uses_the_worksheet(kb):
 def test_other_children_amounts_asked_only_with_line_7(kb):
     f = kid(0, **QD) | {"child_unearned_income_8615": 10000} | P | {"other_children_net_unearned_8615": 5000}
     assert set(run(kb, 2025, f).missing) == {"other_children_qd_8615", "other_children_ncg_8615"}
+
+
+def test_pipeline_challenges_pass(kb):
+    from irontax.pipeline import resolve
+    d = resolve({"tax_year": 2025, "facts": kid(10000) | P}, kb).to_dict()
+    assert d["challenges"] and all(c["ok"] for c in d["challenges"])

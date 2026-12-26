@@ -90,3 +90,10 @@ def test_amt_abstains_only_when_it_could_apply(kb):
     assert run(kb, 2025, S | {"wages": 150000}, ["amt"]).values["amt"] == 0
     r = run(kb, 2025, S | {"wages": 400000, "amt_iso_adjustment": 300000}, ["amt"])
     assert "Form 2555" in r.abstained["amt"]
+
+
+def test_pipeline_challenges_pass(kb):
+    # line 16 is figured at another rate on purpose: the ordinary-rate challenges do not apply
+    from irontax.pipeline import resolve
+    d = resolve({"tax_year": 2025, "facts": S | {"wages": 150000}}, kb).to_dict()
+    assert d["challenges"] and all(c["ok"] for c in d["challenges"])
