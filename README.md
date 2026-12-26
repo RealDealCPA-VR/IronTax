@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-122%2F122-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-128%2F128-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -32,10 +32,10 @@ can't do something, it says so. It does not guess.
 |---|---|
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
-| Benchmark cases (expected values from outside the engine) | **122 / 122**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **165 / 165**, 0 unverified |
-| Official source snapshots, hash-checked | **96** |
-| Tests | **256** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Benchmark cases (expected values from outside the engine) | **128 / 128**, false certification **0.0** |
+| Authority excerpts verified against stored sources | **177 / 177**, 0 unverified |
+| Official source snapshots, hash-checked | **108** |
+| Tests | **265** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -118,12 +118,14 @@ All three years include:
 * **Tax:** the Tax Table, the Tax Computation Worksheet, the Qualified Dividends and Capital Gain Tax Worksheet, and
   the Schedule D Tax Worksheet (28% rate gain, unrecaptured section 1250 gain, Form 4952 line 4g), each checked against
   an independent IRC §1(h) computation.
+* **Other taxes:** Additional Medicare Tax (Form 8959, wages, self-employment income and RRTA compensation, with the
+  withholding reconciliation to line 25c) and the net investment income tax (Form 8960).
 * **Child credits:** child tax credit, credit for other dependents and ACTC (Schedule 8812 Parts I and II-A).
 * **Earned income credit:** eligibility steps, Worksheets A and B, and the EIC Table method.
 * **Bottom line:** total tax, refund or balance due.
 
 **What it does when it can't compute something:**
-* **Guards.** When a provision IronTax doesn't implement yet may apply (NIIT, Additional Medicare Tax, AMT,
+* **Guards.** When a provision IronTax doesn't implement yet may apply (AMT,
   K-1s, Social Security benefits, retirement distributions, PTC, the estimated tax penalty, a net qualified
   disaster loss, the home mortgage interest and charitable limits where IronTax can't run Pub. 936 or Pub. 526, and from 2026
   the Schedule 3-A federal public benefit rule, the Form 1062 farmland installment and, when Schedule A is given

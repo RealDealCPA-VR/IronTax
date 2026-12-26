@@ -1,55 +1,5 @@
 [
   {
-    "id": "fed.ind.guard.additional_medicare",
-    "version": "1.0.0",
-    "status": "validated",
-    "kind": "guard",
-    "jurisdiction": "US",
-    "years": [
-      2024,
-      2026
-    ],
-    "title": "Additional Medicare Tax may apply",
-    "authorities": [
-      "irc-1401-b-2",
-      "f1040s2-2024",
-      "f1040s2-2025",
-      "f1040s2-2026"
-    ],
-    "condition": "wages + max(0, net_earnings_from_se) > 125000",
-    "provision": "Additional Medicare Tax (Form 8959, Schedule 2 line 11)",
-    "message": "Wages plus self-employment earnings exceed $125,000, the lowest threshold (married filing separately) used as a screen; Form 8959 is not computed.",
-    "todo": "12.6",
-    "affects": [
-      "total_tax"
-    ]
-  },
-  {
-    "id": "fed.ind.guard.niit",
-    "version": "1.2.0",
-    "status": "validated",
-    "kind": "guard",
-    "jurisdiction": "US",
-    "years": [
-      2024,
-      2026
-    ],
-    "title": "Net investment income tax may apply",
-    "authorities": [
-      "irc-1411",
-      "f1040s2-2024",
-      "f1040s2-2025",
-      "f1040s2-2026"
-    ],
-    "condition": "taxable_interest + ordinary_dividends + max(0, capital_gain_line7) + max(0, other_income) > 0 and agi > 125000",
-    "provision": "Net investment income tax (Form 8960, Schedule 2 line 12)",
-    "message": "There is investment income, or other income that may include rents, royalties or annuities (IRC §1411(c)(1)), and AGI exceeds $125,000, the lowest threshold used as a screen; Form 8960 is not computed.",
-    "todo": "12.6",
-    "affects": [
-      "total_tax"
-    ]
-  },
-  {
     "id": "fed.ind.guard.amt",
     "version": "1.0.0",
     "status": "validated",

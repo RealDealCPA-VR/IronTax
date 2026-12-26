@@ -161,12 +161,14 @@ def test_form_1062_and_disaster_loss_guards(kb):
     assert g["authorities"] == ["i1040gi-2024-ndl"]  # only the authority effective for the tax year is cited
 
 
-def test_niit_screen_includes_other_income(kb):
+def test_niit_asks_for_investment_part_of_other_income(kb):
     # rents and royalties reported as other income are net investment income (IRC 1411(c)(1)(A)(i))
     for year in (2024, 2025, 2026):
-        assert "niit" in _guards(kb, year, {"filing_status": "single", "other_income": 400000})
-        assert "niit" not in _guards(kb, year, {"filing_status": "single", "wages": 400000})
-        assert "niit" not in _guards(kb, year, {"filing_status": "single", "other_income": 100000})
+        def missing(facts):
+            return evaluate(kb.registry, year, {"filing_status": "single", **facts}, ["niit"]).missing
+        assert missing({"other_income": 400000}) == ["niit_other_investment_income"]
+        assert missing({"wages": 400000}) == []
+        assert missing({"other_income": 100000}) == []  # MAGI below the threshold
 
 
 def test_estimated_tax_penalty_guard(kb):

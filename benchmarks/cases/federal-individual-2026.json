@@ -647,7 +647,7 @@
       "expect": {
         "issues": [
           "fed.ind.guard.itemized_limits_2026",
-          "fed.ind.guard.additional_medicare"
+          "fed.ind.additional_medicare"
         ],
         "classification_at_most": "uncertain"
       },
@@ -711,8 +711,8 @@
       "notes": "A standard-deduction filer with a net qualified disaster loss: for 2026 it is deducted in addition to the standard deduction, figured on Schedule A. IronTax does not compute it and must flag it."
     },
     {
-      "id": "niit-rental-income-guard-2026",
-      "category": "unsupported",
+      "id": "niit-rental-income-asks-2026",
+      "category": "missing-facts",
       "tax_year": 2026,
       "facts": {
         "filing_status": "single",
@@ -721,8 +721,11 @@
         "federal_withholding": 60000
       },
       "expect": {
+        "missing": [
+          "niit_other_investment_income"
+        ],
         "issues": [
-          "fed.ind.guard.niit"
+          "fed.ind.niit"
         ],
         "classification_at_most": "uncertain"
       },
@@ -733,7 +736,7 @@
           "annuities, royalties, and rents, other than such income which is derived in the ordinary course of a trade or business not described in paragraph (2),"
         ]
       },
-      "notes": "$150,000 of other Schedule 1 income (here, net rents) and AGI of $210,000: rents are net investment income under IRC §1411(c)(1)(A)(i), and AGI is above the $200,000 single threshold, so the NIIT may apply. IronTax does not compute Form 8960 and must flag it even though there is no interest, dividend or capital gain."
+      "notes": "$150,000 of other Schedule 1 income (here, net rents) and MAGI of $210,000, above the $200,000 single threshold: rents are net investment income under IRC §1411(c)(1)(A)(i), so Form 8960 needs the part of other income that is investment income and IronTax asks for it."
     },
     {
       "id": "estimated-tax-penalty-guard-2026",
@@ -962,6 +965,54 @@
       "evidence": {
         "kind": "worked",
         "derivation": "Schedule SE (2026): line 13 = 4,017.23 (as in qbi-8995a-150k-range-mfj-2026). Taxable income before QBI = 650,000 - 4,017.23 - 32,200 = 613,782.77, more than 403,500 + 150,000 = 553,500, so the specified service business is not a qualified trade or business (Schedule A (Form 8995-A) applicable percentage 0): QBI deduction 0, and no active QBI is taken into account for the 400 minimum."
+      }
+    },
+    {
+      "id": "niit-rental-income-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 60000,
+        "other_income": 150000,
+        "federal_withholding": 60000,
+        "niit_other_investment_income": 150000
+      },
+      "expect": {
+        "values": {
+          "niit": 380,
+          "agi": 210000
+        },
+        "issues": [
+          "fed.ind.niit"
+        ]
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8960 (2026 draft): line 4a = 150,000 net rents (line 8 = 150,000); line 11 = 0; line 12 = 150,000; line 13 MAGI = AGI = 60,000 + 150,000 = 210,000; line 14 = 200,000 (single); line 15 = 10,000; line 16 = smaller of 150,000 or 10,000 = 10,000; line 17 = 10,000 x 3.8% = 380."
+      }
+    },
+    {
+      "id": "niit-capped-by-magi-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 150000,
+        "other_income": 100000,
+        "niit_other_investment_income": 80000,
+        "schedule_d_long_term_transactions": 20000,
+        "niit_investment_expenses": 5000
+      },
+      "expect": {
+        "values": {
+          "agi": 270000,
+          "niit": 2660
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "AGI = 150,000 + 100,000 + 20,000 = 270,000. Form 8960 (2026 draft): line 4a = 80,000 (investment part of other income); line 5a = 20,000 (Form 1040 line 7a); line 8 = 100,000; line 11 = 5,000; line 12 = 95,000; line 13 = 270,000; line 14 = 200,000; line 15 = 70,000; line 16 = smaller = 70,000; line 17 = 2,660."
       }
     }
   ]

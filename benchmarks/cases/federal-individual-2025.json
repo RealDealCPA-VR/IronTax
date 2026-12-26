@@ -359,6 +359,22 @@
    "facts": {"filing_status": "mfj", "wages": 300000, "ss_wages": 300000, "schedule_c_net_profit": 160000, "qbi_is_sstb": true, "qbi_w2_wages": 20000, "qbi_ubia": 100000},
    "expect": {"values": {"qbi_deduction_line": 16870.18, "taxable_income": 409487.3}},
    "evidence": {"kind": "worked", "derivation": "Schedule SE (2025): line 4a = 147,760; line 10 = 0 (wages above 176,100); line 11 = 4,285.04; line 13 = 2,142.52. AGI = 457,857.48; taxable income before QBI = 457,857.48 - 31,500 = 426,357.48 (threshold 394,600, range 100,000). Schedule A (Form 8995-A): line 9 = 31,757.48 / 100,000 = 31.75748%; line 10 applicable percentage = 68.24252%; line 11 = 157,857.48 x 68.24252% = 107,725.92; line 12 W-2 wages = 13,648.50; line 13 UBIA = 68,242.52. Form 8995-A: line 3 = 21,545.18; line 5 = 6,824.25; line 9 = 3,412.13 + 1,706.06 = 5,118.19; line 10 = 6,824.25; line 11 = 6,824.25. Part III: line 19 = 14,720.93; line 25 = 14,720.93 x 31.75748% = 4,675.00; line 26 = 16,870.18; line 13 = 16,870.18. Part IV: line 36 = 85,271.50; line 37 = 16,870.18. Taxable income = 426,357.48 - 16,870.18 = 409,487.30."}
+  },
+  {
+   "id": "amt-self-employment-mfj-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfj", "wages": 230000, "ss_wages": 230000, "schedule_c_net_profit": 60000, "qbi_deduction": 0},
+   "expect": {"values": {"se_tax": 1606.89, "additional_medicare_tax": 318.69, "additional_medicare_withholding": 270}},
+   "evidence": {"kind": "worked", "derivation": "Schedule SE (2025): line 4a = 60,000 x 0.9235 = 55,410; line 9 = 0 (wages above 176,100), line 10 = 0; line 11 = 55,410 x 2.9% = 1,606.89. Form 8959 (2025): line 4 = 230,000; line 5 = 250,000; line 7 = 0. Part II: line 8 = 55,410; line 9 = 250,000; line 10 = 230,000; line 11 = 20,000; line 12 = 35,410; line 13 = 318.69; line 18 = 318.69. Part V: the employer withholds 0.9% of wages over 200,000 regardless of filing status = 270 (line 22, assumption; i8959 employer withholding); line 24 = 270."}
+  },
+  {
+   "id": "amt-mfs-medicare-wages-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfs", "wages": 120000, "medicare_wages_same_as_wages": false, "medicare_wages": 143500},
+   "expect": {"values": {"additional_medicare_tax": 166.5, "additional_medicare_withholding": 0}},
+   "evidence": {"kind": "worked", "derivation": "Form 8959 (2025): line 1 = 143,500 (W-2 box 5, above box 1 by elective deferrals); line 4 = 143,500; line 5 = 125,000 (married filing separately); line 6 = 18,500; line 7 = 166.50. Part V: box 5 is not over 200,000, so the employer withheld no Additional Medicare Tax: line 22 = 0."}
   }
  ]
 }

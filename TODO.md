@@ -165,8 +165,9 @@ Global acceptance rules (apply to every task):
   (one trade or business, or an aggregation, above the threshold; several separate businesses, Schedule C and
   Schedule D of Form 8995-A and SSTB income from a PTP abstain; the QBI of a sole proprietorship is Schedule C profit
   less the deductible part of SE tax and other stated deductions, or is given directly)
-- [ ] 12.6 Additional Medicare Tax (Form 8959) and NIIT (Form 8960)
-  (guarded until then; the NIIT screen counts other income, which may hold rents, royalties or annuities)
+- [x] 12.6 Additional Medicare Tax (Form 8959) and NIIT (Form 8960)
+  (Form 8959 Parts I-V with the 2026 draft's new order; Form 8960 lines 1-17 for individuals, with the investment part
+  of other income asked for above the threshold; CFC/PFIC adjustments abstain; Form 4797 gains wait on 13.2)
 - [x] 12.7 Earned income credit (incl. investment-income limit)
 - [ ] 12.8 ACTC Part II-B (three or more children)
 - [ ] 12.9 Education credits, dependent care credit, saver's credit, premium tax credit
@@ -305,3 +306,9 @@ Global acceptance rules (apply to every task):
   (Pub. L. 119-21 §70105, the 2026 draft forms). Line 11 uses the deduction before the 2026 overall limitation;
   two guards flag where that choice is circular or a stated Schedule A total hides it. The QBI deduction is no longer
   a required fact. 122/122 benchmark cases; 256 tests pass.
+- **2026-12-26 (Form 8959 and Form 8960):** 12.6 done. Additional Medicare Tax on Medicare wages, self-employment
+  income and RRTA compensation, and the Part V withholding reconciliation (Form 1040 line 25c), for 2024–2026; the
+  net investment income tax on interest, dividends, Form 1040 line 7 and the investment part of other income, less
+  allocable expenses, above the MAGI threshold. Both replace their screening guards and flow into total tax and
+  payments. Medicare wages default to wages and employer withholding to 0.9% over $200,000, each as a recorded
+  assumption. 128/128 benchmark cases; 265 tests pass.

@@ -1026,6 +1026,52 @@
         "kind": "worked",
         "derivation": "Schedule SE: 30,000 x 0.9235 = 27,705; 27,705 x 15.3% = 4,238.87; line 13 = 2,119.44. AGI = 40,000 + 30,000 - 2,119.44 = 67,880.56. Form 8995 (2024): line 1 QBI = 30,000 - 2,119.44 (deductible part of SE tax, i8995 Determining your QBI) = 27,880.56; line 4 = 27,880.56; line 5 = 20% = 5,576.11; line 10 = 5,576.11; line 11 = 67,880.56 - 14,600 = 53,280.56; line 12 = 0; line 14 = 10,656.11; line 15 = smaller = 5,576.11. Taxable income = 53,280.56 - 5,576.11 = 47,704.45."
       }
+    },
+    {
+      "id": "amt-and-niit-single-2024",
+      "category": "edge",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "single",
+        "wages": 250000,
+        "taxable_interest": 10000
+      },
+      "expect": {
+        "values": {
+          "additional_medicare_tax": 450,
+          "additional_medicare_withholding": 450,
+          "niit": 380
+        },
+        "issues": [
+          "fed.ind.additional_medicare",
+          "fed.ind.niit"
+        ]
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8959 (2024): line 1 = 250,000 (box 5 = box 1, an assumption); line 4 = 250,000; line 5 = 200,000; line 6 = 50,000; line 7 = 450; line 18 = 450. Part V: the employer withholds 0.9% over 200,000 = 450 (line 22, assumption), line 24 = 450 to line 25c. Form 8960: line 1 = 10,000; line 8 = 10,000; line 12 = 10,000; line 13 = AGI 260,000; line 14 = 200,000; line 15 = 60,000; line 16 = 10,000; line 17 = 380."
+      }
+    },
+    {
+      "id": "amt-withholding-box6-2024",
+      "category": "edge",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "single",
+        "wages": 300000,
+        "employer_withheld_additional_medicare": false,
+        "medicare_tax_withheld": 5000
+      },
+      "expect": {
+        "values": {
+          "additional_medicare_tax": 900,
+          "additional_medicare_withholding": 650
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8959 (2024): line 1 = 300,000; line 6 = 100,000; line 7 = 900; line 18 = 900. Part V: line 19 = 5,000 (W-2 box 6); line 20 = 300,000; line 21 = 300,000 x 1.45% = 4,350; line 22 = 650; line 24 = 650."
+      }
     }
   ]
 }

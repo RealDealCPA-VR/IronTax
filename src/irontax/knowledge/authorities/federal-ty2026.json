@@ -1112,5 +1112,88 @@
       "any qualified trade or business of the taxpayer in which the taxpayer materially participates (within the meaning of section 469(h))."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f8959-2026",
+    "citation": "2026 Form 8959",
+    "title": "Additional Medicare Tax (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f8959-2026-draft",
+    "locator": "Parts I-V (2026 order: I wages, II RRTA, III total to Schedule 2 line 17b, IV self-employment, V withholding)",
+    "excerpts": [
+      "Medicare wages and tips from Form W-2, box 5.",
+      "Unreported tips from Form 4137, line 6",
+      "Wages from Form 8919, line 6",
+      "Married filing jointly . . . . . . . . . . . . . . . $250,000",
+      "Married filing separately . . . . . . . . . . . . . . $125,000",
+      "Single, Head of household, or Qualifying surviving spouse . . . $200,000",
+      "Additional Medicare Tax on Medicare wages. Multiply line 6 by 0.9% (0.009).",
+      "Self-employment income from Schedule SE (Form 1040), Part I, line 6. If you",
+      "Multiply line 20 by 1.45% (0.0145). This is your regular Medicare tax",
+      "Subtract line 21 from line 19. If zero or less, enter -0-. This is your Additional Medicare Tax",
+      "Additional Medicare Tax on RRTA compensation. Multiply line 10 by 0.9% (0.009).",
+      "Add lines 7 and 11. Also enter this amount on Schedule 2 (Form 1040), line 17b,",
+      "Subtract line 16 from line 13. If zero or less, enter -0-",
+      "Additional Medicare Tax on self-employment income. Multiply line 17 by 0.9% (0.009)."
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i8959-2026",
+    "citation": "2026 Instructions for Form 8959",
+    "title": "Employer withholding of Additional Medicare Tax on wages over $200,000 (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i8959-2026-draft",
+    "locator": "General Instructions, Withholding",
+    "excerpts": [
+      "compensation paid in excess of $200,000 in a calendar"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "f8960-2026",
+    "citation": "2026 Form 8960",
+    "title": "Net Investment Income Tax, individuals (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f8960-2026-draft",
+    "locator": "Parts I-III, lines 1-17",
+    "excerpts": [
+      "Combine lines 1, 2, 3, 4c, 5d, 6, and 7",
+      "Investment Expenses Allocable to Investment Income and Modifications",
+      "Subtract line 14 from line 13. If zero or less, enter -0-",
+      "Enter the smaller of line 12 or line 15",
+      "Net investment income tax for individuals. Multiply line 16 by 3.8% (0.038)."
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i8960-2026",
+    "citation": "2026 Instructions for Form 8960",
+    "title": "Investment income lines 1, 2 and 5a, the threshold and MAGI (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i8960-2026-draft",
+    "locator": "Lines 1, 2, 5a, 13 and 14",
+    "excerpts": [
+      "Form 1040 or 1040-SR, line 2b.",
+      "Form 1040 or 1040-SR, line 3b.",
+      "Form 1040 or 1040-SR, line 7a, and Schedule 1 (Form",
+      "Married filing jointly",
+      "Single or Head of household is $200,000.",
+      "Married filing separately is $125,000.",
+      "Enter your adjusted gross income"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

@@ -116,9 +116,11 @@ def test_tax_computation_worksheet_region(kb):
 
 def test_guards(kb):
     r = run(kb, {"filing_status": "single", "wages": 200000, "qualified_dividends": 500,
-                 "ordinary_dividends": 500}, ["total_tax"])
+                 "ordinary_dividends": 500}, ["total_tax", "additional_medicare_tax", "niit"])
     fired = {g["rule"] for g in r.guards_fired}
-    assert {"fed.ind.guard.additional_medicare", "fed.ind.guard.niit"} <= fired
+    # Form 8959 and 8960 are computed (12.6): wages at the $200,000 threshold; MAGI 200,500 puts all $500 of NII
+    # above it, 500 x 3.8% = 19
+    assert r.values["additional_medicare_tax"] == 0 and r.values["niit"] == 19
     assert r.values["total_tax"] > 0  # qualified dividends are now computed, not guarded
     assert "fed.ind.guard.eitc" not in fired
 

@@ -749,7 +749,7 @@
   },
   {
     "id": "fed.ind.total_tax",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total tax, payments, refund or amount owed (Form 1040 lines 18-37)",
@@ -780,14 +780,14 @@
       "other_taxes": {
         "type": "money",
         "default": 0,
-        "assumption": "No Schedule 2 taxes other than self-employment tax",
-        "description": "Schedule 2 line 21 less line 4 (self-employment tax): e.g. Additional Medicare Tax, NIIT, additional tax on retirement plans"
+        "assumption": "No Schedule 2 taxes other than self-employment tax, Additional Medicare Tax and NIIT",
+        "description": "Schedule 2 taxes other than self-employment tax (line 4), Additional Medicare Tax (line 11) and NIIT (line 12), which IronTax computes: e.g. additional tax on retirement plans, household employment taxes"
       },
       "federal_withholding": {
         "type": "money",
         "default": 0,
         "assumption": "No federal income tax withheld",
-        "description": "Form 1040 line 25d (W-2 box 2, 1099 withholding)"
+        "description": "Federal income tax withheld (W-2 box 2, 1099 withholding): Form 1040 line 25d less any Additional Medicare Tax withholding, which IronTax figures on Form 8959 and adds"
       },
       "estimated_payments": {
         "type": "money",
@@ -820,7 +820,7 @@
       },
       {
         "name": "other_taxes_total",
-        "expr": "se_tax + other_taxes",
+        "expr": "se_tax + additional_medicare_tax + niit + other_taxes",
         "line": "Form 1040, line 23 (Schedule 2, line 21)",
         "authority": [
           "f1040-2024",
@@ -838,7 +838,7 @@
       },
       {
         "name": "total_payments",
-        "expr": "federal_withholding + estimated_payments + earned_income_credit + additional_child_tax_credit + other_refundable_credits",
+        "expr": "federal_withholding + additional_medicare_withholding + estimated_payments + earned_income_credit + additional_child_tax_credit + other_refundable_credits",
         "line": "Form 1040, line 33 (lines 25d, 26, 27/27a, 28, 29, 30, 31; 2026: line 32c with line 32b taken as zero)"
       },
       {

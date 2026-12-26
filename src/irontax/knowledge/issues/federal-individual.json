@@ -100,7 +100,10 @@
     {
       "id": "fed.ind.charitable_limits",
       "title": "Charitable contributions under the Pub. 526 percentage limits (Worksheet 2), with the amount to carry over",
-      "years": [2024, 2025],
+      "years": [
+        2024,
+        2025
+      ],
       "trigger": [
         "charity_qcc_farmer_100pct > 0",
         "charity_qcc_other > 0",
@@ -302,6 +305,48 @@
         "senior",
         "65",
         "schedule 1-a"
+      ]
+    },
+    {
+      "id": "fed.ind.additional_medicare",
+      "title": "Additional Medicare Tax (Form 8959)",
+      "trigger": [
+        "wages > 125000",
+        "schedule_c_net_profit > 125000",
+        "medicare_wages > 125000",
+        "rrta_compensation > 125000"
+      ],
+      "targets": [
+        "additional_medicare_tax",
+        "additional_medicare_withholding",
+        "total_tax"
+      ],
+      "keywords": [
+        "additional medicare",
+        "8959",
+        "0.9%"
+      ]
+    },
+    {
+      "id": "fed.ind.niit",
+      "title": "Net investment income tax (Form 8960)",
+      "trigger": [
+        "taxable_interest > 0",
+        "ordinary_dividends > 0",
+        "other_income > 0",
+        "schedule_d_short_term_transactions > 0",
+        "schedule_d_long_term_transactions > 0",
+        "capital_gain_distributions > 0"
+      ],
+      "targets": [
+        "niit",
+        "total_tax"
+      ],
+      "keywords": [
+        "niit",
+        "net investment income",
+        "8960",
+        "3.8%"
       ]
     }
   ],

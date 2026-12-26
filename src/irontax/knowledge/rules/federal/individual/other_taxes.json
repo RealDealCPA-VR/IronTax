@@ -1,0 +1,73 @@
+[
+  {
+    "id": "fed.ind.form_8959",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Additional Medicare Tax and its withholding (Form 8959)",
+    "jurisdiction": "US",
+    "years": [2024, 2026],
+    "authorities": ["f8959-2024", "f8959-2025", "f8959-2026", "i8959-2024", "i8959-2025", "i8959-2026", "irc-1401-b-2"],
+    "forms": ["Form 8959", "Schedule 2 (Form 1040), line 11 (2026: lines 11 and 17b)", "Form 1040, line 25c"],
+    "notes": "The 2026 draft reorders the parts (wages, RRTA, their total to Schedule 2 line 17b, then self-employment income to line 11); the amounts are the same. Medicare wages are taken to equal wages unless the caller says otherwise. Employer withholding is taken to be the 0.9% an employer must withhold on Medicare wages over $200,000 unless W-2 box 6 is given.",
+    "inputs": {
+      "medicare_wages_same_as_wages": {"type": "bool", "default": true, "assumption": "Medicare wages (W-2 box 5) equal wages (box 1), with no unreported tips (Form 4137), Form 8919 wages or RRTA compensation", "description": "Whether W-2 box 5 equals box 1 and there are no Form 4137 tips, Form 8919 wages or RRTA compensation. Elective deferrals to a 401(k) plan, for example, are in box 5 but not box 1"},
+      "medicare_wages": {"type": "money", "description": "Form 8959 line 1: Medicare wages and tips, the total of W-2 box 5. Asked when Medicare wages differ from wages"},
+      "unreported_tips_4137": {"type": "money", "description": "Form 8959 line 2: unreported tips from Form 4137, line 6", "default": 0, "assumption": "No unreported tips (Form 4137)"},
+      "wages_8919": {"type": "money", "description": "Form 8959 line 3: wages from Form 8919, line 6", "default": 0, "assumption": "No Form 8919 wages"},
+      "rrta_compensation": {"type": "money", "description": "Form 8959 line 14 (2026: line 8): railroad retirement (RRTA) compensation and tips from W-2 box 14", "default": 0, "assumption": "No RRTA compensation"},
+      "employer_withheld_additional_medicare": {"type": "bool", "default": true, "assumption": "Employers withheld Additional Medicare Tax of 0.9% on Medicare wages over $200,000 (as if from one employer), and RRTA employers likewise", "description": "Whether the Additional Medicare Tax withheld is exactly 0.9% of Medicare wages (and RRTA compensation) over $200,000. Say false and give W-2 box 6 when you had several employers or withholding differs. Asked only above $200,000"},
+      "medicare_tax_withheld": {"type": "money", "description": "Form 8959 line 19: Medicare tax withheld, the total of W-2 box 6"},
+      "rrta_additional_medicare_withheld": {"type": "money", "description": "Form 8959 line 23: Additional Medicare Tax withheld on RRTA compensation (W-2 box 14)"}
+    },
+    "params": {
+      "amt_threshold": {"authority": ["f8959-2024", "f8959-2025", "f8959-2026"], "by_year": {"2024": {"mfj": 250000, "mfs": 125000, "other": 200000}, "2025": {"mfj": 250000, "mfs": 125000, "other": 200000}, "2026": {"mfj": 250000, "mfs": 125000, "other": 200000}}},
+      "employer_withholding_threshold": {"authority": ["i8959-2024", "i8959-2025", "i8959-2026"], "by_year": {"2024": 200000, "2025": 200000, "2026": 200000}}
+    },
+    "steps": [
+      {"name": "f8959_detail", "expr": "supplied(medicare_wages) or (supplied(unreported_tips_4137, wages_8919, rrta_compensation) and unreported_tips_4137 + wages_8919 + rrta_compensation != 0) or (wages > 0 and not medicare_wages_same_as_wages)"},
+      {"name": "f8959_line1", "expr": "medicare_wages if supplied(medicare_wages) else (0 if wages == 0 else (wages if medicare_wages_same_as_wages else medicare_wages))", "line": "Form 8959, line 1"},
+      {"name": "f8959_line4", "expr": "f8959_line1 + (unreported_tips_4137 + wages_8919 if f8959_detail else 0)", "line": "Form 8959, lines 1-4"},
+      {"name": "f8959_threshold", "expr": "amt_threshold['mfj' if filing_status == 'mfj' else ('mfs' if filing_status == 'mfs' else 'other')]", "line": "Form 8959, lines 5, 9 and 15 (2026: lines 5, 9 and 14)"},
+      {"name": "f8959_line7", "expr": "round_cents(max(0, f8959_line4 - f8959_threshold) * 0.009)", "line": "Form 8959, lines 6-7"},
+      {"name": "f8959_rrta", "expr": "rrta_compensation if f8959_detail else 0", "line": "Form 8959, line 14 (2026: line 8)"},
+      {"name": "f8959_rrta_tax", "expr": "round_cents(max(0, f8959_rrta - f8959_threshold) * 0.009)", "line": "Form 8959, lines 15-17 (2026: lines 9-11)"},
+      {"name": "f8959_se_tax", "expr": "round_cents(max(0, max(0, net_earnings_from_se) - max(0, f8959_threshold - f8959_line4)) * 0.009)", "line": "Form 8959, lines 8-13 (2026: lines 13-18)"},
+      {"name": "additional_medicare_tax", "expr": "f8959_line7 + f8959_se_tax + f8959_rrta_tax", "line": "Form 8959, line 18 (2026: lines 12 and 18); Schedule 2, line 11 (2026: lines 11 and 17b)"},
+      {"name": "f8959_line22", "expr": "0 if f8959_line1 <= employer_withholding_threshold else (round_cents((f8959_line1 - employer_withholding_threshold) * 0.009) if employer_withheld_additional_medicare else max(0, medicare_tax_withheld - round_cents(f8959_line1 * 0.0145)))", "line": "Form 8959, lines 19-22", "authority": ["f8959-2024", "f8959-2025", "f8959-2026", "i8959-2024", "i8959-2025", "i8959-2026"]},
+      {"name": "f8959_line23", "expr": "0 if f8959_rrta <= employer_withholding_threshold else (round_cents((f8959_rrta - employer_withholding_threshold) * 0.009) if employer_withheld_additional_medicare else rrta_additional_medicare_withheld)", "line": "Form 8959, line 23", "authority": ["f8959-2024", "f8959-2025", "f8959-2026", "i8959-2024", "i8959-2025", "i8959-2026"]},
+      {"name": "additional_medicare_withholding", "expr": "f8959_line22 + f8959_line23", "line": "Form 8959, line 24; Form 1040, line 25c"}
+    ],
+    "outputs": ["additional_medicare_tax", "additional_medicare_withholding"]
+  },
+  {
+    "id": "fed.ind.form_8960",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Net investment income tax, individuals (Form 8960)",
+    "jurisdiction": "US",
+    "years": [2024, 2026],
+    "authorities": ["f8960-2024", "f8960-2025", "f8960-2026", "i8960-2024", "i8960-2025", "i8960-2026", "irc-1411"],
+    "forms": ["Form 8960", "Schedule 2 (Form 1040), line 12"],
+    "notes": "MAGI is AGI (the instructions' rule when there is no section 911 exclusion and no CFC or PFIC; Form 2555 abstains elsewhere). Investment income is taxable interest (line 1), ordinary dividends (line 2), Form 1040 line 7 (line 5a; IronTax has no Form 4797, Schedule 1 line 4) and, when there is other Schedule 1 income, the part of it the caller says is investment income (lines 3, 4c, 7). Schedule C income is taken to be from a trade or business that is not passive (not net investment income). The lines past the threshold test are evaluated only when MAGI exceeds the threshold.",
+    "inputs": {
+      "niit_other_investment_income": {"type": "money", "description": "The part of other Schedule 1 income (other_income) that is net investment income, such as net rents, royalties, nonqualified annuities or passive partnership and S corporation income (Form 8960 lines 3, 4c and 7). Asked only when there is other income and MAGI exceeds the threshold"},
+      "niit_investment_expenses": {"type": "money", "description": "Form 8960 line 11: investment interest, state and local income tax and other expenses allocable to investment income, and additional modifications (lines 9a-10)", "default": 0, "assumption": "No investment expenses allocated to investment income (Form 8960 lines 9a-10)"},
+      "owns_cfc_or_pfic": {"type": "bool", "default": false, "assumption": "No stock in a controlled foreign corporation or passive foreign investment company (Form 8960 line 6)", "description": "Owns stock in a CFC or PFIC that may need the Form 8960 line 6 and MAGI adjustments (Regulations section 1.1411-10)"}
+    },
+    "params": {
+      "niit_threshold": {"authority": ["i8960-2024", "i8960-2025", "i8960-2026", "irc-1411"], "by_year": {"2024": {"mfj": 250000, "qss": 250000, "mfs": 125000, "other": 200000}, "2025": {"mfj": 250000, "qss": 250000, "mfs": 125000, "other": 200000}, "2026": {"mfj": 250000, "qss": 250000, "mfs": 125000, "other": 200000}}}
+    },
+    "steps": [
+      {"name": "f8960_line13", "expr": "agi", "line": "Form 8960, line 13 (MAGI)", "authority": ["i8960-2024", "i8960-2025", "i8960-2026"]},
+      {"name": "f8960_line14", "expr": "niit_threshold['mfj' if filing_status == 'mfj' else ('qss' if filing_status == 'qss' else ('mfs' if filing_status == 'mfs' else 'other'))]", "line": "Form 8960, line 14", "authority": ["i8960-2024", "i8960-2025", "i8960-2026"]},
+      {"name": "f8960_line15", "expr": "max(0, f8960_line13 - f8960_line14)", "line": "Form 8960, line 15"},
+      {"name": "f8960_line8", "expr": "taxable_interest + ordinary_dividends + capital_gain_line7 + (0 if other_income == 0 else niit_other_investment_income)", "line": "Form 8960, lines 1-8", "authority": ["f8960-2024", "f8960-2025", "f8960-2026", "i8960-2024", "i8960-2025", "i8960-2026"]},
+      {"name": "f8960_line12", "expr": "max(0, f8960_line8 - niit_investment_expenses)", "line": "Form 8960, lines 9a-12"},
+      {"name": "f8960_line16", "expr": "0 if f8960_line15 == 0 else (unsupported('Form 8960 line 6 and the MAGI adjustments for CFC and PFIC stock (Regulations section 1.1411-10) are not implemented') if owns_cfc_or_pfic else min(f8960_line12, f8960_line15))", "line": "Form 8960, line 16"},
+      {"name": "niit", "expr": "round_cents(f8960_line16 * 0.038)", "line": "Form 8960, line 17; Schedule 2, line 12"}
+    ],
+    "outputs": ["niit"]
+  }
+]
