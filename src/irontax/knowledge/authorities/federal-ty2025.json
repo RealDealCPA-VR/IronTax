@@ -1042,5 +1042,87 @@
       "$197,300 if head of household"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f8995-2025",
+    "citation": "2025 Form 8995",
+    "title": "Qualified Business Income Deduction Simplified Computation (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f8995-2025",
+    "locator": "Lines 2-17",
+    "excerpts": [
+      "Total qualified business income. Combine lines 2 and 3. If zero or less, enter -0-",
+      "Qualified business income component. Multiply line 4 by 20% (0.20)",
+      "REIT and PTP component. Multiply line 8 by 20% (0.20)",
+      "Subtract line 12 from line 11. If zero or less, enter -0-",
+      "Income limitation. Multiply line 13 by 20% (0.20)",
+      "Total qualified business (loss) carryforward. Combine lines 2 and 3. If greater than zero, enter -0-",
+      "is at or below $197,300 ($394,600 if married",
+      "Qualified business income deduction. Enter the smaller of line 10 or line 14."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f8995a-2025",
+    "citation": "2025 Form 8995-A, Parts II-IV",
+    "title": "Qualified Business Income Deduction: W-2 wage and UBIA limitation, phased-in reduction (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f8995a-2025",
+    "locator": "Parts II-IV, lines 2-36",
+    "excerpts": [
+      "Multiply line 4 by 50% (0.50)",
+      "Multiply line 4 by 25% (0.25)",
+      "Multiply line 7 by 2.5% (0.025)",
+      "Enter the greater of line 5 or line 9",
+      "smaller of line 3 or line 10",
+      "Phase-in percentage. Divide line 22 by line 23",
+      "Total phase-in reduction. Multiply line 19 by line 24",
+      "Income limitation. Multiply line 35 by 20% (0.20)",
+      "Threshold. Enter $197,300 ($394,600 if",
+      "Phase-in range. Enter $50,000 ($100,000 if"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f8995aa-2025",
+    "citation": "2025 Schedule A (Form 8995-A)",
+    "title": "Specified service trades or businesses: applicable percentage (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f8995aa-2025",
+    "locator": "Part I, lines 2-13",
+    "excerpts": [
+      "Applicable percentage. Subtract line 9",
+      "Applicable percentage of qualified business income or (loss).",
+      "Applicable percentage of W-2 wages. Multiply line 3 by line 10.",
+      "Applicable percentage of the UBIA of qualified property. Multiply line",
+      "If your taxable income is more than $247,300 ($494,600 if married filing jointly), your specified service trade or business"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i8995-2025",
+    "citation": "2025 Instructions for Form 8995",
+    "title": "What qualified business income includes; taxable income before the deduction and net capital gain (lines 11-12) (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i8995-2025",
+    "locator": "Determining your qualified business income; lines 11 and 12",
+    "excerpts": [
+      "interest expense, deductible part of self-employment tax,",
+      "self-employment health insurance deduction, and contributions",
+      "to qualified retirement plans.",
+      "line 11a, minus lines 12e and 13b.",
+      "Form 1040, 1040-SR, or 1040-NR, line 3a, plus your net",
+      "your net capital gain is the smaller of Schedule D",
+      "Tip income under section 224 that is excluded from the net"
+    ],
+    "verification": "verified"
   }
 ]

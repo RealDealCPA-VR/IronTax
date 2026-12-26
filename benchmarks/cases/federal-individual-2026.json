@@ -871,6 +871,98 @@
         "kind": "worked",
         "derivation": "28% Rate Gain Worksheet: line 7 = 20,000 (Schedule D line 18). Unrecaptured Section 1250 Gain Worksheet: line 13 = 30,000; line 14 = 20,000; line 17 = 0; line 18 = 30,000 (Schedule D line 19). Schedule D Tax Worksheet (2026 draft): line 1 = 355,000 - 16,100 = 338,900; line 6 = 5,000; line 9 = 100,000; line 10 = 105,000; line 11 = 50,000; line 13 = 55,000; line 14 = 283,900; lines 15-17 = 49,450; line 18 = 233,900; line 19 = 201,775; line 20 = 201,775; line 21 = 233,900; line 22 = 0; line 23 = 55,000; line 29 = 338,900 - 233,900 = 105,000; line 30 = 55,000; line 31 = 8,250; line 32 = 55,000; line 33 = 0; line 35 = 30,000; line 36 = 338,900; line 38 = 0; line 39 = 30,000; line 40 = 7,500; line 41 = 318,900; line 42 = 20,000; line 43 = 5,600; line 44 = tax on 233,900 = 41,024 + 32% of 32,125 = 51,304 (Rev. Proc. 2025-32 table 3); line 45 = 72,654 = line 47."
       }
+    },
+    {
+      "id": "qbi-income-limit-reit-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "schedule_c_net_profit": 40000,
+        "ordinary_dividends": 35000,
+        "qualified_dividends": 30000,
+        "qualified_reit_ptp_income": 5000
+      },
+      "expect": {
+        "values": {
+          "qbi_deduction_line": 5214.82,
+          "taxable_income": 50859.27
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Schedule SE (2026): 40,000 x 0.9235 = 36,940; x 15.3% = 5,651.82; line 13 = 2,825.91. AGI = 40,000 + 35,000 - 2,825.91 = 72,174.09. Form 8995 (2026 draft): line 2 = 37,174.09; line 5 = 7,434.82; line 6 = 5,000 qualified REIT dividends; line 9 = 1,000; line 10 = 8,434.82; line 11 = 72,174.09 - 16,100 = 56,074.09; line 12 = 30,000 qualified dividends (no net capital gain); line 13 = 26,074.09; line 14 = 5,214.82; line 15 = 5,214.82; line 16 = 0 (line 15 is more than 400); line 17 = 5,214.82. Taxable income = 56,074.09 - 5,214.82 = 50,859.27."
+      }
+    },
+    {
+      "id": "qbi-minimum-deduction-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 50000,
+        "ss_wages": 50000,
+        "schedule_c_net_profit": 1500,
+        "qbi_material_participation": true
+      },
+      "expect": {
+        "values": {
+          "qbi_deduction_line": 400,
+          "taxable_income": 34894.03
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Schedule SE (2026): 1,500 x 0.9235 = 1,385.25; line 12 = 211.94; line 13 = 105.97. AGI = 51,394.03; line 11 = 51,394.03 - 16,100 = 35,294.03. Form 8995 (2026 draft): line 2 = 1,394.03 (active: material participation); line 5 = 278.81; line 15 = 278.81; line 16 = 400 (active QBI of at least 1,000; Pub. L. 119-21 sec. 70105(b)); line 17 = greater = 400. Taxable income = 35,294.03 - 400 = 34,894.03."
+      }
+    },
+    {
+      "id": "qbi-8995a-150k-range-mfj-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 250000,
+        "ss_wages": 250000,
+        "schedule_c_net_profit": 300000,
+        "qbi_is_sstb": false,
+        "qbi_w2_wages": 40000,
+        "qbi_ubia": 0
+      },
+      "expect": {
+        "values": {
+          "qbi_deduction_line": 30378.52,
+          "taxable_income": 483404.25
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Schedule SE (2026): line 4a = 277,050; line 10 = 0 (wages above 184,500); line 11 = 8,034.45; line 13 = 4,017.23. AGI = 545,982.77; taxable income before QBI = 545,982.77 - 32,200 = 513,782.77, above 403,500 and not above 553,500 (2026 draft Form 8995-A Part III). Line 2 = 295,982.77; line 3 = 59,196.55; line 5 = 20,000; line 10 = 20,000; line 11 = 20,000. Part III: line 19 = 39,196.55; line 22 = 110,282.77; line 23 = 150,000; line 24 = 73.521847%; line 25 = 28,818.03; line 26 = 30,378.52; line 13 = 30,378.52. Part IV: line 36 = 102,756.55; line 39 = 30,378.52; line 41 = 30,378.52. Taxable income = 513,782.77 - 30,378.52 = 483,404.25."
+      }
+    },
+    {
+      "id": "qbi-sstb-above-range-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 350000,
+        "ss_wages": 350000,
+        "schedule_c_net_profit": 300000,
+        "qbi_is_sstb": true,
+        "qbi_w2_wages": 40000,
+        "qbi_ubia": 0
+      },
+      "expect": {
+        "values": {
+          "qbi_deduction_line": 0,
+          "taxable_income": 613782.77
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Schedule SE (2026): line 13 = 4,017.23 (as in qbi-8995a-150k-range-mfj-2026). Taxable income before QBI = 650,000 - 4,017.23 - 32,200 = 613,782.77, more than 403,500 + 150,000 = 553,500, so the specified service business is not a qualified trade or business (Schedule A (Form 8995-A) applicable percentage 0): QBI deduction 0, and no active QBI is taken into account for the 400 minimum."
+      }
     }
   ]
 }

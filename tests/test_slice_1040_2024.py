@@ -44,7 +44,7 @@ def test_se_below_400_owes_nothing_and_does_not_ask_for_ss_wages(kb):
 
 def test_missing_facts_reported_together(kb):
     r = run(kb, {"filing_status": "mfj", "wages": 80000, "schedule_c_net_profit": 40000}, ["total_tax"])
-    assert r.missing == ["qbi_deduction", "ss_wages"]
+    assert r.missing == ["ss_wages"]  # the QBI deduction is figured on Form 8995 (12.5)
 
 
 def test_ctc_phaseout(kb):

@@ -1007,5 +1007,110 @@
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "f8995-2026",
+    "citation": "2026 Form 8995",
+    "title": "Qualified Business Income Deduction Simplified Computation (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f8995-2026-draft",
+    "locator": "Lines 2-17",
+    "excerpts": [
+      "Total qualified business income. Combine lines 2 and 3. If zero or less, enter -0-",
+      "Qualified business income component. Multiply line 4 by 20% (0.20)",
+      "REIT and PTP component. Multiply line 8 by 20% (0.20)",
+      "Subtract line 12 from line 11. If zero or less, enter -0-",
+      "Income limitation. Multiply line 13 by 20% (0.20)",
+      "Total qualified business (loss) carryforward. Combine lines 2 and 3. If greater than zero, enter -0-",
+      "is at or below $201,750 ($201,775 if married",
+      "filing separately; $403,500 if married filing jointly)",
+      "Minimum deduction for active qualified business income",
+      "Qualified business income deduction. Enter the greater of line 15 or line 16."
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "f8995a-2026",
+    "citation": "2026 Form 8995-A, Parts II-IV",
+    "title": "Qualified Business Income Deduction: W-2 wage and UBIA limitation, phased-in reduction (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f8995a-2026-draft",
+    "locator": "Parts II-IV, lines 2-36",
+    "excerpts": [
+      "Multiply line 4 by 50% (0.50)",
+      "Multiply line 4 by 25% (0.25)",
+      "Multiply line 7 by 2.5% (0.025)",
+      "Enter the greater of line 5 or line 9",
+      "smaller of line 3 or line 10",
+      "Phase-in percentage. Divide line 22 by line 23",
+      "Total phase-in reduction. Multiply line 19 by line 24",
+      "Income limitation. Multiply line 35 by 20% (0.20)",
+      "Threshold. Enter $201,750 ($201,775 if",
+      "married filing separately; $403,500 if",
+      "Phase-in range. Enter $75,000 ($150,000 if"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "f8995aa-2026",
+    "citation": "2026 Schedule A (Form 8995-A)",
+    "title": "Specified service trades or businesses: applicable percentage (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f8995aa-2026-draft",
+    "locator": "Part I, lines 2-13",
+    "excerpts": [
+      "Applicable percentage. Subtract line 9",
+      "Applicable percentage of qualified business income or (loss).",
+      "Applicable percentage of W-2 wages. Multiply line 3 by line 10.",
+      "Applicable percentage of the UBIA of qualified property. Multiply line"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i8995-2026",
+    "citation": "2026 Instructions for Form 8995",
+    "title": "What qualified business income includes; taxable income before the deduction and net capital gain (lines 11-12) (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i8995-2026-draft",
+    "locator": "Determining your qualified business income; lines 11 and 12; line 16",
+    "excerpts": [
+      "interest expense, deductible part of self-employment tax,",
+      "self-employment health insurance deduction, and contributions",
+      "to qualified retirement plans.",
+      "1040) lines 4,7,10,15,16, and 17z, and Form 1040 or 1040-SR,",
+      "1040 or 1040-SR, line 11a, minus lines 12e, 12f, and 13a.",
+      "Enter $400 if your active qualified business income is at least",
+      "income is computed without regard to section 68.",
+      "Tip income under section 224 that is excluded from the net"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "pl-119-21-70105",
+    "citation": "Pub. L. 119-21, §70105 (IRC §199A(b)(3)(B), (d)(3), (i))",
+    "title": "QBI deduction: $75,000 / $150,000 phase-in range and the $400 minimum deduction for active qualified business income, from 2026",
+    "type": "statute",
+    "effective_from": "2026-01-01",
+    "source_id": "pl-119-21",
+    "locator": "Sec. 70105, 139 Stat. 161-162",
+    "excerpts": [
+      "by striking ‘‘$50,000 ($100,000 in the case of a joint return)’’ each place it appears and inserting ‘‘$75,000 ($150,000 in the case of a joint return)’’.",
+      "the amount of such deduction determined without regard to this subsection, or",
+      "active qualified trades or businesses of the taxpayer for such taxable year is at least $1,000.",
+      "any qualified trade or business of the taxpayer in which the taxpayer materially participates (within the meaning of section 469(h))."
+    ],
+    "verification": "verified"
   }
 ]

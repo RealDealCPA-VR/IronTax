@@ -53,7 +53,7 @@ def test_guard_makes_dependent_conclusions_uncertain_only(kb):
 def test_missing_facts_escalated(kb):
     wp = resolve({"tax_year": 2024, "facts": {"filing_status": "mfj", "wages": 80000,
                                               "schedule_c_net_profit": 40000}}, kb)
-    assert {m["name"] for m in wp.missing_facts} == {"qbi_deduction", "ss_wages"}
+    assert {m["name"] for m in wp.missing_facts} == {"ss_wages"}  # QBI is figured on Form 8995
     assert by_name(wp)["total_tax"].classification == "uncertain"
     assert any(e["kind"] == "missing fact" for e in wp.escalations)
     assert not wp.releasable

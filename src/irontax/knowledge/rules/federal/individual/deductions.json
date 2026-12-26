@@ -47,7 +47,7 @@
   },
   {
     "id": "fed.ind.deduction",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Standard or itemized deduction (Form 1040 line 12)",
@@ -65,35 +65,176 @@
     },
     "steps": [
       {"name": "standard_side", "expr": "standard_deduction + (nonitemizer_charitable_deduction if form_has_line_12f else 0)", "line": "Form 1040, line 12 (2026: lines 12e and 12f)", "authority": ["f1040-2024", "f1040-2025", "f1040-2026", "i1040gi-2026-12f"]},
-      {"name": "schedule_a_from_lines", "expr": "supplied(medical_dental_expenses, salt_income_or_sales_taxes, salt_real_estate_taxes, salt_personal_property_taxes, other_deductible_taxes, mortgage_interest_form_1098, mortgage_interest_not_on_1098, points_not_on_1098, mortgage_insurance_premiums, investment_interest, gifts_by_cash_or_check, gifts_other_than_cash, charitable_carryover, casualty_theft_losses, other_itemized_deductions, mortgage_grandfathered_debt_average, mortgage_pre_2018_debt_average, mortgage_post_2017_debt_average, charity_qcc_farmer_100pct, charity_qcc_other, charity_cg_property_for_use_of, charity_other_for_use_of, charity_cg_property_non_50pct_org, charity_other_non_50pct_org, charity_cg_property_50pct_org_fmv, charity_noncash_50pct_org, charity_cash_50pct_org)", "note": "True when any Schedule A line fact was stated; Schedule A is then computed from its lines"},
       {"name": "itemized", "expr": "schedule_a_total if schedule_a_from_lines else itemized_deductions", "line": "Schedule A, line 17 (2026: line 18)", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026"]},
       {"name": "uses_itemized", "expr": "itemized > standard_side if deduction_method == 'auto' else deduction_method == 'itemize'"},
       {"name": "deduction", "expr": "itemized if uses_itemized else standard_deduction", "line": "Form 1040, line 12 (line 12e from 2025)"},
       {"name": "charitable_deduction_12f", "expr": "0 if uses_itemized else (nonitemizer_charitable_deduction if form_has_line_12f else 0)", "line": "Form 1040, line 12f (from 2026)", "authority": ["f1040-2024", "f1040-2025", "f1040-2026", "pl-119-21-70424", "i1040gi-2026-12f"], "note": "Only a filer who does not itemize; the 2024 and 2025 Forms 1040 have no such line"}
     ],
-    "outputs": ["deduction", "uses_itemized", "charitable_deduction_12f", "schedule_a_from_lines"]
+    "outputs": ["deduction", "uses_itemized", "charitable_deduction_12f"]
   },
   {
     "id": "fed.ind.line_13",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
-    "title": "Deductions after the standard or itemized deduction: QBI and Schedule 1-A (Form 1040 line 13)",
+    "title": "QBI deduction on Form 1040 line 13 (2025: line 13a; 2026: line 13b)",
     "jurisdiction": "US",
     "years": [2024, 2026],
     "authorities": ["f1040-2024", "f1040-2025", "f1040-2026"],
     "forms": ["Form 1040, line 13 (2025: lines 13a and 13b; 2026: lines 13a and 13b)", "Schedule 1-A (Form 1040), from 2025"],
+    "steps": [
+      {"name": "qbi_deduction_line", "expr": "qbi_deduction if schedule_c_net_profit != 0 or supplied(qualified_reit_ptp_income, qbi_loss_carryforward, reit_ptp_loss_carryforward, qbi_other_business_deductions, qualified_business_income, qbi_deduction) else 0", "line": "Form 1040, line 13 (2025: line 13a; 2026: line 13b)", "authority": ["f1040-2024", "f1040-2025", "f1040-2026", "irc-199a", "f8995-2024", "f8995-2025", "f8995-2026"]}
+    ],
+    "outputs": ["qbi_deduction_line"]
+  },
+  {
+    "id": "fed.ind.schedule_a_selection",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Whether Schedule A is computed from its lines or taken as a stated total",
+    "jurisdiction": "US",
+    "years": [2024, 2026],
+    "authorities": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026"],
+    "forms": ["Schedule A (Form 1040)"],
+    "steps": [
+      {"name": "schedule_a_from_lines", "expr": "supplied(medical_dental_expenses, salt_income_or_sales_taxes, salt_real_estate_taxes, salt_personal_property_taxes, other_deductible_taxes, mortgage_interest_form_1098, mortgage_interest_not_on_1098, points_not_on_1098, mortgage_insurance_premiums, investment_interest, gifts_by_cash_or_check, gifts_other_than_cash, charitable_carryover, casualty_theft_losses, other_itemized_deductions, mortgage_grandfathered_debt_average, mortgage_pre_2018_debt_average, mortgage_post_2017_debt_average, charity_qcc_farmer_100pct, charity_qcc_other, charity_cg_property_for_use_of, charity_other_for_use_of, charity_cg_property_non_50pct_org, charity_other_non_50pct_org, charity_cg_property_50pct_org_fmv, charity_noncash_50pct_org, charity_cash_50pct_org)", "note": "True when any Schedule A line fact was stated; Schedule A is then computed from its lines"}
+    ],
+    "outputs": ["schedule_a_from_lines"]
+  },
+  {
+    "id": "fed.ind.deduction_before_overall_limit",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Standard or itemized deduction before the 2026 overall limitation, for the QBI deduction's taxable income (Form 8995 line 11)",
+    "jurisdiction": "US",
+    "years": [2024, 2026],
+    "authorities": ["i8995-2024", "i8995-2025", "i8995-2026", "f1040-2024", "f1040-2025", "f1040-2026"],
+    "forms": ["Form 8995, line 11", "Form 8995-A, line 33"],
+    "notes": "The same choice as fed.ind.deduction, made with Schedule A before the 2026 overall limitation (line 11 subtracts Schedule A lines 4 through 17z, not line 18; the 2026 instructions say taxable income is figured without regard to section 68). For 2024 and 2025 it equals the deduction on line 12. If the overall limitation alone changes whether itemizing is better, guard fed.ind.guard.qbi_itemize_choice flags it.",
+    "params": {
+      "form_has_line_12f": {"authority": ["f1040-2024", "f1040-2025", "f1040-2026", "pl-119-21-70424"], "by_year": {"2024": false, "2025": false, "2026": true}}
+    },
+    "steps": [
+      {"name": "itemized_before_overall_limit", "expr": "schedule_a_before_overall_limit if schedule_a_from_lines else itemized_deductions", "line": "Schedule A, lines 4-17z (before line 18)"},
+      {"name": "standard_side_before_overall_limit", "expr": "standard_deduction + (nonitemizer_charitable_deduction if form_has_line_12f else 0)", "line": "Form 1040, line 12e (2026: lines 12e and 12f)"},
+      {"name": "itemizes_before_overall_limit", "expr": "itemized_before_overall_limit > standard_side_before_overall_limit if deduction_method == 'auto' else deduction_method == 'itemize'"},
+      {"name": "deduction_before_overall_limit", "expr": "itemized_before_overall_limit if itemizes_before_overall_limit else standard_side_before_overall_limit", "line": "Form 8995, line 11: the amounts subtracted from Form 1040 line 11"}
+    ],
+    "outputs": ["deduction_before_overall_limit", "itemizes_before_overall_limit"]
+  },
+  {
+    "id": "fed.ind.schedule_1a_line",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Schedule 1-A deduction on Form 1040 (2025: line 13b; 2026: line 13a)",
+    "jurisdiction": "US",
+    "years": [2024, 2026],
+    "authorities": ["f1040-2024", "f1040-2025", "f1040-2026"],
+    "forms": ["Schedule 1-A (Form 1040), from 2025"],
     "params": {
       "form_has_schedule_1a_line": {"authority": ["f1040-2024", "f1040-2025", "f1040-2026"], "by_year": {"2024": false, "2025": true, "2026": true}}
     },
-    "inputs": {
-      "qbi_deduction": {"type": "money", "description": "Qualified business income deduction from a prepared Form 8995 or 8995-A (Form 1040 line 13; line 13a for 2025, line 13b for 2026). IronTax does not compute it yet (TODO 12.5); it is asked for only when there is Schedule C profit."}
-    },
     "steps": [
-      {"name": "qbi_deduction_line", "expr": "qbi_deduction if schedule_c_net_profit > 0 else 0", "line": "Form 1040, line 13 (2025: line 13a; 2026: line 13b)", "authority": ["f1040-2024", "f1040-2025", "f1040-2026", "irc-199a"]},
       {"name": "schedule_1a_deduction_line", "expr": "schedule_1a_deductions if form_has_schedule_1a_line else 0", "line": "Form 1040, line 13b (2025) or line 13a (2026)", "authority": ["f1040-2024", "f1040-2025", "f1040s1a-2025", "f1040-2026", "f1040s1a-2026"], "note": "The 2024 Form 1040 has no Schedule 1-A line"}
     ],
-    "outputs": ["qbi_deduction_line", "schedule_1a_deduction_line"]
+    "outputs": ["schedule_1a_deduction_line"]
+  },
+  {
+    "id": "fed.ind.qbi_form_8995",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Qualified business income deduction before the 2026 minimum: Form 8995, or Form 8995-A for one trade or business above the threshold",
+    "jurisdiction": "US",
+    "years": [2024, 2026],
+    "authorities": ["f8995-2024", "f8995-2025", "f8995-2026", "f8995a-2024", "f8995a-2025", "f8995a-2026", "f8995aa-2024", "f8995aa-2025", "f8995aa-2026", "i8995-2024", "i8995-2025", "i8995-2026", "irc-199a", "pl-119-21-70105"],
+    "forms": ["Form 8995", "Form 8995-A, Parts II-IV", "Schedule A (Form 8995-A), Part I"],
+    "notes": "QBI is figured for a sole proprietorship (Schedule C profit less the deductible part of self-employment tax and other deductions attributable to the business), or stated directly as qualified_business_income. Above the threshold IronTax prepares Form 8995-A for one trade or business (or an aggregation) and abstains for several separate businesses, a patron of a cooperative, a loss carryforward that needs Schedule C (Form 8995-A) netting, or SSTB income from a PTP. The phase-in fraction is not rounded.",
+    "inputs": {
+      "qbi_other_business_deductions": {"type": "money", "description": "Deductions attributable to the business that are not on Schedule C: the self-employed health insurance deduction, retirement plan contributions, and (from 2025) any qualified tips deduction for tips earned in the business (instructions for Form 8995, Determining your qualified business income)", "default": 0, "assumption": "No self-employed health insurance, retirement contributions or tips deduction attributable to the business"},
+      "qualified_reit_ptp_income": {"type": "money", "description": "Form 8995 line 6 / 8995-A line 28: qualified REIT dividends (Form 1099-DIV box 5) and qualified PTP income or (loss)", "default": 0, "assumption": "No qualified REIT dividends or PTP income"},
+      "qbi_loss_carryforward": {"type": "money", "description": "Form 8995 line 3, as a positive amount: qualified business net loss carried forward from the prior year", "default": 0, "assumption": "No qualified business loss carried forward"},
+      "reit_ptp_loss_carryforward": {"type": "money", "description": "Form 8995 line 7, as a positive amount: qualified REIT dividends and PTP loss carried forward", "default": 0, "assumption": "No REIT/PTP loss carried forward"},
+      "qbi_is_sstb": {"type": "bool", "description": "The trade or business is a specified service trade or business (health, law, accounting, consulting, financial services, performing arts, athletics, brokerage, or one whose principal asset is the reputation or skill of its owners or employees). Asked only above the threshold"},
+      "qbi_w2_wages": {"type": "money", "description": "Form 8995-A line 4: W-2 wages paid by the trade or business. Asked only above the threshold"},
+      "qbi_ubia": {"type": "money", "description": "Form 8995-A line 7: unadjusted basis immediately after acquisition of qualified property. Asked only above the threshold"},
+      "qbi_multiple_businesses": {"type": "bool", "description": "More than one trade or business not aggregated under Regulations section 1.199A-4", "default": false, "assumption": "One trade or business, or businesses aggregated under Regulations section 1.199A-4"},
+      "qbi_cooperative_patron": {"type": "bool", "description": "A patron of an agricultural or horticultural cooperative (Schedule D, Form 8995-A)", "default": false, "assumption": "Not a patron of an agricultural or horticultural cooperative"},
+      "ptp_income_from_sstb": {"type": "bool", "description": "Qualified PTP income comes from a specified service trade or business (Schedule A, Form 8995-A, Part II)", "default": false, "assumption": "No PTP income from a specified service trade or business"}
+    },
+    "params": {
+      "qbi_threshold": {"authority": ["f8995-2024", "f8995-2025", "f8995-2026", "f8995a-2024", "f8995a-2025", "f8995a-2026"], "by_year": {"2024": {"mfj": 383900, "mfs": 191950, "other": 191950}, "2025": {"mfj": 394600, "mfs": 197300, "other": 197300}, "2026": {"mfj": 403500, "mfs": 201775, "other": 201750}}},
+      "qbi_phase_in_range": {"authority": ["f8995a-2024", "f8995a-2025", "f8995a-2026", "f8995aa-2024", "f8995aa-2025", "f8995aa-2026", "pl-119-21-70105"], "by_year": {"2024": {"mfj": 100000, "other": 50000}, "2025": {"mfj": 100000, "other": 50000}, "2026": {"mfj": 150000, "other": 75000}}}
+    },
+    "steps": [
+      {"name": "qualified_business_income", "expr": "schedule_c_net_profit - se_tax_deduction - qbi_other_business_deductions", "line": "Form 8995, lines 1-2 (Form 8995-A, line 2)", "authority": ["i8995-2024", "i8995-2025", "i8995-2026"]},
+      {"name": "qbi_taxable_income", "expr": "agi - deduction_before_overall_limit - schedule_1a_deduction_line", "line": "Form 8995, line 11 (Form 8995-A, line 33)", "authority": ["i8995-2024", "i8995-2025", "i8995-2026"]},
+      {"name": "qbi_threshold_amount", "expr": "qbi_threshold['mfj' if filing_status == 'mfj' else ('mfs' if filing_status == 'mfs' else 'other')]"},
+      {"name": "qbi_above_threshold", "expr": "qbi_taxable_income > qbi_threshold_amount", "line": "Form 8995 or Form 8995-A"},
+      {"name": "qbi_phase_fraction", "expr": "min(1, max(0, (qbi_taxable_income - qbi_threshold_amount) / qbi_phase_in_range['mfj' if filing_status == 'mfj' else 'other']))", "line": "Form 8995-A, lines 20-24; Schedule A, lines 5-9"},
+      {"name": "qbi_line4", "expr": "max(0, qualified_business_income - qbi_loss_carryforward)", "line": "Form 8995, lines 2-4", "authority": ["f8995-2024", "f8995-2025", "f8995-2026"]},
+      {"name": "qbi_8995a_applies", "expr": "unsupported('Form 8995-A Schedule D (patrons of agricultural or horticultural cooperatives) is not implemented') if qbi_cooperative_patron else (unsupported('Form 8995-A for more than one trade or business is not implemented; state the QBI deduction from a prepared Form 8995-A') if qbi_multiple_businesses else (unsupported('A qualified business loss carryforward above the threshold needs Schedule C (Form 8995-A) loss netting, which is not implemented') if qbi_loss_carryforward > 0 else (unsupported('PTP income from a specified service trade or business (Schedule A, Form 8995-A, Part II) is not implemented') if ptp_income_from_sstb and qualified_reit_ptp_income != 0 else True)))", "line": "Form 8995-A: when IronTax can prepare it", "authority": ["f8995a-2024", "f8995a-2025", "f8995a-2026"]},
+      {"name": "qbi_applicable_percentage", "expr": "1 - qbi_phase_fraction if qbi_is_sstb else 1", "line": "Schedule A (Form 8995-A), line 10", "authority": ["f8995aa-2024", "f8995aa-2025", "f8995aa-2026"]},
+      {"name": "qbi_a_line2", "expr": "0 if qualified_business_income <= 0 else round_cents(qualified_business_income * qbi_applicable_percentage)", "line": "Form 8995-A, line 2 (Schedule A, line 11)", "authority": ["f8995a-2024", "f8995a-2025", "f8995a-2026", "f8995aa-2024", "f8995aa-2025", "f8995aa-2026"]},
+      {"name": "qbi_a_line3", "expr": "round_cents(qbi_a_line2 * 0.20)", "line": "Form 8995-A, line 3", "authority": ["f8995a-2024", "f8995a-2025", "f8995a-2026"]},
+      {"name": "qbi_a_w2_wages", "expr": "round_cents(qbi_w2_wages * qbi_applicable_percentage)", "line": "Form 8995-A, line 4 (Schedule A, line 12)", "authority": ["f8995a-2024", "f8995a-2025", "f8995a-2026", "f8995aa-2024", "f8995aa-2025", "f8995aa-2026"]},
+      {"name": "qbi_a_ubia", "expr": "round_cents(qbi_ubia * qbi_applicable_percentage)", "line": "Form 8995-A, line 7 (Schedule A, line 13)", "authority": ["f8995a-2024", "f8995a-2025", "f8995a-2026", "f8995aa-2024", "f8995aa-2025", "f8995aa-2026"]},
+      {"name": "qbi_a_line10", "expr": "round_cents(max(qbi_a_w2_wages * 0.50, qbi_a_w2_wages * 0.25 + qbi_a_ubia * 0.025))", "line": "Form 8995-A, lines 4-10 (Schedule A, lines 12-13)", "authority": ["f8995a-2024", "f8995a-2025", "f8995a-2026", "f8995aa-2024", "f8995aa-2025", "f8995aa-2026"]},
+      {"name": "qbi_a_line12", "expr": "round_cents(qbi_a_line3 - (qbi_a_line3 - qbi_a_line10) * qbi_phase_fraction) if qbi_phase_fraction < 1 and qbi_a_line10 < qbi_a_line3 else 0", "line": "Form 8995-A, lines 12 and 17-26 (Part III)", "authority": ["f8995a-2024", "f8995a-2025", "f8995a-2026"]},
+      {"name": "qbi_a_line15", "expr": "0 if qbi_a_line2 <= 0 else max(min(qbi_a_line3, qbi_a_line10), qbi_a_line12)", "line": "Form 8995-A, lines 11-16", "authority": ["f8995a-2024", "f8995a-2025", "f8995a-2026"]},
+      {"name": "qbi_component", "expr": "(qbi_a_line15 if qbi_8995a_applies else 0) if qbi_above_threshold else round_cents(qbi_line4 * 0.20)", "line": "Form 8995, line 5; Form 8995-A, line 27"},
+      {"name": "qbi_reit_ptp_component", "expr": "round_cents(max(0, qualified_reit_ptp_income - reit_ptp_loss_carryforward) * 0.20)", "line": "Form 8995, lines 6-9; Form 8995-A, lines 28-31"},
+      {"name": "qbi_net_capital_gain", "expr": "qualified_dividends + (0 if capital_gain_line7 <= 0 else max(0, min(schedule_d_line15 if schedule_d_from_lines else net_long_term_capital_gain, capital_gain_line7)))", "line": "Form 8995, line 12; Form 8995-A, line 34", "authority": ["i8995-2024", "i8995-2025", "i8995-2026"]},
+      {"name": "qbi_before_minimum", "expr": "min(qbi_component + qbi_reit_ptp_component, round_cents(max(0, qbi_taxable_income - qbi_net_capital_gain) * 0.20))", "line": "Form 8995, lines 10-15; Form 8995-A, lines 32-37"},
+      {"name": "qbi_taken_into_account", "expr": "round_cents(qualified_business_income * qbi_applicable_percentage) if qbi_above_threshold else qualified_business_income", "line": "Qualified business income taken into account on the form (Schedule A (Form 8995-A), line 11, above the threshold)", "authority": ["f8995aa-2024", "f8995aa-2025", "f8995aa-2026", "i8995-2026"]},
+      {"name": "qbi_loss_carryforward_next_year", "expr": "max(0, qbi_loss_carryforward - ((qualified_business_income * qbi_applicable_percentage) if qbi_above_threshold and qualified_business_income < 0 else qualified_business_income))", "line": "Form 8995, line 16 (2026: line 18), as a positive amount; above the threshold a specified service business loss counts only at its applicable percentage (Schedule A, line 11)", "authority": ["f8995-2024", "f8995-2025", "f8995-2026"]},
+      {"name": "reit_ptp_loss_carryforward_next_year", "expr": "max(0, reit_ptp_loss_carryforward - qualified_reit_ptp_income)", "line": "Form 8995, line 17 (2026: line 19); Form 8995-A, line 40", "authority": ["f8995-2024", "f8995-2025", "f8995-2026", "f8995a-2024", "f8995a-2025", "f8995a-2026"]}
+    ],
+    "outputs": ["qbi_before_minimum", "qualified_business_income", "qbi_taken_into_account", "qbi_loss_carryforward_next_year", "reit_ptp_loss_carryforward_next_year"]
+  },
+  {
+    "id": "fed.ind.qbi_minimum_deduction",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Minimum QBI deduction for active qualified business income (from 2026)",
+    "jurisdiction": "US",
+    "years": [2026, 2026],
+    "authorities": ["f8995-2026", "i8995-2026", "pl-119-21-70105"],
+    "forms": ["Form 8995, line 16 (2026)", "Form 8995-A, line 40 (2026)"],
+    "inputs": {
+      "qbi_material_participation": {"type": "bool", "description": "The taxpayer materially participates (IRC 469(h)) in the trade or business, so its QBI is active qualified business income. Asked only when the minimum deduction could apply"}
+    },
+    "params": {
+      "qbi_minimum_amount": {"authority": ["i8995-2026", "pl-119-21-70105"], "by_year": {"2026": 400}},
+      "qbi_minimum_active_income": {"authority": ["i8995-2026", "pl-119-21-70105"], "by_year": {"2026": 1000}}
+    },
+    "steps": [
+      {"name": "qbi_with_minimum", "expr": "qbi_minimum_amount if qbi_before_minimum < qbi_minimum_amount and qbi_taken_into_account >= qbi_minimum_active_income and qbi_material_participation else qbi_before_minimum", "line": "Form 8995, lines 16-17 (2026)", "note": "Active qualified business income is the QBI taken into account on the form, so a specified service business above the threshold counts only at its applicable percentage"}
+    ],
+    "outputs": ["qbi_with_minimum"]
+  },
+  {
+    "id": "fed.ind.qbi_deduction",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Qualified business income deduction (Form 8995 line 15 / 17, Form 8995-A line 39 / 41)",
+    "jurisdiction": "US",
+    "years": [2024, 2026],
+    "authorities": ["f8995-2024", "f8995-2025", "f8995-2026", "f8995a-2024", "f8995a-2025", "f8995a-2026", "irc-199a", "pl-119-21-70105"],
+    "forms": ["Form 8995", "Form 8995-A"],
+    "notes": "A QBI deduction stated as a fact (from a prepared Form 8995 or 8995-A) is used as given.",
+    "params": {
+      "qbi_has_minimum": {"authority": ["f8995-2024", "f8995-2025", "f8995-2026", "pl-119-21-70105"], "by_year": {"2024": false, "2025": false, "2026": true}}
+    },
+    "steps": [
+      {"name": "qbi_deduction", "expr": "qbi_with_minimum if qbi_has_minimum else qbi_before_minimum", "line": "Form 8995, line 15 (2026: line 17)"}
+    ],
+    "outputs": ["qbi_deduction"]
   },
   {
     "id": "fed.ind.taxable_income",

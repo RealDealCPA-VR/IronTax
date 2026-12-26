@@ -1,12 +1,11 @@
 {
   "id": "example-schedule-c",
   "tax_year": 2024,
-  "question": "Sole proprietor with W-2 wages and Schedule C profit: self-employment tax and total tax?",
+  "question": "Sole proprietor with W-2 wages and Schedule C profit: self-employment tax, QBI deduction (Form 8995) and total tax?",
   "facts": {
     "filing_status": "single",
     "wages": 40000,
     "ss_wages": 40000,
-    "schedule_c_net_profit": 30000,
-    "qbi_deduction": 6000
+    "schedule_c_net_profit": 30000
   }
 }

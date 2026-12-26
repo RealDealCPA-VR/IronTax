@@ -345,7 +345,6 @@
       },
       "expect": {
         "missing": [
-          "qbi_deduction",
           "ss_wages"
         ],
         "classification_at_most": "uncertain",
@@ -359,7 +358,7 @@
         "source_id": "irs-f1040sse-2024",
         "quote": "8a Total social security wages and tips (total of boxes 3 and 7 on Form(s) W-2)"
       },
-      "notes": "Schedule SE line 8a needs the W-2 social security wages; Form 1040 line 13 needs the QBI deduction."
+      "notes": "Schedule SE line 8a needs the W-2 social security wages. The QBI deduction is figured on Form 8995 (TODO 12.5), so it is no longer asked for."
     },
     {
       "id": "guard-social-security",
@@ -1005,6 +1004,27 @@
       "evidence": {
         "kind": "worked",
         "derivation": "Schedule D Tax Worksheet (2024): line 1 = 83,000 - 14,600 = 68,400; line 2 = 3,000; line 3 = 500; line 4 = 0; line 5 = 500; line 6 = 2,500; lines 7-9 = 0; line 10 = 2,500; lines 11-12 = 0; line 13 = 2,500; line 14 = 65,900; lines 15-17 = 47,150; line 18 = 65,900; line 19 = 68,400; line 20 = 65,900; line 21 = 65,900; line 22 = 0; line 23 = 2,500; line 25 = 2,500; line 27 = 68,400; line 28 = 65,900; line 29 = 2,500; line 30 = 2,500; line 31 = 375; line 32 = 2,500; line 33 = 0; line 44 = Tax Table row 65,900-65,950 single = 9,557 (irs-i1040tt-2024); line 45 = 9,932; line 46 = Tax Table 68,400 > line 45; line 47 = 9,932."
+      }
+    },
+    {
+      "id": "qbi-8995-below-threshold-2024",
+      "category": "edge",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "single",
+        "wages": 40000,
+        "ss_wages": 40000,
+        "schedule_c_net_profit": 30000
+      },
+      "expect": {
+        "values": {
+          "qbi_deduction_line": 5576.11,
+          "taxable_income": 47704.45
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Schedule SE: 30,000 x 0.9235 = 27,705; 27,705 x 15.3% = 4,238.87; line 13 = 2,119.44. AGI = 40,000 + 30,000 - 2,119.44 = 67,880.56. Form 8995 (2024): line 1 QBI = 30,000 - 2,119.44 (deductible part of SE tax, i8995 Determining your QBI) = 27,880.56; line 4 = 27,880.56; line 5 = 20% = 5,576.11; line 10 = 5,576.11; line 11 = 67,880.56 - 14,600 = 53,280.56; line 12 = 0; line 14 = 10,656.11; line 15 = smaller = 5,576.11. Taxable income = 53,280.56 - 5,576.11 = 47,704.45."
       }
     }
   ]

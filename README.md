@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-115%2F115-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-122%2F122-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -32,10 +32,10 @@ can't do something, it says so. It does not guess.
 |---|---|
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
-| Benchmark cases (expected values from outside the engine) | **115 / 115**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **152 / 152**, 0 unverified |
-| Official source snapshots, hash-checked | **84** |
-| Tests | **240** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Benchmark cases (expected values from outside the engine) | **122 / 122**, false certification **0.0** |
+| Authority excerpts verified against stored sources | **165 / 165**, 0 unverified |
+| Official source snapshots, hash-checked | **96** |
+| Tests | **256** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -105,6 +105,11 @@ All three years include:
   lines or from a list of sales (Form 8949 with the Pub. 550 holding period and each year's check boxes), with the
   §1211(b) loss limit, the capital loss carryover into the year, and the carryover to next year.
 * **Self-employment tax:** Schedule SE, with each year's Social Security wage base.
+* **QBI deduction:** Form 8995, and Form 8995-A above the threshold for one trade or business (the W-2 wage and
+  UBIA limit, the phased-in reduction, and the Schedule A applicable percentage for a specified service business),
+  with REIT/PTP income, both loss carryforwards and the income limitation. For 2026: the $75,000 / $150,000
+  phase-in range and the $400 minimum deduction for active QBI. A QBI deduction from a prepared form can still
+  be given instead.
 * **Deduction:** standard or itemized. Schedule A is computed from its lines: the 7.5% medical floor, the SALT
   limit ($10,000 for 2024; from 2025 the $40,000/$40,400 limit with its MAGI phasedown worksheet), and for 2026
   the mortgage insurance premiums worksheet, the 0.5% charitable floor and the overall limitation. For 2024 and 2025
@@ -128,7 +133,7 @@ All three years include:
   provision is reported as "cannot be ruled out".
 * **Abstention.** Where a different method is required, the engine abstains: 28% rate or unrecaptured section 1250
   gain given only as a yes/no with Form 1040 line 7 (the Schedule D lines are needed),
-  Form 2555, Form 8615, Pub. 596 Worksheet 1, Schedule 8812 Part II-B, and, from 2025, a child tax credit
+  Form 2555, Form 8615, Pub. 596 Worksheet 1, Form 8995-A for several separate businesses or a cooperative patron, Schedule 8812 Part II-B, and, from 2025, a child tax credit
   claimed by a filer without a valid SSN. Years before 2024 and after 2026 also abstain.
 * **2026 drafts.** The final 2026 Form 1040 instructions are not published yet. Every 2026 amount comes from
   a final document. The Tax Table, the worksheet layouts and the Schedule 3-A text come from the IRS

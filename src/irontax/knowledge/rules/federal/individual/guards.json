@@ -485,5 +485,53 @@
       "refund",
       "amount_owed"
     ]
+  },
+  {
+    "id": "fed.ind.guard.qbi_itemize_choice",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "title": "QBI deduction figured with a different deduction choice than the return uses (2026 overall limitation)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "i8995-2024",
+      "i8995-2025",
+      "i8995-2026",
+      "f1040sa-2026"
+    ],
+    "provision": "QBI deduction taxable income when the overall limitation on itemized deductions changes whether itemizing is better",
+    "condition": "qbi_deduction_line > 0 and itemizes_before_overall_limit != uses_itemized",
+    "message": "Form 8995 line 11 subtracts Schedule A before the overall limitation for a filer who itemizes. Here the limitation alone makes the standard deduction larger, so IronTax figured the QBI deduction on the itemized amount while the return takes the standard deduction (or the reverse). Confirm which applies.",
+    "affects": [
+      "qbi_deduction_line",
+      "taxable_income"
+    ]
+  },
+  {
+    "id": "fed.ind.guard.qbi_stated_itemized_total",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2026,
+      2026
+    ],
+    "title": "QBI deduction with a stated Schedule A total when the 2026 overall limitation may apply",
+    "authorities": [
+      "i8995-2026",
+      "i1040sca-2026-overall"
+    ],
+    "condition": "qbi_deduction_line > 0 and itemizes_before_overall_limit and not schedule_a_from_lines and agi - schedule_1a_deduction_line > 384350",
+    "provision": "Form 8995 line 11 (2026) uses Schedule A before the overall limitation on itemized deductions",
+    "message": "Itemized deductions were given as one total (the amount after the 2026 overall limitation), and income is above the lowest overall-limitation threshold ($384,350, married filing separately), used as a screen. Form 8995 line 11 subtracts Schedule A lines 4 through 17z, before that limitation, so the QBI deduction may be overstated. Give the Schedule A lines instead of the total.",
+    "affects": [
+      "qbi_deduction_line",
+      "taxable_income"
+    ]
   }
 ]

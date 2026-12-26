@@ -161,7 +161,10 @@ Global acceptance rules (apply to every task):
   (the worksheet; Schedule D from its lines; Form 8949 from a case's sales with the Pub. 550 holding period and the
   check boxes by year, 1099-DA boxes from 2025; the §1211(b) limit; the Capital Loss Carryover Worksheet into the
   year and the §1212(b) carryover out of it; the Schedule D Tax Worksheet is 12.21)
-- [ ] 12.5 QBI deduction (Form 8995, then 8995-A with W-2/UBIA limits and SSTB phase-in)
+- [x] 12.5 QBI deduction (Form 8995, then 8995-A with W-2/UBIA limits and SSTB phase-in)
+  (one trade or business, or an aggregation, above the threshold; several separate businesses, Schedule C and
+  Schedule D of Form 8995-A and SSTB income from a PTP abstain; the QBI of a sole proprietorship is Schedule C profit
+  less the deductible part of SE tax and other stated deductions, or is given directly)
 - [ ] 12.6 Additional Medicare Tax (Form 8959) and NIIT (Form 8960)
   (guarded until then; the NIIT screen counts other income, which may hold rents, royalties or annuities)
 - [x] 12.7 Earned income credit (incl. investment-income limit)
@@ -295,3 +298,10 @@ Global acceptance rules (apply to every task):
   election; collectible sales on Form 8949 feed line 18. The independent check now applies IRC §1(h)(1)(A)-(F) with the
   25% and 28% groups, the amount taxed below 25% taken from the revenue procedures' rate tables. A Schedule D line
   given as a fact is read as a number. 115/115 benchmark cases; 240 tests pass.
+- **2026-12-26 (QBI deduction):** 12.5 done. Form 8995 for 2024–2026, Form 8995-A Parts II-IV for one trade or
+  business above the threshold (W-2 wage and UBIA limit, the phased-in reduction) and Schedule A (Form 8995-A) for a
+  specified service business, the REIT/PTP component, both loss carryforwards and the income limitation with net
+  capital gain. For 2026 the $75,000 / $150,000 phase-in range and the $400 minimum deduction for active QBI
+  (Pub. L. 119-21 §70105, the 2026 draft forms). Line 11 uses the deduction before the 2026 overall limitation;
+  two guards flag where that choice is circular or a stated Schedule A total hides it. The QBI deduction is no longer
+  a required fact. 122/122 benchmark cases; 256 tests pass.
