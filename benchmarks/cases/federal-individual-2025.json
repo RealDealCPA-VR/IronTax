@@ -832,6 +832,14 @@
    "facts": {"filing_status": "single", "wages": 9000, "eic_age_25_to_64": true, "eic_main_home_us": true, "eic_valid_ssn": true, "eic_qualifying_child_of_another": false, "files_form_8814": true, "child_taxable_interest_8814": 1000, "child_ordinary_dividends_8814": 3000, "child_qualified_dividends_8814": 2000, "child_capital_gain_distributions_8814": 1000},
    "expect": {"values": {"earned_income_credit": 595}},
    "evidence": {"kind": "worked", "derivation": "Form 8814 (2025): line 9 = 920, line 10 = 460, line 12 = 920 (line 4 5,000 - 2,700 = 2,300, split 0.400 / 0.200). AGI 9,000 + 920 + 460 + 920 = 11,300. Pub. 596 Worksheet 1: line 3 = 920, line 4 = 920, line 7 = 460; line 14 = 2,300, not more than $11,950. 2025 EIC Table, single, no children: 9,000-9,050 = 649; 11,300-11,350 = 595; the smaller, 595."}
+  },
+  {
+   "id": "simplified-method-first-year-2025",
+   "category": "routine",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "pensions_annuities": 30000, "pension_after_tax_contributions": true, "pension_simplified_method": true, "sm_completed_last_year": false, "sm_cost": 36000, "sm_table": "table1_after_nov_18_1996", "sm_age": 55, "sm_months": 12, "sm_recovered_after_1986": 0},
+   "expect": {"values": {"retirement_taxable": 28800}},
+   "evidence": {"kind": "worked", "derivation": "Simplified Method Worksheet (2025 Instructions for Form 1040, lines 5a and 5b): line 1 30,000; line 2 36,000; line 3 Table 1, age 55 or under, starting date after November 18, 1996: 360; line 4 36,000 / 360 = 100; line 5 100 x 12 = 1,200; line 6 0; line 7 36,000; line 8 1,200; line 9 30,000 - 1,200 = 28,800 on line 5b."}
   }
  ]
 }

@@ -241,6 +241,8 @@ Global acceptance rules (apply to every task):
   (lines 9-12 of the §1250 worksheet come from Form 4797/6252, which 13.2 will prepare: until then they are inputs)
 - [ ] 12.22 Form 8606 (nondeductible IRA basis, Roth distributions and conversions), the Simplified Method Worksheet for
   pensions, and Form 5329 Parts II-VIII (education and ABLE distributions, excess contributions) — guards flag them
+  (Simplified Method Worksheet done for 2024-2026: lines 1-11 with Tables 1 and 2; the General Rule and several
+  partially taxable pensions abstain. Form 8606 and Form 5329 Parts II-VIII are still guarded)
 
 ## Phase 13 — Business, entity, and property coverage
 
@@ -445,6 +447,10 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (Simplified Method, 12.22 part 1):** the pension Simplified Method Worksheet for 2024-2026 from the stored
+  Form 1040 instructions. Table placement was checked on the rendered 2026 page, because the extracted text lists the
+  columns out of order. The pension half of the retirement-basis guard is removed; Form 8606 stays guarded.
+  233/233 benchmark cases; 517 tests pass.
 - **2026-12-26 (Form 1062, 12.20 done):** lines 1-15 from the final Form 1062 (Rev. December 2025) and its
   instructions. Line 9 refigures the Tax Table, Tax Computation Worksheet or Qualified Dividends and Capital Gain Tax
   Worksheet on line 8, with the stated capital part of the gain taken out of net capital gain. Line 14 goes on the

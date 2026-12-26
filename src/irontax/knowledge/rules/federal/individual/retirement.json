@@ -1,27 +1,49 @@
 [
   {
     "id": "fed.ind.retirement_income",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "IRA distributions and pensions and annuities (Form 1040 lines 4a-5b)",
     "jurisdiction": "US",
     "years": [2024, 2026],
-    "authorities": ["f1040-2024-retirement", "f1040-2025-retirement", "f1040-2026-retirement"],
-    "forms": ["Form 1040, lines 4a-5b", "Form 1099-R"],
-    "notes": "The taxable amounts are the preparer's: Form 1099-R box 2a, less rollovers, or Form 8606 / the Simplified Method Worksheet when there is basis (not computed; fed.ind.guard.retirement_basis flags it).",
+    "authorities": ["f1040-2024-retirement", "f1040-2025-retirement", "f1040-2026-retirement", "i1040gi-2024-smw", "i1040gi-2025-smw", "i1040gi-2026-smw"],
+    "forms": ["Form 1040, lines 4a-5b", "Form 1099-R", "Simplified Method Worksheet"],
+    "notes": "The IRA taxable amount is the preparer's: Form 1099-R box 2a, less rollovers, or Form 8606 when there is basis (not computed; fed.ind.guard.retirement_basis flags it). A pension or annuity with after-tax contributions is figured on the Simplified Method Worksheet (lines 1-11, Tables 1 and 2) when it is the only payment on line 5a; the General Rule (Pub. 939) and several partially taxable pensions abstain.",
     "inputs": {
       "ira_distributions": {"type": "money", "description": "Form 1040 line 4a: IRA distributions (Form 1099-R box 1 from IRAs)", "default": 0, "assumption": "No IRA distributions (Form 1040 line 4a)"},
       "ira_taxable_amount": {"type": "money", "description": "Form 1040 line 4b: taxable amount of the IRA distributions (box 2a, less rollovers and qualified charitable distributions; Form 8606 when there is basis)"},
       "pensions_annuities": {"type": "money", "description": "Form 1040 line 5a: pensions and annuities (Form 1099-R box 1 from plans other than IRAs)", "default": 0, "assumption": "No pension or annuity payments (Form 1040 line 5a)"},
-      "pensions_taxable_amount": {"type": "money", "description": "Form 1040 line 5b: taxable amount of the pensions and annuities (box 2a, less rollovers; the Simplified Method when there are after-tax contributions)"}
+      "pensions_taxable_amount": {"type": "money", "description": "Form 1040 line 5b: taxable amount of the pensions and annuities (box 2a, less rollovers). Not asked when IronTax figures it on the Simplified Method Worksheet"},
+      "pension_after_tax_contributions": {"type": "bool", "default": false, "assumption": "No after-tax contributions to the pension or annuity (no Simplified Method)", "description": "The pension or annuity has after-tax contributions you recover tax-free (cost in the plan; Simplified Method Worksheet or General Rule)"},
+      "pension_simplified_method": {"type": "bool", "description": "You must use the Simplified Method: your annuity starting date was after July 1, 1986 and you used it last year, or it was after November 18, 1996 and the payments are from a qualified plan or tax-sheltered annuity and you were under 75 (or guaranteed payments were for fewer than 5 years). No means the General Rule (Pub. 939)"},
+      "pension_other_payments": {"type": "bool", "default": false, "assumption": "Line 5a is this one annuity (no other pension, annuity or rollover on line 5a)", "description": "Line 5a also includes other pensions, annuities or rollovers besides the annuity with after-tax contributions"},
+      "sm_completed_last_year": {"type": "bool", "description": "You completed the Simplified Method Worksheet for this annuity last year (line 3 is skipped and last year's line 4 is used)"},
+      "sm_prior_line4": {"type": "money", "description": "Line 4 of last year's Simplified Method Worksheet (the monthly tax-free amount)"},
+      "sm_cost": {"type": "money", "description": "Simplified Method Worksheet line 2: your cost in the plan at the annuity starting date (Form 1099-R box 9b), including any death benefit exclusion for a death before August 21, 1996"},
+      "sm_table": {"type": "enum", "values": ["table1_before_nov_19_1996", "table1_after_nov_18_1996", "table2_joint_after_1997"], "description": "Which table line 3 uses: table1_before_nov_19_1996 or table1_after_nov_18_1996 by annuity starting date, or table2_joint_after_1997 when the starting date was after 1997 and the payments are for your life and your beneficiary's"},
+      "sm_age": {"type": "count", "description": "Age at the annuity starting date (the retiree's age; for Table 2, the combined ages of you and your beneficiary)"},
+      "sm_months": {"type": "count", "description": "Number of months for which this year's payments were made (line 5)"},
+      "sm_start_before_1987": {"type": "bool", "default": false, "assumption": "The annuity starting date was after 1986", "description": "Your annuity starting date was before 1987 (lines 6 and 7 are skipped)"},
+      "sm_recovered_after_1986": {"type": "money", "description": "Simplified Method Worksheet line 6: the amount recovered tax free in years after 1986 (last year's line 10); 0 in the first year"}
     },
     "steps": [
       {"name": "line_4b", "expr": "ira_taxable_amount if ira_distributions > 0 else 0", "line": "Form 1040, line 4b", "authority": ["f1040-2024-retirement", "f1040-2025-retirement", "f1040-2026-retirement"]},
-      {"name": "line_5b", "expr": "pensions_taxable_amount if pensions_annuities > 0 else 0", "line": "Form 1040, line 5b", "authority": ["f1040-2024-retirement", "f1040-2025-retirement", "f1040-2026-retirement"]},
+      {"name": "sm_questions", "expr": "every(pension_simplified_method or True, pension_other_payments or True, sm_start_before_1987 or True, sm_completed_last_year or True, sm_months >= 0, (sm_prior_line4 >= 0) if sm_completed_last_year else every(sm_table != '', sm_age >= 0), (sm_cost >= 0) if not (sm_completed_last_year and sm_start_before_1987) else True, (sm_recovered_after_1986 >= 0) if not sm_start_before_1987 else True)", "line": "Simplified Method Worksheet: the facts it needs, asked together", "authority": ["i1040gi-2024-smw", "i1040gi-2025-smw", "i1040gi-2026-smw"]},
+      {"name": "sm_supported", "expr": "unsupported('The General Rule (Pub. 939) for a pension or annuity with after-tax contributions is not implemented') if not pension_simplified_method else (unsupported('Several pensions, annuities or rollovers on line 5a with after-tax contributions in one of them: figure the taxable part of each separately') if pension_other_payments else True)", "line": "Simplified Method: when it applies; more than one pension or annuity", "authority": ["i1040gi-2024-smw", "i1040gi-2025-smw", "i1040gi-2026-smw"]},
+      {"name": "sm_line3", "expr": "sm_numbers[sm_table][('110_or_under' if sm_age <= 110 else ('111_120' if sm_age <= 120 else ('121_130' if sm_age <= 130 else ('131_140' if sm_age <= 140 else '141_or_older')))) if sm_table == 'table2_joint_after_1997' else ('55_or_under' if sm_age <= 55 else ('56_60' if sm_age <= 60 else ('61_65' if sm_age <= 65 else ('66_70' if sm_age <= 70 else '71_or_older'))))]", "line": "Simplified Method Worksheet, line 3 (Table 1 or Table 2)", "authority": ["i1040gi-2024-smw", "i1040gi-2025-smw", "i1040gi-2026-smw"]},
+      {"name": "sm_line4", "expr": "sm_prior_line4 if sm_completed_last_year else round_cents(sm_cost / sm_line3)", "line": "Simplified Method Worksheet, line 4 (last year's line 4 if you completed it last year)", "authority": ["i1040gi-2024-smw", "i1040gi-2025-smw", "i1040gi-2026-smw"]},
+      {"name": "sm_line5", "expr": "unsupported('More than 12 months of payments in one year') if sm_months > 12 else round_cents(sm_line4 * sm_months)", "line": "Simplified Method Worksheet, line 5", "authority": ["i1040gi-2024-smw", "i1040gi-2025-smw", "i1040gi-2026-smw"]},
+      {"name": "sm_line8", "expr": "sm_line5 if sm_start_before_1987 else min(sm_line5, max(0, sm_cost - sm_recovered_after_1986))", "line": "Simplified Method Worksheet, lines 6-8", "authority": ["i1040gi-2024-smw", "i1040gi-2025-smw", "i1040gi-2026-smw"]},
+      {"name": "simplified_method_taxable", "expr": "max(0, pensions_annuities - sm_line8) if sm_supported and sm_questions else 0", "line": "Simplified Method Worksheet, line 9", "authority": ["i1040gi-2024-smw", "i1040gi-2025-smw", "i1040gi-2026-smw"]},
+      {"name": "simplified_method_line10", "expr": "0 if sm_start_before_1987 else sm_recovered_after_1986 + sm_line8", "line": "Simplified Method Worksheet, line 10 (recovered tax free through this year; line 6 next year)", "authority": ["i1040gi-2024-smw", "i1040gi-2025-smw", "i1040gi-2026-smw"]},
+      {"name": "line_5b", "expr": "(simplified_method_taxable if pension_after_tax_contributions else pensions_taxable_amount) if pensions_annuities > 0 else 0", "line": "Form 1040, line 5b (Simplified Method Worksheet line 9 when there are after-tax contributions)", "authority": ["f1040-2024-retirement", "f1040-2025-retirement", "f1040-2026-retirement"]},
       {"name": "retirement_taxable", "expr": "line_4b + line_5b", "line": "Form 1040, lines 4b and 5b"}
     ],
-    "outputs": ["line_4b", "line_5b", "retirement_taxable"]
+    "outputs": ["line_4b", "line_5b", "retirement_taxable", "simplified_method_taxable", "simplified_method_line10"],
+    "params": {
+      "sm_numbers": {"authority": ["i1040gi-2024-smw", "i1040gi-2025-smw", "i1040gi-2026-smw"], "by_year": {"2024": {"table1_before_nov_19_1996": {"55_or_under": 300, "56_60": 260, "61_65": 240, "66_70": 170, "71_or_older": 120}, "table1_after_nov_18_1996": {"55_or_under": 360, "56_60": 310, "61_65": 260, "66_70": 210, "71_or_older": 160}, "table2_joint_after_1997": {"110_or_under": 410, "111_120": 360, "121_130": 310, "131_140": 260, "141_or_older": 210}}, "2025": {"table1_before_nov_19_1996": {"55_or_under": 300, "56_60": 260, "61_65": 240, "66_70": 170, "71_or_older": 120}, "table1_after_nov_18_1996": {"55_or_under": 360, "56_60": 310, "61_65": 260, "66_70": 210, "71_or_older": 160}, "table2_joint_after_1997": {"110_or_under": 410, "111_120": 360, "121_130": 310, "131_140": 260, "141_or_older": 210}}, "2026": {"table1_before_nov_19_1996": {"55_or_under": 300, "56_60": 260, "61_65": 240, "66_70": 170, "71_or_older": 120}, "table1_after_nov_18_1996": {"55_or_under": 360, "56_60": 310, "61_65": 260, "66_70": 210, "71_or_older": 160}, "table2_joint_after_1997": {"110_or_under": 410, "111_120": 360, "121_130": 310, "131_140": 260, "141_or_older": 210}}}}
+    }
   },
   {
     "id": "fed.ind.form_5329",

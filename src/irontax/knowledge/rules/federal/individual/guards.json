@@ -32,7 +32,7 @@
   },
   {
     "id": "fed.ind.guard.retirement_basis",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -40,7 +40,7 @@
       2024,
       2026
     ],
-    "title": "Basis in IRAs or after-tax contributions to a pension (Form 8606, Simplified Method)",
+    "title": "Basis in IRAs, Roth IRA distributions or conversions (Form 8606)",
     "authorities": [
       "irc-72",
       "f1040-2024-retirement",
@@ -53,17 +53,11 @@
         "default": false,
         "assumption": "No basis in traditional, SEP or SIMPLE IRAs and no Roth IRA distribution or conversion (no Form 8606)",
         "description": "You have basis in traditional, SEP or SIMPLE IRAs (nondeductible contributions), or took a Roth IRA distribution or made a conversion (Form 8606)"
-      },
-      "pension_after_tax_contributions": {
-        "type": "bool",
-        "default": false,
-        "assumption": "No after-tax contributions to the pension or annuity (no Simplified Method)",
-        "description": "The pension or annuity has after-tax contributions you recover tax-free (Simplified Method Worksheet or General Rule)"
       }
     },
-    "condition": "(ira_basis_form_8606 and ira_distributions > 0) or (pension_after_tax_contributions and pensions_annuities > 0)",
-    "provision": "Nontaxable part of IRA and pension distributions (Form 8606; Simplified Method Worksheet)",
-    "message": "IronTax uses the taxable amounts you entered on lines 4b and 5b; Form 8606 and the Simplified Method Worksheet are not computed, so check those amounts against them.",
+    "condition": "ira_basis_form_8606 and ira_distributions > 0",
+    "provision": "Nontaxable part of IRA distributions (Form 8606)",
+    "message": "IronTax uses the taxable amount you entered on line 4b; Form 8606 is not computed, so check that amount against it.",
     "todo": "12.22",
     "affects": [
       "total_income"

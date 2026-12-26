@@ -1604,6 +1604,51 @@
         "kind": "worked",
         "derivation": "2026 Form 1040 line 28 has no box to decline the ACTC; the choice is Schedule 3-A line 7 ('Do you want to receive your federal public benefit?' No), which puts line 6 on line 32b. ACTC still 3,375 and EIC 7,077 (as in actc-eic-hoh-two-children-2026); line 6 = 10,452 - 0 = 10,452; line 32b = 10,452; refund 0."
       }
+    },
+    {
+      "id": "simplified-method-cost-recovered-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "pensions_annuities": 24000,
+        "pension_after_tax_contributions": true,
+        "pension_simplified_method": true,
+        "sm_completed_last_year": true,
+        "sm_prior_line4": 125.5,
+        "sm_cost": 10000,
+        "sm_months": 12,
+        "sm_recovered_after_1986": 9000
+      },
+      "expect": {
+        "values": {
+          "retirement_taxable": 23000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Simplified Method Worksheet (2026 draft): worksheet completed last year, so line 3 is skipped and last year's line 4 (125.50) is used; line 5 125.50 x 12 = 1,506; line 6 9,000 (last year's line 10); line 7 10,000 - 9,000 = 1,000; line 8 the smaller, 1,000; line 9 24,000 - 1,000 = 23,000. The cost is fully recovered (line 10 = 10,000)."
+      }
+    },
+    {
+      "id": "simplified-method-general-rule-2026",
+      "category": "unsupported",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "pensions_annuities": 24000,
+        "pension_after_tax_contributions": true,
+        "pension_simplified_method": false
+      },
+      "expect": {
+        "abstain": [
+          "retirement_taxable"
+        ]
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "The Simplified Method does not apply (for example, an annuity starting date before July 2, 1986, or age 75 or older with five or more years of guaranteed payments): the taxable part comes from the General Rule in Pub. 939, which IronTax does not compute."
+      }
     }
   ]
 }
