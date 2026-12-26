@@ -173,7 +173,7 @@ Global acceptance rules (apply to every task):
   (lines 21-26 with the Additional Medicare Tax and RRTA Tax Worksheet lines 1-7; tier 1 RRTA taxes abstain;
   bona fide residents of Puerto Rico are not modeled)
 - [ ] 12.9 Education credits, dependent care credit, saver's credit, premium tax credit
-  (saver's credit done: Form 8880 and the Schedule 3 credit chain; Forms 2441, 8863 and 8962 still open)
+  (done: saver's credit, Form 8880; dependent care, Form 2441 with Part III benefits. Still open: Forms 8863 and 8962)
 - [ ] 12.10 Retirement: IRA deduction phaseouts, SEP/SIMPLE/solo 401(k), RMDs, early-distribution penalty
 - [ ] 12.11 Social Security benefits taxability worksheet
 - [ ] 12.12 AMT (Form 6251)
@@ -324,3 +324,8 @@ Global acceptance rules (apply to every task):
   limit worksheet) and a Schedule 3 chain for the credits IronTax computes, which feeds the child tax credit's limit
   and total tax. Stated Schedule 3 credits are taken first; a guard flags when that order could matter.
   135/135 benchmark cases; 286 tests pass.
+- **2026-12-26 (dependent care):** 12.9, second part. Form 2441 for 2024–2026: the line 8 tables (2026: 50% down to 35%,
+  then to 20% above $75,000 / $150,000 joint), earned-income limits for both spouses, the married-filing-separately
+  exception, and Part III dependent care benefits ($5,000, $7,500 from 2026) with the taxable excess flowing to
+  line 1e. Benefits from your own business and Part III for married filing separately abstain. The credit is taken
+  before the saver's credit against the same tax limit. 141/141 benchmark cases; 308 tests pass.

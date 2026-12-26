@@ -1282,5 +1282,51 @@
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "f2441-2026",
+    "citation": "2026 Form 2441",
+    "title": "Child and dependent care expenses: credit and dependent care benefits (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f2441-2026-draft",
+    "locator": "Parts II and III",
+    "excerpts": [
+      "enter more than $3,000 if you had one qualifying person",
+      "or $6,000 if you had two or more persons. If you completed Part III, enter the amount from line 31",
+      "Enter the smallest of line 3, 4, or 5. If zero or less, enter -0-",
+      "Credit for child and dependent care expenses. Enter the smaller of line 9c or line 10 here and",
+      "Enter $3,000 ($6,000 if two or more qualifying persons)",
+      "Taxable benefits. Subtract line 25 from line 23. If zero or less, enter -0-.",
+      "Enter the smallest of line 17, 18, or 19. If zero or less, enter -0-",
+      "Enter $7,500 ($3,750 if married filing separately and you were"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i2441-2026",
+    "citation": "2026 Instructions for Form 2441",
+    "title": "Earned income, the credit limit worksheet and married persons filing separately (2026), and the line 8 phaseout schedule",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i2441-2026-draft",
+    "locator": "Lines 4-5, 8, 10, 18-19; Married Persons Filing Separately",
+    "excerpts": [
+      "line 1z, minus any amount:",
+      "The amount shown on Schedule SE (Form 1040), line 3,",
+      "minus any deduction you claim on Schedule 1 (Form 1040),",
+      "(foreign tax credit) and line 6l (Form 8978, line 14)",
+      "include any dependent care benefits shown on",
+      "You lived apart from your spouse during the last 6 months of",
+      "15,000 – 17,000 .49",
+      "43,000 – 75,000 .35",
+      "150,000 – 154,000 .34 75,000 – 77,000 .34",
+      "206,000 – No limit .20 103,000 – No limit .20"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

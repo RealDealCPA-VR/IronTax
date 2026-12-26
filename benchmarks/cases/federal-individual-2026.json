@@ -1059,6 +1059,47 @@
         "kind": "worked",
         "derivation": "Form 8880 (2026 draft): line 7 = 2,000; line 8 = 37,000; line 9 = 0.2 (head of household, over 36,375 but not over 39,375); line 10 = 400. Taxable income 37,000 - 24,150 = 12,850; Tax Table row 12,850-12,900 head of household = 1,288 (10% of the 12,875 midpoint, rounded; irs-i1040gi-2026-draft-raw); line 12 = 400. Total tax = 1,288 - 400 = 888."
       }
+    },
+    {
+      "id": "dependent-care-fifty-percent-schedule-mfj-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 100000,
+        "dependent_care_spouse_earned_income": 40000,
+        "dependent_care_expenses": 10000,
+        "dependent_care_qualifying_persons": 2
+      },
+      "expect": {
+        "values": {
+          "dependent_care_credit": 2100
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 2441 (2026 draft): line 3 = 6,000; line 4 = 60,000; line 5 = 40,000; line 6 = 6,000; line 7 = 100,000; line 8 = .35 (married filing jointly, 43,000-150,000 in the 2026 Phaseout Schedule, i2441 draft); line 9a = 2,100; line 11 = 2,100 (tax well above it)."
+      }
+    },
+    {
+      "id": "dependent-care-second-phaseout-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 80000,
+        "dependent_care_expenses": 3000,
+        "dependent_care_qualifying_persons": 1
+      },
+      "expect": {
+        "values": {
+          "dependent_care_credit": 960
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 2441 (2026 draft): line 3 = 3,000; line 6 = 3,000; line 7 = 80,000; line 8 = .32 (other filing status, 79,000-81,000 in the 2026 Phaseout Schedule, i2441 draft); line 9a = 960; line 11 = 960."
+      }
     }
   ]
 }

@@ -391,6 +391,22 @@
    "facts": {"filing_status": "single", "wages": 20000, "saver_contributions_you": 2000},
    "expect": {"values": {"saver_line10": 1000, "savers_credit": 428, "total_tax": 0}},
    "evidence": {"kind": "worked", "derivation": "Form 8880 (2025): line 6 = 2,000; line 7 = 2,000; line 8 = 20,000; line 9 = 0.5 (single, not over 23,750); line 10 = 1,000. Credit Limit Worksheet: taxable income 20,000 - 15,750 = 4,250; Tax Table row 4,250-4,300 single = 428 (irs-i1040gi-2025-raw); line 11 = 428; line 12 = smaller = 428. Total tax = 0."}
+  },
+  {
+   "id": "dependent-care-single-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 25000, "dependent_care_expenses": 4000, "dependent_care_qualifying_persons": 1},
+   "expect": {"values": {"dependent_care_credit": 900, "total_tax": 28}},
+   "evidence": {"kind": "worked", "derivation": "Form 2441 (2025): line 3 = 3,000 (one person); lines 4-5 = 25,000; line 6 = 3,000; line 7 = 25,000; line 8 = .30 (23,000-25,000); line 9a = 900; line 10: taxable income 25,000 - 15,750 = 9,250, Tax Table row 9,250-9,300 single = 928 (irs-i1040gi-2025-raw); line 11 = 900. Total tax = 928 - 900 = 28."}
+  },
+  {
+   "id": "dependent-care-with-benefits-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfj", "wages": 90000, "dependent_care_spouse_earned_income": 30000, "dependent_care_benefits": 5000, "dependent_care_expenses": 7000, "dependent_care_qualifying_persons": 2},
+   "expect": {"values": {"dc_line26": 0, "dependent_care_credit": 200}},
+   "evidence": {"kind": "worked", "derivation": "Form 2441 (2025) Part III: line 15 = 5,000; line 16 = 7,000; line 17 = 5,000; line 18 = 60,000; line 19 = 30,000; line 20 = 5,000; line 21 = 5,000; line 25 = 5,000; line 26 = 0. Line 27 = 6,000; line 28 = 5,000; line 29 = 1,000; line 30 = 7,000 - 5,000 = 2,000; line 31 = 1,000 = line 3. Line 6 = 1,000; line 8 = .20 (AGI 90,000); line 9a = 200; line 11 = 200."}
   }
  ]
 }

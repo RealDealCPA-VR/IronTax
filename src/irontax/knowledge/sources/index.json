@@ -1330,5 +1330,77 @@
   "text_sha256": "54182ca99b94ee29b80eea75a8b373ff9acc587907364607871db28e52b086dc",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f2441-2024",
+  "title": "2024 Form 2441, Child and Dependent Care Expenses",
+  "url": "https://www.irs.gov/pub/irs-prior/f2441--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "aaaf70baeb4b9ba3443b482dc69df96de510f05a951fc0b8c654feb6d35f4df7",
+  "original_bytes": 121249,
+  "file": "irs-f2441-2024.txt",
+  "text_sha256": "de5728b7829771aca12f3a83323c3ee5551fb74d33cecedf6ed90ecf569eb740",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i2441-2024",
+  "title": "2024 Instructions for Form 2441",
+  "url": "https://www.irs.gov/pub/irs-prior/i2441--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "fe0409a9c59b86d65d5dc294c8f3e52664b8e0c658b203d34dacd31b8e54c5f4",
+  "original_bytes": 198291,
+  "file": "irs-i2441-2024.txt",
+  "text_sha256": "e77b217a06fa5e1f8918f4a39e49b290eeeef77fd5cd3a4fdf8a622a0552e7ec",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f2441-2025",
+  "title": "2025 Form 2441, Child and Dependent Care Expenses",
+  "url": "https://www.irs.gov/pub/irs-prior/f2441--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "6c3c2d19163fa4c4de829abf9a89b43f08b4f4f3cb169740fc7da43e914269ce",
+  "original_bytes": 121040,
+  "file": "irs-f2441-2025.txt",
+  "text_sha256": "e0231209f64c8ffcd08fd9d935631db739fb6f9c55506a2e88f8a67060bfb828",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i2441-2025",
+  "title": "2025 Instructions for Form 2441",
+  "url": "https://www.irs.gov/pub/irs-prior/i2441--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "86f0669e78b1dc00bfb99e956673d4fccee9e40d6c44d53623dd08e62567fd39",
+  "original_bytes": 200749,
+  "file": "irs-i2441-2025.txt",
+  "text_sha256": "3789853da0e5c3eb26230621147ee2343fd220c0601eea776a78114f3a795c3b",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f2441-2026-draft",
+  "title": "2026 Form 2441 (IRS early-release DRAFT, not for filing)",
+  "url": "https://www.irs.gov/pub/irs-dft/f2441--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "67eca7567ce5ff06e72d40a07db487f406da33139e664c0c0d9c67a4e31e9385",
+  "original_bytes": 296519,
+  "file": "irs-f2441-2026-draft.txt",
+  "text_sha256": "1d376784c7be9362112e5b31f64102c0ae3d4623faa8456db442574936f9f711",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i2441-2026-draft",
+  "title": "2026 Instructions for Form 2441 (IRS early-release DRAFT, not for filing)",
+  "url": "https://www.irs.gov/pub/irs-dft/i2441--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7",
+  "original_bytes": 414466,
+  "file": "irs-i2441-2026-draft.txt",
+  "text_sha256": "1f07f95bad949ac4f1f5b8b9523816b94d1d702a89aa5c40dce1e26a145f6a03",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

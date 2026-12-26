@@ -1,5 +1,74 @@
 [
   {
+    "id": "fed.ind.form_2441",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Child and dependent care credit before the tax limit (Form 2441 Part II, lines 3-9c)",
+    "jurisdiction": "US",
+    "years": [2024, 2026],
+    "authorities": ["f2441-2024", "f2441-2025", "f2441-2026", "i2441-2024", "i2441-2025", "i2441-2026"],
+    "forms": ["Form 2441", "Form 1040, line 1e"],
+    "notes": "Line 3 uses Part III (fed.ind.form_2441_benefits) when there are benefits. The line 8 decimal follows each year's table: 2024-2025 from .35 down to .20; 2026 from .50 down to .35 and, above $75,000 ($150,000 joint), down to .20.",
+    "inputs": {
+      "dependent_care_qualifying_persons": {"type": "count", "description": "Number of qualifying persons (Form 2441 line 2): one, or two or more. Asked when there are care expenses or benefits"},
+      "dependent_care_mfs_lived_apart": {"type": "bool", "default": false, "assumption": "Married filing separately without the lived-apart exception: no dependent care credit", "description": "Married filing separately and you meet the exception in the instructions (lived apart from your spouse during the last 6 months, the qualifying person lived with you more than half the year, and you paid more than half the cost of keeping up your home)"},
+      "dependent_care_line_9b": {"type": "money", "description": "Form 2441 line 9b: credit for prior-year expenses paid this year (Worksheet A, line 13)", "default": 0, "assumption": "No prior-year care expenses paid this year (Form 2441 line 9b)"}
+    },
+    "params": {
+      "dc_expense_cap": {"authority": ["f2441-2024", "f2441-2025", "f2441-2026"], "by_year": {"2024": {"one": 3000, "two_or_more": 6000}, "2025": {"one": 3000, "two_or_more": 6000}, "2026": {"one": 3000, "two_or_more": 6000}}},
+      "dc_base_rate": {"authority": ["f2441-2024", "f2441-2025", "f2441-2026", "i2441-2024", "i2441-2025", "i2441-2026"], "by_year": {"2024": 0.35, "2025": 0.35, "2026": 0.5}},
+      "dc_phase1_floor": {"authority": ["f2441-2024", "f2441-2025", "f2441-2026", "i2441-2024", "i2441-2025", "i2441-2026"], "by_year": {"2024": 0.2, "2025": 0.2, "2026": 0.35}},
+      "dc_phase2_start": {"authority": ["f2441-2024", "f2441-2025", "f2441-2026", "i2441-2024", "i2441-2025", "i2441-2026"], "by_year": {"2024": {"mfj": 43000, "other": 43000}, "2025": {"mfj": 43000, "other": 43000}, "2026": {"mfj": 150000, "other": 75000}}},
+      "dc_phase2_width": {"authority": ["f2441-2024", "f2441-2025", "f2441-2026", "i2441-2024", "i2441-2025", "i2441-2026"], "by_year": {"2024": {"mfj": 2000, "other": 2000}, "2025": {"mfj": 2000, "other": 2000}, "2026": {"mfj": 4000, "other": 2000}}}
+    },
+    "steps": [
+      {"name": "dc_cap", "expr": "dc_expense_cap['two_or_more' if dependent_care_qualifying_persons >= 2 else 'one']", "line": "Form 2441, lines 3 and 27"},
+      {"name": "dc_line3", "expr": "min(dc_cap, dependent_care_expenses) if dc_line15 <= 0 else max(0, min(dc_cap - dc_line25, dependent_care_expenses - dc_line25))", "line": "Form 2441, line 3 (lines 27-31 with benefits)", "authority": ["f2441-2024", "f2441-2025", "f2441-2026"]},
+      {"name": "dc_line4", "expr": "dc_earned_before_benefits + dc_wages_added - dc_spouse_earned", "line": "Form 2441, line 4", "authority": ["i2441-2024", "i2441-2025", "i2441-2026"]},
+      {"name": "dc_line6", "expr": "max(0, min(dc_line3, dc_line4, dc_spouse_earned if filing_status == 'mfj' else dc_line4))", "line": "Form 2441, lines 4-6"},
+      {"name": "dc_rate_bucket", "expr": "'mfj' if filing_status == 'mfj' else 'other'"},
+      {"name": "dc_line8", "expr": "max(0.20, max(dc_phase1_floor, dc_base_rate - 0.01 * ceil_to(max(0, agi - 15000), 2000) / 2000) - 0.01 * ceil_to(max(0, agi - dc_phase2_start[dc_rate_bucket]), dc_phase2_width[dc_rate_bucket]) / dc_phase2_width[dc_rate_bucket])", "line": "Form 2441, lines 7-8", "authority": ["f2441-2024", "f2441-2025", "f2441-2026", "i2441-2024", "i2441-2025", "i2441-2026"]},
+      {"name": "dc_line9c", "expr": "0 if dependent_care_expenses == 0 or (filing_status == 'mfs' and not dependent_care_mfs_lived_apart) else round_cents(dc_line6 * dc_line8) + dependent_care_line_9b", "line": "Form 2441, lines 9a-9c", "authority": ["f2441-2024", "f2441-2025", "f2441-2026", "i2441-2024", "i2441-2025", "i2441-2026"]}
+    ],
+    "outputs": ["dc_line9c"]
+  },
+  {
+    "id": "fed.ind.form_2441_benefits",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Dependent care benefits: excluded and taxable amounts (Form 2441 Part III, lines 12-26)",
+    "jurisdiction": "US",
+    "years": [2024, 2026],
+    "authorities": ["f2441-2024", "f2441-2025", "f2441-2026", "i2441-2024", "i2441-2025", "i2441-2026"],
+    "forms": ["Form 2441, Part III", "Form 1040, line 1e"],
+    "notes": "Earned income is Form 1040 line 1z plus Schedule SE line 3 less the Schedule 1 line 15 deduction (i2441, lines 4-5); for lines 18-19 it leaves out the taxable benefits. On a joint return the spouse's earned income is asked for and the rest is yours (taxable benefits are counted as yours). Part III does not cover benefits from your own sole proprietorship or partnership (line 22) or married filing separately with benefits: both abstain. The plan maximum on line 21 is taken to be at least the statutory amount.",
+    "inputs": {
+      "dependent_care_expenses": {"type": "money", "description": "Qualified expenses for the care of qualifying persons incurred and paid in the year (Form 2441 line 2 column (d) before benefits, and line 16)", "default": 0, "assumption": "No child or dependent care expenses"},
+      "dependent_care_benefits": {"type": "money", "description": "Dependent care benefits received (W-2 box 10, not included in box 1; Form 2441 line 12)", "default": 0, "assumption": "No dependent care benefits (W-2 box 10)"},
+      "dependent_care_benefits_carryover_in": {"type": "money", "description": "Form 2441 line 13: benefits carried over from the prior year and used during the grace period", "default": 0, "assumption": "No dependent care benefits carried over from a grace period"},
+      "dependent_care_benefits_forfeited": {"type": "money", "description": "Form 2441 line 14: benefits forfeited or carried forward to next year", "default": 0, "assumption": "No dependent care benefits forfeited or carried forward"},
+      "dependent_care_benefits_from_own_business": {"type": "bool", "default": false, "assumption": "No dependent care benefits from your own sole proprietorship or partnership", "description": "Any dependent care benefits came from your own sole proprietorship or partnership (Form 2441 line 22)"},
+      "dependent_care_spouse_earned_income": {"type": "money", "description": "Your spouse's earned income on a joint return (Form 2441 lines 5 and 19), including deemed income of $250 or $500 a month if your spouse was a student or disabled"},
+      "dependent_care_taxable_benefits_in_wages": {"type": "bool", "description": "Whether the wages amount (Form 1040 line 1z) already includes the taxable dependent care benefits from Form 2441 line 26 (Form 1040 line 1e). Asked only when some benefits are taxable"}
+    },
+    "params": {
+      "dc_exclusion_limit": {"authority": ["f2441-2024", "f2441-2025", "f2441-2026"], "by_year": {"2024": 5000, "2025": 5000, "2026": 7500}}
+    },
+    "steps": [
+      {"name": "dc_earned_before_benefits", "expr": "wages + schedule_c_net_profit - se_tax_deduction", "line": "Form 2441, lines 18-19 earned income (instructions for lines 4-5, without line 12 benefits)", "authority": ["i2441-2024", "i2441-2025", "i2441-2026"]},
+      {"name": "dc_spouse_earned", "expr": "dependent_care_spouse_earned_income if filing_status == 'mfj' else 0", "line": "Form 2441, lines 5 and 19"},
+      {"name": "dc_line15", "expr": "0 if dependent_care_benefits == 0 else dependent_care_benefits + dependent_care_benefits_carryover_in - dependent_care_benefits_forfeited", "line": "Form 2441, lines 12-15"},
+      {"name": "dc_part3_supported", "expr": "unsupported('Form 2441 Part III for benefits from your own sole proprietorship or partnership (line 22) is not implemented') if dependent_care_benefits_from_own_business else (unsupported('Form 2441 Part III for married filing separately (line 19 and the $2,500 limit) is not implemented') if filing_status == 'mfs' else True)", "authority": ["f2441-2024", "f2441-2025", "f2441-2026"]},
+      {"name": "dc_line20", "expr": "0 if dc_line15 <= 0 or not dc_part3_supported else max(0, min(dc_line15, dependent_care_expenses, dc_earned_before_benefits - dc_spouse_earned, dc_spouse_earned if filing_status == 'mfj' else dc_earned_before_benefits))", "line": "Form 2441, lines 16-20"},
+      {"name": "dc_line25", "expr": "min(dc_line20, dc_exclusion_limit)", "line": "Form 2441, lines 21 and 25 (excluded benefits)", "authority": ["f2441-2024", "f2441-2025", "f2441-2026"]},
+      {"name": "dc_line26", "expr": "max(0, dc_line15 - dc_line25)", "line": "Form 2441, line 26; Form 1040, line 1e", "authority": ["f2441-2024", "f2441-2025", "f2441-2026"]},
+      {"name": "dc_wages_added", "expr": "0 if dc_line26 == 0 or dependent_care_taxable_benefits_in_wages else dc_line26", "line": "Form 1040, line 1e (added when not already in wages)"}
+    ],
+    "outputs": ["dc_wages_added", "dc_line15", "dc_line25", "dc_line26", "dc_earned_before_benefits", "dc_spouse_earned"]
+  },
+  {
     "id": "fed.ind.form_8880",
     "version": "1.0.0",
     "status": "validated",
@@ -34,20 +103,21 @@
   },
   {
     "id": "fed.ind.schedule_3_credits",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Nonrefundable credits IronTax computes on Schedule 3, in form order, each limited by tax",
     "jurisdiction": "US",
     "years": [2024, 2026],
-    "authorities": ["f8880-2024", "f8880-2025", "f8880-2026", "f1040-2024", "f1040-2025", "f1040-2026"],
-    "forms": ["Schedule 3 (Form 1040), line 4", "Form 8880, lines 11-12"],
+    "authorities": ["f2441-2024", "f2441-2025", "f2441-2026", "f8880-2024", "f8880-2025", "f8880-2026", "f1040-2024", "f1040-2025", "f1040-2026"],
+    "forms": ["Schedule 3 (Form 1040), lines 2 and 4", "Form 2441, lines 10-11", "Form 8880, lines 11-12"],
     "notes": "Credit limits start from Form 1040 line 18 (regular tax; line 17 is not computed and is guarded). Schedule 3 credits given as one stated amount (schedule3_nonrefundable_credits) are taken before the computed ones; guard fed.ind.guard.schedule_3_credit_order flags when that order could change a limit.",
     "steps": [
-      {"name": "s3_tax_after_other_credits", "expr": "max(0, regular_tax - schedule3_nonrefundable_credits)", "line": "Form 8880 Credit Limit Worksheet, lines 1-3"},
-      {"name": "savers_credit", "expr": "min(saver_line10, s3_tax_after_other_credits)", "line": "Form 8880, lines 11-12; Schedule 3, line 4", "authority": ["f8880-2024", "f8880-2025", "f8880-2026"]},
-      {"name": "schedule3_computed_credits", "expr": "savers_credit", "line": "Schedule 3, lines 1-7 computed by IronTax"}
+      {"name": "s3_tax_after_other_credits", "expr": "max(0, regular_tax - schedule3_nonrefundable_credits)", "line": "Credit limit worksheets (Form 2441, Form 8880), lines 1-3"},
+      {"name": "dependent_care_credit", "expr": "min(dc_line9c, s3_tax_after_other_credits)", "line": "Form 2441, lines 10-11; Schedule 3, line 2", "authority": ["f2441-2024", "f2441-2025", "f2441-2026", "i2441-2024", "i2441-2025", "i2441-2026"]},
+      {"name": "savers_credit", "expr": "min(saver_line10, max(0, s3_tax_after_other_credits - dependent_care_credit))", "line": "Form 8880, lines 11-12; Schedule 3, line 4", "authority": ["f8880-2024", "f8880-2025", "f8880-2026"]},
+      {"name": "schedule3_computed_credits", "expr": "dependent_care_credit + savers_credit", "line": "Schedule 3, lines 1-7 computed by IronTax"}
     ],
-    "outputs": ["savers_credit", "schedule3_computed_credits", "s3_tax_after_other_credits"]
+    "outputs": ["dependent_care_credit", "savers_credit", "schedule3_computed_credits", "s3_tax_after_other_credits"]
   }
 ]

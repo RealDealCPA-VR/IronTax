@@ -124,7 +124,7 @@
       },
       {
         "name": "total_income",
-        "expr": "wages + taxable_interest + ordinary_dividends + capital_gain_line7 + additional_income",
+        "expr": "wages + dc_wages_added + taxable_interest + ordinary_dividends + capital_gain_line7 + additional_income",
         "line": "Form 1040, line 9",
         "authority": [
           "f1040-2024",
@@ -495,7 +495,7 @@
     "steps": [
       {
         "name": "line3",
-        "expr": "wages + nontaxable_combat_pay + schedule_c_net_profit",
+        "expr": "wages + dc_wages_added + nontaxable_combat_pay + schedule_c_net_profit",
         "line": "Earned Income Worksheet, line 3"
       },
       {

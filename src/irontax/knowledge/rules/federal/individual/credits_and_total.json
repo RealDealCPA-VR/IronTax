@@ -718,7 +718,7 @@
       },
       {
         "name": "eic_earned_income",
-        "expr": "wages + (nontaxable_combat_pay if eic_include_combat_pay else 0) + schedule_c_net_profit - se_tax_deduction",
+        "expr": "wages + dc_wages_added + (nontaxable_combat_pay if eic_include_combat_pay else 0) + schedule_c_net_profit - se_tax_deduction",
         "line": "EIC Worksheet B, line 4b (Step 5 earned income + Schedule SE line 3 - line 13)",
         "authority": [
           "i1040gi-2024-eic",

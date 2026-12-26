@@ -1151,6 +1151,52 @@
         "kind": "worked",
         "derivation": "Form 8880 (2024): line 3 = 3,000 / 1,000; line 4 = 0 / 400; line 5 = 3,000 / 600; line 6 = 2,000 / 600; line 7 = 2,600; line 8 = AGI 45,000; line 9 = 0.5 (married filing jointly, not over 46,000); line 10 = 1,300. Credit Limit Worksheet: taxable income 45,000 - 29,200 = 15,800; Tax Table row 15,800-15,850 married filing jointly = 1,583 (irs-i1040gi-2024-raw); line 11 = 1,583; line 12 = 1,300. Total tax = 1,583 - 1,300 = 283."
       }
+    },
+    {
+      "id": "dependent-care-mfj-2024",
+      "category": "edge",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 60000,
+        "dependent_care_spouse_earned_income": 20000,
+        "dependent_care_expenses": 8000,
+        "dependent_care_qualifying_persons": 2
+      },
+      "expect": {
+        "values": {
+          "dependent_care_credit": 1200,
+          "total_tax": 2035
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 2441 (2024): line 3 = smaller of 8,000 or 6,000 (two persons) = 6,000; line 4 = 60,000 - 20,000 = 40,000; line 5 = 20,000; line 6 = 6,000; line 7 = 60,000; line 8 = .20 (43,000-No limit); line 9a = 1,200; line 10: taxable income 60,000 - 29,200 = 30,800, Tax Table row 30,800-30,850 married filing jointly = 3,235 (irs-i1040gi-2024-raw); line 11 = 1,200. Total tax = 3,235 - 1,200 = 2,035."
+      }
+    },
+    {
+      "id": "dependent-care-taxable-benefits-2024",
+      "category": "edge",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "single",
+        "wages": 50000,
+        "dependent_care_benefits": 6000,
+        "dependent_care_expenses": 6000,
+        "dependent_care_qualifying_persons": 1,
+        "dependent_care_taxable_benefits_in_wages": false
+      },
+      "expect": {
+        "values": {
+          "dc_line26": 1000,
+          "agi": 51000,
+          "dependent_care_credit": 0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 2441 (2024) Part III: line 12 = 6,000; line 15 = 6,000; line 16 = 6,000; line 17 = 6,000; lines 18-19 = 50,000; line 20 = 6,000; line 21 = 5,000; line 25 = 5,000; line 26 = 1,000 taxable (Form 1040 line 1e, not already in wages), so AGI = 51,000. Line 27 = 3,000; line 28 = 5,000; line 29 = 3,000 - 5,000 is zero or less: no credit."
+      }
     }
   ]
 }

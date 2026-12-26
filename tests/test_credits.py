@@ -52,3 +52,78 @@ def test_order_guard(kb):
                        "schedule3_nonrefundable_credits": 100})
     assert r.values["savers_credit"] == 328
     assert "fed.ind.guard.schedule_3_credit_order" in {g["rule"] for g in r.guards_fired}
+
+
+# Form 2441: child and dependent care credit and dependent care benefits
+
+
+def dc(kb, year, facts, targets=("dc_line9c", "dependent_care_credit", "dc_line26", "agi", "total_tax")):
+    return evaluate(kb.registry, year, facts, list(targets))
+
+
+@pytest.mark.parametrize("year,status,agi,rate", [
+    (2024, "single", 15000, "0.35"), (2024, "single", 15001, "0.34"), (2024, "single", 43000, "0.21"),
+    (2024, "single", 43001, "0.20"), (2025, "mfj", 25000, "0.30"), (2025, "mfj", 200000, "0.20"),
+    (2026, "single", 15000, "0.50"), (2026, "single", 17001, "0.48"), (2026, "single", 43001, "0.35"),
+    (2026, "single", 75000, "0.35"), (2026, "single", 75001, "0.34"), (2026, "single", 103000, "0.21"),
+    (2026, "single", 103001, "0.20"), (2026, "mfj", 150000, "0.35"), (2026, "mfj", 150001, "0.34"),
+    (2026, "mfj", 206000, "0.21"), (2026, "mfj", 206001, "0.20"),
+])
+def test_line_8_tables(kb, year, status, agi, rate):
+    facts = {"filing_status": status, "wages": agi, "dependent_care_expenses": 1000, "dependent_care_qualifying_persons": 1}
+    if status == "mfj":
+        facts["dependent_care_spouse_earned_income"] = agi / 2
+    r = dc(kb, year, facts, ["dc_line9c"])
+    assert r.values["dc_line9c"] == Decimal(rate) * 1000
+
+
+def test_dependent_care_hand_worked(kb):
+    r = dc(kb, 2024, {"filing_status": "mfj", "wages": 60000, "dependent_care_spouse_earned_income": 20000,
+                      "dependent_care_expenses": 8000, "dependent_care_qualifying_persons": 2})
+    assert r.values["dependent_care_credit"] == 1200 and r.values["total_tax"] == 2035
+    r = dc(kb, 2025, {"filing_status": "single", "wages": 25000, "dependent_care_expenses": 4000,
+                      "dependent_care_qualifying_persons": 1})
+    assert r.values["dependent_care_credit"] == 900 and r.values["total_tax"] == 28
+
+
+def test_low_earning_spouse_limits_the_credit(kb):
+    r = dc(kb, 2025, {"filing_status": "mfj", "wages": 60000, "dependent_care_spouse_earned_income": 1000,
+                      "dependent_care_expenses": 6000, "dependent_care_qualifying_persons": 2}, ["dc_line9c"])
+    assert r.values["dc_line9c"] == 200  # line 6 = spouse's 1,000 x .20
+
+
+def test_benefits_reduce_expenses_and_excess_is_taxable(kb):
+    r = dc(kb, 2025, {"filing_status": "mfj", "wages": 90000, "dependent_care_spouse_earned_income": 30000,
+                      "dependent_care_benefits": 5000, "dependent_care_expenses": 7000, "dependent_care_qualifying_persons": 2})
+    assert r.values["dc_line26"] == 0 and r.values["dependent_care_credit"] == 200
+    base = {"filing_status": "single", "wages": 50000, "dependent_care_benefits": 6000, "dependent_care_expenses": 6000,
+            "dependent_care_qualifying_persons": 1}
+    r = dc(kb, 2024, base)
+    assert "dependent_care_taxable_benefits_in_wages" in r.missing
+    r = dc(kb, 2024, {**base, "dependent_care_taxable_benefits_in_wages": False})
+    assert r.values["dc_line26"] == 1000 and r.values["agi"] == 51000 and r.values["dependent_care_credit"] == 0
+    r = dc(kb, 2024, {**base, "dependent_care_taxable_benefits_in_wages": True})
+    assert r.values["agi"] == 50000
+    # 2026 raises the exclusion to $7,500
+    r = dc(kb, 2026, {**base, "dependent_care_taxable_benefits_in_wages": False})
+    assert r.values["dc_line26"] == 0
+
+
+def test_mfs_and_unsupported_part_iii(kb):
+    r = dc(kb, 2025, {"filing_status": "mfs", "wages": 40000, "dependent_care_expenses": 3000,
+                      "dependent_care_qualifying_persons": 1}, ["dc_line9c"])
+    assert r.values["dc_line9c"] == 0
+    r = dc(kb, 2025, {"filing_status": "mfs", "wages": 40000, "dependent_care_expenses": 3000,
+                      "dependent_care_qualifying_persons": 1, "dependent_care_mfs_lived_apart": True}, ["dc_line9c"])
+    assert r.values["dc_line9c"] == 660  # .22 (39,000-41,000) x 3,000
+    r = dc(kb, 2025, {"filing_status": "single", "wages": 40000, "dependent_care_expenses": 3000,
+                      "dependent_care_qualifying_persons": 1, "dependent_care_benefits": 1000,
+                      "dependent_care_benefits_from_own_business": True}, ["dc_line9c"])
+    assert r.abstained
+
+
+def test_credits_share_the_tax_limit(kb):
+    r = run(kb, 2025, {"filing_status": "single", "wages": 20000, "saver_contributions_you": 2000,
+                       "dependent_care_expenses": 3000, "dependent_care_qualifying_persons": 1})
+    # tax 428; dependent care .32 x 3,000 = 960 limited to 428; saver's credit gets nothing left
+    assert r.values["savers_credit"] == 0 and r.values["total_tax"] == 0

@@ -368,6 +368,27 @@
         "ira contribution",
         "401(k)"
       ]
+    },
+    {
+      "id": "fed.ind.dependent_care",
+      "title": "Child and dependent care credit and dependent care benefits (Form 2441)",
+      "trigger": [
+        "dependent_care_expenses > 0",
+        "dependent_care_benefits > 0"
+      ],
+      "targets": [
+        "dc_line9c",
+        "dependent_care_credit",
+        "dc_line26",
+        "total_tax"
+      ],
+      "keywords": [
+        "dependent care",
+        "child care",
+        "daycare",
+        "2441",
+        "box 10"
+      ]
     }
   ],
   "conflicts": [
