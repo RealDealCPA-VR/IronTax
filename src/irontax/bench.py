@@ -174,7 +174,7 @@ def check_evidence(case: dict, kb: KnowledgeBase) -> tuple[str, str]:
 def run_case(case: dict, kb: KnowledgeBase) -> dict:
     exp = case.get("expect", {})
     wp = resolve({"tax_year": case["tax_year"], "facts": case.get("facts", {}), "question": case.get("question", ""),
-                  "id": case["id"]}, kb)
+                  "id": case["id"], **{k: case[k] for k in ("transactions", "students") if k in case}}, kb)
     concl = {c.name: c for c in wp.conclusions}
     calc = wp.calculation
     values = {**calc["values"]}

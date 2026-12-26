@@ -173,7 +173,7 @@ Global acceptance rules (apply to every task):
   (lines 21-26 with the Additional Medicare Tax and RRTA Tax Worksheet lines 1-7; tier 1 RRTA taxes abstain;
   bona fide residents of Puerto Rico are not modeled)
 - [ ] 12.9 Education credits, dependent care credit, saver's credit, premium tax credit
-  (done: saver's credit, Form 8880; dependent care, Form 2441 with Part III benefits. Still open: Forms 8863 and 8962)
+  (done: saver's credit, Form 8880; dependent care, Form 2441 with Part III benefits; education credits, Form 8863. Still open: Form 8962)
 - [ ] 12.10 Retirement: IRA deduction phaseouts, SEP/SIMPLE/solo 401(k), RMDs, early-distribution penalty
 - [ ] 12.11 Social Security benefits taxability worksheet
 - [ ] 12.12 AMT (Form 6251)
@@ -329,3 +329,9 @@ Global acceptance rules (apply to every task):
   exception, and Part III dependent care benefits ($5,000, $7,500 from 2026) with the taxable excess flowing to
   line 1e. Benefits from your own business and Part III for married filing separately abstain. The credit is taken
   before the saver's credit against the same tax limit. 141/141 benchmark cases; 308 tests pass.
+- **2026-12-26 (education credits):** 12.9, third part. Form 8863 for 2024–2026. `irontax.form8863` turns a case's
+  `students` list into Part III (lines 23-26 decide the American opportunity credit, else the lifetime learning
+  credit) and the totals on lines 1 and 10; `fed.ind.form_8863` applies the MAGI phase-out, the refundable 40%
+  (Form 1040 line 29, barred under 24 when asked), the $10,000 lifetime learning limit and the Credit Limit
+  Worksheet, after the dependent care credit and before the saver's credit. Married filing separately, nonresident
+  aliens, someone else's dependent and (2026) no valid SSN get no credit. 146/146 benchmark cases; 325 tests pass.

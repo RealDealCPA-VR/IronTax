@@ -1402,5 +1402,77 @@
   "text_sha256": "1f07f95bad949ac4f1f5b8b9523816b94d1d702a89aa5c40dce1e26a145f6a03",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8863-2024",
+  "title": "2024 Form 8863, Education Credits",
+  "url": "https://www.irs.gov/pub/irs-prior/f8863--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "71644cc3a12e89dec7f52d6fe89093cb1b4f77cb83c5c692241d3183ed3a4998",
+  "original_bytes": 118839,
+  "file": "irs-f8863-2024.txt",
+  "text_sha256": "d27b70a1f0b17a6e65069b4a3c3bd27a1005f74616410afbbfd899ddfedb1ae9",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8863-2024",
+  "title": "2024 Instructions for Form 8863",
+  "url": "https://www.irs.gov/pub/irs-prior/i8863--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "8b0e0fa846888e3d8482d2501ca4504b9aaa176881a06a8beabd8a6d370b0be7",
+  "original_bytes": 205035,
+  "file": "irs-i8863-2024.txt",
+  "text_sha256": "6682e7d4a5b96085b1b23b8705b7c10297df9fea88718553052c56e02a9f311d",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8863-2025",
+  "title": "2025 Form 8863, Education Credits",
+  "url": "https://www.irs.gov/pub/irs-prior/f8863--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "a251a1cfbd613d5dd81646b276b1cc3562d7efb8bed969491eada7c8eb0d8e00",
+  "original_bytes": 111888,
+  "file": "irs-f8863-2025.txt",
+  "text_sha256": "29193e8c7ba62eeb4fa9349040e85ee2bfc3c67b5571747dcb93868486954aa2",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8863-2025",
+  "title": "2025 Instructions for Form 8863",
+  "url": "https://www.irs.gov/pub/irs-prior/i8863--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "195cfd5e93892f0db4162c5b8882236c4d27b26e2934ed99493743ceccf9ea29",
+  "original_bytes": 187153,
+  "file": "irs-i8863-2025.txt",
+  "text_sha256": "f14729ddb760e3a4689aaa88de6c67d36bf79a4a4670fd0cdc91e90658b40a34",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8863-2026-draft",
+  "title": "2026 Form 8863 (IRS early-release DRAFT, not for filing)",
+  "url": "https://www.irs.gov/pub/irs-dft/f8863--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "b037225d76b74a73740398c3ea757d2cde892d4fc1cfe65da35659de8bbddd90",
+  "original_bytes": 225062,
+  "file": "irs-f8863-2026-draft.txt",
+  "text_sha256": "b347bc5750b8dffe9b08a1db67fea6c2e63b034e6b8997ecc884a75db36246f4",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8863-2026-draft",
+  "title": "2026 Instructions for Form 8863 (IRS early-release DRAFT, not for filing)",
+  "url": "https://www.irs.gov/pub/irs-dft/i8863--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745",
+  "original_bytes": 363054,
+  "file": "irs-i8863-2026-draft.txt",
+  "text_sha256": "e05e2ecc50dd33f08188b769ab15c43ebe727d824b496e1b443c140b4ead5e88",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

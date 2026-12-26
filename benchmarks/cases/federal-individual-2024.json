@@ -1197,6 +1197,28 @@
         "kind": "worked",
         "derivation": "Form 2441 (2024) Part III: line 12 = 6,000; line 15 = 6,000; line 16 = 6,000; line 17 = 6,000; lines 18-19 = 50,000; line 20 = 6,000; line 21 = 5,000; line 25 = 5,000; line 26 = 1,000 taxable (Form 1040 line 1e, not already in wages), so AGI = 51,000. Line 27 = 3,000; line 28 = 5,000; line 29 = 3,000 - 5,000 is zero or less: no credit."
       }
+    },
+    {
+      "id": "education-aotc-phaseout-mfj-2024",
+      "category": "edge",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 170000,
+        "aotc_line1": 2250,
+        "aotc_refundable_barred": false
+      },
+      "expect": {
+        "values": {
+          "refundable_aotc": 450,
+          "education_credit": 675,
+          "total_tax": 20407
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8863 (2024), one student with $3,000 of expenses: line 27 = 3,000; line 28 = 1,000; line 29 = 250; line 30 = 2,250 = line 1. Line 2 = 180,000; line 3 = 170,000; line 4 = 10,000; line 5 = 20,000; line 6 = 0.500; line 7 = 1,125; line 8 = 450 (40%); line 9 = 675. Credit Limit Worksheet: tax on 140,800 (170,000 - 29,200) by the 2024 Tax Computation Worksheet, married filing jointly: 140,800 x 22% - 9,894 = 21,082; line 7 = 675. Total tax 21,082 - 675 = 20,407."
+      }
     }
   ]
 }

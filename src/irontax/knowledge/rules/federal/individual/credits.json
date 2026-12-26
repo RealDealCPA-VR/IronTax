@@ -69,6 +69,43 @@
     "outputs": ["dc_wages_added", "dc_line15", "dc_line25", "dc_line26", "dc_earned_before_benefits", "dc_spouse_earned"]
   },
   {
+    "id": "fed.ind.form_8863",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Education credits: refundable American opportunity credit and the credit before the tax limit (Form 8863 Parts I-II)",
+    "jurisdiction": "US",
+    "years": [2024, 2026],
+    "authorities": ["f8863-2024", "f8863-2025", "f8863-2026", "i8863-2024", "i8863-2025", "i8863-2026"],
+    "forms": ["Form 8863, Parts I and II", "Form 1040, line 29"],
+    "notes": "Line 1 and line 10 come from Part III, one per student: give the case a 'students' list (irontax.form8863) or state them. MAGI is AGI plus the excluded foreign and Puerto Rico income (magi_additions). Nobody may claim an education credit when married filing separately, as a nonresident alien without the election, or when claimed as someone else's dependent. From 2026 you (or one spouse on a joint return) need a valid SSN.",
+    "inputs": {
+      "aotc_line1": {"type": "money", "default": 0, "assumption": "No American opportunity credit (Form 8863 line 1)", "description": "Form 8863 line 1: total of Part III line 30 for every student claimed for the American opportunity credit"},
+      "llc_line10": {"type": "money", "default": 0, "assumption": "No lifetime learning credit expenses (Form 8863 line 10)", "description": "Form 8863 line 10: total of Part III line 31 (adjusted qualified education expenses of lifetime learning credit students)"},
+      "aotc_refundable_barred": {"type": "bool", "description": "Form 8863 line 7 box: you were under 24 at the end of the year and the instructions' conditions apply (under 18; or 18, or a full-time student under 24, with earned income less than half your support; a parent alive; not filing jointly), so no part of the American opportunity credit is refundable"},
+      "claimed_as_dependent_by_another": {"type": "bool", "description": "Someone else claims you as a dependent on their return (then you cannot claim an education credit)"},
+      "education_valid_ssn": {"type": "bool", "description": "From 2026: you (or either spouse on a joint return) have an SSN valid for employment issued by the return's due date"}
+    },
+    "params": {
+      "edu_magi_limit": {"authority": ["f8863-2024", "f8863-2025", "f8863-2026"], "by_year": {"2024": {"mfj": 180000, "other": 90000}, "2025": {"mfj": 180000, "other": 90000}, "2026": {"mfj": 180000, "other": 90000}}},
+      "edu_phase_range": {"authority": ["f8863-2024", "f8863-2025", "f8863-2026"], "by_year": {"2024": {"mfj": 20000, "other": 10000}, "2025": {"mfj": 20000, "other": 10000}, "2026": {"mfj": 20000, "other": 10000}}},
+      "edu_ssn_required": {"authority": ["i8863-2024", "i8863-2025", "i8863-2026"], "by_year": {"2024": false, "2025": false, "2026": true}}
+    },
+    "steps": [
+      {"name": "edu_any", "expr": "aotc_line1 + llc_line10 > 0"},
+      {"name": "edu_allowed", "expr": "edu_any and not (filing_status == 'mfs' or nonresident_alien or (can_be_claimed_as_dependent and claimed_as_dependent_by_another) or (edu_ssn_required and not education_valid_ssn))", "line": "Instructions, Who cannot claim a credit (and the 2026 identification requirement)", "authority": ["i8863-2024", "i8863-2025", "i8863-2026"]},
+      {"name": "edu_bucket", "expr": "'mfj' if filing_status == 'mfj' else 'other'"},
+      {"name": "edu_line4", "expr": "max(0, edu_magi_limit[edu_bucket] - (agi + magi_additions))", "line": "Form 8863, lines 2-4 and 13-15", "authority": ["f8863-2024", "f8863-2025", "f8863-2026"]},
+      {"name": "edu_line6", "expr": "1 if edu_line4 >= edu_phase_range[edu_bucket] else round_to(edu_line4 / edu_phase_range[edu_bucket], 3)", "line": "Form 8863, lines 5-6 and 16-17", "authority": ["f8863-2024", "f8863-2025", "f8863-2026"]},
+      {"name": "edu_line7", "expr": "round_cents(aotc_line1 * edu_line6) if edu_allowed else 0", "line": "Form 8863, line 7", "authority": ["f8863-2024", "f8863-2025", "f8863-2026"]},
+      {"name": "refundable_aotc", "expr": "0 if edu_line7 == 0 or aotc_refundable_barred else round_cents(edu_line7 * 0.40)", "line": "Form 8863, line 8; Form 1040, line 29", "authority": ["f8863-2024", "f8863-2025", "f8863-2026", "i8863-2024", "i8863-2025", "i8863-2026"]},
+      {"name": "edu_line9", "expr": "edu_line7 - refundable_aotc", "line": "Form 8863, line 9", "authority": ["f8863-2024", "f8863-2025", "f8863-2026"]},
+      {"name": "edu_line18", "expr": "round_cents(min(llc_line10, 10000) * 0.20 * edu_line6) if edu_allowed else 0", "line": "Form 8863, lines 10-18", "authority": ["f8863-2024", "f8863-2025", "f8863-2026"]},
+      {"name": "edu_clw3", "expr": "edu_line18 + edu_line9", "line": "Form 8863 Credit Limit Worksheet, lines 1-3", "authority": ["i8863-2024", "i8863-2025", "i8863-2026"]}
+    ],
+    "outputs": ["refundable_aotc", "edu_clw3"]
+  },
+  {
     "id": "fed.ind.form_8880",
     "version": "1.0.0",
     "status": "validated",
@@ -103,21 +140,22 @@
   },
   {
     "id": "fed.ind.schedule_3_credits",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Nonrefundable credits IronTax computes on Schedule 3, in form order, each limited by tax",
     "jurisdiction": "US",
     "years": [2024, 2026],
-    "authorities": ["f2441-2024", "f2441-2025", "f2441-2026", "f8880-2024", "f8880-2025", "f8880-2026", "f1040-2024", "f1040-2025", "f1040-2026"],
-    "forms": ["Schedule 3 (Form 1040), lines 2 and 4", "Form 2441, lines 10-11", "Form 8880, lines 11-12"],
+    "authorities": ["f2441-2024", "f2441-2025", "f2441-2026", "f8880-2024", "f8880-2025", "f8880-2026", "i8863-2024", "i8863-2025", "i8863-2026", "f1040-2024", "f1040-2025", "f1040-2026"],
+    "forms": ["Schedule 3 (Form 1040), lines 2-4", "Form 2441, lines 10-11", "Form 8863, line 19", "Form 8880, lines 11-12"],
     "notes": "Credit limits start from Form 1040 line 18 (regular tax; line 17 is not computed and is guarded). Schedule 3 credits given as one stated amount (schedule3_nonrefundable_credits) are taken before the computed ones; guard fed.ind.guard.schedule_3_credit_order flags when that order could change a limit.",
     "steps": [
       {"name": "s3_tax_after_other_credits", "expr": "max(0, regular_tax - schedule3_nonrefundable_credits)", "line": "Credit limit worksheets (Form 2441, Form 8880), lines 1-3"},
       {"name": "dependent_care_credit", "expr": "min(dc_line9c, s3_tax_after_other_credits)", "line": "Form 2441, lines 10-11; Schedule 3, line 2", "authority": ["f2441-2024", "f2441-2025", "f2441-2026", "i2441-2024", "i2441-2025", "i2441-2026"]},
-      {"name": "savers_credit", "expr": "min(saver_line10, max(0, s3_tax_after_other_credits - dependent_care_credit))", "line": "Form 8880, lines 11-12; Schedule 3, line 4", "authority": ["f8880-2024", "f8880-2025", "f8880-2026"]},
-      {"name": "schedule3_computed_credits", "expr": "dependent_care_credit + savers_credit", "line": "Schedule 3, lines 1-7 computed by IronTax"}
+      {"name": "education_credit", "expr": "min(edu_clw3, max(0, s3_tax_after_other_credits - dependent_care_credit))", "line": "Form 8863 Credit Limit Worksheet, lines 4-7; line 19; Schedule 3, line 3", "authority": ["i8863-2024", "i8863-2025", "i8863-2026"]},
+      {"name": "savers_credit", "expr": "min(saver_line10, max(0, s3_tax_after_other_credits - dependent_care_credit - education_credit))", "line": "Form 8880, lines 11-12; Schedule 3, line 4", "authority": ["f8880-2024", "f8880-2025", "f8880-2026"]},
+      {"name": "schedule3_computed_credits", "expr": "dependent_care_credit + education_credit + savers_credit", "line": "Schedule 3, lines 1-7 computed by IronTax"}
     ],
-    "outputs": ["dependent_care_credit", "savers_credit", "schedule3_computed_credits", "s3_tax_after_other_credits"]
+    "outputs": ["dependent_care_credit", "education_credit", "savers_credit", "schedule3_computed_credits", "s3_tax_after_other_credits"]
   }
 ]

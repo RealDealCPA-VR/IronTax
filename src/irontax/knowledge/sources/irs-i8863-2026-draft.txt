@@ -1,0 +1,701 @@
+Note: The draft you are looking for begins on the next page.
+
+           Caution: DRAFT—NOT FOR FILING
+
+This is an early release draft of an IRS tax form, instructions, or publication, which the IRS is
+providing for your information. Do not file draft forms. We incorporate all significant changes to
+forms posted with this coversheet.
+
+However, unexpected issues occasionally arise, or legislation is passed—in this case, we will post a
+new draft of the form to alert users that changes were made to the previously posted draft. Thus, there
+are never any changes to the last posted draft of the form and the final revision of the form. Forms and
+instructions are subject to OMB approval before they can be officially released, so we post drafts of
+them until they are approved. Drafts of instructions and publications usually have some additional
+changes before their final release. Early release drafts are posted at IRS.gov/DraftForms and remain
+there after the final release is posted at IRS.gov/LatestForms. Also see IRS.gov/Forms.
+
+Most forms and publications have a page on IRS.gov: IRS.gov/Form1040 for Form 1040;
+IRS.gov/Pub501 for Pub. 501; IRS.gov/W4 for Form W-4; and IRS.gov/ScheduleA for Schedule A
+(Form 1040), for example, and similarly for other forms, publications, and schedules for Form 1040.
+When typing in a link, type it into the address bar of your browser, not a Search box on IRS.gov.
+
+If you wish, you can submit comments to the IRS about draft or final forms, instructions, or
+publications at IRS.gov/FormsComments. Include "NTF" followed by the form or publication number
+(for example, "NTF1040", "NTFW4", "NTF501", etc.) in the body of the message to route your
+message properly. We cannot respond to all comments due to the high volume we receive and may
+not be able to consider many suggestions until the subsequent revision of the product, but we will
+review each "NTF" message.
+
+If you have comments on reducing paperwork and respondent (filer) burden, with respect to draft or
+final forms, please respond to the relevant information collection through the Federal Register
+process; for more information, click here.
+       2026TREASURY/IRS AND OMB USE ONLY DRAFT
+
+       Instructions for Form 8863
+
+       Education Credits (American Opportunity and Lifetime Learning Credits)
+
+DRAFT  Section references are to the Internal Revenue Code             example, if the institution is otherwise required to furnish   DRAFT
+       unless otherwise noted.                                         the Form 1098-T and doesn’t furnish it or refuses to do so)
+                                                                       and you take the following required steps: After February
+       Future Developments                                             1, 2027 (January 31 falls on a Sunday), but before you
+                                                                       file the return, you or the student must request that the
+       For the latest information about developments related           educational institution furnish a Form 1098-T. You must
+       to Form 8863 and its instructions, such as legislation          fully cooperate with the educational institution’s efforts to
+       enacted after they were published, go to IRS.gov/               gather the information needed to furnish the Form 1098-T.
+       Form8863.                                                       You must also otherwise qualify for the benefit, be able
+                                                                       to demonstrate that you (or a dependent) were enrolled
+       What’s New                                                      at an eligible educational institution, and substantiate the
+                                                                       payment of qualified tuition and related expenses.
+       Identification requirement. Beginning in tax year 2026,
+       you must have a valid social security number (SSN)                 The amount of qualified tuition and related expenses
+       to claim the American opportunity credit or the lifetime        reported on Form 1098-T may not reflect the total amount
+       learning credit. If you are filing a joint return, only one     of the qualified tuition and related expenses paid during
+       spouse must have a valid SSN. When the student for              the year for which you may claim an education tax credit.
+       whom qualified education expenses were paid is your             You may include qualified tuition and related expenses
+       dependent, the student must also have a valid SSN to            that are not reported on Form 1098-T when claiming one
+       qualify for the credit. See Identification requirement, later,  of the related credits if you can substantiate payment
+       for more information.                                           of these expenses. You may not include expenses paid
+                                                                       on the Form 1098-T that have been paid by qualified
+       Reminders                                                       scholarships, including those that were not processed by
+                                                                       the universities.
+       Limits on modified adjusted gross income (MAGI).
+       The lifetime learning credit and the American opportunity       Caution: To claim the American opportunity credit,
+       credit MAGI limits are $180,000 if you’re married filing        you must provide the educational institution’s employer
+       jointly ($90,000 if you’re filing single, head of household,    identification number (EIN) on your Form 8863. You
+       or qualifying surviving spouse). See Table 1 and the            should be able to get this information from Form 1098-T or
+       instructions for line 3 or line 14.                             the educational institution.
+
+       Form 1098-T requirement. To be eligible to claim the            Ban on claiming the American opportunity credit. If
+       American opportunity credit or the lifetime learning credit,    you claim the American opportunity credit even though
+       the law requires a taxpayer (or a dependent) to have            you’re not eligible, you may be banned from claiming the
+       received Form 1098-T, Tuition Statement, from an eligible       credit depending on your conduct. See Caution under
+       educational institution, whether domestic or foreign.           American Opportunity Credit, later.
+
+          However, you may claim one of these education                Form 8862 may be required. If your American
+       benefits if the student doesn’t receive a Form 1098-T           opportunity credit was denied or reduced for any reason
+       because the student’s educational institution isn’t required    other than a math or clerical error for any tax year
+       to furnish a Form 1098-T to the student under existing          beginning after 2015, you must attach a completed
+       rules (for example, if the student is a qualified nonresident   Form 8862, Information To Claim Certain Credits After
+       alien, has certain qualified education expenses paid            Disallowance, to your tax return for the next tax year
+       entirely with scholarships, has certain qualified education     for which you claim the credit. See Form 8862 and its
+       expenses paid under a formal billing arrangement, or is         instructions for details.
+       enrolled only in courses for which no academic credit
+       is awarded). If a student’s educational institution isn’t       General Instructions
+       required to provide a Form 1098-T to the student, you
+       may claim one of these education benefits without a Form        Purpose of Form
+       1098-T if you otherwise qualify, can demonstrate that you
+       (or a dependent) were enrolled at an eligible educational       Use Form 8863 to figure and claim your education
+       institution, and can substantiate the payment of qualified      credits, which are based on adjusted qualified education
+       tuition and related expenses.                                   expenses paid to an eligible educational institution
+                                                                       (postsecondary). For 2026, there are two education
+          You may also claim one of these educational benefits         credits.
+       if the student attended an eligible educational institution
+       required to furnish Form 1098-T but the student doesn’t         • The American opportunity credit, part of which may be
+       receive Form 1098-T before you file your tax return (for
+                                                                       refundable.
+
+       Sep 11, 2026        Instructions for Form 8863 (2026) Catalog Number 53002G
+                     Department of the Treasury Internal Revenue Service www.irs.gov
+       TREASURY/IRS AND OMB USE ONLY DRAFT
+
+       • The lifetime learning credit, which is nonrefundable.            Both of these credits have different rules that can affect
+                                                                       your eligibility to claim a specific credit. These differences
+          A refundable credit can give you a refund when the           are shown in Table 1.
+       credit is more than the tax you owe, even if you aren’t
+       required to file a tax return. A nonrefundable credit can
+       reduce your tax, but any excess isn’t refunded to you.
+
+       Table 1. Comparison of Education Credits for 2026
+
+       Caution: You can claim both the American opportunity credit and the lifetime learning credit on the same
+       return, but not for the same student.
+
+                            American opportunity credit                    Lifetime learning credit
+
+       Maximum credit       Up to $2,500 credit per eligible student       Up to $2,000 credit per return
+       Limit on MAGI
+                            $180,000 if married filing jointly;            $180,000 if married filing jointly;
+       Refundable or        $90,000 if single, head of household, or       $90,000 if single, head of household, or
+       nonrefundable        qualifying surviving spouse                    qualifying surviving spouse
+       Number of years
+       of postsecondary     40% of credit may be refundable; the rest is Nonrefundable—credit limited to the amount
+       education            nonrefundable                                  of tax you must pay on your taxable income
+       Number of tax years
+       credit available     Available ONLY if the student had not          Available for all years of postsecondary
+       Type of program      completed the first 4 years of postsecondary education and for courses to acquire or
+       required             education before 2026                          improve job skills
+       Number of courses
+                            Available ONLY for 4 tax years per eligible    Available for an unlimited number of tax years
+       Felony drug          student
+       conviction
+DRAFT  Qualified expenses   Student must be pursuing a program leading Student doesn’t need to be pursuing a                                   DRAFT
+                            to a degree or other recognized education      program leading to a degree or other
+       Payments for         credential                                     recognized education credential
+       academic periods
+       SSN needed before    Student must be enrolled at least half-time    Available for one or more courses
+       filing due date      for at least one academic period beginning
+       Educational          during 2026 (or the first 3 months of 2027 if
+       institution’s EIN    the qualified expenses were paid in 2026)
+
+                            As of the end of 2026, the student had not     Felony drug convictions don’t make the
+                            been convicted of a felony for possessing or   student ineligible
+                            distributing a controlled substance
+
+                            Tuition, required enrollment fees, and course  Tuition and required enrollment fees
+                            materials that the student needs for a course  (including amounts required to be paid to the
+                            of study whether or not the materials are      institution for course-related books, supplies,
+                            bought at the educational institution as a     and equipment)
+                            condition of enrollment or attendance
+
+                            Payments made in 2026 for academic periods beginning in 2026 or beginning in the first 3
+                            months of 2027
+
+                            You (or your spouse if filing jointly) and the student (if your dependent) must have been
+                            issued valid SSNs before the due date of your 2026 return, including extensions
+
+                            You must provide the educational institution’s Educational institution’s EIN is not required
+                            EIN on your Form 8863                          on your Form 8863
+
+       Who Can Claim an Education Credit                               Security Administration before the due date of your 2026
+                                                                       return (including extensions).
+       You may be able to claim an education credit if you
+       and the student meet the identification requirement and            If the student for whom expenses were paid is a
+       you, your spouse, or a dependent you claim on your tax          dependent (not you or your spouse), the student must
+       return was a student enrolled at or attending an eligible       also have a valid SSN issued before the due date of your
+       educational institution. For 2026, the credits are based on     2026 return (including extensions).
+       the amount of adjusted qualified education expenses paid
+       for the student in 2026 for academic periods beginning in       Tip: Only one spouse on a joint return is required to have
+       2026 or beginning in the first 3 months of 2027.                a valid SSN to claim an education credit. This is true
+                                                                       even when one spouse on a joint return is the student for
+       Identification requirement. To claim an education               whom qualified education expenses were paid and does
+       credit, you must have a valid SSN (defined next). If you        not have a valid SSN.
+       are filing a joint return, only one spouse is required to have
+       a valid SSN to be eligible to claim an education credit.        Academic period. An academic period is any quarter,
+                                                                       semester, trimester, or other period of study as reasonably
+          A valid SSN to claim an education credit is one that         determined by an eligible educational institution. If an
+       is valid for employment and that is issued by the Social        eligible educational institution uses credit hours or clock
+                                                                       hours and doesn’t have academic terms, each payment
+       2
+                                                                                                            Instructions for Form 8863 (2026)
+       TREASURY/IRS AND OMB USE ONLY DRAFT
+
+       period may be treated as an academic period. For details,      credit if your MAGI is $90,000 or more ($180,000 or more
+       see Academic period in chapters 2 and 3 of Pub. 970.           if you file a joint return).
+
+DRAFT  Who can claim a dependent’s expenses. If a student             Tip: If you can choose between using a student’s                DRAFT
+       is claimed as a dependent on another person’s tax return,      adjusted qualified education expenses for the American
+       all qualified education expenses of the student are treated    opportunity credit or the lifetime learning credit, the
+       as having been paid by that person. Therefore, only that       American opportunity credit will always be greater than the
+       person can claim an education credit for the student. If a     lifetime learning credit.
+       student isn’t claimed as a dependent on another person’s
+       tax return, only the student can claim the credit.             Student qualifications. Generally, you can claim the
+                                                                      American opportunity credit for a student on a 2026 tax
+       Expenses paid by a third party. Qualified education            return only if all of the following seven requirements are
+       expenses paid on behalf of the student by someone other        met.
+       than the student (such as a relative) are treated as paid by
+       the student. However, qualified education expenses paid           1. As of the beginning of 2026, the student had
+       (or treated as paid) by a student who is claimed as a          not completed the first 4 years of postsecondary
+       dependent on your tax return are treated as paid by you.       education (generally, the freshman through senior years
+       Therefore, you’re treated as having paid expenses that         of college), as determined by the eligible educational
+       were paid by the third party. For more information and an      institution. For this purpose, don’t include academic credit
+       example, see Who Can Claim a Dependent’s Expenses?             awarded solely because of the student’s performance on
+       in chapters 2 and 3 of Pub. 970.                               proficiency examinations.
+
+       Who cannot claim a credit. You cannot claim an                    2. The American opportunity credit has not been
+       education credit on a 2026 tax return if any of the following  claimed (by you or anyone else) for this student for any
+       apply.                                                         4 tax years before 2026. If the American opportunity credit
+                                                                      has been claimed for this student for any 3 or fewer tax
+          1. You’re claimed as a dependent on another person’s        years before 2026, this requirement is met.
+       tax return, such as your parent’s return.
+                                                                         Example 1. Sharon was eligible for the American
+          2. Your filing status is married filing separately.         opportunity credit for 2020, 2021, 2023, and 2025.
+                                                                      Sharon’s parents claimed the American opportunity credit
+          3. You (or your spouse) were a nonresident alien for        for her on their 2020, 2021, and 2023 tax returns. Sharon
+       any part of 2026 and didn’t elect to be treated as a           claimed the American opportunity credit on her own 2025
+       resident alien for tax purposes.                               tax return. The American opportunity credit has been
+                                                                      claimed for Sharon for 4 tax years before 2026. Therefore,
+          4. Your MAGI is $180,000 or more if married filing          the American opportunity credit cannot be claimed for
+       jointly, or $90,000 or more if single, head of household,      Sharon for 2026. If Sharon files Form 8863 for 2026, she
+       or qualifying surviving spouse with dependent child.           would check “Yes” on line 23 and would be eligible to
+                                                                      claim only the lifetime learning credit if she meets all other
+          5. You (or your spouse if filing jointly) and the student   requirements.
+       (if the student is a dependent on your tax return) have not
+       been issued valid SSNs before the due date of your 2026           Example 2. Wilbert was eligible for the American
+       return (including extensions).                                 opportunity credit for 2022, 2023, 2024, and 2026.
+                                                                      Wilbert’s parents claimed the American opportunity credit
+          Generally, your MAGI is the amount on your Form 1040        for Wilbert on their tax returns for 2022, 2023, and 2024.
+       or 1040-SR, line 11a. However, if you’re filing Form 2555,     No one claimed an American opportunity credit for Wilbert
+       Foreign Earned Income; or filing Form 4563, Exclusion of       for any other tax year. The American opportunity credit
+       Income for Bona Fide Residents of American Samoa; or           has been claimed for Wilbert for only 3 tax years before
+       excluding income from Puerto Rico, add to the amount           2026. Therefore, Wilbert meets the second requirement to
+       on your Form 1040 or 1040-SR, line 11a, the amount of          be eligible for the American opportunity credit. If Wilbert
+       income you excluded. For details, see Pub. 970.                files Form 8863 for 2026, he would check “No” on line 23.
+                                                                      If Wilbert meets all of the other requirements, he is eligible
+       American Opportunity Credit                                    for the American opportunity credit.
+
+       Caution: Don’t claim the American opportunity credit for          3. For at least one academic period beginning or
+       2 years after there was a final determination that your        treated as beginning (see next) in 2026, the student both:
+       claim was due to reckless or intentional disregard of the
+       rules or 10 years after there was a final determination that          a. Was enrolled in a program that leads to a degree,
+       your claim was due to fraud. If you disagree with the final    certificate, or other recognized educational credential; and
+       determination, see the Instructions for Form 8862.
+                                                                             b. Carried at least one-half the normal full-time
+          You may be able to claim a credit of up to $2,500           workload for his or her course of study.
+       for adjusted qualified education expenses (defined later)
+       paid for each student who qualifies for the American              The standard for what is half of the normal full-time
+       opportunity credit. This credit equals 100% of the first       workload is determined by each eligible educational
+       $2,000 and 25% of the next $2,000 of adjusted qualified        institution. However, the standard may not be lower than
+       education expenses paid for each eligible student. The         any of those established by the U.S. Department of
+       amount of your credit is gradually reduced (phased out)        Education under the Higher Education Act of 1965.
+       if your MAGI is between $80,000 and $90,000 ($160,000
+       and $180,000 if you file a joint return). You cannot claim a      For 2026, you must treat an academic period beginning
+                                                                      in the first 3 months of 2027 as if it began in 2026 if
+
+       Instructions for Form 8863 (2026)                              3
+          TREASURY/IRS AND OMB USE ONLY DRAFT
+
+DRAFT  qualified education expenses for the student were paid in       not the materials are purchased from the educational           DRAFT
+       2026 for that academic period. See Prepaid Expenses,            institution as a condition of enrollment or attendance.
+       later.
+                                                                       • Lifetime learning credit: Qualified education expenses
+          Example. You enroll on a full-time basis in a degree
+       program for the 2027 spring semester, which begins in           include amounts paid for books, supplies, and equipment
+       January 2027. You pay your tuition for the 2027 spring          only if required to be paid to the institution as a condition
+       semester in December 2026. Because the tuition you paid         of enrollment or attendance.
+       in 2026 relates to an academic period that begins in the
+       first 3 months of 2027, your eligibility to claim an American      Qualified education expenses include nonacademic
+       opportunity credit in 2026 is determined as if the 2027         fees, such as student activity fees, athletic fees, or other
+       spring semester began in 2026. Therefore, you satisfy this      expenses unrelated to the academic course of instruction,
+       third requirement.                                              only if the fee must be paid to the institution as a
+                                                                       condition of enrollment or attendance. However, fees for
+          4. As of the end of 2026, the student had not been           personal expenses (described below) are never qualified
+       convicted of a federal or state felony for possessing or        education expenses.
+       distributing a controlled substance.
+                                                                          Qualified education expenses don’t include amounts
+          5. You (or your spouse if filing jointly) and the student    paid for the following.
+       (if the student is a dependent on your tax return) must
+       have been issued valid SSNs before the due date of your         • Personal expenses. This means room and board,
+       2026 return (including extensions).
+                                                                       insurance, medical expenses (including student health
+          6. The student received Form 1098-T from the                 fees), transportation, and other similar personal, living, or
+       educational institution for 2026 or you followed the            family expenses.
+       procedures under Form 1098-T requirement, earlier.
+                                                                       • Any course or other education involving sports, games,
+          7. You must provide the educational institution’s EIN
+       on your Form 8863.                                              or hobbies, or any noncredit course, unless such course
+                                                                       or other education is part of the student’s degree program
+       Tip: If the requirements above aren’t met for any student,      or (for the lifetime learning credit only) helps the student
+       you cannot claim the American opportunity credit for that       acquire or improve job skills.
+       student. You may be able to claim the lifetime learning
+       credit for part or all of that student’s qualified education       You may receive Form 1098-T from the institution
+       expenses instead if certain requirements are met.               reporting payments received in 2026 (box 1). However,
+                                                                       the amount in box 1 of Form 1098-T may be different
+       Lifetime Learning Credit                                        from the amount you paid (or are treated as having paid).
+                                                                       In completing Form 8863, use only the amounts you
+       The lifetime learning credit equals 20% of adjusted             actually paid (plus any amounts you’re treated as having
+       qualified education expenses (defined later), up to a           paid) in 2026 (reduced, as necessary, as described
+       maximum of $10,000 of adjusted qualified education              under Adjusted Qualified Education Expenses, later). See
+       expenses per return. Therefore, the maximum lifetime            chapters 2 and 3 of Pub. 970 for more information on Form
+       learning credit you can claim on your return for the year       1098-T.
+       is $2,000, regardless of the number of students for whom
+       you paid qualified education expenses. The amount of               Qualified education expenses paid on behalf of the
+       your credit is gradually reduced (phased out) if your MAGI      student by someone other than the student (such as a
+       is between $80,000 and $90,000 ($160,000 and $180,000           relative) are treated as paid by the student. Qualified
+       if you file a joint return). You cannot claim a credit if your  education expenses paid (or treated as paid) by a student
+       MAGI is $90,000 or more ($180,000 or more if you file a         who is claimed as a dependent on your tax return are
+       joint return).                                                  treated as paid by you.
+
+       Caution: You cannot claim the lifetime learning credit for         If you or the student takes a deduction for higher
+       any student if you claim the American opportunity credit        education expenses, such as on Schedule C (Form 1040),
+       for that student for the same tax year.                         you cannot use those same expenses in your qualified
+                                                                       education expenses when figuring your education credits.
+       Qualified Education Expenses
+                                                                       Caution: Any qualified expenses used to figure the
+       Generally, qualified education expenses are amounts paid        education credits cannot be taken into account in
+       in 2026 for tuition and fees required for the student’s         determining the amount of a distribution from a Coverdell
+       enrollment or attendance at an eligible educational             education savings account (ESA) or a qualified tuition
+       institution. It doesn’t matter whether the expenses were        program (QTP) (section 529 plan) that is excluded from
+       paid in cash, by check, by credit or debit card, or with        gross income. See chapters 6 and 7 of Pub. 970 for more
+       borrowed funds.                                                 information.
+
+          For course-related books, supplies, and equipment,           Prepaid Expenses
+       only certain expenses qualify.
+                                                                       Qualified education expenses paid in 2026 for an
+       • American opportunity credit: Qualified education              academic period that begins in the first 3 months of 2027
+                                                                       can be used in figuring an education credit for 2026 only.
+       expenses include amounts paid for tuition, fees, and            For example, if you pay $2,000 in December 2026 for
+       course materials, which include books, supplies, and            qualified tuition for the 2027 winter quarter that begins
+       equipment needed for a course of study, whether or              in January 2027, you can use that $2,000 in figuring an
+                                                                       education credit for 2026 only (if you meet all the other
+                                                                       requirements).
+
+       4                                                               Instructions for Form 8863 (2026)
+       TREASURY/IRS AND OMB USE ONLY DRAFT
+
+DRAFT  Caution: You cannot use any amount you paid in 2025 or         be used for expenses other than qualified education            DRAFT
+       2027 to figure the qualified education expenses you use to     expenses (such as room and board).
+       figure your 2026 education credit(s).
+                                                                         The fact that the educational institution applies the
+       Adjusted Qualified Education                                   scholarship or fellowship grant to qualified education
+                                                                      expenses (such as tuition and related fees) doesn’t
+       Expenses                                                       prevent the student from choosing to apply certain
+                                                                      scholarships or fellowship grants to other expenses (such
+       For each student, reduce the qualified education               as room and board). By choosing to do so, the student
+       expenses paid in 2026 by or on behalf of that student          will include the part applied to other expenses (such as
+       under the following rules. The result is the amount of         room and board) in gross income and may be required
+       adjusted qualified education expenses for each student.        to file a tax return. However, this allows payments made
+                                                                      in cash, by check, by credit or debit card, or with
+       Tax-free educational assistance. For tax-free                  borrowed funds, such as a student loan, to be applied
+       educational assistance received in 2026, reduce the            to qualified education expenses. These payments, unlike
+       qualified education expenses for each academic period          certain scholarships or fellowship grants, won’t reduce
+       by the amount of tax-free educational assistance allocable     the qualified education expenses available to figure an
+       to that academic period. See Academic period, earlier.         education credit. The result is generally a larger education
+                                                                      credit that reduces your total tax or increases your tax
+          Tax-free educational assistance includes:                   refund.
+
+          1. The tax-free part of any scholarship or fellowship          Example 1. Last year, your child graduated from high
+       grant (including Pell grants);                                 school and enrolled in college for the fall semester. You
+                                                                      and your child meet all other requirements to claim the
+          2. The tax-free part of any employer-provided               American opportunity credit, and you need to determine
+       educational assistance;                                        adjusted qualified education expenses to figure the credit.
+
+          3. Veterans’ educational assistance; and                       Your child has $5,000 of qualified education expenses
+                                                                      and $4,000 of room and board. Your child received a
+          4. Any other educational assistance that is excludable      $5,000 Pell grant and took out a $2,750 student loan
+       from gross income (tax free), other than as a gift, bequest,   to pay these expenses. You paid the remaining $1,250.
+       devise, or inheritance.                                        The Pell grant by its terms may be used for any of these
+                                                                      expenses.
+       Tip: You may be able to increase the combined value of
+       an education credit if the student includes some or all of        If you and your child choose to apply the Pell grant
+       a scholarship or fellowship grant in income in the year it is  to the qualified education expenses, it will qualify as
+       received.                                                      a tax-free scholarship under the rules discussed in
+                                                                      chapter 1 of Pub. 970. Your child won’t include any part
+          Generally, any scholarship or fellowship grant is           of the Pell grant in gross income. After reducing qualified
+       treated as tax-free educational assistance. However, a         education expenses by the tax-free scholarship, you will
+       scholarship or fellowship grant isn’t treated as tax-free      have $0 ($5,000 − $5,000) of adjusted qualified education
+       educational assistance to the extent the student includes      expenses available to figure your credit. Your credit will be
+       it in gross income (the student may or may not be              $0.
+       required to file a tax return) for the year the scholarship
+       or fellowship grant is received and either:                       Example 2. The facts are the same as in Example 1.
+                                                                      If, unlike in Example 1, you and your child choose to apply
+       • The scholarship or fellowship grant (or any part of it)      only $1,000 of the Pell grant to the qualified education
+                                                                      expenses and to apply the remaining $4,000 to room and
+       must be applied (by its terms) to expenses (such as room       board, only $1,000 will qualify as a tax-free scholarship.
+       and board) other than qualified education expenses, or
+                                                                         Your child will include the $4,000 applied to room and
+       • The scholarship or fellowship grant (or any part of it)      board in gross income, and it will be treated as earned
+                                                                      income for purposes of determining whether your child is
+       may be applied (by its terms) to expenses (such as room        required to file a tax return. If the $4,000 is your child’s
+       and board) other than qualified education expenses.            only income, your child won’t be required to file a tax
+                                                                      return.
+       Caution: A student cannot choose to include in income
+       a scholarship or fellowship grant provided by an Indian           After reducing qualified education expenses by the
+       tribal government that is excluded from income under the       tax-free scholarship, you will have $4,000 ($5,000
+       Tribal General Welfare Exclusion Act of 2014 or benefits       − $1,000) of adjusted qualified education expenses
+       provided by an educational program described in section        available to figure your credit. Your refundable American
+       5.02(2)(b)(ii) of Revenue Procedure 2014-35, available at      opportunity credit will be $1,000. Your nonrefundable
+       IRS.gov/irb/2014-26_IRB#RP-2014-35.                            credit may be as much as $1,500 but depends on your
+                                                                      tax liability.
+       Coordination with Pell grants and other scholarships
+       or fellowship grants. You may be able to increase an              If you’re not otherwise required to file a tax return, you
+       education credit and reduce your total tax or increase         should file to get a refund of your $1,000 refundable credit,
+       your tax refund if the student (you, your spouse, or           but your tax liability and nonrefundable credit will be $0.
+       your dependent) chooses to include all or part of
+       certain scholarships or fellowship grants in income. The
+       scholarship or fellowship grant must be one that may
+       qualify as a tax-free scholarship under the rules discussed
+       in chapter 1 of Pub. 970. Also, the scholarship or
+       fellowship grant must be one that may (by its terms)
+
+       Instructions for Form 8863 (2026)                              5
+          TREASURY/IRS AND OMB USE ONLY DRAFT
+
+DRAFT  Note: The result may be different if your child has other        is received after you file your 2026 income tax return, you   DRAFT
+       income or if you’re the student. If you’re the student and       must recapture (repay) any excess credit. You do this by
+       you claim the earned income credit (EIC), choosing not           refiguring the amount of your adjusted qualified education
+       to apply a Pell grant to qualified education expenses            expenses for 2026 by reducing the expenses by the
+       may decrease your EIC at certain income levels by                amount of the refund or tax-free educational assistance.
+       increasing your adjusted gross income. For details and           You then refigure your education credit(s) for 2026 and
+       more examples, see Pub. 970.                                     figure the amount by which your 2026 tax liability would
+                                                                        have increased if you had claimed the refigured credit(s).
+       Tip: Unlike a scholarship or fellowship grant, a tax-free        Include that amount as an additional tax for the year the
+       distribution from a Coverdell ESA or QTP (section                refund or tax-free assistance was received.
+       529 plan) can be applied to either qualified education
+       expenses or certain other expenses (such as room and                Example. You paid $8,000 tuition and fees in
+       board) without creating a tax liability for the student. An      December 2026 for your child’s spring semester beginning
+       education credit can be claimed in the same year the             in January 2027. You filed your 2026 tax return on
+       beneficiary takes a tax-free distribution from a Coverdell       February 3, 2027, and claimed a lifetime learning credit
+       ESA or QTP, as long as the same expenses aren’t used             of $1,600 ($8,000 qualified education expense paid x 20%
+       for both benefits. For details, see chapters 6 and 7 of Pub.     (0.20)). You claimed no other tax credits. After you filed
+       970.                                                             your return, your child withdrew from two courses and you
+                                                                        received a refund of $1,400. You must refigure your 2026
+       Tax-free educational assistance treated as a refund.             lifetime learning credit using $6,600 ($8,000 qualified
+       Some tax-free educational assistance received after              education expenses − $1,400 refund). The refigured
+       2026 may be treated as a refund of qualified education           credit is $1,320 and your tax liability increased by $280.
+       expenses paid in 2026. This tax-free educational                 You must include the difference of $280 ($1,600 credit
+       assistance is any tax-free educational assistance received       originally claimed − $1,320 refigured credit) as additional
+       by you or anyone else after 2026 for qualified education         tax on your 2027 income tax return. See the instructions
+       expenses paid on behalf of a student in 2026 (or                 for your 2027 income tax return to determine where to
+       attributable to enrollment at an eligible educational            include this tax.
+       institution during 2026).
+                                                                        Tip: If you paid qualified education expenses in both
+          If this tax-free educational assistance is received after     2026 and 2027 for an academic period that begins in
+       2026 but before you file your 2026 income tax return, see        the first 3 months of 2027 and you receive tax-free
+       Refunds received after 2026 but before your income tax           educational assistance or a refund, as described above,
+       return is filed, later. If this tax-free educational assistance  you may choose to reduce the qualified education
+       is received after 2026 and after you file your 2026 income       expenses you paid in 2027 instead of reducing the
+       tax return, see Refunds received after 2026 and after your       qualified education expenses you paid in 2026.
+       income tax return is filed, later.
+                                                                        Eligible Educational Institution
+       Refunds. A refund of qualified education expenses may
+       reduce qualified education expenses for the tax year or          An eligible educational institution is generally any
+       may require you to repay (recapture) the credit that you         accredited public, nonprofit, or proprietary (private)
+       claimed in an earlier year. Some tax-free educational            college, university, vocational school, or other
+       assistance received after 2026 may be treated as a               postsecondary institution. Also, the institution must
+       refund. See Tax-free educational assistance, earlier.            be eligible to participate in a student aid program
+                                                                        administered by the Department of Education. Virtually all
+         Refunds received in 2026. For each student, figure             accredited postsecondary institutions meet this definition.
+       the adjusted qualified education expenses for 2026 by
+       adding all the qualified education expenses paid in 2026            An eligible educational institution also includes certain
+       and subtracting any refunds of those expenses received           educational institutions located outside the United States
+       from the eligible educational institution during 2026.           that are eligible to participate in a student aid program
+                                                                        administered by the Department of Education.
+         Refunds received after 2026 but before your
+       income tax return is filed. If anyone receives a refund          Tip: The educational institution should be able to tell you
+       after 2026 of qualified education expenses paid on behalf        if it is an eligible educational institution.
+       of a student in 2026 and the refund is received before you
+       file your 2026 income tax return, reduce the amount of           Additional Information
+       qualified education expenses for 2026 by the amount of
+       the refund.                                                      See chapters 2 and 3 of Pub. 970 for more information
+                                                                        about these credits.
+         Refunds received after 2026 and after your income
+       tax return is filed. If anyone receives a refund after           Specific Instructions
+       2026 of qualified education expenses paid on behalf of
+       a student in 2026 and the refund is received after you file      Caution: You must complete a separate Part III on page 2
+       your 2026 income tax return, you may need to repay some          for each individual for whom you’re claiming either credit
+       or all of the credit that you claimed. See Credit recapture      before you complete Parts I and II.
+       next.
+
+       Credit recapture. If any tax-free educational assistance
+       for the qualified education expenses paid in 2026, or any
+       refund of your qualified education expenses paid in 2026,
+
+       6                                                                Instructions for Form 8863 (2026)
+       TREASURY/IRS AND OMB USE ONLY DRAFT
+
+       Part I—Refundable American                                      If no, stop here; you do qualify to claim part of your
+       Opportunity Credit                                              allowable American opportunity credit as a refundable
+                                                                       credit.
+       Line 1                                                          If yes, go to question 5.
+       Enter the amount from line 30. If you’re claiming the
+       American opportunity credit for more than one student,         4. Were you age 18 at the end of 2026?
+       add the amounts from each student’s line 30, and enter
+       the total for those students on line 1.                         If yes, go to question 5.
+                                                                       If no, go to question 6.
+       Line 3
+       Enter your MAGI. Generally, your MAGI is the amount on         5. Was your earned income (defined later) less than
+       your Form 1040 or 1040-SR, line 11a. However, if you’re     one-half of your support (defined later) for 2026?
+       filing Form 2555 or Form 4563 or are excluding income
+       from Puerto Rico, you must include on line 3 the amount of      If no, stop here; you do qualify to claim part of your
+       income you excluded. For details, see Pub. 970.                 allowable American opportunity credit as a refundable
+                                                                       credit.
+                                                                       If yes, go to question 6.
+
+                                                                      6. Were either of your parents alive at the end of
+                                                                   2026?
+
+DRAFT  Line 7                                                          If no, stop here; you do qualify to claim part of your    DRAFT
+       If you were under age 24 at the end of 2026 and                 allowable American opportunity credit as a refundable
+       the conditions listed below apply to you, you cannot            credit.
+       claim any part of the American opportunity credit as a          If yes, go to question 7.
+       refundable credit on your tax return. Instead, you can
+       claim your allowed credit, figured in Part II, only as a       7. Are you filing a joint return for 2026?
+       nonrefundable credit to reduce your tax.
+                                                                       If no, you don’t qualify to claim part of your allowable
+          You don’t qualify for a refundable American opportunity      American opportunity credit as a refundable credit.
+       credit if 1 (a, b, or c), 2, and 3 below apply to you.          If yes, you do qualify to claim part of your allowable
+                                                                       American opportunity credit as a refundable credit.
+        1. You were:
+            a. Under age 18 at the end of 2026, or                 Caution: The educational institution’s EIN must be
+            b. Age 18 at the end of 2026 and your earned           provided on line 22a(4) (and line 22b(4), if applicable) if
+               income (defined later) was less than one-half of    the American opportunity credit is claimed for this student.
+               your support (defined later), or
+            c. Over age 18 and under age 24 at the end of          Earned income. Earned income includes wages,
+               2026 and a full-time student (defined later) and    salaries, professional fees, and other payments received
+               your earned income (defined later) was less than    for personal services actually performed. Earned income
+               one-half of your support (defined later).           includes the part of any scholarship or fellowship
+                                                                   grant that represents payment for teaching, research,
+        2. At least one of your parents was alive at the end of    or other services performed by the student that are
+            2026.                                                  required as a condition for receiving the scholarship
+                                                                   or fellowship grant. Earned income doesn’t include that
+        3. You’re not filing a joint return for 2026.              part of the compensation for personal services rendered
+                                                                   to a corporation which represents a distribution of
+          If you meet these conditions, check the box next to      earnings or profits rather than a reasonable allowance as
+       line 7, skip line 8, and enter the amount from line 7 on    compensation for the personal services actually rendered.
+       line 9. If these conditions don’t apply to you, complete
+       line 8.                                                        If you’re a sole proprietor or a partner in a trade or
+                                                                   business in which both personal services and capital
+          You can answer the following questions to determine      are material income-producing factors, earned income
+       whether you qualify for a refundable American opportunity   also includes a reasonable allowance for compensation
+       credit.                                                     for personal services, but not more than 30% of your
+                                                                   share of the net profits from that trade or business (after
+          1. Were you under age 24 at the end of 2026?             subtracting the deduction for one-half of self-employment
+           If no, stop here; you do qualify to claim part of the   tax). However, if capital isn’t an income-producing factor
+           allowable American opportunity credit as a refundable   and your personal services produced the business
+           credit.                                                 income, the 30% limit doesn’t apply.
+           If yes, go to question 2.
+          2. Were you over age 18 at the end of 2026?              Support. Support includes food, shelter, clothing,
+           If yes, go to question 3.                               medical and dental care, education, and the like.
+           If no, go to question 4.                                Generally, the amount of an item of support will be the
+          3. Were you a full-time student (defined later) for      amount of expenses paid by the one furnishing such
+       2026?                                                       item. If the item of support is in the form of property or
+                                                                   lodging, measure the amount of such item of support by
+                                                                   its fair market value. To figure your support, count support
+                                                                   provided by you, your parents, and others. However, a
+                                                                   scholarship received by you isn’t considered support if you
+                                                                   were a full-time student (defined next) for 2026.
+
+       Instructions for Form 8863 (2026)                           7
+                          TREASURY/IRS AND OMB USE ONLY DRAFT
+
+       Full-time student. Solely for purposes of determining           Part I or Part II. Use additional copies of page 2 as needed
+       whether a scholarship is considered support, you were           for each student.
+       a full-time student for 2026 if during any part of any 5
+       calendar months during the year you were enrolled as            Part III—Student and Educational
+       a full-time student at an eligible educational institution      Institution Information
+       (defined earlier) or took a full-time, on-farm training course
+       given by such an institution or by a state, county, or local    Line 20
+       government agency.                                              Enter the student’s name as shown on page 1 of your tax
+                                                                       return.
+       Part II—Nonrefundable Education
+
+DRAFT  Credits                                                         Line 21                                                        DRAFT
+
+       Line 9                                                          Enter the student’s SSN as shown on page 1 of your tax
+       Enter the amount from line 9 on the Credit Limit                return. If the student is a spouse on a joint return and
+       Worksheet, line 2, later.                                       does not have a valid SSN, enter his or her taxpayer
+                                                                       identification number (TIN) as shown on page 1 of your
+       Line 10                                                         tax return.
+       Enter the amount from line 31. If you’re claiming the
+       lifetime learning credit for more than one student, add the     Line 22
+       amounts from each student’s line 31 and enter the total for
+       all those students on line 10.                                  If the student attended only one educational institution,
+                                                                       enter the information about the institution and answer
+       Line 14                                                         the questions about Form 1098-T in column (a). If the
+       Generally, your MAGI is the amount on your Form 1040            student attended a second educational institution, enter
+       or 1040-SR, line 11a. However, if you’re filing Form 2555       the information and answers for the second educational
+       or Form 4563 or are excluding income from Puerto Rico,          institution in column (b). If the student attended more than
+       you must include on line 14 the amount of income you            two educational institutions, attach an additional page 2
+       excluded. For details, see Pub. 970.                            completed only through line 22.
+
+       Line 18                                                            If the educational institution has a foreign address,
+       Enter the amount from line 18 on the Credit Limit               enter the foreign address here and don’t abbreviate the
+       Worksheet, line 1, later.                                       country name. Follow the country’s practice for entering
+                                                                       the postal code and name of the province, county, or
+       Line 19                                                         state.
+       Enter the amount from line 7 of the Credit Limit Worksheet
+       here and on Schedule 3 (Form 1040), line 3.                        The educational institution’s EIN must be provided on
+                                                                       line 22a(4) (and line 22b(4), if applicable) if the American
+                                                                       opportunity credit is claimed for this student.
+
+                                                                       Line 23
+
+       Credit Limit Worksheet                                          If the American opportunity credit has been claimed for
+                                                                       this student for any 4 tax years before 2026, the American
+       Complete this worksheet to figure the amount to                 opportunity credit cannot be claimed for this student for
+                                                                       2026. Check “Yes” and go to line 31.
+       enter on line 19.
+                                                                          If the American opportunity credit has been claimed for
+       1. Enter the amount from Form 8863,                             this student for 3 or fewer prior tax years, check “No.” See
+                                                                       Student qualifications, earlier.
+          line 18 . . . . . . . . . . . . . . . . . . . .     1.
+                                                                       Line 24
+       2. Enter the amount from Form 8863,
+                                                                       Check “Yes” if the student enrolled at least half-time for
+          line 9 . . . . . . . . . . . . . . . . . . . . . .  2.       at least one academic period that began or is treated
+                                                                       as having begun (see below) in 2026 at an eligible
+       3. Add lines 1 and 2 . . . . . . . . . . . .           3.       educational institution in a program leading toward a
+                                                                       postsecondary degree, certificate, or other recognized
+       4. Enter the amount from Form 1040                              postsecondary educational credential. Otherwise, check
+                                                                       “No.”
+          or 1040-SR, line 18 . . . . . . . . . .             4.
+                                                                          If any qualified education expenses for the student
+       5. Enter the total of your credits from                         were paid in 2026 for an academic period beginning in
+                                                                       the first 3 months of 2027, treat that academic period as if
+          Schedule 3 (Form 1040), lines 1, 2,                          it began in 2026. See Student qualifications and Prepaid
+                                                                       Expenses, earlier.
+          6d, and 6l . . . . . . . . . . . . . . . . . .      5.
+                                                                          If you checked “Yes,” go to line 25. If you checked
+       6. Subtract line 5 from line 4 . . . . . .             6.       “No,” the student isn’t eligible for the American opportunity
+                                                                       credit; skip lines 25 through 30 and go to line 31.
+       7. Enter the smaller of line 3 or line 6
+
+          here and on Form 8863, line 19 .                    7.
+
+       Caution: You must complete Part III for each student
+       for whom you’re claiming either the American opportunity
+       credit or lifetime learning credit before you complete either
+
+       8                                                               Instructions for Form 8863 (2026)
+       TREASURY/IRS AND OMB USE ONLY DRAFT
+
+DRAFT  Line 25                                                         Adjusted Qualified Education Expenses                         DRAFT
+                                                                       Worksheet
+       Check “Yes” if the student completed the first 4 years of
+       postsecondary education before 2026. Otherwise, check           See Qualified Education Expenses, earlier, before
+       “No.”                                                           completing.
+
+          A student has completed the first 4 years of                 Complete a separate worksheet for each student for each
+       postsecondary education before 2026 if the educational          academic period beginning or treated as beginning (see
+       institution has awarded the student 4 years of academic         below) in 2026 for which you paid (or are treated as having
+       credit at that institution for postsecondary coursework the     paid) qualified education expenses in 2026.
+       student completed before 2026. Disregard any academic
+       credit awarded solely on the basis of the student’s              1. Total qualified education expenses paid
+       performance on proficiency examinations.                             for or on behalf of the student in 2026
+                                                                            for the academic period . . . . . . . . . . .
+          If you checked “No,” go to line 26. If you checked “Yes,”
+       the student isn’t eligible for the American opportunity          2. Less adjustments:
+       credit; skip lines 26 through 30 and go to line 31.                  a. Tax-free educational
+                                                                                assistance received in
+       Line 26                                                                  2026 allocable to the
+                                                                                academic period . . .
+       Check “Yes” if the student was convicted, before the end             b. Tax-free educational
+       of 2026, of a federal or state felony for possession or                  assistance received in
+       distribution of a controlled substance.                                  2027 (and before you
+                                                                                file your 2026 tax
+          If you checked “No,” complete lines 27 through 30 for                 return) allocable to the
+       this student. If you checked “Yes,” the student isn’t eligible           academic period . . .
+       for the American opportunity credit; skip lines 27 through           c. Refunds of qualified
+       30 and go to line 31.                                                    education expenses
+                                                                                paid in 2026 if the
+       Caution: You cannot claim the American opportunity                       refund is received in
+       credit and the lifetime learning credit for the same student             2026 or in 2027 before
+       in the same year. If you complete lines 27 through 30 for                you file your 2026 tax
+       this student, don’t complete line 31.                                    return . . . . . . . . . . . .
+
+       American Opportunity Credit                                      3. Total adjustments (add lines 2a, 2b,
+                                                                            and 2c) . . . . . . . . . . . . . . . . . . . . . . . .
+       Line 27
+                                                                        4. Adjusted qualified education expenses.
+       Enter the student’s adjusted qualified education expenses            Subtract line 3 from line 1. If zero or
+       for line 27. See Qualified Education Expenses,                       less, enter -0- . . . . . . . . . . . . . . . . . . .
+       earlier. Use the Adjusted Qualified Education Expenses
+       Worksheet, later, to figure each student’s adjusted
+       qualified education expenses. Don’t enter more than
+       $4,000. On line 1, enter the total of all amounts from
+       line 30.
+
+       Lifetime Learning Credit                                        Caution: If you’re claiming an education credit for more
+                                                                       than one student, complete a separate Part III for each
+       Line 31                                                         student before returning to page 1 to complete Parts I and
+                                                                       II.
+       Enter the student’s adjusted qualified education expenses
+       on line 31. See Qualified Education Expenses,                      If any qualified education expenses for the student
+       earlier. Use the Adjusted Qualified Education Expenses          were paid in 2026 for an academic period beginning in
+       Worksheet next to figure each student’s adjusted qualified      the first 3 months of 2027, treat that academic period as if
+       education expenses. On line 10, enter the total of all          it began in 2026. See Student qualifications and Prepaid
+       amounts from line 31.                                           Expenses, earlier.
+
+       Instructions for Form 8863 (2026)                               9
+

@@ -407,6 +407,23 @@
    "facts": {"filing_status": "mfj", "wages": 90000, "dependent_care_spouse_earned_income": 30000, "dependent_care_benefits": 5000, "dependent_care_expenses": 7000, "dependent_care_qualifying_persons": 2},
    "expect": {"values": {"dc_line26": 0, "dependent_care_credit": 200}},
    "evidence": {"kind": "worked", "derivation": "Form 2441 (2025) Part III: line 15 = 5,000; line 16 = 7,000; line 17 = 5,000; line 18 = 60,000; line 19 = 30,000; line 20 = 5,000; line 21 = 5,000; line 25 = 5,000; line 26 = 0. Line 27 = 6,000; line 28 = 5,000; line 29 = 1,000; line 30 = 7,000 - 5,000 = 2,000; line 31 = 1,000 = line 3. Line 6 = 1,000; line 8 = .20 (AGI 90,000); line 9a = 200; line 11 = 200."}
+  },
+  {
+   "id": "education-aotc-single-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 40000, "aotc_line1": 2500, "aotc_refundable_barred": false},
+   "expect": {"values": {"refundable_aotc": 1000, "education_credit": 1500, "total_tax": 1175}},
+   "evidence": {"kind": "worked", "derivation": "Form 8863 (2025): line 1 = 2,500 (one student, $4,000 expenses: 2,000 + 25% of 2,000); line 4 = 90,000 - 40,000 = 50,000, more than line 5 (10,000), so line 6 = 1.000; line 7 = 2,500; line 8 = 1,000 (Form 1040 line 29); line 9 = 1,500. Credit Limit Worksheet: Form 1040 line 18 = tax on 24,250 (40,000 - 15,750), Tax Table row 24,250-24,300 single = 2,675 (irs-i1040gi-2025-raw); line 7 = 1,500. Total tax 2,675 - 1,500 = 1,175."}
+  },
+  {
+   "id": "education-two-students-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfj", "wages": 120000, "aotc_refundable_barred": false},
+   "students": [{"name": "First student", "qualified_expenses": 5000, "aotc_claimed_4_prior_years": false, "half_time_degree_program": true, "completed_first_4_years": false, "felony_drug_conviction": false}, {"name": "Second student", "qualified_expenses": 6000, "aotc_claimed_4_prior_years": false, "half_time_degree_program": true, "completed_first_4_years": true, "felony_drug_conviction": false}],
+   "expect": {"values": {"refundable_aotc": 1000, "edu_clw3": 2700, "education_credit": 2700, "total_tax": 7446}},
+   "evidence": {"kind": "worked", "derivation": "Form 8863 (2025) Part III: the first student qualifies (lines 23-26), line 27 = 4,000, line 30 = 2,000 + 25% x 2,000 = 2,500; the second completed the first 4 years (line 25 Yes), so line 31 = 6,000. Line 1 = 2,500; line 6 = 1.000 (MAGI 120,000, 60,000 under 180,000); line 8 = 1,000; line 9 = 1,500. Line 10 = 6,000; line 11 = 6,000; line 12 = 1,200; line 18 = 1,200. Credit Limit Worksheet line 3 = 2,700; tax on 88,500 (120,000 - 31,500), Tax Table row 88,500-88,550 married filing jointly = 10,146 (irs-i1040gi-2025-raw); line 19 = 2,700. Total tax 7,446."}
   }
  ]
 }

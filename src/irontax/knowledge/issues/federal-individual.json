@@ -389,6 +389,29 @@
         "2441",
         "box 10"
       ]
+    },
+    {
+      "id": "fed.ind.education_credits",
+      "title": "Education credits: American opportunity and lifetime learning (Form 8863)",
+      "trigger": [
+        "aotc_line1 > 0",
+        "llc_line10 > 0"
+      ],
+      "targets": [
+        "refundable_aotc",
+        "edu_clw3",
+        "education_credit",
+        "total_tax",
+        "total_payments"
+      ],
+      "keywords": [
+        "education credit",
+        "american opportunity",
+        "lifetime learning",
+        "tuition",
+        "1098-T",
+        "8863"
+      ]
     }
   ],
   "conflicts": [

@@ -1100,6 +1100,45 @@
         "kind": "worked",
         "derivation": "Form 2441 (2026 draft): line 3 = 3,000; line 6 = 3,000; line 7 = 80,000; line 8 = .32 (other filing status, 79,000-81,000 in the 2026 Phaseout Schedule, i2441 draft); line 9a = 960; line 11 = 960."
       }
+    },
+    {
+      "id": "education-llc-phaseout-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 85000,
+        "llc_line10": 12000,
+        "education_valid_ssn": true
+      },
+      "expect": {
+        "values": {
+          "education_credit": 1000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8863 (2026 draft): line 10 = 12,000; line 11 = 10,000; line 12 = 2,000; line 13 = 90,000; line 14 = 85,000; line 15 = 5,000; line 16 = 10,000; line 17 = 0.500; line 18 = 1,000; line 19 = 1,000 (tax well above it)."
+      }
+    },
+    {
+      "id": "education-asks-valid-ssn-2026",
+      "category": "missing",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 85000,
+        "llc_line10": 12000
+      },
+      "expect": {
+        "missing": [
+          "education_valid_ssn"
+        ]
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "From 2026 you must have a valid SSN to claim an education credit (i8863-2026 draft, Identification requirement); with education expenses and no answer, IronTax must ask."
+      }
     }
   ]
 }

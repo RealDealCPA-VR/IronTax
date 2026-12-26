@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.child_tax_credit",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "status": "validated",
     "kind": "calculation",
     "title": "Child tax credit, credit for other dependents, additional child tax credit (Schedule 8812 Parts I, II-A and II-B)",
@@ -62,8 +62,8 @@
       "schedule3_nonrefundable_credits": {
         "type": "money",
         "default": 0,
-        "assumption": "No Schedule 3 nonrefundable credits other than those IronTax computes",
-        "description": "Schedule 3 nonrefundable credits that IronTax does not compute (Schedule 3 line 8 less the saver's credit on line 4), e.g. the foreign tax credit, dependent care, education or energy credits"
+        "assumption": "No Schedule 3 nonrefundable credits other than those IronTax computes (dependent care, education, saver's credit)",
+        "description": "Schedule 3 nonrefundable credits that IronTax does not compute: Schedule 3 line 8 less the dependent care (line 2), education (line 3) and saver's (line 4) credits, e.g. the foreign tax credit or energy credits"
       },
       "decline_actc": {
         "type": "bool",
@@ -815,7 +815,7 @@
   },
   {
     "id": "fed.ind.total_tax",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total tax, payments, refund or amount owed (Form 1040 lines 18-37)",
@@ -864,8 +864,8 @@
       "other_refundable_credits": {
         "type": "money",
         "default": 0,
-        "assumption": "No other refundable credits (AOTC, Schedule 3 line 15)",
-        "description": "Form 1040 lines 29, 30 (from 2025) and 31, already determined by the preparer"
+        "assumption": "No other refundable credits (Form 1040 lines 30 and 31)",
+        "description": "Form 1040 lines 30 (from 2025) and 31 (Schedule 3 line 15), already determined by the preparer. The refundable American opportunity credit (line 29) is computed from Form 8863; do not include it"
       }
     },
     "steps": [
@@ -904,7 +904,7 @@
       },
       {
         "name": "total_payments",
-        "expr": "federal_withholding + additional_medicare_withholding + estimated_payments + earned_income_credit + additional_child_tax_credit + other_refundable_credits",
+        "expr": "federal_withholding + additional_medicare_withholding + estimated_payments + earned_income_credit + additional_child_tax_credit + refundable_aotc + other_refundable_credits",
         "line": "Form 1040, line 33 (lines 25d, 26, 27/27a, 28, 29, 30, 31; 2026: line 32c with line 32b taken as zero)"
       },
       {

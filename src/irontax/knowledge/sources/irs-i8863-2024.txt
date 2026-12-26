@@ -1,0 +1,621 @@
+2024                                                                  Department of the Treasury
+                                                                      Internal Revenue Service
+Instructions for Form 8863
+
+Education Credits (American Opportunity and Lifetime Learning Credits)
+
+Section references are to the Internal Revenue Code unless            may claim an education tax credit. You may include qualified
+otherwise noted.                                                      tuition and related expenses that are not reported on Form
+                                                                      1098-T when claiming one of the related credits if you can
+Future Developments                                                   substantiate payment of these expenses. You may not include
+                                                                      expenses paid on the Form 1098-T that have been paid by
+For the latest information about developments related to Form         qualified scholarships, including those that were not processed
+8863 and its instructions, such as legislation enacted after they     by the universities.
+were published, go to IRS.gov/Form8863.
+                                                                                To claim the American opportunity credit, you must
+Reminders
+                                                                       ! provide the educational institution’s employer
+Limits on modified adjusted gross income (MAGI). The
+lifetime learning credit and the American opportunity credit MAGI     CAUTION identification number (EIN) on your Form 8863. You
+limits are $180,000 if you're married filing jointly ($90,000 if      should be able to get this information from Form 1098-T or the
+you're filing single, head of household, or qualifying surviving      educational institution.
+spouse). See Table 1 and the instructions for line 3 or line 14.
+                                                                      Ban on claiming the American opportunity credit. If you
+Form 1098-T requirement. To be eligible to claim the                  claim the American opportunity credit even though you're not
+American opportunity credit or the lifetime learning credit, the law  eligible, you may be banned from claiming the credit depending
+requires a taxpayer (or a dependent) to have received Form            on your conduct. See the Caution statement under American
+1098-T, Tuition Statement, from an eligible educational               Opportunity Credit, later.
+institution, whether domestic or foreign.
+                                                                      Taxpayer identification number (TIN) needed by due date
+    However, you may claim one of these education benefits if the     of return. If you haven’t been issued a TIN by the due date of
+student doesn't receive a Form 1098-T because the student’s           your 2024 return (including extensions), you can’t claim the
+educational institution isn't required to furnish a Form 1098-T to    American opportunity credit on either your original or an
+the student under existing rules (for example, if the student is a    amended 2024 return. Also, the American opportunity credit isn’t
+qualified nonresident alien, has certain qualified education          allowed on either your original or an amended 2024 return for a
+expenses paid entirely with scholarships, has certain qualified       student who hasn’t been issued a TIN by the due date of your
+education expenses paid under a formal billing arrangement, or        2024 return (including extensions).
+is enrolled only in courses for which no academic credit is
+awarded). If a student’s educational institution isn't required to    Form 8862 may be required. If your American opportunity
+provide a Form 1098-T to the student, you may claim one of            credit was denied or reduced for any reason other than a math or
+these education benefits without a Form 1098-T if you otherwise       clerical error for any tax year beginning after 2015, you must
+qualify, can demonstrate that you (or a dependent) were enrolled      attach a completed Form 8862, Information To Claim Certain
+at an eligible educational institution, and can substantiate the      Credits After Disallowance, to your tax return for the next tax year
+payment of qualified tuition and related expenses.                    for which you claim the credit. See Form 8862 and its
+                                                                      instructions for details.
+    You may also claim one of these educational benefits if the
+student attended an eligible educational institution required to      General Instructions
+furnish Form 1098-T but the student doesn't receive Form
+1098-T before you file your tax return (for example, if the           Purpose of Form
+institution is otherwise required to furnish the Form 1098-T and
+doesn't furnish it or refuses to do so) and you take the following    Use Form 8863 to figure and claim your education credits, which
+required steps: After January 31, 2025, but before you file the       are based on adjusted qualified education expenses paid to an
+return, you or the student must request that the educational          eligible educational institution (postsecondary). For 2024, there
+institution furnish a Form 1098-T. You must fully cooperate with      are two education credits.
+the educational institution's efforts to gather the information
+needed to furnish the Form 1098-T. You must also otherwise            • The American opportunity credit, part of which may be
+qualify for the benefit, be able to demonstrate that you (or a
+dependent) were enrolled at an eligible educational institution,      refundable.
+and substantiate the payment of qualified tuition and related
+expenses.                                                             • The lifetime learning credit, which is nonrefundable.
+
+    The amount of qualified tuition and related expenses reported         A refundable credit can give you a refund when the credit is
+on Form 1098-T may not reflect the total amount of the qualified      more than the tax you owe, even if you aren’t required to file a tax
+tuition and related expenses paid during the year for which you       return. A nonrefundable credit can reduce your tax, but any
+                                                                      excess isn't refunded to you.
+
+                                                                          Both of these credits have different rules that can affect your
+                                                                      eligibility to claim a specific credit. These differences are shown
+                                                                      in Table 1.
+
+Oct 28, 2024  Cat. No. 53002G
+Table 1. Comparison of Education Credits for 2024
+
+             Caution: You can claim both the American opportunity credit and the lifetime learning credit on the same
+             return, but not for the same student.
+
+Maximum credit             American Opportunity Credit                                  Lifetime Learning Credit
+Limit on modified          Up to $2,500 credit per eligible student                     Up to $2,000 credit per return
+adjusted gross income      $180,000 if married filing jointly;                          $180,000 if married filing jointly;
+(MAGI)                     $90,000 if single, head of household, or qualifying          $90,000 if single, head of household, or qualifying
+Refundable or              surviving spouse                                             surviving spouse
+nonrefundable              40% of credit may be refundable; the rest is                 Nonrefundable—credit limited to the amount of tax you
+Number of years of         nonrefundable                                                must pay on your taxable income
+postsecondary education    Available ONLY if the student had not completed the first    Available for all years of postsecondary education and for
+Number of tax years        4 years of postsecondary education before 2024               courses to acquire or improve job skills
+credit available           Available ONLY for 4 tax years per eligible student          Available for an unlimited number of tax years
+Type of program required
+Number of courses          Student must be pursuing a program leading to a degree Student doesn't need to be pursuing a program leading
+                           or other recognized education credential                     to a degree or other recognized education credential
+Felony drug conviction
+                           Student must be enrolled at least half-time for at least     Available for one or more courses
+Qualified expenses         one academic period beginning during 2024 (or the first
+                           3 months of 2025 if the qualified expenses were paid in
+Payments for academic      2024)
+periods
+TIN needed by filing due   As of the end of 2024, the student had not been              Felony drug convictions don't make the student ineligible
+date                       convicted of a felony for possessing or distributing a
+Educational institution's  controlled substance
+EIN
+                           Tuition, required enrollment fees, and course materials      Tuition and required enrollment fees (including amounts
+                           that the student needs for a course of study whether or      required to be paid to the institution for course-related
+                           not the materials are bought at the educational institution  books, supplies, and equipment)
+                           as a condition of enrollment or attendance
+
+                           Payments made in 2024 for academic periods beginning in 2024 or beginning in the first 3 months of 2025
+
+                           Filers and students must have been issued a TIN by the       Students must have been issued a TIN by the due date of
+                           due date of their 2024 return (including extensions)         their 2024 return (including extensions)
+                           You must provide the educational institution's employer      Educational institution’s employer identification number
+                           identification number (EIN) on your Form 8863                (EIN) is not required on your Form 8863
+
+Who Can Claim an Education Credit                                    Who cannot claim a credit. You cannot claim an education
+                                                                     credit on a 2024 tax return if any of the following apply.
+You may be able to claim an education credit if you, your spouse,
+or a dependent you claim on your tax return was a student                1. You're claimed as a dependent on another person's tax
+enrolled at or attending an eligible educational institution. For    return, such as your parent's return.
+2024, the credits are based on the amount of adjusted qualified
+education expenses paid for the student in 2024 for academic             2. Your filing status is married filing separately.
+periods beginning in 2024 or beginning in the first 3 months of
+2025.                                                                    3. You (or your spouse) were a nonresident alien for any part
+                                                                     of 2024 and didn't elect to be treated as a resident alien for tax
+Academic period. An academic period is any quarter,                  purposes.
+semester, trimester, or any other period of study as reasonably
+determined by an eligible educational institution. If an eligible        4. Your MAGI is $180,000 or more if married filing jointly; or
+educational institution uses credit hours or clock hours and         $90,000 or more if single, head of household, or qualifying
+doesn't have academic terms, each payment period may be              surviving spouse with dependent child.
+treated as an academic period. For details, see Academic period
+in chapters 2 and 3 of Pub. 970.                                         5. The student has not been issued a TIN by the due date of
+                                                                     their 2024 return (including extensions).
+Who can claim a dependent's expenses. If a student is
+claimed as a dependent on another person's tax return, all               Generally, your MAGI is the amount on your Form 1040 or
+qualified education expenses of the student are treated as           1040-SR, line 11. However, if you're filing Form 2555, Foreign
+having been paid by that person. Therefore, only that person can     Earned Income; or Form 4563, Exclusion of Income for Bona
+claim an education credit for the student. If a student isn't        Fide Residents of American Samoa; or are excluding income
+claimed as a dependent on another person's tax return, only the      from Puerto Rico, add to the amount on your Form 1040 or
+student can claim the credit.                                        1040-SR, line 11, the amount of income you excluded. For
+                                                                     details, see Pub. 970.
+Expenses paid by a third party. Qualified education expenses
+paid on behalf of the student by someone other than the student      American Opportunity Credit
+(such as a relative) are treated as paid by the student. However,
+qualified education expenses paid (or treated as paid) by a                    Don't claim the American opportunity credit for 2 years
+student who is claimed as a dependent on your tax return are
+treated as paid by you. Therefore, you're treated as having paid      ! after there was a final determination that your claim was
+expenses that were paid by the third party. For more information
+and an example, see Who Can Claim a Dependent's Expenses             CAUTION due to reckless or intentional disregard of the rules, or 10
+in Pub. 970, chapters 2 and 3.                                       years after there was a final determination that your claim was
+                                                                     due to fraud. If you disagree with the final determination, see the
+2                                                                    Instructions for Form 8862.
+
+                                                                         You may be able to claim a credit of up to $2,500 for adjusted
+                                                                     qualified education expenses (defined later) paid for each
+                                                                     student who qualifies for the American opportunity credit. This
+
+                                                                                                          Instructions for Form 8863 (2024)
+credit equals 100% of the first $2,000 and 25% of the next             pay your tuition for the 2025 spring semester in December 2024.
+$2,000 of adjusted qualified education expenses paid for each          Because the tuition you paid in 2024 relates to an academic
+eligible student. The amount of your credit is gradually reduced       period that begins in the first 3 months of 2025, your eligibility to
+(phased out) if your MAGI is between $80,000 and $90,000               claim an American opportunity credit in 2024 is determined as if
+($160,000 and $180,000 if you file a joint return). You cannot         the 2025 spring semester began in 2024. Therefore, you satisfy
+claim a credit if your MAGI is $90,000 or more ($180,000 or more       this third requirement.
+if you file a joint return).
+                                                                           4. As of the end of 2024, the student had not been convicted
+          If you can choose between using a student's adjusted         of a federal or state felony for possessing or distributing a
+                                                                       controlled substance.
+ TIP qualified education expenses for the American
+                                                                           5. Filers and students must have been issued a TIN by the
+          opportunity credit or the lifetime learning credit, the      due date of their 2024 return (including extensions).
+American opportunity credit will always be greater than the
+lifetime learning credit.                                                  6. The student received Form 1098-T from the educational
+                                                                       institution for 2024 or you followed the procedures under Form
+Student qualifications. Generally, you can claim the American          1098-T requirement, earlier.
+opportunity credit for a student on a 2024 tax return only if all of
+the following seven requirements are met.                                  7. You must provide the educational institution's employer
+                                                                       identification number (EIN) on your Form 8863.
+    1. As of the beginning of 2024, the student had not
+completed the first 4 years of postsecondary education                           If the requirements above aren't met for any student, you
+(generally, the freshman through senior years of college), as
+determined by the eligible educational institution. For this            TIP cannot claim the American opportunity credit for that
+purpose, don't include academic credit awarded solely because
+of the student's performance on proficiency examinations.                        student. You may be able to claim the lifetime learning
+                                                                       credit for part or all of that student's qualified education
+    2. The American opportunity credit has not been claimed (by        expenses instead, if certain requirements are met.
+you or anyone else) for this student for any 4 tax years before
+2024. If the American opportunity credit has been claimed for          Lifetime Learning Credit
+this student for any 3 or fewer tax years before 2024, this
+requirement is met.                                                    The lifetime learning credit equals 20% of adjusted qualified
+                                                                       education expenses (defined later), up to a maximum of $10,000
+    Example 1. Sharon was eligible for the American opportunity        of adjusted qualified education expenses per return. Therefore,
+credit for 2018, 2019, 2020, and 2023. Sharon’s parents claimed        the maximum lifetime learning credit you can claim on your
+the American opportunity credit for her on their 2018, 2019, and       return for the year is $2,000, regardless of the number of
+2020 tax returns. Sharon claimed the American opportunity              students for whom you paid qualified education expenses. The
+credit on her own 2023 tax return. The American opportunity            amount of your credit is gradually reduced (phased out) if your
+credit has been claimed for Sharon for 4 tax years before 2024.        MAGI is between $80,000 and $90,000 ($160,000 and $180,000
+Therefore, the American opportunity credit cannot be claimed           if you file a joint return). You cannot claim a credit if your MAGI is
+for Sharon for 2024. If Sharon was to file Form 8863 for 2024,         $90,000 or more ($180,000 or more if you file a joint return).
+she would check “Yes” for Part III, line 23, and would be eligible
+to claim only the lifetime learning credit if she meets all other                You cannot claim the lifetime learning credit for any
+requirements.
+                                                                        ! student if you claim the American opportunity credit for
+    Example 2. Wilbert was eligible for the American opportunity
+credit for 2019, 2020, 2021, and 2024. Wilbert’s parents claimed       CAUTION that student for the same tax year.
+the American opportunity credit for Wilbert on their tax returns for
+2019, 2020, and 2021. No one claimed an American opportunity           Qualified Education Expenses
+credit for Wilbert for any other tax year. The American
+opportunity credit has been claimed for Wilbert for only 3 tax         Generally, qualified education expenses are amounts paid in
+years before 2024. Therefore, Wilbert meets the second                 2024 for tuition and fees required for the student's enrollment or
+requirement to be eligible for the American opportunity credit. If     attendance at an eligible educational institution. It doesn't matter
+Wilbert were to file Form 8863 for 2024, he would check “No” for       whether the expenses were paid in cash, by check, by credit or
+Part III, line 23. If Wilbert meets all of the other requirements, he  debit card, or with borrowed funds.
+is eligible for the American opportunity credit.
+                                                                           For course-related books, supplies, and equipment, only
+    3. For at least one academic period beginning or treated as        certain expenses qualify.
+beginning (see next) in 2024, the student both:
+                                                                       • American opportunity credit: Qualified education expenses
+    a. Was enrolled in a program that leads to a degree,
+certificate, or other recognized educational credential; and           include amounts paid for tuition, fees, and course materials,
+                                                                       which include books, supplies, and equipment needed for a
+    b. Carried at least one-half the normal full-time workload for     course of study, whether or not the materials are purchased from
+their course of study.                                                 the educational institution as a condition of enrollment or
+                                                                       attendance.
+    The standard for what is half of the normal full-time workload
+is determined by each eligible educational institution. However,       • Lifetime learning credit: Qualified education expenses include
+the standard may not be lower than any of those established by
+the U.S. Department of Education under the Higher Education            amounts paid for books, supplies, and equipment only if
+Act of 1965.                                                           required to be paid to the institution as a condition of enrollment
+                                                                       or attendance.
+    For 2024, you must treat an academic period beginning in the
+first 3 months of 2025 as if it began in 2024 if qualified education       Qualified education expenses include nonacademic fees,
+expenses for the student were paid in 2024 for that academic           such as student activity fees, athletic fees, or other expenses
+period. See Prepaid Expenses, later.                                   unrelated to the academic course of instruction, only if the fee
+                                                                       must be paid to the institution as a condition of enrollment or
+    Example. You enroll on a full-time basis in a degree program       attendance. However, fees for personal expenses (described
+for the 2025 spring semester, which begins in January 2025. You        below) are never qualified education expenses.
+
+                                                                           Qualified education expenses don't include amounts paid for
+                                                                       the following.
+
+Instructions for Form 8863 (2024)                                      3
+• Personal expenses. This means room and board, insurance,               4. Any other educational assistance that is excludable from
+                                                                     gross income (tax free), other than as a gift, bequest, devise, or
+medical expenses (including student health fees), transportation,    inheritance.
+and other similar personal, living, or family expenses.
+                                                                               You may be able to increase the combined value of an
+• Any course or other education involving sports, games, or
+                                                                      TIP education credit if the student includes some or all of a
+hobbies, or any noncredit course, unless such course or other
+education is part of the student's degree program or (for the                  scholarship or fellowship grant in income in the year it is
+lifetime learning credit only) helps the student acquire or improve  received.
+job skills.
+                                                                         Generally, any scholarship or fellowship grant is treated as
+    You may receive Form 1098-T from the institution reporting       tax-free educational assistance. However, a scholarship or
+payments received in 2024 (box 1). However, the amount in            fellowship grant isn't treated as tax-free educational assistance
+box 1 of Form 1098-T may be different from the amount you paid       to the extent the student includes it in gross income (the
+(or are treated as having paid). In completing Form 8863, use        student may or may not be required to file a tax return) for the
+only the amounts you actually paid (plus any amounts you're          year the scholarship or fellowship grant is received and either:
+treated as having paid) in 2024 (reduced, as necessary, as
+described under Adjusted Qualified Education Expenses, later).       • The scholarship or fellowship grant (or any part of it) must be
+See chapters 2 and 3 of Pub. 970 for more information on Form
+1098-T.                                                              applied (by its terms) to expenses (such as room and board)
+                                                                     other than qualified education expenses, or
+    Qualified education expenses paid on behalf of the student by
+someone other than the student (such as a relative) are treated      • The scholarship or fellowship grant (or any part of it) may be
+as paid by the student. Qualified education expenses paid (or
+treated as paid) by a student who is claimed as a dependent on       applied (by its terms) to expenses (such as room and board)
+your tax return are treated as paid by you.                          other than qualified education expenses.
+
+    If you or the student takes a deduction for higher education               A student cannot choose to include in income a
+expenses, such as on Schedule C (Form 1040), you cannot use
+those same expenses in your qualified education expenses              ! scholarship or fellowship grant provided by an Indian
+when figuring your education credits.
+                                                                     CAUTION tribal government that is excluded from income under
+          Any qualified expenses used to figure the education        the Tribal General Welfare Exclusion Act of 2014 or benefits
+                                                                     provided by an educational program described in section 5.02(2)
+ ! credits cannot be taken into account in determining the           (b)(ii) of Rev. Proc. 2014-35, available at IRS.gov/irb/
+                                                                     2014-26_IRB#RP-2014-35.
+CAUTION amount of a distribution from a Coverdell ESA or a
+qualified tuition program (section 529 plan) that is excluded from   Coordination with Pell grants and other scholarships or fel-
+gross income. See Pub. 970, chapters 6 and 7, for more               lowship grants. You may be able to increase an education
+information.                                                         credit and reduce your total tax or increase your tax refund if the
+                                                                     student (you, your spouse, or your dependent) chooses to
+Prepaid Expenses                                                     include all or part of certain scholarships or fellowship grants in
+                                                                     income. The scholarship or fellowship grant must be one that
+Qualified education expenses paid in 2024 for an academic            may qualify as a tax-free scholarship under the rules discussed
+period that begins in the first 3 months of 2025 can be used in      in chapter 1 of Pub. 970. Also, the scholarship or fellowship grant
+figuring an education credit for 2024 only. For example, if you pay  must be one that may (by its terms) be used for expenses other
+$2,000 in December 2024 for qualified tuition for the 2025 winter    than qualified education expenses (such as room and board).
+quarter that begins in January 2025, you can use that $2,000 in
+figuring an education credit for 2024 only (if you meet all the          The fact that the educational institution applies the
+other requirements).                                                 scholarship or fellowship grant to qualified education expenses
+                                                                     (such as tuition and related fees) doesn't prevent the student
+          You cannot use any amount you paid in 2023 or 2025 to      from choosing to apply certain scholarships or fellowship grants
+                                                                     to other expenses (such as room and board). By choosing to do
+ ! figure the qualified education expenses you use to figure         so, the student will include the part applied to other expenses
+                                                                     (such as room and board) in gross income and may be required
+CAUTION your 2024 education credit(s).                               to file a tax return. However, this allows payments made in cash,
+                                                                     by check, by credit or debit card, or with borrowed funds, such
+Adjusted Qualified Education                                         as a student loan, to be applied to qualified education expenses.
+Expenses                                                             These payments, unlike certain scholarships or fellowship
+                                                                     grants, won't reduce the qualified education expenses available
+For each student, reduce the qualified education expenses paid       to figure an education credit. The result is generally a larger
+in 2024 by or on behalf of that student under the following rules.   education credit that reduces your total tax or increases your tax
+The result is the amount of adjusted qualified education             refund.
+expenses for each student.
+                                                                         Example 1. Last year, your child graduated from high school
+Tax-free educational assistance. For tax-free educational            and enrolled in college for the fall semester. You and your child
+assistance received in 2024, reduce the qualified education          meet all other requirements to claim the American opportunity
+expenses for each academic period by the amount of tax-free          credit, and you need to determine adjusted qualified education
+educational assistance allocable to that academic period. See        expenses to figure the credit.
+Academic period, earlier.
+                                                                         Your child has $5,000 of qualified education expenses and
+    Tax-free educational assistance includes:                        $4,000 of room and board. Your child received a $5,000 Pell
+                                                                     grant and took out a $2,750 student loan to pay these expenses.
+    1. The tax-free part of any scholarship or fellowship grant      You paid the remaining $1,250. The Pell grant by its terms may
+(including Pell grants);                                             be used for any of these expenses.
+
+    2. The tax-free part of any employer-provided educational            If you and your child choose to apply the Pell grant to the
+assistance;                                                          qualified education expenses, it will qualify as a tax-free
+                                                                     scholarship under the rules discussed in chapter 1 of Pub. 970.
+    3. Veterans' educational assistance; and                         Your child won't include any part of the Pell grant in gross
+                                                                     income. After reducing qualified education expenses by the
+4
+                                                                                                          Instructions for Form 8863 (2024)
+tax-free scholarship, you will have $0 ($5,000 − $5,000) of            qualified education expenses paid on behalf of a student in 2024
+adjusted qualified education expenses available to figure your         and the refund is received before you file your 2024 income tax
+credit. Your credit will be $0.                                        return, reduce the amount of qualified education expenses for
+                                                                       2024 by the amount of the refund.
+    Example 2. The facts are the same as in Example 1. If,
+unlike in Example 1, you and your child choose to apply only              Refunds received after 2024 and after your income tax
+$1,000 of the Pell grant to the qualified education expenses and       return is filed. If anyone receives a refund after 2024 of
+to apply the remaining $4,000 to room and board, only $1,000           qualified education expenses paid on behalf of a student in 2024
+will qualify as a tax-free scholarship.                                and the refund is received after you file your 2024 income tax
+                                                                       return, you may need to repay some or all of the credit that you
+    Your child will include the $4,000 applied to room and board       claimed. See Credit recapture next.
+in gross income, and it will be treated as earned income for
+purposes of determining whether your child is required to file a       Credit recapture. If any tax-free educational assistance for the
+tax return. If the $4,000 is your child’s only income, your child      qualified education expenses paid in 2024, or any refund of your
+won't be required to file a tax return.                                qualified education expenses paid in 2024, is received after you
+                                                                       file your 2024 income tax return, you must recapture (repay) any
+    After reducing qualified education expenses by the tax-free        excess credit. You do this by refiguring the amount of your
+scholarship, you will have $4,000 ($5,000 − $1,000) of adjusted        adjusted qualified education expenses for 2024 by reducing the
+qualified education expenses available to figure your credit. Your     expenses by the amount of the refund or tax-free educational
+refundable American opportunity credit will be $1,000. Your            assistance. You then refigure your education credit(s) for 2024
+nonrefundable credit may be as much as $1,500, but depends             and figure the amount by which your 2024 tax liability would have
+on your tax liability.                                                 increased if you had claimed the refigured credit(s). Include that
+                                                                       amount as an additional tax for the year the refund or tax-free
+    If you're not otherwise required to file a tax return, you should  assistance was received.
+file to get a refund of your $1,000 refundable credit, but your tax
+liability and nonrefundable credit will be $0.                             Example. You paid $8,000 tuition and fees in December
+                                                                       2024 for your child's spring semester beginning in January 2025.
+Note. The result may be different if your child has other income       You filed your 2024 tax return on February 3, 2025, and claimed
+or if you're the student. If you're the student and you claim the      a lifetime learning credit of $1,600 ($8,000 qualified education
+earned income credit, choosing not to apply a Pell grant to            expense paid x 20% (0.20)). You claimed no other tax credits.
+qualified education expenses may decrease your earned income           After you filed your return, your child withdrew from two courses
+credit at certain income levels by increasing your adjusted gross      and you received a refund of $1,400. You must refigure your
+income. For details and more examples, see Pub. 970.                   2024 lifetime learning credit using $6,600 ($8,000 qualified
+                                                                       education expenses − $1,400 refund). The refigured credit is
+          Unlike a scholarship or fellowship grant, a tax-free         $1,320 and your tax liability increased by $280. You must include
+                                                                       the difference of $280 ($1,600 credit originally claimed − $1,320
+ TIP distribution from a Coverdell ESA or qualified tuition            refigured credit) as additional tax on your 2025 income tax
+                                                                       return. See the instructions for your 2025 income tax return to
+          program (section 529 plan) can be applied to either          determine where to include this tax.
+qualified education expenses or certain other expenses (such as
+room and board) without creating a tax liability for the student.                If you paid qualified education expenses in both 2024
+An education credit can be claimed in the same year the
+beneficiary takes a tax-free distribution from a Coverdell ESA or       TIP and 2025 for an academic period that begins in the first
+qualified tuition program, as long as the same expenses aren't
+used for both benefits. For details, see Pub. 970, chapters 6 and                3 months of 2025 and you receive tax-free educational
+7.                                                                     assistance, or a refund, as described above, you may choose to
+                                                                       reduce the qualified education expenses you paid in 2025
+Tax-free educational assistance treated as a refund. Some              instead of reducing the qualified education expenses you paid in
+tax-free educational assistance received after 2024 may be             2024.
+treated as a refund of qualified education expenses paid in 2024.
+This tax-free educational assistance is any tax-free educational       Eligible Educational Institution
+assistance received by you or anyone else after 2024 for
+qualified education expenses paid on behalf of a student in 2024       An eligible educational institution is generally any accredited
+(or attributable to enrollment at an eligible educational institution  public, nonprofit, or proprietary (private) college, university,
+during 2024).                                                          vocational school, or other postsecondary institution. Also, the
+                                                                       institution must be eligible to participate in a student aid program
+    If this tax-free educational assistance is received after 2024,    administered by the Department of Education. Virtually all
+but before you file your 2024 income tax return, see Refunds           accredited postsecondary institutions meet this definition.
+received after 2024, but before your income tax return is filed,
+later. If this tax-free educational assistance is received after 2024      An eligible educational institution also includes certain
+and after you file your 2024 income tax return, see Refunds            educational institutions located outside the United States that
+received after 2024 and after your income tax return is filed, later.  are eligible to participate in a student aid program administered
+                                                                       by the Department of Education.
+Refunds. A refund of qualified education expenses may reduce
+qualified education expenses for the tax year or may require you                 The educational institution should be able to tell you if it
+to repay (recapture) the credit that you claimed in an earlier year.
+Some tax-free educational assistance received after 2024 may            TIP is an eligible educational institution.
+be treated as a refund. See Tax-free educational assistance,
+earlier.                                                               Additional Information
+
+   Refunds received in 2024. For each student, figure the              See Pub. 970, chapters 2 and 3, for more information about
+adjusted qualified education expenses for 2024 by adding all the       these credits.
+qualified education expenses paid in 2024 and subtracting any
+refunds of those expenses received from the eligible educational
+institution during 2024.
+
+   Refunds received after 2024, but before your income tax
+return is filed. If anyone receives a refund after 2024 of
+
+Instructions for Form 8863 (2024)                                      5
+Specific Instructions                                                       If yes, go to question 5.
+                                                                            If no, go to question 6.
+          You must complete a separate Part III on page 2 for each
+                                                                           5. Was your earned income (defined later) less
+ ! individual for whom you're claiming either credit before
+                                                                            than one-half of your support (defined later) for 2024?
+CAUTION you complete Parts I and II.                                        If no, stop here; you do qualify to claim part of your allowable
+                                                                            American opportunity credit as a refundable credit.
+Part I—Refundable American                                                  If yes, go to question 6.
+Opportunity Credit
+                                                                           6. Were either of your parents alive at the end of 2024?
+Line 1
+                                                                            If no, stop here; you do qualify to claim part of your allowable
+Enter the amount from Part III, line 30. If you're claiming the             American opportunity credit as a refundable credit.
+American opportunity credit for more than one student, add the              If yes, go to question 7.
+amounts from each student's Part III, line 30, and enter the total
+for those students on line 1.                                              7. Are you filing a joint return for 2024?
+
+Line 3                                                                      If no, you don't qualify to claim part of your allowable
+                                                                            American opportunity credit as a refundable credit.
+Enter your MAGI. Generally, your MAGI is the amount on your                 If yes, you do qualify to claim part of your allowable
+Form 1040 or 1040-SR, line 11. However, if you're filing Form               American opportunity credit as a refundable credit.
+2555, or Form 4563, or are excluding income from Puerto Rico,
+you must include on line 3 the amount of income you excluded.                    The educational institution's EIN must be provided on
+For details, see Pub. 970.
+                                                                        ! line 22(4) if the American opportunity credit is claimed
+Line 7
+                                                                       CAUTION for this student.
+If you were under age 24 at the end of 2024 and the conditions
+listed below apply to you, you cannot claim any part of the            Earned income. Earned income includes wages, salaries,
+American opportunity credit as a refundable credit on your tax         professional fees, and other payments received for personal
+return. Instead, you can claim your allowed credit, figured in Part    services actually performed. Earned income includes the part of
+II, only as a nonrefundable credit to reduce your tax.                 any scholarship or fellowship grant that represents payment for
+                                                                       teaching, research, or other services performed by the student
+    You don't qualify for a refundable American opportunity credit     that are required as a condition for receiving the scholarship or
+if 1 (a, b, or c), 2, and 3 below apply to you.                        fellowship grant. Earned income doesn't include that part of the
+                                                                       compensation for personal services rendered to a corporation
+ 1. You were:                                                          which represents a distribution of earnings or profits rather than
+     a. Under age 18 at the end of 2024, or                            a reasonable allowance as compensation for the personal
+     b. Age 18 at the end of 2024 and your earned income               services actually rendered.
+         (defined later) was less than one-half of your support
+         (defined later), or                                               If you're a sole proprietor or a partner in a trade or business in
+     c. Over age 18 and under age 24 at the end of 2024 and a          which both personal services and capital are material
+         full-time student (defined later) and your earned income      income-producing factors, earned income also includes a
+         (defined later) was less than one-half of your support        reasonable allowance for compensation for personal services,
+         (defined later).                                              but not more than 30% of your share of the net profits from that
+                                                                       trade or business (after subtracting the deduction for one-half of
+ 2. At least one of your parents was alive at the end of 2024.         self-employment tax). However, if capital isn't an
+ 3. You're not filing a joint return for 2024.                         income-producing factor and your personal services produced
+                                                                       the business income, the 30% limit doesn't apply.
+    If you meet these conditions, check the box next to line 7, skip
+line 8, and enter the amount from line 7 on line 9. If these           Support. Support includes food, shelter, clothing, medical and
+conditions don't apply to you, complete line 8.                        dental care, education, and the like. Generally, the amount of an
+                                                                       item of support will be the amount of expenses paid by the one
+    You can answer the following questions to determine whether        furnishing such item. If the item of support is in the form of
+you qualify for a refundable American opportunity credit.              property or lodging, measure the amount of such item of support
+                                                                       by its fair market value. To figure your support, count support
+    1. Were you under age 24 at the end of 2024?                       provided by you, your parents, and others. However, a
+     If no, stop here; you do qualify to claim part of the allowable   scholarship received by you isn't considered support if you were
+     American opportunity credit as a refundable credit.               a full-time student (defined next) for 2024.
+     If yes, go to question 2.
+    2. Were you over age 18 at the end of 2024?                        Full-time student. Solely for purposes of determining whether
+     If yes, go to question 3.                                         a scholarship is considered support, you were a full-time student
+     If no, go to question 4.                                          for 2024 if during any part of any 5 calendar months during the
+    3. Were you a full-time student (defined later) for 2024?          year you were enrolled as a full-time student at an eligible
+     If no, stop here; you do qualify to claim part of your allowable  educational institution (defined earlier), or took a full-time,
+     American opportunity credit as a refundable credit.               on-farm training course given by such an institution or by a state,
+     If yes, go to question 5.                                         county, or local government agency.
+    4. Were you age 18 at the end of 2024?
+                                                                       Part II—Nonrefundable Education
+6                                                                      Credits
+
+                                                                       Line 9
+
+                                                                       Enter the amount from line 9 on the Credit Limit Worksheet,
+                                                                       line 2, later.
+
+                                                                                                            Instructions for Form 8863 (2024)
+Line 10                                                                  If the educational institution has a foreign address, enter the
+                                                                     foreign address here and don't abbreviate the country name.
+Enter the amount from Part III, line 31. If you're claiming the      Follow the country's practice for entering the postal code and
+lifetime learning credit for more than one student, add the          name of the province, county, or state.
+amounts from each student's Part III, line 31, and enter the total
+for all those students on line 10.                                       The educational institution's EIN must be provided on
+                                                                     line 22(4) if the American opportunity credit is claimed for this
+Line 14                                                              student.
+
+Generally, your MAGI is the amount on your Form 1040 or              Line 23
+1040-SR, line 11. However, if you're filing Form 2555, or Form
+4563, or are excluding income from Puerto Rico, you must             If the American opportunity credit has been claimed for this
+include on line 14 the amount of income you excluded. For            student for any 4 tax years before 2024, the American
+details, see Pub. 970.                                               opportunity credit cannot be claimed for this student for 2024.
+                                                                     Check “Yes” and go to line 31.
+Line 18
+                                                                         If the American opportunity credit has been claimed for this
+Enter the amount from line 18 on the Credit Limit Worksheet,         student for 3 or fewer prior tax years, check “No.” See Student
+line 1, later.                                                       qualifications, earlier.
+
+Line 19                                                              Line 24
+
+Enter the amount from line 7 of the Credit Limit Worksheet here      Check “Yes” if the student enrolled at least half-time for at least
+and on Schedule 3 (Form 1040), line 3.                               one academic period that began or is treated as having begun
+                                                                     (see below) in 2024 at an eligible educational institution in a
+Credit Limit Worksheet                                               program leading towards a postsecondary degree, certificate, or
+                                                                     other recognized postsecondary educational credential.
+Complete this worksheet to figure the amount to enter on             Otherwise, check “No.”
+
+line 19.                                                                 If any qualified education expenses for the student were paid
+                                                                     in 2024 for an academic period beginning in the first 3 months of
+1. Enter the amount from Form 8863,                                  2025, treat that academic period as if it began in 2024. See
+                                                                     Student qualifications and Prepaid Expenses, earlier.
+line 18 . . . . . . . . . . . . . . . . . . . . .   1.
+                                                                         If you checked “Yes,” go to line 25. If you checked “No,” the
+2. Enter the amount from Form 8863,                                  student isn't eligible for the American opportunity credit; skip
+                                                                     lines 25 through 30 and go to line 31.
+line 9 . . . . . . . . . . . . . . . . . . . . . .  2.
+                                                                     Line 25
+3. Add lines 1 and 2 . . . . . . . . . . . . . .    3.
+                                                                     Check “Yes” if the student completed the first 4 years of
+4. Enter the amount from:                                            postsecondary education before 2024. Otherwise, check “No.”
+
+Form 1040 or 1040-SR, line 18 . . . . .             4.                   A student has completed the first 4 years of postsecondary
+                                                                     education before 2024 if the educational institution has awarded
+5. Enter the total of your credits from:                             the student 4 years of academic credit at that institution for
+                                                                     postsecondary coursework the student completed before 2024.
+Schedule 3 (Form 1040), lines 1, 2, 6d,                              Disregard any academic credit awarded solely on the basis of
+                                                                     the student's performance on proficiency examinations.
+and 6l . . . . . . . . . . . . . . . . . . . . . .  5.
+                                                                         If you checked “No,” go to line 26. If you checked “Yes,” the
+6. Subtract line 5 from line 4 . . . . . . . . .    6.               student isn't eligible for the American opportunity credit; skip
+                                                                     lines 26 through 30 and go to line 31.
+7. Enter the smaller of line 3 or line 6 here
+                                                                     Line 26
+and on Form 8863, line 19 . . . . . . . .           7.
+                                                                     Check “Yes” if the student was convicted, before the end of
+          You must complete Part III for each student for whom       2024, of a federal or state felony for possession or distribution of
+                                                                     a controlled substance.
+ ! you're claiming either the American opportunity credit or
+                                                                         If you checked “No,” complete lines 27 through 30 for this
+CAUTION lifetime learning credit before you complete either Part I   student. If you checked “Yes,” the student isn't eligible for the
+or Part II. Use additional copies of page 2 as needed for each       American opportunity credit; skip lines 27 through 30 and go to
+student.                                                             line 31.
+
+Part III—Student and Educational                                               You cannot claim the American opportunity credit and
+Institution Information
+                                                                      ! the lifetime learning credit for the same student in the
+Line 20
+                                                                     CAUTION same year. If you complete lines 27 through 30 for this
+Enter the student's name as shown on page 1 of your tax return.      student, don't complete line 31.
+
+Line 21                                                              American Opportunity Credit
+
+Enter the student’s social security number (or other TIN, if         Line 27
+applicable) as shown on page 1 of your tax return.
+                                                                     Enter the student's adjusted qualified education expenses for
+Line 22                                                              line 27. See Qualified Education Expenses, earlier. Use the
+                                                                     Adjusted Qualified Education Expenses Worksheet, later, to
+If the student attended only one educational institution, enter the
+information about the institution and answer the questions about                                                                                         7
+Form 1098-T in column (a). If the student attended a second
+educational institution, enter the information and answers for the
+second educational institution in column (b). If the student
+attended more than two educational institutions, attach an
+additional page 2 completed only through line 22.
+
+Instructions for Form 8863 (2024)
+figure each student's adjusted qualified education expenses.                 If you're claiming an education credit for more than one
+Don't enter more than $4,000. Enter the total of all amounts from
+all Parts III, line 30, on Part I, line 1.                          ! student, complete a separate Part III for each student
+
+Lifetime Learning Credit                                           CAUTION before returning to page 1 to complete Parts I and II.
+
+Line 31                                                                If any qualified education expenses for the student were paid
+                                                                   in 2024 for an academic period beginning in the first 3 months of
+Enter the student's adjusted qualified education expenses on       2025, treat that academic period as if it began in 2024. See
+line 31. See Qualified Education Expenses, earlier. Use the        Student qualifications and Prepaid Expenses, earlier.
+Adjusted Qualified Education Expenses Worksheet next to figure
+each student's adjusted qualified education expenses. Enter the
+total of all amounts from Part III, line 31, on Part II, line 10.
+
+Adjusted Qualified Education Expenses
+Worksheet
+
+See Qualified Education Expenses, earlier, before completing.
+
+Complete a separate worksheet for each student for each
+academic period beginning or treated as beginning (see below)
+in 2024 for which you paid (or are treated as having paid)
+qualified education expenses in 2024.
+
+ 1. Total qualified education expenses paid for or
+      on behalf of the student in 2024 for the
+      academic period . . . . . . . . . . . . . . . . . .
+
+ 2. Less adjustments:
+      a. Tax-free educational
+          assistance received in 2024
+          allocable to the academic
+          period . . . . . . . . . . . .
+      b. Tax-free educational
+          assistance received in 2025
+          (and before you file your
+          2024 tax return) allocable to
+          the academic period . . .
+      c. Refunds of qualified
+          education expenses paid in
+          2024 if the refund is
+          received in 2024 or in 2025
+          before you file your 2024 tax
+          return . . . . . . . . . . . . .
+
+ 3. Total adjustments (add lines 2a, 2b, and
+      2c) . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+ 4. Adjusted qualified education expenses.
+      Subtract line 3 from line 1. If zero or less,
+      enter -0- . . . . . . . . . . . . . . . . . . . . . . . .
+
+8                                                                  Instructions for Form 8863 (2024)
+

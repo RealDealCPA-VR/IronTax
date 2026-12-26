@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from typing import Any
 
-from . import __version__, form8949
+from . import __version__, form8863, form8949
 from .compliance import (LABELS, Conclusion, apply_policies, classify, record_client_decisions, worst)
 from .engine import Evaluation, Fact, Result
 from .issues import alternatives_for, find_conflicts, spot_issues
@@ -54,6 +54,7 @@ class WorkProduct:
     stages: list[dict] = field(default_factory=list)
     inference: dict = field(default_factory=dict)
     form_8949: dict = field(default_factory=dict)
+    form_8863: list = field(default_factory=list)
 
     @property
     def releasable(self) -> bool:
@@ -73,6 +74,7 @@ class WorkProduct:
             "reviewer_questions": self.reviewer_questions, "calculation": self.calculation,
             "stages": self.stages, "inference": self.inference,
             **({"form_8949": to_jsonable(self.form_8949)} if self.form_8949 else {}),
+            **({"form_8863": to_jsonable(self.form_8863)} if self.form_8863 else {}),
         }
 
     def to_markdown(self) -> str:
@@ -104,8 +106,18 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                                                   "IronTax kept the stated amount. Give one or the other."})
             else:
                 facts[name] = Fact(value, "computed", f"Form 8949 from {len(prepared['rows'])} sales")
+    # Form 8863 Part III from the case's students, totaled into Part I line 1 and Part II line 10.
+    students = form8863.prepare(case["students"], year) if case.get("students") else {}
+    for name, value in (students.get("facts") or {}).items():
+        if name in facts:
+            sale_conflicts.append({"id": "students-and-form-8863-lines", "facts": [name],
+                                   "message": f"{name} was stated and also figured from the case's students; "
+                                              "IronTax kept the stated amount. Give one or the other."})
+        else:
+            facts[name] = Fact(value, "computed", f"Form 8863 Part III from {len(students['rows'])} students")
     stages.append({"stage": "facts", "detail": f"{len(facts)} facts ({len(model_facts)} model-proposed)"
-                   + (f"; Form 8949 from {len(prepared['rows'])} sales" if prepared else "")})
+                   + (f"; Form 8949 from {len(prepared['rows'])} sales" if prepared else "")
+                   + (f"; Form 8863 Part III for {len(students['rows'])} students" if students else "")})
 
     # 2 ── issues
     issues = spot_issues(kb.issues, reg, facts, year)
@@ -214,7 +226,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         client_decisions=record_client_decisions(case.get("client_decisions")), unsupported=unsupported,
         reviewer_questions=reviewer_questions, stages=stages,
         inference=assistant.stats() if assistant is not None else {"calls": 0, "cached": 0, "model": None},
-        form_8949={"boxes": prepared["boxes"], "rows": prepared["rows"]} if prepared else {})
+        form_8949={"boxes": prepared["boxes"], "rows": prepared["rows"]} if prepared else {},
+        form_8863=students.get("rows", []))
 
 
 # ---------------------------------------------------------------------------- stages
@@ -388,6 +401,12 @@ def render_markdown(wp: WorkProduct) -> str:
         for b in wp.form_8949["boxes"]:
             lines.append(f"| {b['box']} | {b['part']} | {b['schedule_d_line']} | {b['count']} | {_fmt(b['proceeds'])} | "
                          f"{_fmt(b['cost'])} | {_fmt(b['adjustment'])} | {_fmt(b['gain_or_loss'])} |")
+    if wp.form_8863:
+        lines += ["", "## Form 8863 Part III (by student)", "",
+                  "| Student | Credit | Expenses | Line 30 | Line 31 | Note |", "|---|---|---|---|---|---|"]
+        for r in wp.form_8863:
+            lines.append(f"| {r['name']} | {r['credit'] or '-'} | {_fmt(r['expenses'])} | {_fmt(r['line30'])} | "
+                         f"{_fmt(r['line31'])} | {r['note']} |")
     lines += ["", "## Independent challenge", ""]
     lines += [f"- {'PASS' if c['ok'] else 'FAIL'} {c['id']}: {c['detail']}" for c in wp.challenges] or ["- none applicable"]
     lines += ["", "## Calculation trace", "", "| Rule | Line | Step | Expression | Result |", "|---|---|---|---|---|"]
