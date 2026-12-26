@@ -1348,6 +1348,28 @@
         "kind": "worked",
         "derivation": "Schedule SE (2026): 277,050; 184,500 x 12.4% = 22,878 + 277,050 x 2.9% = 8,034.45; SE tax 30,912.45, deduction 15,456.23. Pub. 560 (2026 draft) worksheet: step 2 = 15,456; step 3 = 284,544; step 4 = 0.200000; step 5 = 56,909 (56,908.80); step 6 = 360,000 x 25% = 90,000; step 7 = 56,909; step 8 = 72,000; step 21 = 56,909. Contribution 60,000 limited to 56,909. AGI = 300,000 - 15,456.23 - 56,909 = 227,634.77."
       }
+    },
+    {
+      "id": "social-security-mfs-together-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "mfs",
+        "wages": 20000,
+        "social_security_benefits": 12000,
+        "mfs_lived_apart_all_year": false
+      },
+      "expect": {
+        "values": {
+          "taxable_social_security": 10200,
+          "agi": 30200,
+          "total_tax": 1447
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Social Security Benefits Worksheet (Form 1040 instructions, lines 6a-6b) (2026 draft): married filing separately, lived with the spouse: line 16 = line 7 x 85% = 26,000 x 85% = 22,100; line 17 = 12,000 x 85% = 10,200; line 18 = 10,200. AGI 30,200; taxable 14,100 (less 16,100), 2026 Tax Table row 14,100-14,150 married filing separately = 1,447."
+      }
     }
   ]
 }

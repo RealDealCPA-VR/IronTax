@@ -497,6 +497,23 @@
         "keogh",
         "profit sharing plan"
       ]
+    },
+    {
+      "id": "fed.ind.social_security",
+      "title": "Taxable social security benefits (Form 1040 line 6b)",
+      "trigger": "social_security_benefits != 0",
+      "targets": [
+        "taxable_social_security",
+        "agi",
+        "total_tax"
+      ],
+      "keywords": [
+        "social security",
+        "ssa-1099",
+        "rrb-1099",
+        "taxable benefits",
+        "tier 1 railroad retirement"
+      ]
     }
   ],
   "conflicts": [

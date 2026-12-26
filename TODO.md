@@ -175,13 +175,15 @@ Global acceptance rules (apply to every task):
 - [x] 12.9 Education credits, dependent care credit, saver's credit, premium tax credit
   (Forms 8880, 2441 with Part III benefits, 8863 with a per-student Part III, and 8962 for 2024–2026, in Schedule 3
   order against Form 1040 line 18. Abstain: Form 2441 Part III for benefits from your own business or married filing
-  separately; Form 8962 Parts IV-V, amounts that change by month, a filer who can be claimed as a dependent, social
-  security benefits until 12.11, and the 2026 income-based special enrollment period)
+  separately; Form 8962 Parts IV-V, amounts that change by month, a filer who can be claimed as a dependent, and the
+  2026 income-based special enrollment period)
 - [x] 12.10 Retirement: IRA deduction phaseouts, SEP/SIMPLE/solo 401(k), RMDs, early-distribution penalty
   (lines 4a-5b, Form 5329 Parts I and IX, the IRA Deduction Worksheet, and Schedule 1 line 16 from Pub. 560.
   Abstains: defined benefit plans, SARSEP deferrals, plan rates over 25%, SECURE 2.0 section 117 SIMPLE limits;
   basis and the other Form 5329 parts are 12.22)
-- [ ] 12.11 Social Security benefits taxability worksheet
+- [x] 12.11 Social Security benefits taxability worksheet
+  (Form 1040 lines 6a-6b for 2024-2026; Form 8962 Worksheet 1-1 line 4. Abstains where the instructions send the
+  filer to Pub. 915 or Pub. 590-A: lump-sum election, Forms 2555/4563/8815, IRA contributions while covered)
 - [ ] 12.12 AMT (Form 6251)
 - [ ] 12.13 Estimated tax penalty (Form 2210) and safe harbors
   (guarded until then: `fed.ind.guard.estimated_tax_penalty` fires when line 37 is at least $1,000 or estimated
@@ -364,3 +366,7 @@ Global acceptance rules (apply to every task):
   with deferrals, catch-up including ages 60-63, designated Roth), SIMPLE IRA salary reduction plus match or 2%
   nonelective. The deduction reduces AGI and QBI. Pub. 560's own filled-in worksheets are benchmark cases (2024
   $14,576; 2025 $14,540). 175/175 benchmark cases; 372 tests pass.
+- **2026-12-26 (Social Security, 12.11 done):** the Social Security Benefits Worksheet from the stored 2024, 2025 and
+  2026 (draft) Form 1040 instructions; total income is split (lines 1z-8, then line 6b) so the worksheet can read it
+  without a cycle; the IRA worksheet reads income before line 6b and abstains for the Pub. 590-A case; Form 8962 MAGI
+  adds the nontaxable benefits. The old social security guard is gone. 182/182 benchmark cases; 385 tests pass.

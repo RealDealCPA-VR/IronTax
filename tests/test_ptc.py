@@ -117,8 +117,7 @@ def test_not_an_applicable_taxpayer(kb):
 
 @pytest.mark.parametrize("extra,msg", [({"ptc_allocation_or_marriage": True}, "Parts IV-V"),
                                        ({"ptc_same_every_month": False}, "month to month"),
-                                       ({"can_be_claimed_as_dependent": True}, "dependent"),
-                                       ({"social_security_benefits": 5000}, "12.11")])
+                                       ({"can_be_claimed_as_dependent": True}, "dependent")])
 def test_abstains_where_not_implemented(kb, extra, msg):
     r = run(kb, 2025, {"filing_status": "single", "wages": 40000, **M, "ptc_tax_family_size": 1,
                        "ptc_annual_premiums": 6000, "ptc_annual_slcsp": 6000, "ptc_annual_aptc": 2500, **extra})
@@ -128,3 +127,11 @@ def test_abstains_where_not_implemented(kb, extra, msg):
 def test_no_marketplace_coverage_asks_nothing(kb):
     r = run(kb, 2025, {"filing_status": "single", "wages": 40000})
     assert r.values["net_ptc"] == 0 and r.values["excess_aptc_repayment"] == 0 and not r.missing
+
+
+def test_social_security_in_modified_agi(kb):
+    # Worksheet 1-1 line 4 adds benefits not taxed: 10,000 - 5,350 = 4,650; MAGI 40,000 -> 265%, 0.0460
+    r = run(kb, 2025, {"filing_status": "single", "wages": 30000, "social_security_benefits": 10000, **M,
+                       "ptc_tax_family_size": 1, "ptc_annual_premiums": 6000, "ptc_annual_slcsp": 6000,
+                       "ptc_annual_aptc": 2500})
+    assert r.values["net_ptc"] == 1660

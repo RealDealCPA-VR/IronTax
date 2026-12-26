@@ -1564,5 +1564,56 @@
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i1040gi-2026-ss",
+    "citation": "Instructions for Form 1040 (2026), lines 6a-6b",
+    "title": "Social Security Benefits Worksheet and its exceptions (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040gi-2026-draft-raw",
+    "locator": "Lines 6a and 6b; Social Security Benefits Worksheet",
+    "excerpts": [
+      "Multiply line 1 by 50% (0.50)",
+      "Enter the amount, if any, from Form 1040 or 1040-SR, line 2a",
+      "Enter the total of the amounts from Schedule 1, lines 11 through 20, and 23 and 25",
+      "Married filing jointly, enter $32,000",
+      "skip lines 8 through 15; multiply line 7 by 85% (0.85) and",
+      "Enter $12,000 if married filing jointly; $9,000 if single, head of household, qualifying surviving",
+      "Subtract line 10 from line 9. If zero or less, enter -0-",
+      "Enter the smaller of line 9 or line 10",
+      "Enter one-half of line 12",
+      "Enter the smaller of line 2 or line 13",
+      "Multiply line 11 by 85% (0.85). If line 11 is zero, enter -0-",
+      "Multiply line 1 by 85% (0.85)",
+      "Taxable social security benefits. Enter the smaller of line 16 or line 17.",
+      "Instead, use the worksheets in",
+      "8815, or you exclude employer-provided",
+      "ces within Puerto Rico. Instead, use the",
+      "worksheet in Pub. 915.",
+      "Lump-Sum Election in Pub. 915",
+      "Combine the amounts from Form 1040 or 1040-SR, lines 1z, 2b, 3b, 4b, 5b, 7a, and 8",
+      "all of 2026, enter $25,000",
+      "adoption benefits or income from"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i8962-2026-ss",
+    "citation": "Instructions for Form 8962 (2026), Worksheet 1-1",
+    "title": "Modified AGI adds the nontaxable part of social security benefits (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i8962-2026-draft",
+    "locator": "Modified AGI; Worksheet 1-1, line 4",
+    "excerpts": [
+      "and the portion of social security benefits that is",
+      "more than line 6b, subtract line 6b from line 6a and"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

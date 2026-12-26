@@ -61,39 +61,6 @@
     ]
   },
   {
-    "id": "fed.ind.guard.social_security",
-    "version": "1.0.0",
-    "status": "validated",
-    "kind": "guard",
-    "jurisdiction": "US",
-    "years": [
-      2024,
-      2026
-    ],
-    "title": "Social security benefits received",
-    "authorities": [
-      "irc-86",
-      "f1040-2024",
-      "f1040-2025",
-      "f1040-2026"
-    ],
-    "inputs": {
-      "social_security_benefits": {
-        "type": "money",
-        "default": 0,
-        "assumption": "No social security benefits (Form SSA-1099)",
-        "description": "Form 1040 line 6a"
-      }
-    },
-    "condition": "social_security_benefits > 0",
-    "provision": "Taxable social security benefits (Form 1040 line 6b)",
-    "message": "The taxable portion of benefits is not computed or included in income.",
-    "todo": "12.11",
-    "affects": [
-      "total_income"
-    ]
-  },
-  {
     "id": "fed.ind.guard.retirement_basis",
     "version": "1.0.0",
     "status": "validated",

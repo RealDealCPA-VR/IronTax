@@ -75,9 +75,9 @@ IRA = ["ira_deduction", "agi"]
     (2026, {"filing_status": "single", "wages": 90950, "ira_covered_you": True, "ira_age_50_you": True}, 200),
     (2026, {"filing_status": "qss", "wages": 139000, "ira_covered_you": True, "ira_age_50_you": False}, 3750),
     (2025, {"filing_status": "mfs", "wages": 5000, "ira_covered_you": False, "ira_covered_spouse": True,
-            "ira_mfs_lived_apart": False, "ira_age_50_you": False}, 3500),
+            "mfs_lived_apart_all_year": False, "ira_age_50_you": False}, 3500),
     (2025, {"filing_status": "mfs", "wages": 50000, "ira_covered_you": False, "ira_covered_spouse": True,
-            "ira_mfs_lived_apart": True, "ira_age_50_you": False}, 7000),
+            "mfs_lived_apart_all_year": True, "ira_age_50_you": False}, 7000),
     (2025, {"filing_status": "single", "wages": 3000, "ira_covered_you": False, "ira_age_50_you": False}, 3000),
 ])
 def test_ira_worksheet(kb, year, facts, deduction):

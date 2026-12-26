@@ -485,7 +485,7 @@
    "id": "ira-deduction-mfs-spouse-covered-2025",
    "category": "edge",
    "tax_year": 2025,
-   "facts": {"filing_status": "mfs", "wages": 5000, "ira_contributions_you": 7000, "ira_covered_you": false, "ira_covered_spouse": true, "ira_mfs_lived_apart": false, "ira_age_50_you": false},
+   "facts": {"filing_status": "mfs", "wages": 5000, "ira_contributions_you": 7000, "ira_covered_you": false, "ira_covered_spouse": true, "mfs_lived_apart_all_year": false, "ira_age_50_you": false},
    "expect": {"values": {"ira_deduction": 3500}},
    "evidence": {"kind": "worked", "derivation": "Married filing separately, living together, spouse covered: you are treated as covered (instructions, Married persons filing separately). Line 2 = 10,000; line 5 = 5,000; line 6 = 5,000; line 7 = 5,000 x 70% = 3,500; line 10 = 5,000; line 12 = smallest of 3,500, 5,000, 7,000 = 3,500."}
   },
@@ -544,6 +544,54 @@
    "facts": {"filing_status": "single", "schedule_c_net_profit": 50000, "se_plan_type": "defined_benefit", "se_plan_employer_contributions": 9000},
    "expect": {"abstain": ["self_employed_plan_deduction", "agi"]},
    "evidence": {"kind": "worked", "derivation": "Pub. 560: a defined benefit plan's deductible contribution depends on actuarial assumptions and computations; the worksheet does not apply, so IronTax abstains."}
+  },
+  {
+   "id": "social-security-single-pension-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "pensions_annuities": 30000, "pensions_taxable_amount": 30000, "social_security_benefits": 20000, "taxpayer_65_or_older": false},
+   "expect": {"values": {"taxable_social_security": 9600, "agi": 39600, "total_tax": 2627}},
+   "evidence": {"kind": "worked", "derivation": "Social Security Benefits Worksheet (Form 1040 instructions, lines 6a-6b) (2025): line 2 = 10,000; line 3 = 30,000 (line 5b); line 7 = 40,000; line 8 = 25,000; line 9 = 15,000; line 10 = 9,000; line 11 = 6,000; line 12 = 9,000; line 13 = 4,500; line 14 = 4,500; line 15 = 5,100; line 16 = 9,600; line 17 = 17,000; line 18 = 9,600. AGI 39,600; taxable 23,850 (less 15,750), Tax Table row 23,850-23,900 single = 2,627."}
+  },
+  {
+   "id": "social-security-mfs-apart-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfs", "wages": 20000, "social_security_benefits": 12000, "mfs_lived_apart_all_year": true},
+   "expect": {"values": {"taxable_social_security": 500, "total_tax": 478}},
+   "evidence": {"kind": "worked", "derivation": "Social Security Benefits Worksheet (Form 1040 instructions, lines 6a-6b) (2025): married filing separately, lived apart all year: base $25,000. Line 2 = 6,000; line 7 = 26,000; line 9 = 1,000; line 10 = 9,000; line 11 = 0; line 13 = 500; line 14 = 500; line 18 = 500. AGI 20,500; taxable 4,750, Tax Table row 4,750-4,800 married filing separately = 478."}
+  },
+  {
+   "id": "social-security-below-base-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 10000, "social_security_benefits": 20000},
+   "expect": {"values": {"taxable_social_security": 0, "agi": 10000}},
+   "evidence": {"kind": "worked", "derivation": "Social Security Benefits Worksheet (Form 1040 instructions, lines 6a-6b) (2025): line 2 = 10,000; line 7 = 20,000, not more than the line 8 base of $25,000: none of the benefits are taxable."}
+  },
+  {
+   "id": "social-security-ptc-magi-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 30000, "social_security_benefits": 10000, "received_form_1095a": true, "ptc_tax_family_size": 1, "ptc_annual_premiums": 6000, "ptc_annual_slcsp": 6000, "ptc_annual_aptc": 2500},
+   "expect": {"values": {"taxable_social_security": 5350, "net_ptc": 1660}},
+   "evidence": {"kind": "worked", "derivation": "Social Security Benefits Worksheet (Form 1040 instructions, lines 6a-6b) (2025): line 2 = 5,000; line 7 = 35,000; line 9 = 10,000; line 13 = 4,500; line 14 = 4,500; line 15 = 850; line 16 = 5,350; line 17 = 8,500; line 18 = 5,350. AGI 35,350. Form 8962 Worksheet 1-1 line 4 adds 10,000 - 5,350 = 4,650: modified AGI 40,000; line 5 = 40,000 / 15,060 = 265%; Table 2 applicable figure 0.0460; line 8a = 1,840; line 11: 6,000 vs 6,000 - 1,840 = 4,160, PTC 4,160 less APTC 2,500 = 1,660."}
+  },
+  {
+   "id": "social-security-ira-covered-abstains-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 50000, "social_security_benefits": 20000, "ira_contributions_you": 7000, "ira_covered_you": true, "ira_age_50_you": true},
+   "expect": {"abstain": ["taxable_social_security", "agi"]},
+   "evidence": {"kind": "worked", "derivation": "Form 1040 instructions, lines 6a-6b, Exception: traditional IRA contributions while covered by a retirement plan send both the taxable benefits and the IRA deduction to the Pub. 590-A worksheets, which IronTax does not implement."}
+  },
+  {
+   "id": "social-security-asks-lived-apart-2025",
+   "category": "missing",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfs", "wages": 20000, "social_security_benefits": 12000},
+   "expect": {"missing": ["mfs_lived_apart_all_year"]},
+   "evidence": {"kind": "worked", "derivation": "Social Security Benefits Worksheet (Form 1040 instructions, lines 6a-6b): line 8 depends on whether a married-filing-separately filer lived with the spouse at any time in the year."}
   }
  ]
 }

@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.income",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total income (Form 1040 line 9) for the supported income types",
@@ -123,18 +123,13 @@
         ]
       },
       {
-        "name": "total_income",
+        "name": "income_before_ss",
         "expr": "wages + dc_wages_added + taxable_interest + ordinary_dividends + retirement_taxable + capital_gain_line7 + additional_income",
-        "line": "Form 1040, line 9",
-        "authority": [
-          "f1040-2024",
-          "f1040-2025",
-          "f1040-2026"
-        ]
+        "line": "Form 1040, lines 1z, 2b, 3b, 4b, 5b, 7(a) and 8"
       }
     ],
     "outputs": [
-      "total_income",
+      "income_before_ss",
       "capital_gain_line7",
       "schedule_d_from_lines"
     ],
@@ -162,6 +157,50 @@
         }
       }
     }
+  },
+  {
+    "id": "fed.ind.total_income",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Total income (Form 1040 line 9)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1040-2024",
+      "f1040-2025",
+      "f1040-2026",
+      "f1040s1-2024",
+      "f1040s1-2025",
+      "f1040s1-2026",
+      "irc-61",
+      "f1040sd-2024",
+      "f1040sd-2025",
+      "f1040sd-2026",
+      "irc-1211-b",
+      "f1040sd-2024-parts",
+      "f1040sd-2025-parts",
+      "f1040sd-2026-parts"
+    ],
+    "forms": [
+      "Form 1040, line 9"
+    ],
+    "notes": "Total income before line 6b (fed.ind.income) plus taxable social security benefits (fed.ind.social_security); kept apart so the Social Security Benefits Worksheet can read lines 1z-8 without a cycle.",
+    "inputs": {},
+    "params": {},
+    "steps": [
+      {
+        "name": "total_income",
+        "expr": "income_before_ss + taxable_social_security",
+        "line": "Form 1040, line 9"
+      }
+    ],
+    "outputs": [
+      "total_income"
+    ]
   },
   {
     "id": "fed.ind.schedule_d",
@@ -512,6 +551,179 @@
     ],
     "outputs": [
       "earned_income"
+    ]
+  },
+  {
+    "id": "fed.ind.social_security",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Taxable social security benefits (Form 1040 lines 6a-6b, Social Security Benefits Worksheet)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "i1040gi-2024-ss",
+      "i1040gi-2025-ss",
+      "i1040gi-2026-ss",
+      "irc-86"
+    ],
+    "forms": [
+      "Form 1040, lines 6a-6b",
+      "Social Security Benefits Worksheet"
+    ],
+    "notes": "Line 3 is Form 1040 lines 1z, 2b, 3b, 4b, 5b, 7(a) and 8 (total income before line 6b); line 6 is Schedule 1 lines 11-20, 23 and 25 (every adjustment but line 21). The instructions' exceptions abstain: traditional IRA contributions while you or your spouse were covered by a plan (Pub. 590-A, checked in the IRA rule), Form 2555, 4563 or 8815, excluded adoption benefits or Puerto Rico income (Pub. 915), the lump-sum election (Pub. 915), and repayments more than $3,000 over benefits. Repayments up to that leave nothing taxable.",
+    "inputs": {
+      "social_security_benefits": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No social security benefits (Form SSA-1099 / RRB-1099)",
+        "description": "Form 1040 line 6a: net benefits, box 5 of all Forms SSA-1099 and RRB-1099 (negative when repayments were more than benefits)"
+      },
+      "ss_lump_sum_election": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No lump-sum election for benefits paid for an earlier year (Form 1040 line 6c)",
+        "description": "You elect the lump-sum election method for benefits that include a lump-sum payment for an earlier year (Form 1040 line 6c; Pub. 915)"
+      },
+      "mfs_lived_apart_all_year": {
+        "type": "bool",
+        "description": "Married filing separately: you lived apart from your spouse for all of the year (Form 1040 line 6d; the IRA deduction box on Schedule 1 line 20)"
+      }
+    },
+    "params": {
+      "ss_base_amount": {
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86"
+        ],
+        "by_year": {
+          "2024": {
+            "mfj": 32000,
+            "other": 25000
+          },
+          "2025": {
+            "mfj": 32000,
+            "other": 25000
+          },
+          "2026": {
+            "mfj": 32000,
+            "other": 25000
+          }
+        }
+      },
+      "ss_adjusted_base": {
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86"
+        ],
+        "by_year": {
+          "2024": {
+            "mfj": 12000,
+            "other": 9000
+          },
+          "2025": {
+            "mfj": 12000,
+            "other": 9000
+          },
+          "2026": {
+            "mfj": 12000,
+            "other": 9000
+          }
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "ss_supported",
+        "expr": "unsupported('Repayments of social security benefits more than $3,000 over the benefits: Pub. 915 (itemized deduction or credit)') if social_security_benefits < -3000 else (True if social_security_benefits <= 0 else (unsupported('The lump-sum election for social security benefits: Pub. 915') if ss_lump_sum_election else (unsupported('Social security benefits with Form 2555, 4563 or 8815, excluded adoption benefits or Puerto Rico income: Pub. 915') if files_form_2555 or ira_8815_or_adoption_exclusion or magi_additions > 0 else True)))",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86"
+        ]
+      },
+      {
+        "name": "ss_line2",
+        "expr": "round_cents(social_security_benefits * 0.50)",
+        "line": "Lines 1-2",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86"
+        ]
+      },
+      {
+        "name": "ss_line7",
+        "expr": "max(0, ss_line2 + income_before_ss + tax_exempt_interest - (se_tax_deduction + self_employed_plan_deduction + ira_deduction + other_adjustments))",
+        "line": "Lines 3-7",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86"
+        ]
+      },
+      {
+        "name": "ss_mfs_together",
+        "expr": "filing_status == 'mfs' and not mfs_lived_apart_all_year",
+        "line": "Line 8: married filing separately, lived with the spouse"
+      },
+      {
+        "name": "ss_line9",
+        "expr": "max(0, ss_line7 - ss_base_amount['mfj' if filing_status == 'mfj' else 'other'])",
+        "line": "Lines 8-9",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86"
+        ]
+      },
+      {
+        "name": "ss_line10",
+        "expr": "ss_adjusted_base['mfj' if filing_status == 'mfj' else 'other']",
+        "line": "Line 10",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86"
+        ]
+      },
+      {
+        "name": "ss_line16",
+        "expr": "round_cents(ss_line7 * 0.85) if ss_mfs_together else min(ss_line2, round_cents(min(ss_line9, ss_line10) / 2)) + round_cents(max(0, ss_line9 - ss_line10) * 0.85)",
+        "line": "Lines 11-16",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86"
+        ]
+      },
+      {
+        "name": "taxable_social_security",
+        "expr": "0 if not ss_supported else (0 if social_security_benefits <= 0 else min(ss_line16, round_cents(social_security_benefits * 0.85)))",
+        "line": "Lines 17-18: Form 1040 line 6b",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86"
+        ]
+      }
+    ],
+    "outputs": [
+      "taxable_social_security"
     ]
   }
 ]

@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-175%2F175-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-182%2F182-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -32,10 +32,10 @@ can't do something, it says so. It does not guess.
 |---|---|
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
-| Benchmark cases (expected values from outside the engine) | **175 / 175**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **223 / 223**, 0 unverified |
+| Benchmark cases (expected values from outside the engine) | **182 / 182**, false certification **0.0** |
+| Authority excerpts verified against stored sources | **229 / 229**, 0 unverified |
 | Official source snapshots, hash-checked | **138** |
-| Tests | **372** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **385** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -123,6 +123,7 @@ All three years include:
 * **Dependent care:** Form 2441 credit (with the 2026 50% schedule and second phase-down) and Part III benefits: excluded amount, taxable amount on line 1e, and the reduced expense base.
 * **Education credits:** Form 8863 with a per-student Part III (give the case a `students` list): American opportunity credit, its refundable 40% and the under-24 bar, lifetime learning credit, the MAGI phase-out and the 2026 SSN requirement.
 * **IRA deduction:** the IRA Deduction Worksheet with each year's limits and phase-outs, both columns on a joint return, married-filing-separately coverage through the spouse, the $10 rounding and $200 minimum.
+* **Social Security:** the Social Security Benefits Worksheet (line 6b), married-filing-separately rules, repayments, and the nontaxable part added back to premium-tax-credit MAGI; the cases the instructions send to Pub. 915 or Pub. 590-A abstain.
 * **Self-employed retirement plans:** SEP, profit-sharing and solo 401(k) through Pub. 560's Rate Table and Deduction Worksheet for Self-Employed (deferrals, catch-up including ages 60–63, designated Roth), SIMPLE IRA with the match or 2% nonelective contribution; the deduction flows into AGI and QBI. Matches the IRS's own filled-in worksheet to the dollar.
 * **Retirement distributions:** IRA and pension amounts on lines 4a-5b, the Form 5329 10% early-distribution tax (25% for a SIMPLE IRA in its first two years) and the missed-RMD tax (10% or 25%, with a reasonable-cause waiver).
 * **Premium tax credit:** Form 8962 from the Form 1095-A totals: household income against each year's poverty line, the applicable figure (checked against every row of the IRS table), net PTC or the excess advance payment with the Table 5 cap, and the 2026 changes (400% limit back, repayment cap gone).
