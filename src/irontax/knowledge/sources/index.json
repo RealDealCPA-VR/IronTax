@@ -898,5 +898,113 @@
   "text_sha256": "5ee34f9d4861bad7353e17bb47541500c0d20a0056a59b24f4f690b79b12a738",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i1040sd-2025",
+  "title": "2025 Instructions for Schedule D (Form 1040)",
+  "url": "https://www.irs.gov/pub/irs-prior/i1040sd--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "650643a686378b7573e4f4476ee4e7c9f9bab1384314dca32dc336f7b2276002",
+  "original_bytes": 298718,
+  "file": "irs-i1040sd-2025.txt",
+  "text_sha256": "cc7bae78bfbbaa2cde7b76928702b396f1681ac2ccd3135894f99178550218f1",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i1040sd-2026-draft",
+  "title": "2026 Instructions for Schedule D (Form 1040) (IRS early-release DRAFT, not for filing)",
+  "url": "https://www.irs.gov/pub/irs-dft/i1040sd--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "19edf0b79b86bd5b0ea16c7d989618eee7cffd448b8c593c62b9059bafc4758a",
+  "original_bytes": 471860,
+  "file": "irs-i1040sd-2026-draft.txt",
+  "text_sha256": "116639b5688547b9a236afd95113d6c0a6c90b1dca9929096622089960688ee3",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8949-2024",
+  "title": "2024 Form 8949, Sales and Other Dispositions of Capital Assets",
+  "url": "https://www.irs.gov/pub/irs-prior/f8949--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "dcd2d7ff6833485038aa34946d9a91b7d5adf639677116b57f143677a85a3b51",
+  "original_bytes": 129683,
+  "file": "irs-f8949-2024.txt",
+  "text_sha256": "dea7afa63ac8b1de6a907e8ecd085b27034191d7b58082c698e0ec102f89f45b",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8949-2025",
+  "title": "2025 Form 8949, Sales and Other Dispositions of Capital Assets",
+  "url": "https://www.irs.gov/pub/irs-prior/f8949--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "274513891e4e281d11e14286f14b9df724c24b6030fca0f0681da64fb2e7f525",
+  "original_bytes": 128770,
+  "file": "irs-f8949-2025.txt",
+  "text_sha256": "c8fe4d7c9c9b094610bb293daa295e4e69d7ce26b1e326958d04f91e5cfdf51c",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8949-2026-draft",
+  "title": "2026 Form 8949, Sales and Other Dispositions of Capital Assets (IRS early-release DRAFT, not for filing)",
+  "url": "https://www.irs.gov/pub/irs-dft/f8949--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "891d869c87ffe9c6d7f79079d19ebf4ac0afa7257f6374cd95936e44a7079ffe",
+  "original_bytes": 246098,
+  "file": "irs-f8949-2026-draft.txt",
+  "text_sha256": "8115a8efc1df90fde33290879a347102bb9ea1fa55286361def7fc37b7cde0e4",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p550-2024",
+  "title": "Publication 550 (2024), Investment Income and Expenses",
+  "url": "https://www.irs.gov/pub/irs-prior/p550--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "0c0e3209ad1e533fa09bfc43dd21d1494cf4ebf73b45a0a57ed367488398d86c",
+  "original_bytes": 2412046,
+  "file": "irs-p550-2024.txt",
+  "text_sha256": "fd941030c81e18248eb2d25d7428354c6544a4f71b4b4d173f21cce4f8413688",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p550-2025",
+  "title": "Publication 550 (2025), Investment Income and Expenses",
+  "url": "https://www.irs.gov/pub/irs-prior/p550--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "83552968a07e63d1c81e5b4f311fc0e54728b5ff9654b5a0d2ba6292c5574317",
+  "original_bytes": 2401930,
+  "file": "irs-p550-2025.txt",
+  "text_sha256": "7da2ebe74f82604aeb3aa76e708a9f86c758b2f13420c9fde1af8b77781e711b",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "usc-26-1212-2023",
+  "title": "26 U.S.C. § 1212 (U.S. Code, 2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/1212?link-type=pdf&year=2023",
+  "retrieved": "2026-12-26",
+  "original_sha256": "45fc05c8e95ed12eec57ed8dffa6ff7c4815a474153722d954a0603b25e010ce",
+  "original_bytes": 141253,
+  "file": "usc-26-1212-2023.txt",
+  "text_sha256": "7170133d33ccbe5484342c42f1480cb81197b36f70ae04f4dceb8fe827d8a9ee",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Office of the Law Revision Counsel"
+ },
+ {
+  "id": "usc-26-1222-2023",
+  "title": "26 U.S.C. § 1222 (U.S. Code, 2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/1222?link-type=pdf&year=2023",
+  "retrieved": "2026-12-26",
+  "original_sha256": "9908edad467c58e37a066ab35eca2af6656e907b4487a38aaccef95500688c38",
+  "original_bytes": 125106,
+  "file": "usc-26-1222-2023.txt",
+  "text_sha256": "5073501a3935684b122df506cd7cd3ef298b63a22a656f7c4c5a93ad66a1df35",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Office of the Law Revision Counsel"
  }
 ]

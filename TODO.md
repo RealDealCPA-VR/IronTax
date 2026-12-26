@@ -157,9 +157,10 @@ Global acceptance rules (apply to every task):
   Schedule A total is still accepted. Guarded: Pub. 936 and Pub. 526 for 2026 (not yet published, see 12.19), debt
   above the home's value or proceeds not used for the home, applying a prior-year charitable carryover (13.8), and a
   net qualified disaster loss claimed with the standard deduction)
-- [~] 12.4 Qualified Dividends and Capital Gain Tax Worksheet; Schedule D / Form 8949; holding periods; §1211 loss limit and carryforward
-  (done: the worksheet, line 7 in total income, the §1211(b) limit check, abstention for the Schedule D Tax Worksheet;
-  open: preparing Schedule D / Form 8949 from transactions, holding periods, loss carryforward)
+- [x] 12.4 Qualified Dividends and Capital Gain Tax Worksheet; Schedule D / Form 8949; holding periods; §1211 loss limit and carryforward
+  (the worksheet; Schedule D from its lines; Form 8949 from a case's sales with the Pub. 550 holding period and the
+  check boxes by year, 1099-DA boxes from 2025; the §1211(b) limit; the Capital Loss Carryover Worksheet into the
+  year and the §1212(b) carryover out of it. The Schedule D Tax Worksheet still abstains: 12.21)
 - [ ] 12.5 QBI deduction (Form 8995, then 8995-A with W-2/UBIA limits and SSTB phase-in)
 - [ ] 12.6 Additional Medicare Tax (Form 8959) and NIIT (Form 8960)
   (guarded until then; the NIIT screen counts other income, which may hold rents, royalties or annuities)
@@ -184,6 +185,8 @@ Global acceptance rules (apply to every task):
   (checked 2026-12-26: the drafts are unchanged and the final URLs still serve the 2025 editions)
 - [ ] 12.20 Form 1062 (2026): section 1062 installment of the tax on a sale of qualified farmland property to a
   qualified farmer (Form 1040 line 24b, Schedule 3 line 13e) — a guard flags it
+- [ ] 12.21 Schedule D Tax Worksheet: 28% rate gain (collectibles, §1202 exclusion) and unrecaptured section 1250 gain
+  worksheets, and the Form 4952 line 4g election (the engine abstains until then)
 
 ## Phase 13 — Business, entity, and property coverage
 
@@ -279,3 +282,10 @@ Global acceptance rules (apply to every task):
   places) and Pub. 526 Worksheet 2 (60/50/30/20% limits, qualified conservation contributions, carryover amount) for
   2024 and 2025, each run when its inputs are stated; three Pub. 526 examples are source-quoted benchmark cases.
   2026 stays guarded until the 2026 publications exist. 106/106 benchmark cases; 215 tests pass.
+- **2026-12-26 (Schedule D):** 12.4 done. Snapshots of the 2025 and 2026 (draft) Schedule D instructions, Form 8949
+  for 2024–2026, Pub. 550 for 2024 and 2025, and IRC §§1212 and 1222; 14 authority records. Schedule D is computed
+  from its lines (same `supplied(...)` switch as Schedule A, so a stated Form 1040 line 7 works as before), with the
+  Capital Loss Carryover Worksheet for lines 6 and 14 and the §1212(b) carryover to next year. `form8949.prepare`
+  turns a case's `transactions` into Form 8949 boxes and the Schedule D totals (holding period per Pub. 550; inherited
+  property long-term). New example `examples/stock-sales.json`. The Pub. 550 carryover example is a source-quoted
+  benchmark case. 111/111 benchmark cases; 233 tests pass.

@@ -26,7 +26,7 @@
   },
   {
     "id": "fed.ind.guard.niit",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -41,7 +41,7 @@
       "f1040s2-2025",
       "f1040s2-2026"
     ],
-    "condition": "taxable_interest + ordinary_dividends + max(0, capital_gain_or_loss) + max(0, other_income) > 0 and agi > 125000",
+    "condition": "taxable_interest + ordinary_dividends + max(0, capital_gain_line7) + max(0, other_income) > 0 and agi > 125000",
     "provision": "Net investment income tax (Form 8960, Schedule 2 line 12)",
     "message": "There is investment income, or other income that may include rents, royalties or annuities (IRC §1411(c)(1)), and AGI exceeds $125,000, the lowest threshold used as a screen; Form 8960 is not computed.",
     "todo": "12.6",

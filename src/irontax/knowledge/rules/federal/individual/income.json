@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.income",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total income (Form 1040 line 9) for the supported income types",
@@ -21,7 +21,10 @@
       "f1040sd-2024",
       "f1040sd-2025",
       "f1040sd-2026",
-      "irc-1211-b"
+      "irc-1211-b",
+      "f1040sd-2024-parts",
+      "f1040sd-2025-parts",
+      "f1040sd-2026-parts"
     ],
     "forms": [
       "Form 1040",
@@ -91,14 +94,22 @@
     },
     "steps": [
       {
-        "name": "line7",
-        "expr": "capital_gain_or_loss if capital_gain_or_loss >= -(capital_loss_limit['mfs'] if filing_status == 'mfs' else capital_loss_limit['other']) else unsupported('Form 1040 line 7 shows a capital loss larger than the IRC 1211(b) limit; enter the limited loss from Schedule D line 21')",
+        "name": "schedule_d_from_lines",
+        "expr": "supplied(schedule_d_short_term_transactions, schedule_d_line4, schedule_d_line5, schedule_d_long_term_transactions, schedule_d_line11, schedule_d_line12, capital_gain_distributions, schedule_d_line6, schedule_d_line14, prior_year_schedule_d_line21_loss, prior_year_taxable_income, prior_year_schedule_d_line7, prior_year_schedule_d_line15)",
+        "note": "Schedule D is computed when any of its lines, a carryover, or Form 8949 transactions are stated; otherwise Form 1040 line 7 is taken as stated"
+      },
+      {
+        "name": "capital_gain_line7",
+        "expr": "schedule_d_form_1040_line7 if schedule_d_from_lines else (capital_gain_or_loss if capital_gain_or_loss >= -(capital_loss_limit['mfs'] if filing_status == 'mfs' else capital_loss_limit['other']) else unsupported('Form 1040 line 7 shows a capital loss larger than the IRC 1211(b) limit; enter the limited loss from Schedule D line 21'))",
         "line": "Form 1040, line 7 (line 7a from 2025)",
         "authority": [
           "f1040sd-2024",
           "f1040sd-2025",
           "f1040sd-2026",
-          "irc-1211-b"
+          "irc-1211-b",
+          "f1040sd-2024-parts",
+          "f1040sd-2025-parts",
+          "f1040sd-2026-parts"
         ]
       },
       {
@@ -113,7 +124,7 @@
       },
       {
         "name": "total_income",
-        "expr": "wages + taxable_interest + ordinary_dividends + line7 + additional_income",
+        "expr": "wages + taxable_interest + ordinary_dividends + capital_gain_line7 + additional_income",
         "line": "Form 1040, line 9",
         "authority": [
           "f1040-2024",
@@ -123,7 +134,9 @@
       }
     ],
     "outputs": [
-      "total_income"
+      "total_income",
+      "capital_gain_line7",
+      "schedule_d_from_lines"
     ],
     "params": {
       "capital_loss_limit": {
@@ -149,6 +162,253 @@
         }
       }
     }
+  },
+  {
+    "id": "fed.ind.schedule_d",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Schedule D (Form 1040): net short-term and long-term gain or loss, line 16, and the line 21 loss limit",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1040sd-2024-parts",
+      "f1040sd-2025-parts",
+      "f1040sd-2026-parts",
+      "irc-1211-b",
+      "irc-1222"
+    ],
+    "forms": [
+      "Schedule D (Form 1040)"
+    ],
+    "notes": "Used when any Schedule D line, a capital loss carryover, or Form 8949 transactions are stated (the transactions are totaled into lines 1a-3 and 8a-10 by holding period); otherwise Form 1040 line 7 is taken as stated. Lines 18-19 (28% rate gain, unrecaptured section 1250 gain) are not computed: the Schedule D Tax Worksheet abstains.",
+    "inputs": {
+      "schedule_d_short_term_transactions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No short-term sales reported on Schedule D lines 1a-3",
+        "description": "Schedule D lines 1a, 1b, 2 and 3, column (h): short-term gain or (loss) from Forms 1099-B and 1099-DA and Form 8949 (Parts I)"
+      },
+      "schedule_d_line4": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No short-term gain or loss from Forms 6252, 4684, 6781 or 8824",
+        "description": "Schedule D line 4: short-term gain from Form 6252 and short-term gain or (loss) from Forms 4684, 6781 and 8824"
+      },
+      "schedule_d_line5": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No short-term gain or loss from Schedules K-1",
+        "description": "Schedule D line 5: net short-term gain or (loss) from partnerships, S corporations, estates and trusts (Schedules K-1)"
+      },
+      "schedule_d_long_term_transactions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No long-term sales reported on Schedule D lines 8a-10",
+        "description": "Schedule D lines 8a, 8b, 9 and 10, column (h): long-term gain or (loss) from Forms 1099-B and 1099-DA and Form 8949 (Parts II)"
+      },
+      "schedule_d_line11": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No long-term gain or loss from Forms 4797, 2439, 6252, 4684, 6781 or 8824",
+        "description": "Schedule D line 11: gain from Form 4797 Part I; long-term gain from Forms 2439 and 6252; long-term gain or (loss) from Forms 4684, 6781 and 8824"
+      },
+      "schedule_d_line12": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No long-term gain or loss from Schedules K-1",
+        "description": "Schedule D line 12: net long-term gain or (loss) from partnerships, S corporations, estates and trusts (Schedules K-1)"
+      },
+      "capital_gain_distributions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No capital gain distributions",
+        "description": "Schedule D line 13: capital gain distributions (Form 1099-DIV box 2a)"
+      }
+    },
+    "params": {
+      "loss_limit": {
+        "authority": [
+          "f1040sd-2024-parts",
+          "f1040sd-2025-parts",
+          "f1040sd-2026-parts",
+          "irc-1211-b"
+        ],
+        "by_year": {
+          "2024": {
+            "mfs": 1500,
+            "other": 3000
+          },
+          "2025": {
+            "mfs": 1500,
+            "other": 3000
+          },
+          "2026": {
+            "mfs": 1500,
+            "other": 3000
+          }
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "schedule_d_line7",
+        "expr": "schedule_d_short_term_transactions + schedule_d_line4 + schedule_d_line5 - schedule_d_line6",
+        "line": "Schedule D, line 7"
+      },
+      {
+        "name": "schedule_d_line15",
+        "expr": "schedule_d_long_term_transactions + schedule_d_line11 + schedule_d_line12 + capital_gain_distributions - schedule_d_line14",
+        "line": "Schedule D, line 15"
+      },
+      {
+        "name": "schedule_d_line16",
+        "expr": "schedule_d_line7 + schedule_d_line15",
+        "line": "Schedule D, line 16"
+      },
+      {
+        "name": "schedule_d_line21",
+        "expr": "max(schedule_d_line16, -(loss_limit['mfs'] if filing_status == 'mfs' else loss_limit['other'])) if schedule_d_line16 < 0 else 0",
+        "line": "Schedule D, line 21 (the smaller loss, treating both as positive)"
+      },
+      {
+        "name": "schedule_d_form_1040_line7",
+        "expr": "schedule_d_line21 if schedule_d_line16 < 0 else schedule_d_line16",
+        "line": "Schedule D, line 16 or 21, to Form 1040 line 7 (line 7a from 2025)"
+      }
+    ],
+    "outputs": [
+      "schedule_d_line7",
+      "schedule_d_line15",
+      "schedule_d_line16",
+      "schedule_d_line21",
+      "schedule_d_form_1040_line7"
+    ]
+  },
+  {
+    "id": "fed.ind.capital_loss_carryover_in",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Capital Loss Carryover Worksheet: short-term and long-term carryover from the prior year (Schedule D lines 6 and 14)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "i1040sd-2024-carryover",
+      "i1040sd-2025-carryover",
+      "i1040sd-2026-carryover",
+      "irc-1212-b"
+    ],
+    "forms": [
+      "Schedule D (Form 1040), lines 6 and 14"
+    ],
+    "notes": "Figured from last year's return. The carryovers can also be stated directly as schedule_d_line6 and schedule_d_line14. A carryover from a joint return to separate returns belongs only to the spouse who had the loss; IronTax does not split it.",
+    "inputs": {
+      "prior_year_schedule_d_line21_loss": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No capital loss on last year's Schedule D line 21: no carryover",
+        "description": "Last year's Schedule D line 21 loss, as a positive amount (worksheet line 2)"
+      },
+      "prior_year_taxable_income": {
+        "type": "money",
+        "description": "Last year's Form 1040 line 15, negative if it would have been a loss (worksheet line 1)"
+      },
+      "prior_year_schedule_d_line7": {
+        "type": "money",
+        "description": "Last year's Schedule D line 7 (net short-term gain or loss; negative for a loss)"
+      },
+      "prior_year_schedule_d_line15": {
+        "type": "money",
+        "description": "Last year's Schedule D line 15 (net long-term gain or loss; negative for a loss)"
+      }
+    },
+    "steps": [
+      {
+        "name": "cw_in_line4",
+        "expr": "min(prior_year_schedule_d_line21_loss, max(0, prior_year_taxable_income + prior_year_schedule_d_line21_loss))",
+        "line": "Worksheet, lines 1-4"
+      },
+      {
+        "name": "cw_in_line5",
+        "expr": "-prior_year_schedule_d_line7 if prior_year_schedule_d_line7 < 0 else 0",
+        "line": "Worksheet, line 5"
+      },
+      {
+        "name": "schedule_d_line6",
+        "expr": "max(0, cw_in_line5 - (cw_in_line4 + max(0, prior_year_schedule_d_line15))) if prior_year_schedule_d_line21_loss > 0 and prior_year_schedule_d_line7 < 0 else 0",
+        "line": "Worksheet, lines 5-8 (Schedule D, line 6)"
+      },
+      {
+        "name": "schedule_d_line14",
+        "expr": "max(0, -prior_year_schedule_d_line15 - (max(0, prior_year_schedule_d_line7) + max(0, cw_in_line4 - cw_in_line5))) if prior_year_schedule_d_line21_loss > 0 and prior_year_schedule_d_line15 < 0 else 0",
+        "line": "Worksheet, lines 9-13 (Schedule D, line 14)"
+      }
+    ],
+    "outputs": [
+      "schedule_d_line6",
+      "schedule_d_line14"
+    ]
+  },
+  {
+    "id": "fed.ind.capital_loss_carryover_out",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Capital loss carryover to next year (IRC §1212(b)), short-term and long-term",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "irc-1212-b",
+      "p550-2025-carryover",
+      "i1040sd-2024-carryover",
+      "i1040sd-2025-carryover",
+      "i1040sd-2026-carryover"
+    ],
+    "forms": [
+      "Capital Loss Carryover Worksheet (next year's Schedule D instructions)"
+    ],
+    "notes": "IRC §1212(b) figured with the Capital Loss Carryover Worksheet's method, from this year's Schedule D lines 7, 15 and 21 and Form 1040 line 15 before it is limited to zero (Pub. 550: use negative taxable income). Needs Schedule D from its lines: with only a Form 1040 line 7 loss stated, it abstains.",
+    "steps": [
+      {
+        "name": "cw_out_line2",
+        "expr": "unsupported('A capital loss carryover needs Schedule D lines 7 and 15: state the Schedule D lines or the Form 8949 transactions, not only Form 1040 line 7') if not schedule_d_from_lines and capital_gain_line7 < 0 else -schedule_d_line21",
+        "line": "Worksheet, line 2"
+      },
+      {
+        "name": "cw_out_line4",
+        "expr": "min(cw_out_line2, max(0, taxable_income_before_floor + cw_out_line2))",
+        "line": "Worksheet, lines 1-4"
+      },
+      {
+        "name": "cw_out_line5",
+        "expr": "-schedule_d_line7 if schedule_d_line7 < 0 else 0",
+        "line": "Worksheet, line 5"
+      },
+      {
+        "name": "short_term_loss_carryover_next_year",
+        "expr": "max(0, cw_out_line5 - (cw_out_line4 + max(0, schedule_d_line15))) if cw_out_line2 > 0 and schedule_d_line7 < 0 else 0",
+        "line": "Worksheet, lines 5-8"
+      },
+      {
+        "name": "long_term_loss_carryover_next_year",
+        "expr": "max(0, -schedule_d_line15 - (max(0, schedule_d_line7) + max(0, cw_out_line4 - cw_out_line5))) if cw_out_line2 > 0 and schedule_d_line15 < 0 else 0",
+        "line": "Worksheet, lines 9-13"
+      }
+    ],
+    "outputs": [
+      "short_term_loss_carryover_next_year",
+      "long_term_loss_carryover_next_year"
+    ]
   },
   {
     "id": "fed.ind.agi",

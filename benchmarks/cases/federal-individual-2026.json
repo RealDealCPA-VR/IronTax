@@ -822,6 +822,31 @@
         "kind": "worked",
         "derivation": "2026 Schedule A (draft): SALT worksheet line 6 = 1,000,000 - 505,000 = 495,000; line 7 = 148,500; line 8 = 40,400 - 148,500 < 0; line 9 = 10,000; line 5e = 10,000. Line 10 = 30,000. Charitable worksheet line 6 = 5,000; line 15 = 50,000 - 5,000 = 45,000. Itemized Deduction Worksheet: line 1 = 10,000 + 30,000 + 45,000 = 85,000; line 4 = 1,000,000; line 5 = 768,700; line 6 = 231,300; line 7 = 85,000; line 8 = 85,000 x 5.4% = 4,590; line 9 = 80,410 = line 18."
       }
+    },
+    {
+      "id": "capital-loss-carryover-in-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 80000,
+        "prior_year_schedule_d_line21_loss": 3000,
+        "prior_year_taxable_income": 50000,
+        "prior_year_schedule_d_line7": -2000,
+        "prior_year_schedule_d_line15": -8000
+      },
+      "expect": {
+        "values": {
+          "capital_gain_line7": -3000,
+          "taxable_income": 60900,
+          "long_term_loss_carryover_next_year": 4000,
+          "short_term_loss_carryover_next_year": 0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Capital Loss Carryover Worksheet (2026 Schedule D instructions, draft): line 1 = 50,000; line 2 = 3,000; line 3 = 53,000; line 4 = 3,000; line 5 = 2,000; line 6 = 0; line 7 = 3,000; line 8 = 0 (Schedule D line 6); line 9 = 8,000; line 10 = 0; line 11 = 1,000; line 12 = 1,000; line 13 = 7,000 (Schedule D line 14). 2026 Schedule D: line 15 = line 16 = -7,000; line 21 = -3,000. Form 1040 line 15 = 80,000 - 3,000 - 16,100 = 60,900. Carryover to 2027: 7,000 - (0 + 3,000) = 4,000 long-term."
+      }
     }
   ]
 }

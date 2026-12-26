@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from typing import Any
 
-from . import __version__
+from . import __version__, form8949
 from .compliance import (LABELS, Conclusion, apply_policies, classify, record_client_decisions, worst)
 from .engine import Evaluation, Fact, Result
 from .issues import alternatives_for, find_conflicts, spot_issues
@@ -53,6 +53,7 @@ class WorkProduct:
     reviewer_questions: list[str] = field(default_factory=list)
     stages: list[dict] = field(default_factory=list)
     inference: dict = field(default_factory=dict)
+    form_8949: dict = field(default_factory=dict)
 
     @property
     def releasable(self) -> bool:
@@ -71,6 +72,7 @@ class WorkProduct:
             "facts": self.facts, "client_decisions": self.client_decisions,
             "reviewer_questions": self.reviewer_questions, "calculation": self.calculation,
             "stages": self.stages, "inference": self.inference,
+            **({"form_8949": to_jsonable(self.form_8949)} if self.form_8949 else {}),
         }
 
     def to_markdown(self) -> str:
@@ -91,7 +93,19 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
             if name not in facts:
                 facts[name] = Fact(value, "assumption", "proposed by a language model from the case text; confirm")
                 model_facts[name] = value
-    stages.append({"stage": "facts", "detail": f"{len(facts)} facts ({len(model_facts)} model-proposed)"})
+    # Form 8949 from the case's sales, totaled into the Schedule D lines; a line also stated directly is a conflict.
+    prepared, sale_conflicts = {}, []
+    if case.get("transactions"):
+        prepared = form8949.prepare(case["transactions"], year)
+        for name, value in prepared["facts"].items():
+            if name in facts:
+                sale_conflicts.append({"id": "transactions-and-schedule-d-lines", "facts": [name],
+                                       "message": f"{name} was stated and also figured from the case's sales; "
+                                                  "IronTax kept the stated amount. Give one or the other."})
+            else:
+                facts[name] = Fact(value, "computed", f"Form 8949 from {len(prepared['rows'])} sales")
+    stages.append({"stage": "facts", "detail": f"{len(facts)} facts ({len(model_facts)} model-proposed)"
+                   + (f"; Form 8949 from {len(prepared['rows'])} sales" if prepared else "")})
 
     # 2 ── issues
     issues = spot_issues(kb.issues, reg, facts, year)
@@ -105,7 +119,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     stages.append({"stage": "issues", "detail": f"{len(issues)} issues, {len(targets)} conclusions to reach"})
 
     # 5 ── conflicts (needed by classification), 6 ── calculate
-    conflicts = find_conflicts(kb.issues, reg, facts)
+    conflicts = find_conflicts(kb.issues, reg, facts) + sale_conflicts
     full = Evaluation(reg, year, facts)
     result = full.run(targets)
     stages.append({"stage": "calculate", "detail": f"{len(result.trace)} traced steps, "
@@ -117,7 +131,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     # like one that fired: the provision cannot be ruled out, so it is never silently dropped.
     guards = result.guards_fired + result.guards_undetermined
     auth_ids = _unique(result.authorities + [a for g in guards for a in g["authorities"]]
-                       + [a for e in result.exceptions_applied for a in e["authority"]])
+                       + [a for e in result.exceptions_applied for a in e["authority"]]
+                       + prepared.get("authorities", []))
     authorities = [kb.store.get(a).to_dict() for a in auth_ids if a in kb.store.authorities]
     stages.append({"stage": "authority", "detail": f"{len(authorities)} authorities, "
                    f"{sum(1 for a in authorities if a['verification'] == 'verified')} verified"})
@@ -198,7 +213,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         conclusions=conclusions, classification=overall, escalations=escalations, policy_actions=policy_actions,
         client_decisions=record_client_decisions(case.get("client_decisions")), unsupported=unsupported,
         reviewer_questions=reviewer_questions, stages=stages,
-        inference=assistant.stats() if assistant is not None else {"calls": 0, "cached": 0, "model": None})
+        inference=assistant.stats() if assistant is not None else {"calls": 0, "cached": 0, "model": None},
+        form_8949={"boxes": prepared["boxes"], "rows": prepared["rows"]} if prepared else {})
 
 
 # ---------------------------------------------------------------------------- stages
@@ -365,6 +381,13 @@ def render_markdown(wp: WorkProduct) -> str:
             change = a.get("total_tax_change")
             lines.append(f"- {a['election']} = {a['value']}: total tax "
                          f"{_fmt(a['values'].get('total_tax'))}" + (f" (change {_fmt(change)})" if change is not None else ""))
+    if wp.form_8949:
+        lines += ["", "## Form 8949 (totals by check box)", "",
+                  "| Box | Part | Schedule D line | Sales | Proceeds | Cost | Adjustments | Gain or (loss) |",
+                  "|---|---|---|---|---|---|---|---|"]
+        for b in wp.form_8949["boxes"]:
+            lines.append(f"| {b['box']} | {b['part']} | {b['schedule_d_line']} | {b['count']} | {_fmt(b['proceeds'])} | "
+                         f"{_fmt(b['cost'])} | {_fmt(b['adjustment'])} | {_fmt(b['gain_or_loss'])} |")
     lines += ["", "## Independent challenge", ""]
     lines += [f"- {'PASS' if c['ok'] else 'FAIL'} {c['id']}: {c['detail']}" for c in wp.challenges] or ["- none applicable"]
     lines += ["", "## Calculation trace", "", "| Rule | Line | Step | Expression | Result |", "|---|---|---|---|---|"]

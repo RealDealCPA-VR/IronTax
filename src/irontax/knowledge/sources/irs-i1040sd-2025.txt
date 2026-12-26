@@ -1,0 +1,1260 @@
+2025
+
+Instructions for Schedule D
+(Form 1040)
+
+Capital Gains and Losses
+
+Section references are to the Internal Revenue  Other Forms You May Have                         Use Form 6781 to report gains and
+Code unless otherwise noted.                    To File                                      losses from section 1256 contracts and
+                                                                                             straddles.
+Future Developments                             Use Form 461 to figure your excess
+                                                business loss.                                   Use Form 8824 to report like-kind
+For the latest information about                                                             exchanges. A like-kind exchange occurs
+developments related to Schedule D and              Use Form 8949 to report the sale or      when you exchange business or
+its instructions, such as legislation           exchange of a capital asset (defined later)  investment property for property of a like
+enacted after they were published, go to        not reported on another form or schedule     kind.
+IRS.gov/ScheduleD.                              and to report the income deferral or
+                                                exclusion of capital gains. See the              Use Form 8960 to figure any net
+What’s New                                      Instructions for Form 8949. Complete all     investment income tax relating to gains
+                                                necessary pages of Form 8949 before you      and losses reported on Schedule D,
+New codes to use for reporting digital          complete line 1b, 2, 3, 8b, 9, or 10 of      including gains and losses from a
+asset transactions. Codes G, H, I, J, K,        Schedule D. See Lines 1a and 8a, later,      securities trading activity.
+and L were added to lines 1b, 2, 3, 8b, 9,      for more information about when Form
+and 10 to represent the reporting of digital    8949 is needed and when it isn’t.                Use Form 8997 to report each QOF
+asset transactions. See Form 1099-DA                                                         investment you held at the beginning and
+and Form 8949 and their instructions for            Use Form 4797 to report the following.   end of the tax year and the deferred gains
+additional information regarding digital                                                     associated with each investment. Also,
+assets.                                             1. The sale or exchange of:              use Form 8997 to report any capital gains
+                                                                                             you are deferring by investing in a QOF
+Deferral of gain invested in a qualified            a. Real property used in your trade or   during the tax year and any QOF
+opportunity fund (QOF). Taxpayers who           business;                                    investment you disposed of during the tax
+made a deferral election in a QOF that                                                       year.
+meets the 7-year holding period threshold           b. Depreciable and amortizable
+may be eligible for a basis adjustment.         tangible property used in your trade or      Capital Asset
+See Form 8997 and its instructions for          business (but see Disposition of
+additional information regarding QOFs.          Depreciable Property Not Used in Trade or    Most property you own and use for
+                                                Business in the Form 4797 instructions);     personal purposes or investment is a
+General Instructions                                                                         capital asset. For example, your house,
+                                                    c. Oil, gas, geothermal, or other        furniture, car, stocks, and bonds are
+These instructions explain how to               mineral property; and                        capital assets. A capital asset is any
+complete Schedule D (Form 1040).                                                             property owned by you except the
+Complete Form 8949 before you complete              d. Section 126 property.                 following.
+line 1b, 2, 3, 8b, 9, or 10 of Schedule D.
+                                                    2. The involuntary conversion (other         1. Stock in trade or other property
+Use Schedule D:                                 than from casualty or theft) of property     included in inventory or held mainly for
+                                                used in a trade or business and capital      sale to customers in the ordinary course of
+• To figure the overall gain or loss from       assets held more than 1 year for business    your trade or business. But see the TIP
+                                                or profit. But see Disposition of            about certain musical compositions or
+transactions reported on Form 8949;             Depreciable Property Not Used in Trade or    copyrights, later.
+                                                Business in the Form 4797 instructions.
+• To report certain transactions you don’t                                                       2. Accounts or notes receivable:
+                                                    3. The disposition of noncapital
+have to report on Form 8949;                    assets other than inventory or property          a. For services rendered in the
+                                                held primarily for sale to customers in the  ordinary course of your trade or business,
+• To report a gain from Form 2439 or            ordinary course of your trade or business.
+                                                                                                 b. For services rendered as an
+6252 or Part I of Form 4797;                        4. Ordinary loss on the sale,            employee, or
+                                                exchange, or worthlessness of small
+• To report a gain or loss from Form 4684,      business investment company (section             c. From the sale of stock in trade or
+                                                1242) stock.                                 other property included in inventory or
+6781, or 8824;                                                                               held mainly for sale to customers.
+                                                    5. Ordinary loss on the sale,
+• To report a gain or loss from a               exchange, or worthlessness of small              3. Depreciable property used in your
+                                                business (section 1244) stock.               trade or business, even if it is fully
+partnership, S corporation, estate, or trust;                                                depreciated.
+                                                    6. Ordinary gain or loss on securities
+• To report capital gain distributions not      or commodities held in connection with           4. Real estate used in your trade or
+                                                your trading business, if you previously     business.
+reported directly on Form 1040 or               made a mark-to-market election. See
+1040-SR, line 7a (or effectively connected      Traders in Securities, later.                    5. A patent, invention, model, or
+capital gain distributions not reported                                                      design (whether or not patented); a secret
+directly on Form 1040-NR, line 7a); and             Use Form 4684 to report involuntary      formula or process; a copyright; a literary,
+                                                conversions of property due to casualty or
+• To report a capital loss carryover from       theft.
+
+2024 to 2025.
+
+Additional information. See Pub. 544
+and Pub. 550 for more details.
+
+Dec 11, 2025  Instructions for Schedule D (Form 1040) (2025) Catalog Number 24331I
+                Department of the Treasury Internal Revenue Service www.irs.gov
+musical, or artistic composition; a letter or      For more information on consistent          report it, complete Form 8949 before
+memorandum; or similar property that is:       basis reporting and basis generally, see        Schedule D.
+                                               Column (e)—Cost or Other Basis in the
+    a. Created by your personal efforts;       Instructions for Form 8949, and the                 Report the sale or exchange of your
+                                               following publications.                         main home on Form 8949 if:
+    b. Prepared or produced for you (in
+the case of a letter, memorandum, or           • Pub. 551.                                     • You can’t exclude all of your gain from
+similar property); or                          • Pub. 550.
+                                                                                               income, or
+    c. Received under circumstances            Short- or Long-Term Gain
+(such as by gift) that entitle you to the      or Loss                                         • You received a Form 1099-S for the sale
+basis of the person who created the
+property or for whom the property was          Report short-term gains or losses in Part I.    or exchange.
+prepared or produced. See section              Report long-term gains or losses in Part II.    Any gain you can’t exclude is taxable.
+1221(a)(3).                                    The holding period for short-term capital       Generally, if you meet the following two
+                                               gains and losses is generally 1 year or         tests, you can exclude up to $250,000 of
+    But see the TIP about certain musical      less. The holding period for long-term          gain. If both you and your spouse meet
+compositions or copyrights below.              capital gains and losses is generally more      these tests and you file a joint return, you
+                                               than 1 year. However, beginning in 2018,        can exclude up to $500,000 of gain (but
+    6. A U.S. Government publication,          the long-term holding period for certain        only one spouse needs to meet the
+including the Congressional Record, that       gains with respect to “applicable               ownership requirement in Test 1).
+you received:                                  partnership interests” is more than 3
+                                               years. See Pub. 541 for more information.       Test 1
+    a. From the U.S. Government (or any
+governmental agency) for an amount other           For more information about holding          During the 5-year period ending on the
+than the normal sales price, or                periods, see the Instructions for Form          date you sold or exchanged your home,
+                                               8949.                                           you owned it for 2 years or more (the
+    b. Under circumstances (such as by                                                         ownership requirement) and lived in it as
+gift) that entitle you to the basis of         Capital Gain Distributions                      your main home for 2 years or more (the
+someone who received the publication for                                                       use requirement).
+an amount other than the normal sales          These distributions are paid by a mutual
+price.                                         fund (or other regulated investment             Test 2
+                                               company) or real estate investment trust
+    7. Certain commodities derivative          from its net realized long-term capital         You haven’t excluded gain on the sale or
+financial instruments held by a dealer and     gains. Distributions of net realized            exchange of another main home during
+connected to the dealer’s activities as a      short-term capital gains aren’t treated as      the 2-year period ending on the date of the
+dealer. See section 1221(a)(6) and (b)(1).     capital gains. Instead, they are included       sale or exchange of your home.
+                                               on Form 1099-DIV as ordinary dividends.
+    8. Certain hedging transactions                                                            Reduced Exclusion
+entered into in the normal course of your          Enter on Schedule D, line 13, the total
+trade or business. See section 1221(a)(7)      capital gain distributions paid to you          Even if you don’t meet one or both of the
+and (b)(2).                                    during the year, regardless of how long         above two tests, you can still claim an
+                                               you held your investment. This amount is        exclusion if you sold or exchanged the
+    9. Supplies regularly used in your         shown in box 2a of Form 1099-DIV.               home because of a change in place of
+trade or business.                                                                             employment, health, or certain unforeseen
+                                                   If there is an amount in box 2b, include    circumstances. In this case, the maximum
+          You can elect to treat as capital    that amount on line 11 of the                   amount of gain you can exclude is
+                                               Unrecaptured Section 1250 Gain                  reduced. For more information, see Pub.
+ TIP assets certain musical                    Worksheet in these instructions if you          523.
+                                               complete line 19 of Schedule D.
+          compositions or copyrights you                                                       Sale of home by surviving spouse. If
+sold or exchanged. See Pub. 550 for                If there is an amount in box 2c, see        your spouse died before the sale or
+details.                                       Exclusion of Gain on Qualified Small            exchange, you can still exclude up to
+                                               Business (QSB) Stock, later.                    $500,000 of gain if:
+Basis and Recordkeeping
+                                                   If there is an amount in box 2d, include    • The sale or exchange is no later than 2
+Basis is the amount of your investment in      that amount on line 4 of the 28% Rate
+property for tax purposes. The basis of        Gain Worksheet in these instructions if you     years after your spouse’s death;
+property you buy is usually its cost. There    complete line 18 of Schedule D.
+are special rules for certain kinds of                                                         • Just before your spouse’s death, both
+property, such as inherited property. You          If you received capital gain distributions
+need to know your basis to figure any gain     as a nominee (that is, they were paid to        spouses met the use requirement of Test
+or loss on the sale or other disposition of    you but actually belong to someone else),       1, at least one spouse met the ownership
+the property. You must keep accurate           report on Schedule D, line 13, only the         requirement of Test 1, and both spouses
+records that show the basis and, if            amount that belongs to you. Attach a            met Test 2; and
+applicable, adjusted basis of your             statement showing the full amount you
+property. Your records should show the         received and the amount you received as         • You didn’t remarry before the sale or
+purchase price, including commissions;         a nominee. See the Instructions for
+increases to basis, such as the cost of        Schedule B to learn about the requirement       exchange.
+improvements; and decreases to basis,          for you to file Forms 1099-DIV and 1096.
+such as depreciation, nondividend                                                              Exceptions to Test 1
+distributions on stock, and stock splits.      Sale of Your Home
+                                                                                               You can choose to have the 5-year test
+    If you received Schedule A (Form           You may not need to report the sale or          period for ownership and use in Test 1
+8971) from an executor of an estate or         exchange of your main home. If you must         suspended during any period you or your
+other person required to file an estate tax                                                    spouse serves outside the United States
+return, you may be required to report a                                                        as a Peace Corps volunteer or serves on
+basis consistent with the estate tax value                                                     qualified official extended duty as a
+of the property.                                                                               member of the uniformed services or
+                                                                                               Foreign Service of the United States, as
+                                                                                               an employee of the intelligence
+                                                                                               community, or outside the United States
+
+2
+as an employee of the Peace Corps. This          More information. See Pub. 523 for                home and you received a Form 1099-S for
+means you may be able to meet Test 1             additional details, including how to figure       the transaction. Report the transaction in
+even if, because of your service, you didn’t     and report any taxable gain if:                   Part I or Part II of Form 8949, depending
+actually use the home as your main home                                                            on how long you owned the home.
+for at least the required 2 years during the     • You (or your spouse if married) used            Complete all columns. Because the loss
+5-year period ending on the date of sale.                                                          isn’t deductible, enter “L” in column (f).
+The 5-year period can’t be extended for          any part of the home for business or rental       Enter the difference between column (d)
+more than 10 years.                              purposes after May 6, 1997; or                    and column (e) as a positive amount in
+                                                                                                   column (g). Then complete column (h).
+    Example. You buy a house in Virginia         • There was a period of time after 2008           (For example, if you entered $5,000 in
+in 2013 and use it as your main home for 3                                                         column (d) and $6,000 in column (e), enter
+years. For 8 years, from 2016 through            when the home wasn’t your main home.              $1,000 in column (g). Then enter -0-
+2024, you served on qualified official                                                             ($5,000 − $6,000 + $1,000) in column (h).
+extended duty as a member of the                 Partnership Interests                             Be sure to check box C or box I at the top
+uniformed services in Kuwait. In 2025, you                                                         of Part I or box F or box L at the top of Part
+sell the house. You didn’t use the house as      A sale or other disposition of an interest in     II of Form 8949 (depending on how long
+your main home for at least 2 of the 5           a partnership may result in ordinary              you owned the home).)
+years before the sale. To meet Test 1, you       income, collectibles gain (28% rate gain),
+elect to suspend the 5-year test period          or unrecaptured section 1250 gain. For            Capital Losses
+during your 8-year period of uniformed           details on 28% rate gain, see the
+service in Kuwait. Because that 8-year           instructions for line 18. For details on          You can deduct capital losses up to the
+period won’t be counted in determining if        unrecaptured section 1250 gain, see the           amount of your capital gains plus $3,000
+you used the house as your main home for         instructions for line 19.                         ($1,500 if married filing separately). You
+2 of the 5 years before the sale, you meet                                                         may be able to use capital losses that
+the ownership and use requirements of            Capital Assets Held for                           exceed this limit in future years. For
+Test 1.                                          Personal Use                                      details, see the instructions for line 21. Be
+                                                                                                   sure to report all of your capital gains and
+    Qualified extended duty. You are on          Generally, gain from the sale or exchange         losses even if you can’t use all of your
+qualified extended duty if:                      of a capital asset held for personal use is a     losses in 2025.
+                                                 capital gain. Report it on Form 8949 with
+• You are called or ordered to active duty       box C or box I checked (if the transaction        Certain Nondeductible Losses
+                                                 is short term) or box F or box L checked (if
+for an indefinite period or for a period of      the transaction is long term). However, if        You can’t deduct a loss from a sale or
+more than 90 days; and                           you converted depreciable property to             exchange between certain related parties.
+                                                 personal use, all or part of the gain on the      This includes a direct or indirect sale or
+• You are serving at a duty station at least     sale or exchange of that property may             exchange of property between any of the
+                                                 have to be recaptured as ordinary income.         following.
+50 miles from your main home, or you are         Use Part III of Form 4797 to figure the
+living in government quarters under              amount of ordinary income recapture. The          • Members of a family.
+government orders.                               recapture amount is included on line 31           • A corporation and an individual who
+                                                 (and line 13) of Form 4797. Don’t enter
+Sale of Home Acquired in a                       any gain from this property on line 32 of         directly (or indirectly) owns more than 50%
+Like-kind Exchange                               Form 4797. If you aren’t completing Part III      of the corporation’s stock (unless the loss
+                                                 for any other properties, enter “N/A” on          is from a distribution in complete
+You can’t exclude any gain if:                   line 32. If the total gain is more than the       liquidation of a corporation).
+                                                 recapture amount, enter “From Form
+• You acquired your home in a like-kind          4797” in column (a) of Part I of Form 8949        • A grantor and a fiduciary of a trust.
+                                                 (if the transaction is short term) or Part II of  • A fiduciary and a beneficiary of the
+exchange in which all or part of the gain        Form 8949 (if the transaction is long term),
+wasn’t recognized, and                           and skip columns (b) and (c). In column           same trust.
+                                                 (d) of Form 8949, enter the excess of the
+• You sold or exchanged the home during          total gain over the recapture amount.             • A fiduciary of a trust and a fiduciary (or
+                                                 Leave columns (e) through (g) blank.
+the 5-year period beginning on the date          Complete column (h). Be sure to check             beneficiary) of another trust if both trusts
+you acquired it.                                 box C or box I at the top of Part I or box F      were created by the same grantor.
+                                                 or box L at the top of Part II of Form 8949
+How To Report the Sale of Your                   (depending on how long you held the               • An executor of an estate and a
+Main Home                                        asset).
+                                                                                                   beneficiary of that estate, unless the sale
+If you have to report the sale or exchange,          Loss from the sale or exchange of a           or exchange was to satisfy a pecuniary
+report it on Form 8949. If the gain or loss is   capital asset held for personal use isn’t         bequest (that is, a bequest of a sum of
+short term, report it in Part I of Form 8949     deductible. But if you had a loss from the        money).
+with box C or box I checked. If the gain or      sale or exchange of real estate held for
+loss is long term, report it in Part II of Form  personal use for which you received a             • An individual and a tax-exempt
+8949 with box F or box L checked.                Form 1099-S, you must report the
+                                                 transaction on Form 8949 even though the          organization controlled directly (or
+    If you had a gain and can exclude part       loss isn’t deductible. Also, if you had a loss    indirectly) by the individual or the
+or all of it, enter “H” in column (f) of Form    from the sale or exchange of personal             individual’s family.
+8949. Enter the exclusion as a negative          property for which you received a Form
+number (in parentheses) in column (g) of         1099-K, you must report the transaction               See Pub. 544 for more details on sales
+Form 8949. See the Instructions for Form         on Form 8949 or on Schedule 1 (Form               and exchanges between related parties.
+8949, columns (f), (g), and (h). Complete        1040) even though the loss isn’t
+all columns.                                     deductible.                                           Report a transaction that results in a
+                                                                                                   nondeductible loss in Part I or Part II of
+    If you had a loss but have to report the         Example. You have a loss on the sale          Form 8949 (depending on how long you
+sale or exchange because you got a Form          of a vacation home that isn’t your main           held the property). Unless you received a
+1099-S, see Certain Nondeductible                                                                  Form 1099-B or Form 1099-DA for the sale
+Losses, later, for instructions about how to                                                       or exchange, check box C or box I at the
+report it.                                                                                         top of Part I or box F or box L at the top of
+                                                                                                   Part II of Form 8949 (depending on how
+                                                                                                   long you owned the property). Complete
+                                                                                                   all columns. Because the loss isn’t
+                                                                                                   deductible, enter “L” in column (f). Enter
+
+                                                                                                   3
+the amount of the nondeductible loss as a       Items for Special                              • Cash received in lieu of fractional
+positive number in column (g). Complete
+column (h). See the Instructions for Form       Treatment                                      shares of stock as a result of a stock split
+8949, columns (f), (g), and (h).                                                               or stock dividend. See Pub. 550.
+                                                • Transactions by a securities dealer. See
+    Example 1. You sold land you held as                                                       • Load charges to acquire stock in a
+an investment for 5 years to your brother       section 475 and Rev. Rul. 97-39, which
+for $10,000. Your basis was $15,000. On                                                        regulated investment company (including
+Part II of Form 8949, check box F or box L      begins on page 4 of Internal Revenue           a mutual fund), which may not be taken
+at the top. Enter $10,000 on Form 8949,                                                        into account in determining gain or loss on
+Part II, column (d). Enter $15,000 in           Bulletin 1997-39 at IRS.gov/pub/irs-irbs/      certain dispositions of the stock if
+column (e). Because the loss isn’t                                                             reinvestment rights were exercised. See
+deductible, enter “L” in column (f) and         irb97-39.pdf.                                  Pub. 550.
+$5,000 (the difference between $10,000
+and $15,000) in column (g). In column (h),      • Bonds and other debt instruments. See        • The sale or exchange of S corporation
+enter -0- ($10,000 − $15,000 + $5,000). If
+this is your only transaction on this Form      Pub. 550.                                      stock or an interest in a partnership or
+8949, enter $10,000 on Schedule D,                                                             trust held for more than 1 year, which may
+line 10, column (d). Enter $15,000 in           • Certain real estate subdivided for sale      result in collectibles gain (28% rate gain).
+column (e) and $5,000 in column (g). In                                                        See the instructions for line 18.
+column (h), enter -0- ($10,000 − $15,000 +      that may be considered a capital asset.
+$5,000).                                                                                       • Gain or loss on the disposition of
+                                                See section 1237.
+    Example 2. You received a Form                                                             securities futures contracts. See Pub. 550.
+1099-B or Form 1099-DA. It shows                • Gain on the sale of depreciable
+proceeds (in box 1d on Form 1099-B or                                                          • Gain on the constructive sale of certain
+box 1f on Form 1099-DA) of $1,000 and           property to a more-than-50%-owned entity
+basis (in box 1e on Form 1099-B or box 1g                                                      appreciated financial positions. See Pub.
+on Form 1099-DA) of $5.000. Box 7 on            or to a trust of which you are a beneficiary.  550.
+Form 1099-B or box 5 on Form 1099-DA is
+checked, indicating that your loss of           See Pub. 544.                                  • Certain constructive ownership
+$4,000 isn’t allowed.
+                                                • Gain on the disposition of stock in          transactions. Gain in excess of the gain
+    If you received a Form 1099-B, on the                                                      you would have recognized if you had held
+top of Form 8949, check box A or box B in       domestic international sales corporations.     a financial asset directly during the term of
+Part I or box D or box E in Part II                                                            a derivative contract must be treated as
+(whichever applies). Enter $1,000 in            See section 995(c).                            ordinary income. See section 1260. If any
+column (d) and $5,000 in column (e).                                                           portion of the constructive ownership
+Because the loss isn’t deductible, enter “L”    • Gain on the sale or exchange of stock in     transaction was open in any prior year, you
+in column (f) and $4,000 (the difference                                                       may have to pay interest. See section
+between $1,000 and $5,000) in column            certain foreign corporations. See section      1260(b) for details, including how to figure
+(g). In column (h), enter -0- ($1,000 -                                                        the interest. Include the interest as an
+$5,000 + $4,000).                               1248.                                          additional tax on Schedule 2 (Form 1040),
+                                                                                               line 17z. In the space provided, enter
+    If you received a Form 1099-DA, on the      • Transfer of property to a partnership        “Section 1260(b) interest” and the amount
+top of Form 8949, check box G or box H in                                                      of the interest. This interest isn’t
+Part I or box J or box K in Part II             that would be treated as an investment         deductible.
+(whichever applies). Enter $1,000 in
+column (d) and $5,000 in column (e).            company if it were incorporated. See Pub.      • Gain or loss from the disposition of
+Because the loss isn’t deductible, enter “L”
+in column (f) and $4,000 (the difference        541.                                           stock or other securities in an investment
+between $1,000 and $5,000) in column                                                           club. See Pub. 550.
+(g). In column (h), enter -0- ($1,000 -         • Sales of stock received under a
+$5,000 + $4,000).                                                                              • Certain virtual currencies, such as
+                                                qualified public utility dividend
+At-risk rules. If you disposed of (a) an                                                       Bitcoin. See the Instructions for Form 1040
+asset used in an activity to which the          reinvestment plan. See Pub. 550.               and IRS.gov/VirtualCurrencyFAQs.
+at-risk rules apply, or (b) any part of your
+interest in an activity to which the at-risk    • Transfer of appreciated property to a        • If you are deferring eligible gain by
+rules apply, and you have amounts in the
+activity for which you aren’t at risk, see the  political organization. See section 84.        investing in a QOF, report the gain on the
+Instructions for Form 6198.                                                                    form on which you normally report the gain
+                                                • Transfer of property by a U.S. person to     and report the deferral on Form 8949. See
+Passive activity rules. If the loss is                                                         How To Report an Election to Defer Tax on
+allowable under the at-risk rules, it may be    a foreign estate or trust. See section 684.    Eligible Gain Invested in a QOF in the
+subject to the passive activity rules. See                                                     Form 8949 instructions.
+Form 8582 and its instructions for details      • If you give up your U.S. citizenship, you
+on reporting capital gains and losses from                                                     Market Discount Bonds
+a passive activity.                             may be treated as having sold all your
+                                                                                               In general, a capital gain from the
+                                                property for its fair market value on the day  disposition of a market discount bond is
+                                                                                               treated as interest income to the extent of
+                                                before you gave up your citizenship. This      accrued market discount as of the date of
+                                                                                               disposition. See sections 1276 through
+                                                also applies to long-term U.S. residents       1278 and Pub. 550 for more information
+                                                                                               on market discount. See the Instructions
+                                                who cease to be lawful permanent               for Form 8949 for detailed information
+                                                                                               about how to report the disposition of a
+                                                residents. For details, exceptions, and        market discount bond.
+
+                                                rules for reporting these deemed sales,        Contingent Payment Debt
+                                                                                               Instruments
+                                                see Pub. 519 and Form 8854.
+                                                                                               Any gain recognized on the sale,
+                                                • In general, no gain or loss is recognized    exchange, or retirement of a taxable
+                                                                                               contingent payment debt instrument
+                                                on the transfer of property from an            subject to the noncontingent bond method
+                                                                                               is treated as interest income rather than as
+                                                individual to a spouse or a former spouse
+
+                                                if the transfer is incident to a divorce. See
+
+                                                Pub. 504.
+
+                                                • Amounts received on the retirement of a
+
+                                                debt instrument are generally treated as
+
+                                                received in exchange for the debt
+
+                                                instrument. See Pub. 550.
+
+                                                • Any loss on the disposition of converted
+
+                                                wetland or highly erodible cropland that is
+
+                                                first used for farming after March 1, 1986,
+
+                                                is reported as a long-term capital loss on
+
+                                                Form 8949, but any gain is reported as
+
+                                                ordinary income on Form 4797.
+
+                                                • If qualified dividends that you reported
+
+                                                on Form 1040, 1040-SR, or 1040-NR,
+
+                                                line 3a, include extraordinary dividends,
+
+                                                any loss on the sale or exchange of the
+
+                                                stock is a long-term capital loss to the
+
+                                                extent of the extraordinary dividends. An
+
+                                                extraordinary dividend is a dividend that
+
+                                                equals or exceeds 10% (5% in the case of
+
+                                                preferred stock) of your basis in the stock.
+
+                                                • Amounts received by shareholders in
+
+                                                corporate liquidations. See Pub. 550.
+
+4
+capital gain, even if you hold the debt       of Form 1099-B or box 1i of Form 1099-DA      previously made the mark-to-market
+instrument as a capital asset. If you sell a  will generally show whether there was any     election (explained below), each
+taxable contingent payment debt               nondeductible wash sale loss and its          transaction is reported in Part II of Form
+instrument subject to the noncontingent       amount if:                                    4797 instead of on Form 8949. Regardless
+bond method at a loss, your loss is an                                                      of whether a trader reports their gains and
+ordinary loss to the extent of your prior     • The stock or securities sold were           losses on Form 8949 or Form 4797, the
+original issue discount (OID) inclusions on                                                 gain or loss from the disposition of
+the debt instrument. If the debt instrument   covered securities (defined in the            securities isn’t taken into account when
+is a capital asset, treat any loss that is    Instructions for Form 8949, column (e)),      figuring net earnings from
+more than your prior OID inclusions as a      and                                           self-employment on Schedule SE. See the
+capital loss. See Regulations section                                                       Instructions for Schedule SE for an
+1.1275-4(b) for exceptions to these rules.    • The substantially identical stock or        exception that applies to section 1256
+                                                                                            contracts.
+    If you received a Form 1099-B or Form     securities you bought had the same
+1099-DA (or substitute statement)             CUSIP number as the stock or securities           The limitation on investment interest
+reporting the sale of a taxable contingent    you sold and were bought in the same          expense that applies to investors doesn’t
+payment debt instrument subject to the        account as the stock or securities you        apply to interest paid or incurred in a
+noncontingent bond method and the             sold. (CUSIP numbers are security             trading business. A trader reports interest
+Ordinary box in box 2 on Form 1099-B is       identification numbers.)                      expense and other expenses (excluding
+checked or the Ordinary box in box 6 on       However, you can’t deduct a loss from a       commissions and other costs of acquiring
+Form 1099-DA is checked, an adjustment        wash sale even if it isn’t reported on Form   or disposing of securities) from a trading
+may be required. Report the transaction       1099-B or Form 1099-DA (or substitute         business on Schedule C (instead of
+on Form 8949 and complete the form’s          statement). For more details on wash          Schedule A).
+Worksheet for Contingent Payment Debt         sales, see Pub. 550.
+Instrument Adjustment in Column (g) to                                                          A trader may also hold securities for
+figure the adjustment to enter in column          Report a wash sale transaction in Part I  investment. The rules for investors will
+(g) of Form 8949.                             or Part II (depending on how long you         generally apply to those securities.
+                                              owned the stock or securities) of Form        Allocate interest and other expenses
+    See Pub. 550 or Pub. 1212 for more        8949 with the appropriate box checked.        between your trading business and your
+details on any special rules or adjustments   Complete all columns. Enter “W” in            investment securities.
+that might apply.                             column (f). Enter as a positive number in
+                                              column (g) the amount of the loss not         Mark-to-Market Election for
+Wash Sales                                    allowed. See the Instructions for Form        Traders
+                                              8949, columns (f), (g), and (h).
+A wash sale occurs when you sell or                                                         A trader may make an election under
+otherwise dispose of stock or securities      Traders in Securities                         section 475(f) to report all gains and
+(including a contract or option to acquire                                                  losses from securities held in connection
+or sell stock or securities) at a loss and,   You are a trader in securities if you are     with a trading business as ordinary income
+within 30 days before or after the sale or    engaged in the business of buying and         (or loss), including those from securities
+disposition, you:                             selling securities for your own account. To   held at the end of the year. Securities held
+                                              be engaged in business as a trader in         at the end of the year are “marked to
+    1. Buy substantially identical stock or   securities, all of the following statements   market” by treating them as if they were
+securities,                                   must be true.                                 sold for fair market value on the last
+                                                                                            business day of the year. Generally, the
+    2. Acquire substantially identical stock  • You must seek to profit from daily          election must be made by the due date
+or securities in a fully taxable trade,                                                     (not including extensions) of the tax return
+                                              market movements in the prices of             for the year prior to the year for which the
+    3. Enter into a contract or option to     securities and not from dividends, interest,  election becomes effective. To be effective
+acquire substantially identical stock or      or capital appreciation.                      for 2025, the election must have been
+securities, or                                                                              made by the due date of your 2024 return
+                                              • Your activity must be substantial.          (not counting extensions).
+    4. Acquire substantially identical stock  • You must carry on the activity with
+or securities for your individual retirement                                                    Starting with the year the election
+arrangement (IRA) or Roth IRA.                continuity and regularity.                    becomes effective, a trader reports all
+                                                                                            gains and losses from securities held in
+    You can’t deduct losses from wash             The following facts and circumstances     connection with the trading business,
+sales unless the loss was incurred in the     should be considered in determining if        including securities held at the end of the
+ordinary course of your business as a         your activity is a business.                  year, in Part II of Form 4797. If you
+dealer in stock or securities. The basis of                                                 previously made the election, see the
+the substantially identical property (or      • Typical holding periods for securities      Instructions for Form 4797. For details on
+contract or option to acquire such                                                          making the mark-to-market election for
+property) is its cost increased by the        bought and sold.                              2025, see Pub. 550 or Rev. Proc. 99-17,
+disallowed loss (except in the case of (4)                                                  which starts on the bottom of page 52 of
+earlier).                                     • The frequency and dollar amounts of         Internal Revenue Bulletin 1999-7 at
+                                                                                            IRS.gov/pub/irs-irbs/irb99-07.pdf.
+    These wash sale rules don’t apply to a    your trades during the year.
+redemption of shares in a floating-NAV                                                          If you hold securities for investment,
+(net asset value) money market fund.          • The extent to which you pursue the          you must identify them as such in your
+                                                                                            records on the day you acquired them (for
+    The wash sale rules generally apply to    activity to produce income for a livelihood.  example, by holding the securities in a
+transactions involving digital assets that                                                  separate brokerage account). Securities
+are also stock or securities for tax          • The amount of time you devote to the        that you hold for investment aren’t marked
+purposes (tokenized securities).                                                            to market.
+                                              activity.
+    If you received a Form 1099-B or Form
+1099-DA (or substitute statement), box 1g         You are considered an investor, and not
+                                              a trader, if your activity doesn’t meet the
+                                              above definition of a business. It doesn’t
+                                              matter whether you call yourself a trader or
+                                              a “day trader.”
+
+                                                  Like an investor, a trader must
+                                              generally report each sale of securities
+                                              (taking into account commissions and any
+                                              other costs of acquiring or disposing of the
+                                              securities) on Form 8949 unless one of the
+                                              exceptions described in the Instructions
+                                              for Form 8949 applies. However, if a trader
+
+                                                                                            5
+Short Sales                                    shown in box 1d of Form 1099-B, box 1f of      report the sale on the installment method
+                                               Form 1099-DA (or substitute statement)         unless you elect not to. Use Form 6252 to
+A short sale is a contract to sell property    you received. If you sold the call option      report the sale on the installment method.
+you borrowed for delivery to a buyer. At a     before 2014, the option premium you            Also, use Form 6252 to report any
+later date, you either buy substantially       received may not be reflected on Form          payment received in 2025 from a sale
+identical property and deliver it to the       1099-B or Form 1099-DA. If it isn’t, enter     made in an earlier year that you reported
+lender or deliver property that you held but   the premium as a positive number in            on the installment method.
+didn’t want to transfer at the time of the     column (g) of Form 8949. Enter “E” in
+sale.                                          column (f).                                        To elect out of the installment method,
+                                                                                              report the full amount of the gain on Form
+    Example. You think the value of XYZ            Example. For $10 in 2013, you sold         8949 on a timely filed return (including
+stock will drop. You borrow 10 shares from     Joe an option to buy one share of XYZ          extensions) for the year of the sale. If your
+your broker and sell them for $100. This is    stock for $80. Joe later exercised the         original return was filed on time, you can
+a short sale. You later buy 10 shares for      option. The Form 1099-B or Form                make the election on an amended return
+$80 and deliver them to your broker to         1099-DA you get shows the proceeds to          filed no later than 6 months after the due
+close the short sale. Your gain is $20         be $80. Enter $80 in column (d) of Form        date of your return (excluding extensions).
+($100 − $80).                                  8949. Enter “E” in column (f) and $10 in       Enter “Filed pursuant to section
+                                               column (g). Complete the other columns         301.9100-2” at the top of the amended
+Holding period. Usually, your holding          according to the instructions.                 return.
+period is the amount of time you actually
+held the property eventually delivered to      Net Asset Value (NAV)                          Demutualization of Life
+the broker or lender to close the short        Method for Money Market                        Insurance Companies
+sale. However, your gain when closing a        Funds
+short sale is short term if you (a) held                                                      Demutualization of a life insurance
+substantially identical property for 1 year    If you have a capital gain or loss             company occurs when a mutual life
+or less on the date of the short sale, or (b)  determined under the NAV method with           insurance company changes to a stock
+acquired property substantially identical to   respect to shares in an NAV money market       company. If you were a policyholder or
+the property sold short after the short sale   fund, report the capital gain or loss on       annuitant of the mutual company, you may
+but on or before the date you close the        Form 8949, Part I, with box C or box I         have received either stock in the stock
+short sale. If you held substantially          checked. Enter the name of each fund           company or cash in exchange for your
+identical property for more than 1 year on     followed by “(NAV)” in column (a). Enter       equity interest in the mutual company.
+the date of a short sale, any loss realized    the net gain or loss in column (h). Leave all
+on the short sale is a long-term capital       other columns blank. See the Instructions          If the demutualization transaction
+loss, even if the property used to close the   for Form 8949.                                 qualifies as a tax-free reorganization, no
+short sale was held 1 year or less.                                                           gain or loss is recognized on the exchange
+                                               Undistributed Capital                          of your equity interest in the mutual
+Reporting a short sale. Report any             Gains                                          company for stock. The company can
+short sale on Form 8949 in the year it                                                        advise you if the transaction is a tax-free
+closes.                                        Include on Schedule D, line 11, the            reorganization. Your holding period for the
+                                               amount from box 1a of Form 2439. This          new stock includes the period you held an
+    If a short sale closed in 2025 but you     represents your share of the undistributed     equity interest in the mutual company. If
+didn’t get a 2025 Form 1099-B or Form          long-term capital gains of the regulated       you received cash in exchange for your
+1099-DA (or substitute statement) for it       investment company (including a mutual         equity interest, you must recognize any
+because you entered into it before 2011,       fund) or real estate investment trust.         capital gain. If you held the equity interest
+report it on Form 8949 in Part I with box C                                                   for more than 1 year, report the gain as a
+or box I checked or Part II with box F or          If there is an amount in box 1b of Form    long-term capital gain in Part II of Form
+box L checked (whichever applies). In          2439, include that amount on line 11 of the    8949. If you held the equity interest for 1
+column (a), enter (for example) “100 sh.       Unrecaptured Section 1250 Gain                 year or less, report the gain as a
+XYZ Co.—2010 short sale closed.” Fill in       Worksheet if you complete line 19 of           short-term capital gain in Part I of Form
+the other columns according to their           Schedule D.                                    8949. Be sure the appropriate box is
+instructions. Report the short sale the                                                       checked at the top of Form 8949.
+same way if you received a 2025 Form               If there is an amount in box 1c of Form
+1099-B or Form 1099-DA (or substitute          2439, see Exclusion of Gain on Qualified           If the demutualization transaction
+statement) that doesn’t show proceeds          Small Business (QSB) Stock, later.             doesn’t qualify as a tax-free
+(sales price).                                                                                reorganization, you must recognize a
+                                                   If there is an amount in box 1d of Form    capital gain or loss. If you held the equity
+Gain or Loss From Options                      2439, include that amount on line 4 of the     interest for more than 1 year, report the
+                                               28% Rate Gain Worksheet if you complete        gain or loss as a long-term capital gain or
+Report on Form 8949 gain or loss from the      line 18 of Schedule D.                         loss in Part II of Form 8949. If you held the
+closing or expiration of an option that isn’t                                                 equity interest for 1 year or less, report the
+a section 1256 contract but is a capital           Include on Schedule 3 (Form 1040),         gain or loss as a short-term capital gain or
+asset in your hands. If an option you          line 13a, the tax paid as shown in box 2 of    loss in Part I of Form 8949. Be sure the
+purchased expired, enter the expiration        Form 2439. Add to the basis of your stock      appropriate box is checked at the top of
+date in column (c) and enter “EXPIRED” in      the excess of the amount included in           Form 8949. Your holding period for the
+column (d). If an option that was granted      income over the amount of the credit for       new stock begins on the day after you
+(written) expired, enter the expiration date   the tax paid. See Pub. 550 for details.        received the stock.
+in column (b) and enter “EXPIRED” in
+column (e). Fill in the other columns          Installment Sales                              Small Business (Section
+according to their instructions. See Pub.                                                     1244) Stock
+550 for details.                               If you sold property (other than publicly
+                                               traded stocks or securities) at a gain and     Report an ordinary loss from the sale,
+    If a call option you sold after 2013 was   you will receive a payment in a tax year       exchange, or worthlessness of small
+exercised, the option premium you              after the year of sale, you must generally
+received will be reflected in the proceeds
+
+6
+business (section 1244) stock on Form                To be QSB stock, the stock must meet       • A farming business (including the
+4797. However, if the total loss is more         all of the following tests.
+than the maximum amount that can be                                                             raising or harvesting of trees).
+treated as an ordinary loss for the year             1. It must be stock in a C corporation
+($50,000 or, on a joint return, $100,000),       (that is, not S corporation stock).            • A business involving the production of
+also report the transaction on Form 8949
+as follows.                                          2. It must have been originally issued     products for which percentage depletion
+                                                 after August 10, 1993.                         can be claimed.
+    1. In column (a), enter “Capital portion
+of section 1244 stock loss.”                         3. As of the date the stock was            • A business of operating a hotel, motel,
+                                                 issued, the corporation was a qualified
+    2. Complete columns (b) and (c) as           small business. A qualified small business     restaurant, or similar business.
+you normally would.                              is a domestic C corporation with total
+                                                 gross assets of $75 million ($50 million if        For more details about limits and
+    3. In column (d), enter the entire sales     the stock was issued on or before July 4,      additional requirements that may apply,
+price of the stock sold.                         2025) or less (a) at all times after August    see Pub. 550 or section 1202.
+                                                 9, 1993, and before the stock was issued;
+    4. In column (e), enter the entire basis     and (b) immediately after the stock was        Acquisition date of stock acquired af-
+of the stock sold.                               issued. Gross assets include those of any      ter February 17, 2009. When you are
+                                                 predecessor of the corporation. All            determining whether your exclusion is
+    5. Enter “S” in column (f). See the          corporations that are members of the           limited to 50%, 75%, or 100% of the gain
+Instructions for Form 8949, columns (f),         same parent-subsidiary controlled group        from QSB stock, your acquisition date is
+(g), and (h).                                    are treated as one corporation.                considered to be the first day you held the
+                                                                                                stock (determined after applying the
+    6. In column (g), enter the loss you             4. You must have acquired the stock        holding period rules in section 1223).
+claimed on Form 4797 for this transaction.       at its original issue (either directly or
+Enter it as a positive number.                   through an underwriter), either in             Empowerment Zone Business
+                                                 exchange for money or other property           Stock
+    7. Complete column (h) according to          (other than stock) or as pay for services
+its instructions.                                (other than as an underwriter) to the          You can generally exclude up to 60% of
+                                                 corporation. In certain cases, you may         your gain from the sale or exchange of
+    Report the transaction in Part I or Part II  meet this test if you acquired the stock       QSB stock held for more than 5 years if
+of Form 8949 (depending on how long you          from another person who met the test           you meet the following additional
+held the stock) with the appropriate box         (such as by gift or inheritance) or through    requirements.
+checked.                                         a conversion or exchange of QSB stock
+                                                 you held.                                          1. The stock you sold or exchanged
+    Example. You sold section 1244 stock                                                        was stock in a corporation that qualified as
+for $1,000. Your basis was $60,000. You              5. During substantially all the time you   an empowerment zone business during
+had held the stock for 3 years. You can          held the stock:                                substantially all of the time you held the
+claim $50,000 of your loss as an ordinary                                                       stock.
+loss on Form 4797. To claim the rest of the          a. The corporation was a C
+loss on Form 8949, check the appropriate         corporation;                                       2. You acquired the stock after
+box at the top. Enter $1,000 on Form                                                            December 21, 2000, and before February
+8949, Part II, column (d). Enter $60,000 in          b. At least 80% of the value of the        18, 2009.
+column (e). Enter “S” in column (f) and          corporation’s assets were used in the
+$50,000 (the ordinary loss claimed on            active conduct of one or more qualified            3. The gain from the sale or exchange
+Form 4797) in column (g). In column (h),         businesses (defined next); and                 of the stock is attributable to periods on or
+enter ($9,000) ($1,000 − $60,000 +                                                              before December 31, 2018.
+$50,000). Put it in parentheses to show it           c. The corporation wasn’t a foreign
+is a negative amount.                            corporation, DISC, former DISC, regulated          Requirement 1 will still be met if the
+                                                 investment company, real estate                corporation ceased to qualify after the
+Exclusion of Gain on Qualified                   investment trust, REMIC, FASIT, or             5-year period that began on the date you
+Small Business (QSB) Stock                       cooperative, or a corporation that has         acquired the stock. However, the gain that
+                                                 made (or that has a subsidiary that has        qualifies for the 60% exclusion can’t be
+Section 1202 allows you to exclude a             made) a section 936 election.                  more than the gain you would have had if
+portion of the eligible gain on the sale or                                                     you had sold the stock on the date the
+exchange of QSB stock. The section 1202                    SSBIC. A specialized small           corporation ceased to qualify.
+exclusion applies only to QSB stock held
+for more than 5 years. If you acquired the        TIP business investment company               Stock acquired after February 17,
+QSB stock on or before February 17,                                                             2009. You can exclude up to 75% of your
+2009, you can exclude up to 50% of the                     (SSBIC) is treated as having met     gain if you acquired the stock after
+qualified gain. However, you can exclude         test 5b.                                       February 17, 2009, and before September
+up to 60% of the qualified gain on certain                                                      28, 2010.
+empowerment zone business stock for              Definition of qualified business. A
+gain attributable to periods on or before        qualified business is any business that            You can exclude up to 100% of your
+December 31, 2018. The 60% exclusion             isn’t one of the following.                    gain if you acquired the stock after
+doesn’t apply to gain attributable to                                                           September 27, 2010.
+periods after December 31, 2018. See             • A business involving services
+Empowerment Zone Business Stock, later.                                                         More information. For more information
+                                                 performed in the field of health, law,         about empowerment zone businesses,
+    If you acquired the QSB stock after          engineering, architecture, accounting,         see section 1397C.
+February 17, 2009, and before September          actuarial science, performing arts,
+28, 2010, you can exclude up to 75% of           consulting, athletics, financial services, or  Pass-Through Entities
+the qualified gain.                              brokerage services.
+                                                                                                If you held an interest in a pass-through
+    If you acquired the QSB stock after          • A business whose principal asset is the      entity (a partnership, S corporation,
+September 27, 2010, you can exclude up                                                          common trust fund, or mutual fund or other
+to 100% of the qualified gain.                   reputation or skill of one or more             regulated investment company) that sold
+                                                 employees.                                     QSB stock, to qualify for the exclusion you
+                                                                                                must have held the interest on the date the
+                                                 • A banking, insurance, financing,             pass-through entity acquired the QSB
+
+                                                 leasing, investing, or similar business.
+
+                                                                                                7
+stock and at all times thereafter until the   Gain from an Installment Sale of                 1065) sent to you by the partnership; also,
+stock was sold.                                                                                see Regulations section 1.1045-1.
+                                              QSB Stock
+How To Report                                                                                      You must recognize gain to the extent
+                                              If all payments aren’t received in the year      the sale proceeds are more than the cost
+Report the sale or exchange of the QSB        of sale, a sale of QSB stock that isn’t          of the replacement stock. Reduce the
+stock on Form 8949, Part II, with the         traded on an established securities market       basis of the replacement stock by any
+appropriate box checked, as you would if      is generally treated as an installment sale      postponed gain.
+you weren’t taking the exclusion. Then        and is reported on Form 6252. Report the
+enter “Q” in column (f) and enter the         long-term gain from Form 6252 on                     You must make the election no later
+amount of the excluded gain as a negative     Schedule D, line 11. Figure the allowable        than the due date (including extensions)
+number in column (g). Put it in               section 1202 exclusion for the year by           for filing your tax return for the tax year in
+parentheses to show it is negative. See       multiplying the total amount of the              which the QSB stock was sold. If your
+the Instructions for Form 8949, columns       exclusion by a fraction, the numerator of        original return was filed on time, you can
+(f), (g), and (h). Complete all remaining     which is the amount of eligible gain to be       make the election on an amended return
+columns. If you are completing line 18 of     recognized for the tax year and the              filed no later than 6 months after the due
+Schedule D, enter as a positive number        denominator of which is the total amount         date of your return (excluding extensions).
+the amount of your allowable exclusion on     of eligible gain. In column (a) of Form          Enter “Filed pursuant to section
+line 2 of the 28% Rate Gain Worksheet; if     8949, Part II, enter the name of the             301.9100-2” at the top of the amended
+you excluded 60% of the gain, enter 2/3 of    corporation whose stock was sold. In             return.
+the exclusion; if you excluded 75% of the     column (f), enter “Q,” and in column (g),
+gain, enter 1/3 of the exclusion; if you      enter the amount of the allowable                    To make the election, report the sale in
+excluded 100% of the gain, don’t enter an     exclusion for the year as a negative             Part I or Part II (depending on how long
+amount.                                       number. See the Instructions for Form            you, or the pass-through entity, if
+                                              8949, columns (f), (g), and (h). If you are      applicable, owned the stock) of Form 8949
+Gain from Form 1099-DIV                       completing line 18 of Schedule D, enter as       as you would if you weren’t making the
+                                              a positive number the amount of your             election. Then enter “R” in column (f).
+If you received a Form 1099-DIV with a        allowable exclusion for the year on line 2 of    Enter the amount of the postponed gain as
+gain in box 2c, part or all of that gain      the 28% Rate Gain Worksheet; if you              a negative number in column (g). Put it in
+(which is also included in box 2a) may be     excluded 60% of the gain, enter 2/3 of the       parentheses to show it is negative. See
+eligible for the section 1202 exclusion.      allowable exclusion for the year; if you         the Instructions for Form 8949, columns
+Report the total gain (box 2a) on             excluded 75% of the gain, enter 1/3 of the       (f), (g), and (h). Complete all remaining
+Schedule D, line 13. In column (a) of Form    allowable exclusion for the year; if you         columns.
+8949, Part II, enter the name of the          excluded 100% of the gain, don’t enter an
+corporation whose stock was sold. In          amount.                                          Exclusion of Gain From DC
+column (f), enter “Q,” and in column (g),                                                      Zone Assets
+enter the amount of the excluded gain as a    Alternative Minimum Tax
+negative number. See the Instructions for                                                      If you sold or exchanged a District of
+Form 8949, columns (f), (g), and (h). If you  If you qualify for the 50%, 60%, or 75%          Columbia Enterprise Zone (DC Zone)
+are completing line 18 of Schedule D,         exclusion, enter 7% of your allowable            asset that you acquired after 1997 and
+enter as a positive number the amount of      exclusion for the year on line 13 of Form        before 2012 and held for more than 5
+your allowable exclusion on line 2 of the     6251. If you qualify for the 100%                years, you may be able to exclude the
+28% Rate Gain Worksheet; if you               exclusion, leave line 13 of Form 6251            amount of qualified capital gain that you
+excluded 60% of the gain, enter 2/3 of the    blank.                                           would otherwise include in income. The
+exclusion; if you excluded 75% of the gain,                                                    exclusion applies to an interest in, or
+enter 1/3 of the exclusion; if you excluded   Rollover of Gain From QSB                        property of, certain businesses operating
+100% of the gain, don’t enter an amount.      Stock                                            in the District of Columbia.
+
+Gain from Form 2439                           If you sold QSB stock (defined earlier) that     DC Zone Asset
+                                              you held for more than 6 months, you can
+If you received a Form 2439 with a gain in    elect to postpone gain if you buy other          A DC Zone asset is any of the following.
+box 1c, part or all of that gain (which is    QSB stock during the 60-day period that
+also included in box 1a) may be eligible for  began on the date of the sale. A                 • DC Zone business stock.
+the section 1202 exclusion. Report the        pass-through entity can also make the            • DC Zone partnership interest.
+total gain (box 1a) on Schedule D, line 11.   election to postpone gain. The benefit of        • DC Zone business property.
+In column (a) of Form 8949, Part II, enter    the postponed gain applies to your share
+the name of the corporation whose stock       of the entity’s postponed gain if you held       Qualified Capital Gain
+was sold. In column (f), enter “Q,” and in    an interest in the entity for the entire period
+column (g), enter the amount of the           the entity held the QSB stock. If a              Qualified capital gain is any gain
+excluded gain as a negative number. See       pass-through entity sold QSB stock held          recognized on the sale or exchange of a
+the Instructions for Form 8949, columns       for more than 6 months and you held an           DC Zone asset that is a capital asset or
+(f), (g), and (h). If you are completing      interest in the entity for the entire period     property used in a trade or business. It
+line 18 of Schedule D, enter as a positive    the entity held the stock, you can also          doesn’t include any of the following gains.
+number the amount of your allowable           elect to postpone gain if you, rather than
+exclusion on line 2 of the 28% Rate Gain      the pass-through entity, buy the                 • Gain attributable to periods after
+Worksheet; if you excluded 60% of the         replacement QSB stock within the 60-day
+gain, enter 2/3 of the exclusion; if you      period. If you were a partner in a               December 31, 2016.
+excluded 75% of the gain, enter 1/3 of the    partnership that sold or bought QSB stock,
+exclusion; if you excluded 100% of the        see box 11 of the Schedule K-1 (Form             • Gain treated as ordinary income under
+gain, don’t enter an amount.
+                                                                                               section 1245.
+
+                                                                                               • Section 1250 gain figured as if section
+
+                                                                                               1250 applied to all depreciation rather
+                                                                                               than the additional depreciation.
+
+                                                                                               • Gain attributable to real property, or an
+
+                                                                                               intangible asset, that isn’t an integral part
+                                                                                               of a DC Zone business.
+
+8
+• Gain from a related-party transaction.     • Section 1250 gain figured as if section      investment and for the year you dispose of
+                                                                                            the investment. If you have held that
+See Sales and Exchanges Between              1250 applied to all depreciation rather        investment for more than 5 years, see the
+Related Persons in chapter 2 of Pub. 544.    than the additional depreciation.              Instructions for Form 8997 for additional
+                                                                                            information regarding the basis of that
+How To Report                                • Gain attributable to real property, or an    investment.
+
+Report the sale or exchange of DC Zone       intangible asset, that isn’t an integral part  QOF. A QOF is any investment vehicle
+business stock or a DC Zone partnership      of a renewal community business.               that is organized as either a corporation or
+interest on Form 8949, Part II, as you                                                      partnership for the purpose of investing in
+would if you weren’t taking the exclusion.   • Gain from a related-party transaction.       eligible property that is located in a
+Then enter “X” in column (f). Enter the                                                     qualified opportunity zone.
+amount of the exclusion as a negative        See Sales and Exchanges Between
+number in column (g). Put it in              Related Persons in chapter 2 of Pub. 544.      How to report. Report the eligible gain
+parentheses to show it is negative. See                                                     as you normally would on Schedule D.
+the Instructions for Form 8949, columns      How To Report                                  See the Form 8949 instructions for how to
+(f), (g), and (h). Complete all remaining                                                   report the deferral. See the Form 8997
+columns.                                     Report the sale or exchange of qualified       instructions for additional reporting
+                                             community stock or a qualified community       instructions.
+    Report the sale or exchange of DC        partnership interest on Form 8949, Part II,
+Zone business property on Form 4797.         with the appropriate box checked, as you       Rollover of Gain From
+See the Form 4797 instructions for details.  would if you weren’t taking the exclusion.     Stock Sold to ESOPs or
+                                             Then enter “X” in column (f) and enter the     Certain Cooperatives
+Exclusion of Gain From                       amount of the exclusion as a negative
+Qualified Community                          number in column (g). Put it in                You can postpone all or part of any gain
+Assets                                       parentheses to show it is negative. See        from the sale of qualified securities, held
+                                             the Instructions for Form 8949, columns        for at least 3 years, to an employee stock
+If you sold or exchanged a qualified         (f), (g), and (h). Complete all remaining      ownership plan (ESOP) or eligible
+community asset that you acquired after      columns.                                       worker-owned cooperative, if you buy
+2001 and before 2010 and held for more                                                      qualified replacement property. See Pub.
+than 5 years, you may be able to exclude         Report the sale or exchange of             550. Also, see the Instructions for Form
+the qualified capital gain that you would    qualified community business property on       8949, columns (f), (g), and (h).
+otherwise include in income. The             Form 4797. See the Form 4797
+exclusion applies to an interest in, or      instructions for details.                      Specific Instructions
+property of, certain renewal community
+businesses.                                  Deferral of Gain Invested                      Rounding Off to Whole
+                                             in a QOF                                       Dollars
+Qualified Community Asset
+                                             If you have an eligible gain, you can invest   You can round off cents to whole dollars
+A qualified community asset is any of the    that gain in a QOF and elect to defer part     on your Schedule D. If you do round to
+following.                                   or all of the gain that you would otherwise    whole dollars, you must round all amounts.
+                                             include in income until you sell or            To round, drop amounts under 50 cents
+• Qualified community stock.                 exchange the investment in the QOF or          and increase amounts from 50 to 99 cents
+• Qualified community partnership            December 31, 2026, whichever is earlier. If    to the next dollar. For example, $1.39
+                                             you make the election, you only include        becomes $1 and $2.50 becomes $3.
+interest.                                    gain to the extent, if any, the amount of
+                                             realized gain is more than the aggregate           If you have to add two or more amounts
+• Qualified community business property.     amount invested in a QOF during the            to figure the amount to enter on a line,
+                                             180-day period beginning on the date the       include cents when adding the amounts
+Qualified Capital Gain                       gain was realized. You may also be able to     and round off only the total.
+                                             permanently exclude the gain from the
+Qualified capital gain is any gain           sale or exchange of any investment in a
+recognized on the sale or exchange of a      QOF if the investment is held for at least
+qualified community asset but doesn’t        10 years.
+include any of the following.
+                                                       If you elect to defer tax on an
+• Gain attributable to periods after
+                                              ! eligible gain by investing in a QOF,
+December 31, 2014.
+                                             CAUTION you will need to complete a Form
+• Gain treated as ordinary income under      8997 for each year you hold the
+
+section 1245.
+
+                                                                                            9
+Capital Loss Carryover Worksheet—Lines 6 and 14                                                       Keep for Your Records
+
+Use this worksheet to figure your capital loss carryovers from 2024 to 2025 if your 2024 Schedule D, line 21, is a loss and (a) that loss is a
+smaller loss than the loss on your 2024 Schedule D, line 16; or (b) if the amount on your 2024 Form 1040, 1040-SR or 1040-NR, line 15
+would be less than zero if you could enter a negative amount on that line. Otherwise, you don’t have any carryovers.
+
+If you and your spouse once filed a joint return and are filing separate returns for 2025, any capital loss carryover from the joint return can be
+deducted only on the return of the spouse who actually had the loss.
+
+If you excluded canceled debt from income in 2025, see Pub. 4681.
+
+    1. Enter the amount from your 2024 Form 1040, 1040-SR, or 1040-NR, line 15. If the amount would
+        have been a loss if you could enter a negative number on that line, enclose the amount in
+        parentheses . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1.
+
+    2. Enter the loss from your 2024 Schedule D, line 21, as a positive amount . . . . . . . . . . . . . . . . . . . . . 2.
+
+    3. Combine lines 1 and 2. If zero or less, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3.
+
+    4. Enter the smaller of line 2 or line 3 . . . . . . . . . . . . . . . . . . . .             4.
+
+    If line 7 of your 2024 Schedule D is a loss, go to line 5; otherwise, enter -0- on line 5 and go
+    to line 9.
+
+    5. Enter the loss from your 2024 Schedule D, line 7, as a positive amount . . . . . . . . . . . . . . . . . . . . . . 5.
+
+    6. Enter any gain from your 2024 Schedule D, line 15. If a loss,
+
+    enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  6.
+
+    7. Add lines 4 and 6 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7.
+
+    8. Short-term capital loss carryover for 2025. Subtract line 7 from line 5. If zero or less, enter -0-. If
+        more than zero, also enter this amount on Schedule D, line 6 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8.
+
+    If line 15 of your 2024 Schedule D is a loss, go to line 9; otherwise, skip lines 9 through 13.
+
+    9. Enter the loss from your 2024 Schedule D, line 15, as a positive amount . . . . . . . . . . . . . . . . . . . . . 9.
+
+10. Enter any gain from your 2024 Schedule D, line 7. If a loss,
+
+    enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  10.
+
+11. Subtract line 5 from line 4. If zero or less, enter -0- . . . . . . . .                      11.
+
+12. Add lines 10 and 11 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12.
+
+13. Long-term capital loss carryover for 2025. Subtract line 12 from line 9. If zero or less, enter -0-. If
+      more than zero, also enter this amount on Schedule D, line 14 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13.
+
+Disposal of QOF                            • The Ordinary box in box 2 on Form                            Figure gain or loss on each line.
+Investment                                                                                            Subtract the cost or other basis in column
+                                           1099-B isn’t checked;                                      (e) from the proceeds (sales price) in
+If you disposed of any investment in a                                                                column (d). Enter the gain or loss in
+QOF during the tax year, check the box on  • The Ordinary box in box 6 on Form                        column (h). Enter negative amounts in
+page 1 of Schedule D and see the                                                                      parentheses.
+Instructions for Form 8949 for additional  1099-DA isn’t checked;
+reporting requirements. You must also                                                                 Example 1—Basis Reported to
+complete Part III of Form 8997. See the    • The QOF box in box 3 on Form 1099-B
+Instructions for Form 8997 for details.                                                               the IRS
+                                           isn’t checked;
+Lines 1a and 8a—                                                                                      You received a Form 1099-B or Form
+Transactions Not Reported                  • The QOF box in box 3b on Form                            1099-DA reporting the sale of stock you
+on Form 8949                                                                                          held for 3 years. It shows proceeds (in
+                                           1099-DA isn’t checked;                                     box 1d on Form 1099-B or box 1f on Form
+You can report on line 1a (for short-term                                                             1099-DA) of $6,000 and cost or other
+transactions) or line 8a (for long-term    • You aren’t electing to defer income due                  basis (in box 1e on Form 1099-B or box 1g
+transactions) the aggregate totals from                                                               on Form 1099-DA) of $2,000. Box 12 on
+any transactions (except sales of          to an investment in a QOF and aren’t                       Form 1099-B or box 2 on Form 1099-DA is
+collectibles) for which:                   terminating deferral from an investment in                 checked, meaning that basis was reported
+                                           a QOF; and                                                 to the IRS. You don’t need to make any
+• You received a Form 1099-B or Form                                                                  adjustments to the amounts reported on
+                                           • You don’t need to make any                               either Form 1099-B or Form 1099-DA or
+1099-DA (or substitute statement) that                                                                enter any codes. This was your only 2025
+shows basis was reported to the IRS and    adjustments to the basis or type of gain or                transaction. Instead of reporting this
+doesn’t show any adjustments in box 1f or  loss reported on Form 1099-B or Form                       transaction on Form 8949, you can enter
+1g (Form 1099-B) or box 1h or 1i (Form     1099-DA (or substitute statement), or to                   $6,000 on Schedule D, line 8a, column (d);
+1099-DA);                                  your gain or loss.                                         $2,000 in column (e); and $4,000 ($6,000
+                                           See How To Complete Form 8949,                             − $2,000) in column (h).
+                                           Columns (f) and (g) in the Form 8949
+                                           instructions for details about possible
+                                           adjustments to your gain or loss.
+
+                                               If you choose to report these
+                                           transactions on lines 1a and 8a, don’t
+                                           report them on Form 8949. You don’t need
+                                           to attach a statement to explain the entries
+                                           on lines 1a and 8a and, if you e-file your
+                                           return, you don’t need to file Form 8453.
+
+10
+    If you had a second transaction that      to the IRS. However, the basis shown (in     Line 13
+was the same except that the proceeds         box 1e on Form 1099-B or box 1g on Form
+were $5,000 and the basis was $3,000,         1099-DA) is incorrect. Don’t report this     See Capital Gain Distributions, earlier.
+combine the two transactions. Enter           transaction on line 1a or line 8a. Instead,
+$11,000 ($6,000 + $5,000) on                  report the transaction on Form 8949. See     Line 18
+Schedule D, line 8a, column (d); $5,000       the Instructions for Form 8949, columns
+($2,000 + $3,000) in column (e); and          (f), (g), and (h). Complete all necessary    If you checked “Yes” on line 17, complete
+$6,000 ($11,000 − $5,000) in column (h).      pages of Form 8949 before completing         the 28% Rate Gain Worksheet in these
+                                              line 1b, 2, 3, 8b, 9, or 10 of Schedule D.   instructions if either of the following
+Example 2—Basis Not                                                                        applies for 2025.
+Reported to the IRS                           Lines 1b, 2, 3, 8b, 9, and
+                                              10, Column                                   • You reported in Part II of Form 8949 a
+You received a Form 1099-B or Form            (h)—Transactions
+1099-DA. It shows proceeds (in box 1d on      Reported on Form 8949                        section 1202 exclusion from the eligible
+Form 1099-B or box 1f on Form 1099-DA)                                                     gain on QSB stock (see Exclusion of Gain
+of $6,000 and cost or other basis (in         Figure gain or loss on each line. First,     on Qualified Small Business (QSB) Stock,
+box 1e on Form 1099-B or box 1g on Form       subtract the cost or other basis in column   earlier).
+1099-DA) of $2,000. Box 12 on Form            (e) from the proceeds (sales price) in
+1099-B or box 2 on Form 1099-DA isn’t         column (d). Then combine the result with     • You reported in Part II of Form 8949 a
+checked, meaning that basis wasn’t            any adjustments in column (g). Enter the
+reported to the IRS. Don’t report this        gain or loss in column (h). Enter negative   collectibles gain or (loss). A collectibles
+transaction on line 1a or line 8a. Instead,   amounts in parentheses.                      gain or (loss) is any long-term gain or
+report the transaction on Form 8949.                                                       deductible long-term loss from the sale or
+Complete all necessary pages of Form              Example 1—gain. Column (d) is            exchange of a collectible that is a capital
+8949 before completing line 1b, 2, 3, 8b, 9,  $6,000 and column (e) is $2,000. Enter       asset.
+or 10 of Schedule D.                          $4,000 in column (h).
+                                                                                               Collectibles include works of art, rugs,
+Example 3—Adjustment                              Example 2—loss. Column (d) is            antiques, metals (such as gold, silver, and
+                                              $6,000 and column (e) is $8,000. Enter       platinum bullion), gems, stamps, coins,
+You received a Form 1099-B or Form            ($2,000) in column (h).                      alcoholic beverages, and certain other
+1099-DA. It shows proceeds (in box 1d on                                                   tangible property.
+Form 1099-B or box 1f on Form 1099-DA)            Example 3—adjustment. Column (d)
+of $6,000 and cost or other basis (in         is $6,000, column (e) is $2,000, and             Include on the worksheet any gain (but
+box 1e on Form 1099-B or box 1g on Form       column (g) is ($1,000). Enter $3,000         not loss) from the sale or exchange of an
+1099-DA) of $2,000. Box 12 on Form            ($6,000 − $2,000 − $1,000) in column (h).    interest in a partnership, S corporation, or
+1099-B or box 2 on Form 1099-DA is                                                         trust held for more than 1 year and
+checked, meaning that basis was reported                                                   attributable to unrealized appreciation of
+                                                                                           collectibles. For details, see Regulations
+                                                                                           section 1.1(h)-1. Also, attach the
+                                                                                           statement required under Regulations
+                                                                                           section 1.1(h)-1(e).
+
+28% Rate Gain Worksheet—Line 18                                                            Keep for Your Records
+
+1. Enter the total of all collectibles gain or (loss) from items you reported on Form 8949, Part II . . . . . . . . . . . . . . . . . . . 1.
+
+2. Enter as a positive number the total of:                                            . . . . . . . . . . . . . . . . . . . . . . 2.
+
+    • Any section 1202 exclusion you reported in column (g) of Form 8949, Part II,
+
+     with code “Q” in column (f), that is 50% of the gain;
+
+    • 2/3 of any section 1202 exclusion you reported in column (g) of Form 8949, Part
+
+     II, with code “Q” in column (f), that is 60% of the gain; and
+
+    • 1/3 of any section 1202 exclusion you reported in column (g) of Form 8949, Part
+
+     II, with code “Q” in column (f), that is 75% of the gain.
+
+     Don’t make an entry for any section 1202 exclusion that is 100% of the gain.
+
+3. Enter the total of all collectibles gain or (loss) from Form 4684, line 4 (but only if Form 4684, line 15, is more than zero);
+     Form 6252; Form 6781, Part II; and Form 8824 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3.
+
+4. Enter the total of any collectibles gain reported to you on:                         . . . . . . . . . . . . . . . . . . . . 4.
+
+    • Form 1099-DIV, box 2d;
+    • Form 2439, box 1d; and
+    • Schedule K-1 from a partnership, S corporation, estate, or trust.
+
+5. Enter your long-term capital loss carryovers from Schedule D, line 14; and Schedule K-1 (Form 1041),                                                                    5. (  )
+     box 11, code D . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+6. If Schedule D, line 7, is a (loss), enter that (loss) here. Otherwise, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6. (                         )
+
+7. Combine lines 1 through 6. If zero or less, enter -0-. If more than zero, also enter this amount on
+     Schedule D, line 18 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7.
+
+Line 19                                       • You sold or otherwise disposed of          year for which you are reporting gain on
+
+If you checked “Yes” on line 17, complete     section 1250 property (generally, real       the installment method.
+the Unrecaptured Section 1250 Gain
+Worksheet in these instructions if any of     property that you depreciated) held more     • You received a Schedule K-1 from an
+the following apply for 2025.
+                                              than 1 year.                                 estate or trust, a partnership, or an S
+
+                                              • You received installment payments for      corporation that shows “unrecaptured
+
+                                              section 1250 property held more than 1       section 1250 gain.”
+
+                                                                                                                                                                                    11
+• You received a Form 1099-DIV or Form           Step 1. Figure the smaller of (a) the    Step 2 has been used in full. Figure the
+                                             depreciation allowed or allowable, or (b)    amount of gain treated as unrecaptured
+2439 from a real estate investment trust or  the total gain for the sale. This is the     section 1250 gain for installment
+regulated investment company (including      smaller of line 22 or line 24 of your 2025   payments received in 2025 as the smaller
+a mutual fund) that reports “unrecaptured    Form 4797 (or the comparable lines of        of (a) the amount from line 26 or line 37 of
+section 1250 gain.”                          Form 4797 for the year of sale) for the      your 2025 Form 6252, whichever applies;
+                                             property.                                    or (b) the amount of unrecaptured section
+• You reported a long-term capital gain                                                   1250 gain remaining to be reported. This
+                                                 Step 2. Reduce the amount figured in     amount is generally the total unrecaptured
+from the sale or exchange of an interest in  Step 1 by any section 1250 ordinary          section 1250 gain for the sale reduced by
+a partnership that owned section 1250        income recapture for the sale. This is the   all gain reported in prior years (excluding
+property.                                    amount from line 26g of your 2025 Form       section 1250 ordinary income recapture).
+                                             4797 (or the comparable line of Form 4797    However, if you chose not to treat all of the
+Instructions for the                         for the year of sale) for the property. The  gain from payments received after May 6,
+Unrecaptured Section 1250                    result is your total unrecaptured section    1997, and before August 24, 1999, as
+Gain Worksheet                               1250 gain that must be allocated to the      unrecaptured section 1250 gain, use only
+                                             installment payments received from the       the amount you chose to treat as
+Lines 1 through 3. If you had more than      sale.                                        unrecaptured section 1250 gain for those
+one property described on line 1,                                                         payments to reduce the total unrecaptured
+complete lines 1 through 3 for each              Step 3. Generally, the entire amount of  section 1250 gain remaining to be
+property on a separate worksheet. Enter      gain from the sale of trade or business      reported for the sale. Include this amount
+the total of the line 3 amounts for all      property included in each installment        on line 4.
+properties on line 3 and go to line 4.       payment is treated as unrecaptured
+                                             section 1250 gain until the total
+Line 4. To figure the amount to enter on     unrecaptured section 1250 gain figured in
+line 4, follow the steps below for each
+installment sale of trade or business
+property held more than 1 year.
+
+12
+Unrecaptured Section 1250 Gain Worksheet—Line 19                                                                                           Keep for Your Records
+
+If you aren’t reporting a gain on Form 4797, line 7, skip lines 1 through 9 and go to line 10.
+
+1. If you have a section 1250 property in Part III of Form 4797 for which you made an entry in Part I of Form
+   4797 (but not on Form 6252), enter the smaller of line 22 or line 24 of Form 4797 for that property. If you
+   didn’t have any such property, go to line 4. If you had more than one such property, see instructions . . . . . . . 1.
+
+2. Enter the amount from Form 4797, line 26g, for the property for which you made an entry on line 1 . . . . . . . . 2.
+
+3. Subtract line 2 from line 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3.
+
+4. Enter the total unrecaptured section 1250 gain included on line 26 or line 37 of Form(s) 6252 from
+   installment sales of trade or business property held more than 1 year. See instructions . . . . . . . . . . . . . . . . . 4.
+
+5. Enter the total of any amounts reported to you on a Schedule K-1 from a partnership or an S corporation as
+   “unrecaptured section 1250 gain” . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5.
+
+6. Add lines 3 through 5 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6.
+
+7. Enter the smaller of line 6 or the gain from Form 4797, line 7 . . . . . . . . . . . . . . . . . . 7.
+
+8. Enter the amount, if any, from Form 4797, line 8 . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8.
+
+9. Subtract line 8 from line 7. If zero or less, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9.
+
+10. Enter the amount of any gain from the sale or exchange of an interest in a partnership attributable to
+     unrecaptured section 1250 gain. See instructions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10.
+
+11. Enter the total of any amounts reported to you as “unrecaptured section 1250 gain” on a Schedule K-1, Form
+     1099-DIV, or Form 2439 from an estate, a trust, a real estate investment trust, or a mutual fund (or other
+     regulated investment company) or in connection with a Form 1099-R . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11.
+
+12. Enter the total of any unrecaptured section 1250 gain from sales (including installment sales) or other
+     dispositions of section 1250 property held more than 1 year for which you didn’t make an entry in Part I of
+     Form 4797 for the year of sale. See instructions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12.
+
+13. Add lines 9 through 12 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13.
+
+14. If you had any section 1202 gain or collectibles gain or (loss), enter the total of lines
+     1 through 4 of the 28% Rate Gain Worksheet. Otherwise, enter -0- . . . . . . . . . . . . 14.
+
+15. Enter the (loss), if any, from Schedule D, line 7. If Schedule D, line 7, is zero or a                                              (  )
+     gain, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15.
+
+16. Enter your long-term capital loss carryovers from Schedule D, line 14; and                                                          (  )
+     Schedule K-1 (Form 1041), box 11, code D* . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16.
+
+17. Combine lines 14 through 16. If the result is a (loss), enter it as a positive amount. If the result is zero or a
+     gain, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17.
+
+18. Unrecaptured section 1250 gain. Subtract line 17 from line 13. If zero or less, enter -0-. If more than zero,
+     enter the result here and on Schedule D, line 19 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18.
+
+* If you are filing Form 2555 (relating to foreign earned income), see the footnote in the Foreign Earned
+Income Tax Worksheet in the Instructions for Form 1040 before completing this line.
+
+Line 10. Include on line 10 your share of      you didn’t make an entry in Part I of your                                               whichever applies; or (b) the amount of
+the partnership’s unrecaptured section         Form 4797 for the year of sale.                                                          unrecaptured section 1250 gain remaining
+1250 gain that would result if the                                                                                                      to be reported. This amount is generally
+partnership had transferred all of its         • Step 1. Figure the smaller of (a) the                                                  the total unrecaptured section 1250 gain
+section 1250 property in a fully taxable                                                                                                for the sale reduced by all gain reported in
+transaction immediately before you sold or     depreciation allowed or allowable, or (b)                                                prior years (excluding section 1250
+exchanged your interest in that                the total gain for the sale. This is the                                                 ordinary income recapture). However, if
+partnership. If you recognized less than all   smaller of line 22 or line 24 of your 2025                                               you chose not to treat all of the gain from
+of the realized gain, the partnership will be  Form 4797 (or the comparable lines of                                                    payments received after May 6, 1997, and
+treated as having transferred only a           Form 4797 for the year of sale) for the                                                  before August 24, 1999, as unrecaptured
+proportionate amount of each section           property.                                                                                section 1250 gain, use only the amount
+1250 property. For details, see                                                                                                         you chose to treat as unrecaptured section
+Regulations section 1.1(h)-1. Also, attach     • Step 2. Reduce the amount figured in                                                   1250 gain for those payments to reduce
+the statement required under Regulations                                                                                                the total unrecaptured section 1250 gain
+section 1.1(h)-1(e).                           Step 1 by any section 1250 ordinary                                                      remaining to be reported for the sale.
+                                               income recapture for the sale. This is the                                               Include this amount on line 12.
+Line 12. An example of an amount to            amount from line 26g of your 2025 Form
+include on line 12 is unrecaptured section     4797 (or the comparable line of Form 4797                                                Other sales or dispositions of section
+1250 gain from the sale of a vacation          for the year of sale) for the property. The                                              1250 property. For each sale of property
+home you previously used as a rental           result is your total unrecaptured section                                                held more than 1 year (for which you didn’t
+property but converted to personal use         1250 gain that must be allocated to the                                                  make an entry in Part I of Form 4797),
+prior to the sale. To figure the amount to     installment payments received from the                                                   figure the smaller of (a) the depreciation
+enter on line 12, follow the applicable        sale.                                                                                    allowed or allowable, or (b) the total gain
+instructions below.                                                                                                                     for the sale. This is the smaller of line 22 or
+                                               • Step 3. Generally, the amount of capital                                               line 24 of Form 4797 for the property. Next,
+    Installment sales. To figure the                                                                                                    reduce that amount by any section 1250
+amount to include on line 12, follow the       gain on each installment payment is                                                      ordinary income recapture for the sale.
+steps below for each installment sale of       treated as unrecaptured section 1250 gain                                                This is the amount from line 26g of Form
+property held more than 1 year for which       until the total unrecaptured section 1250                                                4797 for the property. The result is the total
+                                               gain figured in Step 2 has been used in
+                                               full. Figure the amount of gain treated as
+                                               unrecaptured section 1250 gain for
+                                               installment payments received in 2025 as
+                                               the smaller of (a) the amount from line 26
+                                               or line 37 of your 2025 Form 6252,
+
+                                                                                                                                                                              13
+unrecaptured section 1250 gain for the      • The amount on Form 1040, 1040-SR, or       figure your carryover to 2026 now, see
+sale. Include this amount on line 12.                                                    Pub. 550.
+                                            1040-NR, line 15, would be less than zero
+Line 21                                     if you could enter a negative amount on                You will need a copy of your 2025
+                                            that line.
+You have a capital loss carryover from                                                    TIP Form 1040 or 1040-SR and
+2025 to 2026 if you have a loss on line 16      To figure any capital loss carryover to
+and either:                                 2026, you will use the Capital Loss                    Schedule D to figure your capital
+                                            Carryover Worksheet in the 2026              loss carryover to 2026.
+• That loss is more than the loss on        Instructions for Schedule D. If you want to
+
+line 21; or
+
+14
+Schedule D Tax Worksheet                                                                                                                 Keep for Your Records
+
+Complete this worksheet only if line 18 or line 19 of Schedule D is more than zero and lines 15 and 16 of
+Schedule D are gains or if you file Form 4952 and you have an amount on line 4g, even if you don’t need to file
+Schedule D. Otherwise, complete the Qualified Dividends and Capital Gain Tax Worksheet in the instructions for
+Form 1040, line 16, (or in the instructions for Form 1040-NR, line 16) to figure your tax. Before completing this
+worksheet, complete Form 1040, 1040-SR, or 1040-NR through line 15.
+Exception: Don’t use the Qualified Dividends and Capital Gain Tax Worksheet or this worksheet to figure your tax if:
+
+• Line 15 or line 16 of Schedule D is zero or less and you have no qualified dividends on Form 1040, 1040-SR, or 1040-NR,
+
+line 3a; or
+
+• Form 1040, 1040-SR, or 1040-NR, line 15, is zero or less.
+
+Instead, see the instructions for Form 1040, line 16 (or Form 1040-NR, line 16).
+
+1. Enter your taxable income from Form 1040, 1040-SR, or 1040-NR, line 15. (However, if you are filing
+      Form 2555 (relating to foreign earned income), enter instead the amount from line 3 of the Foreign
+      Earned Income Tax Worksheet in the instructions for Form 1040, line 16.) . . . . . . . . . . . . . . . . . . . . . . . 1.
+
+2. Enter your qualified dividends from Form 1040,
+      1040-SR, or 1040-NR, line 3a . . . . . . . . . . . . . . . 2.
+
+3. Enter the amount from Form 4952
+      (used to figure investment interest
+      expense deduction),
+      line 4g . . . . . . . . . . . . . . . . . . . . . . . 3.
+
+4. Enter the amount from Form 4952,
+      line 4e* . . . . . . . . . . . . . . . . . . . . . . 4.
+
+5. Subtract line 4 from line 3. If zero or less,
+      enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5.
+
+6. Subtract line 5 from line 2. If zero or less, enter -0-** . . . . . . . . . . . . . 6.
+
+7. Enter the smaller of line 15 or line 16
+      of Schedule D . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7.
+
+8. Enter the smaller of line 3 or line 4 . . . . . . . . . . . 8.
+
+ 9. Subtract line 8 from line 7. If zero or less, enter -0-** . . . . . . . . . . . . . 9.
+10. Add lines 6 and 9 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10.
+
+11. Add lines 18 and 19 of Schedule D** . . . . . . . . . . . . . . . . . . . . . . . . . 11.
+
+12. Enter the smaller of line 9 or line 11 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12.
+
+13. Subtract line 12 from line 10 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13.
+
+14. Subtract line 13 from line 1. If zero or less, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14.
+
+15. Enter:
+
+• $48,350 if single or married filing                             . . . . . . . . . . . . . . 15.
+separately;
+• $96,700 if married filing jointly or
+qualifying surviving spouse; or
+• $64,750 if head of household.
+
+16. Enter the smaller of line 1 or line 15 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16.
+
+17. Enter the smaller of line 14 or line 16 . . . . . . . . . . . . . . . . . . . . . . . . 17.
+
+18. Subtract line 10 from line 1. If zero or less,
+       enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18.
+
+19. Enter the smaller of line 1 or:
+
+• $197,300 if single or married filing
+separately;
+                                                                . . . . .19.
+• $394,600 if married filing jointly or
+
+qualifying surviving spouse; or
+
+• $197,300 if head of household.
+
+20. Enter the smaller of line 14 or line 19 . . . . . . . . 20.
+
+21. Enter the larger of line 18 or line 20 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21.
+
+22. Subtract line 17 from line 16. This amount is taxed at 0% . . . . . . . . . . . . . . . . . . . . . . . 22.
+
+If lines 1 and 16 are the same, skip lines 23 through 43 and go to line 44. Otherwise, go to line 23.
+
+23. Enter the smaller of line 1 or line 13 . . . . . . . . . . . . . . . . . . . . . . . . . . 23.
+
+24. Enter the amount from line 22. (If line 22 is blank, enter -0-.) . . . . . . 24.
+25. Subtract line 24 from line 23. If zero or less, enter -0- . . . . . . . . . . . . 25.
+
+26. Enter:
+
+• $533,400 if single;                                           . . . . . . . . . . . . . . 26.
+• $300,000 if married filing separately;
+• $600,050 if married filing jointly or
+qualifying surviving spouse; or
+• $566,700 if head of household.
+
+27. Enter the smaller of line 1 or line 26 . . . . . . . . . . . . . . . . . . . . . . . . . . 27.
+
+28. Add lines 21 and 22 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28.
+
+29. Subtract line 28 from line 27. If zero or less, enter -0- . . . . . . . . . . . . 29.
+
+30. Enter the smaller of line 25 or line 29 . . . . . . . . . . . . . . . . . . . . . . . .                30.
+
+                                                                                                                                                                15
+Schedule D Tax Worksheet—Continued              Keep for Your Records
+
+    31. Multiply line 30 by 15% (0.15) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31 .
+
+    32. Add lines 24 and 30 . . . . . . .  32.
+
+           If lines 1 and 32 are the same, skip lines 33 through 43 and go to line 44. Otherwise, go to line 33.
+    33. Subtract line 32 from line 23 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33.
+    34. Multiply line 33 by 20% (0.20) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34.
+
+           If Schedule D, line 19, is zero or blank, skip lines 35 through 40 and go to line 41. Otherwise, go to line 35.
+    35. Enter the smaller of line 9 above or Schedule D, line 19 . . . . . . . 35.
+    36. Add lines 10 and 21 . . . . . . . . . . . . . . . . . . . . . . 36.
+    37. Enter the amount from line 1 above . . . . . . . . . 37.
+    38. Subtract line 37 from line 36. If zero or less, enter -0- . . . . . . . . . . 38.
+    39. Subtract line 38 from line 35. If zero or less, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . 39.
+    40. Multiply line 39 by 25% (0.25) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40.
+
+           If Schedule D, line 18, is zero or blank, skip lines 41 through 43 and go to line 44. Otherwise, go to line 41.
+    41. Add lines 21, 22, 30, 33, and 39 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41.
+    42. Subtract line 41 from line 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42.
+    43. Multiply line 42 by 28% (0.28) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43.
+    44. Figure the tax on the amount on line 21. If the amount on line 21 is less than $100,000, use the Tax
+
+           Table to figure the tax. If the amount on line 21 is $100,000 or more, use the Tax Computation
+           Worksheet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44.
+    45. Add lines 31, 34, 40, 43, and 44 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45.
+    46. Figure the tax on the amount on line 1. If the amount on line 1 is less than $100,000, use the Tax
+           Table to figure the tax. If the amount on line 1 is $100,000 or more, use the Tax Computation
+           Worksheet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46.
+    47. Tax on all taxable income (including capital gains and qualified dividends). Enter the smaller
+           of line 45 or line 46. Also, include this amount on Form 1040, 1040-SR, or 1040-NR, line 16. (If you
+           are filing Form 2555, don’t enter this amount on Form 1040 or 1040-SR, line 16. Instead, enter it on
+           line 4 of the Foreign Earned Income Tax Worksheet in the Instructions for Form 1040.) . . . . . . . . . . . 47.
+
+    * If applicable, enter instead the smaller amount you entered on the dotted line next to line 4e of Form
+    4952.
+
+    ** If you are filing Form 2555, see the footnote in the Foreign Earned Income Tax Worksheet in the
+    Instructions for Form 1040, line 16, before completing this line.
+
+16
+

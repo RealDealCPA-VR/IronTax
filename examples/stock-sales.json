@@ -1,0 +1,22 @@
+{
+  "id": "example-stock-sales",
+  "tax_year": 2025,
+  "question": "How much of the 2025 stock losses can be deducted, and what carries over to 2026?",
+  "facts": {
+    "filing_status": {"value": "single", "source": "client_statement", "ref": "organizer"},
+    "wages": {"value": 85000, "source": "document", "ref": "W-2 box 1"},
+    "federal_withholding": {"value": 9800, "source": "document", "ref": "W-2 box 2"},
+    "prior_year_schedule_d_line21_loss": {"value": 3000, "source": "document", "ref": "2024 Schedule D line 21"},
+    "prior_year_taxable_income": {"value": 61000, "source": "document", "ref": "2024 Form 1040 line 15"},
+    "prior_year_schedule_d_line7": {"value": -1000, "source": "document", "ref": "2024 Schedule D line 7"},
+    "prior_year_schedule_d_line15": {"value": -6500, "source": "document", "ref": "2024 Schedule D line 15"}
+  },
+  "transactions": [
+    {"description": "100 sh XYZ", "date_acquired": "2024-01-31", "date_sold": "2025-01-29", "proceeds": 4200, "cost": 6100},
+    {"description": "40 sh ABC", "date_acquired": "2019-06-03", "date_sold": "2025-08-14", "proceeds": 9800, "cost": 5300},
+    {"description": "25 sh DEF", "date_acquired": "2022-02-01", "date_sold": "2025-11-20", "proceeds": 1500, "cost": 7400,
+     "reported_on": "1099-B", "basis_reported": false},
+    {"description": "Inherited land", "date_acquired": "INHERITED", "date_sold": "2025-05-01", "proceeds": 60000, "cost": 62000,
+     "reported_on": "none"}
+  ]
+}

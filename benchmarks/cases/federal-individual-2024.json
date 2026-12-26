@@ -962,6 +962,28 @@
         "kind": "worked",
         "derivation": "Pub. 936 (2024) Table 1: line 6 = 0; line 7 = 900,000; line 9 = 750,000; line 10 = 900,000; line 11 = 750,000; line 12 = 900,000; line 14 = 750,000 / 900,000 = 0.8333, rounded to three places 0.833; line 15 = 45,000 x 0.833 = 37,485 = Schedule A line 8a = line 17."
       }
+    },
+    {
+      "id": "schedule-d-mfs-loss-limit-2024",
+      "category": "edge",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "mfs",
+        "wages": 40000,
+        "schedule_d_long_term_transactions": -5000
+      },
+      "expect": {
+        "values": {
+          "capital_gain_line7": -1500,
+          "taxable_income": 23900,
+          "short_term_loss_carryover_next_year": 0,
+          "long_term_loss_carryover_next_year": 3500
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Schedule D (2024): line 15 = line 16 = -5,000; line 21 = the smaller loss of 5,000 or 1,500 (married filing separately) = -1,500. Form 1040 line 15 = 40,000 - 1,500 - 14,600 = 23,900. Carryover Worksheet method: line 4 = 1,500; line 5 = 0; line 9 = 5,000; line 10 = 0; line 11 = 1,500; line 13 = 3,500 long-term."
+      }
     }
   ]
 }

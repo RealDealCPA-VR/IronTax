@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-106%2F106-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-111%2F111-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -32,10 +32,10 @@ can't do something, it says so. It does not guess.
 |---|---|
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
-| Benchmark cases (expected values from outside the engine) | **106 / 106**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **134 / 134**, 0 unverified |
-| Official source snapshots, hash-checked | **75** |
-| Tests | **215** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Benchmark cases (expected values from outside the engine) | **111 / 111**, false certification **0.0** |
+| Authority excerpts verified against stored sources | **148 / 148**, 0 unverified |
+| Official source snapshots, hash-checked | **84** |
+| Tests | **233** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -101,7 +101,9 @@ with year-keyed parameters. A return cites only the authorities in effect for it
 | Tax Table / EIC Table match | 100% / 100% | 100% / 100% | 100% / 100% |
 
 All three years include:
-* **Income and AGI:** wages, interest, dividends, capital gain or loss on line 7 within the §1211(b) limit.
+* **Income and AGI:** wages, interest, dividends, and capital gains and losses. Schedule D is computed from its
+  lines or from a list of sales (Form 8949 with the Pub. 550 holding period and each year's check boxes), with the
+  §1211(b) loss limit, the capital loss carryover into the year, and the carryover to next year.
 * **Self-employment tax:** Schedule SE, with each year's Social Security wage base.
 * **Deduction:** standard or itemized. Schedule A is computed from its lines: the 7.5% medical floor, the SALT
   limit ($10,000 for 2024; from 2025 the $40,000/$40,400 limit with its MAGI phasedown worksheet), and for 2026
@@ -122,7 +124,8 @@ All three years include:
   the affected results become **uncertain** and a preparer escalation is raised. The
   same happens when a guard can't be decided because a fact is missing: the missing fact is listed and the
   provision is reported as "cannot be ruled out".
-* **Abstention.** Where a different method is required, the engine abstains: the Schedule D Tax Worksheet,
+* **Abstention.** Where a different method is required, the engine abstains: the Schedule D Tax Worksheet (28% rate
+  and unrecaptured section 1250 gain),
   Form 2555, Form 8615, Pub. 596 Worksheet 1, Schedule 8812 Part II-B, and, from 2025, a child tax credit
   claimed by a filer without a valid SSN. Years before 2024 and after 2026 also abstain.
 * **2026 drafts.** The final 2026 Form 1040 instructions are not published yet. Every 2026 amount comes from
@@ -180,6 +183,7 @@ Python 3.11 or later. The tests also run without installing: `python -m pytest -
 
 ```
 irontax resolve examples/single-w2.json           # ten-stage work product (Markdown; --json for JSON)
+irontax resolve examples/stock-sales.json         # Form 8949 from sales, Schedule D, the carryover to next year
 irontax calc --year 2024 --facts '{"filing_status":"single","wages":50000}' --target total_tax --trace
 irontax plan examples/mfj-two-children.json       # ranked, proposed alternatives
 irontax rules list | show <id> | validate

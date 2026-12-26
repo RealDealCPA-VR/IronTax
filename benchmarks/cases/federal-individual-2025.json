@@ -301,6 +301,32 @@
    "facts": {"filing_status": "mfj", "wages": 900000, "mortgage_post_2017_debt_average": 1000000, "mortgage_interest_form_1098": 50000},
    "expect": {"values": {"schedule_a_total": 37500}},
    "evidence": {"kind": "worked", "derivation": "Pub. 936 (2025) Table 1: lines 1 and 2 = 0; line 3 = 1,000,000; line 4 = 1,000,000; line 5 = 0; line 6 = 0; line 7 = 1,000,000; line 8 = 750,000; line 9 = 750,000; line 10 = 1,000,000; line 11 = 750,000; line 12 = 1,000,000; line 13 = 50,000; line 14 = 0.750; line 15 = 37,500 = Schedule A line 8a = line 10 = line 17."}
+  },
+  {
+   "id": "pub550-capital-loss-carryover-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfj", "wages": 60500, "schedule_d_short_term_transactions": -7000},
+   "expect": {"values": {"capital_gain_line7": -3000, "taxable_income": 26000, "short_term_loss_carryover_next_year": 4000, "long_term_loss_carryover_next_year": 0}},
+   "evidence": {"kind": "source", "source_id": "irs-p550-2025", "quote": ["Example. Bob and Shelly sold securities in 2025. The", "sales resulted in a capital loss of $7,000. They had no", "other capital transactions. Their taxable income was", "$26,000. On their joint 2025 return, they can deduct", "$3,000. The unused part of the loss, $4,000 ($7,000", "$3,000), can be carried over to 2026."]},
+   "notes": "Pub. 550 example. Wages of 60,500 less the 3,000 loss and the 31,500 standard deduction give the example's taxable income of 26,000. The securities are taken as short-term; the example does not say."
+  },
+  {
+   "id": "pub550-capital-loss-no-carryover-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfj", "wages": 60500, "schedule_d_short_term_transactions": -2000},
+   "expect": {"values": {"capital_gain_line7": -2000, "short_term_loss_carryover_next_year": 0, "long_term_loss_carryover_next_year": 0}},
+   "evidence": {"kind": "source", "source_id": "irs-p550-2025", "quote": ["If their capital loss had been $2,000, their capital loss", "deduction would have been $2,000. They would have no"]},
+   "notes": "Pub. 550 example, continued."
+  },
+  {
+   "id": "schedule-d-short-gain-long-loss-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 80000, "schedule_d_short_term_transactions": 2000, "schedule_d_long_term_transactions": -9000},
+   "expect": {"values": {"capital_gain_line7": -3000, "taxable_income": 61250, "short_term_loss_carryover_next_year": 0, "long_term_loss_carryover_next_year": 4000}},
+   "evidence": {"kind": "worked", "derivation": "Schedule D (2025): line 7 = 2,000; line 15 = -9,000; line 16 = -7,000; line 21 = -3,000 (single). Form 1040 line 15 = 80,000 - 3,000 - 15,750 = 61,250. Carryover Worksheet method: line 2 = 3,000; line 3 = 64,250; line 4 = 3,000; line 7 is a gain, so line 5 = 0 and line 8 = 0; line 9 = 9,000; line 10 = 2,000; line 11 = 3,000; line 12 = 5,000; line 13 = 4,000 long-term (IRC 1212(b)(1)(B))."}
   }
  ]
 }

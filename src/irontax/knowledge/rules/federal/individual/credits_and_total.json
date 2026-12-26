@@ -264,7 +264,7 @@
   },
   {
     "id": "fed.ind.earned_income_credit",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Earned income credit (Form 1040 line 27; EIC Worksheets A and B)",
@@ -684,7 +684,7 @@
       },
       {
         "name": "eic_investment_income",
-        "expr": "tax_exempt_interest + taxable_interest + ordinary_dividends + max(0, capital_gain_or_loss)",
+        "expr": "tax_exempt_interest + taxable_interest + ordinary_dividends + max(0, capital_gain_line7)",
         "line": "Step 2, question 1",
         "authority": [
           "i1040gi-2024-eic",

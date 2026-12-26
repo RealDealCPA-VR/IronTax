@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.regular_tax",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Regular income tax on taxable income (Form 1040 line 16)",
@@ -625,7 +625,7 @@
       },
       {
         "name": "qd_line3",
-        "expr": "0 if capital_gain_or_loss <= 0 else max(0, min(net_long_term_capital_gain, capital_gain_or_loss))",
+        "expr": "0 if capital_gain_line7 <= 0 else max(0, min(schedule_d_line15 if schedule_d_from_lines else net_long_term_capital_gain, capital_gain_line7))",
         "line": "QD/CG worksheet, line 3",
         "authority": [
           "i1040gi-2024-qdcg",
@@ -770,7 +770,7 @@
       },
       {
         "name": "uses_preferential_rates",
-        "expr": "unsupported('Schedule D Tax Worksheet (28% rate gain, unrecaptured section 1250 gain, or Form 4952 line 4g) is not implemented') if ((schedule_d_line18_or_19 and capital_gain_or_loss > 0) or form_4952_line4g > 0) else qd_line4 > 0",
+        "expr": "unsupported('Schedule D Tax Worksheet (28% rate gain, unrecaptured section 1250 gain, or Form 4952 line 4g) is not implemented') if ((schedule_d_line18_or_19 and capital_gain_line7 > 0) or form_4952_line4g > 0) else qd_line4 > 0",
         "line": "Line 16 instructions: which worksheet applies",
         "authority": [
           "i1040gi-2024-qdcg",
@@ -810,7 +810,7 @@
     "inputs": {
       "net_long_term_capital_gain": {
         "type": "money",
-        "description": "Schedule D line 15 (net long-term capital gain or loss); if Schedule D is not required, the capital gain distributions reported on Form 1040 line 7 (line 7a from 2025)"
+        "description": "Schedule D line 15 (net long-term capital gain or loss); if Schedule D is not required, the capital gain distributions reported on Form 1040 line 7 (line 7a from 2025). Not needed when Schedule D is computed from its lines"
       },
       "schedule_d_line18_or_19": {
         "type": "bool",
@@ -834,7 +834,7 @@
   },
   {
     "id": "fed.ind.regular_tax_check",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Independent recomputation of regular tax (challenge method)",
@@ -1748,7 +1748,7 @@
       },
       {
         "name": "check_net_capital_gain",
-        "expr": "0 if capital_gain_or_loss <= 0 else max(0, min(net_long_term_capital_gain, capital_gain_or_loss))",
+        "expr": "0 if capital_gain_line7 <= 0 else max(0, min(schedule_d_line15 if schedule_d_from_lines else net_long_term_capital_gain, capital_gain_line7))",
         "authority": [
           "irc-1-h",
           "f1040sd-2024",

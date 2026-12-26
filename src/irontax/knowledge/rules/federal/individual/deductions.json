@@ -97,7 +97,7 @@
   },
   {
     "id": "fed.ind.taxable_income",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Taxable income (Form 1040 line 15)",
@@ -106,9 +106,10 @@
     "authorities": ["f1040-2024", "f1040-2025", "f1040-2026"],
     "forms": ["Form 1040, line 15"],
     "steps": [
-      {"name": "taxable_income", "expr": "max(0, agi - deduction - charitable_deduction_12f - qbi_deduction_line - schedule_1a_deduction_line)", "line": "Form 1040, line 15"}
+      {"name": "taxable_income_before_floor", "expr": "agi - deduction - charitable_deduction_12f - qbi_deduction_line - schedule_1a_deduction_line", "line": "Form 1040, line 15, before it is limited to zero", "note": "Negative when deductions exceed income; the Capital Loss Carryover Worksheet uses this amount"},
+      {"name": "taxable_income", "expr": "max(0, taxable_income_before_floor)", "line": "Form 1040, line 15"}
     ],
-    "outputs": ["taxable_income"]
+    "outputs": ["taxable_income", "taxable_income_before_floor"]
   },
   {
     "id": "fed.ind.charitable_nonitemizer",

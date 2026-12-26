@@ -124,6 +124,53 @@
       ]
     },
     {
+      "id": "fed.ind.schedule_d",
+      "title": "Capital gains and losses: Schedule D lines 7, 15, 16 and 21 to Form 1040 line 7",
+      "trigger": [
+        "schedule_d_short_term_transactions != 0",
+        "schedule_d_line4 != 0",
+        "schedule_d_line5 != 0",
+        "schedule_d_long_term_transactions != 0",
+        "schedule_d_line11 != 0",
+        "schedule_d_line12 != 0",
+        "capital_gain_distributions != 0",
+        "prior_year_schedule_d_line21_loss > 0"
+      ],
+      "targets": [
+        "schedule_d_line16",
+        "capital_gain_line7",
+        "taxable_income"
+      ],
+      "keywords": [
+        "capital gains",
+        "schedule d",
+        "form 8949",
+        "capital loss"
+      ]
+    },
+    {
+      "id": "fed.ind.capital_loss_carryover",
+      "title": "Capital loss carryover to next year (IRC 1212(b)), short-term and long-term",
+      "trigger": [
+        "schedule_d_short_term_transactions < 0",
+        "schedule_d_line4 < 0",
+        "schedule_d_line5 < 0",
+        "schedule_d_long_term_transactions < 0",
+        "schedule_d_line11 < 0",
+        "schedule_d_line12 < 0",
+        "prior_year_schedule_d_line21_loss > 0"
+      ],
+      "targets": [
+        "short_term_loss_carryover_next_year",
+        "long_term_loss_carryover_next_year"
+      ],
+      "keywords": [
+        "capital loss carryover",
+        "carryforward",
+        "1212"
+      ]
+    },
+    {
       "id": "fed.ind.self_employment",
       "title": "Self-employment tax and the deduction for one-half of it",
       "trigger": "schedule_c_net_profit != 0",
@@ -251,6 +298,11 @@
     }
   ],
   "conflicts": [
+    {
+      "id": "capital-gain-line-and-schedule-d",
+      "when": "capital_gain_or_loss != 0 and abs(schedule_d_short_term_transactions) + abs(schedule_d_line4) + abs(schedule_d_line5) + abs(schedule_d_long_term_transactions) + abs(schedule_d_line11) + abs(schedule_d_line12) + abs(capital_gain_distributions) + prior_year_schedule_d_line21_loss > 0",
+      "message": "Form 1040 line 7 was stated along with Schedule D lines or Form 8949 transactions. IronTax computes line 7 from Schedule D and ignores the stated amount; give one or the other."
+    },
     {
       "id": "charitable-lines-and-categories",
       "when": "gifts_by_cash_or_check + gifts_other_than_cash > 0 and charity_qcc_farmer_100pct + charity_qcc_other + charity_cg_property_for_use_of + charity_other_for_use_of + charity_cg_property_non_50pct_org + charity_other_non_50pct_org + charity_cg_property_50pct_org_fmv + charity_noncash_50pct_org + charity_cash_50pct_org > 0",

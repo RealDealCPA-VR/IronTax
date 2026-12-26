@@ -879,5 +879,80 @@
       "The amendments made by this section shall apply to taxable years beginning after December 31, 2025."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f1040sd-2026-parts",
+    "citation": "2026 Schedule D (Form 1040)",
+    "title": "Schedule D Parts I-III: netting short- and long-term gains and losses, tax year 2026",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f1040sd-2026",
+    "locator": "Lines 1a-16 and 21",
+    "excerpts": [
+      "7 Net short-term capital gain or (loss). Combine lines 1a through 6 in column (h).",
+      "Short-term capital loss carryover. Enter the amount, if any, from line 8 of your Capital Loss",
+      "Net short-term gain or (loss) from partnerships, S corporations, estates, and trusts from Schedule(s) K-1",
+      "13 Capital gain distributions.",
+      "Net long-term gain or (loss) from partnerships, S corporations, estates, and trusts from Schedule(s) K-1",
+      "Long-term capital loss carryover. Enter the amount, if any, from line 13 of your Capital Loss",
+      "15 Net long-term capital gain or (loss). Combine lines 8a through 14 in column (h).",
+      "16 Combine lines 7 and 15 and enter the result",
+      "If line 16 is a gain, enter the amount from line 16 on Form 1040",
+      "($3,000), or if married filing separately, ($1,500)"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1040sd-2026-carryover",
+    "citation": "2026 Instructions for Schedule D, lines 6 and 14",
+    "title": "Capital Loss Carryover Worksheet (carryover from 2025 to 2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040sd-2026-draft",
+    "locator": "Capital Loss Carryover Worksheet, lines 1-13",
+    "excerpts": [
+      "Enter the loss from your 2025 Schedule D, line 21, as a positive amount",
+      "Combine lines 1 and 2. If zero or less, enter -0-",
+      "Enter the smaller of line 2 or line 3",
+      "Enter the loss from your 2025 Schedule D, line 7, as a positive amount",
+      "Enter any gain from your 2025 Schedule D, line 15. If a loss,",
+      "Add lines 4 and 6",
+      "Short-term capital loss carryover for 2026. Subtract line 7 from line 5. If zero or less, enter -0-. If",
+      "Enter the loss from your 2025 Schedule D, line 15, as a positive amount",
+      "Enter any gain from your 2025 Schedule D, line 7. If a loss,",
+      "Subtract line 5 from line 4. If zero or less, enter -0-",
+      "Add lines 10 and 11",
+      "Long-term capital loss carryover for 2026. Subtract line 12 from line 9. If zero or less, enter -0-. If"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "f8949-2026-boxes",
+    "citation": "2026 Form 8949",
+    "title": "Form 8949 check boxes: which transactions go in which part, tax year 2026",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f8949-2026-draft",
+    "locator": "Part I and Part II check boxes",
+    "excerpts": [
+      "(A) Short-term transactions reported on Form(s) 1099-B showing basis was reported to the IRS",
+      "(B) Short-term transactions reported on Form(s) 1099-B showing basis",
+      "(D) Long-term transactions reported on Form(s) 1099-B showing basis was reported to the IRS",
+      "(E) Long-term transactions reported on Form(s) 1099-B showing basis",
+      "(C) Short-term transactions, other than digital asset transactions, not reported to you on Form 1099-B or Form 1099-DA",
+      "(G) Short-term transactions reported on Form(s) 1099-DA showing basis was reported to the IRS",
+      "(H) Short-term transactions reported on Form(s) 1099-DA showing basis was not reported to the IRS",
+      "(I) Short-term digital asset transactions not reported to you on Form 1099-DA or Form 1099-B",
+      "(F) Long-term transactions, other than digital asset transactions, not reported to you on Form 1099-B or Form 1099-DA",
+      "(J) Long-term transactions reported on Form(s) 1099-DA showing basis was reported to the IRS",
+      "(K) Long-term transactions reported on Form(s) 1099-DA showing basis was not reported to the IRS",
+      "(L) Long-term digital asset transactions not reported to you on Form 1099-DA or Form 1099-B"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]
