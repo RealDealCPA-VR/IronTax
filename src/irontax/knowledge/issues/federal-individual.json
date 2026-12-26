@@ -348,6 +348,26 @@
         "8960",
         "3.8%"
       ]
+    },
+    {
+      "id": "fed.ind.savers_credit",
+      "title": "Saver's credit (Form 8880)",
+      "trigger": [
+        "saver_contributions_you > 0",
+        "saver_contributions_spouse > 0"
+      ],
+      "targets": [
+        "saver_line10",
+        "savers_credit",
+        "total_tax"
+      ],
+      "keywords": [
+        "saver",
+        "8880",
+        "retirement savings",
+        "ira contribution",
+        "401(k)"
+      ]
     }
   ],
   "conflicts": [

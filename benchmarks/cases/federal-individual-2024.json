@@ -1129,6 +1129,28 @@
         "quote": "Withheld social security, Medicare, and Additional Medicare taxes from Form(s) W-2,"
       },
       "notes": "Three children and line 20 below line 17: Part II-B line 21 needs the social security and Medicare tax withheld (W-2 boxes 4 and 6), so IronTax asks for them."
+    },
+    {
+      "id": "savers-credit-mfj-2024",
+      "category": "edge",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 45000,
+        "saver_contributions_you": 3000,
+        "saver_contributions_spouse": 1000,
+        "saver_distributions_spouse": 400
+      },
+      "expect": {
+        "values": {
+          "savers_credit": 1300,
+          "total_tax": 283
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8880 (2024): line 3 = 3,000 / 1,000; line 4 = 0 / 400; line 5 = 3,000 / 600; line 6 = 2,000 / 600; line 7 = 2,600; line 8 = AGI 45,000; line 9 = 0.5 (married filing jointly, not over 46,000); line 10 = 1,300. Credit Limit Worksheet: taxable income 45,000 - 29,200 = 15,800; Tax Table row 15,800-15,850 married filing jointly = 1,583 (irs-i1040gi-2024-raw); line 11 = 1,583; line 12 = 1,300. Total tax = 1,583 - 1,300 = 283."
+      }
     }
   ]
 }

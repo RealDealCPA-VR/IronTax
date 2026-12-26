@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.child_tax_credit",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Child tax credit, credit for other dependents, additional child tax credit (Schedule 8812 Parts I, II-A and II-B)",
@@ -62,8 +62,8 @@
       "schedule3_nonrefundable_credits": {
         "type": "money",
         "default": 0,
-        "assumption": "No Schedule 3 nonrefundable credits",
-        "description": "Schedule 3 line 8 nonrefundable credits (Form 1040 line 20)"
+        "assumption": "No Schedule 3 nonrefundable credits other than those IronTax computes",
+        "description": "Schedule 3 nonrefundable credits that IronTax does not compute (Schedule 3 line 8 less the saver's credit on line 4), e.g. the foreign tax credit, dependent care, education or energy credits"
       },
       "decline_actc": {
         "type": "bool",
@@ -240,7 +240,7 @@
       },
       {
         "name": "line13",
-        "expr": "max(0, regular_tax - schedule3_nonrefundable_credits)",
+        "expr": "max(0, regular_tax - schedule3_nonrefundable_credits - schedule3_computed_credits)",
         "line": "Schedule 8812, line 13 (Credit Limit Worksheet A)"
       },
       {
@@ -815,7 +815,7 @@
   },
   {
     "id": "fed.ind.total_tax",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total tax, payments, refund or amount owed (Form 1040 lines 18-37)",
@@ -876,7 +876,7 @@
       },
       {
         "name": "nonrefundable_credits",
-        "expr": "ctc_odc_nonrefundable + schedule3_nonrefundable_credits",
+        "expr": "ctc_odc_nonrefundable + schedule3_nonrefundable_credits + schedule3_computed_credits",
         "line": "Form 1040, line 21"
       },
       {

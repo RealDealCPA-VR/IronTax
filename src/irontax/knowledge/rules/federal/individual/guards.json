@@ -483,5 +483,29 @@
       "qbi_deduction_line",
       "taxable_income"
     ]
+  },
+  {
+    "id": "fed.ind.guard.schedule_3_credit_order",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Order of Schedule 3 credits when a computed credit is limited by tax",
+    "authorities": [
+      "f8880-2024",
+      "f8880-2025",
+      "f8880-2026"
+    ],
+    "condition": "schedule3_nonrefundable_credits > 0 and saver_line10 > savers_credit",
+    "provision": "Order of Schedule 3 nonrefundable credits under the tax liability limits",
+    "message": "The saver's credit is limited by tax, and other Schedule 3 credits were given as one amount, which IronTax takes first. Credits that come after line 4 on Schedule 3 (for example, energy credits on line 5) would leave more tax for the saver's credit. Give the other credits by line, or confirm the order.",
+    "affects": [
+      "savers_credit",
+      "total_tax"
+    ]
   }
 ]

@@ -1039,6 +1039,26 @@
         "kind": "worked",
         "derivation": "EIC: investment income 13,000 exceeds 12,200 (2026). Schedule 8812 (2026): tax 0, so line 16a = line 12; line 16b = 4 x 1,700 = 6,800; line 17 = 6,800; line 19 = 4,500 - 2,500 = 2,000; line 20 = 300; Part II-B: line 21 = 279 + 65.25 (W-2 boxes 4 and 6) = 344.25; line 22 = 0; line 24 = 0; line 25 = 344.25; line 26 = larger of 300 or 344.25 = 344.25; line 27 = 344.25."
       }
+    },
+    {
+      "id": "savers-credit-hoh-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "hoh",
+        "wages": 37000,
+        "saver_contributions_you": 2000
+      },
+      "expect": {
+        "values": {
+          "savers_credit": 400,
+          "total_tax": 888
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8880 (2026 draft): line 7 = 2,000; line 8 = 37,000; line 9 = 0.2 (head of household, over 36,375 but not over 39,375); line 10 = 400. Taxable income 37,000 - 24,150 = 12,850; Tax Table row 12,850-12,900 head of household = 1,288 (10% of the 12,875 midpoint, rounded; irs-i1040gi-2026-draft-raw); line 12 = 400. Total tax = 1,288 - 400 = 888."
+      }
     }
   ]
 }

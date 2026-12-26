@@ -1404,5 +1404,36 @@
       "Add lines 6, 7, 11, and 15. Enter here and on line 21 of Schedule 8812"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f8880-2024",
+    "citation": "2024 Form 8880 and its instructions",
+    "title": "Credit for qualified retirement savings contributions (saver's credit) (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f8880-2024",
+    "locator": "Lines 1-12, the line 9 table, Who Can Take This Credit, Credit Limit Worksheet",
+    "excerpts": [
+      "In each column, enter the smaller of line 5 or $2,000",
+      "Add the amounts on line 6. If zero, stop;",
+      "Multiply line 7 by line 9",
+      "Credit for qualified retirement savings contributions. Enter the smaller of line 10 or line 11 here",
+      "lines 1 through 3, 6d, and 6l",
+      "Subtract line 4 from line 3. If zero or less, enter -0-",
+      "--- $23,000 0.5 0.5 0.5",
+      "$23,000 $25,000 0.5 0.5 0.2",
+      "$25,000 $34,500 0.5 0.5 0.1",
+      "$34,500 $37,500 0.5 0.2 0.1",
+      "$37,500 $38,250 0.5 0.1 0.1",
+      "$38,250 $46,000 0.5 0.1 0.0",
+      "$46,000 $50,000 0.2 0.1 0.0",
+      "$50,000 $57,375 0.1 0.1 0.0",
+      "$57,375 $76,500 0.1 0.0 0.0",
+      "$76,500 --- 0.0 0.0 0.0",
+      "was born after January 1, 2007;",
+      "is claimed as a"
+    ],
+    "verification": "verified"
   }
 ]

@@ -1250,5 +1250,37 @@
       "Uncollected social security and Medicare or RRTA tax on tips or group-term"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f8880-2026",
+    "citation": "2026 Form 8880 and its instructions",
+    "title": "Credit for qualified retirement savings contributions (saver's credit) (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f8880-2026-draft",
+    "locator": "Lines 1-12, the line 9 table, Who Can Take This Credit, Credit Limit Worksheet",
+    "excerpts": [
+      "In each column, enter the smaller of line 5 or $2,000",
+      "Add the amounts on line 6. If zero, stop;",
+      "Multiply line 7 by line 9",
+      "Credit for qualified retirement savings contributions. Enter the smaller of line 10 or line 11 here",
+      "lines 1 through 3, 6d, and 6l",
+      "Subtract line 4 from line 3. If zero or less, enter -0-",
+      "--- $24,250 0.5 0.5 0.5",
+      "$24,250 $26,250 0.5 0.5 0.2",
+      "$26,250 $36,375 0.5 0.5 0.1",
+      "$36,375 $39,375 0.5 0.2 0.1",
+      "$39,375 $40,250 0.5 0.1 0.1",
+      "$40,250 $48,500 0.5 0.1 0.0",
+      "$48,500 $52,500 0.2 0.1 0.0",
+      "$52,500 $60,375 0.1 0.1 0.0",
+      "$60,375 $80,500 0.1 0.0 0.0",
+      "$80,500 --- 0.0 0.0 0.0",
+      "was born after January 1, 2009;",
+      "is claimed as a"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

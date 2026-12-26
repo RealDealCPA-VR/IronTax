@@ -1294,5 +1294,41 @@
   "text_sha256": "22b4140ac68bdde0443145f71143004fa927b130cecfb15ae1b30004c575b6ad",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8880-2024",
+  "title": "2024 Form 8880, Credit for Qualified Retirement Savings Contributions (with instructions)",
+  "url": "https://www.irs.gov/pub/irs-prior/f8880--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "d09e2b78605b4910876f156c4910a5f2e145ea72cc63fc4f9a0b43a6cce61022",
+  "original_bytes": 95617,
+  "file": "irs-f8880-2024.txt",
+  "text_sha256": "8e62df47d6e592b021d8dd01dc6985d2b57c050c4b58d348ce029de2f1cd97b8",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8880-2025",
+  "title": "2025 Form 8880, Credit for Qualified Retirement Savings Contributions (with instructions)",
+  "url": "https://www.irs.gov/pub/irs-prior/f8880--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "ba2b28770bc82d318ab0b884e56a572771030ce1a3ec80d85bafd2eea3a2778e",
+  "original_bytes": 91662,
+  "file": "irs-f8880-2025.txt",
+  "text_sha256": "035cc16d706e31fa51ed0330b54d118f0eb71c0df984e2171a661783ab05778b",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8880-2026-draft",
+  "title": "2026 Form 8880 (IRS early-release DRAFT, not for filing)",
+  "url": "https://www.irs.gov/pub/irs-dft/f8880--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "97a6b5b3df449310dbfb1f9574edb06dd2009f1b04d86261bb1c88fc087c9e01",
+  "original_bytes": 206763,
+  "file": "irs-f8880-2026-draft.txt",
+  "text_sha256": "54182ca99b94ee29b80eea75a8b373ff9acc587907364607871db28e52b086dc",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

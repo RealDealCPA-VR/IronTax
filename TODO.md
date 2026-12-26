@@ -173,6 +173,7 @@ Global acceptance rules (apply to every task):
   (lines 21-26 with the Additional Medicare Tax and RRTA Tax Worksheet lines 1-7; tier 1 RRTA taxes abstain;
   bona fide residents of Puerto Rico are not modeled)
 - [ ] 12.9 Education credits, dependent care credit, saver's credit, premium tax credit
+  (saver's credit done: Form 8880 and the Schedule 3 credit chain; Forms 2441, 8863 and 8962 still open)
 - [ ] 12.10 Retirement: IRA deduction phaseouts, SEP/SIMPLE/solo 401(k), RMDs, early-distribution penalty
 - [ ] 12.11 Social Security benefits taxability worksheet
 - [ ] 12.12 AMT (Form 6251)
@@ -319,3 +320,7 @@ Global acceptance rules (apply to every task):
   one-half of SE tax and Schedule 2 payroll taxes, line 24 from the EIC and excess social security withheld. The test
   is now the number of children, not the dollar amount on line 16b. Form 8959 line 22 uses W-2 box 6 whenever it is
   given. 132/132 benchmark cases; 269 tests pass.
+- **2026-12-26 (saver's credit):** 12.9, first part. Form 8880 for 2024–2026 (each year's line 9 table and the credit
+  limit worksheet) and a Schedule 3 chain for the credits IronTax computes, which feeds the child tax credit's limit
+  and total tax. Stated Schedule 3 credits are taken first; a guard flags when that order could matter.
+  135/135 benchmark cases; 286 tests pass.

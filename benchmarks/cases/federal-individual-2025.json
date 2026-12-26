@@ -383,6 +383,14 @@
    "facts": {"filing_status": "hoh", "schedule_c_net_profit": 4000, "taxable_interest": 12000, "qualifying_children_under_17": 3, "taxpayer_valid_ssn": true},
    "expect": {"values": {"se_tax_deduction": 282.6, "additional_child_tax_credit": 282.6}},
    "evidence": {"kind": "worked", "derivation": "Schedule SE (2025): line 4a = 3,694; line 10 = 458.06; line 11 = 107.13; line 12 = 565.19; line 13 = 282.60 (Schedule 1 line 15). EIC: investment income 12,000 exceeds 11,950 (2025). Schedule 8812 (2025): line 16b = 5,100; earned income = 4,000 - 282.60 = 3,717.40; line 19 = 1,217.40; line 20 = 182.61; Part II-B: line 21 = 0 (no W-2); line 22 = 282.60; line 23 = 282.60; line 24 = 0; line 25 = 282.60; line 26 = 282.60; line 27 = 282.60."}
+  },
+  {
+   "id": "savers-credit-tax-limit-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 20000, "saver_contributions_you": 2000},
+   "expect": {"values": {"saver_line10": 1000, "savers_credit": 428, "total_tax": 0}},
+   "evidence": {"kind": "worked", "derivation": "Form 8880 (2025): line 6 = 2,000; line 7 = 2,000; line 8 = 20,000; line 9 = 0.5 (single, not over 23,750); line 10 = 1,000. Credit Limit Worksheet: taxable income 20,000 - 15,750 = 4,250; Tax Table row 4,250-4,300 single = 428 (irs-i1040gi-2025-raw); line 11 = 428; line 12 = smaller = 428. Total tax = 0."}
   }
  ]
 }
