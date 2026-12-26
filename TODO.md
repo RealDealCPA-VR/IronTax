@@ -160,7 +160,7 @@ Global acceptance rules (apply to every task):
 - [x] 12.4 Qualified Dividends and Capital Gain Tax Worksheet; Schedule D / Form 8949; holding periods; §1211 loss limit and carryforward
   (the worksheet; Schedule D from its lines; Form 8949 from a case's sales with the Pub. 550 holding period and the
   check boxes by year, 1099-DA boxes from 2025; the §1211(b) limit; the Capital Loss Carryover Worksheet into the
-  year and the §1212(b) carryover out of it. The Schedule D Tax Worksheet still abstains: 12.21)
+  year and the §1212(b) carryover out of it; the Schedule D Tax Worksheet is 12.21)
 - [ ] 12.5 QBI deduction (Form 8995, then 8995-A with W-2/UBIA limits and SSTB phase-in)
 - [ ] 12.6 Additional Medicare Tax (Form 8959) and NIIT (Form 8960)
   (guarded until then; the NIIT screen counts other income, which may hold rents, royalties or annuities)
@@ -185,8 +185,9 @@ Global acceptance rules (apply to every task):
   (checked 2026-12-26: the drafts are unchanged and the final URLs still serve the 2025 editions)
 - [ ] 12.20 Form 1062 (2026): section 1062 installment of the tax on a sale of qualified farmland property to a
   qualified farmer (Form 1040 line 24b, Schedule 3 line 13e) — a guard flags it
-- [ ] 12.21 Schedule D Tax Worksheet: 28% rate gain (collectibles, §1202 exclusion) and unrecaptured section 1250 gain
-  worksheets, and the Form 4952 line 4g election (the engine abstains until then)
+- [x] 12.21 Schedule D Tax Worksheet: 28% rate gain (collectibles, §1202 exclusion) and unrecaptured section 1250 gain
+  worksheets, and the Form 4952 line 4g election
+  (lines 9-12 of the §1250 worksheet come from Form 4797/6252, which 13.2 will prepare: until then they are inputs)
 
 ## Phase 13 — Business, entity, and property coverage
 
@@ -289,3 +290,8 @@ Global acceptance rules (apply to every task):
   turns a case's `transactions` into Form 8949 boxes and the Schedule D totals (holding period per Pub. 550; inherited
   property long-term). New example `examples/stock-sales.json`. The Pub. 550 carryover example is a source-quoted
   benchmark case. 111/111 benchmark cases; 233 tests pass.
+- **2026-12-26 (Schedule D Tax Worksheet):** 12.21 done. The 28% Rate Gain Worksheet, the Unrecaptured Section 1250
+  Gain Worksheet and the Schedule D Tax Worksheet (lines 1-47) for 2024–2026, including the Form 4952 line 4g
+  election; collectible sales on Form 8949 feed line 18. The independent check now applies IRC §1(h)(1)(A)-(F) with the
+  25% and 28% groups, the amount taxed below 25% taken from the revenue procedures' rate tables. A Schedule D line
+  given as a fact is read as a number. 115/115 benchmark cases; 240 tests pass.

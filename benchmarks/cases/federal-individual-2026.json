@@ -847,6 +847,30 @@
         "kind": "worked",
         "derivation": "Capital Loss Carryover Worksheet (2026 Schedule D instructions, draft): line 1 = 50,000; line 2 = 3,000; line 3 = 53,000; line 4 = 3,000; line 5 = 2,000; line 6 = 0; line 7 = 3,000; line 8 = 0 (Schedule D line 6); line 9 = 8,000; line 10 = 0; line 11 = 1,000; line 12 = 1,000; line 13 = 7,000 (Schedule D line 14). 2026 Schedule D: line 15 = line 16 = -7,000; line 21 = -3,000. Form 1040 line 15 = 80,000 - 3,000 - 16,100 = 60,900. Carryover to 2027: 7,000 - (0 + 3,000) = 4,000 long-term."
       }
+    },
+    {
+      "id": "sdtw-28-and-25-percent-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 250000,
+        "ordinary_dividends": 5000,
+        "qualified_dividends": 5000,
+        "schedule_d_long_term_transactions": 100000,
+        "collectibles_gain_8949": 20000,
+        "unrecaptured_1250_form_4797": 30000
+      },
+      "expect": {
+        "values": {
+          "taxable_income": 338900,
+          "regular_tax": 72654
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "28% Rate Gain Worksheet: line 7 = 20,000 (Schedule D line 18). Unrecaptured Section 1250 Gain Worksheet: line 13 = 30,000; line 14 = 20,000; line 17 = 0; line 18 = 30,000 (Schedule D line 19). Schedule D Tax Worksheet (2026 draft): line 1 = 355,000 - 16,100 = 338,900; line 6 = 5,000; line 9 = 100,000; line 10 = 105,000; line 11 = 50,000; line 13 = 55,000; line 14 = 283,900; lines 15-17 = 49,450; line 18 = 233,900; line 19 = 201,775; line 20 = 201,775; line 21 = 233,900; line 22 = 0; line 23 = 55,000; line 29 = 338,900 - 233,900 = 105,000; line 30 = 55,000; line 31 = 8,250; line 32 = 55,000; line 33 = 0; line 35 = 30,000; line 36 = 338,900; line 38 = 0; line 39 = 30,000; line 40 = 7,500; line 41 = 318,900; line 42 = 20,000; line 43 = 5,600; line 44 = tax on 233,900 = 41,024 + 32% of 32,125 = 51,304 (Rev. Proc. 2025-32 table 3); line 45 = 72,654 = line 47."
+      }
     }
   ]
 }

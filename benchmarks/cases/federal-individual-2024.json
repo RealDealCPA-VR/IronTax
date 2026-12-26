@@ -795,7 +795,7 @@
         "source_id": "irs-i1040gi-2024-raw",
         "quote": "line 18 or 19 of Schedule D is more than"
       },
-      "notes": "The Schedule D Tax Worksheet is not implemented."
+      "notes": "With only Form 1040 line 7 stated, IronTax cannot fill the Schedule D Tax Worksheet; it needs the Schedule D lines and the line 18/19 worksheet amounts."
     },
     {
       "id": "missing-net-long-term-gain",
@@ -983,6 +983,28 @@
       "evidence": {
         "kind": "worked",
         "derivation": "Schedule D (2024): line 15 = line 16 = -5,000; line 21 = the smaller loss of 5,000 or 1,500 (married filing separately) = -1,500. Form 1040 line 15 = 40,000 - 1,500 - 14,600 = 23,900. Carryover Worksheet method: line 4 = 1,500; line 5 = 0; line 9 = 5,000; line 10 = 0; line 11 = 1,500; line 13 = 3,500 long-term."
+      }
+    },
+    {
+      "id": "sdtw-form-4952-election-2024",
+      "category": "edge",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "single",
+        "wages": 80000,
+        "ordinary_dividends": 3000,
+        "qualified_dividends": 3000,
+        "form_4952_line4g": 500
+      },
+      "expect": {
+        "values": {
+          "taxable_income": 68400,
+          "regular_tax": 9932
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Schedule D Tax Worksheet (2024): line 1 = 83,000 - 14,600 = 68,400; line 2 = 3,000; line 3 = 500; line 4 = 0; line 5 = 500; line 6 = 2,500; lines 7-9 = 0; line 10 = 2,500; lines 11-12 = 0; line 13 = 2,500; line 14 = 65,900; lines 15-17 = 47,150; line 18 = 65,900; line 19 = 68,400; line 20 = 65,900; line 21 = 65,900; line 22 = 0; line 23 = 2,500; line 25 = 2,500; line 27 = 68,400; line 28 = 65,900; line 29 = 2,500; line 30 = 2,500; line 31 = 375; line 32 = 2,500; line 33 = 0; line 44 = Tax Table row 65,900-65,950 single = 9,557 (irs-i1040tt-2024); line 45 = 9,932; line 46 = Tax Table 68,400 > line 45; line 47 = 9,932."
       }
     }
   ]

@@ -327,6 +327,22 @@
    "facts": {"filing_status": "single", "wages": 80000, "schedule_d_short_term_transactions": 2000, "schedule_d_long_term_transactions": -9000},
    "expect": {"values": {"capital_gain_line7": -3000, "taxable_income": 61250, "short_term_loss_carryover_next_year": 0, "long_term_loss_carryover_next_year": 4000}},
    "evidence": {"kind": "worked", "derivation": "Schedule D (2025): line 7 = 2,000; line 15 = -9,000; line 16 = -7,000; line 21 = -3,000 (single). Form 1040 line 15 = 80,000 - 3,000 - 15,750 = 61,250. Carryover Worksheet method: line 2 = 3,000; line 3 = 64,250; line 4 = 3,000; line 7 is a gain, so line 5 = 0 and line 8 = 0; line 9 = 9,000; line 10 = 2,000; line 11 = 3,000; line 12 = 5,000; line 13 = 4,000 long-term (IRC 1212(b)(1)(B))."}
+  },
+  {
+   "id": "sdtw-unrecaptured-1250-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 60000, "schedule_d_long_term_transactions": 30000, "unrecaptured_1250_reported": 8000},
+   "expect": {"values": {"taxable_income": 74250, "regular_tax": 9715}},
+   "evidence": {"kind": "worked", "derivation": "Unrecaptured Section 1250 Gain Worksheet: line 11 = 8,000; line 13 = 8,000; lines 14-17 = 0; line 18 = 8,000 (Schedule D line 19). Schedule D Tax Worksheet (2025): line 1 = 90,000 - 15,750 = 74,250; line 6 = 0; lines 7 and 9 = 30,000; line 10 = 30,000; line 11 = 8,000; line 12 = 8,000; line 13 = 22,000; line 14 = 52,250; lines 15-17 = 48,350; line 18 = 44,250; line 19 = 74,250; line 20 = 52,250; line 21 = 52,250; line 22 = 0; line 23 = 22,000; line 25 = 22,000; line 29 = 74,250 - 52,250 = 22,000; line 30 = 22,000; line 31 = 3,300; line 32 = 22,000; line 33 = 0; line 35 = 8,000; line 36 = 82,250; line 38 = 8,000; line 39 = 0; line 44 = Tax Table row 52,250-52,300 single = 6,415 (irs-i1040gi-2025-raw); line 45 = 9,715 = line 47."}
+  },
+  {
+   "id": "sdtw-collectibles-mfj-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfj", "wages": 150000, "schedule_d_long_term_transactions": 40000, "collectibles_gain_8949": 15000},
+   "expect": {"values": {"taxable_income": 158500, "regular_tax": 22948}},
+   "evidence": {"kind": "worked", "derivation": "28% Rate Gain Worksheet: line 1 = 15,000; line 7 = 15,000 (Schedule D line 18). Schedule D Tax Worksheet (2025): line 1 = 190,000 - 31,500 = 158,500; lines 9-10 = 40,000; line 11 = 15,000; line 13 = 25,000; line 14 = 133,500; lines 15-17 = 96,700; line 18 = 118,500; line 19 = 158,500; line 21 = 133,500; line 22 = 0; line 23 = 25,000; line 29 = 25,000; line 30 = 25,000; line 31 = 3,750; line 33 = 0; line 41 = 158,500; line 42 = 0; line 44 = Tax Computation Worksheet MFJ: 133,500 x 22% - 10,172 = 19,198; line 45 = 22,948 = line 47."}
   }
  ]
 }

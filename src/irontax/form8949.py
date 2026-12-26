@@ -12,7 +12,7 @@ A sale is a dict:
     basis_reported  whether the 1099 shows basis was reported to the IRS (default true)
     digital_asset   for a sale not reported on a 1099: whether it was a digital asset (boxes I and L, from 2025)
     term            "short" or "long": needed only for "VARIOUS" or an acquisition on February 29
-    collectible     a long-term sale of collectibles (28% rate gain: Schedule D line 18)
+    collectible     a long-term sale of collectibles: its gain or loss goes to line 1 of the 28% Rate Gain Worksheet
 
 Holding period (Pub. 550, chapter 4; IRC §1222): more than 1 year is long-term; counting begins the day after
 the day the property was acquired and includes the day it was sold. Inherited property is long-term however long
@@ -84,7 +84,7 @@ def prepare(sales: list[dict], tax_year: int) -> dict:
     """Form 8949 rows and totals by check box, and the Schedule D facts they produce."""
     rows, boxes = [], {}
     st_total = lt_total = Decimal(0)
-    collectible_gain = Decimal(0)
+    collectible_gain, any_collectible = Decimal(0), False
     for i, s in enumerate(sales, 1):
         where = f"sale {i} ({s.get('description', '')})"
         sold = _date(s.get("date_sold"), f"{where}: date_sold")
@@ -117,8 +117,9 @@ def prepare(sales: list[dict], tax_year: int) -> dict:
             lt_total += gain
             if s.get("collectible"):
                 collectible_gain += gain
+                any_collectible = True
     facts = {"schedule_d_short_term_transactions": st_total, "schedule_d_long_term_transactions": lt_total}
-    if collectible_gain > 0:
-        facts["schedule_d_line18_or_19"] = True
+    if any_collectible:
+        facts["collectibles_gain_8949"] = collectible_gain
     return {"rows": rows, "boxes": [boxes[k] for k in sorted(boxes)], "facts": facts,
             "authorities": authorities(tax_year)}

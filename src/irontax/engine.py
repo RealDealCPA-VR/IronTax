@@ -42,7 +42,8 @@ class Fact:
 
 def coerce(spec: InputSpec | None, raw: Any, name: str) -> Any:
     if spec is None:
-        return raw
+        # A stated value of a rule output (facts take precedence over producers): numbers become Decimal.
+        return D(raw) if isinstance(raw, (int, float)) and not isinstance(raw, bool) else raw
     t = spec.type
     try:
         if t == "bool":

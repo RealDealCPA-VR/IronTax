@@ -119,7 +119,7 @@ def test_prepare_totals_and_lines():
     ]
     p = form8949.prepare(sales, 2025)
     assert p["facts"] == {"schedule_d_short_term_transactions": Decimal(-1300),
-                          "schedule_d_long_term_transactions": Decimal(7000), "schedule_d_line18_or_19": True}
+                          "schedule_d_long_term_transactions": Decimal(7000), "collectibles_gain_8949": Decimal(2000)}
     assert [(b["box"], b["schedule_d_line"], b["count"], b["gain_or_loss"]) for b in p["boxes"]] == [
         ("A", "1b", 2, Decimal(-1300)), ("E", "9", 1, Decimal(5000)), ("F", "10", 1, Decimal(2000))]
     with pytest.raises(ValueError):
@@ -144,3 +144,64 @@ def test_line7_and_schedule_d_conflict(kb):
     wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 50000, "capital_gain_or_loss": 500,
                                               "schedule_d_long_term_transactions": 500}}, kb)
     assert "capital-gain-line-and-schedule-d" in [c["id"] for c in wp.conflicts]
+
+
+# Schedule D Tax Worksheet (TODO 12.21). Each amount is worked line by line from the stored worksheet; the Tax
+# Table and Tax Computation Worksheet amounts are figured from the year's rate schedule as the instructions say.
+
+def sdtw(kb, year, facts):
+    return evaluate(kb.registry, year, facts, ["regular_tax", "regular_tax_check", "tax_method",
+                                               "schedule_d_line18", "schedule_d_line19"])
+
+
+def test_form_4952_line4g_election(kb):
+    # 2024 single: TI 68,400; QD 3,000 less 500 elected = 2,500 at 15% (375); line 21 = 65,900 -> Tax Table 9,557.
+    r = sdtw(kb, 2024, {"filing_status": "single", "wages": 80000, "ordinary_dividends": 3000,
+                        "qualified_dividends": 3000, "form_4952_line4g": 500})
+    assert r.values["tax_method"] == "Schedule D Tax Worksheet" and r.values["regular_tax"] == 9932
+
+
+def test_unrecaptured_1250_gain(kb):
+    # 2025 single: TI 74,250; line 19 = 8,000; line 21 = 52,250 (Tax Table 6,415); line 30 = 22,000 at 15%
+    # (3,300); line 39 = 0 because the 1250 gain fits below the 25% rate.
+    r = sdtw(kb, 2025, {"filing_status": "single", "wages": 60000, "schedule_d_long_term_transactions": 30000,
+                        "unrecaptured_1250_reported": 8000})
+    assert r.values["schedule_d_line19"] == 8000 and r.values["regular_tax"] == 9715
+
+
+def test_28_and_25_percent_groups(kb):
+    # 2026 single: TI 338,900; line 18 = 20,000, line 19 = 30,000; line 21 = 233,900 (TCW 51,304); 15% on 55,000
+    # (8,250); 25% on 30,000 (7,500); 28% on 20,000 (5,600): 72,654. IRC 1(h) gives the same.
+    r = sdtw(kb, 2026, {"filing_status": "single", "wages": 250000, "ordinary_dividends": 5000,
+                        "qualified_dividends": 5000, "schedule_d_long_term_transactions": 100000,
+                        "collectibles_gain_8949": 20000, "unrecaptured_1250_form_4797": 30000})
+    assert (r.values["schedule_d_line18"], r.values["schedule_d_line19"]) == (20000, 30000)
+    assert r.values["regular_tax"] == r.values["regular_tax_check"] == 72654
+
+
+def test_28_percent_worksheet_nets_losses(kb):
+    # Line 6: a short-term loss reduces 28% rate gain; line 5: so does a long-term carryover (Schedule D line 14).
+    r = sdtw(kb, 2025, {"filing_status": "single", "wages": 60000, "schedule_d_short_term_transactions": -4000,
+                        "schedule_d_long_term_transactions": 30000, "collectibles_gain_8949": 10000,
+                        "schedule_d_line14": 1000})
+    assert r.values["schedule_d_line18"] == 5000
+
+
+@pytest.mark.parametrize("facts,needle", [
+    ({"capital_gain_or_loss": 30000, "net_long_term_capital_gain": 30000, "schedule_d_line18_or_19": True},
+     "need the Schedule D lines"),
+    ({"capital_gain_or_loss": 30000, "net_long_term_capital_gain": 30000, "unrecaptured_1250_reported": 8000},
+     "need the Schedule D lines"),
+    ({"schedule_d_long_term_transactions": 30000, "schedule_d_line18_or_19": True}, "give the 28% Rate Gain"),
+])
+def test_rate_gain_without_what_it_needs_abstains(kb, facts, needle):
+    r = sdtw(kb, 2025, {"filing_status": "single", "wages": 60000, **facts})
+    assert needle in r.abstained["regular_tax"]
+
+
+def test_collectible_sale_reaches_line_18(kb):
+    sales = [{"description": "Gold coins", "date_acquired": "2015-01-05", "date_sold": "2025-09-09",
+              "proceeds": 25000, "cost": 10000, "collectible": True}]
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "mfj", "wages": 150000}, "transactions": sales}, kb)
+    trace = {s["step"]: s["result"] for s in wp.calculation["trace"]}
+    assert trace["schedule_d_line18"] == 15000 and trace["tax_method"] == "Schedule D Tax Worksheet"

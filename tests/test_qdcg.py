@@ -16,7 +16,6 @@ def run(kb, targets=("regular_tax",), **facts):
 @pytest.mark.parametrize("flag,value,needle", [
     ("files_form_2555", True, "Foreign Earned Income Tax Worksheet"),
     ("files_form_8615", True, "Form 8615"),
-    ("form_4952_line4g", 500, "Schedule D Tax Worksheet"),
 ])
 def test_other_tax_methods_make_the_engine_abstain(kb, flag, value, needle):
     r = run(kb, filing_status="single", wages=80000, ordinary_dividends=3000, qualified_dividends=3000, **{flag: value})
