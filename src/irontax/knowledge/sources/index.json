@@ -2131,5 +2131,101 @@
   "text_sha256": "d769df11c9208863416ff0417cab52797831d697456d52ce85b81998d49000d4",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f4562-2025",
+  "title": "Form 4562 (2025), Depreciation and Amortization",
+  "url": "https://www.irs.gov/pub/irs-pdf/f4562.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "c05f9d1f5e26b1b21e18b0a13adbbcd3d568bb9f3ca53bd7bba7c795c7799b4a",
+  "original_bytes": 206401,
+  "file": "irs-f4562-2025.txt",
+  "text_sha256": "c721cf485d0625fa2e5e1263cfa8beb5c3e9de3302e1b3f63c6b755537acb63e",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f4562-2024",
+  "title": "Form 4562 (2024), Depreciation and Amortization",
+  "url": "https://www.irs.gov/pub/irs-prior/f4562--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "5a7b8d23cf88e21a57ad7fe3d22294941a8f1161b7a5600ffcd05fa0f6b351a5",
+  "original_bytes": 194799,
+  "file": "irs-f4562-2024.txt",
+  "text_sha256": "c9d812155fa14c99b511fb2f3fcff366de83b592f2aa3d34d513b3edbfffe594",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p946-2025",
+  "title": "Publication 946 (2025), How To Depreciate Property",
+  "url": "https://www.irs.gov/pub/irs-pdf/p946.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "07fadfb2a6ee34767d77b9a2d3a28413c4afa2d0bd2f0488fd6a4b1b9b5904c4",
+  "original_bytes": 2345848,
+  "file": "irs-p946-2025.txt",
+  "text_sha256": "50b38bdd44367702f483e77553e3612cfa2bab1e367c684e4401eb65f905eb3e",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i4562-2025",
+  "title": "Instructions for Form 4562 (2025)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i4562.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "5c1c95b78d557130f2afa0bd192bef352ef65e42ae6210fbc457f1c7ff086020",
+  "original_bytes": 373754,
+  "file": "irs-i4562-2025.txt",
+  "text_sha256": "32ae742c9a2ccfbfc04854fd7335b4e66355ee7a501ea160cc522dfff706efb2",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p946-2024",
+  "title": "Publication 946 (2024), How To Depreciate Property",
+  "url": "https://www.irs.gov/pub/irs-prior/p946--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "19bf94b06d8d1b9c67d44ef2dbbb31acb5b0046f0caa925d7a97590e494384a3",
+  "original_bytes": 2313055,
+  "file": "irs-p946-2024.txt",
+  "text_sha256": "0afcfc0650dbb88c5004de450aec0b9ccfe59191b5d3280a8914f19fe9fea25e",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i4562-2024",
+  "title": "Instructions for Form 4562 (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i4562--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "481c54f34347261dc50346c53cb0a6638344743f1c89bfd2d9212b30e9045529",
+  "original_bytes": 351051,
+  "file": "irs-i4562-2024.txt",
+  "text_sha256": "2b5a8800ec65df892d39e4e42b598175a858f5d21de49c0659224dd21374c014",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p946-2025-tables",
+  "title": "Publication 946 (2025), How To Depreciate Property (layout text, for the Appendix A tables)",
+  "url": "https://www.irs.gov/pub/irs-pdf/p946.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "07fadfb2a6ee34767d77b9a2d3a28413c4afa2d0bd2f0488fd6a4b1b9b5904c4",
+  "original_bytes": 2345848,
+  "file": "irs-p946-2025-tables.txt",
+  "text_sha256": "56e4887fbadb9e883c8411d67535d1616e0f7cab185aa54e7b25dfd508f6b518",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p946-2024-tables",
+  "title": "Publication 946 (2024) (layout text, for the Appendix A tables)",
+  "url": "https://www.irs.gov/pub/irs-prior/p946--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "19bf94b06d8d1b9c67d44ef2dbbb31acb5b0046f0caa925d7a97590e494384a3",
+  "original_bytes": 2313055,
+  "file": "irs-p946-2024-tables.txt",
+  "text_sha256": "f797a0a16ecbaf733df2faadc2cd4b2d6f13e090c1bf485cea78b908bf5b9622",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

@@ -174,7 +174,7 @@ def check_evidence(case: dict, kb: KnowledgeBase) -> tuple[str, str]:
 def run_case(case: dict, kb: KnowledgeBase) -> dict:
     exp = case.get("expect", {})
     wp = resolve({"tax_year": case["tax_year"], "facts": case.get("facts", {}), "question": case.get("question", ""),
-                  "id": case["id"], **{k: case[k] for k in ("transactions", "students") if k in case}}, kb)
+                  "id": case["id"], **{k: case[k] for k in ("transactions", "students", "assets", "depreciation") if k in case}}, kb)
     concl = {c.name: c for c in wp.conclusions}
     calc = wp.calculation
     values = {**calc["values"]}
@@ -185,6 +185,9 @@ def run_case(case: dict, kb: KnowledgeBase) -> dict:
         got = c.value if c else None
         if got is None and name in values:
             got = D(values[name])
+        computed = wp.facts["provided"].get(name)
+        if got is None and computed and computed.get("source") == "computed":  # e.g. Schedule C profit from assets
+            got = D(computed["value"])
         ok = got is not None and abs(D(got) - D(want)) <= tol
         certified = c is not None and c.classification in ("established", "conditional")
         checks.append({"type": "value", "name": name, "expected": want, "got": to_jsonable(got), "ok": ok,

@@ -311,5 +311,36 @@
       "savers_credit",
       "total_tax"
     ]
+  },
+  {
+    "id": "fed.ind.guard.depreciation_2026",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2026,
+      2026
+    ],
+    "title": "Depreciation and amortization for 2026 (Form 4562)",
+    "authorities": [
+      "rp-2025-32-4.24"
+    ],
+    "inputs": {
+      "form_4562_depreciation": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No depreciation, section 179 deduction or amortization (Form 4562)",
+        "description": "You claim depreciation, a section 179 deduction or amortization for 2026 (Form 4562)"
+      }
+    },
+    "condition": "form_4562_depreciation",
+    "provision": "Form 4562 for 2026 (the 2026 Publication 946 percentage tables and passenger automobile limits)",
+    "message": "Depreciation for 2026 is not computed: the 2026 Publication 946 and Instructions for Form 4562 are not yet stored (the 2026 section 179 limits are in Rev. Proc. 2025-32). Figure it outside IronTax and include it in the Schedule C net profit.",
+    "affects": [
+      "total_income",
+      "se_tax"
+    ],
+    "todo": "12.19"
   }
 ]

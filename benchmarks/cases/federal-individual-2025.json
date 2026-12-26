@@ -856,6 +856,53 @@
    "facts": {"filing_status": "single", "wages": 50000, "f5329_part3": true, "f5329_line15": 1000, "f5329_trad_value": 50000},
    "expect": {"values": {"retirement_additional_tax": 60}},
    "evidence": {"kind": "worked", "derivation": "Form 5329 (2025) Part III: no prior-year excess (line 9 0), so lines 10-14 are 0; line 15 1,000; line 16 1,000; line 17 = 6% of the smaller of 1,000 or the 50,000 year-end value = 60."}
+  },
+  {
+   "id": "form-4562-office-furniture-2025",
+   "category": "routine",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single"},
+   "assets": [{"description": "office furniture (Pub. 946 example)", "property_class": "7", "cost": 10000, "placed_in_service": "2025-08-11", "special_allowance": false}],
+   "expect": {"values": {"form_4562_line22": 1429}},
+   "evidence": {"kind": "source", "source_id": "irs-p946-2025", "quote": ["You bought office furniture (7-year property) for $10,000 and placed it in service on August 11, 2025.", "This is your MACRS depreciation deduction . . . . . $1,429"]}
+  },
+  {
+   "id": "form-4562-car-below-limit-2025",
+   "category": "routine",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single"},
+   "assets": [{"description": "car (Pub. 946 example)", "property_class": "5", "cost": 14500, "placed_in_service": "2025-04-15", "passenger_auto": true, "special_allowance": false}],
+   "expect": {"values": {"form_4562_line22": 2900}},
+   "evidence": {"kind": "source", "source_id": "irs-p946-2025", "quote": ["On April 15, 2025, you bought and placed in service a new car for $14,500.", "to get your MACRS depreciation of $2,900 for 2025."]}
+  },
+  {
+   "id": "form-4562-residential-rental-third-year-2025",
+   "category": "routine",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single"},
+   "assets": [{"description": "residential rental (Pub. 946 example)", "property_class": "27.5", "cost": 100000, "placed_in_service": "2023-07-02"}],
+   "expect": {"values": {"form_4562_line22": 3636}},
+   "evidence": {"kind": "source", "source_id": "irs-p946-2025", "quote": ["On July 2, 2023, you purchased and placed in service residential rental property. The property cost $100,000, not including the cost of land.", "A full year of depreciation for 2025 is $3,636."]}
+  },
+  {
+   "id": "form-4562-schedule-c-obbba-allowance-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 0},
+   "assets": [{"description": "equipment", "property_class": "7", "cost": 30000, "placed_in_service": "2025-06-10", "acquired": "2025-06-01", "section_179": 10000}, {"description": "desk", "property_class": "7", "cost": 5000, "placed_in_service": "2025-02-01", "acquired": "2025-01-10"}, {"description": "customer list", "property_class": "197", "cost": 18000, "placed_in_service": "2025-07-01"}],
+   "depreciation": {"profit_before_depreciation": 80000},
+   "expect": {"values": {"form_4562_line12": 10000, "form_4562_line22": 32428.7, "schedule_c_net_profit": 46971.3}},
+   "evidence": {"kind": "worked", "derivation": "Instructions for Form 4562 (2025) and Pub. 946 (2025): equipment 30,000 less 10,000 section 179 = 20,000, acquired after January 19, 2025, so a 100% special allowance of 20,000 and no MACRS; desk acquired January 10, 2025: 40% allowance 2,000, MACRS 14.29% (Table A-1, 7-year) of 3,000 = 428.70; customer list 18,000 / 180 x 6 months (July-December) = 600 amortization. Line 2 35,000, line 8 10,000, line 5 2,500,000, line 11 = smaller of line 5 or 80,000 - 22,428.70 - 600 = 56,971.30, so line 12 10,000; line 22 = 10,000 + 22,428.70 = 32,428.70; Schedule C net profit 80,000 - 32,428.70 - 600 = 46,971.30."}
+  },
+  {
+   "id": "form-4562-section-197-later-year-2025",
+   "category": "routine",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single"},
+   "assets": [{"description": "goodwill", "property_class": "197", "cost": 36000, "placed_in_service": "2024-04-01"}],
+   "depreciation": {"profit_before_depreciation": 50000},
+   "expect": {"values": {"schedule_c_net_profit": 47600}},
+   "evidence": {"kind": "worked", "derivation": "Instructions for Form 4562 (2025) Part VI: goodwill amortized over 180 months from April 2024; 2025 is a full year, 36,000 x 12 / 180 = 2,400 (line 43); no depreciation, so Schedule C net profit 50,000 - 2,400 = 47,600."}
   }
  ]
 }

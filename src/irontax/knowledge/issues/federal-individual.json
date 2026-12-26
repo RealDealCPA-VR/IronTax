@@ -710,6 +710,30 @@
       ]
     },
     {
+      "id": "fed.ind.form_4562",
+      "title": "Depreciation and amortization (Form 4562): section 179, the special allowance, MACRS, listed property and section 197 amortization",
+      "trigger": [
+        "f4562_line8 > 0",
+        "f4562_line10 > 0",
+        "f4562_other_depreciation > 0"
+      ],
+      "targets": [
+        "form_4562_line12",
+        "form_4562_line13",
+        "form_4562_line22"
+      ],
+      "keywords": [
+        "depreciation",
+        "form 4562",
+        "section 179",
+        "bonus depreciation",
+        "special depreciation allowance",
+        "macrs",
+        "listed property",
+        "amortization"
+      ]
+    },
+    {
       "id": "fed.ind.form_5329_other_parts",
       "title": "Additional tax on education and ABLE distributions and on excess contributions (Form 5329 Parts II-VIII; Trump accounts, Parts X-XI, from 2026)",
       "trigger": [

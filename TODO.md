@@ -105,6 +105,13 @@ Global acceptance rules (apply to every task):
 - [ ] 7.7 Package the MCP server for others to install: a one-command install (`pip install irontax` / `uvx irontax mcp`), a
   config snippet for Claude Desktop and Claude Code, tool descriptions that walk an agent through asking for missing
   facts, a listing in the MCP registry, and a test that drives the server over stdio exactly as a client would
+- [ ] 7.8 Serve MCP over the tailnet from the office AI server (Ubuntu Linux, local network, no VPS): the MCP streamable
+  HTTP transport (stdlib only) bound to the Tailscale address, never 0.0.0.0. Access through `tailscale serve` with
+  tailnet identity headers and Tailscale ACLs limiting which devices may connect, plus a token as a fallback. The
+  allowed-hosts check accepts the box's tailnet name and still rejects every other Host. One client workspace per
+  request (16.2), and the audit log records which agent or device called which tool. Runs under systemd as a dedicated
+  non-root user with a restart policy, with the 11.6 watchdog as a systemd timer beside it. Comes with an install
+  script and docs for Ubuntu, and a test that connects over HTTP the way a remote agent would
 
 ## Phase 8 — Benchmarks and measurement
 
@@ -267,7 +274,13 @@ Global acceptance rules (apply to every task):
 
 ## Phase 13 — Business, entity, and property coverage
 
-- [ ] 13.1 Depreciation: MACRS tables, conventions, §179, bonus by placed-in-service date, listed property; amortization (§197)
+- [x] 13.1 Depreciation: MACRS tables, conventions, §179, bonus by placed-in-service date, listed property; amortization (§197)
+  (done for 2024-2025: `irontax.form4562` prepares a case's `assets` with rule fed.ind.form_4562, whose parameters are
+  the Pub. 946 Appendix A tables (A-1 to A-8, extracted from the stored text by script, every column totaling 100%),
+  the section 179 limits, the special allowance rates (by acquisition date, with the 2025 40% election) and the
+  passenger automobile limits. Refused by name: dispositions (13.2), recapture, ADS with the mid-quarter convention,
+  automobiles with section 179, a 100% allowance or past the recovery period, qualified real property, and a
+  current-year election cut by the business income limit. 2026 is guarded until the 2026 Pub. 946 is out (12.19))
 - [ ] 13.2 Property transactions: basis tracking, §1231, recapture (§1245/§1250), like-kind exchanges (§1031), installment sales
 - [ ] 13.3 Partnerships (Form 1065): K-1 items, outside basis, at-risk and passive limits (§465, §469), §704(d)
 - [ ] 13.4 S corporations (Form 1120-S): shareholder basis and debt basis, distributions, reasonable compensation flag
@@ -478,6 +491,11 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (Form 4562, 13.1 done):** depreciation and amortization for 2024-2025 from Pub. 946 and the Form 4562
+  instructions (stored as 2024 and 2025 snapshots, raw and layout): a per-asset preparer (`assets` in a case), Part I as
+  rule steps, Schedule C net profit from the profit before depreciation, five Pub. 946 worked examples as
+  source-proven benchmark cases. 2026 is guarded (the IRS drafts posted as 2026 are 2025 text). 250/250 benchmark
+  cases; 564 tests pass.
 - **2026-12-26 (Trump accounts, 12.23 done):** Form 5329 Parts X and XI (2026 draft): 6% of the Trump account excess
   contributions not distributed (Schedule 2 line 18) and 100% of the distributed earnings (Schedule 2 line 5). Part XI
   was not flagged anywhere before. 242/242 benchmark cases; 550 tests pass.

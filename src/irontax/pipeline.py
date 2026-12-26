@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from typing import Any
 
-from . import __version__, form8863, form8949
+from . import __version__, form4562, form8863, form8949
 from .compliance import (LABELS, Conclusion, apply_policies, classify, record_client_decisions, worst)
 from .engine import Evaluation, Fact, Result
 from .issues import alternatives_for, find_conflicts, spot_issues
@@ -115,9 +115,12 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                                               "IronTax kept the stated amount. Give one or the other."})
         else:
             facts[name] = Fact(value, "computed", f"Form 8863 Part III from {len(students['rows'])} students")
+    # Form 4562 from the case's assets; with the business's profit before depreciation, Schedule C net profit too.
+    depreciation = _prepare_form_4562(case, year, kb, facts, sale_conflicts)
     stages.append({"stage": "facts", "detail": f"{len(facts)} facts ({len(model_facts)} model-proposed)"
                    + (f"; Form 8949 from {len(prepared['rows'])} sales" if prepared else "")
-                   + (f"; Form 8863 Part III for {len(students['rows'])} students" if students else "")})
+                   + (f"; Form 8863 Part III for {len(students['rows'])} students" if students else "")
+                   + (f"; Form 4562 from {len(depreciation['rows'])} assets" if depreciation else "")})
 
     # 2 ── issues
     issues = spot_issues(kb.issues, reg, facts, year)
@@ -352,6 +355,40 @@ def _summary_for_model(case, result: Result, issues) -> str:
     vals = ", ".join(f"{k}={to_jsonable(v)}" for k, v in result.values.items())
     return (f"Question: {case.get('question', '')}\nIssues considered: {', '.join(i.title for i in issues)}\n"
             f"Results: {vals}\nMissing facts: {', '.join(result.missing) or 'none'}")
+
+
+def _prepare_form_4562(case: dict, year: int, kb: KnowledgeBase, facts: dict, conflicts: list) -> dict:
+    """Add the Form 4562 facts from case["assets"]; case["depreciation"] may give profit_before_depreciation
+    (Schedule C gross profit less every expense but depreciation and amortization) and elect_40_percent."""
+    if not case.get("assets"):
+        return {}
+    opts = case.get("depreciation") or {}
+    status = facts["filing_status"].value if "filing_status" in facts else None
+    prepared = form4562.prepare(case["assets"], year, kb.registry, filing_status=status,
+                                elect_40_percent=bool(opts.get("elect_40_percent")))
+    found = dict(prepared["facts"])
+    if opts.get("profit_before_depreciation") is not None:
+        profit = Decimal(str(opts["profit_before_depreciation"]))
+        found["f4562_business_income"] = profit - prepared["facts"]["f4562_other_depreciation"] - prepared["amortization"]
+    for name, value in found.items():
+        if name in facts:
+            conflicts.append({"id": "assets-and-form-4562-lines", "facts": [name],
+                              "message": f"{name} was stated and also figured from the case's assets; "
+                                         "IronTax kept the stated amount. Give one or the other."})
+        else:
+            facts[name] = Fact(value, "computed", f"Form 4562 from {len(prepared['rows'])} assets")
+    if opts.get("profit_before_depreciation") is not None:
+        r = Evaluation(kb.registry, year, facts).run(["form_4562_line22"])
+        if "form_4562_line22" in r.values:
+            net = profit - r.values["form_4562_line22"] - prepared["amortization"]
+            if "schedule_c_net_profit" in facts:
+                conflicts.append({"id": "assets-and-schedule-c", "facts": ["schedule_c_net_profit"],
+                                  "message": "schedule_c_net_profit was stated and also figured from the profit before "
+                                             "depreciation and the case's assets; IronTax kept the stated amount."})
+            else:
+                facts["schedule_c_net_profit"] = Fact(net, "computed", "profit before depreciation less Form 4562 "
+                                                      "line 22 and the Part VI amortization")
+    return prepared
 
 
 def _unique(items) -> list:

@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-242%2F242-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-250%2F250-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -32,10 +32,10 @@ can't do something, it says so. It does not guess.
 |---|---|
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
-| Benchmark cases (expected values from outside the engine) | **242 / 242**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **301 / 301**, 0 unverified |
+| Benchmark cases (expected values from outside the engine) | **250 / 250**, false certification **0.0** |
+| Authority excerpts verified against stored sources | **312 / 312**, 0 unverified |
 | Official source snapshots, hash-checked | **168** |
-| Tests | **550** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **564** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -132,6 +132,7 @@ All three years include:
 * **Foreign earned income:** the Form 2555 exclusion and housing deduction on Schedule 1, and the Foreign Earned Income Tax Worksheet that taxes the rest at the rate it would have had without the exclusion (with the capital gain excess rule for qualified dividends); the exclusions are added back wherever a modified AGI calls for them, the NIIT included.
 * **Estimated tax penalty:** Form 2210 for 2024 and 2025: the $1,000 tests, the 90% / 100% / 110% safe harbors, the four installments, and the Penalty Worksheet day by day across each rate period, with withholding spread over the due dates and payments applied to the oldest shortfall first. The penalty comes off the refund or adds to the balance due (line 38). The prior-year tax is asked only when a penalty is possible.
 * **Dependent care:** Form 2441 credit (with the 2026 50% schedule and second phase-down) and Part III benefits: excluded amount, taxable amount on line 1e, and the reduced expense base.
+* **Depreciation (Form 4562), 2024-2025:** give the case an `assets` list (and `depreciation.profit_before_depreciation` to get Schedule C net profit): section 179 with the dollar limit, phase-out, SUV cap and business income limit; the special allowance by acquisition date (60% for 2024; 40%, or 100% after January 19, 2025); MACRS from the Pub. 946 percentage tables, extracted from the stored publication and checked to total 100%, with half-year, mid-quarter and mid-month conventions; listed property (the more-than-50% test, ADS, the passenger automobile limits); and section 197 amortization. Dispositions, recapture and short years are refused by name, not guessed.
 * **Education credits:** Form 8863 with a per-student Part III (give the case a `students` list): American opportunity credit, its refundable 40% and the under-24 bar, lifetime learning credit, the MAGI phase-out and the 2026 SSN requirement.
 * **IRA deduction:** the IRA Deduction Worksheet with each year's limits and phase-outs, both columns on a joint return, married-filing-separately coverage through the spouse, the $10 rounding and $200 minimum.
 * **Social Security:** the Social Security Benefits Worksheet (line 6b), married-filing-separately rules, repayments, and the nontaxable part added back to premium-tax-credit MAGI; the cases the instructions send to Pub. 915 or Pub. 590-A abstain.

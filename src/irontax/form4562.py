@@ -1,0 +1,214 @@
+"""Form 4562 from a list of assets: special depreciation allowance, MACRS, listed property and section 197 amortization.
+
+An asset is a dict:
+
+    description         what it is
+    property_class      "3", "5", "7", "10", "15", "20" (MACRS GDS), "27.5" (residential rental), "39" (nonresidential
+                        real) or "197" (a section 197 intangible, amortized over 15 years)
+    cost                cost or other basis, before the business-use share
+    business_use        share used in the business, 0-1 (default 1)
+    placed_in_service   "YYYY-MM-DD" (for a section 197 intangible: the month amortization begins)
+    acquired            "YYYY-MM-DD" (default: placed_in_service); decides the special allowance rate
+    section_179         elected section 179 cost (default 0)
+    special_allowance   false to elect out (the election is by property class, so every asset of the class placed
+                        in service that year must agree); default true
+    listed              listed property (Form 4562 Part V); passenger_auto implies it
+    passenger_auto      a passenger automobile, truck or van subject to the depreciation limits
+    suv                 a sport utility vehicle subject to the section 179 SUV limit
+    ads_period          ADS recovery period, required for listed property used 50% or less in the business
+    first_year_business_use   for listed property placed in service earlier (default: business_use)
+    For an asset placed in service in an earlier year, also:
+    convention          "HY" or "MQ1"-"MQ4" (the convention used in its first year; real property uses mid-month)
+    special_allowance_percent   the special allowance rate claimed in its first year (0 if none)
+
+Each figure comes from the parameters of rule fed.ind.form_4562 for the tax year: the Pub. 946 Appendix A
+percentage tables, the section 179 limits, the special allowance rates and the passenger automobile limits.
+What it does not compute raises ValueError naming the gap: dispositions, short tax years, recapture, the ADS
+mid-quarter tables, and passenger automobiles with section 179, a 100% allowance or past the recovery period.
+"""
+from __future__ import annotations
+from datetime import date
+from decimal import Decimal, ROUND_HALF_UP
+
+RULE = "fed.ind.form_4562"
+PERSONAL = ("3", "5", "7", "10", "15", "20")
+REAL = {"27.5": "RR", "39": "NR"}
+QUALIFIED_AFTER = date(2017, 9, 27)
+OBBBA_AFTER = date(2025, 1, 19)
+
+
+def _d(v, what: str) -> Decimal:
+    try:
+        return Decimal(str(v))
+    except Exception:
+        raise ValueError(f"{what}: {v!r} is not a number") from None
+
+
+def _date(v, what: str) -> date:
+    try:
+        return date.fromisoformat(str(v))
+    except ValueError:
+        raise ValueError(f"{what}: {v!r} is not a date (YYYY-MM-DD)") from None
+
+
+def _cents(x: Decimal) -> Decimal:
+    return x.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+def _params(registry, year: int) -> dict:
+    rule = registry.rules[RULE]
+    if not rule.years[0] <= year <= rule.years[1]:
+        raise ValueError(f"Form 4562 for {year} is not supported: the {year} Publication 946 and Instructions for "
+                         "Form 4562 are not yet stored (TODO 12.19)")
+    return {name: p.by_year[year] for name, p in rule.params.items()}
+
+
+def _rate(table: list, recovery_year: int) -> Decimal:
+    return Decimal(str(table[recovery_year - 1])) / 100 if 1 <= recovery_year <= len(table) else Decimal(0)
+
+
+def prepare(assets: list[dict], year: int, registry, *, filing_status: str | None = None,
+            elect_40_percent: bool = False) -> dict:
+    """Rows per asset, the Form 4562 lines, and the facts for rule fed.ind.form_4562."""
+    p = _params(registry, year)
+    tables, rates = p["macrs_tables"], p["special_allowance"]
+    if elect_40_percent and not rates["election_40"]:
+        raise ValueError(f"the election to take a 40% special allowance does not apply for {year}")
+    items = []
+    for n, a in enumerate(assets, 1):
+        what = f"asset {n} ({a.get('description', '')})"
+        cls = str(a.get("property_class", ""))
+        if cls not in PERSONAL and cls not in REAL and cls != "197":
+            raise ValueError(f"{what}: property_class {cls!r} is not one of {', '.join(PERSONAL + tuple(REAL))} or 197")
+        if a.get("disposed"):
+            raise ValueError(f"{what}: depreciation in the year of a disposition is not supported yet (TODO 13.2)")
+        placed = _date(a.get("placed_in_service"), f"{what} placed_in_service")
+        if placed.year > year:
+            raise ValueError(f"{what}: placed in service after {year}")
+        bu = _d(a.get("business_use", 1), f"{what} business_use")
+        if not 0 < bu <= 1:
+            raise ValueError(f"{what}: business_use must be more than 0 and at most 1")
+        basis = _cents(_d(a.get("cost"), f"{what} cost") * bu)
+        auto = bool(a.get("passenger_auto"))
+        items.append({"a": a, "what": what, "cls": cls, "placed": placed, "bu": bu, "basis": basis, "auto": auto,
+                      "listed": bool(a.get("listed")) or auto, "current": placed.year == year,
+                      "s179": _d(a.get("section_179", 0), f"{what} section_179")})
+    current = [i for i in items if i["current"]]
+    # elections out of the special allowance are by class
+    for cls in PERSONAL:
+        flags = {bool(i["a"].get("special_allowance", True)) for i in current if i["cls"] == cls}
+        if len(flags) > 1:
+            raise ValueError(f"the election not to claim the special allowance applies to every {cls}-year asset "
+                             f"placed in service in {year}: give the same special_allowance for each")
+    for i in items:
+        i["ads"] = i["listed"] and i["bu"] <= Decimal("0.5")
+        if i["s179"] and (i["cls"] not in PERSONAL or i["ads"]):
+            raise ValueError(f"{i['what']}: section 179 applies only to personal property used more than 50% in the "
+                             "business (qualified real property is not supported)")
+        if i["s179"] > i["basis"]:
+            raise ValueError(f"{i['what']}: section_179 is more than the business-use cost")
+        if i["current"] and i["a"].get("suv") and i["s179"] > p["sec179_suv_limit"]:
+            raise ValueError(f"{i['what']}: section 179 for an SUV is limited to {p['sec179_suv_limit']}")
+        if i["auto"] and i["s179"]:
+            raise ValueError(f"{i['what']}: section 179 on a passenger automobile (with the depreciation limits) is "
+                             "not supported yet")
+        first_bu = _d(i["a"].get("first_year_business_use", i["bu"]), f"{i['what']} first_year_business_use")
+        if i["listed"] and first_bu > Decimal("0.5") >= i["bu"]:
+            raise ValueError(f"{i['what']}: listed property whose business use fell to 50% or less must recapture "
+                             "excess depreciation; that is not supported yet")
+    # mid-quarter test: depreciable bases after section 179, before the special allowance (Pub. 946 chapter 4)
+    bases = [(i["placed"].month, i["basis"] - i["s179"]) for i in current if i["cls"] in PERSONAL]
+    total = sum(b for _, b in bases)
+    q4 = sum(b for m, b in bases if m >= 10)
+    mid_quarter = total > 0 and q4 > total * Decimal("0.4")
+    lines = {k: Decimal(0) for k in ("2", "8", "14", "17", "19", "21", "42", "43")}
+    rows = []
+    for i in items:
+        a, cls, basis = i["a"], i["cls"], i["basis"]
+        row = {"description": a.get("description", ""), "property_class": cls, "placed_in_service": str(i["placed"]),
+               "business_use_basis": basis, "section_179": i["s179"], "special_allowance": Decimal(0),
+               "depreciation": Decimal(0), "amortization": Decimal(0)}
+        r = year - i["placed"].year + 1
+        if cls == "197":
+            months_before = (year - i["placed"].year) * 12 - (i["placed"].month - 1)
+            months = max(0, min(12 if months_before > 0 else 13 - i["placed"].month, 180 - max(0, months_before)))
+            row["amortization"] = _cents(basis * months / 180)
+            row["form_line"] = "42" if i["current"] else "43"
+            lines[row["form_line"]] += row["amortization"]
+            rows.append(row)
+            continue
+        if cls in REAL:
+            row["convention"] = "MM"
+            row["depreciation"] = _cents(basis * _rate(tables[REAL[cls]][str(i["placed"].month)], r))
+            row["form_line"] = "19" if i["current"] else "17"
+        else:
+            if i["current"]:
+                conv = f"MQ{(i['placed'].month - 1) // 3 + 1}" if mid_quarter else "HY"
+                pct = Decimal(0)
+                if not i["ads"] and a.get("special_allowance", True):
+                    acquired = _date(a.get("acquired", a["placed_in_service"]), f"{i['what']} acquired")
+                    if acquired <= QUALIFIED_AFTER:
+                        raise ValueError(f"{i['what']}: property acquired before September 28, 2017 is not supported")
+                    pct = Decimal(rates["after_2025_01_19"] if acquired > OBBBA_AFTER else rates["before_2025_01_20"])
+                    if elect_40_percent and acquired > OBBBA_AFTER:
+                        pct = Decimal(40)
+                if i["auto"] and pct == 100:
+                    raise ValueError(f"{i['what']}: a passenger automobile with a 100% special allowance is not "
+                                     "supported yet")
+            else:
+                conv = str(a.get("convention", ""))
+                if conv not in ("HY", "MQ1", "MQ2", "MQ3", "MQ4"):
+                    raise ValueError(f"{i['what']}: give the convention used in its first year (HY or MQ1-MQ4)")
+                pct = _d(a.get("special_allowance_percent", ""), f"{i['what']} special_allowance_percent")
+            row["convention"] = conv
+            row["special_allowance_percent"] = pct
+            remaining = basis - i["s179"]
+            allowance = _cents(remaining * pct / 100)
+            remaining -= allowance
+            if i["ads"]:
+                period = str(a.get("ads_period", ""))
+                if conv != "HY":
+                    raise ValueError(f"{i['what']}: ADS with the mid-quarter convention is not supported yet")
+                if period not in tables["ADS"]:
+                    raise ValueError(f"{i['what']}: listed property used 50% or less in the business needs "
+                                     f"ads_period, one of {', '.join(tables['ADS'])}")
+                row["method"] = f"ADS straight line, {period} years"
+                dep = _cents(remaining * _rate(tables["ADS"][period], r))
+            else:
+                dep = _cents(remaining * _rate(tables[conv][cls], r))
+            if i["auto"]:
+                lim = p["auto_limits"].get(str(i["placed"].year))
+                if lim is None:
+                    raise ValueError(f"{i['what']}: the depreciation limits for an automobile placed in service in "
+                                     f"{i['placed'].year} are not stored")
+                recovery = len(tables["ADS"][str(a.get("ads_period"))] if i["ads"] else tables[conv][cls])
+                if r > recovery:
+                    raise ValueError(f"{i['what']}: an automobile past its recovery period is not supported yet")
+                key = {1: "first" if pct > 0 else "first_no_bonus", 2: "second", 3: "third"}.get(r, "later")
+                cap = _cents(Decimal(lim[key]) * i["bu"])
+                if r == 1 and allowance + dep > cap:
+                    allowance = min(allowance, cap)
+                    dep = cap - allowance
+                elif r > 1:
+                    dep = min(dep, cap)
+                row["limit"] = cap
+            if i["current"]:
+                row["special_allowance"] = allowance
+            row["depreciation"] = dep
+            row["form_line"] = "21" if i["listed"] else ("19" if i["current"] else "17")
+            if i["current"] and not i["ads"]:
+                lines["2"] += basis
+            if i["current"]:
+                lines["8"] += i["s179"]
+            if i["listed"]:
+                lines["21"] += row["special_allowance"] + dep
+                rows.append(row)
+                continue
+            lines["14"] += row["special_allowance"]
+        lines[row["form_line"]] += row["depreciation"]
+        rows.append(row)
+    other = lines["14"] + lines["17"] + lines["19"] + lines["21"]
+    amortization = lines["42"] + lines["43"]
+    facts = {"f4562_line2": lines["2"], "f4562_line8": lines["8"], "f4562_other_depreciation": other}
+    return {"rows": rows, "lines": {**lines, "44": amortization}, "mid_quarter": mid_quarter,
+            "amortization": amortization, "facts": facts}
