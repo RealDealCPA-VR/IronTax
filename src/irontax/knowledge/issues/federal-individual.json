@@ -412,6 +412,26 @@
         "1098-T",
         "8863"
       ]
+    },
+    {
+      "id": "fed.ind.premium_tax_credit",
+      "title": "Premium tax credit and advance payments (Form 8962)",
+      "trigger": "received_form_1095a",
+      "targets": [
+        "net_ptc",
+        "excess_aptc_repayment",
+        "tax_line18",
+        "total_tax",
+        "total_payments"
+      ],
+      "keywords": [
+        "premium tax credit",
+        "1095-A",
+        "marketplace",
+        "aptc",
+        "obamacare",
+        "8962"
+      ]
     }
   ],
   "conflicts": [

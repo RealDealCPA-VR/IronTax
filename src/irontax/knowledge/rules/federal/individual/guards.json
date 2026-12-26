@@ -128,37 +128,6 @@
     ]
   },
   {
-    "id": "fed.ind.guard.ptc",
-    "version": "1.0.0",
-    "status": "validated",
-    "kind": "guard",
-    "jurisdiction": "US",
-    "years": [
-      2024,
-      2026
-    ],
-    "title": "Marketplace coverage (premium tax credit reconciliation)",
-    "authorities": [
-      "irc-36b"
-    ],
-    "inputs": {
-      "received_form_1095a": {
-        "type": "bool",
-        "default": false,
-        "assumption": "No marketplace health coverage (Form 1095-A)",
-        "description": "Received Form 1095-A"
-      }
-    },
-    "condition": "received_form_1095a",
-    "provision": "Premium tax credit (Form 8962)",
-    "message": "Reconciliation of advance payments is not computed; tax or refundable credit may be missing.",
-    "todo": "12.9",
-    "affects": [
-      "tax_before_credits",
-      "total_payments"
-    ]
-  },
-  {
     "id": "fed.ind.guard.federal_public_benefit",
     "version": "1.1.0",
     "status": "validated",

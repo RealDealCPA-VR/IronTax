@@ -1,0 +1,71 @@
+[
+  {
+    "id": "fed.ind.form_8962",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Premium tax credit and reconciliation of advance payments (Form 8962 Parts I-III)",
+    "jurisdiction": "US",
+    "years": [2024, 2026],
+    "authorities": ["f8962-2024", "f8962-2025", "f8962-2026", "i8962-2024", "i8962-2025", "i8962-2026", "irc-36b"],
+    "forms": ["Form 8962", "Schedule 3 (Form 1040), line 9", "Schedule 2 (Form 1040), line 1a"],
+    "notes": "Uses the Form 1095-A annual totals (line 33). Full-year coverage with the same amounts every month is line 11; fewer months with the same amounts in each is lines 12-23 (each month min(premium, SLCSP - line 8b), summed). Amounts that change by month, policy allocation and the alternative calculation for year of marriage (Parts IV-V), someone who can be claimed as a dependent, social security benefits (until 12.11) and, from 2026, coverage through an income-based special enrollment period abstain. The applicable figure follows each year's Table 2 (rounded to four places); the poverty lines are the previous year's (Tables 1-1 to 1-3).",
+    "inputs": {
+      "received_form_1095a": {"type": "bool", "default": false, "assumption": "No marketplace health coverage (Form 1095-A)", "description": "You or someone in your tax family was enrolled in a marketplace plan (Form 1095-A received)"},
+      "ptc_tax_family_size": {"type": "count", "description": "Form 8962 line 1: tax family size (you, your spouse if filing jointly, and your dependents)"},
+      "ptc_dependents_magi": {"type": "money", "default": 0, "assumption": "No dependent required to file a return (Form 8962 line 2b is zero)", "description": "Form 8962 line 2b: modified AGI of dependents required to file a return (Worksheet 1-2)"},
+      "ptc_fpl_table": {"type": "enum", "values": ["48_states_dc", "alaska", "hawaii"], "default": "48_states_dc", "assumption": "Lived in the 48 contiguous states or DC (Form 8962 line 4, Table 1-1)", "description": "Form 8962 line 4 table: 48_states_dc, alaska or hawaii (the higher one if you lived in more than one during the year)"},
+      "ptc_annual_premiums": {"type": "money", "description": "Form 1095-A line 33, column A: annual enrollment premiums (all Forms 1095-A added together)"},
+      "ptc_annual_slcsp": {"type": "money", "description": "Form 1095-A line 33, column B: annual applicable SLCSP premium (see the line 11 instructions when there is more than one Form 1095-A)"},
+      "ptc_annual_aptc": {"type": "money", "description": "Form 1095-A line 33, column C: advance payments of the premium tax credit"},
+      "ptc_coverage_months": {"type": "count", "default": 12, "assumption": "Enrolled in the marketplace plan all 12 months", "description": "Number of months of marketplace coverage"},
+      "ptc_same_every_month": {"type": "bool", "default": true, "assumption": "The enrollment premium and SLCSP premium were the same in every month of coverage (Form 1095-A lines 21-32)", "description": "The enrollment premium (column A) and SLCSP premium (column B) on Form 1095-A were the same in every month of coverage"},
+      "ptc_allocation_or_marriage": {"type": "bool", "default": false, "assumption": "No policy amounts shared with another taxpayer and no alternative calculation for year of marriage (Form 8962 line 9 No)", "description": "Form 8962 line 9: allocating policy amounts with another taxpayer or using the alternative calculation for year of marriage"},
+      "ptc_mfs_exception": {"type": "bool", "description": "Married filing separately: Exception 2 applies (victim of domestic abuse or spousal abandonment; Form 8962 box A)"},
+      "ptc_below_100_exception": {"type": "bool", "description": "Household income under 100% of the poverty line, but the Marketplace estimated it at 100% or more when you enrolled and APTC was paid (or, before 2026, a lawfully present alien not eligible for Medicaid because of immigration status)"},
+      "ptc_income_based_sep": {"type": "bool", "default": false, "assumption": "Coverage not enrolled through a special enrollment period based on expected household income (2026 rule)", "description": "From 2026: coverage enrolled through a Marketplace special enrollment period based on expected household income (not a qualifying life event)"},
+      "form_2555_excluded_income": {"type": "money", "description": "Form 2555 lines 45 and 50 (foreign earned income and housing exclusions)"}
+    },
+    "params": {
+      "ptc_fpl": {"authority": ["i8962-2024", "i8962-2025", "i8962-2026"], "by_year": {"2024": {"48_states_dc": {"one": 14580, "each_additional": 5140}, "alaska": {"one": 18210, "each_additional": 6430}, "hawaii": {"one": 16770, "each_additional": 5910}}, "2025": {"48_states_dc": {"one": 15060, "each_additional": 5380}, "alaska": {"one": 18810, "each_additional": 6730}, "hawaii": {"one": 17310, "each_additional": 6190}}, "2026": {"48_states_dc": {"one": 15650, "each_additional": 5500}, "alaska": {"one": 19550, "each_additional": 6880}, "hawaii": {"one": 17990, "each_additional": 6330}}}},
+      "ptc_af": {"authority": ["i8962-2024", "i8962-2025", "i8962-2026"], "by_year": {"2024": {"below": 0, "s1": {"lo": 150, "hi": 200, "a": 0, "b": 0.02}, "s2": {"lo": 200, "hi": 250, "a": 0.02, "b": 0.04}, "s3": {"lo": 250, "hi": 300, "a": 0.04, "b": 0.06}, "s4": {"lo": 300, "hi": 400, "a": 0.06, "b": 0.085}, "s5": {"lo": 400, "hi": 401, "a": 0.085, "b": 0.085}}, "2025": {"below": 0, "s1": {"lo": 150, "hi": 200, "a": 0, "b": 0.02}, "s2": {"lo": 200, "hi": 250, "a": 0.02, "b": 0.04}, "s3": {"lo": 250, "hi": 300, "a": 0.04, "b": 0.06}, "s4": {"lo": 300, "hi": 400, "a": 0.06, "b": 0.085}, "s5": {"lo": 400, "hi": 401, "a": 0.085, "b": 0.085}}, "2026": {"below": 0.021, "s1": {"lo": 133, "hi": 150, "a": 0.0314, "b": 0.0419}, "s2": {"lo": 150, "hi": 200, "a": 0.0419, "b": 0.066}, "s3": {"lo": 200, "hi": 250, "a": 0.066, "b": 0.0844}, "s4": {"lo": 250, "hi": 300, "a": 0.0844, "b": 0.0996}, "s5": {"lo": 300, "hi": 401, "a": 0.0996, "b": 0.0996}}}},
+      "ptc_cliff_400": {"authority": ["i8962-2024", "i8962-2025", "i8962-2026"], "by_year": {"2024": false, "2025": false, "2026": true}},
+      "ptc_cap_applies": {"authority": ["f8962-2024", "f8962-2025", "f8962-2026", "i8962-2024", "i8962-2025", "i8962-2026"], "by_year": {"2024": true, "2025": true, "2026": false}},
+      "ptc_cap": {"authority": ["i8962-2024", "i8962-2025", "i8962-2026"], "by_year": {"2024": {"single": {"lt200": 375, "lt300": 950, "lt400": 1575}, "other": {"lt200": 750, "lt300": 1900, "lt400": 3150}}, "2025": {"single": {"lt200": 375, "lt300": 975, "lt400": 1625}, "other": {"lt200": 750, "lt300": 1950, "lt400": 3250}}, "2026": {}}}
+    },
+    "steps": [
+      {"name": "ptc_supported", "expr": "(ptc_form_1095a or unsupported('Form 8962 line 1: tax family size must be at least 1')) and (unsupported('Form 8962 Parts IV-V (allocation of policy amounts, alternative calculation for year of marriage) are not implemented') if ptc_allocation_or_marriage else (unsupported('Form 8962 lines 12-23 with amounts that change from month to month are not implemented') if not ptc_same_every_month else (unsupported('The premium tax credit for someone who can be claimed as a dependent is not implemented') if can_be_claimed_as_dependent else (unsupported('Coverage through an income-based special enrollment period (2026) is not implemented') if ptc_cliff_400 and ptc_income_based_sep else (unsupported('Modified AGI with social security benefits (Worksheet 1-1 line 4) waits on taxable social security, TODO 12.11') if social_security_benefits > 0 else True)))))", "authority": ["i8962-2024", "i8962-2025", "i8962-2026"]},
+      {"name": "ptc_form_1095a", "expr": "every(ptc_tax_family_size >= 1, ptc_annual_premiums >= 0, ptc_annual_slcsp >= 0, ptc_annual_aptc >= 0)", "line": "Form 8962 line 1 and Form 1095-A line 33 (asked together)"},
+      {"name": "ptc_line2a", "expr": "agi + tax_exempt_interest + (form_2555_excluded_income if files_form_2555 else 0) if ptc_supported else 0", "line": "Form 8962, line 2a (Worksheet 1-1)", "authority": ["i8962-2024", "i8962-2025", "i8962-2026"]},
+      {"name": "ptc_line3", "expr": "ptc_line2a + ptc_dependents_magi", "line": "Form 8962, line 3"},
+      {"name": "ptc_line4", "expr": "ptc_fpl[ptc_fpl_table]['one'] + ptc_fpl[ptc_fpl_table]['each_additional'] * (ptc_tax_family_size - 1)", "line": "Form 8962, line 4 (Tables 1-1 to 1-3)", "authority": ["i8962-2024", "i8962-2025", "i8962-2026"]},
+      {"name": "ptc_line5", "expr": "401 if ptc_line3 > ptc_line4 * 4 else floor_to(ptc_line3 / ptc_line4 * 100, 1)", "line": "Form 8962, line 5 (Worksheet 2)", "authority": ["i8962-2024", "i8962-2025", "i8962-2026"]},
+      {"name": "ptc_applicable", "expr": "not ((filing_status == 'mfs' and not ptc_mfs_exception) or (ptc_line5 < 100 and not ptc_below_100_exception) or (ptc_cliff_400 and ptc_line5 > 400))", "line": "Applicable taxpayer (instructions, Who can take the PTC)", "authority": ["i8962-2024", "i8962-2025", "i8962-2026", "irc-36b"]},
+      {"name": "ptc_segment", "expr": "'s1' if ptc_line5 < ptc_af['s2']['lo'] else ('s2' if ptc_line5 < ptc_af['s3']['lo'] else ('s3' if ptc_line5 < ptc_af['s4']['lo'] else ('s4' if ptc_line5 < ptc_af['s5']['lo'] else 's5')))"},
+      {"name": "ptc_line7", "expr": "ptc_af['below'] if ptc_line5 < ptc_af['s1']['lo'] else round_to(ptc_af[ptc_segment]['a'] + (min(ptc_line5, ptc_af[ptc_segment]['hi']) - ptc_af[ptc_segment]['lo']) / (ptc_af[ptc_segment]['hi'] - ptc_af[ptc_segment]['lo']) * (ptc_af[ptc_segment]['b'] - ptc_af[ptc_segment]['a']), 4)", "line": "Form 8962, line 7 (Table 2)", "authority": ["i8962-2024", "i8962-2025", "i8962-2026"]},
+      {"name": "ptc_line8a", "expr": "round_dollar(ptc_line3 * ptc_line7)", "line": "Form 8962, line 8a", "authority": ["f8962-2024", "f8962-2025", "f8962-2026"]},
+      {"name": "ptc_line8b", "expr": "round_dollar(ptc_line8a / 12)", "line": "Form 8962, line 8b", "authority": ["f8962-2024", "f8962-2025", "f8962-2026"]},
+      {"name": "ptc_line24", "expr": "0 if not ptc_applicable else (min(ptc_annual_premiums, max(0, ptc_annual_slcsp - ptc_line8a)) if ptc_coverage_months >= 12 else min(ptc_annual_premiums, max(0, ptc_annual_slcsp - ptc_coverage_months * ptc_line8b)))", "line": "Form 8962, line 11 or lines 12-23, column (e); line 24", "authority": ["f8962-2024", "f8962-2025", "f8962-2026", "i8962-2024", "i8962-2025", "i8962-2026"]},
+      {"name": "net_ptc", "expr": "max(0, ptc_line24 - ptc_annual_aptc) if received_form_1095a else 0", "line": "Form 8962, line 26; Schedule 3, line 9", "authority": ["f8962-2024", "f8962-2025", "f8962-2026"]},
+      {"name": "ptc_line27", "expr": "max(0, ptc_annual_aptc - ptc_line24) if received_form_1095a else 0", "line": "Form 8962, line 27", "authority": ["f8962-2024", "f8962-2025", "f8962-2026"]},
+      {"name": "excess_aptc_repayment", "expr": "0 if ptc_line27 == 0 else (min(ptc_line27, ptc_cap['single' if filing_status == 'single' else 'other']['lt200' if ptc_line5 < 200 else ('lt300' if ptc_line5 < 300 else 'lt400')]) if ptc_cap_applies and ptc_line5 < 400 else ptc_line27)", "line": "Form 8962, lines 28-29 (Table 5; from 2026 line 27 in full); Schedule 2, line 1a", "authority": ["f8962-2024", "f8962-2025", "f8962-2026", "i8962-2024", "i8962-2025", "i8962-2026"]}
+    ],
+    "outputs": ["net_ptc", "excess_aptc_repayment"]
+  },
+  {
+    "id": "fed.ind.form_1040_line_18",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Tax before credits: Form 1040 lines 16-18",
+    "jurisdiction": "US",
+    "years": [2024, 2026],
+    "authorities": ["f8962-2024", "f8962-2025", "f8962-2026"],
+    "forms": ["Form 1040, lines 16-18", "Schedule 2 (Form 1040), lines 1a and 3"],
+    "notes": "Line 17 is Schedule 2 line 3: the excess advance premium tax credit repayment (computed) plus the alternative minimum tax (not computed; a coverage guard flags it). The credit limit worksheets start from line 18.",
+    "steps": [
+      {"name": "tax_line18", "expr": "regular_tax + excess_aptc_repayment", "line": "Form 1040, line 18", "authority": ["f8962-2024", "f8962-2025", "f8962-2026"]}
+    ],
+    "outputs": ["tax_line18"]
+  }
+]

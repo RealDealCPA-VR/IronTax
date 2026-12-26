@@ -172,8 +172,11 @@ Global acceptance rules (apply to every task):
 - [x] 12.8 ACTC Part II-B (three or more children)
   (lines 21-26 with the Additional Medicare Tax and RRTA Tax Worksheet lines 1-7; tier 1 RRTA taxes abstain;
   bona fide residents of Puerto Rico are not modeled)
-- [ ] 12.9 Education credits, dependent care credit, saver's credit, premium tax credit
-  (done: saver's credit, Form 8880; dependent care, Form 2441 with Part III benefits; education credits, Form 8863. Still open: Form 8962)
+- [x] 12.9 Education credits, dependent care credit, saver's credit, premium tax credit
+  (Forms 8880, 2441 with Part III benefits, 8863 with a per-student Part III, and 8962 for 2024–2026, in Schedule 3
+  order against Form 1040 line 18. Abstain: Form 2441 Part III for benefits from your own business or married filing
+  separately; Form 8962 Parts IV-V, amounts that change by month, a filer who can be claimed as a dependent, social
+  security benefits until 12.11, and the 2026 income-based special enrollment period)
 - [ ] 12.10 Retirement: IRA deduction phaseouts, SEP/SIMPLE/solo 401(k), RMDs, early-distribution penalty
 - [ ] 12.11 Social Security benefits taxability worksheet
 - [ ] 12.12 AMT (Form 6251)
@@ -335,3 +338,10 @@ Global acceptance rules (apply to every task):
   (Form 1040 line 29, barred under 24 when asked), the $10,000 lifetime learning limit and the Credit Limit
   Worksheet, after the dependent care credit and before the saver's credit. Married filing separately, nonresident
   aliens, someone else's dependent and (2026) no valid SSN get no credit. 146/146 benchmark cases; 325 tests pass.
+- **2026-12-26 (premium tax credit; 12.9 done):** Form 8962 for 2024–2026 from the Form 1095-A line 33 totals: modified
+  AGI (Worksheet 1-1), the previous year's poverty lines (Tables 1-1 to 1-3), line 5 with its decimals dropped, the
+  applicable figure (tests check every row of each year's Table 2 and Tables 1-1 to 1-3 in the stored instructions),
+  line 11 or uniform months on lines 12-23, net PTC to Schedule 3 line 9 and total payments, and the excess advance
+  payment (Table 5 cap in 2024–2025; in full, and no PTC above 400%, from 2026) to Schedule 2 line 1a. New
+  `fed.ind.form_1040_line_18` carries it into line 18, which the credit limit worksheets now start from. The PTC
+  guard is gone. 153/153 benchmark cases; 341 tests pass.

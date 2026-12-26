@@ -1474,5 +1474,77 @@
   "text_sha256": "e05e2ecc50dd33f08188b769ab15c43ebe727d824b496e1b443c140b4ead5e88",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8962-2024",
+  "title": "2024 Form 8962, Premium Tax Credit (PTC)",
+  "url": "https://www.irs.gov/pub/irs-prior/f8962--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "9a422c51981856da15154e1dea3666179ff2e1d3ab2400884a545a841392b356",
+  "original_bytes": 117814,
+  "file": "irs-f8962-2024.txt",
+  "text_sha256": "91fa12e4d9451bf3687bbadd3ecd273e710a0d16ff49569b89126cbd990c452c",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8962-2024",
+  "title": "2024 Instructions for Form 8962",
+  "url": "https://www.irs.gov/pub/irs-prior/i8962--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "c7aade0f20fe7e32a2a34e6af6d30288f563bc46efc43a682626134e48b899b9",
+  "original_bytes": 396780,
+  "file": "irs-i8962-2024.txt",
+  "text_sha256": "3c0a4f3a5b4562d099dca7592a23496a2e28c9603b5cc4a46b118a7f22c14735",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8962-2025",
+  "title": "2025 Form 8962, Premium Tax Credit (PTC)",
+  "url": "https://www.irs.gov/pub/irs-prior/f8962--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "dc7d2c6b566cac66badae721e2ce47ac47bb4e8b71aafb01721ff7368d803099",
+  "original_bytes": 117715,
+  "file": "irs-f8962-2025.txt",
+  "text_sha256": "5b02755c8b4e285404941798a1eb2a6b63ea9eb6897b672f432fe40bb126bfa5",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8962-2025",
+  "title": "2025 Instructions for Form 8962",
+  "url": "https://www.irs.gov/pub/irs-prior/i8962--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "f4ac86ada178e8aaaf98124b3450cad0cd5d84f7b16bcadd2dd47910e07bf9a2",
+  "original_bytes": 402164,
+  "file": "irs-i8962-2025.txt",
+  "text_sha256": "c0cc1b0ed1a01aee4be5224dee149e646c6f167b8ec89c17a61382365e206064",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8962-2026-draft",
+  "title": "2026 Form 8962 (IRS early-release DRAFT, not for filing)",
+  "url": "https://www.irs.gov/pub/irs-dft/f8962--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "5b692171ee43a4596eabfcaad83bea920e6356c492656a1648f2aaf018cd1d35",
+  "original_bytes": 226489,
+  "file": "irs-f8962-2026-draft.txt",
+  "text_sha256": "ee1304aafdaa86e6735589d8440977af970c3b76cfc8c75c8b4433af15363b5b",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8962-2026-draft",
+  "title": "2026 Instructions for Form 8962 (IRS early-release DRAFT, not for filing)",
+  "url": "https://www.irs.gov/pub/irs-dft/i8962--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "06eb732540186302b2146e0ac61d86e39e4c9d28dc8b05969043e940797459fe",
+  "original_bytes": 582503,
+  "file": "irs-i8962-2026-draft.txt",
+  "text_sha256": "94eadf1591864900c096e0f0765b1ed27f49372daf25b9cc376b87aec4e6ceaf",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

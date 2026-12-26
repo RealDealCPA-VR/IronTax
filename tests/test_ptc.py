@@ -1,0 +1,130 @@
+"""Premium tax credit (TODO 12.9): Form 8962 Parts I-III (fed.ind.form_8962) and Form 1040 line 18.
+
+The applicable figure and the poverty lines are checked row by row against the tables in the stored instructions
+(irs-i8962-*), parsed here independently of the rule's parameters. Hand-worked amounts follow the stored Forms 8962;
+the ptc-* benchmark cases carry the same derivations.
+"""
+import re
+from decimal import Decimal
+from pathlib import Path
+
+import pytest
+
+from irontax.engine import evaluate
+
+SOURCES = Path(__file__).resolve().parents[1] / "src" / "irontax" / "knowledge" / "sources"
+SRC = {2024: "irs-i8962-2024.txt", 2025: "irs-i8962-2025.txt", 2026: "irs-i8962-2026-draft.txt"}
+M = {"received_form_1095a": True}
+T = ["net_ptc", "excess_aptc_repayment", "tax_line18", "total_tax", "total_payments"]
+
+
+def run(kb, year, facts, targets=T):
+    return evaluate(kb.registry, year, facts, list(targets))
+
+
+def trace(r):
+    return {s["step"]: s["result"] for s in r.to_dict()["trace"]}
+
+
+def table2(year):
+    t = (SOURCES / SRC[year]).read_text(encoding="utf-8")
+    i = t.index("Table 2. Applicable Figure", t.index("Line 7"))
+    rows = re.findall(r"(?<!than )\b(\d{3}) (0\.\d{4})\b", t[i:t.index("Line 8a", i)])
+    return {int(a): Decimal(b) for a, b in rows}
+
+
+def poverty_tables(year):
+    t = (SOURCES / SRC[year]).read_text(encoding="utf-8")
+    out = {}
+    for name, key in (("Table 1-1.", "48_states_dc"), ("Table 1-2.", "alaska"), ("Table 1-3.", "hawaii")):
+        i = t.index(name, t.index("Line 4"))
+        rows = re.findall(r"^([1-8]) \$([\d,]+)$", t[i:i + 600], re.M)
+        out[key] = {int(n): int(v.replace(",", "")) for n, v in rows}
+    return out
+
+
+@pytest.mark.parametrize("year", [2024, 2025, 2026])
+def test_applicable_figure_matches_every_row_of_table_2(kb, year):
+    rows = table2(year)
+    assert len(rows) >= (250 if year < 2026 else 160)
+    fpl = 100 * {2024: 14580, 2025: 15060, 2026: 15650}[year]
+    for pct, figure in rows.items():
+        r = run(kb, year, {"filing_status": "single", "wages": Decimal(fpl * pct) / 10000, **M, "ptc_tax_family_size": 1,
+                           "ptc_annual_premiums": 0, "ptc_annual_slcsp": 0, "ptc_annual_aptc": 0}, ["net_ptc"])
+        tr = trace(r)
+        assert tr["ptc_line5"] == pct
+        assert Decimal(str(tr["ptc_line7"])) == figure, (year, pct)
+
+
+@pytest.mark.parametrize("year", [2024, 2025, 2026])
+def test_poverty_line_matches_tables_1_1_to_1_3(kb, year):
+    for table, rows in poverty_tables(year).items():
+        assert len(rows) >= 5
+        for size, amount in rows.items():
+            r = run(kb, year, {"filing_status": "single", "wages": 1000000, **M, "ptc_tax_family_size": size,
+                               "ptc_fpl_table": table, "ptc_annual_premiums": 0, "ptc_annual_slcsp": 0,
+                               "ptc_annual_aptc": 0}, ["net_ptc"])
+            assert trace(r)["ptc_line4"] == amount, (year, table, size)
+
+
+def test_hand_worked_annual(kb):
+    r = run(kb, 2025, {"filing_status": "single", "wages": 30000, **M, "ptc_tax_family_size": 1,
+                       "ptc_annual_premiums": 6000, "ptc_annual_slcsp": 7200, "ptc_annual_aptc": 5000})
+    assert r.values["net_ptc"] == 1000 and r.values["total_payments"] == 1000 and r.values["total_tax"] == 1475
+    r = run(kb, 2024, {"filing_status": "mfj", "wages": 60000, **M, "ptc_tax_family_size": 4,
+                       "ptc_annual_premiums": 14400, "ptc_annual_slcsp": 15600, "ptc_annual_aptc": 13000})
+    assert r.values["net_ptc"] == 1400
+
+
+def test_repayment_limit_and_its_2026_repeal(kb):
+    base = {"filing_status": "single", "wages": 50000, **M, "ptc_tax_family_size": 1, "ptc_annual_premiums": 7000,
+            "ptc_annual_slcsp": 7000, "ptc_annual_aptc": 6000}
+    r = run(kb, 2025, base)
+    assert r.values["excess_aptc_repayment"] == 1625 and r.values["tax_line18"] == 3875 + 1625
+    r = run(kb, 2024, base)
+    assert r.values["excess_aptc_repayment"] == 1575
+    r = run(kb, 2026, base)  # 50,000 / 15,650 = 319%: .0996 x 50,000 = 4,980; PTC 2,020; excess 3,980 in full
+    assert r.values["excess_aptc_repayment"] == 3980
+
+
+def test_400_percent_cliff_returns_in_2026(kb):
+    base = {"filing_status": "single", "wages": 70000, **M, "ptc_tax_family_size": 1, "ptc_annual_premiums": 7000,
+            "ptc_annual_slcsp": 7000, "ptc_annual_aptc": 3000}
+    assert run(kb, 2026, base).values["excess_aptc_repayment"] == 3000
+    r = run(kb, 2025, base)  # 401: .085 x 70,000 = 5,950; PTC 1,050; excess 1,950, no limit at 400 or more
+    assert r.values["excess_aptc_repayment"] == 1950
+
+
+def test_part_year_uniform_months(kb):
+    r = run(kb, 2026, {"filing_status": "single", "wages": 40000, **M, "ptc_tax_family_size": 1,
+                       "ptc_annual_premiums": 6000, "ptc_annual_slcsp": 6600, "ptc_annual_aptc": 4000,
+                       "ptc_coverage_months": 6})
+    assert r.values["net_ptc"] == 884  # 6 x min(1,000, 1,100 - 286)
+
+
+def test_not_an_applicable_taxpayer(kb):
+    base = {"wages": 40000, **M, "ptc_tax_family_size": 1, "ptc_annual_premiums": 6000, "ptc_annual_slcsp": 6000,
+            "ptc_annual_aptc": 2500}
+    r = run(kb, 2024, {**base, "filing_status": "mfs"})
+    assert "ptc_mfs_exception" in r.missing
+    r = run(kb, 2024, {**base, "filing_status": "mfs", "ptc_mfs_exception": False})
+    assert r.values["net_ptc"] == 0 and r.values["excess_aptc_repayment"] == 1900
+    r = run(kb, 2025, {**base, "filing_status": "single", "wages": 10000})
+    assert "ptc_below_100_exception" in r.missing
+    r = run(kb, 2025, {**base, "filing_status": "single", "wages": 10000, "ptc_below_100_exception": True})
+    assert r.values["net_ptc"] == 3500  # applicable figure 0: PTC = premiums 6,000; APTC 2,500
+
+
+@pytest.mark.parametrize("extra,msg", [({"ptc_allocation_or_marriage": True}, "Parts IV-V"),
+                                       ({"ptc_same_every_month": False}, "month to month"),
+                                       ({"can_be_claimed_as_dependent": True}, "dependent"),
+                                       ({"social_security_benefits": 5000}, "12.11")])
+def test_abstains_where_not_implemented(kb, extra, msg):
+    r = run(kb, 2025, {"filing_status": "single", "wages": 40000, **M, "ptc_tax_family_size": 1,
+                       "ptc_annual_premiums": 6000, "ptc_annual_slcsp": 6000, "ptc_annual_aptc": 2500, **extra})
+    assert r.abstained and msg in " ".join(str(v) for v in r.abstained.values())
+
+
+def test_no_marketplace_coverage_asks_nothing(kb):
+    r = run(kb, 2025, {"filing_status": "single", "wages": 40000})
+    assert r.values["net_ptc"] == 0 and r.values["excess_aptc_repayment"] == 0 and not r.missing

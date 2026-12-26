@@ -1139,6 +1139,76 @@
         "kind": "worked",
         "derivation": "From 2026 you must have a valid SSN to claim an education credit (i8863-2026 draft, Identification requirement); with education expenses and no answer, IronTax must ask."
       }
+    },
+    {
+      "id": "ptc-400-percent-cliff-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 70000,
+        "received_form_1095a": true,
+        "ptc_tax_family_size": 1,
+        "ptc_annual_premiums": 7000,
+        "ptc_annual_slcsp": 7000,
+        "ptc_annual_aptc": 3000
+      },
+      "expect": {
+        "values": {
+          "net_ptc": 0,
+          "excess_aptc_repayment": 3000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2026 Instructions for Form 8962 (draft), What's New: household income over 400% of the poverty line means no PTC, and the repayment limitation is eliminated. Line 5: 70,000 is more than 4 x 15,650 = 62,600, so 401; line 24 = 0; line 27 = 3,000, repaid in full (Schedule 2 line 1a)."
+      }
+    },
+    {
+      "id": "ptc-part-year-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 40000,
+        "received_form_1095a": true,
+        "ptc_tax_family_size": 1,
+        "ptc_annual_premiums": 6000,
+        "ptc_annual_slcsp": 6600,
+        "ptc_annual_aptc": 4000,
+        "ptc_coverage_months": 6
+      },
+      "expect": {
+        "values": {
+          "net_ptc": 884
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8962 (2026 draft): six months of coverage at 1,000 premium and 1,100 SLCSP a month. Line 5 = 40,000 / 15,650 = 255; line 7 = 0.0859 (Table 2, 2026 draft); line 8a = 3,436; line 8b = 286. Each month: (d) 1,100 - 286 = 814, (e) 814; line 24 = 6 x 814 = 4,884; line 25 = 4,000; line 26 = 884."
+      }
+    },
+    {
+      "id": "ptc-asks-form-1095a-amounts-2026",
+      "category": "missing",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 40000,
+        "received_form_1095a": true
+      },
+      "expect": {
+        "missing": [
+          "ptc_annual_aptc",
+          "ptc_annual_premiums",
+          "ptc_annual_slcsp",
+          "ptc_tax_family_size"
+        ]
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "With marketplace coverage, Form 8962 needs the tax family size (line 1) and the Form 1095-A line 33 amounts (columns A, B and C); IronTax must ask for them."
+      }
     }
   ]
 }

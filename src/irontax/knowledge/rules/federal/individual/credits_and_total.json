@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.child_tax_credit",
-    "version": "1.2.1",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Child tax credit, credit for other dependents, additional child tax credit (Schedule 8812 Parts I, II-A and II-B)",
@@ -240,7 +240,7 @@
       },
       {
         "name": "line13",
-        "expr": "max(0, regular_tax - schedule3_nonrefundable_credits - schedule3_computed_credits)",
+        "expr": "max(0, tax_line18 - schedule3_nonrefundable_credits - schedule3_computed_credits)",
         "line": "Schedule 8812, line 13 (Credit Limit Worksheet A)"
       },
       {
@@ -815,7 +815,7 @@
   },
   {
     "id": "fed.ind.total_tax",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total tax, payments, refund or amount owed (Form 1040 lines 18-37)",
@@ -841,7 +841,7 @@
     "timing": [
       "Form 1040 is due April 15 after the tax year unless extended (calendar-year individual): April 15, 2025 for 2024, April 15, 2026 for 2025, April 15, 2027 for 2026"
     ],
-    "notes": "Line 17 (Schedule 2 line 3: AMT, excess advance premium tax credit) is not computed; coverage guards flag both. For 2026: total tax is line 24a; line 24b (the Form 1062 installment of tax on a sale of farmland to a qualified farmer, an election) is not modeled, so line 24c equals line 24a, and guard fed.ind.guard.form_1062 flags it; line 32b (Schedule 3-A, the refunded part of the EIC, ACTC, refundable AOTC and refundable adoption credit that is not received) is taken as zero and flagged by guard fed.ind.guard.federal_public_benefit.",
+    "notes": "Line 18 comes from fed.ind.form_1040_line_18 (the excess advance premium tax credit repayment is computed; the AMT is not, and a coverage guard flags it). For 2026: total tax is line 24a; line 24b (the Form 1062 installment of tax on a sale of farmland to a qualified farmer, an election) is not modeled, so line 24c equals line 24a, and guard fed.ind.guard.form_1062 flags it; line 32b (Schedule 3-A, the refunded part of the EIC, ACTC, refundable AOTC and refundable adoption credit that is not received) is taken as zero and flagged by guard fed.ind.guard.federal_public_benefit.",
     "inputs": {
       "other_taxes": {
         "type": "money",
@@ -865,13 +865,13 @@
         "type": "money",
         "default": 0,
         "assumption": "No other refundable credits (Form 1040 lines 30 and 31)",
-        "description": "Form 1040 lines 30 (from 2025) and 31 (Schedule 3 line 15), already determined by the preparer. The refundable American opportunity credit (line 29) is computed from Form 8863; do not include it"
+        "description": "Form 1040 lines 30 (from 2025) and 31 (Schedule 3 line 15), already determined by the preparer, less the net premium tax credit (Schedule 3 line 9), which IronTax computes from Form 8962. The refundable American opportunity credit (line 29) is computed from Form 8863; do not include it"
       }
     },
     "steps": [
       {
         "name": "tax_before_credits",
-        "expr": "regular_tax",
+        "expr": "tax_line18",
         "line": "Form 1040, line 18"
       },
       {
@@ -904,7 +904,7 @@
       },
       {
         "name": "total_payments",
-        "expr": "federal_withholding + additional_medicare_withholding + estimated_payments + earned_income_credit + additional_child_tax_credit + refundable_aotc + other_refundable_credits",
+        "expr": "federal_withholding + additional_medicare_withholding + estimated_payments + earned_income_credit + additional_child_tax_credit + refundable_aotc + net_ptc + other_refundable_credits",
         "line": "Form 1040, line 33 (lines 25d, 26, 27/27a, 28, 29, 30, 31; 2026: line 32c with line 32b taken as zero)"
       },
       {

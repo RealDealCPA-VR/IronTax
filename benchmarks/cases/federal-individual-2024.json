@@ -1219,6 +1219,56 @@
         "kind": "worked",
         "derivation": "Form 8863 (2024), one student with $3,000 of expenses: line 27 = 3,000; line 28 = 1,000; line 29 = 250; line 30 = 2,250 = line 1. Line 2 = 180,000; line 3 = 170,000; line 4 = 10,000; line 5 = 20,000; line 6 = 0.500; line 7 = 1,125; line 8 = 450 (40%); line 9 = 675. Credit Limit Worksheet: tax on 140,800 (170,000 - 29,200) by the 2024 Tax Computation Worksheet, married filing jointly: 140,800 x 22% - 9,894 = 21,082; line 7 = 675. Total tax 21,082 - 675 = 20,407."
       }
+    },
+    {
+      "id": "ptc-mfj-family-of-four-2024",
+      "category": "edge",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 60000,
+        "received_form_1095a": true,
+        "ptc_tax_family_size": 4,
+        "ptc_annual_premiums": 14400,
+        "ptc_annual_slcsp": 15600,
+        "ptc_annual_aptc": 13000
+      },
+      "expect": {
+        "values": {
+          "net_ptc": 1400,
+          "total_payments": 1400,
+          "total_tax": 3235
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8962 (2024): line 3 = 60,000; line 4 = 30,000 (Table 1-1, family of 4); line 5 = 200; line 7 = 0.0200 (Table 2); line 8a = 1,200. Line 11: (a) 14,400, (b) 15,600, (c) 1,200, (d) 14,400, (e) 14,400, (f) 13,000. Line 24 = 14,400; line 25 = 13,000; line 26 = 1,400 (Schedule 3 line 9). Tax on 30,800 (60,000 - 29,200), Tax Table row 30,800-30,850 married filing jointly = 3,235 (irs-i1040gi-2024-raw)."
+      }
+    },
+    {
+      "id": "ptc-mfs-without-exception-2024",
+      "category": "edge",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "mfs",
+        "wages": 40000,
+        "received_form_1095a": true,
+        "ptc_tax_family_size": 1,
+        "ptc_annual_premiums": 6000,
+        "ptc_annual_slcsp": 6000,
+        "ptc_annual_aptc": 2500,
+        "ptc_mfs_exception": false
+      },
+      "expect": {
+        "values": {
+          "net_ptc": 0,
+          "excess_aptc_repayment": 1900
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8962 (2024): married filing separately without Exception 2, so no PTC; only column (f) is completed (line 11 instructions). Line 5 = 40,000 / 14,580 = 274; line 24 = 0; line 25 = 2,500; line 27 = 2,500; line 28 = 1,900 (Table 5, at least 200 but less than 300, any other filing status); line 29 = 1,900."
+      }
     }
   ]
 }
