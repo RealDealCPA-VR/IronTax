@@ -206,13 +206,16 @@ Global acceptance rules (apply to every task):
   footnote; the exclusions added back to the modified AGI of Schedule 8812, Form 8863, Form 8962, Schedule 1-A and
   the Form 8960 MAGI Worksheet. Form 2555 itself (the exclusion amounts) is a preparer input. Abstains: the
   Schedule D Tax Worksheet, Form 8615, and the AMT when line 6 is above zero (the AMT's own worksheet))
-- [ ] 12.16 Other Form 1040 line 16 taxes (Form 8814, Form 4972, section 962, education credit recapture, Form 8621)
-  (part 1 done: Form 8814 for one child, lines 1a-15, with line 9 on Form 1040 lines 3a and 3b, line 10 on line 7
+- [x] 12.16 Other Form 1040 line 16 taxes (Form 8814, Form 4972, section 962, education credit recapture, Form 8621)
+  (part 1: Form 8814 for one child, lines 1a-15, with line 9 on Form 1040 lines 3a and 3b, line 10 on line 7
   or Schedule D line 13, line 12 on Schedule 1 line 8z and in net investment income, and line 15 in the new
   Form 1040 line 16 total that Form 6251 line 10 and line 18 use. Abstains: more than one Form 8814, line 4 at the
   gross income limit, line 10 with a stated capital loss, and Alaska Permanent Fund dividends when the NIIT applies;
-  part 2 done: Form 4972 for one recipient, Parts II and III with the Tax Rate Schedule, on line 16 and subtracted on
-  Form 6251 line 10; multiple recipients abstain)
+  part 2: Form 4972 for one recipient, Parts II and III with the Tax Rate Schedule, on line 16 and subtracted on
+  Form 6251 line 10; multiple recipients abstain; part 3: the box 3 taxes the line 16 instructions have the
+  preparer figure on other forms or statements (section 962 net of Form 1118, education credit recapture, Form 8621
+  line 16e, Form 8978 line 14, section 965(i)) are taken as stated behind one question and added to line 16; a
+  negative Form 8978 line 14 (Schedule 3 line 6l) abstains)
 - [ ] 12.17 Pub. 596 Worksheet 1 (EIC investment income with rents, royalties, passive activities, Form 8814, Form 4797)
 - [ ] 12.18 Schedule 3-A (2026): federal public benefit — the refunded part of the EIC, ACTC, refundable AOTC and
   refundable adoption credit (Form 1040 line 32b); a guard flags it until the final form is published
@@ -427,3 +430,6 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (Form 4972, 12.16 part 2):** the tax on lump-sum distributions from the stored 2024, 2025 and 2026
   Form 4972 (the instructions are in the form). The Tax Rate Schedule is stored as rates and a test checks it
   against every printed base amount. 223/223 benchmark cases; 476 tests pass.
+- **2026-12-26 (other line 16 taxes, 12.16 done):** section 962, education credit recapture, Form 8621 line 16e,
+  Form 8978 line 14 and section 965(i) on line 16 box 3, quoted from the stored Form 1040 instructions for each
+  year. 225/225 benchmark cases; 480 tests pass.

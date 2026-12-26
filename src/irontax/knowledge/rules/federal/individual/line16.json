@@ -615,7 +615,7 @@
   },
   {
     "id": "fed.ind.form_1040_line_16",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Form 1040 line 16: the tax on taxable income plus the other line 16 taxes",
@@ -632,12 +632,49 @@
     "forms": [
       "Form 1040"
     ],
-    "notes": "regular_tax is the tax on taxable income (Tax Table, Tax Computation Worksheet, QDCG, Foreign Earned Income Tax Worksheet or Form 8615); tax_line16 adds the Form 8814 and Form 4972 taxes.",
-    "inputs": {},
+    "notes": "regular_tax is the tax on taxable income (Tax Table, Tax Computation Worksheet, QDCG, Foreign Earned Income Tax Worksheet or Form 8615); tax_line16 adds the Form 8814 and Form 4972 taxes, which IronTax computes, and the box 3 taxes, which the line 16 instructions have the preparer figure on other forms or statements (section 962 with Form 1118, education credit recapture, Form 8621 line 16e, Form 8978 line 14, section 965(i)) and which IronTax takes as stated.",
+    "inputs": {
+      "has_other_line16_taxes": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No other Form 1040 line 16 taxes (section 962, education credit recapture, Form 8621, Form 8978, section 965(i))",
+        "description": "Any tax entered with box 3 on Form 1040 line 16: section 962, education credit recapture (ECR), Form 8621 line 16e (1291TAX), Form 8978 line 14 or a section 965(i) triggering event (965INC)"
+      },
+      "section_962_tax": {
+        "type": "money",
+        "description": "Tax with respect to a section 962 election, reduced by the foreign tax credit claimed on Form 1118 (the attached statement)"
+      },
+      "education_credit_recapture": {
+        "type": "money",
+        "description": "Recapture of an education credit claimed in an earlier year (Form 8863 instructions and Pub. 970: the credit claimed less the credit refigured with the refund or tax-free assistance)"
+      },
+      "form_8621_line16e_tax": {
+        "type": "money",
+        "description": "Tax from Form 8621 line 16e (section 1291 fund)"
+      },
+      "form_8978_line14": {
+        "type": "money",
+        "description": "Form 8978 line 14: partner's additional reporting year tax (a negative amount is a Schedule 3 line 6l credit)"
+      },
+      "section_965i_tax": {
+        "type": "money",
+        "description": "Triggered deferred net 965 tax liability (section 965(i) triggering event without a transfer agreement)"
+      }
+    },
     "steps": [
       {
+        "name": "line16_box3_taxes",
+        "expr": "0 if not has_other_line16_taxes else section_962_tax + education_credit_recapture + form_8621_line16e_tax + form_8978_line14 + section_965i_tax + (0 if form_8978_line14 >= 0 else unsupported('A negative Form 8978 line 14 (a Schedule 3 line 6l credit) is not implemented'))",
+        "line": "Form 1040, line 16, box 3 (962, ECR, 1291TAX, Form 8978, 965INC)",
+        "authority": [
+          "i1040gi-2024-16",
+          "i1040gi-2025-16",
+          "i1040gi-2026-16"
+        ]
+      },
+      {
         "name": "tax_line16",
-        "expr": "regular_tax + form_8814_tax + form_4972_tax",
+        "expr": "regular_tax + form_8814_tax + form_4972_tax + line16_box3_taxes",
         "line": "Form 1040, line 16",
         "authority": [
           "i1040gi-2024-16",
@@ -647,7 +684,8 @@
       }
     ],
     "outputs": [
-      "tax_line16"
+      "tax_line16",
+      "line16_box3_taxes"
     ]
   }
 ]

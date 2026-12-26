@@ -1523,6 +1523,31 @@
         "kind": "worked",
         "derivation": "Form 4972 (2026) Part II: line 7 = 10,000 x 20% = 2,000; no Part III. Taxable income 40,000 - 16,100 = 23,900; 2026 Tax Table (draft), single, 23,900-23,950 = 2,623. Line 16 = 4,623."
       }
+    },
+    {
+      "id": "other-line16-negative-8978-abstains-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 40000,
+        "has_other_line16_taxes": true,
+        "section_962_tax": 1000,
+        "education_credit_recapture": 500,
+        "form_8621_line16e_tax": 300,
+        "form_8978_line14": -200,
+        "section_965i_tax": 0
+      },
+      "expect": {
+        "abstain": [
+          "tax_line16",
+          "total_tax"
+        ]
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 1040 (2026 draft) line 16 instructions: if the amount on Form 8978 line 14 is negative, see the instructions for Schedule 3 line 6l; that credit is not implemented."
+      }
     }
   ]
 }
