@@ -65,7 +65,7 @@
     },
     "steps": [
       {"name": "standard_side", "expr": "standard_deduction + (nonitemizer_charitable_deduction if form_has_line_12f else 0)", "line": "Form 1040, line 12 (2026: lines 12e and 12f)", "authority": ["f1040-2024", "f1040-2025", "f1040-2026", "i1040gi-2026-12f"]},
-      {"name": "schedule_a_from_lines", "expr": "supplied(medical_dental_expenses, salt_income_or_sales_taxes, salt_real_estate_taxes, salt_personal_property_taxes, other_deductible_taxes, mortgage_interest_form_1098, mortgage_interest_not_on_1098, points_not_on_1098, mortgage_insurance_premiums, investment_interest, gifts_by_cash_or_check, gifts_other_than_cash, charitable_carryover, casualty_theft_losses, other_itemized_deductions)", "note": "True when any Schedule A line fact was stated; Schedule A is then computed from its lines"},
+      {"name": "schedule_a_from_lines", "expr": "supplied(medical_dental_expenses, salt_income_or_sales_taxes, salt_real_estate_taxes, salt_personal_property_taxes, other_deductible_taxes, mortgage_interest_form_1098, mortgage_interest_not_on_1098, points_not_on_1098, mortgage_insurance_premiums, investment_interest, gifts_by_cash_or_check, gifts_other_than_cash, charitable_carryover, casualty_theft_losses, other_itemized_deductions, mortgage_grandfathered_debt_average, mortgage_pre_2018_debt_average, mortgage_post_2017_debt_average, charity_qcc_farmer_100pct, charity_qcc_other, charity_cg_property_for_use_of, charity_other_for_use_of, charity_cg_property_non_50pct_org, charity_other_non_50pct_org, charity_cg_property_50pct_org_fmv, charity_noncash_50pct_org, charity_cash_50pct_org)", "note": "True when any Schedule A line fact was stated; Schedule A is then computed from its lines"},
       {"name": "itemized", "expr": "schedule_a_total if schedule_a_from_lines else itemized_deductions", "line": "Schedule A, line 17 (2026: line 18)", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026"]},
       {"name": "uses_itemized", "expr": "itemized > standard_side if deduction_method == 'auto' else deduction_method == 'itemize'"},
       {"name": "deduction", "expr": "itemized if uses_itemized else standard_deduction", "line": "Form 1040, line 12 (line 12e from 2025)"},
@@ -135,7 +135,7 @@
   },
   {
     "id": "fed.ind.schedule_a",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule A itemized deductions computed from its lines (before the 2026 overall limitation)",
@@ -144,7 +144,7 @@
     "authorities": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026"],
     "forms": ["Schedule A (Form 1040)"],
     "documentation": ["Receipts and statements for each Schedule A amount: medical bills, state and local tax payments, Forms 1098, Form 4952, charitable acknowledgments (Form 8283 for noncash gifts over $500), Form 4684"],
-    "notes": "Used when any Schedule A line fact is stated (see fed.ind.deduction). Computed: the 7.5% medical floor, the SALT limit with the 2025-2026 MAGI phasedown worksheet, the 2026 mortgage insurance premiums worksheet, the 2026 0.5% charitable floor and the 2026 overall limitation (Itemized Deduction Worksheet). Taken as entered: home mortgage interest and points, investment interest (Form 4952), the casualty and theft loss (Form 4684 line 18) and other itemized deductions. Not modeled, and flagged by guards: the Pub. 936 home mortgage interest limits and the Pub. 526 percentage limits on charitable contributions. The 2026 lines follow the IRS early-release draft (TODO 12.19). The 2025-2026 SALT phasedown, the 2026 line 8d worksheet and the 2026 overall limitation are separate rules (fed.ind.schedule_a_salt_phasedown, fed.ind.schedule_a_mip, fed.ind.schedule_a_overall_limit) because they exist only in those years.",
+    "notes": "Used when any Schedule A line fact is stated (see fed.ind.deduction). Computed: the 7.5% medical floor, the SALT limit with the 2025-2026 MAGI phasedown worksheet, the 2026 mortgage insurance premiums worksheet, the 2026 0.5% charitable floor and the 2026 overall limitation (Itemized Deduction Worksheet). Taken as entered: home mortgage interest and points, investment interest (Form 4952), the casualty and theft loss (Form 4684 line 18) and other itemized deductions. For 2024 and 2025 the Pub. 936 Table 1 limit runs when the average mortgage balances are stated, and Pub. 526 Worksheet 2 runs when contributions are stated by its categories; otherwise, and for 2026, guards flag the limits. The 2026 lines follow the IRS early-release draft (TODO 12.19). The 2025-2026 SALT phasedown, the 2026 line 8d worksheet and the 2026 overall limitation are separate rules (fed.ind.schedule_a_salt_phasedown, fed.ind.schedule_a_mip, fed.ind.schedule_a_overall_limit) because they exist only in those years.",
     "inputs": {
       "medical_dental_expenses": {"type": "money", "default": 0, "assumption": "No medical and dental expenses", "description": "Schedule A line 1: medical and dental expenses paid, not reimbursed or paid by others"},
       "salt_income_or_sales_taxes": {"type": "money", "default": 0, "assumption": "No state and local income or general sales taxes", "description": "Schedule A line 5a: state and local income taxes, or general sales taxes if elected instead (not both)"},
@@ -166,7 +166,9 @@
       "salt_limit_amount": {"authority": ["f1040sa-2024", "i1040sca-2025-salt", "i1040sca-2026-salt", "pl-119-21-70120"], "by_year": {"2024": 10000, "2025": 40000, "2026": 40400}},
       "salt_has_phasedown": {"authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "pl-119-21-70120"], "by_year": {"2024": false, "2025": true, "2026": true}},
       "form_has_line_8d_mip": {"authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "pl-119-21-70108"], "by_year": {"2024": false, "2025": false, "2026": true}},
-      "charitable_floor_rate": {"authority": ["f1040sa-2024", "f1040sa-2025", "i1040sca-2026-gifts", "pl-119-21-70425"], "by_year": {"2024": 0, "2025": 0, "2026": 0.005}}
+      "charitable_floor_rate": {"authority": ["f1040sa-2024", "f1040sa-2025", "i1040sca-2026-gifts", "pl-119-21-70425"], "by_year": {"2024": 0, "2025": 0, "2026": 0.005}},
+      "pub936_available": {"authority": ["p936-2024-table1", "p936-2025-table1", "i1040sca-2026-limits"], "by_year": {"2024": true, "2025": true, "2026": false}},
+      "pub526_available": {"authority": ["p526-2024-ws2", "p526-2025-ws2", "i1040sca-2026-limits"], "by_year": {"2024": true, "2025": true, "2026": false}}
     },
     "steps": [
       {"name": "medical_floor", "expr": "agi * medical_floor_rate", "line": "Schedule A, line 3", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "irc-213-a"]},
@@ -175,12 +177,85 @@
       {"name": "salt_deduction", "expr": "salt_deduction_phased if salt_has_phasedown else min(salt_total, salt_limit_amount / 2 if filing_status == 'mfs' else salt_limit_amount)", "line": "Schedule A, line 5e", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "pl-119-21-70120"], "note": "2024: the smaller of line 5d or $10,000 ($5,000 MFS); 2025-2026: the State and Local Tax Deduction Worksheet"},
       {"name": "taxes_paid", "expr": "salt_deduction + other_deductible_taxes", "line": "Schedule A, line 7"},
       {"name": "line_8d", "expr": "mip_deduction if form_has_line_8d_mip else 0", "line": "Schedule A, line 8d (from 2026)", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "pl-119-21-70108"], "note": "The 2024 and 2025 Schedules A have no mortgage insurance premiums line"},
-      {"name": "interest_paid", "expr": "mortgage_interest_form_1098 + mortgage_interest_not_on_1098 + points_not_on_1098 + line_8d + investment_interest", "line": "Schedule A, line 10"},
-      {"name": "gifts_total", "expr": "gifts_by_cash_or_check + gifts_other_than_cash + charitable_carryover", "line": "Schedule A, line 14 (2026: Charitable Contribution Limitation Worksheet, line 4)"},
+      {"name": "mortgage_limit_computed", "expr": "pub936_available and supplied(mortgage_grandfathered_debt_average, mortgage_pre_2018_debt_average, mortgage_post_2017_debt_average)", "note": "Pub. 936 Table 1 is run when the average mortgage balances are stated (2024 and 2025; Pub. 936 for 2026 is not yet published)"},
+      {"name": "home_mortgage_interest", "expr": "(mortgage_interest_form_1098 + mortgage_interest_not_on_1098 + points_not_on_1098) * (qualified_loan_share if mortgage_limit_computed else 1)", "line": "Schedule A, lines 8a-8c (Pub. 936 Table 1, line 15)", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "p936-2024-table1", "p936-2025-table1"]},
+      {"name": "interest_paid", "expr": "home_mortgage_interest + line_8d + investment_interest", "line": "Schedule A, line 10"},
+      {"name": "charitable_limits_computed", "expr": "pub526_available and supplied(charity_qcc_farmer_100pct, charity_qcc_other, charity_cg_property_for_use_of, charity_other_for_use_of, charity_cg_property_non_50pct_org, charity_other_non_50pct_org, charity_cg_property_50pct_org_fmv, charity_noncash_50pct_org, charity_cash_50pct_org)", "note": "Pub. 526 Worksheet 2 is run when contributions are stated by its categories (2024 and 2025; Pub. 526 for 2026 is not yet published)"},
+      {"name": "charity_by_category", "expr": "(charitable_ws2_deduction if charitable_limits_computed else charity_qcc_farmer_100pct + charity_qcc_other + charity_cg_property_for_use_of + charity_other_for_use_of + charity_cg_property_non_50pct_org + charity_other_non_50pct_org + charity_cg_property_50pct_org_fmv + charity_noncash_50pct_org + charity_cash_50pct_org) if supplied(charity_qcc_farmer_100pct, charity_qcc_other, charity_cg_property_for_use_of, charity_other_for_use_of, charity_cg_property_non_50pct_org, charity_other_non_50pct_org, charity_cg_property_50pct_org_fmv, charity_noncash_50pct_org, charity_cash_50pct_org) else 0", "line": "Schedule A, lines 11-12 (Pub. 526 Worksheet 2, line 52)", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "p526-2024-ws2", "p526-2025-ws2"], "note": "For 2026 the categories are added without the percentage limits, and the guard flags them"},
+      {"name": "gifts_total", "expr": "gifts_by_cash_or_check + gifts_other_than_cash + charity_by_category + charitable_carryover", "line": "Schedule A, line 14 (2026: Charitable Contribution Limitation Worksheet, line 4)"},
       {"name": "gifts_deduction", "expr": "max(0, gifts_total - agi * charitable_floor_rate)", "line": "Schedule A, line 14 (2026: line 15)", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "i1040sca-2026-gifts", "pl-119-21-70425"], "note": "From 2026 only the contributions above 0.5% of AGI"},
       {"name": "schedule_a_before_overall_limit", "expr": "medical_deduction + taxes_paid + interest_paid + gifts_deduction + casualty_theft_losses + other_itemized_deductions", "line": "Schedule A, line 17 (2026: Itemized Deduction Worksheet, line 1)"}
     ],
-    "outputs": ["schedule_a_before_overall_limit"]
+    "outputs": ["schedule_a_before_overall_limit", "mortgage_limit_computed", "charitable_limits_computed"]
+  },
+  {
+    "id": "fed.ind.pub936_table1",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Pub. 936 Table 1: qualified loan limit and the deductible share of home mortgage interest",
+    "jurisdiction": "US",
+    "years": [2024, 2025],
+    "authorities": ["p936-2024-table1", "p936-2025-table1"],
+    "forms": ["Pub. 936, Table 1"],
+    "notes": "Used when the average mortgage balances are stated. Applies the share (line 14) to the interest and points on Schedule A lines 8a-8c (Table 1 line 15 and the instructions for points). Home equity debt not used to buy, build or improve the home, and debt above the home's value, are not modeled (guard fed.ind.guard.schedule_a_mortgage_limits). Pub. 936 for 2026 is not yet published.",
+    "inputs": {
+      "mortgage_grandfathered_debt_average": {"type": "money", "default": 0, "assumption": "No grandfathered home mortgage debt (taken out before October 14, 1987)", "description": "Pub. 936 Table 1 line 1: average balance of grandfathered home mortgage debt (taken out before October 14, 1987) (see the Table 1 instructions)"},
+      "mortgage_pre_2018_debt_average": {"type": "money", "default": 0, "assumption": "No home acquisition debt incurred after October 13, 1987, and before December 16, 2017", "description": "Pub. 936 Table 1 line 2: average balance of home acquisition debt incurred after October 13, 1987, and before December 16, 2017 (see the Table 1 instructions)"},
+      "mortgage_post_2017_debt_average": {"type": "money", "default": 0, "assumption": "No home acquisition debt incurred after December 15, 2017", "description": "Pub. 936 Table 1 line 7: average balance of home acquisition debt incurred after December 15, 2017 (see the Table 1 instructions)"}
+    },
+    "params": {
+      "grandfathered_debt_limit": {"authority": ["p936-2024-table1", "p936-2025-table1"], "by_year": {"2024": {"mfs": 500000, "other": 1000000}, "2025": {"mfs": 500000, "other": 1000000}}},
+      "acquisition_debt_limit": {"authority": ["p936-2024-table1", "p936-2025-table1"], "by_year": {"2024": {"mfs": 375000, "other": 750000}, "2025": {"mfs": 375000, "other": 750000}}}
+    },
+    "steps": [
+      {"name": "table1_line6", "expr": "min(max(mortgage_grandfathered_debt_average, grandfathered_debt_limit['mfs' if filing_status == 'mfs' else 'other']), mortgage_grandfathered_debt_average + mortgage_pre_2018_debt_average)", "line": "Table 1, lines 3-6"},
+      {"name": "qualified_loan_limit", "expr": "min(max(table1_line6, acquisition_debt_limit['mfs' if filing_status == 'mfs' else 'other']), table1_line6 + mortgage_post_2017_debt_average)", "line": "Table 1, lines 8-11", "note": "With no debt after December 15, 2017, or line 6 at least the limit, this equals line 6, as the worksheet directs"},
+      {"name": "table1_line12", "expr": "mortgage_grandfathered_debt_average + mortgage_pre_2018_debt_average + mortgage_post_2017_debt_average", "line": "Table 1, line 12"},
+      {"name": "qualified_loan_share", "expr": "1 if qualified_loan_limit >= table1_line12 else round_to(qualified_loan_limit / table1_line12, 3)", "line": "Table 1, line 14 (rounded to three places)", "note": "1 when line 11 is equal to or more than line 12: all the interest is deductible"}
+    ],
+    "outputs": ["qualified_loan_share"]
+  },
+  {
+    "id": "fed.ind.pub526_worksheet2",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Pub. 526 Worksheet 2: applying the percentage limits to charitable contributions",
+    "jurisdiction": "US",
+    "years": [2024, 2025],
+    "authorities": ["p526-2024-ws2", "p526-2025-ws2", "irc-170-b"],
+    "forms": ["Pub. 526, Worksheet 2", "Schedule A (Form 1040), lines 11-12"],
+    "notes": "Used when contributions are stated by Worksheet 2 category. Not for a year with a carryover from an earlier year (Pub. 526 says so); the guard flags that case. Property is entered at fair market value unless it was reduced as Pub. 526 explains. Pub. 526 for 2026 is not yet published.",
+    "inputs": {
+      "charity_qcc_farmer_100pct": {"type": "money", "default": 0, "assumption": "No qualified conservation contributions subject to the 100% limit (qualified farmer or rancher)", "description": "Pub. 526 Worksheet 2 line 1: qualified conservation contributions subject to the 100% limit (qualified farmer or rancher)"},
+      "charity_qcc_other": {"type": "money", "default": 0, "assumption": "No other qualified conservation contributions", "description": "Pub. 526 Worksheet 2 line 2: other qualified conservation contributions"},
+      "charity_cg_property_for_use_of": {"type": "money", "default": 0, "assumption": "No contributions of capital gain property for the use of any qualified organization", "description": "Pub. 526 Worksheet 2 line 4: contributions of capital gain property for the use of any qualified organization"},
+      "charity_other_for_use_of": {"type": "money", "default": 0, "assumption": "No other contributions for the use of any qualified organization", "description": "Pub. 526 Worksheet 2 line 5: other contributions for the use of any qualified organization"},
+      "charity_cg_property_non_50pct_org": {"type": "money", "default": 0, "assumption": "No contributions of capital gain property to organizations that are not 50% limit organizations", "description": "Pub. 526 Worksheet 2 line 6: contributions of capital gain property to organizations that are not 50% limit organizations"},
+      "charity_other_non_50pct_org": {"type": "money", "default": 0, "assumption": "No other contributions to organizations that are not 50% limit organizations", "description": "Pub. 526 Worksheet 2 line 7: other contributions to organizations that are not 50% limit organizations"},
+      "charity_cg_property_50pct_org_fmv": {"type": "money", "default": 0, "assumption": "No contributions of capital gain property to 50% limit organizations deducted at fair market value", "description": "Pub. 526 Worksheet 2 line 8: contributions of capital gain property to 50% limit organizations deducted at fair market value"},
+      "charity_noncash_50pct_org": {"type": "money", "default": 0, "assumption": "No noncash contributions to 50% limit organizations other than capital gain property deducted at fair market value", "description": "Pub. 526 Worksheet 2 line 9: noncash contributions to 50% limit organizations other than capital gain property deducted at fair market value"},
+      "charity_cash_50pct_org": {"type": "money", "default": 0, "assumption": "No cash contributions to 50% limit organizations", "description": "Pub. 526 Worksheet 2 line 10: cash contributions to 50% limit organizations"}
+    },
+    "params": {
+      "cash_limit_rate": {"authority": ["p526-2024-ws2", "p526-2025-ws2"], "by_year": {"2024": 0.6, "2025": 0.6}},
+      "half_limit_rate": {"authority": ["p526-2024-ws2", "p526-2025-ws2"], "by_year": {"2024": 0.5, "2025": 0.5}},
+      "thirty_limit_rate": {"authority": ["p526-2024-ws2", "p526-2025-ws2"], "by_year": {"2024": 0.3, "2025": 0.3}},
+      "twenty_limit_rate": {"authority": ["p526-2024-ws2", "p526-2025-ws2"], "by_year": {"2024": 0.2, "2025": 0.2}}
+    },
+    "steps": [
+      {"name": "ws2_line13", "expr": "min(charity_cash_50pct_org, max(0, agi * cash_limit_rate))", "line": "Worksheet 2, lines 11-13"},
+      {"name": "ws2_line17", "expr": "min(charity_noncash_50pct_org, max(0, agi * half_limit_rate - ws2_line13))", "line": "Worksheet 2, lines 15-17"},
+      {"name": "ws2_line24", "expr": "min(max(0, agi * half_limit_rate - (charity_cg_property_50pct_org_fmv + charity_noncash_50pct_org + charity_cash_50pct_org)), max(0, agi * thirty_limit_rate), charity_other_for_use_of + charity_other_non_50pct_org)", "line": "Worksheet 2, lines 19-24"},
+      {"name": "ws2_line30", "expr": "min(charity_cg_property_50pct_org_fmv, max(0, agi * half_limit_rate - (charity_noncash_50pct_org + charity_cash_50pct_org)), max(0, agi * thirty_limit_rate))", "line": "Worksheet 2, lines 26-30"},
+      {"name": "ws2_line40", "expr": "min(max(0, agi * half_limit_rate - (ws2_line13 + ws2_line17 + ws2_line24 + ws2_line30)), max(0, agi * thirty_limit_rate - ws2_line24), max(0, agi * thirty_limit_rate - ws2_line30), max(0, agi * twenty_limit_rate), charity_cg_property_for_use_of + charity_cg_property_non_50pct_org)", "line": "Worksheet 2, lines 32-40"},
+      {"name": "ws2_line45", "expr": "min(charity_qcc_other, max(0, agi * half_limit_rate - (ws2_line13 + ws2_line17 + ws2_line24 + ws2_line30 + ws2_line40)))", "line": "Worksheet 2, lines 42-45"},
+      {"name": "ws2_line50", "expr": "min(charity_qcc_farmer_100pct, max(0, agi - (ws2_line13 + ws2_line17 + ws2_line24 + ws2_line30 + ws2_line40 + ws2_line45)))", "line": "Worksheet 2, lines 47-50"},
+      {"name": "charitable_ws2_deduction", "expr": "ws2_line13 + ws2_line17 + ws2_line24 + ws2_line30 + ws2_line40 + ws2_line45 + ws2_line50", "line": "Worksheet 2, line 52 (to Schedule A, lines 11 and 12)"},
+      {"name": "charitable_ws2_carryover", "expr": "charity_qcc_farmer_100pct + charity_qcc_other + charity_cg_property_for_use_of + charity_other_for_use_of + charity_cg_property_non_50pct_org + charity_other_non_50pct_org + charity_cg_property_50pct_org_fmv + charity_noncash_50pct_org + charity_cash_50pct_org - charitable_ws2_deduction", "line": "Worksheet 2, lines 14, 18, 25, 31, 41, 46 and 51", "note": "Not deductible this year; may be carried over (5 years; 15 for some qualified conservation contributions)"}
+    ],
+    "outputs": ["charitable_ws2_deduction", "charitable_ws2_carryover"]
   },
   {
     "id": "fed.ind.schedule_a_salt_phasedown",

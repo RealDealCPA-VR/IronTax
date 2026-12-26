@@ -156,6 +156,7 @@ FUNCTIONS: dict[str, Callable[..., Any]] = {
     "abs": lambda x: abs(_num(x, "abs")),
     "round_dollar": lambda x: round_half_up(_num(x, "round_dollar"), 0),
     "round_cents": lambda x: round_half_up(_num(x, "round_cents"), 2),
+    "round_to": lambda x, places: round_half_up(_num(x, "round_to"), int(_num(places, "round_to"))),
     "ceil_to": lambda x, m: ceil_to_multiple(_num(x, "ceil_to"), _num(m, "ceil_to")),
     "floor_to": lambda x, m: floor_to_multiple(_num(x, "floor_to"), _num(m, "floor_to")),
     "bracket_tax": bracket_tax,

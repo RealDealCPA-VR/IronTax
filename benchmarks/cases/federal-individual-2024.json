@@ -942,6 +942,26 @@
         ]
       },
       "notes": "Noncash gifts of 15,000 are more than 20% of AGI (12,000) and the filer itemizes (21,000 > 14,600): the Pub. 526 limits may apply, which IronTax does not compute."
+    },
+    {
+      "id": "pub936-table1-rounded-share-2024",
+      "category": "edge",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 900000,
+        "mortgage_post_2017_debt_average": 900000,
+        "mortgage_interest_form_1098": 45000
+      },
+      "expect": {
+        "values": {
+          "schedule_a_total": 37485
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Pub. 936 (2024) Table 1: line 6 = 0; line 7 = 900,000; line 9 = 750,000; line 10 = 900,000; line 11 = 750,000; line 12 = 900,000; line 14 = 750,000 / 900,000 = 0.8333, rounded to three places 0.833; line 15 = 45,000 x 0.833 = 37,485 = Schedule A line 8a = line 17."
+      }
     }
   ]
 }

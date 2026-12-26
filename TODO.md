@@ -150,13 +150,13 @@ Global acceptance rules (apply to every task):
   the final 2026 forms and Pub. 596; new line 12f charitable deduction for non-itemizers; Schedule 1-A extended to
   2026; 2026 Tax Table 8,248/8,248 (from the IRS draft instructions) and EIC Table 11,256/11,256 (final Pub. 596);
   Schedule 3-A is a guard (12.18); draft-sourced records are typed `form_draft` (12.19))
-- [~] 12.3 Schedule A itemized deductions (SALT cap by year, medical 7.5% floor, mortgage interest limits, charitable limits)
-  (done: Schedule A from its lines for 2024–2026 — medical floor, SALT limit with the 2025–2026 MAGI phasedown worksheet,
-  2026 mortgage insurance premiums worksheet, 2026 0.5% charitable floor and overall limitation (Itemized Deduction
-  Worksheet); a Schedule A total is still accepted, and the 2026 limits guard now screens only that total.
-  Open, guarded: the Pub. 936 mortgage interest worksheet (`fed.ind.guard.schedule_a_mortgage_limits`), the Pub. 526
-  percentage limits and carryover (`fed.ind.guard.schedule_a_charitable_limits`), and a net qualified disaster loss
-  claimed with the standard deduction (`fed.ind.guard.net_qualified_disaster_loss`))
+- [x] 12.3 Schedule A itemized deductions (SALT cap by year, medical 7.5% floor, mortgage interest limits, charitable limits)
+  (Schedule A from its lines for 2024–2026: medical floor, SALT limit with the 2025–2026 MAGI phasedown worksheet,
+  2026 mortgage insurance premiums worksheet, 2026 0.5% charitable floor and overall limitation; Pub. 936 Table 1
+  (qualified loan limit) and Pub. 526 Worksheet 2 (percentage limits, amount to carry over) for 2024 and 2025. A
+  Schedule A total is still accepted. Guarded: Pub. 936 and Pub. 526 for 2026 (not yet published, see 12.19), debt
+  above the home's value or proceeds not used for the home, applying a prior-year charitable carryover (13.8), and a
+  net qualified disaster loss claimed with the standard deduction)
 - [~] 12.4 Qualified Dividends and Capital Gain Tax Worksheet; Schedule D / Form 8949; holding periods; §1211 loss limit and carryforward
   (done: the worksheet, line 7 in total income, the §1211(b) limit check, abstention for the Schedule D Tax Worksheet;
   open: preparing Schedule D / Form 8949 from transactions, holding periods, loss carryforward)
@@ -179,7 +179,9 @@ Global acceptance rules (apply to every task):
 - [ ] 12.18 Schedule 3-A (2026): federal public benefit — the refunded part of the EIC, ACTC, refundable AOTC and
   refundable adoption credit (Form 1040 line 32b); a guard flags it until the final form is published
 - [ ] 12.19 Replace the 2026 IRS early-release drafts (Form 1040 instructions, Schedule 8812 instructions,
-  Schedule 3-A) with the final releases, re-verify the `form_draft` records and re-run `irontax bench`
+  Schedule 3-A, Schedule A and its instructions) with the final releases, re-verify the `form_draft` records and re-run
+  `irontax bench`; add Pub. 936 and Pub. 526 (2026) when published so Table 1 and Worksheet 2 cover 2026
+  (checked 2026-12-26: the drafts are unchanged and the final URLs still serve the 2025 editions)
 - [ ] 12.20 Form 1062 (2026): section 1062 installment of the tax on a sale of qualified farmland property to a
   qualified farmer (Form 1040 line 24b, Schedule 3 line 13e) — a guard flags it
 
@@ -273,3 +275,7 @@ Global acceptance rules (apply to every task):
   2026 overall limitation. New expression form `supplied(...)`: stating any Schedule A line selects the computed
   Schedule A, otherwise the preparer's total is used as before; both at once is a conflict. Guards for the Pub. 936
   and Pub. 526 limits. 101/101 benchmark cases; 204 tests pass.
+- **2026-12-26 (Pub. 936 and Pub. 526):** 12.3 done. Pub. 936 Table 1 (qualified loan limit, share rounded to three
+  places) and Pub. 526 Worksheet 2 (60/50/30/20% limits, qualified conservation contributions, carryover amount) for
+  2024 and 2025, each run when its inputs are stated; three Pub. 526 examples are source-quoted benchmark cases.
+  2026 stays guarded until the 2026 publications exist. 106/106 benchmark cases; 215 tests pass.

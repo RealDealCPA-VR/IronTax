@@ -68,7 +68,19 @@
         "gifts_other_than_cash > 0",
         "charitable_carryover > 0",
         "casualty_theft_losses > 0",
-        "other_itemized_deductions > 0"
+        "other_itemized_deductions > 0",
+        "mortgage_grandfathered_debt_average > 0",
+        "mortgage_pre_2018_debt_average > 0",
+        "mortgage_post_2017_debt_average > 0",
+        "charity_qcc_farmer_100pct > 0",
+        "charity_qcc_other > 0",
+        "charity_cg_property_for_use_of > 0",
+        "charity_other_for_use_of > 0",
+        "charity_cg_property_non_50pct_org > 0",
+        "charity_other_non_50pct_org > 0",
+        "charity_cg_property_50pct_org_fmv > 0",
+        "charity_noncash_50pct_org > 0",
+        "charity_cash_50pct_org > 0"
       ],
       "targets": [
         "schedule_a_total",
@@ -83,6 +95,32 @@
         "salt",
         "mortgage interest",
         "charitable contributions"
+      ]
+    },
+    {
+      "id": "fed.ind.charitable_limits",
+      "title": "Charitable contributions under the Pub. 526 percentage limits (Worksheet 2), with the amount to carry over",
+      "years": [2024, 2025],
+      "trigger": [
+        "charity_qcc_farmer_100pct > 0",
+        "charity_qcc_other > 0",
+        "charity_cg_property_for_use_of > 0",
+        "charity_other_for_use_of > 0",
+        "charity_cg_property_non_50pct_org > 0",
+        "charity_other_non_50pct_org > 0",
+        "charity_cg_property_50pct_org_fmv > 0",
+        "charity_noncash_50pct_org > 0",
+        "charity_cash_50pct_org > 0"
+      ],
+      "targets": [
+        "charitable_ws2_deduction",
+        "charitable_ws2_carryover"
+      ],
+      "keywords": [
+        "charitable contribution limits",
+        "carryover",
+        "pub. 526",
+        "capital gain property"
       ]
     },
     {
@@ -214,8 +252,13 @@
   ],
   "conflicts": [
     {
+      "id": "charitable-lines-and-categories",
+      "when": "gifts_by_cash_or_check + gifts_other_than_cash > 0 and charity_qcc_farmer_100pct + charity_qcc_other + charity_cg_property_for_use_of + charity_other_for_use_of + charity_cg_property_non_50pct_org + charity_other_non_50pct_org + charity_cg_property_50pct_org_fmv + charity_noncash_50pct_org + charity_cash_50pct_org > 0",
+      "message": "Gifts to charity were given both as Schedule A line 11/12 amounts and by Pub. 526 Worksheet 2 category. IronTax adds both; give each contribution once."
+    },
+    {
       "id": "schedule-a-total-and-lines",
-      "when": "itemized_deductions > 0 and medical_dental_expenses + salt_income_or_sales_taxes + salt_real_estate_taxes + salt_personal_property_taxes + other_deductible_taxes + mortgage_interest_form_1098 + mortgage_interest_not_on_1098 + points_not_on_1098 + mortgage_insurance_premiums + investment_interest + gifts_by_cash_or_check + gifts_other_than_cash + charitable_carryover + casualty_theft_losses + other_itemized_deductions > 0",
+      "when": "itemized_deductions > 0 and medical_dental_expenses + salt_income_or_sales_taxes + salt_real_estate_taxes + salt_personal_property_taxes + other_deductible_taxes + mortgage_interest_form_1098 + mortgage_interest_not_on_1098 + points_not_on_1098 + mortgage_insurance_premiums + investment_interest + gifts_by_cash_or_check + gifts_other_than_cash + charitable_carryover + casualty_theft_losses + other_itemized_deductions + mortgage_grandfathered_debt_average + mortgage_pre_2018_debt_average + mortgage_post_2017_debt_average + charity_qcc_farmer_100pct + charity_qcc_other + charity_cg_property_for_use_of + charity_other_for_use_of + charity_cg_property_non_50pct_org + charity_other_non_50pct_org + charity_cg_property_50pct_org_fmv + charity_noncash_50pct_org + charity_cash_50pct_org > 0",
       "message": "Both a Schedule A total (itemized_deductions) and Schedule A line amounts were given. IronTax computes Schedule A from the lines and does not use the total; confirm which is right."
     },
     {

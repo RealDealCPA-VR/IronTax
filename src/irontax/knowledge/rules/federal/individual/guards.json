@@ -370,7 +370,7 @@
   },
   {
     "id": "fed.ind.guard.schedule_a_mortgage_limits",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -382,25 +382,33 @@
     "authorities": [
       "i1040sca-2024-limits",
       "i1040sca-2025-limits",
-      "i1040sca-2026-limits"
+      "i1040sca-2026-limits",
+      "p936-2024-table1",
+      "p936-2025-table1"
     ],
     "inputs": {
       "mortgage_debt_over_limit": {
         "type": "bool",
         "default": false,
-        "assumption": "Home mortgage debt is within the Pub. 936 limits and not more than the home's fair market value",
-        "description": "Home mortgage debt exceeds the Pub. 936 limits ($750,000, or $375,000 if married filing separately, for debt taken out after December 15, 2017; $1,000,000, or $500,000, for older debt) or the fair market value of the home"
+        "assumption": "Home mortgage debt is within the Pub. 936 dollar limits",
+        "description": "Home mortgage debt exceeds the Pub. 936 dollar limits ($750,000, or $375,000 if married filing separately, for debt taken out after December 15, 2017; $1,000,000, or $500,000, for older debt). Not needed for 2024 or 2025 when the average balances are stated: IronTax then runs Pub. 936 Table 1"
       },
       "mortgage_proceeds_not_all_for_home": {
         "type": "bool",
         "default": false,
         "assumption": "All home mortgage proceeds were used to buy, build or substantially improve the home",
         "description": "Schedule A line 8 box: some home mortgage proceeds were not used to buy, build or substantially improve the home"
+      },
+      "mortgage_debt_exceeds_home_value": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Home mortgage debt is not more than the fair market value of the home",
+        "description": "The total of all mortgages on the home is more than its fair market value (Pub. 936 applies a separate limit)"
       }
     },
-    "condition": "schedule_a_from_lines and uses_itemized and mortgage_interest_form_1098 + mortgage_interest_not_on_1098 + points_not_on_1098 > 0 and (mortgage_debt_over_limit or mortgage_proceeds_not_all_for_home)",
+    "condition": "schedule_a_from_lines and uses_itemized and mortgage_interest_form_1098 + mortgage_interest_not_on_1098 + points_not_on_1098 > 0 and (mortgage_proceeds_not_all_for_home or mortgage_debt_exceeds_home_value or (not mortgage_limit_computed and (mortgage_debt_over_limit or supplied(mortgage_grandfathered_debt_average, mortgage_pre_2018_debt_average, mortgage_post_2017_debt_average))))",
     "provision": "Home mortgage interest limits (Pub. 936, IRC §163(h)(3)(F))",
-    "message": "Home mortgage interest is deductible only on qualified home debt up to the Pub. 936 limits, and interest on proceeds not used to buy, build or improve the home is not home mortgage interest. IronTax takes the Schedule A line 8a-8c amounts as entered and does not run the Pub. 936 worksheet.",
+    "message": "Home mortgage interest is deductible only on qualified home debt up to the Pub. 936 limits, and interest on proceeds not used to buy, build or improve the home is not home mortgage interest. For 2024 and 2025 IronTax runs Pub. 936 Table 1 when the average mortgage balances are stated; it does not model debt above the home's value or proceeds used for other purposes, and Pub. 936 for 2026 is not yet published.",
     "todo": "12.3",
     "affects": [
       "deduction",
@@ -410,7 +418,7 @@
   },
   {
     "id": "fed.ind.guard.schedule_a_charitable_limits",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -423,7 +431,9 @@
       "i1040sca-2024-limits",
       "i1040sca-2025-limits",
       "i1040sca-2026-limits",
-      "irc-170-b"
+      "irc-170-b",
+      "p526-2024-ws2",
+      "p526-2025-ws2"
     ],
     "inputs": {
       "noncash_gifts_include_appreciated_property": {
@@ -433,9 +443,9 @@
         "description": "Some gifts to charity other than by cash or check were of property that increased in value (including capital gain property) or of the use of property"
       }
     },
-    "condition": "schedule_a_from_lines and uses_itemized and (gifts_by_cash_or_check + gifts_other_than_cash + charitable_carryover > 0.30 * agi or gifts_other_than_cash > 0.20 * agi or (gifts_other_than_cash > 0 and noncash_gifts_include_appreciated_property))",
+    "condition": "schedule_a_from_lines and uses_itemized and (charitable_carryover > 0 if charitable_limits_computed else (supplied(charity_qcc_farmer_100pct, charity_qcc_other, charity_cg_property_for_use_of, charity_other_for_use_of, charity_cg_property_non_50pct_org, charity_other_non_50pct_org, charity_cg_property_50pct_org_fmv, charity_noncash_50pct_org, charity_cash_50pct_org) or gifts_by_cash_or_check + gifts_other_than_cash + charitable_carryover > 0.30 * agi or gifts_other_than_cash > 0.20 * agi or (gifts_other_than_cash > 0 and noncash_gifts_include_appreciated_property)))",
     "provision": "Percentage limits on charitable contributions (Pub. 526, IRC §170(b)(1))",
-    "message": "The Schedule A instructions send a filer to Pub. 526 when cash or ordinary income property gifts are more than 30% of AGI, gifts of capital gain property are more than 20% of AGI, or gifts were of appreciated property or the use of property. IronTax does not apply the percentage limits or figure a carryover; it screens with all gifts and the carryover against 30% of AGI and all noncash gifts against 20%.",
+    "message": "The Schedule A instructions send a filer to Pub. 526 when cash or ordinary income property gifts are more than 30% of AGI, gifts of capital gain property are more than 20% of AGI, or gifts were of appreciated property or the use of property. For 2024 and 2025 IronTax runs Pub. 526 Worksheet 2 when contributions are stated by its categories, except with a carryover from an earlier year (the worksheet does not apply). Otherwise it applies no percentage limit and screens all gifts and the carryover against 30% of AGI and noncash gifts against 20%; Pub. 526 for 2026 is not yet published.",
     "todo": "12.3",
     "affects": [
       "deduction",

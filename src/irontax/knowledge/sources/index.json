@@ -850,5 +850,53 @@
   "text_sha256": "54f64c352ddfede683eacca67925b2308d50c261ce09249f1a39879c65d55111",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Office of the Law Revision Counsel"
+ },
+ {
+  "id": "irs-p936-2024",
+  "title": "Publication 936 (2024), Home Mortgage Interest Deduction",
+  "url": "https://www.irs.gov/pub/irs-prior/p936--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "71ec0e9623c7bb4dc606d91ee87285ab40c8d37233673db31ce4f1af51adb25b",
+  "original_bytes": 1292278,
+  "file": "irs-p936-2024.txt",
+  "text_sha256": "31ef413f414a2fa0a53123e483255e1c95f4e95280b9515b61b329bacd98a535",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p936-2025",
+  "title": "Publication 936 (2025), Home Mortgage Interest Deduction",
+  "url": "https://www.irs.gov/pub/irs-prior/p936--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "a4ef802b92ddd40ce2d00331b5012834dd274fd6ce74624586a1ea7dc31c32de",
+  "original_bytes": 1353191,
+  "file": "irs-p936-2025.txt",
+  "text_sha256": "dcf9009bd0379aea8965a50b9b055971d10ff4ecd37ace6df4bbca1518ad6eba",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p526-2024",
+  "title": "Publication 526 (2024), Charitable Contributions",
+  "url": "https://www.irs.gov/pub/irs-prior/p526--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "01a36d18185785c6b85db86f67b7eefd8e76b3e7c6d53498c8232febebeb480e",
+  "original_bytes": 1496043,
+  "file": "irs-p526-2024.txt",
+  "text_sha256": "f4adfae0cbfcc21399b8ef931809cfd5fa0fe974e271d5f78a53ae3c13c8ca3c",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p526-2025",
+  "title": "Publication 526 (2025), Charitable Contributions",
+  "url": "https://www.irs.gov/pub/irs-prior/p526--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "607011d9065a39b2fa3e08eda90c6313c581c2d4515f00fc23b0ae0a145435ae",
+  "original_bytes": 1498520,
+  "file": "irs-p526-2025.txt",
+  "text_sha256": "5ee34f9d4861bad7353e17bb47541500c0d20a0056a59b24f4f690b79b12a738",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

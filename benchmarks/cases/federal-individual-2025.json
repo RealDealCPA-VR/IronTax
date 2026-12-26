@@ -266,6 +266,41 @@
    "expect": {"issues": ["fed.ind.guard.schedule_a_mortgage_limits"], "classification_at_most": "uncertain"},
    "evidence": {"kind": "source", "source_id": "irs-i1040sca-2025", "quote": ["deduct home mortgage interest on up to $750,000 ($375,000 if", "See Pub. 936 to figure your deduction if you have loans taken"]},
    "notes": "Mortgage debt is over the Pub. 936 limit and the filer itemizes (60,000 > 31,500): the deductible part of the interest needs the Pub. 936 worksheet, which IronTax does not run."
+  },
+  {
+   "id": "pub526-two-30pct-limits-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 50000, "charity_cg_property_50pct_org_fmv": 15000, "charity_other_non_50pct_org": 10000},
+   "expect": {"values": {"schedule_a_total": 25000}},
+   "evidence": {"kind": "source", "source_id": "irs-p526-2025", "quote": ["Example. Your AGI is $50,000. During the year, you", "gave capital gain property with an FMV of $15,000 to an", "value. You also gave $10,000 cash to a qualified organiza-", "tion is $25,000 (which is also not more than 50% of your"]},
+   "notes": "Pub. 526 example: capital gain property at FMV to a 50% limit organization (Worksheet 2 line 8) and cash to an organization that is not one (line 7); both are fully deductible. The only Schedule A item is the gifts, so line 17 is the charitable deduction."
+  },
+  {
+   "id": "pub526-limits-with-carryover-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 50000, "charity_cash_50pct_org": 2000, "charity_cg_property_50pct_org_fmv": 28000, "charity_other_non_50pct_org": 5000},
+   "expect": {"values": {"schedule_a_total": 17000, "charitable_ws2_carryover": 18000}},
+   "evidence": {"kind": "source", "source_id": "irs-p526-2025", "quote": ["Example. Your AGI is $50,000. In March, you gave", "your place of worship $2,000 cash and land with an FMV", "of $28,000 and a basis of $22,000. You held the land for", "ating foundation to which the 30% limit applies.", "deduction is limited to $17,000 ($2,000 + $15,000)."]},
+   "notes": "Pub. 526 example: the private nonoperating foundation gift (5,000) is not deductible this year and the land is limited to 30% of AGI (15,000); the 13,000 and 5,000 carry over."
+  },
+  {
+   "id": "pub526-capital-gain-election-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 50000, "charity_cash_50pct_org": 2000, "charity_noncash_50pct_org": 22000, "charity_other_non_50pct_org": 5000},
+   "expect": {"values": {"schedule_a_total": 25000, "charitable_ws2_carryover": 4000}},
+   "evidence": {"kind": "source", "source_id": "irs-p526-2025", "quote": ["would be its basis to you of $22,000. You add this", "for the year is $25,000 ($2,000 cash to your place of wor-"]},
+   "notes": "Pub. 526 example continued: with the capital gain property election the land counts at its basis (22,000) under the 50% limit (Worksheet 2 line 9); 1,000 of the foundation gift is deductible and 4,000 carries over."
+  },
+  {
+   "id": "pub936-table1-post-2017-debt-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfj", "wages": 900000, "mortgage_post_2017_debt_average": 1000000, "mortgage_interest_form_1098": 50000},
+   "expect": {"values": {"schedule_a_total": 37500}},
+   "evidence": {"kind": "worked", "derivation": "Pub. 936 (2025) Table 1: lines 1 and 2 = 0; line 3 = 1,000,000; line 4 = 1,000,000; line 5 = 0; line 6 = 0; line 7 = 1,000,000; line 8 = 750,000; line 9 = 750,000; line 10 = 1,000,000; line 11 = 750,000; line 12 = 1,000,000; line 13 = 50,000; line 14 = 0.750; line 15 = 37,500 = Schedule A line 8a = line 10 = line 17."}
   }
  ]
 }

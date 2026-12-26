@@ -140,3 +140,66 @@ def test_total_and_lines_together_is_a_conflict(kb):
     plain = resolve({"tax_year": 2025, "facts": {**facts, "itemized_deductions": 0}}, kb)
     assert plain.conflicts == []
     assert "schedule_a_total" in {c.name for c in plain.conclusions}
+
+
+def test_round_to():
+    assert compile_expr("round_to(2 / 3, 3)").evaluate(lambda n: None) == Decimal("0.667")
+
+
+@pytest.mark.parametrize("status,balances,want", [
+    ("mfj", {"mortgage_post_2017_debt_average": 1000000}, 37500),        # 750/1000
+    ("mfj", {"mortgage_pre_2018_debt_average": 600000, "mortgage_post_2017_debt_average": 400000}, 37500),
+    ("mfj", {"mortgage_pre_2018_debt_average": 900000, "mortgage_post_2017_debt_average": 200000},
+     Decimal("50000") * Decimal("0.818")),                               # line 11 = 900,000; 900/1100 = 0.818
+    ("mfj", {"mortgage_grandfathered_debt_average": 1200000}, 50000),    # grandfathered debt is not limited
+    ("mfj", {"mortgage_post_2017_debt_average": 700000}, 50000),         # under the limit: all deductible
+    ("mfs", {"mortgage_post_2017_debt_average": 500000}, 37500),         # 375/500
+])
+def test_pub936_table1(kb, status, balances, want):
+    r = run(kb, 2025, {"filing_status": status, "wages": 900000, "mortgage_interest_form_1098": 50000, **balances})
+    assert r.values["schedule_a_total"] == want
+    assert "schedule_a_mortgage_limits" not in guards(run(kb, 2025, {"filing_status": status, "wages": 900000,
+                                                                      "mortgage_interest_form_1098": 50000,
+                                                                      "mortgage_debt_over_limit": True, **balances},
+                                                           ["refund"]))
+
+
+def test_pub936_not_applied_for_2026(kb):
+    facts = {"filing_status": "mfj", "wages": 300000, "mortgage_interest_form_1098": 45000,
+             "mortgage_post_2017_debt_average": 900000}
+    r = run(kb, 2026, facts, ["schedule_a_total", "refund"])
+    assert r.values["schedule_a_total"] == 45000  # interest as entered; Pub. 936 for 2026 is not published
+    assert "schedule_a_mortgage_limits" in guards(r)
+    assert "schedule_a_mortgage_limits" in guards(run(kb, 2025, {**facts, "mortgage_debt_exceeds_home_value": True},
+                                                      ["refund"]))
+
+
+def test_pub526_worksheet2_examples(kb):
+    s = {"filing_status": "single", "wages": 50000}
+    t = ["schedule_a_total", "charitable_ws2_carryover", "refund"]
+    a = run(kb, 2025, {**s, "charity_cg_property_50pct_org_fmv": 15000, "charity_other_non_50pct_org": 10000}, t)
+    assert a.values["schedule_a_total"] == 25000 and a.values["charitable_ws2_carryover"] == 0
+    b = run(kb, 2025, {**s, "charity_cash_50pct_org": 2000, "charity_cg_property_50pct_org_fmv": 28000,
+                       "charity_other_non_50pct_org": 5000}, t)
+    assert b.values["schedule_a_total"] == 17000 and b.values["charitable_ws2_carryover"] == 18000
+    assert "schedule_a_charitable_limits" not in guards(b)  # the limits were applied
+    # 20% limit for capital gain property to organizations that are not 50% limit organizations
+    c = run(kb, 2024, {**s, "charity_cg_property_non_50pct_org": 20000}, t)
+    assert c.values["schedule_a_total"] == 10000 and c.values["charitable_ws2_carryover"] == 10000
+
+
+def test_pub526_guard_cases(kb):
+    s = {"filing_status": "single", "wages": 50000, "charity_cash_50pct_org": 20000}
+    assert "schedule_a_charitable_limits" not in guards(run(kb, 2025, s, ["refund"]))
+    # the worksheet does not apply with a carryover from an earlier year
+    assert "schedule_a_charitable_limits" in guards(run(kb, 2025, {**s, "charitable_carryover": 1000}, ["refund"]))
+    # 2026: no Pub. 526 yet, so the categories are added unlimited and flagged
+    r = run(kb, 2026, s, ["schedule_a_total", "refund"])
+    assert r.values["schedule_a_total"] == 20000 - Decimal("0.005") * 50000
+    assert "schedule_a_charitable_limits" in guards(r)
+
+
+def test_charitable_lines_and_categories_conflict(kb):
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 50000, "gifts_by_cash_or_check": 500,
+                                              "charity_cash_50pct_org": 2000}}, kb)
+    assert [c["id"] for c in wp.conflicts] == ["charitable-lines-and-categories"]
