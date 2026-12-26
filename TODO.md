@@ -22,9 +22,9 @@ Global acceptance rules (apply to every task):
 - [x] 0.2 Repo, `.gitignore`, `pyproject.toml` (Python ≥ 3.11, zero runtime dependencies), src layout
 - [x] 0.3 `README.md`, `TODO.md`, `CLAUDE.md` (session operating guide), `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`
 - [x] 0.4 Test harness (`tests/conftest.py` puts `src/` on the path; no install step required)
-- [~] 0.5 CI workflow (GitHub Actions: Windows + Linux, Python 3.11–3.13)
-  (done: `.github/workflows/ci.yml` runs the tests, `rules validate`, `authorities verify`, `sources check`, `bench`
-  and a `CAPABILITIES.md` drift check; every step passes locally. Open: tick after the first green run on GitHub)
+- [x] 0.5 CI workflow (GitHub Actions: Windows + Linux, Python 3.11–3.13)
+  (`.github/workflows/ci.yml` runs the tests, `rules validate`, `authorities verify`, `sources check`, `bench` and a
+  `CAPABILITIES.md` drift check; Linux installs poppler's pdftotext; first green run 2026-12-26, all six jobs)
 
 ## Phase 1 — Authority knowledge infrastructure
 
@@ -260,5 +260,5 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (screens and CI):** Two more silent gaps closed. The NIIT screen now counts other income (rents and
   royalties are net investment income, IRC §1411(c)(1)); a new guard flags the estimated tax penalty (Form 2210,
   line 38) from each year's line 38 instructions. `irontax bench` now exits 2 when any Tax Table or EIC Table value
-  differs, not only on a failed case. GitHub Actions workflow added (0.5, pending its first run). 91/91 benchmark
+  differs, not only on a failed case. GitHub Actions CI (0.5) green on Linux and Windows, Python 3.11–3.13. 91/91 benchmark
   cases; 189 tests pass.
