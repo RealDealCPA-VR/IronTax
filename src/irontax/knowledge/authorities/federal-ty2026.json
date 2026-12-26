@@ -1994,5 +1994,75 @@
       "Enter any gain from Form 4797, line 8. If the amount on that line is a loss,"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f1040-2026-32",
+    "citation": "Form 1040 (2026), lines 28-33",
+    "title": "Refundable credits, Schedule 3-A amount and total payments (2026)",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f1040-2026",
+    "locator": "Lines 28-33",
+    "excerpts": [
+      "28 Additional child tax credit (ACTC) from Schedule 8812",
+      "30 Refundable adoption credit from Form 8839, line 13",
+      "31 Amount from Schedule 3, line 15",
+      "32a Add lines 27a, 28, 29, 30, and 31",
+      "32b Amount from Schedule 3-A",
+      "32c Subtract line 32b from line 32a",
+      "33 Add lines 25d, 26, and 32c. These are your total payments"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f1040s3a-2026-lines",
+    "citation": "Schedule 3-A (Form 1040) (2026), lines 2-8",
+    "title": "Federal public benefit: lines 2-8 (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f1040s3a-2026-draft",
+    "locator": "Parts I and II",
+    "excerpts": [
+      "2 Subtract line 1b from line 1a.",
+      "3 Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 24a.",
+      "4 Enter the amount from Schedule 2 (Form 1040), line 20.",
+      "No. Stop. Enter -0- here.",
+      "No. Stop. Enter the amount from line 6 on Form 1040, 1040-SR, or 1040-NR, line 32b.",
+      "Yes. Enter -0- here and on Form 1040, 1040-SR, or 1040-NR, line 32b."
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "f5329-2026-55",
+    "citation": "Form 5329 (2026), line 55",
+    "title": "Excess accumulation tax goes on Schedule 2 line 18 (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f5329-2026-draft",
+    "locator": "Part IX, line 55",
+    "excerpts": [
+      "55 Add lines 54a and 54b. Include the total on Schedule 2 (Form 1040), line 18, or Form 1041, Schedule"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "f1040s2-2026-20",
+    "citation": "Schedule 2 (Form 1040) (2026), Section B",
+    "title": "Additional employment and other taxes, Schedule 2 lines 16-20 (2026)",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f1040s2-2026",
+    "locator": "Part II, Section B",
+    "excerpts": [
+      "18 Additional tax on excess contributions or accumulations in IRAs or other tax-favored accounts. Attach",
+      "17a Household employment taxes. Attach Schedule H"
+    ],
+    "verification": "verified"
   }
 ]

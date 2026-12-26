@@ -1981,5 +1981,20 @@
       "Enter any gain from Form 4797, line 7. If the amount on that line is a loss,"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f1040-2025-28",
+    "citation": "Form 1040 (2025), line 28",
+    "title": "Check box not to claim the additional child tax credit (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f1040-2025",
+    "locator": "Line 28",
+    "excerpts": [
+      "28 Additional child tax credit (ACTC) from Schedule 8812. If you do not want",
+      "to claim the ACTC, check here"
+    ],
+    "verification": "verified"
   }
 ]

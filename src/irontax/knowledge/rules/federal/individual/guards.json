@@ -102,40 +102,6 @@
     ]
   },
   {
-    "id": "fed.ind.guard.federal_public_benefit",
-    "version": "1.1.0",
-    "status": "validated",
-    "kind": "guard",
-    "jurisdiction": "US",
-    "years": [
-      2026,
-      2026
-    ],
-    "title": "Federal public benefit (Schedule 3-A) may reduce refundable credits",
-    "authorities": [
-      "f1040-2026",
-      "f1040s3a-2026",
-      "i1040gi-2026-s3a"
-    ],
-    "inputs": {
-      "federal_public_benefit_eligible": {
-        "type": "bool",
-        "default": true,
-        "assumption": "You, or your spouse on a joint return, are a U.S. citizen, U.S. national or qualified alien (Schedule 3-A line 8 'Yes')",
-        "description": "You, or your spouse on a joint return, are a U.S. citizen, U.S. national or qualified alien on the date the return is filed (Schedule 3-A line 8)"
-      }
-    },
-    "condition": "decline_actc or (not federal_public_benefit_eligible and earned_income_credit + additional_child_tax_credit + refundable_aotc + other_refundable_credits > 0)",
-    "provision": "Federal public benefit: refunded portion of certain refundable credits (Schedule 3-A, Form 1040 line 32b)",
-    "message": "From 2026 the refunded part of the EIC, ACTC, refundable AOTC and refundable adoption credit is not paid if neither you nor your spouse is a U.S. citizen, U.S. national or qualified alien, or if you choose not to receive it (Schedule 3-A). Schedule 3-A is not computed (only an IRS draft exists); line 32b is taken as zero.",
-    "todo": "12.18",
-    "affects": [
-      "total_payments",
-      "refund",
-      "amount_owed"
-    ]
-  },
-  {
     "id": "fed.ind.guard.itemized_limits_2026",
     "version": "1.1.0",
     "status": "validated",

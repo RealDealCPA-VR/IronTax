@@ -465,8 +465,8 @@
       }
     },
     {
-      "id": "federal-public-benefit-guard-2026",
-      "category": "unsupported",
+      "id": "federal-public-benefit-ineligible-2026",
+      "category": "edge",
       "tax_year": 2026,
       "facts": {
         "filing_status": "hoh",
@@ -479,20 +479,16 @@
         "federal_public_benefit_eligible": false
       },
       "expect": {
-        "issues": [
-          "fed.ind.guard.federal_public_benefit"
-        ],
-        "classification_at_most": "uncertain"
+        "values": {
+          "line_32b": 10452,
+          "total_payments": 0,
+          "refund": 0
+        }
       },
       "evidence": {
-        "kind": "source",
-        "source_id": "irs-f1040s3a-2026-draft",
-        "quote": [
-          "8 Are you or your spouse a U.S. citizen, U.S. national, or qualified alien? See instructions.",
-          "No. Enter the amount from line 6 here and on Form 1040, 1040-SR, or 1040-NR, line 32b."
-        ]
-      },
-      "notes": "Neither spouse is a U.S. citizen, U.S. national or qualified alien: the refunded part of the EIC and ACTC is not paid (Schedule 3-A line 8 'No'). IronTax does not compute Schedule 3-A and must flag it."
+        "kind": "worked",
+        "derivation": "Same return as actc-eic-hoh-two-children-2026: EIC 7,077 and ACTC 3,375, total tax 0. Schedule 3-A (2026 draft): line 2 = Form 1040 line 32a 10,452 less line 31 0 = 10,452; line 3 = 0; line 4 = Schedule 2 line 20 = 0; line 5 = 0; line 6 = 10,452, the federal public benefit; line 8 'No' (neither spouse a U.S. citizen, U.S. national or qualified alien): 10,452 on Form 1040 line 32b. Line 32c = 0; total payments 0; refund 0."
+      }
     },
     {
       "id": "ctc-filer-without-ssn-abstains-2026",
@@ -1574,6 +1570,32 @@
       "evidence": {
         "kind": "worked",
         "derivation": "Form 8814 (2026 draft): line 4 = 10,000; line 6 = 7,300; line 7 = 0.200; line 9 = 1,460; line 12 = 5,840. Pub. 596 (2026) Worksheet 2: line 3 = 6,000 - 2,000 = 4,000; line 5 = 4,000 + 4,000 = 8,000; line 7 = 1,000 / 8,000 = 0.125; line 9 = 730; line 10 = 5,110. Worksheet 1: line 3 = 1,460, line 4 = 5,110; line 14 = 6,570, not more than $12,200. AGI 9,000 + 1,460 + 5,840 = 16,300. 2026 EIC Table, single, no children: 9,000-9,050 = 664; AGI 16,300-16,350 = 246; the smaller, 246."
+      }
+    },
+    {
+      "id": "federal-public-benefit-declined-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "hoh",
+        "wages": 25000,
+        "qualifying_children_under_17": 2,
+        "taxpayer_valid_ssn": true,
+        "eic_qualifying_children": 2,
+        "eic_valid_ssn": true,
+        "eic_qualifying_child_of_another": false,
+        "decline_actc": true
+      },
+      "expect": {
+        "values": {
+          "additional_child_tax_credit": 3375,
+          "line_32b": 10452,
+          "refund": 0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2026 Form 1040 line 28 has no box to decline the ACTC; the choice is Schedule 3-A line 7 ('Do you want to receive your federal public benefit?' No), which puts line 6 on line 32b. ACTC still 3,375 and EIC 7,077 (as in actc-eic-hoh-two-children-2026); line 6 = 10,452 - 0 = 10,452; line 32b = 10,452; refund 0."
       }
     }
   ]

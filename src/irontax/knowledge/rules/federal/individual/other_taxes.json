@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_8959",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Additional Medicare Tax and its withholding (Form 8959)",
@@ -38,7 +38,7 @@
       {"name": "f8959_line23", "expr": "0 if f8959_rrta <= employer_withholding_threshold else (round_cents((f8959_rrta - employer_withholding_threshold) * 0.009) if employer_withheld_additional_medicare else rrta_additional_medicare_withheld)", "line": "Form 8959, line 23", "authority": ["f8959-2024", "f8959-2025", "f8959-2026", "i8959-2024", "i8959-2025", "i8959-2026"]},
       {"name": "additional_medicare_withholding", "expr": "f8959_line22 + f8959_line23", "line": "Form 8959, line 24; Form 1040, line 25c"}
     ],
-    "outputs": ["additional_medicare_tax", "additional_medicare_withholding", "f8959_line7", "f8959_se_tax", "f8959_line22", "f8959_rrta"]
+    "outputs": ["additional_medicare_tax", "additional_medicare_withholding", "f8959_line7", "f8959_se_tax", "f8959_line22", "f8959_rrta", "f8959_rrta_tax"]
   },
   {
     "id": "fed.ind.form_8960",

@@ -1,0 +1,73 @@
+[
+  {
+    "id": "fed.ind.schedule_3a",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Federal public benefit, Schedule 3-A (2026): the refunded part of certain refundable credits (Form 1040 line 32b)",
+    "jurisdiction": "US",
+    "years": [
+      2026,
+      2026
+    ],
+    "authorities": [
+      "f1040-2026-32",
+      "f1040s3a-2026",
+      "f1040s3a-2026-lines",
+      "i1040gi-2026-s3a",
+      "f1040s2-2026-20",
+      "f5329-2026-55",
+      "f8959-2026"
+    ],
+    "forms": [
+      "Schedule 3-A (Form 1040)"
+    ],
+    "notes": "Schedule 3-A starts in 2026 and is computed from the IRS draft until the final form is published. fed.ind.payments puts line 6 on Form 1040 line 32b only when the filer declines the benefit (line 7, decline_actc) or neither spouse is a U.S. citizen, U.S. national or qualified alien (line 8), so this schedule's facts are asked only then. Line 4 is Schedule 2 line 20: Form 8959 line 12 (Additional Medicare Tax on wages and RRTA compensation), Form 5329 line 55 and the stated part of other_taxes on lines 16c, 17a, 17c, 18 and 19c.",
+    "inputs": {
+      "refundable_adoption_credit": {
+        "type": "money",
+        "description": "The part of other_refundable_credits that is the refundable adoption credit (Form 1040 line 30, Form 8839 line 13). Asked only for Schedule 3-A when there are other refundable credits"
+      },
+      "other_taxes_schedule2_line20": {
+        "type": "money",
+        "description": "The part of other_taxes on 2026 Schedule 2 lines 16c, 17a, 17c, 18 and 19c (unreported tip and Form 8919 taxes, household employment taxes, uncollected taxes on tips or group-term life insurance, Form 5329 excess contribution taxes, Form 8621 interest). Asked only for Schedule 3-A when there are other taxes"
+      }
+    },
+    "steps": [
+      {
+        "name": "s3a_line2",
+        "expr": "earned_income_credit + additional_child_tax_credit + refundable_aotc + (refundable_adoption_credit if other_refundable_credits > 0 else 0)",
+        "line": "Schedule 3-A, lines 1a-2 (Form 1040 lines 27a, 28, 29 and 30)",
+        "authority": [
+          "f1040s3a-2026",
+          "f1040s3a-2026-lines",
+          "f1040-2026-32"
+        ]
+      },
+      {
+        "name": "s3a_line4",
+        "expr": "f8959_line7 + f8959_rrta_tax + f5329_line54a + f5329_line54b + (other_taxes_schedule2_line20 if other_taxes > 0 else 0)",
+        "line": "Schedule 3-A, line 4 (Schedule 2 line 20: Form 8959 line 12 on line 17b, Form 5329 line 55 on line 18)",
+        "authority": [
+          "f1040s3a-2026",
+          "f1040s3a-2026-lines",
+          "f1040s2-2026-20",
+          "f5329-2026-55",
+          "f8959-2026"
+        ]
+      },
+      {
+        "name": "federal_public_benefit",
+        "expr": "max(0, s3a_line2 - (total_tax - s3a_line4))",
+        "line": "Schedule 3-A, lines 3, 5 and 6",
+        "authority": [
+          "f1040s3a-2026",
+          "f1040s3a-2026-lines"
+        ]
+      }
+    ],
+    "outputs": [
+      "federal_public_benefit"
+    ]
+  }
+]

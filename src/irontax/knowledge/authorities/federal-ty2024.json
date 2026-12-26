@@ -2166,5 +2166,19 @@
       "Enter any gain from Form 4797, Sales of Business Property, line 7. If the"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f1040s8-2024-15",
+    "citation": "Schedule 8812 (Form 1040) (2024), line 15",
+    "title": "Election not to claim the additional child tax credit (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f1040s8-2024",
+    "locator": "Part I, line 15",
+    "excerpts": [
+      "15 Check this box if you do not want to claim the additional child tax credit. Skip Parts II-A and II-B. Enter -0- on line 27"
+    ],
+    "verification": "verified"
   }
 ]

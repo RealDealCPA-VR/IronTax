@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.child_tax_credit",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Child tax credit, credit for other dependents, additional child tax credit (Schedule 8812 Parts I, II-A and II-B)",
@@ -69,7 +69,7 @@
         "type": "bool",
         "default": false,
         "election": true,
-        "description": "Elect not to claim the additional child tax credit (Schedule 8812 line 15 for 2024; the Form 1040 line 28 check box for 2025). For 2026 the choice moves to Schedule 3-A line 7 and gives up the refunded part of every credit listed there; IronTax flags it (guard fed.ind.guard.federal_public_benefit)"
+        "description": "Elect not to claim the additional child tax credit (Schedule 8812 line 15 for 2024; the Form 1040 line 28 check box for 2025). For 2026 the choice moves to Schedule 3-A line 7 ('Do you want to receive your federal public benefit?' No): the ACTC is still figured, and the refunded part of the EIC, ACTC, refundable AOTC and refundable adoption credit goes on line 32b"
       },
       "taxpayer_valid_ssn": {
         "type": "bool",
@@ -172,6 +172,19 @@
           "2024": false,
           "2025": true,
           "2026": true
+        }
+      },
+      "actc_decline_on_8812": {
+        "authority": [
+          "f1040s8-2024-15",
+          "f1040-2025-28",
+          "f1040-2026-32",
+          "f1040s3a-2026"
+        ],
+        "by_year": {
+          "2024": true,
+          "2025": true,
+          "2026": false
         }
       }
     },
@@ -319,7 +332,7 @@
       },
       {
         "name": "additional_child_tax_credit",
-        "expr": "0 if (line16b <= 0 or line16a <= 0 or decline_actc) else (min(line17, line20) if ctc_children < 3 else (line17 if line20 >= line17 else min(line17, p2b_line26)))",
+        "expr": "0 if (line16b <= 0 or line16a <= 0 or (decline_actc and actc_decline_on_8812)) else (min(line17, line20) if ctc_children < 3 else (line17 if line20 >= line17 else min(line17, p2b_line26)))",
         "line": "Schedule 8812, line 27"
       }
     ],
@@ -881,7 +894,7 @@
   },
   {
     "id": "fed.ind.total_tax",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total tax, payments, refund or amount owed (Form 1040 lines 18-37)",
@@ -914,24 +927,6 @@
         "default": 0,
         "assumption": "No Schedule 2 taxes other than those IronTax computes",
         "description": "Schedule 2 taxes other than self-employment tax, Additional Medicare Tax, NIIT and the Form 5329 Part I and Part IX taxes, which IronTax computes: e.g. household employment taxes, Form 5329 Parts II-VIII"
-      },
-      "federal_withholding": {
-        "type": "money",
-        "default": 0,
-        "assumption": "No federal income tax withheld",
-        "description": "Federal income tax withheld (W-2 box 2, 1099 withholding): Form 1040 line 25d less any Additional Medicare Tax withholding, which IronTax figures on Form 8959 and adds"
-      },
-      "estimated_payments": {
-        "type": "money",
-        "default": 0,
-        "assumption": "No estimated tax payments for the tax year",
-        "description": "Form 1040 line 26"
-      },
-      "other_refundable_credits": {
-        "type": "money",
-        "default": 0,
-        "assumption": "No other refundable credits (Form 1040 lines 30 and 31)",
-        "description": "Form 1040 lines 30 (from 2025) and 31 (Schedule 3 line 15), already determined by the preparer, less the net premium tax credit (Schedule 3 line 9), which IronTax computes from Form 8962. The refundable American opportunity credit (line 29) is computed from Form 8863; do not include it"
       }
     },
     "steps": [
@@ -970,11 +965,88 @@
         "name": "total_tax",
         "expr": "income_tax_after_credits + other_taxes_total",
         "line": "Form 1040, line 24 (2026: line 24a)"
+      }
+    ],
+    "outputs": [
+      "tax_before_credits",
+      "income_tax_after_credits",
+      "total_tax"
+    ]
+  },
+  {
+    "id": "fed.ind.payments",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Total payments, refund and amount owed (Form 1040 lines 33-37)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1040-2024",
+      "f1040-2025",
+      "f1040-2026",
+      "f1040s2-2024",
+      "f1040s2-2025",
+      "f1040s2-2026",
+      "i1040gi-2024-file",
+      "i1040gi-2025-file",
+      "i1040gi-2026-file",
+      "f1040-2026-32",
+      "f1040s3a-2026"
+    ],
+    "forms": [
+      "Form 1040"
+    ],
+    "notes": "Split from fed.ind.total_tax so the 2026 Schedule 3-A amount (line 32b), which needs total tax, can reduce the payments.",
+    "inputs": {
+      "federal_withholding": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No federal income tax withheld",
+        "description": "Federal income tax withheld (W-2 box 2, 1099 withholding): Form 1040 line 25d less any Additional Medicare Tax withholding, which IronTax figures on Form 8959 and adds"
+      },
+      "estimated_payments": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No estimated tax payments for the tax year",
+        "description": "Form 1040 line 26"
+      },
+      "other_refundable_credits": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other refundable credits (Form 1040 lines 30 and 31)",
+        "description": "Form 1040 lines 30 (from 2025) and 31 (Schedule 3 line 15), already determined by the preparer, less the net premium tax credit (Schedule 3 line 9), which IronTax computes from Form 8962. The refundable American opportunity credit (line 29) is computed from Form 8863; do not include it"
+      },
+      "federal_public_benefit_eligible": {
+        "type": "bool",
+        "default": true,
+        "assumption": "You, or your spouse on a joint return, are a U.S. citizen, U.S. national or qualified alien (Schedule 3-A line 8 'Yes')",
+        "description": "You, or your spouse on a joint return, are a U.S. citizen, U.S. national or qualified alien on the date the return is filed (Schedule 3-A line 8)"
+      }
+    },
+    "steps": [
+      {
+        "name": "line_32b",
+        "expr": "0 if not form_has_line_32b else (0 if (federal_public_benefit_eligible and not decline_actc) else federal_public_benefit)",
+        "line": "Schedule 3-A, lines 7 and 8; Form 1040 line 32b",
+        "authority": [
+          "f1040-2024",
+          "f1040-2025",
+          "f1040-2026-32"
+        ]
       },
       {
         "name": "total_payments",
-        "expr": "federal_withholding + additional_medicare_withholding + estimated_payments + earned_income_credit + additional_child_tax_credit + refundable_aotc + net_ptc + other_refundable_credits",
-        "line": "Form 1040, line 33 (lines 25d, 26, 27/27a, 28, 29, 30, 31; 2026: line 32c with line 32b taken as zero)"
+        "expr": "federal_withholding + additional_medicare_withholding + estimated_payments + earned_income_credit + additional_child_tax_credit + refundable_aotc + net_ptc + other_refundable_credits - line_32b",
+        "line": "Form 1040, line 33 (lines 25d, 26, 27/27a, 28, 29, 30, 31; 2026: line 32c, line 32a less the Schedule 3-A amount on line 32b)",
+        "authority": [
+          "f1040-2024",
+          "f1040-2025",
+          "f1040-2026-32"
+        ]
       },
       {
         "name": "refund",
@@ -988,12 +1060,24 @@
       }
     ],
     "outputs": [
-      "tax_before_credits",
-      "income_tax_after_credits",
-      "total_tax",
       "total_payments",
       "refund",
-      "amount_owed"
-    ]
+      "amount_owed",
+      "line_32b"
+    ],
+    "params": {
+      "form_has_line_32b": {
+        "authority": [
+          "f1040-2024",
+          "f1040-2025",
+          "f1040-2026-32"
+        ],
+        "by_year": {
+          "2024": false,
+          "2025": false,
+          "2026": true
+        }
+      }
+    }
   }
 ]

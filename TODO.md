@@ -149,7 +149,7 @@ Global acceptance rules (apply to every task):
   (every federal individual rule covers 2024–2026; all amounts from the final Rev. Proc. 2025-32, Pub. L. 119-21 and
   the final 2026 forms and Pub. 596; new line 12f charitable deduction for non-itemizers; Schedule 1-A extended to
   2026; 2026 Tax Table 8,248/8,248 (from the IRS draft instructions) and EIC Table 11,256/11,256 (final Pub. 596);
-  Schedule 3-A is a guard (12.18); draft-sourced records are typed `form_draft` (12.19))
+  Schedule 3-A was a guard until 12.18 computed it; draft-sourced records are typed `form_draft` (12.19))
 - [x] 12.3 Schedule A itemized deductions (SALT cap by year, medical 7.5% floor, mortgage interest limits, charitable limits)
   (Schedule A from its lines for 2024–2026: medical floor, SALT limit with the 2025–2026 MAGI phasedown worksheet,
   2026 mortgage insurance premiums worksheet, 2026 0.5% charitable floor and overall limitation; Pub. 936 Table 1
@@ -220,8 +220,12 @@ Global acceptance rules (apply to every task):
   (lines 1-14 for 2024-2026, with Form 8814 lines 1b, 9, 10 and 12 taken from the computed Form 8814 and Worksheet 2
   for a child's Alaska Permanent Fund dividend; the royalty, rental, passive activity and Form 4797 lines are asked
   together only when eic_worksheet1_items is true. The engine no longer abstains for them)
-- [ ] 12.18 Schedule 3-A (2026): federal public benefit — the refunded part of the EIC, ACTC, refundable AOTC and
+- [x] 12.18 Schedule 3-A (2026): federal public benefit — the refunded part of the EIC, ACTC, refundable AOTC and
   refundable adoption credit (Form 1040 line 32b); a guard flags it until the final form is published
+  (computed from the IRS draft, typed `form_draft` until 12.19: lines 1a-8, with line 4 from Form 8959 line 12, Form
+  5329 line 55 and the stated Section B part of other taxes; line 32b reduces total payments in the new
+  fed.ind.payments rule. In 2026 decline_actc is the line 7 answer, as the 2026 Form 1040 has no ACTC box. The guard
+  is removed)
 - [ ] 12.19 Replace the 2026 IRS early-release drafts (Form 1040 instructions, Schedule 8812 instructions,
   Schedule 3-A, Schedule A and its instructions) with the final releases, re-verify the `form_draft` records and re-run
   `irontax bench`; add Pub. 936 and Pub. 526 (2026) when published so Table 1 and Worksheet 2 cover 2026
@@ -439,3 +443,7 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (Schedule 3-A, 12.18 done):** the federal public benefit from the stored 2026 draft schedule and the
+  final 2026 Form 1040, Schedule 2 and Form 5329 draft routing. Payments, refund and amount owed moved to their own
+  rule (fed.ind.payments) so line 32b can use total tax. The README's abstention list was out of date (Form 2555,
+  Form 8615 and Pub. 596 Worksheet 1 are computed) and is corrected. 229/229 benchmark cases; 489 tests pass.

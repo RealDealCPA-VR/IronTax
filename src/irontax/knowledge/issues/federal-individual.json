@@ -641,6 +641,31 @@
         "form 8978",
         "965(i)"
       ]
+    },
+    {
+      "id": "fed.ind.federal_public_benefit",
+      "title": "Federal public benefit (Schedule 3-A): the refunded part of the EIC, ACTC, refundable AOTC and refundable adoption credit",
+      "years": [
+        2026,
+        2026
+      ],
+      "trigger": [
+        "not federal_public_benefit_eligible",
+        "decline_actc"
+      ],
+      "targets": [
+        "line_32b",
+        "total_payments",
+        "refund",
+        "amount_owed"
+      ],
+      "keywords": [
+        "schedule 3-a",
+        "federal public benefit",
+        "qualified alien",
+        "prwora",
+        "refundable credits"
+      ]
     }
   ],
   "conflicts": [

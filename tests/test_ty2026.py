@@ -93,19 +93,41 @@ def test_schedule_1a_2026(kb):
     assert {"f1040s1a-2026"} <= set(r.authorities) and not {"f1040s1a-2025", "i1040gi-2025-s1a"} & set(r.authorities)
 
 
-def test_federal_public_benefit_guard(kb):
+def test_schedule_3a_federal_public_benefit(kb):
     base = {"filing_status": "hoh", "wages": 25000, "qualifying_children_under_17": 2, "taxpayer_valid_ssn": True,
             "eic_qualifying_children": 2, "eic_valid_ssn": True, "eic_qualifying_child_of_another": False}
+    T = ["line_32b", "refund", "additional_child_tax_credit"]
 
-    def fired(facts, year=2026):
-        r = evaluate(kb.registry, year, facts, ["refund"])
-        return "fed.ind.guard.federal_public_benefit" in {g["rule"] for g in r.guards_fired}
-    assert not fired(base)  # assumed eligible (stated as an assumption)
-    assert fired({**base, "federal_public_benefit_eligible": False})
-    assert fired({**base, "decline_actc": True})  # for 2026 the choice is made on Schedule 3-A
-    assert not fired({**base, "federal_public_benefit_eligible": False}, 2025)  # Schedule 3-A starts in 2026
-    no_refundable = {"filing_status": "single", "wages": 90000, "federal_public_benefit_eligible": False}
-    assert not fired(no_refundable)
+    def v(facts, year=2026):
+        return evaluate(kb.registry, year, facts, T).values
+    assert v(base)["line_32b"] == 0 and v(base)["refund"] == 10452     # assumed eligible: no Schedule 3-A amount
+    assert (v({**base, "federal_public_benefit_eligible": False})["line_32b"], v({**base, "federal_public_benefit_eligible": False})["refund"]) == (10452, 0)
+    declined = v({**base, "decline_actc": True})                       # 2026: line 7 of Schedule 3-A
+    assert (declined["additional_child_tax_credit"], declined["line_32b"], declined["refund"]) == (3375, 10452, 0)
+    assert v({**base, "decline_actc": True}, 2025)["additional_child_tax_credit"] == 0  # 2025: Form 1040 line 28 box
+    assert v({**base, "federal_public_benefit_eligible": False}, 2025)["line_32b"] == 0  # Schedule 3-A starts in 2026
+
+
+def test_schedule_3a_keeps_credits_against_tax(kb):
+    # Line 5 is total tax less Schedule 2 line 20; self-employment tax stays in line 5, so the credits still pay it
+    facts = {"filing_status": "hoh", "schedule_c_net_profit": 30000, "qualifying_children_under_17": 2,
+             "taxpayer_valid_ssn": True, "eic_qualifying_children": 2, "eic_valid_ssn": True,
+             "eic_qualifying_child_of_another": False, "federal_public_benefit_eligible": False}
+    r = evaluate(kb.registry, 2026, facts, ["line_32b", "total_tax", "total_payments", "refund", "amount_owed",
+                                             "earned_income_credit", "additional_child_tax_credit"]).values
+    assert r["line_32b"] == r["earned_income_credit"] + r["additional_child_tax_credit"] - r["total_tax"]
+    assert r["total_payments"] == r["total_tax"] and r["refund"] == 0 and r["amount_owed"] == 0
+
+
+def test_schedule_3a_asks_its_splits_together(kb):
+    facts = {"filing_status": "hoh", "wages": 25000, "qualifying_children_under_17": 2, "taxpayer_valid_ssn": True,
+             "eic_qualifying_children": 2, "eic_valid_ssn": True, "eic_qualifying_child_of_another": False,
+             "federal_public_benefit_eligible": False, "other_refundable_credits": 500, "other_taxes": 300}
+    assert evaluate(kb.registry, 2026, facts, ["refund"]).missing == ["other_taxes_schedule2_line20",
+                                                                      "refundable_adoption_credit"]
+    r = evaluate(kb.registry, 2026, {**facts, "other_taxes_schedule2_line20": 300, "refundable_adoption_credit": 200},
+                 ["line_32b"])
+    assert r.values["line_32b"] == 7077 + 3375 + 200 - (300 - 300)     # line 2 less line 5 (300 - 300)
 
 
 def test_2026_cites_2026_sources_and_marks_drafts(kb):
@@ -119,14 +141,12 @@ def test_2026_cites_2026_sources_and_marks_drafts(kb):
                for a in drafts)
 
 
-def test_federal_public_benefit_guard_reads_eligibility_first(kb):
-    # An eligible filer never needs the credit amounts to rule the guard out, even with the EIC facts missing.
+def test_federal_public_benefit_reads_eligibility_first(kb):
+    # An eligible filer who keeps the benefit is never asked for the Schedule 3-A splits.
     facts = {"filing_status": "hoh", "wages": 25000, "qualifying_children_under_17": 2, "taxpayer_valid_ssn": True,
-             "eic_qualifying_children": 2}
-    r = evaluate(kb.registry, 2026, {**facts, "federal_public_benefit_eligible": True}, ["total_tax"])
-    assert "fed.ind.guard.federal_public_benefit" not in {g["rule"] for g in r.guards_fired + r.guards_undetermined}
-    r = evaluate(kb.registry, 2026, {**facts, "federal_public_benefit_eligible": False}, ["total_tax"])
-    assert {g["rule"]: g for g in r.guards_undetermined}["fed.ind.guard.federal_public_benefit"]["missing"]
+             "eic_qualifying_children": 2, "eic_valid_ssn": True, "eic_qualifying_child_of_another": False,
+             "other_refundable_credits": 500, "other_taxes": 300, "federal_public_benefit_eligible": True}
+    assert not evaluate(kb.registry, 2026, facts, ["refund"]).missing
 
 
 def _guards(kb, year, facts):
