@@ -52,7 +52,7 @@ def test_taxable_amount_is_asked_and_form_8606_used_with_basis(kb):
     r = run(kb, 2025, {"filing_status": "single", "wages": 40000, "ira_distributions": 5000, "ira_basis_form_8606": True})
     assert r.missing == ["f8606_line2", "f8606_line7"]  # Form 8606 is computed, not the stated taxable amount
     r = run(kb, 2026, {"filing_status": "single", "wages": 40000, "trump_account_excess": True})
-    assert "fed.ind.guard.trump_account_excess" in {g["rule"] for g in r.guards_fired}  # Form 5329 Part X (2026)
+    assert r.missing == ["f5329_line57"]  # Form 5329 Part X (2026) is computed
 
 
 def test_no_retirement_facts_changes_nothing(kb):

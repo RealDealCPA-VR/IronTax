@@ -102,6 +102,9 @@ Global acceptance rules (apply to every task):
 - [x] 7.4 REST API (stdlib `http.server`, local-only bind)
 - [x] 7.5 Local-first GUI (single HTML page served by the REST server): ask a question / submit facts → work product
 - [ ] 7.6 Document upload: W-2 / 1099 PDF and image extraction into facts with provenance (optional `pypdf`; LLM-assisted for unstructured documents)
+- [ ] 7.7 Package the MCP server for others to install: a one-command install (`pip install irontax` / `uvx irontax mcp`), a
+  config snippet for Claude Desktop and Claude Code, tool descriptions that walk an agent through asking for missing
+  facts, a listing in the MCP registry, and a test that drives the server over stdio exactly as a client would
 
 ## Phase 8 — Benchmarks and measurement
 
@@ -138,6 +141,17 @@ Global acceptance rules (apply to every task):
 - [x] 11.3 `irontax knowledge regress` re-runs every asset and reports drift
 - [ ] 11.4 Pattern mining: recurring LLM-resolved questions proposed as new draft rules
 - [x] 11.5 Revalidation trigger when a cited authority is amended (ties to 1.8)
+- [ ] 11.6 Starter watchdog: `irontax watch` re-fetches every stored source URL and the IRS early-release, prior-year and
+  current-form indexes on a schedule. It reports a changed hash (feeding 1.8), a new revision or year of a form,
+  publication or instruction IronTax cites, a draft replaced by a final release (12.19) and a placeholder page that now
+  holds the real document. It changes nothing in `knowledge/`: a human reviews and ingests through `sources add`
+  (CLAUDE.md rule 1)
+- [ ] 11.7 New-law watch: track IRS newsroom and Internal Revenue Bulletin releases (revenue procedures, notices,
+  inflation adjustments) and enacted public laws amending Title 26. Map each item to the rules and TODO items it may
+  affect, and open a review entry
+- [ ] 11.8 Watchdog report and alerts: a dated report under `knowledge/watch/` (what changed, which rules, authorities
+  and benchmark cases are affected) and an optional scheduled run, for example in CI, that fails or opens an issue when
+  a cited source has changed
 
 ## Phase 12 — Individual coverage expansion (federal)
 
@@ -246,8 +260,10 @@ Global acceptance rules (apply to every task):
   computation, several Forms 8606 and Form 8915-F amounts abstain). Form 5329 Parts II-VIII done for 2024-2026: the
   10% tax on education and ABLE distributions and the 6% excess-contribution taxes, capped by the year-end value; Part
   II counts on Form 2210 line 2 and, for 2026, Parts III-VIII are in Schedule 3-A line 4. The guards are removed)
-- [ ] 12.23 Form 5329 Part X (2026): the additional tax on excess contributions to a Trump account during the growth
+- [x] 12.23 Form 5329 Part X (2026): the additional tax on excess contributions to a Trump account during the growth
   period — a guard flags it
+  (computed from the 2026 draft with Part XI, the 100% tax on distributed earnings; Part XI makes the 2026 Form 2210
+  abstain until its instructions are published; the guard is removed)
 
 ## Phase 13 — Business, entity, and property coverage
 
@@ -259,6 +275,16 @@ Global acceptance rules (apply to every task):
 - [ ] 13.6 Estates and trusts (Form 1041): DNI, distribution deduction, compressed brackets (Table 5 already snapshotted)
 - [ ] 13.7 Entity-level ↔ owner-level flow-through in one simulation
 - [ ] 13.8 Carryforwards/carrybacks across years (NOL, capital loss, charitable, credit carryforwards)
+- [ ] 13.9 Coverage map of every federal tax type, with what is computed, guarded or out of scope: individual income,
+  business and entity income, employment taxes, estate and gift, excise, exempt organizations, international
+  information returns. Kept current by `irontax capabilities`
+- [ ] 13.10 Employment taxes: Forms 941, 940 and 944, Schedule H household employers, and W-2/W-3 reconciliation
+- [ ] 13.11 Estate and gift taxes: Form 709 (annual exclusion, lifetime exemption, gift splitting) and Form 706
+  (gross estate, deductions, unified credit, portability/DSUE)
+- [ ] 13.12 Exempt organizations: Form 990-T unrelated business income tax and the Form 990-series filing threshold
+- [ ] 13.13 International: foreign tax credit (Form 1116), FBAR/Form 8938 thresholds, and the Forms 5471/8865 and PFIC
+  (8621) guards turned into computations
+- [ ] 13.14 Excise taxes: Form 720 (common abstracts) and Form 2290
 
 ## Phase 14 — State and local
 
@@ -452,6 +478,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (Trump accounts, 12.23 done):** Form 5329 Parts X and XI (2026 draft): 6% of the Trump account excess
+  contributions not distributed (Schedule 2 line 18) and 100% of the distributed earnings (Schedule 2 line 5). Part XI
+  was not flagged anywhere before. 242/242 benchmark cases; 550 tests pass.
 - **2026-12-26 (Form 5329 Parts II-VIII, 12.22 done):** Parts II-VIII for 2024-2026 from the stored forms (2026
   draft). Form 2210 line 2 now counts Part II ("additional tax on distributions only"), and the 2026 Schedule 3-A
   line 4 counts Parts III-VIII (Schedule 2 line 18). The new 2026 Part X (Trump accounts) is guarded as 12.23.

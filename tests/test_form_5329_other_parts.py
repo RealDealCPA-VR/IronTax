@@ -71,3 +71,13 @@ def test_schedule_3a_keeps_the_excess_contribution_tax_payable(kb):
          "federal_public_benefit_eligible": False, "f5329_part3": True, "f5329_line15": 1000, "f5329_trad_value": 50000}
     v = evaluate(kb.registry, 2026, f, ["line_32b", "amount_owed"]).values
     assert (v["line_32b"], v["amount_owed"]) == (7077 + 3375, 60)  # Schedule 2 line 18 is in line 4, not offset
+
+
+def test_trump_account_parts_x_and_xi_from_2026(kb):
+    f = {"trump_account_excess": True, "f5329_line57": 2000, "f5329_line59": 500}
+    assert tax(kb, f, 2026) == 90                      # 6% of (0 + 2,000 - 500)
+    assert tax(kb, {"f5329_line62": 120}, 2026) == 120  # Part XI: 100% of the distributed earnings
+    assert tax(kb, {**f, "f5329_line62": 120}, 2025) == 0  # no Trump accounts before 2026
+    r = evaluate(kb.registry, 2026, {**BASE, "f5329_line62": 120, "prior_year_tax_2210": 1,
+                                     "prior_year_agi_over_150k": False}, ["f2210_may_owe"])
+    assert "Part XI" in str(r.abstained["f2210_may_owe"])

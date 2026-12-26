@@ -1719,6 +1719,28 @@
         "kind": "worked",
         "derivation": "Form 5329 (2026 draft) Part VIII: line 50 3,000 excess ABLE contributions; line 51 = 6% of the smaller of 3,000 or the 2,500 account value = 150."
       }
+    },
+    {
+      "id": "form-5329-trump-account-excess-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 50000,
+        "trump_account_excess": true,
+        "f5329_line57": 2000,
+        "f5329_line59": 500,
+        "f5329_line62": 120
+      },
+      "expect": {
+        "values": {
+          "retirement_additional_tax": 210
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 5329 (2026 draft) Part X: line 56 0 (no Trump accounts in 2025); line 57 2,000; line 58 2,000; line 59 500 distributed; line 60 1,500; line 61 6% = 90 (Schedule 2 line 18). Part XI: line 62 120 earnings (Form 1099-R box 7d); line 63 100% = 120 (Schedule 2 line 5). Total 210."
+      }
     }
   ]
 }

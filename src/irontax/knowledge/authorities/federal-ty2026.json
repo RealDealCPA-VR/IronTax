@@ -2281,5 +2281,29 @@
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "f5329-2026-trump",
+    "citation": "Form 5329 (2026), Parts X and XI",
+    "title": "Additional taxes on Trump account excess contributions and their distributed earnings (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f5329-2026-draft",
+    "locator": "Parts X-XI, lines 56-63",
+    "excerpts": [
+      "Part X Additional Tax on Excess Contributions to Trump Accounts During the Growth Period.",
+      "56 Enter your total excess contributions for 2025. Caution: For 2026, this amount is zero because there",
+      "57 Excess contributions made during 2026 (see instructions)",
+      "58 Add lines 56 and 57",
+      "59 Distributions of excess contributions (not including earnings) under 530A(d)(5) (see instructions)",
+      "60 Total excess contributions for 2026. Subtract line 59 from 58. If zero or less, enter -0-",
+      "61 Additional tax. Enter 6% (0.06) of line 60. Include this amount on Schedule 2 (Form 1040), line 18",
+      "Part XI Additional Tax on Income Attributable to Excess Contributions Distributed From Trump Accounts.",
+      "62 Enter the earnings attributable to the excess contributions distributed from Form 1099-R, box 7d",
+      "63 Additional tax. Enter 100% of line 62. Include this amount on Schedule 2 (Form 1040), line 5"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

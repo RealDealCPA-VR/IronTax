@@ -31,36 +31,6 @@
     ]
   },
   {
-    "id": "fed.ind.guard.trump_account_excess",
-    "version": "1.0.0",
-    "status": "validated",
-    "kind": "guard",
-    "jurisdiction": "US",
-    "years": [
-      2026,
-      2026
-    ],
-    "title": "Excess contributions to a Trump account (Form 5329 Part X, 2026)",
-    "authorities": [
-      "f5329-2026-other"
-    ],
-    "inputs": {
-      "trump_account_excess": {
-        "type": "bool",
-        "default": false,
-        "assumption": "No excess contributions to a Trump account (Form 5329 Part X)",
-        "description": "Contributions to a Trump account for a beneficiary under 18 were more than allowed (Form 5329 Part X)"
-      }
-    },
-    "condition": "trump_account_excess",
-    "provision": "Form 5329 Part X (Trump accounts)",
-    "message": "The additional tax on excess contributions to a Trump account (Form 5329 Part X) is not computed.",
-    "todo": "12.23",
-    "affects": [
-      "total_tax"
-    ]
-  },
-  {
     "id": "fed.ind.guard.itemized_limits_2026",
     "version": "1.1.0",
     "status": "validated",

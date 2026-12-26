@@ -711,7 +711,7 @@
     },
     {
       "id": "fed.ind.form_5329_other_parts",
-      "title": "Additional tax on education and ABLE distributions and on excess contributions (Form 5329 Parts II-VIII)",
+      "title": "Additional tax on education and ABLE distributions and on excess contributions (Form 5329 Parts II-VIII; Trump accounts, Parts X-XI, from 2026)",
       "trigger": [
         "f5329_part2",
         "f5329_part3",
@@ -719,7 +719,9 @@
         "f5329_part5",
         "f5329_part6",
         "f5329_part7",
-        "f5329_part8"
+        "f5329_part8",
+        "trump_account_excess",
+        "f5329_line62 > 0"
       ],
       "targets": [
         "retirement_additional_tax",

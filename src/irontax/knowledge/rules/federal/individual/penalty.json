@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_2210",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Underpayment of estimated tax: Form 2210 Part I and Part III Section A",
@@ -22,7 +22,7 @@
     "params": {
     },
     "steps": [
-      {"name": "f2210_line4", "expr": "income_tax_after_credits + se_tax + additional_medicare_tax + niit + f5329_line4 + f5329_line8 - (earned_income_credit + additional_child_tax_credit + refundable_aotc + net_ptc + other_refundable_credits) + (unsupported('Form 2210 line 3 with a section 1062 election (75 percent of the applicable net tax liability, Notice 2026-3) waits for the 2026 Instructions for Form 2210') if tax_line24b > 0 else 0)", "line": "Lines 1-4 (line 2: Schedule 2 lines 4, 8 (Form 5329 Parts I and II, the taxes on distributions only), 11, 12; line 3: refundable credits)", "authority": ["f2210-2024", "f2210-2025", "f2210-2026", "i2210-2024", "i2210-2025", "i2210-2024-line2", "i2210-2025-line2"]},
+      {"name": "f2210_line4", "expr": "income_tax_after_credits + se_tax + additional_medicare_tax + niit + f5329_line4 + f5329_line8 - (earned_income_credit + additional_child_tax_credit + refundable_aotc + net_ptc + other_refundable_credits) + (unsupported('Form 2210 line 2 with the 2026 Form 5329 Part XI tax (Schedule 2 line 5) waits for the 2026 Instructions for Form 2210') if f5329_line63 > 0 else 0) + (unsupported('Form 2210 line 3 with a section 1062 election (75 percent of the applicable net tax liability, Notice 2026-3) waits for the 2026 Instructions for Form 2210') if tax_line24b > 0 else 0)", "line": "Lines 1-4 (line 2: Schedule 2 lines 4, 8 (Form 5329 Parts I and II, the taxes on distributions only), 11, 12; line 3: refundable credits)", "authority": ["f2210-2024", "f2210-2025", "f2210-2026", "i2210-2024", "i2210-2025", "i2210-2024-line2", "i2210-2025-line2"]},
       {"name": "f2210_line6", "expr": "federal_withholding + additional_medicare_withholding", "line": "Line 6 (Form 1040 line 25d)", "authority": ["f2210-2024", "f2210-2025", "f2210-2026", "i2210-2024", "i2210-2025"]},
       {"name": "f2210_line9", "expr": "min(round_cents(f2210_line4 * 0.90), (round_cents(prior_year_tax_2210 * 1.10) if every(prior_year_agi_over_150k, prior_year_tax_2210 >= 0) else prior_year_tax_2210) if prior_year_return_12_months else round_cents(f2210_line4 * 0.90))", "line": "Lines 5, 8, 9", "authority": ["f2210-2024", "f2210-2025", "f2210-2026", "i2210-2024", "i2210-2025"]},
       {"name": "f2210_may_owe", "expr": "f2210_line4 >= 1000 and f2210_line4 - f2210_line6 >= 1000 and f2210_line9 > f2210_line6", "line": "Lines 4, 7 and 'Is line 9 more than line 6?'", "authority": ["f2210-2024", "f2210-2025", "f2210-2026"]},

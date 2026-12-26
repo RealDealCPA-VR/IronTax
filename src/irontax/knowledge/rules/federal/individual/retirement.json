@@ -47,14 +47,14 @@
   },
   {
     "id": "fed.ind.form_5329",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
-    "title": "Additional taxes on IRAs and other tax-favored accounts (Form 5329 Parts I-IX)",
+    "title": "Additional taxes on IRAs and other tax-favored accounts (Form 5329 Parts I-XI)",
     "jurisdiction": "US",
     "years": [2024, 2026],
-    "authorities": ["f5329-2024", "f5329-2025", "f5329-2026", "i5329-2024", "i5329-2025", "i5329-2026", "f1040s2-2024-5329", "f1040s2-2025-5329", "f1040s2-2026-5329", "f5329-2024-other", "f5329-2025-other", "f5329-2026-other", "f1040s2-2026-20"],
-    "forms": ["Form 5329, Parts I-IX", "Schedule 2 (Form 1040), line 8 (2026: lines 5 and 18)"],
+    "authorities": ["f5329-2024", "f5329-2025", "f5329-2026", "i5329-2024", "i5329-2025", "i5329-2026", "f1040s2-2024-5329", "f1040s2-2025-5329", "f1040s2-2026-5329", "f5329-2024-other", "f5329-2025-other", "f5329-2026-other", "f1040s2-2026-20", "f5329-2026-trump"],
+    "forms": ["Form 5329, Parts I-XI (Parts X and XI from 2026)", "Schedule 2 (Form 1040), line 8 (2026: lines 5 and 18)"],
     "notes": "Line 1 and the exception amount on line 2 are the preparer's (Form 1099-R code 1 and the instructions' exception list). The waiver amounts are the reasonable-cause amounts requested on the dotted lines next to 54a and 54b. Parts II-VIII are not computed (fed.ind.guard.form_5329_other_parts).",
     "inputs": {
       "early_distributions": {"type": "money", "description": "Form 5329 line 1: early distributions includible in income (before age 59 1/2)", "default": 0, "assumption": "No early distributions from retirement plans (Form 5329 line 1)"},
@@ -101,7 +101,12 @@
       "f5329_hsa_value": {"type": "money", "description": "Value of your HSAs on December 31, including contributions for the year made in the next year"},
       "f5329_part8": {"type": "bool", "default": false, "assumption": "No excess contributions to an ABLE account (Form 5329 Part VIII)", "description": "Contributions to your ABLE account for the year were more than is allowable (Form 5329 Part VIII)"},
       "f5329_line50": {"type": "money", "description": "Form 5329 line 50: excess contributions to your ABLE account for the year (see instructions)"},
-      "f5329_able_value": {"type": "money", "description": "Value of your ABLE account on December 31"}
+      "f5329_able_value": {"type": "money", "description": "Value of your ABLE account on December 31"},
+      "trump_account_excess": {"type": "bool", "default": false, "assumption": "No excess contributions to a Trump account (Form 5329 Part X)", "description": "Contributions to a Trump account for a beneficiary under 18 at the end of the year, other than exempt contributions, were more than allowed (Form 5329 Part X, from 2026)"},
+      "f5329_line56": {"type": "money", "default": 0, "assumption": "No Trump account excess contributions from the prior year (zero for 2026, the first year)", "description": "Form 5329 line 56: total Trump account excess contributions for the prior year"},
+      "f5329_line57": {"type": "money", "description": "Form 5329 line 57: Trump account excess contributions made during the year (see instructions)"},
+      "f5329_line59": {"type": "money", "default": 0, "assumption": "No distributions of Trump account excess contributions under section 530A(d)(5)", "description": "Form 5329 line 59: distributions of excess contributions (not including earnings) under section 530A(d)(5)"},
+      "f5329_line62": {"type": "money", "default": 0, "assumption": "No earnings on distributed Trump account excess contributions (Form 1099-R box 7d)", "description": "Form 5329 line 62: earnings attributable to the excess contributions distributed from a Trump account (Form 1099-R box 7d)"}
     },
     "steps": [
       {"name": "f5329_line3", "expr": "max(0, early_distributions - early_distribution_exceptions)", "line": "Form 5329, line 3", "authority": ["f5329-2024", "f5329-2025", "f5329-2026"]},
@@ -117,10 +122,15 @@
       {"name": "f5329_line41", "expr": "0 if not f5329_part6 else round_cents(min(max(0, f5329_line34 - (f5329_line35 + f5329_line36)) + f5329_line39, max(0, f5329_archer_value)) * 0.06)", "line": "Form 5329, lines 34-41 (Schedule 2 line 8; 2026: line 18)", "authority": ["f5329-2024-other", "f5329-2025-other", "f5329-2026-other"]},
       {"name": "f5329_line49", "expr": "0 if not f5329_part7 else round_cents(min(max(0, f5329_line42 - (f5329_line43 + f5329_line44)) + f5329_line47, max(0, f5329_hsa_value)) * 0.06)", "line": "Form 5329, lines 42-49 (Schedule 2 line 8; 2026: line 18)", "authority": ["f5329-2024-other", "f5329-2025-other", "f5329-2026-other"]},
       {"name": "f5329_line51", "expr": "0 if not f5329_part8 else round_cents(min(f5329_line50, max(0, f5329_able_value)) * 0.06)", "line": "Form 5329, lines 50-51 (Schedule 2 line 8; 2026: line 18)", "authority": ["f5329-2024-other", "f5329-2025-other", "f5329-2026-other"]},
-      {"name": "f5329_excess_contribution_tax", "expr": "f5329_line17 + f5329_line25 + f5329_line33 + f5329_line41 + f5329_line49 + f5329_line51", "line": "Form 5329, lines 17, 25, 33, 41, 49 and 51 (2026: Schedule 2 line 18)", "authority": ["f5329-2024-other", "f5329-2025-other", "f5329-2026-other"]},
-      {"name": "retirement_additional_tax", "expr": "f5329_line4 + f5329_line8 + f5329_excess_contribution_tax + f5329_line54a + f5329_line54b", "line": "Form 5329, lines 4, 8, 17, 25, 33, 41, 49, 51 and 55; Schedule 2, line 8 (2026: lines 4 and 8 on line 5, the rest on line 18)", "authority": ["f5329-2024", "f5329-2025", "f5329-2026", "f1040s2-2024-5329", "f1040s2-2025-5329", "f1040s2-2026-5329"]}
+      {"name": "f5329_line61", "expr": "0 if not form_has_part_x else (round_cents(max(0, f5329_line56 + f5329_line57 - f5329_line59) * 0.06) if trump_account_excess else 0)", "line": "Form 5329, lines 56-61 (2026: Schedule 2 line 18)", "authority": ["f5329-2024", "f5329-2025", "f5329-2026-trump"]},
+      {"name": "f5329_line63", "expr": "0 if not form_has_part_x else f5329_line62", "line": "Form 5329, lines 62-63 (2026: Schedule 2 line 5)", "authority": ["f5329-2024", "f5329-2025", "f5329-2026-trump"]},
+      {"name": "f5329_excess_contribution_tax", "expr": "f5329_line17 + f5329_line25 + f5329_line33 + f5329_line41 + f5329_line49 + f5329_line51 + f5329_line61", "line": "Form 5329, lines 17, 25, 33, 41, 49, 51 and 61 (2026: Schedule 2 line 18)", "authority": ["f5329-2024-other", "f5329-2025-other", "f5329-2026-other"]},
+      {"name": "retirement_additional_tax", "expr": "f5329_line4 + f5329_line8 + f5329_line63 + f5329_excess_contribution_tax + f5329_line54a + f5329_line54b", "line": "Form 5329, lines 4, 8, 17, 25, 33, 41, 49, 51, 55, 61 and 63; Schedule 2, line 8 (2026: lines 4, 8 and 63 on line 5, the rest on line 18)", "authority": ["f5329-2024", "f5329-2025", "f5329-2026", "f1040s2-2024-5329", "f1040s2-2025-5329", "f1040s2-2026-5329"]}
     ],
-    "outputs": ["f5329_line4", "f5329_line8", "f5329_excess_contribution_tax", "f5329_line54a", "f5329_line54b", "retirement_additional_tax"]
+    "outputs": ["f5329_line4", "f5329_line8", "f5329_line63", "f5329_excess_contribution_tax", "f5329_line54a", "f5329_line54b", "retirement_additional_tax"],
+    "params": {
+      "form_has_part_x": {"authority": ["f5329-2024", "f5329-2025", "f5329-2026-trump"], "by_year": {"2024": false, "2025": false, "2026": true}}
+    }
   },
   {
     "id": "fed.ind.ira_deduction",
