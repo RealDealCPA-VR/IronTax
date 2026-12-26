@@ -626,5 +626,104 @@
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "pl-119-21-70111",
+    "citation": "Pub. L. 119-21, §70111 (IRC §68)",
+    "title": "Limitation on tax benefit of itemized deductions (2/37 reduction at the 37% bracket), from 2026",
+    "type": "statute",
+    "effective_from": "2026-01-01",
+    "source_id": "pl-119-21",
+    "locator": "Sec. 70111, 139 Stat. 164-165",
+    "excerpts": [
+      "SEC. 70111. LIMITATION ON TAX BENEFIT OF ITEMIZED DEDUCTIONS.",
+      "In the case of an individual, the amount of the itemized deductions otherwise allowable for the taxable year (determined without regard to this section) shall be reduced by 2⁄37 of the lesser of",
+      "exceeds the dollar amount at which the 37 percent rate bracket under section 1 begins with respect to the taxpayer.",
+      "This section shall be applied after the application of any other limitation on the allowance of any itemized deduction.",
+      "(c) EFFECTIVE DATE.—The amendments made by this section shall apply to taxable years beginning after December 31, 2025."
+    ],
+    "verification": "verified",
+    "notes": "Not computed by IronTax; guard fed.ind.guard.itemized_limits_2026 (TODO 12.3)."
+  },
+  {
+    "id": "pl-119-21-70425",
+    "citation": "Pub. L. 119-21, §70425 (IRC §170(b)(1)(I))",
+    "title": "0.5 percent floor on charitable contributions of individuals who itemize, from 2026",
+    "type": "statute",
+    "effective_from": "2026-01-01",
+    "source_id": "pl-119-21",
+    "locator": "Sec. 70425, 139 Stat. 235-236",
+    "excerpts": [
+      "SEC. 70425. 0.5 PERCENT FLOOR ON DEDUCTION OF CONTRIBUTIONS",
+      "otherwise allowable (without regard to this subparagraph) as a deduction under this section shall be allowed only to the extent that the aggregate of such contributions exceeds 0.5 percent of the taxpayer’s contribution base",
+      "(c) EFFECTIVE DATE.—The amendments made by this section shall apply to taxable years beginning after December 31, 2025."
+    ],
+    "verification": "verified",
+    "notes": "Not computed by IronTax; guard fed.ind.guard.itemized_limits_2026 (TODO 12.3)."
+  },
+  {
+    "id": "i1040gi-2026-itemized",
+    "citation": "2026 Instructions for Form 1040, What's New (draft)",
+    "title": "Charitable contribution floor for itemized deductions; overall limit on itemized deductions",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040gi-2026-draft-raw",
+    "locator": "What's New",
+    "excerpts": [
+      "if you itemize, you can only deduct charitable contributions that are more than 0.5% of your adjusted gross income.",
+      "This limitation is in addition to the overall limit on itemized deductions."
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "f1040-2026-24b",
+    "citation": "2026 Form 1040, lines 24b and 24c",
+    "title": "Section 1062 installment (sale of qualified farmland property to a qualified farmer)",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f1040-2026",
+    "locator": "Lines 24b-24c",
+    "excerpts": [
+      "24b Enter amount from Form 1062, line 15",
+      "24c Add lines 24a and 24b"
+    ],
+    "verification": "verified",
+    "notes": "Not computed by IronTax; guard fed.ind.guard.form_1062 (TODO 12.20)."
+  },
+  {
+    "id": "i1040gi-2026-1062",
+    "citation": "2026 Instructions for Form 1040, line 24b and Schedule 3 line 13e (draft)",
+    "title": "Section 1062 election: first installment on line 24b, total liability on Schedule 3 line 13e",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040gi-2026-draft-raw",
+    "locator": "Line 24b; What's New",
+    "excerpts": [
+      "On line 24b enter the amount from Form 1062, line 15. This is the amount of the first installment due after making a proper election under section 1062 to defer the applicable net income tax",
+      "for taxpayers to report their total section 1062 applicable net tax liability from Form 1062, line 14."
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i1040gi-2026-ndl",
+    "citation": "2026 Instructions for Form 1040, line 12e, Exception 5 (draft)",
+    "title": "Net qualified disaster loss claimed with the standard deduction",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040gi-2026-draft-raw",
+    "locator": "What's New; Standard Deduction, Exception 5",
+    "excerpts": [
+      "If you had a net qualified disaster loss, you can elect to claim a deduction for your net qualified disaster loss in addition to your standard deduction; use Schedule A to figure your standard",
+      "Your net qualified disaster loss is now figured as a below-the-line deduction that is taken in addition to your",
+      "that amount on Form 1040 or 1040-SR, line 12e."
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19). Not computed by IronTax; guard fed.ind.guard.net_qualified_disaster_loss."
   }
 ]

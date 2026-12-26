@@ -149,6 +149,8 @@ Global acceptance rules (apply to every task):
   2026; 2026 Tax Table 8,248/8,248 (from the IRS draft instructions) and EIC Table 11,256/11,256 (final Pub. 596);
   Schedule 3-A is a guard (12.18); draft-sourced records are typed `form_draft` (12.19))
 - [ ] 12.3 Schedule A itemized deductions (SALT cap by year, medical 7.5% floor, mortgage interest limits, charitable limits)
+  (guarded until then: the 2026 0.5% charitable floor and §68 2/37 reduction (`fed.ind.guard.itemized_limits_2026`),
+  and a net qualified disaster loss claimed with the standard deduction (`fed.ind.guard.net_qualified_disaster_loss`))
 - [~] 12.4 Qualified Dividends and Capital Gain Tax Worksheet; Schedule D / Form 8949; holding periods; §1211 loss limit and carryforward
   (done: the worksheet, line 7 in total income, the §1211(b) limit check, abstention for the Schedule D Tax Worksheet;
   open: preparing Schedule D / Form 8949 from transactions, holding periods, loss carryforward)
@@ -169,6 +171,8 @@ Global acceptance rules (apply to every task):
   refundable adoption credit (Form 1040 line 32b); a guard flags it until the final form is published
 - [ ] 12.19 Replace the 2026 IRS early-release drafts (Form 1040 instructions, Schedule 8812 instructions,
   Schedule 3-A) with the final releases, re-verify the `form_draft` records and re-run `irontax bench`
+- [ ] 12.20 Form 1062 (2026): section 1062 installment of the tax on a sale of qualified farmland property to a
+  qualified farmer (Form 1040 line 24b, Schedule 3 line 13e) — a guard flags it
 
 ## Phase 13 — Business, entity, and property coverage
 
@@ -244,3 +248,7 @@ Global acceptance rules (apply to every task):
   Fixed in the same pass: the pipeline dropped guards it could not decide (`guards_undetermined`); they now make
   the affected conclusions uncertain, list their missing facts and raise an escalation. 184 tests pass.
   Next: final 2026 instructions (12.19), Schedule A with the SALT cap (12.3).
+- **2026-12-25 (guards):** Three silent gaps closed with guards, each quoting a stored source (8 new authority
+  records, 112 verified excerpts): the 2026 itemized-deduction limits (Pub. L. 119-21 §§70111 and 70425, screened by
+  charitable contributions or AGI above the 37% bracket start), the Form 1062 installment (2026 line 24b, TODO 12.20),
+  and a net qualified disaster loss claimed with the standard deduction (2024–2026). 88/88 benchmark cases; 186 tests pass.

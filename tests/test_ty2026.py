@@ -127,3 +127,35 @@ def test_federal_public_benefit_guard_reads_eligibility_first(kb):
     assert "fed.ind.guard.federal_public_benefit" not in {g["rule"] for g in r.guards_fired + r.guards_undetermined}
     r = evaluate(kb.registry, 2026, {**facts, "federal_public_benefit_eligible": False}, ["total_tax"])
     assert {g["rule"]: g for g in r.guards_undetermined}["fed.ind.guard.federal_public_benefit"]["missing"]
+
+
+def _guards(kb, year, facts):
+    r = evaluate(kb.registry, year, facts, ["refund"])
+    return {g["rule"].rsplit(".", 1)[1] for g in r.guards_fired}
+
+
+def test_itemized_limits_guard_2026(kb):
+    itemizer = {"filing_status": "single", "wages": 90000, "itemized_deductions": 20000}
+    assert "itemized_limits_2026" not in _guards(kb, 2026, itemizer)
+    assert "itemized_limits_2026" in _guards(kb, 2026, {**itemizer, "itemized_includes_charitable_contributions": True})
+    # the 2/37 screen: AGI above the start of the 37% bracket for the filing status (Rev. Proc. 2025-32 4.01)
+    assert "itemized_limits_2026" in _guards(kb, 2026, {**itemizer, "wages": 640601})
+    assert "itemized_limits_2026" not in _guards(kb, 2026, {**itemizer, "wages": 640600})
+    assert "itemized_limits_2026" not in _guards(kb, 2026, {**itemizer, "filing_status": "mfj", "wages": 700000,
+                                                           "itemized_deductions": 40000})
+    assert "itemized_limits_2026" in _guards(kb, 2026, {**itemizer, "filing_status": "mfs", "wages": 400000})
+    # a standard-deduction filer is never screened, and the limits start in 2026
+    assert "itemized_limits_2026" not in _guards(kb, 2026, {"filing_status": "single", "wages": 700000,
+                                                           "itemized_includes_charitable_contributions": True})
+    assert "itemized_limits_2026" not in _guards(kb, 2025, {**itemizer, "itemized_includes_charitable_contributions": True})
+
+
+def test_form_1062_and_disaster_loss_guards(kb):
+    base = {"filing_status": "single", "wages": 50000}
+    assert not {"form_1062", "net_qualified_disaster_loss"} & _guards(kb, 2026, base)
+    assert "form_1062" in _guards(kb, 2026, {**base, "files_form_1062": True})
+    for year in (2024, 2025, 2026):
+        assert "net_qualified_disaster_loss" in _guards(kb, year, {**base, "has_net_qualified_disaster_loss": True})
+    r = evaluate(kb.registry, 2024, {**base, "has_net_qualified_disaster_loss": True}, ["refund"])
+    g = {x["rule"]: x for x in r.guards_fired}["fed.ind.guard.net_qualified_disaster_loss"]
+    assert g["authorities"] == ["i1040gi-2024-ndl"]  # only the authority effective for the tax year is cited

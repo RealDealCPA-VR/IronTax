@@ -241,5 +241,131 @@
       "refund",
       "amount_owed"
     ]
+  },
+  {
+    "id": "fed.ind.guard.itemized_limits_2026",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2026,
+      2026
+    ],
+    "title": "2026 limits on itemized deductions may apply",
+    "authorities": [
+      "pl-119-21-70111",
+      "pl-119-21-70425",
+      "i1040gi-2026-itemized",
+      "rp-2025-32-4.01-t1",
+      "rp-2025-32-4.01-t2",
+      "rp-2025-32-4.01-t3",
+      "rp-2025-32-4.01-t4"
+    ],
+    "inputs": {
+      "itemized_includes_charitable_contributions": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The itemized deductions include no charitable contributions",
+        "description": "The itemized deductions (Schedule A) include charitable contributions"
+      }
+    },
+    "params": {
+      "top_bracket_start": {
+        "authority": [
+          "rp-2025-32-4.01-t1",
+          "rp-2025-32-4.01-t2",
+          "rp-2025-32-4.01-t3",
+          "rp-2025-32-4.01-t4"
+        ],
+        "by_year": {
+          "2026": {
+            "mfj": 768700,
+            "qss": 768700,
+            "hoh": 640600,
+            "single": 640600,
+            "mfs": 384350
+          }
+        }
+      }
+    },
+    "condition": "uses_itemized and (itemized_includes_charitable_contributions or agi > top_bracket_start[filing_status])",
+    "provision": "2026 limits on itemized deductions: 0.5% floor on charitable contributions (IRC §170(b)(1)(I)) and the 2/37 reduction at the 37% bracket (IRC §68)",
+    "message": "From 2026 an itemizer deducts only the charitable contributions above 0.5% of the contribution base, and itemized deductions are reduced by 2/37 of the lesser of the itemized deductions or the taxable income (increased by them) above the start of the 37% bracket. IronTax takes the itemized total as given and applies neither limit; AGI above the start of the 37% bracket for the filing status is used as a screen for the second.",
+    "todo": "12.3",
+    "affects": [
+      "deduction",
+      "uses_itemized",
+      "taxable_income"
+    ]
+  },
+  {
+    "id": "fed.ind.guard.form_1062",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2026,
+      2026
+    ],
+    "title": "Section 1062 installment election (Form 1062) may apply",
+    "authorities": [
+      "f1040-2026-24b",
+      "i1040gi-2026-1062"
+    ],
+    "inputs": {
+      "files_form_1062": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No election under section 1062 to pay the tax on a sale of qualified farmland property to a qualified farmer in installments (no Form 1062)",
+        "description": "The filer makes the section 1062 election and attaches Form 1062 (sale or exchange of qualified farmland property to a qualified farmer)"
+      }
+    },
+    "condition": "files_form_1062",
+    "provision": "Section 1062 installment of the tax on a sale of qualified farmland property to a qualified farmer (Form 1062; Form 1040 line 24b, Schedule 3 line 13e)",
+    "message": "Form 1062 is not computed: line 24b (the first installment) is taken as zero, so line 24c equals line 24a, and the total section 1062 liability on Schedule 3 line 13e is not included in the payments.",
+    "todo": "12.20",
+    "affects": [
+      "total_tax",
+      "total_payments",
+      "refund",
+      "amount_owed"
+    ]
+  },
+  {
+    "id": "fed.ind.guard.net_qualified_disaster_loss",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "A net qualified disaster loss may change the deduction",
+    "authorities": [
+      "i1040gi-2024-ndl",
+      "i1040gi-2025-ndl",
+      "i1040gi-2026-ndl"
+    ],
+    "inputs": {
+      "has_net_qualified_disaster_loss": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No net qualified disaster loss (Form 4684)",
+        "description": "The filer has a net qualified disaster loss (Form 4684) to claim with the standard deduction or on Schedule A"
+      }
+    },
+    "condition": "has_net_qualified_disaster_loss",
+    "provision": "Net qualified disaster loss claimed with the standard deduction (Form 4684, Schedule A)",
+    "message": "A net qualified disaster loss can be added to the standard deduction (for 2026, as a separate deduction figured on Schedule A and entered on line 12e). IronTax does not compute it: the standard deduction excludes it, which can also change whether itemizing is better.",
+    "todo": "12.3",
+    "affects": [
+      "standard_deduction",
+      "deduction",
+      "uses_itemized",
+      "taxable_income"
+    ]
   }
 ]
