@@ -1,35 +1,5 @@
 [
   {
-    "id": "fed.ind.guard.amt",
-    "version": "1.0.0",
-    "status": "validated",
-    "kind": "guard",
-    "jurisdiction": "US",
-    "years": [
-      2024,
-      2026
-    ],
-    "title": "AMT adjustments or preferences present",
-    "authorities": [
-      "irc-55"
-    ],
-    "inputs": {
-      "amt_items_present": {
-        "type": "bool",
-        "default": false,
-        "assumption": "No AMT adjustments or preference items (e.g. incentive stock option exercises, private activity bond interest)",
-        "description": "Any alternative minimum tax adjustments or preference items"
-      }
-    },
-    "condition": "amt_items_present",
-    "provision": "Alternative minimum tax (Form 6251, Schedule 2 line 2)",
-    "message": "AMT is not computed.",
-    "todo": "12.12",
-    "affects": [
-      "tax_before_credits"
-    ]
-  },
-  {
     "id": "fed.ind.guard.k1",
     "version": "1.0.0",
     "status": "validated",

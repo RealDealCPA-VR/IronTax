@@ -31,9 +31,9 @@ def test_constraints_report_abstention_paths_and_guards(kb):
     abst = [c for c in se if c["kind"] == "abstains_when"]
     assert abst and abst[0]["where"] == "step line3"
     assert "both_spouses_self_employed" in abst[0]["reads"]
-    g = constraints(kb.registry.rules["fed.ind.guard.amt"])
-    assert g == [{"rule": "fed.ind.guard.amt", "kind": "guard_condition", "where": "condition",
-                  "predicate": "amt_items_present", "reads": ["amt_items_present"],
-                  "provision": kb.registry.rules["fed.ind.guard.amt"].provision}]
+    g = constraints(kb.registry.rules["fed.ind.guard.k1"])
+    assert g == [{"rule": "fed.ind.guard.k1", "kind": "guard_condition", "where": "condition",
+                  "predicate": "has_k1_income", "reads": ["has_k1_income"],
+                  "provision": kb.registry.rules["fed.ind.guard.k1"].provision}]
     sd = constraints(kb.registry.rules["fed.ind.standard_deduction"])
     assert any(c["kind"] == "exception" and c["target"] == "standard_deduction" for c in sd)

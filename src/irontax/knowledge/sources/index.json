@@ -1654,5 +1654,86 @@
   "text_sha256": "79c582aaf75aeacde19d8fbb37e2fe8f2e13e9302338dfa4cd8f09b31d77e893",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f6251-2024",
+  "title": "Form 6251 (2024), Alternative Minimum Tax—Individuals",
+  "url": "https://www.irs.gov/pub/irs-prior/f6251--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "7fea4e4298121b6e6889f4cba3dd8209aeaab0185ddd29b6c14188ab9ab2719a",
+  "original_bytes": 103554,
+  "file": "irs-f6251-2024.txt",
+  "text_sha256": "836864b2a5951a394fb02607080704af8950f49810135a3d19876155d0672a52",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i6251-2024",
+  "title": "Instructions for Form 6251 (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i6251--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "5dc1083ef813964fb00ed49fefada2b562b95feaacf9807a91164090a2327ea8",
+  "original_bytes": 253587,
+  "file": "irs-i6251-2024.txt",
+  "text_sha256": "19ed8bb06a1e1f3799ad38472352d91ff2659811124c66ca32e50a82feb1c1dd",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f6251-2025",
+  "title": "Form 6251 (2025), Alternative Minimum Tax—Individuals",
+  "url": "https://www.irs.gov/pub/irs-prior/f6251--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "6995bfd29c6fe1b80fdc396c9c4796c7cef58a966070db0346721eae815fea3f",
+  "original_bytes": 104434,
+  "file": "irs-f6251-2025.txt",
+  "text_sha256": "dc8815cc97b0e27ae74974e5f98e155729833fa62f178a32a7234e517b95f135",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service",
+  "history": [
+   {
+    "retrieved": "2026-12-26",
+    "original_sha256": "e5fda128e9345ae30e3ac45d21abb093303018882e378b39b80303280d60d38c",
+    "text_sha256": "5f41f99e2ecec9cc68d562404273e87a57ceac4931513278b3c6de6dde4c5557",
+    "url": "https://www.irs.gov/pub/irs-pdf/f6251.pdf",
+    "file": "history/irs-f6251-2025-5f41f99e2ece.txt"
+   }
+  ]
+ },
+ {
+  "id": "irs-i6251-2025",
+  "title": "Instructions for Form 6251 (2025)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i6251.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "b130e87362006177794ac29affd2637652cc4c8c03e54227891e2d1b9c976753",
+  "original_bytes": 254231,
+  "file": "irs-i6251-2025.txt",
+  "text_sha256": "635f09ab2d3ffba89430b76bbef8f61eb4a9ead652e588c6b8bf537d52ee5769",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i6251-2026-draft",
+  "title": "Instructions for Form 6251 (2026) (IRS early-release DRAFT)",
+  "url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc",
+  "original_bytes": 486997,
+  "file": "irs-i6251-2026-draft.txt",
+  "text_sha256": "7b21d7b893916f2a66e8465e6e84ca35a309fe012388ef98449bb23b3d0dc70e",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f6251-2026",
+  "title": "Form 6251 (2026), Alternative Minimum Tax—Individuals",
+  "url": "https://www.irs.gov/pub/irs-pdf/f6251.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "e5fda128e9345ae30e3ac45d21abb093303018882e378b39b80303280d60d38c",
+  "original_bytes": 100941,
+  "file": "irs-f6251-2026.txt",
+  "text_sha256": "5f41f99e2ecec9cc68d562404273e87a57ceac4931513278b3c6de6dde4c5557",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

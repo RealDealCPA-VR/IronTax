@@ -1347,6 +1347,29 @@
         ],
         "note": "Pub. 560 (2024), Chapter 5 example and filled-in Deduction Worksheet for Self-Employed: 8 1/2% plan, Schedule C net profit $200,000, self-employment tax deduction $13,131; rate 0.085 / 1.085 = 0.078; step 3 = 186,869; step 5 = 14,576; step 6 = 29,325; step 21 = $14,576. The actual contribution of $20,000 is limited to the maximum."
       }
+    },
+    {
+      "id": "amt-itemized-salt-iso-2024",
+      "category": "edge",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 400000,
+        "salt_income_or_sales_taxes": 30000,
+        "salt_real_estate_taxes": 15000,
+        "mortgage_interest_form_1098": 30000,
+        "amt_iso_adjustment": 100000
+      },
+      "expect": {
+        "values": {
+          "amt": 17139,
+          "total_tax": 90974
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Schedule A (2024): taxes 45,000 limited to 10,000 (line 7); mortgage interest 30,000; itemized 40,000 > 29,200. Taxable income 360,000; 2024 rate schedule, married filing jointly, by brackets: 2,320 + 8,532 + 23,485 + 24% x 158,950 = 38,148, total 72,485. Form 6251 (2024): line 1 = 360,000; line 2a = 10,000; line 2i = 100,000; line 4 = 470,000; line 5 = 133,300 (not over 1,218,700); line 6 = 336,700, over 232,600: x 28% - 4,652 = 89,624 (line 7 and 9); line 10 = 72,485; line 11 = 17,139. Additional Medicare tax 0.9% x (400,000 - 250,000) = 1,350. Total 72,485 + 17,139 + 1,350 = 90,974."
+      }
     }
   ]
 }

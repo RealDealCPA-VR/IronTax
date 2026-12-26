@@ -1594,5 +1594,66 @@
       "more than line 6b, subtract line 6b from line 6a and"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f6251-2025",
+    "citation": "Form 6251 (2025)",
+    "title": "Alternative Minimum Tax—Individuals (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f6251-2025",
+    "locator": "Parts I-III",
+    "excerpts": [
+      "If filing Schedule A (Form 1040), enter the taxes from Schedule A, line 7; otherwise, enter the amount from",
+      "Tax refund from Schedule 1 (Form 1040), line 1 or line 8z",
+      "Interest from specified private activity bonds exempt from the regular tax",
+      "Exercise of incentive stock options (excess of AMT income over regular tax income)",
+      "Other adjustments, including income-based related adjustments",
+      "Add Form 1040 or 1040-SR, line 16 (minus any tax from Form 4972), and Schedule 2 (Form 1040), line 1z.",
+      "Subtract from the result Schedule 3 (Form 1040), line 1 and any negative amount reported on Form 8978,",
+      "AMT. Subtract line 10 from line 9. If zero or less, enter -0-. Enter here and on Schedule 2 (Form 1040), line 2",
+      "Alternative minimum tax foreign tax credit (see instructions)",
+      "Multiply line 30 by 15% (0.15)",
+      "Multiply line 33 by 20% (0.20)",
+      "Multiply line 36 by 25% (0.25)",
+      "Enter the smaller of line 38 or line 39 here and on line 7.",
+      "If lines 32 and 12 are the same, skip lines 33 through 37 and go to line 38.",
+      "Subtract Schedule 1-A (Form 1040), line 37, from Form 1040, 1040-SR, or",
+      "If line 6 is $239,100 or less ($119,550 or less if married filing separately), multiply",
+      "line 6 by 26% (0.26). Otherwise, multiply line 6 by 28% (0.28) and subtract $4,782 ($2,391 if",
+      "$96,700 if married filing jointly or qualifying surviving spouse,",
+      "$48,350 if single or married filing separately, or",
+      "$64,750 if head of household.",
+      "$533,400 if single,",
+      "$300,000 if married filing separately,",
+      "$600,050 if married filing jointly or qualifying surviving spouse, or",
+      "$566,700 if head of household.",
+      "more than $900,350, see instructions."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i6251-2025",
+    "citation": "Instructions for Form 6251 (2025)",
+    "title": "Line 2a, line 4 (married filing separately) and the Exemption Worksheet (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i6251-2025",
+    "locator": "Line 2a; Line 4; Exemption Worksheet—Line 5",
+    "excerpts": [
+      "Enter the amount of all taxes from Schedule A (Form 1040),",
+      "standard deduction amount that you reported on Form 1040",
+      "Special Rule for Holders of a Residual Interest in a",
+      "1. Enter $88,100 if single or head of household; $137,000 if married filing jointly or qualifying surviving",
+      "3. Enter $626,350 if single or head of household; $1,252,700 if married",
+      "filing jointly or qualifying surviving spouse; or $626,350 if married filing",
+      "5. Multiply line 4 by 25% (0.25)",
+      "more than $900,350, you must include an additional amount",
+      "on line 4. If line 4 is $1,174,350 or more, include an additional",
+      "$68,500. Otherwise, include 25% of the excess of the"
+    ],
+    "verification": "verified"
   }
 ]

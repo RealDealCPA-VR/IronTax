@@ -184,7 +184,9 @@ Global acceptance rules (apply to every task):
 - [x] 12.11 Social Security benefits taxability worksheet
   (Form 1040 lines 6a-6b for 2024-2026; Form 8962 Worksheet 1-1 line 4. Abstains where the instructions send the
   filer to Pub. 915 or Pub. 590-A: lump-sum election, Forms 2555/4563/8815, IRA contributions while covered)
-- [ ] 12.12 AMT (Form 6251)
+- [x] 12.12 AMT (Form 6251)
+  (Parts I-III for 2024-2026: final 2026 Form 6251, 2026 draft instructions. Lines 2b, 2g, 2i and the rest of lines
+  2c-3 are preparer inputs. Abstains: AMT foreign tax credit, gains refigured for the AMT, REMIC residual interest)
 - [ ] 12.13 Estimated tax penalty (Form 2210) and safe harbors
   (guarded until then: `fed.ind.guard.estimated_tax_penalty` fires when line 37 is at least $1,000 or estimated
   payments missed a required installment)
@@ -370,3 +372,9 @@ Global acceptance rules (apply to every task):
   2026 (draft) Form 1040 instructions; total income is split (lines 1z-8, then line 6b) so the worksheet can read it
   without a cycle; the IRA worksheet reads income before line 6b and abstains for the Pub. 590-A case; Form 8962 MAGI
   adds the nontaxable benefits. The old social security guard is gone. 182/182 benchmark cases; 385 tests pass.
+- **2026-12-26 (AMT, 12.12 done):** Form 6251 from the stored 2024, 2025 and final 2026 forms and the 2024, 2025 and
+  2026 (draft) instructions: line 1 from taxable income (from 2025 adding back the senior deduction), line 2a, the
+  exemption phase-out (25%; 2026: $500,000 / $1,000,000 at 50%), the married-filing-separately add-back, Part III,
+  and line 10. The AMT now flows into Form 1040 line 17/18 and every credit limit that reads line 18. Itemizers who
+  give only a total are asked for Schedule A line 7 only when a sound upper bound cannot rule the AMT out. The AMT
+  guard is gone. 191/191 benchmark cases; 399 tests pass.

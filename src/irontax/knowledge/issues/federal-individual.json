@@ -514,6 +514,28 @@
         "taxable benefits",
         "tier 1 railroad retirement"
       ]
+    },
+    {
+      "id": "fed.ind.amt",
+      "title": "Alternative minimum tax (Form 6251)",
+      "trigger": [
+        "amt_iso_adjustment > 0",
+        "amt_private_activity_bond_interest > 0",
+        "amt_other_adjustments != 0",
+        "wages >= 200000"
+      ],
+      "targets": [
+        "amt",
+        "total_tax"
+      ],
+      "keywords": [
+        "amt",
+        "alternative minimum tax",
+        "form 6251",
+        "incentive stock options",
+        "iso exercise",
+        "private activity bond"
+      ]
     }
   ],
   "conflicts": [

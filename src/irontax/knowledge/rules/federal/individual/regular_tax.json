@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.regular_tax",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Regular income tax on taxable income (Form 1040 line 16)",
@@ -938,13 +938,49 @@
         "name": "regular_tax",
         "expr": "sd_l47 if tax_method == 'Schedule D Tax Worksheet' else (qd_line25 if tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else tax_on_taxable_income)",
         "line": "Form 1040, line 16"
+      },
+      {
+        "name": "qdcgtw_line4",
+        "expr": "qd_line4",
+        "line": "Exposed for Form 6251 Part III"
+      },
+      {
+        "name": "qdcgtw_line5",
+        "expr": "qd_line5",
+        "line": "Exposed for Form 6251 Part III"
+      },
+      {
+        "name": "sdtw_line10",
+        "expr": "sd_l10",
+        "line": "Exposed for Form 6251 Part III"
+      },
+      {
+        "name": "sdtw_line13",
+        "expr": "sd_l13",
+        "line": "Exposed for Form 6251 Part III"
+      },
+      {
+        "name": "sdtw_line14",
+        "expr": "sd_l14",
+        "line": "Exposed for Form 6251 Part III"
+      },
+      {
+        "name": "sdtw_line21",
+        "expr": "sd_l21",
+        "line": "Exposed for Form 6251 Part III"
       }
     ],
     "outputs": [
       "regular_tax",
       "tax_method",
       "tax_on_taxable_income",
-      "uses_tax_table"
+      "uses_tax_table",
+      "qdcgtw_line4",
+      "qdcgtw_line5",
+      "sdtw_line10",
+      "sdtw_line13",
+      "sdtw_line14",
+      "sdtw_line21"
     ],
     "inputs": {
       "net_long_term_capital_gain": {

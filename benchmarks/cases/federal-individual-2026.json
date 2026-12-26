@@ -1370,6 +1370,45 @@
         "kind": "worked",
         "derivation": "Social Security Benefits Worksheet (Form 1040 instructions, lines 6a-6b) (2026 draft): married filing separately, lived with the spouse: line 16 = line 7 x 85% = 26,000 x 85% = 22,100; line 17 = 12,000 x 85% = 10,200; line 18 = 10,200. AGI 30,200; taxable 14,100 (less 16,100), 2026 Tax Table row 14,100-14,150 married filing separately = 1,447."
       }
+    },
+    {
+      "id": "amt-mfs-addback-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "mfs",
+        "wages": 300000,
+        "amt_iso_adjustment": 400000
+      },
+      "expect": {
+        "values": {
+          "amt": 133792.75,
+          "total_tax": 203502
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Regular tax (2026): taxable 283,900 (less 16,100); 2026 Tax Computation Worksheet, married filing separately, over 256,225: x 35% - 31,230.75 = 68,134.25. Form 6251 (2026 form; 2026 draft instructions): line 1b = 283,900; line 2a = 16,100; line 2i = 400,000; total 700,000; married filing separately over 640,200: add 50% x 59,800 = 29,900 (not more than 70,100): line 4 = 729,900. Exemption Worksheet: 70,100 - 50% x (729,900 - 500,000) is less than zero: 0. Line 6 = 729,900 x 28% - 2,445 = 201,927. Line 11 = 201,927 - 68,134.25 = 133,792.75. Additional Medicare tax 0.9% x (300,000 - 125,000) = 1,575. Total 203,502."
+      }
+    },
+    {
+      "id": "amt-exemption-phased-out-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 700000
+      },
+      "expect": {
+        "values": {
+          "amt": 0,
+          "regular_tax": 209000.25
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 6251 (2026): line 4 = 700,000; exemption 90,100 - 50% x (700,000 - 500,000) is less than zero: 0; line 6 = 700,000 x 28% - 4,890 = 191,110. Regular tax: taxable 683,900, 2026 Tax Computation Worksheet single over 640,600: x 37% - 44,042.75 = 209,000.25, more than line 9: no AMT."
+      }
     }
   ]
 }

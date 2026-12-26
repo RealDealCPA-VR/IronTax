@@ -592,6 +592,54 @@
    "facts": {"filing_status": "mfs", "wages": 20000, "social_security_benefits": 12000},
    "expect": {"missing": ["mfs_lived_apart_all_year"]},
    "evidence": {"kind": "worked", "derivation": "Social Security Benefits Worksheet (Form 1040 instructions, lines 6a-6b): line 8 depends on whether a married-filing-separately filer lived with the spouse at any time in the year."}
+  },
+  {
+   "id": "amt-iso-exercise-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 200000, "amt_iso_adjustment": 200000},
+   "expect": {"values": {"amt": 45483, "total_tax": 82550}},
+   "evidence": {"kind": "worked", "derivation": "Regular tax (2025): taxable 184,250 (less 15,750); single brackets 1,192.50 + 4,386 + 12,072.50 + 24% x 80,900 = 37,067. Form 6251 (2025): line 1a = 15,750; line 1b = 200,000 - 15,750 = 184,250; line 2a = 15,750; line 2i = 200,000; line 4 = 400,000; line 5 = 88,100; line 6 = 311,900, over 239,100: x 28% - 4,782 = 82,550; line 10 = 37,067; line 11 = 45,483. Total tax 82,550 (wages not over 200,000: no additional Medicare tax)."}
+  },
+  {
+   "id": "amt-part-iii-qualified-dividends-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 150000, "ordinary_dividends": 100000, "qualified_dividends": 100000, "amt_iso_adjustment": 150000},
+   "expect": {"values": {"amt": 30027, "total_tax": 71994}},
+   "evidence": {"kind": "worked", "derivation": "Regular tax (2025): taxable 234,250; Qualified Dividends and Capital Gain Tax Worksheet: line 4 = 100,000, line 5 = 134,250, tax on 134,250 = 25,067, 15% on 100,000 = 15,000, line 25 = 40,067. Form 6251: line 4 = 234,250 + 15,750 + 150,000 = 400,000; line 6 = 311,900. Part III: line 12 = 311,900; 13 = 100,000; 16 = 100,000; 17 = 211,900; 18 = 26% = 55,094; 19 = 48,350; 20 = 134,250; 21 = 0; 22 = 100,000; 23 = 0; 24 = 100,000; 25 = 533,400; 27 = 134,250; 29 = 399,150; 30 = 100,000; 31 = 15,000; 32 = 100,000; 33 = 0; 38 = 70,094; 39 = 311,900 x 28% - 4,782 = 82,550; 40 = 70,094. Line 11 = 70,094 - 40,067 = 30,027. NIIT 3.8% x smaller of 100,000 and 250,000 - 200,000 = 1,900. Total 40,067 + 30,027 + 1,900 = 71,994."}
+  },
+  {
+   "id": "amt-none-high-wages-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 300000},
+   "expect": {"values": {"amt": 0}},
+   "evidence": {"kind": "worked", "derivation": "Form 6251 (2025): line 4 = 300,000 (taxable 284,250 + standard deduction 15,750); line 6 = 211,900, not over 239,100: x 26% = 55,094. Line 10: regular tax on 284,250 = 1,192.50 + 4,386 + 12,072.50 + 22,548 + 17,032 + 35% x 33,725 = 69,034.75. Line 9 is less than line 10: no AMT."}
+  },
+  {
+   "id": "amt-itemized-total-asks-taxes-2025",
+   "category": "missing",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 120000, "itemized_deductions": 20000, "amt_iso_adjustment": 100000},
+   "expect": {"missing": ["itemized_taxes_line7"]},
+   "evidence": {"kind": "worked", "derivation": "Form 6251 line 2a needs Schedule A line 7 (taxes) when itemizing. With an ISO adjustment of 100,000 the tentative minimum tax can exceed the regular tax of 16,914, so the taxes must be asked."}
+  },
+  {
+   "id": "amt-itemized-total-with-taxes-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 120000, "itemized_deductions": 20000, "amt_iso_adjustment": 100000, "itemized_taxes_line7": 12000},
+   "expect": {"values": {"amt": 15300, "total_tax": 32214}},
+   "evidence": {"kind": "worked", "derivation": "Regular tax (2025): taxable 100,000; 2025 Tax Computation Worksheet, single, by brackets: 1,192.50 + 4,386 + 22% x 51,525 = 16,914. Form 6251: line 1b = 100,000; line 2a = 12,000; line 2i = 100,000; line 4 = 212,000; line 5 = 88,100; line 6 = 123,900 x 26% = 32,214; line 11 = 32,214 - 16,914 = 15,300."}
+  },
+  {
+   "id": "amt-foreign-tax-credit-abstains-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 200000, "amt_iso_adjustment": 200000, "foreign_tax_credit": 100},
+   "expect": {"abstain": ["amt", "total_tax"]},
+   "evidence": {"kind": "worked", "derivation": "Form 6251 line 8 (AMT foreign tax credit) requires refiguring Form 1116 for the AMT, which IronTax does not implement; with line 6 above zero it abstains."}
   }
  ]
 }
