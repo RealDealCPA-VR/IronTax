@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.income",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total income (Form 1040 line 9) for the supported income types",
@@ -90,6 +90,10 @@
         "default": 0,
         "assumption": "No capital gain or loss (Form 1040 line 7)",
         "description": "Form 1040 line 7 (line 7a from 2025): Schedule D line 16 if a gain, line 21 if a loss; or capital gain distributions (Form 1099-DIV box 2a) if Schedule D is not required"
+      },
+      "form_2555_line45": {
+        "type": "money",
+        "description": "Form 2555 line 45 (yours and your spouse's on a joint return): the foreign earned income and housing exclusions, entered as a negative amount on Schedule 1 line 8d"
       }
     },
     "steps": [
@@ -114,12 +118,15 @@
       },
       {
         "name": "additional_income",
-        "expr": "schedule_c_net_profit + other_income",
-        "line": "Schedule 1, line 10",
+        "expr": "schedule_c_net_profit + other_income - (form_2555_line45 if files_form_2555 else 0)",
+        "line": "Schedule 1, line 10 (line 8d: the Form 2555 exclusions, as a negative amount)",
         "authority": [
           "f1040s1-2024",
+          "f1040s1-2024-2555",
           "f1040s1-2025",
-          "f1040s1-2026"
+          "f1040s1-2025-2555",
+          "f1040s1-2026",
+          "f1040s1-2026-2555"
         ]
       },
       {
@@ -451,7 +458,7 @@
   },
   {
     "id": "fed.ind.agi",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Adjusted gross income (Form 1040 line 11)",
@@ -484,17 +491,26 @@
         "default": 0,
         "assumption": "No other adjustments to income",
         "description": "Schedule 1 Part II adjustments other than line 15 (deductible part of self-employment tax), line 16, line 20 (IRA deduction) and line 21, which IronTax computes or asks for separately; already determined by the preparer"
+      },
+      "form_2555_line50": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Form 2555 housing deduction (line 50)",
+        "description": "Form 2555 line 50: the housing deduction (Schedule 1 line 24j)"
       }
     },
     "steps": [
       {
         "name": "adjustments",
-        "expr": "se_tax_deduction + self_employed_plan_deduction + ira_deduction + student_loan_interest_deduction + other_adjustments",
-        "line": "Schedule 1, line 26 (lines 15, 16, 20, 21 and the rest)",
+        "expr": "se_tax_deduction + self_employed_plan_deduction + ira_deduction + student_loan_interest_deduction + other_adjustments + (form_2555_line50 if files_form_2555 else 0)",
+        "line": "Schedule 1, line 26 (line 24j: the Form 2555 housing deduction; lines 15, 16, 20, 21 and the rest)",
         "authority": [
           "f1040s1-2024",
+          "f1040s1-2024-2555",
           "f1040s1-2025",
-          "f1040s1-2026"
+          "f1040s1-2025-2555",
+          "f1040s1-2026",
+          "f1040s1-2026-2555"
         ]
       },
       {
@@ -506,10 +522,21 @@
           "f1040-2025",
           "f1040-2026"
         ]
+      },
+      {
+        "name": "form_2555_exclusions",
+        "expr": "(form_2555_line45 + form_2555_line50) if files_form_2555 else 0",
+        "line": "Form 2555 lines 45 and 50, added back in the modified AGI of Schedule 8812, Form 8863, Form 8962 and Schedule 1-A",
+        "authority": [
+          "f1040s1-2024-2555",
+          "f1040s1-2025-2555",
+          "f1040s1-2026-2555"
+        ]
       }
     ],
     "outputs": [
-      "agi"
+      "agi",
+      "form_2555_exclusions"
     ]
   },
   {

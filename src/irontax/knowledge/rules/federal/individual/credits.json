@@ -70,7 +70,7 @@
   },
   {
     "id": "fed.ind.form_8863",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Education credits: refundable American opportunity credit and the credit before the tax limit (Form 8863 Parts I-II)",
@@ -95,7 +95,7 @@
       {"name": "edu_any", "expr": "aotc_line1 + llc_line10 > 0"},
       {"name": "edu_allowed", "expr": "edu_any and not (filing_status == 'mfs' or nonresident_alien or (can_be_claimed_as_dependent and claimed_as_dependent_by_another) or (edu_ssn_required and not education_valid_ssn))", "line": "Instructions, Who cannot claim a credit (and the 2026 identification requirement)", "authority": ["i8863-2024", "i8863-2025", "i8863-2026"]},
       {"name": "edu_bucket", "expr": "'mfj' if filing_status == 'mfj' else 'other'"},
-      {"name": "edu_line4", "expr": "max(0, edu_magi_limit[edu_bucket] - (agi + magi_additions))", "line": "Form 8863, lines 2-4 and 13-15", "authority": ["f8863-2024", "f8863-2025", "f8863-2026"]},
+      {"name": "edu_line4", "expr": "max(0, edu_magi_limit[edu_bucket] - (agi + magi_additions + form_2555_exclusions))", "line": "Form 8863, lines 2-4 and 13-15", "authority": ["f8863-2024", "f8863-2025", "f8863-2026"]},
       {"name": "edu_line6", "expr": "1 if edu_line4 >= edu_phase_range[edu_bucket] else round_to(edu_line4 / edu_phase_range[edu_bucket], 3)", "line": "Form 8863, lines 5-6 and 16-17", "authority": ["f8863-2024", "f8863-2025", "f8863-2026"]},
       {"name": "edu_line7", "expr": "round_cents(aotc_line1 * edu_line6) if edu_allowed else 0", "line": "Form 8863, line 7", "authority": ["f8863-2024", "f8863-2025", "f8863-2026"]},
       {"name": "refundable_aotc", "expr": "0 if edu_line7 == 0 or aotc_refundable_barred else round_cents(edu_line7 * 0.40)", "line": "Form 8863, line 8; Form 1040, line 29", "authority": ["f8863-2024", "f8863-2025", "f8863-2026", "i8863-2024", "i8863-2025", "i8863-2026"]},

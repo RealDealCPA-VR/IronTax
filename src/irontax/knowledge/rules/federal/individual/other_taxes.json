@@ -42,7 +42,7 @@
   },
   {
     "id": "fed.ind.form_8960",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Net investment income tax, individuals (Form 8960)",
@@ -54,13 +54,14 @@
     "inputs": {
       "niit_other_investment_income": {"type": "money", "description": "The part of other Schedule 1 income (other_income) that is net investment income, such as net rents, royalties, nonqualified annuities or passive partnership and S corporation income (Form 8960 lines 3, 4c and 7). Asked only when there is other income and MAGI exceeds the threshold"},
       "niit_investment_expenses": {"type": "money", "description": "Form 8960 line 11: investment interest, state and local income tax and other expenses allocable to investment income, and additional modifications (lines 9a-10)", "default": 0, "assumption": "No investment expenses allocated to investment income (Form 8960 lines 9a-10)"},
+      "form_2555_niit_addback": {"type": "money", "description": "Form 8960 Line 13 MAGI Worksheet line 2(c): the foreign earned income exclusion (Form 2555 line 42) less the Form 2555 line 44 deductions allocable to it. Asked only with Form 2555 and net investment income"},
       "owns_cfc_or_pfic": {"type": "bool", "default": false, "assumption": "No stock in a controlled foreign corporation or passive foreign investment company (Form 8960 line 6)", "description": "Owns stock in a CFC or PFIC that may need the Form 8960 line 6 and MAGI adjustments (Regulations section 1.1411-10)"}
     },
     "params": {
       "niit_threshold": {"authority": ["i8960-2024", "i8960-2025", "i8960-2026", "irc-1411"], "by_year": {"2024": {"mfj": 250000, "qss": 250000, "mfs": 125000, "other": 200000}, "2025": {"mfj": 250000, "qss": 250000, "mfs": 125000, "other": 200000}, "2026": {"mfj": 250000, "qss": 250000, "mfs": 125000, "other": 200000}}}
     },
     "steps": [
-      {"name": "f8960_line13", "expr": "agi", "line": "Form 8960, line 13 (MAGI)", "authority": ["i8960-2024", "i8960-2025", "i8960-2026"]},
+      {"name": "f8960_line13", "expr": "agi + (form_2555_niit_addback if files_form_2555 and f8960_line8 > 0 else 0)", "line": "Form 8960, line 13 (MAGI; with Form 2555 the Line 13 MAGI Worksheet adds back the exclusion)", "authority": ["i8960-2024", "i8960-2025", "i8960-2026", "i8960-2024-2555", "i8960-2025-2555", "i8960-2026-2555"]},
       {"name": "f8960_line14", "expr": "niit_threshold['mfj' if filing_status == 'mfj' else ('qss' if filing_status == 'qss' else ('mfs' if filing_status == 'mfs' else 'other'))]", "line": "Form 8960, line 14", "authority": ["i8960-2024", "i8960-2025", "i8960-2026"]},
       {"name": "f8960_line15", "expr": "max(0, f8960_line13 - f8960_line14)", "line": "Form 8960, line 15"},
       {"name": "f8960_line8", "expr": "taxable_interest + ordinary_dividends + capital_gain_line7 + (0 if other_income == 0 else niit_other_investment_income)", "line": "Form 8960, lines 1-8", "authority": ["f8960-2024", "f8960-2025", "f8960-2026", "i8960-2024", "i8960-2025", "i8960-2026"]},

@@ -728,6 +728,30 @@
    "facts": {"filing_status": "single", "wages": 10000, "ordinary_dividends": 12000, "qualified_dividends": 12000, "files_form_8615": true, "child_unearned_income_8615": 12000, "parent_filing_status_8615": "single", "parent_taxable_income_8615": 60000, "parent_qualified_dividends_8615": 0, "parent_net_capital_gain_8615": 0},
    "expect": {"values": {"regular_tax": 1128.44, "total_tax": 1128.44}},
    "evidence": {"kind": "worked", "derivation": "Child (2025, single, not a dependent, wages 10,000, qualified dividends 12,000): AGI 22,000; standard deduction 15,750; taxable income 6,250. Form 8615 (2025): line 2 = 2,700. Line 1 = 12,000; line 3 = 9,300; line 4 = 6,250; line 5 = 6,250, less than line 3: Line 5 Worksheet #3: line 4 = 1.000; line 11 = 15,750; line 14 = 12,000 / 22,000 = 0.545; line 15 = 8,583.75; line 16 = 8,583.75; line 18 = 12,000 - 8,583.75 = 3,416.25 qualified dividends on line 5. Line 8 = 66,250. Line 9 = QDCG worksheet at single: line 5 = 62,833.75; line 9 = 0; line 17 = 3,416.25; line 18 = 512.44; line 22 = Tax Table 62,800-62,850 = 8,736; line 25 = 9,248.44 (less than Tax Table 66,250-66,300 = 9,495). Line 10 = Tax Table 60,000-60,050 = 8,120; line 13 = 1,128.44. Line 14 = 0; line 17 = the child's QDCG worksheet on 6,250 = 0 (all qualified dividends in the 0% band). Line 18 = 1,128.44."}
+  },
+  {
+   "id": "foreign-earned-income-worksheet-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 150000, "files_form_2555": true, "form_2555_line45": 130000},
+   "expect": {"values": {"regular_tax": 1020, "total_tax": 1020}},
+   "evidence": {"kind": "worked", "derivation": "Schedule 1 line 8d = -130,000: AGI 20,000; taxable income 20,000 - 15,750 = 4,250. Foreign Earned Income Tax Worksheet (2025): line 1 = 4,250; line 2c = 130,000; line 3 = 134,250; line 4 = 2025 Tax Computation Worksheet, single, 134,250 x 24% - 7,153 = 25,067; line 5 = 130,000 x 24% - 7,153 = 24,047; line 6 = 1,020."}
+  },
+  {
+   "id": "foreign-earned-income-capital-gain-excess-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 140000, "ordinary_dividends": 20000, "qualified_dividends": 20000, "files_form_2555": true, "form_2555_line45": 130000, "form_2555_niit_addback": 130000},
+   "expect": {"values": {"regular_tax": 2137.5, "total_tax": 2137.5}},
+   "evidence": {"kind": "worked", "derivation": "AGI 140,000 + 20,000 - 130,000 = 30,000; taxable income 14,250. Worksheet line 3 = 144,250. Footnote: QDCG worksheet line 4 = 20,000, less line 15 (14,250) = 5,750 capital gain excess; no net capital gain, so line 2 is reduced to 14,250. Second QDCG worksheet on 144,250: line 5 = 130,000; line 9 = 0; line 17 = 14,250; line 18 = 2,137.50; line 22 = 130,000 x 24% - 7,153 = 24,047; line 25 = 26,184.50 (less than 144,250 x 24% - 7,153 = 27,467). Worksheet line 5 = 24,047; line 6 = 2,137.50. Form 8960 MAGI = 30,000 + 130,000 = 160,000, under 200,000: no NIIT."}
+  },
+  {
+   "id": "foreign-earned-income-asks-exclusion-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 150000, "files_form_2555": true},
+   "expect": {"missing": ["form_2555_line45"]},
+   "evidence": {"kind": "worked", "derivation": "With Form 2555 the exclusion (Form 2555 line 45) is entered on Schedule 1 line 8d and on Foreign Earned Income Tax Worksheet line 2a, so it is needed for income and tax."}
   }
  ]
 }

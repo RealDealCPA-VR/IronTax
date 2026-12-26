@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.regular_tax",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Regular income tax on taxable income (Form 1040 line 16)",
@@ -45,12 +45,15 @@
       "irc-1-h",
       "i1040sd-2024-sdtw",
       "i1040sd-2025-sdtw",
-      "i1040sd-2026-sdtw"
+      "i1040sd-2026-sdtw",
+      "i1040gi-2024-feitw",
+      "i1040gi-2025-feitw",
+      "i1040gi-2026-feitw"
     ],
     "forms": [
       "Form 1040, line 16"
     ],
-    "notes": "Under $100,000 the Tax Table amount (row midpoint, whole dollars); from $100,000 the exact schedule amount in cents. Qualifying surviving spouses use Table 1. Qualified dividends and net capital gain use the Qualified Dividends and Capital Gain Tax Worksheet. Form 8615 (a child's net unearned income taxed at the parent's rate): lines 9, 10 and 15 use the Tax Table, the Tax Computation Worksheet or the Qualified Dividends and Capital Gain Tax Worksheet at the parent's or the child's filing status; the child's qualified dividends and net capital gain are split between lines 5 and 14 with Line 5 Worksheet #1 or #3. Line 10 is figured from the parent's taxable income, qualified dividends and net capital gain. It abstains for 28% rate gain or unrecaptured section 1250 gain, a parent using Schedule J or Form 2555, and a child with qualified dividends or net capital gain who itemizes (Line 5 Worksheets #2 and #3 with itemized deductions) or has a Form 4952 line 4g election. The engine abstains where the Foreign Earned Income Tax Worksheet is required.",
+    "notes": "Under $100,000 the Tax Table amount (row midpoint, whole dollars); from $100,000 the exact schedule amount in cents. Qualifying surviving spouses use Table 1. Qualified dividends and net capital gain use the Qualified Dividends and Capital Gain Tax Worksheet. Form 8615 (a child's net unearned income taxed at the parent's rate): lines 9, 10 and 15 use the Tax Table, the Tax Computation Worksheet or the Qualified Dividends and Capital Gain Tax Worksheet at the parent's or the child's filing status; the child's qualified dividends and net capital gain are split between lines 5 and 14 with Line 5 Worksheet #1 or #3. Line 10 is figured from the parent's taxable income, qualified dividends and net capital gain. It abstains for 28% rate gain or unrecaptured section 1250 gain, a parent using Schedule J or Form 2555, and a child with qualified dividends or net capital gain who itemizes (Line 5 Worksheets #2 and #3 with itemized deductions) or has a Form 4952 line 4g election. With Form 2555 the Foreign Earned Income Tax Worksheet adds the exclusions back to figure the rate (lines 1-6), with the capital gain excess footnote when the QDCG worksheet applies; it abstains with the Schedule D Tax Worksheet or Form 8615.",
     "params": {
       "kiddie_base": {
         "authority": [
@@ -951,20 +954,207 @@
         ]
       },
       {
+        "name": "fe_supported",
+        "expr": "unsupported('The Foreign Earned Income Tax Worksheet with the Schedule D Tax Worksheet (28% rate gain or unrecaptured section 1250 gain) is not implemented') if uses_schedule_d_tax_worksheet else (unsupported('The Foreign Earned Income Tax Worksheet with Form 8615 is not implemented') if files_form_8615 else True)",
+        "line": "Foreign Earned Income Tax Worksheet, line 4: which method figures the tax",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw"
+        ]
+      },
+      {
+        "name": "fe_line2c",
+        "expr": "max(0, form_2555_line45 + form_2555_line50 - form_2555_disallowed)",
+        "line": "Foreign Earned Income Tax Worksheet, lines 2a-2c",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw"
+        ]
+      },
+      {
+        "name": "fe_line3",
+        "expr": "taxable_income + fe_line2c",
+        "line": "Foreign Earned Income Tax Worksheet, line 3",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw"
+        ]
+      },
+      {
+        "name": "fe_cg_excess",
+        "expr": "max(0, qd_line4 - taxable_income)",
+        "line": "Footnote: the capital gain excess (QDCG worksheet line 4 less Form 1040 line 15)",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw"
+        ]
+      },
+      {
+        "name": "fe_ncg",
+        "expr": "max(0, qd_line3 - fe_cg_excess)",
+        "line": "Footnote modification 1: QDCG worksheet line 3 reduced by the capital gain excess",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw"
+        ]
+      },
+      {
+        "name": "fe_qd",
+        "expr": "max(0, qualified_dividends - max(0, fe_cg_excess - qd_line3))",
+        "line": "Footnote modification 2: QDCG worksheet line 2 reduced by the rest of the excess",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw"
+        ]
+      },
+      {
+        "name": "fe4_l4",
+        "expr": "fe_qd + fe_ncg",
+        "line": "Foreign Earned Income Tax Worksheet line 4: QDCG worksheet lines 2-4",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "fe4_l5",
+        "expr": "max(0, fe_line3 - fe4_l4)",
+        "line": "Foreign Earned Income Tax Worksheet line 4: QDCG worksheet line 5",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "fe4_l7",
+        "expr": "min(fe_line3, qd_zero_rate_max[table_status])",
+        "line": "Foreign Earned Income Tax Worksheet line 4: QDCG worksheet lines 6-7",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "fe4_l9",
+        "expr": "fe4_l7 - min(fe4_l5, fe4_l7)",
+        "line": "Foreign Earned Income Tax Worksheet line 4: QDCG worksheet lines 8-9",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "fe4_l10",
+        "expr": "min(fe_line3, fe4_l4)",
+        "line": "Foreign Earned Income Tax Worksheet line 4: QDCG worksheet line 10",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "fe4_l17",
+        "expr": "min(fe4_l10 - fe4_l9, max(0, min(fe_line3, qd_fifteen_rate_max[table_status]) - (fe4_l5 + fe4_l9)))",
+        "line": "Foreign Earned Income Tax Worksheet line 4: QDCG worksheet lines 11-17",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "fe4_l25",
+        "expr": "min(round_cents(fe4_l17 * 0.15) + round_cents((fe4_l10 - (fe4_l9 + fe4_l17)) * 0.20) + (0 if fe4_l5 <= 0 else (tax_table(fe4_l5, rate_schedule[table_status]) if fe4_l5 < 100000 else round_cents(bracket_tax(fe4_l5, rate_schedule[table_status])))), (0 if fe_line3 <= 0 else (tax_table(fe_line3, rate_schedule[table_status]) if fe_line3 < 100000 else round_cents(bracket_tax(fe_line3, rate_schedule[table_status])))))",
+        "line": "Foreign Earned Income Tax Worksheet line 4: QDCG worksheet lines 18-25",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "fe_line4",
+        "expr": "fe4_l25 if uses_preferential_rates else (0 if fe_line3 <= 0 else (tax_table(fe_line3, rate_schedule[table_status]) if fe_line3 < 100000 else round_cents(bracket_tax(fe_line3, rate_schedule[table_status]))))",
+        "line": "Foreign Earned Income Tax Worksheet, line 4 (Tax Table, Tax Computation Worksheet or the QDCG worksheet on line 3)",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "fe_line5",
+        "expr": "(0 if fe_line2c <= 0 else (tax_table(fe_line2c, rate_schedule[table_status]) if fe_line2c < 100000 else round_cents(bracket_tax(fe_line2c, rate_schedule[table_status]))))",
+        "line": "Foreign Earned Income Tax Worksheet, line 5 (Tax Table under $100,000, otherwise the Tax Computation Worksheet)",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw"
+        ]
+      },
+      {
+        "name": "fe_line6",
+        "expr": "0 if taxable_income <= 0 else max(0, fe_line4 - fe_line5)",
+        "line": "Foreign Earned Income Tax Worksheet, line 6 (not completed when line 15 is zero)",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw"
+        ]
+      },
+      {
         "name": "tax_method",
-        "expr": "unsupported('Foreign Earned Income Tax Worksheet (Form 2555) is not implemented') if files_form_2555 else (('Form 8615' if f8615_supported else '') if f8615_applies else (('Schedule D Tax Worksheet' if uses_schedule_d_tax_worksheet else 'Qualified Dividends and Capital Gain Tax Worksheet') if uses_preferential_rates else ('Tax Table' if taxable_income < 100000 else 'Tax Computation Worksheet')))",
+        "expr": "('Foreign Earned Income Tax Worksheet' if fe_supported else '') if files_form_2555 else (('Form 8615' if f8615_supported else '') if f8615_applies else (('Schedule D Tax Worksheet' if uses_schedule_d_tax_worksheet else 'Qualified Dividends and Capital Gain Tax Worksheet') if uses_preferential_rates else ('Tax Table' if taxable_income < 100000 else 'Tax Computation Worksheet')))",
         "authority": [
           "i1040gi-2024-qdcg",
           "i1040gi-2025-qdcg",
           "i1040gi-2026-qdcg",
           "i1040tt-2024-table",
           "i1040gi-2025-table",
-          "i1040gi-2026-table"
+          "i1040gi-2026-table",
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw"
         ]
       },
       {
         "name": "uses_tax_table",
-        "expr": "(f8615_line8 < 100000 or taxable_income < 100000) if tax_method == 'Form 8615' else ((sd_l21 < 100000 or taxable_income < 100000) if tax_method == 'Schedule D Tax Worksheet' else ((qd_line5 < 100000 or taxable_income < 100000) if tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else taxable_income < 100000))",
+        "expr": "(fe_line3 < 100000 or fe_line2c < 100000) if tax_method == 'Foreign Earned Income Tax Worksheet' else ((f8615_line8 < 100000 or taxable_income < 100000) if tax_method == 'Form 8615' else ((sd_l21 < 100000 or taxable_income < 100000) if tax_method == 'Schedule D Tax Worksheet' else ((qd_line5 < 100000 or taxable_income < 100000) if tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else taxable_income < 100000)))",
         "note": "Tells the challenge stage whether whole-dollar Tax Table amounts are involved"
       },
       {
@@ -1507,7 +1697,7 @@
       },
       {
         "name": "regular_tax",
-        "expr": "f8615_line18 if tax_method == 'Form 8615' else (sd_l47 if tax_method == 'Schedule D Tax Worksheet' else (qd_line25 if tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else tax_on_taxable_income))",
+        "expr": "fe_line6 if tax_method == 'Foreign Earned Income Tax Worksheet' else (f8615_line18 if tax_method == 'Form 8615' else (sd_l47 if tax_method == 'Schedule D Tax Worksheet' else (qd_line25 if tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else tax_on_taxable_income)))",
         "line": "Form 1040, line 16"
       },
       {
@@ -1634,6 +1824,12 @@
       "other_children_ncg_8615": {
         "type": "money",
         "description": "The net capital gain included on line 5 of the other children's Forms 8615 (asked only when line 7 is more than zero)"
+      },
+      "form_2555_disallowed": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No itemized deductions or exclusions disallowed because they relate to excluded income",
+        "description": "Foreign Earned Income Tax Worksheet line 2b: itemized deductions or exclusions you couldn't claim because they relate to excluded income"
       }
     }
   },

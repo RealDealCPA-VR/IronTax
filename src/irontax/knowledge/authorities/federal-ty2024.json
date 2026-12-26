@@ -1944,5 +1944,75 @@
       "2. $2,600."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i1040gi-2024-feitw",
+    "citation": "Instructions for Form 1040 (2024), Foreign Earned Income Tax Worksheet—Line 16",
+    "title": "Foreign Earned Income Tax Worksheet and its capital gain excess footnote (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1040gi-2024-raw",
+    "locator": "Line 16, Foreign Earned Income Tax Worksheet",
+    "excerpts": [
+      "Foreign Earned Income Tax Worksheet—Line 16",
+      "2a. Enter the amount from your (and your spouse's if filing jointly) Form 2555, lines 45 and 50",
+      "c. Subtract line 2b from line 2a. If zero or less, enter -0-",
+      "Figure the tax on the amount on line 2c. If the amount on line 2c is less than $100,000, use the",
+      "6. Subtract line 5 from line 4. Enter the result. If zero or less, enter -0-. Also include this amount on",
+      "If Form 1040 or 1040-SR, line 15, is zero, don’t complete this worksheet.",
+      "Form 1040 or 1040-SR, line 15, from line 4 of your Qualified Dividends and Capital Gain Tax Worksheet",
+      "1. Reduce (but not below zero) the amount you would otherwise enter on line 3 of your Qualified Dividends and Capital Gain Tax Worksheet",
+      "2. Reduce (but not below zero) the amount you would otherwise enter on line 2 of your Qualified Dividends and Capital Gain Tax Worksheet"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f1040s1-2024-2555",
+    "citation": "Schedule 1 (Form 1040) (2024), lines 8d and 24j",
+    "title": "Foreign earned income exclusion and housing deduction from Form 2555 (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f1040s1-2024",
+    "locator": "Lines 8d and 24j",
+    "excerpts": [
+      "Foreign earned income exclusion from Form 2555",
+      "Housing deduction from Form 2555"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i6251-2024-2555",
+    "citation": "Instructions for Form 6251 (2024), line 7",
+    "title": "Form 2555 filers use the Foreign Earned Income Tax Worksheet for line 7 (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i6251-2024",
+    "locator": "Line 7",
+    "excerpts": [
+      "If you claimed the foreign earned income exclusion, housing",
+      "exclusion, or housing deduction on Form 2555, you must"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i8960-2024-2555",
+    "citation": "Instructions for Form 8960 (2024), Line 13—MAGI Worksheet",
+    "title": "MAGI adds back the foreign earned income exclusion less its allocable deductions (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i8960-2024",
+    "locator": "Line 13—MAGI Worksheet, line 2",
+    "excerpts": [
+      "Line 13—MAGI Worksheet",
+      "(a) Enter your Foreign Earned Income Exclusion (from",
+      "line 42 of Form 2555)",
+      "(b) Enter the deductions reported on line 44 of Form",
+      "2555 allocable to your Foreign Earned Income"
+    ],
+    "verification": "verified"
   }
 ]

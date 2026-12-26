@@ -200,7 +200,12 @@ Global acceptance rules (apply to every task):
   rate gain or unrecaptured section 1250 gain (Schedule D Tax Worksheet), a parent using Schedule J or Form 2555, a
   child with qualified dividends or net capital gain who itemizes or has a Form 4952 line 4g election, and a child
   filing Form 2555)
-- [ ] 12.15 Foreign Earned Income Tax Worksheet (Form 2555) — the engine abstains when `files_form_2555` is true
+- [x] 12.15 Foreign Earned Income Tax Worksheet (Form 2555)
+  (the Form 2555 line 45 exclusion on Schedule 1 line 8d and the line 50 housing deduction on line 24j; the worksheet
+  lines 1-6 with the Tax Table, Tax Computation Worksheet or the QDCG worksheet and its capital gain excess
+  footnote; the exclusions added back to the modified AGI of Schedule 8812, Form 8863, Form 8962, Schedule 1-A and
+  the Form 8960 MAGI Worksheet. Form 2555 itself (the exclusion amounts) is a preparer input. Abstains: the
+  Schedule D Tax Worksheet, Form 8615, and the AMT when line 6 is above zero (the AMT's own worksheet))
 - [ ] 12.16 Other Form 1040 line 16 taxes (Form 8814, Form 4972, section 962, education credit recapture, Form 8621)
 - [ ] 12.17 Pub. 596 Worksheet 1 (EIC investment income with rents, royalties, passive activities, Form 8814, Form 4797)
 - [ ] 12.18 Schedule 3-A (2026): federal public benefit — the refunded part of the EIC, ACTC, refundable AOTC and
@@ -405,3 +410,7 @@ Global acceptance rules (apply to every task):
   Gain Tax Worksheet figures lines 9, 10 and 15 at the parent's or the child's filing status. The parent's
   qualified dividends and net capital gain are asked with the parent's taxable income. 206/206 benchmark cases;
   438 tests pass.
+- **2026-12-26 (Form 2555, 12.15 done):** the Foreign Earned Income Tax Worksheet from the stored 2024, 2025 and
+  2026 (draft) Form 1040 instructions, Schedule 1 lines 8d and 24j, and the Form 8960 and Form 6251 instructions.
+  The exclusions now reduce income (they were not modeled before), are added back wherever a modified AGI needs
+  them, and the EIC is ruled out before income is figured. 212/212 benchmark cases; 452 tests pass.

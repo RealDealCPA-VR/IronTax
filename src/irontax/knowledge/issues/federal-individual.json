@@ -573,6 +573,23 @@
         "parent's tax rate",
         "net unearned income"
       ]
+    },
+    {
+      "id": "fed.ind.foreign_earned_income",
+      "title": "Foreign earned income exclusion (Form 2555) and the Foreign Earned Income Tax Worksheet",
+      "trigger": "files_form_2555",
+      "targets": [
+        "regular_tax",
+        "total_tax"
+      ],
+      "keywords": [
+        "form 2555",
+        "foreign earned income exclusion",
+        "housing exclusion",
+        "housing deduction",
+        "foreign earned income tax worksheet",
+        "expat"
+      ]
     }
   ],
   "conflicts": [

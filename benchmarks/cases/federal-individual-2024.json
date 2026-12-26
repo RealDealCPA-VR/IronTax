@@ -1405,7 +1405,8 @@
         "child_unearned_income_8615": 6000,
         "parent_filing_status_8615": "single",
         "parent_taxable_income_8615": 40000,
-        "parent_qualified_dividends_8615": 0, "parent_net_capital_gain_8615": 0
+        "parent_qualified_dividends_8615": 0,
+        "parent_net_capital_gain_8615": 0
       },
       "expect": {
         "values": {
@@ -1416,6 +1417,48 @@
       "evidence": {
         "kind": "worked",
         "derivation": "Child (2024, single dependent, interest 6,000): standard deduction 1,300; taxable income 4,700. Form 8615 (2024): line 1 = 6,000; line 2 = 2,600; line 3 = 3,400; line 4 = 4,700; line 5 = 3,400; line 6 = 40,000; line 8 = 43,400; line 9 = 2024 Tax Table single 43,400-43,450 = 4,979; line 10 = Tax Table single 40,000-40,050 = 4,571; line 11 = line 13 = 408; line 14 = 1,300; line 15 = Tax Table 1,300-1,325 = 131; line 16 = 539; line 17 = Tax Table 4,700-4,750 = 473; line 18 = 539."
+      }
+    },
+    {
+      "id": "foreign-earned-income-worksheet-2024",
+      "category": "edge",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "single",
+        "wages": 150000,
+        "files_form_2555": true,
+        "form_2555_line45": 126500
+      },
+      "expect": {
+        "values": {
+          "regular_tax": 2136,
+          "total_tax": 2136
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "AGI 150,000 - 126,500 = 23,500; taxable income 23,500 - 14,600 = 8,900. Foreign Earned Income Tax Worksheet (2024): line 3 = 135,400; line 4 = 2024 Tax Computation Worksheet, single, 135,400 x 24% - 6,957.50 = 25,538.50; line 5 = 126,500 x 24% - 6,957.50 = 23,402.50; line 6 = 2,136."
+      }
+    },
+    {
+      "id": "foreign-earned-income-zero-taxable-2024",
+      "category": "edge",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "single",
+        "wages": 140000,
+        "files_form_2555": true,
+        "form_2555_line45": 126500
+      },
+      "expect": {
+        "values": {
+          "regular_tax": 0,
+          "total_tax": 0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "AGI 140,000 - 126,500 = 13,500, less the 14,600 standard deduction: taxable income 0. The worksheet caution: if Form 1040 line 15 is zero, don't complete the worksheet; the tax is 0."
       }
     }
   ]

@@ -1445,7 +1445,8 @@
         "child_unearned_income_8615": 20000,
         "parent_filing_status_8615": "hoh",
         "parent_taxable_income_8615": 300000,
-        "parent_qualified_dividends_8615": 0, "parent_net_capital_gain_8615": 0
+        "parent_qualified_dividends_8615": 0,
+        "parent_net_capital_gain_8615": 0
       },
       "expect": {
         "values": {
@@ -1456,6 +1457,27 @@
       "evidence": {
         "kind": "worked",
         "derivation": "Child (2026, single dependent, interest 20,000): standard deduction 1,350; taxable income 18,650. Form 8615 (2026 draft): line 1 = 20,000; line 2 = 2,700; line 3 = 17,300; line 5 = 17,300; line 6 = 300,000; line 8 = 317,300; line 9 = 2026 Tax Computation Worksheet (draft), head of household, 317,300 x 35% - 33,039 = 78,016; line 10 = 300,000 x 35% - 33,039 = 71,961; line 13 = 6,055; line 14 = 1,350; line 15 = 2026 Tax Table single 1,350-1,375 = 136; line 16 = 6,191; line 17 = Tax Table single 18,650-18,700 = 1,993; line 18 = 6,191."
+      }
+    },
+    {
+      "id": "foreign-earned-income-housing-deduction-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 300000,
+        "files_form_2555": true,
+        "form_2555_line45": 200000,
+        "form_2555_line50": 10000
+      },
+      "expect": {
+        "values": {
+          "regular_tax": 13844
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Schedule 1 line 8d = -200,000 and line 24j = 10,000: AGI 90,000; taxable income 90,000 - 32,200 = 57,800. Foreign Earned Income Tax Worksheet (2026 draft): line 2c = 210,000; line 3 = 267,800; line 4 = 2026 Tax Computation Worksheet (draft), married filing jointly, 267,800 x 24% - 14,804 = 49,468; line 5 = 210,000 x 22% - 10,576 = 35,624; line 6 = 13,844."
       }
     }
   ]
