@@ -658,29 +658,36 @@
       "notes": "Single, $700,000 of wages, $60,000 itemized: taxable income increased by the itemized deductions ($700,000) exceeds $640,600, where the 2026 37% bracket begins for unmarried individuals (Rev. Proc. 2025-32 section 4.01 Table 3), so IRC §68 reduces the itemized deductions by 2/37. IronTax does not apply §68 and must flag it."
     },
     {
-      "id": "form-1062-guard-2026",
-      "category": "unsupported",
+      "id": "form-1062-farmland-installment-2026",
+      "category": "edge",
       "tax_year": 2026,
       "facts": {
-        "filing_status": "mfj",
-        "wages": 80000,
-        "files_form_1062": true
+        "filing_status": "single",
+        "wages": 140000,
+        "capital_gain_or_loss": 200000,
+        "net_long_term_capital_gain": 200000,
+        "federal_withholding": 20000,
+        "files_form_1062": true,
+        "form_1062_gain": 200000,
+        "form_1062_capital_gain_part": 200000
       },
       "expect": {
-        "issues": [
-          "fed.ind.guard.form_1062"
-        ],
-        "classification_at_most": "uncertain"
+        "values": {
+          "taxable_income": 323900,
+          "regular_tax": 52334,
+          "total_tax": 57654,
+          "form_1062_line14": 30000,
+          "tax_line24b": 7500,
+          "tax_line24c": 65154,
+          "total_payments": 50000,
+          "amount_owed": 15154
+        }
       },
       "evidence": {
-        "kind": "source",
-        "source_id": "irs-f1040-2026",
-        "quote": [
-          "24b Enter amount from Form 1062, line 15",
-          "24c Add lines 24a and 24b"
-        ]
+        "kind": "worked",
+        "derivation": "AGI 140,000 + 200,000 = 340,000; taxable income 340,000 - 16,100 = 323,900. QDCG worksheet (Rev. Proc. 2025-32 sec. 4.03, single: 0% to 49,450, 15% to 545,500): line 5 123,900; line 9 0; line 17 200,000 at 15% = 30,000; line 22 tax on 123,900 = 17,966 + 24% x 18,200 = 22,334 (Table 3); line 25 52,334 (less than 58,448 + 35% x 67,675 = 82,134.25). NIIT 3.8% x (340,000 - 200,000) = 5,320; total tax (line 24a) 57,654. Form 1062: lines 1-5 52,334 (no credits); line 8 323,900 - 200,000 = 123,900; line 9 refigured with no net capital gain: 22,334; line 13 22,334; line 14 30,000; line 15 25% = 7,500 (line 24b). Line 24c 65,154. Schedule 3 line 13e 30,000 in line 31; payments 20,000 + 30,000 = 50,000; amount owed 15,154."
       },
-      "notes": "A joint filer who elects under section 1062 to pay in installments the tax on a sale of qualified farmland to a qualified farmer: Form 1040 line 24b and Schedule 3 line 13e depend on Form 1062, which IronTax does not compute."
+      "notes": "Single filer who sells farmland held for farming to a qualified farmer and elects under section 1062 to pay the net income tax on the gain in four annual installments."
     },
     {
       "id": "net-qualified-disaster-loss-guard-2026",

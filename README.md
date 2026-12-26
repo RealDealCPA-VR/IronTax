@@ -33,9 +33,9 @@ can't do something, it says so. It does not guess.
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
 | Benchmark cases (expected values from outside the engine) | **229 / 229**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **281 / 281**, 0 unverified |
+| Authority excerpts verified against stored sources | **286 / 286**, 0 unverified |
 | Official source snapshots, hash-checked | **168** |
-| Tests | **489** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **498** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -123,6 +123,7 @@ All three years include:
 * **Alternative minimum tax:** Form 6251 for 2024–2026, including the 2026 phase-out reset ($500,000 / $1,000,000 at 50%), the married-filing-separately add-back, Part III capital-gain rates reusing the regular-tax worksheets, and the senior deduction add-back; itemizers who give only a total are asked for Schedule A taxes only when AMT is possible.
 * **Kiddie tax:** Form 8615 for 2024–2026: the child's net unearned income taxed at the parent's rate (with other children's share on line 12b) against the child's own tax, whichever is larger, with qualified dividends and capital gains split by the Line 5 Worksheets and taxed through the Qualified Dividends and Capital Gain Tax Worksheet at each filing status.
 * **Child's interest and dividends on the parent's return:** Form 8814 for 2024–2026, with the child's qualified dividends and capital gain distributions kept at their preferential rates on the parent's Form 1040 lines 3a and 7, the rest on Schedule 1, the 10% tax on line 16, and the amounts carried into the NIIT, the QBI limit and Form 6251.
+* **Farmland installments (2026):** Form 1062. The net income tax on a sale of qualified farmland to a qualified farmer is refigured without the gain (Tax Table, Tax Computation Worksheet or the capital gain worksheet). The first 25% goes on line 24b, and the full liability goes on Schedule 3 line 13e. IronTax abstains where the refigure needs a method or credit it can't redo.
 * **Federal public benefit (2026):** Schedule 3-A from the IRS draft: the refunded part of the EIC, ACTC, refundable AOTC and refundable adoption credit goes on line 32b when the filer declines it or neither spouse is a U.S. citizen, U.S. national or qualified alien, while the credits still offset the tax.
 * **Lump-sum distributions:** Form 4972 for 2024–2026, the 20% capital gain election and the 10-year tax option with its minimum distribution allowance, annuity and estate tax lines, on line 16 and kept out of Form 6251 line 10; the other line 16 taxes (section 962, education credit recapture, Form 8621, Form 8978, section 965(i)) are carried onto line 16 when stated.
 * **Foreign earned income:** the Form 2555 exclusion and housing deduction on Schedule 1, and the Foreign Earned Income Tax Worksheet that taxes the rest at the rate it would have had without the exclusion (with the capital gain excess rule for qualified dividends); the exclusions are added back wherever a modified AGI calls for them, the NIIT included.
@@ -143,8 +144,8 @@ All three years include:
 **What it does when it can't compute something:**
 * **Guards.** When a provision IronTax doesn't implement yet may apply (K-1s, basis in retirement
   distributions, the other Form 5329 parts, the estimated tax penalty without the prior-year tax, a net qualified
-  disaster loss, the home mortgage interest and charitable limits where IronTax can't run Pub. 936 or Pub. 526, and from 2026
-  the Form 1062 farmland installment and, when Schedule A is given
+  disaster loss, the home mortgage interest and charitable limits where IronTax can't run Pub. 936 or Pub. 526, and from 2026,
+  when Schedule A is given
   as a total, the 0.5% charitable floor and the overall limitation on itemized deductions),
   the affected results become **uncertain** and a preparer escalation is raised. The
   same happens when a guard can't be decided because a fact is missing: the missing fact is listed and the

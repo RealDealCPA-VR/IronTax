@@ -704,7 +704,8 @@
     "locator": "Line 24b; What's New",
     "excerpts": [
       "On line 24b enter the amount from Form 1062, line 15. This is the amount of the first installment due after making a proper election under section 1062 to defer the applicable net income tax",
-      "for taxpayers to report their total section 1062 applicable net tax liability from Form 1062, line 14."
+      "for taxpayers to report their total section 1062 applicable net tax liability from Form 1062, line 14.",
+      "Any payment amount that is more than the installment amount will be applied to your next scheduled installment."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
@@ -2064,5 +2065,104 @@
       "17a Household employment taxes. Attach Schedule H"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f1062-2026",
+    "citation": "Form 1062 (Rev. December 2025)",
+    "title": "Deferral of tax on gain from the sale or exchange of qualified farmland property to qualified farmers",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f1062-2026",
+    "locator": "Parts I-III, lines 1-15",
+    "excerpts": [
+      "1 Regular income tax (Form 1120, Schedule J, line 1a, or the applicable line of",
+      "2 Additions to regular tax (see instructions)",
+      "3 Regular tax liability. Add lines 1 and 2",
+      "z Total applicable credits. Add lines 4a through 4d",
+      "5 Net income tax. Subtract line 4z from line 3",
+      "6 Taxable income (Form 1120, line 30, or the applicable line of your return)",
+      "8 Taxable income excluding section 1062 gain on line 7. Subtract line 7 from line 6. If zero or less, enter -0-",
+      "9 Refigure your income tax on line 1 using line 8 as your taxable income",
+      "11 Redetermined regular tax liability. Add lines 9 and 10",
+      "12 Refigure the credits on lines 4a through 4d using line 11 instead of line 3 as your regular tax liability.",
+      "z Total applicable credits. Add lines 12a through 12d. Do not enter more than line 11",
+      "13 Redetermined net income tax. Subtract line 12z from line 11",
+      "14 Total section 1062 applicable net tax liability. Subtract line 13 from line 5. Enter here and on Form",
+      "15 First installment due. Enter 25% (0.25) of line 14 here and on Form 1120, line 32, or the applicable"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1062-2026",
+    "citation": "Instructions for Form 1062 (December 2025)",
+    "title": "Instructions for Form 1062: lines 1-15",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1062-2026",
+    "locator": "Specific Instructions, Parts I-III",
+    "excerpts": [
+      "Similarly, if you file a Form 1040, this is the amount shown on line 16.",
+      "Line 2. Enter on line 2 any additional regular taxes (as defined in section 26(b)(2)).",
+      "Line 4b. Subtract the sum of lines 1, 6a, and 6b of Schedule 3 (Form 1040) from Schedule 3 (Form 1040), line 8 and enter the amount here.",
+      "Line 4d. Enter on line 4d any other credits allowed under subparts A, B, and D of part IV of subchapter A of the Internal Revenue Code that is not already included on lines 4a through 4c.",
+      "For example, if you file Form 1040, enter the amount on line 15.",
+      "Line 7. Enter the amount from Schedule A (Form 1062), line 13.",
+      "Line 9. Calculate your regular income tax using line 8 as the taxable income.",
+      "Lines 12a–12d. Calculate your credits reported on lines 4a through 4d using line 11 as the regular tax liability.",
+      "total section 1062 applicable net tax liability. Enter the amount here and on the applicable line of your return. If zero or less, enter -0-.",
+      "Line 15. Multiply the total section 1062 applicable net tax liability (line 14) by 25% (0.25)."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f1040s3-2026-13e",
+    "citation": "Schedule 3 (Form 1040) (2026), lines 13e-15",
+    "title": "Total section 1062 applicable net tax liability among other payments (2026)",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f1040s3-2026",
+    "locator": "Part II, lines 13e-15",
+    "excerpts": [
+      "13e Total section 1062 applicable net tax liability. Enter amount from Form 1062,",
+      "14 Total other payments or refundable credits. Add lines 13a through 13z",
+      "15 Add lines 9 through 12 and 14. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 31"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f1040-2026-24",
+    "citation": "Form 1040 (2026), lines 24a-24c, 34 and 37",
+    "title": "Total tax, first section 1062 installment, refund and amount owed (2026)",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f1040-2026",
+    "locator": "Lines 24a-24c, 34, 37",
+    "excerpts": [
+      "24a Add lines 22 and 23. This is your total tax",
+      "24b Enter amount from Form 1062, line 15",
+      "24c Add lines 24a and 24b",
+      "34 If line 33 is more than line 24c, subtract line 24c from line 33. This is the amount you overpaid",
+      "37 Subtract line 33 from line 24c. This is the amount you owe"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f2210-2026-3",
+    "citation": "Form 2210 (2026), line 3",
+    "title": "Refundable credits and other adjustments (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f2210-2026-draft",
+    "locator": "Part I, line 3",
+    "excerpts": [
+      "3 Refundable credits and other adjustments (see instructions)"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

@@ -666,6 +666,30 @@
         "prwora",
         "refundable credits"
       ]
+    },
+    {
+      "id": "fed.ind.form_1062",
+      "title": "Section 1062 installments of the tax on a sale of qualified farmland to a qualified farmer (Form 1062)",
+      "years": [
+        2026,
+        2026
+      ],
+      "trigger": "files_form_1062",
+      "targets": [
+        "form_1062_line14",
+        "tax_line24b",
+        "tax_line24c",
+        "total_payments",
+        "refund",
+        "amount_owed"
+      ],
+      "keywords": [
+        "form 1062",
+        "section 1062",
+        "farmland",
+        "qualified farmer",
+        "installment"
+      ]
     }
   ],
   "conflicts": [

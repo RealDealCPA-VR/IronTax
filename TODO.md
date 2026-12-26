@@ -232,8 +232,10 @@ Global acceptance rules (apply to every task):
   (checked 2026-12-26: the drafts are unchanged and the final URLs still serve the 2025 editions); add the 2026
   Instructions for Form 2210 and the Penalty Worksheet rates when published (the 2026 Form 2210 is a draft; the posted
   draft instructions are still the 2025 edition)
-- [ ] 12.20 Form 1062 (2026): section 1062 installment of the tax on a sale of qualified farmland property to a
+- [x] 12.20 Form 1062 (2026): section 1062 installment of the tax on a sale of qualified farmland property to a
   qualified farmer (Form 1040 line 24b, Schedule 3 line 13e) — a guard flags it
+  (computed: fed.ind.form_1062 lines 1-15; line 24b, line 24c and Schedule 3 line 13e in fed.ind.payments; abstains
+  for the Schedule D Tax Worksheet, Form 8615, Form 2555, line 2 additions and stated Schedule 3 credits; the guard is removed)
 - [x] 12.21 Schedule D Tax Worksheet: 28% rate gain (collectibles, §1202 exclusion) and unrecaptured section 1250 gain
   worksheets, and the Form 4952 line 4g election
   (lines 9-12 of the §1250 worksheet come from Form 4797/6252, which 13.2 will prepare: until then they are inputs)
@@ -443,6 +445,12 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (Form 1062, 12.20 done):** lines 1-15 from the final Form 1062 (Rev. December 2025) and its
+  instructions. Line 9 refigures the Tax Table, Tax Computation Worksheet or Qualified Dividends and Capital Gain Tax
+  Worksheet on line 8, with the stated capital part of the gain taken out of net capital gain. Line 14 goes on the
+  2026 Schedule 3 line 13e (stored final) and line 15 on Form 1040 line 24b. Refund and amount owed use line 24c. The
+  guard is removed. IronTax abstains on the other tax methods, line 2 additions, stated Schedule 3 credits, and the 2026
+  Form 2210 line 3 adjustment (waiting for the 2026 Instructions for Form 2210). 229/229 benchmark cases; 498 tests pass.
 - **2026-12-26 (Schedule 3-A, 12.18 done):** the federal public benefit from the stored 2026 draft schedule and the
   final 2026 Form 1040, Schedule 2 and Form 5329 draft routing. Payments, refund and amount owed moved to their own
   rule (fed.ind.payments) so line 32b can use total tax. The README's abstention list was out of date (Form 2555,

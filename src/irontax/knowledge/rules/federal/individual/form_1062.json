@@ -1,0 +1,389 @@
+[
+  {
+    "id": "fed.ind.form_1062",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Section 1062 installment election for the tax on a sale of qualified farmland to a qualified farmer (Form 1062)",
+    "jurisdiction": "US",
+    "years": [
+      2026,
+      2026
+    ],
+    "authorities": [
+      "f1062-2026",
+      "i1062-2026",
+      "i1040gi-2026-1062",
+      "f1040-2026-24",
+      "f1040s3-2026-13e"
+    ],
+    "forms": [
+      "Form 1062"
+    ],
+    "notes": "Lines 1-15 for a Form 1040 filer. Line 9 refigures the tax on line 8 with the method used on line 16: the Tax Table, the Tax Computation Worksheet or the Qualified Dividends and Capital Gain Tax Worksheet, where the part of the section 1062 gain that is net capital gain comes out of worksheet line 3. The other Form 1040 line 16 taxes (Forms 8814 and 4972, box 3) do not depend on taxable income and are carried unchanged. Lines 4 and 12 are the credits IronTax computes, each limited by the tax, so line 12z is the smaller of line 4z and line 11. IronTax abstains with the Schedule D Tax Worksheet, Form 8615 or the Foreign Earned Income Tax Worksheet, with line 2 additions (alternative minimum tax or an excess advance premium tax credit repayment), and with Schedule 3 credits stated as a total. Form 1040 line 34 is figured as printed; the 2026 instructions apply a payment above the installment to the next installment.",
+    "inputs": {
+      "files_form_1062": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No election under section 1062 to pay the tax on a sale of qualified farmland property to a qualified farmer in installments (no Form 1062)",
+        "description": "The filer makes the section 1062 election and attaches Form 1062 (sale or exchange of qualified farmland property to a qualified farmer)"
+      },
+      "form_1062_gain": {
+        "type": "money",
+        "description": "Form 1062 line 7: the total section 1062 gain from all Schedules A (Form 1062), line 13 (already included in income)"
+      },
+      "form_1062_capital_gain_part": {
+        "type": "money",
+        "description": "The part of Form 1062 line 7 that is in net capital gain (Schedule D lines 15 and 16 and Form 1040 line 7); 0 if the gain is all ordinary income. Asked only when there is net capital gain"
+      }
+    },
+    "params": {
+      "rate_schedule": {
+        "authority": [
+          "rp-2025-32-4.01-t1",
+          "rp-2025-32-4.01-t2",
+          "rp-2025-32-4.01-t3",
+          "rp-2025-32-4.01-t4"
+        ],
+        "by_year": {
+          "2026": {
+            "mfj": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 24800,
+                "rate": 0.12
+              },
+              {
+                "over": 100800,
+                "rate": 0.22
+              },
+              {
+                "over": 211400,
+                "rate": 0.24
+              },
+              {
+                "over": 403550,
+                "rate": 0.32
+              },
+              {
+                "over": 512450,
+                "rate": 0.35
+              },
+              {
+                "over": 768700,
+                "rate": 0.37
+              }
+            ],
+            "hoh": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 17700,
+                "rate": 0.12
+              },
+              {
+                "over": 67450,
+                "rate": 0.22
+              },
+              {
+                "over": 105700,
+                "rate": 0.24
+              },
+              {
+                "over": 201750,
+                "rate": 0.32
+              },
+              {
+                "over": 256200,
+                "rate": 0.35
+              },
+              {
+                "over": 640600,
+                "rate": 0.37
+              }
+            ],
+            "single": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 12400,
+                "rate": 0.12
+              },
+              {
+                "over": 50400,
+                "rate": 0.22
+              },
+              {
+                "over": 105700,
+                "rate": 0.24
+              },
+              {
+                "over": 201775,
+                "rate": 0.32
+              },
+              {
+                "over": 256225,
+                "rate": 0.35
+              },
+              {
+                "over": 640600,
+                "rate": 0.37
+              }
+            ],
+            "mfs": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 12400,
+                "rate": 0.12
+              },
+              {
+                "over": 50400,
+                "rate": 0.22
+              },
+              {
+                "over": 105700,
+                "rate": 0.24
+              },
+              {
+                "over": 201775,
+                "rate": 0.32
+              },
+              {
+                "over": 256225,
+                "rate": 0.35
+              },
+              {
+                "over": 384350,
+                "rate": 0.37
+              }
+            ]
+          }
+        }
+      },
+      "qd_zero_rate_max": {
+        "authority": [
+          "rp-2025-32-4.03",
+          "i1040gi-2026-qdcg"
+        ],
+        "by_year": {
+          "2026": {
+            "single": 49450,
+            "mfs": 49450,
+            "mfj": 98900,
+            "hoh": 66200
+          }
+        }
+      },
+      "qd_fifteen_rate_max": {
+        "authority": [
+          "rp-2025-32-4.03",
+          "i1040gi-2026-qdcg"
+        ],
+        "by_year": {
+          "2026": {
+            "single": 545500,
+            "mfs": 306850,
+            "mfj": 613700,
+            "hoh": 579600
+          }
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "st",
+        "expr": "'mfj' if filing_status == 'qss' else filing_status",
+        "line": "Tax rate schedule for the filing status",
+        "authority": [
+          "i1040gi-2026-table"
+        ]
+      },
+      {
+        "name": "f1062_method_ok",
+        "expr": "unsupported('Form 1062 line 9 with the ' + tax_method + ' (refiguring that method without the section 1062 gain) is not implemented') if tax_method not in ('Tax Table', 'Tax Computation Worksheet', 'Qualified Dividends and Capital Gain Tax Worksheet') else (unsupported('Form 1062 line 2 (additions to regular tax, section 26(b)(2)) with alternative minimum tax or an excess advance premium tax credit repayment on Schedule 2 is not implemented') if amt > 0 or excess_aptc_repayment > 0 else (unsupported('Form 1062 lines 4 and 12 with Schedule 3 credits stated as a total (foreign tax, general business, prior-year minimum tax or other credits that must be refigured) are not implemented') if schedule3_nonrefundable_credits > 0 else True))",
+        "line": "Form 1062: methods IronTax can refigure",
+        "authority": [
+          "f1062-2026",
+          "i1062-2026"
+        ]
+      },
+      {
+        "name": "f1062_line5",
+        "expr": "max(0, tax_line16 - (ctc_odc_nonrefundable + schedule3_computed_credits))",
+        "line": "Form 1062, lines 1-5 (line 1: Form 1040 line 16; line 4z: the child tax credit and credit for other dependents, dependent care, education and saver's credits)",
+        "authority": [
+          "f1062-2026",
+          "i1062-2026"
+        ]
+      },
+      {
+        "name": "f1062_ncg",
+        "expr": "0 if capital_gain_line7 <= 0 else max(0, min(long_term_gain_line15, capital_gain_line7))",
+        "line": "Qualified Dividends and Capital Gain Tax Worksheet, line 3",
+        "authority": [
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "f1062_line8",
+        "expr": "max(0, taxable_income - form_1062_gain) + (0 if f1062_ncg <= 0 or form_1062_capital_gain_part >= 0 else 0)",
+        "line": "Form 1062, lines 6-8",
+        "authority": [
+          "f1062-2026",
+          "i1062-2026"
+        ]
+      },
+      {
+        "name": "r_ncg",
+        "expr": "0 if f1062_ncg <= 0 else (unsupported('The part of the section 1062 gain in net capital gain cannot be more than the section 1062 gain (Form 1062 line 7)') if form_1062_capital_gain_part > form_1062_gain else max(0, f1062_ncg - form_1062_capital_gain_part))",
+        "line": "Form 1062 line 9: net capital gain without the section 1062 gain",
+        "authority": [
+          "i1062-2026",
+          "f1062-2026",
+          "i1040gi-2026-qdcg",
+          "i1040gi-2026-table",
+          "i1040gi-2026-tcw"
+        ]
+      },
+      {
+        "name": "r_l4",
+        "expr": "qualified_dividends_line3a + r_ncg",
+        "line": "Form 1062 line 9: QDCG worksheet line 4",
+        "authority": [
+          "i1062-2026",
+          "f1062-2026",
+          "i1040gi-2026-qdcg",
+          "i1040gi-2026-table",
+          "i1040gi-2026-tcw"
+        ]
+      },
+      {
+        "name": "r_l5",
+        "expr": "max(0, f1062_line8 - r_l4)",
+        "line": "Form 1062 line 9: QDCG worksheet line 5",
+        "authority": [
+          "i1062-2026",
+          "f1062-2026",
+          "i1040gi-2026-qdcg",
+          "i1040gi-2026-table",
+          "i1040gi-2026-tcw"
+        ]
+      },
+      {
+        "name": "r_l7",
+        "expr": "min(f1062_line8, qd_zero_rate_max[st])",
+        "line": "Form 1062 line 9: QDCG worksheet lines 6-7",
+        "authority": [
+          "i1062-2026",
+          "f1062-2026",
+          "i1040gi-2026-qdcg",
+          "i1040gi-2026-table",
+          "i1040gi-2026-tcw"
+        ]
+      },
+      {
+        "name": "r_l9",
+        "expr": "r_l7 - min(r_l5, r_l7)",
+        "line": "Form 1062 line 9: QDCG worksheet lines 8-9",
+        "authority": [
+          "i1062-2026",
+          "f1062-2026",
+          "i1040gi-2026-qdcg",
+          "i1040gi-2026-table",
+          "i1040gi-2026-tcw"
+        ]
+      },
+      {
+        "name": "r_l10",
+        "expr": "min(f1062_line8, r_l4)",
+        "line": "Form 1062 line 9: QDCG worksheet line 10",
+        "authority": [
+          "i1062-2026",
+          "f1062-2026",
+          "i1040gi-2026-qdcg",
+          "i1040gi-2026-table",
+          "i1040gi-2026-tcw"
+        ]
+      },
+      {
+        "name": "r_l17",
+        "expr": "min(r_l10 - r_l9, max(0, min(f1062_line8, qd_fifteen_rate_max[st]) - (r_l5 + r_l9)))",
+        "line": "Form 1062 line 9: QDCG worksheet lines 11-17",
+        "authority": [
+          "i1062-2026",
+          "f1062-2026",
+          "i1040gi-2026-qdcg",
+          "i1040gi-2026-table",
+          "i1040gi-2026-tcw"
+        ]
+      },
+      {
+        "name": "r_l25",
+        "expr": "min(round_cents(r_l17 * 0.15) + round_cents((r_l10 - (r_l9 + r_l17)) * 0.20) + (0 if r_l5 <= 0 else (tax_table(r_l5, rate_schedule[st]) if r_l5 < 100000 else round_cents(bracket_tax(r_l5, rate_schedule[st])))), (0 if f1062_line8 <= 0 else (tax_table(f1062_line8, rate_schedule[st]) if f1062_line8 < 100000 else round_cents(bracket_tax(f1062_line8, rate_schedule[st])))))",
+        "line": "Form 1062 line 9: QDCG worksheet lines 18-25",
+        "authority": [
+          "i1062-2026",
+          "f1062-2026",
+          "i1040gi-2026-qdcg",
+          "i1040gi-2026-table",
+          "i1040gi-2026-tcw"
+        ]
+      },
+      {
+        "name": "f1062_line9",
+        "expr": "(r_l25 if r_l4 > 0 else (0 if f1062_line8 <= 0 else (tax_table(f1062_line8, rate_schedule[st]) if f1062_line8 < 100000 else round_cents(bracket_tax(f1062_line8, rate_schedule[st]))))) + (tax_line16 - regular_tax) if f1062_method_ok else 0",
+        "line": "Form 1062, lines 9 and 11 (line 1 refigured on line 8; the other Form 1040 line 16 taxes do not depend on taxable income)",
+        "authority": [
+          "i1062-2026",
+          "f1062-2026",
+          "i1040gi-2026-qdcg",
+          "i1040gi-2026-table",
+          "i1040gi-2026-tcw"
+        ]
+      },
+      {
+        "name": "f1062_line13",
+        "expr": "f1062_line9 - min(ctc_odc_nonrefundable + schedule3_computed_credits, f1062_line9)",
+        "line": "Form 1062, lines 12a-13 (the credits refigured against line 11, line 12z not more than line 11)",
+        "authority": [
+          "f1062-2026",
+          "i1062-2026"
+        ]
+      },
+      {
+        "name": "form_1062_line14",
+        "expr": "max(0, f1062_line5 - f1062_line13)",
+        "line": "Form 1062, line 14; Schedule 3, line 13e",
+        "authority": [
+          "f1062-2026",
+          "i1062-2026",
+          "f1040s3-2026-13e"
+        ]
+      },
+      {
+        "name": "form_1062_line15",
+        "expr": "round_cents(form_1062_line14 * 0.25)",
+        "line": "Form 1062, line 15; Form 1040, line 24b",
+        "authority": [
+          "f1062-2026",
+          "i1062-2026",
+          "f1040-2026-24"
+        ]
+      }
+    ],
+    "outputs": [
+      "form_1062_line14",
+      "form_1062_line15"
+    ]
+  }
+]

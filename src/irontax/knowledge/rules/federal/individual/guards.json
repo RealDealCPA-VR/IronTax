@@ -159,40 +159,6 @@
     ]
   },
   {
-    "id": "fed.ind.guard.form_1062",
-    "version": "1.0.0",
-    "status": "validated",
-    "kind": "guard",
-    "jurisdiction": "US",
-    "years": [
-      2026,
-      2026
-    ],
-    "title": "Section 1062 installment election (Form 1062) may apply",
-    "authorities": [
-      "f1040-2026-24b",
-      "i1040gi-2026-1062"
-    ],
-    "inputs": {
-      "files_form_1062": {
-        "type": "bool",
-        "default": false,
-        "assumption": "No election under section 1062 to pay the tax on a sale of qualified farmland property to a qualified farmer in installments (no Form 1062)",
-        "description": "The filer makes the section 1062 election and attaches Form 1062 (sale or exchange of qualified farmland property to a qualified farmer)"
-      }
-    },
-    "condition": "files_form_1062",
-    "provision": "Section 1062 installment of the tax on a sale of qualified farmland property to a qualified farmer (Form 1062; Form 1040 line 24b, Schedule 3 line 13e)",
-    "message": "Form 1062 is not computed: line 24b (the first installment) is taken as zero, so line 24c equals line 24a, and the total section 1062 liability on Schedule 3 line 13e is not included in the payments.",
-    "todo": "12.20",
-    "affects": [
-      "total_tax",
-      "total_payments",
-      "refund",
-      "amount_owed"
-    ]
-  },
-  {
     "id": "fed.ind.guard.net_qualified_disaster_loss",
     "version": "1.0.0",
     "status": "validated",

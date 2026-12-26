@@ -2023,5 +2023,41 @@
   "text_sha256": "add2cd2dd0c8cca7644f4708c298e33bd3ecd5404c9a6ba963d7270e912fb136",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1062-2026",
+  "title": "Form 1062, Installment Payments of Net Income Tax on Sale of Farmland (2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f1062.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "4ff34ba9f4f25a995557c49c0ed001f41e0efd75c3e79ec1a9513e7e8a912ade",
+  "original_bytes": 66887,
+  "file": "irs-f1062-2026.txt",
+  "text_sha256": "a4b73ee9be2b60bb88b8467f6c894a44579e67ef70e3f8197e044c0d4ac49edb",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i1062-2026",
+  "title": "Instructions for Form 1062 (2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i1062.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "6af0c304658afe27dc9b7ed154f2678ef6154880451e66301d1eb3bc86e67143",
+  "original_bytes": 139697,
+  "file": "irs-i1062-2026.txt",
+  "text_sha256": "50607b07ab843c7333b1c8f2a2e35d6e36c507dae6556ca29ad4ff4733908dc8",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1040s3-2026",
+  "title": "Schedule 3 (Form 1040) (2026), Additional Credits and Payments",
+  "url": "https://www.irs.gov/pub/irs-pdf/f1040s3.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "86c6d0c15c80a287c61cbc01fa9c15690aaa4bec6f4d5a918eef2c3b1703f92c",
+  "original_bytes": 68311,
+  "file": "irs-f1040s3-2026.txt",
+  "text_sha256": "e0b3ef12748db8170e00ee5b2f593027bbe74a91d2347318e1ecdce038b34e57",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

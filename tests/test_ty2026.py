@@ -170,10 +170,9 @@ def test_itemized_limits_guard_2026(kb):
     assert "itemized_limits_2026" not in _guards(kb, 2025, {**itemizer, "itemized_includes_charitable_contributions": True})
 
 
-def test_form_1062_and_disaster_loss_guards(kb):
+def test_disaster_loss_guard(kb):
     base = {"filing_status": "single", "wages": 50000}
-    assert not {"form_1062", "net_qualified_disaster_loss"} & _guards(kb, 2026, base)
-    assert "form_1062" in _guards(kb, 2026, {**base, "files_form_1062": True})
+    assert "net_qualified_disaster_loss" not in _guards(kb, 2026, base)
     for year in (2024, 2025, 2026):
         assert "net_qualified_disaster_loss" in _guards(kb, year, {**base, "has_net_qualified_disaster_loss": True})
     r = evaluate(kb.registry, 2024, {**base, "has_net_qualified_disaster_loss": True}, ["refund"])
