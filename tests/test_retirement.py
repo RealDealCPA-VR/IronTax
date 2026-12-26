@@ -3,6 +3,8 @@
 Expected amounts are worked by hand from the stored Form 5329 and its instructions (irs-f5329-*, irs-i5329-*) and the
 Tax Tables; the retirement benchmark cases carry the same derivations.
 """
+from decimal import Decimal
+
 import pytest
 
 from irontax.engine import evaluate
@@ -103,3 +105,76 @@ def test_ira_questions_and_pub_590a_cases(kb):
     r = run(kb, 2025, {**base, "filing_status": "mfj", "wages": 10000, "ira_age_50_spouse": False}, IRA)
     assert r.abstained  # line 10 under 14,000 on a joint return
     assert run(kb, 2025, {"filing_status": "single", "wages": 50000}, IRA).values["ira_deduction"] == 0
+
+
+# Self-employed SEP, SIMPLE and qualified plans (Schedule 1 line 16, Pub. 560)
+
+SE = ["self_employed_plan_deduction", "agi", "qbi_deduction"]
+P = {"filing_status": "single", "qbi_is_sstb": False}
+
+
+@pytest.mark.parametrize("year,net,rate,contrib,expected", [
+    (2024, 200000, 0.085, 20000, 14576),   # Pub. 560 (2024) filled-in worksheet
+    (2025, 200000, 0.085, 20000, 14540),   # Pub. 560 (2025) filled-in worksheet
+    (2025, 200000, 0.085, 10000, 10000),   # actual contribution below the maximum
+    (2025, 50000, 0.105, 5000, 4414),      # Rate Worksheet, 3 places
+    (2026, 300000, 0.25, 60000, 56909),
+    (2025, 400000, 0.25, 90000, 70000),    # dollar limit (step 8)
+    (2025, 300, 0.25, 1000, 60),           # no SE tax below $400: step 3 = 300, 20% = 60
+])
+def test_sep_and_profit_sharing(kb, year, net, rate, contrib, expected):
+    r = run(kb, year, {**P, "schedule_c_net_profit": net, "se_plan_type": "sep", "se_plan_rate": rate,
+                       "se_plan_employer_contributions": contrib}, SE)
+    assert r.values["self_employed_plan_deduction"] == expected
+
+
+def test_rate_table_whole_percentages(kb):
+    # The engine's 6-place rate for a whole percentage reproduces every row of the stored Rate Table.
+    import re
+    text = kb.store.source_text("irs-p560-2025")
+    rows = re.findall(r"^(\d+)\*? [. ]+(0\.\d{6})\*?$", text, re.M)
+    assert len(rows) >= 25
+    for pct, table in rows:
+        r = Decimal(pct) / 100
+        assert (r / (1 + r)).quantize(Decimal("0.000001"), "ROUND_HALF_UP") == Decimal(table)
+
+
+def test_solo_401k_worksheet(kb):
+    f = {**P, "schedule_c_net_profit": 100000, "se_plan_type": "profit_sharing_or_401k", "se_plan_rate": 0.25,
+         "se_plan_employer_contributions": 20000, "se_plan_elective_deferrals": 23500, "se_plan_catch_up": 7500,
+         "se_plan_roth": 5000}
+    r = run(kb, 2025, f, SE)
+    assert r.values["self_employed_plan_deduction"] == 44587
+    assert r.values["agi"] == Decimal("48348.22") and r.values["qbi_deduction"] == Decimal("6519.64")
+    # Catch-up above $7,500 needs the age 60-63 answer; without it the limit is $7,500.
+    g = {**f, "se_plan_employer_contributions": 0, "se_plan_rate": 0, "se_plan_roth": 0, "se_plan_catch_up": 11250}
+    assert run(kb, 2025, {**g, "se_plan_age_60_63": False}, SE).values["self_employed_plan_deduction"] == 31000
+    assert run(kb, 2025, {**g, "se_plan_age_60_63": True}, SE).values["self_employed_plan_deduction"] == 34750
+    assert run(kb, 2024, {**g, "se_plan_age_60_63": True}, SE).values["self_employed_plan_deduction"] == 30500
+
+
+def test_simple_ira(kb):
+    f = {**P, "schedule_c_net_profit": 60000, "se_plan_type": "simple_ira", "se_plan_employer_contributions": 2000,
+         "se_plan_elective_deferrals": 17000, "se_plan_catch_up": 4000}
+    assert run(kb, 2026, {**f, "se_plan_simple_nonelective": False}, SE).values["self_employed_plan_deduction"] == Decimal("22662.30")
+    # 2% nonelective: 2% x 55,410 = 1,108.20
+    assert run(kb, 2026, {**f, "se_plan_simple_nonelective": True}, SE).values["self_employed_plan_deduction"] == Decimal("22108.20")
+    # 2025 limits: 16,500 + 3,500
+    r = run(kb, 2025, {**f, "se_plan_employer_contributions": 0}, SE)
+    assert r.missing == ["se_plan_age_60_63"]  # 4,000 is over the $3,500 SIMPLE catch-up limit
+    assert run(kb, 2025, {**f, "se_plan_employer_contributions": 0, "se_plan_age_60_63": False}, SE).values[
+        "self_employed_plan_deduction"] == 20000
+    assert run(kb, 2025, {**f, "se_plan_employer_contributions": 0, "se_plan_age_60_63": True}, SE).values[
+        "self_employed_plan_deduction"] == 20500
+
+
+def test_questions_and_abstentions(kb):
+    base = {**P, "schedule_c_net_profit": 50000}
+    assert sorted(run(kb, 2025, {**base, "se_plan_type": "sep"}, SE).missing) == ["se_plan_employer_contributions", "se_plan_rate"]
+    assert run(kb, 2025, {**base, "se_plan_type": "defined_benefit", "se_plan_employer_contributions": 1}, SE).abstained
+    assert run(kb, 2025, {**base, "se_plan_type": "sep", "se_plan_rate": 0.3, "se_plan_employer_contributions": 1}, SE).abstained
+    assert run(kb, 2025, {**base, "se_plan_type": "sep", "se_plan_rate": 0.1, "se_plan_employer_contributions": 1,
+                          "se_plan_elective_deferrals": 1000}, SE).abstained
+    assert run(kb, 2025, {**base, "se_plan_type": "simple_ira", "se_plan_employer_contributions": 0,
+                          "se_plan_simple_higher_limits": True}, SE).abstained
+    assert run(kb, 2025, base, SE).values["self_employed_plan_deduction"] == 0

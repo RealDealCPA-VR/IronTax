@@ -1618,5 +1618,41 @@
   "text_sha256": "599bfb6e9cdd30d1457f21535d1e134045956421a976d6d6473cd82bba9fbf83",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p560-2024",
+  "title": "Publication 560 (2024), Retirement Plans for Small Business",
+  "url": "https://www.irs.gov/pub/irs-prior/p560--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "917e6ede850742a09507ee59fbf80c8402224f5190099e61f9d53e7c52faba5d",
+  "original_bytes": 1501844,
+  "file": "irs-p560-2024.txt",
+  "text_sha256": "a1e44b86de4f64f0006c536d8ed83561df36cc854d6488ed4050a3e79cfd743d",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p560-2025",
+  "title": "Publication 560 (2025), Retirement Plans for Small Business",
+  "url": "https://www.irs.gov/pub/irs-prior/p560--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "1f1f7abe9ba6ade003036a47b2baa6bddbeac82f81d2220abf9f704778d6809f",
+  "original_bytes": 1499930,
+  "file": "irs-p560-2025.txt",
+  "text_sha256": "6a5576a01d4af8c6fc7fd23b0b6fea2f4970bdc42cf36a348ee825f110311c8a",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p560-2026-draft",
+  "title": "Publication 560 (2026) (IRS early-release DRAFT)",
+  "url": "https://www.irs.gov/pub/irs-dft/p560--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "35acacfd5929e0ed06788ca623452b27da26a916b99be63eea07f46638bec4d5",
+  "original_bytes": 1722615,
+  "file": "irs-p560-2026-draft.txt",
+  "text_sha256": "79c582aaf75aeacde19d8fbb37e2fe8f2e13e9302338dfa4cd8f09b31d77e893",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

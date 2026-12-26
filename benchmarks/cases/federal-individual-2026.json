@@ -1300,6 +1300,54 @@
         "kind": "worked",
         "derivation": "IRA Deduction Worksheet (2026 draft): covered, age 50; line 2 = 91,000; line 5 = 90,950; line 6 = 50; line 7 = 50 x 86% = 43, rounded up to 50, less than $200, so 200; line 12 = 200. AGI 90,750; tax on 74,650, Tax Table row 74,650-74,700 single = 11,141 (irs-i1040gi-2026-draft-raw)."
       }
+    },
+    {
+      "id": "self-employed-plan-simple-ira-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "schedule_c_net_profit": 60000,
+        "se_plan_type": "simple_ira",
+        "se_plan_employer_contributions": 2000,
+        "se_plan_elective_deferrals": 17000,
+        "se_plan_catch_up": 4000,
+        "se_plan_simple_nonelective": false
+      },
+      "expect": {
+        "values": {
+          "self_employed_plan_deduction": 22662.3,
+          "agi": 33098.83,
+          "total_tax": 9858.73
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Pub. 560 (2026 draft): SIMPLE net earnings are Schedule SE line 4 before the contributions: 60,000 x 92.35% = 55,410. Salary reduction 17,000 (limit $17,000); catch-up 4,000 (limit $4,000); matching contribution up to 3% of 55,410 = 1,662.30, so 2,000 is limited to 1,662.30. Deduction 22,662.30. SE tax 6,870.84 + 1,606.89 = 8,477.73, deduction 4,238.87; AGI 33,098.83; taxable before QBI 16,998.83 (less 16,100); QBI deduction = smaller of 6,619.77 and 3,399.77; taxable 13,599.06, 2026 Tax Table row 13,550-13,600 single = 1,381; plus 8,477.73."
+      }
+    },
+    {
+      "id": "self-employed-plan-sep-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "schedule_c_net_profit": 300000,
+        "se_plan_type": "sep",
+        "se_plan_rate": 0.25,
+        "se_plan_employer_contributions": 60000,
+        "qbi_is_sstb": false
+      },
+      "expect": {
+        "values": {
+          "self_employed_plan_deduction": 56909,
+          "agi": 227634.77
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Schedule SE (2026): 277,050; 184,500 x 12.4% = 22,878 + 277,050 x 2.9% = 8,034.45; SE tax 30,912.45, deduction 15,456.23. Pub. 560 (2026 draft) worksheet: step 2 = 15,456; step 3 = 284,544; step 4 = 0.200000; step 5 = 56,909 (56,908.80); step 6 = 360,000 x 25% = 90,000; step 7 = 56,909; step 8 = 72,000; step 21 = 56,909. Contribution 60,000 limited to 56,909. AGI = 300,000 - 15,456.23 - 56,909 = 227,634.77."
+      }
     }
   ]
 }

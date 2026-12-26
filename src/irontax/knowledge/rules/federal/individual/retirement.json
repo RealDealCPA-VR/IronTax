@@ -108,5 +108,57 @@
       {"name": "ira_deduction", "expr": "0 if not ira_any else (ira_line12a + ira_line12b if ira_questions and ira_supported and ira_cov_check and ira_joint_check else 0)", "line": "Schedule 1, line 20", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]}
     ],
     "outputs": ["ira_deduction"]
+  },
+  {
+    "id": "fed.ind.self_employed_plan",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Self-employed SEP, SIMPLE and qualified plan deduction (Schedule 1 line 16)",
+    "jurisdiction": "US",
+    "years": [2024, 2026],
+    "authorities": ["p560-2024", "p560-2025", "p560-2026"],
+    "forms": ["Schedule 1 (Form 1040), line 16", "Pub. 560 Rate Table / Rate Worksheet for Self-Employed", "Pub. 560 Deduction Worksheet for Self-Employed"],
+    "notes": "Contributions for yourself from the Schedule C business. SEP and defined contribution plans (profit-sharing, money purchase, 401(k)) follow the Pub. 560 Deduction Worksheet for Self-Employed in whole dollars, as its filled-in example does: the Rate Table (6 places) for a whole-percentage plan rate, else the Rate Worksheet rounded to 3 places. A SIMPLE IRA takes the salary reduction contributions (and catch-up) within the year's limits and your compensation (Schedule SE line 4 before the contributions), plus the employer match (dollar for dollar up to 3% of compensation) or the 2% nonelective contribution. The deduction is the actual contribution, not more than the maximum; designated Roth contributions are not deductible. Defined benefit plans, SARSEP deferrals, plan rates over 25% and the SECURE 2.0 section 117 higher SIMPLE limits abstain.",
+    "inputs": {
+      "se_plan_type": {"type": "enum", "values": ["none", "sep", "profit_sharing_or_401k", "simple_ira", "defined_benefit"], "default": "none", "assumption": "No SEP, SIMPLE or qualified plan contributions for yourself as a self-employed person (Schedule 1 line 16)", "description": "Your self-employed retirement plan for the Schedule C business: sep, profit_sharing_or_401k (a defined contribution plan, including a one-participant 401(k)), simple_ira, or defined_benefit"},
+      "se_plan_rate": {"type": "number", "description": "The plan's contribution rate for employer contributions, as a decimal (for example 0.25 for 25%; 0 for a 401(k) with elective deferrals only)"},
+      "se_plan_employer_contributions": {"type": "money", "description": "Employer contributions you made for yourself for the year (SEP, profit-sharing or other nonelective contributions; for a SIMPLE IRA, the matching or 2% nonelective contribution), not counting elective deferrals"},
+      "se_plan_elective_deferrals": {"type": "money", "description": "Elective deferrals (salary reduction contributions) you made for yourself, including designated Roth contributions and not counting catch-up contributions; already limited by deferrals to other employers' plans", "default": 0, "assumption": "No elective deferrals for yourself"},
+      "se_plan_catch_up": {"type": "money", "description": "Catch-up contributions (age 50 or older), including designated Roth contributions", "default": 0, "assumption": "No catch-up contributions"},
+      "se_plan_roth": {"type": "money", "description": "Designated Roth contributions included in the elective deferrals and catch-up contributions (not deductible)", "default": 0, "assumption": "No designated Roth contributions"},
+      "se_plan_age_60_63": {"type": "bool", "description": "You attained age 60, 61, 62 or 63 during the year (the higher catch-up limit, from 2025)"},
+      "se_plan_simple_nonelective": {"type": "bool", "description": "The SIMPLE IRA employer contribution is the 2% nonelective contribution (no: it is the matching contribution)"},
+      "se_plan_simple_higher_limits": {"type": "bool", "description": "The SIMPLE IRA plan uses the higher SECURE 2.0 section 117 limits", "default": false, "assumption": "The SIMPLE IRA plan does not use the higher SECURE 2.0 section 117 limits"}
+    },
+    "params": {
+      "se_comp_limit": {"authority": ["p560-2024", "p560-2025", "p560-2026"], "by_year": {"2024": 345000, "2025": 350000, "2026": 360000}},
+      "se_dc_limit": {"authority": ["p560-2024", "p560-2025", "p560-2026"], "by_year": {"2024": 69000, "2025": 70000, "2026": 72000}},
+      "se_deferral_limit": {"authority": ["p560-2024", "p560-2025", "p560-2026"], "by_year": {"2024": 23000, "2025": 23500, "2026": 24500}},
+      "se_catch_up_limit": {"authority": ["p560-2024", "p560-2025", "p560-2026"], "by_year": {"2024": {"age_50": 7500, "age_60_63": 7500}, "2025": {"age_50": 7500, "age_60_63": 11250}, "2026": {"age_50": 8000, "age_60_63": 11250}}},
+      "simple_deferral_limit": {"authority": ["p560-2024", "p560-2025", "p560-2026"], "by_year": {"2024": 16000, "2025": 16500, "2026": 17000}},
+      "simple_catch_up_limit": {"authority": ["p560-2024", "p560-2025", "p560-2026"], "by_year": {"2024": {"age_50": 3500, "age_60_63": 3500}, "2025": {"age_50": 3500, "age_60_63": 5250}, "2026": {"age_50": 4000, "age_60_63": 5250}}}
+    },
+    "steps": [
+      {"name": "sep_on", "expr": "se_plan_type != 'none'"},
+      {"name": "sep_questions", "expr": "every((se_plan_rate >= 0) if se_plan_type == 'sep' or se_plan_type == 'profit_sharing_or_401k' else True, se_plan_employer_contributions >= 0, (se_plan_simple_nonelective or True) if se_plan_type == 'simple_ira' and se_plan_employer_contributions > 0 else True)", "line": "Plan rate and contributions (asked together)"},
+      {"name": "sep_supported", "expr": "unsupported('A self-employed defined benefit plan: the deduction needs the actuarial figures') if se_plan_type == 'defined_benefit' else (unsupported('Elective deferrals to a SEP (SARSEP) are not implemented') if se_plan_type == 'sep' and se_plan_elective_deferrals + se_plan_catch_up > 0 else (unsupported('A plan contribution rate over 25% is outside the Rate Table for Self-Employed') if (se_plan_type == 'sep' or se_plan_type == 'profit_sharing_or_401k') and (se_plan_rate > 0.25 or se_plan_rate < 0) else (unsupported('A SIMPLE IRA plan with the SECURE 2.0 section 117 higher limits is not implemented') if se_plan_type == 'simple_ira' and se_plan_simple_higher_limits else True)))", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
+      {"name": "sep_step3", "expr": "schedule_c_net_profit - round_dollar(se_tax_deduction)", "line": "Deduction Worksheet steps 1-3 (net profit less Schedule 1 line 15)", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
+      {"name": "sep_step4", "expr": "round_to(se_plan_rate / (1 + se_plan_rate), 6 if se_plan_rate * 100 == floor_to(se_plan_rate * 100, 1) else 3)", "line": "Step 4 (Rate Table, or Rate Worksheet line 3)", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
+      {"name": "sep_step7", "expr": "min(round_dollar(sep_step3 * sep_step4), round_dollar(se_comp_limit * se_plan_rate))", "line": "Steps 5-7", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
+      {"name": "sep_has_deferrals", "expr": "se_plan_elective_deferrals + se_plan_catch_up > 0"},
+      {"name": "sep_step9", "expr": "min(se_plan_elective_deferrals, se_deferral_limit)", "line": "Step 9", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
+      {"name": "sep_step13", "expr": "min(sep_step7, se_dc_limit - sep_step9, round_dollar((sep_step3 - sep_step9) / 2))", "line": "Steps 10-13", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
+      {"name": "sep_step15", "expr": "min(sep_step9, sep_step3 - sep_step13)", "line": "Steps 14-15", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
+      {"name": "sep_catch_up_limit", "expr": "se_catch_up_limit['age_60_63' if se_plan_catch_up > se_catch_up_limit['age_50'] and se_plan_age_60_63 else 'age_50']", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
+      {"name": "sep_step18", "expr": "0 if se_plan_catch_up <= 0 else min(sep_step3 - sep_step13 - sep_step15, min(se_plan_catch_up, sep_catch_up_limit))", "line": "Steps 16-18", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
+      {"name": "sep_step21", "expr": "max(0, (sep_step13 + sep_step15 + sep_step18 - se_plan_roth) if sep_has_deferrals else min(sep_step7, se_dc_limit))", "line": "Steps 19-21: maximum deductible contribution", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
+      {"name": "simple_comp", "expr": "max(0, schedule_se_line4)", "line": "SIMPLE compensation: Schedule SE line 4 before the contributions", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
+      {"name": "simple_salary", "expr": "min(se_plan_elective_deferrals, simple_deferral_limit, simple_comp)", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
+      {"name": "simple_catch_up", "expr": "0 if se_plan_catch_up <= 0 else min(se_plan_catch_up, simple_catch_up_limit['age_60_63' if se_plan_catch_up > simple_catch_up_limit['age_50'] and se_plan_age_60_63 else 'age_50'], max(0, simple_comp - simple_salary))", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
+      {"name": "simple_employer", "expr": "0 if se_plan_employer_contributions <= 0 else min(se_plan_employer_contributions, round_cents(0.02 * min(simple_comp, se_comp_limit)) if se_plan_simple_nonelective else min(simple_salary + simple_catch_up, round_cents(0.03 * simple_comp)))", "line": "Matching (up to 3%) or 2% nonelective contribution", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
+      {"name": "self_employed_plan_deduction", "expr": "0 if not sep_on else (0 if not (sep_questions and sep_supported) else (max(0, simple_salary + simple_catch_up - se_plan_roth) + simple_employer if se_plan_type == 'simple_ira' else min(max(0, se_plan_employer_contributions + se_plan_elective_deferrals + se_plan_catch_up - se_plan_roth), sep_step21)))", "line": "Schedule 1, line 16", "authority": ["p560-2024", "p560-2025", "p560-2026"]}
+    ],
+    "outputs": ["self_employed_plan_deduction"]
   }
 ]

@@ -1319,6 +1319,33 @@
         "kind": "worked",
         "derivation": "IRA Deduction Worksheet (2024): line 1a Yes, 1b No; line 2a = 143,000, line 2b = 240,000 (spouse not covered); line 5 = 150,000. Line 6a: 143,000 - 150,000 is not positive, so nothing deductible in column (a); line 6b = 90,000, at least 10,000, so line 7b = 8,000 (age 50). Line 10 = 150,000; line 12a = 0; line 12b = 8,000. AGI 142,000; tax on 112,800 by the 2024 Tax Computation Worksheet, married filing jointly: 112,800 x 22% - 9,894 = 14,922."
       }
+    },
+    {
+      "id": "self-employed-plan-pub560-example-2024",
+      "category": "edge",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "single",
+        "schedule_c_net_profit": 200000,
+        "se_plan_type": "sep",
+        "se_plan_rate": 0.085,
+        "se_plan_employer_contributions": 20000
+      },
+      "expect": {
+        "values": {
+          "self_employed_plan_deduction": 14576
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-p560-2024",
+        "quote": [
+          "contribute 81/2%",
+          "from Schedule C (Form 1040), line 31, is $200,000.",
+          "Subtract step 20 from step 19. This is your maximum deductible contribution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $14,576"
+        ],
+        "note": "Pub. 560 (2024), Chapter 5 example and filled-in Deduction Worksheet for Self-Employed: 8 1/2% plan, Schedule C net profit $200,000, self-employment tax deduction $13,131; rate 0.085 / 1.085 = 0.078; step 3 = 186,869; step 5 = 14,576; step 6 = 29,325; step 21 = $14,576. The actual contribution of $20,000 is limited to the maximum."
+      }
     }
   ]
 }

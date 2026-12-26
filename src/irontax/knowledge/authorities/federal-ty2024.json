@@ -1666,5 +1666,38 @@
       "If married filing jointly and line 10 is less than $14,000 ($15,000 if"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "p560-2024",
+    "citation": "Publication 560 (2024)",
+    "title": "Retirement plans for the self-employed: limits, Rate Table, Deduction Worksheet for Self-Employed, SIMPLE IRA contributions (2024)",
+    "type": "publication",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-p560-2024",
+    "locator": "What's New; Chapter 3 SIMPLE IRA Plan; Chapter 5 Table and Worksheets for the Self-Employed",
+    "excerpts": [
+      "Subtract step 9 from step 3",
+      "Enter one-half of step 11",
+      "Enter the smallest of step 7, step 10, or step 12",
+      "Subtract step 13 from step 3",
+      "Enter the smaller of step 9 or step 14",
+      "Subtract step 15 from step 14",
+      "Enter the smaller of step 16 or step 17",
+      "Add steps 13, 15, and 18",
+      "Subtract step 20 from step 19. This is your maximum deductible contribution",
+      "Self-employed rate as a decimal rounded to at least 3",
+      "25* . . . . . . . . . . . . . . . . . . . . 0.200000*",
+      "For SIMPLE plans, net earnings from self-employment",
+      "are the amount on line 4 of Schedule SE (Form 1040),",
+      "and benefits is $345,000.",
+      "$23,000 for 2024 and $23,500 for 2025.",
+      "for a participant in a defined contribution plan is $69,000",
+      "is $16,000 for 2024 and increases to $16,500 for 2025.",
+      "$7,500 for 2024 and 2025. The catch-up contribution limit for SIMPLE plans is generally $3,500 for 2024 and 2025.",
+      "Multiply $345,000 by your plan contribution rate (not the reduced rate)",
+      "Don't enter more than $23,000"
+    ],
+    "verification": "verified"
   }
 ]

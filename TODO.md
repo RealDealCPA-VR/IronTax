@@ -177,9 +177,10 @@ Global acceptance rules (apply to every task):
   order against Form 1040 line 18. Abstain: Form 2441 Part III for benefits from your own business or married filing
   separately; Form 8962 Parts IV-V, amounts that change by month, a filer who can be claimed as a dependent, social
   security benefits until 12.11, and the 2026 income-based special enrollment period)
-- [ ] 12.10 Retirement: IRA deduction phaseouts, SEP/SIMPLE/solo 401(k), RMDs, early-distribution penalty
-  (done: lines 4a-5b, Form 5329 Part I early-distribution tax and Part IX missed-RMD tax, and the IRA Deduction
-  Worksheet. Still open: the self-employed SEP/SIMPLE/solo 401(k) deduction, Schedule 1 line 16, now an input)
+- [x] 12.10 Retirement: IRA deduction phaseouts, SEP/SIMPLE/solo 401(k), RMDs, early-distribution penalty
+  (lines 4a-5b, Form 5329 Parts I and IX, the IRA Deduction Worksheet, and Schedule 1 line 16 from Pub. 560.
+  Abstains: defined benefit plans, SARSEP deferrals, plan rates over 25%, SECURE 2.0 section 117 SIMPLE limits;
+  basis and the other Form 5329 parts are 12.22)
 - [ ] 12.11 Social Security benefits taxability worksheet
 - [ ] 12.12 AMT (Form 6251)
 - [ ] 12.13 Estimated tax penalty (Form 2210) and safe harbors
@@ -358,3 +359,8 @@ Global acceptance rules (apply to every task):
   from the stored Form 1040 instructions: limits by age, phase-out starts by filing status and coverage, the 70%/35%
   (2026: 75%/37.5%) multipliers, $10 rounding and the $200 minimum, compensation on line 10, and the cases sent to
   Pub. 590-A abstain. Schedule 1 lines 16 and 21 are now their own inputs. 166/166 benchmark cases; 361 tests pass.
+- **2026-12-26 (self-employed plans, 12.10 done):** Schedule 1 line 16 from Pub. 560 (2024, 2025, 2026 draft): the
+  Rate Table / Rate Worksheet and the 21-step Deduction Worksheet for Self-Employed (SEP, profit-sharing, solo 401(k)
+  with deferrals, catch-up including ages 60-63, designated Roth), SIMPLE IRA salary reduction plus match or 2%
+  nonelective. The deduction reduces AGI and QBI. Pub. 560's own filled-in worksheets are benchmark cases (2024
+  $14,576; 2025 $14,540). 175/175 benchmark cases; 372 tests pass.

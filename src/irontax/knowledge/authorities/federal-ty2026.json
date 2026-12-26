@@ -1531,5 +1531,38 @@
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "p560-2026",
+    "citation": "Publication 560 (2026)",
+    "title": "Retirement plans for the self-employed: limits, Rate Table, Deduction Worksheet for Self-Employed, SIMPLE IRA contributions (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-p560-2026-draft",
+    "locator": "What's New; Chapter 3 SIMPLE IRA Plan; Chapter 5 Table and Worksheets for the Self-Employed",
+    "excerpts": [
+      "Subtract step 9 from step 3",
+      "Enter one-half of step 11",
+      "Enter the smallest of step 7, step 10, or step 12",
+      "Subtract step 13 from step 3",
+      "Enter the smaller of step 9 or step 14",
+      "Subtract step 15 from step 14",
+      "Enter the smaller of step 16 or step 17",
+      "Add steps 13, 15, and 18",
+      "Subtract step 20 from step 19. This is your maximum deductible contribution",
+      "For SIMPLE plans, net earnings from self-employment",
+      "are the amount on line 4c of Schedule SE (Form 1040),",
+      "and benefits is $360,000.",
+      "$24,500 for 2026 and $25,500 for 2027.",
+      "for a participant in a defined contribution plan is $72,000",
+      "is $17,000 for 2026 and increases to $17,500 for 2027.",
+      "$8,000 for 2026 and $8,500 for 2027.",
+      "generally $4,000 for 2026 and 2027.",
+      "$11,250 for 2026 and $11,750 for 2027 ($5,250 for 2026 and 2027 for SIMPLE plans).",
+      "Multiply $360,000 by your plan contribution rate (not the reduced rate)"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

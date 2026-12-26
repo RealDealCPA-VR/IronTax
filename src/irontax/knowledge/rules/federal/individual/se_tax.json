@@ -1,6 +1,6 @@
 {
   "id": "fed.ind.se_tax",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "validated",
   "kind": "calculation",
   "title": "Self-employment tax and the deduction for one-half of it (Schedule SE Part I)",
@@ -19,6 +19,7 @@
   "steps": [
     {"name": "line3", "expr": "schedule_c_net_profit if (schedule_c_net_profit == 0 or filing_status != 'mfj' or not both_spouses_self_employed) else unsupported('Two Schedules SE (both spouses self-employed) are not implemented')", "line": "Schedule SE, line 3"},
     {"name": "line4a", "expr": "round_cents(line3 * 0.9235) if line3 > 0 else line3", "line": "Schedule SE, line 4a"},
+    {"name": "schedule_se_line4", "expr": "line4a", "line": "Schedule SE, line 4a (net earnings before the $400 test)"},
     {"name": "line6", "expr": "line4a if line4a >= 400 else 0", "line": "Schedule SE, lines 4c and 6", "note": "Below $400 no self-employment tax is owed"},
     {"name": "line8d", "expr": "ss_wages if wages > 0 else 0", "line": "Schedule SE, lines 8a-8d"},
     {"name": "line9", "expr": "max(0, wage_base - line8d)", "line": "Schedule SE, line 9"},
@@ -28,5 +29,5 @@
     {"name": "se_tax_deduction", "expr": "round_cents(se_tax * 0.50)", "line": "Schedule SE, line 13", "authority": ["f1040sse-2024", "f1040sse-2025", "f1040sse-2026", "irc-164-f"]},
     {"name": "net_earnings_from_se", "expr": "line6", "line": "Schedule SE, line 6"}
   ],
-  "outputs": ["se_tax", "se_tax_deduction", "net_earnings_from_se"]
+  "outputs": ["se_tax", "se_tax_deduction", "net_earnings_from_se", "schedule_se_line4"]
 }

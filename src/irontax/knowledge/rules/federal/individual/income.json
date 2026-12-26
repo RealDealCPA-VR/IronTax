@@ -412,7 +412,7 @@
   },
   {
     "id": "fed.ind.agi",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Adjusted gross income (Form 1040 line 11)",
@@ -434,12 +434,6 @@
       "Form 1040"
     ],
     "inputs": {
-      "self_employed_plan_deduction": {
-        "type": "money",
-        "default": 0,
-        "assumption": "No self-employed SEP, SIMPLE or qualified plan deduction (Schedule 1 line 16)",
-        "description": "Schedule 1 line 16: deduction for your own contributions to a self-employed SEP, SIMPLE or qualified plan"
-      },
       "student_loan_interest_deduction": {
         "type": "money",
         "default": 0,

@@ -478,6 +478,25 @@
         "ira deduction",
         "retirement contribution"
       ]
+    },
+    {
+      "id": "fed.ind.self_employed_plan",
+      "title": "Self-employed SEP, SIMPLE and qualified plan deduction (Schedule 1 line 16)",
+      "trigger": "se_plan_type != 'none'",
+      "targets": [
+        "self_employed_plan_deduction",
+        "agi",
+        "qbi_deduction",
+        "total_tax"
+      ],
+      "keywords": [
+        "sep ira",
+        "solo 401k",
+        "simple ira",
+        "self-employed retirement",
+        "keogh",
+        "profit sharing plan"
+      ]
     }
   ],
   "conflicts": [

@@ -496,6 +496,54 @@
    "facts": {"filing_status": "single", "wages": 50000, "ira_contributions_you": 7000},
    "expect": {"missing": ["ira_age_50_you", "ira_covered_you"]},
    "evidence": {"kind": "worked", "derivation": "The IRA Deduction Worksheet starts from line 1a (covered by a retirement plan) and its limits depend on being 50 or older; IronTax must ask both."}
+  },
+  {
+   "id": "self-employed-plan-pub560-example-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "schedule_c_net_profit": 200000, "se_plan_type": "profit_sharing_or_401k", "se_plan_rate": 0.085, "se_plan_employer_contributions": 20000},
+   "expect": {"values": {"self_employed_plan_deduction": 14540}},
+   "evidence": {"kind": "source", "source_id": "irs-p560-2025", "quote": ["contribute 81/2%", "from Schedule C (Form 1040), line 31, is $200,000.", "Subtract step 20 from step 19. This is your maximum deductible contribution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $14,540"], "note": "Pub. 560 (2025), Chapter 5 example and filled-in Deduction Worksheet for Self-Employed: 8 1/2% plan, net profit $200,000, self-employment tax deduction $13,596; rate 0.078; step 3 = 186,404; step 5 = 14,540; step 6 = 29,750; step 21 = $14,540."}
+  },
+  {
+   "id": "self-employed-plan-solo-401k-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "schedule_c_net_profit": 100000, "se_plan_type": "profit_sharing_or_401k", "se_plan_rate": 0.25, "se_plan_employer_contributions": 20000, "se_plan_elective_deferrals": 23500, "se_plan_catch_up": 7500, "se_plan_roth": 5000},
+   "expect": {"values": {"self_employed_plan_deduction": 44587, "agi": 48348.22, "qbi_deduction": 6519.64, "total_tax": 17020.55}},
+   "evidence": {"kind": "worked", "derivation": "Schedule SE: 100,000 x 92.35% = 92,350; 11,451.40 + 2,678.15 = 14,129.55; deduction 7,064.78. Pub. 560 (2025) Deduction Worksheet: step 2 = 7,065; step 3 = 92,935; step 4 = 0.200000 (Rate Table, 25%); step 5 = 18,587; step 6 = 87,500; step 7 = 18,587; step 8 = 70,000; step 9 = 23,500; step 10 = 46,500; step 11 = 69,435; step 12 = 34,718; step 13 = 18,587; step 14 = 74,348; step 15 = 23,500; step 16 = 50,848; step 17 = 7,500; step 18 = 7,500; step 19 = 49,587; step 20 = 5,000; step 21 = 44,587. Actual deductible 20,000 + 23,500 + 7,500 - 5,000 = 46,000, limited to 44,587. AGI = 100,000 - 7,064.78 - 44,587 = 48,348.22. QBI = 48,348.22; taxable before QBI 48,348.22 - 15,750 = 32,598.22; deduction = smaller of 9,669.64 and 6,519.64. Taxable 26,078.58: Tax Table row 26,050-26,100 single = 2,891; plus SE tax 14,129.55 = 17,020.55."}
+  },
+  {
+   "id": "self-employed-plan-rate-worksheet-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "schedule_c_net_profit": 50000, "se_plan_type": "profit_sharing_or_401k", "se_plan_rate": 0.105, "se_plan_employer_contributions": 5000},
+   "expect": {"values": {"self_employed_plan_deduction": 4414, "agi": 42053.61, "total_tax": 9349.78}},
+   "evidence": {"kind": "worked", "derivation": "Schedule SE: 46,175; 5,725.70 + 1,339.08 = 7,064.78; deduction 3,532.39. Rate Worksheet: 0.105 / 1.105 = 0.095 (3 places, as in Pub. 560's example). Step 3 = 50,000 - 3,532 = 46,468; step 5 = 4,414.46, 4,414; step 6 = 36,750; step 21 = 4,414; contribution 5,000 limited to 4,414. AGI = 42,053.61; taxable before QBI 26,303.61; QBI deduction = smaller of 8,410.72 and 5,260.72; taxable 21,042.89, Tax Table row 21,000-21,050 single = 2,285; plus 7,064.78."}
+  },
+  {
+   "id": "self-employed-plan-catch-up-60-63-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "schedule_c_net_profit": 100000, "se_plan_type": "profit_sharing_or_401k", "se_plan_rate": 0, "se_plan_employer_contributions": 0, "se_plan_elective_deferrals": 23500, "se_plan_catch_up": 11250, "se_plan_age_60_63": true},
+   "expect": {"values": {"self_employed_plan_deduction": 34750, "total_tax": 17962.55}},
+   "evidence": {"kind": "worked", "derivation": "Pub. 560 (2025): the higher catch-up limit for ages 60-63 is $11,250. Worksheet: step 3 = 92,935; step 7 = 0 (no employer contributions); step 9 = 23,500; step 13 = 0; step 14 = 92,935; step 15 = 23,500; step 16 = 69,435; step 17 = 11,250; step 18 = 11,250; step 21 = 34,750. AGI = 58,185.22; QBI deduction = smaller of 11,637.04 and 8,487.04; taxable 33,948.18, Tax Table row 33,900-33,950 single = 3,833; plus SE tax 14,129.55."}
+  },
+  {
+   "id": "self-employed-plan-asks-rate-2025",
+   "category": "missing",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "schedule_c_net_profit": 50000, "se_plan_type": "sep"},
+   "expect": {"missing": ["se_plan_employer_contributions", "se_plan_rate"]},
+   "evidence": {"kind": "worked", "derivation": "The Deduction Worksheet for Self-Employed needs the plan contribution rate (step 4, step 6) and the actual contribution (Schedule 1 line 16)."}
+  },
+  {
+   "id": "self-employed-plan-defined-benefit-abstains-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "schedule_c_net_profit": 50000, "se_plan_type": "defined_benefit", "se_plan_employer_contributions": 9000},
+   "expect": {"abstain": ["self_employed_plan_deduction", "agi"]},
+   "evidence": {"kind": "worked", "derivation": "Pub. 560: a defined benefit plan's deductible contribution depends on actuarial assumptions and computations; the worksheet does not apply, so IronTax abstains."}
   }
  ]
 }
