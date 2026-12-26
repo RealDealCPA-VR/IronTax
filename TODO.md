@@ -150,9 +150,13 @@ Global acceptance rules (apply to every task):
   the final 2026 forms and Pub. 596; new line 12f charitable deduction for non-itemizers; Schedule 1-A extended to
   2026; 2026 Tax Table 8,248/8,248 (from the IRS draft instructions) and EIC Table 11,256/11,256 (final Pub. 596);
   Schedule 3-A is a guard (12.18); draft-sourced records are typed `form_draft` (12.19))
-- [ ] 12.3 Schedule A itemized deductions (SALT cap by year, medical 7.5% floor, mortgage interest limits, charitable limits)
-  (guarded until then: the 2026 0.5% charitable floor and §68 2/37 reduction (`fed.ind.guard.itemized_limits_2026`),
-  and a net qualified disaster loss claimed with the standard deduction (`fed.ind.guard.net_qualified_disaster_loss`))
+- [~] 12.3 Schedule A itemized deductions (SALT cap by year, medical 7.5% floor, mortgage interest limits, charitable limits)
+  (done: Schedule A from its lines for 2024–2026 — medical floor, SALT limit with the 2025–2026 MAGI phasedown worksheet,
+  2026 mortgage insurance premiums worksheet, 2026 0.5% charitable floor and overall limitation (Itemized Deduction
+  Worksheet); a Schedule A total is still accepted, and the 2026 limits guard now screens only that total.
+  Open, guarded: the Pub. 936 mortgage interest worksheet (`fed.ind.guard.schedule_a_mortgage_limits`), the Pub. 526
+  percentage limits and carryover (`fed.ind.guard.schedule_a_charitable_limits`), and a net qualified disaster loss
+  claimed with the standard deduction (`fed.ind.guard.net_qualified_disaster_loss`))
 - [~] 12.4 Qualified Dividends and Capital Gain Tax Worksheet; Schedule D / Form 8949; holding periods; §1211 loss limit and carryforward
   (done: the worksheet, line 7 in total income, the §1211(b) limit check, abstention for the Schedule D Tax Worksheet;
   open: preparing Schedule D / Form 8949 from transactions, holding periods, loss carryforward)
@@ -262,3 +266,10 @@ Global acceptance rules (apply to every task):
   line 38) from each year's line 38 instructions. `irontax bench` now exits 2 when any Tax Table or EIC Table value
   differs, not only on a failed case. GitHub Actions CI (0.5) green on Linux and Windows, Python 3.11–3.13. 91/91 benchmark
   cases; 189 tests pass.
+- **2026-12-26 (Schedule A):** Schedule A computed from its lines (12.3, partial). Snapshots of the 2024 and 2025
+  Schedule A and instructions, the 2026 early-release drafts, and IRC §§170 and 213; 15 authority records (130
+  verified excerpts). Rules for the medical floor, the SALT limit (with the 2025–2026 phasedown worksheet, half for
+  married filing separately), the 2026 mortgage insurance premiums worksheet, the 2026 0.5% charitable floor and the
+  2026 overall limitation. New expression form `supplied(...)`: stating any Schedule A line selects the computed
+  Schedule A, otherwise the preparer's total is used as before; both at once is a conflict. Guards for the Pub. 936
+  and Pub. 526 limits. 101/101 benchmark cases; 204 tests pass.

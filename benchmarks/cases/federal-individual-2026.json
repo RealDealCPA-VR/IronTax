@@ -757,6 +757,71 @@
         ]
       },
       "notes": "No withholding or estimated payments: the whole tax (several thousand dollars) is due with the return, so line 37 is at least $1,000 and more than 10% of the tax shown. IronTax does not compute Form 2210 and must flag the penalty."
+    },
+    {
+      "id": "schedule-a-mip-2026",
+      "category": "routine",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 104500,
+        "mortgage_insurance_premiums": 1200,
+        "mortgage_interest_form_1098": 15000
+      },
+      "expect": {
+        "values": {
+          "schedule_a_total": 15600,
+          "deduction": 16100
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2026 Mortgage Insurance Premiums Deduction Worksheet (draft): line 1 = 1,200; line 2 = 104,500; line 3 = 100,000; line 4 = 4,500 increased to the next multiple of $1,000 = 5,000; line 5 = 5,000 / 10,000 = 0.5; line 6 = 600; line 7 = 600 = Schedule A line 8d. Line 8e = 15,000 + 600 = 15,600 = line 10 = line 18 (AGI is under $640,600). The 2026 single standard deduction is 16,100 (Rev. Proc. 2025-32), which is larger."
+      }
+    },
+    {
+      "id": "schedule-a-charitable-floor-2026",
+      "category": "routine",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 200000,
+        "gifts_by_cash_or_check": 5000,
+        "salt_income_or_sales_taxes": 15000
+      },
+      "expect": {
+        "values": {
+          "schedule_a_total": 19000,
+          "deduction": 19000,
+          "taxable_income": 181000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2026 Charitable Contribution Limitation Worksheet (draft): line 4 = 5,000; line 6 = 200,000 x 0.5% = 1,000; line 7 = 4,000 = Schedule A line 15. Line 5e = smaller of 15,000 or 40,400 (AGI is under $505,000) = 15,000 = line 7. Line 18 = 15,000 + 4,000 = 19,000 (AGI is under $640,600), more than 16,100, so line 12e = 19,000 and line 15 = 200,000 - 19,000 = 181,000."
+      }
+    },
+    {
+      "id": "schedule-a-overall-limit-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 1000000,
+        "salt_income_or_sales_taxes": 50000,
+        "mortgage_interest_form_1098": 30000,
+        "gifts_by_cash_or_check": 50000
+      },
+      "expect": {
+        "values": {
+          "schedule_a_total": 80410,
+          "deduction": 80410
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2026 Schedule A (draft): SALT worksheet line 6 = 1,000,000 - 505,000 = 495,000; line 7 = 148,500; line 8 = 40,400 - 148,500 < 0; line 9 = 10,000; line 5e = 10,000. Line 10 = 30,000. Charitable worksheet line 6 = 5,000; line 15 = 50,000 - 5,000 = 45,000. Itemized Deduction Worksheet: line 1 = 10,000 + 30,000 + 45,000 = 85,000; line 4 = 1,000,000; line 5 = 768,700; line 6 = 231,300; line 7 = 85,000; line 8 = 85,000 x 5.4% = 4,590; line 9 = 80,410 = line 18."
+      }
     }
   ]
 }

@@ -10,6 +10,7 @@ from decimal import Decimal
 from typing import Any
 
 from .errors import Abstain, ExprError, Missing, RuleError
+from .expr import SUPPLIED
 from .money import D, to_jsonable
 from .rules import InputSpec, Registry, Rule, RuleException
 
@@ -246,6 +247,10 @@ class Evaluation:
 
     def _resolver(self, rule: Rule, used: dict):
         def resolve(n: str) -> Any:
+            if n.startswith(SUPPLIED):
+                v = any(x in self.facts for x in n[len(SUPPLIED):].split(","))
+                used[f"supplied({n[len(SUPPLIED):]})"] = v
+                return v
             if n in rule.steps:
                 v = self._step(rule, n)
             elif n in rule.params:

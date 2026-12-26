@@ -754,5 +754,101 @@
   "text_sha256": "57a3c6577bd530d5bc235c24866b9e51c80f6152f5522b0e14209f45e0b95d23",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1040sa-2024",
+  "title": "2024 Schedule A (Form 1040), Itemized Deductions",
+  "url": "https://www.irs.gov/pub/irs-prior/f1040sa--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "4bfff9a524c6db9421527f77dc375978a3204c583e60e60fbd8f9d37bd58492a",
+  "original_bytes": 78925,
+  "file": "irs-f1040sa-2024.txt",
+  "text_sha256": "55b128279149c92bc71c6cade9b3c8bfb442f22bbb3952f62aa4a34cb68ee8e5",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i1040sca-2024",
+  "title": "2024 Instructions for Schedule A (Form 1040)",
+  "url": "https://www.irs.gov/pub/irs-prior/i1040sca--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "a8d762028c317629e841e4b600a1f6d55b41a9b778bce7e07726205187d3a599",
+  "original_bytes": 565727,
+  "file": "irs-i1040sca-2024.txt",
+  "text_sha256": "8c83ef4de60e195a8dffd473dbe57ba1706e7f51316f518bf7a6410b1a2d2302",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1040sa-2025",
+  "title": "2025 Schedule A (Form 1040), Itemized Deductions",
+  "url": "https://www.irs.gov/pub/irs-prior/f1040sa--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "c14acf3478f4c33f27ac6e8ecd9f94b6fb25b16745b341728bd27847d2ef56bb",
+  "original_bytes": 79008,
+  "file": "irs-f1040sa-2025.txt",
+  "text_sha256": "f5a9f754edbf755447a9f168e26f3b9272450d9961ec874d6087844839eb5a2e",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i1040sca-2025",
+  "title": "2025 Instructions for Schedule A (Form 1040)",
+  "url": "https://www.irs.gov/pub/irs-prior/i1040sca--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "b0999b12d9dc4b13868501a9c1879011c00d2fc035f13a1391251d355a6242c8",
+  "original_bytes": 594250,
+  "file": "irs-i1040sca-2025.txt",
+  "text_sha256": "e64ff849106188d86f0d6db155ae6d453052d1e5f88d7241962371e55b4c5e5a",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1040sa-2026-draft",
+  "title": "2026 Schedule A (Form 1040), Itemized Deductions (IRS early-release DRAFT, not for filing)",
+  "url": "https://www.irs.gov/pub/irs-dft/f1040sa--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "cb9d9e8da952e486d1e024a3b713021d63728a4b67b209290458f87a6aab6631",
+  "original_bytes": 125330,
+  "file": "irs-f1040sa-2026-draft.txt",
+  "text_sha256": "3450bc73557e39d1401bcf57ce68906fed74e3b55e15cbeae5041661d447909a",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i1040sca-2026-draft",
+  "title": "2026 Instructions for Schedule A (Form 1040) (IRS early-release DRAFT, not for filing)",
+  "url": "https://www.irs.gov/pub/irs-dft/i1040sca--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "68cd7e21cfe702f885f0dd670aaa7e66df79036161503b70b12add41f2bdf605",
+  "original_bytes": 1114020,
+  "file": "irs-i1040sca-2026-draft.txt",
+  "text_sha256": "668b316491ffac0c7f6b8d13340744d6831ed4179d862ad8ed711da5d5b1e75f",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "usc-26-213-2023",
+  "title": "26 U.S.C. § 213 (U.S. Code, 2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/213?link-type=pdf&year=2023",
+  "retrieved": "2026-12-26",
+  "original_sha256": "72b49c4a7106c84458feddf4a2e377813df6c4d03530cd984981aab5c8ecdbf6",
+  "original_bytes": 154899,
+  "file": "usc-26-213-2023.txt",
+  "text_sha256": "39af4e1d5f4c956ad87c16213aa17da6a89a45697a742ed6df5aa93f9b3e1926",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Office of the Law Revision Counsel"
+ },
+ {
+  "id": "usc-26-170-2023",
+  "title": "26 U.S.C. § 170 (U.S. Code, 2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/170?link-type=pdf&year=2023",
+  "retrieved": "2026-12-26",
+  "original_sha256": "6aebf256e51613ea48d05737f2849c356e17d5e7760f9a93b9d11fc67a1a2354",
+  "original_bytes": 256103,
+  "file": "usc-26-170-2023.txt",
+  "text_sha256": "54f64c352ddfede683eacca67925b2308d50c261ce09249f1a39879c65d55111",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Office of the Law Revision Counsel"
  }
 ]

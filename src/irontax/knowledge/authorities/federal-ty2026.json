@@ -744,5 +744,140 @@
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19). Not computed by IronTax; guard fed.ind.guard.estimated_tax_penalty (TODO 12.13)."
+  },
+  {
+    "id": "f1040sa-2026",
+    "citation": "2026 Schedule A (Form 1040) (draft)",
+    "title": "Itemized Deductions, tax year 2026 (line structure)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f1040sa-2026-draft",
+    "locator": "Lines 1-18",
+    "excerpts": [
+      "Multiply line 2 by 7.5% (0.075)",
+      "5d Add lines 5a through 5c",
+      "5e Enter the smaller of line 5d or $40,400 ($20,200 if married filing separately). If Form 1040 or 1040-SR, line 11b, is more than $505,000 ($252,500 if married filing separately), or if you completed Form 2555, Form 4563, or excluded income from Puerto Rico, see instructions",
+      "7 Add lines 5e and 6",
+      "8d Mortgage insurance premiums (see instructions)",
+      "8e Add lines 8a through 8d",
+      "10 Add lines 8e and 9",
+      "14 Carryover from prior year",
+      "15 Enter the amount from line 7 of the Charitable Contribution Limitation Worksheet",
+      "17z Add lines 17a through 17k",
+      "Is the amount on Form 1040 or 1040-SR, line 11b, minus the amounts on lines 13a and 13b of that form, more than $384,350?",
+      "No. Your deductions are not limited. Add the amounts in far-right column for lines 4",
+      "through 17z. Also enter this amount on Form 1040 or 1040-SR, line 12e."
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i1040sca-2026-salt",
+    "citation": "2026 Instructions for Schedule A, line 5e (draft)",
+    "title": "State and Local Tax Deduction Worksheet (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040sca-2026-draft",
+    "locator": "Line 5e; State and Local Tax Deduction Worksheet",
+    "excerpts": [
+      "but will not be reduced below $10,000",
+      "Yes. Enter $40,400",
+      "Enter $505,000 ($252,500 if married filing separately)",
+      "Multiply line 6 by 30% (0.30)",
+      "Enter the larger of the amount on line 8 or $10,000"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i1040sca-2026-mip",
+    "citation": "2026 Instructions for Schedule A, line 8d (draft)",
+    "title": "Mortgage Insurance Premiums Deduction Worksheet (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040sca-2026-draft",
+    "locator": "Line 8d; Mortgage Insurance Premiums Deduction Worksheet",
+    "excerpts": [
+      "1. Enter the total premiums you paid in 2026 for qualified mortgage insurance for a contract issued after December 31, 2006",
+      "Enter $100,000 ($50,000 if married filing separately)",
+      "increase it to the next multiple of $1,000 ($500 if married filing separately).",
+      "Divide line 4 by $10,000 ($5,000 if married filing separately). Enter the result as a decimal. If the result is 1.0 or more, enter 1.0"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i1040sca-2026-gifts",
+    "citation": "2026 Instructions for Schedule A, line 15 (draft)",
+    "title": "Charitable Contribution Limitation Worksheet: the 0.5% floor (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040sca-2026-draft",
+    "locator": "Line 15; Charitable Contribution Limitation Worksheet",
+    "excerpts": [
+      "Multiply line 5 by 0.5% (0.005). This is your 0.5% floor",
+      "Subtract line 6 from line 4. Enter the amount here and on Schedule A, line 15. If zero or less, enter -0-"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i1040sca-2026-overall",
+    "citation": "2026 Instructions for Schedule A, line 18 (draft)",
+    "title": "Itemized Deduction Worksheet: overall limitation (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040sca-2026-draft",
+    "locator": "Line 18; Itemized Deduction Worksheet",
+    "excerpts": [
+      "Line 18. Your itemized deductions will be reduced by 5.4% of",
+      "Enter the total of the amounts from Form 1040 or 1040-SR, lines 13a and 13b",
+      "Enter $768,700 if married filing jointly or qualifying surviving spouse; $640,600 if head of household or single; $384,350 if",
+      "Enter the smaller of line 1 or line 6",
+      "Multiply line 7 by 5.4% (0.054)",
+      "Total itemized deductions. Subtract line 8 from line 1. Enter the result here and on Schedule A, line 18"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19). The worksheet uses 5.4%; Pub. L. 119-21 §70111 says 2/37 (about 5.405%). IronTax follows the worksheet and re-checks it against the final release."
+  },
+  {
+    "id": "i1040sca-2026-limits",
+    "citation": "2026 Instructions for Schedule A, lines 8 and 11-12 (draft)",
+    "title": "When the home mortgage interest and charitable contribution limits require Pub. 936 or Pub. 526",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040sca-2026-draft",
+    "locator": "Line 8, Limits on home mortgage interest; Gifts to Charity, Limit on the amount you can deduct",
+    "excerpts": [
+      "deduct home mortgage interest on up to $750,000 ($375,000 if",
+      "See Pub. 936 to figure your deduction if you have loans taken",
+      "Check the box on line 8 if you had one or more home",
+      "Your cash contributions or contributions of ordinary",
+      "income property are more than 30% of the amount on Form",
+      "Your gifts of capital gain property are more than 20% of",
+      "You gave gifts of property that increased in value or gave"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19). The Pub. 936 and Pub. 526 computations are not modeled; guards fed.ind.guard.schedule_a_mortgage_limits and fed.ind.guard.schedule_a_charitable_limits flag them."
+  },
+  {
+    "id": "pl-119-21-70108",
+    "citation": "Pub. L. 119-21, §70108 (IRC §163(h)(3)(F))",
+    "title": "Qualified residence interest: $750,000 limit made permanent; mortgage insurance premiums treated as interest, from 2026",
+    "type": "statute",
+    "effective_from": "2026-01-01",
+    "source_id": "pl-119-21",
+    "locator": "Sec. 70108, 139 Stat. 163-164",
+    "excerpts": [
+      "MORTGAGE INSURANCE PREMIUMS TREATED AS INTEREST.—Clause (iv) of subparagraph (E) shall not apply.",
+      "The amendments made by this section shall apply to taxable years beginning after December 31, 2025."
+    ],
+    "verification": "verified"
   }
 ]

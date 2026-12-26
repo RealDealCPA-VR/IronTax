@@ -857,5 +857,80 @@
     ],
     "verification": "verified",
     "notes": "Not computed by IronTax; guard fed.ind.guard.estimated_tax_penalty (TODO 12.13)."
+  },
+  {
+    "id": "f1040sa-2024",
+    "citation": "2024 Schedule A (Form 1040)",
+    "title": "Itemized Deductions, tax year 2024 (line structure)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f1040sa-2024",
+    "locator": "Lines 1-17",
+    "excerpts": [
+      "Enter amount from Form 1040 or 1040-SR, line 11",
+      "Multiply line 2 by 7.5% (0.075)",
+      "Subtract line 3 from line 1. If line 3 is more than line 1, enter -0-",
+      "d Add lines 5a through 5c",
+      "e Enter the smaller of line 5d or $10,000 ($5,000 if married filing separately)",
+      "7 Add lines 5e and 6",
+      "e Add lines 8a through 8c",
+      "10 Add lines 8e and 9",
+      "14 Add lines 11 through 13",
+      "17 Add the amounts in the far right column for lines 4 through 16."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1040sca-2024-limits",
+    "citation": "2024 Instructions for Schedule A, lines 8 and 11-12",
+    "title": "When the home mortgage interest and charitable contribution limits require Pub. 936 or Pub. 526",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1040sca-2024",
+    "locator": "Line 8, Limits on home mortgage interest; Gifts to Charity, Limit on the amount you can deduct",
+    "excerpts": [
+      "deduct home mortgage interest on up to $750,000 ($375,000 if",
+      "See Pub. 936 to figure your deduction if you have loans taken",
+      "Check the box on line 8 if you had one or more home",
+      "Your cash contributions or contributions of ordinary",
+      "income property are more than 30% of the amount on Form",
+      "Your gifts of capital gain property are more than 20% of",
+      "You gave gifts of property that increased in value or gave"
+    ],
+    "verification": "verified",
+    "notes": "The Pub. 936 and Pub. 526 computations are not modeled; guards fed.ind.guard.schedule_a_mortgage_limits and fed.ind.guard.schedule_a_charitable_limits flag them."
+  },
+  {
+    "id": "irc-213-a",
+    "citation": "IRC §213(a)",
+    "title": "Medical, dental, etc., expenses: deduction above 7.5 percent of AGI",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/213?link-type=pdf&year=2023",
+    "source_id": "usc-26-213-2023",
+    "locator": "26 U.S.C. §213(a)",
+    "excerpts": [
+      "There shall be allowed as a deduction the expenses paid during the taxable year, not compensated for by insurance or otherwise, for medical care of the taxpayer, his spouse, or a dependent",
+      "to the extent that such expenses exceed 7.5 percent of adjusted gross income."
+    ],
+    "verification": "verified",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo)."
+  },
+  {
+    "id": "irc-170-b",
+    "citation": "IRC §170(b)(1)",
+    "title": "Percentage limits on the charitable contribution deduction of individuals",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/170?link-type=pdf&year=2023",
+    "source_id": "usc-26-170-2023",
+    "locator": "26 U.S.C. §170(b)(1)(B), (D) and (G)",
+    "excerpts": [
+      "shall not exceed 60 percent of the taxpayer",
+      "(i) 30 percent of the taxpayer",
+      "(I) 20 percent of the taxpayer"
+    ],
+    "verification": "verified",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo); the 2023 text ends the 60 percent limit before 2026 (Pub. L. 119-21 made it permanent). The limits are not computed; guard fed.ind.guard.schedule_a_charitable_limits."
   }
 ]

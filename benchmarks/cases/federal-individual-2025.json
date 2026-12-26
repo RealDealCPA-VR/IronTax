@@ -233,6 +233,39 @@
     "kind": "worked",
     "derivation": "2025 Qualified Dividends and Capital Gain Tax Worksheet: line 1 70,000 - 15,750 = 54,250; line 4 10,000; line 5 44,250; line 6 48,350; line 7 48,350; line 8 44,250; line 9 4,100 (0%); line 10 10,000; line 12 5,900; line 13 533,400; line 14 54,250; line 15 48,350; line 16 5,900; line 17 5,900; line 18 885; line 20 0; line 22 Tax Table row '44,250 44,300 5,075 4,836 5,075 4,973', single: 5,075; line 23 5,960; line 24 Tax Table row '54,250 54,300 6,855 6,036 6,855 6,173': 6,855; line 25 smaller = 5,960."
    }
+  },
+  {
+   "id": "salt-phasedown-mfj-2025",
+   "category": "routine",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfj", "wages": 550000, "salt_income_or_sales_taxes": 40000, "salt_real_estate_taxes": 10000},
+   "expect": {"values": {"schedule_a_total": 25000, "deduction": 31500}},
+   "evidence": {"kind": "worked", "derivation": "2025 State and Local Tax Deduction Worksheet: line 5d = 50,000, more than $10,000, so line 1 = 40,000; line 4 = AGI 550,000 (no excluded income); line 5 = 500,000; line 6 = 50,000; line 7 = 15,000; line 8 = 25,000; line 9 = larger of 25,000 or 10,000 = 25,000; line 10 = smaller of 25,000 or 50,000 = 25,000 = Schedule A line 5e and line 17. The 2025 joint standard deduction is 31,500 (Pub. L. 119-21 §70102), which is larger."}
+  },
+  {
+   "id": "salt-phasedown-floor-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfj", "wages": 600000, "salt_income_or_sales_taxes": 40000, "salt_real_estate_taxes": 10000},
+   "expect": {"values": {"schedule_a_total": 10000}},
+   "evidence": {"kind": "worked", "derivation": "2025 State and Local Tax Deduction Worksheet: line 1 = 40,000; line 6 = 600,000 - 500,000 = 100,000; line 7 = 30,000; line 8 = 10,000; line 9 = larger of 10,000 or 10,000 = 10,000; line 10 = 10,000 = Schedule A line 5e and line 17."}
+  },
+  {
+   "id": "salt-phasedown-mfs-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfs", "wages": 300000, "salt_income_or_sales_taxes": 30000},
+   "expect": {"values": {"schedule_a_total": 12500}},
+   "evidence": {"kind": "worked", "derivation": "2025 State and Local Tax Deduction Worksheet, married filing separately: line 5d = 30,000, more than $5,000; line 1 = 40,000; line 5 = 250,000; line 6 = 50,000; line 7 = 15,000; line 8 = 25,000; line 9 = 25,000; line 10 = smaller of half of line 9 (12,500) or 30,000 = 12,500. IRC 164(b)(6)-(7) as amended by Pub. L. 119-21 §70120 gives the same: half of the applicable limitation amount 40,000 - 30% x (300,000 - 250,000) = 25,000."}
+  },
+  {
+   "id": "schedule-a-mortgage-limits-guard-2025",
+   "category": "unsupported",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfj", "wages": 400000, "mortgage_interest_form_1098": 40000, "salt_income_or_sales_taxes": 20000, "mortgage_debt_over_limit": true},
+   "expect": {"issues": ["fed.ind.guard.schedule_a_mortgage_limits"], "classification_at_most": "uncertain"},
+   "evidence": {"kind": "source", "source_id": "irs-i1040sca-2025", "quote": ["deduct home mortgage interest on up to $750,000 ($375,000 if", "See Pub. 936 to figure your deduction if you have loans taken"]},
+   "notes": "Mortgage debt is over the Pub. 936 limit and the filer itemizes (60,000 > 31,500): the deductible part of the interest needs the Pub. 936 worksheet, which IronTax does not run."
   }
  ]
 }

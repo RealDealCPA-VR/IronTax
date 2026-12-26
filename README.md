@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-91%2F91-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-101%2F101-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -32,10 +32,10 @@ can't do something, it says so. It does not guess.
 |---|---|
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
-| Benchmark cases (expected values from outside the engine) | **91 / 91**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **115 / 115**, 0 unverified |
-| Official source snapshots, hash-checked | **63** |
-| Tests | **189** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Benchmark cases (expected values from outside the engine) | **101 / 101**, false certification **0.0** |
+| Authority excerpts verified against stored sources | **130 / 130**, 0 unverified |
+| Official source snapshots, hash-checked | **71** |
+| Tests | **204** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -103,7 +103,10 @@ with year-keyed parameters. A return cites only the authorities in effect for it
 All three years include:
 * **Income and AGI:** wages, interest, dividends, capital gain or loss on line 7 within the §1211(b) limit.
 * **Self-employment tax:** Schedule SE, with each year's Social Security wage base.
-* **Deduction:** standard or itemized (the itemized amount is supplied, not computed).
+* **Deduction:** standard or itemized. Schedule A is computed from its lines: the 7.5% medical floor, the SALT
+  limit ($10,000 for 2024; from 2025 the $40,000/$40,400 limit with its MAGI phasedown worksheet), and for 2026
+  the mortgage insurance premiums worksheet, the 0.5% charitable floor and the overall limitation. A Schedule A
+  total can still be supplied instead.
 * **Tax:** the Tax Table, the Tax Computation Worksheet, and the Qualified Dividends and Capital Gain Tax Worksheet.
 * **Child credits:** child tax credit, credit for other dependents and ACTC (Schedule 8812 Parts I and II-A).
 * **Earned income credit:** eligibility steps, Worksheets A and B, and the EIC Table method.
@@ -112,8 +115,9 @@ All three years include:
 **What it does when it can't compute something:**
 * **Guards.** When a provision IronTax doesn't implement yet may apply (NIIT, Additional Medicare Tax, AMT,
   K-1s, Social Security benefits, retirement distributions, PTC, the estimated tax penalty, a net qualified
-  disaster loss, and from 2026 the Schedule 3-A federal public benefit rule, the Form 1062 farmland installment
-  and the new limits on itemized deductions: the 0.5% charitable floor and the 2/37 reduction at the 37% bracket),
+  disaster loss, the Pub. 936 home mortgage interest limits, the Pub. 526 charitable percentage limits, and from 2026
+  the Schedule 3-A federal public benefit rule, the Form 1062 farmland installment and, when Schedule A is given
+  as a total, the 0.5% charitable floor and the overall limitation on itemized deductions),
   the affected results become **uncertain** and a preparer escalation is raised. The
   same happens when a guard can't be decided because a fact is missing: the missing fact is listed and the
   provision is reported as "cannot be ruled out".

@@ -244,7 +244,7 @@
   },
   {
     "id": "fed.ind.guard.itemized_limits_2026",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -267,7 +267,7 @@
         "type": "bool",
         "default": false,
         "assumption": "The itemized deductions include no charitable contributions",
-        "description": "The itemized deductions (Schedule A) include charitable contributions"
+        "description": "The itemized deductions given as a Schedule A total (itemized_deductions) include charitable contributions"
       }
     },
     "params": {
@@ -289,9 +289,9 @@
         }
       }
     },
-    "condition": "uses_itemized and (itemized_includes_charitable_contributions or agi > top_bracket_start[filing_status])",
+    "condition": "uses_itemized and not schedule_a_from_lines and (itemized_includes_charitable_contributions or agi > top_bracket_start[filing_status])",
     "provision": "2026 limits on itemized deductions: 0.5% floor on charitable contributions (IRC §170(b)(1)(I)) and the 2/37 reduction at the 37% bracket (IRC §68)",
-    "message": "From 2026 an itemizer deducts only the charitable contributions above 0.5% of the contribution base, and itemized deductions are reduced by 2/37 of the lesser of the itemized deductions or the taxable income (increased by them) above the start of the 37% bracket. IronTax takes the itemized total as given and applies neither limit; AGI above the start of the 37% bracket for the filing status is used as a screen for the second.",
+    "message": "From 2026 an itemizer deducts only the charitable contributions above 0.5% of the contribution base, and itemized deductions are reduced by 2/37 of the lesser of the itemized deductions or the taxable income (increased by them) above the start of the 37% bracket. When Schedule A is given as a total, IronTax takes it as given and applies neither limit; AGI above the start of the 37% bracket for the filing status is used as a screen for the second. Give the Schedule A line facts instead and IronTax computes both.",
     "todo": "12.3",
     "affects": [
       "deduction",
@@ -363,6 +363,81 @@
     "todo": "12.3",
     "affects": [
       "standard_deduction",
+      "deduction",
+      "uses_itemized",
+      "taxable_income"
+    ]
+  },
+  {
+    "id": "fed.ind.guard.schedule_a_mortgage_limits",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Home mortgage interest may be limited (Pub. 936)",
+    "authorities": [
+      "i1040sca-2024-limits",
+      "i1040sca-2025-limits",
+      "i1040sca-2026-limits"
+    ],
+    "inputs": {
+      "mortgage_debt_over_limit": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Home mortgage debt is within the Pub. 936 limits and not more than the home's fair market value",
+        "description": "Home mortgage debt exceeds the Pub. 936 limits ($750,000, or $375,000 if married filing separately, for debt taken out after December 15, 2017; $1,000,000, or $500,000, for older debt) or the fair market value of the home"
+      },
+      "mortgage_proceeds_not_all_for_home": {
+        "type": "bool",
+        "default": false,
+        "assumption": "All home mortgage proceeds were used to buy, build or substantially improve the home",
+        "description": "Schedule A line 8 box: some home mortgage proceeds were not used to buy, build or substantially improve the home"
+      }
+    },
+    "condition": "schedule_a_from_lines and uses_itemized and mortgage_interest_form_1098 + mortgage_interest_not_on_1098 + points_not_on_1098 > 0 and (mortgage_debt_over_limit or mortgage_proceeds_not_all_for_home)",
+    "provision": "Home mortgage interest limits (Pub. 936, IRC §163(h)(3)(F))",
+    "message": "Home mortgage interest is deductible only on qualified home debt up to the Pub. 936 limits, and interest on proceeds not used to buy, build or improve the home is not home mortgage interest. IronTax takes the Schedule A line 8a-8c amounts as entered and does not run the Pub. 936 worksheet.",
+    "todo": "12.3",
+    "affects": [
+      "deduction",
+      "uses_itemized",
+      "taxable_income"
+    ]
+  },
+  {
+    "id": "fed.ind.guard.schedule_a_charitable_limits",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Charitable contributions may be limited (Pub. 526)",
+    "authorities": [
+      "i1040sca-2024-limits",
+      "i1040sca-2025-limits",
+      "i1040sca-2026-limits",
+      "irc-170-b"
+    ],
+    "inputs": {
+      "noncash_gifts_include_appreciated_property": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No noncash gift was of property that increased in value or of the use of property",
+        "description": "Some gifts to charity other than by cash or check were of property that increased in value (including capital gain property) or of the use of property"
+      }
+    },
+    "condition": "schedule_a_from_lines and uses_itemized and (gifts_by_cash_or_check + gifts_other_than_cash + charitable_carryover > 0.30 * agi or gifts_other_than_cash > 0.20 * agi or (gifts_other_than_cash > 0 and noncash_gifts_include_appreciated_property))",
+    "provision": "Percentage limits on charitable contributions (Pub. 526, IRC §170(b)(1))",
+    "message": "The Schedule A instructions send a filer to Pub. 526 when cash or ordinary income property gifts are more than 30% of AGI, gifts of capital gain property are more than 20% of AGI, or gifts were of appreciated property or the use of property. IronTax does not apply the percentage limits or figure a carryover; it screens with all gifts and the carryover against 30% of AGI and all noncash gifts against 20%.",
+    "todo": "12.3",
+    "affects": [
       "deduction",
       "uses_itemized",
       "taxable_income"

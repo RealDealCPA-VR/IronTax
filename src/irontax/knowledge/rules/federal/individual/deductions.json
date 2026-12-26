@@ -47,7 +47,7 @@
   },
   {
     "id": "fed.ind.deduction",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Standard or itemized deduction (Form 1040 line 12)",
@@ -55,9 +55,9 @@
     "years": [2024, 2026],
     "authorities": ["f1040-2024", "f1040-2025", "f1040-2026"],
     "forms": ["Form 1040, line 12 (line 12e from 2025)"],
-    "notes": "Schedule A itself is not computed (TODO 12.3); a documented Schedule A total is accepted. From 2026 a filer who does not itemize may also deduct cash charitable contributions on line 12f, so the automatic choice compares itemized deductions with the standard deduction plus that deduction.",
+    "notes": "Itemized deductions come from Schedule A computed from its lines (fed.ind.schedule_a) when any Schedule A line fact is stated; otherwise a documented Schedule A total (itemized_deductions) is accepted as given. From 2026 a filer who does not itemize may also deduct cash charitable contributions on line 12f, so the automatic choice compares itemized deductions with the standard deduction plus that deduction.",
     "inputs": {
-      "itemized_deductions": {"type": "money", "default": 0, "assumption": "No itemized deductions (no Schedule A total provided)", "description": "Total itemized deductions from Schedule A (the amount carried to Form 1040 line 12 or 12e), determined by the preparer"},
+      "itemized_deductions": {"type": "money", "default": 0, "assumption": "No itemized deductions (no Schedule A total provided)", "description": "Total itemized deductions from Schedule A (the amount carried to Form 1040 line 12 or 12e), determined by the preparer. Not used when Schedule A line facts are given; IronTax then computes Schedule A itself"},
       "deduction_method": {"type": "enum", "values": ["auto", "itemize", "standard"], "default": "auto", "election": true, "description": "Election to itemize or take the standard deduction; auto takes the larger"}
     },
     "params": {
@@ -65,22 +65,24 @@
     },
     "steps": [
       {"name": "standard_side", "expr": "standard_deduction + (nonitemizer_charitable_deduction if form_has_line_12f else 0)", "line": "Form 1040, line 12 (2026: lines 12e and 12f)", "authority": ["f1040-2024", "f1040-2025", "f1040-2026", "i1040gi-2026-12f"]},
-      {"name": "uses_itemized", "expr": "itemized_deductions > standard_side if deduction_method == 'auto' else deduction_method == 'itemize'"},
-      {"name": "deduction", "expr": "itemized_deductions if uses_itemized else standard_deduction", "line": "Form 1040, line 12 (line 12e from 2025)"},
+      {"name": "schedule_a_from_lines", "expr": "supplied(medical_dental_expenses, salt_income_or_sales_taxes, salt_real_estate_taxes, salt_personal_property_taxes, other_deductible_taxes, mortgage_interest_form_1098, mortgage_interest_not_on_1098, points_not_on_1098, mortgage_insurance_premiums, investment_interest, gifts_by_cash_or_check, gifts_other_than_cash, charitable_carryover, casualty_theft_losses, other_itemized_deductions)", "note": "True when any Schedule A line fact was stated; Schedule A is then computed from its lines"},
+      {"name": "itemized", "expr": "schedule_a_total if schedule_a_from_lines else itemized_deductions", "line": "Schedule A, line 17 (2026: line 18)", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026"]},
+      {"name": "uses_itemized", "expr": "itemized > standard_side if deduction_method == 'auto' else deduction_method == 'itemize'"},
+      {"name": "deduction", "expr": "itemized if uses_itemized else standard_deduction", "line": "Form 1040, line 12 (line 12e from 2025)"},
       {"name": "charitable_deduction_12f", "expr": "0 if uses_itemized else (nonitemizer_charitable_deduction if form_has_line_12f else 0)", "line": "Form 1040, line 12f (from 2026)", "authority": ["f1040-2024", "f1040-2025", "f1040-2026", "pl-119-21-70424", "i1040gi-2026-12f"], "note": "Only a filer who does not itemize; the 2024 and 2025 Forms 1040 have no such line"}
     ],
-    "outputs": ["deduction", "uses_itemized", "charitable_deduction_12f"]
+    "outputs": ["deduction", "uses_itemized", "charitable_deduction_12f", "schedule_a_from_lines"]
   },
   {
-    "id": "fed.ind.taxable_income",
+    "id": "fed.ind.line_13",
     "version": "1.0.0",
     "status": "validated",
     "kind": "calculation",
-    "title": "Taxable income (Form 1040 line 15)",
+    "title": "Deductions after the standard or itemized deduction: QBI and Schedule 1-A (Form 1040 line 13)",
     "jurisdiction": "US",
     "years": [2024, 2026],
     "authorities": ["f1040-2024", "f1040-2025", "f1040-2026"],
-    "forms": ["Form 1040, line 15", "Schedule 1-A (Form 1040), from 2025"],
+    "forms": ["Form 1040, line 13 (2025: lines 13a and 13b; 2026: lines 13a and 13b)", "Schedule 1-A (Form 1040), from 2025"],
     "params": {
       "form_has_schedule_1a_line": {"authority": ["f1040-2024", "f1040-2025", "f1040-2026"], "by_year": {"2024": false, "2025": true, "2026": true}}
     },
@@ -88,9 +90,23 @@
       "qbi_deduction": {"type": "money", "description": "Qualified business income deduction from a prepared Form 8995 or 8995-A (Form 1040 line 13; line 13a for 2025, line 13b for 2026). IronTax does not compute it yet (TODO 12.5); it is asked for only when there is Schedule C profit."}
     },
     "steps": [
-      {"name": "qbi", "expr": "qbi_deduction if schedule_c_net_profit > 0 else 0", "line": "Form 1040, line 13 (2025: line 13a; 2026: line 13b)", "authority": ["f1040-2024", "f1040-2025", "f1040-2026", "irc-199a"]},
-      {"name": "schedule_1a", "expr": "schedule_1a_deductions if form_has_schedule_1a_line else 0", "line": "Form 1040, line 13b (2025) or line 13a (2026)", "authority": ["f1040-2024", "f1040-2025", "f1040s1a-2025", "f1040-2026", "f1040s1a-2026"], "note": "The 2024 Form 1040 has no Schedule 1-A line"},
-      {"name": "taxable_income", "expr": "max(0, agi - deduction - charitable_deduction_12f - qbi - schedule_1a)", "line": "Form 1040, line 15"}
+      {"name": "qbi_deduction_line", "expr": "qbi_deduction if schedule_c_net_profit > 0 else 0", "line": "Form 1040, line 13 (2025: line 13a; 2026: line 13b)", "authority": ["f1040-2024", "f1040-2025", "f1040-2026", "irc-199a"]},
+      {"name": "schedule_1a_deduction_line", "expr": "schedule_1a_deductions if form_has_schedule_1a_line else 0", "line": "Form 1040, line 13b (2025) or line 13a (2026)", "authority": ["f1040-2024", "f1040-2025", "f1040s1a-2025", "f1040-2026", "f1040s1a-2026"], "note": "The 2024 Form 1040 has no Schedule 1-A line"}
+    ],
+    "outputs": ["qbi_deduction_line", "schedule_1a_deduction_line"]
+  },
+  {
+    "id": "fed.ind.taxable_income",
+    "version": "1.1.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Taxable income (Form 1040 line 15)",
+    "jurisdiction": "US",
+    "years": [2024, 2026],
+    "authorities": ["f1040-2024", "f1040-2025", "f1040-2026"],
+    "forms": ["Form 1040, line 15"],
+    "steps": [
+      {"name": "taxable_income", "expr": "max(0, agi - deduction - charitable_deduction_12f - qbi_deduction_line - schedule_1a_deduction_line)", "line": "Form 1040, line 15"}
     ],
     "outputs": ["taxable_income"]
   },
@@ -116,5 +132,144 @@
       {"name": "nonitemizer_charitable_deduction", "expr": "min(nonitemizer_cash_contributions, nonitemizer_charitable_cap['mfj' if filing_status == 'mfj' else 'other'])", "line": "Form 1040, line 12f"}
     ],
     "outputs": ["nonitemizer_charitable_deduction"]
+  },
+  {
+    "id": "fed.ind.schedule_a",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Schedule A itemized deductions computed from its lines (before the 2026 overall limitation)",
+    "jurisdiction": "US",
+    "years": [2024, 2026],
+    "authorities": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026"],
+    "forms": ["Schedule A (Form 1040)"],
+    "documentation": ["Receipts and statements for each Schedule A amount: medical bills, state and local tax payments, Forms 1098, Form 4952, charitable acknowledgments (Form 8283 for noncash gifts over $500), Form 4684"],
+    "notes": "Used when any Schedule A line fact is stated (see fed.ind.deduction). Computed: the 7.5% medical floor, the SALT limit with the 2025-2026 MAGI phasedown worksheet, the 2026 mortgage insurance premiums worksheet, the 2026 0.5% charitable floor and the 2026 overall limitation (Itemized Deduction Worksheet). Taken as entered: home mortgage interest and points, investment interest (Form 4952), the casualty and theft loss (Form 4684 line 18) and other itemized deductions. Not modeled, and flagged by guards: the Pub. 936 home mortgage interest limits and the Pub. 526 percentage limits on charitable contributions. The 2026 lines follow the IRS early-release draft (TODO 12.19). The 2025-2026 SALT phasedown, the 2026 line 8d worksheet and the 2026 overall limitation are separate rules (fed.ind.schedule_a_salt_phasedown, fed.ind.schedule_a_mip, fed.ind.schedule_a_overall_limit) because they exist only in those years.",
+    "inputs": {
+      "medical_dental_expenses": {"type": "money", "default": 0, "assumption": "No medical and dental expenses", "description": "Schedule A line 1: medical and dental expenses paid, not reimbursed or paid by others"},
+      "salt_income_or_sales_taxes": {"type": "money", "default": 0, "assumption": "No state and local income or general sales taxes", "description": "Schedule A line 5a: state and local income taxes, or general sales taxes if elected instead (not both)"},
+      "salt_real_estate_taxes": {"type": "money", "default": 0, "assumption": "No state and local real estate taxes", "description": "Schedule A line 5b: state and local real estate taxes"},
+      "salt_personal_property_taxes": {"type": "money", "default": 0, "assumption": "No state and local personal property taxes", "description": "Schedule A line 5c: state and local personal property taxes"},
+      "other_deductible_taxes": {"type": "money", "default": 0, "assumption": "No other deductible taxes (Schedule A line 6)", "description": "Schedule A line 6: other taxes, such as income taxes paid to a foreign country"},
+      "mortgage_interest_form_1098": {"type": "money", "default": 0, "assumption": "No home mortgage interest or points reported on Form 1098", "description": "Schedule A line 8a: home mortgage interest and points reported on Form 1098 (the Pub. 936 limits are flagged, not applied)"},
+      "mortgage_interest_not_on_1098": {"type": "money", "default": 0, "assumption": "No home mortgage interest not reported on Form 1098", "description": "Schedule A line 8b: home mortgage interest not reported on Form 1098"},
+      "points_not_on_1098": {"type": "money", "default": 0, "assumption": "No points not reported on Form 1098", "description": "Schedule A line 8c: points not reported on Form 1098"},
+      "investment_interest": {"type": "money", "default": 0, "assumption": "No investment interest", "description": "Schedule A line 9: deductible investment interest (from Form 4952 when required)"},
+      "gifts_by_cash_or_check": {"type": "money", "default": 0, "assumption": "No gifts to charity by cash or check", "description": "Schedule A line 11: gifts to charity by cash or check"},
+      "gifts_other_than_cash": {"type": "money", "default": 0, "assumption": "No noncash gifts to charity", "description": "Schedule A line 12: gifts to charity other than by cash or check"},
+      "charitable_carryover": {"type": "money", "default": 0, "assumption": "No charitable contribution carryover from a prior year", "description": "Schedule A line 13 (2026: line 14): charitable contribution carryover from a prior year that is allowed this year"},
+      "casualty_theft_losses": {"type": "money", "default": 0, "assumption": "No casualty or theft loss from a declared disaster", "description": "Schedule A line 15 (2026: line 16): casualty and theft losses from a federally declared (from 2026, or state-declared) disaster, from Form 4684 line 18"},
+      "other_itemized_deductions": {"type": "money", "default": 0, "assumption": "No other itemized deductions", "description": "Schedule A line 16 (2026: line 17z): other itemized deductions from the list in the instructions, including a net qualified disaster loss of an itemizer"}
+    },
+    "params": {
+      "medical_floor_rate": {"authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "irc-213-a"], "by_year": {"2024": 0.075, "2025": 0.075, "2026": 0.075}},
+      "salt_limit_amount": {"authority": ["f1040sa-2024", "i1040sca-2025-salt", "i1040sca-2026-salt", "pl-119-21-70120"], "by_year": {"2024": 10000, "2025": 40000, "2026": 40400}},
+      "salt_has_phasedown": {"authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "pl-119-21-70120"], "by_year": {"2024": false, "2025": true, "2026": true}},
+      "form_has_line_8d_mip": {"authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "pl-119-21-70108"], "by_year": {"2024": false, "2025": false, "2026": true}},
+      "charitable_floor_rate": {"authority": ["f1040sa-2024", "f1040sa-2025", "i1040sca-2026-gifts", "pl-119-21-70425"], "by_year": {"2024": 0, "2025": 0, "2026": 0.005}}
+    },
+    "steps": [
+      {"name": "medical_floor", "expr": "agi * medical_floor_rate", "line": "Schedule A, line 3", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "irc-213-a"]},
+      {"name": "medical_deduction", "expr": "max(0, medical_dental_expenses - medical_floor)", "line": "Schedule A, line 4", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "irc-213-a"]},
+      {"name": "salt_total", "expr": "salt_income_or_sales_taxes + salt_real_estate_taxes + salt_personal_property_taxes", "line": "Schedule A, line 5d"},
+      {"name": "salt_deduction", "expr": "salt_deduction_phased if salt_has_phasedown else min(salt_total, salt_limit_amount / 2 if filing_status == 'mfs' else salt_limit_amount)", "line": "Schedule A, line 5e", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "pl-119-21-70120"], "note": "2024: the smaller of line 5d or $10,000 ($5,000 MFS); 2025-2026: the State and Local Tax Deduction Worksheet"},
+      {"name": "taxes_paid", "expr": "salt_deduction + other_deductible_taxes", "line": "Schedule A, line 7"},
+      {"name": "line_8d", "expr": "mip_deduction if form_has_line_8d_mip else 0", "line": "Schedule A, line 8d (from 2026)", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "pl-119-21-70108"], "note": "The 2024 and 2025 Schedules A have no mortgage insurance premiums line"},
+      {"name": "interest_paid", "expr": "mortgage_interest_form_1098 + mortgage_interest_not_on_1098 + points_not_on_1098 + line_8d + investment_interest", "line": "Schedule A, line 10"},
+      {"name": "gifts_total", "expr": "gifts_by_cash_or_check + gifts_other_than_cash + charitable_carryover", "line": "Schedule A, line 14 (2026: Charitable Contribution Limitation Worksheet, line 4)"},
+      {"name": "gifts_deduction", "expr": "max(0, gifts_total - agi * charitable_floor_rate)", "line": "Schedule A, line 14 (2026: line 15)", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "i1040sca-2026-gifts", "pl-119-21-70425"], "note": "From 2026 only the contributions above 0.5% of AGI"},
+      {"name": "schedule_a_before_overall_limit", "expr": "medical_deduction + taxes_paid + interest_paid + gifts_deduction + casualty_theft_losses + other_itemized_deductions", "line": "Schedule A, line 17 (2026: Itemized Deduction Worksheet, line 1)"}
+    ],
+    "outputs": ["schedule_a_before_overall_limit"]
+  },
+  {
+    "id": "fed.ind.schedule_a_salt_phasedown",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "State and Local Tax Deduction Worksheet: SALT limit with the MAGI phasedown (Schedule A line 5e, 2025-2026)",
+    "jurisdiction": "US",
+    "years": [2025, 2026],
+    "authorities": ["i1040sca-2025-salt", "i1040sca-2026-salt", "pl-119-21-70120"],
+    "forms": ["Schedule A (Form 1040), line 5e"],
+    "inputs": {
+      "excluded_territory_income": {"type": "money", "default": 0, "assumption": "No income excluded under section 931 (Form 4563) or section 933 (Puerto Rico)", "description": "Income excluded from Puerto Rico plus Form 4563 line 15 (State and Local Tax Deduction Worksheet lines 3a and 3d, 2025-2026); asked only when line 5d is over $10,000 ($5,000 if married filing separately)"}
+    },
+    "params": {
+      "salt_applicable_limit": {"authority": ["i1040sca-2025-salt", "i1040sca-2026-salt", "pl-119-21-70120"], "by_year": {"2025": 40000, "2026": 40400}},
+      "salt_threshold": {"authority": ["i1040sca-2025-salt", "i1040sca-2026-salt", "pl-119-21-70120"], "by_year": {"2025": 500000, "2026": 505000}},
+      "salt_phasedown_rate": {"authority": ["i1040sca-2025-salt", "i1040sca-2026-salt", "pl-119-21-70120"], "by_year": {"2025": 0.3, "2026": 0.3}},
+      "salt_floor": {"authority": ["i1040sca-2025-salt", "i1040sca-2026-salt", "pl-119-21-70120"], "by_year": {"2025": 10000, "2026": 10000}}
+    },
+    "steps": [
+      {"name": "salt_total_5d", "expr": "salt_income_or_sales_taxes + salt_real_estate_taxes + salt_personal_property_taxes", "line": "Schedule A, line 5d"},
+      {"name": "salt_magi", "expr": "agi + excluded_territory_income", "line": "Worksheet, lines 2-4"},
+      {"name": "salt_reduced_limit", "expr": "max(salt_applicable_limit - salt_phasedown_rate * max(0, salt_magi - (salt_threshold / 2 if filing_status == 'mfs' else salt_threshold)), salt_floor)", "line": "Worksheet, lines 1 and 5-9"},
+      {"name": "salt_deduction_phased", "expr": "salt_total_5d if salt_total_5d <= (salt_floor / 2 if filing_status == 'mfs' else salt_floor) else min(salt_total_5d, salt_reduced_limit / 2 if filing_status == 'mfs' else salt_reduced_limit)", "line": "Worksheet, line 10 (Schedule A, line 5e)", "note": "At or under $10,000 ($5,000 MFS) the worksheet is not needed; half the limit if married filing separately"}
+    ],
+    "outputs": ["salt_deduction_phased"]
+  },
+  {
+    "id": "fed.ind.schedule_a_mip",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Mortgage Insurance Premiums Deduction Worksheet (Schedule A line 8d, 2026)",
+    "jurisdiction": "US",
+    "years": [2026, 2026],
+    "authorities": ["i1040sca-2026-mip", "pl-119-21-70108"],
+    "forms": ["Schedule A (Form 1040), line 8d"],
+    "inputs": {
+      "mortgage_insurance_premiums": {"type": "money", "default": 0, "assumption": "No qualified mortgage insurance premiums", "description": "Premiums paid in the tax year for qualified mortgage insurance on a contract issued after December 31, 2006 (2026 Mortgage Insurance Premiums Deduction Worksheet line 1; Schedule A line 8d from 2026, no deduction for 2024 or 2025)"}
+    },
+    "params": {
+      "mip_threshold": {"authority": ["i1040sca-2026-mip"], "by_year": {"2026": {"mfs": 50000, "other": 100000}}},
+      "mip_step": {"authority": ["i1040sca-2026-mip"], "by_year": {"2026": {"mfs": 500, "other": 1000}}},
+      "mip_divisor": {"authority": ["i1040sca-2026-mip"], "by_year": {"2026": {"mfs": 5000, "other": 10000}}}
+    },
+    "steps": [
+      {"name": "mip_reduction_share", "expr": "min(1, ceil_to(max(0, agi - mip_threshold['mfs' if filing_status == 'mfs' else 'other']), mip_step['mfs' if filing_status == 'mfs' else 'other']) / mip_divisor['mfs' if filing_status == 'mfs' else 'other'])", "line": "Mortgage Insurance Premiums Deduction Worksheet, lines 2-5", "authority": ["i1040sca-2026-mip"]},
+      {"name": "mip_deduction", "expr": "mortgage_insurance_premiums - mortgage_insurance_premiums * mip_reduction_share", "line": "Worksheet, lines 6-7 (Schedule A, line 8d)"}
+    ],
+    "outputs": ["mip_deduction"]
+  },
+  {
+    "id": "fed.ind.schedule_a_overall_limit",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Itemized Deduction Worksheet: overall limitation on itemized deductions (Schedule A line 18, 2026)",
+    "jurisdiction": "US",
+    "years": [2026, 2026],
+    "authorities": ["i1040sca-2026-overall", "pl-119-21-70111"],
+    "forms": ["Schedule A (Form 1040), line 18"],
+    "notes": "The IRS worksheet multiplies by 5.4%; Pub. L. 119-21 §70111 says 2/37 (about 5.405%). IronTax follows the worksheet (an early-release draft, TODO 12.19).",
+    "params": {
+      "overall_threshold": {"authority": ["i1040sca-2026-overall", "pl-119-21-70111"], "by_year": {"2026": {"mfj": 768700, "qss": 768700, "hoh": 640600, "single": 640600, "mfs": 384350}}},
+      "overall_rate": {"authority": ["i1040sca-2026-overall"], "by_year": {"2026": 0.054}}
+    },
+    "steps": [
+      {"name": "overall_excess", "expr": "max(0, agi - qbi_deduction_line - schedule_1a_deduction_line - overall_threshold[filing_status])", "line": "Worksheet, lines 2-6"},
+      {"name": "schedule_a_overall_reduction", "expr": "overall_rate * min(schedule_a_before_overall_limit, overall_excess)", "line": "Worksheet, lines 7-8", "authority": ["i1040sca-2026-overall"]}
+    ],
+    "outputs": ["schedule_a_overall_reduction"]
+  },
+  {
+    "id": "fed.ind.schedule_a_total",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Total itemized deductions (Schedule A line 17; 2026 line 18)",
+    "jurisdiction": "US",
+    "years": [2024, 2026],
+    "authorities": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026"],
+    "forms": ["Schedule A (Form 1040), line 17 (2026: line 18)"],
+    "params": {
+      "form_has_overall_limit": {"authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "pl-119-21-70111"], "by_year": {"2024": false, "2025": false, "2026": true}}
+    },
+    "steps": [
+      {"name": "schedule_a_total", "expr": "schedule_a_before_overall_limit - (schedule_a_overall_reduction if form_has_overall_limit else 0)", "line": "Schedule A, line 17 (2026: line 18; Itemized Deduction Worksheet, line 9)", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "i1040sca-2026-overall"]}
+    ],
+    "outputs": ["schedule_a_total"]
   }
 ]

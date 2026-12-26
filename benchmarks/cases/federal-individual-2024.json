@@ -870,6 +870,78 @@
         ]
       },
       "notes": "A wage earner whose withholding and $4,000 of estimated payments exceed the tax (a refund is due), but whose estimated payments were not made in the required installments: the penalty can apply even with a refund. IronTax does not compute Form 2210 and must flag it."
+    },
+    {
+      "id": "schedule-a-lines-2024",
+      "category": "routine",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "single",
+        "wages": 120000,
+        "medical_dental_expenses": 12000,
+        "salt_income_or_sales_taxes": 8000,
+        "salt_real_estate_taxes": 6000,
+        "mortgage_interest_form_1098": 9000,
+        "gifts_by_cash_or_check": 3000
+      },
+      "expect": {
+        "values": {
+          "schedule_a_total": 25000,
+          "deduction": 25000,
+          "taxable_income": 95000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2024 Schedule A: line 2 = Form 1040 line 11 = 120,000; line 3 = 120,000 x 7.5% = 9,000; line 4 = 12,000 - 9,000 = 3,000. Line 5d = 8,000 + 6,000 = 14,000; line 5e = smaller of 14,000 or $10,000 = 10,000; line 7 = 10,000. Line 8e = 9,000; line 10 = 9,000. Line 14 = 3,000. Line 17 = 3,000 + 10,000 + 9,000 + 3,000 = 25,000, more than the 2024 single standard deduction of 14,600 (Rev. Proc. 2023-34), so Form 1040 line 12 = 25,000 and line 15 = 120,000 - 25,000 = 95,000."
+      }
+    },
+    {
+      "id": "schedule-a-mfs-salt-cap-2024",
+      "category": "routine",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "mfs",
+        "wages": 90000,
+        "salt_income_or_sales_taxes": 7000
+      },
+      "expect": {
+        "values": {
+          "schedule_a_total": 5000,
+          "deduction": 14600
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2024 Schedule A line 5e: the smaller of line 5d (7,000) or $5,000 if married filing separately = 5,000; line 17 = 5,000. The 2024 standard deduction for married filing separately is 14,600 (Rev. Proc. 2023-34), which is larger, so line 12 = 14,600."
+      }
+    },
+    {
+      "id": "schedule-a-charitable-limits-guard-2024",
+      "category": "unsupported",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "single",
+        "wages": 60000,
+        "gifts_other_than_cash": 15000,
+        "salt_income_or_sales_taxes": 4000,
+        "mortgage_interest_form_1098": 2000
+      },
+      "expect": {
+        "issues": [
+          "fed.ind.guard.schedule_a_charitable_limits"
+        ],
+        "classification_at_most": "uncertain"
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-i1040sca-2024",
+        "quote": [
+          "Limit on the amount you can deduct. See Pub. 526 to figure",
+          "Your gifts of capital gain property are more than 20% of"
+        ]
+      },
+      "notes": "Noncash gifts of 15,000 are more than 20% of AGI (12,000) and the filer itemizes (21,000 > 14,600): the Pub. 526 limits may apply, which IronTax does not compute."
     }
   ]
 }

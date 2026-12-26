@@ -720,5 +720,90 @@
     ],
     "verification": "verified",
     "notes": "Not computed by IronTax; guard fed.ind.guard.estimated_tax_penalty (TODO 12.13)."
+  },
+  {
+    "id": "f1040sa-2025",
+    "citation": "2025 Schedule A (Form 1040)",
+    "title": "Itemized Deductions, tax year 2025 (line structure)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f1040sa-2025",
+    "locator": "Lines 1-17",
+    "excerpts": [
+      "Multiply line 2 by 7.5% (0.075)",
+      "Subtract line 3 from line 1. If line 3 is more than line 1, enter -0-",
+      "d Add lines 5a through 5c",
+      "e Enter the smaller of line 5d or $40,000 ($20,000 if married filing separately). If Form 1040 or 1040-SR, line 11b is more than $500,000 ($250,000 if married filing separately), or if you completed Form 2555, Form 4563, or excluded income from Puerto Rico, see instructions",
+      "7 Add lines 5e and 6",
+      "e Add lines 8a through 8c",
+      "10 Add lines 8e and 9",
+      "14 Add lines 11 through 13",
+      "17 Add the amounts in the far right column for lines 4 through 16.",
+      "on Form 1040 or 1040-SR, line 12e"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1040sca-2025-salt",
+    "citation": "2025 Instructions for Schedule A, line 5e",
+    "title": "State and Local Tax Deduction Worksheet (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1040sca-2025",
+    "locator": "Line 5e; State and Local Tax Deduction Worksheet",
+    "excerpts": [
+      "but will not be reduced below $10,000",
+      "Yes. Enter $40,000",
+      "Enter any income from Puerto Rico that you excluded",
+      "Enter the amount from Form 4563, line 15",
+      "Enter $500,000 ($250,000 if married filing separately)",
+      "Multiply line 6 by 30% (0.30)",
+      "Enter the larger of the amount on line 8 or $10,000",
+      "State and local tax deduction. Enter the smaller of the amount on line 9 (half the amount on line 9 if married filing separately) or the amount from Schedule A, line 5d here and on Schedule A, line 5e"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1040sca-2025-limits",
+    "citation": "2025 Instructions for Schedule A, lines 8 and 11-12",
+    "title": "When the home mortgage interest and charitable contribution limits require Pub. 936 or Pub. 526",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1040sca-2025",
+    "locator": "Line 8, Limits on home mortgage interest; Gifts to Charity, Limit on the amount you can deduct",
+    "excerpts": [
+      "deduct home mortgage interest on up to $750,000 ($375,000 if",
+      "See Pub. 936 to figure your deduction if you have loans taken",
+      "Check the box on line 8 if you had one or more home",
+      "Your cash contributions or contributions of ordinary",
+      "income property are more than 30% of the amount on Form",
+      "Your gifts of capital gain property are more than 20% of",
+      "You gave gifts of property that increased in value or gave"
+    ],
+    "verification": "verified",
+    "notes": "The Pub. 936 and Pub. 526 computations are not modeled; guards fed.ind.guard.schedule_a_mortgage_limits and fed.ind.guard.schedule_a_charitable_limits flag them."
+  },
+  {
+    "id": "pl-119-21-70120",
+    "citation": "Pub. L. 119-21, §70120 (IRC §164(b)(6)-(7))",
+    "title": "Limitation on individual deductions for state and local taxes: applicable limitation amount and MAGI phasedown, from 2025",
+    "type": "statute",
+    "effective_from": "2025-01-01",
+    "source_id": "pl-119-21",
+    "locator": "Sec. 70120, 139 Stat. 169-170",
+    "excerpts": [
+      "the applicable limitation amount (half the applicable limitation amount in the case of a married individual filing a separate return)",
+      "calendar year 2025, $40,000,",
+      "in calendar year 2026, $40,400,",
+      "the applicable limitation amount shall be reduced by 30 percent of the excess (if any) of the taxpayer’s modified adjusted gross income over the threshold amount (half the threshold amount in the case of a married individual filing a separate return).",
+      "in the case of any taxable year beginning in calendar year 2025, $500,000,",
+      "in the case of any taxable year beginning in calendar year 2026, $505,000, and",
+      "The reduction under clause (i) shall not result in the applicable limitation amount being less than $10,000.",
+      "gross income’ means adjusted gross income increased by any amount excluded from gross income under section 911, 931, or 933."
+    ],
+    "verification": "verified"
   }
 ]

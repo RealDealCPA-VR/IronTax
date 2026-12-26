@@ -7,6 +7,9 @@ closures. There is no ``eval``. Allowed:
 * ``and`` / ``or`` / ``not``, conditional ``a if test else b``
 * names, number/string/bool literals, lists/tuples of literals, subscripts ``table[key]``
 * calls to the whitelisted functions in ``FUNCTIONS``
+* ``supplied(a, b, ...)``: true when the caller stated any of the named facts. Its arguments are
+  bare input names and are not evaluated; the resolver answers the query ``SUPPLIED + "a,b"``.
+  Used where stating a fact selects a computation (Schedule A line items instead of a total).
 
 Numbers are Decimal: a literal ``0.9235`` becomes ``Decimal('0.9235')`` from its source text.
 
@@ -25,6 +28,7 @@ from .errors import Abstain, ExprError, Missing
 from .money import ZERO, ceil_to_multiple, floor_to_multiple, round_half_up
 
 Resolver = Callable[[str], Any]
+SUPPLIED = "supplied:"
 Closure = Callable[[Resolver], Any]
 
 
@@ -304,6 +308,13 @@ def _compile(node: ast.AST, src: str, names: set[str]) -> Closure:
                 return container[k]
             raise ExprError(f"cannot index {type(container).__name__} in {src!r}")
         return subscript
+
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "supplied":
+        if node.keywords or not node.args or not all(isinstance(a, ast.Name) for a in node.args):
+            raise ExprError(f"supplied() takes one or more bare input names in {src!r}")
+        ids = [a.id for a in node.args]
+        names.update(ids)
+        return lambda r, key=SUPPLIED + ",".join(ids): r(key)
 
     if isinstance(node, ast.Call):
         if not isinstance(node.func, ast.Name) or node.func.id not in FUNCTIONS:
