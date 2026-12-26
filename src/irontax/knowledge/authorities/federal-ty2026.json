@@ -1824,5 +1824,86 @@
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "f8814-2026",
+    "citation": "Form 8814 (2026), Parts I and II",
+    "title": "Parents' election to report a child's interest and dividends (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f8814-2026-draft",
+    "locator": "Lines 1a-15",
+    "excerpts": [
+      "Add lines 1a, 2a, and 3. If the total is $2,700 or less, skip lines 5 through 12 and go to line 13. If the",
+      "total is $13,500 or more, do not file this form.",
+      "Part II Tax on the First $2,700 of Child’s Interest and Dividends",
+      "If both lines 2b and 3 are zero or blank, skip lines 7 through 10, enter -0- on line 11, and go to",
+      "Divide line 2b by line 4. Enter the result as a decimal (rounded to at least three",
+      "Divide line 3 by line 4. Enter the result as a decimal (rounded to at least three",
+      "Multiply line 6 by line 7.",
+      "Multiply line 6 by line 8.",
+      "Subtract line 11 from line 6. Include this amount in the total on Schedule 1 (Form 1040), line 8z.",
+      "Subtract line 13 from line 4. If the result is zero or less, enter -0-",
+      "Tax. Is the amount on line 14 less than $1,350?",
+      "No. Enter $135 here and see the Note below.",
+      "Yes. Multiply line 14 by 10% (0.10).",
+      "include the amount from line 15 in the tax you enter on"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i8814-2026",
+    "citation": "Instructions for Form 8814 (2026)",
+    "title": "Where the Form 8814 amounts go on the parent's return; NIIT (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i8814-2026-draft",
+    "locator": "How to make the election; Net Investment Income Tax; Lines 9 and 10",
+    "excerpts": [
+      "A separate Form 8814 must",
+      "1040-NR, lines 3a and 3b.",
+      "Line 10. Include this amount on Schedule D (Form 1040),",
+      "line 13; or Form 1040, 1040-SR, or 1040-NR, line 7a.",
+      "All income reported on line 12 is included in the parents’",
+      "All net investment income included on line 12 (except for",
+      "Alaska Permanent Fund dividends) is included in the"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i1040gi-2026-16",
+    "citation": "Form 1040 Instructions (2026), Line 16",
+    "title": "Taxes included in Form 1040 line 16 (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040gi-2026-draft-raw",
+    "locator": "Line 16, Tax",
+    "excerpts": [
+      "Include in the total on the entry space",
+      "on line 16 all of the following taxes that",
+      "• Tax from Form(s) 8814 (relating to"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "rp-2025-32-4.02",
+    "citation": "Rev. Proc. 2025-32, section 4.02",
+    "title": "Section 1(g)(7) parental election amounts for 2026",
+    "type": "revenue_procedure",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-rp-2025-32",
+    "locator": "Section 4.02",
+    "excerpts": [
+      "The same $1,350 amount is used for purposes of § 1(g)(7) to",
+      "for 2026 must be more than $1,350 but less than $13,500."
+    ],
+    "verification": "verified"
   }
 ]

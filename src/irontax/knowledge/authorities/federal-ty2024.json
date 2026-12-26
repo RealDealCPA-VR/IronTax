@@ -2014,5 +2014,68 @@
       "2555 allocable to your Foreign Earned Income"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f8814-2024",
+    "citation": "Form 8814 (2024), Parts I and II",
+    "title": "Parents' election to report a child's interest and dividends (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f8814-2024",
+    "locator": "Lines 1a-15",
+    "excerpts": [
+      "Add lines 1a, 2a, and 3. If the total is $2,600 or less, skip lines 5 through 12 and go to line 13. If the",
+      "total is $13,000 or more, do not file this form.",
+      "Part II Tax on the First $2,600 of Child’s Interest and Dividends",
+      "If both lines 2b and 3 are zero or blank, skip lines 7 through 10, enter -0- on line 11, and go to",
+      "Divide line 2b by line 4. Enter the result as a decimal (rounded to at least three",
+      "Divide line 3 by line 4. Enter the result as a decimal (rounded to at least three",
+      "Multiply line 6 by line 7.",
+      "Multiply line 6 by line 8.",
+      "Subtract line 11 from line 6. Include this amount in the total on Schedule 1 (Form 1040), line 8z.",
+      "Subtract line 13 from line 4. If the result is zero or less, enter -0-",
+      "Tax. Is the amount on line 14 less than $1,300?",
+      "No. Enter $130 here and see the Note below.",
+      "Yes. Multiply line 14 by 10% (0.10).",
+      "include the amount from line 15 in the tax you enter on"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i8814-2024",
+    "citation": "Instructions for Form 8814 (2024)",
+    "title": "Where the Form 8814 amounts go on the parent's return; NIIT (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i8814-2024",
+    "locator": "How to make the election; Net Investment Income Tax; Lines 9 and 10",
+    "excerpts": [
+      "A separate Form 8814 must",
+      "1040-NR, lines 3a and 3b.",
+      "Line 10. Include this amount on Schedule D (Form 1040),",
+      "or Form 1040, 1040-SR, or 1040-NR, line 7.",
+      "All income reported on line 12 is included in the parents’",
+      "All net investment income included on line 12 (except for",
+      "Alaska Permanent Fund dividends) is included in the"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1040gi-2024-16",
+    "citation": "Form 1040 Instructions (2024), Line 16",
+    "title": "Taxes included in Form 1040 line 16 (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1040gi-2024-raw",
+    "locator": "Line 16, Tax",
+    "excerpts": [
+      "Include in the total on the entry space on",
+      "line 16 all of the following taxes that ap-",
+      "• Tax from Form(s) 8814 (relating to"
+    ],
+    "verification": "verified"
   }
 ]

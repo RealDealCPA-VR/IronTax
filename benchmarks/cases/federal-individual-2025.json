@@ -752,6 +752,38 @@
    "facts": {"filing_status": "single", "wages": 150000, "files_form_2555": true},
    "expect": {"missing": ["form_2555_line45"]},
    "evidence": {"kind": "worked", "derivation": "With Form 2555 the exclusion (Form 2555 line 45) is entered on Schedule 1 line 8d and on Foreign Earned Income Tax Worksheet line 2a, so it is needed for income and tax."}
+  },
+  {
+   "id": "form-8814-child-dividends-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfj", "wages": 100000, "files_form_8814": true, "child_taxable_interest_8814": 1000, "child_ordinary_dividends_8814": 3000, "child_qualified_dividends_8814": 2000, "child_capital_gain_distributions_8814": 1000},
+   "expect": {"values": {"agi": 102300, "tax_line16": 7989, "total_tax": 7989}},
+   "evidence": {"kind": "worked", "derivation": "Form 8814 (2025): line 4 = 1,000 + 3,000 + 1,000 = 5,000; line 6 = 5,000 - 2,700 = 2,300; line 7 = 2,000 / 5,000 = 0.400; line 8 = 1,000 / 5,000 = 0.200; line 9 = 920 (Form 1040 lines 3a and 3b); line 10 = 460 (Form 1040 line 7); line 12 = 2,300 - 1,380 = 920 (Schedule 1 line 8z); line 14 = 5,000 - 1,350 = 3,650, not less than 1,350, so line 15 = 135. AGI 100,000 + 920 + 460 + 920 = 102,300; taxable income 102,300 - 31,500 = 70,800. QDCG worksheet: line 4 = 920 + 460 = 1,380; line 5 = 69,420; 0% up to 96,700, so lines 9 and 10 = 1,380 at 0%; line 22 = 2025 Tax Table, married filing jointly, 69,400-69,450 = 7,854. Line 16 = 7,854 + 135 = 7,989."}
+  },
+  {
+   "id": "form-8814-niit-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfj", "wages": 260000, "files_form_8814": true, "child_taxable_interest_8814": 1000, "child_ordinary_dividends_8814": 3000, "child_qualified_dividends_8814": 2000, "child_capital_gain_distributions_8814": 1000},
+   "expect": {"values": {"agi": 262300, "tax_line16": 41096.8, "niit": 87.4, "total_tax": 41274.2}},
+   "evidence": {"kind": "worked", "derivation": "Form 8814 (2025): line 4 = 1,000 + 3,000 + 1,000 = 5,000; line 6 = 5,000 - 2,700 = 2,300; line 7 = 2,000 / 5,000 = 0.400; line 8 = 1,000 / 5,000 = 0.200; line 9 = 920 (Form 1040 lines 3a and 3b); line 10 = 460 (Form 1040 line 7); line 12 = 2,300 - 1,380 = 920 (Schedule 1 line 8z); line 14 = 5,000 - 1,350 = 3,650, not less than 1,350, so line 15 = 135. AGI 262,300; taxable income 230,800. QDCG worksheet: 1,380 at 15% = 207; line 22 = 2025 Tax Computation Worksheet, married filing jointly, 229,420 x 24% - 14,306 = 40,754.80; tax 40,961.80; line 16 = 41,096.80. Form 8960: net investment income 920 + 460 + 920 = 2,300 (the Form 8814 instructions include line 12); MAGI 262,300 - 250,000 = 12,300; NIIT 2,300 x 3.8% = 87.40. Form 8959: (260,000 - 250,000) x 0.9% = 90. Total tax 41,096.80 + 87.40 + 90 = 41,274.20."}
+  },
+  {
+   "id": "form-8814-asks-child-income-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfj", "wages": 100000, "files_form_8814": true},
+   "expect": {"missing": ["child_ordinary_dividends_8814", "child_taxable_interest_8814"]},
+   "evidence": {"kind": "worked", "derivation": "Form 8814 lines 1a and 2a (the child's taxable interest and ordinary dividends) are needed for line 4."}
+  },
+  {
+   "id": "form-8814-over-limit-abstains-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "mfj", "wages": 100000, "files_form_8814": true, "child_taxable_interest_8814": 13500, "child_ordinary_dividends_8814": 0},
+   "expect": {"abstain": ["agi", "tax_line16"]},
+   "evidence": {"kind": "worked", "derivation": "Form 8814 (2025) line 4: if the total is $13,500 or more, do not file this form; the child must file a return."}
   }
  ]
 }

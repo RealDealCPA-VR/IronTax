@@ -53,7 +53,7 @@
   },
   {
     "id": "fed.ind.form_1040_line_18",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Tax before credits: Form 1040 lines 16-18",
@@ -63,7 +63,7 @@
     "forms": ["Form 1040, lines 16-18", "Schedule 2 (Form 1040), lines 1a and 3"],
     "notes": "Line 17 is Schedule 2 line 3: the excess advance premium tax credit repayment (computed) plus the alternative minimum tax (not computed; a coverage guard flags it). The credit limit worksheets start from line 18.",
     "steps": [
-      {"name": "tax_line18", "expr": "regular_tax + excess_aptc_repayment + amt", "line": "Form 1040, line 18", "authority": ["f8962-2024", "f8962-2025", "f8962-2026"]}
+      {"name": "tax_line18", "expr": "tax_line16 + excess_aptc_repayment + amt", "line": "Form 1040, line 18", "authority": ["f8962-2024", "f8962-2025", "f8962-2026"]}
     ],
     "outputs": ["tax_line18"]
   }

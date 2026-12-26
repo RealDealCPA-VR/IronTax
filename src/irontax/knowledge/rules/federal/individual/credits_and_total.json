@@ -330,7 +330,7 @@
   },
   {
     "id": "fed.ind.earned_income_credit",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Earned income credit (Form 1040 line 27; EIC Worksheets A and B)",
@@ -792,7 +792,7 @@
       },
       {
         "name": "eic_allowed",
-        "expr": "false if (eic_investment_income > eic_investment_limit or nonresident_alien or files_form_2555 or eic_barred) else (unsupported('Pub. 596 Worksheet 1 (investment income with rents, royalties, passive activities, Form 8814 or Form 4797) is not implemented') if eic_worksheet1_items else (eic_status_ok and every(eic_common_ok, eic_children > 0 or eic_no_child_ok)))",
+        "expr": "false if (eic_investment_income > eic_investment_limit or nonresident_alien or files_form_2555 or eic_barred) else (unsupported('Pub. 596 Worksheet 1 (investment income with rents, royalties, passive activities, Form 8814 or Form 4797) is not implemented') if (eic_worksheet1_items or files_form_8814) else (eic_status_ok and every(eic_common_ok, eic_children > 0 or eic_no_child_ok)))",
         "line": "Steps 1-4 (eligibility)",
         "authority": [
           "i1040gi-2024-eic",

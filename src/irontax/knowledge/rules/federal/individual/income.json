@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.income",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total income (Form 1040 line 9) for the supported income types",
@@ -94,6 +94,10 @@
       "form_2555_line45": {
         "type": "money",
         "description": "Form 2555 line 45 (yours and your spouse's on a joint return): the foreign earned income and housing exclusions, entered as a negative amount on Schedule 1 line 8d"
+      },
+      "net_long_term_capital_gain": {
+        "type": "money",
+        "description": "Schedule D line 15 (net long-term capital gain or loss) without the child's capital gain distributions from Form 8814 line 10; if Schedule D is not required, the capital gain distributions reported on Form 1040 line 7 (line 7a from 2025). Asked only when Form 1040 line 7 has a gain and Schedule D is not computed from its lines"
       }
     },
     "steps": [
@@ -104,7 +108,7 @@
       },
       {
         "name": "capital_gain_line7",
-        "expr": "schedule_d_form_1040_line7 if schedule_d_from_lines else (capital_gain_or_loss if capital_gain_or_loss >= -(capital_loss_limit['mfs'] if filing_status == 'mfs' else capital_loss_limit['other']) else unsupported('Form 1040 line 7 shows a capital loss larger than the IRC 1211(b) limit; enter the limited loss from Schedule D line 21'))",
+        "expr": "schedule_d_form_1040_line7 if schedule_d_from_lines else ((capital_gain_or_loss + form_8814_line10 if capital_gain_or_loss >= 0 or form_8814_line10 == 0 else unsupported('Form 8814 line 10 with a capital loss on Form 1040 line 7: state the Schedule D lines so the child\\'s capital gain distributions are netted on Schedule D line 13')) if capital_gain_or_loss >= -(capital_loss_limit['mfs'] if filing_status == 'mfs' else capital_loss_limit['other']) else unsupported('Form 1040 line 7 shows a capital loss larger than the IRC 1211(b) limit; enter the limited loss from Schedule D line 21'))",
         "line": "Form 1040, line 7 (line 7a from 2025)",
         "authority": [
           "f1040sd-2024",
@@ -113,12 +117,28 @@
           "irc-1211-b",
           "f1040sd-2024-parts",
           "f1040sd-2025-parts",
-          "f1040sd-2026-parts"
+          "f1040sd-2026-parts",
+          "i8814-2024",
+          "i8814-2025",
+          "i8814-2026"
+        ]
+      },
+      {
+        "name": "long_term_gain_line15",
+        "expr": "schedule_d_line15 if schedule_d_from_lines else form_8814_line10 + (net_long_term_capital_gain if capital_gain_or_loss != 0 else 0)",
+        "line": "Schedule D, line 15 (with Form 8814 line 10 on line 13)",
+        "authority": [
+          "f1040sd-2024",
+          "f1040sd-2025",
+          "f1040sd-2026",
+          "i8814-2024",
+          "i8814-2025",
+          "i8814-2026"
         ]
       },
       {
         "name": "additional_income",
-        "expr": "schedule_c_net_profit + other_income - (form_2555_line45 if files_form_2555 else 0)",
+        "expr": "schedule_c_net_profit + other_income + form_8814_line12 - (form_2555_line45 if files_form_2555 else 0)",
         "line": "Schedule 1, line 10 (line 8d: the Form 2555 exclusions, as a negative amount)",
         "authority": [
           "f1040s1-2024",
@@ -130,15 +150,38 @@
         ]
       },
       {
+        "name": "ordinary_dividends_line3b",
+        "expr": "ordinary_dividends + form_8814_line9",
+        "line": "Form 1040, line 3b (with Form 8814 line 9)",
+        "authority": [
+          "i8814-2024",
+          "i8814-2025",
+          "i8814-2026"
+        ]
+      },
+      {
+        "name": "qualified_dividends_line3a",
+        "expr": "qualified_dividends + form_8814_line9",
+        "line": "Form 1040, line 3a (with Form 8814 line 9)",
+        "authority": [
+          "i8814-2024",
+          "i8814-2025",
+          "i8814-2026"
+        ]
+      },
+      {
         "name": "income_before_ss",
-        "expr": "wages + dc_wages_added + taxable_interest + ordinary_dividends + retirement_taxable + capital_gain_line7 + additional_income",
+        "expr": "wages + dc_wages_added + taxable_interest + ordinary_dividends_line3b + retirement_taxable + capital_gain_line7 + additional_income",
         "line": "Form 1040, lines 1z, 2b, 3b, 4b, 5b, 7(a) and 8"
       }
     ],
     "outputs": [
       "income_before_ss",
       "capital_gain_line7",
-      "schedule_d_from_lines"
+      "schedule_d_from_lines",
+      "ordinary_dividends_line3b",
+      "qualified_dividends_line3a",
+      "long_term_gain_line15"
     ],
     "params": {
       "capital_loss_limit": {
@@ -211,7 +254,7 @@
   },
   {
     "id": "fed.ind.schedule_d",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule D (Form 1040): net short-term and long-term gain or loss, line 16, and the line 21 loss limit",
@@ -307,7 +350,7 @@
       },
       {
         "name": "schedule_d_line15",
-        "expr": "schedule_d_long_term_transactions + schedule_d_line11 + schedule_d_line12 + capital_gain_distributions - schedule_d_line14",
+        "expr": "schedule_d_long_term_transactions + schedule_d_line11 + schedule_d_line12 + capital_gain_distributions + form_8814_line10 - schedule_d_line14",
         "line": "Schedule D, line 15"
       },
       {

@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.regular_tax",
-    "version": "1.6.0",
+    "version": "1.7.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Regular income tax on taxable income (Form 1040 line 16)",
@@ -691,7 +691,7 @@
       },
       {
         "name": "qd_line3",
-        "expr": "0 if capital_gain_line7 <= 0 else max(0, min(schedule_d_line15 if schedule_d_from_lines else net_long_term_capital_gain, capital_gain_line7))",
+        "expr": "0 if capital_gain_line7 <= 0 else max(0, min(long_term_gain_line15, capital_gain_line7))",
         "line": "QD/CG worksheet, line 3",
         "authority": [
           "i1040gi-2024-qdcg",
@@ -704,7 +704,7 @@
       },
       {
         "name": "qd_line4",
-        "expr": "qualified_dividends + qd_line3",
+        "expr": "qualified_dividends_line3a + qd_line3",
         "line": "QD/CG worksheet, line 4",
         "authority": [
           "i1040gi-2024-qdcg",
@@ -859,7 +859,7 @@
       },
       {
         "name": "sd_l6",
-        "expr": "max(0, qualified_dividends - sd_l5)",
+        "expr": "max(0, qualified_dividends_line3a - sd_l5)",
         "line": "Schedule D Tax Worksheet, line 6"
       },
       {
@@ -1005,7 +1005,7 @@
       },
       {
         "name": "fe_qd",
-        "expr": "max(0, qualified_dividends - max(0, fe_cg_excess - qd_line3))",
+        "expr": "max(0, qualified_dividends_line3a - max(0, fe_cg_excess - qd_line3))",
         "line": "Footnote modification 2: QDCG worksheet line 2 reduced by the rest of the excess",
         "authority": [
           "i1040gi-2024-feitw",
@@ -1233,7 +1233,7 @@
       },
       {
         "name": "f8615_child_qd",
-        "expr": "qualified_dividends",
+        "expr": "qualified_dividends_line3a",
         "line": "Line 5 Worksheet, line 1 (the child's qualified dividends)",
         "authority": [
           "i8615-2024",
@@ -1744,10 +1744,6 @@
       "sdtw_line21"
     ],
     "inputs": {
-      "net_long_term_capital_gain": {
-        "type": "money",
-        "description": "Schedule D line 15 (net long-term capital gain or loss); if Schedule D is not required, the capital gain distributions reported on Form 1040 line 7 (line 7a from 2025). Not needed when Schedule D is computed from its lines"
-      },
       "schedule_d_line18_or_19": {
         "type": "bool",
         "default": false,
@@ -1835,7 +1831,7 @@
   },
   {
     "id": "fed.ind.regular_tax_check",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Independent recomputation of regular tax (challenge method)",
@@ -2786,7 +2782,7 @@
       },
       {
         "name": "check_net_capital_gain",
-        "expr": "max(0, (0 if capital_gain_line7 <= 0 else max(0, min(schedule_d_line15 if schedule_d_from_lines else net_long_term_capital_gain, capital_gain_line7))) - min(form_4952_line4g, form_4952_line4e))",
+        "expr": "max(0, (0 if capital_gain_line7 <= 0 else max(0, min(long_term_gain_line15, capital_gain_line7))) - min(form_4952_line4g, form_4952_line4e))",
         "authority": [
           "irc-1-h",
           "f1040sd-2024",
@@ -2797,7 +2793,7 @@
       },
       {
         "name": "check_qualified_dividends",
-        "expr": "max(0, qualified_dividends - max(0, form_4952_line4g - form_4952_line4e))",
+        "expr": "max(0, qualified_dividends_line3a - max(0, form_4952_line4g - form_4952_line4e))",
         "line": "IRC 1(h)(11)(D)(i): qualified dividends less the part taken as investment income"
       },
       {

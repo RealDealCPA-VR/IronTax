@@ -144,7 +144,7 @@
   },
   {
     "id": "fed.ind.qbi_form_8995",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Qualified business income deduction before the 2026 minimum: Form 8995, or Form 8995-A for one trade or business above the threshold",
@@ -187,7 +187,7 @@
       {"name": "qbi_a_line15", "expr": "0 if qbi_a_line2 <= 0 else max(min(qbi_a_line3, qbi_a_line10), qbi_a_line12)", "line": "Form 8995-A, lines 11-16", "authority": ["f8995a-2024", "f8995a-2025", "f8995a-2026"]},
       {"name": "qbi_component", "expr": "(qbi_a_line15 if qbi_8995a_applies else 0) if qbi_above_threshold else round_cents(qbi_line4 * 0.20)", "line": "Form 8995, line 5; Form 8995-A, line 27"},
       {"name": "qbi_reit_ptp_component", "expr": "round_cents(max(0, qualified_reit_ptp_income - reit_ptp_loss_carryforward) * 0.20)", "line": "Form 8995, lines 6-9; Form 8995-A, lines 28-31"},
-      {"name": "qbi_net_capital_gain", "expr": "qualified_dividends + (0 if capital_gain_line7 <= 0 else max(0, min(schedule_d_line15 if schedule_d_from_lines else net_long_term_capital_gain, capital_gain_line7)))", "line": "Form 8995, line 12; Form 8995-A, line 34", "authority": ["i8995-2024", "i8995-2025", "i8995-2026"]},
+      {"name": "qbi_net_capital_gain", "expr": "qualified_dividends_line3a + (0 if capital_gain_line7 <= 0 else max(0, min(long_term_gain_line15, capital_gain_line7)))", "line": "Form 8995, line 12; Form 8995-A, line 34", "authority": ["i8995-2024", "i8995-2025", "i8995-2026"]},
       {"name": "qbi_before_minimum", "expr": "min(qbi_component + qbi_reit_ptp_component, round_cents(max(0, qbi_taxable_income - qbi_net_capital_gain) * 0.20))", "line": "Form 8995, lines 10-15; Form 8995-A, lines 32-37"},
       {"name": "qbi_taken_into_account", "expr": "round_cents(qualified_business_income * qbi_applicable_percentage) if qbi_above_threshold else qualified_business_income", "line": "Qualified business income taken into account on the form (Schedule A (Form 8995-A), line 11, above the threshold)", "authority": ["f8995aa-2024", "f8995aa-2025", "f8995aa-2026", "i8995-2026"]},
       {"name": "qbi_loss_carryforward_next_year", "expr": "max(0, qbi_loss_carryforward - ((qualified_business_income * qbi_applicable_percentage) if qbi_above_threshold and qualified_business_income < 0 else qualified_business_income))", "line": "Form 8995, line 16 (2026: line 18), as a positive amount; above the threshold a specified service business loss counts only at its applicable percentage (Schedule A, line 11)", "authority": ["f8995-2024", "f8995-2025", "f8995-2026"]},

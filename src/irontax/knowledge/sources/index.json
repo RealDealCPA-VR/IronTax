@@ -1879,5 +1879,77 @@
   "text_sha256": "af56281a5248ccd2ca9256b3c87e60dd31a160ee1df4ed02a6b1e8a30753d742",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8814-2024",
+  "title": "Form 8814, Parents' Election To Report Child's Interest and Dividends (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/f8814--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "f30e9f6c1fcffd6594bf308b1dcaa295d5b88600ff73d2ceb5dd46cf6c6d255a",
+  "original_bytes": 76370,
+  "file": "irs-f8814-2024.txt",
+  "text_sha256": "14ea39d1605a0c36dc53fc1ee8cefccbef504a26a34035bb98dac6289db42604",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8814-2025",
+  "title": "Form 8814, Parents' Election To Report Child's Interest and Dividends (2025)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f8814.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "d88849a33a390cee07375ec41d9e6936607a45e387e5e56b5017e9e6c5a0ba9f",
+  "original_bytes": 76850,
+  "file": "irs-f8814-2025.txt",
+  "text_sha256": "79ab36a490fa9af5c49b6e71c66b79e503b7873d93337eb2c8c96351f9a4b117",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8814-2026-draft",
+  "title": "Form 8814, Parents' Election To Report Child's Interest and Dividends (2026-draft)",
+  "url": "https://www.irs.gov/pub/irs-dft/f8814--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "4ba275126e96f31984373285c48e53fad3c82aa8f01e0f72100f7cff962dae0d",
+  "original_bytes": 201334,
+  "file": "irs-f8814-2026-draft.txt",
+  "text_sha256": "97361824a67a8240a918fcfd25d38c0cd732d10a5ece75bf72d0d08cdf75f3ee",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8814-2024",
+  "title": "Instructions for Form 8814 (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i8814--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "e781f8e72f8ae877059312c59ba770d35640ecc66e3e2d2738016ad44c2493da",
+  "original_bytes": 154277,
+  "file": "irs-i8814-2024.txt",
+  "text_sha256": "0dc84f186eb3e801dafa2793d8bcb72e25494f9ce13e71c1cbf0d2e6c878bb78",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8814-2025",
+  "title": "Instructions for Form 8814 (2025)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i8814.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "2a2ec11f8a81248b96c6cab98e8867792e395b515362b23ed6acff6bcc209cc6",
+  "original_bytes": 159244,
+  "file": "irs-i8814-2025.txt",
+  "text_sha256": "ecf45814d788b45c3ab8a4c5c6f1eaed7eadb56b18ccfe87b3eb4fdb197f856d",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8814-2026-draft",
+  "title": "Instructions for Form 8814 (2026-draft)",
+  "url": "https://www.irs.gov/pub/irs-dft/i8814--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "66431f1f4588c1195fbca28f35cec7c9659d2a68eccf98afac62e8729362233d",
+  "original_bytes": 270557,
+  "file": "irs-i8814-2026-draft.txt",
+  "text_sha256": "6b144b430173f6afc563ddc4058a39d04ddb6d54f9bee5b4079bb8c65f206756",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

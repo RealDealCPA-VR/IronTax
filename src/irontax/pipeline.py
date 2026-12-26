@@ -258,8 +258,9 @@ def _challenges(kb, year, facts, result: Result) -> list[dict]:
     out = []
     if "regular_tax" in v and "taxable_income" in v:
         chk = Evaluation(kb.registry, year, facts).run(
-            ["regular_tax_check", "check_method", "tax_on_taxable_income", "uses_tax_table", "tax_method"], guards=False)
-        for k in ("tax_on_taxable_income", "uses_tax_table", "tax_method"):
+            ["regular_tax_check", "check_method", "tax_on_taxable_income", "uses_tax_table", "tax_method",
+             "tax_before_credits"], guards=False)
+        for k in ("tax_on_taxable_income", "uses_tax_table", "tax_method", "tax_before_credits"):
             if k in chk.values:
                 v.setdefault(k, chk.values[k])
         # Form 8615 and the Foreign Earned Income Tax Worksheet figure line 16 at another rate on purpose: the
@@ -276,8 +277,8 @@ def _challenges(kb, year, facts, result: Result) -> list[dict]:
         ("total-tax-nonnegative", ["total_tax"], lambda: v["total_tax"] >= 0, "total tax is not negative"),
         ("refund-or-balance", ["refund", "amount_owed"], lambda: not (v["refund"] > 0 and v["amount_owed"] > 0),
          "a return cannot show both a refund and a balance due"),
-        ("credit-limited-by-tax", ["ctc_odc_nonrefundable"], lambda: v["ctc_odc_nonrefundable"] <= v["regular_tax"],
-         "nonrefundable child credits do not exceed the tax"),
+        ("credit-limited-by-tax", ["ctc_odc_nonrefundable"], lambda: v["ctc_odc_nonrefundable"] <= v["tax_before_credits"],
+         "nonrefundable child credits do not exceed the tax on Form 1040 line 18"),
         ("preferential-not-above-ordinary", ["regular_tax"],
          lambda: v["regular_tax"] <= v["tax_on_taxable_income"] if v.get("tax_method") not in OTHER_RATE_METHODS else True,
          "line 16 does not exceed the tax on all taxable income as ordinary income"),

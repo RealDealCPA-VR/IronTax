@@ -590,6 +590,24 @@
         "foreign earned income tax worksheet",
         "expat"
       ]
+    },
+    {
+      "id": "fed.ind.form_8814",
+      "title": "Parents' election to report a child's interest and dividends (Form 8814)",
+      "trigger": "files_form_8814",
+      "targets": [
+        "agi",
+        "tax_line16",
+        "total_tax",
+        "niit"
+      ],
+      "keywords": [
+        "form 8814",
+        "child's interest",
+        "child's dividends",
+        "parents' election",
+        "kiddie tax election"
+      ]
     }
   ],
   "conflicts": [

@@ -1460,6 +1460,28 @@
         "kind": "worked",
         "derivation": "AGI 140,000 - 126,500 = 13,500, less the 14,600 standard deduction: taxable income 0. The worksheet caution: if Form 1040 line 15 is zero, don't complete the worksheet; the tax is 0."
       }
+    },
+    {
+      "id": "form-8814-interest-only-2024",
+      "category": "edge",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "single",
+        "wages": 60000,
+        "files_form_8814": true,
+        "child_taxable_interest_8814": 2000,
+        "child_ordinary_dividends_8814": 0
+      },
+      "expect": {
+        "values": {
+          "agi": 60000,
+          "tax_line16": 5289
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8814 (2024): line 4 = 2,000, not over 2,600, so lines 5-12 are skipped and nothing is added to income; line 14 = 2,000 - 1,300 = 700; line 15 = 700 x 10% = 70. Taxable income 60,000 - 14,600 = 45,400; 2024 Tax Table, single, 45,400-45,450 = 5,219. Line 16 = 5,289."
+      }
     }
   ]
 }
