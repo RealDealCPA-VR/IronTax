@@ -1209,6 +1209,52 @@
         "kind": "worked",
         "derivation": "With marketplace coverage, Form 8962 needs the tax family size (line 1) and the Form 1095-A line 33 amounts (columns A, B and C); IronTax must ask for them."
       }
+    },
+    {
+      "id": "missed-rmd-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 60000,
+        "ira_distributions": 4000,
+        "ira_taxable_amount": 4000,
+        "rmd_required_corrected": 5000,
+        "rmd_required_other": 10000,
+        "rmd_distributed_other": 4000
+      },
+      "expect": {
+        "values": {
+          "retirement_additional_tax": 2000,
+          "total_tax": 7503
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 5329 (2026 draft) Part IX: line 54a = (5,000 - 0) x 10% = 500 (corrected in the window); line 54b = (10,000 - 4,000) x 25% = 1,500; line 55 = 2,000 (Schedule 2 line 5). Tax on 47,900 (64,000 - 16,100), Tax Table row 47,900-47,950 single = 5,503 (irs-i1040gi-2026-draft-raw). Total tax 7,503."
+      }
+    },
+    {
+      "id": "missed-rmd-waiver-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 60000,
+        "rmd_required_corrected": 5000,
+        "rmd_required_other": 10000,
+        "rmd_distributed_other": 4000,
+        "rmd_waiver_requested": 6000
+      },
+      "expect": {
+        "values": {
+          "retirement_additional_tax": 1250
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 5329 (2026 draft) Part IX with a reasonable-cause waiver of 6,000 (i5329, Waiver of tax): 5,000 waived on line 54a, which becomes 0; 1,000 on line 54b: (6,000 - 1,000) x 25% = 1,250; line 55 = 1,250."
+      }
     }
   ]
 }

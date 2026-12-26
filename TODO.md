@@ -178,6 +178,8 @@ Global acceptance rules (apply to every task):
   separately; Form 8962 Parts IV-V, amounts that change by month, a filer who can be claimed as a dependent, social
   security benefits until 12.11, and the 2026 income-based special enrollment period)
 - [ ] 12.10 Retirement: IRA deduction phaseouts, SEP/SIMPLE/solo 401(k), RMDs, early-distribution penalty
+  (done: lines 4a-5b, Form 5329 Part I early-distribution tax and Part IX missed-RMD tax. Still open: the IRA
+  deduction worksheet and the self-employed SEP/SIMPLE/solo 401(k) deduction)
 - [ ] 12.11 Social Security benefits taxability worksheet
 - [ ] 12.12 AMT (Form 6251)
 - [ ] 12.13 Estimated tax penalty (Form 2210) and safe harbors
@@ -198,6 +200,8 @@ Global acceptance rules (apply to every task):
 - [x] 12.21 Schedule D Tax Worksheet: 28% rate gain (collectibles, §1202 exclusion) and unrecaptured section 1250 gain
   worksheets, and the Form 4952 line 4g election
   (lines 9-12 of the §1250 worksheet come from Form 4797/6252, which 13.2 will prepare: until then they are inputs)
+- [ ] 12.22 Form 8606 (nondeductible IRA basis, Roth distributions and conversions), the Simplified Method Worksheet for
+  pensions, and Form 5329 Parts II-VIII (education and ABLE distributions, excess contributions) — guards flag them
 
 ## Phase 13 — Business, entity, and property coverage
 
@@ -345,3 +349,8 @@ Global acceptance rules (apply to every task):
   payment (Table 5 cap in 2024–2025; in full, and no PTC above 400%, from 2026) to Schedule 2 line 1a. New
   `fed.ind.form_1040_line_18` carries it into line 18, which the credit limit worksheets now start from. The PTC
   guard is gone. 153/153 benchmark cases; 341 tests pass.
+- **2026-12-26 (retirement distributions):** 12.10, first part. Form 1040 lines 4a-5b (taxable amounts from Form 1099-R,
+  asked when there is a distribution) and Form 5329 Part I (10%, 25% for a SIMPLE IRA within 2 years) and Part IX
+  (10% / 25% of the shortfall, less a reasonable-cause waiver) into Schedule 2 line 8 (2026: line 5). The old
+  retirement guard is replaced by two narrower guards (Form 8606 / Simplified Method basis; Form 5329 Parts II-VIII),
+  tracked as new item 12.22. 159/159 benchmark cases; 349 tests pass.

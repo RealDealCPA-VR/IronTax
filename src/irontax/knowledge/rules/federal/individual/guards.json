@@ -94,7 +94,7 @@
     ]
   },
   {
-    "id": "fed.ind.guard.retirement_distributions",
+    "id": "fed.ind.guard.retirement_basis",
     "version": "1.0.0",
     "status": "validated",
     "kind": "guard",
@@ -103,27 +103,64 @@
       2024,
       2026
     ],
-    "title": "Retirement distributions received",
+    "title": "Basis in IRAs or after-tax contributions to a pension (Form 8606, Simplified Method)",
     "authorities": [
       "irc-72",
-      "f1040-2024",
-      "f1040-2025",
-      "f1040-2026"
+      "f1040-2024-retirement",
+      "f1040-2025-retirement",
+      "f1040-2026-retirement"
     ],
     "inputs": {
-      "retirement_distributions": {
-        "type": "money",
-        "default": 0,
-        "assumption": "No IRA, pension or annuity distributions (Forms 1099-R)",
-        "description": "Form 1040 lines 4a and 5a"
+      "ira_basis_form_8606": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No basis in traditional, SEP or SIMPLE IRAs and no Roth IRA distribution or conversion (no Form 8606)",
+        "description": "You have basis in traditional, SEP or SIMPLE IRAs (nondeductible contributions), or took a Roth IRA distribution or made a conversion (Form 8606)"
+      },
+      "pension_after_tax_contributions": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No after-tax contributions to the pension or annuity (no Simplified Method)",
+        "description": "The pension or annuity has after-tax contributions you recover tax-free (Simplified Method Worksheet or General Rule)"
       }
     },
-    "condition": "retirement_distributions > 0",
-    "provision": "Taxable IRA/pension distributions and early-distribution tax (Form 1040 lines 4b, 5b; Form 5329)",
-    "message": "Taxable amounts and any additional tax are not computed or included.",
-    "todo": "12.10",
+    "condition": "(ira_basis_form_8606 and ira_distributions > 0) or (pension_after_tax_contributions and pensions_annuities > 0)",
+    "provision": "Nontaxable part of IRA and pension distributions (Form 8606; Simplified Method Worksheet)",
+    "message": "IronTax uses the taxable amounts you entered on lines 4b and 5b; Form 8606 and the Simplified Method Worksheet are not computed, so check those amounts against them.",
+    "todo": "12.22",
     "affects": [
-      "total_income",
+      "total_income"
+    ]
+  },
+  {
+    "id": "fed.ind.guard.form_5329_other_parts",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Form 5329 Parts II-VIII (education and ABLE distributions, excess contributions)",
+    "authorities": [
+      "f5329-2024",
+      "f5329-2025",
+      "f5329-2026"
+    ],
+    "inputs": {
+      "form_5329_other_parts": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No taxable Coverdell, QTP or ABLE distributions and no excess contributions to IRAs, Coverdell ESAs, Archer MSAs, HSAs or ABLE accounts (Form 5329 Parts II-VIII)",
+        "description": "A taxable distribution from a Coverdell ESA, QTP or ABLE account, or excess contributions to a traditional or Roth IRA, Coverdell ESA, Archer MSA, HSA or ABLE account (Form 5329 Parts II-VIII)"
+      }
+    },
+    "condition": "form_5329_other_parts",
+    "provision": "Form 5329 Parts II-VIII",
+    "message": "The 10% tax on education and ABLE distributions and the 6% taxes on excess contributions are not computed.",
+    "todo": "12.22",
+    "affects": [
       "total_tax"
     ]
   },

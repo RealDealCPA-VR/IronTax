@@ -1269,6 +1269,30 @@
         "kind": "worked",
         "derivation": "Form 8962 (2024): married filing separately without Exception 2, so no PTC; only column (f) is completed (line 11 instructions). Line 5 = 40,000 / 14,580 = 274; line 24 = 0; line 25 = 2,500; line 27 = 2,500; line 28 = 1,900 (Table 5, at least 200 but less than 300, any other filing status); line 29 = 1,900."
       }
+    },
+    {
+      "id": "early-pension-distribution-with-exception-2024",
+      "category": "edge",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 50000,
+        "pensions_annuities": 20000,
+        "pensions_taxable_amount": 18000,
+        "early_distributions": 18000,
+        "early_distribution_exceptions": 8000
+      },
+      "expect": {
+        "values": {
+          "agi": 68000,
+          "retirement_additional_tax": 1000,
+          "total_tax": 5195
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 1040 (2024) line 5b = 18,000, so total income = AGI = 68,000. Form 5329 line 1 = 18,000; line 2 = 8,000; line 3 = 10,000; line 4 = 10% = 1,000 (Schedule 2 line 8). Tax on 38,800 (68,000 - 29,200), Tax Table row 38,800-38,850 married filing jointly = 4,195 (irs-i1040gi-2024-raw). Total tax 4,195 + 1,000 = 5,195."
+      }
     }
   ]
 }

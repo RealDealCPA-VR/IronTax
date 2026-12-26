@@ -1546,5 +1546,77 @@
   "text_sha256": "94eadf1591864900c096e0f0765b1ed27f49372daf25b9cc376b87aec4e6ceaf",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f5329-2024",
+  "title": "2024 Form 5329, Additional Taxes on Qualified Plans (Including IRAs) and Other Tax-Favored Accounts",
+  "url": "https://www.irs.gov/pub/irs-prior/f5329--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "a8cdaadfc77f9f96fca83419682dbb070bc854a0a8785cc230d1a74a293aa74c",
+  "original_bytes": 110313,
+  "file": "irs-f5329-2024.txt",
+  "text_sha256": "86d64a425e53bf56416e1d343c2e0cbca61fbdb094cd2291e128836d50ffd73d",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i5329-2024",
+  "title": "2024 Instructions for Form 5329",
+  "url": "https://www.irs.gov/pub/irs-prior/i5329--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "5523f4a2657b062eeefbe9f1b0a1ca557be5f6090092920ec504f9e5165bd060",
+  "original_bytes": 225093,
+  "file": "irs-i5329-2024.txt",
+  "text_sha256": "2f5595f9222895abbe5b51e784d09c74a1fb84b280451d95d71011fc75b4dc6f",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f5329-2025",
+  "title": "2025 Form 5329, Additional Taxes on Qualified Plans (Including IRAs) and Other Tax-Favored Accounts",
+  "url": "https://www.irs.gov/pub/irs-prior/f5329--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "2ad77023aebb280c90e4083c29c931b4f0fc9fc6264183e812d2361ba7e916bb",
+  "original_bytes": 111659,
+  "file": "irs-f5329-2025.txt",
+  "text_sha256": "c39309a9ac6a7b3a5ec00d2a268faaf27744491ea306832062399b19b2cb90c0",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i5329-2025",
+  "title": "2025 Instructions for Form 5329",
+  "url": "https://www.irs.gov/pub/irs-prior/i5329--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "aec3d325edb26a0d20d3b81030feb97cf62ecc97fa90c9abd91d83dd22749146",
+  "original_bytes": 226385,
+  "file": "irs-i5329-2025.txt",
+  "text_sha256": "d51504d5820067c6cedc97fc51169cf9f46a16cbfec538acc6ed7846a7c248c5",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f5329-2026-draft",
+  "title": "2026 Form 5329 (IRS early-release DRAFT, not for filing)",
+  "url": "https://www.irs.gov/pub/irs-dft/f5329--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "f8822ccc8d14eca9424255d3b9606a8c210143ad8a317018f50222d03740edbe",
+  "original_bytes": 234168,
+  "file": "irs-f5329-2026-draft.txt",
+  "text_sha256": "b065864602b1d73a643ba98909efac4c122f15e448db92220f19c9ffeba5b8b6",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i5329-2026-draft",
+  "title": "2026 Instructions for Form 5329 (IRS early-release DRAFT, not for filing)",
+  "url": "https://www.irs.gov/pub/irs-dft/i5329--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "ab42258bd93b9be6ef504e0c33db8c3d919830d9a0fe9262f5ac0aa1c1244c9c",
+  "original_bytes": 434876,
+  "file": "irs-i5329-2026-draft.txt",
+  "text_sha256": "599bfb6e9cdd30d1457f21535d1e134045956421a976d6d6473cd82bba9fbf83",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

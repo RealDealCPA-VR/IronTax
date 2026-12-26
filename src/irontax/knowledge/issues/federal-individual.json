@@ -432,6 +432,33 @@
         "obamacare",
         "8962"
       ]
+    },
+    {
+      "id": "fed.ind.retirement_distributions",
+      "title": "Retirement distributions and Form 5329 additional taxes",
+      "trigger": [
+        "ira_distributions > 0",
+        "pensions_annuities > 0",
+        "early_distributions > 0",
+        "rmd_required_corrected > 0",
+        "rmd_required_other > 0"
+      ],
+      "targets": [
+        "retirement_taxable",
+        "retirement_additional_tax",
+        "agi",
+        "total_tax"
+      ],
+      "keywords": [
+        "ira distribution",
+        "1099-r",
+        "pension",
+        "annuity",
+        "early distribution",
+        "5329",
+        "required minimum distribution",
+        "rmd"
+      ]
     }
   ],
   "conflicts": [

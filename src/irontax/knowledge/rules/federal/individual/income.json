@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.income",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total income (Form 1040 line 9) for the supported income types",
@@ -36,7 +36,7 @@
       "Schedule C books and records: gross receipts and substantiation of each expense",
       "Forms 1099-B and Form 8949 / Schedule D for capital gains and losses"
     ],
-    "notes": "Lines 4b-6b (IRA/pension distributions, social security) are not computed; coverage guards flag them. Line 7 is taken as entered on Form 1040; Schedule D and Form 8949 are not prepared.",
+    "notes": "Lines 4b and 5b come from fed.ind.retirement_income; line 6b (social security) is not computed and a coverage guard flags it. Line 7 is taken as entered on Form 1040; Schedule D and Form 8949 are not prepared.",
     "inputs": {
       "filing_status": {
         "type": "enum",
@@ -124,7 +124,7 @@
       },
       {
         "name": "total_income",
-        "expr": "wages + dc_wages_added + taxable_interest + ordinary_dividends + capital_gain_line7 + additional_income",
+        "expr": "wages + dc_wages_added + taxable_interest + ordinary_dividends + retirement_taxable + capital_gain_line7 + additional_income",
         "line": "Form 1040, line 9",
         "authority": [
           "f1040-2024",

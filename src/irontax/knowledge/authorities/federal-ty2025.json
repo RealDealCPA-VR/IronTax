@@ -1410,5 +1410,69 @@
       "400 . . . . . . . . . . . . . . . . . $1,625 $3,250"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f5329-2025",
+    "citation": "2025 Form 5329",
+    "title": "Additional tax on early distributions (Part I) and on excess accumulation (Part IX) (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f5329-2025",
+    "locator": "Parts I and IX",
+    "excerpts": [
+      "1 Early distributions includible in income (see instructions).",
+      "3 Amount subject to additional tax. Subtract line 2 from line 1",
+      "Enter 10% (0.10) of line 3.",
+      "include 25% of that amount on line 4 instead of 10%.",
+      "Subtract line 53a from line 52a and multiply the result by 10% (0.10). If zero or less, enter -0-",
+      "Subtract line 53b from line 52b and multiply the result by 25% (0.25). If zero or less, enter -0-"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i5329-2025",
+    "citation": "2025 Instructions for Form 5329",
+    "title": "SIMPLE IRA 25% rate (line 4) and waiver of the excess accumulation tax (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i5329-2025",
+    "locator": "Line 4; Part IX, Waiver of tax for reasonable cause",
+    "excerpts": [
+      "SIMPLE IRA plan, you must multiply that amount by 25% instead",
+      "in parentheses on the dotted line next to line(s) 54a and/or",
+      "shortfall you figured without regard to the waiver, and enter"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f1040-2025-retirement",
+    "citation": "2025 Form 1040, lines 4a-5b",
+    "title": "IRA distributions and pensions and annuities (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f1040-2025",
+    "locator": "Lines 4a-5b",
+    "excerpts": [
+      "4a IRA distributions",
+      "5a Pensions and annuities"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f1040s2-2025-5329",
+    "citation": "2025 Schedule 2 (Form 1040)",
+    "title": "Additional tax on IRAs or other tax-favored accounts (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f1040s2-2025",
+    "locator": "Line 8",
+    "excerpts": [
+      "8 Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required."
+    ],
+    "verification": "verified"
   }
 ]
