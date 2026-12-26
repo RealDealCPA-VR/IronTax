@@ -685,7 +685,7 @@
    "id": "kiddie-tax-parent-mfj-2025",
    "category": "edge",
    "tax_year": 2025,
-   "facts": {"filing_status": "single", "can_be_claimed_as_dependent": true, "taxable_interest": 10000, "files_form_8615": true, "child_unearned_income_8615": 10000, "parent_filing_status_8615": "mfj", "parent_taxable_income_8615": 150000, "parent_preferential_8615": false},
+   "facts": {"filing_status": "single", "can_be_claimed_as_dependent": true, "taxable_interest": 10000, "files_form_8615": true, "child_unearned_income_8615": 10000, "parent_filing_status_8615": "mfj", "parent_taxable_income_8615": 150000, "parent_qualified_dividends_8615": 0, "parent_net_capital_gain_8615": 0},
    "expect": {"values": {"regular_tax": 1742, "total_tax": 1742}},
    "evidence": {"kind": "worked", "derivation": "Child (2025, single dependent, interest 10,000, no earned income): standard deduction 1,350 (dependent minimum); taxable income 8,650. Form 8615 (2025): line 1 = 10,000 (AGI); line 2 = 2,700; line 3 = 7,300; line 4 = 8,650; line 5 = 7,300. Line 6 = 150,000; line 8 = 157,300; line 9 = 2025 Tax Computation Worksheet, married filing jointly, 157,300 x 22% - 10,172 = 24,434; line 10 = 150,000 x 22% - 10,172 = 22,828; line 11 = line 13 = 1,606. Line 14 = 1,350; line 15 = Tax Table single 1,350-1,375 = 136; line 16 = 1,742. Line 17 = Tax Table single 8,650-8,700 = 868. Line 18 = 1,742."}
   },
@@ -693,7 +693,7 @@
    "id": "kiddie-tax-other-children-2025",
    "category": "edge",
    "tax_year": 2025,
-   "facts": {"filing_status": "single", "can_be_claimed_as_dependent": true, "taxable_interest": 10000, "files_form_8615": true, "child_unearned_income_8615": 10000, "parent_filing_status_8615": "mfj", "parent_taxable_income_8615": 150000, "parent_preferential_8615": false, "other_children_net_unearned_8615": 5000},
+   "facts": {"filing_status": "single", "can_be_claimed_as_dependent": true, "taxable_interest": 10000, "files_form_8615": true, "child_unearned_income_8615": 10000, "parent_filing_status_8615": "mfj", "parent_taxable_income_8615": 150000, "parent_qualified_dividends_8615": 0, "parent_net_capital_gain_8615": 0, "other_children_net_unearned_8615": 5000, "other_children_qd_8615": 0, "other_children_ncg_8615": 0},
    "expect": {"values": {"regular_tax": 1740.66, "total_tax": 1740.66}},
    "evidence": {"kind": "worked", "derivation": "Child (2025, single dependent, interest 10,000, no earned income): standard deduction 1,350 (dependent minimum); taxable income 8,650. Form 8615 (2025): line 1 = 10,000 (AGI); line 2 = 2,700; line 3 = 7,300; line 4 = 8,650; line 5 = 7,300. Line 6 = 150,000; line 7 = 5,000; line 8 = 162,300; line 9 = 162,300 x 22% - 10,172 = 25,534; line 10 = 22,828; line 11 = 2,706; line 12a = 12,300; line 12b = 7,300 / 12,300 = 0.593 (three places); line 13 = 2,706 x 0.593 = 1,604.66. Line 15 = 136; line 16 = 1,740.66; line 17 = 868; line 18 = 1,740.66."}
   },
@@ -702,16 +702,32 @@
    "category": "edge",
    "tax_year": 2025,
    "facts": {"filing_status": "single", "can_be_claimed_as_dependent": true, "taxable_interest": 10000, "files_form_8615": true, "child_unearned_income_8615": 10000},
-   "expect": {"missing": ["parent_filing_status_8615", "parent_preferential_8615", "parent_taxable_income_8615"]},
-   "evidence": {"kind": "worked", "derivation": "Child (2025, single dependent, interest 10,000, no earned income): standard deduction 1,350 (dependent minimum); taxable income 8,650. Form 8615 (2025): line 1 = 10,000 (AGI); line 2 = 2,700; line 3 = 7,300; line 4 = 8,650; line 5 = 7,300. Line 5 is more than zero, so Part II needs the parent's filing status (line C) and taxable income (line 6), and whether line 8 includes net capital gain or qualified dividends (line 9 instructions)."}
+   "expect": {"missing": ["parent_filing_status_8615", "parent_net_capital_gain_8615", "parent_qualified_dividends_8615", "parent_taxable_income_8615"]},
+   "evidence": {"kind": "worked", "derivation": "Child (2025, single dependent, interest 10,000, no earned income): standard deduction 1,350 (dependent minimum); taxable income 8,650. Form 8615 (2025): line 1 = 10,000 (AGI); line 2 = 2,700; line 3 = 7,300; line 4 = 8,650; line 5 = 7,300. Line 5 is more than zero, so Part II needs the parent's filing status (line C) and taxable income (line 6), and the parent's qualified dividends and net capital gain, which line 8 includes in full (line 8 instructions)."}
   },
   {
-   "id": "kiddie-tax-parent-capital-gain-abstains-2025",
+   "id": "kiddie-tax-parent-schedule-j-abstains-2025",
    "category": "edge",
    "tax_year": 2025,
-   "facts": {"filing_status": "single", "can_be_claimed_as_dependent": true, "taxable_interest": 10000, "files_form_8615": true, "child_unearned_income_8615": 10000, "parent_filing_status_8615": "mfj", "parent_taxable_income_8615": 150000, "parent_preferential_8615": true},
+   "facts": {"filing_status": "single", "can_be_claimed_as_dependent": true, "taxable_interest": 10000, "files_form_8615": true, "child_unearned_income_8615": 10000, "parent_filing_status_8615": "mfj", "parent_taxable_income_8615": 150000, "parent_qualified_dividends_8615": 0, "parent_net_capital_gain_8615": 0, "parent_special_tax_8615": true},
    "expect": {"abstain": ["regular_tax", "total_tax"]},
-   "evidence": {"kind": "worked", "derivation": "Form 8615 line 9 instructions: when line 8 includes net capital gain or qualified dividends the Qualified Dividends and Capital Gain Tax Worksheet (or Schedule D Tax Worksheet) is used with the Form 8615 modifications, which IronTax does not implement."}
+   "evidence": {"kind": "worked", "derivation": "Form 8615 line 9 instructions: when the parent's tax uses Schedule J (or the Schedule D Tax Worksheet or the Foreign Earned Income Tax Worksheet), line 9 is figured with it, which IronTax does not implement."}
+  },
+  {
+   "id": "kiddie-tax-qualified-dividends-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "can_be_claimed_as_dependent": true, "ordinary_dividends": 10000, "qualified_dividends": 10000, "files_form_8615": true, "child_unearned_income_8615": 10000, "parent_filing_status_8615": "mfj", "parent_taxable_income_8615": 150000, "parent_qualified_dividends_8615": 0, "parent_net_capital_gain_8615": 0},
+   "expect": {"values": {"regular_tax": 1095, "total_tax": 1095}},
+   "evidence": {"kind": "worked", "derivation": "Child (2025, single dependent, qualified dividends 10,000): standard deduction 1,350; taxable income 8,650. Form 8615 (2025): line 2 = 2,700. Line 3 = 7,300; line 5 = 7,300 (same as line 3): Line 5 Worksheet #1: line 4 = 1.000; line 6 = 2,700; line 8 = 10,000 - 2,700 = 7,300 qualified dividends on line 5. Line 8 = 157,300 with 7,300 of qualified dividends. Line 9 = QDCG worksheet at married filing jointly: line 5 = 150,000; lines 7 and 9 = 96,700 and 0; line 17 = 7,300; line 18 = 1,095; line 22 = 150,000 x 22% - 10,172 = 22,828; line 25 = 23,923 (less than 24,434). Line 10 = 22,828; line 13 = 1,095. Line 14 = 1,350 with 2,700 of qualified dividends: QDCG worksheet line 25 = 0 (all in the 0% band up to 48,350). Line 17 = the child's own QDCG worksheet on 8,650 = 0. Line 18 = 1,095."}
+  },
+  {
+   "id": "kiddie-tax-line-5-worksheet-3-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 10000, "ordinary_dividends": 12000, "qualified_dividends": 12000, "files_form_8615": true, "child_unearned_income_8615": 12000, "parent_filing_status_8615": "single", "parent_taxable_income_8615": 60000, "parent_qualified_dividends_8615": 0, "parent_net_capital_gain_8615": 0},
+   "expect": {"values": {"regular_tax": 1128.44, "total_tax": 1128.44}},
+   "evidence": {"kind": "worked", "derivation": "Child (2025, single, not a dependent, wages 10,000, qualified dividends 12,000): AGI 22,000; standard deduction 15,750; taxable income 6,250. Form 8615 (2025): line 2 = 2,700. Line 1 = 12,000; line 3 = 9,300; line 4 = 6,250; line 5 = 6,250, less than line 3: Line 5 Worksheet #3: line 4 = 1.000; line 11 = 15,750; line 14 = 12,000 / 22,000 = 0.545; line 15 = 8,583.75; line 16 = 8,583.75; line 18 = 12,000 - 8,583.75 = 3,416.25 qualified dividends on line 5. Line 8 = 66,250. Line 9 = QDCG worksheet at single: line 5 = 62,833.75; line 9 = 0; line 17 = 3,416.25; line 18 = 512.44; line 22 = Tax Table 62,800-62,850 = 8,736; line 25 = 9,248.44 (less than Tax Table 66,250-66,300 = 9,495). Line 10 = Tax Table 60,000-60,050 = 8,120; line 13 = 1,128.44. Line 14 = 0; line 17 = the child's QDCG worksheet on 6,250 = 0 (all qualified dividends in the 0% band). Line 18 = 1,128.44."}
   }
  ]
 }

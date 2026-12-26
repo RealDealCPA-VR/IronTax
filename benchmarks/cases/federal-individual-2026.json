@@ -1445,7 +1445,7 @@
         "child_unearned_income_8615": 20000,
         "parent_filing_status_8615": "hoh",
         "parent_taxable_income_8615": 300000,
-        "parent_preferential_8615": false
+        "parent_qualified_dividends_8615": 0, "parent_net_capital_gain_8615": 0
       },
       "expect": {
         "values": {

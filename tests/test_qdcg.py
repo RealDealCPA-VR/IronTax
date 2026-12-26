@@ -15,8 +15,6 @@ def run(kb, targets=("regular_tax",), **facts):
 
 @pytest.mark.parametrize("extra,needle", [
     ({"files_form_2555": True}, "Foreign Earned Income Tax Worksheet"),
-    # Form 8615 is computed for ordinary income only; with the child's qualified dividends it abstains
-    ({"files_form_8615": True, "child_unearned_income_8615": 3000}, "Form 8615"),
 ])
 def test_other_tax_methods_make_the_engine_abstain(kb, extra, needle):
     r = run(kb, filing_status="single", wages=80000, ordinary_dividends=3000, qualified_dividends=3000, **extra)
