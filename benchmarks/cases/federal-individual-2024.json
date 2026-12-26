@@ -310,13 +310,19 @@
       }
     },
     {
-      "id": "abstain-actc-part-iib",
+      "id": "abstain-actc-part-iib-rrta",
       "category": "abstention",
       "tax_year": 2024,
       "facts": {
         "filing_status": "mfj",
         "wages": 10000,
-        "qualifying_children_under_17": 3
+        "qualifying_children_under_17": 3,
+        "ss_tax_withheld": 620,
+        "medicare_tax_withheld": 145,
+        "rrta_compensation": 5000,
+        "eic_age_25_to_64": true,
+        "eic_main_home_us": true,
+        "eic_valid_ssn": true
       },
       "expect": {
         "abstain": [
@@ -329,10 +335,10 @@
       },
       "evidence": {
         "kind": "source",
-        "source_id": "irs-f1040s8-2024",
-        "quote": "Next. On line 16b, is the amount $5,100 or more?"
+        "source_id": "irs-i1040s8-2024",
+        "quote": "Enter the Tier 1 tax (Form(s) W-2, box 14)"
       },
-      "notes": "16b = 5,100 and line 20 (1,125) < line 17 (5,100): Part II-B applies, which IronTax does not implement."
+      "notes": "16b = 5,100 and line 20 (1,125) < line 17 (5,100): Part II-B applies. With RRTA compensation, line 21 needs the tier 1 RRTA taxes of the Additional Medicare Tax and RRTA Tax Worksheet (lines 8-15), which IronTax does not implement, so it abstains."
     },
     {
       "id": "missing-se-facts",
@@ -1072,6 +1078,57 @@
         "kind": "worked",
         "derivation": "Form 8959 (2024): line 1 = 300,000; line 6 = 100,000; line 7 = 900; line 18 = 900. Part V: line 19 = 5,000 (W-2 box 6); line 20 = 300,000; line 21 = 300,000 x 1.45% = 4,350; line 22 = 650; line 24 = 650."
       }
+    },
+    {
+      "id": "actc-part-2b-withheld-taxes-2024",
+      "category": "edge",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 4000,
+        "taxable_interest": 12000,
+        "qualifying_children_under_17": 3,
+        "ss_tax_withheld": 248,
+        "medicare_tax_withheld": 58
+      },
+      "expect": {
+        "values": {
+          "earned_income_credit": 0,
+          "additional_child_tax_credit": 306
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "EIC: investment income 12,000 exceeds 11,600 (2024), so no EIC. Schedule 8812 (2024): line 12 = 3 x 2,000 = 6,000; tax 0 (taxable income 0), line 14 = 0; line 16a = 6,000; line 16b = 3 x 1,700 = 5,100; line 17 = 5,100; line 19 = 4,000 - 2,500 = 1,500; line 20 = 225, less than line 17 with three children, so Part II-B: line 21 = 248 + 58 (W-2 boxes 4 and 6) = 306; line 22 = 0; line 23 = 306; line 24 = 0; line 25 = 306; line 26 = larger of 225 or 306 = 306; line 27 = smaller of 5,100 or 306 = 306."
+      }
+    },
+    {
+      "id": "actc-part-iib-asks-withholding",
+      "category": "missing-facts",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 10000,
+        "qualifying_children_under_17": 3,
+        "eic_age_25_to_64": true,
+        "eic_main_home_us": true,
+        "eic_valid_ssn": true
+      },
+      "expect": {
+        "missing": [
+          "medicare_tax_withheld",
+          "ss_tax_withheld"
+        ],
+        "values": {
+          "total_tax": 0
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-f1040s8-2024",
+        "quote": "Withheld social security, Medicare, and Additional Medicare taxes from Form(s) W-2,"
+      },
+      "notes": "Three children and line 20 below line 17: Part II-B line 21 needs the social security and Medicare tax withheld (W-2 boxes 4 and 6), so IronTax asks for them."
     }
   ]
 }

@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-128%2F128-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-132%2F132-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -32,10 +32,10 @@ can't do something, it says so. It does not guess.
 |---|---|
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
-| Benchmark cases (expected values from outside the engine) | **128 / 128**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **177 / 177**, 0 unverified |
+| Benchmark cases (expected values from outside the engine) | **132 / 132**, false certification **0.0** |
+| Authority excerpts verified against stored sources | **184 / 184**, 0 unverified |
 | Official source snapshots, hash-checked | **108** |
-| Tests | **265** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **269** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -120,7 +120,8 @@ All three years include:
   an independent IRC §1(h) computation.
 * **Other taxes:** Additional Medicare Tax (Form 8959, wages, self-employment income and RRTA compensation, with the
   withholding reconciliation to line 25c) and the net investment income tax (Form 8960).
-* **Child credits:** child tax credit, credit for other dependents and ACTC (Schedule 8812 Parts I and II-A).
+* **Child credits:** child tax credit, credit for other dependents and ACTC (Schedule 8812 Parts I, II-A and II-B, the three-or-more-children
+  computation from withheld social security and Medicare taxes).
 * **Earned income credit:** eligibility steps, Worksheets A and B, and the EIC Table method.
 * **Bottom line:** total tax, refund or balance due.
 
@@ -135,7 +136,7 @@ All three years include:
   provision is reported as "cannot be ruled out".
 * **Abstention.** Where a different method is required, the engine abstains: 28% rate or unrecaptured section 1250
   gain given only as a yes/no with Form 1040 line 7 (the Schedule D lines are needed),
-  Form 2555, Form 8615, Pub. 596 Worksheet 1, Form 8995-A for several separate businesses or a cooperative patron, Schedule 8812 Part II-B, and, from 2025, a child tax credit
+  Form 2555, Form 8615, Pub. 596 Worksheet 1, Form 8995-A for several separate businesses or a cooperative patron, tier 1 RRTA taxes in Schedule 8812 Part II-B, and, from 2025, a child tax credit
   claimed by a filer without a valid SSN. Years before 2024 and after 2026 also abstain.
 * **2026 drafts.** The final 2026 Form 1040 instructions are not published yet. Every 2026 amount comes from
   a final document. The Tax Table, the worksheet layouts and the Schedule 3-A text come from the IRS

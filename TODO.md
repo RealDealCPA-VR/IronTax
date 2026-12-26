@@ -169,7 +169,9 @@ Global acceptance rules (apply to every task):
   (Form 8959 Parts I-V with the 2026 draft's new order; Form 8960 lines 1-17 for individuals, with the investment part
   of other income asked for above the threshold; CFC/PFIC adjustments abstain; Form 4797 gains wait on 13.2)
 - [x] 12.7 Earned income credit (incl. investment-income limit)
-- [ ] 12.8 ACTC Part II-B (three or more children)
+- [x] 12.8 ACTC Part II-B (three or more children)
+  (lines 21-26 with the Additional Medicare Tax and RRTA Tax Worksheet lines 1-7; tier 1 RRTA taxes abstain;
+  bona fide residents of Puerto Rico are not modeled)
 - [ ] 12.9 Education credits, dependent care credit, saver's credit, premium tax credit
 - [ ] 12.10 Retirement: IRA deduction phaseouts, SEP/SIMPLE/solo 401(k), RMDs, early-distribution penalty
 - [ ] 12.11 Social Security benefits taxability worksheet
@@ -312,3 +314,8 @@ Global acceptance rules (apply to every task):
   allocable expenses, above the MAGI threshold. Both replace their screening guards and flow into total tax and
   payments. Medicare wages default to wages and employer withholding to 0.9% over $200,000, each as a recorded
   assumption. 128/128 benchmark cases; 265 tests pass.
+- **2026-12-26 (ACTC Part II-B):** 12.8 done. Schedule 8812 Part II-B for 2024–2026: line 21 from W-2 boxes 4 and 6
+  adjusted for Additional Medicare Tax (Form 8959 lines 7, 22 and half of the self-employment part), line 22 from
+  one-half of SE tax and Schedule 2 payroll taxes, line 24 from the EIC and excess social security withheld. The test
+  is now the number of children, not the dollar amount on line 16b. Form 8959 line 22 uses W-2 box 6 whenever it is
+  given. 132/132 benchmark cases; 269 tests pass.

@@ -1364,5 +1364,45 @@
       "MAGI is your AGI as reported on Form 1040 or 1040-SR."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f1040s8-2024-part2b",
+    "citation": "2024 Schedule 8812 (Form 1040), Part II-B",
+    "title": "ACTC for filers with three or more qualifying children: lines 21-26 (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f1040s8-2024",
+    "locator": "Part II-B, lines 21-26",
+    "excerpts": [
+      "Withheld social security, Medicare, and Additional Medicare taxes from Form(s) W-2,",
+      "Add lines 21 and 22",
+      "Subtract line 24 from line 23. If zero or less, enter -0-",
+      "Enter the larger of line 20 or line 25",
+      "Next, enter the smaller of line 17 or line 26 on line 27.",
+      "Enter the total of the amounts from Schedule 1 (Form 1040), line 15; Schedule 2 (Form",
+      "1040), line 5; Schedule 2 (Form 1040), line 6; and Schedule 2 (Form 1040), line 13",
+      "and Schedule 3 (Form 1040), line 11."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1040s8-2024-amt-rrta",
+    "citation": "2024 Instructions for Schedule 8812, Additional Medicare Tax and RRTA Tax Worksheet",
+    "title": "Line 21 when Additional Medicare Tax was withheld or paid (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1040s8-2024",
+    "locator": "Additional Medicare Tax and RRTA Tax Worksheet, lines 1-7 and 16",
+    "excerpts": [
+      "Enter the social security tax withheld (Form(s) W-2, box 4,",
+      "Enter the Medicare tax withheld (Form(s) W-2, box 6,",
+      "Enter any amount from Form 8959, line 7",
+      "Enter the Additional Medicare Tax withheld (Form 8959, line 22)",
+      "Enter one-half of the Additional Medicare Tax, if any, on self-employment income (one-half of Form 8959, line 13)",
+      "Add lines 6, 7, 11, and 15. Enter here and on line 21 of Schedule 8812"
+    ],
+    "verification": "verified"
   }
 ]

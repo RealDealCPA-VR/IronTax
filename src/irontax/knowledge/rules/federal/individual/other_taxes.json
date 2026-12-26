@@ -17,7 +17,7 @@
       "wages_8919": {"type": "money", "description": "Form 8959 line 3: wages from Form 8919, line 6", "default": 0, "assumption": "No Form 8919 wages"},
       "rrta_compensation": {"type": "money", "description": "Form 8959 line 14 (2026: line 8): railroad retirement (RRTA) compensation and tips from W-2 box 14", "default": 0, "assumption": "No RRTA compensation"},
       "employer_withheld_additional_medicare": {"type": "bool", "default": true, "assumption": "Employers withheld Additional Medicare Tax of 0.9% on Medicare wages over $200,000 (as if from one employer), and RRTA employers likewise", "description": "Whether the Additional Medicare Tax withheld is exactly 0.9% of Medicare wages (and RRTA compensation) over $200,000. Say false and give W-2 box 6 when you had several employers or withholding differs. Asked only above $200,000"},
-      "medicare_tax_withheld": {"type": "money", "description": "Form 8959 line 19: Medicare tax withheld, the total of W-2 box 6"},
+      "medicare_tax_withheld": {"type": "money", "description": "Medicare tax withheld, the total of W-2 box 6 (Form 8959 line 19; Schedule 8812 line 21). Asked when needed: above $200,000 if employer withholding is not taken as 0.9%, or for Schedule 8812 Part II-B"},
       "rrta_additional_medicare_withheld": {"type": "money", "description": "Form 8959 line 23: Additional Medicare Tax withheld on RRTA compensation (W-2 box 14)"}
     },
     "params": {
@@ -34,11 +34,11 @@
       {"name": "f8959_rrta_tax", "expr": "round_cents(max(0, f8959_rrta - f8959_threshold) * 0.009)", "line": "Form 8959, lines 15-17 (2026: lines 9-11)"},
       {"name": "f8959_se_tax", "expr": "round_cents(max(0, max(0, net_earnings_from_se) - max(0, f8959_threshold - f8959_line4)) * 0.009)", "line": "Form 8959, lines 8-13 (2026: lines 13-18)"},
       {"name": "additional_medicare_tax", "expr": "f8959_line7 + f8959_se_tax + f8959_rrta_tax", "line": "Form 8959, line 18 (2026: lines 12 and 18); Schedule 2, line 11 (2026: lines 11 and 17b)"},
-      {"name": "f8959_line22", "expr": "0 if f8959_line1 <= employer_withholding_threshold else (round_cents((f8959_line1 - employer_withholding_threshold) * 0.009) if employer_withheld_additional_medicare else max(0, medicare_tax_withheld - round_cents(f8959_line1 * 0.0145)))", "line": "Form 8959, lines 19-22", "authority": ["f8959-2024", "f8959-2025", "f8959-2026", "i8959-2024", "i8959-2025", "i8959-2026"]},
+      {"name": "f8959_line22", "expr": "max(0, medicare_tax_withheld - round_cents(f8959_line1 * 0.0145)) if supplied(medicare_tax_withheld) else (0 if f8959_line1 <= employer_withholding_threshold else (round_cents((f8959_line1 - employer_withholding_threshold) * 0.009) if employer_withheld_additional_medicare else max(0, medicare_tax_withheld - round_cents(f8959_line1 * 0.0145))))", "line": "Form 8959, lines 19-22", "authority": ["f8959-2024", "f8959-2025", "f8959-2026", "i8959-2024", "i8959-2025", "i8959-2026"]},
       {"name": "f8959_line23", "expr": "0 if f8959_rrta <= employer_withholding_threshold else (round_cents((f8959_rrta - employer_withholding_threshold) * 0.009) if employer_withheld_additional_medicare else rrta_additional_medicare_withheld)", "line": "Form 8959, line 23", "authority": ["f8959-2024", "f8959-2025", "f8959-2026", "i8959-2024", "i8959-2025", "i8959-2026"]},
       {"name": "additional_medicare_withholding", "expr": "f8959_line22 + f8959_line23", "line": "Form 8959, line 24; Form 1040, line 25c"}
     ],
-    "outputs": ["additional_medicare_tax", "additional_medicare_withholding"]
+    "outputs": ["additional_medicare_tax", "additional_medicare_withholding", "f8959_line7", "f8959_se_tax", "f8959_line22", "f8959_rrta"]
   },
   {
     "id": "fed.ind.form_8960",

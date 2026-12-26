@@ -63,11 +63,18 @@ def test_actc_refundable(kb):
     assert r.values["refund"] == 1700
 
 
-def test_part_iib_abstains(kb):
-    # three children, 16b 5,100, line20 1,125 < line17 5,100 -> Part II-B needed
-    r = run(kb, {"filing_status": "mfj", "wages": 10000, "qualifying_children_under_17": 3})
-    assert "Part II-B" in r.abstained["additional_child_tax_credit"]
-    assert "refund" in r.abstained and "total_tax" in r.values
+def test_part_iib(kb):
+    # three children, 16b 5,100, line20 1,125 < line17 5,100 -> Part II-B (TODO 12.8): line 21 needs W-2 boxes 4 and 6
+    facts = {"filing_status": "mfj", "wages": 10000, "qualifying_children_under_17": 3,
+             "eic_age_25_to_64": True, "eic_main_home_us": True, "eic_valid_ssn": True}  # line 24 takes the EIC
+    r = run(kb, facts)
+    assert r.missing == ["medicare_tax_withheld", "ss_tax_withheld"] and "total_tax" in r.values
+    # line 21 = 620 + 145 = 765, less the EIC on line 24: line 25 is below line 20, so line 26 = line 20 = 1,125
+    r = run(kb, {**facts, "ss_tax_withheld": 620, "medicare_tax_withheld": 145})
+    assert r.values["additional_child_tax_credit"] == 1125
+    # tier 1 RRTA taxes on line 21 are not implemented
+    r = run(kb, {**facts, "ss_tax_withheld": 620, "medicare_tax_withheld": 145, "rrta_compensation": 5000})
+    assert "RRTA" in r.abstained["additional_child_tax_credit"] and "refund" in r.abstained
 
 
 def test_dependent_standard_deduction(kb):

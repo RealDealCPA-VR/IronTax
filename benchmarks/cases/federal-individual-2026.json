@@ -1014,6 +1014,31 @@
         "kind": "worked",
         "derivation": "AGI = 150,000 + 100,000 + 20,000 = 270,000. Form 8960 (2026 draft): line 4a = 80,000 (investment part of other income); line 5a = 20,000 (Form 1040 line 7a); line 8 = 100,000; line 11 = 5,000; line 12 = 95,000; line 13 = 270,000; line 14 = 200,000; line 15 = 70,000; line 16 = smaller = 70,000; line 17 = 2,660."
       }
+    },
+    {
+      "id": "actc-part-2b-four-children-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 4500,
+        "ordinary_dividends": 13000,
+        "qualified_dividends": 13000,
+        "qualifying_children_under_17": 4,
+        "ss_tax_withheld": 279,
+        "medicare_tax_withheld": 65.25,
+        "taxpayer_valid_ssn": true
+      },
+      "expect": {
+        "values": {
+          "earned_income_credit": 0,
+          "additional_child_tax_credit": 344.25
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "EIC: investment income 13,000 exceeds 12,200 (2026). Schedule 8812 (2026): tax 0, so line 16a = line 12; line 16b = 4 x 1,700 = 6,800; line 17 = 6,800; line 19 = 4,500 - 2,500 = 2,000; line 20 = 300; Part II-B: line 21 = 279 + 65.25 (W-2 boxes 4 and 6) = 344.25; line 22 = 0; line 24 = 0; line 25 = 344.25; line 26 = larger of 300 or 344.25 = 344.25; line 27 = 344.25."
+      }
     }
   ]
 }

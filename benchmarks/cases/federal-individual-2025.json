@@ -375,6 +375,14 @@
    "facts": {"filing_status": "mfs", "wages": 120000, "medicare_wages_same_as_wages": false, "medicare_wages": 143500},
    "expect": {"values": {"additional_medicare_tax": 166.5, "additional_medicare_withholding": 0}},
    "evidence": {"kind": "worked", "derivation": "Form 8959 (2025): line 1 = 143,500 (W-2 box 5, above box 1 by elective deferrals); line 4 = 143,500; line 5 = 125,000 (married filing separately); line 6 = 18,500; line 7 = 166.50. Part V: box 5 is not over 200,000, so the employer withheld no Additional Medicare Tax: line 22 = 0."}
+  },
+  {
+   "id": "actc-part-2b-self-employment-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "hoh", "schedule_c_net_profit": 4000, "taxable_interest": 12000, "qualifying_children_under_17": 3, "taxpayer_valid_ssn": true},
+   "expect": {"values": {"se_tax_deduction": 282.6, "additional_child_tax_credit": 282.6}},
+   "evidence": {"kind": "worked", "derivation": "Schedule SE (2025): line 4a = 3,694; line 10 = 458.06; line 11 = 107.13; line 12 = 565.19; line 13 = 282.60 (Schedule 1 line 15). EIC: investment income 12,000 exceeds 11,950 (2025). Schedule 8812 (2025): line 16b = 5,100; earned income = 4,000 - 282.60 = 3,717.40; line 19 = 1,217.40; line 20 = 182.61; Part II-B: line 21 = 0 (no W-2); line 22 = 282.60; line 23 = 282.60; line 24 = 0; line 25 = 282.60; line 26 = 282.60; line 27 = 282.60."}
   }
  ]
 }

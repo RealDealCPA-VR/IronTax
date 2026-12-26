@@ -1,10 +1,10 @@
 [
   {
     "id": "fed.ind.child_tax_credit",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
-    "title": "Child tax credit, credit for other dependents, additional child tax credit (Schedule 8812 Parts I and II-A)",
+    "title": "Child tax credit, credit for other dependents, additional child tax credit (Schedule 8812 Parts I, II-A and II-B)",
     "jurisdiction": "US",
     "years": [
       2024,
@@ -21,7 +21,13 @@
       "rp-2024-40-3.05",
       "rp-2025-32-4.05",
       "irc-24",
-      "pl-119-21-70104"
+      "pl-119-21-70104",
+      "f1040s8-2024-part2b",
+      "f1040s8-2025-part2b",
+      "f1040s8-2026-part2b",
+      "i1040s8-2024-amt-rrta",
+      "i1040s8-2025-amt-rrta",
+      "i1040s8-2026-amt-rrta"
     ],
     "forms": [
       "Schedule 8812 (Form 1040)",
@@ -33,7 +39,7 @@
       "For each other dependent: identification and dependency support",
       "From 2025: a valid social security number for you, or for at least one spouse on a joint return (Schedule 8812 instructions)"
     ],
-    "notes": "Line 13 uses Form 1040 line 16 minus Schedule 3 nonrefundable credits as Credit Limit Worksheet A; Credit Limit Worksheet B and Part II-B (three or more children) are not implemented: Part II-B makes the engine abstain. From 2025 the CTC and ACTC also require a valid SSN for the filer (one spouse on a joint return); when that test fails (2025 and later) the engine abstains, because whether those children then count for the credit for other dependents is not modeled.",
+    "notes": "Line 13 uses Form 1040 line 16 minus Schedule 3 nonrefundable credits as Credit Limit Worksheet A; Credit Limit Worksheet B is not implemented. Part II-B (three or more children) is computed; tier 1 RRTA taxes in it make the engine abstain, and bona fide residents of Puerto Rico are not modeled. From 2025 the CTC and ACTC also require a valid SSN for the filer (one spouse on a joint return); when that test fails (2025 and later) the engine abstains, because whether those children then count for the credit for other dependents is not modeled.",
     "inputs": {
       "qualifying_children_under_17": {
         "type": "count",
@@ -72,6 +78,22 @@
       "spouse_valid_ssn": {
         "type": "bool",
         "description": "Your spouse (joint return) has a social security number valid for employment, issued by the Social Security Administration before the due date of the return (including extensions)"
+      },
+      "ss_tax_withheld": {
+        "type": "money",
+        "description": "Social security tax withheld, the total of W-2 box 4 (both spouses on a joint return). Asked only for Schedule 8812 Part II-B"
+      },
+      "uncollected_payroll_taxes": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No social security and Medicare tax on unreported tips (Form 4137) or Form 8919 wages, and no uncollected tax on tips or group-term life insurance",
+        "description": "Schedule 2 lines 5, 6 and 13 (2026: lines 16c and 17c), for Schedule 8812 line 22"
+      },
+      "excess_ss_tax_withheld": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No excess social security or tier 1 RRTA tax withheld (Schedule 3 line 11)",
+        "description": "Schedule 3 line 11: excess social security and tier 1 RRTA tax withheld, for Schedule 8812 line 24"
       }
     },
     "params": {
@@ -252,8 +274,52 @@
         "line": "Schedule 8812, line 20"
       },
       {
+        "name": "p2b_line21",
+        "expr": "(0 if wages == 0 and not supplied(ss_tax_withheld, medicare_tax_withheld) else ss_tax_withheld + medicare_tax_withheld) + f8959_line7 - f8959_line22 + round_cents(f8959_se_tax * 0.5) + (unsupported('Tier 1 RRTA taxes on Schedule 8812 line 21 (Additional Medicare Tax and RRTA Tax Worksheet lines 8-15) are not implemented') if f8959_rrta > 0 else 0)",
+        "line": "Schedule 8812, line 21 (Additional Medicare Tax and RRTA Tax Worksheet, lines 1-7 and 16)",
+        "authority": [
+          "f1040s8-2024-part2b",
+          "f1040s8-2025-part2b",
+          "f1040s8-2026-part2b",
+          "i1040s8-2024-amt-rrta",
+          "i1040s8-2025-amt-rrta",
+          "i1040s8-2026-amt-rrta"
+        ]
+      },
+      {
+        "name": "p2b_line22",
+        "expr": "se_tax_deduction + uncollected_payroll_taxes",
+        "line": "Schedule 8812, line 22",
+        "authority": [
+          "f1040s8-2024-part2b",
+          "f1040s8-2025-part2b",
+          "f1040s8-2026-part2b",
+          "f1040s2-2026-payroll"
+        ]
+      },
+      {
+        "name": "p2b_line25",
+        "expr": "max(0, p2b_line21 + p2b_line22 - earned_income_credit - excess_ss_tax_withheld)",
+        "line": "Schedule 8812, lines 23-25",
+        "authority": [
+          "f1040s8-2024-part2b",
+          "f1040s8-2025-part2b",
+          "f1040s8-2026-part2b"
+        ]
+      },
+      {
+        "name": "p2b_line26",
+        "expr": "max(line20, p2b_line25)",
+        "line": "Schedule 8812, line 26",
+        "authority": [
+          "f1040s8-2024-part2b",
+          "f1040s8-2025-part2b",
+          "f1040s8-2026-part2b"
+        ]
+      },
+      {
         "name": "additional_child_tax_credit",
-        "expr": "0 if (line16b <= 0 or line16a <= 0 or decline_actc) else (min(line17, line20) if line16b < 5100 else (line17 if line20 >= line17 else unsupported('Schedule 8812 Part II-B (three or more qualifying children) is not implemented (TODO 12.8)')))",
+        "expr": "0 if (line16b <= 0 or line16a <= 0 or decline_actc) else (min(line17, line20) if ctc_children < 3 else (line17 if line20 >= line17 else min(line17, p2b_line26)))",
         "line": "Schedule 8812, line 27"
       }
     ],
