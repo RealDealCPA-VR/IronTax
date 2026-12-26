@@ -608,6 +608,22 @@
         "parents' election",
         "kiddie tax election"
       ]
+    },
+    {
+      "id": "fed.ind.form_4972",
+      "title": "Tax on a lump-sum distribution (Form 4972)",
+      "trigger": "files_form_4972",
+      "targets": [
+        "tax_line16",
+        "total_tax"
+      ],
+      "keywords": [
+        "form 4972",
+        "lump-sum distribution",
+        "10-year tax option",
+        "ten-year averaging",
+        "20% capital gain election"
+      ]
     }
   ],
   "conflicts": [

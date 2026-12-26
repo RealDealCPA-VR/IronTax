@@ -251,8 +251,371 @@
     ]
   },
   {
-    "id": "fed.ind.form_1040_line_16",
+    "id": "fed.ind.form_4972",
     "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Tax on a lump-sum distribution (Form 4972): the 20% capital gain election and the 10-year tax option",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f4972-2024",
+      "f4972-2025",
+      "f4972-2026"
+    ],
+    "forms": [
+      "Form 4972"
+    ],
+    "notes": "One recipient. Whether the distribution qualifies (Part I: the participant's entire balance, born before January 2, 1936, no rollover, Form 4972 not used before) is the preparer's determination. Line 6 is Form 1099-R box 3 as adjusted by the NUA and Death Benefit Worksheets; line 8 is box 2a (less box 3 with Part II). With Part III no part of the distribution goes on Form 1040 lines 5a and 5b; with Part II alone only the ordinary income part does: state the retirement income accordingly. Multiple recipients abstain. The Tax Rate Schedule is applied by its rates, which reproduce its printed base amounts.",
+    "inputs": {
+      "files_form_4972": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No Form 4972 (tax on a lump-sum distribution)",
+        "description": "A qualified lump-sum distribution taxed on Form 4972"
+      },
+      "form_4972_line6": {
+        "type": "money",
+        "description": "Form 4972 line 6: the capital gain part for the 20% election (Form 1099-R box 3, adjusted by the NUA and Death Benefit Worksheets); 0 without the election"
+      },
+      "form_4972_line8": {
+        "type": "money",
+        "description": "Form 4972 line 8: the amount taxed under the 10-year option (Form 1099-R box 2a, minus box 3 with the 20% election); 0 without Part III"
+      },
+      "form_4972_line9": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No death benefit exclusion (Form 4972 line 9)",
+        "description": "Form 4972 line 9: death benefit exclusion (participant died before August 21, 1996)"
+      },
+      "form_4972_line11": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No annuity in the lump sum (Form 4972 line 11)",
+        "description": "Form 4972 line 11: current actuarial value of an annuity (Form 1099-R box 8; box 8a from 2026)"
+      },
+      "form_4972_line18": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No federal estate tax on the distribution (Form 4972 line 18)",
+        "description": "Form 4972 line 18: federal estate tax attributable to the distribution"
+      },
+      "form_4972_multiple_recipients": {
+        "type": "bool",
+        "default": false,
+        "assumption": "One recipient of the lump-sum distribution",
+        "description": "The distribution was paid to more than one recipient (Form 1099-R box 9a)"
+      }
+    },
+    "params": {
+      "f4972_rate_schedule": {
+        "authority": [
+          "f4972-2024",
+          "f4972-2025",
+          "f4972-2026"
+        ],
+        "by_year": {
+          "2024": [
+            {
+              "over": 0,
+              "rate": 0.11
+            },
+            {
+              "over": 1190,
+              "rate": 0.12
+            },
+            {
+              "over": 2270,
+              "rate": 0.14
+            },
+            {
+              "over": 4530,
+              "rate": 0.15
+            },
+            {
+              "over": 6690,
+              "rate": 0.16
+            },
+            {
+              "over": 9170,
+              "rate": 0.18
+            },
+            {
+              "over": 11440,
+              "rate": 0.2
+            },
+            {
+              "over": 13710,
+              "rate": 0.23
+            },
+            {
+              "over": 17160,
+              "rate": 0.26
+            },
+            {
+              "over": 22880,
+              "rate": 0.3
+            },
+            {
+              "over": 28600,
+              "rate": 0.34
+            },
+            {
+              "over": 34320,
+              "rate": 0.38
+            },
+            {
+              "over": 42300,
+              "rate": 0.42
+            },
+            {
+              "over": 57190,
+              "rate": 0.48
+            },
+            {
+              "over": 85790,
+              "rate": 0.5
+            }
+          ],
+          "2025": [
+            {
+              "over": 0,
+              "rate": 0.11
+            },
+            {
+              "over": 1190,
+              "rate": 0.12
+            },
+            {
+              "over": 2270,
+              "rate": 0.14
+            },
+            {
+              "over": 4530,
+              "rate": 0.15
+            },
+            {
+              "over": 6690,
+              "rate": 0.16
+            },
+            {
+              "over": 9170,
+              "rate": 0.18
+            },
+            {
+              "over": 11440,
+              "rate": 0.2
+            },
+            {
+              "over": 13710,
+              "rate": 0.23
+            },
+            {
+              "over": 17160,
+              "rate": 0.26
+            },
+            {
+              "over": 22880,
+              "rate": 0.3
+            },
+            {
+              "over": 28600,
+              "rate": 0.34
+            },
+            {
+              "over": 34320,
+              "rate": 0.38
+            },
+            {
+              "over": 42300,
+              "rate": 0.42
+            },
+            {
+              "over": 57190,
+              "rate": 0.48
+            },
+            {
+              "over": 85790,
+              "rate": 0.5
+            }
+          ],
+          "2026": [
+            {
+              "over": 0,
+              "rate": 0.11
+            },
+            {
+              "over": 1190,
+              "rate": 0.12
+            },
+            {
+              "over": 2270,
+              "rate": 0.14
+            },
+            {
+              "over": 4530,
+              "rate": 0.15
+            },
+            {
+              "over": 6690,
+              "rate": 0.16
+            },
+            {
+              "over": 9170,
+              "rate": 0.18
+            },
+            {
+              "over": 11440,
+              "rate": 0.2
+            },
+            {
+              "over": 13710,
+              "rate": 0.23
+            },
+            {
+              "over": 17160,
+              "rate": 0.26
+            },
+            {
+              "over": 22880,
+              "rate": 0.3
+            },
+            {
+              "over": 28600,
+              "rate": 0.34
+            },
+            {
+              "over": 34320,
+              "rate": 0.38
+            },
+            {
+              "over": 42300,
+              "rate": 0.42
+            },
+            {
+              "over": 57190,
+              "rate": 0.48
+            },
+            {
+              "over": 85790,
+              "rate": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "f4972_supported",
+        "expr": "unsupported('Form 4972 for multiple recipients of a lump-sum distribution is not implemented') if form_4972_multiple_recipients else True",
+        "line": "Form 4972, line 29 (multiple recipients)",
+        "authority": [
+          "f4972-2024",
+          "f4972-2025",
+          "f4972-2026"
+        ]
+      },
+      {
+        "name": "f4972_line7",
+        "expr": "round_cents(form_4972_line6 * 0.20)",
+        "line": "Form 4972, line 7",
+        "authority": [
+          "f4972-2024",
+          "f4972-2025",
+          "f4972-2026"
+        ]
+      },
+      {
+        "name": "f4972_line12",
+        "expr": "max(0, form_4972_line8 - form_4972_line9) + form_4972_line11",
+        "line": "Form 4972, lines 10-12",
+        "authority": [
+          "f4972-2024",
+          "f4972-2025",
+          "f4972-2026"
+        ]
+      },
+      {
+        "name": "f4972_line16",
+        "expr": "0 if f4972_line12 >= 70000 else max(0, min(round_cents(f4972_line12 * 0.50), 10000) - round_cents(max(0, f4972_line12 - 20000) * 0.20))",
+        "line": "Form 4972, lines 13-16 (minimum distribution allowance)",
+        "authority": [
+          "f4972-2024",
+          "f4972-2025",
+          "f4972-2026"
+        ]
+      },
+      {
+        "name": "f4972_line19",
+        "expr": "max(0, f4972_line12 - f4972_line16 - form_4972_line18)",
+        "line": "Form 4972, lines 17-19",
+        "authority": [
+          "f4972-2024",
+          "f4972-2025",
+          "f4972-2026"
+        ]
+      },
+      {
+        "name": "f4972_line22",
+        "expr": "form_4972_line11 - round_cents(f4972_line16 * round_to(form_4972_line11 / f4972_line12, 3)) if form_4972_line11 > 0 else 0",
+        "line": "Form 4972, lines 20-22",
+        "authority": [
+          "f4972-2024",
+          "f4972-2025",
+          "f4972-2026"
+        ]
+      },
+      {
+        "name": "f4972_line25",
+        "expr": "round_cents(bracket_tax(round_cents(f4972_line19 * 0.10), f4972_rate_schedule)) * 10",
+        "line": "Form 4972, lines 23-25",
+        "authority": [
+          "f4972-2024",
+          "f4972-2025",
+          "f4972-2026"
+        ]
+      },
+      {
+        "name": "f4972_line28",
+        "expr": "round_cents(bracket_tax(round_cents(f4972_line22 * 0.10), f4972_rate_schedule)) * 10 if form_4972_line11 > 0 else 0",
+        "line": "Form 4972, lines 26-28",
+        "authority": [
+          "f4972-2024",
+          "f4972-2025",
+          "f4972-2026"
+        ]
+      },
+      {
+        "name": "f4972_line29",
+        "expr": "max(0, f4972_line25 - f4972_line28) if f4972_line12 > 0 else 0",
+        "line": "Form 4972, line 29",
+        "authority": [
+          "f4972-2024",
+          "f4972-2025",
+          "f4972-2026"
+        ]
+      },
+      {
+        "name": "form_4972_tax",
+        "expr": "(f4972_line7 + f4972_line29 if f4972_supported else 0) if files_form_4972 else 0",
+        "line": "Form 4972, line 30 (Form 1040 line 16, box 2)",
+        "authority": [
+          "f4972-2024",
+          "f4972-2025",
+          "f4972-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "form_4972_tax"
+    ]
+  },
+  {
+    "id": "fed.ind.form_1040_line_16",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Form 1040 line 16: the tax on taxable income plus the other line 16 taxes",
@@ -269,12 +632,12 @@
     "forms": [
       "Form 1040"
     ],
-    "notes": "regular_tax is the tax on taxable income (Tax Table, Tax Computation Worksheet, QDCG, Foreign Earned Income Tax Worksheet or Form 8615); tax_line16 adds the Form 8814 tax.",
+    "notes": "regular_tax is the tax on taxable income (Tax Table, Tax Computation Worksheet, QDCG, Foreign Earned Income Tax Worksheet or Form 8615); tax_line16 adds the Form 8814 and Form 4972 taxes.",
     "inputs": {},
     "steps": [
       {
         "name": "tax_line16",
-        "expr": "regular_tax + form_8814_tax",
+        "expr": "regular_tax + form_8814_tax + form_4972_tax",
         "line": "Form 1040, line 16",
         "authority": [
           "i1040gi-2024-16",

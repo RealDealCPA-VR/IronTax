@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_6251",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Alternative minimum tax (Form 6251; Schedule 2 line 2)",
@@ -36,7 +36,7 @@
       {"name": "amt_bucket", "expr": "('mfj' if filing_status == 'mfj' or filing_status == 'qss' else ('mfs' if filing_status == 'mfs' else 'single'))"},
       {"name": "amt_mfs_key", "expr": "'mfs' if filing_status == 'mfs' else 'other'"},
       {"name": "amt_rate_key", "expr": "'mfj' if filing_status == 'qss' else filing_status"},
-      {"name": "amt_line10", "expr": "max(0, tax_line16 + excess_aptc_repayment - foreign_tax_credit)", "line": "Line 10", "authority": ["f6251-2024", "f6251-2025", "f6251-2026"]},
+      {"name": "amt_line10", "expr": "max(0, tax_line16 - form_4972_tax + excess_aptc_repayment - foreign_tax_credit)", "line": "Line 10 (Form 1040 line 16 minus any tax from Form 4972)", "authority": ["f6251-2024", "f6251-2025", "f6251-2026"]},
       {"name": "amt_line1", "expr": "taxable_income_before_floor + (senior_deduction if amt_has_line_1a and schedule_1a_deduction_line > 0 else 0)", "line": "Line 1 (from 2025 lines 1a-1b)", "authority": ["f6251-2024", "f6251-2025", "f6251-2026"]},
       {"name": "amt_rest", "expr": "amt_line1 - amt_tax_refund + amt_private_activity_bond_interest + amt_iso_adjustment + amt_other_adjustments", "line": "Lines 1-3 without line 2a", "authority": ["f6251-2024", "f6251-2025", "f6251-2026"]},
       {"name": "amt_lump_itemized", "expr": "uses_itemized and not schedule_a_from_lines"},

@@ -1951,5 +1951,77 @@
   "text_sha256": "6b144b430173f6afc563ddc4058a39d04ddb6d54f9bee5b4079bb8c65f206756",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f4972-2024",
+  "title": "Form 4972, Tax on Lump-Sum Distributions (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/f4972--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "31749136852c415e805203e8fdfa761e64bd348789dc81c73b1256b6243cfcae",
+  "original_bytes": 147923,
+  "file": "irs-f4972-2024.txt",
+  "text_sha256": "f9f99f99bd243528da650665d629a4081cc11e3d7004c33bbac4c5c461b14261",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f4972-2025",
+  "title": "Form 4972, Tax on Lump-Sum Distributions (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/f4972--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "d3e05491dca9f7783b31e26148f9da02502ddc895e9ec80e4849e2b9796404ab",
+  "original_bytes": 148078,
+  "file": "irs-f4972-2025.txt",
+  "text_sha256": "b2c8a1509a564b88db2ae3fb5c83020396902e55b5f775449207c82c05a82661",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f4972-2026",
+  "title": "Form 4972, Tax on Lump-Sum Distributions (2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f4972.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "2968f25a528882666de3dab99ed9cf48ea8841e0fdbf6f409a71a4b419d4aa99",
+  "original_bytes": 130957,
+  "file": "irs-f4972-2026.txt",
+  "text_sha256": "59161d3de89fe2c0932e5a015718632ab98a583aab70b38fafd7630afac4cbab",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f4972-2024-raw",
+  "title": "Form 4972, Tax on Lump-Sum Distributions (2024), text in reading order",
+  "url": "https://www.irs.gov/pub/irs-prior/f4972--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "31749136852c415e805203e8fdfa761e64bd348789dc81c73b1256b6243cfcae",
+  "original_bytes": 147923,
+  "file": "irs-f4972-2024-raw.txt",
+  "text_sha256": "b6dab0a59b610a1e9bcefbcc3919c1b6d13bea66f908b152e7c75cf7f4bbc969",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f4972-2025-raw",
+  "title": "Form 4972, Tax on Lump-Sum Distributions (2025), text in reading order",
+  "url": "https://www.irs.gov/pub/irs-prior/f4972--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "d3e05491dca9f7783b31e26148f9da02502ddc895e9ec80e4849e2b9796404ab",
+  "original_bytes": 148078,
+  "file": "irs-f4972-2025-raw.txt",
+  "text_sha256": "56c3562cbad85cefe5077dace5ea69357d7009b0e32cd898bc3c41719fc68440",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f4972-2026-raw",
+  "title": "Form 4972, Tax on Lump-Sum Distributions (2026), text in reading order",
+  "url": "https://www.irs.gov/pub/irs-pdf/f4972.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "2968f25a528882666de3dab99ed9cf48ea8841e0fdbf6f409a71a4b419d4aa99",
+  "original_bytes": 130957,
+  "file": "irs-f4972-2026-raw.txt",
+  "text_sha256": "add2cd2dd0c8cca7644f4708c298e33bd3ecd5404c9a6ba963d7270e912fb136",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

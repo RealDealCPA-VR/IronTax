@@ -784,6 +784,30 @@
    "facts": {"filing_status": "mfj", "wages": 100000, "files_form_8814": true, "child_taxable_interest_8814": 13500, "child_ordinary_dividends_8814": 0},
    "expect": {"abstain": ["agi", "tax_line16"]},
    "evidence": {"kind": "worked", "derivation": "Form 8814 (2025) line 4: if the total is $13,500 or more, do not file this form; the child must file a return."}
+  },
+  {
+   "id": "form-4972-ten-year-option-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 40000, "files_form_4972": true, "form_4972_line6": 0, "form_4972_line8": 50000},
+   "expect": {"values": {"tax_line16": 8549, "total_tax": 8549}},
+   "evidence": {"kind": "worked", "derivation": "Form 4972 (2025) Part III: line 12 = 50,000 (under 70,000); line 13 = 50% capped at 10,000 = 10,000; line 14 = 30,000; line 15 = 6,000; line 16 = 4,000; line 19 = 46,000; line 23 = 4,600; line 24 = Tax Rate Schedule 576.90 + 15% x (4,600 - 4,530) = 587.40; line 25 = 5,874; line 30 = 5,874. Taxable income 40,000 - 15,750 = 24,250; 2025 Tax Table, single, 24,250-24,300 = 2,675. Line 16 = 8,549."}
+  },
+  {
+   "id": "form-4972-both-elections-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 40000, "files_form_4972": true, "form_4972_line6": 20000, "form_4972_line8": 80000},
+   "expect": {"values": {"tax_line16": 17780}},
+   "evidence": {"kind": "worked", "derivation": "Form 4972 (2025): line 7 = 20,000 x 20% = 4,000. Part III: line 12 = 80,000, 70,000 or more, so line 17 = 80,000; line 19 = 80,000; line 23 = 8,000; line 24 = 900.90 + 16% x (8,000 - 6,690) = 1,110.50; line 25 = 11,105; line 30 = 4,000 + 11,105 = 15,105. Line 16 = 2,675 + 15,105 = 17,780."}
+  },
+  {
+   "id": "form-4972-asks-lines-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 40000, "files_form_4972": true},
+   "expect": {"missing": ["form_4972_line6", "form_4972_line8"]},
+   "evidence": {"kind": "worked", "derivation": "Form 4972 line 6 (the 20% capital gain election) and line 8 (the 10-year tax option) decide the tax on line 30."}
   }
  ]
 }

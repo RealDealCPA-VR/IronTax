@@ -210,7 +210,9 @@ Global acceptance rules (apply to every task):
   (part 1 done: Form 8814 for one child, lines 1a-15, with line 9 on Form 1040 lines 3a and 3b, line 10 on line 7
   or Schedule D line 13, line 12 on Schedule 1 line 8z and in net investment income, and line 15 in the new
   Form 1040 line 16 total that Form 6251 line 10 and line 18 use. Abstains: more than one Form 8814, line 4 at the
-  gross income limit, line 10 with a stated capital loss, and Alaska Permanent Fund dividends when the NIIT applies)
+  gross income limit, line 10 with a stated capital loss, and Alaska Permanent Fund dividends when the NIIT applies;
+  part 2 done: Form 4972 for one recipient, Parts II and III with the Tax Rate Schedule, on line 16 and subtracted on
+  Form 6251 line 10; multiple recipients abstain)
 - [ ] 12.17 Pub. 596 Worksheet 1 (EIC investment income with rents, royalties, passive activities, Form 8814, Form 4797)
 - [ ] 12.18 Schedule 3-A (2026): federal public benefit — the refunded part of the EIC, ACTC, refundable AOTC and
   refundable adoption credit (Form 1040 line 32b); a guard flags it until the final form is published
@@ -422,3 +424,6 @@ Global acceptance rules (apply to every task):
   Form 8814 and its instructions, with Rev. Proc. 2025-32 section 4.02 for the 2026 amounts. Form 1040 line 16 is
   now its own total (tax_line16). The resolve pipeline no longer runs the ordinary-rate challenges on Form 8615 or
   Form 2555 returns, and checks the child tax credit against line 18. 218/218 benchmark cases; 465 tests pass.
+- **2026-12-26 (Form 4972, 12.16 part 2):** the tax on lump-sum distributions from the stored 2024, 2025 and 2026
+  Form 4972 (the instructions are in the form). The Tax Rate Schedule is stored as rates and a test checks it
+  against every printed base amount. 223/223 benchmark cases; 476 tests pass.
