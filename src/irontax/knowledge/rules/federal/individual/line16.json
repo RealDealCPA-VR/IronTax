@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_8814",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Parents' election to report a child's interest and dividends (Form 8814)",
@@ -39,6 +39,12 @@
       "child_taxable_interest_8814": {
         "type": "money",
         "description": "Form 8814 line 1a: the child's taxable interest"
+      },
+      "child_tax_exempt_interest_8814": {
+        "type": "money",
+        "default": 0,
+        "assumption": "The child had no tax-exempt interest (Form 8814 line 1b)",
+        "description": "Form 8814 line 1b: the child's tax-exempt interest (counted in EIC investment income; its private activity bond part belongs in amt_private_activity_bond_interest)"
       },
       "child_ordinary_dividends_8814": {
         "type": "money",

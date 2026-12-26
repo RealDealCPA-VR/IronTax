@@ -216,7 +216,10 @@ Global acceptance rules (apply to every task):
   preparer figure on other forms or statements (section 962 net of Form 1118, education credit recapture, Form 8621
   line 16e, Form 8978 line 14, section 965(i)) are taken as stated behind one question and added to line 16; a
   negative Form 8978 line 14 (Schedule 3 line 6l) abstains)
-- [ ] 12.17 Pub. 596 Worksheet 1 (EIC investment income with rents, royalties, passive activities, Form 8814, Form 4797)
+- [x] 12.17 Pub. 596 Worksheet 1 (EIC investment income with rents, royalties, passive activities, Form 8814, Form 4797)
+  (lines 1-14 for 2024-2026, with Form 8814 lines 1b, 9, 10 and 12 taken from the computed Form 8814 and Worksheet 2
+  for a child's Alaska Permanent Fund dividend; the royalty, rental, passive activity and Form 4797 lines are asked
+  together only when eic_worksheet1_items is true. The engine no longer abstains for them)
 - [ ] 12.18 Schedule 3-A (2026): federal public benefit — the refunded part of the EIC, ACTC, refundable AOTC and
   refundable adoption credit (Form 1040 line 32b); a guard flags it until the final form is published
 - [ ] 12.19 Replace the 2026 IRS early-release drafts (Form 1040 instructions, Schedule 8812 instructions,
@@ -433,3 +436,6 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (other line 16 taxes, 12.16 done):** section 962, education credit recapture, Form 8621 line 16e,
   Form 8978 line 14 and section 965(i) on line 16 box 3, quoted from the stored Form 1040 instructions for each
   year. 225/225 benchmark cases; 480 tests pass.
+- **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
+  2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
+  487 tests pass.

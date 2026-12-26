@@ -1548,6 +1548,33 @@
         "kind": "worked",
         "derivation": "Form 1040 (2026 draft) line 16 instructions: if the amount on Form 8978 line 14 is negative, see the instructions for Schedule 3 line 6l; that credit is not implemented."
       }
+    },
+    {
+      "id": "eic-form-8814-alaska-pfd-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 9000,
+        "eic_age_25_to_64": true,
+        "eic_main_home_us": true,
+        "eic_valid_ssn": true,
+        "eic_qualifying_child_of_another": false,
+        "files_form_8814": true,
+        "child_taxable_interest_8814": 4000,
+        "child_ordinary_dividends_8814": 6000,
+        "child_qualified_dividends_8814": 2000,
+        "child_alaska_pfd_8814": 1000
+      },
+      "expect": {
+        "values": {
+          "earned_income_credit": 246
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8814 (2026 draft): line 4 = 10,000; line 6 = 7,300; line 7 = 0.200; line 9 = 1,460; line 12 = 5,840. Pub. 596 (2026) Worksheet 2: line 3 = 6,000 - 2,000 = 4,000; line 5 = 4,000 + 4,000 = 8,000; line 7 = 1,000 / 8,000 = 0.125; line 9 = 730; line 10 = 5,110. Worksheet 1: line 3 = 1,460, line 4 = 5,110; line 14 = 6,570, not more than $12,200. AGI 9,000 + 1,460 + 5,840 = 16,300. 2026 EIC Table, single, no children: 9,000-9,050 = 664; AGI 16,300-16,350 = 246; the smaller, 246."
+      }
     }
   ]
 }

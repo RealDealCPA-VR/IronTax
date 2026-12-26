@@ -2136,5 +2136,35 @@
       "$ 0 $ 1,190 - - - - - 11% $ 0"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "p596-2024-ws1",
+    "citation": "Pub. 596 (2024), Worksheet 1 and Worksheet 2",
+    "title": "Investment income for the earned income credit (2024)",
+    "type": "publication",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-p596-2024",
+    "locator": "Chapter 1, Rule 6, Worksheet 1. Investment Income; Worksheet 2",
+    "excerpts": [
+      "Use this worksheet to figure investment income for the EIC when you file Form 1040 or 1040-SR.",
+      "Enter any amount from Form 1040 or 1040-SR, line 2b",
+      "Enter any amount from Form 1040 or 1040-SR, line 2a, plus any amount on Form 8814, line 1b",
+      "Enter any amount from Form 1040 or 1040-SR, line 3b",
+      "Enter the amount from Schedule 1 (Form 1040), line 8z, that is from Form 8814 if you are filing that form",
+      "Subtract line 6 of this worksheet from line 5 of this worksheet. (If the result is less than zero,",
+      "Enter any royalty income from Schedule E (Form 1040), line 23b, plus any",
+      "Enter any expenses from Schedule E (Form 1040), line 20, related to royalty",
+      "Enter the total of any net income from passive activities (such as income",
+      "Enter the total of any losses from passive activities (such as losses included",
+      "Combine the amounts on lines 11 and 12 of this worksheet. (If the result is less than zero,",
+      "Add the amounts on lines 1, 2, 3, 4, 7, 10, and 13. Enter the total. This is your",
+      "Complete this worksheet only if Form 8814 includes an Alaska Permanent Fund dividend.",
+      "Divide line 6 by line 5. Enter the result as a decimal (rounded to at least three places)",
+      "Subtract line 9 from line 8. Enter the result on line 4 of Worksheet 1",
+      "Enter the amount from Form 1040 or 1040-SR, line 7. If the amount on that",
+      "Enter any gain from Form 4797, Sales of Business Property, line 7. If the"
+    ],
+    "verification": "verified"
   }
 ]

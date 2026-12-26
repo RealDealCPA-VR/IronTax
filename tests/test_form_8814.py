@@ -82,9 +82,12 @@ def test_schedule_d_line_13(kb):
     assert (r.values["capital_gain_line7"], r.values["agi"]) == (160, 102000)
 
 
-def test_eic_needs_worksheet_1(kb):
-    f = {"filing_status": "single", "wages": 9000, "eic_age_25_to_64": True, "eic_main_home_us": True} | K
-    assert "Worksheet 1" in run(kb, 2025, f, ["earned_income_credit"]).abstained["earned_income_credit"]
+def test_eic_investment_income_worksheet_1(kb):
+    # Pub. 596 Worksheet 1: line 3 920 + line 4 920 + line 7 460 = 2,300; EIC Table 11,300-11,350, no children: 595
+    f = {"filing_status": "single", "wages": 9000, "eic_age_25_to_64": True, "eic_main_home_us": True,
+         "eic_valid_ssn": True, "eic_qualifying_child_of_another": False} | K
+    r = run(kb, 2025, f, ["earned_income_credit"])
+    assert r.values["earned_income_credit"] == 595
 
 
 def test_pipeline_credit_limit_is_line_18(kb):

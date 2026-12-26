@@ -569,33 +569,34 @@
       "notes": "A refundable credit may apply, so the eligibility questions are asked together instead of being assumed."
     },
     {
-      "id": "abstain-eic-worksheet1",
+      "id": "eic-worksheet1-over-investment-limit-2024",
       "category": "abstention",
       "tax_year": 2024,
       "facts": {
         "filing_status": "single",
         "wages": 9000,
+        "tax_exempt_interest": 6000,
+        "other_income": 6000,
         "eic_worksheet1_items": true,
+        "eic_ws1_form_4797_gain": 0,
+        "eic_ws1_royalty_rental_income": 6000,
+        "eic_ws1_royalty_rental_expenses": 0,
+        "eic_ws1_passive_income": 0,
+        "eic_ws1_passive_losses": 0,
         "eic_age_25_to_64": true,
         "eic_main_home_us": true,
         "eic_valid_ssn": true,
         "eic_qualifying_child_of_another": false
       },
       "expect": {
-        "abstain": [
-          "earned_income_credit",
-          "refund"
-        ],
         "values": {
-          "total_tax": 0
+          "earned_income_credit": 0
         }
       },
       "evidence": {
-        "kind": "source",
-        "source_id": "irs-i1040gi-2024",
-        "quote": "You have income or loss from a passive activity."
-      },
-      "notes": "Pub. 596 Worksheet 1 applies and is not implemented."
+        "kind": "worked",
+        "derivation": "Pub. 596 (2024) Worksheet 1: line 2 (tax-exempt interest) 6,000; line 8 (royalty income) 6,000, line 9 0, line 10 6,000; line 14 = 12,000, more than $11,600, so the credit cannot be taken. (AGI 9,000 + 6,000 = 15,000 is inside the no-child EIC range, so only the investment income test rules it out.)"
+      }
     },
     {
       "id": "eic-mfs-separated-spouse",

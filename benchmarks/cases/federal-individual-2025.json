@@ -816,6 +816,22 @@
    "facts": {"filing_status": "single", "wages": 40000, "has_other_line16_taxes": true, "section_962_tax": 1000, "education_credit_recapture": 500, "form_8621_line16e_tax": 300, "form_8978_line14": 200, "section_965i_tax": 0},
    "expect": {"values": {"tax_line16": 4675, "total_tax": 4675}},
    "evidence": {"kind": "worked", "derivation": "Form 1040 (2025) line 16 instructions: include the section 962 tax (1,000), the recapture of an education credit (500), the Form 8621 line 16e tax (300) and the Form 8978 line 14 tax (200) with box 3: 2,000. Taxable income 40,000 - 15,750 = 24,250; 2025 Tax Table, single, 24,250-24,300 = 2,675. Line 16 = 4,675."}
+  },
+  {
+   "id": "eic-worksheet1-royalties-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 9000, "eic_age_25_to_64": true, "eic_main_home_us": true, "eic_valid_ssn": true, "eic_qualifying_child_of_another": false, "other_income": 3000, "eic_worksheet1_items": true, "eic_ws1_form_4797_gain": 0, "eic_ws1_royalty_rental_income": 3000, "eic_ws1_royalty_rental_expenses": 1000, "eic_ws1_passive_income": 0, "eic_ws1_passive_losses": 0},
+   "expect": {"values": {"earned_income_credit": 542}},
+   "evidence": {"kind": "worked", "derivation": "Pub. 596 (2025) Worksheet 1: line 8 = 3,000, line 9 = 1,000, line 10 = 2,000; line 14 = 2,000, not more than $11,950. AGI 9,000 + 3,000 = 12,000. 2025 EIC Table, single, no children: earned income 9,000-9,050 = 649; AGI 12,000-12,050 = 542; the smaller, 542."}
+  },
+  {
+   "id": "eic-form-8814-investment-income-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 9000, "eic_age_25_to_64": true, "eic_main_home_us": true, "eic_valid_ssn": true, "eic_qualifying_child_of_another": false, "files_form_8814": true, "child_taxable_interest_8814": 1000, "child_ordinary_dividends_8814": 3000, "child_qualified_dividends_8814": 2000, "child_capital_gain_distributions_8814": 1000},
+   "expect": {"values": {"earned_income_credit": 595}},
+   "evidence": {"kind": "worked", "derivation": "Form 8814 (2025): line 9 = 920, line 10 = 460, line 12 = 920 (line 4 5,000 - 2,700 = 2,300, split 0.400 / 0.200). AGI 9,000 + 920 + 460 + 920 = 11,300. Pub. 596 Worksheet 1: line 3 = 920, line 4 = 920, line 7 = 460; line 14 = 2,300, not more than $11,950. 2025 EIC Table, single, no children: 9,000-9,050 = 649; 11,300-11,350 = 595; the smaller, 595."}
   }
  ]
 }
