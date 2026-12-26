@@ -1700,5 +1700,56 @@
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19). No 2026 instructions (Penalty Worksheet rates for January-April 2027) were published when this record was made."
+  },
+  {
+    "id": "f8615-2026",
+    "citation": "Form 8615 (2026)",
+    "title": "Tax for Certain Children Who Have Unearned Income (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f8615-2026-draft",
+    "locator": "Parts I-III, lines 1-18",
+    "excerpts": [
+      "Subtract line 2 from line 1. If zero or less, stop; do not complete the rest of this form but do attach it",
+      "Enter the smaller of line 3 or line 4. If zero, stop; do not complete the rest of this form but do attach it",
+      "Add lines 5, 6, and 7. See instructions",
+      "Enter the tax on the amount on line 8 based on the parent’s filing status above. See instructions. If",
+      "Subtract line 10 from line 9 and enter the result. If line 7 is blank, also enter this amount on line 13 and",
+      "Divide line 5 by line 12a. Enter the result as a decimal (rounded to at least three places)",
+      "Multiply line 11 by line 12b",
+      "Subtract line 5 from line 4",
+      "Enter the tax on the amount on line 14 based on the child’s filing status. See instructions. If the",
+      "Add lines 13 and 15",
+      "Enter the tax on the amount on line 4 based on the child’s filing status. See instructions. If the",
+      "Enter the larger of line 16 or line 17 here and on the child’s Form 1040 or 1040-NR, line 16. If the",
+      "enter $2,700. Otherwise, see instructions"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i8615-2026",
+    "citation": "Instructions for Form 8615 (2026)",
+    "title": "Lines 1, 2, 7, 9, 10 (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i8615-2026-draft",
+    "locator": "Line 1; Line 2; Line 7; Line 9; Line 10",
+    "excerpts": [
+      "If the child itemizes deductions, enter on line 2 the larger of:",
+      "If line 8 doesn’t include any net capital gain or qualified",
+      "dividends, use the Tax Table or Tax Computation Worksheet to",
+      "Enter on line 10 the amount from Form 1040, 1040-SR, or 1040-NR,",
+      "If the child had no earned income (defined below), enter the child’s",
+      "adjusted gross income from Form 1040 or 1040-NR, line 11b.",
+      "Line 7 of Sharon’s Form 8615 will show $6,000, the",
+      "enter $2,700 on line 2.",
+      "1. $1,350 plus the portion of the amount on Schedule A",
+      "2. $2,700."
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

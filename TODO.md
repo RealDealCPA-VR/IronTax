@@ -193,7 +193,12 @@ Global acceptance rules (apply to every task):
   go to the earliest underpayment (IRC 6654(b)(3), (g)(1)). Line 38 reduces the refund or adds to line 37. Abstains:
   waiver, Schedule AI, box D, Form 2210-F, late estimated payments, `other_taxes`, and 2026 until the 2026 instructions
   give the rates through April 15, 2027 (see 12.19). The guard still fires when the prior-year tax is not given)
-- [ ] 12.14 Kiddie tax (Form 8615) — the engine abstains when `files_form_8615` is true
+- [ ] 12.14 Kiddie tax (Form 8615)
+  (part 1 done: lines 1-18 for 2024-2026 when line 8 has only ordinary income, with the itemizing child's line 2,
+  other children's line 7 and the 12b share; lines 9, 10 and 15 use the Tax Table or Tax Computation Worksheet.
+  Still abstains: qualified dividends or net capital gain on the child's, parent's or another child's return (the
+  Line 5 Worksheet and the modified Qualified Dividends and Capital Gain / Schedule D Tax Worksheets for lines 9
+  and 15), a parent using Schedule J or Form 2555, and a child filing Form 2555)
 - [ ] 12.15 Foreign Earned Income Tax Worksheet (Form 2555) — the engine abstains when `files_form_2555` is true
 - [ ] 12.16 Other Form 1040 line 16 taxes (Form 8814, Form 4972, section 962, education credit recapture, Form 8621)
 - [ ] 12.17 Pub. 596 Worksheet 1 (EIC investment income with rents, royalties, passive activities, Form 8814, Form 4797)
@@ -389,3 +394,8 @@ Global acceptance rules (apply to every task):
   `estimated_tax_penalty`, `balance_due_with_penalty` and `refund_after_penalty`; `amount_owed` and `refund` are
   unchanged (lines 37 and 34 before line 38). The prior-year tax and the payments by due date are asked only when the
   $1,000 tests are met. 198/198 benchmark cases; 421 tests pass.
+- **2026-12-26 (kiddie tax, 12.14 part 1):** Form 8615 from the stored 2024, 2025 and 2026 (draft) forms and
+  instructions, inside the regular-tax rule (line 17 is the child's own tax, so a separate rule would be a cycle).
+  Ordinary income only: lines 9, 10 and 15 use the Tax Table or Tax Computation Worksheet at the parent's and the
+  child's filing status; the parent's facts are asked together, and only when line 5 is above zero. Returns with
+  qualified dividends or net capital gain still abstain. 204/204 benchmark cases; 434 tests pass.

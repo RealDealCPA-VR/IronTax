@@ -1392,6 +1392,31 @@
         "kind": "worked",
         "derivation": "Total tax (2024, single): taxable 150,000 - 14,600 = 135,400; 2024 Tax Computation Worksheet: x 24% - 6,957.50 = 25,538.50. Form 2210 (2024): line 4 = 25,538.50; line 5 = 22,984.65; line 6 = 0; line 8 = 20,000; line 9 = 20,000. Part III: line 10 = 5,000 each, nothing paid: line 17 = 5,000 in each column. Penalty Worksheet (2024): rate periods 1-3 at 8%/366, period 4 at 7%/365; days 76, 92, 92, 105 (Table 2). (a) 83.06 + 100.55 + 100.55 + 100.68; (b) 15 days 16.39 + 100.55 + 100.55 + 100.68; (c) 16.39 + 100.55 + 100.68; (d) 90 days 86.30. Total 1,006.93; line 37 = 25,538.50 + 1,006.93."
       }
+    },
+    {
+      "id": "kiddie-tax-tax-table-2024",
+      "category": "edge",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "single",
+        "can_be_claimed_as_dependent": true,
+        "taxable_interest": 6000,
+        "files_form_8615": true,
+        "child_unearned_income_8615": 6000,
+        "parent_filing_status_8615": "single",
+        "parent_taxable_income_8615": 40000,
+        "parent_preferential_8615": false
+      },
+      "expect": {
+        "values": {
+          "regular_tax": 539,
+          "total_tax": 539
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Child (2024, single dependent, interest 6,000): standard deduction 1,300; taxable income 4,700. Form 8615 (2024): line 1 = 6,000; line 2 = 2,600; line 3 = 3,400; line 4 = 4,700; line 5 = 3,400; line 6 = 40,000; line 8 = 43,400; line 9 = 2024 Tax Table single 43,400-43,450 = 4,979; line 10 = Tax Table single 40,000-40,050 = 4,571; line 11 = line 13 = 408; line 14 = 1,300; line 15 = Tax Table 1,300-1,325 = 131; line 16 = 539; line 17 = Tax Table 4,700-4,750 = 473; line 18 = 539."
+      }
     }
   ]
 }

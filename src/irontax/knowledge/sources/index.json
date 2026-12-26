@@ -1807,5 +1807,77 @@
   "text_sha256": "f14cd7d2f71ababc9271914675e65b2ecdaadc150ed13887539618571c1cfdd8",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "irs-f8615-2024",
+  "title": "Form 8615 (2024), Tax for Certain Children Who Have Unearned Income",
+  "url": "https://www.irs.gov/pub/irs-prior/f8615--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "c53f7e0dcd51387775e4ae1cff3aad656e0cc31da30dc6c29e1b061d6230b238",
+  "original_bytes": 78978,
+  "file": "irs-f8615-2024.txt",
+  "text_sha256": "8b2d6f656be98eda35056a68ecde566a7f0308cb70d9adb042edc46f07c04342",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8615-2024",
+  "title": "Instructions for Form 8615 (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i8615--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "4f47bf27e09e5ab37fb72615cde283550c06d90a1c1a611094b2dbeb258bad13",
+  "original_bytes": 238284,
+  "file": "irs-i8615-2024.txt",
+  "text_sha256": "7944ddb4a5fa9abf87853d68861285597fdd8b53824c94728c6b634e1c6fbc07",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8615-2025",
+  "title": "Form 8615 (2025), Tax for Certain Children Who Have Unearned Income",
+  "url": "https://www.irs.gov/pub/irs-prior/f8615--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "f1a9ce61a62faa917fd9a565805de69bf132313a6070010dfd77cfb2ca3bcb57",
+  "original_bytes": 79087,
+  "file": "irs-f8615-2025.txt",
+  "text_sha256": "9a90b9f68c574d4b31f266f6b6ef63c8b3b3482cdb15672414eda3de4b1ddc19",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8615-2025",
+  "title": "Instructions for Form 8615 (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/i8615--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "902ca736f1205e726e80211c40630178c88fa5d57ca9b9bbdbb89189166fc780",
+  "original_bytes": 224742,
+  "file": "irs-i8615-2025.txt",
+  "text_sha256": "b96047f9cf42d6afafae2f4db565747c0a607fe8e34beeb4a8939172fe7bf0ee",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8615-2026-draft",
+  "title": "Form 8615 (2026) (IRS early-release DRAFT)",
+  "url": "https://www.irs.gov/pub/irs-dft/f8615--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "11db7889385b13ea63d2f05cd0bbb4e92afe34523917a7b9f9fc4ddecd7996d7",
+  "original_bytes": 249100,
+  "file": "irs-f8615-2026-draft.txt",
+  "text_sha256": "e1f1a0c370a7f081b3f55b33ffcb8a74319088f47a5d7f2fe2701b35f8eb7384",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8615-2026-draft",
+  "title": "Instructions for Form 8615 (2026) (IRS early-release DRAFT)",
+  "url": "https://www.irs.gov/pub/irs-dft/i8615--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "ac1ec51a5367dfa8187ea9fef43fb6cbf87b4ca1324bf3084c5557407a03160f",
+  "original_bytes": 337706,
+  "file": "irs-i8615-2026-draft.txt",
+  "text_sha256": "af56281a5248ccd2ca9256b3c87e60dd31a160ee1df4ed02a6b1e8a30753d742",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

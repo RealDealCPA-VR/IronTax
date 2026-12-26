@@ -1432,6 +1432,31 @@
         "kind": "worked",
         "derivation": "Form 2210 (2026 draft) line 9 = 33,000 is more than the withholding of 20,000 and the tax is well above 1,000, so installments are underpaid; the Penalty Worksheet rates for 2026 (through April 15, 2027) are not published, so the penalty is not computed."
       }
+    },
+    {
+      "id": "kiddie-tax-parent-hoh-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "can_be_claimed_as_dependent": true,
+        "taxable_interest": 20000,
+        "files_form_8615": true,
+        "child_unearned_income_8615": 20000,
+        "parent_filing_status_8615": "hoh",
+        "parent_taxable_income_8615": 300000,
+        "parent_preferential_8615": false
+      },
+      "expect": {
+        "values": {
+          "regular_tax": 6191,
+          "total_tax": 6191
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Child (2026, single dependent, interest 20,000): standard deduction 1,350; taxable income 18,650. Form 8615 (2026 draft): line 1 = 20,000; line 2 = 2,700; line 3 = 17,300; line 5 = 17,300; line 6 = 300,000; line 8 = 317,300; line 9 = 2026 Tax Computation Worksheet (draft), head of household, 317,300 x 35% - 33,039 = 78,016; line 10 = 300,000 x 35% - 33,039 = 71,961; line 13 = 6,055; line 14 = 1,350; line 15 = 2026 Tax Table single 1,350-1,375 = 136; line 16 = 6,191; line 17 = Tax Table single 18,650-18,700 = 1,993; line 18 = 6,191."
+      }
     }
   ]
 }

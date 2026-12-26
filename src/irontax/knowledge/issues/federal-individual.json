@@ -557,6 +557,22 @@
         "estimated tax payments",
         "line 38"
       ]
+    },
+    {
+      "id": "fed.ind.kiddie_tax",
+      "title": "Tax for certain children who have unearned income (Form 8615)",
+      "trigger": "files_form_8615",
+      "targets": [
+        "regular_tax",
+        "total_tax"
+      ],
+      "keywords": [
+        "kiddie tax",
+        "form 8615",
+        "child's unearned income",
+        "parent's tax rate",
+        "net unearned income"
+      ]
     }
   ],
   "conflicts": [

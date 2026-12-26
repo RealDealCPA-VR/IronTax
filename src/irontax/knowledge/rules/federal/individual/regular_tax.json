@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.regular_tax",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Regular income tax on taxable income (Form 1040 line 16)",
@@ -11,6 +11,12 @@
       2026
     ],
     "authorities": [
+      "f8615-2024",
+      "f8615-2025",
+      "f8615-2026",
+      "i8615-2024",
+      "i8615-2025",
+      "i8615-2026",
       "rp-2023-34-3.01-t1",
       "rp-2024-40-3.01-t1",
       "rp-2025-32-4.01-t1",
@@ -44,8 +50,35 @@
     "forms": [
       "Form 1040, line 16"
     ],
-    "notes": "Under $100,000 the Tax Table amount (row midpoint, whole dollars); from $100,000 the exact schedule amount in cents. Qualifying surviving spouses use Table 1. Qualified dividends and net capital gain use the Qualified Dividends and Capital Gain Tax Worksheet. The engine abstains where the Schedule D Tax Worksheet, the Foreign Earned Income Tax Worksheet or Form 8615 is required.",
+    "notes": "Under $100,000 the Tax Table amount (row midpoint, whole dollars); from $100,000 the exact schedule amount in cents. Qualifying surviving spouses use Table 1. Qualified dividends and net capital gain use the Qualified Dividends and Capital Gain Tax Worksheet. Form 8615 (a child's net unearned income taxed at the parent's rate) is computed when line 8 has no net capital gain or qualified dividends: lines 9, 10 and 15 use the Tax Table or the Tax Computation Worksheet; with qualified dividends or net capital gain on either return, or a parent using Schedule J or Form 2555, it abstains. The engine abstains where the Foreign Earned Income Tax Worksheet is required.",
     "params": {
+      "kiddie_base": {
+        "authority": [
+          "f8615-2024",
+          "f8615-2025",
+          "f8615-2026",
+          "i8615-2024",
+          "i8615-2025",
+          "i8615-2026"
+        ],
+        "by_year": {
+          "2024": 2600,
+          "2025": 2700,
+          "2026": 2700
+        }
+      },
+      "kiddie_half": {
+        "authority": [
+          "i8615-2024",
+          "i8615-2025",
+          "i8615-2026"
+        ],
+        "by_year": {
+          "2024": 1300,
+          "2025": 1350,
+          "2026": 1350
+        }
+      },
       "rate_schedule": {
         "authority": [
           "rp-2023-34-3.01-t1",
@@ -919,7 +952,7 @@
       },
       {
         "name": "tax_method",
-        "expr": "unsupported('Foreign Earned Income Tax Worksheet (Form 2555) is not implemented') if files_form_2555 else (unsupported('Form 8615 (tax for certain children who have unearned income) is not implemented') if files_form_8615 else (('Schedule D Tax Worksheet' if uses_schedule_d_tax_worksheet else 'Qualified Dividends and Capital Gain Tax Worksheet') if uses_preferential_rates else ('Tax Table' if taxable_income < 100000 else 'Tax Computation Worksheet')))",
+        "expr": "unsupported('Foreign Earned Income Tax Worksheet (Form 2555) is not implemented') if files_form_2555 else (('Form 8615' if f8615_supported else '') if f8615_applies else (('Schedule D Tax Worksheet' if uses_schedule_d_tax_worksheet else 'Qualified Dividends and Capital Gain Tax Worksheet') if uses_preferential_rates else ('Tax Table' if taxable_income < 100000 else 'Tax Computation Worksheet')))",
         "authority": [
           "i1040gi-2024-qdcg",
           "i1040gi-2025-qdcg",
@@ -931,12 +964,145 @@
       },
       {
         "name": "uses_tax_table",
-        "expr": "(sd_l21 < 100000 or taxable_income < 100000) if tax_method == 'Schedule D Tax Worksheet' else ((qd_line5 < 100000 or taxable_income < 100000) if tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else taxable_income < 100000)",
+        "expr": "(f8615_line8 < 100000 or taxable_income < 100000) if tax_method == 'Form 8615' else ((sd_l21 < 100000 or taxable_income < 100000) if tax_method == 'Schedule D Tax Worksheet' else ((qd_line5 < 100000 or taxable_income < 100000) if tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else taxable_income < 100000))",
         "note": "Tells the challenge stage whether whole-dollar Tax Table amounts are involved"
       },
       {
+        "name": "f8615_line3",
+        "expr": "child_unearned_income_8615 - (max(kiddie_half + directly_connected_itemized_8615, kiddie_base) if uses_itemized else kiddie_base)",
+        "line": "Form 8615, lines 1-3",
+        "authority": [
+          "f8615-2024",
+          "f8615-2025",
+          "f8615-2026",
+          "i8615-2024",
+          "i8615-2025",
+          "i8615-2026"
+        ]
+      },
+      {
+        "name": "f8615_line5",
+        "expr": "min(f8615_line3, taxable_income)",
+        "line": "Form 8615, lines 4-5",
+        "authority": [
+          "f8615-2024",
+          "f8615-2025",
+          "f8615-2026"
+        ]
+      },
+      {
+        "name": "f8615_applies",
+        "expr": "files_form_8615 and f8615_line3 > 0 and f8615_line5 > 0",
+        "line": "Form 8615, lines 3 and 5 (if zero or less, the tax is figured in the normal manner)",
+        "authority": [
+          "f8615-2024",
+          "f8615-2025",
+          "f8615-2026",
+          "i8615-2024",
+          "i8615-2025",
+          "i8615-2026"
+        ]
+      },
+      {
+        "name": "f8615_supported",
+        "expr": "unsupported('Form 8615 with the child\\'s qualified dividends or net capital gain (Qualified Dividends and Capital Gain Tax Worksheet or Schedule D Tax Worksheet for lines 9, 15 and 17) is not implemented') if uses_preferential_rates else (unsupported('Form 8615 when the parent or another child has qualified dividends or net capital gain, or the parent uses Schedule J or Form 2555, is not implemented') if every(parent_preferential_8615, parent_taxable_income_8615 >= 0, parent_filing_status_8615 != '') else True)",
+        "line": "Form 8615, line 9 instructions: the Tax Table or Tax Computation Worksheet when line 8 has no net capital gain or qualified dividends",
+        "authority": [
+          "i8615-2024",
+          "i8615-2025",
+          "i8615-2026"
+        ]
+      },
+      {
+        "name": "f8615_parent_status",
+        "expr": "'mfj' if parent_filing_status_8615 == 'qss' else parent_filing_status_8615",
+        "note": "Table 1 covers joint returns and surviving spouses"
+      },
+      {
+        "name": "f8615_line6",
+        "expr": "max(0, parent_taxable_income_8615)",
+        "line": "Form 8615, line 6",
+        "authority": [
+          "f8615-2024",
+          "f8615-2025",
+          "f8615-2026"
+        ]
+      },
+      {
+        "name": "f8615_line8",
+        "expr": "f8615_line5 + f8615_line6 + other_children_net_unearned_8615",
+        "line": "Form 8615, lines 7-8",
+        "authority": [
+          "f8615-2024",
+          "f8615-2025",
+          "f8615-2026",
+          "i8615-2024",
+          "i8615-2025",
+          "i8615-2026"
+        ]
+      },
+      {
+        "name": "f8615_line9",
+        "expr": "(0 if f8615_line8 <= 0 else (tax_table(f8615_line8, rate_schedule[f8615_parent_status]) if f8615_line8 < 100000 else round_cents(bracket_tax(f8615_line8, rate_schedule[f8615_parent_status]))))",
+        "line": "Form 8615, line 9 (Tax Table or Tax Computation Worksheet, parent's filing status)",
+        "authority": [
+          "f8615-2024",
+          "f8615-2025",
+          "f8615-2026",
+          "i8615-2024",
+          "i8615-2025",
+          "i8615-2026"
+        ]
+      },
+      {
+        "name": "f8615_line10",
+        "expr": "(0 if f8615_line6 <= 0 else (tax_table(f8615_line6, rate_schedule[f8615_parent_status]) if f8615_line6 < 100000 else round_cents(bracket_tax(f8615_line6, rate_schedule[f8615_parent_status]))))",
+        "line": "Form 8615, line 10 (the parent's Form 1040 line 16, figured with the same table)",
+        "authority": [
+          "f8615-2024",
+          "f8615-2025",
+          "f8615-2026",
+          "i8615-2024",
+          "i8615-2025",
+          "i8615-2026"
+        ]
+      },
+      {
+        "name": "f8615_line13",
+        "expr": "(f8615_line9 - f8615_line10) if other_children_net_unearned_8615 <= 0 else round_cents((f8615_line9 - f8615_line10) * round_to(f8615_line5 / (f8615_line5 + other_children_net_unearned_8615), 3))",
+        "line": "Form 8615, lines 11-13 (line 12b rounded to three places)",
+        "authority": [
+          "f8615-2024",
+          "f8615-2025",
+          "f8615-2026",
+          "i8615-2024",
+          "i8615-2025",
+          "i8615-2026"
+        ]
+      },
+      {
+        "name": "f8615_line15",
+        "expr": "(0 if (taxable_income - f8615_line5) <= 0 else (tax_table((taxable_income - f8615_line5), rate_schedule[table_status]) if (taxable_income - f8615_line5) < 100000 else round_cents(bracket_tax((taxable_income - f8615_line5), rate_schedule[table_status]))))",
+        "line": "Form 8615, lines 14-15",
+        "authority": [
+          "f8615-2024",
+          "f8615-2025",
+          "f8615-2026"
+        ]
+      },
+      {
+        "name": "f8615_line18",
+        "expr": "max(f8615_line13 + f8615_line15, tax_on_taxable_income)",
+        "line": "Form 8615, lines 16-18 (line 17 is the tax on line 4 at the child's rates)",
+        "authority": [
+          "f8615-2024",
+          "f8615-2025",
+          "f8615-2026"
+        ]
+      },
+      {
         "name": "regular_tax",
-        "expr": "sd_l47 if tax_method == 'Schedule D Tax Worksheet' else (qd_line25 if tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else tax_on_taxable_income)",
+        "expr": "f8615_line18 if tax_method == 'Form 8615' else (sd_l47 if tax_method == 'Schedule D Tax Worksheet' else (qd_line25 if tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else tax_on_taxable_income))",
         "line": "Form 1040, line 16"
       },
       {
@@ -1004,6 +1170,41 @@
         "default": false,
         "assumption": "Form 8615 (tax for certain children who have unearned income) does not apply",
         "description": "Form 8615 must be filed (see the line 16 instructions: unearned income over $2,600 for 2024 or $2,700 for 2025 and 2026, and the age and support tests)"
+      },
+      "child_unearned_income_8615": {
+        "type": "money",
+        "description": "Form 8615 line 1, the child's unearned income: with no earned income, the child's AGI (Form 1040 line 11; 11b from 2025); otherwise Form 1040 line 9 less earned income and any early-withdrawal penalty (Child's Unearned Income Worksheet). Use the Alternate Worksheet if the child files Form 2555, has a net loss from self-employment or an NOL deduction"
+      },
+      "directly_connected_itemized_8615": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No itemized deductions directly connected with the production of the child's unearned income",
+        "description": "When the child itemizes: the part of Schedule A line 17 directly connected with producing the unearned income (Form 8615 line 2)"
+      },
+      "parent_filing_status_8615": {
+        "type": "enum",
+        "values": [
+          "single",
+          "mfj",
+          "mfs",
+          "hoh",
+          "qss"
+        ],
+        "description": "Form 8615 line C: the filing status of the parent whose return information is used"
+      },
+      "parent_taxable_income_8615": {
+        "type": "money",
+        "description": "Form 8615 line 6: the parent's taxable income (Form 1040 line 15)"
+      },
+      "other_children_net_unearned_8615": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other child's Form 8615 uses this parent's return (line 7 blank)",
+        "description": "Form 8615 line 7: the total of line 5 of the Forms 8615 of the parent's other children"
+      },
+      "parent_preferential_8615": {
+        "type": "bool",
+        "description": "The parent, or another child whose Form 8615 uses the parent's return, has qualified dividends or net capital gain, or the parent's tax was figured with the Qualified Dividends and Capital Gain Tax Worksheet, the Schedule D Tax Worksheet, Schedule J or the Foreign Earned Income Tax Worksheet"
       },
       "form_4952_line4e": {
         "type": "money",
