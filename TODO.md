@@ -288,9 +288,11 @@ Global acceptance rules (apply to every task):
 - [ ] 13.6 Estates and trusts (Form 1041): DNI, distribution deduction, compressed brackets (Table 5 already snapshotted)
 - [ ] 13.7 Entity-level ↔ owner-level flow-through in one simulation
 - [ ] 13.8 Carryforwards/carrybacks across years (NOL, capital loss, charitable, credit carryforwards)
-- [ ] 13.9 Coverage map of every federal tax type, with what is computed, guarded or out of scope: individual income,
+- [x] 13.9 Coverage map of every federal tax type, with what is computed, guarded or out of scope: individual income,
   business and entity income, employment taxes, estate and gift, excise, exempt organizations, international
   information returns. Kept current by `irontax capabilities`
+  (`knowledge/coverage/federal.json`, checked by `irontax rules validate`: every rule and guard must be mapped and
+  every name must exist; the capability matrix renders it with each item's years)
 - [ ] 13.10 Employment taxes: Forms 941, 940 and 944, Schedule H household employers, and W-2/W-3 reconciliation
 - [ ] 13.11 Estate and gift taxes: Form 709 (annual exclusion, lifetime exemption, gift splitting) and Form 706
   (gross estate, deductions, unified credit, portability/DSUE)
@@ -491,6 +493,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (coverage map, 13.9 done):** seven federal tax types mapped to computed rules, guards and out-of-scope
+  items with their TODO numbers; validation fails on an unmapped rule. 568 tests pass.
 - **2026-12-26 (Form 4562, 13.1 done):** depreciation and amortization for 2024-2025 from Pub. 946 and the Form 4562
   instructions (stored as 2024 and 2025 snapshots, raw and layout): a per-asset preparer (`assets` in a case), Part I as
   rule steps, Schedule C net profit from the profit before depreciation, five Pub. 946 worked examples as

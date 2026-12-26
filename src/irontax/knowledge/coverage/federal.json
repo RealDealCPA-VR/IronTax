@@ -1,0 +1,302 @@
+{
+  "note": "Every federal tax type and the returns or forms in it, with IronTax's status: computed (by the rules named), guarded (detected and reported, not computed) or out of scope (with the TODO item that would add it). `irontax capabilities` checks this map against the rule registry: every rule and guard must appear in it, and every name in it must exist.",
+  "tax_types": [
+    {
+      "tax_type": "Individual income tax",
+      "returns": "Form 1040",
+      "computed": [
+        {
+          "form": "Form 1040 lines 1-38: income, AGI, deductions, taxable income, tax, payments, refund",
+          "rules": [
+            "fed.ind.total_income",
+            "fed.ind.income",
+            "fed.ind.agi",
+            "fed.ind.deduction",
+            "fed.ind.deduction_before_overall_limit",
+            "fed.ind.standard_deduction",
+            "fed.ind.taxable_income",
+            "fed.ind.regular_tax",
+            "fed.ind.regular_tax_check",
+            "fed.ind.form_1040_line_16",
+            "fed.ind.form_1040_line_18",
+            "fed.ind.total_tax",
+            "fed.ind.payments",
+            "fed.ind.schedule_1a_line"
+          ]
+        },
+        {
+          "form": "Schedule 1 and Schedule 1-A adjustments and deductions",
+          "rules": [
+            "fed.ind.schedule_1a",
+            "fed.ind.ira_deduction",
+            "fed.ind.self_employed_plan",
+            "fed.ind.charitable_nonitemizer"
+          ]
+        },
+        {
+          "form": "Schedule A itemized deductions",
+          "rules": [
+            "fed.ind.schedule_a",
+            "fed.ind.schedule_a_selection",
+            "fed.ind.schedule_a_total",
+            "fed.ind.schedule_a_salt_phasedown",
+            "fed.ind.schedule_a_mip",
+            "fed.ind.schedule_a_overall_limit",
+            "fed.ind.pub526_worksheet2",
+            "fed.ind.pub936_table1"
+          ]
+        },
+        {
+          "form": "Schedule D and Form 8949 (sales from a case's transactions), with the 28% rate and section 1250 worksheets",
+          "rules": [
+            "fed.ind.schedule_d",
+            "fed.ind.capital_loss_carryover_in",
+            "fed.ind.capital_loss_carryover_out",
+            "fed.ind.rate_28_gain_worksheet",
+            "fed.ind.unrecaptured_1250_worksheet"
+          ]
+        },
+        {
+          "form": "Retirement income: IRAs, pensions (Simplified Method), social security, Form 8606, Form 4972",
+          "rules": [
+            "fed.ind.retirement_income",
+            "fed.ind.social_security",
+            "fed.ind.form_8606",
+            "fed.ind.form_4972"
+          ]
+        },
+        {
+          "form": "Credits: Schedule 8812, EIC, Forms 2441, 8863, 8880, 8962, Schedule 3, Schedule 3-A",
+          "rules": [
+            "fed.ind.child_tax_credit",
+            "fed.ind.earned_income",
+            "fed.ind.earned_income_credit",
+            "fed.ind.form_2441",
+            "fed.ind.form_2441_benefits",
+            "fed.ind.form_8863",
+            "fed.ind.form_8880",
+            "fed.ind.form_8962",
+            "fed.ind.schedule_3_credits",
+            "fed.ind.schedule_3a"
+          ]
+        },
+        {
+          "form": "Other taxes: AMT (Form 6251), Forms 8959, 8960, 5329, 8814, 1062",
+          "rules": [
+            "fed.ind.form_6251",
+            "fed.ind.form_8959",
+            "fed.ind.form_8960",
+            "fed.ind.form_5329",
+            "fed.ind.form_8814",
+            "fed.ind.form_1062"
+          ]
+        },
+        {
+          "form": "Qualified business income deduction (Forms 8995 and 8995-A)",
+          "rules": [
+            "fed.ind.line_13",
+            "fed.ind.qbi_deduction",
+            "fed.ind.qbi_form_8995",
+            "fed.ind.qbi_minimum_deduction"
+          ]
+        },
+        {
+          "form": "Estimated tax penalty (Form 2210)",
+          "rules": [
+            "fed.ind.estimated_tax_penalty",
+            "fed.ind.form_2210",
+            "fed.ind.form_2210_penalty"
+          ]
+        }
+      ],
+      "guarded": [
+        {
+          "form": "Flow-through income from K-1s (Schedule E Parts II and III)",
+          "guards": [
+            "fed.ind.guard.k1"
+          ]
+        },
+        {
+          "form": "2026 itemized deduction limits given as a stated Schedule A total",
+          "guards": [
+            "fed.ind.guard.itemized_limits_2026",
+            "fed.ind.guard.qbi_itemize_choice",
+            "fed.ind.guard.qbi_stated_itemized_total"
+          ]
+        },
+        {
+          "form": "Schedule A limits given as stated totals: charitable percentage limits, mortgage interest limits",
+          "guards": [
+            "fed.ind.guard.schedule_a_charitable_limits",
+            "fed.ind.guard.schedule_a_mortgage_limits"
+          ]
+        },
+        {
+          "form": "Net qualified disaster loss with the standard deduction (Form 4684)",
+          "guards": [
+            "fed.ind.guard.net_qualified_disaster_loss"
+          ]
+        },
+        {
+          "form": "Schedule 3 credits IronTax does not compute, in the credit-limit order",
+          "guards": [
+            "fed.ind.guard.schedule_3_credit_order"
+          ]
+        },
+        {
+          "form": "Estimated tax penalty facts IronTax cannot figure",
+          "guards": [
+            "fed.ind.guard.estimated_tax_penalty"
+          ]
+        }
+      ],
+      "out_of_scope": [
+        {
+          "form": "Schedule E Part I (rental real estate and royalties), passive activity losses (Form 8582), at-risk limits (Form 6198)",
+          "todo": "13.3"
+        },
+        {
+          "form": "Form 4797, Form 6252 installment sales, Form 8824 like-kind exchanges",
+          "todo": "13.2"
+        },
+        {
+          "form": "Net operating loss and other carryforwards across years",
+          "todo": "13.8"
+        },
+        {
+          "form": "Foreign tax credit (Form 1116)",
+          "todo": "13.13"
+        },
+        {
+          "form": "Schedule F (farm income), Schedule H, Form 1040-NR",
+          "note": "no TODO item yet"
+        }
+      ]
+    },
+    {
+      "tax_type": "Business and entity income tax",
+      "returns": "Schedule C, Forms 1065, 1120-S, 1120, 1041",
+      "computed": [
+        {
+          "form": "Schedule C net profit from the profit before depreciation, and Form 4562 depreciation and amortization (2024-2025)",
+          "rules": [
+            "fed.ind.form_4562"
+          ]
+        },
+        {
+          "form": "Self-employment tax on Schedule C profit (Schedule SE)",
+          "rules": [
+            "fed.ind.se_tax"
+          ]
+        }
+      ],
+      "guarded": [
+        {
+          "form": "Form 4562 for 2026",
+          "guards": [
+            "fed.ind.guard.depreciation_2026"
+          ]
+        }
+      ],
+      "out_of_scope": [
+        {
+          "form": "Form 4797 sales of business property, recapture",
+          "todo": "13.2"
+        },
+        {
+          "form": "Partnerships (Form 1065)",
+          "todo": "13.3"
+        },
+        {
+          "form": "S corporations (Form 1120-S)",
+          "todo": "13.4"
+        },
+        {
+          "form": "C corporations (Form 1120)",
+          "todo": "13.5"
+        },
+        {
+          "form": "Estates and trusts (Form 1041)",
+          "todo": "13.6"
+        },
+        {
+          "form": "Entity-to-owner flow-through in one simulation",
+          "todo": "13.7"
+        }
+      ]
+    },
+    {
+      "tax_type": "Employment taxes",
+      "returns": "Schedule SE, Form 8959, Forms 941, 940, 944, Schedule H, W-2/W-3",
+      "computed": [
+        {
+          "form": "Self-employment tax (Schedule SE Part I)",
+          "rules": [
+            "fed.ind.se_tax"
+          ]
+        },
+        {
+          "form": "Additional Medicare Tax and its withholding (Form 8959)",
+          "rules": [
+            "fed.ind.form_8959"
+          ]
+        }
+      ],
+      "out_of_scope": [
+        {
+          "form": "Forms 941, 940 and 944, Schedule H household employers, W-2/W-3 reconciliation",
+          "todo": "13.10"
+        }
+      ]
+    },
+    {
+      "tax_type": "Estate and gift taxes",
+      "returns": "Forms 706 and 709",
+      "out_of_scope": [
+        {
+          "form": "Form 709 gift tax and Form 706 estate tax",
+          "todo": "13.11"
+        }
+      ]
+    },
+    {
+      "tax_type": "Excise taxes",
+      "returns": "Forms 720 and 2290",
+      "out_of_scope": [
+        {
+          "form": "Form 720 (common abstracts) and Form 2290",
+          "todo": "13.14"
+        }
+      ]
+    },
+    {
+      "tax_type": "Exempt organizations",
+      "returns": "Form 990 series, Form 990-T",
+      "out_of_scope": [
+        {
+          "form": "Form 990-T unrelated business income tax and the Form 990-series filing threshold",
+          "todo": "13.12"
+        }
+      ]
+    },
+    {
+      "tax_type": "International",
+      "returns": "Forms 2555, 1116, 8938, 5471, 8865, 8621, FinCEN 114 (FBAR)",
+      "computed": [
+        {
+          "form": "Foreign earned income exclusion: Form 2555 line 45 (stated) in income and the Foreign Earned Income Tax Worksheet",
+          "rules": [
+            "fed.ind.income",
+            "fed.ind.regular_tax"
+          ]
+        }
+      ],
+      "out_of_scope": [
+        {
+          "form": "Foreign tax credit (Form 1116), FBAR and Form 8938 thresholds, Forms 5471, 8865 and 8621",
+          "todo": "13.13"
+        }
+      ]
+    }
+  ]
+}

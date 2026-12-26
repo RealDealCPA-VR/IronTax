@@ -87,6 +87,50 @@ Anything not listed here is **not supported**: IronTax abstains or flags it.
 | Percentage limits on charitable contributions (Pub. 526, IRC §170(b)(1)) | 2024–2026 | 12.3 (`fed.ind.guard.schedule_a_charitable_limits`) |
 | Home mortgage interest limits (Pub. 936, IRC §163(h)(3)(F)) | 2024–2026 | 12.3 (`fed.ind.guard.schedule_a_mortgage_limits`) |
 
+## Coverage map of federal tax types
+
+Every rule and guard above is placed in this map; `irontax rules validate` fails if one is not.
+
+| Tax type | Form or provision | Status | Years | Where |
+|---|---|---|---|---|
+| Individual income tax | Form 1040 lines 1-38: income, AGI, deductions, taxable income, tax, payments, refund | computed | 2024–2026 | `fed.ind.total_income`, `fed.ind.income`, `fed.ind.agi`, `fed.ind.deduction`, `fed.ind.deduction_before_overall_limit`, `fed.ind.standard_deduction`, `fed.ind.taxable_income`, `fed.ind.regular_tax`, `fed.ind.regular_tax_check`, `fed.ind.form_1040_line_16`, `fed.ind.form_1040_line_18`, `fed.ind.total_tax`, `fed.ind.payments`, `fed.ind.schedule_1a_line` |
+| Individual income tax | Schedule 1 and Schedule 1-A adjustments and deductions | computed | 2024–2026 | `fed.ind.schedule_1a`, `fed.ind.ira_deduction`, `fed.ind.self_employed_plan`, `fed.ind.charitable_nonitemizer` |
+| Individual income tax | Schedule A itemized deductions | computed | 2024–2026 | `fed.ind.schedule_a`, `fed.ind.schedule_a_selection`, `fed.ind.schedule_a_total`, `fed.ind.schedule_a_salt_phasedown`, `fed.ind.schedule_a_mip`, `fed.ind.schedule_a_overall_limit`, `fed.ind.pub526_worksheet2`, `fed.ind.pub936_table1` |
+| Individual income tax | Schedule D and Form 8949 (sales from a case's transactions), with the 28% rate and section 1250 worksheets | computed | 2024–2026 | `fed.ind.schedule_d`, `fed.ind.capital_loss_carryover_in`, `fed.ind.capital_loss_carryover_out`, `fed.ind.rate_28_gain_worksheet`, `fed.ind.unrecaptured_1250_worksheet` |
+| Individual income tax | Retirement income: IRAs, pensions (Simplified Method), social security, Form 8606, Form 4972 | computed | 2024–2026 | `fed.ind.retirement_income`, `fed.ind.social_security`, `fed.ind.form_8606`, `fed.ind.form_4972` |
+| Individual income tax | Credits: Schedule 8812, EIC, Forms 2441, 8863, 8880, 8962, Schedule 3, Schedule 3-A | computed | 2024–2026 | `fed.ind.child_tax_credit`, `fed.ind.earned_income`, `fed.ind.earned_income_credit`, `fed.ind.form_2441`, `fed.ind.form_2441_benefits`, `fed.ind.form_8863`, `fed.ind.form_8880`, `fed.ind.form_8962`, `fed.ind.schedule_3_credits`, `fed.ind.schedule_3a` |
+| Individual income tax | Other taxes: AMT (Form 6251), Forms 8959, 8960, 5329, 8814, 1062 | computed | 2024–2026 | `fed.ind.form_6251`, `fed.ind.form_8959`, `fed.ind.form_8960`, `fed.ind.form_5329`, `fed.ind.form_8814`, `fed.ind.form_1062` |
+| Individual income tax | Qualified business income deduction (Forms 8995 and 8995-A) | computed | 2024–2026 | `fed.ind.line_13`, `fed.ind.qbi_deduction`, `fed.ind.qbi_form_8995`, `fed.ind.qbi_minimum_deduction` |
+| Individual income tax | Estimated tax penalty (Form 2210) | computed | 2024–2026 | `fed.ind.estimated_tax_penalty`, `fed.ind.form_2210`, `fed.ind.form_2210_penalty` |
+| Individual income tax | Flow-through income from K-1s (Schedule E Parts II and III) | guarded | 2024–2026 | `fed.ind.guard.k1` |
+| Individual income tax | 2026 itemized deduction limits given as a stated Schedule A total | guarded | 2024–2026 | `fed.ind.guard.itemized_limits_2026`, `fed.ind.guard.qbi_itemize_choice`, `fed.ind.guard.qbi_stated_itemized_total` |
+| Individual income tax | Schedule A limits given as stated totals: charitable percentage limits, mortgage interest limits | guarded | 2024–2026 | `fed.ind.guard.schedule_a_charitable_limits`, `fed.ind.guard.schedule_a_mortgage_limits` |
+| Individual income tax | Net qualified disaster loss with the standard deduction (Form 4684) | guarded | 2024–2026 | `fed.ind.guard.net_qualified_disaster_loss` |
+| Individual income tax | Schedule 3 credits IronTax does not compute, in the credit-limit order | guarded | 2024–2026 | `fed.ind.guard.schedule_3_credit_order` |
+| Individual income tax | Estimated tax penalty facts IronTax cannot figure | guarded | 2024–2026 | `fed.ind.guard.estimated_tax_penalty` |
+| Individual income tax | Schedule E Part I (rental real estate and royalties), passive activity losses (Form 8582), at-risk limits (Form 6198) | out of scope |  | TODO 13.3 |
+| Individual income tax | Form 4797, Form 6252 installment sales, Form 8824 like-kind exchanges | out of scope |  | TODO 13.2 |
+| Individual income tax | Net operating loss and other carryforwards across years | out of scope |  | TODO 13.8 |
+| Individual income tax | Foreign tax credit (Form 1116) | out of scope |  | TODO 13.13 |
+| Individual income tax | Schedule F (farm income), Schedule H, Form 1040-NR | out of scope |  | no TODO item yet |
+| Business and entity income tax | Schedule C net profit from the profit before depreciation, and Form 4562 depreciation and amortization (2024-2025) | computed | 2024–2025 | `fed.ind.form_4562` |
+| Business and entity income tax | Self-employment tax on Schedule C profit (Schedule SE) | computed | 2024–2026 | `fed.ind.se_tax` |
+| Business and entity income tax | Form 4562 for 2026 | guarded | 2026–2026 | `fed.ind.guard.depreciation_2026` |
+| Business and entity income tax | Form 4797 sales of business property, recapture | out of scope |  | TODO 13.2 |
+| Business and entity income tax | Partnerships (Form 1065) | out of scope |  | TODO 13.3 |
+| Business and entity income tax | S corporations (Form 1120-S) | out of scope |  | TODO 13.4 |
+| Business and entity income tax | C corporations (Form 1120) | out of scope |  | TODO 13.5 |
+| Business and entity income tax | Estates and trusts (Form 1041) | out of scope |  | TODO 13.6 |
+| Business and entity income tax | Entity-to-owner flow-through in one simulation | out of scope |  | TODO 13.7 |
+| Employment taxes | Self-employment tax (Schedule SE Part I) | computed | 2024–2026 | `fed.ind.se_tax` |
+| Employment taxes | Additional Medicare Tax and its withholding (Form 8959) | computed | 2024–2026 | `fed.ind.form_8959` |
+| Employment taxes | Forms 941, 940 and 944, Schedule H household employers, W-2/W-3 reconciliation | out of scope |  | TODO 13.10 |
+| Estate and gift taxes | Form 709 gift tax and Form 706 estate tax | out of scope |  | TODO 13.11 |
+| Excise taxes | Form 720 (common abstracts) and Form 2290 | out of scope |  | TODO 13.14 |
+| Exempt organizations | Form 990-T unrelated business income tax and the Form 990-series filing threshold | out of scope |  | TODO 13.12 |
+| International | Foreign earned income exclusion: Form 2555 line 45 (stated) in income and the Foreign Earned Income Tax Worksheet | computed | 2024–2026 | `fed.ind.income`, `fed.ind.regular_tax` |
+| International | Foreign tax credit (Form 1116), FBAR and Form 8938 thresholds, Forms 5471, 8865 and 8621 | out of scope |  | TODO 13.13 |
+
 ## Known limits inside implemented rules
 
 - `fed.ind.capital_loss_carryover_in`: Figured from last year's return. The carryovers can also be stated directly as schedule_d_line6 and schedule_d_line14. A carryover from a joint return to separate returns belongs only to the spouse who had the loss; IronTax does not split it.

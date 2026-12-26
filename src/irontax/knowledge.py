@@ -29,11 +29,12 @@ class KnowledgeBase:
         return cls(store, registry, IssueCatalog.load(root / "issues"), load_policies(root / "policies"), root)
 
     def validate(self) -> list[str]:
-        """Authority verification + rule validation + issue catalog + planning action checks."""
+        """Authority verification + rule validation + issue catalog + planning action + coverage map checks."""
+        from .capabilities import validate_coverage
         from .planner import load_actions, validate_actions
         actions, _ = load_actions(self.root / "planning")
         return (self.store.verify() + self.registry.validate(set(self.store.authorities))
-                + self.issues.validate(self.registry) + validate_actions(actions, self))
+                + self.issues.validate(self.registry) + validate_actions(actions, self) + validate_coverage(self))
 
 
 @lru_cache(maxsize=4)

@@ -35,7 +35,7 @@ can't do something, it says so. It does not guess.
 | Benchmark cases (expected values from outside the engine) | **250 / 250**, false certification **0.0** |
 | Authority excerpts verified against stored sources | **312 / 312**, 0 unverified |
 | Official source snapshots, hash-checked | **168** |
-| Tests | **564** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **568** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -163,7 +163,10 @@ All three years include:
   final release replaces them (TODO 12.19).
 
 The full list of capabilities is generated from the rule registry, never written by hand:
-[docs/CAPABILITIES.md](docs/CAPABILITIES.md). The work queue is [TODO.md](TODO.md), and the reasoning
+[docs/CAPABILITIES.md](docs/CAPABILITIES.md). It ends with a coverage map of every federal tax type (individual,
+business and entity, employment, estate and gift, excise, exempt organizations, international): what is computed,
+what is detected and flagged, and what is out of scope with the TODO item that would add it. Validation fails if a
+rule or guard is missing from the map. The work queue is [TODO.md](TODO.md), and the reasoning
 behind the design choices is in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Conclusions are classified

@@ -1,7 +1,56 @@
 """Capability matrix generated from the knowledge base, so coverage claims are never hand-written."""
 from __future__ import annotations
 
+import json
+import re
+
 from .knowledge import KnowledgeBase
+
+STATUSES = ("computed", "guarded", "out_of_scope")
+
+
+def load_coverage(kb: KnowledgeBase) -> dict:
+    path = kb.root / "coverage" / "federal.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"tax_types": []}
+
+
+def validate_coverage(kb: KnowledgeBase) -> list[str]:
+    """Every rule and guard is in the coverage map, every name in it exists, and every out-of-scope item says why."""
+    cov, reg, problems, seen = load_coverage(kb), kb.registry, [], set()
+    for t in cov["tax_types"]:
+        for status in STATUSES:
+            for item in t.get(status, []):
+                where = f"coverage {t['tax_type']!r}, {item.get('form')!r}"
+                for rid in item.get("rules", []) + item.get("guards", []):
+                    seen.add(rid)
+                    if rid not in reg.rules:
+                        problems.append(f"{where}: unknown rule {rid!r}")
+                for rid in item.get("rules", []):
+                    if rid in reg.rules and (status != "computed" or reg.rules[rid].kind != "calculation"):
+                        problems.append(f"{where}: {rid} is a {reg.rules[rid].kind}, listed as {status}")
+                for rid in item.get("guards", []):
+                    if rid in reg.rules and (status != "guarded" or reg.rules[rid].kind != "guard"):
+                        problems.append(f"{where}: {rid} is a {reg.rules[rid].kind}, listed as {status}")
+                if status == "out_of_scope" and not (re.fullmatch(r"\d+\.\d+", item.get("todo", "")) or item.get("note")):
+                    problems.append(f"{where}: an out-of-scope item needs a TODO number or a note")
+    problems += [f"coverage map: rule {rid} is not in any tax type" for rid in sorted(set(reg.rules) - seen)]
+    return problems
+
+
+def coverage(kb: KnowledgeBase) -> list[dict]:
+    """The coverage map with each item's tax years taken from its rules."""
+    out = []
+    for t in load_coverage(kb)["tax_types"]:
+        row = {"tax_type": t["tax_type"], "returns": t.get("returns", "")}
+        for status in STATUSES:
+            items = []
+            for item in t.get(status, []):
+                rules = [kb.registry.rules[r] for r in item.get("rules", []) + item.get("guards", []) if r in kb.registry.rules]
+                years = sorted({y for r in rules for y in range(r.years[0], r.years[1] + 1)})
+                items.append({**item, "years": years})
+            row[status] = items
+        out.append(row)
+    return out
 
 
 def capabilities(kb: KnowledgeBase) -> dict:
@@ -16,6 +65,7 @@ def capabilities(kb: KnowledgeBase) -> dict:
     return {
         "rules": [r for r in rules if r["kind"] == "calculation"],
         "unsupported_but_detected": [r for r in rules if r["kind"] == "guard"],
+        "coverage": coverage(kb),
         "tax_years": sorted({y for r in reg.rules.values() for y in range(r.years[0], r.years[1] + 1)}),
         "authorities": {"total": len(store.authorities),
                         "verified": sum(1 for a in store.authorities.values() if a.verified),
@@ -40,6 +90,17 @@ def capabilities_markdown(kb: KnowledgeBase) -> str:
             "| Provision | Years | TODO |", "|---|---|---|"]
     for r in c["unsupported_but_detected"]:
         out.append(f"| {r['provision']} | {r['years'][0]}–{r['years'][1]} | {r['todo']} (`{r['id']}`) |")
+    out += ["", "## Coverage map of federal tax types", "",
+            "Every rule and guard above is placed in this map; `irontax rules validate` fails if one is not.", "",
+            "| Tax type | Form or provision | Status | Years | Where |", "|---|---|---|---|---|"]
+    label = {"computed": "computed", "guarded": "guarded", "out_of_scope": "out of scope"}
+    for t in c["coverage"]:
+        for status in STATUSES:
+            for item in t[status]:
+                yrs = f"{item['years'][0]}–{item['years'][-1]}" if item["years"] else ""
+                where = ", ".join(f"`{x}`" for x in item.get("rules", []) + item.get("guards", [])) or \
+                    (f"TODO {item['todo']}" if item.get("todo") else item.get("note", ""))
+                out.append(f"| {t['tax_type']} | {item['form']} | {label[status]} | {yrs} | {where} |")
     out += ["", "## Known limits inside implemented rules", ""]
     out += [f"- `{r['id']}`: {r['notes']}" for r in c["rules"] if r["notes"]]
     return "\n".join(out) + "\n"
