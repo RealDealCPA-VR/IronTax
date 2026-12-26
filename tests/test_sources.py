@@ -55,6 +55,13 @@ def test_add_text_source_and_refuse_duplicates(kb_copy, tmp_path):
         sources.add_source(str(f), "../x", "Other", kb2, url="https://x")
 
 
+def _pdf_extractor_available() -> bool:
+    import importlib.util
+    import shutil
+    return bool(shutil.which("pdftotext")) or importlib.util.find_spec("pypdf") is not None
+
+
+@pytest.mark.skipif(not _pdf_extractor_available(), reason="needs poppler's pdftotext or pip install 'irontax[pdf]'")
 def test_pdf_source_is_extracted(kb_copy, tmp_path):
     f = tmp_path / "doc.pdf"
     f.write_bytes(_minimal_pdf("Standard deduction 14,600"))
@@ -62,6 +69,24 @@ def test_pdf_source_is_extracted(kb_copy, tmp_path):
     kb2 = KnowledgeBase.load(kb_copy.root)
     assert "Standard deduction 14,600" in kb2.store.source_text("test-pdf")
     assert kb2.store.sources["test-pdf"].original_sha256 == __import__("hashlib").sha256(f.read_bytes()).hexdigest()
+
+
+def test_pdf_without_an_extractor_is_refused(kb_copy, tmp_path, monkeypatch):
+    import builtins
+    real_import = builtins.__import__
+
+    def no_pypdf(name, *a, **k):
+        if name == "pypdf":
+            raise ImportError(name)
+        return real_import(name, *a, **k)
+    monkeypatch.setattr(sources.shutil, "which", lambda _: None)
+    monkeypatch.setattr(builtins, "__import__", no_pypdf)
+    f = tmp_path / "doc.pdf"
+    f.write_bytes(_minimal_pdf("Standard deduction 14,600"))
+    with pytest.raises(IronTaxError, match="pdftotext on PATH or pip install"):
+        sources.add_source(str(f), "test-pdf", "Test PDF", kb_copy, url="https://www.irs.gov/x.pdf")
+    with pytest.raises(IronTaxError, match="needs poppler's pdftotext"):
+        sources.add_source(str(f), "test-pdf", "Test PDF", kb_copy, url="https://www.irs.gov/x.pdf", mode="raw")
 
 
 def test_replacing_a_source_reports_impact_and_keeps_history(kb_copy, tmp_path):
