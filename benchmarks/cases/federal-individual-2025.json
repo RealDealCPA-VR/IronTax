@@ -840,6 +840,14 @@
    "facts": {"filing_status": "single", "pensions_annuities": 30000, "pension_after_tax_contributions": true, "pension_simplified_method": true, "sm_completed_last_year": false, "sm_cost": 36000, "sm_table": "table1_after_nov_18_1996", "sm_age": 55, "sm_months": 12, "sm_recovered_after_1986": 0},
    "expect": {"values": {"retirement_taxable": 28800}},
    "evidence": {"kind": "worked", "derivation": "Simplified Method Worksheet (2025 Instructions for Form 1040, lines 5a and 5b): line 1 30,000; line 2 36,000; line 3 Table 1, age 55 or under, starting date after November 18, 1996: 360; line 4 36,000 / 360 = 100; line 5 100 x 12 = 1,200; line 6 0; line 7 36,000; line 8 1,200; line 9 30,000 - 1,200 = 28,800 on line 5b."}
+  },
+  {
+   "id": "form-8606-basis-prorated-2025",
+   "category": "routine",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 50000, "ira_distributions": 10000, "ira_basis_form_8606": true, "f8606_line2": 20000, "f8606_line6": 190000, "f8606_line7": 10000},
+   "expect": {"values": {"retirement_taxable": 9000, "form_8606_line14": 19000}},
+   "evidence": {"kind": "worked", "derivation": "Form 8606 (2025): line 3 = 0 + 20,000; line 5 20,000; line 9 = 190,000 + 10,000 + 0 = 200,000; line 10 = 20,000 / 200,000 = 0.100; line 12 = 10,000 x 0.100 = 1,000; line 13 1,000; line 14 = 20,000 - 1,000 = 19,000; line 15a = 10,000 - 1,000 = 9,000 = line 15c on Form 1040 line 4b."}
   }
  ]
 }

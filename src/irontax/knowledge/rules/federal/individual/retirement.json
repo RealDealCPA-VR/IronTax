@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.retirement_income",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "IRA distributions and pensions and annuities (Form 1040 lines 4a-5b)",
@@ -9,10 +9,10 @@
     "years": [2024, 2026],
     "authorities": ["f1040-2024-retirement", "f1040-2025-retirement", "f1040-2026-retirement", "i1040gi-2024-smw", "i1040gi-2025-smw", "i1040gi-2026-smw"],
     "forms": ["Form 1040, lines 4a-5b", "Form 1099-R", "Simplified Method Worksheet"],
-    "notes": "The IRA taxable amount is the preparer's: Form 1099-R box 2a, less rollovers, or Form 8606 when there is basis (not computed; fed.ind.guard.retirement_basis flags it). A pension or annuity with after-tax contributions is figured on the Simplified Method Worksheet (lines 1-11, Tables 1 and 2) when it is the only payment on line 5a; the General Rule (Pub. 939) and several partially taxable pensions abstain.",
+    "notes": "The IRA taxable amount is the preparer's (Form 1099-R box 2a, less rollovers and qualified charitable distributions) unless there is a Form 8606, which fed.ind.form_8606 computes. A pension or annuity with after-tax contributions is figured on the Simplified Method Worksheet (lines 1-11, Tables 1 and 2) when it is the only payment on line 5a; the General Rule (Pub. 939) and several partially taxable pensions abstain.",
     "inputs": {
       "ira_distributions": {"type": "money", "description": "Form 1040 line 4a: IRA distributions (Form 1099-R box 1 from IRAs)", "default": 0, "assumption": "No IRA distributions (Form 1040 line 4a)"},
-      "ira_taxable_amount": {"type": "money", "description": "Form 1040 line 4b: taxable amount of the IRA distributions (box 2a, less rollovers and qualified charitable distributions; Form 8606 when there is basis)"},
+      "ira_taxable_amount": {"type": "money", "description": "Form 1040 line 4b: taxable amount of the IRA distributions (box 2a, less rollovers and qualified charitable distributions). Not asked when there is a Form 8606, which IronTax computes"},
       "pensions_annuities": {"type": "money", "description": "Form 1040 line 5a: pensions and annuities (Form 1099-R box 1 from plans other than IRAs)", "default": 0, "assumption": "No pension or annuity payments (Form 1040 line 5a)"},
       "pensions_taxable_amount": {"type": "money", "description": "Form 1040 line 5b: taxable amount of the pensions and annuities (box 2a, less rollovers). Not asked when IronTax figures it on the Simplified Method Worksheet"},
       "pension_after_tax_contributions": {"type": "bool", "default": false, "assumption": "No after-tax contributions to the pension or annuity (no Simplified Method)", "description": "The pension or annuity has after-tax contributions you recover tax-free (cost in the plan; Simplified Method Worksheet or General Rule)"},
@@ -28,7 +28,7 @@
       "sm_recovered_after_1986": {"type": "money", "description": "Simplified Method Worksheet line 6: the amount recovered tax free in years after 1986 (last year's line 10); 0 in the first year"}
     },
     "steps": [
-      {"name": "line_4b", "expr": "ira_taxable_amount if ira_distributions > 0 else 0", "line": "Form 1040, line 4b", "authority": ["f1040-2024-retirement", "f1040-2025-retirement", "f1040-2026-retirement"]},
+      {"name": "line_4b", "expr": "(form_8606_taxable if ira_basis_form_8606 else ira_taxable_amount) if ira_distributions > 0 else 0", "line": "Form 1040, line 4b (Form 8606 lines 15c, 18 and 25c when there is a Form 8606)", "authority": ["f1040-2024-retirement", "f1040-2025-retirement", "f1040-2026-retirement"]},
       {"name": "sm_questions", "expr": "every(pension_simplified_method or True, pension_other_payments or True, sm_start_before_1987 or True, sm_completed_last_year or True, sm_months >= 0, (sm_prior_line4 >= 0) if sm_completed_last_year else every(sm_table != '', sm_age >= 0), (sm_cost >= 0) if not (sm_completed_last_year and sm_start_before_1987) else True, (sm_recovered_after_1986 >= 0) if not sm_start_before_1987 else True)", "line": "Simplified Method Worksheet: the facts it needs, asked together", "authority": ["i1040gi-2024-smw", "i1040gi-2025-smw", "i1040gi-2026-smw"]},
       {"name": "sm_supported", "expr": "unsupported('The General Rule (Pub. 939) for a pension or annuity with after-tax contributions is not implemented') if not pension_simplified_method else (unsupported('Several pensions, annuities or rollovers on line 5a with after-tax contributions in one of them: figure the taxable part of each separately') if pension_other_payments else True)", "line": "Simplified Method: when it applies; more than one pension or annuity", "authority": ["i1040gi-2024-smw", "i1040gi-2025-smw", "i1040gi-2026-smw"]},
       {"name": "sm_line3", "expr": "sm_numbers[sm_table][('110_or_under' if sm_age <= 110 else ('111_120' if sm_age <= 120 else ('121_130' if sm_age <= 130 else ('131_140' if sm_age <= 140 else '141_or_older')))) if sm_table == 'table2_joint_after_1997' else ('55_or_under' if sm_age <= 55 else ('56_60' if sm_age <= 60 else ('61_65' if sm_age <= 65 else ('66_70' if sm_age <= 70 else '71_or_older'))))]", "line": "Simplified Method Worksheet, line 3 (Table 1 or Table 2)", "authority": ["i1040gi-2024-smw", "i1040gi-2025-smw", "i1040gi-2026-smw"]},

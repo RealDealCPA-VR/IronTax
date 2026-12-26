@@ -46,12 +46,11 @@ def test_excess_accumulation(kb, facts, tax):
     assert r.values["retirement_additional_tax"] == tax
 
 
-def test_taxable_amount_is_asked_and_basis_is_flagged(kb):
+def test_taxable_amount_is_asked_and_form_8606_used_with_basis(kb):
     r = run(kb, 2025, {"filing_status": "single", "wages": 40000, "ira_distributions": 5000})
     assert r.missing == ["ira_taxable_amount"]
-    r = run(kb, 2025, {"filing_status": "single", "wages": 40000, "ira_distributions": 5000, "ira_taxable_amount": 0,
-                       "ira_basis_form_8606": True})
-    assert "fed.ind.guard.retirement_basis" in {g["rule"] for g in r.guards_fired}
+    r = run(kb, 2025, {"filing_status": "single", "wages": 40000, "ira_distributions": 5000, "ira_basis_form_8606": True})
+    assert r.missing == ["f8606_line2", "f8606_line7"]  # Form 8606 is computed, not the stated taxable amount
     r = run(kb, 2025, {"filing_status": "single", "wages": 40000, "form_5329_other_parts": True})
     assert "fed.ind.guard.form_5329_other_parts" in {g["rule"] for g in r.guards_fired}
 

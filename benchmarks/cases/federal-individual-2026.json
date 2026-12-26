@@ -1649,6 +1649,32 @@
         "kind": "worked",
         "derivation": "The Simplified Method does not apply (for example, an annuity starting date before July 2, 1986, or age 75 or older with five or more years of guaranteed payments): the taxable part comes from the General Rule in Pub. 939, which IronTax does not compute."
       }
+    },
+    {
+      "id": "form-8606-backdoor-roth-2026",
+      "category": "routine",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 200000,
+        "ira_distributions": 7000,
+        "ira_basis_form_8606": true,
+        "f8606_line1": 7000,
+        "f8606_line2": 0,
+        "f8606_line6": 0,
+        "f8606_line7": 0,
+        "f8606_line8": 7000
+      },
+      "expect": {
+        "values": {
+          "retirement_taxable": 0,
+          "form_8606_line14": 0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8606 (2026): nondeductible contribution 7,000 (line 1), converted the same 7,000 to a Roth IRA (line 8); no other traditional IRAs (line 6 0). Line 3 7,000; line 5 7,000; line 9 7,000; line 10 1.000; line 11 7,000; line 14 = 7,000 - 7,000 = 0. Part II: line 16 7,000, line 17 7,000, line 18 0 on line 4b."
+      }
     }
   ]
 }

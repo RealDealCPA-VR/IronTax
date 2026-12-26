@@ -242,7 +242,8 @@ Global acceptance rules (apply to every task):
 - [ ] 12.22 Form 8606 (nondeductible IRA basis, Roth distributions and conversions), the Simplified Method Worksheet for
   pensions, and Form 5329 Parts II-VIII (education and ABLE distributions, excess contributions) — guards flag them
   (Simplified Method Worksheet done for 2024-2026: lines 1-11 with Tables 1 and 2; the General Rule and several
-  partially taxable pensions abstain. Form 8606 and Form 5329 Parts II-VIII are still guarded)
+  partially taxable pensions abstain. Form 8606 Parts I-III done for 2024-2026 (one form; the Pub. 590-B special
+  computation, several Forms 8606 and Form 8915-F amounts abstain). Form 5329 Parts II-VIII are still guarded)
 
 ## Phase 13 — Business, entity, and property coverage
 
@@ -447,6 +448,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (Form 8606, 12.22 part 2):** Form 8606 Parts I-III for 2024-2026 from the stored final forms and
+  instructions (the 2026 instructions are a draft): line 4b comes from lines 15c, 18 and 25c, line 14 carries the
+  basis forward. The retirement-basis guard is removed. 237/237 benchmark cases; 530 tests pass.
 - **2026-12-26 (Simplified Method, 12.22 part 1):** the pension Simplified Method Worksheet for 2024-2026 from the stored
   Form 1040 instructions. Table placement was checked on the rendered 2026 page, because the extracted text lists the
   columns out of order. The pension half of the retirement-basis guard is removed; Form 8606 stays guarded.

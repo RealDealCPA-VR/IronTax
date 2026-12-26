@@ -2208,5 +2208,53 @@
     ],
     "verification": "verified",
     "notes": "Table 1 and Table 2 as extracted list each column top to bottom: the 'after November 18, 1996' column (360, 310, 260, 210, 160) comes before the 'before November 19, 1996' column (300, 260, 240, 170, 120), then the age bands 55 or under to 71 or older; Table 2 lists 410 to 210 for combined ages 110 or under to 141 or older. Column placement checked on the rendered 2026 draft page."
+  },
+  {
+    "id": "f8606-2024",
+    "citation": "Form 8606 (2024), Nondeductible IRAs",
+    "title": "Form 8606, Parts I-III (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f8606-2024",
+    "locator": "Parts I-III, lines 1-25c",
+    "excerpts": [
+      "3 Add lines 1 and 2",
+      "5 Subtract line 4 from line 3",
+      "9 Add lines 6, 7, and 8",
+      "10 Divide line 5 by line 9. Enter the result as a decimal rounded to at least 3",
+      "places. If the result is 1.000 or more, enter “1.000”",
+      "11 Multiply line 8 by line 10. This is the nontaxable portion of the amount you",
+      "12 Multiply line 7 by line 10. This is the nontaxable portion of your distributions",
+      "13 Add lines 11 and 12. This is the nontaxable portion of all your distributions",
+      "14 Subtract line 13 from line 3. This is your total basis in traditional IRAs for",
+      "15a Subtract line 12 from line 7",
+      "16 If you completed Part I, enter the amount from line 8. Otherwise, enter the net amount you converted",
+      "18 Taxable amount. Subtract line 17 from line 16.",
+      "20 Qualified first-time homebuyer expenses (see instructions). Do not enter more than $10,000 reduced",
+      "21 Subtract line 20 from line 19. If zero or less, enter -0-",
+      "22 Enter your basis in Roth",
+      "23 Subtract line 22 from line 21. If zero or less, enter -0- and skip lines 24 and 25.",
+      "25a Subtract line 24 from line 23. If zero or less, enter -0- and skip lines 25b and 25c",
+      "Name. If married, file a separate form for each spouse required to file"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i8606-2024",
+    "citation": "Instructions for Form 8606 (2024)",
+    "title": "Instructions for Form 8606: lines 1 and 7 (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i8606-2024",
+    "locator": "Line 1; Line 7",
+    "excerpts": [
+      "If you received a distribution in",
+      "you must make a special computation before completing the rest of this form.",
+      "see Are Distributions Taxable? in chapter 1 of Pub. 590-B.",
+      "Include on line 1 any repayment of a qualified reservist distribution."
+    ],
+    "verification": "verified"
   }
 ]

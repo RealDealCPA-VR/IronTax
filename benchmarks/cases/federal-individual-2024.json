@@ -1531,6 +1531,62 @@
         "kind": "worked",
         "derivation": "Simplified Method Worksheet (2024): payments for the joint lives of the retiree and beneficiary, starting date after 1997, combined ages 125: Table 2 row 121-130 = 310. Line 4 62,000 / 310 = 200; line 5 200 x 8 months = 1,600; line 7 62,000; line 8 1,600; line 9 16,000 - 1,600 = 14,400."
       }
+    },
+    {
+      "id": "form-8606-roth-nonqualified-2024",
+      "category": "routine",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "single",
+        "wages": 50000,
+        "ira_distributions": 30000,
+        "ira_basis_form_8606": true,
+        "f8606_line2": 0,
+        "f8606_line7": 0,
+        "f8606_line19": 30000,
+        "f8606_line22": 20000,
+        "f8606_line24": 4000
+      },
+      "expect": {
+        "values": {
+          "retirement_taxable": 6000,
+          "form_8606_line23": 10000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8606 (2024) Part III: line 19 30,000 nonqualified Roth IRA distributions; line 20 0; line 21 30,000; line 22 20,000 basis in contributions; line 23 10,000; line 24 4,000 basis in conversions; line 25a = 25c = 6,000 on line 4b. Part I has no distribution or conversion: line 14 = line 3 = 0."
+      }
+    },
+    {
+      "id": "form-8606-pub-590b-computation-2024",
+      "category": "unsupported",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "single",
+        "wages": 90000,
+        "ira_distributions": 10000,
+        "ira_basis_form_8606": true,
+        "f8606_line2": 20000,
+        "f8606_line6": 190000,
+        "f8606_line7": 10000,
+        "ira_contributions_you": 7000,
+        "ira_covered_you": true,
+        "ira_age_50_you": false
+      },
+      "expect": {
+        "abstain": [
+          "retirement_taxable"
+        ]
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-i8606-2024",
+        "quote": [
+          "you must make a special computation before completing the rest of this form.",
+          "see Are Distributions Taxable? in chapter 1 of Pub. 590-B."
+        ]
+      }
     }
   ]
 }

@@ -1,0 +1,254 @@
+[
+  {
+    "id": "fed.ind.form_8606",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Nondeductible IRAs, Roth IRA conversions and Roth IRA distributions (Form 8606)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f8606-2024",
+      "f8606-2025",
+      "f8606-2026",
+      "i8606-2024",
+      "i8606-2025",
+      "i8606-2026",
+      "irc-72"
+    ],
+    "forms": [
+      "Form 8606"
+    ],
+    "notes": "One Form 8606 (one spouse). Part I prorates basis between distributions, conversions and the year-end value (line 10 rounded to 3 places, not more than 1.000); Part II gives the taxable conversion; Part III the taxable nonqualified Roth IRA distribution. Line 14 is the basis carried to next year. IronTax abstains for the Pub. 590-B special computation (a distribution with contributions for the year that may not be fully deductible), more than one Form 8606, and qualified disaster distributions or repayments treated as rollovers.",
+    "inputs": {
+      "ira_basis_form_8606": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No Form 8606: no basis in traditional IRAs, no Roth IRA conversion and no nonqualified Roth IRA distribution",
+        "description": "You file Form 8606: you have basis in traditional, SEP or SIMPLE IRAs (nondeductible contributions), converted to a Roth IRA, or took a nonqualified Roth IRA distribution"
+      },
+      "f8606_more_than_one": {
+        "type": "bool",
+        "default": false,
+        "assumption": "One Form 8606 (only one spouse has an amount for Form 8606, and no inherited IRA with basis)",
+        "description": "More than one Form 8606 is needed: both spouses on a joint return, or an inherited IRA with basis (a separate Form 8606 for each)"
+      },
+      "f8606_special_items": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No qualified disaster distributions (Form 8915-F) and no retirement plan distribution repayments treated as rollovers",
+        "description": "Qualified disaster distributions (Form 8915-F, lines 15b and 25b) or retirement plan distribution repayments treated as rollovers (Line 15c and Line 25c Worksheets)"
+      },
+      "f8606_line1": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No nondeductible traditional IRA contributions for the year (Form 8606 line 1)",
+        "description": "Form 8606 line 1: nondeductible contributions to traditional IRAs for the year, including those made by April 15 of the next year (IRA Deduction Worksheet: the smaller of line 10 or 11, less line 12)"
+      },
+      "f8606_line2": {
+        "type": "money",
+        "description": "Form 8606 line 2: total basis in traditional IRAs (line 14 of the last Form 8606 filed with Part I; Total Basis Chart)"
+      },
+      "f8606_line4": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None of line 1 was contributed from January 1 through April 15 of the next year",
+        "description": "Form 8606 line 4: the line 1 contributions made from January 1 through April 15 of the next year"
+      },
+      "f8606_line6": {
+        "type": "money",
+        "description": "Form 8606 line 6: value of all your traditional, SEP and SIMPLE IRAs on December 31, plus outstanding rollovers"
+      },
+      "f8606_line7": {
+        "type": "money",
+        "description": "Form 8606 line 7: distributions from traditional, SEP and SIMPLE IRAs in the year, not counting rollovers, conversions, recharacterizations, qualified charitable distributions, an HSA funding distribution or returned contributions"
+      },
+      "f8606_line8": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No conversion from a traditional IRA to a Roth IRA in the year",
+        "description": "Form 8606 line 8 (and line 16): net amount converted from traditional IRAs to Roth IRAs in the year"
+      },
+      "f8606_line19": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No nonqualified distributions from Roth IRAs in the year",
+        "description": "Form 8606 line 19: total nonqualified distributions from Roth IRAs, including qualified first-time homebuyer distributions"
+      },
+      "f8606_line20": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified first-time homebuyer expenses (Form 8606 line 20)",
+        "description": "Form 8606 line 20: qualified first-time homebuyer expenses, not more than $10,000 less prior qualified first-time homebuyer distributions"
+      },
+      "f8606_line22": {
+        "type": "money",
+        "description": "Form 8606 line 22: basis in Roth IRA contributions (regular contributions less prior distributions of them)"
+      },
+      "f8606_line24": {
+        "type": "money",
+        "description": "Form 8606 line 24: basis in conversions from traditional IRAs and rollovers from qualified plans to Roth IRAs"
+      }
+    },
+    "steps": [
+      {
+        "name": "f8606_supported",
+        "expr": "unsupported('More than one Form 8606 (both spouses, or an inherited IRA with basis) is not implemented') if f8606_more_than_one else (unsupported('Qualified disaster distributions (Form 8915-F) or retirement plan distribution repayments treated as rollovers on Form 8606 are not implemented') if f8606_special_items else True)",
+        "line": "Form 8606: one form; no lines 15b or 25b",
+        "authority": [
+          "f8606-2024",
+          "f8606-2025",
+          "f8606-2026"
+        ]
+      },
+      {
+        "name": "f8606_line3",
+        "expr": "f8606_line1 + f8606_line2",
+        "line": "Form 8606, lines 1-3",
+        "authority": [
+          "f8606-2024",
+          "f8606-2025",
+          "f8606-2026"
+        ]
+      },
+      {
+        "name": "f8606_dist",
+        "expr": "0 if ira_distributions <= 0 else f8606_line7 + f8606_line8 + (0 if f8606_line2 >= 0 else 0)",
+        "line": "Form 8606: a traditional IRA distribution or a Roth IRA conversion in the year",
+        "authority": [
+          "f8606-2024",
+          "f8606-2025",
+          "f8606-2026"
+        ]
+      },
+      {
+        "name": "f8606_590b",
+        "expr": "unsupported('A traditional IRA distribution with traditional IRA contributions for the same year that may not be fully deductible: Form 8606 needs the special computation in Pub. 590-B') if f8606_line7 > 0 and (ira_contributions_you > 0 or (filing_status == 'mfj' and ira_contributions_spouse > 0)) and (ira_covered_you or (filing_status != 'single' and filing_status != 'hoh' and ira_covered_spouse)) else True",
+        "line": "Instructions for Form 8606, line 7 (Pub. 590-B special computation)",
+        "authority": [
+          "i8606-2024",
+          "i8606-2025",
+          "i8606-2026"
+        ]
+      },
+      {
+        "name": "f8606_line5",
+        "expr": "f8606_line3 - f8606_line4",
+        "line": "Form 8606, lines 4-5",
+        "authority": [
+          "f8606-2024",
+          "f8606-2025",
+          "f8606-2026"
+        ]
+      },
+      {
+        "name": "f8606_line10",
+        "expr": "min(1, round_to(f8606_line5 / (f8606_line6 + f8606_line7 + f8606_line8), 3)) if f8606_line6 + f8606_line7 + f8606_line8 > 0 else 0",
+        "line": "Form 8606, lines 6, 9 and 10",
+        "authority": [
+          "f8606-2024",
+          "f8606-2025",
+          "f8606-2026"
+        ]
+      },
+      {
+        "name": "f8606_line11",
+        "expr": "round_cents(f8606_line8 * f8606_line10)",
+        "line": "Form 8606, line 11 (and line 17)",
+        "authority": [
+          "f8606-2024",
+          "f8606-2025",
+          "f8606-2026"
+        ]
+      },
+      {
+        "name": "f8606_line12",
+        "expr": "round_cents(f8606_line7 * f8606_line10)",
+        "line": "Form 8606, line 12",
+        "authority": [
+          "f8606-2024",
+          "f8606-2025",
+          "f8606-2026"
+        ]
+      },
+      {
+        "name": "form_8606_line14",
+        "expr": "(f8606_line3 - (f8606_line11 + f8606_line12) if f8606_590b else 0) if f8606_dist > 0 else f8606_line3",
+        "line": "Form 8606, lines 13-14: basis in traditional IRAs carried to next year (line 3 when there is no distribution or conversion)",
+        "authority": [
+          "f8606-2024",
+          "f8606-2025",
+          "f8606-2026"
+        ]
+      },
+      {
+        "name": "f8606_line15c",
+        "expr": "0 if f8606_dist <= 0 or f8606_line7 <= 0 else (f8606_line7 - f8606_line12 if f8606_590b else 0)",
+        "line": "Form 8606, lines 15a-15c",
+        "authority": [
+          "f8606-2024",
+          "f8606-2025",
+          "f8606-2026"
+        ]
+      },
+      {
+        "name": "f8606_line18",
+        "expr": "0 if f8606_dist <= 0 or f8606_line8 <= 0 else max(0, f8606_line8 - f8606_line11)",
+        "line": "Form 8606, lines 16-18",
+        "authority": [
+          "f8606-2024",
+          "f8606-2025",
+          "f8606-2026"
+        ]
+      },
+      {
+        "name": "f8606_line21",
+        "expr": "0 if ira_distributions <= 0 or f8606_line19 <= 0 else (unsupported('Form 8606 line 20 cannot be more than $10,000') if f8606_line20 > 10000 else max(0, f8606_line19 - f8606_line20))",
+        "line": "Form 8606, lines 19-21",
+        "authority": [
+          "f8606-2024",
+          "f8606-2025",
+          "f8606-2026"
+        ]
+      },
+      {
+        "name": "form_8606_line23",
+        "expr": "0 if f8606_line21 <= 0 else max(0, f8606_line21 - f8606_line22)",
+        "line": "Form 8606, lines 22-23 (more than zero: the additional tax may apply)",
+        "authority": [
+          "f8606-2024",
+          "f8606-2025",
+          "f8606-2026"
+        ]
+      },
+      {
+        "name": "f8606_line25c",
+        "expr": "0 if form_8606_line23 <= 0 else max(0, form_8606_line23 - f8606_line24)",
+        "line": "Form 8606, lines 24-25c",
+        "authority": [
+          "f8606-2024",
+          "f8606-2025",
+          "f8606-2026"
+        ]
+      },
+      {
+        "name": "form_8606_taxable",
+        "expr": "(unsupported('Form 8606 lines 7, 8 and 19 add up to more than the IRA distributions on Form 1040 line 4a') if f8606_dist + f8606_line19 > ira_distributions else (f8606_line15c + f8606_line18 + f8606_line25c)) if f8606_supported else 0",
+        "line": "Form 8606, lines 15c, 18 and 25c (on Form 1040 line 4b)",
+        "authority": [
+          "f8606-2024",
+          "f8606-2025",
+          "f8606-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "form_8606_taxable",
+      "form_8606_line14",
+      "form_8606_line23"
+    ]
+  }
+]

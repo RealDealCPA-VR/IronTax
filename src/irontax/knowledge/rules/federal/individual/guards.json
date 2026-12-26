@@ -31,39 +31,6 @@
     ]
   },
   {
-    "id": "fed.ind.guard.retirement_basis",
-    "version": "1.1.0",
-    "status": "validated",
-    "kind": "guard",
-    "jurisdiction": "US",
-    "years": [
-      2024,
-      2026
-    ],
-    "title": "Basis in IRAs, Roth IRA distributions or conversions (Form 8606)",
-    "authorities": [
-      "irc-72",
-      "f1040-2024-retirement",
-      "f1040-2025-retirement",
-      "f1040-2026-retirement"
-    ],
-    "inputs": {
-      "ira_basis_form_8606": {
-        "type": "bool",
-        "default": false,
-        "assumption": "No basis in traditional, SEP or SIMPLE IRAs and no Roth IRA distribution or conversion (no Form 8606)",
-        "description": "You have basis in traditional, SEP or SIMPLE IRAs (nondeductible contributions), or took a Roth IRA distribution or made a conversion (Form 8606)"
-      }
-    },
-    "condition": "ira_basis_form_8606 and ira_distributions > 0",
-    "provision": "Nontaxable part of IRA distributions (Form 8606)",
-    "message": "IronTax uses the taxable amount you entered on line 4b; Form 8606 is not computed, so check that amount against it.",
-    "todo": "12.22",
-    "affects": [
-      "total_income"
-    ]
-  },
-  {
     "id": "fed.ind.guard.form_5329_other_parts",
     "version": "1.0.0",
     "status": "validated",

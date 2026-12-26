@@ -690,6 +690,24 @@
         "qualified farmer",
         "installment"
       ]
+    },
+    {
+      "id": "fed.ind.form_8606",
+      "title": "Nondeductible IRA basis, Roth IRA conversions and nonqualified Roth IRA distributions (Form 8606)",
+      "trigger": "ira_basis_form_8606",
+      "targets": [
+        "retirement_taxable",
+        "form_8606_line14",
+        "form_8606_line23"
+      ],
+      "keywords": [
+        "form 8606",
+        "nondeductible ira",
+        "ira basis",
+        "roth conversion",
+        "backdoor roth",
+        "roth distribution"
+      ]
     }
   ],
   "conflicts": [

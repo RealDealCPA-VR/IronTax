@@ -2059,5 +2059,77 @@
   "text_sha256": "e0b3ef12748db8170e00ee5b2f593027bbe74a91d2347318e1ecdce038b34e57",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8606-2024",
+  "title": "Form 8606 (2024), Nondeductible IRAs",
+  "url": "https://www.irs.gov/pub/irs-prior/f8606--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "d83534e145f9240b7d24b21a0aa05e0c988a788840127403cabe95304addd117",
+  "original_bytes": 93414,
+  "file": "irs-f8606-2024.txt",
+  "text_sha256": "7c8db562023d4ba5676d9a437df7ae48fe39b57c4b895d9cc7a8ec1ba79a411a",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8606-2025",
+  "title": "Form 8606 (2025), Nondeductible IRAs",
+  "url": "https://www.irs.gov/pub/irs-prior/f8606--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "748a2bf2ef45918eac8d48fab8b1958c8c0c24102b7d2103c78f6f92a69486ae",
+  "original_bytes": 96165,
+  "file": "irs-f8606-2025.txt",
+  "text_sha256": "fd82e824a1ab187cba4f5d926a8383118d1651b46563aeda656270a12cee91f2",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8606-2026",
+  "title": "Form 8606 (2026), Nondeductible IRAs",
+  "url": "https://www.irs.gov/pub/irs-pdf/f8606.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "eeb2c5a11da6903e30c468572da0242c28f19ee135b9853562d7ce9fc037cb56",
+  "original_bytes": 92889,
+  "file": "irs-f8606-2026.txt",
+  "text_sha256": "e23cfec109a3a478a81dd9b0f41a8fdbe1dcb0df267e9d0727918e6b9cc25d72",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8606-2024",
+  "title": "Instructions for Form 8606 (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i8606--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "dfb4e360866aae7239b0eee03f56e8e0df5a947271bc09b5b9f285f454cbc491",
+  "original_bytes": 310591,
+  "file": "irs-i8606-2024.txt",
+  "text_sha256": "61321623e84a639940e0a61c1091ca9c90b85b5de8938feaa717fd7895b528e9",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8606-2025",
+  "title": "Instructions for Form 8606 (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/i8606--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "735fb7aebc36f6c933d0623a5ba680e7133b9fe62549ddd9652319fc8cac7e8f",
+  "original_bytes": 315925,
+  "file": "irs-i8606-2025.txt",
+  "text_sha256": "70f2d85a1514b9bf40356b8fbcb1a2479bc0362e3d952e893d119d2b5159ff0b",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8606-2026-draft",
+  "title": "Instructions for Form 8606 (2026) (early release draft)",
+  "url": "https://www.irs.gov/pub/irs-dft/i8606--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "d2717dedf7b5f7025fbbec73f1be0093adbe306cdb6e97b2e32f8a54b8e51878",
+  "original_bytes": 705603,
+  "file": "irs-i8606-2026-draft.txt",
+  "text_sha256": "d769df11c9208863416ff0417cab52797831d697456d52ce85b81998d49000d4",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]
