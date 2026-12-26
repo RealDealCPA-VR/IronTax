@@ -853,7 +853,9 @@
       "Line 37 is at least $1,000 and it is more than 10% of the tax shown on your return, or",
       "tax by any of the due dates. This is true even if you are due a refund.",
       "If you choose to figure the penalty your",
-      "Enter any penalty on line 38. Add the penalty to any tax due and enter the total on line 37."
+      "Enter any penalty on line 38. Add the penalty to any tax due and enter the total on line 37.",
+      "Lines 35a, 36, and 38 must equal line 34.",
+      "Then, subtract line 34 from line 38 and enter the result on line 37."
     ],
     "verification": "verified",
     "notes": "Not computed by IronTax; guard fed.ind.guard.estimated_tax_penalty (TODO 12.13)."
@@ -1810,5 +1812,88 @@
       "$66,650. Otherwise, include 25% of the excess of the"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f2210-2024",
+    "citation": "Form 2210 (2024)",
+    "title": "Underpayment of Estimated Tax by Individuals, Estates, and Trusts (2024): Parts I and III",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f2210-2024",
+    "locator": "Part I; Part III, Section A",
+    "excerpts": [
+      "Multiply line 4 by 90% (0.90)",
+      "Withholding taxes. Don’t include estimated tax payments. See instructions",
+      "Required annual payment. Enter the smaller of line 5 or line 8",
+      "Otherwise, enter 25% (0.25) of line 9, Form 2210, in",
+      "Subtract line 14 from line 13. If zero or less, enter",
+      "If line 15 is zero, subtract line 13 from line 14.",
+      "Add lines 11 and 12",
+      "Add the amounts on lines 16 and 17 in the previous"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i2210-2024",
+    "citation": "Instructions for Form 2210 (2024)",
+    "title": "Lines 1-8, Section A, Penalty Worksheet and its rate periods (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i2210-2024",
+    "locator": "Part I; Table 2; Table 4-1; Penalty Worksheet",
+    "excerpts": [
+      "Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 22.",
+      "Line 8 (additional tax on distributions only),",
+      "Earned income credit.",
+      "Additional child tax credit.",
+      "Premium tax credit (Form 8962).",
+      "Form 1040 or 1040-SR, line 25d;",
+      "Also, Schedule 3 (Form 1040), line 11, if you filed the above forms;",
+      "more than $150,000 ($75,000 if married filing separately), enter 110% of the amount of the",
+      "was less than 12 months, don't complete line 8. Instead, enter the",
+      "underpayment balance in an earlier column until that",
+      "15 0 30 61 91 122 153 183 214 244 275 306 334 365",
+      "04/16/24–06/30/24 76 15 — —",
+      "07/01/24–09/30/24 92 92 15 —",
+      "10/01/24–12/31/24 92 92 92 —",
+      "01/01/25–04/15/25 105 105 105 90",
+      "Rate Period 1: April 16, 2024–June 30, 2024",
+      "Rate Period 4: January 1, 2025–April 15, 2025",
+      "× 0.08",
+      "× 0.07",
+      "Note. Your payments are applied in the order made first to any"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "irc-6654-b-g",
+    "citation": "IRC §6654(b)(2)-(3), (g)(1)",
+    "title": "Period of underpayment, order of crediting payments, and withholding deemed paid on the due dates",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/6654?link-type=pdf&year=2023",
+    "verification": "verified",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), the text in force for tax year 2024. Pub. L. 119-21 does not amend section 6654 (the stored law text does not mention it).",
+    "source_id": "usc-26-6654-2023",
+    "locator": "26 U.S.C. §6654(b)(2), (b)(3), (g)(1)",
+    "excerpts": [
+      "(2) Period of underpayment",
+      "The period of the underpayment shall run",
+      "from the due date for the installment to",
+      "derpayment, the date on which such portion",
+      "(3) Order of crediting payments",
+      "For purposes of paragraph (2)(B), a payment",
+      "of estimated tax shall be credited against un-",
+      "paid required installments in the order in",
+      "which such installments are required to be",
+      "amount of the credit allowed under section 31",
+      "for the taxable year shall be deemed a pay-",
+      "ment of estimated tax, and an equal part of",
+      "such amount shall be deemed paid on each due",
+      "date for such taxable year, unless the taxpayer"
+    ],
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31"
   }
 ]

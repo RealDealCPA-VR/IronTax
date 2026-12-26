@@ -640,6 +640,46 @@
    "facts": {"filing_status": "single", "wages": 200000, "amt_iso_adjustment": 200000, "foreign_tax_credit": 100},
    "expect": {"abstain": ["amt", "total_tax"]},
    "evidence": {"kind": "worked", "derivation": "Form 6251 line 8 (AMT foreign tax credit) requires refiguring Form 1116 for the AMT, which IronTax does not implement; with line 6 above zero it abstains."}
+  },
+  {
+   "id": "estimated-tax-penalty-withholding-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 200000, "federal_withholding": 20000, "prior_year_tax_2210": 30000, "prior_year_agi_over_150k": true},
+   "expect": {"values": {"estimated_tax_penalty": 605.23, "balance_due_with_penalty": 17672.23, "amount_owed": 17067}},
+   "evidence": {"kind": "worked", "derivation": "Total tax (2025, single, wages 200,000): taxable 184,250; 1,192.50 + 4,386 + 12,072.50 + 24% x 80,900 = 37,067 (no other taxes, no credits). Form 2210 (2025) Part I: line 4 = 37,067; line 5 = 33,360.30; line 6 = 20,000; line 7 = 17,067; line 8 = 110% x 30,000 = 33,000 (prior AGI over 150,000); line 9 = 33,000, more than line 6. Part III: line 10 = 8,250 each; line 11 = 5,000 each (withholding in four equal parts). (a) line 17 = 3,250. (b) line 13 = 5,000, line 14 = 3,250, line 15 = 1,750, line 17 = 6,500. (c) line 14 = 6,500, line 16 = 1,500, line 17 = 8,250. (d) line 14 = 9,750, line 16 = 4,750, line 17 = 8,250. Penalty Worksheet at 7%/365 (rate periods end on days 76, 168, 260, 365 of Table 4-1): (a) 3,250 paid 06/15, 61 days = 38.02. (b) 5,000 paid 09/15: 15 days 14.38 + 77 days 73.84; 1,500 paid 01/15: 4.32 + 26.47 + 26.47 + 4.32. (c) 3,500 paid 01/15: 10.07 + 61.75 + 10.07; 4,750 unpaid to 04/15/26: 13.66 + 83.81 + 95.65. (d) 8,250 for 90 days = 142.40. Total 605.23; line 37 = 17,067 + 605.23 = 17,672.23."}
+  },
+  {
+   "id": "estimated-tax-penalty-uneven-payments-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 200000, "estimated_payments": 30000, "est_payment_q1": 5000, "est_payment_q2": 10000, "est_payment_q3": 5000, "est_payment_q4": 10000, "prior_year_tax_2210": 30000, "prior_year_agi_over_150k": true},
+   "expect": {"values": {"estimated_tax_penalty": 227.4, "balance_due_with_penalty": 7294.4, "amount_owed": 7067}},
+   "evidence": {"kind": "worked", "derivation": "Total tax (2025, single, wages 200,000): taxable 184,250; 1,192.50 + 4,386 + 12,072.50 + 24% x 80,900 = 37,067 (no other taxes, no credits). Form 2210 (2025) Part I: line 4 = 37,067; line 5 = 33,360.30; line 6 = 0; line 9 = 33,000. Part III: line 10 = 8,250 each. (a) line 11 = 5,000, line 17 = 3,250. (b) line 13 = 10,000, line 14 = 3,250, line 15 = 6,750, line 17 = 1,500. (c) line 13 = 5,000, line 14 = 1,500, line 15 = 3,500, line 17 = 4,750. (d) line 13 = 10,000, line 14 = 4,750, line 15 = 5,250, line 17 = 3,000. Penalty Worksheet at 7%/365: (a) 3,250 for 61 days = 38.02; (b) 1,500 paid 09/15: 4.32 + 22.15; (c) 4,750 paid 01/15: 13.66 + 83.81 + 13.66; (d) 3,000 for 90 days = 51.78. Total 227.40; line 37 = 7,067 + 227.40."}
+  },
+  {
+   "id": "estimated-tax-penalty-against-refund-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 200000, "estimated_payments": 38000, "est_payment_q1": 0, "est_payment_q2": 0, "est_payment_q3": 0, "est_payment_q4": 38000, "prior_year_tax_2210": 30000, "prior_year_agi_over_150k": true},
+   "expect": {"values": {"estimated_tax_penalty": 966.7, "refund": 933, "refund_after_penalty": 0, "balance_due_with_penalty": 33.7}},
+   "evidence": {"kind": "worked", "derivation": "Total tax (2025, single, wages 200,000): taxable 184,250; 1,192.50 + 4,386 + 12,072.50 + 24% x 80,900 = 37,067 (no other taxes, no credits). Line 34 = 38,000 - 37,067 = 933. Form 2210 (2025) Part I: line 4 = 37,067; line 5 = 33,360.30; line 6 = 0; line 9 = 33,000. Part III: (a)-(c) line 17 = 8,250 each; (d) line 13 = 38,000, line 14 = 24,750, line 15 = 13,250, line 17 = 0. The 01/15 payment pays (a), (b) and (c). Penalty Worksheet at 7%/365 on 8,250 (577.50 a year): (a) 76, 92, 92, 15 days = 120.25 + 145.56 + 145.56 + 23.73; (b) 15, 92, 92, 15 days = 23.73 + 145.56 + 145.56 + 23.73; (c) 15, 92, 15 days = 23.73 + 145.56 + 23.73. Total 966.70. Form 1040 line 38 instructions: the penalty is more than the overpayment, so lines 35a and 36 are 0 and line 37 = 966.70 - 933 = 33.70."}
+  },
+  {
+   "id": "estimated-tax-penalty-safe-harbor-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 200000, "federal_withholding": 30000, "prior_year_tax_2210": 25000, "prior_year_agi_over_150k": false},
+   "expect": {"values": {"estimated_tax_penalty": 0, "balance_due_with_penalty": 7067, "amount_owed": 7067}},
+   "evidence": {"kind": "worked", "derivation": "Total tax (2025, single, wages 200,000): taxable 184,250; 1,192.50 + 4,386 + 12,072.50 + 24% x 80,900 = 37,067 (no other taxes, no credits). Form 2210 (2025) Part I: line 4 = 37,067; line 5 = 33,360.30; line 6 = 30,000; line 7 = 7,067; line 8 = 25,000 (prior AGI not over 150,000); line 9 = 25,000, not more than line 6: no penalty although line 37 is 7,067."}
+  },
+  {
+   "id": "estimated-tax-penalty-asks-quarters-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 200000, "estimated_payments": 30000, "prior_year_tax_2210": 30000, "prior_year_agi_over_150k": true},
+   "expect": {"missing": ["est_payment_q1", "est_payment_q2", "est_payment_q3", "est_payment_q4"]},
+   "evidence": {"kind": "worked", "derivation": "Form 2210 (2025) line 9 = 33,000 is more than the withholding (0), so Part III line 11 needs the estimated payments by due date (Table 1)."}
   }
  ]
 }

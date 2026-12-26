@@ -187,9 +187,12 @@ Global acceptance rules (apply to every task):
 - [x] 12.12 AMT (Form 6251)
   (Parts I-III for 2024-2026: final 2026 Form 6251, 2026 draft instructions. Lines 2b, 2g, 2i and the rest of lines
   2c-3 are preparer inputs. Abstains: AMT foreign tax credit, gains refigured for the AMT, REMIC residual interest)
-- [ ] 12.13 Estimated tax penalty (Form 2210) and safe harbors
-  (guarded until then: `fed.ind.guard.estimated_tax_penalty` fires when line 37 is at least $1,000 or estimated
-  payments missed a required installment)
+- [x] 12.13 Estimated tax penalty (Form 2210) and safe harbors
+  (Part I with the $1,000 tests, 90% / 100% / 110% safe harbors and the no-prior-return rule; Part III Section A; the
+  Penalty Worksheet for 2024 and 2025 with each rate period. Withholding is spread over the four due dates and payments
+  go to the earliest underpayment (IRC 6654(b)(3), (g)(1)). Line 38 reduces the refund or adds to line 37. Abstains:
+  waiver, Schedule AI, box D, Form 2210-F, late estimated payments, `other_taxes`, and 2026 until the 2026 instructions
+  give the rates through April 15, 2027 (see 12.19). The guard still fires when the prior-year tax is not given)
 - [ ] 12.14 Kiddie tax (Form 8615) — the engine abstains when `files_form_8615` is true
 - [ ] 12.15 Foreign Earned Income Tax Worksheet (Form 2555) — the engine abstains when `files_form_2555` is true
 - [ ] 12.16 Other Form 1040 line 16 taxes (Form 8814, Form 4972, section 962, education credit recapture, Form 8621)
@@ -199,7 +202,9 @@ Global acceptance rules (apply to every task):
 - [ ] 12.19 Replace the 2026 IRS early-release drafts (Form 1040 instructions, Schedule 8812 instructions,
   Schedule 3-A, Schedule A and its instructions) with the final releases, re-verify the `form_draft` records and re-run
   `irontax bench`; add Pub. 936 and Pub. 526 (2026) when published so Table 1 and Worksheet 2 cover 2026
-  (checked 2026-12-26: the drafts are unchanged and the final URLs still serve the 2025 editions)
+  (checked 2026-12-26: the drafts are unchanged and the final URLs still serve the 2025 editions); add the 2026
+  Instructions for Form 2210 and the Penalty Worksheet rates when published (the 2026 Form 2210 is a draft; the posted
+  draft instructions are still the 2025 edition)
 - [ ] 12.20 Form 1062 (2026): section 1062 installment of the tax on a sale of qualified farmland property to a
   qualified farmer (Form 1040 line 24b, Schedule 3 line 13e) — a guard flags it
 - [x] 12.21 Schedule D Tax Worksheet: 28% rate gain (collectibles, §1202 exclusion) and unrecaptured section 1250 gain
@@ -378,3 +383,9 @@ Global acceptance rules (apply to every task):
   and line 10. The AMT now flows into Form 1040 line 17/18 and every credit limit that reads line 18. Itemizers who
   give only a total are asked for Schedule A line 7 only when a sound upper bound cannot rule the AMT out. The AMT
   guard is gone. 191/191 benchmark cases; 399 tests pass.
+- **2026-12-26 (estimated tax penalty, 12.13 done):** Form 2210 from the stored 2024 and 2025 forms and instructions,
+  the 2026 draft form and 26 U.S.C. 6654: required annual payment, the four installments, Section A, and the Penalty
+  Worksheet day by day across rate periods (2024: 8% on a 366-day year, then 7%). New outputs
+  `estimated_tax_penalty`, `balance_due_with_penalty` and `refund_after_penalty`; `amount_owed` and `refund` are
+  unchanged (lines 37 and 34 before line 38). The prior-year tax and the payments by due date are asked only when the
+  $1,000 tests are met. 198/198 benchmark cases; 421 tests pass.

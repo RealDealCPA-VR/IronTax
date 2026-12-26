@@ -716,7 +716,9 @@
       "Line 37 is at least $1,000 and it is more than 10% of the tax shown on your return, or",
       "tax by any of the due dates. This is true even if you are due a refund.",
       "If you choose to figure the penalty your",
-      "Enter any penalty on line 38. Add the penalty to any tax due and enter the total on line 37."
+      "Enter any penalty on line 38. Add the penalty to any tax due and enter the total on line 37.",
+      "Lines 35a, 36, and 38 must equal line 34.",
+      "Then, subtract line 34 from line 38 and enter the result on line 37."
     ],
     "verification": "verified",
     "notes": "Not computed by IronTax; guard fed.ind.guard.estimated_tax_penalty (TODO 12.13)."
@@ -1653,6 +1655,59 @@
       "more than $900,350, you must include an additional amount",
       "on line 4. If line 4 is $1,174,350 or more, include an additional",
       "$68,500. Otherwise, include 25% of the excess of the"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f2210-2025",
+    "citation": "Form 2210 (2025)",
+    "title": "Underpayment of Estimated Tax by Individuals, Estates, and Trusts (2025): Parts I and III",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f2210-2025",
+    "locator": "Part I; Part III, Section A",
+    "excerpts": [
+      "Multiply line 4 by 90% (0.90)",
+      "Withholding taxes. Don’t include estimated tax payments. See instructions",
+      "Required annual payment. Enter the smaller of line 5 or line 8",
+      "Otherwise, enter 25% (0.25) of line 9, Form 2210, in",
+      "Subtract line 14 from line 13. If zero or less, enter",
+      "If line 15 is zero, subtract line 13 from line 14.",
+      "Add lines 11 and 12",
+      "Add the amounts on lines 16 and 17 in the previous"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i2210-2025",
+    "citation": "Instructions for Form 2210 (2025)",
+    "title": "Lines 1-8, Section A, Penalty Worksheet and its rate periods (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i2210-2025",
+    "locator": "Part I; Table 2; Table 4-1; Penalty Worksheet",
+    "excerpts": [
+      "Enter the amount from your 2025 Form 1040, 1040-SR, or 1040-NR,",
+      "Line 8 (additional tax on distributions only),",
+      "Earned income credit;",
+      "Additional child tax credit;",
+      "Premium tax credit (Form 8962);",
+      "Form 1040 or 1040-SR, line 25d.",
+      "Also, Schedule 3 (Form 1040), line 11, if you filed the above forms.",
+      "more than $150,000 ($75,000 if married filing separately), enter 110% of the amount of the",
+      "was less than 12 months, don’t complete line 8. Instead, enter the",
+      "Note: Your payments are applied in the order made first to any",
+      "underpayment balance in an earlier column until that",
+      "15 0 30 61 91 122 153 183 214 244 275 306 334 365",
+      "04/16/25–06/30/25 76 15 — —",
+      "07/01/25–09/30/25 92 92 15 —",
+      "10/01/25–12/31/25 92 92 92 —",
+      "01/01/26–04/15/26 105 105 105 90",
+      "Rate Period 1: April 16, 2025–June 30, 2025",
+      "Rate Period 4: January 1, 2026–April 15, 2026",
+      "× 0.07"
     ],
     "verification": "verified"
   }

@@ -370,9 +370,9 @@
         "description": "Withholding and estimated tax payments covered each required installment by its due date (Form 2210)"
       }
     },
-    "condition": "(estimated_payments > 0 and not estimated_tax_installments_sufficient) or amount_owed >= 1000",
+    "condition": "not supplied(prior_year_tax_2210) and ((estimated_payments > 0 and not estimated_tax_installments_sufficient) or amount_owed >= 1000)",
     "provision": "Estimated tax penalty (Form 2210, Form 1040 line 38)",
-    "message": "The balance due is at least $1,000, or estimated tax was not paid in full by a due date (which can apply even with a refund). Form 2210 and its exceptions (no tax for the prior year, or payments of at least the prior-year tax) are not computed: any penalty belongs on line 38, added to line 37 or subtracted from the overpayment.",
+    "message": "The balance due is at least $1,000, or estimated tax was not paid in full by a due date (which can apply even with a refund). Form 2210 needs the prior-year tax: state prior_year_tax_2210 (and the estimated payments by due date) to compute the required annual payment, the underpayments and the line 38 penalty.",
     "todo": "12.13",
     "affects": [
       "refund",

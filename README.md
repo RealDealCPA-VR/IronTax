@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-191%2F191-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-198%2F198-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -32,10 +32,10 @@ can't do something, it says so. It does not guess.
 |---|---|
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
-| Benchmark cases (expected values from outside the engine) | **191 / 191**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **235 / 235**, 0 unverified |
-| Official source snapshots, hash-checked | **144** |
-| Tests | **399** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Benchmark cases (expected values from outside the engine) | **198 / 198**, false certification **0.0** |
+| Authority excerpts verified against stored sources | **241 / 241**, 0 unverified |
+| Official source snapshots, hash-checked | **150** |
+| Tests | **421** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -121,6 +121,7 @@ All three years include:
 * **Other taxes:** Additional Medicare Tax (Form 8959, wages, self-employment income and RRTA compensation, with the
   withholding reconciliation to line 25c) and the net investment income tax (Form 8960).
 * **Alternative minimum tax:** Form 6251 for 2024–2026, including the 2026 phase-out reset ($500,000 / $1,000,000 at 50%), the married-filing-separately add-back, Part III capital-gain rates reusing the regular-tax worksheets, and the senior deduction add-back; itemizers who give only a total are asked for Schedule A taxes only when AMT is possible.
+* **Estimated tax penalty:** Form 2210 for 2024 and 2025: the $1,000 tests, the 90% / 100% / 110% safe harbors, the four installments, and the Penalty Worksheet day by day across each rate period, with withholding spread over the due dates and payments applied to the oldest shortfall first. The penalty comes off the refund or adds to the balance due (line 38). The prior-year tax is asked only when a penalty is possible.
 * **Dependent care:** Form 2441 credit (with the 2026 50% schedule and second phase-down) and Part III benefits: excluded amount, taxable amount on line 1e, and the reduced expense base.
 * **Education credits:** Form 8863 with a per-student Part III (give the case a `students` list): American opportunity credit, its refundable 40% and the under-24 bar, lifetime learning credit, the MAGI phase-out and the 2026 SSN requirement.
 * **IRA deduction:** the IRA Deduction Worksheet with each year's limits and phase-outs, both columns on a joint return, married-filing-separately coverage through the spouse, the $10 rounding and $200 minimum.
@@ -135,8 +136,8 @@ All three years include:
 * **Bottom line:** total tax, refund or balance due.
 
 **What it does when it can't compute something:**
-* **Guards.** When a provision IronTax doesn't implement yet may apply (AMT,
-  K-1s, Social Security benefits, retirement distributions, PTC, the estimated tax penalty, a net qualified
+* **Guards.** When a provision IronTax doesn't implement yet may apply (K-1s, basis in retirement
+  distributions, the other Form 5329 parts, the estimated tax penalty without the prior-year tax, a net qualified
   disaster loss, the home mortgage interest and charitable limits where IronTax can't run Pub. 936 or Pub. 526, and from 2026
   the Schedule 3-A federal public benefit rule, the Form 1062 farmland installment and, when Schedule A is given
   as a total, the 0.5% charitable floor and the overall limitation on itemized deductions),

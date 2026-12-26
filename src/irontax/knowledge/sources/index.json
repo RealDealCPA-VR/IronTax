@@ -1735,5 +1735,77 @@
   "text_sha256": "5f41f99e2ecec9cc68d562404273e87a57ceac4931513278b3c6de6dde4c5557",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f2210-2024",
+  "title": "Form 2210 (2024), Underpayment of Estimated Tax by Individuals, Estates, and Trusts",
+  "url": "https://www.irs.gov/pub/irs-prior/f2210--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "f7a95f41d3db44fc89fd19986ff8fac71d6b5738fd1c1332df406d3f5d701c90",
+  "original_bytes": 163761,
+  "file": "irs-f2210-2024.txt",
+  "text_sha256": "4efdc7db9a9c2cdaeacdcf3ee94785cb74a35e80ee9a7fb9234bc5f8bbc4f7be",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i2210-2024",
+  "title": "Instructions for Form 2210 (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i2210--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "c64608de30abb0822bae768ab082a7ead226e298e4c8f42d619b3e93c48ec031",
+  "original_bytes": 270146,
+  "file": "irs-i2210-2024.txt",
+  "text_sha256": "6b0eb57a1045897ff895602cf28bb4e711a06905a4eac4b6f7c7b4d7cb10d3da",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f2210-2025",
+  "title": "Form 2210 (2025), Underpayment of Estimated Tax by Individuals, Estates, and Trusts",
+  "url": "https://www.irs.gov/pub/irs-prior/f2210--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "6899ce672648b280bf00ab47200f1b0fbf40368cfbf137df507b945b8577159a",
+  "original_bytes": 163566,
+  "file": "irs-f2210-2025.txt",
+  "text_sha256": "3e9962650a9454fec8b4557c2a5aa584022c0d0343157c6308821340e36ba420",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i2210-2025",
+  "title": "Instructions for Form 2210 (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/i2210--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d",
+  "original_bytes": 270086,
+  "file": "irs-i2210-2025.txt",
+  "text_sha256": "92d5671785754197928aba0f4f02598ea1d8e7117b4b2daf3b378ba25b5faa15",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f2210-2026-draft",
+  "title": "Form 2210 (2026) (IRS early-release DRAFT)",
+  "url": "https://www.irs.gov/pub/irs-dft/f2210--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "d195d1eb96f53224cf37cd19c542d85365cf9d76be9e6479b404cbb66445aad2",
+  "original_bytes": 260669,
+  "file": "irs-f2210-2026-draft.txt",
+  "text_sha256": "2a6cd5f9aad077a981f25fe184769f9df667d7f077ac97d1ef7016aa4b0ae42d",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "usc-26-6654-2023",
+  "title": "26 U.S.C. 6654, Failure by individual to pay estimated income tax (2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/6654?link-type=pdf&year=2023",
+  "retrieved": "2026-12-26",
+  "original_sha256": "6dd12539bbc5ff34dafa434951ed8e84e6c2b522d751832843447233af3eac95",
+  "original_bytes": 167257,
+  "file": "usc-26-6654-2023.txt",
+  "text_sha256": "f14cd7d2f71ababc9271914675e65b2ecdaadc150ed13887539618571c1cfdd8",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

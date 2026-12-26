@@ -536,6 +536,27 @@
         "iso exercise",
         "private activity bond"
       ]
+    },
+    {
+      "id": "fed.ind.estimated_tax_penalty",
+      "title": "Estimated tax penalty (Form 2210) and safe harbors",
+      "trigger": [
+        "prior_year_tax_2210 >= 0",
+        "estimated_payments > 0"
+      ],
+      "targets": [
+        "estimated_tax_penalty",
+        "balance_due_with_penalty",
+        "refund_after_penalty"
+      ],
+      "keywords": [
+        "estimated tax penalty",
+        "underpayment penalty",
+        "form 2210",
+        "safe harbor",
+        "estimated tax payments",
+        "line 38"
+      ]
     }
   ],
   "conflicts": [

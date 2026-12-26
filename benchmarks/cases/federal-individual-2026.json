@@ -1409,6 +1409,29 @@
         "kind": "worked",
         "derivation": "Form 6251 (2026): line 4 = 700,000; exemption 90,100 - 50% x (700,000 - 500,000) is less than zero: 0; line 6 = 700,000 x 28% - 4,890 = 191,110. Regular tax: taxable 683,900, 2026 Tax Computation Worksheet single over 640,600: x 37% - 44,042.75 = 209,000.25, more than line 9: no AMT."
       }
+    },
+    {
+      "id": "estimated-tax-penalty-2026-abstains",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 200000,
+        "federal_withholding": 20000,
+        "prior_year_tax_2210": 30000,
+        "prior_year_agi_over_150k": true
+      },
+      "expect": {
+        "abstain": [
+          "estimated_tax_penalty",
+          "balance_due_with_penalty",
+          "refund_after_penalty"
+        ]
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 2210 (2026 draft) line 9 = 33,000 is more than the withholding of 20,000 and the tax is well above 1,000, so installments are underpaid; the Penalty Worksheet rates for 2026 (through April 15, 2027) are not published, so the penalty is not computed."
+      }
     }
   ]
 }
