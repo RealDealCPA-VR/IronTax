@@ -17,6 +17,12 @@ has "private_used": true and first_used the month after the sale. fed.hvut.vehic
 A vehicle whose taxable gross weight increased into a new category during the period goes in "weight_increases":
 [{"vin": ..., "month": "November", "from_weight": 60000, "to_weight": 70000, "logging": false}]. fed.hvut.weight_increase
 figures the line 3 worksheet for each; their total is Part I line 3 (with no vehicles listed, line 2 is zero).
+
+Line 5 credits go in "credits": [{"vin": ..., "reason": "sold", "tax_paid": 550, "weight": 80000,
+"first_used": "July", "month": "October"}] for a vehicle sold, destroyed or stolen before June 1 (month is the month of
+sale, destruction or theft), or [{"vin": ..., "reason": "low_mileage", "tax_paid": 550, "weight": 80000, "miles": 4200}]
+for one used under the mileage limit in the prior period (agricultural and logging are true or false).
+fed.hvut.credit figures each; their total is Part I line 5.
 """
 from __future__ import annotations
 
@@ -27,6 +33,9 @@ from .engine import Evaluation, Fact
 
 KEYS = {"vin", "weight", "first_used", "logging", "suspended", "agricultural", "expected_miles", "private_used"}
 INCREASE_KEYS = {"vin", "month", "from_weight", "to_weight", "logging"}
+CREDIT_KEYS = {"vin", "reason", "tax_paid", "weight", "first_used", "month", "miles", "logging", "agricultural"}
+PERIOD = ["July", "August", "September", "October", "November", "December", "January", "February", "March", "April",
+          "May", "June"]
 CATEGORIES = "BCDEFGHIJKLMNOPQRSTU"
 
 
@@ -52,12 +61,18 @@ def prepare(case: dict, year: int, registry) -> dict:
     """Part I line 2 from the case's vehicles, with a row per vehicle."""
     vehicles = case.get("vehicles")
     increases = case.get("weight_increases")
+    credits = case.get("credits")
+    if credits is not None:
+        if not isinstance(credits, list) or not credits:
+            raise ValueError("credits is a list of the vehicles a Form 2290 line 5 credit is claimed for")
+        if "hvut_line5" in (case.get("facts") or {}):
+            raise ValueError("hvut_line5 is figured from the case's credits; leave it out of the facts")
     if increases is not None:
         if not isinstance(increases, list) or not increases:
             raise ValueError("weight_increases is a list of the vehicles whose taxable gross weight increased")
         if "hvut_line3" in (case.get("facts") or {}):
             raise ValueError("hvut_line3 is figured from the case's weight_increases; leave it out of the facts")
-    if vehicles is None and increases:
+    if vehicles is None and (increases or credits):
         vehicles = []
     elif not isinstance(vehicles, list) or not vehicles:
         raise ValueError("vehicles is a list of the taxable highway motor vehicles reported on Form 2290")
@@ -118,5 +133,47 @@ def prepare(case: dict, year: int, registry) -> dict:
                           "tax": r.values["hvw_additional_tax"]})
     if increased:
         facts["hvut_line3"] = sum((r["tax"] for r in increased), Decimal(0))
-    return {"facts": facts, "rows": rows, "increases": increased,
+    credited = [_credit(i, c, year, registry) for i, c in enumerate(credits or [])]
+    if credited:
+        facts["hvut_line5"] = sum((r["credit"] for r in credited), Decimal(0))
+    return {"facts": facts, "rows": rows, "increases": increased, "credits": credited,
             "authorities": [f"f2290-{year}", f"i2290-{year}"]}
+
+
+def _credit(i: int, c, year: int, registry) -> dict:
+    """One line 5 credit (fed.hvut.credit)."""
+    if not isinstance(c, dict) or not c.get("vin"):
+        raise ValueError(f"credit {i} needs its vin")
+    where = f"credit {i} ({c['vin']})"
+    unknown = set(c) - CREDIT_KEYS
+    if unknown:
+        raise ValueError(f"{where}: unknown keys {sorted(unknown)}")
+    reason = c.get("reason")
+    if reason not in ("sold", "destroyed", "stolen", "low_mileage"):
+        raise ValueError(f"{where}: reason is sold, destroyed, stolen or low_mileage")
+    for k in ("tax_paid", "weight") + (("miles",) if reason == "low_mileage" else ("month",)):
+        if k not in c:
+            raise ValueError(f"{where} needs {k}")
+    flags = {k: c.get(k, False) for k in ("logging", "agricultural")}
+    for k, x in flags.items():
+        if not isinstance(x, bool):
+            raise ValueError(f"{where}: {k} is true or false")
+    facts = {"hvc_reason": Fact.of(reason), "hvc_tax_paid": Fact.of(_number(c["tax_paid"], f"{where} tax_paid")),
+             "hvc_category": Fact.of(category(_number(c["weight"], f"{where} weight"))),
+             "hvc_logging": Fact.of(flags["logging"]), "hvc_agricultural": Fact.of(flags["agricultural"])}
+    if reason == "low_mileage":
+        facts["hvc_miles"] = Fact.of(_number(c["miles"], f"{where} miles"))
+    else:
+        first, month = c.get("first_used", "July"), c["month"]
+        if first not in PERIOD or month not in PERIOD:
+            raise ValueError(f"{where}: first_used and month are months of the period (July to June)")
+        if month == "June":
+            raise ValueError(f"{where}: the credit is for a vehicle sold, destroyed or stolen before June 1")
+        months = PERIOD.index(month) - PERIOD.index(first) + 1
+        if months < 1:
+            raise ValueError(f"{where}: month ({month}) comes before first_used ({first}) in the period")
+        facts["hvc_months_used"] = Fact.of(str(months))
+    r = Evaluation(registry, year, facts).run(["hvc_credit"], guards=False)
+    if r.unresolved or r.abstained:
+        raise ValueError(f"{where}: {'; '.join(map(str, r.abstained.values())) if r.abstained else r.missing}")
+    return {"vin": str(c["vin"]), "reason": reason, "credit": r.values["hvc_credit"]}

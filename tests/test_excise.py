@@ -181,3 +181,25 @@ def test_fuel_lines_printed_with_a_rate():
                 ex_fuel_13=100, ex_fuel_14=100, ex_fuel_112=100, ex_fuel_120=100, ex_fuel_124=100, ex_fuel_104=100)
     assert value(wp, "ex_line1") == Decimal("244") + 219 + 44 + 1 + 1 + Decimal("14.10") + Decimal("19.40") + Decimal("18.30") \
         + Decimal("18.30") + Decimal("24.30") + Decimal("19.80")
+
+
+def test_line_5_credits():
+    # Sold in October after first use in July: 4 months of use, Table I column (4) for category V is $183.33.
+    wp = resolve({"tax_year": 2025, "return": "2290", "vehicles": [{"vin": "N", "weight": 80000}, {"vin": "O", "weight": 80000}], "credits": [
+        {"vin": "S", "reason": "sold", "tax_paid": 550, "weight": 80000, "month": "October"},
+        {"vin": "L", "reason": "low_mileage", "tax_paid": 100, "weight": 55000, "miles": 4000},
+        {"vin": "G", "reason": "stolen", "tax_paid": 322.5, "weight": 70000, "logging": True, "first_used": "August", "month": "August"}]}, KB)
+    # 366.67 + 100 + (322.50 - Table II (1) for P, $26.87)
+    assert value(wp, "hvut_line6") == 1100 - Decimal("366.67") - 100 - (Decimal("322.50") - Decimal("26.87"))
+
+
+def test_line_5_over_line_4_and_bad_credits():
+    wp = resolve({"tax_year": 2025, "return": "2290", "credits": [
+        {"vin": "L", "reason": "low_mileage", "tax_paid": 550, "weight": 80000, "miles": 7000, "agricultural": True}]}, KB)
+    assert (value(wp, "hvut_line6"), value(wp, "hvut_line5_excess")) == (0, 550)
+    for bad, msg in (({"vin": "X", "reason": "sold", "tax_paid": 550, "weight": 80000, "month": "June"}, "before June 1"),
+                     ({"vin": "X", "reason": "sold", "tax_paid": 550, "weight": 80000, "first_used": "May", "month": "April"}, "comes before"),
+                     ({"vin": "X", "reason": "lost", "tax_paid": 1, "weight": 60000}, "reason is"),
+                     ({"vin": "X", "reason": "low_mileage", "tax_paid": 550, "weight": 80000, "miles": 6000}, "mileage use limit")):
+        with pytest.raises(ValueError, match=msg):
+            resolve({"tax_year": 2025, "return": "2290", "credits": [bad]}, KB)

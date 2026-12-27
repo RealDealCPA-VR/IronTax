@@ -517,16 +517,17 @@
       "returns": "Forms 720 and 2290",
       "out_of_scope": [
         {
-          "form": "Form 2290 line 5 credits (stated); Form 720 abstracts other than the common ones (their tax is stated), Schedules A, C and T, Form 6627 Part III (imported chemical substances) and floor stocks of more than one kind of ODC when one is held below its amount, and Form 8849 claims",
-          "todo": "13.26"
+          "form": "Form 720 IRS No. 79 (other fuels), Nos. 51 and 117 (credit recaptures), No. 142 (designated drugs) and No. 150 (Form 7208) (their tax is stated), Schedule A (the semimonthly liability record), Schedule C claims, Schedule T (two-party exchange gallons), Form 6627 Part III (imported chemical substances), floor stocks of more than one kind of ODC when one is held below its amount, and Form 8849 claims",
+          "todo": "13.29"
         }
       ],
       "computed": [
         {
-          "form": "Form 2290: the tax for each vehicle by weight category, from the annual tax or Partial-Period Table I (Table II for logging vehicles), a privately bought used vehicle's prorated tax, suspended vehicles, the line 3 worksheet for a weight increase, and Part I lines 2-6",
+          "form": "Form 2290: the tax for each vehicle by weight category, from the annual tax or Partial-Period Table I (Table II for logging vehicles), a privately bought used vehicle's prorated tax, suspended vehicles, the line 3 worksheet for a weight increase, the line 5 credits for vehicles sold, destroyed, stolen or used under the mileage limit, and Part I lines 2-6",
           "rules": [
             "fed.hvut.vehicle",
             "fed.hvut.weight_increase",
+            "fed.hvut.credit",
             "fed.hvut.form_2290"
           ]
         },

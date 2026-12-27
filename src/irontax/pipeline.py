@@ -130,7 +130,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         raise ValueError('gifts are for a gift tax return: give the case "return": "709"')
     if return_type != "990T" and case.get("unrelated_trades"):
         raise ValueError('unrelated_trades are for an exempt organization business income tax return: give the case "return": "990T"')
-    if return_type != "2290" and (case.get("vehicles") or case.get("weight_increases")):
+    if return_type != "2290" and (case.get("vehicles") or case.get("weight_increases") or case.get("credits")):
         raise ValueError('vehicles are for a heavy highway vehicle use tax return: give the case "return": "2290"')
     if return_type != "720" and case.get("automobiles"):
         raise ValueError('automobiles are for the gas guzzler tax on a quarterly excise tax return: give the case "return": "720"')
@@ -227,13 +227,15 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         for name, value in pfics["facts"].items():
             facts[name] = Fact(value, "computed", f"Form 8621 for {len(pfics['rows'])} PFICs")
     vehicles = {}
-    if case.get("vehicles") or case.get("weight_increases"):
+    if case.get("vehicles") or case.get("weight_increases") or case.get("credits"):
         from . import hvut
         vehicles = hvut.prepare(case, year, reg)
         for name, value in vehicles["facts"].items():
             facts[name] = Fact(value, "computed", f"Form 2290 page 2 from {len(vehicles['rows'])} vehicles"
                                if name == "hvut_line2" else
-                               f"Form 2290 line 3 worksheet for {len(vehicles['increases'])} weight increases")
+                               f"Form 2290 line 3 worksheet for {len(vehicles['increases'])} weight increases"
+                               if name == "hvut_line3" else
+                               f"Form 2290 line 5 worksheet for {len(vehicles['credits'])} vehicles")
     autos = {}
     if case.get("automobiles"):
         from . import form6197

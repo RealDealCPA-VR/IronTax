@@ -3892,7 +3892,7 @@
     "effective_from": "2025-01-01",
     "effective_to": "2025-12-31",
     "source_id": "irs-i2290-2025-07",
-    "locator": "Specific Instructions, Tax Computation (Used vehicles; Line 3); Partial-Period Tax Tables, Tables I and II",
+    "locator": "Specific Instructions, Tax Computation (Used vehicles; Line 3; Line 5); Partial-Period Tax Tables, Tables I and II",
     "verification": "verified",
     "excerpts": [
       "Column (2)—Partial-period tax. For used vehicles purchased from a private seller during the period, see Used vehicles, later. For all other vehicles, if the vehicle is first used after July, the tax is based on the number of months remaining in the period.",
@@ -3910,7 +3910,14 @@
       "find the tax under that month for the previous category reported.",
       "Additional tax. Subtract line 3 from line 2. Enter the additional tax here and on Form 2290, line 3",
       "use the amounts on CAUTION Form 2290, page 2, for the new category instead of the Partial-Period Tax Tables.",
-      "Table II A B C D E F G H I J K L M N O P Q R S T U V Logging Vehicles (enter in column (2)(b)) $ 68.75 83.87 99.00 114.12 129.24 144.37 159.50 174.62 189.75 204.87 219.99 235.12 250.25 265.37 280.50 295.62 310.74 325.87 341.00 356.12 371.25 378.12 $ 62.49 76.25 90.00 103.74 117.50 131.25 144.99 158.75 172.50 186.24 200.00 213.75 227.49 241.25 255.00 268.74 282.50 296.25 309.99 323.75 337.50 343.74 $ 56.25 68.62 81.00 93.37 105.75 118.12 130.50 142.87 155.25 167.62 180.00 192.37 204.75 217.12 229.50 241.87 254.25 266.62 279.00 291.37 303.75 309.37 $ 50.00 60.99 72.00 83.00 93.99 105.00 116.00 126.99 138.00 149.00 159.99 171.00 182.00 192.99 204.00 215.00 225.99 237.00 248.00 258.99 270.00 275.00 $ 43.74 53.37 63.00 72.62 82.25 91.87 101.49 111.12 120.75 130.37 140.00 149.62 159.24 168.87 178.50 188.12 197.75 207.37 216.99 226.62 236.25 240.62 $ 37.50 45.75 54.00 62.25 70.50 78.75 87.00 95.25 103.50 111.75 120.00 128.25 136.50 144.75 153.00 161.25 169.50 177.75 186.00 194.25 202.50 206.25 $ 31.25 38.12 45.00 51.87 58.74 65.62 72.50 79.37 86.25 93.12 99.99 106.87 113.75 120.62 127.50 134.37"
+      "Table II A B C D E F G H I J K L M N O P Q R S T U V Logging Vehicles (enter in column (2)(b)) $ 68.75 83.87 99.00 114.12 129.24 144.37 159.50 174.62 189.75 204.87 219.99 235.12 250.25 265.37 280.50 295.62 310.74 325.87 341.00 356.12 371.25 378.12 $ 62.49 76.25 90.00 103.74 117.50 131.25 144.99 158.75 172.50 186.24 200.00 213.75 227.49 241.25 255.00 268.74 282.50 296.25 309.99 323.75 337.50 343.74 $ 56.25 68.62 81.00 93.37 105.75 118.12 130.50 142.87 155.25 167.62 180.00 192.37 204.75 217.12 229.50 241.87 254.25 266.62 279.00 291.37 303.75 309.37 $ 50.00 60.99 72.00 83.00 93.99 105.00 116.00 126.99 138.00 149.00 159.99 171.00 182.00 192.99 204.00 215.00 225.99 237.00 248.00 258.99 270.00 275.00 $ 43.74 53.37 63.00 72.62 82.25 91.87 101.49 111.12 120.75 130.37 140.00 149.62 159.24 168.87 178.50 188.12 197.75 207.37 216.99 226.62 236.25 240.62 $ 37.50 45.75 54.00 62.25 70.50 78.75 87.00 95.25 103.50 111.75 120.00 128.25 136.50 144.75 153.00 161.25 169.50 177.75 186.00 194.25 202.50 206.25 $ 31.25 38.12 45.00 51.87 58.74 65.62 72.50 79.37 86.25 93.12 99.99 106.87 113.75 120.62 127.50 134.37",
+      "Complete line 5 only if you are claiming a credit for tax paid on a vehicle that was: • Sold before June 1 and not used during the remainder of the period, • Destroyed (so damaged by accident or other casualty it isn’t economical to rebuild it) or stolen before June 1 and not used during the remainder of the period, or • Used during the prior period 5,000 miles or less (7,500 miles or less for agricultural vehicles).",
+      "The amount claimed on line 5 can’t exceed the tax reported on line 4. Any excess credit must be claimed as a refund using Form 8849, Claim for Refund of Excise Taxes, and Schedule 6 (Form 8849), Other Claims.",
+      "To figure the number of months of use, start counting from the first day of the month in the period in which the vehicle was first used to the last day of the month in which it was destroyed, stolen, or sold. Find the number of months of use in the Partial-Period Tax Tables, later (the number of months is shown in parentheses at the top of the table next to each month).",
+      "For the vehicle that was destroyed, stolen, or sold, enter the tax previously reported on Form 2290, line 4",
+      "Partial-period tax. On the Partial-Period Tax Tables, later, find where the taxable gross weight category and months of use meet and enter the tax here",
+      "Credit. Subtract line 2 from line 1. Enter here and on Form 2290, line 5",
+      "If the tax has been paid for a period on a vehicle that is used 5,000 miles or less (7,500 miles or less for agricultural vehicles), the person who paid the tax may make a claim for the credit."
     ]
   },
   {

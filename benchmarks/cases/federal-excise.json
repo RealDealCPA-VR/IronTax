@@ -334,6 +334,39 @@
         ],
         "derivation": "10,000 gallons of LNG is 5,848 diesel gallon equivalents (IRS No. 124); 5,848 x $.243 = $1,421.06 (Part I line 1; no deposits, so line 10 is $1,421.06)."
       }
+    },
+    {
+      "id": "form-2290-credit-truck-sold-in-october-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "return": "2290",
+      "vehicles": [
+        {
+          "vin": "1XKAD49X0AJ000100",
+          "weight": 80000
+        }
+      ],
+      "credits": [
+        {
+          "vin": "1XKAD49X0AJ000077",
+          "reason": "sold",
+          "tax_paid": 550,
+          "weight": 80000,
+          "first_used": "July",
+          "month": "October"
+        }
+      ],
+      "facts": {},
+      "expect": {
+        "values": {
+          "hvut_line4": 550,
+          "hvut_line6": 183.33
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Instructions for Form 2290 (Rev. July 2025), Line 5: a category V truck first used in July 2025 and sold in October 2025 has 4 months of use (July-October). Table I column (4) (MAR) for category V is $183.33, so the credit is $550 - $183.33 = $366.67 (line 5). The new category V truck first used in July owes $550 (line 2 and line 4). Line 6: $550 - $366.67 = $183.33."
+      }
     }
   ]
 }

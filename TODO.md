@@ -622,7 +622,7 @@ Global acceptance rules (apply to every task):
   mark-to-market disposition loss beyond the unreversed inclusions (line 14c); Form 5471 Worksheets A and B (Schedule I
   is stated), the section 962 election, Schedule B (Form 8992) for consolidated groups, Schedules K-2 and K-3 (Form
   8865) and the Form 5471 and 8865 filer categories
-- [ ] 13.26 What 13.14 refuses or takes as stated: Form 2290 Table II (logging vehicles first used after July), used
+- [x] 13.26 What 13.14 refuses or takes as stated: Form 2290 Table II (logging vehicles first used after July), used
   vehicles bought from a private seller (prorated tax), the line 3 additional tax and line 5 credits (stated); Form
   720 abstracts other than the common ones (their tax is stated), the fishing rod $10 cap (IRS No. 110), air
   transportation (IRS Nos. 26-28), Schedules A, C and T, Forms 6197 and 6627, and Form 8849 claims
@@ -644,6 +644,9 @@ Global acceptance rules (apply to every task):
   bases at the rates printed on the form or stated in the instructions.)
   (Part 7 done 2026-12-27: Form 720 fuel lines printed with a rate: IRS Nos. 104, 105, 107, 119, 35, 69, 77, 111,
   13, 14, 112, 118 and 120-124, LPG and CNG in gasoline gallon equivalents and LNG in diesel gallon equivalents.)
+  (Part 8 done 2026-12-27: Form 2290 line 5 credits from a credits list: the line 5 worksheet for a vehicle sold,
+  destroyed or stolen before June 1 (tax paid less the partial-period tax for its months of use) and the tax paid on a
+  vehicle used under the mileage limit; line 5 over line 4 is flagged as a Form 8849 refund claim.)
 - [ ] 13.27 What 13.21 refuses by name: Form 5695 fuel cell property; Form 8396 with a refinanced mortgage and a
   reissued certificate or the $2,000 limit shared with another owner; Form 8839 Part III (employer-provided adoption
   benefits), more than three children and a per-child limit divided with another person; Form 8801 after a Form 2555
@@ -677,6 +680,11 @@ Global acceptance rules (apply to every task):
   Forms 943-X and CT-1 X; wages exempt from social security and Medicare tax on Forms 941 and 944 (and an
   employer's family members in irontax payroll); Form 940 for an employer in American Samoa, Guam or the Northern
   Mariana Islands; and Schedule H with more than three line 17 rows
+- [ ] 13.29 What 13.26 leaves stated or refuses by name: Form 720 IRS No. 79 (other fuels), Nos. 51 and 117 (credit
+  recaptures at the rate used for the credit), No. 142 (designated drugs) and No. 150 (stock repurchases, Form 7208);
+  Schedule A (the semimonthly liability record), Schedule C claims and Schedule T (two-party exchange gallons); Form
+  6627 Part III (imported chemical substances); the floor stocks tax when one kind of ODC is held below its amount
+  beside one that meets it; and Form 8849 claims (Schedules 1-8)
 
 ## Phase 14 — State and local
 
@@ -870,6 +878,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form 2290 line 5 credits, 13.26 part 8; 13.26 closed):** fed.hvut.credit; tests and a worked case.
+  13.26 is ticked; what it still leaves stated or refuses moves to 13.29.
+  Gate: 1,330 tests, bench 407/407 (89 source-proven, 318 hand-worked), 167 rules, 764 authorities, 453 snapshots.
 - **2026-12-27 (Form 720 fuel lines, 13.26 part 7):** fed.excise.form_720 1.6.0; tests and one source-proven
   case (the instructions' LNG example, $1,421.06).
   Gate: 1,328 tests, bench 406/406 (89 source-proven, 317 hand-worked), 166 rules, 764 authorities, 453 snapshots.

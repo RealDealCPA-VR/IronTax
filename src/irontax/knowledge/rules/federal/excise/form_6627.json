@@ -1249,7 +1249,7 @@
   },
   {
     "id": "fed.excise.odc_floor_stocks",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "status": "validated",
     "kind": "calculation",
     "jurisdiction": "US",
@@ -1270,7 +1270,7 @@
       "i6627-2025",
       "i6627-2026"
     ],
-    "notes": "You are liable for the floor stocks tax if on January 1 you hold at least 400 pounds of ODCs other than halons or methyl chloroform, 50 pounds of halons or 1,000 pounds of methyl chloroform. Holding none of those amounts, there is no floor stocks tax. When one amount is met but another kind is held below its amount, whether that kind is taxed is not settled by the instructions, so it is refused (TODO 13.26).",
+    "notes": "You are liable for the floor stocks tax if on January 1 you hold at least 400 pounds of ODCs other than halons or methyl chloroform, 50 pounds of halons or 1,000 pounds of methyl chloroform. Holding none of those amounts, there is no floor stocks tax. When one amount is met but another kind is held below its amount, whether that kind is taxed is not settled by the instructions, so it is refused (TODO 13.29).",
     "inputs": {
       "odcf_tax_total": {
         "type": "money",
@@ -1328,7 +1328,7 @@
       },
       {
         "name": "odcf_line4",
-        "expr": "(unsupported('a kind of ODC held below its floor stocks amount while another kind meets its amount (TODO 13.26)') if (0 < odcf_other_pounds < odcf_threshold['other']) or (0 < odcf_halon_pounds < odcf_threshold['halon']) or (0 < odcf_mc_pounds < odcf_threshold['methyl_chloroform']) else odcf_tax_total) if odcf_liable else 0",
+        "expr": "(unsupported('a kind of ODC held below its floor stocks amount while another kind meets its amount (TODO 13.29)') if (0 < odcf_other_pounds < odcf_threshold['other']) or (0 < odcf_halon_pounds < odcf_threshold['halon']) or (0 < odcf_mc_pounds < odcf_threshold['methyl_chloroform']) else odcf_tax_total) if odcf_liable else 0",
         "line": "Part VI line 4: total floor stocks tax (Form 720 IRS No. 20)",
         "authority": [
           "f6627-2024",
