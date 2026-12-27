@@ -5822,5 +5822,23 @@
       "If the property which is involuntarily converted is held by a taxpayer to which this subsection applies, subsection (a) shall not apply if the replacement property or stock is acquired from a related person. The preceding sentence shall not apply to the extent that the related person acquired the replacement property or stock from an unrelated person during the period applicable under subsection (a)(2)(B).",
       "(C) any other taxpayer if, with respect to property which is involuntarily converted during the taxable year, the aggregate of the amount of realized gain on such property on which there is realized gain exceeds $100,000."
     ]
+  },
+  {
+    "id": "irc-1250-d-4",
+    "citation": "26 U.S.C. 1250(d)(4) and (b)(1)",
+    "title": "Section 1250 recapture when the gain on an involuntary conversion is postponed: the recognition limit, the stock increase, the adjustment for insufficient section 1250 property acquired, and the carried-over additional depreciation",
+    "type": "statute",
+    "source_id": "usc-26-1250-2023",
+    "locator": "Section 1250(d)(4)(A), (B), (C) and (E); section 1250(b)(1)",
+    "verification": "verified",
+    "url": "https://www.govinfo.gov/link/uscode/26/1250?link-type=pdf&year=2023",
+    "notes": "Used for every year (U.S. Code, 2023 edition; unchanged through 2026).",
+    "excerpts": [
+      "If property is disposed of and gain (determined without regard to this section) is not recognized in whole or in part under section 1031 or 1033, then the amount of gain taken into account by the transferor under subsection (a) shall not exceed the greater of the following: (i) the amount of gain recognized on the disposition (determined without regard to this section), increased as provided in subparagraph (B), or (ii) the amount determined under subparagraph (C).",
+      "With respect to any transaction, the increase provided by this subparagraph is the amount equal to the fair market value of any stock purchased in a corporation which (but for this paragraph) would result in nonrecognition of gain under section 1033(a)(2)(A).",
+      "With respect to any transaction, the amount determined under this subparagraph shall be the excess of— (i) the amount of gain which would (but for this paragraph) be taken into account under subsection (a), over (ii) the fair market value (or cost in the case of a transaction described in section 1033(a)(2)) of the section 1250 property acquired in the transaction.",
+      "In the case of any transaction described in section 1031 or 1033, the additional depreciation in respect of the section 1250 property acquired which is attributable to the section 1250 property disposed of shall be an amount equal to the amount of the gain which was not taken into account under subsection (a) by reason of the application of this paragraph.",
+      "The term ‘‘additional depreciation’’ means, in the case of any property, the depreciation adjustments in respect of such property; except that, in the case of property held more than one year, it means such adjustments only to the extent that they exceed the amount of the depreciation adjustments which would have resulted if such adjustments had been determined for each taxable year under the straight line method of adjustment."
+    ]
   }
 ]

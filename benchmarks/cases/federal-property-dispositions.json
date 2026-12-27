@@ -387,6 +387,40 @@
         "kind": "worked",
         "derivation": "26 U.S.C. 1033(i) and Pub. 544 (2025), chapter 1, Buying replacement property from a related person: the realized gain is 250,000 - 100,000 = 150,000, more than 100,000, and the replacement land was bought from a related person (a brother) who did not buy it from an unrelated person within the replacement period, so the gain cannot be postponed even though the replacement cost more than the award. The 150,000 is a section 1231 gain on Form 4797 Part I (land held more than 1 year), long-term capital gain after netting. AGI = 60,000 + 150,000 = 210,000."
       }
+    },
+    {
+      "id": "condemned-building-replaced-with-land-1250-d4-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 60000
+      },
+      "property_sales": [
+        {
+          "description": "Building placed in service 1985 (accelerated depreciation) condemned; award reinvested in land",
+          "property_type": "1250",
+          "date_acquired": "1985-01-01",
+          "date_sold": "2025-06-01",
+          "gross_sales_price": 500000,
+          "cost": 400000,
+          "depreciation": 100000,
+          "additional_depreciation": 30000,
+          "net_investment_income": false,
+          "condemnation": true,
+          "replacement_cost": 500000,
+          "replacement_other_fmv": 500000
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 90000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "26 U.S.C. 1250(d)(4)(A) and (C): the gain is 500,000 - (400,000 - 100,000) = 200,000. All 500,000 was spent on land, so section 1033(a)(2) alone recognizes 0. Subsection (a) would take into account the smaller of the gain or the additional depreciation, 30,000; the limit is the greater of (i) the gain recognized, 0 (no stock bought), or (ii) 30,000 less the cost of section 1250 property acquired (0) = 30,000. So 30,000 is recognized as section 1250 ordinary income (Form 4797 Part III) and 170,000 is postponed. The section 1(h)(6) figure with all 100,000 of depreciation as additional depreciation is min(100,000, max(30,000, 100,000 - 0)) = 100,000, capped at the 30,000 recognized, less the 30,000 recapture: no unrecaptured section 1250 gain and no section 1231 gain. AGI = 60,000 + 30,000 = 90,000."
+      }
     }
   ]
 }

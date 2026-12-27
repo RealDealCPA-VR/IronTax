@@ -5524,5 +5524,17 @@
   "text_sha256": "4cf0fcca27fd805f9a94468eb0223dd00c670cde11b1cc969eae96487fe33665",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "usc-26-1250-2023",
+  "title": "26 U.S.C. 1250, Gain from dispositions of certain depreciable realty (2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/1250?link-type=pdf&year=2023",
+  "retrieved": "2026-12-27",
+  "original_sha256": "9c0c409d29e9b4ce74265d6e75bf69a4330aacf789ff37a0a540e79b29c0aa09",
+  "original_bytes": 164156,
+  "file": "usc-26-1250-2023.txt",
+  "text_sha256": "65c1473613214ab51e2b4d5327a54dc73f270426ec7d67e0e769fb97008998e0",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

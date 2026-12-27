@@ -75,7 +75,8 @@ def test_postponed_machinery_on_the_return(kb):
     ({"replacement_from_related_person": 1}, "replacement_from_related_person is true or false"),
     ({"related_acquired_from_unrelated": True}, "goes with replacement_from_related_person"),
     ({"insurance": 20000}, "only a gain can be postponed"),
-    ({"property_type": "1250", "additional_depreciation": 0}, "section 1250"),
+    ({"property_type": "1250", "additional_depreciation": 0, "replacement_stock_fmv": 10000}, "replacement_stock_fmv must"),
+    ({"replacement_stock_fmv": 1}, "for section 1250 property"),
     ({"property_type": None}, "property_type 1245 or 1250"),
     ({"replacement_other_fmv": 200000}, "replacement_other_fmv from 0"),
 ])
@@ -106,3 +107,22 @@ def test_related_person_rule_counts_condemnations(kb):
     b = out["section_b"]["properties"][0]
     assert (b["line22"], b["postponed_gain"], b["replacement_basis"]) == (Decimal("92640"), 0, 114000)
     assert out["realized_gains"] == Decimal("92640") and "irc-1033-i" in out["authorities"]
+
+
+
+def test_section_1250_d4_casualty(kb):
+    # A building: adjusted basis 200,000, insurance 280,000, depreciation 50,000 (straight line). 270,000 rebuilds:
+    # 10,000 recognized, all unrecaptured section 1250 gain, on line 33.
+    events = [{"event": "Fire", "declared_disaster": False, "long_term": True, "properties": [
+        {"description": "Building", "use": "business", "basis": 200000, "insurance": 280000, "destroyed": True,
+         "depreciation": 50000, "property_type": "1250", "additional_depreciation": 0, "net_investment_income": False,
+         "replacement_cost": 270000}]}]
+    out = prepare(kb, events)
+    b = out["section_b"]["properties"][0]
+    assert (b["line22"], b["recapture"], b["unrecaptured_1250"], b["line33"], b["postponed_gain"]) == \
+        (10000, 0, 10000, 10000, 70000)
+    assert "irc-1250-d-4" in out["authorities"]
+    # Rebuilt with land only (not section 1250 property) and 30,000 of additional depreciation: 30,000 recaptured.
+    events[0]["properties"][0].update(additional_depreciation=30000, replacement_cost=280000, replacement_other_fmv=280000)
+    b = prepare(kb, events)["section_b"]["properties"][0]
+    assert (b["line22"], b["recapture"], b["line33"], b["postponed_gain"]) == (30000, 30000, 0, 50000)

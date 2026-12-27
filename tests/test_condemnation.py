@@ -70,7 +70,9 @@ def test_condemned_land_on_the_return(kb):
     ({"gross_sales_price": 20000, "replacement_cost": 30000}, "only a gain can be postponed"),
     ({"replacement_cost": 114000, "replacement_from_related_person": "yes"}, "replacement_from_related_person is true or false"),
     ({"replacement_cost": 114000, "related_acquired_from_unrelated": True}, "goes with replacement_from_related_person"),
-    ({"property_type": "1250", "additional_depreciation": 0, "replacement_cost": 114000}, "section 1250"),
+    ({"property_type": "1250", "additional_depreciation": 0, "replacement_cost": 114000, "replacement_stock_fmv": 1},
+     "replacement_stock_fmv must be from 0"),
+    ({"replacement_cost": 114000, "replacement_other_fmv": 9000, "replacement_stock_fmv": 1}, "for section 1250 property"),
     ({"replacement_cost": 1000, "replacement_other_fmv": 2000}, "replacement_other_fmv from 0"),
 ])
 def test_condemnation_answers_are_checked(kw, message):
@@ -116,3 +118,45 @@ def test_related_person_rule_on_the_return(kb):
                   "property_sales": [condemned(**LAND)]}, kb)
     assert Decimal(str(wp.calculation["values"]["agi"])) == 210000
     assert any(a["id"] == "irc-1033-i" for a in wp.authorities)
+
+
+
+def building(**kw):
+    # Adjusted basis 300,000 (cost 400,000 less 100,000 depreciation), award 500,000: a 200,000 gain.
+    return condemned(description="Building", property_type="1250", date_acquired="1985-01-01", gross_sales_price=500000,
+                     cost=400000, depreciation=100000, **kw)
+
+
+def test_section_1250_d4_straight_line_building():
+    # 450,000 spent on a new building: 50,000 recognized, no recapture (no additional depreciation), all of it
+    # unrecaptured section 1250 gain (section 1(h)(6)); 150,000 postponed.
+    row = form4797.prepare([building(macrs_real_property=True, replacement_cost=450000)], 2025)["rows"][0]
+    assert (row["recapture"], row["unrecaptured_1250"], row["section_1231"], row["postponed_gain"],
+            row["replacement_basis"]) == (0, 50000, 50000, 150000, 300000)
+
+
+def test_section_1250_d4_recapture_beyond_the_gain_recognized():
+    # Additional depreciation 30,000. All 500,000 spent on land (not section 1250 property): section 1033 alone would
+    # recognize nothing, but (A)(ii) and (C) take 30,000 - 0 into account, so 30,000 is recognized as recapture.
+    row = form4797.prepare([building(additional_depreciation=30000, replacement_cost=500000,
+                                     replacement_other_fmv=500000)], 2025)["rows"][0]
+    assert (row["reported_gain"], row["recapture"], row["unrecaptured_1250"], row["section_1231"],
+            row["postponed_gain"], row["replacement_basis"]) == (30000, 30000, 0, 0, 170000, 330000)
+    # All 500,000 spent on a building: (C) is 30,000 - 500,000, so nothing is recaptured and the 30,000 carries over.
+    row = form4797.prepare([building(additional_depreciation=30000, replacement_cost=500000)], 2025)["rows"][0]
+    assert (row["reported_gain"], row["recapture"], row["additional_depreciation_carried"]) == (0, 0, 30000)
+    # 400,000 building and 100,000 of stock (section 1033(a)(2)(A)): (B) adds the stock, so 30,000 is recaptured.
+    row = form4797.prepare([building(additional_depreciation=30000, replacement_cost=500000, replacement_other_fmv=100000,
+                                     replacement_stock_fmv=100000)], 2025)["rows"][0]
+    assert (row["reported_gain"], row["recapture"]) == (30000, 30000)
+    # Land costing 450,000: 50,000 recognized; recapture 30,000, unrecaptured 20,000.
+    row = form4797.prepare([building(additional_depreciation=30000, replacement_cost=450000,
+                                     replacement_other_fmv=450000)], 2025)["rows"][0]
+    assert (row["recapture"], row["unrecaptured_1250"], row["section_1231"]) == (30000, 20000, 20000)
+
+
+def test_section_1250_d4_on_the_return(kb):
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+                  "property_sales": [building(additional_depreciation=30000, replacement_cost=500000,
+                                              replacement_other_fmv=500000)]}, kb)
+    assert Decimal(str(wp.calculation["values"]["agi"])) == 90000

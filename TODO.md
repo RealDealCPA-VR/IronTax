@@ -479,8 +479,11 @@ Global acceptance rules (apply to every task):
   property bought from a related person (section 1033(i); Pubs. 544 and 547): nothing is postponed when the year's
   realized gain on all involuntary conversions with a gain (casualties, thefts and condemnations, losses not netted)
   is more than $100,000, unless the related person bought it from an unrelated person within the replacement period.
-  Still open: the section 1250(d)(4) limit for a postponed gain on depreciated real property and a gain on property
-  used as an employee (refused and guarded).)
+  Part 20 done 2026-12-27: the section 1250(d)(4) limit for a postponed gain on depreciated section 1250 property
+  (the recapture limited to the greater of the gain recognized plus stock bought or the recapture less the cost of
+  section 1250 property bought, recapture over the gain recognized recognized too, the section 1(h)(6) figure the
+  same way with all depreciation, and the additional depreciation carried over), for condemnations and casualties.
+  Still open: a gain on property used as an employee (refused and guarded).)
 - [ ] 13.16 What 13.3 and 13.4 refuse by name: Schedule E Part I rentals held directly, real estate professionals,
   Form 8582 Part IX (a passive section 1231 amount alongside passive losses), commercial revitalization deductions,
   Form 6198 for amounts other than partnership box 1, Part III, and for S corporation shareholders, partnership
@@ -881,6 +884,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Section 1250(d)(4) limit, 13.15 part 20):** form4797.section_1250_d4; source usc-26-1250-2023;
+  tests and a worked case.
+  Gate: 1,342 tests, bench 409/409 (89 source-proven, 320 hand-worked), 167 rules, 766 authorities, 454 snapshots.
 - **2026-12-27 (Replacement property from a related person, 13.15 part 19):** form4797.related_person_bars;
   tests and a worked case.
   Gate: 1,336 tests, bench 408/408 (89 source-proven, 319 hand-worked), 167 rules, 765 authorities, 453 snapshots.

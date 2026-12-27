@@ -40,8 +40,10 @@ installment sales and like-kind exchanges given here raise ValueError (use insta
 Replacement property bought from a related person (replacement_from_related_person: true) postpones nothing when the
 realized gain on all of the year's involuntary conversions with a gain (condemnations here and casualties and thefts
 on Form 4684) is more than $100,000, unless the related person bought it from an unrelated person within the
-replacement period (related_acquired_from_unrelated: true) (section 1033(i); Pub. 544). A postponed gain on section
-1250 property with depreciation is refused (not figured).
+replacement period (related_acquired_from_unrelated: true) (section 1033(i); Pub. 544). Section 1250 property with
+depreciation whose gain is partly postponed takes the section 1250(d)(4) limit: replacement_other_fmv is then the part
+of replacement_cost spent on property that is not section 1250 property, and replacement_stock_fmv the FMV of stock
+bought to acquire control of a corporation (section 1033(a)(2)(A)), part of it.
 """
 from __future__ import annotations
 from datetime import date
@@ -51,7 +53,7 @@ from .form8949 import holding_term
 
 TYPES = ("1245", "1250", "nondepreciable")
 REPLACEMENT_KEYS = {"replacement_cost", "replacement_other_fmv", "replacement_from_related_person",
-                    "related_acquired_from_unrelated"}
+                    "related_acquired_from_unrelated", "replacement_stock_fmv"}
 RELATED_GAIN_LIMIT = Decimal(100000)   # section 1033(i)(2)(C)
 
 
@@ -85,6 +87,37 @@ def section_1033(gain: Decimal, realized: Decimal, replacement_cost: Decimal, ki
     return reported
 
 
+def section_1250_d4(gain: Decimal, reported: Decimal, dep: Decimal, additional: Decimal, cost_1250: Decimal,
+                    stock_fmv: Decimal) -> tuple:
+    """Section 1250(d)(4) for section 1250 property with depreciation whose gain is partly postponed under section
+    1033(a)(2): (the gain recognized, the section 1250 recapture, the unrecaptured section 1250 gain, the additional
+    depreciation carried to the section 1250 property acquired). The recapture subsection (a) would take into account
+    (the gain up to the additional depreciation) is limited to the greater of the gain recognized plus the FMV of stock
+    bought ((A)(i), (B)) or that recapture less the cost of the section 1250 property bought ((A)(ii), (C)); recapture
+    over the gain otherwise recognized is recognized too. The unrecaptured section 1250 gain is the same limit with all
+    the depreciation as additional depreciation (section 1(h)(6)), less the recapture, up to the gain recognized less
+    the recapture. What the limit leaves out carries over as additional depreciation ((E))."""
+    def limited(amount: Decimal) -> Decimal:
+        return min(amount, max(reported + stock_fmv, amount - cost_1250))
+    recapture = limited(min(gain, additional))
+    recognized = max(reported, recapture)
+    unrecaptured = max(Decimal(0), min(limited(min(gain, dep)), recognized) - recapture)
+    return recognized, recapture, unrecaptured, min(gain, additional) - recapture
+
+
+def replacement_stock(s: dict, what: str, kind: str, other: Decimal) -> Decimal:
+    """replacement_stock_fmv: only for section 1250 property, from 0 to replacement_other_fmv."""
+    if "replacement_stock_fmv" not in s:
+        return Decimal(0)
+    if kind != "1250":
+        raise ValueError(f"{what}: replacement_stock_fmv is for section 1250 property (section 1250(d)(4)(B))")
+    stock = _d(s["replacement_stock_fmv"], f"{what} replacement_stock_fmv")
+    if not 0 <= stock <= other:
+        raise ValueError(f"{what}: replacement_stock_fmv must be from 0 to replacement_other_fmv (stock is not "
+                         "section 1250 property)")
+    return stock
+
+
 def related_person_bars(s: dict, what: str, involuntary: Decimal) -> bool:
     """Section 1033(i) for an individual: replacement property bought from a related person postpones nothing when the
     year's realized gain on all involuntarily converted property with a gain is more than $100,000, unless the related
@@ -107,7 +140,7 @@ def condemned_gains(sales: list, year: int) -> Decimal:
 
 
 def _condemnation(s: dict, what: str, kind: str, price: Decimal, gain: Decimal, dep: Decimal, row: dict,
-                  involuntary: Decimal = Decimal(0)) -> None:
+                  involuntary: Decimal = Decimal(0), additional: Decimal = Decimal(0), term: str = "long") -> None:
     """For a condemnation, mark the row and, with replacement_cost, put the gain reported and postponed under
     section 1033 and the replacement property's basis on it."""
     condemned = s.get("condemnation", False)
@@ -130,14 +163,16 @@ def _condemnation(s: dict, what: str, kind: str, price: Decimal, gain: Decimal, 
     other = _d(s.get("replacement_other_fmv", 0), f"{what} replacement_other_fmv")
     if cost < 0 or not 0 <= other <= cost:
         raise ValueError(f"{what}: replacement_cost must be 0 or more and replacement_other_fmv from 0 to it")
+    stock = replacement_stock(s, what, kind, other)
     if related_person_bars(s, what, involuntary):   # section 1033(i): the whole gain is reported
         row.update(reported_gain=gain, replacement_cost=cost, replacement_other_fmv=other, postponed_gain=Decimal(0),
                    replacement_basis=cost, related_person_rule=True)
         return
     reported = section_1033(gain, price, cost, kind, dep, other)
-    if kind == "1250" and dep and reported < gain:
-        raise ValueError(f"{what}: a postponed gain on depreciated section 1250 property (the section 1250(d)(4) limit) "
-                         "is not figured (TODO 13.15)")
+    if kind == "1250" and dep and reported < gain:   # section 1250(d)(4); held 1 year or less: all depreciation
+        reported, recapture, unrecaptured, carried = section_1250_d4(
+            gain, reported, dep, dep if term == "short" else additional, cost - other, stock)
+        row.update(_d4=(recapture, unrecaptured), additional_depreciation_carried=carried)
     row.update(reported_gain=reported, replacement_cost=cost, replacement_other_fmv=other,
                postponed_gain=gain - reported, replacement_basis=cost - (gain - reported))
 
@@ -191,13 +226,14 @@ def prepare(sales: list[dict], year: int, other_involuntary_gain: Decimal = Deci
         row = {"description": s.get("description", ""), "property_type": kind, "term": term, "gain": gain,
                "recapture": Decimal(0), "section_1231": Decimal(0), "ordinary": Decimal(0),
                "unrecaptured_1250": Decimal(0)}
-        _condemnation(s, what, kind, price, gain, dep, row, involuntary)
+        _condemnation(s, what, kind, price, gain, dep, row, involuntary, additional, term)
         taxable = row.get("reported_gain", gain)   # less any gain postponed under section 1033
         if term == "short":
             row["part"], row["ordinary"] = ("II, line 11" if part3 else "II, line 10"), taxable
         elif kind != "nondepreciable" and taxable > 0:
             row["part"] = "III"
-            row["recapture"], row["unrecaptured_1250"] = part3_split(kind, taxable, dep, additional)
+            row["recapture"], row["unrecaptured_1250"] = row.pop("_d4", None) or part3_split(kind, taxable, dep,
+                                                                                               additional)
             row["ordinary"] = row["recapture"]
             row["section_1231"] = taxable - row["recapture"]
         else:
@@ -207,5 +243,6 @@ def prepare(sales: list[dict], year: int, other_involuntary_gain: Decimal = Deci
         totals["f4797_unrecaptured_1250_property"] += row["unrecaptured_1250"]
         if not nii:
             totals["f8960_line5b"] -= taxable
+        row.pop("_d4", None)
         rows.append(row)
     return {"rows": rows, "facts": totals}

@@ -41,8 +41,10 @@ recapture, limited to that gain plus replacement_other_fmv (the FMV of replaceme
 property). Replacement property bought from a related person (replacement_from_related_person: true) postpones nothing
 when the realized gain on all of the year's involuntary conversions with a gain (these casualties and thefts and the
 condemnations in property_sales) is more than $100,000, unless the related person bought it from an unrelated person
-within the replacement period (related_acquired_from_unrelated: true) (section 1033(i); Pub. 547). A postponed gain on
-depreciated section 1250 property is refused (not figured).
+within the replacement period (related_acquired_from_unrelated: true) (section 1033(i); Pub. 547). Section 1250
+property with depreciation takes the section 1250(d)(4) limit (see irontax.form4797): replacement_other_fmv is then the
+part of replacement_cost spent on property that is not section 1250 property, and replacement_stock_fmv the FMV of
+stock bought to acquire control of a corporation, part of it.
 """
 from __future__ import annotations
 
@@ -57,7 +59,8 @@ PONZI_KEYS = {"qualified_investor", "initial_investment", "subsequent_investment
 PROPERTY_KEYS = {"description", "basis", "insurance", "fmv_before", "fmv_after", "replacement_cost",
                  "replacement_from_related_person", "related_acquired_from_unrelated"}
 BUSINESS_KEYS = PROPERTY_KEYS | {"use", "long_term", "destroyed", "depreciation", "net_investment_income",
-                                 "property_type", "additional_depreciation", "replacement_other_fmv"}
+                                 "property_type", "additional_depreciation", "replacement_other_fmv",
+                                 "replacement_stock_fmv"}
 USES = ("personal", "business", "income_producing", "employee")
 FIGURED = {"f4684_line13", "f4684_line14", "f4684_qualified_line12"}
 
@@ -247,26 +250,26 @@ def _postpone(p: dict, pw: str, gain: Decimal, realized: Decimal, kind: str = "n
               dep: Decimal = Decimal(0), involuntary: Decimal = Decimal(0)) -> tuple:
     """(the gain to report, the postponement facts) for a property; without replacement_cost the whole gain, {}."""
     if "replacement_cost" not in p:
-        extra = {"replacement_other_fmv", "replacement_from_related_person", "related_acquired_from_unrelated"} & set(p)
+        extra = {"replacement_other_fmv", "replacement_from_related_person", "related_acquired_from_unrelated",
+                 "replacement_stock_fmv"} & set(p)
         if extra:
             raise ValueError(f"{pw}: {', '.join(sorted(extra))} go with replacement_cost")
         return gain, {}
     if gain <= 0:
         raise ValueError(f"{pw}: only a gain can be postponed; leave replacement_cost out")
-    from .form4797 import section_1033, related_person_bars
+    from .form4797 import section_1033, related_person_bars, replacement_stock
     cost = _d(p["replacement_cost"], f"{pw} replacement_cost")
     other = _d(p.get("replacement_other_fmv", 0), f"{pw} replacement_other_fmv")
     if cost < 0 or not 0 <= other <= cost:
         raise ValueError(f"{pw}: replacement_cost must be 0 or more and replacement_other_fmv from 0 to it")
+    stock = replacement_stock(p, pw, kind, other)
     if related_person_bars(p, pw, involuntary):   # section 1033(i): the whole gain is reported
         return gain, {"realized_gain": gain, "replacement_cost": cost, "postponed_gain": Decimal(0),
                       "replacement_basis": cost, "related_person_rule": True}
     reported = section_1033(gain, realized, cost, kind, dep, other)
-    if kind == "1250" and dep and reported < gain:
-        raise ValueError(f"{pw}: a postponed gain on depreciated section 1250 property (the section 1250(d)(4) limit) "
-                         "is not figured (TODO 13.15)")
     return reported, {"realized_gain": gain, "replacement_cost": cost, "postponed_gain": gain - reported,
-                      "replacement_basis": cost - (gain - reported)}
+                      "replacement_basis": cost - (gain - reported),
+                      **({"_cost_1250": cost - other, "_stock": stock} if kind == "1250" and dep and reported < gain else {})}
 
 
 def _section_b(registry, year, e, p, pw, j, involuntary=Decimal(0)) -> dict:
@@ -305,23 +308,36 @@ def _section_b(registry, year, e, p, pw, j, involuntary=Decimal(0)) -> dict:
             raise ValueError(f"{pw}: a casualty gain on property used as an employee is not figured (TODO 13.15)")
         row["deductible"] = False   # not deducted or applied in the netting process to offset gains
         return row
+    from . import form4797
+    d4 = None
+    if "_cost_1250" in row:   # section 1250(d)(4); held 1 year or less: all depreciation is additional depreciation
+        cost_1250, stock = row.pop("_cost_1250"), row.pop("_stock")
+        line22, recapture, unrecaptured, carried = form4797.section_1250_d4(
+            row["realized_gain"], line22, dep, _additional(p, pw, dep) if term else dep, cost_1250, stock)
+        row.update(line22=line22, postponed_gain=row["realized_gain"] - line22,
+                   replacement_basis=row["replacement_cost"] - (row["realized_gain"] - line22),
+                   additional_depreciation_carried=carried, section_1250_d4=True)
+        d4 = (recapture, unrecaptured)
     if line22 > 0 and dep > 0 and term:   # Form 4797 Part III, then line 33 instead of line 34
-        from . import form4797
         if kind not in ("1245", "1250"):
             raise ValueError(f"{pw}: a gain on depreciated property goes through Form 4797 Part III: give "
                              "property_type 1245 or 1250")
-        additional = Decimal(0)
-        if kind == "1250":
-            if "additional_depreciation" not in p:
-                raise ValueError(f"{pw}: give additional_depreciation (the depreciation over straight line; 0 for "
-                                 "straight-line MACRS real property)")
-            additional = _d(p["additional_depreciation"], f"{pw} additional_depreciation")
-            if additional > dep:
-                raise ValueError(f"{pw}: additional_depreciation is more than the depreciation")
-        recapture, unrecaptured = form4797.part3_split(kind, line22, dep, additional)
+        additional = _additional(p, pw, dep) if kind == "1250" else Decimal(0)
+        recapture, unrecaptured = d4 or form4797.part3_split(kind, line22, dep, additional)
         row.update(depreciation=dep, property_type=kind, recapture=recapture, unrecaptured_1250=unrecaptured,
                    line33=line22 - recapture)
     return row
+
+
+def _additional(p: dict, pw: str, dep: Decimal) -> Decimal:
+    """additional_depreciation of section 1250 property: the depreciation over straight line, up to the depreciation."""
+    if "additional_depreciation" not in p:
+        raise ValueError(f"{pw}: give additional_depreciation (the depreciation over straight line; 0 for "
+                         "straight-line MACRS real property)")
+    additional = _d(p["additional_depreciation"], f"{pw} additional_depreciation")
+    if additional > dep:
+        raise ValueError(f"{pw}: additional_depreciation is more than the depreciation")
+    return additional
 
 
 def _with_section_b(registry, year, out: dict, business: list, given: dict) -> dict:
@@ -336,6 +352,8 @@ def _with_section_b(registry, year, out: dict, business: list, given: dict) -> d
                                           ([f"p547-{year}-postpone"] if year <= 2025 else []))
     if any(x.get("related_person_rule") for x in properties + business):
         out["authorities"] = _unique_list(out["authorities"] + ["irc-1033-i"])
+    if any(x.get("section_1250_d4") for x in business):
+        out["authorities"] = _unique_list(out["authorities"] + ["irc-1250-d-4"])
     out["employee_property"] = [b for b in business if b["use"] == "employee"]
     business = [b for b in business if b["use"] != "employee"]
     if out["employee_property"]:
