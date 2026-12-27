@@ -39,3 +39,23 @@ def test_refusals_and_guard():
     assert "nonadministrative" in str(wp.calculation["abstained"].get("f941x_line13_tax"))
     wp = x(2026, f941x_line7=100, f941x_other_lines=True)
     assert any(g["rule"] == "fed.f941x.guard.other" for g in wp.unsupported)
+
+
+def _s3509(ret, f, lines):
+    # 10,000 of wages with the information returns filed and 5,000 without: income tax 150 + 150 = 300; social
+    # security 744 + 434 = 1,178; Medicare 174 + 101.50 = 275.50; Additional Medicare Tax 18 + 18 = 36. Total 1,789.50.
+    facts = {}
+    for n in lines:
+        facts[f"f{f}_line{n}_filed"] = 10000
+        facts[f"f{f}_line{n}_unfiled"] = 5000
+    wp = resolve({"tax_year": 2025, "return": ret, "facts": facts}, KB)
+    assert [val(wp, f"f{f}_line{n}_tax") for n in lines] == [300, 1178, Decimal("275.50"), 36]
+    assert val(wp, f"f{f}_amount_owed") == Decimal("1789.50")
+
+
+def test_section_3509_rates_for_reclassified_workers_941x():
+    _s3509("941X", "941x", (19, 20, 21, 22))
+
+
+def test_section_3509_rates_for_reclassified_workers_944x():
+    _s3509("944X", "944x", (18, 19, 20, 21))

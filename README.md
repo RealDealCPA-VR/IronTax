@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-424%2F424-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-425%2F425-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -32,10 +32,10 @@ can't do something, it says so. It does not guess.
 |---|---|
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
-| Benchmark cases (expected values from outside the engine) | **424 / 424**, false certification **0.0** |
+| Benchmark cases (expected values from outside the engine) | **425 / 425**, false certification **0.0** |
 | Authority excerpts verified against stored sources | **796 / 796**, 0 unverified |
 | Official source snapshots, hash-checked | **480** |
-| Tests | **1,461** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **1,463** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -168,7 +168,7 @@ All three years include:
   90% rule for late contributions and the California credit reduction. Each of Forms 941, 944 and 940 also resolves on its own from stated lines (`"return": "941"`), and so do Form 943 for
   farmworkers (`"return": "943"`), Form CT-1 for railroads (`"return": "CT1"`, Tier 1 and Tier 2) and Form 945 for withholding on pensions, IRAs, gambling winnings and backup withholding (`"return": "945"`), with the
   monthly liability summary checked against line 3. Found a mistake on a filed Form 941? Form 941-X (`"return": "941X"`, or 944-X)
-  turns each line's difference into the tax correction and the amount you owe or your credit. Monthly schedule
+  turns each line's difference into the tax correction and the amount you owe or your credit, including the section 3509 rates for workers reclassified as employees. Monthly schedule
   depositors can give the Form 941 line 16 and
   Form 944 line 13 liability by month, and IronTax checks it against the return's total tax; semiweekly depositors
   get the same check for Schedule B (Form 941), Form 945-A (Forms 944, 945 and CT-1) and Form 943-A.

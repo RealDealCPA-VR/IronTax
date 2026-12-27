@@ -396,13 +396,13 @@
           ]
         },
         {
-          "form": "Form 941-X Part 3 (lines 7, 8, 11-16, 23 and 27): corrections of a quarter's wages, withholding and tax, with the employer-share-only rates",
+          "form": "Form 941-X Part 3 (lines 7, 8, 11-16, 19-23 and 27): corrections of a quarter's wages, withholding and tax, with the employer-share-only rates and the section 3509 rates for reclassified workers",
           "rules": [
             "fed.f941x.return"
           ]
         },
         {
-          "form": "Form 944-X Part 3 (lines 7, 8, 11-15, 22 and 27): corrections of a year's wages, withholding and tax, with the employer-share-only rates",
+          "form": "Form 944-X Part 3 (lines 7, 8, 11-15, 18-22 and 27): corrections of a year's wages, withholding and tax, with the employer-share-only rates and the section 3509 rates for reclassified workers",
           "rules": [
             "fed.f944x.return"
           ]
@@ -451,7 +451,7 @@
           ]
         },
         {
-          "form": "Forms 941-X and 944-X COVID-era credit lines, section 3509 rates and mixed employer-share corrections",
+          "form": "Forms 941-X and 944-X COVID-era credit lines and mixed employer-share corrections",
           "guards": [
             "fed.f941x.guard.other",
             "fed.f944x.guard.other"
@@ -472,7 +472,7 @@
       ],
       "out_of_scope": [
         {
-          "form": "Form 941-X lines 9-10 and 17-40, Form 944-X lines 9-10 and 16-40, Form 943-X, Form CT-1 X, Form 940 for employers in American Samoa, Guam and the CNMI",
+          "form": "Form 941-X lines 9-10, 17-18 and 24-40, Form 944-X lines 9-10, 16-17 and 23-40, Form 943-X, Form CT-1 X, Form 940 for employers in American Samoa, Guam and the CNMI",
           "todo": "13.28"
         }
       ]

@@ -631,6 +631,33 @@
       }
     },
     {
+      "id": "form-941x-section-3509-reclassified-workers-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "return": "941X",
+      "facts": {
+        "f941x_line19_filed": 20000,
+        "f941x_line20_filed": 20000,
+        "f941x_line21_filed": 20000,
+        "f941x_line19_unfiled": 8000,
+        "f941x_line20_unfiled": 8000,
+        "f941x_line21_unfiled": 8000
+      },
+      "expect": {
+        "values": {
+          "f941x_line19_tax": 540,
+          "f941x_line20_tax": 2182.4,
+          "f941x_line21_tax": 510.4,
+          "f941x_line23": 3232.8,
+          "f941x_amount_owed": 3232.8
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Instructions for Form 941-X (Rev. April 2026), lines 19-22. Workers reclassified as employees: 20,000 of wages for workers whose information returns were filed, 8,000 for workers whose returns weren't. Line 19 (income tax): 20,000 x 1.5% = 300 plus 8,000 x 3.0% = 240, total 540. Line 20 (social security): 20,000 x 7.44% = 1,488 plus 8,000 x 8.68% = 694.40, total 2,182.40. Line 21 (Medicare): 20,000 x 1.74% = 348 plus 8,000 x 2.03% = 162.40, total 510.40. No Additional Medicare Tax wages. Line 23 = 540 + 2,182.40 + 510.40 = 3,232.80; line 27 = 3,232.80, the amount owed."
+      }
+    },
+    {
       "id": "form-944x-wages-counted-twice-2025",
       "category": "edge",
       "tax_year": 2025,
