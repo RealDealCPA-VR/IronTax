@@ -1,0 +1,127 @@
+[
+  {
+    "id": "fed.excise.form_7208",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Excise tax on repurchase of corporate stock (Form 7208, Form 720 IRS No. 150)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f7208-2024",
+      "f7208-2025",
+      "f7208-2026",
+      "i7208-2025",
+      "i7208-2026",
+      "irc-4501-a"
+    ],
+    "forms": [
+      "Form 7208 lines 3-11",
+      "Form 720 Part II IRS No. 150"
+    ],
+    "notes": "Line 3 is the fair market value of the stock repurchased during the tax year (Part I); line 5e the excepted repurchases (Part II: reorganizations, repurchases treated as dividends, a dealer's ordinary-course repurchases); line 8 the stock contributed to employer-sponsored retirement plans (Part III); line 9d the stock issued or provided (Part IV). A filer that is not an applicable specified affiliate and reports $1 million or less on line 3 stops after Part I and owes no tax. Applicable specified affiliates and repurchases of stock of an applicable foreign corporation or a covered surrogate foreign corporation (line 4) follow special rules and are refused. Form 7208 (Rev. June 2024) is the current revision; 2024 uses the form's own text, 2025 and 2026 also the December 2025 instructions.",
+    "inputs": {
+      "sr_line3": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No stock repurchased",
+        "description": "Form 7208 line 3: total fair market value of the stock repurchased during the tax year"
+      },
+      "sr_line5e": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No excepted repurchases",
+        "description": "Form 7208 line 5e: total exceptions (lines 5a-5d)"
+      },
+      "sr_line8": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No stock contributed to employer-sponsored retirement plans",
+        "description": "Form 7208 line 8: contributions to employer-sponsored retirement plans (Part III)"
+      },
+      "sr_line9d": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No stock issued or provided",
+        "description": "Form 7208 line 9d: total issuances (lines 9a-9c)"
+      },
+      "sr_specified_affiliate": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The filer is not an applicable specified affiliate",
+        "description": "The filer is an applicable specified affiliate of an applicable foreign corporation"
+      },
+      "sr_foreign_stock": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No repurchase of stock of an applicable foreign corporation or covered surrogate foreign corporation",
+        "description": "Form 7208 line 4 is Yes"
+      }
+    },
+    "params": {
+      "sr_threshold": {
+        "authority": [
+          "f7208-2024",
+          "f7208-2025",
+          "f7208-2026",
+          "i7208-2025",
+          "i7208-2026"
+        ],
+        "by_year": {
+          "2024": 1000000,
+          "2025": 1000000,
+          "2026": 1000000
+        }
+      },
+      "sr_rate": {
+        "authority": [
+          "f7208-2024",
+          "f7208-2025",
+          "f7208-2026",
+          "i7208-2025",
+          "i7208-2026",
+          "irc-4501-a"
+        ],
+        "by_year": {
+          "2024": 0.01,
+          "2025": 0.01,
+          "2026": 0.01
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "sr_line10",
+        "expr": "unsupported('an applicable specified affiliate, or a repurchase of stock of an applicable foreign corporation or a covered surrogate foreign corporation, follows special rules that are not figured (TODO 13.29)') if sr_specified_affiliate or sr_foreign_stock else (0 if sr_line3 <= sr_threshold else max(0, sr_line3 - sr_line5e - sr_line8 - sr_line9d))",
+        "line": "Form 7208 line 10 (no tax when line 3 is $1 million or less)",
+        "authority": [
+          "f7208-2024",
+          "f7208-2025",
+          "f7208-2026",
+          "i7208-2025",
+          "i7208-2026"
+        ]
+      },
+      {
+        "name": "sr_line11",
+        "expr": "round_cents(sr_line10 * sr_rate)",
+        "line": "Form 7208 line 11",
+        "authority": [
+          "f7208-2024",
+          "f7208-2025",
+          "f7208-2026",
+          "i7208-2025",
+          "i7208-2026",
+          "irc-4501-a"
+        ]
+      }
+    ],
+    "outputs": [
+      "sr_line10",
+      "sr_line11"
+    ]
+  }
+]

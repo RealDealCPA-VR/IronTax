@@ -4212,7 +4212,8 @@
       "31 Obligations not in registered form $.01",
       "Casualty insurance and indemnity bonds 30 Life insurance, sickness and accident policies, and annuity contracts }$.04 .01 Reinsurance .01",
       "64 Inland waterways fuel use tax $.29 125 LUST tax on inland waterways fuel use (see instructions) .001",
-      "104 Diesel-water fuel emulsion .198 105 Dyed diesel, LUST tax .001 107 Dyed kerosene, LUST tax .001 119 LUST tax, other exempt removals (see instructions) .001 35 (a) Kerosene, tax on removal at terminal rack (see instructions) (b) Kerosene, tax on taxable events other than removal at terminal rack } .244 .244 69 Kerosene for use in aviation (see instructions) .219 77 Kerosene for use in commercial aviation (other than foreign trade) .044 111 Kerosene for use in aviation, LUST tax on nontaxable uses .001 79 Other fuels (see instructions) 62 (a) Gasoline, tax on removal at terminal rack (b) Gasoline, tax on taxable events other than removal at terminal rack } .184 .184 13 Any liquid fuel used in a fractional ownership program aircraft (see instructions) .141 14 Aviation gasoline* .194 112 Liquefied petroleum gas (LPG) (see instructions) .183 118 “P Series” fuels .184 120 Compressed natural gas (CNG) (see instructions) .183 121 Liquefied hydrogen .184 122 Fischer-Tropsch process liquid fuel from coal (including peat) .244 123 Liquid fuel derived from biomass .244 124 Liquefied natural gas (LNG) (see instructions) .243"
+      "104 Diesel-water fuel emulsion .198 105 Dyed diesel, LUST tax .001 107 Dyed kerosene, LUST tax .001 119 LUST tax, other exempt removals (see instructions) .001 35 (a) Kerosene, tax on removal at terminal rack (see instructions) (b) Kerosene, tax on taxable events other than removal at terminal rack } .244 .244 69 Kerosene for use in aviation (see instructions) .219 77 Kerosene for use in commercial aviation (other than foreign trade) .044 111 Kerosene for use in aviation, LUST tax on nontaxable uses .001 79 Other fuels (see instructions) 62 (a) Gasoline, tax on removal at terminal rack (b) Gasoline, tax on taxable events other than removal at terminal rack } .184 .184 13 Any liquid fuel used in a fractional ownership program aircraft (see instructions) .141 14 Aviation gasoline* .194 112 Liquefied petroleum gas (LPG) (see instructions) .183 118 “P Series” fuels .184 120 Compressed natural gas (CNG) (see instructions) .183 121 Liquefied hydrogen .184 122 Fischer-Tropsch process liquid fuel from coal (including peat) .244 123 Liquid fuel derived from biomass .244 124 Liquefied natural gas (LNG) (see instructions) .243",
+      "150 Repurchase of corporate stock. Attach Form 7208."
     ]
   },
   {
@@ -6164,6 +6165,43 @@
       "the underpayment rate in effect under section 6621(a)(2) for the month with or within which the taxable year ends.",
       "the maximum rate of tax in effect under section 1 or 11, whichever is appropriate, for such taxable year.",
       "the maximum rate on net capital gain under section 1(h) shall be taken into account."
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo).",
+    "verification": "verified"
+  },
+  {
+    "id": "f7208-2024",
+    "citation": "Form 7208 (Rev. June 2024), for 2024",
+    "title": "Excise tax on repurchase of corporate stock (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f7208-2024-06",
+    "locator": "Form 7208 lines 3-11",
+    "url": "https://www.irs.gov/pub/irs-pdf/f7208.pdf",
+    "excerpts": [
+      "10 Stock repurchases subject to tax. Subtract lines 5e, 8, and 9d from line 3. If zero or less, enter -0- and see instructions.",
+      "11 Excise tax on stock repurchases. Multiply line 10 by 1% (0.01). Enter here and on Form 720 on the line for IRS No. 150",
+      "All filers reporting more than $1 million on line 3 must go to Part II.",
+      "If you’re NOT an applicable specified affiliate and reporting $1 million or less on line 3, stop here, and attach this form to Form 720.",
+      "4 Were any of the repurchases shown on line 1 or line 2 with respect to stock of an applicable foreign corporation or a covered surrogate foreign corporation?",
+      "e Total exceptions. Add lines 5a through 5d",
+      "8 Add amounts in column (i) and enter here",
+      "d Total issuances. Add lines 9a through 9c"
+    ],
+    "verification": "verified",
+    "notes": "Continuous-use revision: Rev. June 2024 is the current Form 7208."
+  },
+  {
+    "id": "irc-4501-a",
+    "citation": "IRC §4501(a)",
+    "title": "Excise tax on repurchase of corporate stock",
+    "type": "statute",
+    "source_id": "usc-26-4501-2023",
+    "locator": "26 U.S.C. §4501(a)",
+    "url": "https://www.govinfo.gov/link/uscode/26/4501?link-type=pdf&year=2023",
+    "excerpts": [
+      "There is hereby imposed on each covered corporation a tax equal to 1 percent of the fair market value of any stock of the corporation which is repurchased by such corporation during the taxable year."
     ],
     "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo).",
     "verification": "verified"

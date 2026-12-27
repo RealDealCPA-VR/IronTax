@@ -367,6 +367,33 @@
         "kind": "worked",
         "derivation": "Instructions for Form 2290 (Rev. July 2025), Line 5: a category V truck first used in July 2025 and sold in October 2025 has 4 months of use (July-October). Table I column (4) (MAR) for category V is $183.33, so the credit is $550 - $183.33 = $366.67 (line 5). The new category V truck first used in July owes $550 (line 2 and line 4). Line 6: $550 - $366.67 = $183.33."
       }
+    },
+    {
+      "id": "excise-720-stock-repurchase-7208-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "return": "720",
+      "facts": {
+        "sr_line3": 12000000,
+        "sr_line5e": 1000000,
+        "sr_line8": 500000,
+        "sr_line9d": 2500000,
+        "ex_deposits": 50000
+      },
+      "expect": {
+        "values": {
+          "sr_line11": 80000,
+          "ex_tax_150": 80000,
+          "ex_line2": 80000,
+          "ex_line3": 80000,
+          "ex_line10": 30000,
+          "ex_line11a": 0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 7208 (Rev. June 2024) with its December 2025 instructions: line 3 12,000,000 is more than $1 million, so Parts II-IV apply; line 10 = line 3 - line 5e - line 8 - line 9d = 12,000,000 - 1,000,000 - 500,000 - 2,500,000 = 8,000,000; line 11 = 8,000,000 x 1% = 80,000, entered on Form 720 for IRS No. 150. Form 720: Part II line 2 = 80,000; line 3 = 80,000; deposits (line 9) 50,000; balance due line 10 = 30,000."
+      }
     }
   ]
 }

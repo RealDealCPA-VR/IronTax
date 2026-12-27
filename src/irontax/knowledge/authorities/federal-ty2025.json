@@ -4003,7 +4003,8 @@
       "31 Obligations not in registered form $.01",
       "Casualty insurance and indemnity bonds 30 Life insurance, sickness and accident policies, and annuity contracts }$.04 .01 Reinsurance .01",
       "$.29 64 .001 125",
-      "104 Diesel-water fuel emulsion .198 104 105 Dyed diesel, LUST tax .001 105 107 Dyed kerosene, LUST tax .001 107 119 LUST tax, other exempt removals (see instructions) .001 119 35 (a) Kerosene, tax on removal at terminal rack (see instructions) (b) Kerosene, tax on taxable events other than removal at terminal rack } .244 .244 35 69 Kerosene for use in aviation (see instructions) .219 69 77 Kerosene for use in commercial aviation (other than foreign trade) .044 77 111 Kerosene for use in aviation, LUST tax on nontaxable uses .001 111 79 Other fuels (see instructions) 79 62 (a) Gasoline, tax on removal at terminal rack (b) Gasoline, tax on taxable events other than removal at terminal rack } .184 .184 62 13 Any liquid fuel used in a fractional ownership program aircraft (see instructions) .141 13 14 Aviation gasoline* .194 14 112 Liquefied petroleum gas (LPG) (see instructions) .183 112 118 “P Series” fuels .184 118 120 Compressed natural gas (CNG) (see instructions) .183 120 121 Liquefied hydrogen .184 121 122 Fischer-Tropsch process liquid fuel from coal (including peat) .244 122 123 Liquid fuel derived from biomass .244 123 124 Liquefied natural gas (LNG) (see instructions) .243"
+      "104 Diesel-water fuel emulsion .198 104 105 Dyed diesel, LUST tax .001 105 107 Dyed kerosene, LUST tax .001 107 119 LUST tax, other exempt removals (see instructions) .001 119 35 (a) Kerosene, tax on removal at terminal rack (see instructions) (b) Kerosene, tax on taxable events other than removal at terminal rack } .244 .244 35 69 Kerosene for use in aviation (see instructions) .219 69 77 Kerosene for use in commercial aviation (other than foreign trade) .044 77 111 Kerosene for use in aviation, LUST tax on nontaxable uses .001 111 79 Other fuels (see instructions) 79 62 (a) Gasoline, tax on removal at terminal rack (b) Gasoline, tax on taxable events other than removal at terminal rack } .184 .184 62 13 Any liquid fuel used in a fractional ownership program aircraft (see instructions) .141 13 14 Aviation gasoline* .194 14 112 Liquefied petroleum gas (LPG) (see instructions) .183 112 118 “P Series” fuels .184 118 120 Compressed natural gas (CNG) (see instructions) .183 120 121 Liquefied hydrogen .184 121 122 Fischer-Tropsch process liquid fuel from coal (including peat) .244 122 123 Liquid fuel derived from biomass .244 123 124 Liquefied natural gas (LNG) (see instructions) .243",
+      "150 Repurchase of corporate stock. Attach Form 7208."
     ]
   },
   {
@@ -5540,5 +5541,45 @@
       "Column (f). Figure the tax due by multiplying the number of products in column (b) by the ODC weight in column (c) by the tax per pound in column (d). If you are using the value method, multiply the 1% (0.01) rate in column (d) by the entry value in column (e).",
       "For 2025. You are liable for the floor stocks tax if, on January 1, you hold any of the following. 1. At least 400 pounds of ODCs, other than halons or methyl chloroform, subject to the floor stocks tax. 2. At least 50 pounds of halons. 3. At least 1,000 pounds of methyl chloroform. Report the tax on Form 6627 and Form 720 for the second calendar quarter of 2025."
     ]
+  },
+  {
+    "id": "f7208-2025",
+    "citation": "Form 7208 (Rev. June 2024), for 2025",
+    "title": "Excise tax on repurchase of corporate stock (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f7208-2024-06",
+    "locator": "Form 7208 lines 3-11",
+    "url": "https://www.irs.gov/pub/irs-pdf/f7208.pdf",
+    "excerpts": [
+      "10 Stock repurchases subject to tax. Subtract lines 5e, 8, and 9d from line 3. If zero or less, enter -0- and see instructions.",
+      "11 Excise tax on stock repurchases. Multiply line 10 by 1% (0.01). Enter here and on Form 720 on the line for IRS No. 150",
+      "All filers reporting more than $1 million on line 3 must go to Part II.",
+      "If you’re NOT an applicable specified affiliate and reporting $1 million or less on line 3, stop here, and attach this form to Form 720.",
+      "4 Were any of the repurchases shown on line 1 or line 2 with respect to stock of an applicable foreign corporation or a covered surrogate foreign corporation?",
+      "e Total exceptions. Add lines 5a through 5d",
+      "8 Add amounts in column (i) and enter here",
+      "d Total issuances. Add lines 9a through 9c"
+    ],
+    "verification": "verified",
+    "notes": "Continuous-use revision: Rev. June 2024 is the current Form 7208."
+  },
+  {
+    "id": "i7208-2025",
+    "citation": "Instructions for Form 7208 (Rev. December 2025), for 2025",
+    "title": "Form 7208 lines 3, 10 and 11 (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i7208-2025-12",
+    "locator": "Specific Instructions: lines 3, 10, 11",
+    "url": "https://www.irs.gov/pub/irs-pdf/i7208.pdf",
+    "excerpts": [
+      "Line 10. Subtract lines 5e, 8, and 9d from line 3. If the resulting amount is zero or less, enter -0- and attach the Form 7208 to Form 720.",
+      "Line 11. Multiply line 10 by 1% (0.01). Enter the resulting amount on line 11 and on Form 720 on the line for IRS No. 150.",
+      "If the amount on line 3 is $1 million or less, complete Part I and then attach the form to Form 720. If the amount on line 3 is more than $1 million, continue to Part II."
+    ],
+    "verification": "verified"
   }
 ]

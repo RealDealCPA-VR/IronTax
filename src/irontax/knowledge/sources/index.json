@@ -5800,5 +5800,41 @@
   "text_sha256": "8fd6ae590ab165581005aa4943e802805e444debe85210ada396bb6a4018a5b5",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "irs-f7208-2024-06",
+  "title": "Form 7208 (Rev. June 2024), Excise Tax on Repurchase of Corporate Stock",
+  "url": "https://www.irs.gov/pub/irs-pdf/f7208.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "0aa12d3958652bdaf8e6595c9ec240d0442b39e37d263c0fc60483452da19a09",
+  "original_bytes": 114530,
+  "file": "irs-f7208-2024-06.txt",
+  "text_sha256": "7361b3eb3e0e6a260f9fab72600262f16b3783212ccd5eb3f45021f3382feeac",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i7208-2025-12",
+  "title": "Instructions for Form 7208 (Rev. December 2025)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i7208.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "286373b3c615ea0f10f8f4336c943bab08c308321b48b0addf47f0888bd29e83",
+  "original_bytes": 149556,
+  "file": "irs-i7208-2025-12.txt",
+  "text_sha256": "eeef3cf2eada2e43aa204b5b9dc219f7293e2c5a0f46e0a5e8d47dc16b63aab5",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "usc-26-4501-2023",
+  "title": "26 U.S.C. 4501 (2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/4501?link-type=pdf&year=2023",
+  "retrieved": "2026-12-27",
+  "original_sha256": "815622abd3c6931749d9cd09348ac259cb6dbe6a2e0ce0c2e7d4d3788697f8fc",
+  "original_bytes": 128914,
+  "file": "usc-26-4501-2023.txt",
+  "text_sha256": "0e17f2568f6c421a88bcd568b74e71c7916ff39bee2bf35aec1e8ec854205a50",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

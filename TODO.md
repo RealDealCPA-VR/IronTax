@@ -787,6 +787,10 @@ Global acceptance rules (apply to every task):
   Schedule A (the semimonthly liability record), Schedule C claims and Schedule T (two-party exchange gallons); Form
   6627 Part III (imported chemical substances); the floor stocks tax when one kind of ODC is held below its amount
   beside one that meets it; and Form 8849 claims (Schedules 1-8)
+  Part 1 done 2026-12-27: IRS No. 150 is figured from Form 7208 (rule fed.excise.form_7208: line 10 = line 3 less
+  lines 5e, 8 and 9d, no tax when line 3 is $1 million or less; line 11 at 1% under IRC 4501(a)). An applicable
+  specified affiliate and repurchases of stock of an applicable foreign corporation or covered surrogate foreign
+  corporation are refused. The rest of this item is open.
 - [ ] 13.30 What 13.15 still refuses by name: section 453A interest on section 1250 property (the 25% rate on
   unrecaptured gain) and for 2026 (waits on the December 2026 underpayment rate, 12.19); several section 197
   intangibles disposed of in one transaction and a loss on one while others from the same transaction are kept
@@ -988,6 +992,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (stock repurchase excise, Form 7208, 13.29 part 1):** Form 720 IRS No. 150 is figured, not stated.
+  Gate: 1,449 tests pass; bench 421/421 (90 source-proven, 331 hand-worked); 167 rules, 795 authorities, 479 snapshots.
 - **2026-12-27 (2026 section 453A interest, 13.30 part 1):** Rev. Rul. 2026-15 gives the December 2026 rate (7%).
   Gate: 1,443 tests pass; bench 420/420 (90 source-proven, 330 hand-worked); 166 rules, 789 authorities, 476 snapshots.
 - **2026-12-27 (court decisions and the Golsen rule, 1.9 and 1.10):** case records with subsequent history,

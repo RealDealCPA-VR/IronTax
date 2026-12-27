@@ -3998,7 +3998,8 @@
       "64 Inland waterways fuel use tax $.29 125 LUST tax on inland waterways fuel use (see instructions) .001",
       "Premiums paid Sales price Rate }$.04 .01 .01 $1.10 per ton 4.4% of sales price $.55 per ton 4.4% of sales price",
       "155 Remittance transfers 1% of transfer",
-      "}$.244 .244 60 .244 .198 104 .001 105 .001 107 .001 119 } .244 .244 35 .219 69 .044 77 .001 111 79 } .184 .184 62 .141 13 .194 14 .183 112 .184 118 .183 120 .184 121 .244 122 .244 123 .243 124"
+      "}$.244 .244 60 .244 .198 104 .001 105 .001 107 .001 119 } .244 .244 35 .219 69 .044 77 .001 111 79 } .184 .184 62 .141 13 .194 14 .183 112 .184 118 .183 120 .184 121 .244 122 .244 123 .243 124",
+      "150 Repurchase of corporate stock. Attach Form 7208."
     ]
   },
   {
@@ -5288,6 +5289,46 @@
       "Accordingly, an overpayment rate of 7 percent (6 percent in the case of a corporation) and an underpayment rate of 7 percent are established for the calendar quarter beginning October 1, 2026."
     ],
     "notes": "The underpayment rate for December 2026, the month a calendar 2026 tax year ends (IRC 453A(c)(2)(B)).",
+    "verification": "verified"
+  },
+  {
+    "id": "f7208-2026",
+    "citation": "Form 7208 (Rev. June 2024), for 2026",
+    "title": "Excise tax on repurchase of corporate stock (2026)",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f7208-2024-06",
+    "locator": "Form 7208 lines 3-11",
+    "url": "https://www.irs.gov/pub/irs-pdf/f7208.pdf",
+    "excerpts": [
+      "10 Stock repurchases subject to tax. Subtract lines 5e, 8, and 9d from line 3. If zero or less, enter -0- and see instructions.",
+      "11 Excise tax on stock repurchases. Multiply line 10 by 1% (0.01). Enter here and on Form 720 on the line for IRS No. 150",
+      "All filers reporting more than $1 million on line 3 must go to Part II.",
+      "If you’re NOT an applicable specified affiliate and reporting $1 million or less on line 3, stop here, and attach this form to Form 720.",
+      "4 Were any of the repurchases shown on line 1 or line 2 with respect to stock of an applicable foreign corporation or a covered surrogate foreign corporation?",
+      "e Total exceptions. Add lines 5a through 5d",
+      "8 Add amounts in column (i) and enter here",
+      "d Total issuances. Add lines 9a through 9c"
+    ],
+    "verification": "verified",
+    "notes": "Continuous-use revision: Rev. June 2024 is the current Form 7208."
+  },
+  {
+    "id": "i7208-2026",
+    "citation": "Instructions for Form 7208 (Rev. December 2025), for 2026",
+    "title": "Form 7208 lines 3, 10 and 11 (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i7208-2025-12",
+    "locator": "Specific Instructions: lines 3, 10, 11",
+    "url": "https://www.irs.gov/pub/irs-pdf/i7208.pdf",
+    "excerpts": [
+      "Line 10. Subtract lines 5e, 8, and 9d from line 3. If the resulting amount is zero or less, enter -0- and attach the Form 7208 to Form 720.",
+      "Line 11. Multiply line 10 by 1% (0.01). Enter the resulting amount on line 11 and on Form 720 on the line for IRS No. 150.",
+      "If the amount on line 3 is $1 million or less, complete Part I and then attach the form to Form 720. If the amount on line 3 is more than $1 million, continue to Part II."
+    ],
     "verification": "verified"
   }
 ]

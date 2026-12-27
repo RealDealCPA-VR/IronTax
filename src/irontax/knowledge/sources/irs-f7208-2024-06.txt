@@ -1,0 +1,162 @@
+7208 Form
+(June 2024)
+Department of the Treasury Internal Revenue Service Name
+
+Excise Tax on Repurchase of Corporate Stock
+
+For calendar year 20
+
+, or other tax year beginning
+
+and ending
+
+, 20
+
+.
+
+, 20
+
+,
+
+OMB No. 1545-2323
+
+Attach to Form 720. Go to www.irs.gov/Form7208 for instructions and the latest information.
+
+Employer identification number (EIN)
+
+Part I Total Stock Repurchases (see instructions)
+
+1 (a) If repurchasing or acquiring entity is one other than the entity listed above, enter its name
+
+(b) If repurchasing or acquiring entity
+is one other than the entity listed above, enter its EIN
+
+(c) Type of transaction
+
+(d) Stock (e) Class symbol of stock
+
+(f) Trading exchange
+
+(g) Number of shares
+
+(h) Total fair market value (FMV) of
+repurchased shares
+
+$
+
+$
+
+$
+
+$
+
+$
+
+$
+
+$
+
+$
+
+$
+
+$
+
+$
+
+2 Total from attachment, if necessary . . . . . . . . . . . . . . . . . . . . . 2 $
+3 Add amounts in column (h) and enter here. If filer is an applicable specified affiliate, see instructions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3 $
+
+4 Were any of the repurchases shown on line 1 or line 2 with respect to stock of an applicable foreign
+
+corporation or a covered surrogate foreign corporation? . . . . . . . . . . . . . . . .
+
+Yes
+
+No
+
+All filers reporting more than $1 million on line 3 must go to Part II. If you’re an applicable specified affiliate reporting $1 million or less on line 3, see instructions. If you’re NOT an applicable specified affiliate and reporting $1 million or less on line 3, stop here, and attach this form to Form 720.
+
+Part II Exceptions
+
+5a Stock repurchases as part of a reorganization in which no gain or loss is recognized . . . . .
+
+b Stock repurchases treated as dividends . . . . . . . . . . . . . . . . . . . .
+
+c Reserved for future use . . . . . . . . . . . . . . . . . . . . . . . . .
+
+d Stock repurchases by a dealer in securities in the ordinary course of business . . . . . . .
+
+e Total exceptions. Add lines 5a through 5d . . . . . . . . . . . . . . . . . . .
+
+For Paperwork Reduction Act Notice, see the instructions.
+
+Cat. No. 56401D
+
+5a $ 5b $ 5c 5d $ 5e $
+Form 7208 (6-2024)
+
+Form 7208 (6-2024)
+Part III Contributions to Employer-Sponsored Retirement Plans (see instructions)
+
+6
+
+Repurchases
+
+Repurchased Class
+
+Contributions Different Class
+
+Page 2
+
+(a) Class (b) Number of stock of shares repurchased repurchased
+
+(c) Aggregate FMV
+
+(d) Average price per share (divide (c) by (b))
+
+(e) Number (f) Aggregate (g) Number of shares FMV of shares of shares
+contributed contributed (multiply (d) by (e))
+
+(h) Aggregate FMV of shares
+contributed
+
+(i) Aggregate value of contributions
+
+$
+
+$
+
+$
+
+$
+
+$
+
+$
+
+$
+
+$
+
+$
+
+$
+
+$
+
+$
+
+7 Total from attachment, if necessary . . . . . . . . . . . . . . . . . . . . . 8 Add amounts in column (i) and enter here . . . . . . . . . . . . . . . . . . . Part IV Stock Issued or Provided
+
+$ 7$ 8$
+
+9a Stock issued or provided to employees . . . . . . . . . . . . . . . . . . . . b Stock issued or provided to employees of a specified affiliate . . . . . . . . . . . . c Stock issued but not entered on line 9a or line 9b . . . . . . . . . . . . . . . . . d Total issuances. Add lines 9a through 9c . . . . . . . . . . . . . . . . . . .
+Part V Tax and Payments
+
+9a $ 9b $ 9c $ 9d $
+
+10 Stock repurchases subject to tax. Subtract lines 5e, 8, and 9d from line 3. If zero or less, enter -0- and see instructions. If more than zero, continue to line 11 . . . . . . . . . . . . 10 $
+11 Excise tax on stock repurchases. Multiply line 10 by 1% (0.01). Enter here and on Form 720 on the line for IRS No. 150 . . . . . . . . . . . . . . . . . . . . . . . . . 11 $ Form 7208 (6-2024)
+
+

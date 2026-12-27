@@ -203,3 +203,25 @@ def test_line_5_over_line_4_and_bad_credits():
                      ({"vin": "X", "reason": "low_mileage", "tax_paid": 550, "weight": 80000, "miles": 6000}, "mileage use limit")):
         with pytest.raises(ValueError, match=msg):
             resolve({"tax_year": 2025, "return": "2290", "credits": [bad]}, KB)
+
+
+def test_form_7208_stock_repurchase_excise_is_irs_no_150():
+    # Form 7208: line 3 12,000,000 - 5e 1,000,000 - 8 500,000 - 9d 2,500,000 = line 10 8,000,000; x 1% = 80,000.
+    wp = excise(year=2025, sr_line3=12000000, sr_line5e=1000000, sr_line8=500000, sr_line9d=2500000)
+    assert value(wp, "sr_line10") == 8000000 and value(wp, "sr_line11") == 80000
+    assert value(wp, "ex_tax_150") == 80000 and value(wp, "ex_line2") == 80000
+
+
+@pytest.mark.parametrize("line3, tax", [(1000000, 0), (1000001, Decimal("10000.01"))])
+def test_form_7208_no_tax_at_or_under_1_million(line3, tax):
+    assert value(excise(year=2024, sr_line3=line3), "sr_line11") == tax
+
+
+def test_form_7208_line_10_is_not_below_zero():
+    assert value(excise(sr_line3=2000000, sr_line9d=3000000), "sr_line10") == 0
+
+
+@pytest.mark.parametrize("fact", ["sr_specified_affiliate", "sr_foreign_stock"])
+def test_form_7208_special_rules_are_refused(fact):
+    wp = excise(sr_line3=5000000, **{fact: True})
+    assert "TODO 13.29" in str(wp.calculation["abstained"].get("sr_line10"))
