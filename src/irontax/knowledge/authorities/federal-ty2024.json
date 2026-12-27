@@ -6109,5 +6109,47 @@
     ],
     "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo).",
     "verification": "verified"
+  },
+  {
+    "id": "irc-7482-b-1",
+    "citation": "IRC §7482(b)(1)",
+    "title": "Venue for review of Tax Court decisions",
+    "type": "statute",
+    "source_id": "usc-26-7482-2023",
+    "locator": "26 U.S.C. §7482(b)(1)(A), (B), (E)",
+    "url": "https://www.govinfo.gov/link/uscode/26/7482?link-type=pdf&year=2023",
+    "excerpts": [
+      "such decisions may be reviewed by the United States court of appeals for the circuit in which is located— (A) in the case of a petitioner seeking redetermination of tax liability other than a corporation, the legal residence of the petitioner,",
+      "in the case of a corporation seeking redetermination of tax liability, the principal place of business or principal office or agency of the corporation,",
+      "in the case of a petition under section 6234, the principal place of business of the partnership,"
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo).",
+    "verification": "verified"
+  },
+  {
+    "id": "usc-28-41",
+    "citation": "28 U.S.C. §41",
+    "title": "Number and composition of circuits",
+    "type": "statute",
+    "source_id": "usc-28-41-2023",
+    "locator": "28 U.S.C. §41 (table)",
+    "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title28/html/USCODE-2023-title28-partI-chap3-sec41.htm",
+    "excerpts": [
+      "District of Columbia District of Columbia.",
+      "First Maine, Massachusetts, New Hampshire, Puerto Rico, Rhode Island.",
+      "Second Connecticut, New York, Vermont.",
+      "Third Delaware, New Jersey, Pennsylvania, Virgin Islands.",
+      "Fourth Maryland, North Carolina, South Carolina, Virginia, West Virginia.",
+      "Fifth District of the Canal Zone, Louisiana, Mississippi, Texas.",
+      "Sixth Kentucky, Michigan, Ohio, Tennessee.",
+      "Seventh Illinois, Indiana, Wisconsin.",
+      "Eighth Arkansas, Iowa, Minnesota, Missouri, Nebraska, North Dakota, South Dakota.",
+      "Ninth Alaska, Arizona, California, Idaho, Montana, Nevada, Oregon, Washington, Guam, Hawaii.",
+      "Tenth Colorado, Kansas, New Mexico, Oklahoma, Utah, Wyoming.",
+      "Eleventh Alabama, Florida, Georgia.",
+      "Federal All Federal judicial districts."
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo HTML). irontax.courts reads the circuit of each state from these rows.",
+    "verification": "verified"
   }
 ]

@@ -44,9 +44,13 @@ LITTLE_TEXT = 1000          # characters: a snapshot this short may be a placeho
 
 
 def fetch_url(url: str, timeout: int = 60) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read(50_000_001)
+    from .sources import follow_link
+
+    def get(u: str) -> bytes:
+        req = urllib.request.Request(u, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.read(50_000_001)
+    return follow_link(url, get(url), get)
 
 
 def _mode(extracted_with: str) -> str:

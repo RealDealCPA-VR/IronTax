@@ -44,6 +44,7 @@ facts. It is not a chatbot: an LLM is optional and is never the thing that certi
 | `money.py` | Decimal parsing, rounding helpers |
 | `expr.py` | Safe expression compiler with tracing |
 | `authority.py` | Sources, authority records, hierarchy, conflict resolution, citation verification |
+| `courts.py` | Circuits from 28 U.S.C. 41 (read from its authority record); where a Tax Court decision is appealable |
 | `rules.py` | Rule IR model, loader, validator |
 | `engine.py` | Fact model and lazy evaluation over the rule registry |
 | `knowledge.py` | Load the packaged knowledge base; knowledge assets and regression |

@@ -5692,5 +5692,89 @@
   "text_sha256": "1e62fe83a4116be0c772ab2bd68f9b88dec828bb2cd06a52fa79970abd09a42b",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "ustc-5444-13-2020",
+  "title": "Oakbrook Land Holdings, LLC v. Commissioner, 154 T.C. No. 10 (May 12, 2020), Docket No. 5444-13",
+  "url": "https://public-api.dawson.ustaxcourt.gov/public-api/5444-13/41a83c76-07fd-4989-b074-71dfd56ef99e/public-document-download-url",
+  "retrieved": "2026-12-27",
+  "original_sha256": "486d989bc5218ff72b30f8cfccc6531431ab9f395fddcf1f03365595dee11e0a",
+  "original_bytes": 9630479,
+  "file": "ustc-5444-13-2020.txt",
+  "text_sha256": "8a9092492133760a0b3970cf8a7f7be1d2226d3f67c4cbd2b34a0ca29936ff3e",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "United States Tax Court"
+ },
+ {
+  "id": "ustc-12384-20-2024",
+  "title": "Valley Park Ranch, LLC v. Commissioner, 162 T.C. No. 6 (Mar. 28, 2024), Docket No. 12384-20",
+  "url": "https://public-api.dawson.ustaxcourt.gov/public-api/12384-20/7ae7b553-517a-434f-919f-09b5090e5502/public-document-download-url",
+  "retrieved": "2026-12-27",
+  "original_sha256": "c9018d96b0e51ba396408abd36d93e4fe0512861dbc9fa3337aaf81f143c6f8e",
+  "original_bytes": 382261,
+  "file": "ustc-12384-20-2024.txt",
+  "text_sha256": "6e5700434f79d523c78043eed290f917773a6010f64d83cb8dd9201e7d0e9e90",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "United States Tax Court"
+ },
+ {
+  "id": "ca11-20-13700",
+  "title": "Hewitt v. Commissioner, No. 20-13700 (11th Cir. Dec. 29, 2021)",
+  "url": "https://www.govinfo.gov/content/pkg/USCOURTS-ca11-20-13700/pdf/USCOURTS-ca11-20-13700-0.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "5e40a88f171563cf2d882380ad73eb3750b67e3abb36704f4e45b7e30873bcc7",
+  "original_bytes": 277447,
+  "file": "ca11-20-13700.txt",
+  "text_sha256": "d7251d35368dc860bde4ee73b30df21d6fd67ee6012466892cd57c578c500710",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "ca6-20-02117",
+  "title": "Oakbrook Land Holdings, LLC v. Commissioner, No. 20-2117 (6th Cir. Mar. 14, 2022)",
+  "url": "https://www.govinfo.gov/content/pkg/USCOURTS-ca6-20-02117/pdf/USCOURTS-ca6-20-02117-0.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "158a3b4aa322439a8dbd0d1afd771e6c51707ac55b755ec9b8b69adca42a0d84",
+  "original_bytes": 470090,
+  "file": "ca6-20-02117.txt",
+  "text_sha256": "12dc9bfde11e476121b61eb3e89c9ab9db813c04899204699c23fe9bdce7cb6f",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "usc-26-7482-2023",
+  "title": "26 U.S.C. 7482 (2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/7482?link-type=pdf&year=2023",
+  "retrieved": "2026-12-27",
+  "original_sha256": "53c25b73639a3739bd1739793c9227b77c46e0e2cb42c1599700c68fe76f4a3e",
+  "original_bytes": 134113,
+  "file": "usc-26-7482-2023.txt",
+  "text_sha256": "93cb75887492371a865f0e808568964df9eeec008f971108fc272b0a09a4af4b",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "usc-28-41-2023",
+  "title": "28 U.S.C. 41 (2023 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title28/html/USCODE-2023-title28-partI-chap3-sec41.htm",
+  "retrieved": "2026-12-27",
+  "original_sha256": "fb2733b2b2db6584c5f259bd68d6b1a084e000e09edbf41aa50eca63739a0fae",
+  "original_bytes": 18841,
+  "file": "usc-28-41-2023.txt",
+  "text_sha256": "8566b1923ca163148418beee29adb1839b533d1b7b72a62602b068366d0aa6b8",
+  "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
+  "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "cfr-26-1.170a-14-2024",
+  "title": "26 CFR 1.170A-14, Qualified conservation contributions (April 1, 2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol4/pdf/CFR-2024-title26-vol4-sec1-170A-14.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "774cca47322d50f2fc260464022539e8d32f6ebdc3f96a41c6e26b3954f55e6d",
+  "original_bytes": 263343,
+  "file": "cfr-26-1.170a-14-2024.txt",
+  "text_sha256": "082fd6b0cc54666bee1869631a6c0446cab3b333ca4fd089b334683ba3ca3379",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

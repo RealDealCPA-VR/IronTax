@@ -1,0 +1,126 @@
+[
+  {
+    "id": "reg-1.170A-14-g-6-ii",
+    "citation": "Treas. Reg. §1.170A-14(g)(6)(ii)",
+    "title": "Conservation easements: the donee's share of proceeds on extinguishment (the proceeds regulation)",
+    "type": "regulation_final",
+    "source_id": "cfr-26-1.170a-14-2024",
+    "locator": "26 CFR 1.170A-14(g)(6)(ii)",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol4/pdf/CFR-2024-title26-vol4-sec1-170A-14.pdf",
+    "excerpts": [
+      "For purposes of this paragraph (g)(6)(ii), that proportionate value of the donee’s property rights shall remain constant."
+    ],
+    "verification": "verified",
+    "notes": "26 CFR, April 1, 2024 edition (govinfo). Its validity is split by circuit: see subsequent_history.",
+    "subsequent_history": [
+      {
+        "relation": "upheld",
+        "by": "case-oakbrook-tc-2020",
+        "excerpt": "Sec. 1.170A-14(g)(6), Income Tax Regs., was properly promulgated and is valid under the Administrative Procedure Act, 5 U.S.C. sec. 553 (2018)."
+      },
+      {
+        "relation": "held_invalid",
+        "by": "case-hewitt-ca11-2021",
+        "excerpt": "We thus conclude that the Commissioner’s interpretation of § 1.170A-14(g)(6)(ii), to disallow the subtraction of the value of post-donation improvements to the easement property in the extinguishment proceeds allocated to the donee, is arbitrary and capricious and therefore invalid under the APA’s procedural requirements.",
+        "scope": "as read to bar subtracting the value of post-donation improvements"
+      },
+      {
+        "relation": "upheld",
+        "by": "case-oakbrook-ca6-2022",
+        "excerpt": "For the foregoing reasons, we AFFIRM the judgment of the Tax Court upholding the procedural and substantive validity of Treas. Reg. § 1.170A-14(g)(6)(ii)."
+      },
+      {
+        "relation": "held_invalid",
+        "by": "case-valley-park-ranch-2024",
+        "excerpt": "In agreement with the Eleventh Circuit’s reasoning in Hewitt v. Commissioner, 21 F.4th at 1350–53, we hold that Treasury Regulation § 1.170A-14(g)(6)(ii) is procedurally invalid under the APA because Treasury failed to respond to a significant comment."
+      }
+    ]
+  },
+  {
+    "id": "case-oakbrook-tc-2020",
+    "citation": "Oakbrook Land Holdings, LLC v. Commissioner, 154 T.C. 180 (2020)",
+    "title": "The proceeds regulation was properly promulgated and is valid",
+    "type": "tax_court",
+    "court": "United States Tax Court",
+    "decided": "2020-05-12",
+    "docket": "5444-13",
+    "source_id": "ustc-5444-13-2020",
+    "locator": "154 T.C. No. 10, syllabus",
+    "url": "https://public-api.dawson.ustaxcourt.gov/public-api/5444-13/41a83c76-07fd-4989-b074-71dfd56ef99e/public-document-download-url",
+    "excerpts": [
+      "Sec. 1.170A-14(g)(6), Income Tax Regs., was properly promulgated and is valid under the Administrative Procedure Act, 5 U.S.C. sec. 553 (2018)."
+    ],
+    "verification": "verified",
+    "notes": "Reporter citation as given in Valley Park Ranch, 162 T.C. No. 6.",
+    "subsequent_history": [
+      {
+        "relation": "affirmed",
+        "by": "case-oakbrook-ca6-2022",
+        "excerpt": "For the foregoing reasons, we AFFIRM the judgment of the Tax Court upholding the procedural and substantive validity of Treas. Reg. § 1.170A-14(g)(6)(ii)."
+      },
+      {
+        "relation": "overruled",
+        "by": "case-valley-park-ranch-2024",
+        "excerpt": "To the extent Oakbrook Land Holdings, LLC v. Commissioner, 154 T.C. 180 (2020), aff’d, 28 F.4th 700 (6th Cir. 2022), holds otherwise, we will no longer follow it.",
+        "scope": "in part"
+      }
+    ]
+  },
+  {
+    "id": "case-hewitt-ca11-2021",
+    "citation": "Hewitt v. Commissioner, 21 F.4th 1336 (11th Cir. 2021)",
+    "title": "The proceeds regulation, as the Commissioner reads it, is arbitrary and capricious under the APA",
+    "type": "circuit_court",
+    "circuit": "11",
+    "court": "United States Court of Appeals for the Eleventh Circuit",
+    "decided": "2021-12-29",
+    "docket": "20-13700",
+    "source_id": "ca11-20-13700",
+    "locator": "Slip op., Part III and disposition",
+    "url": "https://www.govinfo.gov/content/pkg/USCOURTS-ca11-20-13700/pdf/USCOURTS-ca11-20-13700-0.pdf",
+    "excerpts": [
+      "We thus conclude that the Commissioner’s interpretation of § 1.170A-14(g)(6)(ii), to disallow the subtraction of the value of post-donation improvements to the easement property in the extinguishment proceeds allocated to the donee, is arbitrary and capricious and therefore invalid under the APA’s procedural requirements.",
+      "REVERSED AND REMANDED."
+    ],
+    "verification": "verified",
+    "notes": "Reverses T.C. Memo. 2020-89. Reporter citation as given in Valley Park Ranch, 162 T.C. No. 6."
+  },
+  {
+    "id": "case-oakbrook-ca6-2022",
+    "citation": "Oakbrook Land Holdings, LLC v. Commissioner, 28 F.4th 700 (6th Cir. 2022)",
+    "title": "Affirms the Tax Court: the proceeds regulation is procedurally and substantively valid",
+    "type": "circuit_court",
+    "circuit": "6",
+    "court": "United States Court of Appeals for the Sixth Circuit",
+    "decided": "2022-03-14",
+    "docket": "20-2117",
+    "source_id": "ca6-20-02117",
+    "locator": "Slip op., Part III",
+    "url": "https://www.govinfo.gov/content/pkg/USCOURTS-ca6-20-02117/pdf/USCOURTS-ca6-20-02117-0.pdf",
+    "excerpts": [
+      "For the foregoing reasons, we AFFIRM the judgment of the Tax Court upholding the procedural and substantive validity of Treas. Reg. § 1.170A-14(g)(6)(ii)."
+    ],
+    "verification": "verified",
+    "notes": "Certiorari denied, 143 S. Ct. 626 (2023), as Valley Park Ranch reports. Reporter citation as given there."
+  },
+  {
+    "id": "case-valley-park-ranch-2024",
+    "citation": "Valley Park Ranch, LLC v. Commissioner, 162 T.C. No. 6 (2024)",
+    "title": "Following Hewitt, the proceeds regulation is procedurally invalid; the Golsen rule where no circuit has ruled",
+    "type": "tax_court",
+    "court": "United States Tax Court",
+    "decided": "2024-03-28",
+    "docket": "12384-20",
+    "source_id": "ustc-12384-20-2024",
+    "locator": "162 T.C. No. 6, syllabus and Part II",
+    "url": "https://public-api.dawson.ustaxcourt.gov/public-api/12384-20/7ae7b553-517a-434f-919f-09b5090e5502/public-document-download-url",
+    "excerpts": [
+      "this Court will follow a court of appeals decision that is “squarely in point where appeal from our decision lies to that Court of Appeals and to that court alone.",
+      "Accordingly, in this case we are not bound to follow either the decision of the Sixth Circuit in Oakbrook II (upholding the regulation) or that of the Eleventh Circuit in Hewitt (invalidating the regulation).",
+      "In agreement with the Eleventh Circuit’s reasoning in Hewitt v. Commissioner, 21 F.4th at 1350–53, we hold that Treasury Regulation § 1.170A-14(g)(6)(ii) is procedurally invalid under the APA because Treasury failed to respond to a significant comment.",
+      "To the extent Oakbrook Land Holdings, LLC v. Commissioner, 154 T.C. 180 (2020), aff’d, 28 F.4th 700 (6th Cir. 2022), holds otherwise, we will no longer follow it."
+    ],
+    "verification": "verified",
+    "notes": "States the Golsen rule (Golsen v. Commissioner, 54 T.C. 742, 757 (1970), aff'd, 445 F.2d 985 (10th Cir. 1971)) and applies it to a case appealable to the Tenth Circuit."
+  }
+]

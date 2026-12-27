@@ -36,8 +36,18 @@ Global acceptance rules (apply to every task):
 - [x] 1.6 Record source errata found during verification (e.g. Rev. Proc. 2023-34 misprints "$191,150")
 - [x] 1.7 Ingestion tool: `irontax sources add <url|file>` stores the snapshot + hash (PDF text via optional `pypdf`)
 - [x] 1.8 Amendment tracking: when a source changes (hash differs), list every affected authority, rule and knowledge asset
-- [ ] 1.9 Judicial decisions: case records with court, circuit, precedential status, subsequent history (affirmed/reversed/overruled)
-- [ ] 1.10 Circuit-aware precedent (Golsen rule): Tax Court follows the taxpayer's circuit
+- [x] 1.9 Judicial decisions: case records with court, circuit, precedential status, subsequent history (affirmed/reversed/overruled)
+  Done 2026-12-27: Authority gains court, decided, docket, precedential and subsequent_history (affirmed, upheld,
+  reversed, vacated, overruled, held_invalid). Each entry names a verified case record and quotes its words, and
+  `authorities verify` checks them. Records: the proceeds regulation, Oakbrook (154 T.C. 180), Hewitt (11th Cir.),
+  Oakbrook (6th Cir.) and Valley Park Ranch (162 T.C. No. 6), from govinfo and the Tax Court's public API. Sources
+  can now be HTML pages, and a Tax Court download link is followed by `sources add` and `watch`.
+- [x] 1.10 Circuit-aware precedent (Golsen rule): Tax Court follows the taxpayer's circuit
+  Done 2026-12-27: irontax.courts reads 28 U.S.C. 41 from its authority record (state or territory -> circuit;
+  appeal venue IRC 7482(b)(1)). resolve_conflict(place=...) drops other circuits' decisions, or all of them when
+  the circuit is unknown, and drops what a later binding decision reversed or invalidated. A Tax Court overruling
+  yields where the taxpayer's own circuit decided the other way (Golsen, as stated in Valley Park Ranch).
+  `irontax authorities conflict ... --state XX` and the MCP tool's `state`. tests/test_courts.py.
 - [ ] 1.11 State authority records (first state: California) with state-specific hierarchy
 
 ## Phase 2 — Executable rule compiler (IR → Python)
@@ -975,6 +985,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (court decisions and the Golsen rule, 1.9 and 1.10):** case records with subsequent history,
+  circuits from 28 U.S.C. 41, Golsen in conflict resolution; HTML sources; Tax Court opinions from its public API.
+  Gate: 1,443 tests pass; bench 419/419 (90 source-proven, 329 hand-worked); 166 rules, 787 authorities, 474 snapshots.
 - **2026-12-27 (Form 990-T trust Schedule D and proxy tax, 13.24 parts 2-3):** a trust's tax on Schedule D
   (Form 1041) Part V; the proxy tax at the section 11(b) rate; a stated refusal for the section 170(b)(1)(G) limit.
   Gate: 1,434 tests pass; bench 419/419 (90 source-proven, 329 hand-worked); 166 rules, 780 authorities, 467 snapshots.

@@ -47,7 +47,8 @@ TOOLS = {
                        "resolve which of several authorities controls for a tax year.",
         "inputSchema": {"type": "object", "required": ["ids"], "properties": {
             "ids": {"type": "array", "items": {"type": "string"}}, "tax_year": {"type": "integer"},
-            "jurisdiction": {"type": "string"}, "circuit": {"type": "string"}}}},
+            "jurisdiction": {"type": "string"}, "circuit": {"type": "string"},
+            "state": {"type": "string", "description": "legal residence or principal place of business (finds the circuit)"}}}},
     "irontax_capabilities": {
         "description": "What IronTax implements, what it only detects, and for which tax years.",
         "inputSchema": {"type": "object", "properties": {}}},
@@ -87,7 +88,7 @@ def call_tool(name: str, args: dict) -> dict:
         if len(ids) == 1:
             return kb.store.get(ids[0]).to_dict()
         return kb.store.resolve_conflict(ids, int(args.get("tax_year", 2024)), args.get("jurisdiction", "US"),
-                                         args.get("circuit"))
+                                         args.get("circuit"), args.get("state"))
     if name == "irontax_capabilities":
         return capabilities(kb)
     raise ValueError(f"unknown tool {name}")

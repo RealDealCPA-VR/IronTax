@@ -216,8 +216,10 @@ def cmd_authorities(args) -> int:
         _out(a, args.json, json.dumps(a, indent=2, ensure_ascii=False))
         return 0
     if args.action == "conflict":
-        r = store.resolve_conflict(args.ids, args.year, args.jurisdiction, args.circuit)
-        _out(r, args.json, "\n".join(r["reasoning"]) or "no applicable authority")
+        r = store.resolve_conflict(args.ids, args.year, args.jurisdiction, args.circuit, args.state)
+        text = r["reasoning"] + [f"excluded {e['id']}: {e['reason']}" for e in r["excluded"]] + \
+            [f"history: {n}" for n in r["notes"]]
+        _out(r, args.json, "\n".join(text) or "no applicable authority")
         return 0
     rows = [{"id": a.id, "citation": a.citation, "type": a.type, "verification": a.verification}
             for a in store.authorities.values()]
@@ -506,7 +508,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("ids", nargs="*")
     sp.add_argument("--year", type=int, default=2024)
     sp.add_argument("--jurisdiction", default="US")
-    sp.add_argument("--circuit")
+    sp.add_argument("--circuit", help="the taxpayer's circuit (1-11, DC)")
+    sp.add_argument("--state", help="the taxpayer's legal residence or principal place of business: finds the circuit")
 
     sp = add("bench", cmd_bench, "run the benchmark corpus and metrics")
     sp.add_argument("--cases", default="benchmarks/cases")

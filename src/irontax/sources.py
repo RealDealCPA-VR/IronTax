@@ -15,6 +15,7 @@ import datetime as _dt
 import hashlib
 import json
 import re
+from html.parser import HTMLParser
 import shutil
 import subprocess
 import tempfile
@@ -34,6 +35,62 @@ def _sha(b: bytes) -> str:
 
 
 MODES = {"layout": ["-layout"], "flow": [], "raw": ["-raw"]}
+
+
+class _HTMLText(HTMLParser):
+    BLOCKS = {"address", "article", "blockquote", "br", "dd", "div", "dl", "dt", "h1", "h2", "h3", "h4", "h5", "h6",
+              "hr", "li", "ol", "p", "pre", "section", "table", "td", "th", "title", "tr", "ul"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts: list[str] = []
+        self.skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self.skip += 1
+        elif tag in self.BLOCKS:
+            self.parts.append("\n")
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style"):
+            self.skip = max(0, self.skip - 1)
+        elif tag in self.BLOCKS:
+            self.parts.append("\n")
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.parts.append(data)
+
+
+def html_text(data: bytes) -> str:
+    """Readable text of an HTML page: script and style dropped, block tags as line breaks, entities decoded."""
+    try:
+        page = data.decode("utf-8")
+    except UnicodeDecodeError:
+        raise IronTaxError("HTML source is not UTF-8") from None
+    p = _HTMLText()
+    p.feed(page)
+    p.close()
+    lines = (re.sub(r"[ \t\r\f\v\xa0]+", " ", line).strip() for line in "".join(p.parts).split("\n"))
+    return "\n".join(line for line in lines if line) + "\n"
+
+
+DAWSON_LINK = re.compile(r"^https://public-api\.dawson\.ustaxcourt\.gov/public-api/[^/]+/[^/]+/"
+                         r"public-document-download-url$")
+
+
+def follow_link(url: str, data: bytes, get) -> bytes:
+    """The Tax Court's public API answers a document URL with a short-lived download link: fetch the document."""
+    if not DAWSON_LINK.match(url):
+        return data
+    try:
+        link = json.loads(data.decode("utf-8"))["url"]
+    except (ValueError, KeyError, TypeError):
+        raise IronTaxError(f"{url} did not return a download link") from None
+    if not str(link).startswith("https://"):
+        raise IronTaxError(f"{url} returned an unexpected link")
+    return get(link)
 
 
 def _extract(data: bytes, suffix: str, mode: str = "layout") -> tuple[str, str]:
@@ -63,23 +120,27 @@ def _extract(data: bytes, suffix: str, mode: str = "layout") -> tuple[str, str]:
             raise IronTaxError("PDF text extraction needs poppler's pdftotext on PATH or pip install 'irontax[pdf]'") from None
         text = "\n".join(page.extract_text() or "" for page in PdfReader(io.BytesIO(data)).pages)
         return text.replace("\r\n", "\n"), "pypdf extract_text"
+    if suffix.lower() in (".htm", ".html") or data.lstrip()[:14].lower().startswith((b"<!doctype html", b"<html")):
+        return html_text(data), "HTML text (html.parser: script and style dropped, block tags as line breaks)"
     if suffix.lower() in (".txt", ".text", ""):
         try:
             return data.decode("utf-8").replace("\r\n", "\n"), "verbatim UTF-8 text, CRLF -> LF"
         except UnicodeDecodeError:
             raise IronTaxError("text source is not UTF-8") from None
-    raise IronTaxError(f"unsupported source type {suffix!r}: give a PDF or a UTF-8 .txt file")
+    raise IronTaxError(f"unsupported source type {suffix!r}: give a PDF, an HTML page or a UTF-8 .txt file")
 
 
 def _fetch(location: str) -> tuple[bytes, str, str]:
     """(bytes, url, suffix) from a local path or an http(s) URL."""
     if re.match(r"^https?://", location):
-        req = urllib.request.Request(location, headers={"User-Agent": "irontax-source-ingest"})
-        with urllib.request.urlopen(req, timeout=120) as r:
-            data = r.read(MAX_BYTES + 1)
-        if len(data) > MAX_BYTES:
-            raise IronTaxError("source is larger than 50 MB")
-        return data, location, Path(location.split("?")[0]).suffix
+        def get(url: str) -> bytes:
+            req = urllib.request.Request(url, headers={"User-Agent": "irontax-source-ingest"})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                data = r.read(MAX_BYTES + 1)
+            if len(data) > MAX_BYTES:
+                raise IronTaxError("source is larger than 50 MB")
+            return data
+        return follow_link(location, get(location), get), location, Path(location.split("?")[0]).suffix
     path = Path(location)
     if not path.is_file():
         raise IronTaxError(f"no such file: {location}")

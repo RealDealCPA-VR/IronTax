@@ -33,9 +33,9 @@ can't do something, it says so. It does not guess.
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
 | Benchmark cases (expected values from outside the engine) | **419 / 419**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **780 / 780**, 0 unverified |
-| Official source snapshots, hash-checked | **467** |
-| Tests | **1,434** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Authority excerpts verified against stored sources | **787 / 787**, 0 unverified |
+| Official source snapshots, hash-checked | **474** |
+| Tests | **1,443** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -272,6 +272,15 @@ benchmark case     ──► expected values from the source or worked by hand, 
                        from running IronTax
 ```
 
+**Court decisions know where they bind.** A case record carries its court, decision date, docket, whether it is
+precedent, and its subsequent history (affirmed, reversed, vacated, overruled, a regulation upheld or held invalid).
+Each history entry quotes the later decision, and `authorities verify` checks that quote against the stored opinion.
+`irontax authorities conflict <ids> --state FL` finds the taxpayer's circuit from 28 U.S.C. 41 (appeals follow
+IRC 7482(b)(1)) and applies the Golsen rule: the Tax Court follows the court of appeals where the case would go.
+The worked example is the conservation-easement proceeds regulation, Treas. Reg. 1.170A-14(g)(6)(ii). In Florida it
+falls (Hewitt, 11th Cir.). In Tennessee it stands (Oakbrook, 6th Cir.). In Colorado the Tax Court's own Valley Park
+Ranch controls. The opinions are stored from govinfo and the Tax Court's public API.
+
 An omitted fact that has a default is recorded as an **assumption** and shown to the reviewer. An omitted
 fact without a default is reported as missing. Nothing is guessed.
 
@@ -302,7 +311,7 @@ irontax watch [--only <id>...] [--no-probe] [--report [DIR]] [--json]  # re-fetc
 irontax newlaw [--bulletins N] [--year Y] [--report [DIR]]  # new IRB items and title 26 laws, mapped to rules
 irontax research "<question>" [--top N] [--model M]  # stored-source passages; optional synthesis, quotes verified
 irontax knowledge mine [--min-count N] [--write]   # recurring research questions proposed as draft rules
-irontax authorities list | show <id> | verify | conflict <id> <id> --year 2024
+irontax authorities list | show <id> | verify | conflict <id> <id> --year 2024 [--circuit N | --state XX]
 irontax bench                                     # benchmark metrics (full IRS Tax Table included)
 irontax capabilities --write                      # regenerate docs/CAPABILITIES.md
 irontax export examples/single-w2.json --format irontrace|workpaper|html
