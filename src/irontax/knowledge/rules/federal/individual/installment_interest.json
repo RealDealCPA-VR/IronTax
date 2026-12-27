@@ -1,0 +1,99 @@
+[
+  {
+    "id": "fed.ind.section_453a_interest",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Interest on the deferred tax of an installment obligation (section 453A), Schedule 2",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2025
+    ],
+    "authorities": [
+      "p537-2024-453a",
+      "p537-2025-453a",
+      "i6252-2024-pledge",
+      "i6252-2025-pledge",
+      "i2210-2024-q4rate",
+      "i2210-2025-q4rate"
+    ],
+    "forms": [
+      "Schedule 2 (Form 1040) line 15",
+      "Publication 537, Interest on Deferred Tax"
+    ],
+    "notes": "irontax.form6252 runs this rule once per installment obligation that owes the interest; the total goes to other_taxes. 2026 is refused until the IRS publishes the December 2026 underpayment rate in the Instructions for Form 2210 (TODO 12.19).",
+    "params": {
+      "max_ordinary_rate": {
+        "authority": [
+          "rp-2023-34-3.01-t1",
+          "rp-2024-40-3.01-t1"
+        ],
+        "by_year": {
+          "2024": 0.37,
+          "2025": 0.37
+        }
+      },
+      "max_capital_gain_rate": {
+        "authority": [
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg"
+        ],
+        "by_year": {
+          "2024": 0.2,
+          "2025": 0.2
+        }
+      },
+      "underpayment_rate": {
+        "authority": [
+          "i2210-2024-q4rate",
+          "i2210-2025-q4rate"
+        ],
+        "by_year": {
+          "2024": 0.08,
+          "2025": 0.07
+        }
+      }
+    },
+    "inputs": {
+      "s453a_gain_ordinary": {
+        "type": "money",
+        "description": "Gain not recognized at the close of the year taxed at the maximum ordinary rate (property held 1 year or less)"
+      },
+      "s453a_gain_capital": {
+        "type": "money",
+        "description": "Gain not recognized at the close of the year taxed at the maximum long-term capital gain rate"
+      },
+      "s453a_applicable_pct": {
+        "type": "number",
+        "description": "Applicable percentage from the year of sale: the aggregate face amount over $5 million divided by the aggregate face amount"
+      }
+    },
+    "steps": [
+      {
+        "name": "s453a_deferred_tax",
+        "expr": "round_cents(s453a_gain_ordinary * max_ordinary_rate + s453a_gain_capital * max_capital_gain_rate)",
+        "line": "Step 1: the deferred tax liability (the unrecognized gain times the maximum rate)",
+        "authority": [
+          "p537-2024-453a",
+          "p537-2025-453a"
+        ]
+      },
+      {
+        "name": "s453a_interest",
+        "expr": "round_cents(s453a_deferred_tax * s453a_applicable_pct * underpayment_rate)",
+        "line": "Step 4: the deferred tax liability times the applicable percentage times the December underpayment rate",
+        "authority": [
+          "p537-2024-453a",
+          "p537-2025-453a",
+          "i2210-2024-q4rate",
+          "i2210-2025-q4rate"
+        ]
+      }
+    ],
+    "outputs": [
+      "s453a_deferred_tax",
+      "s453a_interest"
+    ]
+  }
+]

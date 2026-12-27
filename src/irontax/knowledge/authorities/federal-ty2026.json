@@ -3968,5 +3968,23 @@
       "If either line 9 or line 10 is “Yes,” and an exception on line 11 applies, check the applicable box on line 11, attach any required explanation, and stop.",
       "If, after the exchange, you own replacement property that a related party sold into the exchange for cash, or other (non-like-kind) property, through an unrelated party such as a QI, don’t report the transaction on Form 8824 unless one of the exceptions on line 11 applies."
     ]
+  },
+  {
+    "id": "i6252-2026-pledge",
+    "citation": "2026 Form 6252 and instructions",
+    "title": "Installment sales: the pledge rule and interest on deferred tax (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f6252-2026",
+    "locator": "Pledge Rule; Interest on Deferred Tax",
+    "verification": "verified",
+    "excerpts": [
+      "if an installment obligation is pledged as security on a debt, the net proceeds of the secured debt are treated as payment on the installment obligation.",
+      "However, the amount treated as payment can’t be more than the excess of the total installment contract price over any payments received under the contract before the secured debt was obtained.",
+      "The aggregate balance of all nondealer installment obligations arising during, and outstanding at the close of, the tax year is more than $5 million.",
+      "You must pay interest in subsequent years if installment obligations, including contingent obligations, that originally required interest to be paid are still outstanding at the close of a tax year.",
+      "The interest rules don’t apply to dispositions of: • Farm property, • Personal-use property by an individual,"
+    ]
   }
 ]

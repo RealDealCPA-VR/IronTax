@@ -80,7 +80,7 @@ def test_placement_by_property_and_holding_period():
     ({"reduced_selling_price": True}, "reduced selling price"),
     ({"payments": 20000}, "contract price"),
     ({"selling_price": 250000, "debt_assumed": 0}, "pledged"),
-    ({"selling_price": 250000, "debt_assumed": 0, "pledged": True, "section_453a_interest": False}, "pledged"),
+    ({"selling_price": 250000, "debt_assumed": 0, "pledged": True, "section_453a_interest": False}, "pledge_proceeds"),
     ({"selling_price": 250000, "debt_assumed": 0, "pledged": False, "section_453a_interest": True}, "453a"),
 ])
 def test_unsupported_or_incomplete_sales_are_refused(bad, message):

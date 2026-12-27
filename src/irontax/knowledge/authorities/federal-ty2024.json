@@ -4187,5 +4187,57 @@
       "If either line 9 or line 10 is “Yes,” and an exception on line 11 applies, check the applicable box on line 11, attach any required explanation, and stop.",
       "If, after the exchange, you own replacement property that a related party sold into the exchange for cash, or other (non-like-kind) property, through an unrelated party such as a QI, don't report the transaction on Form 8824 unless one of the exceptions on line 11 applies."
     ]
+  },
+  {
+    "id": "i6252-2024-pledge",
+    "citation": "2024 Form 6252 and instructions",
+    "title": "Installment sales: the pledge rule and interest on deferred tax (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f6252-2024",
+    "locator": "Pledge Rule; Interest on Deferred Tax",
+    "verification": "verified",
+    "excerpts": [
+      "if an installment obligation is pledged as security on a debt, the net proceeds of the secured debt are treated as payment on the installment obligation.",
+      "However, the amount treated as payment can’t be more than the excess of the total installment contract price over any payments received under the contract before the secured debt was obtained.",
+      "The aggregate balance of all nondealer installment obligations arising during, and outstanding at the close of, the tax year is more than $5 million.",
+      "You must pay interest in subsequent years if installment obligations, including contingent obligations, that originally required interest to be paid are still outstanding at the close of a tax year.",
+      "The interest rules don’t apply to dispositions of: • Farm property, • Personal-use property by an individual,"
+    ]
+  },
+  {
+    "id": "p537-2024-453a",
+    "citation": "Publication 537 (2024)",
+    "title": "Interest on the deferred tax under section 453A (2024)",
+    "type": "publication",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-p537-2024",
+    "locator": "Interest on Deferred Tax; Section 453A Example",
+    "verification": "verified",
+    "excerpts": [
+      "First, find the underpayment rate in effect for the month with or within which your tax year ends.",
+      "The deferred tax liability is equal to the balance of the unrecognized gain at the end of the tax year multiplied by your maximum tax rate (ordinary or capital gain, as appropriate) in effect for the tax year.",
+      "The applicable percentage is the aggregate face amount of obligations outstanding as of the close of the tax year in excess of $5 million divided by the aggregate face amount of obligations outstanding as of the close of the tax year.",
+      "To determine the interest on the deferred tax you owe, multiply your deferred tax liability by the applicable percentage by the underpayment rate.",
+      "The applicable percentage is computed in the year of sale and is used for all subsequent years.",
+      "Individuals report the amount on Schedule 2 (Form 1040), line 15."
+    ]
+  },
+  {
+    "id": "i2210-2024-q4rate",
+    "citation": "2024 Instructions for Form 2210",
+    "title": "The underpayment rate for October 1-December 31, 2024",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i2210-2024",
+    "locator": "Worksheet for Form 2210, Part III, Section B, Rate Period 3",
+    "verification": "verified",
+    "excerpts": [
+      "October 1, 2024–December 31, 2024 8 Computation starting dates for this period",
+      "10 Underpayment on line 1a × Number of days on line 9 366 × 0.08"
+    ]
   }
 ]

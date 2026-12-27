@@ -437,9 +437,13 @@ Global acceptance rules (apply to every task):
   years, lines 30-37, the line 29 exceptions, and line 34 as next year's deemed payment), and section 453(g) sales
   of depreciable property are refused with the direction to report a sale; related-party exchanges take the Form
   8824 Part II answers and, with a disposition and no line 11 exception, are refused with the direction to report a
-  sale. Still open: a later-year related-party disposition after an exchange (the deferred gain reported as a sale),
-  the pledge rule and section 453A interest, multi-asset exchanges and other property given up, listed property,
-  section 197 and partly personal dispositions, and the straight-line comparison)
+  sale. Part 4 done 2026-12-27: the pledge rule (net proceeds of a secured debt are a payment, up to the unpaid
+  contract price) and the section 453A interest on deferred tax (Pub. 537: applicable percentage from the year of
+  sale, unrecognized gain at the maximum ordinary or capital gain rate, the December underpayment rate from the
+  Instructions for Form 2210) to Schedule 2 for 2024 and 2025; 2026 waits on the December 2026 rate (12.19) and
+  section 1250 property is refused. Still open: a later-year related-party disposition after an exchange (the deferred
+  gain reported as a sale), multi-asset exchanges and other property given up, listed property, section 197 and
+  partly personal dispositions, and the straight-line comparison)
 - [ ] 13.16 What 13.3 and 13.4 refuse by name: Schedule E Part I rentals held directly, real estate professionals,
   Form 8582 Part IX (a passive section 1231 amount alongside passive losses), commercial revitalization deductions,
   Form 6198 for amounts other than partnership box 1, Part III, and for S corporation shareholders, partnership
@@ -686,6 +690,10 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (pledge rule and section 453A interest, 13.15 part 4):** pledged installment obligations and the
+  interest on deferred tax for obligations over $150,000 when this year's exceed $5 million, priced by rule
+  fed.ind.section_453a_interest. Three hand-worked cases.
+  Gate: 989 tests, bench 332/332 (77 source-proven, 255 hand-worked), 135 rules, 566 authorities, 376 snapshots.
 - **2026-12-27 (related parties, 13.15 part 3):** Form 6252 Part III for related-party installment sales (the
   second disposition rule with its exceptions and next-year deemed payment), section 453(g) refused with the
   direction to report a sale, and Form 8824 Part II answers for related-party exchanges. Three hand-worked cases.

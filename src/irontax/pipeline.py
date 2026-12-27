@@ -183,6 +183,12 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     business_sales = _prepare_form_4797(case, year, kb, facts, sale_conflicts,
                                         disposed=(depreciation or {}).get("sales", []),
                                         k1=(partners or {}).get("facts"), casualty=casualties.get("form_4797"))
+    interest_453a = ((business_sales or {}).get("installments") or {}).get("section_453a_interest")
+    if interest_453a:
+        stated = facts["other_taxes"].value if "other_taxes" in facts else 0
+        facts["other_taxes"] = Fact(Decimal(str(stated)) + interest_453a, "computed",
+                                    "Interest on the deferred tax of installment obligations (section 453A, Schedule 2 line 15) "
+                                    "plus the stated amount")
     if partners.get("passive"):
         _form_8582(partners, year, kb, facts)
     distributions = _form_5452(case, year, kb, facts) if case.get("distributions") else {}
@@ -696,6 +702,17 @@ def _prepare_form_4797(case: dict, year: int, kb: KnowledgeBase, facts: dict, co
         parts.append("Form 4684 Section B")
     if installments:
         prepared["installments"] = form6252.prepare(installments, year)
+        interest = Decimal(0)
+        for row in prepared["installments"]["rows"]:
+            if "section_453a" in row:   # Pub. 537: interest on the deferred tax, priced by rule
+                a = row["section_453a"]
+                v = Evaluation(kb.registry, year, {"s453a_gain_ordinary": Fact.of(a["gain_ordinary"]),
+                                                   "s453a_gain_capital": Fact.of(a["gain_capital"]),
+                                                   "s453a_applicable_pct": Fact.of(a["applicable_pct"])}
+                               ).run(["s453a_deferred_tax", "s453a_interest"], guards=False).values
+                a["deferred_tax"], a["interest"] = v["s453a_deferred_tax"], v["s453a_interest"]
+                interest += v["s453a_interest"]
+        prepared["installments"]["section_453a_interest"] = interest
         for name, value in prepared["installments"]["facts"].items():
             totals[name] = totals.get(name, Decimal(0)) + value
         parts.append(f"Form 6252 from {len(installments)} installment sales")

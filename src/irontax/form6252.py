@@ -30,9 +30,17 @@ An installment sale is a dict (Form 6252 line numbers in brackets):
                           (line 20 of the year of sale) [23] (0; must be 0 in the year of sale)
     macrs_real_property   for "1250": true for 27.5- or 39-year straight-line MACRS real property (required)
     pledged               required when selling_price is over $150,000: true if the installment obligation secures a
-                          debt (the pledge rule, refused)
-    section_453a_interest required when selling_price is over $150,000: true if interest on the deferred tax is due
-                          (refused); false is checked against this year's sales (more than $5 million outstanding)
+                          debt this year (the pledge rule; not for personal-use or farm property or timeshares)
+    pledge_proceeds       when pledged: the net proceeds of the secured debt, treated as a payment on line 21, up to
+                          the contract price less the payments received before the debt was obtained
+    payments_before_pledge when pledged: the part of payments received this year before the debt was obtained (0)
+    section_453a_interest required when selling_price is over $150,000: true if interest on the deferred tax is due.
+                          In the year of sale it must agree with this year's sales: obligations arising this year
+                          from sales over $150,000 and outstanding at its close total more than $5 million
+    section_453a_exception "farm" or "personal_use" when the interest rules don't apply (the sale is left out of the
+                          $5 million total and owes no interest)
+    section_453a_percentage after the year of sale, with section_453a_interest: the applicable percentage figured in
+                          the year of sale (next_year carries it)
 
 Rules (Form 6252 instructions; Pub. 537): the section 1245 recapture (Form 4797 Part III) is ordinary income in the
 year of sale, goes on line 12 and Form 4797 line 13, and is added to the basis; line 19 is the year-of-sale gross
@@ -41,7 +49,12 @@ profit percentage, rounded here to 4 decimals; line 24 is line 22 times line 19;
 (capital assets). For section 1250 property the unrecaptured section 1250 gain is reported first: the smaller of
 line 26 or the unrecaptured gain not yet reported (Instructions for Schedule D, Unrecaptured Section 1250 Gain
 Worksheet line 4). A loss, a sale to a related party, a reduced selling price, line 25 recapture (sections 1252,
-1254, 1255) and the section 453A interest on deferred tax are refused by name. Part III (a second disposition by a
+1254, 1255) are refused by name. Pledge rule: the net proceeds of a debt secured by the obligation are a payment
+(line 21) up to the contract price less earlier payments; later payments on the obligation that the proceeds
+already counted are left out of payments (they are on line 23). Interest on deferred tax (section 453A, Pub. 537):
+the applicable percentage is (aggregate - $5 million) / aggregate for the obligations arising this year from sales
+over $150,000, and the unrecognized gain at the close of the year (contract price less payments to date, times
+line 19) is priced by rule fed.ind.section_453a_interest; section 1250 property and 2026 are refused. Part III (a second disposition by a
 related party): line 32 is the smaller of the amount realized or the year-of-sale contract price, line 33 lines 22
 plus 23, line 34 the excess, line 35 line 34 times line 19; line 36 is zero (the recapture was income in the year of
 sale) and line 37 goes where line 26 goes. Next year line 34 is a payment of a prior year (line 23).
@@ -109,12 +122,24 @@ def prepare(sales: list[dict], year: int) -> dict:
                              "not supported; give macrs_real_property true for 27.5- or 39-year straight-line MACRS")
         if sold.year == year and amt["prior_payments"]:
             raise ValueError(f"{what}: prior_payments must be 0 in the year of sale")
+        exception = s.get("section_453a_exception")
+        if exception not in (None, "farm", "personal_use"):
+            raise ValueError(f"{what}: section_453a_exception is farm or personal_use")
         if price > PLEDGE_AND_453A_PRICE:   # Form 6252 instructions: Pledge Rule; Interest on Deferred Tax
             for key in ("pledged", "section_453a_interest"):
                 if not isinstance(s.get(key), bool):
                     raise ValueError(f"{what}: the selling price is over $150,000, so give {key} true or false")
-                if s[key]:
-                    raise ValueError(f"{what}: {key.replace('_', ' ')} is not supported (TODO 13.15)")
+            if s["section_453a_interest"] and exception:
+                raise ValueError(f"{what}: the interest rules don't apply to {exception.replace('_', '-')} property")
+            if s["section_453a_interest"] and kind == "1250":
+                raise ValueError(f"{what}: section 453A interest on section 1250 property (the 25% rate on unrecaptured "
+                                 "gain) is not supported (TODO 13.15)")
+            if s["section_453a_interest"] and year > 2025:
+                raise ValueError(f"{what}: section 453A interest for {year} needs the December {year} underpayment rate, "
+                                 "not yet in the stored Instructions for Form 2210 (TODO 12.19)")
+        elif s.get("pledged") or s.get("section_453a_interest"):
+            raise ValueError(f"{what}: the pledge rule and the interest on deferred tax apply only to a selling price "
+                             "over $150,000")
         nii = s.get("net_investment_income")
         if kind != "capital" and not isinstance(nii, bool):
             raise ValueError(f"{what}: give net_investment_income true (passive or investment property) or false "
@@ -135,7 +160,14 @@ def prepare(sales: list[dict], year: int) -> dict:
         line[18] = line[7] + line[17]
         line[19] = (line[16] / line[18]).quantize(Decimal("0.0001"), ROUND_HALF_UP)
         line[20] = line[17] if sold.year == year else ZERO
-        line[21] = amt["payments"]
+        pledge = ZERO
+        if s.get("pledged"):   # the net proceeds of the secured debt are a payment, up to the unpaid contract price
+            proceeds = _d(s.get("pledge_proceeds"), f"{what} pledge_proceeds")
+            before = _d(s.get("payments_before_pledge", 0), f"{what} payments_before_pledge")
+            if before > amt["payments"]:
+                raise ValueError(f"{what}: payments_before_pledge is more than payments")
+            pledge = min(proceeds, max(ZERO, line[18] - line[20] - amt["prior_payments"] - before))
+        line[21] = amt["payments"] + pledge
         line[22] = line[20] + line[21]
         line[23] = amt["prior_payments"]
         if line[22] + line[23] > line[18]:
@@ -165,7 +197,14 @@ def prepare(sales: list[dict], year: int) -> dict:
                     line[36] = ZERO
                     line[37] = line[35] - line[36]
         row = {"description": s.get("description", ""), "property_type": kind, "term": term, "lines": line,
-               "year_of_sale": sold.year == year, "unrecaptured_1250": ZERO}
+               "year_of_sale": sold.year == year, "unrecaptured_1250": ZERO, "pledge_payment": pledge}
+        if price > PLEDGE_AND_453A_PRICE and s.get("section_453a_interest"):
+            unpaid = max(ZERO, line[18] - line[22] - line[23] - line.get(34, ZERO))
+            gain = unpaid * line[19]
+            row["section_453a"] = {"gain_ordinary": gain if term == "short" else ZERO,
+                                   "gain_capital": ZERO if term == "short" else gain,
+                                   "applicable_pct": None if sold.year == year else
+                                   _pct(s.get("section_453a_percentage"), f"{what} section_453a_percentage")}
         if sold.year == year:
             totals["f4797_ordinary"] += recapture                              # Form 4797 line 13
         gain = line[26] + line[37]   # line 37 goes where line 26 goes
@@ -186,13 +225,26 @@ def prepare(sales: list[dict], year: int) -> dict:
         if kind != "capital" and not nii:
             totals["f8960_line5b"] -= gain + (recapture if sold.year == year else ZERO)
         rows.append(row)
-        if sold.year == year and price > PLEDGE_AND_453A_PRICE:
+        if sold.year == year and price > PLEDGE_AND_453A_PRICE and not exception:
             arising += line[18] - line[22]
-    if arising > OUTSTANDING_453A:
-        raise ValueError(f"installment obligations over $150,000 arising in {year} and outstanding at its close total "
-                         f"{arising}, more than $5 million: interest on the deferred tax (section 453A) is due and is "
-                         "not supported (TODO 13.15)")
+    owes = arising > OUTSTANDING_453A
+    pct = ((arising - OUTSTANDING_453A) / arising).quantize(Decimal("0.000001"), ROUND_HALF_UP) if owes else ZERO
+    for s, row in zip(sales, rows):
+        if row["year_of_sale"] and _d(s.get("selling_price"), "") > PLEDGE_AND_453A_PRICE \
+                and not s.get("section_453a_exception") and bool(s.get("section_453a_interest")) != owes:
+            raise ValueError(f"installment sale {row['description']!r}: obligations over $150,000 arising in {year} and "
+                             f"outstanding at its close total {arising}, {'more' if owes else 'not more'} than $5 million, "
+                             f"so give section_453a_interest {str(owes).lower()}")
+        if "section_453a" in row and row["section_453a"]["applicable_pct"] is None:
+            row["section_453a"]["applicable_pct"] = pct
     return {"rows": rows, "facts": totals}
+
+
+def _pct(v, what: str) -> Decimal:
+    d = _d(v, what)
+    if not 0 < d <= 1:
+        raise ValueError(f"{what}: give the applicable percentage from the year of sale, more than 0 and at most 1")
+    return d
 
 
 def next_year(sales: list[dict], prepared: dict) -> tuple[list[dict], list[dict]]:
@@ -205,7 +257,12 @@ def next_year(sales: list[dict], prepared: dict) -> tuple[list[dict], list[dict]
         if paid >= line[18]:
             finished.append({"description": s.get("description", ""), "reason": "contract price received"})
             continue
-        nxt = {k: v for k, v in s.items() if k not in ("payments", "second_disposition")}
+        nxt = {k: v for k, v in s.items() if k not in ("payments", "second_disposition", "pledge_proceeds",
+                                                         "payments_before_pledge")}
+        if "section_453a" in row:
+            nxt["section_453a_percentage"] = row["section_453a"]["applicable_pct"]
+        if s.get("pledged"):
+            nxt["pledged"] = False   # next year: true again only for a new secured debt
         if s.get("related_party"):
             nxt["second_disposition"] = False   # next year's line 28: give the amount realized if it resells
         nxt["prior_payments"] = paid

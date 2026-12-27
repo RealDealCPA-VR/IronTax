@@ -1,0 +1,105 @@
+{
+  "description": "Installment sales over $150,000: the pledge rule and interest on the deferred tax (section 453A). Expected values are worked by hand from Form 6252, its instructions, Publication 537 and the Form 2210 underpayment rates; each case names its derivation.",
+  "cases": [
+    {
+      "id": "installment-453a-interest-2024",
+      "category": "complex",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "single",
+        "wages": 100000
+      },
+      "installment_sales": [
+        {
+          "description": "Land held for investment",
+          "property_type": "capital",
+          "related_party": false,
+          "date_acquired": "2015-01-01",
+          "date_sold": "2024-05-01",
+          "selling_price": 11000000,
+          "cost": 2200000,
+          "payments": 1000000,
+          "pledged": false,
+          "section_453a_interest": true
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 900000,
+          "other_taxes": 64000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2024 Form 6252: gross profit 11,000,000 - 2,200,000 = 8,800,000; line 19 0.8; line 24 = 1,000,000 x 0.8 = 800,000 long-term gain; AGI 100,000 + 800,000 = 900,000. Section 453A (Pub. 537): obligations arising in 2024 from sales over $150,000 and outstanding at year end = 11,000,000 - 1,000,000 = 10,000,000, more than $5 million; applicable percentage (10,000,000 - 5,000,000) / 10,000,000 = 0.5; unrecognized gain 10,000,000 x 0.8 = 8,000,000; deferred tax at the 20% maximum capital gain rate 1,600,000; underpayment rate for October-December 2024 (Instructions for Form 2210) 8%; interest = 1,600,000 x 0.5 x 0.08 = 64,000 on Schedule 2."
+      }
+    },
+    {
+      "id": "installment-453a-interest-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 50000
+      },
+      "installment_sales": [
+        {
+          "description": "Land held for investment",
+          "property_type": "capital",
+          "related_party": false,
+          "date_acquired": "2015-01-01",
+          "date_sold": "2025-02-01",
+          "selling_price": 8500000,
+          "cost": 1700000,
+          "payments": 500000,
+          "pledged": false,
+          "section_453a_interest": true
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 450000,
+          "other_taxes": 33600
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 Form 6252: line 19 = 6,800,000 / 8,500,000 = 0.8; line 24 = 500,000 x 0.8 = 400,000; AGI 50,000 + 400,000 = 450,000. Section 453A: aggregate 8,500,000 - 500,000 = 8,000,000; applicable percentage 3,000,000 / 8,000,000 = 0.375; unrecognized gain 8,000,000 x 0.8 = 6,400,000; deferred tax at 20% 1,280,000; underpayment rate October-December 2025 7%; interest = 1,280,000 x 0.375 x 0.07 = 33,600."
+      }
+    },
+    {
+      "id": "installment-pledge-rule-2025",
+      "category": "simple",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 60000
+      },
+      "installment_sales": [
+        {
+          "description": "Land held for investment",
+          "property_type": "capital",
+          "related_party": false,
+          "date_acquired": "2015-01-01",
+          "date_sold": "2025-03-01",
+          "selling_price": 400000,
+          "cost": 100000,
+          "payments": 50000,
+          "pledged": true,
+          "pledge_proceeds": 200000,
+          "payments_before_pledge": 50000,
+          "section_453a_interest": false
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 247500
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 Form 6252 with the pledge rule: contract price 400,000; payments received before the secured debt 50,000; the 200,000 net proceeds of the debt secured by the obligation are a payment (no more than 400,000 - 50,000 = 350,000); line 21 = 50,000 + 200,000 = 250,000; line 19 = 300,000 / 400,000 = 0.75; line 24 = 187,500. Obligations outstanding (150,000) are not over $5 million: no interest. AGI = 60,000 + 187,500 = 247,500."
+      }
+    }
+  ]
+}
