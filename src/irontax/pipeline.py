@@ -166,9 +166,23 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     # Form 4562 from the case's assets; with the business's profit before depreciation, Schedule C net profit too.
     depreciation = _prepare_form_4562(case, year, kb, facts, sale_conflicts)
     partners = _prepare_k1s(case, year, facts, sale_conflicts, s_corps)
+    casualties = {}
+    if case.get("casualties"):
+        from . import casualty
+        casualties = casualty.prepare(case, year, reg)
+        ref = f"Form 4684 from {len(case['casualties'])} casualty or theft events"
+        for name, value in casualties["facts"].items():
+            facts[name] = Fact(value, "computed", ref)
+        for name, value in casualties["schedule_d"].items():
+            stated = facts[name].value if name in facts else 0
+            facts[name] = Fact(Decimal(str(stated)) + value, "computed", f"{ref} (net casualty gain) plus the stated amount")
+        if casualties.get("other_itemized_deductions"):
+            stated = facts["other_itemized_deductions"].value if "other_itemized_deductions" in facts else 0
+            facts["other_itemized_deductions"] = Fact(Decimal(str(stated)) + casualties["other_itemized_deductions"], "computed",
+                                                      "Form 4684 lines 32 and 38b (income-producing property) plus the stated amount")
     business_sales = _prepare_form_4797(case, year, kb, facts, sale_conflicts,
                                         disposed=(depreciation or {}).get("sales", []),
-                                        k1=(partners or {}).get("facts"))
+                                        k1=(partners or {}).get("facts"), casualty=casualties.get("form_4797"))
     if partners.get("passive"):
         _form_8582(partners, year, kb, facts)
     distributions = _form_5452(case, year, kb, facts) if case.get("distributions") else {}
@@ -196,16 +210,6 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         vehicles = hvut.prepare(case, year, reg)
         for name, value in vehicles["facts"].items():
             facts[name] = Fact(value, "computed", f"Form 2290 page 2 from {len(vehicles['rows'])} vehicles")
-    casualties = {}
-    if case.get("casualties"):
-        from . import casualty
-        casualties = casualty.prepare(case, year, reg)
-        ref = f"Form 4684 Section A from {len(casualties['rows'])} casualty or theft events"
-        for name, value in casualties["facts"].items():
-            facts[name] = Fact(value, "computed", ref)
-        for name, value in casualties["schedule_d"].items():
-            stated = facts[name].value if name in facts else 0
-            facts[name] = Fact(Decimal(str(stated)) + value, "computed", f"{ref} (net casualty gain) plus the stated amount")
     cfcs = {}
     if case.get("cfcs"):
         from . import cfc
@@ -364,7 +368,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         form_8621=pfics.get("rows", []),
         form_8992={"cfcs": cfcs["rows"], **cfcs["form_8992"]} if cfcs else {},
         form_2290=vehicles.get("rows", []),
-        form_4684={"events": casualties["rows"], **casualties["summary"], "schedule_d": casualties["schedule_d"]} if casualties else {})
+        form_4684={"events": casualties["rows"], **casualties["summary"], "schedule_d": casualties["schedule_d"],
+                   **({"section_b": casualties["section_b"]} if casualties.get("section_b") else {})} if casualties else {})
 
 
 # ---------------------------------------------------------------------------- stages
@@ -666,7 +671,7 @@ def _form_5452(case: dict, year: int, kb: KnowledgeBase, facts: dict) -> dict:
 
 
 def _prepare_form_4797(case: dict, year: int, kb: KnowledgeBase, facts: dict, conflicts: list,
-                       disposed: list | None = None, k1: dict | None = None) -> dict:
+                       disposed: list | None = None, k1: dict | None = None, casualty: dict | None = None) -> dict:
     """Forms 4797, 6252 and 8824 from case["property_sales"], ["installment_sales"] and ["like_kind_exchanges"]: the
     section 1231 netting runs in
     rule fed.ind.form_4797, and its results become the Schedule D lines 4 and 11, Schedule 1 line 4, unrecaptured
@@ -675,7 +680,8 @@ def _prepare_form_4797(case: dict, year: int, kb: KnowledgeBase, facts: dict, co
     installments = case.get("installment_sales") or []
     exchanges = case.get("like_kind_exchanges") or []
     k1 = {name: (k1 or {}).get(name, Decimal(0)) for name in ("f4797_section_1231", "f8960_line5b")}
-    if not sales and not installments and not exchanges and not any(k1.values()):
+    casualty = {k: v for k, v in (casualty or {}).items() if v}
+    if not sales and not installments and not exchanges and not any(k1.values()) and not casualty:
         return {}
     prepared = form4797.prepare(sales, year)
     totals = dict(prepared["facts"])
@@ -684,6 +690,10 @@ def _prepare_form_4797(case: dict, year: int, kb: KnowledgeBase, facts: dict, co
         for name, value in k1.items():
             totals[name] = totals.get(name, Decimal(0)) + value
         parts.append("Schedule K-1 (Form 1065) box 10")
+    if casualty:  # Form 4684 Section B lines 31, 38a and 39 on Form 4797 lines 14 (2026: 15) and 3
+        for name, value in casualty.items():
+            totals[name] = totals.get(name, Decimal(0)) + value
+        parts.append("Form 4684 Section B")
     if installments:
         prepared["installments"] = form6252.prepare(installments, year)
         for name, value in prepared["installments"]["facts"].items():
@@ -796,12 +806,21 @@ def render_markdown(wp: WorkProduct) -> str:
             lines.append(f"| {r['name']} | {kind} | {_fmt(r['pf_ordinary'])} | {_fmt(r['pf_line7c'])} |")
     if wp.form_4684:
         f = wp.form_4684
-        lines += ["", "## Form 4684 Section A: casualties and thefts", "", "| Event | Declared disaster | Property | Line 4 gain | Line 9 loss |", "|---|---|---|---|---|"]
+        lines += ["", "## Form 4684: casualties and thefts"]
+        if f["events"]:
+            lines += ["", "### Section A: personal-use property", "", "| Event | Declared disaster | Property | Line 4 gain | Line 9 loss |", "|---|---|---|---|---|"]
         for e in f["events"]:
             for p in e["properties"]:
                 lines.append(f"| {e['event']} | {'yes' if e['declared_disaster'] else 'no'} | {p['description']} | {_fmt(p['line4'])} | {_fmt(p['line9'])} |")
             lines.append(f"| {e['event']}: line 12 after the $100 reduction | | | | {_fmt(e['line12'])} |")
-        lines.append(f"\nLine 13 (gains) {_fmt(f['line13'])}; line 14 (losses, Worksheet 1-1) {_fmt(f['line14'])}.")
+        if f["events"]:
+            lines.append(f"\nLine 13 (gains) {_fmt(f['line13'])}; line 14 (losses, Worksheet 1-1) {_fmt(f['line14'])}.")
+        if f.get("section_b"):
+            b = f["section_b"]
+            lines += ["", "### Section B: business and income-producing property", "", "| Event | Property | Use | Held | Line 22 gain | Line 27 loss |", "|---|---|---|---|---|---|"]
+            for p in b["properties"]:
+                lines.append(f"| {p['event']} | {p['description']} | {p['use'].replace('_', ' ')} | {'over 1 year' if p['long_term'] else '1 year or less'} | {_fmt(p['line22'])} | {_fmt(p['line27'])} |")
+            lines.append(f"\nLine 31 {_fmt(b['line31'])}; line 32 {_fmt(b['line32'])}; line 38a {_fmt(b['line38a'])}; line 38b {_fmt(b['line38b'])}; line 39 {_fmt(b['line39'])}.")
     if wp.form_2290:
         lines += ["", "## Form 2290 Schedule 1: vehicles", "", "| VIN | Taxable gross weight | Category | First used | Tax |", "|---|---|---|---|---|"]
         for r in wp.form_2290:

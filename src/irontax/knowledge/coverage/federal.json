@@ -47,11 +47,13 @@
           ]
         },
         {
-          "form": "Form 4684 Section A: casualties and thefts of personal-use property (lines 2-18 and Worksheet 1-1), the loss on Schedule A and a net gain on Schedule D",
+          "form": "Form 4684 Sections A and B: casualties and thefts of personal-use property (lines 2-18 and Worksheet 1-1) and of business and income-producing property (lines 20-39), to Schedule A, Schedule D and Form 4797",
           "rules": [
             "fed.ind.form_4684_property",
             "fed.ind.form_4684_event",
-            "fed.ind.form_4684"
+            "fed.ind.form_4684",
+            "fed.ind.form_4684_b_property",
+            "fed.ind.form_4684_b"
           ]
         },
         {
@@ -180,7 +182,7 @@
           ]
         },
         {
-          "form": "Casualties, thefts and involuntary conversions of business property (Form 4684 Section B)",
+          "form": "Casualty gains on depreciated business property (Form 4684 line 33, Form 4797 Part III) and Form 4684 Section C",
           "guards": [
             "fed.ind.guard.business_casualty"
           ]

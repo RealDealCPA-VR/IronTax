@@ -3910,5 +3910,28 @@
       "Net gain. If line 13 is more than line 14, you have a net gain. Report the gain as follows. • Combine your short-term gains with your short-term losses and include the net short-term gain or (loss) on Schedule D (Form 1040), line 4.",
       "Combine your long-term gains with your long-term losses and include the net long-term gain or (loss) on Schedule D (Form 1040), line 11."
     ]
+  },
+  {
+    "id": "f4684b-2025",
+    "citation": "2025 Form 4684",
+    "title": "Casualties and thefts, Section B: business and income-producing property (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f4684-2025",
+    "locator": "Section B lines 20-39",
+    "verification": "verified",
+    "excerpts": [
+      "22 Gain from casualty or theft. If line 21 is more than line 20, enter the difference here and on line 29 or line 34, column (c), except as provided in the instructions for line 33.",
+      "26 Enter the smaller of line 20 or line 25",
+      "Note: If the property was totally destroyed by casualty or lost from theft, enter on line 26 the amount from line 20.",
+      "27 Subtract line 21 from line 26. If zero or less, enter -0-",
+      "31 Combine line 30, columns (b)(i) and (c). Enter the net gain or (loss) here and on Form 4797, line 14.",
+      "32 Enter the amount from line 30, column (b)(ii), here. Individuals, enter the amount from income-producing property on Schedule A (Form 1040), line 16;",
+      "37 Add amounts on line 35, columns (b)(i) and (b)(ii)",
+      "38 If the loss on line 37 is more than the gain on line 36: a Combine line 35, column (b)(i), and line 36, and enter the net gain or (loss) here.",
+      "b Enter the amount from line 35, column (b)(ii), here. Individuals, enter the amount from income-producing property on Schedule A (Form 1040), line 16;",
+      "39 If the loss on line 37 is less than or equal to the gain on line 36, combine lines 36 and 37 and enter here. Partnerships, see the Note below. All others, enter this amount on Form 4797, line 3"
+    ]
   }
 ]

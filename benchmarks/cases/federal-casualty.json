@@ -1,5 +1,5 @@
 {
-  "description": "Form 4684 Section A: personal casualty and theft losses and gains (the $100 and 10% of AGI reductions, Worksheet 1-1, a net gain on Schedule D). Expected values are worked by hand from the forms and instructions; each case names its derivation.",
+  "description": "Form 4684 Section A: personal casualty and theft losses and gains (the $100 and 10% of AGI reductions, Worksheet 1-1, a net gain on Schedule D); Section B: business and income-producing property (Part II to Form 4797 and Schedule A). Expected values are worked by hand from the forms and instructions; each case names its derivation.",
   "cases": [
     {
       "id": "casualty-4684-declared-disaster-itemized-2025",
@@ -144,6 +144,129 @@
       "evidence": {
         "kind": "worked",
         "derivation": "2026 Form 4684 (state-declared disasters qualify from 2026). Burglary (not a declared disaster): line 8 smaller of 8,000 or 9,000 = 8,000; line 9 8,000; line 12 = 8,000 - 100 = 7,900. Wildfire: home line 8 smaller of 200,000 or 50,000 = 50,000, less 10,000 = 40,000; boat line 4 gain 13,000 - 10,000 = 3,000; line 10 40,000; line 12 39,900. Line 13 = 3,000. Worksheet 1-1: line 1 7,900; line 2 39,900; line 3 smaller of 7,900 or 3,000 = 3,000; line 4 = 42,900 = line 14. Line 15 0 (line 13 is less than line 14, no qualified disaster loss); line 16 = 42,900 - 3,000 = 39,900; line 17 10% of AGI 120,000 = 12,000; line 18 = 27,900."
+      }
+    },
+    {
+      "id": "casualty-4684-section-b-losses-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 90000
+      },
+      "casualties": [
+        {
+          "event": "Theft and fire",
+          "declared_disaster": false,
+          "properties": [
+            {
+              "description": "Delivery van",
+              "use": "business",
+              "long_term": true,
+              "basis": 30000,
+              "insurance": 18000,
+              "destroyed": true,
+              "depreciation": 20000,
+              "net_investment_income": false
+            },
+            {
+              "description": "Painting held for investment",
+              "use": "income_producing",
+              "long_term": true,
+              "basis": 5000,
+              "destroyed": true
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 78000,
+          "deduction": 15750,
+          "taxable_income": 62250
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 Form 4684 Section B. Van (trade or business, totally destroyed): line 20 adjusted basis 30,000; line 21 18,000; line 26 = line 20 (totally destroyed) 30,000; line 27 12,000, column (b)(i), held more than 1 year. Painting (income-producing, stolen): line 26 5,000; line 27 5,000, column (b)(ii). Line 36 gains 0; line 37 losses 17,000, more than line 36: line 38a = 0 - 12,000 = (12,000) to Form 4797 line 14, an ordinary loss on Schedule 1 line 4; line 38b 5,000 to Schedule A line 16. AGI = 90,000 - 12,000 = 78,000. Itemized 5,000 is less than the 2025 single standard deduction 15,750. Taxable income 78,000 - 15,750 = 62,250."
+      }
+    },
+    {
+      "id": "casualty-4684-section-b-1231-gain-2026",
+      "category": "complex",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 150000
+      },
+      "casualties": [
+        {
+          "event": "Flood",
+          "declared_disaster": true,
+          "properties": [
+            {
+              "description": "Office art",
+              "use": "business",
+              "long_term": true,
+              "basis": 10000,
+              "insurance": 25000,
+              "net_investment_income": false
+            },
+            {
+              "description": "Equipment",
+              "use": "business",
+              "long_term": true,
+              "basis": 8000,
+              "insurance": 1000,
+              "fmv_before": 9000,
+              "fmv_after": 3000,
+              "depreciation": 2000,
+              "net_investment_income": false
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 160000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2026 Form 4684 Section B. Art (not depreciated): line 22 gain 25,000 - 10,000 = 15,000, line 34 column (c). Equipment: line 25 9,000 - 3,000 = 6,000; line 26 smaller of 8,000 or 6,000 = 6,000; line 27 6,000 - 1,000 = 5,000, column (b)(i). Line 36 15,000; line 37 5,000, not more than line 36: line 39 = 10,000 to Form 4797 line 3, a net section 1231 gain (no nonrecaptured losses) to Schedule D line 11. AGI = 150,000 + 10,000 = 160,000."
+      }
+    },
+    {
+      "id": "casualty-4684-section-b-short-term-gain-2024",
+      "category": "simple",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "single",
+        "wages": 50000
+      },
+      "casualties": [
+        {
+          "event": "Theft",
+          "declared_disaster": false,
+          "properties": [
+            {
+              "description": "Rare coin held for investment",
+              "use": "income_producing",
+              "long_term": false,
+              "basis": 4000,
+              "insurance": 6000
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 52000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2024 Form 4684 Section B: line 22 gain 6,000 - 4,000 = 2,000 on property held 1 year or less, line 29 column (c); line 31 = 2,000 to Form 4797 line 14, ordinary gain on Schedule 1 line 4. AGI = 50,000 + 2,000 = 52,000."
       }
     }
   ]

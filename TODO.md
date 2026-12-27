@@ -428,8 +428,11 @@ Global acceptance rules (apply to every task):
   (part 1 done 2026-12-26: a `casualties` list figures Form 4684 Section A for 2024-2026: each property's gain
   (line 4) or loss (lines 5-9), the $100 reduction per event, Worksheet 1-1 for losses not attributable to a declared
   disaster, lines 16-18 with 10% of AGI to Schedule A, and a net gain to Schedule D lines 4 and 11 by holding period.
-  Still open: Section B (business and income-producing property, guarded), qualified disaster losses ($500 reduction,
-  with the standard deduction, guarded), collectibles gains on the 28% worksheet, and the rest of this item)
+  Part 2 done 2026-12-27: business and income-producing property in the same list figures Section B, Part I lines
+  20-27 (totally destroyed or stolen: the basis) and Part II lines 29-39, to Form 4797 lines 3 and 14 (2026: 15),
+  Schedule A and Form 8960 line 5b. Still open: casualty gains on depreciated property (line 33, Form 4797 Part III),
+  employee property, Section C and condemnations (guarded), qualified disaster losses ($500 reduction, with the
+  standard deduction, guarded), collectibles gains on the 28% worksheet, and the rest of this item)
 - [ ] 13.16 What 13.3 and 13.4 refuse by name: Schedule E Part I rentals held directly, real estate professionals,
   Form 8582 Part IX (a passive section 1231 amount alongside passive losses), commercial revitalization deductions,
   Form 6198 for amounts other than partnership box 1, Part III, and for S corporation shareholders, partnership
@@ -676,6 +679,10 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (business casualties, 13.15 part 2):** Form 4684 Section B from the same `casualties` list: Part I
+  per business or income-producing property and Part II netting to Form 4797 lines 3 and 14 (2026: 15), Schedule A
+  and Form 8960 line 5b; the business casualty guard now covers only what is left. Three hand-worked cases.
+  Gate: 953 tests, bench 326/326 (77 source-proven, 249 hand-worked), 134 rules, 553 authorities, 376 snapshots.
 - **2026-12-26 (casualties and thefts, 13.15 part 1):** Form 4684 Section A from a `casualties` list: line 4 gains,
   lines 5-9 losses, the $100 reduction, Worksheet 1-1, lines 16-18 to Schedule A and a net gain to Schedule D by
   holding period. Three hand-worked cases. Gate: 942 tests, bench 323/323 (77 source-proven, 246 hand-worked),

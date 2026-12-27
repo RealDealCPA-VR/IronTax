@@ -101,10 +101,64 @@ def test_casualties_only_on_a_1040():
 
 def test_work_product_shows_form_4684():
     wp = run([HURRICANE])
-    assert "Form 4684 Section A" in wp.to_markdown()
+    assert "Section A: personal-use property" in wp.to_markdown()
     assert Decimal(str(wp.to_dict()["form_4684"]["line14"])) == 29900
 
 
 def test_example_resolves():
     wp = resolve(json.loads((ROOT / "examples" / "casualty-4684.json").read_text()), KB)
     assert not wp.calculation["abstained"] and not wp.missing_facts
+
+
+# ---- Section B (TODO 13.15 part 2): business and income-producing property
+VAN = {"description": "Delivery van", "use": "business", "long_term": True, "basis": 30000, "insurance": 18000,
+       "destroyed": True, "depreciation": 20000, "net_investment_income": False}
+PAINTING = {"description": "Painting held for investment", "use": "income_producing", "long_term": True,
+            "basis": 5000, "destroyed": True}
+
+
+def test_section_b_losses_go_to_form_4797_and_schedule_a():
+    wp = run([{"event": "Theft and fire", "declared_disaster": False, "properties": [VAN, PAINTING]}], wages=90000)
+    b = wp.form_4684["section_b"]
+    assert (b["line38a"], b["line38b"], b["line39"]) == (-12000, 5000, 0)
+    assert v(wp, "agi") == 78000          # the 12,000 ordinary loss on Form 4797 line 14
+    assert wp.form_4684["events"] == []    # no personal-use property: no Section A and no $100 reduction
+
+
+def test_section_b_net_gain_is_section_1231():
+    art = {"description": "Office art", "use": "business", "long_term": True, "basis": 10000, "insurance": 25000,
+           "net_investment_income": False}
+    tools = {"description": "Equipment", "use": "business", "long_term": True, "basis": 8000, "insurance": 1000,
+             "fmv_before": 9000, "fmv_after": 3000, "depreciation": 2000, "net_investment_income": False}
+    wp = run([{"event": "Flood", "declared_disaster": True, "properties": [art, tools]}], year=2026, wages=150000)
+    assert wp.form_4684["section_b"]["line39"] == 10000
+    assert v(wp, "agi") == 160000
+
+
+def test_section_b_short_term_gain_is_ordinary():
+    coin = {"description": "Rare coin", "use": "income_producing", "long_term": False, "basis": 4000, "insurance": 6000}
+    wp = run([{"event": "Theft", "declared_disaster": False, "properties": [coin]}], year=2024, wages=50000)
+    assert wp.form_4684["section_b"]["line31"] == 2000
+    assert v(wp, "agi") == 52000
+
+
+def test_sections_a_and_b_in_one_event():
+    wp = run([{**HURRICANE, "properties": HURRICANE["properties"] + [PAINTING]}])
+    assert wp.form_4684["line14"] == Decimal("29900")
+    assert wp.form_4684["section_b"]["line38b"] == 5000
+    assert v(wp, "deduction") == 6000 + 9000 + 19900 + 5000
+    assert "Section B" in wp.to_markdown()
+
+
+@pytest.mark.parametrize("bad, msg", [
+    ({**VAN, "insurance": 40000}, "Part III"),
+    ({k: x for k, x in VAN.items() if k != "long_term"}, "long_term"),
+    ({k: x for k, x in VAN.items() if k != "net_investment_income"}, "net_investment_income"),
+    ({**VAN, "use": "employee"}, "use is one of"),
+    ({**VAN, "destroyed": False}, "fmv_before and fmv_after"),
+    ({**VAN, "colour": "red"}, "unknown keys"),
+    ({"description": "Home", "basis": 1, "fmv_before": 1, "fmv_after": 0, "destroyed": True}, "business keys"),
+])
+def test_bad_business_property_is_refused(bad, msg):
+    with pytest.raises(ValueError, match=msg):
+        run([{"event": "Fire", "declared_disaster": False, "properties": [bad]}])

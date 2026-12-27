@@ -246,5 +246,221 @@
       "f4684_line17",
       "f4684_line18"
     ]
+  },
+  {
+    "status": "validated",
+    "kind": "calculation",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "version": "1.0.0",
+    "authorities": [
+      "f4684b-2024",
+      "f4684b-2025",
+      "f4684b-2026"
+    ],
+    "id": "fed.ind.form_4684_b_property",
+    "title": "Form 4684 Section B Part I, one property: gain (line 22) or loss (lines 23-27)",
+    "forms": [
+      "Form 4684 lines 20-27"
+    ],
+    "notes": "irontax.casualty runs this rule once per business or income-producing property of each event in a case's `casualties` list.",
+    "inputs": {
+      "cb_basis": {
+        "type": "money",
+        "description": "Line 20: cost or adjusted basis of the property"
+      },
+      "cb_insurance": {
+        "type": "money",
+        "description": "Line 21: insurance or other reimbursement (whether or not a claim was filed)",
+        "default": 0,
+        "assumption": "No insurance or other reimbursement"
+      },
+      "cb_fmv_before": {
+        "type": "money",
+        "description": "Line 23: fair market value before the casualty or theft",
+        "default": 0,
+        "assumption": "Not needed: the property was totally destroyed or a gain"
+      },
+      "cb_fmv_after": {
+        "type": "money",
+        "description": "Line 24: fair market value after the casualty or theft",
+        "default": 0,
+        "assumption": "Not needed: the property was totally destroyed or a gain"
+      },
+      "cb_destroyed": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The property was not totally destroyed or lost from theft",
+        "description": "The property was totally destroyed by casualty or lost from theft: line 26 is then line 20"
+      }
+    },
+    "steps": [
+      {
+        "name": "cb_line22",
+        "expr": "max(0, cb_insurance - cb_basis)",
+        "line": "Line 22: gain when line 21 is more than line 20",
+        "authority": [
+          "f4684b-2024",
+          "f4684b-2025",
+          "f4684b-2026"
+        ]
+      },
+      {
+        "name": "cb_line27",
+        "expr": "0 if cb_insurance > cb_basis else max(0, (cb_basis if cb_destroyed else min(cb_basis, cb_fmv_before - cb_fmv_after)) - cb_insurance)",
+        "line": "Lines 25-27: the smaller of line 20 or line 25 (line 20 when totally destroyed or stolen), less line 21; zero or less is zero",
+        "authority": [
+          "f4684b-2024",
+          "f4684b-2025",
+          "f4684b-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "cb_line22",
+      "cb_line27"
+    ]
+  },
+  {
+    "status": "validated",
+    "kind": "calculation",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "version": "1.0.0",
+    "authorities": [
+      "f4684b-2024",
+      "f4684b-2025",
+      "f4684b-2026"
+    ],
+    "id": "fed.ind.form_4684_b",
+    "title": "Form 4684 Section B Part II: the summary of gains and losses (lines 29-39)",
+    "forms": [
+      "Form 4684 lines 29-39",
+      "Form 4797 line 3 and line 14 (2026: line 15)"
+    ],
+    "notes": "The inputs are the Part I amounts of all events, by holding period and column. Line 33 (gains from Form 4797 line 34, depreciable property) is not figured: irontax.casualty refuses a gain on depreciated property.",
+    "inputs": {
+      "cb_st_business_loss": {
+        "type": "money",
+        "description": "Line 30 column (b)(i): losses on trade, business, rental or royalty property held 1 year or less",
+        "default": 0,
+        "assumption": "None"
+      },
+      "cb_st_income_loss": {
+        "type": "money",
+        "description": "Line 30 column (b)(ii): losses on income-producing property held 1 year or less",
+        "default": 0,
+        "assumption": "None"
+      },
+      "cb_st_gain": {
+        "type": "money",
+        "description": "Line 30 column (c): gains on property held 1 year or less",
+        "default": 0,
+        "assumption": "None"
+      },
+      "cb_lt_business_loss": {
+        "type": "money",
+        "description": "Line 35 column (b)(i): losses on trade, business, rental or royalty property held more than 1 year",
+        "default": 0,
+        "assumption": "None"
+      },
+      "cb_lt_income_loss": {
+        "type": "money",
+        "description": "Line 35 column (b)(ii): losses on income-producing property held more than 1 year",
+        "default": 0,
+        "assumption": "None"
+      },
+      "cb_lt_gain": {
+        "type": "money",
+        "description": "Line 34 column (c): gains on property held more than 1 year",
+        "default": 0,
+        "assumption": "None"
+      }
+    },
+    "steps": [
+      {
+        "name": "f4684_line31",
+        "expr": "cb_st_gain - cb_st_business_loss",
+        "line": "Line 31: net gain or (loss), to Form 4797 line 14 (2026: line 15)",
+        "authority": [
+          "f4684b-2024",
+          "f4684b-2025",
+          "f4684b-2026"
+        ]
+      },
+      {
+        "name": "f4684_line32",
+        "expr": "cb_st_income_loss",
+        "line": "Line 32: to Schedule A (income-producing property)",
+        "authority": [
+          "f4684b-2024",
+          "f4684b-2025",
+          "f4684b-2026"
+        ]
+      },
+      {
+        "name": "f4684_line36",
+        "expr": "cb_lt_gain",
+        "line": "Line 36: total gains (line 33 is zero)",
+        "authority": [
+          "f4684b-2024",
+          "f4684b-2025",
+          "f4684b-2026"
+        ]
+      },
+      {
+        "name": "f4684_line37",
+        "expr": "cb_lt_business_loss + cb_lt_income_loss",
+        "line": "Line 37: total losses",
+        "authority": [
+          "f4684b-2024",
+          "f4684b-2025",
+          "f4684b-2026"
+        ]
+      },
+      {
+        "name": "f4684_line38a",
+        "expr": "cb_lt_gain - cb_lt_business_loss if f4684_line37 > f4684_line36 else 0",
+        "line": "Line 38a: when the loss is more than the gain, line 35 (b)(i) and line 36 combined, to Form 4797 line 14 (2026: line 15)",
+        "authority": [
+          "f4684b-2024",
+          "f4684b-2025",
+          "f4684b-2026"
+        ]
+      },
+      {
+        "name": "f4684_line38b",
+        "expr": "cb_lt_income_loss if f4684_line37 > f4684_line36 else 0",
+        "line": "Line 38b: to Schedule A (income-producing property)",
+        "authority": [
+          "f4684b-2024",
+          "f4684b-2025",
+          "f4684b-2026"
+        ]
+      },
+      {
+        "name": "f4684_line39",
+        "expr": "f4684_line36 - f4684_line37 if f4684_line37 <= f4684_line36 else 0",
+        "line": "Line 39: when the loss is not more than the gain, lines 36 and 37 combined, to Form 4797 line 3",
+        "authority": [
+          "f4684b-2024",
+          "f4684b-2025",
+          "f4684b-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "f4684_line31",
+      "f4684_line32",
+      "f4684_line38a",
+      "f4684_line38b",
+      "f4684_line39"
+    ]
   }
 ]
