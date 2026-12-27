@@ -5668,5 +5668,29 @@
   "text_sha256": "e2797a18af4acc132a270fefe9e255ba1fef7ce6ca46f2d2eb3be055df20bfa3",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "usc-26-6033-2023",
+  "title": "26 U.S.C. 6033 (2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/6033?link-type=pdf&year=2023",
+  "retrieved": "2026-12-27",
+  "original_sha256": "88657d19c2f2a995e2144473f461c928699a906b69bd65844383f4603398531a",
+  "original_bytes": 162335,
+  "file": "usc-26-6033-2023.txt",
+  "text_sha256": "53b285409bd01a92203b151423d3418412adb02386dbdae94deccc8a91bcecdc",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "usc-26-11-2023",
+  "title": "26 U.S.C. 11 (2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/11?link-type=pdf&year=2023",
+  "retrieved": "2026-12-27",
+  "original_sha256": "51a8ee4dd14a58a066a1de0a51e3c6e341093c4cb71e035d789d973c6fea64ea",
+  "original_bytes": 135100,
+  "file": "usc-26-11-2023.txt",
+  "text_sha256": "1e62fe83a4116be0c772ab2bd68f9b88dec828bb2cd06a52fa79970abd09a42b",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

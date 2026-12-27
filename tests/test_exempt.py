@@ -83,7 +83,8 @@ def test_corporation_ten_percent_limit():
     (2026, {"eo_org_type": "corporation", "eo_contributions": 100}, "eo_line4"),
     (2024, {"eo_org_type": "trust", "eo_contributions": 100}, "eo_line4"),
     (2025, {"eo_org_type": "corporation", "eo_nol_pre2018": 100, "eo_nol_post2017": 10}, "eo_line6"),
-    (2025, {"eo_org_type": "trust", "eo_trust_schedule_d": True}, "eo_tax"),
+    (2025, {"eo_org_type": "trust", "eo_trust_schedule_d": True, "eo_sd_28_or_1250": 100}, "eo_tax"),
+    (2025, {"eo_org_type": "trust", "eo_contributions": 100, "eo_trust_cash_170bg": True}, "eo_line4"),
     (2025, {"eo_org_type": "corporation", "eo_trust_199a": 100}, "eo_line10"),
     (2025, {"eo_org_type": "corporation", "eo_credits": 1e9}, "eo_p3_line2"),
 ])
@@ -164,3 +165,29 @@ def test_coordination_flag_is_not_a_fact():
         run(eo_org_type="corporation", eo_ubti_trades=20000, eo_nol_pre2018=100, eo_nol_post2017=10, eo_nol_coordinated=True)
     with pytest.raises(ValueError, match="eo_nol_coordinated"):
         run(trades=[{"activity": "Shop", "income": 1}], eo_org_type="corporation", eo_nol_coordinated=True)
+
+
+def test_trust_tax_on_schedule_d_form_1041():
+    # Schedule D (Form 1041) 2025 Part V: line 21 = Form 990-T Part I line 11 = 20,000 - 1,000 = 19,000; line 26 =
+    # 8,000; line 27 = 11,000; lines 28-30: 0 at 0%; line 36 = min(8,000, 15,900 - 11,000) = 4,900 at 15% = 735;
+    # line 40 = 8,000 - 4,900 = 3,100 at 20% = 620; line 42 = tax on 11,000 = 315 + 24% x 7,850 = 2,199;
+    # line 43 = 3,554; line 44 = tax on 19,000 = 3,777 + 37% x 3,350 = 5,016.50; line 45 = 3,554.
+    wp = run(eo_org_type="trust", eo_ubti_trades=20000, eo_gross_income=30000, eo_sd_line22=8000, eo_trust_schedule_d=True)
+    assert value(wp, "eo_line11") == 19000 and value(wp, "eo_sd_line45") == 3554 and value(wp, "eo_tax") == 3554
+    # Part of the gain in the 0% band: line 21 = 3,000, line 26 = 2,000, line 27 = 1,000; line 30 = 3,000 - 1,000 =
+    # 2,000 at 0%; nothing at 15% or 20%; line 42 = 10% x 1,000 = 100; line 44 = 300; line 45 = 100.
+    wp = run(eo_org_type="trust", eo_ubti_trades=4000, eo_gross_income=5000, eo_sd_line23=2000)
+    assert value(wp, "eo_tax") == 100
+    # A corporation pays 21% whatever its capital gains.
+    wp = run(eo_org_type="corporation", eo_ubti_trades=20000, eo_gross_income=30000, eo_sd_line22=8000)
+    assert value(wp, "eo_tax") == 3990
+
+
+def test_proxy_tax():
+    # 990-T instructions, Part II line 3: 21% of the aggregate amount not included in the notices; no deductions.
+    wp = run(eo_org_type="corporation", eo_ubti_trades=0, eo_gross_income=0, eo_proxy_not_noticed=12345)
+    assert value(wp, "eo_p2_line3") == Decimal("2592.45") and value(wp, "eo_p2_line7") == Decimal("2592.45")
+    wp = run(eo_org_type="corporation", eo_ubti_trades=0, eo_gross_income=0, eo_proxy_tax=500)
+    assert value(wp, "eo_p2_line3") == 500
+    wp = run(eo_org_type="corporation", eo_ubti_trades=0, eo_gross_income=0, eo_proxy_tax=500, eo_proxy_not_noticed=100)
+    assert refused(wp, "eo_p2_line3")

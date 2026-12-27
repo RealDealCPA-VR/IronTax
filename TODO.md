@@ -699,6 +699,12 @@ Global acceptance rules (apply to every task):
   post-2017 carryovers (from the case's unrelated_trades: allocated among the trades first, where they leave the
   most post-2017 NOL usable, Regulations section 1.512(a)-6(g)-(h)). Stated totals with both kinds of NOL are
   still refused. The rest of this item is open.
+  Parts 2-3 done 2026-12-27: Schedule D (Form 1041) Part V for a trust with net capital gain or qualified
+  dividends in Part I (the Schedule D Tax Worksheet, for 28% rate or unrecaptured section 1250 gain, is refused),
+  and the proxy tax (21% of the dues not included in the notices, section 6033(e)(2)(A)). A trust that claims the
+  increased limit for cash contributions under section 170(b)(1)(G) is now refused instead of capped at 50%.
+  Still open: a 2024 trust's limit, the 2026 corporate limit, the section 170(b)(1)(G) limit, the Schedule D Tax
+  Worksheet, a trust's section 199A deduction, Schedule A Parts III-X and the guarded organizations.
 - [ ] 13.25 What 13.13 refuses or guards: foreign source losses on Form 1116 (separate limitation loss allocation and
   the overall foreign loss recapture), foreign qualified dividends and capital gains that need adjusting (the Worksheet
   for Line 18), the categories other than passive and general (section 951A, foreign branch, section 901(j), treaty
@@ -969,6 +975,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form 990-T trust Schedule D and proxy tax, 13.24 parts 2-3):** a trust's tax on Schedule D
+  (Form 1041) Part V; the proxy tax at the section 11(b) rate; a stated refusal for the section 170(b)(1)(G) limit.
+  Gate: 1,434 tests pass; bench 419/419 (90 source-proven, 329 hand-worked); 166 rules, 780 authorities, 467 snapshots.
 - **2026-12-27 (Form 990-T NOLs and contributions, 13.24 part 1):** pre-2018 NOLs are allocated among the trades
   before the post-2017 NOLs (Reg. 1.512(a)-6(h)(2)); the charitable limit applies after the NOL deduction.
   Gate: 1,431 tests pass; bench 417/417 (90 source-proven, 327 hand-worked); 166 rules, 778 authorities, 465 snapshots.

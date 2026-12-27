@@ -1,0 +1,200 @@
+Page 61
+
+TITLE 26—INTERNAL REVENUE CODE
+
+§ 11
+
+sections 1301 to 1305, amending this section and sections 4, 72, 144, 402, 403, 6511, and omitting former sections 1301 to 1307 of this title] shall apply with respect to taxable years beginning after December 31, 1963.
+‘‘(2) INCOME FROM AN EMPLOYMENT.—If, in a taxable year beginning after December 31, 1963, an individual or partnership receives or accrues compensation from an employment (as defined by section 1301(b) of the Internal Revenue Code of 1986 [formerly I.R.C. 1954] as in effect immediately before the enactment of this Act [Feb. 26, 1964] and the employment began before February 6, 1963, the tax attributable to such compensation may, at the election of the taxpayer, be computed under the provisions of sections 1301 and 1307 of such Code as in effect immediately before the enactment of this Act. If a taxpayer so elects (at such time and in such manner as the Secretary of the Treasury or his delegate by regulations prescribes), he may not choose for such taxable year the benefits provided by part I of subchapter Q of chapter 1 of such Code (relating to income averaging) as amended by this Act and (if he elects to have subsection (e) of such section 1307 apply) section 170(b)(5) of such Code as amended by this Act shall not apply to charitable contributions paid in such taxable year.’’
+
+APPLICABILITY OF CERTAIN AMENDMENTS BY PUB. L. 99–514 IN RELATION TO TREATY OBLIGATIONS OF UNITED STATES
+For applicability of amendment by section 701(e)(4)(A) of Pub. L. 99–514 notwithstanding any treaty obligation of the United States in effect on Oct. 22, 1986, see section 1012(aa)(2) of Pub. L. 100–647, set out as a note under section 861 of this title.
+
+PART II—TAX ON CORPORATIONS
+
+Sec.
+
+11.
+
+Tax imposed.
+
+12.
+
+Cross references relating to tax on corpora-
+
+tions.
+
+§ 11. Tax imposed
+(a) Corporations in general
+A tax is hereby imposed for each taxable year on the taxable income of every corporation.
+(b) Amount of tax
+The amount of the tax imposed by subsection (a) shall be 21 percent of taxable income.
+(c) Exceptions
+Subsection (a) shall not apply to a corporation subject to a tax imposed by—
+(1) section 594 (relating to mutual savings banks conducting life insurance business),
+(2) subchapter L (sec. 801 and following, relating to insurance companies), or
+(3) subchapter M (sec. 851 and following, relating to regulated investment companies and real estate investment trusts).
+(d) Foreign corporations
+In the case of a foreign corporation, the taxes imposed by subsection (a) and section 55 shall apply only as provided by section 882.
+(Aug. 16, 1954, ch. 736, 68A Stat. 11; Mar. 30, 1955, ch. 18, § 2, 69 Stat. 14; Mar. 29, 1956, ch. 115, § 2, 70 Stat. 66; Pub. L. 85–12, § 2, Mar. 29, 1957, 71 Stat. 9; Pub. L. 85–475, § 2, June 30, 1958, 72 Stat. 259; Pub. L. 86–75, § 2, June 30, 1959, 73 Stat. 157; Pub. L. 86–564, title II, § 201, June 30, 1960, 74 Stat. 290; Pub. L. 86–779, § 10(d), Sept. 14, 1960, 74 Stat. 1009; Pub. L. 87–72, § 2, June 30, 1961, 75 Stat. 193; Pub. L. 87–508, § 2, June 28, 1962, 76 Stat. 114; Pub. L.
+
+88–52, § 2, June 29, 1963, 77 Stat. 72; Pub. L. 88–272, title I, § 121, Feb. 26, 1964, 78 Stat. 25; Pub. L. 89–809, title I, § 104(b)(2), Nov. 13, 1966, 80 Stat. 1557; Pub. L. 91–172, title IV, § 401(b)(2)(B), Dec. 30, 1969, 83 Stat. 602; Pub. L. 94–12, title III, § 303(a), (b), Mar. 29, 1975, 89 Stat. 44; Pub. L. 94–164, § 4(a)–(c), Dec. 23, 1975, 89 Stat. 973, 974; Pub. L. 94–455, title IX, § 901(a), Oct. 4, 1976, 90 Stat. 1606; Pub. L. 95–30, title II, § 201(1), (2), May 23, 1977, 91 Stat. 141; Pub. L. 95–600, title III, § 301(a), Nov. 6, 1978, 92 Stat. 2820; Pub. L. 97–34, title II, § 231(a), Aug. 13, 1981, 95 Stat. 249; Pub. L. 98–369, div. A, title I, § 66(a), July 18, 1984, 98 Stat. 585; Pub. L. 99–514, title VI, § 601(a), Oct. 22, 1986, 100 Stat. 2249; Pub. L. 100–203, title X, § 10224(a), Dec. 22, 1987, 101 Stat. 1330–412; Pub. L. 100–647, title I, § 1007(g)(13)(B), Nov. 10, 1988, 102 Stat. 3436; Pub. L. 103–66, title XIII, § 13221(a), (b), Aug. 10, 1993, 107 Stat. 477; Pub. L. 115–97, title I, §§ 12001(b)(11), 13001(a), Dec. 22, 2017, 131 Stat. 2094, 2096; Pub. L. 117–169, title I, § 10101(a)(4)(C), Aug. 16, 2022, 136 Stat. 1822.)
+Editorial Notes
+AMENDMENTS
+2022—Subsec. (d). Pub. L. 117–169 substituted ‘‘the taxes imposed by subsection (a) and section 55’’ for ‘‘the tax imposed by subsection (a)’’.
+2017—Subsec. (b). Pub. L. 115–97, § 13001(a), amended subsec. (b) generally. Prior to amendment, text read as follows:
+‘‘(1) IN GENERAL.—The amount of the tax imposed by subsection (a) shall be the sum of—
+‘‘(A) 15 percent of so much of the taxable income as does not exceed $50,000,
+‘‘(B) 25 percent of so much of the taxable income as exceeds $50,000 but does not exceed $75,000,
+‘‘(C) 34 percent of so much of the taxable income as exceeds $75,000 but does not exceed $10,000,000, and
+‘‘(D) 35 percent of so much of the taxable income as exceeds $10,000,000. In the case of a corporation which has taxable income in excess of $100,000 for any taxable year, the amount of tax determined under the preceding sentence for such taxable year shall be increased by the lesser of (i) 5 percent of such excess, or (ii) $11,750. In the case of a corporation which has taxable income in excess of $15,000,000, the amount of the tax determined under the foregoing provisions of this paragraph shall be increased by an additional amount equal to the lesser of (i) 3 percent of such excess, or (ii) $100,000. ‘‘(2) CERTAIN PERSONAL SERVICE CORPORATIONS NOT ELIGIBLE FOR GRADUATED RATES.—Notwithstanding paragraph (1), the amount of the tax imposed by subsection (a) on the taxable income of a qualified personal service corporation (as defined in section 448(d)(2)) shall be equal to 35 percent of the taxable income.’’ Subsec. (d). Pub. L. 115–97, § 12001(b)(11), substituted ‘‘the tax imposed by subsection (a)’’ for ‘‘the taxes imposed by subsection (a) and section 55’’. 1993—Subsec. (b)(1). Pub. L. 103–66, § 13221(a)(3), inserted at end of closing provisions ‘‘In the case of a corporation which has taxable income in excess of $15,000,000, the amount of the tax determined under the foregoing provisions of this paragraph shall be increased by an additional amount equal to the lesser of (i) 3 percent of such excess, or (ii) $100,000.’’ Subsec. (b)(1)(C), (D). Pub. L. 103–66, § 13221(a)(1), (2), added subpars. (C) and (D) and struck out former subpar. (C) which read as follows: ‘‘34 percent of so much of the taxable income as exceeds $75,000.’’ Subsec. (b)(2). Pub. L. 103–66, § 13221(b), substituted ‘‘35 percent’’ for ‘‘34 percent’’. 1988—Subsec. (d). Pub. L. 100–647 substituted ‘‘the taxes imposed by subsection (a) and section 55’’ for ‘‘the tax imposed by subsection (a)’’.
+
+§ 11
+
+TITLE 26—INTERNAL REVENUE CODE
+
+Page 62
+
+1987—Subsec. (b). Pub. L. 100–203 amended subsec. (b) generally. Prior to amendment, subsec. (b) read as follows: ‘‘The amount of the tax imposed by subsection (a) shall be the sum of—
+‘‘(1) 15 percent of so much of the taxable income as does not exceed $50,000,
+‘‘(2) 25 percent of so much of the taxable income as exceeds $50,000 but does not exceed $75,000, and
+‘‘(3) 34 percent of so much of the taxable income as exceeds $75,000. In the case of a corporation which has taxable income in excess of $100,000 for any taxable year, the amount of tax determined under the preceding sentence for such taxable year shall be increased by the lesser of (A) 5 percent of such excess, or (B) $11,750.’’ 1986—Subsec. (b). Pub. L. 99–514 amended subsec. (b) generally. Prior to amendment, subsec. (b) read as follows: ‘‘The amount of the tax imposed by subsection (a) shall be the sum of—
+‘‘(1) 15 percent (16 percent for taxable years beginning in 1982) of so much of the taxable income as does not exceed $25,000;
+‘‘(2) 18 percent (19 percent for taxable years beginning in 1982) of so much of the taxable income as exceeds $25,000 but does not exceed $50,000;
+‘‘(3) 30 percent of so much of the taxable income as exceeds $50,000 but does not exceed $75,000;
+‘‘(4) 40 percent of so much of the taxable income as exceeds $75,000 but does not exceed $100,000; plus
+‘‘(5) 46 percent of so much of the taxable income as exceeds $100,000. In the case of a corporation with taxable income in excess of $1,000,000 for any taxable year, the amount of tax determined under the preceding sentence for such taxable year shall be increased by the lesser of (A) 5 percent of such excess, or (B) $20,250.’’ 1984—Subsec. (b). Pub. L. 98–369 inserted ‘‘In the case of a corporation with taxable income in excess of $1,000,000 for any taxable year, the amount of tax determined under the preceding sentence for such taxable year shall be increased by the lesser of (A) 5 percent of such excess, or (B) $20,250.’’ 1981—Subsec. (b)(1). Pub. L. 97–34, § 231(a)(1), substituted ‘‘15 percent (16 percent for taxable years beginning in 1982)’’ for ‘‘17 percent’’. Subsec. (b)(2). Pub. L. 97–34, § 231(a)(2), substituted ‘‘18 percent (19 percent for taxable years beginning in 1982)’’ for ‘‘20 percent’’. 1978—Pub. L. 95–600 reduced corporate tax rates by substituting provisions imposing a five-step tax rate structure on corporate taxable income for provisions using a normal tax and surtax approach to the taxation of corporate taxable income. 1977—Subsec. (b)(1). Pub. L. 95–30, § 201(1), substituted ‘‘December 31, 1978’’ for ‘‘December 31, 1977’’. Subsec. (b)(2). Pub. L. 95–30, § 201(1), substituted ‘‘January 1, 1979’’ for ‘‘January 1, 1978’’ in provisions preceding subpar. (A). Subsec. (d)(1). Pub. L. 95–30, § 201(2), substituted ‘‘December 31, 1978’’ for ‘‘December 31, 1977’’. Subsec. (d)(2). Pub. L. 95–30, § 201(2), substituted ‘‘January 1, 1979’’ for ‘‘January 1, 1978’’. 1976—Subsec. (a). Pub. L. 94–455 reenacted subsec. (a) without change. Subsec. (b). Pub. L. 94–455, among other changes, substituted ‘‘December 31, 1977, 22 percent’’ for ‘‘December 31, 1976, 22 percent’’ and ‘‘after December 31, 1974 and before January 1, 1978’’ for ‘‘after December 31, 1974 and before January 1, 1977’’ and struck out provisions relating to the six-month application of the general rule. Subsec. (c). Pub. L. 94–455 struck out provisions relating to the special rule for 1976 for calendar year taxpayers. Subsec. (d). Pub. L. 94–455, among other changes, substituted provisions relating to surtax exemption of $25,000 for a taxable year ending Dec. 31, 1977, or $50,000 for a taxable year ending after Dec. 31, 1974, and before Jan. 1, 1978, for provisions relating to surtax exemption of $50,000 for any taxable year and struck out provisions relating to six-month application of the general rule.
+
+1975—Subsec. (b). Pub. L. 94–164 redesignated existing pars. (1) and (2) as pars. (1)(A) and (1)(B), and in par. (1)(A) as so redesignated substituted ‘‘after December 31, 1976’’ for ‘‘before January 1, 1975 or after December 31, 1975’’, and in par. (1)(B) as so redesignated substituted ‘‘January 1, 1977’’ for ‘‘January 1, 1976’’, and added par. (2).
+Pub. L. 94–12, § 303(a), reduced the normal tax for a taxable year ending after Dec. 31, 1974, and before Jan. 1, 1976, to 20 percent of so much of the taxable income as does not exceed $25,000 plus 22 percent of so much of the taxable income as exceeds $25,000.
+Subsec. (c). Pub. L. 94–164 designated existing provisions as par. (1), struck out special percentages for taxable years beginning before Jan. 1, 1964, and after Dec. 31, 1963 and before Jan. 1, 1965, and added par. (2).
+Subsec. (d). Pub. L. 94–164 designated existing provisions as par. (1), substituted ‘‘$50,000’’ for ‘‘$25,000’’, inserted reference to section 1564 of this title, and added par. (2).
+Pub. L. 94–12, § 303(b), substituted ‘‘$50,000’’ for ‘‘$25,000’’.
+1969—Subsec. (d). Pub. L. 91–172 substituted ‘‘section 1561 or 1564’’ for ‘‘section 1561’’.
+1966—Subsec. (e)(4). Pub. L. 89–809, § 104(b)(2)(A), struck out par. (4) which made reference to section 881(a) (relating to foreign corporations not engaged in business in United States).
+Subsec. (f). Pub. L. 89–809, § 104(b)(2)(B), added subsec. (f).
+1964—Subsec. (b). Pub. L. 88–272 applied the 30 percent tax to years beginning before Jan. 1, 1964 instead of July 1, 1964 in par. (1), and in par. (2), reduced the rate from 25 percent to 22 percent, and applied it to years beginning after Dec. 31, 1963, instead of June 30, 1964.
+Subsec. (c). Pub. L. 88–272 increased the percentage from 22 to 28 for taxable years beginning after Dec. 31, 1963, and before Jan. 1, 1965, and to 26 percent for taxable years beginning after Dec. 31, 1964. The surtax exemption previously carried in subsec. (c), is now stated in subsec. (d).
+Subsecs. (d), (e). Pub. L. 88–272 added subsec. (d) and redesignated former subsec. (d) as (e).
+1963—Subsec. (b). Pub. L. 88–52 substituted ‘‘July 1, 1964’’ for ‘‘July 1, 1963’’ and ‘‘June 30, 1964’’ for ‘‘June 30, 1963’’ wherever appearing.
+1962—Subsec. (b). Pub. L. 87–508 substituted ‘‘July 1, 1963’’ for ‘‘July 1, 1962’’ and ‘‘June 30, 1963’’ for ‘‘June 30, 1962’’ wherever appearing.
+1961—Subsec. (b). Pub. L. 87–72 substituted ‘‘July 1, 1962’’ for ‘‘July 1, 1961’’ and ‘‘June 30, 1962’’ for ‘‘June 30, 1961’’ wherever appearing.
+1960—Subsec. (b). Pub. L. 86–564 substituted ‘‘July 1, 1961’’ for ‘‘July 1, 1960’’ and ‘‘June 30, 1961’’ for ‘‘June 30, 1960’’ wherever appearing.
+Subsec. (d)(3). Pub. L. 86–779 inserted ‘‘and real estate investment trusts’’ after ‘‘regulated investment companies’’.
+1959—Subsec. (b). Pub. L. 86–75 substituted ‘‘July 1, 1960’’ for ‘‘July 1, 1959’’ and ‘‘June 30, 1960’’ for ‘‘June 30, 1959’’ wherever appearing.
+1958—Subsec. (b). Pub. L. 85–475 substituted ‘‘July 1, 1959’’ for ‘‘July 1, 1958’’ and ‘‘June 30, 1959’’ for ‘‘June 30, 1958’’ wherever appearing.
+1957—Subsec. (b). Pub. L. 85–12 substituted ‘‘July 1, 1958’’ for ‘‘April 1, 1957’’ and ‘‘June 30, 1958’’ for ‘‘March 31, 1957’’ wherever appearing.
+1956—Subsec. (b). Act Mar. 29, 1956, substituted ‘‘April 1, 1957’’ for ‘‘April 1, 1956’’ and ‘‘March 31, 1957’’ for ‘‘March 31, 1956’’ wherever appearing.
+1955—Subsec. (b). Act Mar. 30, 1955, substituted ‘‘April 1, 1956’’ for ‘‘April 1, 1955’’ and ‘‘March 31, 1956’’ for ‘‘March 31, 1955’’ wherever appearing.
+Statutory Notes and Related Subsidiaries
+EFFECTIVE DATE OF 2022 AMENDMENT
+Pub. L. 117–169, title I, § 10101(f), Aug. 16, 2022, 136 Stat. 1828, provided that: ‘‘The amendments made by
+
+Page 63
+
+TITLE 26—INTERNAL REVENUE CODE
+
+§ 11
+
+this section [enacting section 56A of this title and amending this section and sections 12, 38, 53, 55, 59, 860E, 882, 897, 6425, and 6655 of this title] shall apply to taxable years beginning after December 31, 2022.’’
+EFFECTIVE DATE OF 2017 AMENDMENT
+Pub. L. 115–97, title I, § 12001(c), Dec. 22, 2017, 131 Stat. 2094, provided that: ‘‘The amendments made by this section [amending this section and sections 12, 38, 53, 55, 56, 58, 59, 168, 847, 848, 882, 897, 911, 962, 1561, 6425, and 6655 of this title] shall apply to taxable years beginning after December 31, 2017.’’
+Pub. L. 115–97, title I, § 13001(c), Dec. 22, 2017, 131 Stat. 2098, provided that:
+‘‘(1) IN GENERAL.—Except as otherwise provided in this subsection, the amendments made by subsections (a) and (b) [amending this section and sections 12, 280C, 453A, 527, 535, 594, 691, 801, 831, 832, 834, 852, 857, 860E, 882, 904, 1374, 1381, 1445, 1446, 1561, 6425, 6655, 7518, and 7874 of this title and repealing sections 1201 and 1551 of this title] shall apply to taxable years beginning after December 31, 2017.
+‘‘(2) WITHHOLDING.—The amendments made by subsection (b)(3) [amending sections 1445 and 1446 of this title] shall apply to distributions made after December 31, 2017.
+‘‘(3) CERTAIN TRANSFERS.—The amendments made by subsection (b)(6) [amending section 1561 of this title] shall apply to transfers made after December 31, 2017.’’
+EFFECTIVE DATE OF 1993 AMENDMENT
+Pub. L. 103–66, title XIII, § 13221(d), Aug. 10, 1993, 107 Stat. 477, provided that: ‘‘The amendments made by this section [amending this section and sections 852, 1201, and 1445 of this title] shall apply to taxable years beginning on or after January 1, 1993; except that the amendment made by subsection (c)(3) [amending section 1445 of this title] shall take effect on the date of the enactment of this Act [Aug. 10, 1993].’’
+EFFECTIVE DATE OF 1988 AMENDMENT
+Amendment by Pub. L. 100–647 effective, except as otherwise provided, as if included in the provision of the Tax Reform Act of 1986, Pub. L. 99–514, to which such amendment relates, see section 1019(a) of Pub. L. 100–647, set out as a note under section 1 of this title.
+EFFECTIVE DATE OF 1987 AMENDMENT
+Pub. L. 100–203, title X, § 10224(b), Dec. 22, 1987, 101 Stat. 1330–413, provided that: ‘‘The amendment made by subsection (a) [amending this section] shall apply to taxable years beginning after December 31, 1987.’’
+EFFECTIVE DATE OF 1986 AMENDMENT
+Pub. L. 99–514, title VI, § 601(b), Oct. 22, 1986, 100 Stat. 2249, provided that:
+‘‘(1) IN GENERAL.—The amendment made by subsection (a) [amending this section] shall apply to taxable years beginning on or after July 1, 1987.
+‘‘(2) CROSS REFERENCE.— ‘‘For treatment of taxable years which include
+July 1, 1987, see section 15 of the Internal Revenue Code of 1986.’’
+EFFECTIVE DATE OF 1984 AMENDMENT
+Pub. L. 98–369, div. A, title I, § 66(c), July 18, 1984, 98 Stat. 585, as amended by Pub. L. 99–514, § 2, Oct. 22, 1986, 100 Stat. 2095, provided that:
+‘‘(1) IN GENERAL.—The amendments made by this section [amending this section and section 1561 of this title] shall apply to taxable years beginning after December 31, 1983.
+‘‘(2) AMENDMENTS NOT TREATED AS CHANGED IN RATE OF TAX.—The amendments made by this subsection [probably should be ‘‘section’’] shall not be treated as a change in a rate of tax for purposes of section 21 of the Internal Revenue Code of 1986 [formerly I.R.C. 1954].’’
+EFFECTIVE DATE OF 1981 AMENDMENT
+Pub. L. 97–34, title II, § 231(c), Aug. 13, 1981, 95 Stat. 250, provided that: ‘‘The amendments made by sub-
+
+section (a) [amending this section] shall apply to taxable years beginning after December 31, 1981.’’
+EFFECTIVE DATE OF 1978 AMENDMENT
+Pub. L. 95–600, title III, § 301(c), Nov. 6, 1978, 92 Stat. 2824, provided that: ‘‘The amendments made by this section [amending this section and sections 12, 57, 244, 247, 511, 527, 528, 802, 821, 826, 852, 857, 882, 907, 922, 962, 1351, 1551, 1561, 6154, and 6655 of this title] shall apply to taxable years beginning after December 31, 1978.’’
+EFFECTIVE DATE OF 1976 AMENDMENT
+Pub. L. 94–455, title IX, § 901(d), Oct. 4, 1976, 90 Stat. 1607, provided that: ‘‘The amendment made by subsection (a) [amending this section] shall take effect on December 23, 1975. The amendments made by subsection (b) [amending section 821 of this title] shall apply to taxable years ending after December 31, 1974. The amendments made by subsection (c) [amending sections 21, 1561, and 6154 of this title] shall apply to taxable years ending after December 31, 1975.’’
+EFFECTIVE AND TERMINATION DATES OF 1975 AMENDMENT
+Pub. L. 94–164, § 4(e), Dec. 23, 1975, 89 Stat. 975, provided that: ‘‘The amendments made by subsections (b), (c), and (d) [amending this section and sections 21, 962, and 1561 of this title] apply to taxable years beginning after December 31, 1975. The amendment made by subsection (c) [amending this section] ceases to apply for taxable years beginning after December 31, 1976.’’
+Pub. L. 94–12, title III, § 305(b)(1), Mar. 29, 1975, 89 Stat. 45, provided that: ‘‘The amendments made by section 303 [amending this section and sections 12, 962, and 1561 of this title and enacting provisions set out as a note under this section] shall apply to taxable years ending after December 31, 1974. The amendments made by subsections (b) and (c) of such section [amending this section and sections 12, 962, and 1561 of this title and enacting provisions set out as a note under this section] shall cease to apply for taxable years ending after December 31, 1975.’’
+EFFECTIVE DATE OF 1969 AMENDMENT
+Amendment by Pub. L. 91–172 applicable with respect to taxable years beginning after Dec. 31, 1969, see section 401(h)(2) of Pub. L. 91–172, set out as a note under section 1561 of this title.
+EFFECTIVE DATE OF 1966 AMENDMENT
+Pub. L. 89–809, title I, § 104(n), Nov. 13, 1966, 80 Stat. 1563, provided that: ‘‘The amendments made by this section (other than subsection (k)) [enacting section 6683 to this title and amending this section and sections 245, 301, 512, 542, 543, 545, 819, 821, 822, 831, 832, 841, 842, 881, 882, 884, 952, 953, 1249, 1442, and 6016 of this title] shall apply with respect to taxable years beginning after December 31, 1966. The amendment made by subsection (k) [amending section 1248(d)(4) of this title] shall apply with respect to sales or exchanges occurring after December 31, 1966.’’
+EFFECTIVE DATE OF 1964 AMENDMENT
+Amendment by Pub. L. 88–272, except for purposes of section 21 of this title, effective with respect to taxable years beginning after Dec. 31, 1963, see section 131 of Pub. L. 88–272, set out as a note under section 1 of this title.
+EFFECTIVE DATE OF 1960 AMENDMENT
+Amendment by Pub. L. 86–779 applicable with respect to taxable years of real estate investment trusts beginning after Dec. 31, 1960, see section 10(k) of Pub. L. 86–779, set out as an Effective Date note under section 856 of this title.
+ALLOCATION OF 1975 TAXABLE INCOME AMONG COMPONENT MEMBERS OF CONTROLLED GROUP OF CORPORA-
+TIONS
+Pub. L. 94–12, title III, § 303(c)(1), Mar. 29, 1975, 89 Stat. 44, provided in part that: ‘‘In applying subsection (b)(2)
+
+§ 12
+
+TITLE 26—INTERNAL REVENUE CODE
+
+Page 64
+
+of section 11 [former subsec. (b)(2) of this section], the first $25,000 of taxable income and the second $25,000 of taxable income shall each be allocated among the component members of a controlled group of corporations in the same manner as the surtax exemption is allocated.’’
+§ 12. Cross references relating to tax on corporations
+(1) For tax on the unrelated business income of certain charitable and other corporations exempt from tax under this chapter, see section 511.
+(2) For accumulated earnings tax and personal holding company tax, see parts I and II of subchapter G (sec. 531 and following).
+(3) For doubling of tax on corporations of certain foreign countries, see section 891.
+(4) For rate of withholding in case of foreign corporations, see section 1442.
+(5) For alternative minimum tax, see section 55.
+(Aug. 16, 1954, ch. 736, 68A Stat. 11; Pub. L. 88–272, title II, § 234(b)(4), Feb. 26, 1964, 78 Stat. 115; Pub. L. 91–172, title III, § 301(b)(3), Dec. 30, 1969, 83 Stat. 585; Pub. L. 94–12, title III, § 303(c)(2), Mar. 29, 1975, 89 Stat. 44; Pub. L. 95–600, title III, § 301(b)(1), Nov. 6, 1978, 92 Stat. 2820; Pub. L. 98–369, div. A, title IV, § 474(r)(29)(E), July 18, 1984, 98 Stat. 844; Pub. L. 99–514, title VII, § 701(e)(4)(B), Oct. 22, 1986, 100 Stat. 2343; Pub. L. 115–97, title I, §§ 12001(b)(12), 13001(b)(2)(B), Dec. 22, 2017, 131 Stat. 2094, 2096; Pub. L. 117–169, title I, § 10101(a)(4)(D), Aug. 16, 2022, 136 Stat. 1822.)
+Editorial Notes
+AMENDMENTS
+2022—Par. (5). Pub. L. 117–169 added par. (5). 2017—Pars. (4) to (6). Pub. L. 115–97, § 13001(b)(2)(B), redesignated par. (5) as (4) and struck out former pars. (4) and (6) which read as follows: ‘‘(4) For alternative tax in case of capital gains, see section 1201(a). ‘‘(6) For limitation on benefits of graduated rate schedule provided in section 11(b), see section 1551.’’ Par. (7). Pub. L. 115–97, § 12001(b)(12), struck out par. (7) which read as follows: ‘‘For alternative minimum tax, see section 55.’’ 1986—Par. (7). Pub. L. 99–514 amended par. (7) generally, substituting ‘‘alternative minimum tax’’ and ‘‘55’’ for ‘‘minimum tax for tax preferences’’ and ‘‘56’’, respectively. 1984—Pars. (6) to (8). Pub. L. 98–369 redesignated pars. (7) and (8) as (6) and (7), respectively. Former par. (6), which referred to section 1451 for withholding of tax on tax-free covenant bonds, was struck out. 1978—Par. (7). Pub. L. 95–600 substituted ‘‘benefits of graduated rate schedule provided in section 11(b)’’ for ‘‘the $25,000 exemption from surtax provided in section 11(c)’’. 1975—Par. (7). Pub. L. 94–12 substituted ‘‘$50,000’’ for ‘‘$25,000’’ for a limited period. See Effective and Termination Dates of 1975 Amendment note set out below. 1969—Par. (8). Pub. L. 91–172 added par. (8). 1964—Par. (8). Pub. L. 88–272 struck out par. (8) which referred to section 1503 for additional tax for corporations filing consolidated returns.
+Statutory Notes and Related Subsidiaries
+EFFECTIVE DATE OF 2022 AMENDMENT
+Amendment by Pub. L. 117–169 applicable to taxable years beginning after Dec. 31, 2022, see section 10101(f) of Pub. L. 117–169, set out as a note under section 11 of this title.
+EFFECTIVE DATE OF 2017 AMENDMENT
+Amendment by section 12001(b)(12) of Pub. L. 115–97 applicable to taxable years beginning after Dec. 31,
+
+2017, see section 12001(c) of Pub. L. 115–97, set out as a note under section 11 of this title.
+Amendment by section 13001(b)(2)(B) of Pub. L. 115–97 applicable to taxable years beginning after Dec. 31, 2017, see section 13001(c)(1) of Pub. L. 115–97, set out as a note under section 11 of this title.
+EFFECTIVE DATE OF 1986 AMENDMENT
+Amendment by Pub. L. 99–514 applicable to taxable years beginning after Dec. 31, 1986, with certain exceptions and qualifications, see section 701(f) of Pub. L. 99–514, set out as an Effective Date note under section 55 of this title.
+EFFECTIVE DATE OF 1984 AMENDMENT
+Amendment by Pub. L. 98–369 not applicable with respect to obligations issued before Jan. 1, 1984, see section 475(b) of Pub. L. 98–369, set out as a note under section 33 of this title.
+EFFECTIVE DATE OF 1978 AMENDMENT
+Amendment by Pub. L. 95–600 applicable to taxable years beginning after Dec. 31, 1978, see section 301(c) of Pub. L. 95–600, set out as a note under section 11 of this title.
+EFFECTIVE AND TERMINATION DATES OF 1975 AMENDMENT
+Amendment by Pub. L. 94–12 applicable to taxable years ending after Dec. 31, 1974, but to cease to apply for taxable years ending after Dec. 31, 1975, see section 305(b)(1) of Pub. L. 94–12, set out as a note under section 11 of this title.
+EFFECTIVE DATE OF 1969 AMENDMENT
+Amendment by Pub. L. 91–172 applicable to taxable years ending after Dec. 31, 1969, see section 301(c) of Pub. L. 91–172, set out as a note under section 5 of this title.
+EFFECTIVE DATE OF 1964 AMENDMENT
+Amendment by Pub. L. 88–272 applicable to taxable years beginning after Dec. 31, 1963, see section 234(c) of Pub. L. 88–272, set out as a note under section 1503 of this title.
+APPLICABILITY OF CERTAIN AMENDMENTS BY PUBLIC LAW 99–514 IN RELATION TO TREATY OBLIGATIONS OF UNITED STATES
+For applicability of amendment by Pub. L. 99–514 notwithstanding any treaty obligation of the United States in effect on Oct. 22, 1986, see section 1012(aa)(2) of Pub. L. 100–647, set out as a note under section 861 of this title.
+
+PART III—CHANGES IN RATES DURING A TAXABLE YEAR
+
+Sec.
+
+15.
+
+Effect of changes.
+
+Editorial Notes
+AMENDMENTS
+1984—Pub. L. 98–369, div. A, title IV, § 474(b)(3), July 18, 1984, 98 Stat. 830, substituted ‘‘15. Effect of changes’’ for ‘‘21. Effect of changes’’.
+§ 15. Effect of changes
+(a) General rule
+If any rate of tax imposed by this chapter changes, and if the taxable year includes the effective date of the change (unless that date is the first day of the taxable year), then—
+(1) tentative taxes shall be computed by applying the rate for the period before the effec-
+
+

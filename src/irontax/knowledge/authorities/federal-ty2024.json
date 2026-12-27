@@ -3239,7 +3239,12 @@
       "33 Enter the smaller of line 21 or $15,450",
       "45 Tax on all taxable income. Enter the smaller of line 43 or line 44 here and on Form 1041, Schedule G, Part I, line 1a",
       "Skip this part and complete the Schedule D Tax Worksheet in the instructions if: • Either line 18b, column (2), or line 18c, column (2), is more than zero; • Both Form 1041, line 2b(1), and Form 4952, line 4g, are more than zero; or • There are amounts on lines 4e and 4g of Form 4952.",
-      "20 Enter here and enter as a (loss) on Form 1041, line 4 (or Schedule A (Form 990-T), Part I, line 4c, if a trust), the smaller of: a The loss on line 19, column (3); or b $3,000"
+      "20 Enter here and enter as a (loss) on Form 1041, line 4 (or Schedule A (Form 990-T), Part I, line 4c, if a trust), the smaller of: a The loss on line 19, column (3); or b $3,000",
+      "Complete this part only if both lines 18a and 19 are gains, or qualified dividends are included in income in Part I of Form 990-T, and Form 990-T, Part I, line 11, is more than zero.",
+      "Skip this part and complete the Schedule D Tax Worksheet in the instructions if either line 18b, column (2), or line 18c, column (2), is more than zero.",
+      "23 Enter the estate’s or trust’s qualified dividends from Form 1041, line 2b(2) (or enter the qualified dividends included in income in Part I of Form 990-T)",
+      "25 If the estate or trust is filing Form 4952, enter the amount from line 4g; otherwise, enter -0-",
+      "here and on Form 1041, Schedule G, Part I, line 1a (or Form 990-T, Part II, line 2)"
     ],
     "verification": "verified"
   },
@@ -6075,6 +6080,34 @@
       "any net operating loss carryback to the taxable year under section 172"
     ],
     "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo): a carryback is left out, so an NOL carryover is deducted before the 10 percent limit.",
+    "verification": "verified"
+  },
+  {
+    "id": "irc-6033-e-2",
+    "citation": "IRC §6033(e)(2)(A)",
+    "title": "Proxy tax where an organization does not notify members of nondeductible lobbying dues",
+    "type": "statute",
+    "source_id": "usc-26-6033-2023",
+    "locator": "26 U.S.C. §6033(e)(2)(A)",
+    "url": "https://www.govinfo.gov/link/uscode/26/6033?link-type=pdf&year=2023",
+    "excerpts": [
+      "then there is hereby imposed on such organization for such taxable year a tax in an amount equal to the product of the highest rate of tax imposed by section 11 for the taxable year and the aggregate amount not included in such notices by reason of such election or failure."
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo).",
+    "verification": "verified"
+  },
+  {
+    "id": "irc-11-b",
+    "citation": "IRC §11(b)",
+    "title": "Corporate income tax rate",
+    "type": "statute",
+    "source_id": "usc-26-11-2023",
+    "locator": "26 U.S.C. §11(b)",
+    "url": "https://www.govinfo.gov/link/uscode/26/11?link-type=pdf&year=2023",
+    "excerpts": [
+      "The amount of the tax imposed by subsection (a) shall be 21 percent of taxable income."
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo).",
     "verification": "verified"
   }
 ]

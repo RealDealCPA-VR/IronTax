@@ -163,6 +163,53 @@
         "kind": "worked",
         "derivation": "Form 990-T (2025), its instructions and Regulations section 1.512(a)-6(g)-(h). Pre-2018 NOLs (30,000) come off total UBTI before the post-2017 NOLs, allocated among the trades for the greatest use of the post-2017 NOLs (1.512(a)-6(h)(2)); the post-2017 deduction is limited to 80% of taxable income less the pre-2018 deduction (IRC 172(a)(2)(B)). The gift shop's 60,000 carryover is fully usable while its income less pre-2018 NOLs is at least 60,000 / 0.80 = 75,000, so 25,000 of pre-2018 NOL goes to the shop and 5,000 to the parking lot (no carryover). Shop Schedule A line 17 = 60,000, line 18 = 40,000; parking lot line 18 = 50,000. Part I line 1 = 90,000; line 6 = smaller of 30,000 or line 1 = 30,000. Contributions: 10% of UBTI after the NOL deduction (990-T instructions, Appendix B): 10% x (90,000 - 30,000) = 6,000 on line 4. Line 7 = 90,000 - 6,000 - 30,000 = 54,000; specific deduction 1,000; line 11 = 53,000; 21% = 11,130."
       }
+    },
+    {
+      "id": "eo-990t-trust-schedule-d-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "return": "990T",
+      "facts": {
+        "eo_org_type": "trust",
+        "eo_ubti_trades": 20000,
+        "eo_gross_income": 30000,
+        "eo_sd_line22": 8000,
+        "eo_trust_schedule_d": true
+      },
+      "expect": {
+        "values": {
+          "eo_line11": 19000,
+          "eo_sd_line45": 3554,
+          "eo_tax": 3554
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 Instructions for Form 990-T, Part II line 2: a trust eligible for the capital gain rates completes Schedule D (Form 1041) and enters its tax. Part I: line 1 20,000, specific deduction 1,000, line 11 19,000. Schedule D (Form 1041) 2025 Part V: line 21 = 19,000 (Form 990-T Part I line 11); line 22 = 8,000 net gain in Part I; line 26 = 8,000; line 27 = 11,000; line 28 = 3,250, line 29 = 3,250, line 30 = 0; line 31 = 8,000; line 32 = 8,000; line 33 = 15,900; line 34 = 11,000; line 35 = 4,900; line 36 = 4,900; line 37 = 735; line 38 = 8,000; line 39 = 4,900; line 40 = 3,100; line 41 = 620; line 42 = tax on 11,000 from the 2025 Tax Rate Schedule for trusts = 315 + 24% x (11,000 - 3,150) = 2,199; line 43 = 3,554; line 44 = tax on 19,000 = 3,777 + 37% x (19,000 - 15,650) = 5,016.50; line 45 = 3,554 = Form 990-T Part II line 2."
+      }
+    },
+    {
+      "id": "eo-990t-proxy-tax-2025",
+      "category": "simple",
+      "tax_year": 2025,
+      "return": "990T",
+      "facts": {
+        "eo_org_type": "corporation",
+        "eo_ubti_trades": 10000,
+        "eo_gross_income": 15000,
+        "eo_proxy_not_noticed": 20000
+      },
+      "expect": {
+        "values": {
+          "eo_tax": 1890,
+          "eo_p2_line3": 4200,
+          "eo_p2_line7": 6090
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 Instructions for Form 990-T. Part I: line 1 10,000 less the 1,000 specific deduction = line 11 9,000; Part II line 1 = 21% x 9,000 = 1,890. Part II line 3, proxy tax: 21% of the 20,000 of dues not included in the notices = 4,200 (no deductions; section 6033(e)(2)(A) at the section 11(b) rate). Line 7 = 1,890 + 4,200 = 6,090."
+      }
     }
   ]
 }

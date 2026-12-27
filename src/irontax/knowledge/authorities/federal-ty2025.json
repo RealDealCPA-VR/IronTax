@@ -3045,7 +3045,12 @@
       "33 Enter the smaller of line 21 or $15,900",
       "45 Tax on all taxable income. Enter the smaller of line 43 or line 44 here and on Form 1041, Schedule G, Part I, line 1a",
       "Skip this part and complete the Schedule D Tax Worksheet in the instructions if: • Either line 18b, column (2), or line 18c, column (2), is more than zero; • Both Form 1041, line 2b(1), and Form 4952, line 4g, are more than zero; or • There are amounts on lines 4e and 4g of Form 4952.",
-      "20 Enter here and enter as a (loss) on Form 1041, line 4 (or Schedule A (Form 990-T), Part I, line 4c, if a trust), the smaller of: a The loss on line 19, column (3); or b $3,000"
+      "20 Enter here and enter as a (loss) on Form 1041, line 4 (or Schedule A (Form 990-T), Part I, line 4c, if a trust), the smaller of: a The loss on line 19, column (3); or b $3,000",
+      "Complete this part only if both lines 18a and 19 are gains, or qualified dividends are included in income in Part I of Form 990-T, and Form 990-T, Part I, line 11, is more than zero.",
+      "Skip this part and complete the Schedule D Tax Worksheet in the instructions if either line 18b, column (2), or line 18c, column (2), is more than zero.",
+      "23 Enter the estate’s or trust’s qualified dividends from Form 1041, line 2b(2) (or enter the qualified dividends included in income in Part I of Form 990-T)",
+      "25 If the estate or trust is filing Form 4952, enter the amount from line 4g; otherwise, enter -0-",
+      "here and on Form 1041, Schedule G, Part I, line 1a (or Form 990-T, Part II, line 2)"
     ],
     "verification": "verified"
   },
@@ -3700,7 +3705,11 @@
       "In figuring the charitable contributions deduction, if the corporation has an NOL carryover to the tax year, the 10% limit is applied using the taxable income after taking into account any deduction for the NOL.",
       "1. For contributions to organizations described in Instructions for Form 990-T (2025) section 170(b)(1)(A), the amount claimed may not be more than 50% of the UBTI figured without this deduction; and 2. For contributions to other organizations, the amount claimed may not be more than the smaller of: a. 30% of UBTI figured without this deduction; or b. The amount by which 50% of the UBTI is more than the contributions allowed in (1) above.",
       "An increased limitation may be available for cash contributions under section 170(b)(1)(G).",
-      "if the corporation has an NOL carryover to the tax year, the 10% limit is applied using the taxable income after taking into account any deduction for the NOL."
+      "if the corporation has an NOL carryover to the tax year, the 10% limit is applied using the taxable income after taking into account any deduction for the NOL.",
+      "If the trust is eligible for the rates on net capital gains and qualified dividends, complete Schedule D (Form 1041) and enter on Part II, line 2, the tax from Schedule D (Form 1041).",
+      "may need to adjust the amount entered on Schedule D (Form 1041), Part V, line 22, to include only the net gain from Schedule D (Form 1041), line 18a (column 2), or line 19 (column 2), that is included in income on Part I of Form 990-T.",
+      "Figure the proxy tax by multiplying the aggregate amount not included in the notices described earlier by 21%. No deductions are allowed.",
+      "This tax isn’t applicable to section 501(c)(3) organizations."
     ]
   },
   {

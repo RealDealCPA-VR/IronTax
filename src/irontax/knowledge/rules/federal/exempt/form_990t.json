@@ -108,7 +108,7 @@
   },
   {
     "id": "fed.eo.form_990t",
-    "version": "1.1.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Exempt organization business income tax (Form 990-T Parts I-III)",
@@ -128,14 +128,19 @@
       "rp-2025-32-4.01-t5",
       "irc-172-a",
       "reg-1.512a-6-h",
-      "irc-170-b-2-d"
+      "irc-170-b-2-d",
+      "f1041sd-2024",
+      "f1041sd-2025",
+      "f1041sd-2026",
+      "irc-6033-e-2",
+      "irc-11-b"
     ],
     "forms": [
       "Form 990-T Part I lines 1-11",
       "Form 990-T Part II lines 1-7",
       "Form 990-T Part III lines 1e-10"
     ],
-    "notes": "Part I line 1 is the sum of the positive Schedule A line 18 amounts (from the case's `unrelated_trades`, or stated). The charitable deduction is limited to 10% of UBTI for a corporation and to the 50%/30% limits for a trust, both figured on line 3; with an NOL carryover the limit applies to line 1 less the line 6 pre-2018 NOL deduction (post-2017 NOLs are already off line 1, trade by trade, and total UBTI is the trades' UBTI less the charitable deduction and the pre-2018 NOLs, Regulations section 1.512(a)-6(g)(1); IRC 170(b)(2)(D) and the 990-T instructions), it is refused for a 2026 corporation (the 2026 draft instructions state the 10% limit, while the 2026 Form 1120 instructions add a 1% floor: refused until the final 990-T instructions) and for a 2024 trust (the 2024 Instructions for Form 990-T could not be read as text). Pre-2018 NOLs (line 6) alongside post-2017 carryovers are figured from the case's unrelated_trades (allocated among the trades first, Regulations section 1.512(a)-6(h)(2)) and refused when the totals are stated. A corporation pays 21% of line 11; a trust uses the Tax Rate Schedule for Trusts (Schedule D (Form 1041) rates are refused). Proxy tax, other taxes, credits, other amounts due, payments and the penalty are stated totals.",
+    "notes": "Part I line 1 is the sum of the positive Schedule A line 18 amounts (from the case's `unrelated_trades`, or stated). The charitable deduction is limited to 10% of UBTI for a corporation and to the 50%/30% limits for a trust, both figured on line 3; with an NOL carryover the limit applies to line 1 less the line 6 pre-2018 NOL deduction (post-2017 NOLs are already off line 1, trade by trade, and total UBTI is the trades' UBTI less the charitable deduction and the pre-2018 NOLs, Regulations section 1.512(a)-6(g)(1); IRC 170(b)(2)(D) and the 990-T instructions), it is refused for a 2026 corporation (the 2026 draft instructions state the 10% limit, while the 2026 Form 1120 instructions add a 1% floor: refused until the final 990-T instructions) and for a 2024 trust (the 2024 Instructions for Form 990-T could not be read as text) and for a trust that claims the increased limit for cash contributions under section 170(b)(1)(G). Pre-2018 NOLs (line 6) alongside post-2017 carryovers are figured from the case's unrelated_trades (allocated among the trades first, Regulations section 1.512(a)-6(h)(2)) and refused when the totals are stated. A corporation pays 21% of line 11; a trust uses the Tax Rate Schedule for Trusts, or Schedule D (Form 1041) Part V when it has net capital gain or qualified dividends in Part I (line 21 is Part I line 11; the Schedule D Tax Worksheet, for 28% rate or unrecaptured section 1250 gain, is refused). The proxy tax is 21% of the dues not included in the notices (section 6033(e)(2)(A), at the section 11(b) rate), or stated as figured. Other taxes, credits, other amounts due, payments and the penalty are stated totals.",
     "params": {
       "trust_rate_schedule": {
         "authority": [
@@ -255,6 +260,36 @@
           "2025": 1000,
           "2026": 1000
         }
+      },
+      "cg_zero_max": {
+        "authority": [
+          "f1041sd-2024",
+          "f1041sd-2025",
+          "f1041sd-2026",
+          "rp-2023-34-3.03-estates",
+          "rp-2024-40-3.03-estates",
+          "rp-2025-32-4.03-estates"
+        ],
+        "by_year": {
+          "2024": 3150,
+          "2025": 3250,
+          "2026": 3300
+        }
+      },
+      "cg_15_max": {
+        "authority": [
+          "f1041sd-2024",
+          "f1041sd-2025",
+          "f1041sd-2026",
+          "rp-2023-34-3.03-estates",
+          "rp-2024-40-3.03-estates",
+          "rp-2025-32-4.03-estates"
+        ],
+        "by_year": {
+          "2024": 15450,
+          "2025": 15900,
+          "2026": 16250
+        }
       }
     },
     "inputs": {
@@ -308,11 +343,11 @@
         "type": "bool",
         "default": false,
         "assumption": "The trust does not figure its tax on Schedule D (Form 1041)",
-        "description": "A trust with net capital gain or qualified dividends that figures its tax on Schedule D (Form 1041)"
+        "description": "The trust checks the Schedule D (Form 1041) box on Part II line 2 (the tax is figured on Schedule D (Form 1041) Part V whenever eo_sd_line22 or eo_sd_line23 is more than zero)"
       },
       "eo_proxy_tax": {
         "type": "money",
-        "description": "Part II line 3: proxy tax under section 6033(e)(2), as figured",
+        "description": "Part II line 3: proxy tax under section 6033(e)(2), as figured (or give eo_proxy_not_noticed instead)",
         "default": 0,
         "assumption": "No proxy tax"
       },
@@ -351,6 +386,42 @@
         "default": false,
         "assumption": "The NOL carryovers were not figured trade by trade",
         "description": "Set by irontax.ubit: the pre-2018 NOLs were allocated among the case's unrelated trades before their post-2017 NOLs"
+      },
+      "eo_sd_line22": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No net capital gain included in Part I",
+        "description": "Schedule D (Form 1041) Part V line 22 for a trust: the smaller of line 18a or 19 in column (2), counting only the net gain included in income on Form 990-T Part I"
+      },
+      "eo_sd_line23": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified dividends included in Part I",
+        "description": "Schedule D (Form 1041) Part V line 23 for a trust: the qualified dividends included in income in Part I of Form 990-T"
+      },
+      "eo_sd_line25": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Form 4952 election",
+        "description": "Schedule D (Form 1041) Part V line 25: Form 4952 line 4g, if the trust files Form 4952"
+      },
+      "eo_sd_28_or_1250": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No 28% rate gain or unrecaptured section 1250 gain",
+        "description": "Schedule D (Form 1041) lines 18b and 18c, column (2), of a trust: unrecaptured section 1250 gain and 28% rate gain"
+      },
+      "eo_trust_cash_170bg": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The trust does not claim the increased limit for cash contributions under section 170(b)(1)(G)",
+        "description": "A trust claims the increased limit for cash contributions under section 170(b)(1)(G)"
+      },
+      "eo_proxy_not_noticed": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No dues allocable to lobbying or political expenditures were left out of the notices",
+        "description": "Section 6033(e)(2)(A): the aggregate amount of dues allocable to lobbying and political expenditures not included in the notices to members (not for a section 501(c)(3) organization; zero when the tax is waived under section 6033(e)(2)(B))"
       }
     },
     "steps": [
@@ -383,7 +454,7 @@
       },
       {
         "name": "eo_line4",
-        "expr": "0 if eo_contributions + eo_contributions_other == 0 else ((unsupported('the 2026 corporate charitable limit is refused until the final 2026 Instructions for Form 990-T: the draft states the 10% limit, while the 2026 Form 1120 instructions add a 1% floor (TODO 12.19)') if corp_limit_figured == 0 else min(eo_contributions + eo_contributions_other, round_cents(max(0, eo_line1 - eo_line6) * 0.10))) if eo_org_type == 'corporation' else (unsupported('the 2024 trust charitable limit is not figured: the 2024 Instructions for Form 990-T could not be read as text (TODO 13.24)') if trust_limit_figured == 0 else min(eo_contributions, round_cents(max(0, eo_line1 - eo_line6) * 0.50)) + min(eo_contributions_other, round_cents(max(0, eo_line1 - eo_line6) * 0.30), max(0, round_cents(max(0, eo_line1 - eo_line6) * 0.50) - min(eo_contributions, round_cents(max(0, eo_line1 - eo_line6) * 0.50))))))",
+        "expr": "0 if eo_contributions + eo_contributions_other == 0 else ((unsupported('the 2026 corporate charitable limit is refused until the final 2026 Instructions for Form 990-T: the draft states the 10% limit, while the 2026 Form 1120 instructions add a 1% floor (TODO 12.19)') if corp_limit_figured == 0 else min(eo_contributions + eo_contributions_other, round_cents(max(0, eo_line1 - eo_line6) * 0.10))) if eo_org_type == 'corporation' else (unsupported('the increased limit for cash contributions of a trust under section 170(b)(1)(G) is not figured (TODO 13.24)') if eo_trust_cash_170bg else unsupported('the 2024 trust charitable limit is not figured: the 2024 Instructions for Form 990-T could not be read as text (TODO 13.24)') if trust_limit_figured == 0 else min(eo_contributions, round_cents(max(0, eo_line1 - eo_line6) * 0.50)) + min(eo_contributions_other, round_cents(max(0, eo_line1 - eo_line6) * 0.30), max(0, round_cents(max(0, eo_line1 - eo_line6) * 0.50) - min(eo_contributions, round_cents(max(0, eo_line1 - eo_line6) * 0.50))))))",
         "line": "Form 990-T Part I line 4 (corporations 10% of UBTI; trusts 50% and 30%) (the limit applies to UBTI after the NOL deduction)",
         "authority": [
           "p598",
@@ -439,8 +510,80 @@
         ]
       },
       {
+        "name": "eo_sd_line21",
+        "expr": "max(0, eo_line11)",
+        "line": "Schedule D (Form 1041) Part V line 21 (Form 990-T Part I line 11)",
+        "authority": [
+          "f1041sd-2024",
+          "f1041sd-2025",
+          "f1041sd-2026",
+          "i990t-2025",
+          "i990t-2026"
+        ]
+      },
+      {
+        "name": "eo_sd_line26",
+        "expr": "max(0, max(0, eo_sd_line22) + eo_sd_line23 - eo_sd_line25)",
+        "line": "Schedule D (Form 1041) Part V lines 22-26",
+        "authority": [
+          "f1041sd-2024",
+          "f1041sd-2025",
+          "f1041sd-2026"
+        ]
+      },
+      {
+        "name": "eo_sd_line27",
+        "expr": "max(0, eo_sd_line21 - eo_sd_line26)",
+        "line": "Schedule D (Form 1041) Part V line 27",
+        "authority": [
+          "f1041sd-2024",
+          "f1041sd-2025",
+          "f1041sd-2026"
+        ]
+      },
+      {
+        "name": "eo_sd_line30",
+        "expr": "max(0, min(eo_sd_line21, cg_zero_max) - min(eo_sd_line27, min(eo_sd_line21, cg_zero_max)))",
+        "line": "Schedule D (Form 1041) Part V lines 28-30 (0%)",
+        "authority": [
+          "f1041sd-2024",
+          "f1041sd-2025",
+          "f1041sd-2026"
+        ]
+      },
+      {
+        "name": "eo_sd_line36",
+        "expr": "min(eo_sd_line26 - eo_sd_line30, max(0, min(eo_sd_line21, cg_15_max) - (eo_sd_line27 + eo_sd_line30)))",
+        "line": "Schedule D (Form 1041) Part V lines 31-36",
+        "authority": [
+          "f1041sd-2024",
+          "f1041sd-2025",
+          "f1041sd-2026"
+        ]
+      },
+      {
+        "name": "eo_sd_line40",
+        "expr": "max(0, min(eo_sd_line21, eo_sd_line26) - (eo_sd_line30 + eo_sd_line36))",
+        "line": "Schedule D (Form 1041) Part V lines 38-40",
+        "authority": [
+          "f1041sd-2024",
+          "f1041sd-2025",
+          "f1041sd-2026"
+        ]
+      },
+      {
+        "name": "eo_sd_line45",
+        "expr": "0 if eo_org_type != 'trust' or not (eo_trust_schedule_d or eo_sd_line22 > 0 or eo_sd_line23 > 0) else min(round_cents(eo_sd_line36 * 0.15) + round_cents(eo_sd_line40 * 0.20) + round_cents(bracket_tax(eo_sd_line27, trust_rate_schedule)), round_cents(bracket_tax(eo_sd_line21, trust_rate_schedule)))",
+        "line": "Schedule D (Form 1041) Part V lines 37-45 (a trust that figures its tax on Schedule D; zero otherwise)",
+        "authority": [
+          "f1041sd-2024",
+          "f1041sd-2025",
+          "f1041sd-2026"
+        ]
+      },
+      {
         "name": "eo_tax",
-        "expr": "round_cents(eo_line11 * 0.21) if eo_org_type == 'corporation' else (unsupported('a trust that figures its tax on Schedule D (Form 1041) is not figured (TODO 13.24)') if eo_trust_schedule_d else round_cents(bracket_tax(eo_line11, trust_rate_schedule)))",
+        "expr": "round_cents(eo_line11 * 0.21) if eo_org_type == 'corporation' else ((unsupported('a trust with 28% rate gain or unrecaptured section 1250 gain figures its tax on the Schedule D Tax Worksheet, which is not implemented (TODO 13.24)') if eo_sd_28_or_1250 > 0 else eo_sd_line45) if eo_trust_schedule_d or eo_sd_line22 > 0 or eo_sd_line23 > 0 else round_cents(bracket_tax(eo_line11, trust_rate_schedule)))",
         "line": "Form 990-T Part II line 1 (21%) or line 2 (Tax Rate Schedule for Trusts)",
         "authority": [
           "f990t-2024",
@@ -450,12 +593,29 @@
           "i990t-2025",
           "i990t-2026",
           "rp-2023-34-3.01-t5",
-          "rp-2025-32-4.01-t5"
+          "rp-2025-32-4.01-t5",
+          "f1041sd-2024",
+          "f1041sd-2025",
+          "f1041sd-2026"
+        ]
+      },
+      {
+        "name": "eo_p2_line3",
+        "expr": "unsupported('give the proxy tax either as figured (eo_proxy_tax) or as the amount not included in the notices (eo_proxy_not_noticed), not both') if eo_proxy_tax > 0 and eo_proxy_not_noticed > 0 else eo_proxy_tax + round_cents(eo_proxy_not_noticed * 0.21)",
+        "line": "Form 990-T Part II line 3 (21% of the dues not included in the notices; no deductions)",
+        "authority": [
+          "f990t-2024",
+          "f990t-2025",
+          "f990t-2026",
+          "i990t-2025",
+          "i990t-2026",
+          "irc-6033-e-2",
+          "irc-11-b"
         ]
       },
       {
         "name": "eo_p2_line7",
-        "expr": "eo_tax + eo_proxy_tax + eo_other_taxes",
+        "expr": "eo_tax + eo_p2_line3 + eo_other_taxes",
         "line": "Form 990-T Part II line 7",
         "authority": [
           "f990t-2024",
@@ -525,7 +685,9 @@
       "eo_line7",
       "eo_line10",
       "eo_line11",
+      "eo_sd_line45",
       "eo_tax",
+      "eo_p2_line3",
       "eo_p2_line7",
       "eo_p3_line2",
       "eo_p3_line4",
