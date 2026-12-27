@@ -234,13 +234,20 @@ OBJECTIVES = {
 TARGETS = ["total_tax", "refund", "amount_owed"]
 
 
-def _resolver(kb, facts):
+def _resolver(kb, facts, year: int | None = None):
+    """Facts, then input defaults, then (with ``year``) a rule output computed from the facts, so an action can
+    propose an amount a worksheet figures, such as the IRA deduction limit."""
     def resolve(name):
         if name in facts:
             return coerce(kb.registry.inputs.get(name), facts[name].value, name)
         spec = kb.registry.inputs.get(name)
         if spec is not None and spec.has_default:
             return spec.default
+        if year is not None and name in kb.registry.producers:
+            r = Evaluation(kb.registry, year, facts).run([name], guards=False)
+            if name in r.values:
+                return r.values[name]
+            raise Missing(set(r.missing) or {name})
         raise Missing({name})
     return resolve
 
@@ -264,7 +271,7 @@ def plan(case: dict, kb: KnowledgeBase | None = None, objective: str = "minimize
         return PlanResult(objective, year, _summ(base), [], [{"actions": ["baseline"], "reason":
                           "baseline cannot be computed: " + _why(base)}], pending)
 
-    resolve = _resolver(kb, facts)
+    resolve = _resolver(kb, facts, year)
     applicable, rejected = [], []
     for a in actions:
         if not (a.years[0] <= year <= a.years[1]):
@@ -310,9 +317,11 @@ def plan(case: dict, kb: KnowledgeBase | None = None, objective: str = "minimize
                 continue
             g = Graph()
             new_facts = dict(facts)
+            sets: dict[str, dict] = {}
             for a in combo:
                 for f, e in a.effects.items():
-                    new_facts[f] = Fact(e.evaluate(_resolver(kb, new_facts)), "assumption", f"proposed: {a.title}")
+                    new_facts[f] = Fact(e.evaluate(_resolver(kb, new_facts, year)), "assumption", f"proposed: {a.title}")
+                    sets.setdefault(a.id, {})[f] = new_facts[f].value
             for a in combo:
                 g.propose(a.id, {"title": a.title, "due": dues[a.id][0]}, [x for x in a.after if x in ids])
             r = Evaluation(kb.registry, year, new_facts).run(TARGETS)
@@ -327,7 +336,8 @@ def plan(case: dict, kb: KnowledgeBase | None = None, objective: str = "minimize
             order = g.order()
             by_id = {a.id: a for a in combo}
             candidates.append({
-                "actions": [{**by_id[i].summary(), "due": dues[i][0], "due_note": dues[i][1]} for i in order],
+                "actions": [{**by_id[i].summary(), "sets": to_jsonable(sets.get(i, {})), "due": dues[i][0],
+                             "due_note": dues[i][1]} for i in order],
                 "result": _summ(r),
                 "change": r.values["total_tax"] - base.values["total_tax"],
                 "complexity": sum(a.complexity for a in combo),

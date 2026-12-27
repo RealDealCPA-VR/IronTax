@@ -33,9 +33,9 @@ can't do something, it says so. It does not guess.
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
 | Benchmark cases (expected values from outside the engine) | **416 / 416**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **774 / 774**, 0 unverified |
-| Official source snapshots, hash-checked | **462** |
-| Tests | **1,423** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Authority excerpts verified against stored sources | **776 / 776**, 0 unverified |
+| Official source snapshots, hash-checked | **464** |
+| Tests | **1,428** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -80,7 +80,9 @@ re-computation that the result must survive, the elections the client could make
 * **Backward (planning):** an objective → permitted elections and actions, each simulated by the
   engine, ranked, and always reported as **proposed**, never as done. Steps are ordered by
   prerequisites and deadlines. Filing due dates come from the case's `calendar`, never guessed,
-  and a step whose deadline has passed (`as_of`) is rejected.
+  and a step whose deadline has passed (`as_of`) is rejected. Retirement actions (2024-2026) propose the
+  deductible traditional IRA contribution (yours and your spouse's) and the maximum SEP-IRA contribution
+  from the Pub. 560 worksheet, with the amount each sets.
 
 A language model is **optional** and kept on a short leash. It can propose facts (its quotes are checked
 against the case text), point to issues in the catalog and raise reviewer questions. It never

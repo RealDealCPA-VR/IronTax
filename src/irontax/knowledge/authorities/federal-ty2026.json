@@ -1563,7 +1563,9 @@
       "$8,000 for 2026 and $8,500 for 2027.",
       "generally $4,000 for 2026 and 2027.",
       "$11,250 for 2026 and $11,750 for 2027 ($5,250 for 2026 and 2027 for SIMPLE plans).",
-      "Multiply $360,000 by your plan contribution rate (not the reduced rate)"
+      "Multiply $360,000 by your plan contribution rate (not the reduced rate)",
+      "by the due date (including extensions) of your tax return for the year.",
+      "can’t exceed the lesser of 25% of the employee’s compensation"
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."

@@ -1543,7 +1543,9 @@
       "Multiply $350,000 by your plan contribution rate (not the reduced rate)",
       "Don't enter more than $23,500",
       "$7,500 for 2025 and $8,000 for 2026.",
-      "for SIMPLE plans is generally $3,500 for 2025"
+      "for SIMPLE plans is generally $3,500 for 2025",
+      "by the due date (including extensions) of your tax return for the year.",
+      "can't exceed the lesser of 25% of the employee's compensation"
     ],
     "verification": "verified"
   },

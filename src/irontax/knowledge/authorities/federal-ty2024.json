@@ -1698,7 +1698,9 @@
       "is $16,000 for 2024 and increases to $16,500 for 2025.",
       "$7,500 for 2024 and 2025. The catch-up contribution limit for SIMPLE plans is generally $3,500 for 2024 and 2025.",
       "Multiply $345,000 by your plan contribution rate (not the reduced rate)",
-      "Don't enter more than $23,000"
+      "Don't enter more than $23,000",
+      "by the due date (including extensions) of your tax return for the year.",
+      "can't exceed the lesser of 25% of the employee's compensation"
     ],
     "verification": "verified"
   },
@@ -6010,6 +6012,35 @@
       "Form 8275 is used by taxpayers and tax return preparers to disclose items or positions, except those taken contrary to a regulation, that are not otherwise adequately disclosed on a tax return to avoid certain penalties.",
       "If you are disclosing a position taken contrary to a regulation, use Form 8275-R, Regulation Disclosure Statement, instead of Form 8275."
     ],
+    "verification": "verified"
+  },
+  {
+    "id": "irc-219-f-3",
+    "citation": "IRC §219(f)(3)",
+    "title": "Time when IRA contributions are deemed made",
+    "type": "statute",
+    "source_id": "usc-26-219-2023",
+    "locator": "26 U.S.C. §219(f)(3)",
+    "url": "https://www.govinfo.gov/link/uscode/26/219?link-type=pdf&year=2023",
+    "excerpts": [
+      "a taxpayer shall be deemed to have made a contribution to an individual retirement plan on the last day of the preceding taxable year if the contribution is made on account of such taxable year and is made not later than the time prescribed by law for filing the return for such taxable year (not including extensions thereof)."
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo).",
+    "verification": "verified"
+  },
+  {
+    "id": "irc-404-h-1",
+    "citation": "IRC §404(h)(1)(B)-(C)",
+    "title": "Simplified employee pensions: time contributions are treated as made; 25 percent limit",
+    "type": "statute",
+    "source_id": "usc-26-404-2023",
+    "locator": "26 U.S.C. §404(h)(1)(B), (C)",
+    "url": "https://www.govinfo.gov/link/uscode/26/404?link-type=pdf&year=2023",
+    "excerpts": [
+      "Contributions shall be treated for purposes of this subsection as if they were made for a taxable year if such contributions are made on account of such taxable year and are made not later than the time prescribed by law for filing the return for such taxable year (including extensions thereof).",
+      "The amount deductible in a taxable year for a simplified employee pension shall not exceed 25 percent of the compensation paid to the employees"
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo).",
     "verification": "verified"
   }
 ]

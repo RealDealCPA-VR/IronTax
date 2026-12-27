@@ -145,7 +145,16 @@ Global acceptance rules (apply to every task):
 - [x] 9.3 Bounded search over action combinations; each candidate is simulated by the engine
 - [x] 9.4 Ranking by tax result, complexity, documented risk, cost, compliance burden; infeasible or impermissible candidates are reported with the reason, never ranked
 - [x] 9.5 Order-of-operations and timing (deadlines relative to the tax year; prerequisites)
-- [ ] 9.6 Retirement-contribution actions (SEP-IRA, traditional IRA) — needs Pub 560 / Notice snapshots and the deduction worksheets
+- [x] 9.6 Retirement-contribution actions (SEP-IRA, traditional IRA) — needs Pub 560 / Notice snapshots and the deduction worksheets
+  (Done 2026-12-27: planning actions contribute-traditional-ira, contribute-spousal-ira and contribute-sep-ira for
+  2024-2026.
+  - The IRA actions propose the smaller of IRA Deduction Worksheet line 7a (7b) and line 10, due by the return due date
+    without extensions (IRC 219(f)(3)).
+  - The SEP action sets a 25% plan rate and the Pub. 560 worksheet step 21 maximum, due by the due date with
+    extensions (IRC 404(h)(1)(B), Pub. 560).
+  - The planner resolves a rule output from the facts when an action names one (outputs ira_line7a, ira_line7b,
+    ira_line10, sep_step21). Facts the worksheets need, such as plan coverage, are asked for, never assumed.
+  - Contributions for eligible employees are not modeled (noted on the action).)
 - [ ] 9.7 Entity-structure actions (S election, partnership) — needs the entity slices (Phase 13)
 
 ## Phase 10 — LLM layer (optional, pluggable)
@@ -955,6 +964,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (IRA and SEP planning actions, 9.6):** three actions; planner resolves rule outputs.
+  Gate: 1,428 tests pass; bench 416/416 (90 source-proven, 326 hand-worked); 166 rules, 776 authorities, 464 snapshots.
 - **2026-12-27 (Circular 230 position checklist, 6.5 part 1):** positions, four policies, four authority records.
   Gate: 1,423 tests, bench 416/416 (90 source-proven, 326 hand-worked), 166 rules, 774 authorities, 462 snapshots.
 - **2026-12-27 (`irontax knowledge mine`, 11.4):** recurring research questions proposed as draft-rule skeletons.

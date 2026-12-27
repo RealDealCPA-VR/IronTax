@@ -6,43 +6,294 @@
     "kind": "calculation",
     "title": "IRA distributions and pensions and annuities (Form 1040 lines 4a-5b)",
     "jurisdiction": "US",
-    "years": [2024, 2026],
-    "authorities": ["f1040-2024-retirement", "f1040-2025-retirement", "f1040-2026-retirement", "i1040gi-2024-smw", "i1040gi-2025-smw", "i1040gi-2026-smw"],
-    "forms": ["Form 1040, lines 4a-5b", "Form 1099-R", "Simplified Method Worksheet"],
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1040-2024-retirement",
+      "f1040-2025-retirement",
+      "f1040-2026-retirement",
+      "i1040gi-2024-smw",
+      "i1040gi-2025-smw",
+      "i1040gi-2026-smw"
+    ],
+    "forms": [
+      "Form 1040, lines 4a-5b",
+      "Form 1099-R",
+      "Simplified Method Worksheet"
+    ],
     "notes": "The IRA taxable amount is the preparer's (Form 1099-R box 2a, less rollovers and qualified charitable distributions) unless there is a Form 8606, which fed.ind.form_8606 computes. A pension or annuity with after-tax contributions is figured on the Simplified Method Worksheet (lines 1-11, Tables 1 and 2) when it is the only payment on line 5a; the General Rule (Pub. 939) and several partially taxable pensions abstain.",
     "inputs": {
-      "ira_distributions": {"type": "money", "description": "Form 1040 line 4a: IRA distributions (Form 1099-R box 1 from IRAs)", "default": 0, "assumption": "No IRA distributions (Form 1040 line 4a)"},
-      "ira_taxable_amount": {"type": "money", "description": "Form 1040 line 4b: taxable amount of the IRA distributions (box 2a, less rollovers and qualified charitable distributions). Not asked when there is a Form 8606, which IronTax computes"},
-      "pensions_annuities": {"type": "money", "description": "Form 1040 line 5a: pensions and annuities (Form 1099-R box 1 from plans other than IRAs)", "default": 0, "assumption": "No pension or annuity payments (Form 1040 line 5a)"},
-      "pensions_taxable_amount": {"type": "money", "description": "Form 1040 line 5b: taxable amount of the pensions and annuities (box 2a, less rollovers). Not asked when IronTax figures it on the Simplified Method Worksheet"},
-      "pension_after_tax_contributions": {"type": "bool", "default": false, "assumption": "No after-tax contributions to the pension or annuity (no Simplified Method)", "description": "The pension or annuity has after-tax contributions you recover tax-free (cost in the plan; Simplified Method Worksheet or General Rule)"},
-      "pension_simplified_method": {"type": "bool", "description": "You must use the Simplified Method: your annuity starting date was after July 1, 1986 and you used it last year, or it was after November 18, 1996 and the payments are from a qualified plan or tax-sheltered annuity and you were under 75 (or guaranteed payments were for fewer than 5 years). No means the General Rule (Pub. 939)"},
-      "pension_other_payments": {"type": "bool", "default": false, "assumption": "Line 5a is this one annuity (no other pension, annuity or rollover on line 5a)", "description": "Line 5a also includes other pensions, annuities or rollovers besides the annuity with after-tax contributions"},
-      "sm_completed_last_year": {"type": "bool", "description": "You completed the Simplified Method Worksheet for this annuity last year (line 3 is skipped and last year's line 4 is used)"},
-      "sm_prior_line4": {"type": "money", "description": "Line 4 of last year's Simplified Method Worksheet (the monthly tax-free amount)"},
-      "sm_cost": {"type": "money", "description": "Simplified Method Worksheet line 2: your cost in the plan at the annuity starting date (Form 1099-R box 9b), including any death benefit exclusion for a death before August 21, 1996"},
-      "sm_table": {"type": "enum", "values": ["table1_before_nov_19_1996", "table1_after_nov_18_1996", "table2_joint_after_1997"], "description": "Which table line 3 uses: table1_before_nov_19_1996 or table1_after_nov_18_1996 by annuity starting date, or table2_joint_after_1997 when the starting date was after 1997 and the payments are for your life and your beneficiary's"},
-      "sm_age": {"type": "count", "description": "Age at the annuity starting date (the retiree's age; for Table 2, the combined ages of you and your beneficiary)"},
-      "sm_months": {"type": "count", "description": "Number of months for which this year's payments were made (line 5)"},
-      "sm_start_before_1987": {"type": "bool", "default": false, "assumption": "The annuity starting date was after 1986", "description": "Your annuity starting date was before 1987 (lines 6 and 7 are skipped)"},
-      "sm_recovered_after_1986": {"type": "money", "description": "Simplified Method Worksheet line 6: the amount recovered tax free in years after 1986 (last year's line 10); 0 in the first year"}
+      "ira_distributions": {
+        "type": "money",
+        "description": "Form 1040 line 4a: IRA distributions (Form 1099-R box 1 from IRAs)",
+        "default": 0,
+        "assumption": "No IRA distributions (Form 1040 line 4a)"
+      },
+      "ira_taxable_amount": {
+        "type": "money",
+        "description": "Form 1040 line 4b: taxable amount of the IRA distributions (box 2a, less rollovers and qualified charitable distributions). Not asked when there is a Form 8606, which IronTax computes"
+      },
+      "pensions_annuities": {
+        "type": "money",
+        "description": "Form 1040 line 5a: pensions and annuities (Form 1099-R box 1 from plans other than IRAs)",
+        "default": 0,
+        "assumption": "No pension or annuity payments (Form 1040 line 5a)"
+      },
+      "pensions_taxable_amount": {
+        "type": "money",
+        "description": "Form 1040 line 5b: taxable amount of the pensions and annuities (box 2a, less rollovers). Not asked when IronTax figures it on the Simplified Method Worksheet"
+      },
+      "pension_after_tax_contributions": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No after-tax contributions to the pension or annuity (no Simplified Method)",
+        "description": "The pension or annuity has after-tax contributions you recover tax-free (cost in the plan; Simplified Method Worksheet or General Rule)"
+      },
+      "pension_simplified_method": {
+        "type": "bool",
+        "description": "You must use the Simplified Method: your annuity starting date was after July 1, 1986 and you used it last year, or it was after November 18, 1996 and the payments are from a qualified plan or tax-sheltered annuity and you were under 75 (or guaranteed payments were for fewer than 5 years). No means the General Rule (Pub. 939)"
+      },
+      "pension_other_payments": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Line 5a is this one annuity (no other pension, annuity or rollover on line 5a)",
+        "description": "Line 5a also includes other pensions, annuities or rollovers besides the annuity with after-tax contributions"
+      },
+      "sm_completed_last_year": {
+        "type": "bool",
+        "description": "You completed the Simplified Method Worksheet for this annuity last year (line 3 is skipped and last year's line 4 is used)"
+      },
+      "sm_prior_line4": {
+        "type": "money",
+        "description": "Line 4 of last year's Simplified Method Worksheet (the monthly tax-free amount)"
+      },
+      "sm_cost": {
+        "type": "money",
+        "description": "Simplified Method Worksheet line 2: your cost in the plan at the annuity starting date (Form 1099-R box 9b), including any death benefit exclusion for a death before August 21, 1996"
+      },
+      "sm_table": {
+        "type": "enum",
+        "values": [
+          "table1_before_nov_19_1996",
+          "table1_after_nov_18_1996",
+          "table2_joint_after_1997"
+        ],
+        "description": "Which table line 3 uses: table1_before_nov_19_1996 or table1_after_nov_18_1996 by annuity starting date, or table2_joint_after_1997 when the starting date was after 1997 and the payments are for your life and your beneficiary's"
+      },
+      "sm_age": {
+        "type": "count",
+        "description": "Age at the annuity starting date (the retiree's age; for Table 2, the combined ages of you and your beneficiary)"
+      },
+      "sm_months": {
+        "type": "count",
+        "description": "Number of months for which this year's payments were made (line 5)"
+      },
+      "sm_start_before_1987": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The annuity starting date was after 1986",
+        "description": "Your annuity starting date was before 1987 (lines 6 and 7 are skipped)"
+      },
+      "sm_recovered_after_1986": {
+        "type": "money",
+        "description": "Simplified Method Worksheet line 6: the amount recovered tax free in years after 1986 (last year's line 10); 0 in the first year"
+      }
     },
     "steps": [
-      {"name": "line_4b", "expr": "(form_8606_taxable if ira_basis_form_8606 else ira_taxable_amount) if ira_distributions > 0 else 0", "line": "Form 1040, line 4b (Form 8606 lines 15c, 18 and 25c when there is a Form 8606)", "authority": ["f1040-2024-retirement", "f1040-2025-retirement", "f1040-2026-retirement"]},
-      {"name": "sm_questions", "expr": "every(pension_simplified_method or True, pension_other_payments or True, sm_start_before_1987 or True, sm_completed_last_year or True, sm_months >= 0, (sm_prior_line4 >= 0) if sm_completed_last_year else every(sm_table != '', sm_age >= 0), (sm_cost >= 0) if not (sm_completed_last_year and sm_start_before_1987) else True, (sm_recovered_after_1986 >= 0) if not sm_start_before_1987 else True)", "line": "Simplified Method Worksheet: the facts it needs, asked together", "authority": ["i1040gi-2024-smw", "i1040gi-2025-smw", "i1040gi-2026-smw"]},
-      {"name": "sm_supported", "expr": "unsupported('The General Rule (Pub. 939) for a pension or annuity with after-tax contributions is not implemented') if not pension_simplified_method else (unsupported('Several pensions, annuities or rollovers on line 5a with after-tax contributions in one of them: figure the taxable part of each separately') if pension_other_payments else True)", "line": "Simplified Method: when it applies; more than one pension or annuity", "authority": ["i1040gi-2024-smw", "i1040gi-2025-smw", "i1040gi-2026-smw"]},
-      {"name": "sm_line3", "expr": "sm_numbers[sm_table][('110_or_under' if sm_age <= 110 else ('111_120' if sm_age <= 120 else ('121_130' if sm_age <= 130 else ('131_140' if sm_age <= 140 else '141_or_older')))) if sm_table == 'table2_joint_after_1997' else ('55_or_under' if sm_age <= 55 else ('56_60' if sm_age <= 60 else ('61_65' if sm_age <= 65 else ('66_70' if sm_age <= 70 else '71_or_older'))))]", "line": "Simplified Method Worksheet, line 3 (Table 1 or Table 2)", "authority": ["i1040gi-2024-smw", "i1040gi-2025-smw", "i1040gi-2026-smw"]},
-      {"name": "sm_line4", "expr": "sm_prior_line4 if sm_completed_last_year else round_cents(sm_cost / sm_line3)", "line": "Simplified Method Worksheet, line 4 (last year's line 4 if you completed it last year)", "authority": ["i1040gi-2024-smw", "i1040gi-2025-smw", "i1040gi-2026-smw"]},
-      {"name": "sm_line5", "expr": "unsupported('More than 12 months of payments in one year') if sm_months > 12 else round_cents(sm_line4 * sm_months)", "line": "Simplified Method Worksheet, line 5", "authority": ["i1040gi-2024-smw", "i1040gi-2025-smw", "i1040gi-2026-smw"]},
-      {"name": "sm_line8", "expr": "sm_line5 if sm_start_before_1987 else min(sm_line5, max(0, sm_cost - sm_recovered_after_1986))", "line": "Simplified Method Worksheet, lines 6-8", "authority": ["i1040gi-2024-smw", "i1040gi-2025-smw", "i1040gi-2026-smw"]},
-      {"name": "simplified_method_taxable", "expr": "max(0, pensions_annuities - sm_line8) if sm_supported and sm_questions else 0", "line": "Simplified Method Worksheet, line 9", "authority": ["i1040gi-2024-smw", "i1040gi-2025-smw", "i1040gi-2026-smw"]},
-      {"name": "simplified_method_line10", "expr": "0 if sm_start_before_1987 else sm_recovered_after_1986 + sm_line8", "line": "Simplified Method Worksheet, line 10 (recovered tax free through this year; line 6 next year)", "authority": ["i1040gi-2024-smw", "i1040gi-2025-smw", "i1040gi-2026-smw"]},
-      {"name": "line_5b", "expr": "(simplified_method_taxable if pension_after_tax_contributions else pensions_taxable_amount) if pensions_annuities > 0 else 0", "line": "Form 1040, line 5b (Simplified Method Worksheet line 9 when there are after-tax contributions)", "authority": ["f1040-2024-retirement", "f1040-2025-retirement", "f1040-2026-retirement"]},
-      {"name": "retirement_taxable", "expr": "line_4b + line_5b", "line": "Form 1040, lines 4b and 5b"}
+      {
+        "name": "line_4b",
+        "expr": "(form_8606_taxable if ira_basis_form_8606 else ira_taxable_amount) if ira_distributions > 0 else 0",
+        "line": "Form 1040, line 4b (Form 8606 lines 15c, 18 and 25c when there is a Form 8606)",
+        "authority": [
+          "f1040-2024-retirement",
+          "f1040-2025-retirement",
+          "f1040-2026-retirement"
+        ]
+      },
+      {
+        "name": "sm_questions",
+        "expr": "every(pension_simplified_method or True, pension_other_payments or True, sm_start_before_1987 or True, sm_completed_last_year or True, sm_months >= 0, (sm_prior_line4 >= 0) if sm_completed_last_year else every(sm_table != '', sm_age >= 0), (sm_cost >= 0) if not (sm_completed_last_year and sm_start_before_1987) else True, (sm_recovered_after_1986 >= 0) if not sm_start_before_1987 else True)",
+        "line": "Simplified Method Worksheet: the facts it needs, asked together",
+        "authority": [
+          "i1040gi-2024-smw",
+          "i1040gi-2025-smw",
+          "i1040gi-2026-smw"
+        ]
+      },
+      {
+        "name": "sm_supported",
+        "expr": "unsupported('The General Rule (Pub. 939) for a pension or annuity with after-tax contributions is not implemented') if not pension_simplified_method else (unsupported('Several pensions, annuities or rollovers on line 5a with after-tax contributions in one of them: figure the taxable part of each separately') if pension_other_payments else True)",
+        "line": "Simplified Method: when it applies; more than one pension or annuity",
+        "authority": [
+          "i1040gi-2024-smw",
+          "i1040gi-2025-smw",
+          "i1040gi-2026-smw"
+        ]
+      },
+      {
+        "name": "sm_line3",
+        "expr": "sm_numbers[sm_table][('110_or_under' if sm_age <= 110 else ('111_120' if sm_age <= 120 else ('121_130' if sm_age <= 130 else ('131_140' if sm_age <= 140 else '141_or_older')))) if sm_table == 'table2_joint_after_1997' else ('55_or_under' if sm_age <= 55 else ('56_60' if sm_age <= 60 else ('61_65' if sm_age <= 65 else ('66_70' if sm_age <= 70 else '71_or_older'))))]",
+        "line": "Simplified Method Worksheet, line 3 (Table 1 or Table 2)",
+        "authority": [
+          "i1040gi-2024-smw",
+          "i1040gi-2025-smw",
+          "i1040gi-2026-smw"
+        ]
+      },
+      {
+        "name": "sm_line4",
+        "expr": "sm_prior_line4 if sm_completed_last_year else round_cents(sm_cost / sm_line3)",
+        "line": "Simplified Method Worksheet, line 4 (last year's line 4 if you completed it last year)",
+        "authority": [
+          "i1040gi-2024-smw",
+          "i1040gi-2025-smw",
+          "i1040gi-2026-smw"
+        ]
+      },
+      {
+        "name": "sm_line5",
+        "expr": "unsupported('More than 12 months of payments in one year') if sm_months > 12 else round_cents(sm_line4 * sm_months)",
+        "line": "Simplified Method Worksheet, line 5",
+        "authority": [
+          "i1040gi-2024-smw",
+          "i1040gi-2025-smw",
+          "i1040gi-2026-smw"
+        ]
+      },
+      {
+        "name": "sm_line8",
+        "expr": "sm_line5 if sm_start_before_1987 else min(sm_line5, max(0, sm_cost - sm_recovered_after_1986))",
+        "line": "Simplified Method Worksheet, lines 6-8",
+        "authority": [
+          "i1040gi-2024-smw",
+          "i1040gi-2025-smw",
+          "i1040gi-2026-smw"
+        ]
+      },
+      {
+        "name": "simplified_method_taxable",
+        "expr": "max(0, pensions_annuities - sm_line8) if sm_supported and sm_questions else 0",
+        "line": "Simplified Method Worksheet, line 9",
+        "authority": [
+          "i1040gi-2024-smw",
+          "i1040gi-2025-smw",
+          "i1040gi-2026-smw"
+        ]
+      },
+      {
+        "name": "simplified_method_line10",
+        "expr": "0 if sm_start_before_1987 else sm_recovered_after_1986 + sm_line8",
+        "line": "Simplified Method Worksheet, line 10 (recovered tax free through this year; line 6 next year)",
+        "authority": [
+          "i1040gi-2024-smw",
+          "i1040gi-2025-smw",
+          "i1040gi-2026-smw"
+        ]
+      },
+      {
+        "name": "line_5b",
+        "expr": "(simplified_method_taxable if pension_after_tax_contributions else pensions_taxable_amount) if pensions_annuities > 0 else 0",
+        "line": "Form 1040, line 5b (Simplified Method Worksheet line 9 when there are after-tax contributions)",
+        "authority": [
+          "f1040-2024-retirement",
+          "f1040-2025-retirement",
+          "f1040-2026-retirement"
+        ]
+      },
+      {
+        "name": "retirement_taxable",
+        "expr": "line_4b + line_5b",
+        "line": "Form 1040, lines 4b and 5b"
+      }
     ],
-    "outputs": ["line_4b", "line_5b", "retirement_taxable", "simplified_method_taxable", "simplified_method_line10"],
+    "outputs": [
+      "line_4b",
+      "line_5b",
+      "retirement_taxable",
+      "simplified_method_taxable",
+      "simplified_method_line10"
+    ],
     "params": {
-      "sm_numbers": {"authority": ["i1040gi-2024-smw", "i1040gi-2025-smw", "i1040gi-2026-smw"], "by_year": {"2024": {"table1_before_nov_19_1996": {"55_or_under": 300, "56_60": 260, "61_65": 240, "66_70": 170, "71_or_older": 120}, "table1_after_nov_18_1996": {"55_or_under": 360, "56_60": 310, "61_65": 260, "66_70": 210, "71_or_older": 160}, "table2_joint_after_1997": {"110_or_under": 410, "111_120": 360, "121_130": 310, "131_140": 260, "141_or_older": 210}}, "2025": {"table1_before_nov_19_1996": {"55_or_under": 300, "56_60": 260, "61_65": 240, "66_70": 170, "71_or_older": 120}, "table1_after_nov_18_1996": {"55_or_under": 360, "56_60": 310, "61_65": 260, "66_70": 210, "71_or_older": 160}, "table2_joint_after_1997": {"110_or_under": 410, "111_120": 360, "121_130": 310, "131_140": 260, "141_or_older": 210}}, "2026": {"table1_before_nov_19_1996": {"55_or_under": 300, "56_60": 260, "61_65": 240, "66_70": 170, "71_or_older": 120}, "table1_after_nov_18_1996": {"55_or_under": 360, "56_60": 310, "61_65": 260, "66_70": 210, "71_or_older": 160}, "table2_joint_after_1997": {"110_or_under": 410, "111_120": 360, "121_130": 310, "131_140": 260, "141_or_older": 210}}}}
+      "sm_numbers": {
+        "authority": [
+          "i1040gi-2024-smw",
+          "i1040gi-2025-smw",
+          "i1040gi-2026-smw"
+        ],
+        "by_year": {
+          "2024": {
+            "table1_before_nov_19_1996": {
+              "55_or_under": 300,
+              "56_60": 260,
+              "61_65": 240,
+              "66_70": 170,
+              "71_or_older": 120
+            },
+            "table1_after_nov_18_1996": {
+              "55_or_under": 360,
+              "56_60": 310,
+              "61_65": 260,
+              "66_70": 210,
+              "71_or_older": 160
+            },
+            "table2_joint_after_1997": {
+              "110_or_under": 410,
+              "111_120": 360,
+              "121_130": 310,
+              "131_140": 260,
+              "141_or_older": 210
+            }
+          },
+          "2025": {
+            "table1_before_nov_19_1996": {
+              "55_or_under": 300,
+              "56_60": 260,
+              "61_65": 240,
+              "66_70": 170,
+              "71_or_older": 120
+            },
+            "table1_after_nov_18_1996": {
+              "55_or_under": 360,
+              "56_60": 310,
+              "61_65": 260,
+              "66_70": 210,
+              "71_or_older": 160
+            },
+            "table2_joint_after_1997": {
+              "110_or_under": 410,
+              "111_120": 360,
+              "121_130": 310,
+              "131_140": 260,
+              "141_or_older": 210
+            }
+          },
+          "2026": {
+            "table1_before_nov_19_1996": {
+              "55_or_under": 300,
+              "56_60": 260,
+              "61_65": 240,
+              "66_70": 170,
+              "71_or_older": 120
+            },
+            "table1_after_nov_18_1996": {
+              "55_or_under": 360,
+              "56_60": 310,
+              "61_65": 260,
+              "66_70": 210,
+              "71_or_older": 160
+            },
+            "table2_joint_after_1997": {
+              "110_or_under": 410,
+              "111_120": 360,
+              "121_130": 310,
+              "131_140": 260,
+              "141_or_older": 210
+            }
+          }
+        }
+      }
     }
   },
   {
@@ -52,84 +303,501 @@
     "kind": "calculation",
     "title": "Additional taxes on IRAs and other tax-favored accounts (Form 5329 Parts I-XI)",
     "jurisdiction": "US",
-    "years": [2024, 2026],
-    "authorities": ["f5329-2024", "f5329-2025", "f5329-2026", "i5329-2024", "i5329-2025", "i5329-2026", "f1040s2-2024-5329", "f1040s2-2025-5329", "f1040s2-2026-5329", "f5329-2024-other", "f5329-2025-other", "f5329-2026-other", "f1040s2-2026-20", "f5329-2026-trump"],
-    "forms": ["Form 5329, Parts I-XI (Parts X and XI from 2026)", "Schedule 2 (Form 1040), line 8 (2026: lines 5 and 18)"],
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f5329-2024",
+      "f5329-2025",
+      "f5329-2026",
+      "i5329-2024",
+      "i5329-2025",
+      "i5329-2026",
+      "f1040s2-2024-5329",
+      "f1040s2-2025-5329",
+      "f1040s2-2026-5329",
+      "f5329-2024-other",
+      "f5329-2025-other",
+      "f5329-2026-other",
+      "f1040s2-2026-20",
+      "f5329-2026-trump"
+    ],
+    "forms": [
+      "Form 5329, Parts I-XI (Parts X and XI from 2026)",
+      "Schedule 2 (Form 1040), line 8 (2026: lines 5 and 18)"
+    ],
     "notes": "Line 1 and the exception amount on line 2 are the preparer's (Form 1099-R code 1 and the instructions' exception list). The waiver amounts are the reasonable-cause amounts requested on the dotted lines next to 54a and 54b. Parts II-VIII are not computed (fed.ind.guard.form_5329_other_parts).",
     "inputs": {
-      "early_distributions": {"type": "money", "description": "Form 5329 line 1: early distributions includible in income (before age 59 1/2)", "default": 0, "assumption": "No early distributions from retirement plans (Form 5329 line 1)"},
-      "early_distribution_exceptions": {"type": "money", "description": "Form 5329 line 2: early distributions on line 1 that meet an exception to the additional tax", "default": 0, "assumption": "No exception amount on Form 5329 line 2"},
-      "early_simple_ira_first_2_years": {"type": "money", "description": "Part of Form 5329 line 3 from a SIMPLE IRA within 2 years of first participating (code S): taxed at 25%", "default": 0, "assumption": "No SIMPLE IRA distribution within the first 2 years of participation"},
-      "rmd_required_corrected": {"type": "money", "description": "Form 5329 line 52a: minimum required distribution from plans whose shortfall was fully distributed in the correction window", "default": 0, "assumption": "No minimum required distribution shortfall corrected in the correction window (Form 5329 line 52a)"},
-      "rmd_distributed_corrected": {"type": "money", "description": "Form 5329 line 53a: amount distributed from those plans", "default": 0, "assumption": "Nothing on Form 5329 line 53a"},
-      "rmd_required_other": {"type": "money", "description": "Form 5329 line 52b: minimum required distribution from all other plans", "default": 0, "assumption": "No other minimum required distribution (Form 5329 line 52b)"},
-      "rmd_distributed_other": {"type": "money", "description": "Form 5329 line 53b: amount distributed from all other plans", "default": 0, "assumption": "Nothing on Form 5329 line 53b"},
-      "rmd_waiver_requested": {"type": "money", "description": "Shortfall you ask the IRS to waive for reasonable cause (\"RC\" next to line 54a and/or 54b; taken from the 54a shortfall first)", "default": 0, "assumption": "No reasonable-cause waiver requested on Form 5329 Part IX"},
-      "f5329_part2": {"type": "bool", "default": false, "assumption": "No Coverdell ESA, QTP or ABLE account distribution included in income (Form 5329 Part II)", "description": "You included in income a distribution from a Coverdell ESA, a qualified tuition program (QTP) or an ABLE account (Form 5329 Part II)"},
-      "f5329_line5": {"type": "money", "description": "Form 5329 line 5: distributions included in income from a Coverdell ESA, a QTP or an ABLE account"},
-      "f5329_line6": {"type": "money", "default": 0, "assumption": "None of the Form 5329 line 5 distributions meets an exception to the additional tax", "description": "Form 5329 line 6: distributions on line 5 that are not subject to the additional tax (see instructions)"},
-      "f5329_part3": {"type": "bool", "default": false, "assumption": "No excess contributions to traditional IRAs, now or carried from last year's Form 5329", "description": "You contributed more to your traditional IRAs (including SEP and SIMPLE IRAs) than is allowable, or last year's Form 5329 shows excess contributions to them"},
-      "f5329_line9": {"type": "money", "default": 0, "assumption": "No excess contributions to traditional IRAs carried from last year's Form 5329", "description": "Form 5329 line 9: excess contributions to traditional IRAs from last year's Form 5329 (line 16)"},
-      "f5329_line10": {"type": "money", "default": 0, "assumption": "Contributions to traditional IRAs for the year were not less than the maximum allowable (Form 5329 line 10 is 0)", "description": "Form 5329 line 10: if your contributions to traditional IRAs for the year are less than the maximum allowable, the difference (see instructions)"},
-      "f5329_line11": {"type": "money", "default": 0, "assumption": "Nothing on Form 5329 line 11", "description": "Form 5329 line 11: traditional IRA distributions included in income that reduce prior excess contributions (see instructions)"},
-      "f5329_line12": {"type": "money", "default": 0, "assumption": "Nothing on Form 5329 line 12", "description": "Form 5329 line 12: distributions of prior-year excess contributions to traditional IRAs (see instructions)"},
-      "f5329_line15": {"type": "money", "description": "Form 5329 line 15: excess contributions to traditional IRAs for the year (see instructions)"},
-      "f5329_trad_value": {"type": "money", "description": "Value of your traditional IRAs on December 31, including contributions for the year made in the next year"},
-      "f5329_part4": {"type": "bool", "default": false, "assumption": "No excess contributions to Roth IRAs, now or carried from last year's Form 5329", "description": "You contributed more to your Roth IRAs than is allowable, or last year's Form 5329 shows excess contributions to them"},
-      "f5329_line18": {"type": "money", "default": 0, "assumption": "No excess contributions to Roth IRAs carried from last year's Form 5329", "description": "Form 5329 line 18: excess contributions to Roth IRAs from last year's Form 5329 (line 24)"},
-      "f5329_line19": {"type": "money", "default": 0, "assumption": "Contributions to Roth IRAs for the year were not less than the maximum allowable (Form 5329 line 19 is 0)", "description": "Form 5329 line 19: if your contributions to Roth IRAs for the year are less than the maximum allowable, the difference (see instructions)"},
-      "f5329_line20": {"type": "money", "default": 0, "assumption": "Nothing on Form 5329 line 20", "description": "Form 5329 line 20: distributions from your Roth IRAs (see instructions)"},
-      "f5329_line23": {"type": "money", "description": "Form 5329 line 23: excess contributions to Roth IRAs for the year (see instructions)"},
-      "f5329_roth_value": {"type": "money", "description": "Value of your Roth IRAs on December 31, including contributions for the year made in the next year"},
-      "f5329_part5": {"type": "bool", "default": false, "assumption": "No excess contributions to Coverdell ESAs, now or carried from last year's Form 5329", "description": "You contributed more to your Coverdell ESAs than is allowable, or last year's Form 5329 shows excess contributions to them"},
-      "f5329_line26": {"type": "money", "default": 0, "assumption": "No excess contributions to Coverdell ESAs carried from last year's Form 5329", "description": "Form 5329 line 26: excess contributions to Coverdell ESAs from last year's Form 5329 (line 32)"},
-      "f5329_line27": {"type": "money", "default": 0, "assumption": "Contributions to Coverdell ESAs for the year were not less than the maximum allowable (Form 5329 line 27 is 0)", "description": "Form 5329 line 27: if your contributions to Coverdell ESAs for the year are less than the maximum allowable, the difference (see instructions)"},
-      "f5329_line28": {"type": "money", "default": 0, "assumption": "Nothing on Form 5329 line 28", "description": "Form 5329 line 28: distributions from your Coverdell ESAs (see instructions)"},
-      "f5329_line31": {"type": "money", "description": "Form 5329 line 31: excess contributions to Coverdell ESAs for the year (see instructions)"},
-      "f5329_coverdell_value": {"type": "money", "description": "Value of your Coverdell ESAs on December 31, including contributions for the year made in the next year"},
-      "f5329_part6": {"type": "bool", "default": false, "assumption": "No excess contributions to Archer MSAs, now or carried from last year's Form 5329", "description": "You contributed more to your Archer MSAs than is allowable, or last year's Form 5329 shows excess contributions to them"},
-      "f5329_line34": {"type": "money", "default": 0, "assumption": "No excess contributions to Archer MSAs carried from last year's Form 5329", "description": "Form 5329 line 34: excess contributions to Archer MSAs from last year's Form 5329 (line 40)"},
-      "f5329_line35": {"type": "money", "default": 0, "assumption": "Contributions to Archer MSAs for the year were not less than the maximum allowable (Form 5329 line 35 is 0)", "description": "Form 5329 line 35: if your contributions to Archer MSAs for the year are less than the maximum allowable, the difference (see instructions)"},
-      "f5329_line36": {"type": "money", "default": 0, "assumption": "Nothing on Form 5329 line 36", "description": "Form 5329 line 36: distributions from your Archer MSAs (Form 8853 line 8)"},
-      "f5329_line39": {"type": "money", "description": "Form 5329 line 39: excess contributions to Archer MSAs for the year (see instructions)"},
-      "f5329_archer_value": {"type": "money", "description": "Value of your Archer MSAs on December 31, including contributions for the year made in the next year"},
-      "f5329_part7": {"type": "bool", "default": false, "assumption": "No excess contributions to HSAs, now or carried from last year's Form 5329", "description": "You contributed more to your HSAs than is allowable, or last year's Form 5329 shows excess contributions to them"},
-      "f5329_line42": {"type": "money", "default": 0, "assumption": "No excess contributions to HSAs carried from last year's Form 5329", "description": "Form 5329 line 42: excess contributions to HSAs from last year's Form 5329 (line 48)"},
-      "f5329_line43": {"type": "money", "default": 0, "assumption": "Contributions to HSAs for the year were not less than the maximum allowable (Form 5329 line 43 is 0)", "description": "Form 5329 line 43: if your contributions to HSAs for the year are less than the maximum allowable, the difference (see instructions)"},
-      "f5329_line44": {"type": "money", "default": 0, "assumption": "Nothing on Form 5329 line 44", "description": "Form 5329 line 44: distributions from your HSAs (Form 8889 line 16)"},
-      "f5329_line47": {"type": "money", "description": "Form 5329 line 47: excess contributions to HSAs for the year (see instructions)"},
-      "f5329_hsa_value": {"type": "money", "description": "Value of your HSAs on December 31, including contributions for the year made in the next year"},
-      "f5329_part8": {"type": "bool", "default": false, "assumption": "No excess contributions to an ABLE account (Form 5329 Part VIII)", "description": "Contributions to your ABLE account for the year were more than is allowable (Form 5329 Part VIII)"},
-      "f5329_line50": {"type": "money", "description": "Form 5329 line 50: excess contributions to your ABLE account for the year (see instructions)"},
-      "f5329_able_value": {"type": "money", "description": "Value of your ABLE account on December 31"},
-      "trump_account_excess": {"type": "bool", "default": false, "assumption": "No excess contributions to a Trump account (Form 5329 Part X)", "description": "Contributions to a Trump account for a beneficiary under 18 at the end of the year, other than exempt contributions, were more than allowed (Form 5329 Part X, from 2026)"},
-      "f5329_line56": {"type": "money", "default": 0, "assumption": "No Trump account excess contributions from the prior year (zero for 2026, the first year)", "description": "Form 5329 line 56: total Trump account excess contributions for the prior year"},
-      "f5329_line57": {"type": "money", "description": "Form 5329 line 57: Trump account excess contributions made during the year (see instructions)"},
-      "f5329_line59": {"type": "money", "default": 0, "assumption": "No distributions of Trump account excess contributions under section 530A(d)(5)", "description": "Form 5329 line 59: distributions of excess contributions (not including earnings) under section 530A(d)(5)"},
-      "f5329_line62": {"type": "money", "default": 0, "assumption": "No earnings on distributed Trump account excess contributions (Form 1099-R box 7d)", "description": "Form 5329 line 62: earnings attributable to the excess contributions distributed from a Trump account (Form 1099-R box 7d)"}
+      "early_distributions": {
+        "type": "money",
+        "description": "Form 5329 line 1: early distributions includible in income (before age 59 1/2)",
+        "default": 0,
+        "assumption": "No early distributions from retirement plans (Form 5329 line 1)"
+      },
+      "early_distribution_exceptions": {
+        "type": "money",
+        "description": "Form 5329 line 2: early distributions on line 1 that meet an exception to the additional tax",
+        "default": 0,
+        "assumption": "No exception amount on Form 5329 line 2"
+      },
+      "early_simple_ira_first_2_years": {
+        "type": "money",
+        "description": "Part of Form 5329 line 3 from a SIMPLE IRA within 2 years of first participating (code S): taxed at 25%",
+        "default": 0,
+        "assumption": "No SIMPLE IRA distribution within the first 2 years of participation"
+      },
+      "rmd_required_corrected": {
+        "type": "money",
+        "description": "Form 5329 line 52a: minimum required distribution from plans whose shortfall was fully distributed in the correction window",
+        "default": 0,
+        "assumption": "No minimum required distribution shortfall corrected in the correction window (Form 5329 line 52a)"
+      },
+      "rmd_distributed_corrected": {
+        "type": "money",
+        "description": "Form 5329 line 53a: amount distributed from those plans",
+        "default": 0,
+        "assumption": "Nothing on Form 5329 line 53a"
+      },
+      "rmd_required_other": {
+        "type": "money",
+        "description": "Form 5329 line 52b: minimum required distribution from all other plans",
+        "default": 0,
+        "assumption": "No other minimum required distribution (Form 5329 line 52b)"
+      },
+      "rmd_distributed_other": {
+        "type": "money",
+        "description": "Form 5329 line 53b: amount distributed from all other plans",
+        "default": 0,
+        "assumption": "Nothing on Form 5329 line 53b"
+      },
+      "rmd_waiver_requested": {
+        "type": "money",
+        "description": "Shortfall you ask the IRS to waive for reasonable cause (\"RC\" next to line 54a and/or 54b; taken from the 54a shortfall first)",
+        "default": 0,
+        "assumption": "No reasonable-cause waiver requested on Form 5329 Part IX"
+      },
+      "f5329_part2": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No Coverdell ESA, QTP or ABLE account distribution included in income (Form 5329 Part II)",
+        "description": "You included in income a distribution from a Coverdell ESA, a qualified tuition program (QTP) or an ABLE account (Form 5329 Part II)"
+      },
+      "f5329_line5": {
+        "type": "money",
+        "description": "Form 5329 line 5: distributions included in income from a Coverdell ESA, a QTP or an ABLE account"
+      },
+      "f5329_line6": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None of the Form 5329 line 5 distributions meets an exception to the additional tax",
+        "description": "Form 5329 line 6: distributions on line 5 that are not subject to the additional tax (see instructions)"
+      },
+      "f5329_part3": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No excess contributions to traditional IRAs, now or carried from last year's Form 5329",
+        "description": "You contributed more to your traditional IRAs (including SEP and SIMPLE IRAs) than is allowable, or last year's Form 5329 shows excess contributions to them"
+      },
+      "f5329_line9": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No excess contributions to traditional IRAs carried from last year's Form 5329",
+        "description": "Form 5329 line 9: excess contributions to traditional IRAs from last year's Form 5329 (line 16)"
+      },
+      "f5329_line10": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Contributions to traditional IRAs for the year were not less than the maximum allowable (Form 5329 line 10 is 0)",
+        "description": "Form 5329 line 10: if your contributions to traditional IRAs for the year are less than the maximum allowable, the difference (see instructions)"
+      },
+      "f5329_line11": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing on Form 5329 line 11",
+        "description": "Form 5329 line 11: traditional IRA distributions included in income that reduce prior excess contributions (see instructions)"
+      },
+      "f5329_line12": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing on Form 5329 line 12",
+        "description": "Form 5329 line 12: distributions of prior-year excess contributions to traditional IRAs (see instructions)"
+      },
+      "f5329_line15": {
+        "type": "money",
+        "description": "Form 5329 line 15: excess contributions to traditional IRAs for the year (see instructions)"
+      },
+      "f5329_trad_value": {
+        "type": "money",
+        "description": "Value of your traditional IRAs on December 31, including contributions for the year made in the next year"
+      },
+      "f5329_part4": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No excess contributions to Roth IRAs, now or carried from last year's Form 5329",
+        "description": "You contributed more to your Roth IRAs than is allowable, or last year's Form 5329 shows excess contributions to them"
+      },
+      "f5329_line18": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No excess contributions to Roth IRAs carried from last year's Form 5329",
+        "description": "Form 5329 line 18: excess contributions to Roth IRAs from last year's Form 5329 (line 24)"
+      },
+      "f5329_line19": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Contributions to Roth IRAs for the year were not less than the maximum allowable (Form 5329 line 19 is 0)",
+        "description": "Form 5329 line 19: if your contributions to Roth IRAs for the year are less than the maximum allowable, the difference (see instructions)"
+      },
+      "f5329_line20": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing on Form 5329 line 20",
+        "description": "Form 5329 line 20: distributions from your Roth IRAs (see instructions)"
+      },
+      "f5329_line23": {
+        "type": "money",
+        "description": "Form 5329 line 23: excess contributions to Roth IRAs for the year (see instructions)"
+      },
+      "f5329_roth_value": {
+        "type": "money",
+        "description": "Value of your Roth IRAs on December 31, including contributions for the year made in the next year"
+      },
+      "f5329_part5": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No excess contributions to Coverdell ESAs, now or carried from last year's Form 5329",
+        "description": "You contributed more to your Coverdell ESAs than is allowable, or last year's Form 5329 shows excess contributions to them"
+      },
+      "f5329_line26": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No excess contributions to Coverdell ESAs carried from last year's Form 5329",
+        "description": "Form 5329 line 26: excess contributions to Coverdell ESAs from last year's Form 5329 (line 32)"
+      },
+      "f5329_line27": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Contributions to Coverdell ESAs for the year were not less than the maximum allowable (Form 5329 line 27 is 0)",
+        "description": "Form 5329 line 27: if your contributions to Coverdell ESAs for the year are less than the maximum allowable, the difference (see instructions)"
+      },
+      "f5329_line28": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing on Form 5329 line 28",
+        "description": "Form 5329 line 28: distributions from your Coverdell ESAs (see instructions)"
+      },
+      "f5329_line31": {
+        "type": "money",
+        "description": "Form 5329 line 31: excess contributions to Coverdell ESAs for the year (see instructions)"
+      },
+      "f5329_coverdell_value": {
+        "type": "money",
+        "description": "Value of your Coverdell ESAs on December 31, including contributions for the year made in the next year"
+      },
+      "f5329_part6": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No excess contributions to Archer MSAs, now or carried from last year's Form 5329",
+        "description": "You contributed more to your Archer MSAs than is allowable, or last year's Form 5329 shows excess contributions to them"
+      },
+      "f5329_line34": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No excess contributions to Archer MSAs carried from last year's Form 5329",
+        "description": "Form 5329 line 34: excess contributions to Archer MSAs from last year's Form 5329 (line 40)"
+      },
+      "f5329_line35": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Contributions to Archer MSAs for the year were not less than the maximum allowable (Form 5329 line 35 is 0)",
+        "description": "Form 5329 line 35: if your contributions to Archer MSAs for the year are less than the maximum allowable, the difference (see instructions)"
+      },
+      "f5329_line36": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing on Form 5329 line 36",
+        "description": "Form 5329 line 36: distributions from your Archer MSAs (Form 8853 line 8)"
+      },
+      "f5329_line39": {
+        "type": "money",
+        "description": "Form 5329 line 39: excess contributions to Archer MSAs for the year (see instructions)"
+      },
+      "f5329_archer_value": {
+        "type": "money",
+        "description": "Value of your Archer MSAs on December 31, including contributions for the year made in the next year"
+      },
+      "f5329_part7": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No excess contributions to HSAs, now or carried from last year's Form 5329",
+        "description": "You contributed more to your HSAs than is allowable, or last year's Form 5329 shows excess contributions to them"
+      },
+      "f5329_line42": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No excess contributions to HSAs carried from last year's Form 5329",
+        "description": "Form 5329 line 42: excess contributions to HSAs from last year's Form 5329 (line 48)"
+      },
+      "f5329_line43": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Contributions to HSAs for the year were not less than the maximum allowable (Form 5329 line 43 is 0)",
+        "description": "Form 5329 line 43: if your contributions to HSAs for the year are less than the maximum allowable, the difference (see instructions)"
+      },
+      "f5329_line44": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing on Form 5329 line 44",
+        "description": "Form 5329 line 44: distributions from your HSAs (Form 8889 line 16)"
+      },
+      "f5329_line47": {
+        "type": "money",
+        "description": "Form 5329 line 47: excess contributions to HSAs for the year (see instructions)"
+      },
+      "f5329_hsa_value": {
+        "type": "money",
+        "description": "Value of your HSAs on December 31, including contributions for the year made in the next year"
+      },
+      "f5329_part8": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No excess contributions to an ABLE account (Form 5329 Part VIII)",
+        "description": "Contributions to your ABLE account for the year were more than is allowable (Form 5329 Part VIII)"
+      },
+      "f5329_line50": {
+        "type": "money",
+        "description": "Form 5329 line 50: excess contributions to your ABLE account for the year (see instructions)"
+      },
+      "f5329_able_value": {
+        "type": "money",
+        "description": "Value of your ABLE account on December 31"
+      },
+      "trump_account_excess": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No excess contributions to a Trump account (Form 5329 Part X)",
+        "description": "Contributions to a Trump account for a beneficiary under 18 at the end of the year, other than exempt contributions, were more than allowed (Form 5329 Part X, from 2026)"
+      },
+      "f5329_line56": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Trump account excess contributions from the prior year (zero for 2026, the first year)",
+        "description": "Form 5329 line 56: total Trump account excess contributions for the prior year"
+      },
+      "f5329_line57": {
+        "type": "money",
+        "description": "Form 5329 line 57: Trump account excess contributions made during the year (see instructions)"
+      },
+      "f5329_line59": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No distributions of Trump account excess contributions under section 530A(d)(5)",
+        "description": "Form 5329 line 59: distributions of excess contributions (not including earnings) under section 530A(d)(5)"
+      },
+      "f5329_line62": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No earnings on distributed Trump account excess contributions (Form 1099-R box 7d)",
+        "description": "Form 5329 line 62: earnings attributable to the excess contributions distributed from a Trump account (Form 1099-R box 7d)"
+      }
     },
     "steps": [
-      {"name": "f5329_line3", "expr": "max(0, early_distributions - early_distribution_exceptions)", "line": "Form 5329, line 3", "authority": ["f5329-2024", "f5329-2025", "f5329-2026"]},
-      {"name": "f5329_line4", "expr": "round_cents((f5329_line3 - min(early_simple_ira_first_2_years, f5329_line3)) * 0.10 + min(early_simple_ira_first_2_years, f5329_line3) * 0.25)", "line": "Form 5329, line 4", "authority": ["f5329-2024", "f5329-2025", "f5329-2026", "i5329-2024", "i5329-2025", "i5329-2026"]},
-      {"name": "f5329_shortfall_a", "expr": "max(0, rmd_required_corrected - rmd_distributed_corrected)", "line": "Form 5329, line 54a (before the waiver)"},
-      {"name": "f5329_shortfall_b", "expr": "max(0, rmd_required_other - rmd_distributed_other)", "line": "Form 5329, line 54b (before the waiver)"},
-      {"name": "f5329_line54a", "expr": "round_cents(max(0, f5329_shortfall_a - rmd_waiver_requested) * 0.10)", "line": "Form 5329, line 54a", "authority": ["f5329-2024", "f5329-2025", "f5329-2026", "i5329-2024", "i5329-2025", "i5329-2026"]},
-      {"name": "f5329_line54b", "expr": "round_cents(max(0, f5329_shortfall_b - max(0, rmd_waiver_requested - f5329_shortfall_a)) * 0.25)", "line": "Form 5329, line 54b", "authority": ["f5329-2024", "f5329-2025", "f5329-2026", "i5329-2024", "i5329-2025", "i5329-2026"]},
-      {"name": "f5329_line8", "expr": "0 if not f5329_part2 else round_cents(max(0, f5329_line5 - f5329_line6) * 0.10)", "line": "Form 5329, lines 5-8 (Schedule 2 line 8; 2026: line 5)", "authority": ["f5329-2024-other", "f5329-2025-other", "f5329-2026-other"]},
-      {"name": "f5329_line17", "expr": "0 if not f5329_part3 else round_cents(min(max(0, f5329_line9 - (f5329_line10 + f5329_line11 + f5329_line12)) + f5329_line15, max(0, f5329_trad_value)) * 0.06)", "line": "Form 5329, lines 9-17 (Schedule 2 line 8; 2026: line 18)", "authority": ["f5329-2024-other", "f5329-2025-other", "f5329-2026-other"]},
-      {"name": "f5329_line25", "expr": "0 if not f5329_part4 else round_cents(min(max(0, f5329_line18 - (f5329_line19 + f5329_line20)) + f5329_line23, max(0, f5329_roth_value)) * 0.06)", "line": "Form 5329, lines 18-25 (Schedule 2 line 8; 2026: line 18)", "authority": ["f5329-2024-other", "f5329-2025-other", "f5329-2026-other"]},
-      {"name": "f5329_line33", "expr": "0 if not f5329_part5 else round_cents(min(max(0, f5329_line26 - (f5329_line27 + f5329_line28)) + f5329_line31, max(0, f5329_coverdell_value)) * 0.06)", "line": "Form 5329, lines 26-33 (Schedule 2 line 8; 2026: line 18)", "authority": ["f5329-2024-other", "f5329-2025-other", "f5329-2026-other"]},
-      {"name": "f5329_line41", "expr": "0 if not f5329_part6 else round_cents(min(max(0, f5329_line34 - (f5329_line35 + f5329_line36)) + f5329_line39, max(0, f5329_archer_value)) * 0.06)", "line": "Form 5329, lines 34-41 (Schedule 2 line 8; 2026: line 18)", "authority": ["f5329-2024-other", "f5329-2025-other", "f5329-2026-other"]},
-      {"name": "f5329_line49", "expr": "0 if not f5329_part7 else round_cents(min(max(0, f5329_line42 - (f5329_line43 + f5329_line44)) + f5329_line47, max(0, f5329_hsa_value)) * 0.06)", "line": "Form 5329, lines 42-49 (Schedule 2 line 8; 2026: line 18)", "authority": ["f5329-2024-other", "f5329-2025-other", "f5329-2026-other"]},
-      {"name": "f5329_line51", "expr": "0 if not f5329_part8 else round_cents(min(f5329_line50, max(0, f5329_able_value)) * 0.06)", "line": "Form 5329, lines 50-51 (Schedule 2 line 8; 2026: line 18)", "authority": ["f5329-2024-other", "f5329-2025-other", "f5329-2026-other"]},
-      {"name": "f5329_line61", "expr": "0 if not form_has_part_x else (round_cents(max(0, f5329_line56 + f5329_line57 - f5329_line59) * 0.06) if trump_account_excess else 0)", "line": "Form 5329, lines 56-61 (2026: Schedule 2 line 18)", "authority": ["f5329-2024", "f5329-2025", "f5329-2026-trump"]},
-      {"name": "f5329_line63", "expr": "0 if not form_has_part_x else f5329_line62", "line": "Form 5329, lines 62-63 (2026: Schedule 2 line 5)", "authority": ["f5329-2024", "f5329-2025", "f5329-2026-trump"]},
-      {"name": "f5329_excess_contribution_tax", "expr": "f5329_line17 + f5329_line25 + f5329_line33 + f5329_line41 + f5329_line49 + f5329_line51 + f5329_line61", "line": "Form 5329, lines 17, 25, 33, 41, 49, 51 and 61 (2026: Schedule 2 line 18)", "authority": ["f5329-2024-other", "f5329-2025-other", "f5329-2026-other"]},
-      {"name": "retirement_additional_tax", "expr": "f5329_line4 + f5329_line8 + f5329_line63 + f5329_excess_contribution_tax + f5329_line54a + f5329_line54b", "line": "Form 5329, lines 4, 8, 17, 25, 33, 41, 49, 51, 55, 61 and 63; Schedule 2, line 8 (2026: lines 4, 8 and 63 on line 5, the rest on line 18)", "authority": ["f5329-2024", "f5329-2025", "f5329-2026", "f1040s2-2024-5329", "f1040s2-2025-5329", "f1040s2-2026-5329"]}
+      {
+        "name": "f5329_line3",
+        "expr": "max(0, early_distributions - early_distribution_exceptions)",
+        "line": "Form 5329, line 3",
+        "authority": [
+          "f5329-2024",
+          "f5329-2025",
+          "f5329-2026"
+        ]
+      },
+      {
+        "name": "f5329_line4",
+        "expr": "round_cents((f5329_line3 - min(early_simple_ira_first_2_years, f5329_line3)) * 0.10 + min(early_simple_ira_first_2_years, f5329_line3) * 0.25)",
+        "line": "Form 5329, line 4",
+        "authority": [
+          "f5329-2024",
+          "f5329-2025",
+          "f5329-2026",
+          "i5329-2024",
+          "i5329-2025",
+          "i5329-2026"
+        ]
+      },
+      {
+        "name": "f5329_shortfall_a",
+        "expr": "max(0, rmd_required_corrected - rmd_distributed_corrected)",
+        "line": "Form 5329, line 54a (before the waiver)"
+      },
+      {
+        "name": "f5329_shortfall_b",
+        "expr": "max(0, rmd_required_other - rmd_distributed_other)",
+        "line": "Form 5329, line 54b (before the waiver)"
+      },
+      {
+        "name": "f5329_line54a",
+        "expr": "round_cents(max(0, f5329_shortfall_a - rmd_waiver_requested) * 0.10)",
+        "line": "Form 5329, line 54a",
+        "authority": [
+          "f5329-2024",
+          "f5329-2025",
+          "f5329-2026",
+          "i5329-2024",
+          "i5329-2025",
+          "i5329-2026"
+        ]
+      },
+      {
+        "name": "f5329_line54b",
+        "expr": "round_cents(max(0, f5329_shortfall_b - max(0, rmd_waiver_requested - f5329_shortfall_a)) * 0.25)",
+        "line": "Form 5329, line 54b",
+        "authority": [
+          "f5329-2024",
+          "f5329-2025",
+          "f5329-2026",
+          "i5329-2024",
+          "i5329-2025",
+          "i5329-2026"
+        ]
+      },
+      {
+        "name": "f5329_line8",
+        "expr": "0 if not f5329_part2 else round_cents(max(0, f5329_line5 - f5329_line6) * 0.10)",
+        "line": "Form 5329, lines 5-8 (Schedule 2 line 8; 2026: line 5)",
+        "authority": [
+          "f5329-2024-other",
+          "f5329-2025-other",
+          "f5329-2026-other"
+        ]
+      },
+      {
+        "name": "f5329_line17",
+        "expr": "0 if not f5329_part3 else round_cents(min(max(0, f5329_line9 - (f5329_line10 + f5329_line11 + f5329_line12)) + f5329_line15, max(0, f5329_trad_value)) * 0.06)",
+        "line": "Form 5329, lines 9-17 (Schedule 2 line 8; 2026: line 18)",
+        "authority": [
+          "f5329-2024-other",
+          "f5329-2025-other",
+          "f5329-2026-other"
+        ]
+      },
+      {
+        "name": "f5329_line25",
+        "expr": "0 if not f5329_part4 else round_cents(min(max(0, f5329_line18 - (f5329_line19 + f5329_line20)) + f5329_line23, max(0, f5329_roth_value)) * 0.06)",
+        "line": "Form 5329, lines 18-25 (Schedule 2 line 8; 2026: line 18)",
+        "authority": [
+          "f5329-2024-other",
+          "f5329-2025-other",
+          "f5329-2026-other"
+        ]
+      },
+      {
+        "name": "f5329_line33",
+        "expr": "0 if not f5329_part5 else round_cents(min(max(0, f5329_line26 - (f5329_line27 + f5329_line28)) + f5329_line31, max(0, f5329_coverdell_value)) * 0.06)",
+        "line": "Form 5329, lines 26-33 (Schedule 2 line 8; 2026: line 18)",
+        "authority": [
+          "f5329-2024-other",
+          "f5329-2025-other",
+          "f5329-2026-other"
+        ]
+      },
+      {
+        "name": "f5329_line41",
+        "expr": "0 if not f5329_part6 else round_cents(min(max(0, f5329_line34 - (f5329_line35 + f5329_line36)) + f5329_line39, max(0, f5329_archer_value)) * 0.06)",
+        "line": "Form 5329, lines 34-41 (Schedule 2 line 8; 2026: line 18)",
+        "authority": [
+          "f5329-2024-other",
+          "f5329-2025-other",
+          "f5329-2026-other"
+        ]
+      },
+      {
+        "name": "f5329_line49",
+        "expr": "0 if not f5329_part7 else round_cents(min(max(0, f5329_line42 - (f5329_line43 + f5329_line44)) + f5329_line47, max(0, f5329_hsa_value)) * 0.06)",
+        "line": "Form 5329, lines 42-49 (Schedule 2 line 8; 2026: line 18)",
+        "authority": [
+          "f5329-2024-other",
+          "f5329-2025-other",
+          "f5329-2026-other"
+        ]
+      },
+      {
+        "name": "f5329_line51",
+        "expr": "0 if not f5329_part8 else round_cents(min(f5329_line50, max(0, f5329_able_value)) * 0.06)",
+        "line": "Form 5329, lines 50-51 (Schedule 2 line 8; 2026: line 18)",
+        "authority": [
+          "f5329-2024-other",
+          "f5329-2025-other",
+          "f5329-2026-other"
+        ]
+      },
+      {
+        "name": "f5329_line61",
+        "expr": "0 if not form_has_part_x else (round_cents(max(0, f5329_line56 + f5329_line57 - f5329_line59) * 0.06) if trump_account_excess else 0)",
+        "line": "Form 5329, lines 56-61 (2026: Schedule 2 line 18)",
+        "authority": [
+          "f5329-2024",
+          "f5329-2025",
+          "f5329-2026-trump"
+        ]
+      },
+      {
+        "name": "f5329_line63",
+        "expr": "0 if not form_has_part_x else f5329_line62",
+        "line": "Form 5329, lines 62-63 (2026: Schedule 2 line 5)",
+        "authority": [
+          "f5329-2024",
+          "f5329-2025",
+          "f5329-2026-trump"
+        ]
+      },
+      {
+        "name": "f5329_excess_contribution_tax",
+        "expr": "f5329_line17 + f5329_line25 + f5329_line33 + f5329_line41 + f5329_line49 + f5329_line51 + f5329_line61",
+        "line": "Form 5329, lines 17, 25, 33, 41, 49, 51 and 61 (2026: Schedule 2 line 18)",
+        "authority": [
+          "f5329-2024-other",
+          "f5329-2025-other",
+          "f5329-2026-other"
+        ]
+      },
+      {
+        "name": "retirement_additional_tax",
+        "expr": "f5329_line4 + f5329_line8 + f5329_line63 + f5329_excess_contribution_tax + f5329_line54a + f5329_line54b",
+        "line": "Form 5329, lines 4, 8, 17, 25, 33, 41, 49, 51, 55, 61 and 63; Schedule 2, line 8 (2026: lines 4, 8 and 63 on line 5, the rest on line 18)",
+        "authority": [
+          "f5329-2024",
+          "f5329-2025",
+          "f5329-2026",
+          "f1040s2-2024-5329",
+          "f1040s2-2025-5329",
+          "f1040s2-2026-5329"
+        ]
+      }
     ],
-    "outputs": ["f5329_line4", "f5329_line8", "f5329_line63", "f5329_excess_contribution_tax", "f5329_line54a", "f5329_line54b", "retirement_additional_tax"],
+    "outputs": [
+      "f5329_line4",
+      "f5329_line8",
+      "f5329_line63",
+      "f5329_excess_contribution_tax",
+      "f5329_line54a",
+      "f5329_line54b",
+      "retirement_additional_tax"
+    ],
     "params": {
-      "form_has_part_x": {"authority": ["f5329-2024", "f5329-2025", "f5329-2026-trump"], "by_year": {"2024": false, "2025": false, "2026": true}}
+      "form_has_part_x": {
+        "authority": [
+          "f5329-2024",
+          "f5329-2025",
+          "f5329-2026-trump"
+        ],
+        "by_year": {
+          "2024": false,
+          "2025": false,
+          "2026": true
+        }
+      }
     }
   },
   {
@@ -139,52 +807,369 @@
     "kind": "calculation",
     "title": "IRA deduction (Schedule 1 line 20, IRA Deduction Worksheet)",
     "jurisdiction": "US",
-    "years": [2024, 2026],
-    "authorities": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"],
-    "forms": ["Schedule 1 (Form 1040), line 20", "IRA Deduction Worksheet"],
-    "notes": "Column (a) is yours, column (b) your spouse's on a joint return. Married filing separately, you are treated as covered when your spouse was, unless you lived apart all year. The cases the instructions send to Pub. 590-A abstain: contributions to both a traditional and a Roth IRA on a joint return, coverage with Form 2555, Form 8815 or excluded adoption benefits, and a joint return whose line 10 is under the two limits. Line 8 takes wages (including taxable dependent care benefits) and nontaxable combat pay, plus alimony on Schedule 1 line 2a when stated.",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "i1040gi-2024-ira",
+      "i1040gi-2025-ira",
+      "i1040gi-2026-ira"
+    ],
+    "forms": [
+      "Schedule 1 (Form 1040), line 20",
+      "IRA Deduction Worksheet"
+    ],
+    "notes": "Column (a) is yours, column (b) your spouse's on a joint return. Married filing separately, you are treated as covered when your spouse was, unless you lived apart all year. The cases the instructions send to Pub. 590-A abstain: contributions to both a traditional and a Roth IRA on a joint return, coverage with Form 2555, Form 8815 or excluded adoption benefits, and a joint return whose line 10 is under the two limits. Line 8 takes wages (including taxable dependent care benefits) and nontaxable combat pay, plus alimony on Schedule 1 line 2a when stated. Lines 7a, 7b and 10 are outputs too, so the planner can propose the deductible contribution (TODO 9.6).",
     "inputs": {
-      "ira_contributions_you": {"type": "money", "description": "IRA Deduction Worksheet line 11a: traditional IRA contributions for the year to your IRA (made by the return due date, not counting rollovers)", "default": 0, "assumption": "No traditional IRA contributions by you"},
-      "ira_contributions_spouse": {"type": "money", "description": "IRA Deduction Worksheet line 11b: traditional IRA contributions to your spouse's IRA (joint return)", "default": 0, "assumption": "No traditional IRA contributions to your spouse's IRA"},
-      "ira_covered_you": {"type": "bool", "description": "IRA Deduction Worksheet line 1a: you were covered by a retirement plan at work or through self-employment (W-2 box 13 'Retirement plan', or a SEP, SIMPLE or qualified plan)"},
-      "ira_covered_spouse": {"type": "bool", "description": "Your spouse was covered by a retirement plan (line 1b on a joint return; married filing separately, it makes you covered unless you lived apart all year)"},
-      "ira_age_50_you": {"type": "bool", "description": "You were age 50 or older at the end of the year"},
-      "ira_age_50_spouse": {"type": "bool", "description": "Your spouse was age 50 or older at the end of the year"},
-      "ira_roth_contributions_too": {"type": "bool", "description": "On a joint return, you or your spouse also contributed to a Roth IRA for the year (then Pub. 590-A figures the deduction)", "default": false, "assumption": "No Roth IRA contributions alongside the traditional IRA contributions"},
-      "ira_8815_or_adoption_exclusion": {"type": "bool", "description": "You file Form 8815 or exclude employer-provided adoption benefits", "default": false, "assumption": "No Form 8815 and no excluded employer-provided adoption benefits"},
-      "ira_alimony_compensation": {"type": "money", "description": "Alimony and separate maintenance reported on Schedule 1 line 2a (included in other income): compensation for the IRA Deduction Worksheet line 8", "default": 0, "assumption": "No alimony on Schedule 1 line 2a"}
+      "ira_contributions_you": {
+        "type": "money",
+        "description": "IRA Deduction Worksheet line 11a: traditional IRA contributions for the year to your IRA (made by the return due date, not counting rollovers)",
+        "default": 0,
+        "assumption": "No traditional IRA contributions by you"
+      },
+      "ira_contributions_spouse": {
+        "type": "money",
+        "description": "IRA Deduction Worksheet line 11b: traditional IRA contributions to your spouse's IRA (joint return)",
+        "default": 0,
+        "assumption": "No traditional IRA contributions to your spouse's IRA"
+      },
+      "ira_covered_you": {
+        "type": "bool",
+        "description": "IRA Deduction Worksheet line 1a: you were covered by a retirement plan at work or through self-employment (W-2 box 13 'Retirement plan', or a SEP, SIMPLE or qualified plan)"
+      },
+      "ira_covered_spouse": {
+        "type": "bool",
+        "description": "Your spouse was covered by a retirement plan (line 1b on a joint return; married filing separately, it makes you covered unless you lived apart all year)"
+      },
+      "ira_age_50_you": {
+        "type": "bool",
+        "description": "You were age 50 or older at the end of the year"
+      },
+      "ira_age_50_spouse": {
+        "type": "bool",
+        "description": "Your spouse was age 50 or older at the end of the year"
+      },
+      "ira_roth_contributions_too": {
+        "type": "bool",
+        "description": "On a joint return, you or your spouse also contributed to a Roth IRA for the year (then Pub. 590-A figures the deduction)",
+        "default": false,
+        "assumption": "No Roth IRA contributions alongside the traditional IRA contributions"
+      },
+      "ira_8815_or_adoption_exclusion": {
+        "type": "bool",
+        "description": "You file Form 8815 or exclude employer-provided adoption benefits",
+        "default": false,
+        "assumption": "No Form 8815 and no excluded employer-provided adoption benefits"
+      },
+      "ira_alimony_compensation": {
+        "type": "money",
+        "description": "Alimony and separate maintenance reported on Schedule 1 line 2a (included in other income): compensation for the IRA Deduction Worksheet line 8",
+        "default": 0,
+        "assumption": "No alimony on Schedule 1 line 2a"
+      }
     },
     "params": {
-      "ira_limit": {"authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"], "by_year": {"2024": {"u50": 7000, "a50": 8000}, "2025": {"u50": 7000, "a50": 8000}, "2026": {"u50": 7500, "a50": 8600}}},
-      "ira_start": {"authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"], "by_year": {"2024": {"single": 87000, "joint": 143000, "joint_not_covered": 240000, "mfs_together": 10000}, "2025": {"single": 89000, "joint": 146000, "joint_not_covered": 246000, "mfs_together": 10000}, "2026": {"single": 91000, "joint": 149000, "joint_not_covered": 252000, "mfs_together": 10000}}},
-      "ira_range": {"authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"], "by_year": {"2024": {"single": 10000, "joint": 20000}, "2025": {"single": 10000, "joint": 20000}, "2026": {"single": 10000, "joint": 20000}}},
-      "ira_mult": {"authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"], "by_year": {"2024": {"single": {"u50": 0.7, "a50": 0.8}, "joint": {"u50": 0.35, "a50": 0.4}}, "2025": {"single": {"u50": 0.7, "a50": 0.8}, "joint": {"u50": 0.35, "a50": 0.4}}, "2026": {"single": {"u50": 0.75, "a50": 0.86}, "joint": {"u50": 0.375, "a50": 0.43}}}}
+      "ira_limit": {
+        "authority": [
+          "i1040gi-2024-ira",
+          "i1040gi-2025-ira",
+          "i1040gi-2026-ira"
+        ],
+        "by_year": {
+          "2024": {
+            "u50": 7000,
+            "a50": 8000
+          },
+          "2025": {
+            "u50": 7000,
+            "a50": 8000
+          },
+          "2026": {
+            "u50": 7500,
+            "a50": 8600
+          }
+        }
+      },
+      "ira_start": {
+        "authority": [
+          "i1040gi-2024-ira",
+          "i1040gi-2025-ira",
+          "i1040gi-2026-ira"
+        ],
+        "by_year": {
+          "2024": {
+            "single": 87000,
+            "joint": 143000,
+            "joint_not_covered": 240000,
+            "mfs_together": 10000
+          },
+          "2025": {
+            "single": 89000,
+            "joint": 146000,
+            "joint_not_covered": 246000,
+            "mfs_together": 10000
+          },
+          "2026": {
+            "single": 91000,
+            "joint": 149000,
+            "joint_not_covered": 252000,
+            "mfs_together": 10000
+          }
+        }
+      },
+      "ira_range": {
+        "authority": [
+          "i1040gi-2024-ira",
+          "i1040gi-2025-ira",
+          "i1040gi-2026-ira"
+        ],
+        "by_year": {
+          "2024": {
+            "single": 10000,
+            "joint": 20000
+          },
+          "2025": {
+            "single": 10000,
+            "joint": 20000
+          },
+          "2026": {
+            "single": 10000,
+            "joint": 20000
+          }
+        }
+      },
+      "ira_mult": {
+        "authority": [
+          "i1040gi-2024-ira",
+          "i1040gi-2025-ira",
+          "i1040gi-2026-ira"
+        ],
+        "by_year": {
+          "2024": {
+            "single": {
+              "u50": 0.7,
+              "a50": 0.8
+            },
+            "joint": {
+              "u50": 0.35,
+              "a50": 0.4
+            }
+          },
+          "2025": {
+            "single": {
+              "u50": 0.7,
+              "a50": 0.8
+            },
+            "joint": {
+              "u50": 0.35,
+              "a50": 0.4
+            }
+          },
+          "2026": {
+            "single": {
+              "u50": 0.75,
+              "a50": 0.86
+            },
+            "joint": {
+              "u50": 0.375,
+              "a50": 0.43
+            }
+          }
+        }
+      }
     },
     "steps": [
-      {"name": "ira_mfj", "expr": "filing_status == 'mfj'"},
-      {"name": "ira_any", "expr": "ira_contributions_you > 0 or (ira_mfj and ira_contributions_spouse > 0)"},
-      {"name": "ira_questions", "expr": "every(ira_covered_you or True, (ira_age_50_you or True) if ira_contributions_you > 0 else True, (ira_covered_spouse or True) if ira_mfj else True, (ira_age_50_spouse or True) if ira_mfj and ira_contributions_spouse > 0 else True)", "line": "Lines 1a-1b and the age-50 limits (asked together)"},
-      {"name": "ira_supported", "expr": "unsupported('A joint return with contributions to both a traditional and a Roth IRA: the IRA deduction comes from Pub. 590-A') if ira_mfj and ira_roth_contributions_too else True", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
-      {"name": "ira_you_covered", "expr": "ira_covered_you or (filing_status == 'mfs' and not mfs_lived_apart_all_year and ira_covered_spouse)", "line": "Line 1a (married filing separately: covered through the spouse unless living apart)", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
-      {"name": "ira_any_covered", "expr": "ira_you_covered or (ira_mfj and ira_covered_spouse)", "line": "Lines 1a-1b"},
-      {"name": "ira_cov_check", "expr": "unsupported('Covered by a retirement plan with Form 2555, Form 8815 or excluded adoption benefits: the IRA deduction comes from Pub. 590-A') if ira_any_covered and (files_form_2555 or ira_8815_or_adoption_exclusion) else True", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
-      {"name": "ira_ss_check", "expr": "unsupported('Social security benefits with traditional IRA contributions while you or your spouse were covered by a retirement plan: Pub. 590-A figures both') if social_security_benefits > 0 and ira_any and (ira_any_covered or (filing_status == 'mfs' and ira_covered_spouse)) else True", "line": "Form 1040 lines 6a-6b exception", "authority": ["i1040gi-2024-ss", "i1040gi-2025-ss", "i1040gi-2026-ss"]},
-      {"name": "ira_line5", "expr": "income_before_ss - (se_tax_deduction + self_employed_plan_deduction + other_adjustments)", "line": "Lines 3-5 (no taxable social security: with benefits the covered case abstains)", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
-      {"name": "ira_bucket_a", "expr": "'joint' if filing_status == 'qss' or (ira_mfj and ira_covered_you) else 'single'"},
-      {"name": "ira_line2a", "expr": "ira_start['joint'] if filing_status == 'qss' else (ira_start['joint' if ira_covered_you else 'joint_not_covered'] if ira_mfj else (ira_start['mfs_together'] if filing_status == 'mfs' and not mfs_lived_apart_all_year else ira_start['single']))", "line": "Line 2a", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
-      {"name": "ira_limit_a", "expr": "ira_limit['a50' if ira_age_50_you else 'u50']", "line": "Line 7a when line 6a is large enough", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
-      {"name": "ira_line7a", "expr": "ira_limit_a if not ira_any_covered else (0 if ira_line2a - ira_line5 <= 0 else (ira_limit_a if ira_line2a - ira_line5 >= (ira_range['joint'] if ira_bucket_a == 'joint' else ira_range['single']) else max(200, ceil_to((ira_line2a - ira_line5) * ira_mult[ira_bucket_a]['a50' if ira_age_50_you else 'u50'], 10))))", "line": "Lines 6a-7a", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
-      {"name": "ira_bucket_b", "expr": "'joint' if ira_covered_spouse else 'single'"},
-      {"name": "ira_line2b", "expr": "ira_start['joint' if ira_covered_spouse else 'joint_not_covered']", "line": "Line 2b", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
-      {"name": "ira_limit_b", "expr": "ira_limit['a50' if ira_age_50_spouse else 'u50']", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
-      {"name": "ira_line7b", "expr": "ira_limit_b if not ira_any_covered else (0 if ira_line2b - ira_line5 <= 0 else (ira_limit_b if ira_line2b - ira_line5 >= (ira_range['joint'] if ira_bucket_b == 'joint' else ira_range['single']) else max(200, ceil_to((ira_line2b - ira_line5) * ira_mult[ira_bucket_b]['a50' if ira_age_50_spouse else 'u50'], 10))))", "line": "Lines 6b-7b", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
-      {"name": "ira_line10", "expr": "max(0, wages + dc_wages_added + ira_alimony_compensation + nontaxable_combat_pay) + max(0, schedule_c_net_profit + k1_se_earnings - se_tax_deduction - self_employed_plan_deduction)", "line": "Lines 8-10", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
-      {"name": "ira_joint_check", "expr": "unsupported('Joint return with line 10 under the two IRA limits: the IRA deduction comes from Pub. 590-A') if ira_mfj and ira_line10 < 2 * ira_limit['a50'] and ira_line10 < ira_limit_a + ira_limit_b else True", "line": "Caution after line 10", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
-      {"name": "ira_line12a", "expr": "0 if ira_contributions_you <= 0 else min(ira_line7a, ira_line10, ira_contributions_you)", "line": "Line 12a", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
-      {"name": "ira_line12b", "expr": "0 if not ira_mfj or ira_contributions_spouse <= 0 else min(ira_line7b, ira_line10, ira_contributions_spouse)", "line": "Line 12b", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
-      {"name": "ira_deduction", "expr": "0 if not ira_any else (ira_line12a + ira_line12b if ira_questions and ira_supported and ira_cov_check and ira_ss_check and ira_joint_check else 0)", "line": "Schedule 1, line 20", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]}
+      {
+        "name": "ira_mfj",
+        "expr": "filing_status == 'mfj'"
+      },
+      {
+        "name": "ira_any",
+        "expr": "ira_contributions_you > 0 or (ira_mfj and ira_contributions_spouse > 0)"
+      },
+      {
+        "name": "ira_questions",
+        "expr": "every(ira_covered_you or True, (ira_age_50_you or True) if ira_contributions_you > 0 else True, (ira_covered_spouse or True) if ira_mfj else True, (ira_age_50_spouse or True) if ira_mfj and ira_contributions_spouse > 0 else True)",
+        "line": "Lines 1a-1b and the age-50 limits (asked together)"
+      },
+      {
+        "name": "ira_supported",
+        "expr": "unsupported('A joint return with contributions to both a traditional and a Roth IRA: the IRA deduction comes from Pub. 590-A') if ira_mfj and ira_roth_contributions_too else True",
+        "authority": [
+          "i1040gi-2024-ira",
+          "i1040gi-2025-ira",
+          "i1040gi-2026-ira"
+        ]
+      },
+      {
+        "name": "ira_you_covered",
+        "expr": "ira_covered_you or (filing_status == 'mfs' and not mfs_lived_apart_all_year and ira_covered_spouse)",
+        "line": "Line 1a (married filing separately: covered through the spouse unless living apart)",
+        "authority": [
+          "i1040gi-2024-ira",
+          "i1040gi-2025-ira",
+          "i1040gi-2026-ira"
+        ]
+      },
+      {
+        "name": "ira_any_covered",
+        "expr": "ira_you_covered or (ira_mfj and ira_covered_spouse)",
+        "line": "Lines 1a-1b"
+      },
+      {
+        "name": "ira_cov_check",
+        "expr": "unsupported('Covered by a retirement plan with Form 2555, Form 8815 or excluded adoption benefits: the IRA deduction comes from Pub. 590-A') if ira_any_covered and (files_form_2555 or ira_8815_or_adoption_exclusion) else True",
+        "authority": [
+          "i1040gi-2024-ira",
+          "i1040gi-2025-ira",
+          "i1040gi-2026-ira"
+        ]
+      },
+      {
+        "name": "ira_ss_check",
+        "expr": "unsupported('Social security benefits with traditional IRA contributions while you or your spouse were covered by a retirement plan: Pub. 590-A figures both') if social_security_benefits > 0 and ira_any and (ira_any_covered or (filing_status == 'mfs' and ira_covered_spouse)) else True",
+        "line": "Form 1040 lines 6a-6b exception",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss"
+        ]
+      },
+      {
+        "name": "ira_line5",
+        "expr": "income_before_ss - (se_tax_deduction + self_employed_plan_deduction + other_adjustments)",
+        "line": "Lines 3-5 (no taxable social security: with benefits the covered case abstains)",
+        "authority": [
+          "i1040gi-2024-ira",
+          "i1040gi-2025-ira",
+          "i1040gi-2026-ira"
+        ]
+      },
+      {
+        "name": "ira_bucket_a",
+        "expr": "'joint' if filing_status == 'qss' or (ira_mfj and ira_covered_you) else 'single'"
+      },
+      {
+        "name": "ira_line2a",
+        "expr": "ira_start['joint'] if filing_status == 'qss' else (ira_start['joint' if ira_covered_you else 'joint_not_covered'] if ira_mfj else (ira_start['mfs_together'] if filing_status == 'mfs' and not mfs_lived_apart_all_year else ira_start['single']))",
+        "line": "Line 2a",
+        "authority": [
+          "i1040gi-2024-ira",
+          "i1040gi-2025-ira",
+          "i1040gi-2026-ira"
+        ]
+      },
+      {
+        "name": "ira_limit_a",
+        "expr": "ira_limit['a50' if ira_age_50_you else 'u50']",
+        "line": "Line 7a when line 6a is large enough",
+        "authority": [
+          "i1040gi-2024-ira",
+          "i1040gi-2025-ira",
+          "i1040gi-2026-ira"
+        ]
+      },
+      {
+        "name": "ira_line7a",
+        "expr": "ira_limit_a if not ira_any_covered else (0 if ira_line2a - ira_line5 <= 0 else (ira_limit_a if ira_line2a - ira_line5 >= (ira_range['joint'] if ira_bucket_a == 'joint' else ira_range['single']) else max(200, ceil_to((ira_line2a - ira_line5) * ira_mult[ira_bucket_a]['a50' if ira_age_50_you else 'u50'], 10))))",
+        "line": "Lines 6a-7a",
+        "authority": [
+          "i1040gi-2024-ira",
+          "i1040gi-2025-ira",
+          "i1040gi-2026-ira"
+        ]
+      },
+      {
+        "name": "ira_bucket_b",
+        "expr": "'joint' if ira_covered_spouse else 'single'"
+      },
+      {
+        "name": "ira_line2b",
+        "expr": "ira_start['joint' if ira_covered_spouse else 'joint_not_covered']",
+        "line": "Line 2b",
+        "authority": [
+          "i1040gi-2024-ira",
+          "i1040gi-2025-ira",
+          "i1040gi-2026-ira"
+        ]
+      },
+      {
+        "name": "ira_limit_b",
+        "expr": "ira_limit['a50' if ira_age_50_spouse else 'u50']",
+        "authority": [
+          "i1040gi-2024-ira",
+          "i1040gi-2025-ira",
+          "i1040gi-2026-ira"
+        ]
+      },
+      {
+        "name": "ira_line7b",
+        "expr": "ira_limit_b if not ira_any_covered else (0 if ira_line2b - ira_line5 <= 0 else (ira_limit_b if ira_line2b - ira_line5 >= (ira_range['joint'] if ira_bucket_b == 'joint' else ira_range['single']) else max(200, ceil_to((ira_line2b - ira_line5) * ira_mult[ira_bucket_b]['a50' if ira_age_50_spouse else 'u50'], 10))))",
+        "line": "Lines 6b-7b",
+        "authority": [
+          "i1040gi-2024-ira",
+          "i1040gi-2025-ira",
+          "i1040gi-2026-ira"
+        ]
+      },
+      {
+        "name": "ira_line10",
+        "expr": "max(0, wages + dc_wages_added + ira_alimony_compensation + nontaxable_combat_pay) + max(0, schedule_c_net_profit + k1_se_earnings - se_tax_deduction - self_employed_plan_deduction)",
+        "line": "Lines 8-10",
+        "authority": [
+          "i1040gi-2024-ira",
+          "i1040gi-2025-ira",
+          "i1040gi-2026-ira"
+        ]
+      },
+      {
+        "name": "ira_joint_check",
+        "expr": "unsupported('Joint return with line 10 under the two IRA limits: the IRA deduction comes from Pub. 590-A') if ira_mfj and ira_line10 < 2 * ira_limit['a50'] and ira_line10 < ira_limit_a + ira_limit_b else True",
+        "line": "Caution after line 10",
+        "authority": [
+          "i1040gi-2024-ira",
+          "i1040gi-2025-ira",
+          "i1040gi-2026-ira"
+        ]
+      },
+      {
+        "name": "ira_line12a",
+        "expr": "0 if ira_contributions_you <= 0 else min(ira_line7a, ira_line10, ira_contributions_you)",
+        "line": "Line 12a",
+        "authority": [
+          "i1040gi-2024-ira",
+          "i1040gi-2025-ira",
+          "i1040gi-2026-ira"
+        ]
+      },
+      {
+        "name": "ira_line12b",
+        "expr": "0 if not ira_mfj or ira_contributions_spouse <= 0 else min(ira_line7b, ira_line10, ira_contributions_spouse)",
+        "line": "Line 12b",
+        "authority": [
+          "i1040gi-2024-ira",
+          "i1040gi-2025-ira",
+          "i1040gi-2026-ira"
+        ]
+      },
+      {
+        "name": "ira_deduction",
+        "expr": "0 if not ira_any else (ira_line12a + ira_line12b if ira_questions and ira_supported and ira_cov_check and ira_ss_check and ira_joint_check else 0)",
+        "line": "Schedule 1, line 20",
+        "authority": [
+          "i1040gi-2024-ira",
+          "i1040gi-2025-ira",
+          "i1040gi-2026-ira"
+        ]
+      }
     ],
-    "outputs": ["ira_deduction"]
+    "outputs": [
+      "ira_deduction",
+      "ira_line7a",
+      "ira_line7b",
+      "ira_line10"
+    ]
   },
   {
     "id": "fed.ind.self_employed_plan",
@@ -193,49 +1178,332 @@
     "kind": "calculation",
     "title": "Self-employed SEP, SIMPLE and qualified plan deduction (Schedule 1 line 16)",
     "jurisdiction": "US",
-    "years": [2024, 2026],
-    "authorities": ["p560-2024", "p560-2025", "p560-2026"],
-    "forms": ["Schedule 1 (Form 1040), line 16", "Pub. 560 Rate Table / Rate Worksheet for Self-Employed", "Pub. 560 Deduction Worksheet for Self-Employed"],
-    "notes": "Contributions for yourself from the Schedule C business. SEP and defined contribution plans (profit-sharing, money purchase, 401(k)) follow the Pub. 560 Deduction Worksheet for Self-Employed in whole dollars, as its filled-in example does: the Rate Table (6 places) for a whole-percentage plan rate, else the Rate Worksheet rounded to 3 places. A SIMPLE IRA takes the salary reduction contributions (and catch-up) within the year's limits and your compensation (Schedule SE line 4 before the contributions), plus the employer match (dollar for dollar up to 3% of compensation) or the 2% nonelective contribution. The deduction is the actual contribution, not more than the maximum; designated Roth contributions are not deductible. Defined benefit plans, SARSEP deferrals, plan rates over 25% and the SECURE 2.0 section 117 higher SIMPLE limits abstain.",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "p560-2024",
+      "p560-2025",
+      "p560-2026"
+    ],
+    "forms": [
+      "Schedule 1 (Form 1040), line 16",
+      "Pub. 560 Rate Table / Rate Worksheet for Self-Employed",
+      "Pub. 560 Deduction Worksheet for Self-Employed"
+    ],
+    "notes": "Contributions for yourself from the Schedule C business. SEP and defined contribution plans (profit-sharing, money purchase, 401(k)) follow the Pub. 560 Deduction Worksheet for Self-Employed in whole dollars, as its filled-in example does: the Rate Table (6 places) for a whole-percentage plan rate, else the Rate Worksheet rounded to 3 places. A SIMPLE IRA takes the salary reduction contributions (and catch-up) within the year's limits and your compensation (Schedule SE line 4 before the contributions), plus the employer match (dollar for dollar up to 3% of compensation) or the 2% nonelective contribution. The deduction is the actual contribution, not more than the maximum; designated Roth contributions are not deductible. Defined benefit plans, SARSEP deferrals, plan rates over 25% and the SECURE 2.0 section 117 higher SIMPLE limits abstain. Step 21 (the maximum deductible contribution) is an output for the planner (TODO 9.6).",
     "inputs": {
-      "se_plan_type": {"type": "enum", "values": ["none", "sep", "profit_sharing_or_401k", "simple_ira", "defined_benefit"], "default": "none", "assumption": "No SEP, SIMPLE or qualified plan contributions for yourself as a self-employed person (Schedule 1 line 16)", "description": "Your self-employed retirement plan for the Schedule C business: sep, profit_sharing_or_401k (a defined contribution plan, including a one-participant 401(k)), simple_ira, or defined_benefit"},
-      "se_plan_rate": {"type": "number", "description": "The plan's contribution rate for employer contributions, as a decimal (for example 0.25 for 25%; 0 for a 401(k) with elective deferrals only)"},
-      "se_plan_employer_contributions": {"type": "money", "description": "Employer contributions you made for yourself for the year (SEP, profit-sharing or other nonelective contributions; for a SIMPLE IRA, the matching or 2% nonelective contribution), not counting elective deferrals"},
-      "se_plan_elective_deferrals": {"type": "money", "description": "Elective deferrals (salary reduction contributions) you made for yourself, including designated Roth contributions and not counting catch-up contributions; already limited by deferrals to other employers' plans", "default": 0, "assumption": "No elective deferrals for yourself"},
-      "se_plan_catch_up": {"type": "money", "description": "Catch-up contributions (age 50 or older), including designated Roth contributions", "default": 0, "assumption": "No catch-up contributions"},
-      "se_plan_roth": {"type": "money", "description": "Designated Roth contributions included in the elective deferrals and catch-up contributions (not deductible)", "default": 0, "assumption": "No designated Roth contributions"},
-      "se_plan_age_60_63": {"type": "bool", "description": "You attained age 60, 61, 62 or 63 during the year (the higher catch-up limit, from 2025)"},
-      "se_plan_simple_nonelective": {"type": "bool", "description": "The SIMPLE IRA employer contribution is the 2% nonelective contribution (no: it is the matching contribution)"},
-      "se_plan_simple_higher_limits": {"type": "bool", "description": "The SIMPLE IRA plan uses the higher SECURE 2.0 section 117 limits", "default": false, "assumption": "The SIMPLE IRA plan does not use the higher SECURE 2.0 section 117 limits"}
+      "se_plan_type": {
+        "type": "enum",
+        "values": [
+          "none",
+          "sep",
+          "profit_sharing_or_401k",
+          "simple_ira",
+          "defined_benefit"
+        ],
+        "default": "none",
+        "assumption": "No SEP, SIMPLE or qualified plan contributions for yourself as a self-employed person (Schedule 1 line 16)",
+        "description": "Your self-employed retirement plan for the Schedule C business: sep, profit_sharing_or_401k (a defined contribution plan, including a one-participant 401(k)), simple_ira, or defined_benefit"
+      },
+      "se_plan_rate": {
+        "type": "number",
+        "description": "The plan's contribution rate for employer contributions, as a decimal (for example 0.25 for 25%; 0 for a 401(k) with elective deferrals only)"
+      },
+      "se_plan_employer_contributions": {
+        "type": "money",
+        "description": "Employer contributions you made for yourself for the year (SEP, profit-sharing or other nonelective contributions; for a SIMPLE IRA, the matching or 2% nonelective contribution), not counting elective deferrals"
+      },
+      "se_plan_elective_deferrals": {
+        "type": "money",
+        "description": "Elective deferrals (salary reduction contributions) you made for yourself, including designated Roth contributions and not counting catch-up contributions; already limited by deferrals to other employers' plans",
+        "default": 0,
+        "assumption": "No elective deferrals for yourself"
+      },
+      "se_plan_catch_up": {
+        "type": "money",
+        "description": "Catch-up contributions (age 50 or older), including designated Roth contributions",
+        "default": 0,
+        "assumption": "No catch-up contributions"
+      },
+      "se_plan_roth": {
+        "type": "money",
+        "description": "Designated Roth contributions included in the elective deferrals and catch-up contributions (not deductible)",
+        "default": 0,
+        "assumption": "No designated Roth contributions"
+      },
+      "se_plan_age_60_63": {
+        "type": "bool",
+        "description": "You attained age 60, 61, 62 or 63 during the year (the higher catch-up limit, from 2025)"
+      },
+      "se_plan_simple_nonelective": {
+        "type": "bool",
+        "description": "The SIMPLE IRA employer contribution is the 2% nonelective contribution (no: it is the matching contribution)"
+      },
+      "se_plan_simple_higher_limits": {
+        "type": "bool",
+        "description": "The SIMPLE IRA plan uses the higher SECURE 2.0 section 117 limits",
+        "default": false,
+        "assumption": "The SIMPLE IRA plan does not use the higher SECURE 2.0 section 117 limits"
+      }
     },
     "params": {
-      "se_comp_limit": {"authority": ["p560-2024", "p560-2025", "p560-2026"], "by_year": {"2024": 345000, "2025": 350000, "2026": 360000}},
-      "se_dc_limit": {"authority": ["p560-2024", "p560-2025", "p560-2026"], "by_year": {"2024": 69000, "2025": 70000, "2026": 72000}},
-      "se_deferral_limit": {"authority": ["p560-2024", "p560-2025", "p560-2026"], "by_year": {"2024": 23000, "2025": 23500, "2026": 24500}},
-      "se_catch_up_limit": {"authority": ["p560-2024", "p560-2025", "p560-2026"], "by_year": {"2024": {"age_50": 7500, "age_60_63": 7500}, "2025": {"age_50": 7500, "age_60_63": 11250}, "2026": {"age_50": 8000, "age_60_63": 11250}}},
-      "simple_deferral_limit": {"authority": ["p560-2024", "p560-2025", "p560-2026"], "by_year": {"2024": 16000, "2025": 16500, "2026": 17000}},
-      "simple_catch_up_limit": {"authority": ["p560-2024", "p560-2025", "p560-2026"], "by_year": {"2024": {"age_50": 3500, "age_60_63": 3500}, "2025": {"age_50": 3500, "age_60_63": 5250}, "2026": {"age_50": 4000, "age_60_63": 5250}}}
+      "se_comp_limit": {
+        "authority": [
+          "p560-2024",
+          "p560-2025",
+          "p560-2026"
+        ],
+        "by_year": {
+          "2024": 345000,
+          "2025": 350000,
+          "2026": 360000
+        }
+      },
+      "se_dc_limit": {
+        "authority": [
+          "p560-2024",
+          "p560-2025",
+          "p560-2026"
+        ],
+        "by_year": {
+          "2024": 69000,
+          "2025": 70000,
+          "2026": 72000
+        }
+      },
+      "se_deferral_limit": {
+        "authority": [
+          "p560-2024",
+          "p560-2025",
+          "p560-2026"
+        ],
+        "by_year": {
+          "2024": 23000,
+          "2025": 23500,
+          "2026": 24500
+        }
+      },
+      "se_catch_up_limit": {
+        "authority": [
+          "p560-2024",
+          "p560-2025",
+          "p560-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "age_50": 7500,
+            "age_60_63": 7500
+          },
+          "2025": {
+            "age_50": 7500,
+            "age_60_63": 11250
+          },
+          "2026": {
+            "age_50": 8000,
+            "age_60_63": 11250
+          }
+        }
+      },
+      "simple_deferral_limit": {
+        "authority": [
+          "p560-2024",
+          "p560-2025",
+          "p560-2026"
+        ],
+        "by_year": {
+          "2024": 16000,
+          "2025": 16500,
+          "2026": 17000
+        }
+      },
+      "simple_catch_up_limit": {
+        "authority": [
+          "p560-2024",
+          "p560-2025",
+          "p560-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "age_50": 3500,
+            "age_60_63": 3500
+          },
+          "2025": {
+            "age_50": 3500,
+            "age_60_63": 5250
+          },
+          "2026": {
+            "age_50": 4000,
+            "age_60_63": 5250
+          }
+        }
+      }
     },
     "steps": [
-      {"name": "sep_on", "expr": "se_plan_type != 'none'"},
-      {"name": "sep_questions", "expr": "every((se_plan_rate >= 0) if se_plan_type == 'sep' or se_plan_type == 'profit_sharing_or_401k' else True, se_plan_employer_contributions >= 0, (se_plan_simple_nonelective or True) if se_plan_type == 'simple_ira' and se_plan_employer_contributions > 0 else True)", "line": "Plan rate and contributions (asked together)"},
-      {"name": "sep_supported", "expr": "unsupported('A self-employed defined benefit plan: the deduction needs the actuarial figures') if se_plan_type == 'defined_benefit' else (unsupported('Elective deferrals to a SEP (SARSEP) are not implemented') if se_plan_type == 'sep' and se_plan_elective_deferrals + se_plan_catch_up > 0 else (unsupported('A plan contribution rate over 25% is outside the Rate Table for Self-Employed') if (se_plan_type == 'sep' or se_plan_type == 'profit_sharing_or_401k') and (se_plan_rate > 0.25 or se_plan_rate < 0) else (unsupported('A SIMPLE IRA plan with the SECURE 2.0 section 117 higher limits is not implemented') if se_plan_type == 'simple_ira' and se_plan_simple_higher_limits else True)))", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
-      {"name": "sep_step3", "expr": "schedule_c_net_profit - round_dollar(se_tax_deduction)", "line": "Deduction Worksheet steps 1-3 (net profit less Schedule 1 line 15)", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
-      {"name": "sep_step4", "expr": "round_to(se_plan_rate / (1 + se_plan_rate), 6 if se_plan_rate * 100 == floor_to(se_plan_rate * 100, 1) else 3)", "line": "Step 4 (Rate Table, or Rate Worksheet line 3)", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
-      {"name": "sep_step7", "expr": "min(round_dollar(sep_step3 * sep_step4), round_dollar(se_comp_limit * se_plan_rate))", "line": "Steps 5-7", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
-      {"name": "sep_has_deferrals", "expr": "se_plan_elective_deferrals + se_plan_catch_up > 0"},
-      {"name": "sep_step9", "expr": "min(se_plan_elective_deferrals, se_deferral_limit)", "line": "Step 9", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
-      {"name": "sep_step13", "expr": "min(sep_step7, se_dc_limit - sep_step9, round_dollar((sep_step3 - sep_step9) / 2))", "line": "Steps 10-13", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
-      {"name": "sep_step15", "expr": "min(sep_step9, sep_step3 - sep_step13)", "line": "Steps 14-15", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
-      {"name": "sep_catch_up_limit", "expr": "se_catch_up_limit['age_60_63' if se_plan_catch_up > se_catch_up_limit['age_50'] and se_plan_age_60_63 else 'age_50']", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
-      {"name": "sep_step18", "expr": "0 if se_plan_catch_up <= 0 else min(sep_step3 - sep_step13 - sep_step15, min(se_plan_catch_up, sep_catch_up_limit))", "line": "Steps 16-18", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
-      {"name": "sep_step21", "expr": "max(0, (sep_step13 + sep_step15 + sep_step18 - se_plan_roth) if sep_has_deferrals else min(sep_step7, se_dc_limit))", "line": "Steps 19-21: maximum deductible contribution", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
-      {"name": "simple_comp", "expr": "max(0, schedule_se_line4)", "line": "SIMPLE compensation: Schedule SE line 4 before the contributions", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
-      {"name": "simple_salary", "expr": "min(se_plan_elective_deferrals, simple_deferral_limit, simple_comp)", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
-      {"name": "simple_catch_up", "expr": "0 if se_plan_catch_up <= 0 else min(se_plan_catch_up, simple_catch_up_limit['age_60_63' if se_plan_catch_up > simple_catch_up_limit['age_50'] and se_plan_age_60_63 else 'age_50'], max(0, simple_comp - simple_salary))", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
-      {"name": "simple_employer", "expr": "0 if se_plan_employer_contributions <= 0 else min(se_plan_employer_contributions, round_cents(0.02 * min(simple_comp, se_comp_limit)) if se_plan_simple_nonelective else min(simple_salary + simple_catch_up, round_cents(0.03 * simple_comp)))", "line": "Matching (up to 3%) or 2% nonelective contribution", "authority": ["p560-2024", "p560-2025", "p560-2026"]},
-      {"name": "self_employed_plan_deduction", "expr": "0 if not sep_on else (0 if not (sep_questions and sep_supported) else (max(0, simple_salary + simple_catch_up - se_plan_roth) + simple_employer if se_plan_type == 'simple_ira' else min(max(0, se_plan_employer_contributions + se_plan_elective_deferrals + se_plan_catch_up - se_plan_roth), sep_step21)))", "line": "Schedule 1, line 16", "authority": ["p560-2024", "p560-2025", "p560-2026"]}
+      {
+        "name": "sep_on",
+        "expr": "se_plan_type != 'none'"
+      },
+      {
+        "name": "sep_questions",
+        "expr": "every((se_plan_rate >= 0) if se_plan_type == 'sep' or se_plan_type == 'profit_sharing_or_401k' else True, se_plan_employer_contributions >= 0, (se_plan_simple_nonelective or True) if se_plan_type == 'simple_ira' and se_plan_employer_contributions > 0 else True)",
+        "line": "Plan rate and contributions (asked together)"
+      },
+      {
+        "name": "sep_supported",
+        "expr": "unsupported('A self-employed defined benefit plan: the deduction needs the actuarial figures') if se_plan_type == 'defined_benefit' else (unsupported('Elective deferrals to a SEP (SARSEP) are not implemented') if se_plan_type == 'sep' and se_plan_elective_deferrals + se_plan_catch_up > 0 else (unsupported('A plan contribution rate over 25% is outside the Rate Table for Self-Employed') if (se_plan_type == 'sep' or se_plan_type == 'profit_sharing_or_401k') and (se_plan_rate > 0.25 or se_plan_rate < 0) else (unsupported('A SIMPLE IRA plan with the SECURE 2.0 section 117 higher limits is not implemented') if se_plan_type == 'simple_ira' and se_plan_simple_higher_limits else True)))",
+        "authority": [
+          "p560-2024",
+          "p560-2025",
+          "p560-2026"
+        ]
+      },
+      {
+        "name": "sep_step3",
+        "expr": "schedule_c_net_profit - round_dollar(se_tax_deduction)",
+        "line": "Deduction Worksheet steps 1-3 (net profit less Schedule 1 line 15)",
+        "authority": [
+          "p560-2024",
+          "p560-2025",
+          "p560-2026"
+        ]
+      },
+      {
+        "name": "sep_step4",
+        "expr": "round_to(se_plan_rate / (1 + se_plan_rate), 6 if se_plan_rate * 100 == floor_to(se_plan_rate * 100, 1) else 3)",
+        "line": "Step 4 (Rate Table, or Rate Worksheet line 3)",
+        "authority": [
+          "p560-2024",
+          "p560-2025",
+          "p560-2026"
+        ]
+      },
+      {
+        "name": "sep_step7",
+        "expr": "min(round_dollar(sep_step3 * sep_step4), round_dollar(se_comp_limit * se_plan_rate))",
+        "line": "Steps 5-7",
+        "authority": [
+          "p560-2024",
+          "p560-2025",
+          "p560-2026"
+        ]
+      },
+      {
+        "name": "sep_has_deferrals",
+        "expr": "se_plan_elective_deferrals + se_plan_catch_up > 0"
+      },
+      {
+        "name": "sep_step9",
+        "expr": "min(se_plan_elective_deferrals, se_deferral_limit)",
+        "line": "Step 9",
+        "authority": [
+          "p560-2024",
+          "p560-2025",
+          "p560-2026"
+        ]
+      },
+      {
+        "name": "sep_step13",
+        "expr": "min(sep_step7, se_dc_limit - sep_step9, round_dollar((sep_step3 - sep_step9) / 2))",
+        "line": "Steps 10-13",
+        "authority": [
+          "p560-2024",
+          "p560-2025",
+          "p560-2026"
+        ]
+      },
+      {
+        "name": "sep_step15",
+        "expr": "min(sep_step9, sep_step3 - sep_step13)",
+        "line": "Steps 14-15",
+        "authority": [
+          "p560-2024",
+          "p560-2025",
+          "p560-2026"
+        ]
+      },
+      {
+        "name": "sep_catch_up_limit",
+        "expr": "se_catch_up_limit['age_60_63' if se_plan_catch_up > se_catch_up_limit['age_50'] and se_plan_age_60_63 else 'age_50']",
+        "authority": [
+          "p560-2024",
+          "p560-2025",
+          "p560-2026"
+        ]
+      },
+      {
+        "name": "sep_step18",
+        "expr": "0 if se_plan_catch_up <= 0 else min(sep_step3 - sep_step13 - sep_step15, min(se_plan_catch_up, sep_catch_up_limit))",
+        "line": "Steps 16-18",
+        "authority": [
+          "p560-2024",
+          "p560-2025",
+          "p560-2026"
+        ]
+      },
+      {
+        "name": "sep_step21",
+        "expr": "max(0, (sep_step13 + sep_step15 + sep_step18 - se_plan_roth) if sep_has_deferrals else min(sep_step7, se_dc_limit))",
+        "line": "Steps 19-21: maximum deductible contribution",
+        "authority": [
+          "p560-2024",
+          "p560-2025",
+          "p560-2026"
+        ]
+      },
+      {
+        "name": "simple_comp",
+        "expr": "max(0, schedule_se_line4)",
+        "line": "SIMPLE compensation: Schedule SE line 4 before the contributions",
+        "authority": [
+          "p560-2024",
+          "p560-2025",
+          "p560-2026"
+        ]
+      },
+      {
+        "name": "simple_salary",
+        "expr": "min(se_plan_elective_deferrals, simple_deferral_limit, simple_comp)",
+        "authority": [
+          "p560-2024",
+          "p560-2025",
+          "p560-2026"
+        ]
+      },
+      {
+        "name": "simple_catch_up",
+        "expr": "0 if se_plan_catch_up <= 0 else min(se_plan_catch_up, simple_catch_up_limit['age_60_63' if se_plan_catch_up > simple_catch_up_limit['age_50'] and se_plan_age_60_63 else 'age_50'], max(0, simple_comp - simple_salary))",
+        "authority": [
+          "p560-2024",
+          "p560-2025",
+          "p560-2026"
+        ]
+      },
+      {
+        "name": "simple_employer",
+        "expr": "0 if se_plan_employer_contributions <= 0 else min(se_plan_employer_contributions, round_cents(0.02 * min(simple_comp, se_comp_limit)) if se_plan_simple_nonelective else min(simple_salary + simple_catch_up, round_cents(0.03 * simple_comp)))",
+        "line": "Matching (up to 3%) or 2% nonelective contribution",
+        "authority": [
+          "p560-2024",
+          "p560-2025",
+          "p560-2026"
+        ]
+      },
+      {
+        "name": "self_employed_plan_deduction",
+        "expr": "0 if not sep_on else (0 if not (sep_questions and sep_supported) else (max(0, simple_salary + simple_catch_up - se_plan_roth) + simple_employer if se_plan_type == 'simple_ira' else min(max(0, se_plan_employer_contributions + se_plan_elective_deferrals + se_plan_catch_up - se_plan_roth), sep_step21)))",
+        "line": "Schedule 1, line 16",
+        "authority": [
+          "p560-2024",
+          "p560-2025",
+          "p560-2026"
+        ]
+      }
     ],
-    "outputs": ["self_employed_plan_deduction"]
+    "outputs": [
+      "self_employed_plan_deduction",
+      "sep_step21"
+    ]
   }
 ]
