@@ -2521,12 +2521,15 @@
     "effective_from": "2024-01-01",
     "effective_to": "2024-12-31",
     "source_id": "irs-i4797-2024",
-    "locator": "Line 8 (2026: line 9); Line 26 (2026: line 28); Line 22 (2026: line 24)",
+    "locator": "Line 8 (2026: line 9); Line 26 (2026: line 28); Line 22 (2026: line 24); Line 26a-26b (2026: 28a-28b)",
     "excerpts": [
       "Your nonrecaptured section 1231 losses are your net section 1231 losses deducted during the 5 preceding tax years that have not yet been applied against any net section 1231 gain to determine how much net section 1231 gain is treated as ordinary income under this rule.",
       "Generally, section 1250 recapture applies if you used an accelerated depreciation method or you claimed any special depreciation allowance, or the commercial revitalization deduction.",
       "Section 1250 recapture does not apply to dispositions of the following MACRS property placed in service after 1986 (or after July 31, 1986, if elected).",
-      "Deductions allowed or allowable for depreciation (including any special depreciation allowance"
+      "Deductions allowed or allowable for depreciation (including any special depreciation allowance",
+      "Additional depreciation is the excess of actual depreciation (including any special depreciation allowance, or commercial revitalization deduction) over depreciation figured using the straight line method.",
+      "Generally, use 100% as the percentage for this line.",
+      "Use Form 4684, to report involuntary conversions from casualties and thefts."
     ],
     "verification": "verified"
   },
@@ -2693,5 +2696,24 @@
       "The amount described in subparagraph (A)(i) from sales, exchanges, and conversions described in section 1231(a)(3)(A) for any taxable year shall not exceed the net section 1231 gain (as defined in section 1231(c)(3)) for such year."
     ],
     "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo). Used for the unrecaptured section 1250 gain in the recognized gain of a like-kind exchange, for which the Schedule D worksheet has no line."
+  },
+  {
+    "id": "p946-2024-disposition",
+    "citation": "Publication 946 (2024), chapters 3-4",
+    "title": "Depreciation in the year of a disposition: half-year, mid-quarter and mid-month conventions; property placed in service and disposed of in the same year (2024)",
+    "type": "publication",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-p946-2024",
+    "locator": "Chapter 3, What Property Cannot Be Depreciated; chapter 4, Using the Applicable Convention",
+    "excerpts": [
+      "Property placed in service and disposed of in the same year.",
+      "Figure your depreciation deduction for the year you place the property in service by dividing the depreciation for a full year by 2. If you dispose of the property before the end of the recovery period, figure your depreciation deduction for the year of the disposition the same way.",
+      "If you dispose of the property before the end of the re- covery period, figure your depreciation deduction for the year of the disposition by multiplying a full year of depreci- ation by the percentage listed below for the quarter you dispose of the property.",
+      "Quarter Percentage First . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12.5% Second . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37.5 Third . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 62.5 Fourth . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 87.5",
+      "preciation deduction for the year of the disposition by mul- tiplying a full year of depreciation by a fraction. The numerator of the fraction is the number of months (includ- ing partial months) in the year that the property is consid- ered in service. The denominator is 12.",
+      "Treat the month of disposition as one-half month of use."
+    ],
+    "verification": "verified"
   }
 ]

@@ -1810,6 +1810,40 @@
         "kind": "worked",
         "derivation": "Form 8824 (2024): line 15 = 15,000 cash less 3,000 exchange expenses = 12,000; line 16 = 90,000; line 17 = 102,000; line 18 = 60,000 (all expenses used on line 15); line 19 = 42,000; line 20 = smaller of 12,000 or 42,000 = 12,000; line 21 = 0; line 22 = 12,000, a capital asset held more than 1 year, to Schedule D line 11; line 24 = 30,000 deferred; line 25 = 60,000 + 12,000 - 12,000 = 60,000."
       }
+    },
+    {
+      "id": "form-4562-mid-quarter-disposition-to-form-4797-2024",
+      "category": "edge",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "single",
+        "wages": 60000
+      },
+      "assets": [
+        {
+          "description": "5-year equipment placed in service in the fourth quarter of 2022",
+          "property_class": "5",
+          "cost": 20000,
+          "placed_in_service": "2022-11-15",
+          "convention": "MQ4",
+          "special_allowance_percent": 0,
+          "disposed": {
+            "date": "2024-05-10",
+            "gross_sales_price": 12000,
+            "net_investment_income": false
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "form_4562_line22": 1710,
+          "form_4797_ordinary_gain": 2310
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Pub. 946 Table A-5 (mid-quarter, fourth quarter), 5-year: 5.00%, 38.00%, 22.80%. 2022: 20,000 x 5.00% = 1,000; 2023: 7,600; a full 2024 year 4,560, disposed of in the second quarter: 37.5% = 1,710 (Form 4562 line 17). Depreciation to date 10,310; adjusted basis 9,690; Form 4797 Part III gain 12,000 - 9,690 = 2,310, all section 1245 recapture (smaller of 2,310 or 10,310), Form 4797 line 17 and Schedule 1 line 4."
+      }
     }
   ]
 }

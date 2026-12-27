@@ -66,10 +66,10 @@ def prepare(sales: list[dict], year: int) -> dict:
             raise ValueError(f"{what}: property_type must be one of {', '.join(TYPES)}")
         if s.get("related_party") is not False:
             raise ValueError(f"{what}: give related_party false; a sale to a related party (Form 6252 Part III and the "
-                             "related-party rules for depreciable property) is not supported (TODO 13.2)")
+                             "related-party rules for depreciable property) is not supported (TODO 13.15)")
         for key in ("reduced_selling_price", "contingent_payments", "line_25_recapture"):
             if s.get(key):
-                raise ValueError(f"{what}: {key.replace('_', ' ')} is not supported (TODO 13.2)")
+                raise ValueError(f"{what}: {key.replace('_', ' ')} is not supported (TODO 13.15)")
         try:
             sold = date.fromisoformat(str(s.get("date_sold")))
         except ValueError:
@@ -95,7 +95,7 @@ def prepare(sales: list[dict], year: int) -> dict:
                 if not isinstance(s.get(key), bool):
                     raise ValueError(f"{what}: the selling price is over $150,000, so give {key} true or false")
                 if s[key]:
-                    raise ValueError(f"{what}: {key.replace('_', ' ')} is not supported (TODO 13.2)")
+                    raise ValueError(f"{what}: {key.replace('_', ' ')} is not supported (TODO 13.15)")
         nii = s.get("net_investment_income")
         if kind != "capital" and not isinstance(nii, bool):
             raise ValueError(f"{what}: give net_investment_income true (passive or investment property) or false "
@@ -150,5 +150,5 @@ def prepare(sales: list[dict], year: int) -> dict:
     if arising > OUTSTANDING_453A:
         raise ValueError(f"installment obligations over $150,000 arising in {year} and outstanding at its close total "
                          f"{arising}, more than $5 million: interest on the deferred tax (section 453A) is due and is "
-                         "not supported (TODO 13.2)")
+                         "not supported (TODO 13.15)")
     return {"rows": rows, "facts": totals}

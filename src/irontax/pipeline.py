@@ -117,7 +117,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
             facts[name] = Fact(value, "computed", f"Form 8863 Part III from {len(students['rows'])} students")
     # Form 4562 from the case's assets; with the business's profit before depreciation, Schedule C net profit too.
     depreciation = _prepare_form_4562(case, year, kb, facts, sale_conflicts)
-    business_sales = _prepare_form_4797(case, year, kb, facts, sale_conflicts)
+    business_sales = _prepare_form_4797(case, year, kb, facts, sale_conflicts,
+                                        disposed=(depreciation or {}).get("sales", []))
     stages.append({"stage": "facts", "detail": f"{len(facts)} facts ({len(model_facts)} model-proposed)"
                    + (f"; Form 8949 from {len(prepared['rows'])} sales" if prepared else "")
                    + (f"; Form 8863 Part III for {len(students['rows'])} students" if students else "")
@@ -405,12 +406,14 @@ def _computed(facts: dict, conflicts: list, name: str, value, ref: str, cid: str
         facts[name] = Fact(value, "computed", ref)
 
 
-def _prepare_form_4797(case: dict, year: int, kb: KnowledgeBase, facts: dict, conflicts: list) -> dict:
+def _prepare_form_4797(case: dict, year: int, kb: KnowledgeBase, facts: dict, conflicts: list,
+                       disposed: list | None = None) -> dict:
     """Forms 4797, 6252 and 8824 from case["property_sales"], ["installment_sales"] and ["like_kind_exchanges"]: the
     section 1231 netting runs in
     rule fed.ind.form_4797, and its results become the Schedule D lines 4 and 11, Schedule 1 line 4, unrecaptured
     section 1250 gain and Form 8960 line 5b facts."""
-    sales, installments = case.get("property_sales") or [], case.get("installment_sales") or []
+    sales = list(case.get("property_sales") or []) + list(disposed or [])   # disposed: Form 4562 assets sold
+    installments = case.get("installment_sales") or []
     exchanges = case.get("like_kind_exchanges") or []
     if not sales and not installments and not exchanges:
         return {}

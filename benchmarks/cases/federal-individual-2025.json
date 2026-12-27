@@ -978,6 +978,25 @@
    "like_kind_exchanges": [{"real_property": true, "property_use": "business", "related_party": false, "net_investment_income": true, "date_acquired": "2015-01-01", "date_transferred": "2025-03-01", "date_identified": "2025-03-20", "date_received": "2025-05-01", "depreciation": 0, "description": "Finley's apartment building for Taylor's (Form 8824 instructions example)", "adjusted_basis": 175000, "like_kind_received_fmv": 220000, "liabilities_relieved": 150000, "liabilities_assumed": 80000, "cash_paid": 40000}],
    "expect": {"values": {"forms_schedule_d_line11": 30000}},
    "evidence": {"kind": "source", "source_id": "irs-i8824-2025", "quote": ["Finley owns an apartment building with an FMV of $250,000, with an adjusted basis of $175,000, and that is subject to a mortgage of $150,000.", "Finley enters $30,000 on line 20, the lesser of line 15 or line 19."]}
+  },
+  {
+   "id": "form-4562-mid-month-disposition-2025",
+   "category": "routine",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single"},
+   "notes": "Pub. 946 gives no sales price; 120,000 is stated so the sale can be reported, and the checked depreciation does not depend on it.",
+   "assets": [{"description": "residential rental property (Pub. 946 example)", "property_class": "27.5", "cost": 100000, "placed_in_service": "2023-07-02", "disposed": {"date": "2025-03-02", "gross_sales_price": 120000, "net_investment_income": true}}],
+   "expect": {"values": {"form_4562_line22": 757.5}},
+   "evidence": {"kind": "source", "source_id": "irs-p946-2025", "quote": ["You sold the property on March 2, 2025.", "Treat the month of disposition as one-half month of use.", "to get your 2025 depreciation deduction of $757.50."]}
+  },
+  {
+   "id": "form-4797-land-improvements-additional-depreciation-2025",
+   "category": "edge",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 45000},
+   "assets": [{"description": "parking lot (15-year land improvement, section 1250 property)", "property_class": "15", "cost": 30000, "placed_in_service": "2021-04-01", "convention": "HY", "special_allowance_percent": 0, "disposed": {"date": "2025-06-01", "gross_sales_price": 28000, "net_investment_income": false, "section_1245": false}}],
+   "expect": {"values": {"form_4797_ordinary_gain": 2262, "forms_schedule_d_line11": 6002.5, "form_4797_unrecaptured_1250": 6002.5}},
+   "evidence": {"kind": "worked", "derivation": "Pub. 946 Table A-1, 15-year, half-year: 5.00%, 9.50%, 8.55%, 7.70%, 6.93%: 1,500 + 2,850 + 2,565 + 2,310, and 2,079 / 2 = 1,039.50 in the year of disposition: 10,264.50. Straight line (Table A-8, 15 years): 3.33%, then 6.67%: 999 + 2,001 x 3 + 2,001 / 2 = 8,002.50. Form 4797 line 26a additional depreciation 2,262; gain 28,000 - 19,735.50 = 8,264.50; line 26b 100% of the smaller = 2,262 ordinary (line 13 to line 17, Schedule 1 line 4); the rest 6,002.50 to line 6, line 7, line 9 and Schedule D line 11. Unrecaptured Section 1250 Gain Worksheet: smaller of 10,264.50 or 8,264.50, less line 26g 2,262 = 6,002.50."}
   }
  ]
 }

@@ -12,7 +12,10 @@ A sale is a dict:
     depreciation        depreciation allowed or allowable, including any section 179 deduction and special
                         allowance (default 0)
     macrs_real_property for "1250": true when it is 27.5- or 39-year MACRS real property depreciated straight line
-                        with no special allowance, so there is no section 1250 recapture (required)
+                        with no special allowance, so there is no section 1250 recapture
+    additional_depreciation  for other "1250" property (e.g. 15-year land improvements): the depreciation, including
+                        any special allowance, over straight-line depreciation (Form 4797 line 26a; 2026: 28a); one of
+                        the two is required
     net_investment_income   required: false when the property was held in a trade or business that is not subject
                         to the net investment income tax (nonpassive, not trading in financial instruments), so its
                         gain or loss goes on Form 8960 line 5b; true for passive or investment property
@@ -22,8 +25,10 @@ Placement (Instructions for Form 4797): held 1 year or less goes to Part II line
 gain or the depreciation (line 25b; 2026: 27b) and the rest is section 1231 gain on line 6; MACRS straight-line
 real property has no section 1250 recapture (line 26g; 2026: 28g = 0), and the smaller of its depreciation or
 gain is unrecaptured section 1250 gain (Schedule D worksheet line 1). Other property held more than 1 year, and
-depreciable property sold at a loss, goes to Part I line 2. Casualties, involuntary conversions, installment
-sales, like-kind exchanges and accelerated-depreciation real property raise ValueError.
+depreciable property sold at a loss, goes to Part I line 2. Other section 1250 property recaptures its additional
+depreciation (line 26a-26b: 100% of the smaller of the gain or the depreciation over straight line), and the rest of
+the smaller of its depreciation or gain is unrecaptured section 1250 gain. Casualties, involuntary conversions,
+installment sales and like-kind exchanges given here raise ValueError (use installment_sales or like_kind_exchanges).
 """
 from __future__ import annotations
 from datetime import date
@@ -54,7 +59,7 @@ def prepare(sales: list[dict], year: int) -> dict:
             raise ValueError(f"{what}: property_type must be one of {', '.join(TYPES)}")
         for key in ("casualty", "installment", "like_kind_exchange"):
             if s.get(key):
-                raise ValueError(f"{what}: a {key.replace('_', ' ')} is not supported yet (TODO 13.2)")
+                raise ValueError(f"{what}: a {key.replace('_', ' ')} is not supported yet (TODO 13.15)")
         try:
             sold = date.fromisoformat(str(s.get("date_sold")))
         except ValueError:
@@ -67,10 +72,14 @@ def prepare(sales: list[dict], year: int) -> dict:
         dep = _d(s.get("depreciation", 0), f"{what} depreciation")
         if kind == "nondepreciable" and dep:
             raise ValueError(f"{what}: nondepreciable property has no depreciation")
+        additional = Decimal(0)
         if kind == "1250" and not s.get("macrs_real_property"):
-            raise ValueError(f"{what}: section 1250 recapture of accelerated depreciation or a special allowance "
-                             "is not supported; give macrs_real_property true for 27.5- or 39-year straight-line "
-                             "MACRS real property")
+            if "additional_depreciation" not in s:
+                raise ValueError(f"{what}: give macrs_real_property true (27.5- or 39-year straight-line MACRS real "
+                                 "property) or additional_depreciation (Form 4797 line 26a; 2026: 28a)")
+            additional = _d(s["additional_depreciation"], f"{what} additional_depreciation")
+            if not 0 <= additional <= dep:
+                raise ValueError(f"{what}: additional_depreciation must be from 0 to the depreciation")
         nii = s.get("net_investment_income")
         if not isinstance(nii, bool):
             raise ValueError(f"{what}: give net_investment_income true (passive or investment property) or false "
@@ -85,8 +94,9 @@ def prepare(sales: list[dict], year: int) -> dict:
             row["part"] = "III"
             if kind == "1245":
                 row["recapture"] = min(gain, dep)
-            else:
-                row["unrecaptured_1250"] = min(gain, dep)
+            else:   # line 26b: 100% of the smaller of the gain or the additional depreciation (line 26g)
+                row["recapture"] = min(gain, additional)
+                row["unrecaptured_1250"] = min(gain, dep) - row["recapture"]
             row["ordinary"] = row["recapture"]
             row["section_1231"] = gain - row["recapture"]
         else:

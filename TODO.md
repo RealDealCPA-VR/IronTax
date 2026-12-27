@@ -283,7 +283,7 @@ Global acceptance rules (apply to every task):
   passenger automobile limits. Refused by name: dispositions (13.2), recapture, ADS with the mid-quarter convention,
   automobiles with section 179, a 100% allowance or past the recovery period, qualified real property, and a
   current-year election cut by the business income limit. 2026 is guarded until the 2026 Pub. 946 is out (12.19))
-- [ ] 13.2 Property transactions: basis tracking, §1231, recapture (§1245/§1250), like-kind exchanges (§1031), installment sales
+- [x] 13.2 Property transactions: basis tracking, §1231, recapture (§1245/§1250), like-kind exchanges (§1031), installment sales
   (part 1 done for 2024-2026: `irontax.form4797` places a case's `property_sales` in Form 4797 Parts I-III (section 1245
   recapture, straight-line MACRS real property with its unrecaptured section 1250 gain, held 1 year or less in Part II),
   and rule fed.ind.form_4797 nets section 1231 with the 5-year lookback into Schedule D line 11, Schedule 1 line 4, the
@@ -295,9 +295,10 @@ Global acceptance rules (apply to every task):
   `like_kind_exchanges` of real property (liabilities netted as in the instructions' Taylor and Finley example, section
   1245 real property recapture, the 45- and 180-day limits), sends line 21 to Form 4797 line 16 (2026: 17) and line 22
   to Form 4797 line 5 or Schedule D, and figures the unrecaptured section 1250 gain in line 22 from section 1(h)(6)
-  (the Schedule D worksheet has no Form 8824 line). Left: a sale linked to its Form 4562 asset with the
-  year-of-disposition depreciation (part 4); casualties (Form 4684), related-party sales and exchanges and accelerated
-  section 1250 recapture stay refused by name)
+  (the Schedule D worksheet has no Form 8824 line). Part 4 done for 2024-2025: a Form 4562 asset with a `disposed`
+  entry takes the year-of-disposition depreciation (half-year, mid-quarter by quarter, mid-month) and its
+  depreciation allowed or allowable to date from the tables, and its sale goes to Form 4797; 15-year section 1250
+  property recaptures its depreciation over straight line (Table A-8) on line 26a-26b. What is left is TODO 13.15)
 - [ ] 13.3 Partnerships (Form 1065): K-1 items, outside basis, at-risk and passive limits (§465, §469), §704(d)
 - [ ] 13.4 S corporations (Form 1120-S): shareholder basis and debt basis, distributions, reasonable compensation flag
 - [ ] 13.5 C corporations (Form 1120): 21% rate, dividends-received deduction, NOLs (80% limit), E&P
@@ -316,6 +317,10 @@ Global acceptance rules (apply to every task):
 - [ ] 13.13 International: foreign tax credit (Form 1116), FBAR/Form 8938 thresholds, and the Forms 5471/8865 and PFIC
   (8621) guards turned into computations
 - [ ] 13.14 Excise taxes: Form 720 (common abstracts) and Form 2290
+- [ ] 13.15 The property transactions 13.2 refuses by name: Form 4684 casualties and thefts, related-party installment
+  sales (Form 6252 Part III) and exchanges (Form 8824 Part II), the pledge rule and section 453A interest, multi-asset
+  exchanges and other property given up, dispositions of listed property, section 197 intangibles and partly personal
+  assets, and the straight-line comparison for mid-quarter or 20-year section 1250 property
 
 ## Phase 14 — State and local
 
@@ -509,6 +514,12 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (asset dispositions, 13.2 done):** a Form 4562 asset with a `disposed` entry gets the
+  year-of-disposition depreciation from the stored Pub. 946 (half-year, the quarter's percentage, mid-month; the
+  Pub. 946 rental example is a source-proven case) and its depreciation allowed or allowable to date, and its sale
+  goes to Form 4797; 15-year section 1250 property recaptures its depreciation over straight line (line 26a-26b). A
+  new guard reports business casualties (Form 4684), and what 13.2 still refuses by name is TODO 13.15. 267/267
+  benchmark cases; 643 tests pass.
 - **2026-12-26 (Form 8824, 13.2 part 3):** like-kind exchanges of real property for 2024-2026 from the stored Form
   8824 and its instructions: lines 15-25, section 1245 real property recapture, the 45- and 180-day limits, and line
   22 to Form 4797 or Schedule D, with the unrecaptured section 1250 gain from IRC section 1(h)(6). The instructions'

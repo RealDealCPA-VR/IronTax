@@ -113,3 +113,21 @@ def test_stated_return_lines_win_over_the_prepared_ones_and_are_reported(kb):
                   "property_sales": [sale(property_type="nondepreciable", gross_sales_price=20000, cost=10000)]}, kb)
     assert wp.facts["provided"]["schedule_d_line11"]["value"] in (1, "1", Decimal(1))
     assert "property-sales-and-return-lines" in {c["id"] for c in wp.conflicts}
+
+
+def test_section_1250_additional_depreciation_is_recaptured():
+    r = form4797.prepare([sale(property_type="1250", additional_depreciation=2262, gross_sales_price=28000,
+                               cost=30000, depreciation=Decimal("10264.50"))], 2025)
+    row = r["rows"][0]
+    assert (row["recapture"], row["unrecaptured_1250"], row["section_1231"]) == (2262, Decimal("6002.50"),
+                                                                                 Decimal("6002.50"))
+    with pytest.raises(ValueError, match="additional_depreciation must be"):
+        form4797.prepare([sale(property_type="1250", additional_depreciation=50000, cost=30000,
+                               depreciation=10000)], 2025)
+
+
+@pytest.mark.parametrize("year", [2024, 2025, 2026])
+def test_a_business_casualty_is_reported_not_left_out(kb, year):
+    r = evaluate(kb.registry, year, {"filing_status": "single", "wages": 1000, "has_business_casualty_or_theft": True},
+                 ["total_income"])
+    assert "fed.ind.guard.business_casualty" in {g["rule"] for g in r.guards_fired}

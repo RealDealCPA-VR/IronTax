@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_4562",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Depreciation and amortization (Form 4562): the section 179 deduction (Part I) and the total on line 22",
@@ -20,13 +20,15 @@
       "p946-2024-autos",
       "p946-2025-autos",
       "p946-2024-conventions",
-      "p946-2025-conventions"
+      "p946-2025-conventions",
+      "p946-2024-disposition",
+      "p946-2025-disposition"
     ],
     "forms": [
       "Form 4562, Parts I-VI",
       "Schedule C (Form 1040), lines 13 and 27a"
     ],
-    "notes": "The per-asset figures (special allowance, MACRS by the Pub. 946 percentage tables, listed property, section 197 amortization) come from the case's assets, prepared by irontax.form4562 with this rule's parameters; this rule sums Part I and line 22. The tables were extracted from the stored Pub. 946 text by script, and every column was checked to total 100%.",
+    "notes": "The per-asset figures (special allowance, MACRS by the Pub. 946 percentage tables, listed property, section 197 amortization) come from the case's assets, prepared by irontax.form4562 with this rule's parameters; this rule sums Part I and line 22. The tables were extracted from the stored Pub. 946 text by script, and every column was checked to total 100%. An asset disposed of in the tax year (its disposed entry) takes the year-of-disposition depreciation (half-year: one half of a full year; mid-quarter: the percentage for the quarter of disposition; mid-month: the months in service, the month of disposition counting as one half, over 12), and its sale goes to Form 4797 with the depreciation allowed or allowable to date.",
     "inputs": {
       "f4562_line2": {
         "type": "money",
@@ -3436,6 +3438,26 @@
                 "2.94"
               ]
             }
+          }
+        }
+      },
+      "disposition_quarter_percent": {
+        "authority": [
+          "p946-2024-disposition",
+          "p946-2025-disposition"
+        ],
+        "by_year": {
+          "2024": {
+            "1": "12.5",
+            "2": "37.5",
+            "3": "62.5",
+            "4": "87.5"
+          },
+          "2025": {
+            "1": "12.5",
+            "2": "37.5",
+            "3": "62.5",
+            "4": "87.5"
           }
         }
       }

@@ -74,11 +74,11 @@ def prepare(exchanges: list[dict], year: int) -> dict:
             raise ValueError(f"{what}: property_use must be business or investment")
         if x.get("related_party") is not False:
             raise ValueError(f"{what}: give related_party false; a related party exchange (Part II) is not supported "
-                             "(TODO 13.2)")
+                             "(TODO 13.15)")
         for key in ("other_property_given", "multi_asset", "section_121_exclusion", "installment_note",
                     "additional_depreciation"):
             if x.get(key):
-                raise ValueError(f"{what}: {key.replace('_', ' ')} is not supported (TODO 13.2)")
+                raise ValueError(f"{what}: {key.replace('_', ' ')} is not supported (TODO 13.15)")
         transferred = _date(x.get("date_transferred"), f"{what} date_transferred")
         if transferred.year != year:
             raise ValueError(f"{what}: transferred in {transferred.year}, not {year}")

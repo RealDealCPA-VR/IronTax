@@ -342,5 +342,37 @@
       "se_tax"
     ],
     "todo": "12.19"
+  },
+  {
+    "id": "fed.ind.guard.business_casualty",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "A casualty, theft or involuntary conversion of business or income-producing property changes Form 4797",
+    "authorities": [
+      "i4797-2024",
+      "i4797-2025",
+      "i4797-2026"
+    ],
+    "inputs": {
+      "has_business_casualty_or_theft": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No casualty, theft or involuntary conversion of business or income-producing property (Form 4684 Section B)",
+        "description": "The filer had a casualty, theft or involuntary conversion of property used in a trade or business or for income-producing purposes, reported on Form 4684 Section B and from there on Form 4797 or Schedule A"
+      }
+    },
+    "condition": "has_business_casualty_or_theft",
+    "provision": "Casualties, thefts and involuntary conversions of business and income-producing property (Form 4684 Section B)",
+    "message": "A casualty or theft of business or income-producing property is figured on Form 4684 Section B, whose gains and losses go to Form 4797 (or Schedule D and Schedule A). IronTax does not compute Form 4684: the Form 4797 netting and total income leave it out.",
+    "todo": "13.15",
+    "affects": [
+      "total_income"
+    ]
   }
 ]
