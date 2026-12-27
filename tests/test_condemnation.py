@@ -68,10 +68,51 @@ def test_condemned_land_on_the_return(kb):
     ({"condemnation": False, "replacement_cost": 1}, "go with condemnation"),
     ({"replacement_other_fmv": 1}, "give replacement_cost"),
     ({"gross_sales_price": 20000, "replacement_cost": 30000}, "only a gain can be postponed"),
-    ({"replacement_cost": 114000, "replacement_from_related_person": True}, "related person"),
+    ({"replacement_cost": 114000, "replacement_from_related_person": "yes"}, "replacement_from_related_person is true or false"),
+    ({"replacement_cost": 114000, "related_acquired_from_unrelated": True}, "goes with replacement_from_related_person"),
     ({"property_type": "1250", "additional_depreciation": 0, "replacement_cost": 114000}, "section 1250"),
     ({"replacement_cost": 1000, "replacement_other_fmv": 2000}, "replacement_other_fmv from 0"),
 ])
 def test_condemnation_answers_are_checked(kw, message):
     with pytest.raises(ValueError, match=message):
         form4797.prepare([condemned(**kw)], 2025)
+
+
+LAND = dict(description="Land", property_type="nondepreciable", depreciation=0, gross_sales_price=250000, cost=100000,
+            replacement_cost=300000, replacement_from_related_person=True)
+
+
+def test_related_person_replacement_over_100000_postpones_nothing():
+    # Section 1033(i)(2)(C): a 150,000 realized gain is more than 100,000, so replacement land bought from a related
+    # person postpones nothing; the replacement basis is its cost.
+    row = form4797.prepare([condemned(**LAND)], 2025)["rows"][0]
+    assert (row["section_1231"], row["postponed_gain"], row["replacement_basis"], row["related_person_rule"]) == \
+        (150000, 0, 300000, True)
+    # The exception: the related person bought it from an unrelated person within the replacement period.
+    row = form4797.prepare([condemned(**LAND, related_acquired_from_unrelated=True)], 2025)["rows"][0]
+    assert (row["section_1231"], row["postponed_gain"]) == (0, 150000)
+
+
+def test_related_person_replacement_at_or_under_100000_postpones():
+    row = form4797.prepare([condemned(replacement_cost=114000, replacement_other_fmv=9000,
+                                      replacement_from_related_person=True)], 2025)["rows"][0]
+    assert (row["recapture"], row["postponed_gain"]) == (12000, Decimal("80640"))
+    # Another condemnation's gain counts toward the 100,000 (losses do not offset it): 92,640 + 10,000.
+    other = condemned(description="Lot", property_type="nondepreciable", depreciation=0, gross_sales_price=20000,
+                      cost=10000)
+    loss = condemned(description="Shed", property_type="nondepreciable", depreciation=0, gross_sales_price=1000,
+                     cost=50000)
+    rows = form4797.prepare([condemned(replacement_cost=114000, replacement_other_fmv=9000,
+                                       replacement_from_related_person=True), other, loss], 2025)["rows"]
+    assert rows[0]["postponed_gain"] == 0 and rows[0]["recapture"] == 91640 and rows[0]["section_1231"] == 1000
+    # A casualty gain counts too (other_involuntary_gain from Form 4684).
+    row = form4797.prepare([condemned(replacement_cost=114000, replacement_from_related_person=True)], 2025,
+                           Decimal("7361"))["rows"][0]
+    assert row["postponed_gain"] == 0
+
+
+def test_related_person_rule_on_the_return(kb):
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+                  "property_sales": [condemned(**LAND)]}, kb)
+    assert Decimal(str(wp.calculation["values"]["agi"])) == 210000
+    assert any(a["id"] == "irc-1033-i" for a in wp.authorities)

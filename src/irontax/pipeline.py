@@ -191,7 +191,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                                                       "Form 4684 lines 32 and 38b (income-producing property) plus the stated amount")
     business_sales = _prepare_form_4797(case, year, kb, facts, sale_conflicts,
                                         disposed=(depreciation or {}).get("sales", []),
-                                        k1=(partners or {}).get("facts"), casualty=casualties.get("form_4797"))
+                                        k1=(partners or {}).get("facts"), casualty=casualties.get("form_4797"),
+                                        involuntary=casualties.get("realized_gains", Decimal(0)))
     interest_453a = ((business_sales or {}).get("installments") or {}).get("section_453a_interest")
     if interest_453a:
         stated = facts["other_taxes"].value if "other_taxes" in facts else 0
@@ -770,7 +771,8 @@ def _form_5452(case: dict, year: int, kb: KnowledgeBase, facts: dict) -> dict:
 
 
 def _prepare_form_4797(case: dict, year: int, kb: KnowledgeBase, facts: dict, conflicts: list,
-                       disposed: list | None = None, k1: dict | None = None, casualty: dict | None = None) -> dict:
+                       disposed: list | None = None, k1: dict | None = None, casualty: dict | None = None,
+                       involuntary: Decimal = Decimal(0)) -> dict:
     """Forms 4797, 6252 and 8824 from case["property_sales"], ["installment_sales"] and ["like_kind_exchanges"]: the
     section 1231 netting runs in
     rule fed.ind.form_4797, and its results become the Schedule D lines 4 and 11, Schedule 1 line 4, unrecaptured
@@ -782,7 +784,7 @@ def _prepare_form_4797(case: dict, year: int, kb: KnowledgeBase, facts: dict, co
     casualty = {k: v for k, v in (casualty or {}).items() if v}
     if not sales and not installments and not exchanges and not any(k1.values()) and not casualty:
         return {}
-    prepared = form4797.prepare(sales, year)
+    prepared = form4797.prepare(sales, year, involuntary)   # involuntary: Form 4684 realized gains (section 1033(i))
     totals = dict(prepared["facts"])
     parts = [f"Form 4797 from {len(prepared['rows'])} sales"] if sales else []
     if any(k1.values()):  # K-1 box 10 on Form 4797 line 2; an open-account loan repayment gain on line 10

@@ -4592,7 +4592,8 @@
     "excerpts": [
       "To postpone reporting all the gain, you must buy re- placement property costing at least as much as the amount realized for the condemned property. If the cost of the replacement property is less than the amount realized, you must report the gain up to the unspent part of the amount realized. The basis of the replacement property is its cost re- duced by the postponed gain.",
       "A net condemnation award is the total award you received, or are considered to have received, for the condemned property minus your ex- penses of obtaining the award.",
-      "the amount to be reported as ordinary income from depreciation is the amount figured under the rules explained earlier (see Section 1245 Property), limited to the sum of the following amounts. • The gain that must be included in income under the rules for involuntary conversions. • The FMV of the replacement property other than de- preciable personal property acquired in the transac- tion."
+      "the amount to be reported as ordinary income from depreciation is the amount figured under the rules explained earlier (see Section 1245 Property), limited to the sum of the following amounts. • The gain that must be included in income under the rules for involuntary conversions. • The FMV of the replacement property other than de- preciable personal property acquired in the transac- tion.",
+      "Certain taxpayers cannot postpone reporting gain from a condemnation if they buy the replacement property from a related person. For information on related persons, see Nondeductible Loss under Sales and Exchanges Between Related Persons in chapter 2. This rule applies to the following taxpayers. 1. C corporations. 2. Partnerships in which more than 50% of the capital or profits interest is owned by C corporations. TIP 3. All others (including individuals, partnerships (other than those in (2)), and S corporations) if the total real- ized gain for the tax year on all involuntarily converted properties on which there is realized gain of more than $100,000. For taxpayers described in (3) above, gains cannot be offset with any losses when determining whether the total gain is more than $100,000. If the property is owned by a partnership, the $100,000 limit applies to the partnership and each partner. If the property is owned by an S corpo- ration, the $100,000 limit applies to the S corporation and each shareholder. Exception. This rule does not apply if the related per- son acquired the property from an unrelated person within the replacement period."
     ]
   },
   {
@@ -4664,7 +4665,8 @@
     "excerpts": [
       "To postpone reporting all the gain, the cost of your replacement property must be at least as much as the reimbursement you receive. If the cost of the replacement property is less than the reimbursement, you must include the gain in your income up to the amount of the unspent reimbursement.",
       "If you have a gain, report it on both of the following. • Form 4684. • Schedule D (Form 1040). Don’t report on these forms any gain you postpone.",
-      "In 1970, you bought an oceanfront cottage for your personal use at a cost of $18,000. You made no further improvements or additions to it. When a storm destroyed the cottage in January, the cottage was worth Publication 547 (2024) $250,000. You received $146,000 from the insurance company in March. You had a gain of $128,000 ($146,000 − $18,000). You spent $144,000 to rebuild the cottage. Because this is less than the insurance proceeds received, you must include $2,000 ($146,000 − $144,000) in your income."
+      "In 1970, you bought an oceanfront cottage for your personal use at a cost of $18,000. You made no further improvements or additions to it. When a storm destroyed the cottage in January, the cottage was worth Publication 547 (2024) $250,000. You received $146,000 from the insurance company in March. You had a gain of $128,000 ($146,000 − $18,000). You spent $144,000 to rebuild the cottage. Because this is less than the insurance proceeds received, you must include $2,000 ($146,000 − $144,000) in your income.",
+      "You can’t postpone reporting a gain from a casualty or theft if you buy the replacement property from a related person (discussed later). This rule applies to the following taxpayers. 1. C corporations. 2. Partnerships in which more than 50% of the capital or profits interests is owned by C corporations. 3. All others (including individuals, partnerships (other than those in (2)), and S corporations) if the total realized gain for the tax year on all destroyed or stolen properties on which there are realized gains is more than $100,000. For casualties and thefts described in (3) above, gains can’t be offset by any losses when determining whether the total gain is more than $100,000. If the property is owned by a partnership, the $100,000 limit applies to the partnership and each partner. If the property is owned by an S corporation, the $100,000 limit applies to the S corporation and each shareholder. Exception. This rule doesn’t apply if the related person acquired the property from an unrelated person within the period of time allowed for replacing the destroyed or stolen property."
     ]
   },
   {
@@ -5804,6 +5806,21 @@
       "If the weight can’t be determined under the exact method or table method (see below), the tax is 1% of the entry value of the product (value method).",
       "Column (f). Figure the tax due by multiplying the number of products in column (b) by the ODC weight in column (c) by the tax per pound in column (d). If you are using the value method, multiply the 1% (0.01) rate in column (d) by the entry value in column (e).",
       "For 2024. You’re liable for the floor stocks tax if, on January 1, you hold any of the following. 1. At least 400 pounds of ODCs, other than halons or methyl chloroform, subject to the floor stocks tax. 2. At least 50 pounds of halons. 3. At least 1,000 pounds of methyl chloroform. Report the tax on Form 6627 and Form 720 for the second calendar quarter of 2024."
+    ]
+  },
+  {
+    "id": "irc-1033-i",
+    "citation": "26 U.S.C. 1033(i)",
+    "title": "Replacement property acquired from a related person: no postponement for a taxpayer with more than $100,000 of realized gain on involuntary conversions in the year",
+    "type": "statute",
+    "source_id": "usc-26-1033-2023",
+    "locator": "Section 1033(i)(1) and (2)",
+    "verification": "verified",
+    "url": "https://www.govinfo.gov/link/uscode/26/1033?link-type=pdf&year=2023",
+    "notes": "Used for every year; for tax year 2026 Publications 544 and 547 are not yet published.",
+    "excerpts": [
+      "If the property which is involuntarily converted is held by a taxpayer to which this subsection applies, subsection (a) shall not apply if the replacement property or stock is acquired from a related person. The preceding sentence shall not apply to the extent that the related person acquired the replacement property or stock from an unrelated person during the period applicable under subsection (a)(2)(B).",
+      "(C) any other taxpayer if, with respect to property which is involuntarily converted during the taxable year, the aggregate of the amount of realized gain on such property on which there is realized gain exceeds $100,000."
     ]
   }
 ]

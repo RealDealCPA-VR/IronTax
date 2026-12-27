@@ -37,8 +37,11 @@ depreciable property sold at a loss, goes to Part I line 2. Other section 1250 p
 depreciation (line 26a-26b: 100% of the smaller of the gain or the depreciation over straight line), and the rest of
 the smaller of its depreciation or gain is unrecaptured section 1250 gain. Casualties,
 installment sales and like-kind exchanges given here raise ValueError (use installment_sales or like_kind_exchanges).
-A postponed gain on section 1250 property with depreciation, or replacement property bought from a related person,
-is refused (not figured).
+Replacement property bought from a related person (replacement_from_related_person: true) postpones nothing when the
+realized gain on all of the year's involuntary conversions with a gain (condemnations here and casualties and thefts
+on Form 4684) is more than $100,000, unless the related person bought it from an unrelated person within the
+replacement period (related_acquired_from_unrelated: true) (section 1033(i); Pub. 544). A postponed gain on section
+1250 property with depreciation is refused (not figured).
 """
 from __future__ import annotations
 from datetime import date
@@ -47,6 +50,9 @@ from decimal import Decimal
 from .form8949 import holding_term
 
 TYPES = ("1245", "1250", "nondepreciable")
+REPLACEMENT_KEYS = {"replacement_cost", "replacement_other_fmv", "replacement_from_related_person",
+                    "related_acquired_from_unrelated"}
+RELATED_GAIN_LIMIT = Decimal(100000)   # section 1033(i)(2)(C)
 
 
 def _d(v, what: str) -> Decimal:
@@ -79,13 +85,35 @@ def section_1033(gain: Decimal, realized: Decimal, replacement_cost: Decimal, ki
     return reported
 
 
-def _condemnation(s: dict, what: str, kind: str, price: Decimal, gain: Decimal, dep: Decimal, row: dict) -> None:
+def related_person_bars(s: dict, what: str, involuntary: Decimal) -> bool:
+    """Section 1033(i) for an individual: replacement property bought from a related person postpones nothing when the
+    year's realized gain on all involuntarily converted property with a gain is more than $100,000, unless the related
+    person bought it from an unrelated person within the replacement period."""
+    related = s.get("replacement_from_related_person", False)
+    bought = s.get("related_acquired_from_unrelated", False)
+    for key, x in (("replacement_from_related_person", related), ("related_acquired_from_unrelated", bought)):
+        if not isinstance(x, bool):
+            raise ValueError(f"{what}: {key} is true or false")
+    if bought and not related:
+        raise ValueError(f"{what}: related_acquired_from_unrelated goes with replacement_from_related_person: true")
+    return related and not bought and involuntary > RELATED_GAIN_LIMIT
+
+
+def condemned_gains(sales: list, year: int) -> Decimal:
+    """The realized gain (before any postponement) on the condemnations among the sales that have a gain."""
+    stripped = [{k: v for k, v in s.items() if k not in REPLACEMENT_KEYS} if isinstance(s, dict) else s for s in sales]
+    return sum((r["gain"] for r in prepare(stripped, year)["rows"] if r.get("condemnation") and r["gain"] > 0),
+               Decimal(0))
+
+
+def _condemnation(s: dict, what: str, kind: str, price: Decimal, gain: Decimal, dep: Decimal, row: dict,
+                  involuntary: Decimal = Decimal(0)) -> None:
     """For a condemnation, mark the row and, with replacement_cost, put the gain reported and postponed under
     section 1033 and the replacement property's basis on it."""
     condemned = s.get("condemnation", False)
     if not isinstance(condemned, bool):
         raise ValueError(f"{what}: condemnation is true or false")
-    extra = {"replacement_cost", "replacement_other_fmv", "replacement_from_related_person"} & set(s)
+    extra = REPLACEMENT_KEYS & set(s)
     if not condemned:
         if extra:
             raise ValueError(f"{what}: {', '.join(sorted(extra))} go with condemnation: true")
@@ -98,13 +126,14 @@ def _condemnation(s: dict, what: str, kind: str, price: Decimal, gain: Decimal, 
     if gain <= 0:
         raise ValueError(f"{what}: only a gain can be postponed; leave replacement_cost out (a condemnation loss is "
                          "reported in the year it happened)")
-    if s.get("replacement_from_related_person"):
-        raise ValueError(f"{what}: replacement property bought from a related person (Pub. 544) is not figured "
-                         "(TODO 13.15)")
     cost = _d(s["replacement_cost"], f"{what} replacement_cost")
     other = _d(s.get("replacement_other_fmv", 0), f"{what} replacement_other_fmv")
     if cost < 0 or not 0 <= other <= cost:
         raise ValueError(f"{what}: replacement_cost must be 0 or more and replacement_other_fmv from 0 to it")
+    if related_person_bars(s, what, involuntary):   # section 1033(i): the whole gain is reported
+        row.update(reported_gain=gain, replacement_cost=cost, replacement_other_fmv=other, postponed_gain=Decimal(0),
+                   replacement_basis=cost, related_person_rule=True)
+        return
     reported = section_1033(gain, price, cost, kind, dep, other)
     if kind == "1250" and dep and reported < gain:
         raise ValueError(f"{what}: a postponed gain on depreciated section 1250 property (the section 1250(d)(4) limit) "
@@ -113,8 +142,12 @@ def _condemnation(s: dict, what: str, kind: str, price: Decimal, gain: Decimal, 
                postponed_gain=gain - reported, replacement_basis=cost - (gain - reported))
 
 
-def prepare(sales: list[dict], year: int) -> dict:
-    """Rows per sale, the Form 4797 totals and the facts for rule fed.ind.form_4797."""
+def prepare(sales: list[dict], year: int, other_involuntary_gain: Decimal = Decimal(0)) -> dict:
+    """Rows per sale, the Form 4797 totals and the facts for rule fed.ind.form_4797. other_involuntary_gain is the
+    realized gain on the year's casualties and thefts with a gain (Form 4684), for the section 1033(i) test."""
+    involuntary = Decimal(0)
+    if any(isinstance(s, dict) and s.get("replacement_from_related_person") for s in sales):
+        involuntary = other_involuntary_gain + condemned_gains(sales, year)
     totals = {"f4797_section_1231": Decimal(0), "f4797_ordinary": Decimal(0),
               "f4797_unrecaptured_1250_property": Decimal(0), "f8960_line5b": Decimal(0)}
     rows = []
@@ -158,7 +191,7 @@ def prepare(sales: list[dict], year: int) -> dict:
         row = {"description": s.get("description", ""), "property_type": kind, "term": term, "gain": gain,
                "recapture": Decimal(0), "section_1231": Decimal(0), "ordinary": Decimal(0),
                "unrecaptured_1250": Decimal(0)}
-        _condemnation(s, what, kind, price, gain, dep, row)
+        _condemnation(s, what, kind, price, gain, dep, row, involuntary)
         taxable = row.get("reported_gain", gain)   # less any gain postponed under section 1033
         if term == "short":
             row["part"], row["ordinary"] = ("II, line 11" if part3 else "II, line 10"), taxable

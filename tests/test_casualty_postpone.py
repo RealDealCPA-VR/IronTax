@@ -72,7 +72,8 @@ def test_postponed_machinery_on_the_return(kb):
 
 
 @pytest.mark.parametrize("kw, message", [
-    ({"replacement_from_related_person": True}, "related person"),
+    ({"replacement_from_related_person": 1}, "replacement_from_related_person is true or false"),
+    ({"related_acquired_from_unrelated": True}, "goes with replacement_from_related_person"),
     ({"insurance": 20000}, "only a gain can be postponed"),
     ({"property_type": "1250", "additional_depreciation": 0}, "section 1250"),
     ({"property_type": None}, "property_type 1245 or 1250"),
@@ -89,3 +90,19 @@ def test_replacement_keys_need_replacement_cost(kb):
     p = {k: v for k, v in machinery()[0]["properties"][0].items() if k != "replacement_cost"}
     with pytest.raises(ValueError, match="go with replacement_cost"):
         prepare(kb, [{"event": "Fire", "declared_disaster": False, "long_term": True, "properties": [p]}])
+
+
+
+def test_related_person_rule_counts_condemnations(kb):
+    # The machinery's 92,640 casualty gain alone is not more than 100,000, so it is postponed; with a condemned lot's
+    # 10,000 gain in property_sales the year's realized gain is 102,640, and nothing is postponed.
+    events = machinery(replacement_from_related_person=True)
+    b = casualty.prepare({"casualties": events}, 2025, kb.registry)["section_b"]["properties"][0]
+    assert b["postponed_gain"] == Decimal("80640")
+    lot = {"description": "Lot", "property_type": "nondepreciable", "date_acquired": "2020-01-01",
+           "date_sold": "2025-06-01", "gross_sales_price": 20000, "cost": 10000, "net_investment_income": False,
+           "condemnation": True}
+    out = casualty.prepare({"casualties": events, "property_sales": [lot]}, 2025, kb.registry)
+    b = out["section_b"]["properties"][0]
+    assert (b["line22"], b["postponed_gain"], b["replacement_basis"]) == (Decimal("92640"), 0, 114000)
+    assert out["realized_gains"] == Decimal("92640") and "irc-1033-i" in out["authorities"]

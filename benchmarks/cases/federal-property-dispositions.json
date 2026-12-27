@@ -355,6 +355,38 @@
         "kind": "worked",
         "derivation": "Pub. 544 (2025), chapter 3, Depreciable personal property, Example 2 (the same figures, here a condemnation award instead of insurance): gain realized 92,640; 114,000 of the 117,000 spent on replacement property (9,000 of it stock), so the gain included under the involuntary conversion rules is 3,000; ordinary income is the lesser of 91,640 (gain limited to depreciation) or 3,000 + 9,000 = 12,000, as the example states. Nothing more is section 1231 gain. AGI = 50,000 + 12,000 = 62,000."
       }
+    },
+    {
+      "id": "condemned-land-replaced-from-related-person-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 60000
+      },
+      "property_sales": [
+        {
+          "description": "Business land condemned for a highway; replacement land bought from the owner's brother",
+          "property_type": "nondepreciable",
+          "date_acquired": "2015-03-01",
+          "date_sold": "2025-06-01",
+          "gross_sales_price": 250000,
+          "cost": 100000,
+          "net_investment_income": false,
+          "condemnation": true,
+          "replacement_cost": 300000,
+          "replacement_from_related_person": true
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 210000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "26 U.S.C. 1033(i) and Pub. 544 (2025), chapter 1, Buying replacement property from a related person: the realized gain is 250,000 - 100,000 = 150,000, more than 100,000, and the replacement land was bought from a related person (a brother) who did not buy it from an unrelated person within the replacement period, so the gain cannot be postponed even though the replacement cost more than the award. The 150,000 is a section 1231 gain on Form 4797 Part I (land held more than 1 year), long-term capital gain after netting. AGI = 60,000 + 150,000 = 210,000."
+      }
     }
   ]
 }

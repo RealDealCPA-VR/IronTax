@@ -38,8 +38,11 @@ similar or related in service or use bought within the replacement period. Only 
 the reimbursement is reported (a postponed gain is not reported on Form 4684 or Schedule D), and the replacement
 property's basis is its cost less the postponed gain. On Section B, section 1245 property reports at least its
 recapture, limited to that gain plus replacement_other_fmv (the FMV of replacement property that is not section 1245
-property). Replacement property bought from a related person, and a postponed gain on depreciated section 1250
-property, are refused (not figured).
+property). Replacement property bought from a related person (replacement_from_related_person: true) postpones nothing
+when the realized gain on all of the year's involuntary conversions with a gain (these casualties and thefts and the
+condemnations in property_sales) is more than $100,000, unless the related person bought it from an unrelated person
+within the replacement period (related_acquired_from_unrelated: true) (section 1033(i); Pub. 547). A postponed gain on
+depreciated section 1250 property is refused (not figured).
 """
 from __future__ import annotations
 
@@ -52,7 +55,7 @@ EVENT_KEYS = {"event", "declared_disaster", "long_term", "qualified_disaster", "
 PONZI_KEYS = {"qualified_investor", "initial_investment", "subsequent_investments", "income_reported", "withdrawals",
               "third_party_recovery", "actual_recovery", "potential_recovery"}
 PROPERTY_KEYS = {"description", "basis", "insurance", "fmv_before", "fmv_after", "replacement_cost",
-                 "replacement_from_related_person"}
+                 "replacement_from_related_person", "related_acquired_from_unrelated"}
 BUSINESS_KEYS = PROPERTY_KEYS | {"use", "long_term", "destroyed", "depreciation", "net_investment_income",
                                  "property_type", "additional_depreciation", "replacement_other_fmv"}
 USES = ("personal", "business", "income_producing", "employee")
@@ -79,7 +82,40 @@ def _run(registry, year, facts, targets, where):
 
 
 def prepare(case: dict, year: int, registry) -> dict:
-    """Lines 2-14 from the case's events; the net gain by holding period when gains exceed losses."""
+    """Lines 2-14 from the case's events; the net gain by holding period when gains exceed losses. With replacement
+    property bought from a related person, the section 1033(i) test first adds up the realized gain on every
+    involuntary conversion with a gain (these properties before any postponement, and the condemnations in
+    property_sales)."""
+    involuntary = Decimal(0)
+    if _any_related(case.get("casualties")):
+        from . import form4797
+        involuntary = (_prepare(_strip(case), year, registry, Decimal(0))["realized_gains"] +
+                       form4797.condemned_gains(case.get("property_sales") or [], year))
+    return _prepare(case, year, registry, involuntary)
+
+
+def _properties(events):
+    for e in events if isinstance(events, list) else []:
+        if isinstance(e, dict) and isinstance(e.get("properties"), list):
+            yield from (p for p in e["properties"] if isinstance(p, dict))
+
+
+def _any_related(events) -> bool:
+    return any(p.get("replacement_from_related_person") for p in _properties(events))
+
+
+def _strip(case: dict) -> dict:
+    """The case with the replacement answers taken out of every property: the gains before any postponement."""
+    from .form4797 import REPLACEMENT_KEYS
+    def bare(e):
+        if not (isinstance(e, dict) and isinstance(e.get("properties"), list)):
+            return e
+        return {**e, "properties": [{k: v for k, v in p.items() if k not in REPLACEMENT_KEYS} if isinstance(p, dict)
+                                    else p for p in e["properties"]]}
+    return {**case, "casualties": [bare(e) for e in case["casualties"]]}
+
+
+def _prepare(case: dict, year: int, registry, involuntary: Decimal) -> dict:
     events = case.get("casualties")
     if not isinstance(events, list) or not events:
         raise ValueError("casualties is a list of casualty or theft events of personal-use property")
@@ -115,7 +151,7 @@ def prepare(case: dict, year: int, registry) -> dict:
             if isinstance(p, dict) and p.get("use", "personal") not in USES:
                 raise ValueError(f"{pw}: use is one of {list(USES)}")
             if isinstance(p, dict) and p.get("use", "personal") != "personal":
-                business.append(_section_b(registry, year, e, p, pw, j))
+                business.append(_section_b(registry, year, e, p, pw, j, involuntary))
                 continue
             if not isinstance(p, dict) or set(p) - PROPERTY_KEYS - {"use", "collectible"}:
                 raise ValueError(f"{pw}: keys are {sorted(PROPERTY_KEYS | {'use', 'collectible'})} (business keys only "
@@ -133,7 +169,8 @@ def prepare(case: dict, year: int, registry) -> dict:
             facts.setdefault("cl_fmv_before", Decimal(0))
             facts.setdefault("cl_fmv_after", Decimal(0))
             v = _run(registry, year, facts, ["cl_line4", "cl_line9"], pw)
-            line4, postponed = _postpone(p, pw, v["cl_line4"], facts.get("cl_insurance", Decimal(0)))
+            line4, postponed = _postpone(p, pw, v["cl_line4"], facts.get("cl_insurance", Decimal(0)),
+                                         involuntary=involuntary)
             lines.append({"description": str(p.get("description", f"Property {chr(65 + j)}")), **{k[3:]: x for k, x in facts.items()},
                           "line4": line4, "line9": v["cl_line9"], "collectible": bool(p.get("collectible")), **postponed})
         if not lines:
@@ -207,22 +244,23 @@ def _section_c(registry, year, e, where) -> dict:
 
 
 def _postpone(p: dict, pw: str, gain: Decimal, realized: Decimal, kind: str = "nondepreciable",
-              dep: Decimal = Decimal(0)) -> tuple:
+              dep: Decimal = Decimal(0), involuntary: Decimal = Decimal(0)) -> tuple:
     """(the gain to report, the postponement facts) for a property; without replacement_cost the whole gain, {}."""
     if "replacement_cost" not in p:
-        extra = {"replacement_other_fmv", "replacement_from_related_person"} & set(p)
+        extra = {"replacement_other_fmv", "replacement_from_related_person", "related_acquired_from_unrelated"} & set(p)
         if extra:
             raise ValueError(f"{pw}: {', '.join(sorted(extra))} go with replacement_cost")
         return gain, {}
     if gain <= 0:
         raise ValueError(f"{pw}: only a gain can be postponed; leave replacement_cost out")
-    if p.get("replacement_from_related_person"):
-        raise ValueError(f"{pw}: replacement property bought from a related person (Pub. 547) is not figured (TODO 13.15)")
-    from .form4797 import section_1033
+    from .form4797 import section_1033, related_person_bars
     cost = _d(p["replacement_cost"], f"{pw} replacement_cost")
     other = _d(p.get("replacement_other_fmv", 0), f"{pw} replacement_other_fmv")
     if cost < 0 or not 0 <= other <= cost:
         raise ValueError(f"{pw}: replacement_cost must be 0 or more and replacement_other_fmv from 0 to it")
+    if related_person_bars(p, pw, involuntary):   # section 1033(i): the whole gain is reported
+        return gain, {"realized_gain": gain, "replacement_cost": cost, "postponed_gain": Decimal(0),
+                      "replacement_basis": cost, "related_person_rule": True}
     reported = section_1033(gain, realized, cost, kind, dep, other)
     if kind == "1250" and dep and reported < gain:
         raise ValueError(f"{pw}: a postponed gain on depreciated section 1250 property (the section 1250(d)(4) limit) "
@@ -231,7 +269,7 @@ def _postpone(p: dict, pw: str, gain: Decimal, realized: Decimal, kind: str = "n
                       "replacement_basis": cost - (gain - reported)}
 
 
-def _section_b(registry, year, e, p, pw, j) -> dict:
+def _section_b(registry, year, e, p, pw, j, involuntary=Decimal(0)) -> dict:
     """Section B Part I lines 20-27 for one business or income-producing property."""
     if set(p) - BUSINESS_KEYS:
         raise ValueError(f"{pw}: unknown keys {sorted(set(p) - BUSINESS_KEYS)}")
@@ -257,7 +295,8 @@ def _section_b(registry, year, e, p, pw, j) -> dict:
     kind = p.get("property_type")
     if "replacement_cost" in p and dep > 0 and kind not in ("1245", "1250"):
         raise ValueError(f"{pw}: to postpone a gain on depreciated property give property_type 1245 or 1250")
-    line22, postponed = _postpone(p, pw, v["cb_line22"], facts.get("cb_insurance", Decimal(0)), kind or "", dep)
+    line22, postponed = _postpone(p, pw, v["cb_line22"], facts.get("cb_insurance", Decimal(0)), kind or "", dep,
+                                  involuntary)
     row = {"event": str(e["event"]), "description": str(p.get("description", f"Property {chr(65 + j)}")),
            "use": p["use"], "long_term": term, "net_investment_income": nii,
            **{k[3:]: x for k, x in facts.items()}, "line22": line22, "line27": v["cb_line27"], **postponed}
@@ -288,10 +327,15 @@ def _section_b(registry, year, e, p, pw, j) -> dict:
 def _with_section_b(registry, year, out: dict, business: list, given: dict) -> dict:
     """Section B Part II, and the Form 4797, Schedule A and Form 8960 amounts it feeds."""
     out["form_4797"], out["section_b"] = {}, {}
-    if any("postponed_gain" in x for r in out["rows"] for x in r["properties"]) or \
-            any("postponed_gain" in b for b in business):
+    properties = [x for r in out["rows"] for x in r["properties"]]
+    out["realized_gains"] = sum((g for g in [x.get("realized_gain", x["line4"]) for x in properties] +
+                                 [b.get("realized_gain", b.get("line22", Decimal(0))) for b in business] if g > 0),
+                                Decimal(0))
+    if any("postponed_gain" in x for x in properties + business):
         out["authorities"] = _unique_list(out["authorities"] + [f"i4684-{year}-postpone"] +
                                           ([f"p547-{year}-postpone"] if year <= 2025 else []))
+    if any(x.get("related_person_rule") for x in properties + business):
+        out["authorities"] = _unique_list(out["authorities"] + ["irc-1033-i"])
     out["employee_property"] = [b for b in business if b["use"] == "employee"]
     business = [b for b in business if b["use"] != "employee"]
     if out["employee_property"]:
