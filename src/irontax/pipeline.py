@@ -60,6 +60,7 @@ class WorkProduct:
     owner_k1s: list = field(default_factory=list)
     gift_schedule: dict = field(default_factory=dict)
     unrelated_trades: list = field(default_factory=list)
+    form_8621: list = field(default_factory=list)
 
     @property
     def releasable(self) -> bool:
@@ -85,6 +86,7 @@ class WorkProduct:
             **({"owner_k1s": to_jsonable(self.owner_k1s)} if self.owner_k1s else {}),
             **({"gift_schedule": to_jsonable(self.gift_schedule)} if self.gift_schedule else {}),
             **({"unrelated_trades": to_jsonable(self.unrelated_trades)} if self.unrelated_trades else {}),
+            **({"form_8621": to_jsonable(self.form_8621)} if self.form_8621 else {}),
         }
 
     def to_markdown(self) -> str:
@@ -108,7 +110,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         raise ValueError(f"return {return_type!r} is not supported: give one of {', '.join(RETURNS)}")
     if return_type != "1040":
         for key in ("transactions", "students", "assets", "property_sales", "installment_sales", "like_kind_exchanges",
-                    "partnership_k1s", "s_corporation_k1s"):
+                    "partnership_k1s", "s_corporation_k1s", "pfics"):
             if case.get(key):
                 raise ValueError(f"{key} is for an individual return (Form 1040), not Form {return_type}")
     if case.get("owners"):
@@ -174,6 +176,12 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         trades = ubit.prepare(case, year, reg)
         for name, value in trades["facts"].items():
             facts[name] = Fact(value, "computed", f"Form 990-T from {len(trades['rows'])} Schedules A")
+    pfics = {}
+    if case.get("pfics"):
+        from . import pfic
+        pfics = pfic.prepare(case, year, reg)
+        for name, value in pfics["facts"].items():
+            facts[name] = Fact(value, "computed", f"Form 8621 for {len(pfics['rows'])} PFICs")
     _nol_first_pass(year, kb, facts)
     stages.append({"stage": "facts", "detail": f"{len(facts)} facts ({len(model_facts)} model-proposed)"
                    + (f"; Form 8949 from {len(prepared['rows'])} sales" if prepared else "")
@@ -316,7 +324,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         schedule_k1=_k1_carryforwards(partners),
         form_5452=distributions,
         gift_schedule=gift_schedule,
-        unrelated_trades=trades.get("rows", []))
+        unrelated_trades=trades.get("rows", []),
+        form_8621=pfics.get("rows", []))
 
 
 # ---------------------------------------------------------------------------- stages
@@ -739,6 +748,12 @@ def render_markdown(wp: WorkProduct) -> str:
         for r in wp.unrelated_trades:
             lines.append(f"| {r['activity']}{' (' + r['code'] + ')' if r['code'] else ''} | {_fmt(r['ut_line13c'])} | "
                          f"{_fmt(r['deductions'])} | {_fmt(r['ut_line16'])} | {_fmt(r['ut_line17'])} | {_fmt(r['ut_line18'])} |")
+    if wp.form_8621:
+        lines += ["", "## Forms 8621: passive foreign investment companies", "",
+                  "| PFIC | Election | Ordinary income or (loss) | QEF net capital gain (line 7c) |", "|---|---|---|---|"]
+        for r in wp.form_8621:
+            kind = "QEF (A)" if r["kind"] == "qef" else "Mark-to-market (C)" + (", disposed" if r["disposed"] else "")
+            lines.append(f"| {r['name']} | {kind} | {_fmt(r['pf_ordinary'])} | {_fmt(r['pf_line7c'])} |")
     if wp.gift_schedule:
         g = wp.gift_schedule
         lines += ["", "## Form 709 Schedule A: gifts by donee" + (" (gift splitting: the donor's half)" if g["split"] else ""), "",

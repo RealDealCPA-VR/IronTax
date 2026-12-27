@@ -3877,5 +3877,44 @@
       "If you are married and you and your spouse file a joint income tax return, you satisfy the reporting threshold only if the total value of your specified foreign financial assets is more than $400,000 on the last day of the tax year or more than $600,000 at any time during the tax year.",
       "If you are married and file a separate income tax return from your spouse, you satisfy the reporting threshold only if the total value of your specified foreign financial assets is more than $200,000 on the last day of the tax year or more than $300,000 at any time during the tax year."
     ]
+  },
+  {
+    "id": "f8621-2024",
+    "citation": "Form 8621 (Rev. December 2018), for 2024",
+    "title": "PFIC income: qualified electing fund and mark-to-market stock (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f8621-2018-12",
+    "locator": "Part III lines 6a-7c; Part IV lines 10a-14c",
+    "verification": "verified",
+    "notes": "Continuous-use revision; the December 2018 revision is the one in use for 2024.",
+    "excerpts": [
+      "6a Enter your pro rata share of the ordinary earnings of the QEF",
+      "c Subtract line 6b from line 6a. Enter this amount on your tax return as ordinary income",
+      "7a Enter your pro rata share of the total net capital gain of the QEF",
+      "c Subtract line 7b from line 7a. This amount is a net long-term capital gain. Enter this amount in Part II of the Schedule D used for your income tax return.",
+      "c Subtract line 10b from line 10a. If a gain, do not complete lines 11 and 12. Include this amount as ordinary income on your tax return. If a loss, go to line 11",
+      "12 Enter the loss from line 10c, but only to the extent of unreversed inclusions on line 11. Include this amount as an ordinary loss on your tax return",
+      "c Subtract line 13b from line 13a. If a gain, do not complete line 14. Include this amount as ordinary income on your tax return. If a loss, go to line 14",
+      "b Enter the loss from line 13c, but only to the extent of unreversed inclusions on line 14a. Include this amount as an ordinary loss on your tax return."
+    ]
+  },
+  {
+    "id": "i8621-2024",
+    "citation": "Instructions for Form 8621 (Rev. December 2024), for 2024",
+    "title": "PFIC income: where QEF and mark-to-market amounts go on the return (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i8621-2024-12",
+    "locator": "Specific Instructions, Part III lines 6c-7c; Part IV line 13c; Basis adjustment",
+    "verification": "verified",
+    "excerpts": [
+      "Line 6c. This amount is treated as ordinary income on your tax return. For a noncorporate taxpayer, include this amount as “other income” on Schedule 1 (Form 1040), line 8z",
+      "Portions of the net capital gain may have to be reported on different lines of Schedule D, depending upon the information provided by the QEF concerning the section 1(h) categories of net capital gains",
+      "the line 13c excess is a gain and is treated as ordinary income. Corporations and individuals should include the gain on the “other income” line of their tax returns.",
+      "If the stock is held directly, the shareholder's adjusted basis in the PFIC stock is increased by the amount included in income and decreased by any deductions allowed."
+    ]
   }
 ]

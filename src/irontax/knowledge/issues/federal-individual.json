@@ -934,6 +934,26 @@
         "foreign account",
         "foreign bank"
       ]
+    },
+    {
+      "id": "fed.ind.pfic",
+      "title": "Passive foreign investment companies: QEF and mark-to-market income (Form 8621)",
+      "trigger": [
+        "pfic_ordinary_income != 0",
+        "pfic_qef_capital_gain != 0"
+      ],
+      "targets": [
+        "agi",
+        "total_tax"
+      ],
+      "keywords": [
+        "PFIC",
+        "8621",
+        "QEF",
+        "qualified electing fund",
+        "mark-to-market",
+        "foreign mutual fund"
+      ]
     }
   ],
   "conflicts": [

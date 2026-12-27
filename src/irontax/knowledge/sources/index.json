@@ -4135,5 +4135,53 @@
   "text_sha256": "c827bee93503d0c97346503167d47205e0cc52c4e91a87ec98e32aa9833fda64",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "IRS"
+ },
+ {
+  "id": "irs-f8621-2018-12",
+  "title": "Form 8621 (Rev. December 2018)",
+  "url": "https://www.irs.gov/pub/irs-prior/f8621--2018.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "d67d561ce5971275baa002c0befd68de845330e07256b8ac9bb832d8b5571d18",
+  "original_bytes": 143851,
+  "file": "irs-f8621-2018-12.txt",
+  "text_sha256": "b6060b5bd60607c542b3b6fbccd4e17e5caeb72db954144a50c487e5d6c5b1d6",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-f8621-2025-12",
+  "title": "Form 8621 (Rev. December 2025)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f8621.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "9c063d71a970eff604d9c3f05449422f86fbe29d99407282a87d94fc6c10a2d0",
+  "original_bytes": 160310,
+  "file": "irs-f8621-2025-12.txt",
+  "text_sha256": "603cf6478bcab8617d55842614906130dea2b492b8a816084fdf52a372b3b31d",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i8621-2024-12",
+  "title": "Instructions for Form 8621 (Rev. December 2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i8621--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "8cc95248049f49e29fb30b900e6ac7482d223fcc0ce72bbddeca72adf322ad31",
+  "original_bytes": 250886,
+  "file": "irs-i8621-2024-12.txt",
+  "text_sha256": "d4e024d51ecd107043265354d76a5e9041bd5eadfe1c6528c0a6c0310aa898be",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i8621-2025-12",
+  "title": "Instructions for Form 8621 (Rev. December 2025)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i8621.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "f16061fd6ddd952a39f986bab7e7c561d25de61d2ed40938e5e560b9baba477b",
+  "original_bytes": 254797,
+  "file": "irs-i8621-2025-12.txt",
+  "text_sha256": "07de6e52faeb52c4db2bb89bcb8ef09033178bcb0737406ce61d26102410033a",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
  }
 ]

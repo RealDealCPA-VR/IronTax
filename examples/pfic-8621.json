@@ -1,0 +1,28 @@
+{
+  "tax_year": 2025,
+  "facts": {
+    "filing_status": "single",
+    "wages": 90000
+  },
+  "pfics": [
+    {
+      "name": "Fund A",
+      "kind": "qef",
+      "ordinary_earnings": 3000,
+      "net_capital_gain": 1200
+    },
+    {
+      "name": "Fund B",
+      "kind": "mtm",
+      "fmv": 52000,
+      "basis": 47000
+    },
+    {
+      "name": "Fund C",
+      "kind": "mtm",
+      "fmv": 18000,
+      "basis": 21000,
+      "unreversed_inclusions": 2000
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+[
+  {
+    "id": "fed.ind.form_8621",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Income from one PFIC: a qualified electing fund (Part III) or mark-to-market stock (Part IV) (Form 8621)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f8621-2024",
+      "f8621-2025",
+      "f8621-2026",
+      "i8621-2024",
+      "i8621-2025",
+      "i8621-2026"
+    ],
+    "forms": [
+      "Form 8621 Part III lines 6a-7c",
+      "Form 8621 Part IV lines 10a-14c"
+    ],
+    "notes": "A case's `pfics` list (irontax.pfic) runs this rule once per fund. A QEF's ordinary earnings (line 6c) are other income on Schedule 1 line 8z and its net capital gain (line 7c) is long-term gain in Part II of Schedule D. Mark-to-market stock: a year-end gain (line 10c) or a gain on disposition (line 13c) is ordinary income; a loss is an ordinary loss only up to the unreversed inclusions (lines 12 and 14b). A disposition loss beyond them (line 14c) and section 1291 funds with distributions or dispositions are refused (TODO 13.25).",
+    "inputs": {
+      "pf_kind": {
+        "type": "enum",
+        "values": [
+          "qef",
+          "mtm"
+        ],
+        "description": "The fund: a qualified electing fund (Election A) or marketable stock under the mark-to-market election (Election C)"
+      },
+      "pf_line6a": {
+        "type": "money",
+        "description": "Line 6a: pro rata share of the QEF's ordinary earnings"
+      },
+      "pf_line6b": {
+        "type": "money",
+        "description": "Line 6b: the part of line 6a included under section 951 or excluded under section 1293(g)",
+        "default": 0,
+        "assumption": "No part of the ordinary earnings is included under section 951 or excluded"
+      },
+      "pf_line7a": {
+        "type": "money",
+        "description": "Line 7a: pro rata share of the QEF's total net capital gain"
+      },
+      "pf_line7b": {
+        "type": "money",
+        "description": "Line 7b: the part of line 7a included under section 951 or excluded under section 1293(g)",
+        "default": 0,
+        "assumption": "No part of the net capital gain is included under section 951 or excluded"
+      },
+      "pf_disposed": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The stock was held at the end of the tax year",
+        "description": "The mark-to-market stock was sold or otherwise disposed of during the year (lines 13a-14c instead of lines 10a-12)"
+      },
+      "pf_fmv": {
+        "type": "money",
+        "description": "Line 10a (or 13a if disposed): fair market value of the stock at the end of the tax year (or on the date of disposition)"
+      },
+      "pf_basis": {
+        "type": "money",
+        "description": "Line 10b (or 13b if disposed): adjusted basis of the stock at the end of the tax year (or on the date of disposition)"
+      },
+      "pf_unreversed": {
+        "type": "money",
+        "description": "Line 11 (or 14a if disposed): unreversed inclusions under section 1296(d)",
+        "default": 0,
+        "assumption": "No unreversed inclusions"
+      }
+    },
+    "steps": [
+      {
+        "name": "pf_line6c",
+        "expr": "pf_line6a - pf_line6b if pf_kind == 'qef' else 0",
+        "line": "Line 6c: ordinary income (Schedule 1 line 8z)",
+        "authority": [
+          "f8621-2024",
+          "f8621-2025",
+          "f8621-2026",
+          "i8621-2024",
+          "i8621-2025",
+          "i8621-2026"
+        ]
+      },
+      {
+        "name": "pf_line7c",
+        "expr": "pf_line7a - pf_line7b if pf_kind == 'qef' else 0",
+        "line": "Line 7c: net long-term capital gain (Schedule D Part II)",
+        "authority": [
+          "f8621-2024",
+          "f8621-2025",
+          "f8621-2026",
+          "i8621-2024",
+          "i8621-2025",
+          "i8621-2026"
+        ]
+      },
+      {
+        "name": "pf_mtm_gain",
+        "expr": "0 if pf_kind != 'mtm' else pf_fmv - pf_basis",
+        "line": "Line 10c or 13c: gain (or loss) on the stock",
+        "authority": [
+          "f8621-2024",
+          "f8621-2025",
+          "f8621-2026",
+          "i8621-2024",
+          "i8621-2025",
+          "i8621-2026"
+        ]
+      },
+      {
+        "name": "pf_mtm_loss_allowed",
+        "expr": "0 if pf_mtm_gain >= 0 else min(-pf_mtm_gain, pf_unreversed)",
+        "line": "Line 12 or 14b: loss allowed, to the extent of unreversed inclusions",
+        "authority": [
+          "f8621-2024",
+          "f8621-2025",
+          "f8621-2026"
+        ]
+      },
+      {
+        "name": "pf_ordinary",
+        "expr": "pf_line6c if pf_kind == 'qef' else (pf_mtm_gain if pf_mtm_gain >= 0 else (unsupported('a mark-to-market disposition loss beyond the unreversed inclusions (Form 8621 line 14c) is not figured (TODO 13.25)') if pf_disposed and -pf_mtm_gain > pf_unreversed else -pf_mtm_loss_allowed))",
+        "line": "Ordinary income or (loss) from the fund: line 6c, 10c, 12, 13c or 14b",
+        "authority": [
+          "f8621-2024",
+          "f8621-2025",
+          "f8621-2026",
+          "i8621-2024",
+          "i8621-2025",
+          "i8621-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "pf_line6c",
+      "pf_line7c",
+      "pf_mtm_gain",
+      "pf_mtm_loss_allowed",
+      "pf_ordinary"
+    ]
+  }
+]

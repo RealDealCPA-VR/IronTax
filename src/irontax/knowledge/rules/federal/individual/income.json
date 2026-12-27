@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.income",
-    "version": "1.9.0",
+    "version": "1.10.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total income (Form 1040 line 9) for the supported income types",
@@ -76,6 +76,18 @@
         "assumption": "No Schedule C business",
         "description": "Schedule C line 31 net profit or (loss), carried to Schedule 1 line 3"
       },
+      "pfic_ordinary_income": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No income or loss from a PFIC (Form 8621)",
+        "description": "Schedule 1 line 8z: ordinary income (or loss) from passive foreign investment companies, Form 8621 lines 6c, 10c, 12, 13c and 14b (figured from the case's pfics list)"
+      },
+      "pfic_qef_capital_gain": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No QEF net capital gain (Form 8621 line 7c)",
+        "description": "Form 8621 line 7c: net capital gain of qualified electing funds, a long-term gain in Part II of Schedule D (figured from the case's pfics list)"
+      },
       "other_income": {
         "type": "money",
         "default": 0,
@@ -112,7 +124,7 @@
     "steps": [
       {
         "name": "schedule_d_from_lines",
-        "expr": "supplied(schedule_d_short_term_transactions, schedule_d_line4, schedule_d_line5, schedule_d_long_term_transactions, schedule_d_line11, schedule_d_line12, capital_gain_distributions, schedule_d_line6, schedule_d_line14, prior_year_schedule_d_line21_loss, prior_year_taxable_income, prior_year_schedule_d_line7, prior_year_schedule_d_line15)",
+        "expr": "supplied(schedule_d_short_term_transactions, schedule_d_line4, schedule_d_line5, schedule_d_long_term_transactions, schedule_d_line11, schedule_d_line12, capital_gain_distributions, schedule_d_line6, schedule_d_line14, prior_year_schedule_d_line21_loss, prior_year_taxable_income, prior_year_schedule_d_line7, prior_year_schedule_d_line15, pfic_qef_capital_gain)",
         "note": "Schedule D is computed when any of its lines, a carryover, or Form 8949 transactions are stated; otherwise Form 1040 line 7 is taken as stated"
       },
       {
@@ -147,8 +159,8 @@
       },
       {
         "name": "additional_income_before_passive",
-        "expr": "schedule_c_net_profit + form_4797_other_gains + schedule_e_nonpassive + other_income + form_8814_line12 - (form_2555_line45 if files_form_2555 else 0) - nol_deduction",
-        "line": "Schedule 1, line 10 (line 8a: the NOL deduction, and line 8d: the Form 2555 exclusions, as negative amounts)",
+        "expr": "schedule_c_net_profit + form_4797_other_gains + schedule_e_nonpassive + other_income + pfic_ordinary_income + form_8814_line12 - (form_2555_line45 if files_form_2555 else 0) - nol_deduction",
+        "line": "Schedule 1, line 10 (line 8z with the Form 8621 ordinary amounts; line 8a: the NOL deduction, and line 8d: the Form 2555 exclusions, as negative amounts)",
         "authority": [
           "f1040s1-2024-8a",
           "f1040s1-2025-8a",
@@ -164,7 +176,13 @@
           "f1040s1-2026-4",
           "f1040s1-2024-5",
           "f1040s1-2025-5",
-          "f1040s1-2026-5"
+          "f1040s1-2026-5",
+          "f8621-2024",
+          "f8621-2025",
+          "f8621-2026",
+          "i8621-2024",
+          "i8621-2025",
+          "i8621-2026"
         ]
       },
       {
@@ -290,7 +308,7 @@
   },
   {
     "id": "fed.ind.schedule_d",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule D (Form 1040): net short-term and long-term gain or loss, line 16, and the line 21 loss limit",
@@ -347,6 +365,12 @@
         "assumption": "No long-term gain or loss from Schedules K-1",
         "description": "Schedule D line 12: net long-term gain or (loss) from partnerships, S corporations, estates and trusts (Schedules K-1)"
       },
+      "pfic_qef_capital_gain": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No QEF net capital gain (Form 8621 line 7c)",
+        "description": "Form 8621 line 7c: net capital gain of qualified electing funds, a long-term gain in Part II of Schedule D (figured from the case's pfics list)"
+      },
       "capital_gain_distributions": {
         "type": "money",
         "default": 0,
@@ -386,8 +410,9 @@
       },
       {
         "name": "schedule_d_line15",
-        "expr": "schedule_d_long_term_transactions + schedule_d_line11 + schedule_d_line12 + capital_gain_distributions + form_8814_line10 - schedule_d_line14",
-        "line": "Schedule D, line 15"
+        "expr": "schedule_d_long_term_transactions + schedule_d_line11 + schedule_d_line12 + capital_gain_distributions + pfic_qef_capital_gain + form_8814_line10 - schedule_d_line14",
+        "line": "Schedule D, line 15 (with Form 8621 line 7c in Part II)",
+        "authority": ["f8621-2024", "f8621-2025", "f8621-2026", "i8621-2024", "i8621-2025", "i8621-2026"]
       },
       {
         "name": "schedule_d_line16",

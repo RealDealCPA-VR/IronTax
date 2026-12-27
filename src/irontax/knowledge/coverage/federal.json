@@ -485,15 +485,25 @@
           "rules": [
             "fed.ind.foreign_reporting"
           ]
+        },
+        {
+          "form": "Form 8621 Parts III and IV: income from a qualified electing fund (Schedule 1 line 8z and Schedule D Part II) and mark-to-market PFIC stock",
+          "rules": [
+            "fed.ind.form_8621"
+          ]
         }
       ],
       "out_of_scope": [
         {
-          "form": "Forms 5471, 8865 and 8621 computations",
+          "form": "Forms 5471 and 8865 computations",
           "todo": "13.13"
         },
         {
           "form": "What 13.13 refuses or guards: foreign source losses (separate limitation loss allocation and recapture), adjustments for foreign qualified dividends and capital gains, other categories and the AMT foreign tax credit",
+          "todo": "13.25"
+        },
+        {
+          "form": "Form 8621 Part V (section 1291 fund excess distributions and dispositions, stated as the line 16e tax) and Election B (deferred tax, lines 8-9)",
           "todo": "13.25"
         }
       ],

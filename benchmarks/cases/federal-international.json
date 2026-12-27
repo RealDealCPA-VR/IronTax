@@ -1,5 +1,5 @@
 {
-  "description": "International: the foreign tax credit (Form 1116 passive and general categories and the election without the form) and the FBAR and Form 8938 filing requirements. Expected values are worked by hand from the forms, instructions and Tax Tables; each case names its derivation.",
+  "description": "International: the foreign tax credit (Form 1116 passive and general categories and the election without the form) the FBAR and Form 8938 filing requirements, and PFIC income from Form 8621 (qualified electing funds and mark-to-market stock). Expected values are worked by hand from the forms, instructions and Tax Tables; each case names its derivation.",
   "cases": [
     {
       "id": "ftc-1116-general-category-2025",
@@ -95,6 +95,112 @@
       "evidence": {
         "kind": "worked",
         "derivation": "2025 Instructions for Schedule B: FBAR only when the aggregate exceeds $10,000 (9,000 does not). Instructions for Form 8938 (Rev. November 2021): an unmarried taxpayer in the United States files if the assets are more than $50,000 on the last day of the year or more than $75,000 at any time; 80,000 at some time during the year is more than $75,000, so Form 8938 is required."
+      }
+    },
+    {
+      "id": "pfic-qef-and-mark-to-market-single-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 90000
+      },
+      "pfics": [
+        {
+          "name": "Fund A",
+          "kind": "qef",
+          "ordinary_earnings": 3000,
+          "net_capital_gain": 1200
+        },
+        {
+          "name": "Fund B",
+          "kind": "mtm",
+          "fmv": 52000,
+          "basis": 47000
+        },
+        {
+          "name": "Fund C",
+          "kind": "mtm",
+          "fmv": 18000,
+          "basis": 21000,
+          "unreversed_inclusions": 2000
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 97200,
+          "taxable_income": 81450,
+          "total_tax": 12755
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8621 (Rev. December 2025), one per fund. Fund A (QEF): line 6c = 3,000 ordinary income (Schedule 1 line 8z); line 7c = 1,200 net long-term capital gain (Schedule D Part II). Fund B (mark-to-market): line 10c = 52,000 - 47,000 = 5,000 ordinary income. Fund C: line 10c = 18,000 - 21,000 = (3,000); line 12 = the loss only to the extent of the 2,000 unreversed inclusions = (2,000) ordinary loss. AGI = 90,000 + 3,000 + 5,000 - 2,000 + 1,200 = 97,200; less the 15,750 standard deduction = 81,450. Qualified Dividends and Capital Gain Tax Worksheet: line 5 = 81,450 - 1,200 = 80,250, taxed from the 2025 Tax Table row 80,250-80,300 single = 12,575; the 1,200 is within the 0%/15% breakpoint and above the 0% band (48,350), so 15% = 180; tax 12,755, under the regular computation on 81,450."
+      }
+    },
+    {
+      "id": "pfic-mark-to-market-gain-mfj-2024",
+      "category": "simple",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 120000
+      },
+      "pfics": [
+        {
+          "name": "Foreign index fund",
+          "kind": "mtm",
+          "fmv": 68000,
+          "basis": 60000,
+          "unreversed_inclusions": 5000
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 128000,
+          "taxable_income": 98800,
+          "total_tax": 11848
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8621 (Rev. December 2018) Part IV: line 10c = 68,000 - 60,000 = 8,000 gain, ordinary income (lines 11 and 12 are not completed for a gain). AGI 120,000 + 8,000 = 128,000; less the 2024 MFJ standard deduction 29,200 = 98,800. 2024 Tax Table row 98,800-98,850, married filing jointly: 11,848."
+      }
+    },
+    {
+      "id": "pfic-qef-section-951-part-and-disposition-2026",
+      "category": "simple",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 50000
+      },
+      "pfics": [
+        {
+          "name": "Fund E",
+          "kind": "qef",
+          "ordinary_earnings": 4000,
+          "excluded_ordinary": 1500,
+          "net_capital_gain": 2000,
+          "excluded_capital_gain": 500
+        },
+        {
+          "name": "Fund F",
+          "kind": "mtm",
+          "disposed": true,
+          "fmv": 30000,
+          "basis": 26500,
+          "unreversed_inclusions": 1000
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 57500
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8621 (Rev. December 2025): Fund E line 6c = 4,000 - 1,500 (included under section 951 or excluded under section 1293(g), line 6b) = 2,500; line 7c = 2,000 - 500 = 1,500 net long-term capital gain. Fund F sold during the year: line 13c = 30,000 - 26,500 = 3,500 gain, ordinary income (line 14 not completed for a gain). AGI = 50,000 + 2,500 + 3,500 + 1,500 = 57,500."
       }
     }
   ]
