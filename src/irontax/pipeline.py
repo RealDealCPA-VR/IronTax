@@ -359,6 +359,15 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     policy_actions = apply_policies(kb.policies, summary)
     escalations = _escalations(missing, result, failed, conflicts, conclusions, authorities, policy_actions)
     escalations += (partners or {}).get("flags", [])
+    niit = next((t.result for t in reversed(result.trace) if t.step == "niit"), None)
+    for r in (partners or {}).get("s_corporations", []):
+        if r.get("line_5c_not_figured") and niit:
+            escalations.append({"level": "review", "kind": "Form 8960 line 5c",
+                                "action": f"{r['corporation']}: the {r['line_5c_not_figured']} gain on distributions "
+                                          "over stock basis is counted entirely as net investment income. You "
+                                          "materially participate in the corporation's trade or business, so the "
+                                          "Form 8960 line 5c adjustment (Regulations section 1.1411-7) may exclude "
+                                          "part of it; IronTax does not figure that adjustment."})
     used = next((t.result for t in reversed(result.trace) if t.step == "uses_itemized"), None)
     for chk in (rentals or {}).get("deduction_checks", []):
         if used is not None and bool(used) != chk["itemizes"]:   # Pub. 527 Worksheet 5-1 lines 2a-2b and 4b-4c

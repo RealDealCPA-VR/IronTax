@@ -4552,5 +4552,20 @@
       "You can deduct a prior-year unallowed loss from the activity up to the amount of your current-year net income from the activity.",
       "Treat any remaining prior-year unallowed loss like you treat any other passive loss."
     ]
+  },
+  {
+    "id": "i8582-2025-crd",
+    "citation": "Instructions for Form 8582 (2025)",
+    "title": "Prior-year unallowed commercial revitalization deductions on Form 8582 (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i8582-2025",
+    "locator": "Reminders; Line 9, Worksheet for Commercial Revitalization Deductions",
+    "verification": "verified",
+    "excerpts": [
+      "If you have prior-year unallowed CRDs limited by the passive loss rules, you may continue to include them in the calculations as shown in the Specific Instructions, beginning with Part I",
+      "Enter the smallest of the amount of the prior unallowed CRD (as a positive amount), the amount on line A, or the amount on line C"
+    ]
   }
 ]

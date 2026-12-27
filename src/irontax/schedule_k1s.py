@@ -266,7 +266,12 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
                                     "be treated as wages to the extent they are reasonable compensation for services "
                                     "(Instructions for Form 1120-S, lines 7 and 8): a preparer must review whether "
                                     "the wages are reasonable."})
+        # Form 8960 line 5c (Regulations section 1.1411-7) is not figured: the gain on stock of a corporation in
+        # whose trade or business you materially participate stays net investment income, flagged for review when
+        # the return owes the NIIT.
+        line_5c = bool(w["excess_distribution"]) and k1.get("material_participation") is True
         rows.append({"corporation": name, "form_7203": w, **placed, "ending_stock_basis": w["line15"],
+                     **({"line_5c_not_figured": w["excess_distribution"]} if line_5c else {}),
                      "ending_debt_basis": w["line31"],
                      "ending_loans": [{"balance_begin": c["line18"] - c["line19"], "debt_basis_begin": c["line31"],
                                        **({"formal_note": c["formal_note"] or c["line18"] - c["line19"] > 25000}

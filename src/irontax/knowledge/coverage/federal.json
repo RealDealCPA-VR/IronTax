@@ -198,6 +198,12 @@
           ]
         },
         {
+          "form": "Prior-year unallowed commercial revitalization deductions on Form 8582",
+          "guards": [
+            "fed.ind.guard.crd"
+          ]
+        },
+        {
           "form": "NOLs from tax years before 2018 and NOL carrybacks",
           "guards": [
             "fed.ind.guard.nol_other"

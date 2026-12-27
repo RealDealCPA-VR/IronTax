@@ -182,3 +182,14 @@ def test_an_open_account_over_25000_at_year_end_is_a_formal_note_next_year():
     r = schedule_k1s.prepare([k1(box1=100, loan={"balance_begin": 20000, "advances": 10000, "formal_note": False})],
                              2025)
     assert r["rows"][0]["ending_loans"] == [{"balance_begin": 30000, "debt_basis_begin": 30000, "formal_note": True}]
+
+
+def test_a_gain_over_stock_basis_with_material_participation_is_flagged_when_niit_is_owed(kb):
+    # 300,000 of wages puts the return over the NIIT threshold; the 40,000 distribution over stock basis is counted
+    # as net investment income, and the Form 8960 line 5c adjustment it may need is escalated for review.
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 300000},
+            "s_corporation_k1s": [k1(box1=10000, box16d=50000, stock_held_over_one_year=True, officer_services=False)]}
+    wp = resolve(case, kb)
+    assert any(e.get("kind") == "Form 8960 line 5c" for e in wp.escalations)
+    case["facts"]["wages"] = 50000   # no NIIT, no flag
+    assert not any(e.get("kind") == "Form 8960 line 5c" for e in resolve(case, kb).escalations)

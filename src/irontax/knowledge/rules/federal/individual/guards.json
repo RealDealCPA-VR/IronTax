@@ -376,5 +376,37 @@
     "affects": [
       "total_income"
     ]
+  },
+  {
+    "id": "fed.ind.guard.crd",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Prior-year unallowed commercial revitalization deductions on Form 8582",
+    "authorities": [
+      "i8582-2024-crd",
+      "i8582-2025-crd",
+      "i8582-2026-crd"
+    ],
+    "inputs": {
+      "has_prior_unallowed_crd": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No prior-year unallowed commercial revitalization deduction (CRD) carried to Form 8582",
+        "description": "A commercial revitalization deduction (section 1400I, buildings placed in service before 2010) disallowed by the passive loss rules in an earlier year and carried to this year's Form 8582"
+      }
+    },
+    "condition": "has_prior_unallowed_crd",
+    "provision": "Prior-year unallowed commercial revitalization deductions (Form 8582 line 3 and the line 9 Worksheet for the special allowance, with a second Part VI)",
+    "message": "Prior-year unallowed commercial revitalization deductions are not figured: the passive loss allowed with them can differ.",
+    "todo": "13.16",
+    "affects": [
+      "total_income"
+    ]
   }
 ]

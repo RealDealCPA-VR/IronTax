@@ -408,3 +408,8 @@ def test_former_passive_activity_in_a_loss_year_keeps_the_prior_loss_passive(kb)
     wp, v = run(kb, [pro(prior_unallowed=2000, active_participation=False)])
     row = wp.schedule_e["rows"][0]
     assert v["agi"] == 75000 and (row["line22"], row["unallowed"], row["form_8582_part"]) == (-5000, 2000, "V")
+
+
+def test_a_prior_year_commercial_revitalization_deduction_is_reported_not_figured(kb):
+    wp, _ = run(kb, [house()], has_prior_unallowed_crd=True)
+    assert any(i["id"] == "fed.ind.guard.crd" for i in wp.issues)
