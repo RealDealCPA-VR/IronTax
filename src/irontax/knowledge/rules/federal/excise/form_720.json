@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.excise.form_720",
-    "version": "1.8.0",
+    "version": "1.9.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Form 720 quarterly federal excise tax return: common abstracts and Part III",
@@ -22,14 +22,15 @@
       "f6197-2026",
       "f6627-2024",
       "f6627-2025",
-      "f6627-2026"
+      "f6627-2026",
+      "irc-5000d"
     ],
     "forms": [
       "Form 720 Part I (IRS Nos. 22, 29, 33, 60, 62)",
       "Form 720 Part II (IRS Nos. 41, 42, 114, 133, 140)",
       "Form 720 Part III lines 3-11"
     ],
-    "notes": "A tax year's Form 720 is the revision in use for that year's returns (2024: Rev. September 2024; 2025: Rev. December 2025; 2026: Rev. June 2026). The abstracts figured are the common ones whose tax is a stated rate times a base, the air transportation taxes (IRS No. 26: 7.5% plus the calendar year's domestic segment tax; No. 27: the calendar year's international and Alaska or Hawaii rates; No. 28: 6.25%) fishing rods and poles (No. 110: 10%, at most $10 an article), the other fuels printed with a rate (Nos. 104, 105, 107, 119, 35, 69, 77, 111, 13, 14, 112, 118 and 120-124, with LPG and CNG in gasoline gallon equivalents and LNG in diesel gallon equivalents; No. 79, other fuels, at the rate in its table for each fuel), obligations not in registered form (No. 31), foreign insurance premiums (No. 30), coal (Nos. 36-39), taxable tires by the pounds of load capacity over 3,500 (Nos. 108, 109, 113), vaccines (No. 97), remittance transfers (No. 155, after 2025), bows (No. 44), arrow shafts (No. 106) and inland waterways fuel (Nos. 64 and 125); every other abstract is entered as its tax on ex_other_part1 or ex_other_part2. IRS Nos. 53, 18, 16 and 21 are Form 6627 lines 5-8 (fed.excise.form_6627_petroleum) and IRS Nos. 54, 98, 19 and 20 are Form 6627 Parts II and IV-VI, figured from the case's chemicals, odcs, odc_products and odc_floor_stocks (irontax.form6627) or stated. IRS No. 40 is Form 6197 line 13, figured from the case's automobiles (fed.excise.gas_guzzler) or stated. Schedule A (the semimonthly liability), Schedule C claims, Schedule T and Form 6627 Part III (imported chemical substances) are not figured: their amounts are stated (TODO 13.29). IRS No. 150 is Form 7208 line 11 (fed.excise.form_7208). IRS No. 51 is second generation biofuel at $1.01 a gallon and IRS No. 117 biodiesel, agri-biodiesel and renewable diesel at $1.00 a gallon plus $.10 for agri-biodiesel that had the small agri-biodiesel producer credit (2024-2025; for 2026 the instructions give only the rate used to figure the credit, so it is refused).",
+    "notes": "A tax year's Form 720 is the revision in use for that year's returns (2024: Rev. September 2024; 2025: Rev. December 2025; 2026: Rev. June 2026). The abstracts figured are the common ones whose tax is a stated rate times a base, the air transportation taxes (IRS No. 26: 7.5% plus the calendar year's domestic segment tax; No. 27: the calendar year's international and Alaska or Hawaii rates; No. 28: 6.25%) fishing rods and poles (No. 110: 10%, at most $10 an article), the other fuels printed with a rate (Nos. 104, 105, 107, 119, 35, 69, 77, 111, 13, 14, 112, 118 and 120-124, with LPG and CNG in gasoline gallon equivalents and LNG in diesel gallon equivalents; No. 79, other fuels, at the rate in its table for each fuel), obligations not in registered form (No. 31), foreign insurance premiums (No. 30), coal (Nos. 36-39), taxable tires by the pounds of load capacity over 3,500 (Nos. 108, 109, 113), vaccines (No. 97), remittance transfers (No. 155, after 2025), bows (No. 44), arrow shafts (No. 106) and inland waterways fuel (Nos. 64 and 125); every other abstract is entered as its tax on ex_other_part1 or ex_other_part2. IRS Nos. 53, 18, 16 and 21 are Form 6627 lines 5-8 (fed.excise.form_6627_petroleum) and IRS Nos. 54, 98, 19 and 20 are Form 6627 Parts II and IV-VI, figured from the case's chemicals, odcs, odc_products and odc_floor_stocks (irontax.form6627) or stated. IRS No. 40 is Form 6197 line 13, figured from the case's automobiles (fed.excise.gas_guzzler) or stated. Schedule A (the semimonthly liability), Schedule C claims, Schedule T and Form 6627 Part III (imported chemical substances) are not figured: their amounts are stated (TODO 13.29). IRS No. 150 is Form 7208 line 11 (fed.excise.form_7208). IRS No. 51 is second generation biofuel at $1.01 a gallon and IRS No. 117 biodiesel, agri-biodiesel and renewable diesel at $1.00 a gallon plus $.10 for agri-biodiesel that had the small agri-biodiesel producer credit (2024-2025; for 2026 the instructions give only the rate used to figure the credit, so it is refused). IRS No. 142 (section 5000D) is the tax T with T / (T + price) equal to the applicable percentage, so T = price x p / (1 - p), by the day of the noncompliance period on which the sale was made; which sales are subject to the tax is a fact the case gives.",
     "params": {
       "ex_rates": {
         "authority": [
@@ -250,6 +251,31 @@
           "2026": {
             "earlier": 3.47,
             "later": 3.84
+          }
+        }
+      },
+      "drug_pct": {
+        "authority": [
+          "irc-5000d"
+        ],
+        "by_year": {
+          "2024": {
+            "first_90": 0.65,
+            "days_91_180": 0.75,
+            "days_181_270": 0.85,
+            "later": 0.95
+          },
+          "2025": {
+            "first_90": 0.65,
+            "days_91_180": 0.75,
+            "days_181_270": 0.85,
+            "later": 0.95
+          },
+          "2026": {
+            "first_90": 0.65,
+            "days_91_180": 0.75,
+            "days_181_270": 0.85,
+            "later": 0.95
           }
         }
       }
@@ -663,6 +689,30 @@
         "assumption": "None this quarter",
         "description": "IRS No. 117: of those gallons, agri-biodiesel that benefited from the small agri-biodiesel producer credit (the additional $.10)"
       },
+      "ex_drug_price_first_90": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No designated drug sales during a noncompliance period",
+        "description": "IRS No. 142: the price of the sales subject to the section 5000D tax made during the first 90 days of a noncompliance period (section 5000D(b)) for the drug"
+      },
+      "ex_drug_price_days_91_180": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No designated drug sales during a noncompliance period",
+        "description": "IRS No. 142: the price of the sales subject to the section 5000D tax made during the 91st through the 180th day of a noncompliance period (section 5000D(b)) for the drug"
+      },
+      "ex_drug_price_days_181_270": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No designated drug sales during a noncompliance period",
+        "description": "IRS No. 142: the price of the sales subject to the section 5000D tax made during the 181st through the 270th day of a noncompliance period (section 5000D(b)) for the drug"
+      },
+      "ex_drug_price_later": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No designated drug sales during a noncompliance period",
+        "description": "IRS No. 142: the price of the sales subject to the section 5000D tax made during any day after the 270th of a noncompliance period (section 5000D(b)) for the drug"
+      },
       "ex_other_part2": {
         "type": "money",
         "default": 0,
@@ -977,6 +1027,20 @@
         ]
       },
       {
+        "name": "ex_tax_142",
+        "expr": "round_cents(ex_drug_price_first_90 * drug_pct['first_90'] / (1 - drug_pct['first_90'])) + round_cents(ex_drug_price_days_91_180 * drug_pct['days_91_180'] / (1 - drug_pct['days_91_180'])) + round_cents(ex_drug_price_days_181_270 * drug_pct['days_181_270'] / (1 - drug_pct['days_181_270'])) + round_cents(ex_drug_price_later * drug_pct['later'] / (1 - drug_pct['later']))",
+        "line": "IRS No. 142: the tax whose ratio to the tax plus the price is the applicable percentage (65%, 75%, 85%, 95%)",
+        "authority": [
+          "f720-2024",
+          "f720-2025",
+          "f720-2026",
+          "i720-2024",
+          "i720-2025",
+          "i720-2026",
+          "irc-5000d"
+        ]
+      },
+      {
         "name": "ex_tax_150",
         "expr": "sr_line11",
         "line": "Form 720 Part II IRS No. 150 (Form 7208 line 11)",
@@ -1017,7 +1081,7 @@
       },
       {
         "name": "ex_line2",
-        "expr": "ex_tax_41 + ex_tax_110 + ex_tax_42 + ex_tax_114 + ex_tax_140 + ex_tax_133 + ex_tax_44 + ex_tax_106 + ex_tax_64 + ex_odc_floor_tax + ex_tax_51 + ex_tax_117 + ex_tax_150 + ex_other_part2",
+        "expr": "ex_tax_41 + ex_tax_110 + ex_tax_42 + ex_tax_114 + ex_tax_140 + ex_tax_133 + ex_tax_44 + ex_tax_106 + ex_tax_64 + ex_odc_floor_tax + ex_tax_51 + ex_tax_117 + ex_tax_150 + ex_tax_142 + ex_other_part2",
         "line": "Part II line 2: total",
         "authority": [
           "f720-2024",
@@ -1104,6 +1168,7 @@
       "ex_tax_106",
       "ex_tax_64",
       "ex_tax_150",
+      "ex_tax_142",
       "ex_tax_51",
       "ex_tax_117",
       "ex_line2",

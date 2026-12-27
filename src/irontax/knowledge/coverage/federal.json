@@ -516,7 +516,7 @@
       "returns": "Forms 720 and 2290",
       "out_of_scope": [
         {
-          "form": "Form 720 IRS No. 142 (designated drugs) (its tax is stated), IRS No. 117 for 2026 (the rate used to figure the credit), Form 7208 for an applicable specified affiliate or stock of an applicable foreign corporation or covered surrogate foreign corporation, Schedule A (the semimonthly liability record), Schedule C claims, Schedule T (two-party exchange gallons), Form 6627 Part III (imported chemical substances), floor stocks of more than one kind of ODC when one is held below its amount, and Form 8849 claims",
+          "form": "Form 720 IRS No. 117 for 2026 (the rate used to figure the credit), Form 7208 for an applicable specified affiliate or stock of an applicable foreign corporation or covered surrogate foreign corporation, Schedule A (the semimonthly liability record), Schedule C claims, Schedule T (two-party exchange gallons), Form 6627 Part III (imported chemical substances), floor stocks of more than one kind of ODC when one is held below its amount, and Form 8849 claims",
           "todo": "13.29"
         }
       ],
@@ -548,7 +548,7 @@
           ]
         },
         {
-          "form": "Form 720: IRS Nos. 13, 14, 22, 26-29 (air transportation and ship passengers), 30 (foreign insurance), 31, 33, 35, 36-39 (coal), 41, 42, 44, 60, 62, 64, 69, 77, 104, 105, 107, 111, 112, 118-124 (fuels), 97 (vaccines), 106, 108, 109 and 113 (tires), 110 (fishing rods, $10 cap), 114, 125, 133 (PCOR fee), 140 and 155 (remittance transfers), 79 (other fuels by the table), 51 and 117 (credit recaptures), the Part I and Part II totals and Part III",
+          "form": "Form 720: IRS Nos. 13, 14, 22, 26-29 (air transportation and ship passengers), 30 (foreign insurance), 31, 33, 35, 36-39 (coal), 41, 42, 44, 60, 62, 64, 69, 77, 104, 105, 107, 111, 112, 118-124 (fuels), 97 (vaccines), 106, 108, 109 and 113 (tires), 110 (fishing rods, $10 cap), 114, 125, 133 (PCOR fee), 140 and 155 (remittance transfers), 79 (other fuels by the table), 51 and 117 (credit recaptures), 142 (designated drugs, section 5000D), the Part I and Part II totals and Part III",
           "rules": [
             "fed.excise.form_720"
           ]

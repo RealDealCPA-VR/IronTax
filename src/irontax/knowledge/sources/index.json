@@ -5836,5 +5836,17 @@
   "text_sha256": "0e17f2568f6c421a88bcd568b74e71c7916ff39bee2bf35aec1e8ec854205a50",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "usc-26-5000d-2023",
+  "title": "26 U.S.C. 5000D (2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/5000D?link-type=pdf&year=2023",
+  "retrieved": "2026-12-27",
+  "original_sha256": "b9c208dbbc16e0805bcc1000e236149142ba0669170dd8f60da29fa2c8983b30",
+  "original_bytes": 126138,
+  "file": "usc-26-5000d-2023.txt",
+  "text_sha256": "255482702569d994147e4197f0ec8320e725acad9817afb30b2211fb417c8b0b",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

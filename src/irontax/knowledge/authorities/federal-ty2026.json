@@ -3999,7 +3999,8 @@
       "Premiums paid Sales price Rate }$.04 .01 .01 $1.10 per ton 4.4% of sales price $.55 per ton 4.4% of sales price",
       "155 Remittance transfers 1% of transfer",
       "}$.244 .244 60 .244 .198 104 .001 105 .001 107 .001 119 } .244 .244 35 .219 69 .044 77 .001 111 79 } .184 .184 62 .141 13 .194 14 .183 112 .184 118 .183 120 .184 121 .244 122 .244 123 .243 124",
-      "150 Repurchase of corporate stock. Attach Form 7208."
+      "150 Repurchase of corporate stock. Attach Form 7208.",
+      "142 Sales of designated drugs during statutory periods."
     ]
   },
   {
@@ -4010,7 +4011,7 @@
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
     "source_id": "irs-i720-2026-06",
-    "locator": "IRS Nos. 22, 26-31, 33, 36-42, 44, 60, 62, 64, 97, 106, 108-110, 113, 114, 125, 133, 140, 155, 51, 79, 117",
+    "locator": "IRS Nos. 22, 26-31, 33, 36-42, 44, 60, 62, 64, 97, 106, 108-110, 113, 114, 125, 133, 140, 155, 51, 79, 117, 142",
     "verification": "verified",
     "excerpts": [
       "Communications Services (IRS No. 22) The tax is 3% of amounts paid for local telephone service and teletypewriter exchange service.",
@@ -4065,7 +4066,8 @@
       "Liquefied gas derived from biomass . . . . . . . . . . . . . . Other fuels not shown",
       "$.184 .184 .114 .0925 .244 .184 .184",
       "The tax rate for second generation biofuel is $1.01 per gallon.",
-      "The rate of tax depends on the applicable rate used to figure the credit."
+      "The rate of tax depends on the applicable rate used to figure the credit.",
+      "Section 5000D imposes an excise tax on the sale by the manufacturer, producer, or importer of any designated drug during a day that falls within a period described in section 5000D(b)."
     ]
   },
   {

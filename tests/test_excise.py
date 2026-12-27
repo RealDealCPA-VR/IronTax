@@ -246,3 +246,16 @@ def test_form_720_no_117_for_2026_is_refused():
     wp = excise(year=2026, ex_biodiesel_recapture_gallons=100)
     assert "TODO 13.29" in str(wp.calculation["abstained"].get("ex_tax_117"))
     assert value(excise(year=2026, ex_biofuel_recapture_gallons=100), "ex_tax_51") == 101
+
+
+@pytest.mark.parametrize("band, price, tax", [("first_90", 350, 650), ("days_91_180", 250, 750), ("days_181_270", 150, 850),
+                                              ("later", 50, 950)])
+def test_form_720_designated_drug_tax_is_the_applicable_share_of_tax_plus_price(band, price, tax):
+    # IRC 5000D(a): tax / (tax + price) = 65%, 75%, 85% or 95%; each case's tax plus price is 1,000.
+    assert value(excise(year=2025, **{f"ex_drug_price_{band}": price}), "ex_tax_142") == tax
+
+
+def test_form_720_designated_drug_tax_rounds_to_cents():
+    # 100 x 0.65 / 0.35 = 185.714... -> 185.71
+    wp = excise(year=2026, ex_drug_price_first_90=100)
+    assert value(wp, "ex_tax_142") == Decimal("185.71") and value(wp, "ex_line2") == Decimal("185.71")

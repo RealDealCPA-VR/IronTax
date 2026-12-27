@@ -796,6 +796,8 @@ Global acceptance rules (apply to every task):
   plus $.10 for small agri-biodiesel producer gallons). No. 117 for 2026 is refused: the June 2026 instructions say
   only that the rate is the one used to figure the credit. Still open: No. 142, No. 117 for 2026, Schedules A, C and
   T, Form 6627 Part III, the mixed floor stocks case, Form 7208's special rules and Form 8849.
+  Part 3 done 2026-12-27: IRS No. 142 under IRC 5000D(a) and (d): the tax T with T / (T + price) equal to 65%, 75%,
+  85% or 95% by the day of the noncompliance period (price x p / (1 - p)); which sales are taxable is given.
 - [ ] 13.30 What 13.15 still refuses by name: section 453A interest on section 1250 property (the 25% rate on
   unrecaptured gain) and for 2026 (waits on the December 2026 underpayment rate, 12.19); several section 197
   intangibles disposed of in one transaction and a loss on one while others from the same transaction are kept
@@ -997,6 +999,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (designated drugs, section 5000D, 13.29 part 3):** Form 720 IRS No. 142 is figured.
+  Gate: 1,460 tests pass; bench 423/423 (90 source-proven, 333 hand-worked); 167 rules, 796 authorities, 480 snapshots.
 - **2026-12-27 (Form 720 other fuels and credit recaptures, 13.29 part 2):** IRS Nos. 79, 51 and 117 are figured.
   Gate: 1,455 tests pass; bench 422/422 (90 source-proven, 332 hand-worked); 167 rules, 795 authorities, 479 snapshots.
 - **2026-12-27 (stock repurchase excise, Form 7208, 13.29 part 1):** Form 720 IRS No. 150 is figured, not stated.

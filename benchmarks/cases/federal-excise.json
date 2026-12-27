@@ -423,6 +423,29 @@
         "kind": "worked",
         "derivation": "Instructions for Form 720 (Rev. December 2025). IRS No. 79 table: ethanol produced from natural gas $.114 x 10,000 = 1,140; methanol produced from natural gas $.0925 x 2,000 = 185; B-100 $.244 x 5,000 = 1,220; Part I line 1 = 2,545. IRS No. 51: second generation biofuel $1.01 x 1,000 = 1,010. IRS No. 117: $1.00 x 3,000 = 3,000 plus the additional $.10 x 500 agri-biodiesel gallons = 50, total 3,050. Part II line 2 = 4,060. Line 3 = 2,545 + 4,060 = 6,605; no deposits, so line 10 balance due 6,605."
       }
+    },
+    {
+      "id": "excise-720-designated-drugs-5000d-2026",
+      "category": "complex",
+      "tax_year": 2026,
+      "return": "720",
+      "facts": {
+        "ex_drug_price_first_90": 700000,
+        "ex_drug_price_days_91_180": 400000,
+        "ex_drug_price_later": 10000
+      },
+      "expect": {
+        "values": {
+          "ex_tax_142": 2690000,
+          "ex_line2": 2690000,
+          "ex_line3": 2690000,
+          "ex_line10": 2690000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "IRC 5000D(a) and (d): the tax T is the amount for which T / (T + price) equals the applicable percentage p, so T = price x p / (1 - p). Days 1-90 (65%): 700,000 x 0.65 / 0.35 = 1,300,000. Days 91-180 (75%): 400,000 x 0.75 / 0.25 = 1,200,000. After day 270 (95%): 10,000 x 0.95 / 0.05 = 190,000. Check: 1,300,000 / (1,300,000 + 700,000) = 0.65. IRS No. 142 = 2,690,000 (Form 720 Part II); line 3 = 2,690,000; no deposits, balance due 2,690,000."
+      }
     }
   ]
 }
