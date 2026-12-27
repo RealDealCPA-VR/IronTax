@@ -4290,5 +4290,22 @@
       "Nondeductible expenses in excess of stock and debt basis don’t carry forward (unless an election is made under Regulations section 1.1367-1(g)).",
       "Item E Check the box to indicate if you have a Regulations section 1.1367-1(g) election in effect during the tax year for this S corporation."
     ]
+  },
+  {
+    "id": "i7203-2026-loans",
+    "citation": "Instructions for Form 7203 (Rev. December 2022)",
+    "title": "Form 7203 Part II: one column per loan, open accounts over $25,000, and more than one loan (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i7203-current",
+    "locator": "Part II; Line 23; Line 30",
+    "verification": "verified",
+    "excerpts": [
+      "If an open account debt has a year-end balance of more than $25,000, it will be classified as a formal note at the beginning of the next tax year and must be separately tracked.",
+      "You must account for each formal note (notes with a written instrument) made to your S corporation by entering it separately in its own column.",
+      "If you have multiple debts, the net increase is ! applied first to restore the reduction of basis in CAUTION any debt repaid in the tax year to the extent necessary to offset any gain that would otherwise be realized.",
+      "any allocated reduction is prorated to the loans CAUTION based on the ratio that each individual loan basis bears to the aggregate bases of the loans."
+    ]
   }
 ]

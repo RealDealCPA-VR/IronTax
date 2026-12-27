@@ -629,6 +629,7 @@ def _k1_carryforwards(partners: dict) -> dict:
         out["s_corporations"] = [{"corporation": r["corporation"], "ending_stock_basis": r["ending_stock_basis"],
                                   "ending_debt_basis": r["ending_debt_basis"],
                                   "ending_loan_balance": r["form_7203"]["line18"] - r["form_7203"]["line19"],
+                                  "ending_loans": r["ending_loans"],
                                   "suspended_by_basis": r["suspended"]}
                                  for r in partners["s_corporations"]]
     if partners.get("form_8582"):

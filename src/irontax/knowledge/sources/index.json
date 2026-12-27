@@ -4720,5 +4720,17 @@
   "text_sha256": "12025338be3e7d776ff632b3912d1e338a822cdf074a72480ba37fae04aaf1ba",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "IRS"
+ },
+ {
+  "id": "cfr-26-1.1367-2-2024",
+  "title": "26 CFR 1.1367-2, Adjustments to basis of indebtedness to shareholder (2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol13/pdf/CFR-2024-title26-vol13-sec1-1367-2.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "34ce0df7bf7c83fa9235637e37906a5d4d3f4f7a323bae64dafc35bad2793ac5",
+  "original_bytes": 246857,
+  "file": "cfr-26-1.1367-2-2024.txt",
+  "text_sha256": "b828a76a53539fccfff45245674e8097a5e41ba8ebfa12841a59fcb27ae7a895",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Office of the Federal Register (govinfo)"
  }
 ]

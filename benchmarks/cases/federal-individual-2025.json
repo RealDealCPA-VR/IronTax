@@ -3096,6 +3096,48 @@
         "kind": "worked",
         "derivation": "Form 7203 (Instructions, Rev. 12-2022): line 7 = 1,000 stock basis; line 9 (box 16 code C) 4,000 leaves line 10 = 0, with 3,000 of nondeductible expenses over stock basis. Debt basis line 27 = 2,000; line 28 = smaller of 3,000 or 2,000 = 2,000; line 29 = 0. With no stock or debt basis left, the 500 ordinary loss is suspended (Part III column (e)), and the other 1,000 of nondeductibles does not carry forward (no Regulations section 1.1367-1(g) election). AGI = 60,000 wages."
       }
+    },
+    {
+      "id": "s-corporation-two-loans-restoration-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 50000
+      },
+      "s_corporation_k1s": [
+        {
+          "corporation": "Zeta Inc.",
+          "beginning_stock_basis": 0,
+          "material_participation": true,
+          "trading_business": false,
+          "all_at_risk": true,
+          "box1": 6000,
+          "note_held_over_one_year": true,
+          "loan": [
+            {
+              "balance_begin": 10000,
+              "debt_basis_begin": 6000,
+              "repayment": 2000,
+              "formal_note": true
+            },
+            {
+              "balance_begin": 5000,
+              "debt_basis_begin": 2000,
+              "formal_note": false
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 56000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Regulations section 1.1367-2(c)(2) and Form 7203 (Instructions, Rev. 12-2022) line 23: the net increase is 6,000 (box 1 income, no decreases). It restores first the loan repaid in the year (note A, reduced 10,000 - 6,000 = 4,000) as far as needed to offset its gain: 4,000, so line 24 = 10,000 = line 18 and the 2,000 repayment is all basis (line 26 = 2,000, line 34 = 0). The remaining 2,000 restores loan B (reduced 3,000). No stock basis is left (line 15 = 0). AGI = 50,000 wages + 6,000 box 1 = 56,000, with no repayment gain."
+      }
     }
   ]
 }

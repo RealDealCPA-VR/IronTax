@@ -60,7 +60,10 @@ def test_debt_basis_is_restored_before_stock_basis_and_a_repayment_is_partly_gai
 @pytest.mark.parametrize("kw, message", [
     ({"box10": 5}, "box10 is not supported"),
     ({"beginning_stock_basis": 100, "box1": -5, "all_at_risk": False}, "Form 6198"),
-    ({"loan": [{"balance_begin": 1}]}, "more than one is not supported"),
+    ({"loan": [5]}, "a loan or a list of loans"),
+    ({"beginning_stock_basis": 0, "box1": 1000, "loan": [
+        {"balance_begin": 5000, "debt_basis_begin": 0, "repayment": 1000, "formal_note": True},
+        {"balance_begin": 5000, "debt_basis_begin": 0, "repayment": 1000, "formal_note": True}]}, "1.1367-2\\(c\\)\\(2\\)"),
     ({"box16c": 5000}, "section_1367_1g_election"),
     ({"box16c": 5000, "section_1367_1g_election": True}, "1.1367-1\\(g\\) election"),
     ({"box1": 100, "box16d": 500}, "stock_held_over_one_year"),
@@ -141,3 +144,41 @@ def test_nondeductible_expenses_beyond_stock_and_debt_basis_are_not_carried():
     assert (w["line10"], w["line27"], w["line28"], w["line29"], w["nondeductible_not_carried"]) == \
         (0, 2000, 2000, 0, 1000)
     assert w["column_e"]["ordinary"] == 500 and w["line31"] == 0
+
+
+def test_two_loans_restore_the_repaid_one_first_then_prorate_the_reduction():
+    # Regulations section 1.1367-2(c)(2): the 6,000 net increase first restores loan A (repaid 2,000, reduced 4,000)
+    # in full, so its repayment gives no gain; the other 2,000 goes to loan B (reduced 3,000).
+    w = schedule_k1s.form_7203(k1(box1=6000, loan=[
+        {"balance_begin": 10000, "debt_basis_begin": 6000, "repayment": 2000, "formal_note": True},
+        {"balance_begin": 5000, "debt_basis_begin": 2000, "formal_note": False}]))
+    a, b = w["loans"]
+    assert (a["line23"], b["line23"], a["line34"], b["line34"]) == (4000, 2000, 0, 0)
+    assert (w["line23"], w["line15"], a["line31"], b["line31"]) == (6000, 0, 8000, 4000)
+    # Regulations section 1.1367-2(b)(3): a 3,000 loss beyond stock basis is cut from the loans by their bases
+    # (8,000 and 4,000): 2,000 and 1,000.
+    w = schedule_k1s.form_7203(k1(box1=-3000, loan=[
+        {"balance_begin": 10000, "debt_basis_begin": 8000, "formal_note": True},
+        {"balance_begin": 5000, "debt_basis_begin": 4000, "formal_note": False}]))
+    a, b = w["loans"]
+    assert (w["line30"], a["line31"], b["line31"], w["line31"]) == (3000, 6000, 3000, 9000)
+
+
+def test_each_repaid_loan_gives_its_own_gain():
+    # No net increase; loan A (formal note, basis 5,000 of 10,000) repaid 4,000: line 26 2,000, gain 2,000 on Form
+    # 8949; loan B (open account, basis 1,000 of 4,000) repaid 2,000: line 26 500, gain 1,500 on Form 4797.
+    r = schedule_k1s.prepare([k1(note_held_over_one_year=True, loan=[
+        {"balance_begin": 10000, "debt_basis_begin": 5000, "repayment": 4000, "formal_note": True},
+        {"balance_begin": 4000, "debt_basis_begin": 1000, "repayment": 2000, "formal_note": False}])], 2025)
+    assert [Decimal(s["proceeds"]) for s in r["sales"]] == [2000] and r["totals"]["facts"]["f4797_ordinary"] == 1500
+    loans = r["rows"][0]["ending_loans"]
+    assert loans == [{"balance_begin": 6000, "debt_basis_begin": 3000, "formal_note": True},
+                     {"balance_begin": 2000, "debt_basis_begin": 500, "formal_note": False}]
+
+
+def test_an_open_account_over_25000_at_year_end_is_a_formal_note_next_year():
+    # Instructions for Form 7203, Part II: an open account debt with a year-end balance over 25,000 is a formal note
+    # at the beginning of the next tax year.
+    r = schedule_k1s.prepare([k1(box1=100, loan={"balance_begin": 20000, "advances": 10000, "formal_note": False})],
+                             2025)
+    assert r["rows"][0]["ending_loans"] == [{"balance_begin": 30000, "debt_basis_begin": 30000, "formal_note": True}]

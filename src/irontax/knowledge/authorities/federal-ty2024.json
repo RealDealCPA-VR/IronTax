@@ -4752,5 +4752,39 @@
       "Nondeductible expenses in excess of stock and debt basis don’t carry forward (unless an election is made under Regulations section 1.1367-1(g)).",
       "Item E Check the box to indicate if you have a Regulations section 1.1367-1(g) election in effect during the tax year for this S corporation."
     ]
+  },
+  {
+    "id": "reg-1.1367-2",
+    "citation": "26 CFR 1.1367-2(b)(1), (b)(3), (c)(2)",
+    "title": "More than one shareholder loan to an S corporation: basis reduction by relative bases, restoration first to loans repaid",
+    "type": "regulation_final",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol13/pdf/CFR-2024-title26-vol13-sec1-1367-2.pdf",
+    "source_id": "cfr-26-1.1367-2-2024",
+    "locator": "Section 1.1367-2(b)(1), (b)(3), (c)(2)",
+    "verification": "verified",
+    "notes": "Quoted from the Code of Federal Regulations, 2024 edition (govinfo). The Instructions for Form 7203 (lines 23 and 30) point here for more than one loan.",
+    "excerpts": [
+      "If a shareholder holds more than one indebtedness at the close of the corporation’s taxable year or, if applicable, immediately prior to the termination of the shareholder’s interest in the corporation, the reduction in basis is applied to each indebtedness in the same proportion that the basis of each indebtedness bears to the aggregate bases of the indebtedness to the shareholder.",
+      "Any such indebtedness that has been satisfied by the corporation, or disposed of or forgiven by the shareholder, during the taxable year, is not held by the shareholder at the close of that year and is not subject to basis reduction.",
+      "any net increase is applied first to restore the reduction of basis in any indebtedness repaid (in whole or in part) in that taxable year to the extent necessary to offset any gain that would otherwise be realized on the repayment.",
+      "Any remaining net increase is applied to restore each outstanding indebtedness (including any open account debt and any debt treated as a single indebtedness under paragraph (a)(2)(ii) of this section) in proportion to the amount that the basis of each outstanding indebtedness has been reduced"
+    ]
+  },
+  {
+    "id": "i7203-2024-loans",
+    "citation": "Instructions for Form 7203 (Rev. December 2022)",
+    "title": "Form 7203 Part II: one column per loan, open accounts over $25,000, and more than one loan (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i7203-current",
+    "locator": "Part II; Line 23; Line 30",
+    "verification": "verified",
+    "excerpts": [
+      "If an open account debt has a year-end balance of more than $25,000, it will be classified as a formal note at the beginning of the next tax year and must be separately tracked.",
+      "You must account for each formal note (notes with a written instrument) made to your S corporation by entering it separately in its own column.",
+      "If you have multiple debts, the net increase is ! applied first to restore the reduction of basis in CAUTION any debt repaid in the tax year to the extent necessary to offset any gain that would otherwise be realized.",
+      "any allocated reduction is prorated to the loans CAUTION based on the ratio that each individual loan basis bears to the aggregate bases of the loans."
+    ]
   }
 ]

@@ -96,7 +96,10 @@ def _k1s(summary: dict) -> tuple[list[dict], list[dict]]:
     s_corps = []
     for r in summary.get("s_corporations", []):
         k1 = {"corporation": r["corporation"], "beginning_stock_basis": r["ending_stock_basis"]}
-        if r.get("ending_loan_balance"):
+        loans = r.get("ending_loans")
+        if loans:   # an open account over 25,000 at year end is a formal note next year (Form 7203 instructions)
+            k1["loan"] = loans[0] if len(loans) == 1 else loans
+        elif r.get("ending_loan_balance"):
             k1["loan"] = {"balance_begin": r["ending_loan_balance"], "debt_basis_begin": r["ending_debt_basis"]}
         if r["suspended_by_basis"]:
             k1["prior_suspended"] = dict(r["suspended_by_basis"])

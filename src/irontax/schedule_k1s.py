@@ -11,9 +11,11 @@ A case's ``s_corporation_k1s`` is a list, one entry per K-1:
                              8c (unrecaptured section 1250 gain), 9 (net section 1231 gain or loss)
     box16a ... box16d        box 16 codes A (tax-exempt interest), B (other tax-exempt income), C (nondeductible
                              expenses) and D (distributions)
-    loan                     a loan from the shareholder to the corporation (Form 7203 Part II, one debt):
-                             balance_begin (line 16), debt_basis_begin (line 21), advances (line 17),
-                             repayment (line 19), formal_note (true: a written note; false: an open account)
+    loan                     a loan from the shareholder to the corporation (Form 7203 Part II, one column), or
+                             a list of them: balance_begin (line 16), debt_basis_begin (line 21), advances (line
+                             17), repayment (line 19), formal_note (true: a written note; false: an open
+                             account), held_over_one_year (a formal note repaid with reduced basis; else the
+                             K-1's note_held_over_one_year)
     prior_suspended          losses and deductions carried over from earlier years for lack of basis (Form 7203
                              Part III column (b)), under ordinary, rental_real_estate, other_rental, short_term,
                              long_term and section_1231
@@ -44,7 +46,12 @@ Nondeductible expenses beyond stock and debt basis reduce debt basis to zero (li
 forward (Instructions for Form 7203, line 28); asked then: section_1367_1g_election (Item E; true is refused by name,
 since the election changes the order and carries the excess forward).
 
-Not computed and refused by name: Form 6198 for S corporation shareholders, more than one loan, the
+With more than one loan (Regulations section 1.1367-2): the net increase restores first the reduced basis of
+loans repaid in the year, then the other loans in proportion to their reductions (line 23); the line 28 and line 30
+reductions are prorated by each loan's basis (line 27). Refused by name: a net increase too small to restore two or
+more loans repaid in the year.
+
+Not computed and refused by name: Form 6198 for S corporation shareholders, the
 Regulations section 1.1367-1(g) election, and boxes 10-15, 17 (other than code V) and 16 codes E and F.
 """
 from __future__ import annotations
@@ -59,7 +66,7 @@ MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8
 BOOLS = ("material_participation", "trading_business", "active_participation", "all_at_risk", "officer_services",
          "stock_held_over_one_year", "note_held_over_one_year", "section_1367_1g_election")
 OTHER = ("corporation", "loan", "prior_suspended", "prior_passive", "qbi")
-LOAN_KEYS = ("balance_begin", "debt_basis_begin", "advances", "repayment", "formal_note")
+LOAN_KEYS = ("balance_begin", "debt_basis_begin", "advances", "repayment", "formal_note", "held_over_one_year")
 # Form 7203 Part III lines for the loss classes (the boxes that feed them use Schedule K-1 (Form 1120-S) numbers).
 BOXES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3", "short_term": "box7",
          "long_term": "box8a", "section_1231": "box9"}
@@ -81,6 +88,40 @@ def _pro_rata(wanted: dict, limit: Decimal) -> dict:
     return out
 
 
+def loans_of(k1: dict, what: str) -> list:
+    """The K-1's loans (Form 7203 Part II columns): one dict or a list of dicts."""
+    loans = k1.get("loan") or []
+    loans = [loans] if isinstance(loans, dict) else loans
+    if not isinstance(loans, list) or not all(isinstance(x, dict) for x in loans):
+        raise ValueError(f"{what}: loan must be a loan or a list of loans")
+    for loan in loans:
+        for k in loan:
+            if k not in LOAN_KEYS:
+                raise ValueError(f"{what}: loan {k} is not supported ({TODO})")
+    return loans
+
+
+def _restore(cols: list, net: Decimal, what: str) -> None:
+    """Form 7203 line 23 by column: the net increase restores reduced debt basis, first that of loans repaid in the
+    year (enough to offset their gain: the whole reduction), then the others in proportion to their reductions, each
+    at most to the face of the loan (Regulations section 1.1367-2(c))."""
+    for c in cols:
+        c["line23"] = Decimal(0)
+    cut = {n: c["line16"] - c["line21"] for n, c in enumerate(cols)}
+    repaid = [n for n, c in enumerate(cols) if c["line19"] and cut[n]]
+    need = sum((cut[n] for n in repaid), Decimal(0))
+    if 0 < net < need and len(repaid) > 1:
+        raise ValueError(f"{what}: a net increase smaller than the reduced basis of two or more loans repaid in the "
+                         f"year (Regulations section 1.1367-2(c)(2)) is not supported ({TODO})")
+    for n in repaid:
+        cols[n]["line23"] = min(cut[n], net)
+    rest = net - sum((cols[n]["line23"] for n in repaid), Decimal(0))
+    others = {n: cut[n] for n in cut if n not in repaid and cut[n]}
+    if rest and others:
+        for n, v in _pro_rata(others, rest).items():
+            cols[n]["line23"] = v
+
+
 def form_7203(k1: dict, what: str = "K-1") -> dict:
     """Form 7203 Parts I-III for one S corporation K-1."""
     a = {k: _d(k1.get(k, 0)) for k in MONEY}
@@ -92,12 +133,7 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
     for k, v in prior.items():
         if k not in BOXES or v < 0:
             raise ValueError(f"{what}: prior_suspended {k} must be one of {', '.join(BOXES)}, as a positive amount")
-    loan = k1.get("loan") or {}
-    if not isinstance(loan, dict):
-        raise ValueError(f"{what}: loan must be one loan; more than one is not supported ({TODO})")
-    for k in loan:
-        if k not in LOAN_KEYS:
-            raise ValueError(f"{what}: loan {k} is not supported ({TODO})")
+    loans = loans_of(k1, what)
     # Part I, lines 1-10.
     line3 = {"3a": max(Decimal(0), a["box1"]), "3b": max(Decimal(0), a["box2"]), "3c": max(Decimal(0), a["box3"]),
              "3d": a["box4"], "3e": a["box5a"], "3f": a["box6"],
@@ -115,20 +151,27 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
     col_a = {c: max(Decimal(0), -a[box]) for c, box in BOXES.items()}
     col_b = {c: prior.get(c, Decimal(0)) for c in BOXES}
     wanted = {c: col_a[c] + col_b[c] for c in BOXES}
-    # Part II, lines 16-29 (one debt).
-    line16 = _d(loan.get("balance_begin", 0))
-    line17 = _d(loan.get("advances", 0))
-    line18 = line16 + line17
-    line19 = _d(loan.get("repayment", 0))
-    line21 = _d(loan.get("debt_basis_begin", loan.get("balance_begin", 0)))
-    if min(line16, line17, line19, line21) < 0 or line21 > line16 or line19 > line18:
-        raise ValueError(f"{what}: the loan amounts must be zero or more, debt_basis_begin at most balance_begin, "
-                         "and the repayment at most the balance plus advances")
+    # Part II, lines 16-27, one column per loan.
+    cols = []
+    for n, loan in enumerate(loans, 1):
+        c = {"line16": _d(loan.get("balance_begin", 0)), "line17": _d(loan.get("advances", 0)),
+             "line19": _d(loan.get("repayment", 0))}
+        c["line18"] = c["line16"] + c["line17"]
+        c["line21"] = _d(loan.get("debt_basis_begin", loan.get("balance_begin", 0)))
+        if min(c["line16"], c["line17"], c["line19"], c["line21"]) < 0 or c["line21"] > c["line16"] or \
+                c["line19"] > c["line18"]:
+            raise ValueError(f"{what}: loan {n}: the amounts must be zero or more, debt_basis_begin at most "
+                             "balance_begin, and the repayment at most the balance plus advances")
+        cols.append(c)
     net_increase = line4 - line6 - line9 - sum(col_a.values(), Decimal(0)) - sum(col_b.values(), Decimal(0))
-    line23 = min(max(Decimal(0), net_increase), line16 - line21)
-    line24 = line21 + line17 + line23
-    line26 = min(line24, _cents(line24 / line18 * line19)) if line18 else Decimal(0)
-    line27 = line24 - line26
+    _restore(cols, max(Decimal(0), net_increase), what)
+    for c in cols:
+        c["line24"] = c["line21"] + c["line17"] + c["line23"]
+        c["line26"] = min(c["line24"], _cents(c["line24"] / c["line18"] * c["line19"])) if c["line18"] else Decimal(0)
+        c["line27"] = c["line24"] - c["line26"]
+    total = lambda k: sum((c[k] for c in cols), Decimal(0))
+    line16, line17, line18, line19, line21 = (total(k) for k in ("line16", "line17", "line18", "line19", "line21"))
+    line23, line24, line26, line27 = (total(k) for k in ("line23", "line24", "line26", "line27"))
     if nondeductible_excess > line27 and _flag(k1, "section_1367_1g_election", what):
         raise ValueError(f"{what}: the Regulations section 1.1367-1(g) election (losses before nondeductible "
                          f"expenses, the excess carried forward) is not supported ({TODO})")
@@ -144,6 +187,13 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
     line30 = sum(col_d.values(), Decimal(0))
     line15 = max(Decimal(0), line10 - line11 - line23)
     line31 = max(Decimal(0), line29 - line30)
+    # Lines 28 and 30 are prorated to the loans by their bases (line 27); lines 31 and 34 by column.
+    cut = _pro_rata({n: c["line27"] for n, c in enumerate(cols)}, line28 + line30) if cols else {}
+    for n, c in enumerate(cols):
+        c["line31"] = c["line27"] - cut[n]
+        c["line34"] = c["line19"] - c["line26"]
+        c["formal_note"] = loans[n].get("formal_note")
+        c["held_over_one_year"] = loans[n].get("held_over_one_year")
     line34 = line19 - line26
     return {"line1": a["beginning_stock_basis"], "line2": a["contributions"], "line3": line3, "line4": line4,
             "line5": line5, "line6": line6, "excess_distribution": excess_distribution, "line7": line7,
@@ -151,7 +201,7 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
             "line16": line16, "line17": line17, "line18": line18, "line19": line19, "line21": line21,
             "line23": line23, "line24": line24, "line26": line26, "line27": line27, "line28": line28,
             "nondeductible_not_carried": nondeductible_excess - line28,
-            "line29": line29, "line30": line30, "line31": line31, "line34": line34,
+            "line29": line29, "line30": line30, "line31": line31, "line34": line34, "loans": cols,
             "column_a": col_a, "column_b": col_b, "column_c": col_c, "column_d": col_d, "column_e": col_e,
             "allowed": {c: col_c[c] + col_d[c] for c in BOXES}, "wanted": wanted}
 
@@ -185,16 +235,19 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
             held = _flag(k1, "stock_held_over_one_year", what)
             sales.append(_sale(f"{name}: distributions in excess of stock basis (Form 7203 line 6)",
                                w["excess_distribution"], held, year))
-        if w["line34"]:
-            loan = k1.get("loan") or {}
-            if not isinstance(loan.get("formal_note"), bool):
+        for n, c in enumerate(w["loans"], 1):
+            if not c["line34"]:
+                continue
+            if not isinstance(c["formal_note"], bool):
                 raise ValueError(f"{what}: loan formal_note must be given as true or false")
-            if loan["formal_note"]:
-                held = _flag(k1, "note_held_over_one_year", what)
-                sales.append(_sale(f"{name}: repayment of a loan with reduced basis (Form 7203 line 34)",
-                                   w["line34"], held, year))
+            if c["formal_note"]:
+                held = c["held_over_one_year"] if isinstance(c["held_over_one_year"], bool) else \
+                    _flag(k1, "note_held_over_one_year", what)
+                label = "" if len(w["loans"]) == 1 else f" {n}"
+                sales.append(_sale(f"{name}: repayment of loan{label} with reduced basis (Form 7203 line 34)",
+                                   c["line34"], held, year))
             else:   # Instructions for Form 7203, line 34: an open account gives ordinary gain on Form 4797
-                t["facts"]["f4797_ordinary"] += w["line34"]
+                t["facts"]["f4797_ordinary"] += c["line34"]
         a = {k: Decimal(0) for k in K1065_MONEY}
         for box, same in AS_1065.items():
             a[same] = a7[box]
@@ -215,6 +268,10 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
                                     "the wages are reasonable."})
         rows.append({"corporation": name, "form_7203": w, **placed, "ending_stock_basis": w["line15"],
                      "ending_debt_basis": w["line31"],
+                     "ending_loans": [{"balance_begin": c["line18"] - c["line19"], "debt_basis_begin": c["line31"],
+                                       **({"formal_note": c["formal_note"] or c["line18"] - c["line19"] > 25000}
+                                          if isinstance(c["formal_note"], bool) else {})}
+                                      for c in w["loans"] if c["line18"] - c["line19"]],
                      "suspended": {c: v for c, v in w["column_e"].items() if v}})
     return {"rows": rows, "sales": sales, "flags": flags, "totals": t}
 

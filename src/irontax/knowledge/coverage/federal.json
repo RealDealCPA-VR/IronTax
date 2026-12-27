@@ -127,7 +127,7 @@
           ]
         },
         {
-          "form": "Partnership K-1s (Form 1065) and S corporation K-1s (Form 1120-S): the partner's basis worksheet and section 704(d) with distributions over basis (line 11b) as a gain on Form 8949, the shareholder's stock and debt basis (Form 7203) with distributions over basis and loan repayments (a formal note to Form 8949, an open account to Form 4797) and nondeductible expenses beyond stock basis (line 28), the at-risk limit for partners (Form 6198 Part II), passive activity losses (Form 8582), Schedule E Part II, royalties, Schedule SE line 2, QBI, the Form 461 screen and a reasonable compensation flag for S corporation officers",
+          "form": "Partnership K-1s (Form 1065) and S corporation K-1s (Form 1120-S): the partner's basis worksheet and section 704(d) with distributions over basis (line 11b) as a gain on Form 8949, the shareholder's stock and debt basis (Form 7203) with distributions over basis and loan repayments (a formal note to Form 8949, an open account to Form 4797) nondeductible expenses beyond stock basis (line 28) and more than one loan (Regulations section 1.1367-2), the at-risk limit for partners (Form 6198 Part II), passive activity losses (Form 8582), Schedule E Part II, royalties, Schedule SE line 2, QBI, the Form 461 screen and a reasonable compensation flag for S corporation officers",
           "rules": [
             "fed.ind.schedule_e_partnerships",
             "fed.ind.form_8582",
