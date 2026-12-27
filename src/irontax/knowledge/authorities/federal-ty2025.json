@@ -3292,7 +3292,9 @@
       "multiply line 7 by 0.054 (line 7 × 0.054 = line 9)",
       "11 If credit reduction applies, enter the total from Schedule A (Form 940)",
       "12 Total FUTA tax after adjustments (lines 8 + 9 + 10 + 11 = line 12)",
-      "17 Total tax liability for the year (lines 16a + 16b + 16c + 16d = line 17)"
+      "17 Total tax liability for the year (lines 16a + 16b + 16c + 16d = line 17)",
+      "10 If SOME of the taxable FUTA wages you paid were excluded from state unemployment tax, OR you paid ANY state unemployment tax late (after the due date for filing Form 940),",
+      "complete the worksheet in the instructions. Enter the amount from line 7 of the worksheet"
     ]
   },
   {
@@ -3303,7 +3305,7 @@
     "effective_from": "2025-01-01",
     "effective_to": "2025-12-31",
     "source_id": "irs-i940-2025",
-    "locator": "Lines 3-5 and 16; How Do You Figure Your FUTA Tax Liability for Each Quarter?",
+    "locator": "Lines 3-5 and 16; How Do You Figure Your FUTA Tax Liability for Each Quarter?; Line 10 and Worksheet—Line 10",
     "verification": "verified",
     "excerpts": [
       "Only the first $7,000 you paid to each employee in a calendar year, after subtracting any payments exempt from FUTA tax, is subject to FUTA tax.",
@@ -3312,7 +3314,21 @@
       "However, if you entered an amount on line 9 because all the FUTA taxable wages you paid were excluded from state unemployment tax, skip line 11 and go to line 12.",
       "To figure your tax liability, add the first $7,000 of each employee’s annual wages you paid during the quarter for FUTA wages paid and multiply that amount by 0.006.",
       "you must pay FUTA tax at the 6.0% (0.060) rate.",
-      "Tips of $20 or more in a month that your employees reported to you."
+      "Tips of $20 or more in a month that your employees reported to you.",
+      "You must fill out the worksheet, later, if: • Some of the taxable FUTA wages you paid were excluded from state unemployment tax, or • Any of your payments of state unemployment tax were late.",
+      "Don’t complete the worksheet if line 9 applied to you",
+      "For this worksheet, don’t round your figures.",
+      "1. Maximum allowable credit — Enter Form 940, line 7 (Form 940, line 7 x 0.054 = line 1)",
+      "2. Credit for timely state unemployment tax payments — How much did you pay on time?",
+      "3. Additional credit — Were ALL of your assigned experience rates 5.4% or more? • If yes, enter zero on line 3.",
+      "The difference between 5.4% (0.054) and your assigned experience rate (0.054 – .XXX (assigned experience rate) = computation rate) Taxable state unemployment wages at assigned experience rate Additional credit",
+      "4. Subtotal (line 2 + line 3 = line 4)",
+      "5a. What is your remaining allowable credit? (line 1 – line 4 = line 5a)",
+      "5b. How much state unemployment tax did you pay late?",
+      "5c. Which is smaller, line 5a or line 5b? Enter the smaller number here.",
+      "5d. Your allowable credit for paying state unemployment taxes late (line 5c x 0.900 = line 5d)",
+      "6. Your FUTA credit (line 4 + line 5d = line 6)",
+      "7. Your adjustment (line 1 – line 6 = line 7) Enter line 7 from this worksheet on"
     ]
   },
   {
@@ -3338,7 +3354,7 @@
     "effective_from": "2025-01-01",
     "effective_to": "2025-12-31",
     "source_id": "irs-f1040sh-2025",
-    "locator": "Lines A-C, 1-8, 15-16 and 25-26",
+    "locator": "Lines A-C, 1-8, 15-16 and 25-26; Section B lines 17-24",
     "verification": "verified",
     "excerpts": [
       "A Did you pay any one household employee cash wages of $2,800 or more in 2025?",
@@ -3349,7 +3365,15 @@
       "C Did you pay total cash wages of $1,000 or more in any calendar quarter of 2024 or 2025 to all household employees?",
       "16 FUTA tax. Multiply line 15 by 0.6% (0.006)",
       "26 Add line 16 (or line 24) and line 25",
-      "Include the amount from line 26 above on Schedule 2 (Form 1040), line 9"
+      "Include the amount from line 26 above on Schedule 2 (Form 1040), line 9",
+      "(Don’t count cash wages paid in 2024 or 2025 to your spouse, your child under age 21, or your parent.)",
+      "Multiply col. (b) Multiply col. (b) Subtract col. (f)",
+      "19 Add columns (g) and (h) of line 18",
+      "21 Multiply line 20 by 6.0% (0.06)",
+      "22 Multiply line 20 by 5.4% (0.054)",
+      "23 Enter the smaller of line 19 or line 22.",
+      "24 FUTA tax. Subtract line 23 from line 21.",
+      "10 Did you pay unemployment contributions to only one state?"
     ]
   },
   {
@@ -3378,11 +3402,21 @@
     "effective_from": "2025-01-01",
     "effective_to": "2025-12-31",
     "source_id": "irs-i1040sh-2025",
-    "locator": "Line 15",
+    "locator": "Line 15; Line A (family employees and the exceptions for parents and employees under 18); Section B (lines 17 and 23)",
     "verification": "verified",
     "excerpts": [
       "Enter the total of cash wages (see Cash wages, earlier) you paid in 2025 to each household employee, including employees paid less than $1,000.",
-      "If you paid any household employee more than $7,000 in 2025, include on line 15 only the first $7,000 of that employee's cash wages."
+      "If you paid any household employee more than $7,000 in 2025, include on line 15 only the first $7,000 of that employee's cash wages.",
+      "To figure the total cash wages you paid in 2025 to each household employee, don't include amounts paid to any of the following individuals. • Your spouse.",
+      "• Your child who was under age 21. • Your parent. (See Exception for parents below.) • Your employee who was under age 18 at any time during 2025.",
+      "Exception for parents. Include the cash wages you paid your parent for work in or around your home if both (1) and (2) below apply.",
+      "Exception for employees under age 18. Include the cash wages you paid to a person who was under age 18 and not a student if providing household services was the employee’s principal occupation.",
+      "However, don't include cash wages paid in 2025 to any of the following individuals. • Your spouse. • Your child who was under age 21. • Your parent.",
+      "You must complete columns (a), (b), and (h), even if you weren't given an experience rate.",
+      "If you were given a rate of less than 5.4%, you must complete all columns.",
+      "Column (b). Taxable wages. Enter the taxable wages on which you must pay taxes to the unemployment fund of the state shown in column (a).",
+      "use Worksheet 1 to figure the amount to enter on line 23.",
+      "If you're in a credit reduction state, use Worksheet 2 to figure the amount to enter on line 23."
     ]
   },
   {

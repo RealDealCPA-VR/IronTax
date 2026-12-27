@@ -1,10 +1,10 @@
 [
   {
     "id": "fed.ind.schedule_h",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
-    "title": "Household employment taxes (Schedule H, Parts I-III, Section A)",
+    "title": "Household employment taxes (Schedule H, Parts I-III, Sections A and B)",
     "jurisdiction": "US",
     "years": [
       2024,
@@ -13,12 +13,15 @@
     "authorities": [
       "f1040sh-2024",
       "f1040sh-2025",
-      "f1040sh-2026"
+      "f1040sh-2026",
+      "i1040sh-2024",
+      "i1040sh-2025",
+      "i1040sh-2026"
     ],
     "forms": [
       "Schedule H (Form 1040)"
     ],
-    "notes": "Computed when any Schedule H amount is stated. The cash wages are those of each household employee paid at least the line A amount ($2,700 for 2024, $2,800 for 2025, $3,000 for 2026); FUTA is figured under Section A (one state, contributions paid on time, all FUTA wages taxable for the state). Section B is reported by guard fed.ind.guard.schedule_h_section_b. The total goes to Schedule 2 line 9 (2026: line 17a).",
+    "notes": "Computed when any Schedule H amount is stated. The cash wages are those of each household employee paid at least the line A amount ($2,700 for 2024, $2,800 for 2025, $3,000 for 2026); FUTA is figured under Section A (one state, contributions paid on time, all FUTA wages taxable for the state). Section B (contributions to more than one state, or FUTA wages not all taxable for the state) takes up to three line 17 rows (a state or rate period each): column (g) is the taxable wages times 5.4% less the wages times the experience rate, line 19 adds columns (g) and (h), and line 24 is 6.0% of the FUTA wages less the smaller of line 19 or 5.4% of them. Late contributions (Worksheet 1) and a credit reduction state (Worksheet 2) are refused and reported by guard fed.ind.guard.schedule_h_section_b. The total goes to Schedule 2 line 9 (2026: line 17a).",
     "inputs": {
       "sch_h_ss_wages": {
         "type": "money",
@@ -49,6 +52,78 @@
         "description": "Schedule H line 15: total cash wages subject to FUTA tax (Section A; up to $7,000 per employee, when $1,000 or more was paid in any calendar quarter)",
         "default": 0,
         "assumption": "No household wages subject to FUTA tax"
+      },
+      "sch_h_section_b": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Schedule H Section A applies: one state and all FUTA wages taxable for the state",
+        "description": "Schedule H lines 10 or 12: a 'No' answer (contributions to more than one state or to a credit reduction state, or FUTA wages not all taxable for the state): Section B"
+      },
+      "sch_h_late_contributions": {
+        "type": "bool",
+        "default": false,
+        "assumption": "All state unemployment contributions were paid by the due date of the return",
+        "description": "Schedule H line 11 'No': some state unemployment contributions were paid after the due date for filing Form 1040 (Section B, line 23 Worksheet 1)"
+      },
+      "sch_h_credit_reduction_state": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Not a household employer in a credit reduction state",
+        "description": "Household employer in a credit reduction state (Section B, line 23 Worksheet 2)"
+      },
+      "sch_h_b1_wages": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No line 17 row 1",
+        "description": "Schedule H line 17, row 1, column (b): taxable wages for that state's unemployment fund (for a 0% experience rate, the wages that would have been taxed)"
+      },
+      "sch_h_b1_rate": {
+        "type": "number",
+        "default": 0.054,
+        "assumption": "Row 1: no experience rate under 5.4% (column (g) is zero)",
+        "description": "Schedule H line 17, row 1, column (d): the state experience rate for the period, as a decimal (for example 0.034)"
+      },
+      "sch_h_b1_contributions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No contributions paid on row 1",
+        "description": "Schedule H line 17, row 1, column (h): contributions paid to the state unemployment fund by the due date of the return"
+      },
+      "sch_h_b2_wages": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No line 17 row 2",
+        "description": "Schedule H line 17, row 2, column (b): taxable wages for that state's unemployment fund (for a 0% experience rate, the wages that would have been taxed)"
+      },
+      "sch_h_b2_rate": {
+        "type": "number",
+        "default": 0.054,
+        "assumption": "Row 2: no experience rate under 5.4% (column (g) is zero)",
+        "description": "Schedule H line 17, row 2, column (d): the state experience rate for the period, as a decimal (for example 0.034)"
+      },
+      "sch_h_b2_contributions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No contributions paid on row 2",
+        "description": "Schedule H line 17, row 2, column (h): contributions paid to the state unemployment fund by the due date of the return"
+      },
+      "sch_h_b3_wages": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No line 17 row 3",
+        "description": "Schedule H line 17, row 3, column (b): taxable wages for that state's unemployment fund (for a 0% experience rate, the wages that would have been taxed)"
+      },
+      "sch_h_b3_rate": {
+        "type": "number",
+        "default": 0.054,
+        "assumption": "Row 3: no experience rate under 5.4% (column (g) is zero)",
+        "description": "Schedule H line 17, row 3, column (d): the state experience rate for the period, as a decimal (for example 0.034)"
+      },
+      "sch_h_b3_contributions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No contributions paid on row 3",
+        "description": "Schedule H line 17, row 3, column (h): contributions paid to the state unemployment fund by the due date of the return"
       }
     },
     "steps": [
@@ -73,9 +148,35 @@
         ]
       },
       {
+        "name": "sch_h_line19",
+        "expr": "(0 if sch_h_b1_rate >= 0.054 else max(0, round_cents(sch_h_b1_wages * 0.054) - round_cents(sch_h_b1_wages * sch_h_b1_rate))) + (0 if sch_h_b2_rate >= 0.054 else max(0, round_cents(sch_h_b2_wages * 0.054) - round_cents(sch_h_b2_wages * sch_h_b2_rate))) + (0 if sch_h_b3_rate >= 0.054 else max(0, round_cents(sch_h_b3_wages * 0.054) - round_cents(sch_h_b3_wages * sch_h_b3_rate))) + sch_h_b1_contributions + sch_h_b2_contributions + sch_h_b3_contributions",
+        "line": "Schedule H lines 17-19: columns (g) and (h) added",
+        "authority": [
+          "f1040sh-2024",
+          "f1040sh-2025",
+          "f1040sh-2026",
+          "i1040sh-2024",
+          "i1040sh-2025",
+          "i1040sh-2026"
+        ]
+      },
+      {
+        "name": "sch_h_line24",
+        "expr": "unsupported('Schedule H line 23 with late state contributions (Worksheet 1) or a credit reduction state (Worksheet 2) is not implemented (TODO 13.22)') if sch_h_late_contributions or sch_h_credit_reduction_state else round_cents(sch_h_futa_wages * 0.06) - min(sch_h_line19, round_cents(sch_h_futa_wages * 0.054))",
+        "line": "Schedule H lines 20-24: 6.0% of the FUTA wages less the smaller of line 19 or 5.4% of them",
+        "authority": [
+          "f1040sh-2024",
+          "f1040sh-2025",
+          "f1040sh-2026",
+          "i1040sh-2024",
+          "i1040sh-2025",
+          "i1040sh-2026"
+        ]
+      },
+      {
         "name": "schedule_h_tax",
-        "expr": "sch_h_line8 + sch_h_line16",
-        "line": "Schedule H line 26 (Schedule 2 line 9; 2026: line 17a)",
+        "expr": "sch_h_line8 + (sch_h_line24 if sch_h_section_b or sch_h_late_contributions or sch_h_credit_reduction_state else sch_h_line16)",
+        "line": "Schedule H line 26: line 25 plus line 16 (Section A) or line 24 (Section B) (Schedule 2 line 9; 2026: line 17a)",
         "authority": [
           "f1040sh-2024",
           "f1040sh-2025",
@@ -250,7 +351,7 @@
   },
   {
     "id": "fed.ind.guard.schedule_h_section_b",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -258,7 +359,7 @@
       2024,
       2026
     ],
-    "title": "Schedule H Section B (FUTA with several states, late contributions or a credit reduction state)",
+    "title": "Schedule H line 23 with late contributions or a credit reduction state",
     "authorities": [
       "f1040sh-2024",
       "f1040sh-2025",
@@ -268,13 +369,25 @@
       "sch_h_section_b": {
         "type": "bool",
         "default": false,
-        "assumption": "Schedule H Section A applies: one state, contributions paid on time, all FUTA wages taxable for the state",
-        "description": "Schedule H lines 10-12: any 'No' answer (contributions to more than one state or to a credit reduction state, state contributions paid late, or FUTA wages not all taxable for the state)"
+        "assumption": "Schedule H Section A applies: one state and all FUTA wages taxable for the state",
+        "description": "Schedule H lines 10 or 12: a 'No' answer (contributions to more than one state or to a credit reduction state, or FUTA wages not all taxable for the state): Section B"
+      },
+      "sch_h_late_contributions": {
+        "type": "bool",
+        "default": false,
+        "assumption": "All state unemployment contributions were paid by the due date of the return",
+        "description": "Schedule H line 11 'No': some state unemployment contributions were paid after the due date for filing Form 1040 (Section B, line 23 Worksheet 1)"
+      },
+      "sch_h_credit_reduction_state": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Not a household employer in a credit reduction state",
+        "description": "Household employer in a credit reduction state (Section B, line 23 Worksheet 2)"
       }
     },
-    "condition": "sch_h_section_b",
-    "provision": "Schedule H Part II Section B",
-    "message": "Schedule H Section B (lines 17-24) is not figured.",
+    "condition": "sch_h_late_contributions or sch_h_credit_reduction_state",
+    "provision": "Schedule H Section B line 23 (Worksheets 1 and 2)",
+    "message": "Schedule H line 23 with late state contributions (Worksheet 1) or a credit reduction state (Worksheet 2) is not figured.",
     "todo": "13.22",
     "affects": [
       "schedule_h_tax",

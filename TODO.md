@@ -572,6 +572,15 @@ Global acceptance rules (apply to every task):
   Part 2 and Form 945-A, corrections (Forms 941-X and 944-X), Forms 943, 945 and CT-1, the Form 940 line 10
   worksheet, successor employers and multi-state wage splits, Schedule H Section B, household employees who are
   family members, and employers in U.S. territories
+  (Part 1 done 2026-12-27: household employees who are family members: a spouse, a child under 21, a parent or an
+  employee under 18 is left out of social security and Medicare wages (Schedule H line A), with the exceptions for
+  parents and for employees under 18 who are not students; a spouse, child under 21 or parent is also left out of the
+  line C quarters and the FUTA wages. Part 2 done 2026-12-27: the Form 940 line 10 worksheet (some taxable FUTA
+  wages excluded from state unemployment tax, or state unemployment tax paid late), reproducing the instructions'
+  example ($859.80); the guard now covers successor employers and multi-state wage splits only. Part 3 done
+  2026-12-27: Schedule H Section B (contributions to more than one state, or FUTA wages not all taxable for the
+  state) with up to three line 17 rows; late contributions (Worksheet 1) and a credit reduction state (Worksheet 2)
+  are refused and guarded.)
 - [ ] 13.23 What 13.11 guards or takes as stated: generation-skipping transfer tax (Form 709 Schedule D, Form 706
   Schedule R), QTIP and QDOT elections and terminable interests, the section 529 5-year election, sections 2701-2702
   and 2032A valuations, nonresident donors and decedents (Form 706-NA), the Worksheet for Schedule B column (c) and
@@ -812,6 +821,17 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Schedule H Section B, 13.22 part 3):** fed.ind.schedule_h figures lines 17-24; the Schedule H
+  records quote Section B for 2024-2026; two tests and one hand-worked case.
+  Gate: 1,242 tests, bench 388/388 (78 source-proven, 310 hand-worked), 150 rules, 713 authorities, 420 snapshots.
+- **2026-12-27 (Form 940 line 10 worksheet, 13.22 part 2):** fed.f940.return figures line 10 from the worksheet
+  inputs; the Form 940 and its instructions' records quote lines 10-12 and the worksheet for 2024-2026; one test and
+  one source-proven case (the instructions' example).
+  Gate: 1,242 tests, bench 388/388 (78 source-proven, 310 hand-worked), 150 rules, 713 authorities, 420 snapshots.
+- **2026-12-27 (household family employees, 13.22 part 1):** `irontax payroll` takes "family" for a household
+  employee instead of refusing it; the Schedule H authority records quote line A, line C and line 15 for 2024-2026;
+  two tests.
+  Gate: 1,242 tests, bench 388/388 (78 source-proven, 310 hand-worked), 150 rules, 713 authorities, 420 snapshots.
 - **2026-12-27 (AMT foreign tax credit by election, 13.27 part 5):** fed.ind.form_6251 figures line 8 for the
   election to claim the foreign tax credit without Form 1116; three Instructions for Form 6251 records (2026 from the
   draft) and the Form 6251 line 8-11 text; two tests and one hand-worked case.

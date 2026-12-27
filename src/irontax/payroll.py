@@ -25,7 +25,12 @@ medicare_withheld (employee tax actually withheld; default the tax at the statut
 fractions-of-cents part of Form 944 line 6) is what was withheld less the employee share figured on lines 5a-5d.
 
 A household employer ("household": true) gets Schedule H instead (fed.ind.schedule_h_employee), with "case" the
-employer's Form 1040 case to resolve with it.
+employer's Form 1040 case to resolve with it. A household employee who is family gives "family": spouse,
+child_under_21, parent or under_18 (Instructions for Schedule H, line A; Schedule H line C and line 15). Their cash
+wages are left out of social security and Medicare wages, except a parent with "parent_exception": true (both
+conditions of the Exception for parents) and an employee under 18 with "under_18_exception": true (not a student,
+and household work is the principal occupation). A spouse's, child's under 21 or parent's wages are also left out of
+the line C quarters and the FUTA wages; an employee under 18 counts for FUTA.
 """
 from __future__ import annotations
 
@@ -73,7 +78,7 @@ def _employees(case: dict, keys: set[str]) -> list[dict]:
         if not isinstance(e, dict) or not e.get("name") or e["name"] in names:
             raise ValueError(f"employee {i} needs a name of its own")
         names.add(e["name"])
-        extra = set(e) - {"name", "state", "quarters", "family"}
+        extra = set(e) - {"name", "state", "quarters", "family", "parent_exception", "under_18_exception"}
         if extra:
             raise ValueError(f"employee {e['name']}: unknown keys {sorted(extra)}")
         quarters = e.get("quarters")
@@ -113,7 +118,7 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
     if unknown:
         raise ValueError(f"unknown payroll case keys {sorted(unknown)}")
     employees = _employees(case, QUARTER_KEYS)
-    if any(e.get("family") for e in employees):
+    if any(e.get("family") or "parent_exception" in e or "under_18_exception" in e for e in employees):
         raise ValueError("family employees (\"family\") are for a household employer; an employer's family members "
                          f"may be exempt from social security, Medicare or FUTA tax, which is not figured ({TODO})")
     quarter_facts = case.get("quarter_facts") or [{}, {}, {}, {}]
@@ -256,6 +261,36 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
             "authorities": [f"iw2w3-{year}", f"f940sa-{year}"]}
 
 
+FAMILY = ("spouse", "child_under_21", "parent", "under_18")
+
+
+def _family(e: dict) -> tuple[bool, bool]:
+    """Whether a household employee's cash wages count for social security and Medicare (Schedule H line A) and for
+    FUTA (line C and line 15)."""
+    fam = e.get("family")
+    for key, who in (("parent_exception", "parent"), ("under_18_exception", "under_18")):
+        if key in e and fam != who:
+            raise ValueError(f"employee {e['name']}: {key} is for family: {who}")
+    if fam is None:
+        return True, True
+    if fam not in FAMILY:
+        raise ValueError(f"employee {e['name']}: family is one of {', '.join(FAMILY)} (Instructions for Schedule H, "
+                         f"line A)")
+    if fam == "parent":
+        if not isinstance(e.get("parent_exception"), bool):
+            raise ValueError(f"employee {e['name']}: give parent_exception true or false: whether both conditions of "
+                             f"the Exception for parents hold (a child under 18 or needing care lived with you, and "
+                             f"you were divorced and not remarried, widowed, or married to a spouse unable to care "
+                             f"for the child)")
+        return e["parent_exception"], False
+    if fam == "under_18":
+        if not isinstance(e.get("under_18_exception"), bool):
+            raise ValueError(f"employee {e['name']}: give under_18_exception true or false: whether the employee was "
+                             f"not a student and household work was the employee's principal occupation")
+        return e["under_18_exception"], True
+    return False, False
+
+
 def _household(case: dict, kb: KnowledgeBase, year: int) -> dict:
     from .pipeline import resolve
 
@@ -264,11 +299,10 @@ def _household(case: dict, kb: KnowledgeBase, year: int) -> dict:
     if unknown:
         raise ValueError(f"unknown household payroll case keys {sorted(unknown)}")
     employees = _employees(case, HOUSEHOLD_KEYS)
-    family = [e["name"] for e in employees if e.get("family")]
-    if family:
-        raise ValueError(f"{', '.join(family)}: wages paid to a spouse, a child under 21, a parent or an employee "
-                         f"under 18 follow the Schedule H line A and C exceptions, which are not figured ({TODO})")
-    quarter_totals = [sum((_d(_quarter(e, q).get("wages", 0), "wages") for e in employees), ZERO) for q in range(1, 5)]
+    counted = {e["name"]: _family(e) for e in employees}
+    futa_employees = [e for e in employees if counted[e["name"]][1]]
+    quarter_totals = [sum((_d(_quarter(e, q).get("wages", 0), "wages") for e in futa_employees), ZERO)
+                      for q in range(1, 5)]
     if "prior_year_quarter_1000" in case and not isinstance(case["prior_year_quarter_1000"], bool):
         raise ValueError("prior_year_quarter_1000 is true or false")
     this_year = any(t >= 1000 for t in quarter_totals)
@@ -281,12 +315,17 @@ def _household(case: dict, kb: KnowledgeBase, year: int) -> dict:
     for e in employees:
         cash = sum((_d(_quarter(e, q).get("wages", 0), "wages") for q in range(1, 5)), ZERO)
         withheld = sum((_d(_quarter(e, q).get("withholding", 0), "withholding") for q in range(1, 5)), ZERO)
-        v = _calc(kb, year, {"hh_cash_wages": cash, "hh_futa_applies": futa_applies},
-                  ["hh_covered", "hh_ss_wages", "hh_medicare_wages", "hh_addl_medicare_wages", "hh_futa_wages"],
+        ss_counted, futa_counted = counted[e["name"]]
+        v = _calc(kb, year, {"hh_cash_wages": cash if ss_counted else ZERO, "hh_futa_applies": False},
+                  ["hh_covered", "hh_ss_wages", "hh_medicare_wages", "hh_addl_medicare_wages"],
                   f"household employee {e['name']}")
-        rows.append({"name": e["name"], "cash_wages": cash, "covered": v["hh_covered"], "ss_wages": v["hh_ss_wages"],
-                     "medicare_wages": v["hh_medicare_wages"], "futa_wages": v["hh_futa_wages"],
-                     "withholding": withheld})
+        v.update(_calc(kb, year, {"hh_cash_wages": cash if futa_counted else ZERO, "hh_futa_applies": futa_applies},
+                       ["hh_futa_wages"], f"household employee {e['name']}"))
+        row = {"name": e["name"], "cash_wages": cash, "covered": v["hh_covered"], "ss_wages": v["hh_ss_wages"],
+               "medicare_wages": v["hh_medicare_wages"], "futa_wages": v["hh_futa_wages"], "withholding": withheld}
+        if e.get("family"):
+            row.update(family=e["family"], ss_medicare_counted=ss_counted, futa_counted=futa_counted)
+        rows.append(row)
         totals["sch_h_ss_wages"] += v["hh_ss_wages"]
         totals["sch_h_medicare_wages"] += v["hh_medicare_wages"]
         totals["sch_h_addl_medicare_wages"] += v["hh_addl_medicare_wages"]
@@ -300,6 +339,8 @@ def _household(case: dict, kb: KnowledgeBase, year: int) -> dict:
     sch_h_facts.update(extra)
     out = {"kind": "household", "tax_year": year, "employees": rows, "futa_applies": futa_applies,
            "schedule_h_facts": sch_h_facts, "work_product": None}
+    if any(e.get("family") for e in employees):
+        out["authorities"] = [f"f1040sh-{year}", f"i1040sh-{year}"]
     if case.get("case") is not None:
         c = copy.deepcopy(case["case"])
         if int(c.get("tax_year", year)) != year:

@@ -370,7 +370,7 @@
   },
   {
     "id": "fed.f940.return",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Employer's annual federal unemployment (FUTA) tax return (Form 940)",
@@ -391,7 +391,7 @@
       "Form 940 Parts 2-5",
       "Schedule A (Form 940)"
     ],
-    "notes": "Line 5 and the quarterly liability are figured per employee from the first $7,000 of FUTA wages; line 11 is the Schedule A credit reduction (fed.f940.schedule_a, for each credit reduction state). `irontax payroll` figures them from the employees' pay. The line 10 worksheet is reported by guard fed.f940.guard.other.",
+    "notes": "Line 5 and the quarterly liability are figured per employee from the first $7,000 of FUTA wages; line 11 is the Schedule A credit reduction (fed.f940.schedule_a, for each credit reduction state). `irontax payroll` figures them from the employees' pay. Line 10 is the Worksheet—Line 10 (some taxable FUTA wages excluded from state unemployment tax, or state unemployment tax paid late), not rounded until line 7; successor employers and multi-state wage splits are reported by guard fed.f940.guard.other.",
     "inputs": {
       "f940_line3": {
         "type": "money",
@@ -440,6 +440,38 @@
         "description": "Form 940 line 16c: FUTA tax liability for the 3rd quarter",
         "default": 0,
         "assumption": "No third-quarter FUTA liability"
+      },
+      "f940_line10_worksheet": {
+        "type": "bool",
+        "default": false,
+        "assumption": "All taxable FUTA wages were subject to state unemployment tax, paid on time (no line 10 worksheet)",
+        "description": "Form 940 line 10: some of the taxable FUTA wages were excluded from state unemployment tax, or some state unemployment tax was paid late (after the due date for filing Form 940): figure the Worksheet—Line 10"
+      },
+      "f940_suta_paid_on_time": {
+        "type": "money",
+        "description": "Worksheet—Line 10 line 2: state unemployment tax paid on time (by the due date for filing Form 940), including tax paid on nonemployees your state treated as employees"
+      },
+      "f940_suta_experience_rate": {
+        "type": "number",
+        "default": 0.054,
+        "assumption": "All assigned experience rates were 5.4% or more (no additional credit on worksheet line 3)",
+        "description": "Worksheet—Line 10 line 3: your state's assigned experience rate as a decimal (for example 0.041), when it was less than 5.4% for any part of the year"
+      },
+      "f940_suta_rate_wages": {
+        "type": "money",
+        "description": "Worksheet—Line 10 line 3: taxable state unemployment wages at that assigned experience rate"
+      },
+      "f940_ws_line3_other": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No additional credit from another state or rate",
+        "description": "Worksheet—Line 10 line 3: the additional credit for any other state or experience rate under 5.4%, each figured as (0.054 - rate) x the taxable state wages at that rate"
+      },
+      "f940_suta_paid_late": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No state unemployment tax paid late",
+        "description": "Worksheet—Line 10 line 5b: state unemployment tax paid late (after the due date for filing Form 940)"
       }
     },
     "steps": [
@@ -484,6 +516,45 @@
         ]
       },
       {
+        "name": "f940_ws_line1",
+        "expr": "f940_line7 * 0.054",
+        "line": "Worksheet—Line 10 line 1 (not rounded)",
+        "authority": [
+          "f940-2024",
+          "f940-2025",
+          "f940-2026",
+          "i940-2024",
+          "i940-2025",
+          "i940-2026"
+        ]
+      },
+      {
+        "name": "f940_ws_line4",
+        "expr": "f940_suta_paid_on_time + (0 if f940_suta_experience_rate >= 0.054 else (0.054 - f940_suta_experience_rate) * f940_suta_rate_wages) + f940_ws_line3_other",
+        "line": "Worksheet—Line 10 lines 2-4 (on-time payments plus the additional credit for experience rates under 5.4%)",
+        "authority": [
+          "f940-2024",
+          "f940-2025",
+          "f940-2026",
+          "i940-2024",
+          "i940-2025",
+          "i940-2026"
+        ]
+      },
+      {
+        "name": "f940_line10",
+        "expr": "0 if not f940_line10_worksheet else (unsupported('Form 940: the line 10 worksheet is not completed when line 9 applies (all taxable FUTA wages excluded from state unemployment tax)') if f940_all_excluded else (0 if f940_ws_line4 >= f940_ws_line1 else max(0, round_cents(f940_ws_line1 - (f940_ws_line4 + min(f940_ws_line1 - f940_ws_line4, f940_suta_paid_late) * 0.9)))))",
+        "line": "Form 940 line 10: Worksheet—Line 10 line 7 (line 1 less line 6, the on-time credit, the additional credit and 90% of the late payments up to the remaining credit)",
+        "authority": [
+          "f940-2024",
+          "f940-2025",
+          "f940-2026",
+          "i940-2024",
+          "i940-2025",
+          "i940-2026"
+        ]
+      },
+      {
         "name": "f940_line11_used",
         "expr": "0 if f940_all_excluded else f940_line11",
         "line": "Form 940 line 11 (skipped when line 9 applies)",
@@ -498,7 +569,7 @@
       },
       {
         "name": "f940_line12",
-        "expr": "f940_line8 + f940_line9 + f940_line11_used",
+        "expr": "f940_line8 + f940_line9 + f940_line10 + f940_line11_used",
         "line": "Form 940 line 12",
         "authority": [
           "f940-2024",
@@ -553,6 +624,7 @@
     "outputs": [
       "f940_line7",
       "f940_line8",
+      "f940_line10",
       "f940_line12",
       "f940_line14",
       "f940_line15a",
@@ -666,7 +738,7 @@
   },
   {
     "id": "fed.f940.guard.other",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -687,13 +759,13 @@
       "f940_other_situation": {
         "type": "bool",
         "default": false,
-        "assumption": "State unemployment tax paid on time on all FUTA taxable wages, and no predecessor employer wages",
-        "description": "Any of: some taxable FUTA wages excluded from state unemployment tax or state unemployment tax paid late (the line 10 worksheet), a successor employer counting wages paid by a predecessor toward the $7,000, or a multi-state employer whose wages in a state are not all FUTA taxable wages subject to that state's unemployment tax"
+        "assumption": "No predecessor employer wages and no multi-state wage split",
+        "description": "Either: a successor employer counting wages paid by a predecessor toward the $7,000, or a multi-state employer whose wages in a state are not all FUTA taxable wages subject to that state's unemployment tax (the line 10 worksheet itself is f940_line10_worksheet)"
       }
     },
     "condition": "f940_other_situation",
-    "provision": "Form 940 line 10 worksheet, successor employers and multi-state wage splits",
-    "message": "The Form 940 line 10 worksheet and successor employer wages are not figured.",
+    "provision": "Form 940 successor employers and multi-state wage splits",
+    "message": "Successor employer wages and multi-state wage splits are not figured.",
     "todo": "13.22",
     "affects": [
       "f940_line12"

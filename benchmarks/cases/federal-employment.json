@@ -323,6 +323,60 @@
         "kind": "worked",
         "derivation": "Schedule H (2025): the nanny is paid 24,000 cash wages, at least the 2,800 line A amount, so lines 1 and 3 are 24,000; the gardener's 2,400 is under 2,800 and is left off lines 1 and 3. 6,000 + 600 = 6,600 was paid in a calendar quarter, at least 1,000 (line C), so FUTA applies to every household employee (the line 15 instructions include employees paid less than 1,000): line 15 = 7,000 + 2,400 = 9,400. Line 2 24,000 x 0.124 = 2,976; line 4 24,000 x 0.029 = 696; line 7 500; line 8 4,172; line 16 9,400 x 0.006 = 56.40; line 26 4,228.40, to Schedule 2 line 9."
       }
+    },
+    {
+      "id": "employment-940-line-10-worksheet-example-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "return": "940",
+      "facts": {
+        "f940_line3": 82000,
+        "f940_line5": 61000,
+        "f940_line13": 0,
+        "f940_line10_worksheet": true,
+        "f940_suta_paid_on_time": 100,
+        "f940_suta_experience_rate": 0.041,
+        "f940_suta_rate_wages": 8000,
+        "f940_suta_paid_late": 78
+      },
+      "expect": {
+        "values": {
+          "f940_line10": "859.80"
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-i940-2025",
+        "quote": [
+          "Jill Brown and Tom White are corporate officers whose wages are excluded from state unemployment tax in your state.",
+          "During 2025, you paid $44,000 to Jill, $22,000 to Tom, and $16,000 to Jack.",
+          "$1,134.00 – 274.20 $859.80 7. You would enter line 7 from this worksheet on Form 940, line 10."
+        ]
+      }
+    },
+    {
+      "id": "schedule-h-section-b-two-states-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 80000,
+        "sch_h_futa_wages": 10000,
+        "sch_h_section_b": true,
+        "sch_h_b1_wages": 7000,
+        "sch_h_b1_rate": 0,
+        "sch_h_b2_wages": 3000,
+        "sch_h_b2_contributions": 100
+      },
+      "expect": {
+        "values": {
+          "schedule_h_tax": 122
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Schedule H (2025) Section B, line 17: state 1, taxable wages 7,000 at a 0% experience rate: column (e) 7,000 x 0.054 = 378, column (f) 0, column (g) 378, column (h) 0; state 2, 3,000 at 5.4%: column (g) 0, column (h) 100. Line 19 = 378 + 100 = 478. Line 20 = 10,000; line 21 = 600; line 22 = 540; line 23 = smaller of 478 or 540 = 478; line 24 = 600 - 478 = 122. Line 25 = 0 (no social security or Medicare wages); line 26 = 122."
+      }
     }
   ]
 }

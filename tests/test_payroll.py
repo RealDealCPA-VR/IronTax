@@ -48,6 +48,24 @@ def test_wage_base_and_additional_medicare_by_quarter(employer):
     assert value(wps[3], "f941_line12") == Decimal("11100")
 
 
+EXAMPLE_940 = {"f940_line3": 82000, "f940_line5": 61000, "f940_line13": 0, "f940_line10_worksheet": True,
+               "f940_suta_paid_on_time": 100, "f940_suta_experience_rate": 0.041, "f940_suta_rate_wages": 8000,
+               "f940_suta_paid_late": 78}
+
+
+def test_form_940_line_10_worksheet_reproduces_the_instructions_example():
+    # Instructions for Form 940 (2025), Example for Using the Worksheet: line 1 = 21,000 x 0.054 = 1,134; line 4 =
+    # 100 + 8,000 x 0.013 = 204; line 5d = 78 x 0.9 = 70.20; line 6 = 274.20; line 7 = 859.80 (Form 940 line 10).
+    wp = resolve({"tax_year": 2025, "return": "940", "facts": EXAMPLE_940}, KB)
+    assert value(wp, "f940_line10") == Decimal("859.80") and value(wp, "f940_line12") == Decimal("985.80")
+    # Paid on time in full: line 2 is not less than line 1, so line 10 is blank.
+    wp = resolve({"tax_year": 2025, "return": "940", "facts": {**EXAMPLE_940, "f940_suta_paid_on_time": 1134}}, KB)
+    assert value(wp, "f940_line10") == 0
+    # Not with line 9.
+    wp = resolve({"tax_year": 2025, "return": "940", "facts": {**EXAMPLE_940, "f940_all_excluded": True}}, KB)
+    assert "line 9 applies" in str(wp.calculation["abstained"].get("f940_line12"))
+
+
 def test_w2_boxes_and_reconciliation(employer):
     ann = next(w for w in employer["w2s"] if w["name"] == "Ann")
     assert ann["box3"] == Decimal("176100") and ann["box4"] == Decimal("10918.20") and ann["box6"] == Decimal("3840")
@@ -108,14 +126,40 @@ def test_household_schedule_h_into_form_1040():
     assert "fed.ind.household_employment" in {i["id"] for i in r["work_product"].issues}
 
 
+def test_household_family_employees_follow_lines_a_and_c():
+    nanny = {"name": "Nanny", "quarters": [{"wages": 6000}] * 4}
+    son = {"name": "Son", "family": "child_under_21", "quarters": [{"wages": 5000}]}
+    mother = {"name": "Mother", "family": "parent", "parent_exception": False, "quarters": [{}, {"wages": 4000}]}
+    teen = {"name": "Teen", "family": "under_18", "under_18_exception": False, "quarters": [{}, {}, {"wages": 3000}]}
+    base = {"tax_year": 2025, "household": True}
+    # Line A leaves the son, the mother and the teen out of social security and Medicare wages; line 15 leaves the son
+    # and the mother out of FUTA, but the teen counts: 7,000 + 3,000.
+    r = payroll.figure({**base, "employees": [nanny, son, mother, teen]}, KB)
+    assert r["schedule_h_facts"] == {"sch_h_ss_wages": Decimal("24000"), "sch_h_medicare_wages": Decimal("24000"),
+                                     "sch_h_futa_wages": Decimal("10000")}
+    assert r["authorities"] == ["f1040sh-2025", "i1040sh-2025"]
+    # The Exception for parents and the exception for employees under 18 put their wages back for line A.
+    r = payroll.figure({**base, "employees": [nanny, son, {**mother, "parent_exception": True},
+                                               {**teen, "under_18_exception": True}]}, KB)
+    assert r["schedule_h_facts"]["sch_h_ss_wages"] == Decimal("31000")
+    assert r["schedule_h_facts"]["sch_h_futa_wages"] == Decimal("10000")
+    # Line C counts no family wages: a 900 sitter and the son's 5,000 leave no quarter of 1,000.
+    with pytest.raises(ValueError, match="prior_year_quarter_1000"):
+        payroll.figure({**base, "employees": [{"name": "Sitter", "quarters": [{"wages": 900}]}, son]}, KB)
+
+
 def test_household_needs_the_line_c_answer_and_refuses_family():
     small = {"tax_year": 2025, "household": True, "employees": [{"name": "Sitter", "quarters": [{"wages": 900}]}]}
     with pytest.raises(ValueError, match="prior_year_quarter_1000"):
         payroll.figure(small, KB)
     r = payroll.figure({**small, "prior_year_quarter_1000": False}, KB)
     assert r["schedule_h_facts"] == {}
-    with pytest.raises(ValueError, match="13.22"):
+    with pytest.raises(ValueError, match="family is one of"):
         payroll.figure({**small, "employees": [{"name": "Son", "family": True, "quarters": [{"wages": 5000}]}]}, KB)
+    with pytest.raises(ValueError, match="parent_exception true or false"):
+        payroll.figure({**small, "employees": [{"name": "Mom", "family": "parent", "quarters": [{"wages": 5000}]}]}, KB)
+    with pytest.raises(ValueError, match="parent_exception is for family: parent"):
+        payroll.figure({**small, "employees": [{"name": "Al", "parent_exception": True, "quarters": [{}]}]}, KB)
 
 
 @pytest.mark.parametrize("change, message", [
@@ -141,10 +185,23 @@ def test_stated_941_and_guard():
     assert any(g["rule"] == "fed.f941.guard.other" for g in wp.unsupported)
 
 
-def test_schedule_h_section_b_is_guarded():
-    wp = resolve({"tax_year": 2026, "facts": {"filing_status": "single", "wages": 80000,
-                                              "sch_h_futa_wages": 7000, "sch_h_section_b": True}}, KB)
+def test_schedule_h_section_b_two_states():
+    # Line 17: a 0% rate on 7,000 gives column (g) 7,000 x 0.054 = 378; the second state at 5.4% gives none; column (h)
+    # 100. Line 19 = 478; line 21 = 6.0% x 10,000 = 600; line 22 = 540; line 23 = 478; line 24 = 122.
+    facts = {"filing_status": "single", "wages": 80000, "sch_h_futa_wages": 10000, "sch_h_section_b": True,
+             "sch_h_b1_wages": 7000, "sch_h_b1_rate": 0, "sch_h_b2_wages": 3000, "sch_h_b2_contributions": 100}
+    wp = resolve({"tax_year": 2025, "facts": facts}, KB)
+    assert value(wp, "schedule_h_tax") == Decimal("122")
+    # Column (g) 7,000 x (0.054 - 0.034) = 140 plus 400 of contributions = 540, the full 5.4%: line 24 = 60, as Section A.
+    facts.update(sch_h_b1_rate=0.034, sch_h_b1_contributions=238, sch_h_b2_contributions=162)
+    assert value(resolve({"tax_year": 2025, "facts": facts}, KB), "schedule_h_tax") == Decimal("60")
+
+
+def test_schedule_h_late_contributions_are_guarded():
+    wp = resolve({"tax_year": 2026, "facts": {"filing_status": "single", "wages": 80000, "sch_h_futa_wages": 7000,
+                                              "sch_h_section_b": True, "sch_h_late_contributions": True}}, KB)
     assert any(g["rule"] == "fed.ind.guard.schedule_h_section_b" for g in wp.unsupported)
+    assert "Worksheet 1" in str(wp.calculation["abstained"].get("schedule_h_tax"))
 
 
 def test_credit_reduction_rates_match_schedule_a():
