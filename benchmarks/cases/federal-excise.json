@@ -154,6 +154,32 @@
         ],
         "derivation": "An 80,000-pound truck is category V; tax from October: 9/12 of the $550 annual tax = $412.50 (Form 2290 line 2; no line 3 or 5, so line 6 is $412.50)."
       }
+    },
+    {
+      "id": "form-720-air-passenger-two-segments-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "return": "720",
+      "facts": {
+        "ex_air_persons_paid": 240,
+        "ex_air_domestic_segments": 2
+      },
+      "expect": {
+        "values": {
+          "ex_line1": 28.4,
+          "ex_line3": 28.4,
+          "ex_line10": 28.4
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-i720-2025-12",
+        "quote": [
+          "The percentage tax is 7.5% of amounts paid for taxable transportation of persons by air.",
+          "The price includes the $240 fare and $28.40 excise tax"
+        ],
+        "derivation": "IRS No. 26: $240 x 7.5% = $18.00 plus 2 domestic segments x $5.20 = $10.40, $28.40 (Part I line 1 and Part II total; no deposits, so line 10 is $28.40)."
+      }
     }
   ]
 }

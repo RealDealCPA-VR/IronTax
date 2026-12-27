@@ -6,6 +6,13 @@
       "title": "Quarterly federal excise tax return (Form 720)",
       "trigger": [
         "ex_communications_paid >= 0",
+        "ex_air_persons_paid >= 0",
+        "ex_air_domestic_segments >= 0",
+        "ex_air_international >= 0",
+        "ex_air_alaska_hawaii >= 0",
+        "ex_air_property_paid >= 0",
+        "ex_fishing_rod_sales >= 0",
+        "ex_fishing_rod_capped >= 0",
         "ex_ship_passengers >= 0",
         "ex_retail_truck_sales >= 0",
         "ex_diesel_gallons >= 0",
@@ -33,7 +40,9 @@
         "PCOR fee",
         "fuel tax",
         "indoor tanning",
-        "Form 720"
+        "Form 720",
+        "air transportation",
+        "fishing rods"
       ]
     }
   ],

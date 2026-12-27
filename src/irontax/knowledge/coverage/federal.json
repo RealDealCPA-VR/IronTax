@@ -531,7 +531,7 @@
           ]
         },
         {
-          "form": "Form 720: IRS Nos. 22, 29, 33, 41, 42, 60, 62, 114, 133 (PCOR fee) and 140, the Part I and Part II totals and Part III",
+          "form": "Form 720: IRS Nos. 22, 26-29 (air transportation and ship passengers), 33, 41, 42, 60, 62, 110 (fishing rods, $10 cap), 114, 133 (PCOR fee) and 140, the Part I and Part II totals and Part III",
           "rules": [
             "fed.excise.form_720"
           ]

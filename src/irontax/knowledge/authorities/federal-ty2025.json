@@ -3942,7 +3942,7 @@
     "effective_from": "2025-01-01",
     "effective_to": "2025-12-31",
     "source_id": "irs-i720-2025-12",
-    "locator": "IRS Nos. 22, 29, 33, 41, 42, 60, 62, 114, 133, 140",
+    "locator": "IRS Nos. 22, 26, 27, 28, 29, 33, 41, 42, 60, 62, 110, 114, 133, 140",
     "verification": "verified",
     "excerpts": [
       "Communications Services (IRS No. 22) The tax is 3% of amounts paid for local telephone service and teletypewriter exchange service.",
@@ -3954,7 +3954,17 @@
       "Indoor tanning services (IRS No. 140). The tax on indoor tanning service is 10% of the amount paid for that service.",
       "Multiply the total number of gallons subject to tax on lines 62(a) and 62(b) by $.184.",
       "Multiply the total number of gallons subject to tax on lines 60(a), 60(b), and 60(c) by $.244",
-      "the fee for a policy year ending on or after October 1, 2024, but before October 1, 2025, is $3.47 (line 133(b)) ($3.22 for a policy year ending on or after October 1, 2023, but before October 1, 2024 (line 133(a))"
+      "the fee for a policy year ending on or after October 1, 2024, but before October 1, 2025, is $3.47 (line 133(b)) ($3.22 for a policy year ending on or after October 1, 2023, but before October 1, 2024 (line 133(a))",
+      "Percentage tax. The percentage tax is 7.5% of amounts paid for taxable transportation of persons by air.",
+      "Domestic segment tax. For calendar year 2025, the tax on the amount paid for each domestic segment of taxable transportation is $5.20.",
+      "Add the percentage tax and the domestic segment tax to get the total tax on transportation of persons by air.",
+      "Rural airports. If a segment is to or from a rural airport, the domestic segment tax doesn't apply.",
+      "The tax is 6.25% of amounts paid for transportation of property by air.",
+      "For calendar year 2025, the section 4261 excise tax on any amount paid for international air transportation, if the transportation begins or ends in the United States, is generally $22.90.",
+      "However, a lower rate of tax applies to a domestic segment beginning or ending in Alaska or Hawaii, and that tax applies only to departures. For calendar year 2025, the rate of tax is $11.40.",
+      "The tax on fishing rods and fishing poles (and component parts) taxed at a rate of 10% will have a maximum tax of $10 per article.",
+      "Add the tax on each sale during the quarter and enter the total on the line for IRS No. 110.",
+      "The price includes the $240 fare and $28.40 excise tax [($240 × 7.5%) + (2 × $5.20)] for which Frank is liable."
     ]
   },
   {

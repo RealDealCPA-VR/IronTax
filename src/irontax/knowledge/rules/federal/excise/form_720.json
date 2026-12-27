@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.excise.form_720",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Form 720 quarterly federal excise tax return: common abstracts and Part III",
@@ -23,7 +23,7 @@
       "Form 720 Part II (IRS Nos. 41, 42, 114, 133, 140)",
       "Form 720 Part III lines 3-11"
     ],
-    "notes": "A tax year's Form 720 is the revision in use for that year's returns (2024: Rev. September 2024; 2025: Rev. December 2025; 2026: Rev. June 2026). The abstracts figured are the common ones whose tax is a stated rate times a base; every other abstract is entered as its tax on ex_other_part1 or ex_other_part2. Schedule A (the semimonthly liability), Schedule C claims, Schedule T and Forms 6197 and 6627 are not figured: their amounts are stated (TODO 13.26).",
+    "notes": "A tax year's Form 720 is the revision in use for that year's returns (2024: Rev. September 2024; 2025: Rev. December 2025; 2026: Rev. June 2026). The abstracts figured are the common ones whose tax is a stated rate times a base, the air transportation taxes (IRS No. 26: 7.5% plus the calendar year's domestic segment tax; No. 27: the calendar year's international and Alaska or Hawaii rates; No. 28: 6.25%) and fishing rods and poles (No. 110: 10%, at most $10 an article); every other abstract is entered as its tax on ex_other_part1 or ex_other_part2. Schedule A (the semimonthly liability), Schedule C claims, Schedule T and Forms 6197 and 6627 are not figured: their amounts are stated (TODO 13.26).",
     "params": {
       "ex_rates": {
         "authority": [
@@ -41,7 +41,14 @@
             "sport_fishing": 0.1,
             "electric_outboard": 0.03,
             "tackle_boxes": 0.03,
-            "indoor_tanning": 0.1
+            "indoor_tanning": 0.1,
+            "air_persons": 0.075,
+            "air_segment": 5.0,
+            "air_international": 22.2,
+            "air_alaska_hawaii": 11.1,
+            "air_property": 0.0625,
+            "fishing_rods": 0.1,
+            "fishing_rod_cap": 10
           },
           "2025": {
             "communications": 0.03,
@@ -52,7 +59,14 @@
             "sport_fishing": 0.1,
             "electric_outboard": 0.03,
             "tackle_boxes": 0.03,
-            "indoor_tanning": 0.1
+            "indoor_tanning": 0.1,
+            "air_persons": 0.075,
+            "air_segment": 5.2,
+            "air_international": 22.9,
+            "air_alaska_hawaii": 11.4,
+            "air_property": 0.0625,
+            "fishing_rods": 0.1,
+            "fishing_rod_cap": 10
           },
           "2026": {
             "communications": 0.03,
@@ -63,7 +77,14 @@
             "sport_fishing": 0.1,
             "electric_outboard": 0.03,
             "tackle_boxes": 0.03,
-            "indoor_tanning": 0.1
+            "indoor_tanning": 0.1,
+            "air_persons": 0.075,
+            "air_segment": 5.3,
+            "air_international": 23.4,
+            "air_alaska_hawaii": 11.7,
+            "air_property": 0.0625,
+            "fishing_rods": 0.1,
+            "fishing_rod_cap": 10
           }
         }
       },
@@ -95,6 +116,36 @@
         "default": 0,
         "assumption": "No such tax this quarter",
         "description": "IRS No. 22: amounts paid for local telephone service and teletypewriter exchange service"
+      },
+      "ex_air_persons_paid": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No such tax this quarter",
+        "description": "IRS No. 26: amounts paid for taxable transportation of persons by air (the percentage tax base)"
+      },
+      "ex_air_domestic_segments": {
+        "type": "number",
+        "default": 0,
+        "assumption": "No domestic segments",
+        "description": "IRS No. 26: domestic segments of taxable transportation of persons by air (not segments to or from a rural airport)"
+      },
+      "ex_air_international": {
+        "type": "number",
+        "default": 0,
+        "assumption": "No international air travel facilities tax",
+        "description": "IRS No. 27: persons charged the tax on international air transportation that begins or ends in the United States"
+      },
+      "ex_air_alaska_hawaii": {
+        "type": "number",
+        "default": 0,
+        "assumption": "No Alaska or Hawaii departures",
+        "description": "IRS No. 27: departures on domestic segments beginning or ending in Alaska or Hawaii (the lower rate)"
+      },
+      "ex_air_property_paid": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No such tax this quarter",
+        "description": "IRS No. 28: amounts paid for transportation of property by air"
       },
       "ex_ship_passengers": {
         "type": "number",
@@ -131,6 +182,18 @@
         "default": 0,
         "assumption": "No such tax this quarter",
         "description": "IRS No. 41: sales price of sport fishing equipment (other than fishing rods and fishing poles)"
+      },
+      "ex_fishing_rod_sales": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No such tax this quarter",
+        "description": "IRS No. 110: sales price of fishing rods and fishing poles (and component parts) whose 10% tax is $10 or less per article"
+      },
+      "ex_fishing_rod_capped": {
+        "type": "number",
+        "default": 0,
+        "assumption": "No article over the $10 cap",
+        "description": "IRS No. 110: number of articles whose 10% tax would be more than $10 (each is taxed $10)"
       },
       "ex_electric_outboard_sales": {
         "type": "money",
@@ -245,8 +308,38 @@
         ]
       },
       {
+        "name": "ex_tax_26",
+        "expr": "round_cents(ex_air_persons_paid * ex_rates['air_persons'] + ex_air_domestic_segments * ex_rates['air_segment'])",
+        "line": "IRS No. 26: 7.5% of amounts paid plus the domestic segment tax per segment",
+        "authority": [
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
+        "name": "ex_tax_28",
+        "expr": "round_cents(ex_air_property_paid * ex_rates['air_property'])",
+        "line": "IRS No. 28: 6.25% of amounts paid",
+        "authority": [
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
+        "name": "ex_tax_27",
+        "expr": "round_cents(ex_air_international * ex_rates['air_international'] + ex_air_alaska_hawaii * ex_rates['air_alaska_hawaii'])",
+        "line": "IRS No. 27: the international air travel facilities tax per person (the lower Alaska and Hawaii rate per departure)",
+        "authority": [
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
         "name": "ex_line1",
-        "expr": "ex_tax_22 + ex_tax_29 + ex_tax_33 + ex_tax_60 + ex_tax_62 + ex_other_part1",
+        "expr": "ex_tax_22 + ex_tax_26 + ex_tax_28 + ex_tax_27 + ex_tax_29 + ex_tax_33 + ex_tax_60 + ex_tax_62 + ex_other_part1",
         "line": "Part I line 1: total",
         "authority": [
           "f720-2024",
@@ -258,6 +351,16 @@
         "name": "ex_tax_41",
         "expr": "round_cents(ex_sport_fishing_sales * ex_rates['sport_fishing'])",
         "line": "IRS No. 41: 10% of the sales price",
+        "authority": [
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
+        "name": "ex_tax_110",
+        "expr": "round_cents(ex_fishing_rod_sales * ex_rates['fishing_rods']) + ex_fishing_rod_capped * ex_rates['fishing_rod_cap']",
+        "line": "IRS No. 110: 10% of sales price, at most $10 per article",
         "authority": [
           "i720-2024",
           "i720-2025",
@@ -306,7 +409,7 @@
       },
       {
         "name": "ex_line2",
-        "expr": "ex_tax_41 + ex_tax_42 + ex_tax_114 + ex_tax_140 + ex_tax_133 + ex_other_part2",
+        "expr": "ex_tax_41 + ex_tax_110 + ex_tax_42 + ex_tax_114 + ex_tax_140 + ex_tax_133 + ex_other_part2",
         "line": "Part II line 2: total",
         "authority": [
           "f720-2024",
@@ -367,12 +470,16 @@
     ],
     "outputs": [
       "ex_tax_22",
+      "ex_tax_26",
+      "ex_tax_28",
+      "ex_tax_27",
       "ex_tax_29",
       "ex_tax_33",
       "ex_tax_60",
       "ex_tax_62",
       "ex_line1",
       "ex_tax_41",
+      "ex_tax_110",
       "ex_tax_42",
       "ex_tax_114",
       "ex_tax_140",

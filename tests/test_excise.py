@@ -137,3 +137,17 @@ def test_line_3_weight_increase():
     with pytest.raises(ValueError, match="heavier"):
         resolve({"tax_year": 2025, "return": "2290", "weight_increases": [
             {"vin": "W", "month": "November", "from_weight": 70000, "to_weight": 60000}]}, KB)
+
+
+@pytest.mark.parametrize("year, tax", [(2024, "28.00"), (2025, "28.40"), (2026, "28.60")])
+def test_air_transportation_of_persons(year, tax):
+    # Instructions for Form 720, Percentage tax example: $240 fare, two domestic segments.
+    wp = excise(year=year, ex_air_persons_paid=240, ex_air_domestic_segments=2)
+    assert value(wp, "ex_line1") == Decimal(tax)
+
+
+def test_air_property_international_and_fishing_rods():
+    wp = excise(year=2025, ex_air_property_paid=1000, ex_air_international=10, ex_air_alaska_hawaii=4,
+                ex_fishing_rod_sales=800, ex_fishing_rod_capped=3)
+    assert value(wp, "ex_line1") == Decimal("62.50") + Decimal("229.00") + Decimal("45.60")
+    assert value(wp, "ex_line2") == 80 + 30
