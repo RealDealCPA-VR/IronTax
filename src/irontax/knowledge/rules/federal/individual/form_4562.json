@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_4562",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Depreciation and amortization (Form 4562): the section 179 deduction (Part I) and the total on line 22",
@@ -3458,6 +3458,26 @@
             "2": "37.5",
             "3": "62.5",
             "4": "87.5"
+          }
+        }
+      },
+      "placed_quarter_percent": {
+        "authority": [
+          "p946-2024-straight-line",
+          "p946-2025-straight-line"
+        ],
+        "by_year": {
+          "2024": {
+            "1": "87.5",
+            "2": "62.5",
+            "3": "37.5",
+            "4": "12.5"
+          },
+          "2025": {
+            "1": "87.5",
+            "2": "62.5",
+            "3": "37.5",
+            "4": "12.5"
           }
         }
       }

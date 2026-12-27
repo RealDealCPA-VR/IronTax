@@ -293,15 +293,14 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
                           "net_investment_income": sold["net_investment_income"]}
             if real and cls not in REAL:   # Form 4797 line 26a: actual depreciation over straight line
                 sl = tables["ADS"].get(cls)
-                if sl is None or row["convention"] != "HY":
-                    raise ValueError(f"{i['what']}: the straight-line comparison for {cls}-year section 1250 property "
-                                     "with the mid-quarter convention or without a stored Table A-8 column is not "
-                                     "supported (TODO 13.15)")
                 r = year - i["placed"].year + 1
-                this_year = _cents(basis * _rate(sl, r))
-                if r < len(sl):
-                    this_year = _cents(this_year / 2)
-                straight = sum((_cents(basis * _rate(sl, k)) for k in range(1, r)), Decimal(0)) + this_year
+                if sl is not None and row["convention"] == "HY":
+                    this_year = _cents(basis * _rate(sl, r))
+                    if r < len(sl):
+                        this_year = _cents(this_year / 2)
+                    straight = sum((_cents(basis * _rate(sl, k)) for k in range(1, r)), Decimal(0)) + this_year
+                else:
+                    straight = _straight_line(basis, int(cls), row["convention"], r, sold["when"], p)
                 row["additional_depreciation"] = max(Decimal(0), row["depreciation_to_date"] - straight)
                 sale["additional_depreciation"] = row["additional_depreciation"]
             sales.append(sale)
@@ -310,6 +309,24 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
     facts = {"f4562_line2": lines["2"], "f4562_line8": lines["8"], "f4562_other_depreciation": other}
     return {"rows": rows, "lines": {**lines, "44": amortization}, "mid_quarter": mid_quarter,
             "amortization": amortization, "facts": facts, "sales": sales, "personal": personal}
+
+
+def _straight_line(basis: Decimal, period: int, convention: str, r: int, when, p: dict) -> Decimal:
+    """Straight-line depreciation through the year of disposition, figured without the tables (Pub. 946 chapter 4): a
+    full year is the basis over the recovery period; the first year takes the convention (half a year, or the
+    percentage for the quarter placed in service), and so does the year of disposition before the end of the period."""
+    full = basis / period
+    first = Decimal("0.5") if convention == "HY" else Decimal(str(p["placed_quarter_percent"][convention[2]])) / 100
+    quarter = str((when.month - 1) // 3 + 1)
+    last = Decimal("0.5") if convention == "HY" else Decimal(str(p["disposition_quarter_percent"][quarter])) / 100
+    total, left = Decimal(0), Decimal(period)
+    for k in range(1, r + 1):
+        share = first if k == 1 else min(Decimal(1), left)
+        if k == r and k > 1 and left > 1:
+            share = last
+        total += _cents(full * share)
+        left -= share
+    return min(total, basis)
 
 
 def _sale_197(i: dict, a: dict, sold: dict, basis: Decimal, this_year: Decimal, year: int) -> dict:

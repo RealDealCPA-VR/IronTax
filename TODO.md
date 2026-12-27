@@ -448,9 +448,11 @@ Global acceptance rules (apply to every task):
   Part 7 done 2026-12-27: a section 197 intangible sold (section 1245 recapture of the allowable amortization; a loss
   while other intangibles from the same transaction are kept, and several sold together, are refused) and the year
   after a related-party exchange in which the property is disposed of within 2 years (the deferred gain reported as a
-  sale; depreciated property refused). Still open: multi-asset exchanges (Regulations section 1.1031(j)-1), passenger
-  automobile dispositions, the deferred gain of depreciated property, and the straight-line comparison for
-  mid-quarter or 20-year section 1250 property)
+  sale; depreciated property refused). Part 8 done 2026-12-27: the straight-line comparison for section 1250 property
+  with no stored Table A-8 column or with the mid-quarter convention, figured without the tables (Pub. 946 chapter 4:
+  a full year is the basis over the recovery period; the first year and the year of disposition take the convention).
+  Still open: multi-asset exchanges (Regulations section 1.1031(j)-1), passenger automobile dispositions, and the
+  deferred gain of depreciated property in a later related-party year)
 - [ ] 13.16 What 13.3 and 13.4 refuse by name: Schedule E Part I rentals held directly, real estate professionals,
   Form 8582 Part IX (a passive section 1231 amount alongside passive losses), commercial revitalization deductions,
   Form 6198 for amounts other than partnership box 1, Part III, and for S corporation shareholders, partnership
@@ -697,6 +699,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (straight-line comparison, 13.15 part 8):** Pub. 946 chapter 4 straight-line method quoted for
+  2024 and 2025, with the placed-in-service quarter percentages as a parameter. One hand-worked case.
+  Gate: 1,018 tests, bench 337/337 (77 source-proven, 260 hand-worked), 135 rules, 576 authorities, 377 snapshots.
 - **2026-12-27 (section 197 sales and later related-party dispositions, 13.15 part 7):** IRC section 197 stored
   from govinfo; amortization recapture per the Form 4562 instructions; a Form 8824 follow-up year for the deferred
   gain. Two hand-worked cases.

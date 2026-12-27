@@ -139,6 +139,40 @@
         "kind": "worked",
         "derivation": "Instructions for Form 8824 (line 7 and lines 9-11): when the related party disposes of the property within 2 years of the 2024 exchange and no line 11 exception applies, the gain deferred in 2024 (line 24: 75,000) is reported in 2025 as if the exchange had been a sale. The land was held since 2015 as investment property, so it is a long-term capital gain on Schedule D. AGI = 50,000 + 75,000 = 125,000."
       }
+    },
+    {
+      "id": "twenty-year-section-1250-sale-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 50000
+      },
+      "assets": [
+        {
+          "description": "Farm building (20-year section 1250 property)",
+          "property_class": "20",
+          "cost": 40000,
+          "placed_in_service": "2021-04-01",
+          "convention": "HY",
+          "special_allowance_percent": 0,
+          "disposed": {
+            "date": "2025-06-01",
+            "gross_sales_price": 45000,
+            "net_investment_income": false,
+            "section_1245": false
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 65671.8
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Pub. 946 Table A-1, 20-year, half-year: 3.750%, 7.219%, 6.677%, 6.177% of 40,000 = 1,500 + 2,887.60 + 2,670.80 + 2,470.80, and for 2025 (year of disposition, half-year) half of 5.713% = 1,142.60; depreciation 10,671.80; adjusted basis 29,328.20; gain 45,000 - 29,328.20 = 15,671.80. Straight line (Pub. 946 chapter 4): 2,000 a full year, half in 2021 and 2025 = 8,000, so the additional depreciation is 2,671.80 (Form 4797 line 26a, ordinary) and 13,000 is section 1231 gain. No Schedule F is given, so 2025 depreciation is not deducted here. AGI = 50,000 + 2,671.80 + 13,000 = 65,671.80."
+      }
     }
   ]
 }

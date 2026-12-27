@@ -4302,5 +4302,21 @@
       "When you dispose of a section 197 intangible, any gain on the disposition, up to the amount of allowable amortization, is recaptured as ordinary income.",
       "If multiple section 197 intangibles are disposed of in a single transaction or a series of related transactions, calculate the recapture as if all of the section 197 intangibles were a single asset."
     ]
+  },
+  {
+    "id": "p946-2024-straight-line",
+    "citation": "Publication 946 (2024), chapter 4",
+    "title": "MACRS straight line method without the tables, and the conventions (2024)",
+    "type": "publication",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-p946-2024",
+    "locator": "Figuring Depreciation Under MACRS: Straight Line Method; Using the Applicable Convention",
+    "verification": "verified",
+    "excerpts": [
+      "You determine the straight line depre- ciation rate for any tax year by dividing the number 1 by the years remaining in the recovery period at the begin- ning of that year. When figuring the number of years re- maining, you must take into account the convention used in the year you placed the property in service.",
+      "Figure your depreciation deduction for the year you place the property in service by dividing the depreciation for a full year by 2. If you dispose of the property before the end of the recovery period, figure your depreciation deduction for the year of the disposition the same way.",
+      "Figure your depreciation deduction for the year you place the property in service by multiplying the deprecia- tion for a full year by the percentage listed below for the quarter you place the property in service. Quarter Percentage First . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 87.5% Second . . . . . . . . . . . . . . . . . . . . . . . . . . . 62.5 Third . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37.5 Fourth . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12.5"
+    ]
   }
 ]
