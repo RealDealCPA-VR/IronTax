@@ -9,6 +9,10 @@ boxes 6a-6b on lines 3b and 3a, box 7 on Schedule E line 4, box 8 on Schedule D 
 on the 28% Rate Gain Worksheet line 4, box 9c on the Unrecaptured Section 1250 Gain Worksheet line 5, box 10 on
 Form 4797 line 2 and box 14 code A on Schedule SE.
 
+A foreign partnership's Schedule K-1 (Form 8865) is given the same way with "form": "8865": the Instructions for
+Form 8865 place its boxes and codes as on Schedule K-1 (Form 1065) (international items on Schedules K-2 and K-3
+are not figured).
+
 A K-1 is a dict. Money keys (default 0): box1, box2, box3, box4a, box4b, box5, box6a, box6b, box7, box8, box9a,
 box9b, box9c, box10, box14a, box18a, box18b, box18c (as a positive amount), box19a, contributions,
 liabilities_begin, liabilities_end. beginning_basis is required. prior_suspended may give the losses suspended by
@@ -44,7 +48,7 @@ MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "bo
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
          "active_participation")
-OTHER = ("partnership", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive")
+OTHER = ("partnership", "form", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive")
 # Worksheet Part II line 15 loss classes this module carries, with the box that feeds each.
 CLASSES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3", "short_term": "box8",
            "long_term": "box9a", "section_1231": "box10"}
@@ -285,6 +289,10 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
         for key in k1:
             if key not in MONEY + BOOLS + OTHER:
                 raise ValueError(f"{what}: {key} is not supported ({TODO})")
+        form = str(k1.get("form", "1065"))
+        if form not in ("1065", "8865"):
+            raise ValueError(f"{what}: form is '1065' (a domestic partnership) or '8865' (a foreign partnership, whose "
+                             "Schedule K-1 boxes are placed as on Schedule K-1 (Form 1065))")
         if "beginning_basis" not in k1:
             raise ValueError(f"{what}: beginning_basis (worksheet line 1, the basis at the end of the prior year) "
                              "is required")
@@ -302,6 +310,6 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
                     raise ValueError(f"{what}: all_at_risk is true, so at_risk and prior_at_risk can't be given")
             return None
         placed = place(t, k1, what, a, w["line15d"], w["line15c"], at_risk_rule)
-        rows.append({"partnership": k1.get("partnership"), "worksheet": w, **placed,
+        rows.append({"partnership": k1.get("partnership"), "form": form, "worksheet": w, **placed,
                      "ending_basis": w["line18"], "suspended": w["suspended"]})
     return finish(t, rows)

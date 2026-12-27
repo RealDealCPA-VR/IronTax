@@ -3916,5 +3916,88 @@
       "the line 13c excess is a gain and is treated as ordinary income. Corporations and individuals should include the gain on the “other income” line of their tax returns.",
       "If the stock is held directly, the shareholder's adjusted basis in the PFIC stock is increased by the amount included in income and decreased by any deductions allowed."
     ]
+  },
+  {
+    "id": "f8992-2024",
+    "citation": "Form 8992 (Rev. December 2022), for 2024",
+    "title": "GILTI of a U.S. shareholder (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f8992-2022-12",
+    "locator": "Part I line 3; Part II lines 2-5",
+    "verification": "verified",
+    "notes": "Continuous-use revision used for tax years 2024 and 2025.",
+    "excerpts": [
+      "3 Net CFC Tested Income. Combine lines 1 and 2. If zero or less, stop here",
+      "If the U.S. shareholder is not a member of a U.S. consolidated group, multiply the total from Schedule A (Form 8992), line 1, column (g), by 10% (0.10)",
+      "If the U.S. shareholder is not a member of a U.S. consolidated group, subtract line 3b from line 3a. If zero or less, enter -0-",
+      "4 Net DTIR. Subtract line 3c from line 2. If zero or less, enter -0-",
+      "5 GILTI. Subtract line 4 from line 1. If zero or less, enter -0-"
+    ]
+  },
+  {
+    "id": "i8992-2024",
+    "citation": "Instructions for Form 8992 (Rev. December 2024), for 2024",
+    "title": "Form 8992: Schedule A columns and where an individual reports GILTI (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i8992-2024-12",
+    "locator": "Schedule A columns (e)-(j); Part II",
+    "verification": "verified",
+    "excerpts": [
+      "For an individual shareholder, enter the Part II, line 5, result on line 8o of Schedule 1 (Form 1040)",
+      "Column (e), Pro rata share of tested income. Enter your pro rata share (as determined under Regulations section 1.951A-1(d)(2)) of the tested income listed in column (c).",
+      "Column (f), Pro rata share of tested loss. Enter your pro rata share (as determined under Regulations section 1.951A-1(d)(4)) of the tested loss listed in column (d).",
+      "Column (g), Pro rata share of QBAI. Enter your pro rata share (as determined under Regulations section 1.951A-1(d) (3)) of the U.S. dollar amount of QBAI from line 8 of Schedule I-1 (Form 5471) for each tested income CFC. Note. If you have a tested loss for a particular CFC, no entry should be made for that CFC",
+      "Column (j), Pro rata share of tested interest expense. Enter your pro rata share (as determined under Regulations section 1.951A-1(d)(5)) of tested interest expense from Schedule l-1 (Form 5471), line 9d."
+    ]
+  },
+  {
+    "id": "f5471-2024",
+    "citation": "Form 5471 (Rev. December 2024), Schedule I, for 2024",
+    "title": "Form 5471 Schedule I: the U.S. shareholder's income from the foreign corporation (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f5471-2024-12",
+    "locator": "Schedule I lines 1a-4",
+    "verification": "verified",
+    "excerpts": [
+      "e Section 954(c) Subpart F Foreign Personal Holding Company Income (enter result from Worksheet A)",
+      "2 Earnings invested in U.S. property (enter the result from Worksheet B)",
+      "4 Factoring income",
+      "See instructions for reporting amounts on lines 1, 2, and 4 on your income tax return."
+    ]
+  },
+  {
+    "id": "i5471-2024",
+    "citation": "Instructions for Form 5471 (Rev. December 2024), for 2024",
+    "title": "Form 5471 Schedule I: where a noncorporate U.S. shareholder reports the inclusion (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i5471-2024-12",
+    "locator": "Schedule I, Reporting Amounts on Lines 1 Through 4 on Your Income Tax Return",
+    "verification": "verified",
+    "excerpts": [
+      "For a noncorporate U.S. shareholder, enter the results on Schedule 1 (Form 1040), line 8n (other income - section 951(a) inclusion)"
+    ]
+  },
+  {
+    "id": "i8865-2024",
+    "citation": "2024 Instructions for Form 8865",
+    "title": "Schedule K-1 (Form 8865): boxes and codes as on Schedule K-1 (Form 1065) (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i8865-2024",
+    "locator": "List of Codes Used for Schedule K-1 (Form 8865)",
+    "notes": "The 2024 instructions repeat the Form 1065 K-1 list of codes and where each box goes; the 2025 and 2026 instructions refer to the Partner's Instructions for Schedule K-1 (Form 1065).",
+    "verification": "verified",
+    "excerpts": [
+      "List of Codes Used for Schedule K-1 (Form 8865) Box Number / Item 1. Ordinary business income (loss). Determine whether the income (loss) is passive or nonpassive and enter on your return as follows."
+    ]
   }
 ]

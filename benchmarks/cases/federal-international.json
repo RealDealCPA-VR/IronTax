@@ -1,5 +1,5 @@
 {
-  "description": "International: the foreign tax credit (Form 1116 passive and general categories and the election without the form) the FBAR and Form 8938 filing requirements, and PFIC income from Form 8621 (qualified electing funds and mark-to-market stock). Expected values are worked by hand from the forms, instructions and Tax Tables; each case names its derivation.",
+  "description": "International: the foreign tax credit (Form 1116 passive and general categories and the election without the form) the FBAR and Form 8938 filing requirements, PFIC income from Form 8621 (qualified electing funds and mark-to-market stock), CFC inclusions from Forms 5471 and 8992, and Schedule K-1 (Form 8865). Expected values are worked by hand from the forms, instructions and Tax Tables; each case names its derivation.",
   "cases": [
     {
       "id": "ftc-1116-general-category-2025",
@@ -201,6 +201,126 @@
       "evidence": {
         "kind": "worked",
         "derivation": "Form 8621 (Rev. December 2025): Fund E line 6c = 4,000 - 1,500 (included under section 951 or excluded under section 1293(g), line 6b) = 2,500; line 7c = 2,000 - 500 = 1,500 net long-term capital gain. Fund F sold during the year: line 13c = 30,000 - 26,500 = 3,500 gain, ordinary income (line 14 not completed for a gain). AGI = 50,000 + 2,500 + 3,500 + 1,500 = 57,500."
+      }
+    },
+    {
+      "id": "cfc-gilti-qbai-interest-subpart-f-single-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 150000
+      },
+      "cfcs": [
+        {
+          "name": "Alpha Ltd",
+          "tested_income": 60000,
+          "qbai": 200000,
+          "tested_interest_expense": 5000,
+          "subpart_f": 8000
+        },
+        {
+          "name": "Beta GmbH",
+          "tested_loss": 10000
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 193000,
+          "taxable_income": 177250,
+          "total_tax": 35387
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Schedule A (Form 8992, Rev. December 2022) line 1: column (e) 60,000, column (f) (10,000), column (g) 200,000 (Alpha only, a tested income CFC), column (j) 5,000. Form 8992 Part I line 3: 60,000 - 10,000 = 50,000. Part II: line 2 DTIR = 200,000 x 10% = 20,000; line 3c = 5,000 - 0 = 5,000; line 4 net DTIR = 15,000; line 5 GILTI = 50,000 - 15,000 = 35,000, Schedule 1 line 8o (Instructions for Form 8992, Rev. December 2024). Form 5471 Schedule I lines 1-4 total 8,000, Schedule 1 line 8n. AGI 150,000 + 8,000 + 35,000 = 193,000; less 15,750 = 177,250. 2025 Tax Computation Worksheet, single, over 103,350 not over 197,300: 177,250 x 24% - 7,153.00 = 35,387. MAGI is under 200,000, so no NIIT."
+      }
+    },
+    {
+      "id": "cfc-gilti-interest-netting-mfj-2024",
+      "category": "complex",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 100000
+      },
+      "cfcs": [
+        {
+          "name": "Gamma SA",
+          "tested_income": 40000,
+          "qbai": 100000,
+          "tested_interest_income": 1000,
+          "tested_interest_expense": 3000
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 132000,
+          "taxable_income": 102800,
+          "total_tax": 12722
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8992 (Rev. December 2022): Part I line 3 = 40,000. Part II line 2 = 100,000 x 10% = 10,000; line 3a 3,000 less line 3b 1,000 = line 3c 2,000; line 4 = 8,000; line 5 GILTI = 40,000 - 8,000 = 32,000 on Schedule 1 line 8o. AGI 132,000; less the 2024 MFJ standard deduction 29,200 = 102,800. 2024 Tax Computation Worksheet, married filing jointly, at least 100,000 but not over 201,050: 102,800 x 22% - 9,894.00 = 12,722."
+      }
+    },
+    {
+      "id": "cfc-ncti-and-subpart-f-single-2026",
+      "category": "simple",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 60000
+      },
+      "cfcs": [
+        {
+          "name": "Delta BV",
+          "tested_income": 30000,
+          "subpart_f": 12000
+        },
+        {
+          "name": "Epsilon Ltd",
+          "tested_loss": 4000
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 98000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8992 (Rev. December 2026): line 1 = 30,000, line 2 = (4,000), line 3 net CFC tested income = 26,000, entered on Schedule 1 line 8o (2026 draft Instructions for Form 8992); there is no deemed tangible income return from 2026. Form 5471 Schedule I lines 1-4: 12,000 on Schedule 1 line 8n. AGI = 60,000 + 12,000 + 26,000 = 98,000."
+      }
+    },
+    {
+      "id": "form-8865-k1-ordinary-income-2025",
+      "category": "simple",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 50000
+      },
+      "partnership_k1s": [
+        {
+          "partnership": "Euro LP",
+          "form": "8865",
+          "box1": 4000,
+          "beginning_basis": 10000,
+          "material_participation": true,
+          "trading_business": false,
+          "all_at_risk": true
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 54000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 Instructions for Form 8865: Schedule K-1 (Form 8865) boxes are reported as in the Partner's Instructions for Schedule K-1 (Form 1065). Box 1 ordinary business income of 4,000 with material participation is nonpassive income on Schedule E Part II and Schedule 1 line 5; basis 10,000 is enough. AGI = 50,000 + 4,000 = 54,000."
       }
     }
   ]

@@ -954,6 +954,28 @@
         "mark-to-market",
         "foreign mutual fund"
       ]
+    },
+    {
+      "id": "fed.ind.cfc_inclusions",
+      "title": "Controlled foreign corporations: section 951(a) inclusions (Form 5471 Schedule I) and GILTI or net CFC tested income (Form 8992)",
+      "trigger": [
+        "section_951_inclusion != 0",
+        "section_951a_inclusion != 0"
+      ],
+      "targets": [
+        "agi",
+        "total_tax"
+      ],
+      "keywords": [
+        "CFC",
+        "5471",
+        "8992",
+        "GILTI",
+        "NCTI",
+        "subpart F",
+        "controlled foreign corporation",
+        "951A"
+      ]
     }
   ],
   "conflicts": [

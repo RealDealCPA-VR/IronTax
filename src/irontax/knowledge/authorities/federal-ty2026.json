@@ -3700,5 +3700,84 @@
       "the line 13c excess is a gain and is treated as ordinary income. Corporations and individuals should include the gain on the “other income” line of their tax returns.",
       "If the stock is held directly, the shareholder's adjusted basis in the PFIC stock is increased by the amount included in income and decreased by any deductions allowed."
     ]
+  },
+  {
+    "id": "f8992-2026",
+    "citation": "Form 8992 (Rev. December 2026), for 2026",
+    "title": "Net CFC tested income (NCTI) of a U.S. shareholder (2026)",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f8992-2026-12",
+    "locator": "Lines 1-3",
+    "verification": "verified",
+    "notes": "The December 2026 revision has no deemed tangible income return: line 3, net CFC tested income, is the inclusion.",
+    "excerpts": [
+      "1 Sum of Pro Rata Shares of Net Tested Income",
+      "2 Sum of Pro Rata Shares of Net Tested Loss",
+      "3 Net CFC Tested Income. Combine lines 1 and 2. If zero or less, enter -0-"
+    ]
+  },
+  {
+    "id": "i8992-2026",
+    "citation": "Instructions for Form 8992 (Rev. December 2026), early release draft, for 2026",
+    "title": "Form 8992: where an individual reports net CFC tested income (2026 draft)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i8992-2026-draft",
+    "locator": "Line 3; Schedule A columns (e)-(f)",
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19).",
+    "excerpts": [
+      "For an individual shareholder, enter the line 3 result on line 8o of Schedule 1 (Form 1040)",
+      "Column (e), Pro rata share of tested income. Enter your pro rata share (as determined under Regulations section 1.951A-1(d)(2)) of the tested income listed in column (c)."
+    ]
+  },
+  {
+    "id": "f5471-2026",
+    "citation": "Form 5471 (Rev. December 2026), Schedule I, for 2026",
+    "title": "Form 5471 Schedule I: the U.S. shareholder's income from the foreign corporation (2026)",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f5471-2026-12",
+    "locator": "Schedule I lines 1a-4",
+    "verification": "verified",
+    "excerpts": [
+      "1e Section 954(c) Subpart F Foreign Personal Holding Company Income (enter result from Worksheet A)",
+      "2 Earnings invested in U.S. property (enter the result from Worksheet B)",
+      "4 Factoring income",
+      "See instructions for reporting amounts on lines 1, 2, and 4 on your income tax return."
+    ]
+  },
+  {
+    "id": "i5471-2026",
+    "citation": "Instructions for Form 5471 (Rev. December 2025, early release draft of the next revision), for 2026",
+    "title": "Form 5471 Schedule I: where a noncorporate U.S. shareholder reports the inclusion (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i5471-2026-draft",
+    "locator": "Schedule I, Reporting Amounts on Lines 1 Through 4 on Your Income Tax Return",
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19).",
+    "excerpts": [
+      "For a noncorporate U.S. shareholder, enter the results on Schedule 1 (Form 1040), line 8n (Other income–section 951(a) inclusion)"
+    ]
+  },
+  {
+    "id": "i8865-2026",
+    "citation": "2026 Instructions for Form 8865",
+    "title": "Schedule K-1 (Form 8865): boxes and codes as on Schedule K-1 (Form 1065) (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i8865-2026",
+    "locator": "List of Codes Used for Schedule K-1 (Form 8865)",
+    "verification": "verified",
+    "excerpts": [
+      "Information concerning each of the boxes and codes is available in the Partner’s Instructions for Schedule K-1 (Form 1065)."
+    ]
   }
 ]

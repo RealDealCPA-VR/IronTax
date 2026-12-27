@@ -84,7 +84,8 @@ def _k1s(summary: dict) -> tuple[list[dict], list[dict]]:
                          "give each partnership or corporation its own name")
     partnerships = []
     for r in summary.get("partnerships", []):
-        k1 = {"partnership": r["partnership"], "beginning_basis": r["ending_basis"]}
+        k1 = {"partnership": r["partnership"], **({"form": r["form"]} if r.get("form") else {}),
+              "beginning_basis": r["ending_basis"]}
         if r["suspended_by_basis"]:
             k1["prior_suspended"] = dict(r["suspended_by_basis"])
         if r.get("at_risk_carryforward"):

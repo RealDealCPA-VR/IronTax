@@ -1,0 +1,31 @@
+8992 Form                              Calculation of Net Controlled Foreign                                OMB No. 1545-0123
+                                         Corporation Tested Income (NCTI)
+(Rev. December 2026)                                                                                        Attachment
+Department of the Treasury         Go to www.irs.gov/Form8992 for instructions and the latest information.
+Internal Revenue Service                                                                                    Sequence No. 992
+Name of person filing this return
+                                                                                 A Identifying number
+Name of U.S. person
+                                                                                 B Identifying number
+
+1 Sum of Pro Rata Shares of Net Tested Income
+
+      • If the U.S. person is not a member of a U.S. consolidated group, enter the total from Schedule A
+        (Form 8992), line 1, column (e).
+
+      • If the U.S. person is a member of a U.S. consolidated group, enter the amount from Schedule B
+        (Form 8992), Part II, column (c), that pertains to the U.S. person . . . . . . . . . . . . 1
+
+2 Sum of Pro Rata Shares of Net Tested Loss
+
+• If the U.S. person is not a member of a U.S. consolidated group, enter the total from Schedule A
+  (Form 8992), line 1, column (f).
+
+• If the U.S. person is a member of a U.S. consolidated group, enter the amount from Schedule B
+
+(Form 8992), Part II, column (f), that pertains to the U.S. person . . . . . . . . . . . . 2 (                                 )
+
+3 Net CFC Tested Income. Combine lines 1 and 2. If zero or less, enter -0- . . . . . . . . . . 3
+
+For Paperwork Reduction Act Notice, see separate instructions.  Cat. No. 37816Y  Form 8992 (Rev. 12-2026) Created 3/16/26
+

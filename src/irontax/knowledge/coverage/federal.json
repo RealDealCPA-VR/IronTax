@@ -491,19 +491,25 @@
           "rules": [
             "fed.ind.form_8621"
           ]
+        },
+        {
+          "form": "Form 8992 for an individual U.S. shareholder (GILTI for 2024-2025, net CFC tested income for 2026) on Schedule 1 line 8o, and Form 5471 Schedule I inclusions on line 8n",
+          "rules": [
+            "fed.ind.form_8992"
+          ]
         }
       ],
       "out_of_scope": [
-        {
-          "form": "Forms 5471 and 8865 computations",
-          "todo": "13.13"
-        },
         {
           "form": "What 13.13 refuses or guards: foreign source losses (separate limitation loss allocation and recapture), adjustments for foreign qualified dividends and capital gains, other categories and the AMT foreign tax credit",
           "todo": "13.25"
         },
         {
           "form": "Form 8621 Part V (section 1291 fund excess distributions and dispositions, stated as the line 16e tax) and Election B (deferred tax, lines 8-9)",
+          "todo": "13.25"
+        },
+        {
+          "form": "Form 5471 Worksheets A and B (figuring subpart F income and the section 956 amount; Schedule I is stated), the section 962 election, Schedule B (Form 8992) for consolidated groups, Schedules K-2 and K-3 (Form 8865) international items, and the Form 5471 and 8865 filer categories",
           "todo": "13.25"
         }
       ],

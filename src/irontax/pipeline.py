@@ -61,6 +61,7 @@ class WorkProduct:
     gift_schedule: dict = field(default_factory=dict)
     unrelated_trades: list = field(default_factory=list)
     form_8621: list = field(default_factory=list)
+    form_8992: dict = field(default_factory=dict)
 
     @property
     def releasable(self) -> bool:
@@ -87,6 +88,7 @@ class WorkProduct:
             **({"gift_schedule": to_jsonable(self.gift_schedule)} if self.gift_schedule else {}),
             **({"unrelated_trades": to_jsonable(self.unrelated_trades)} if self.unrelated_trades else {}),
             **({"form_8621": to_jsonable(self.form_8621)} if self.form_8621 else {}),
+            **({"form_8992": to_jsonable(self.form_8992)} if self.form_8992 else {}),
         }
 
     def to_markdown(self) -> str:
@@ -110,7 +112,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         raise ValueError(f"return {return_type!r} is not supported: give one of {', '.join(RETURNS)}")
     if return_type != "1040":
         for key in ("transactions", "students", "assets", "property_sales", "installment_sales", "like_kind_exchanges",
-                    "partnership_k1s", "s_corporation_k1s", "pfics"):
+                    "partnership_k1s", "s_corporation_k1s", "pfics", "cfcs"):
             if case.get(key):
                 raise ValueError(f"{key} is for an individual return (Form 1040), not Form {return_type}")
     if case.get("owners"):
@@ -182,6 +184,14 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         pfics = pfic.prepare(case, year, reg)
         for name, value in pfics["facts"].items():
             facts[name] = Fact(value, "computed", f"Form 8621 for {len(pfics['rows'])} PFICs")
+    cfcs = {}
+    if case.get("cfcs"):
+        from . import cfc
+        cfcs = cfc.prepare(case, year, reg)
+        for name, value in cfcs["facts"].items():
+            if name == "owns_cfc_or_pfic" and name in facts:
+                continue
+            facts[name] = Fact(value, "computed", f"Forms 5471 and 8992 for {len(cfcs['rows'])} CFCs")
     _nol_first_pass(year, kb, facts)
     stages.append({"stage": "facts", "detail": f"{len(facts)} facts ({len(model_facts)} model-proposed)"
                    + (f"; Form 8949 from {len(prepared['rows'])} sales" if prepared else "")
@@ -226,7 +236,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     auth_ids = _unique(result.authorities + [a for g in guards for a in g["authorities"]]
                        + [a for e in result.exceptions_applied for a in e["authority"]]
                        + prepared.get("authorities", []) + gift_schedule.get("authorities", [])
-                       + trades.get("authorities", []))
+                       + trades.get("authorities", []) + pfics.get("authorities", []) + cfcs.get("authorities", [])
+                       + ([f"i8865-{year}"] if any(r.get("form") == "8865" for r in (partners or {}).get("rows", [])) else []))
     authorities = [kb.store.get(a).to_dict() for a in auth_ids if a in kb.store.authorities]
     stages.append({"stage": "authority", "detail": f"{len(authorities)} authorities, "
                    f"{sum(1 for a in authorities if a['verification'] == 'verified')} verified"})
@@ -325,7 +336,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         form_5452=distributions,
         gift_schedule=gift_schedule,
         unrelated_trades=trades.get("rows", []),
-        form_8621=pfics.get("rows", []))
+        form_8621=pfics.get("rows", []),
+        form_8992={"cfcs": cfcs["rows"], **cfcs["form_8992"]} if cfcs else {})
 
 
 # ---------------------------------------------------------------------------- stages
@@ -552,7 +564,8 @@ def _k1_carryforwards(partners: dict) -> dict:
     (basis, at risk, passive), with Form 8582's lines."""
     if not partners:
         return {}
-    out = {"partnerships": [{"partnership": r["partnership"], "ending_basis": r["ending_basis"],
+    out = {"partnerships": [{"partnership": r["partnership"], **({"form": "8865"} if r.get("form") == "8865" else {}),
+                             "ending_basis": r["ending_basis"],
                              "suspended_by_basis": {k: v for k, v in r["suspended"].items() if v},
                              "at_risk_carryforward": r["at_risk_carryforward"]} for r in partners["rows"]]}
     if partners.get("s_corporations"):
@@ -754,6 +767,17 @@ def render_markdown(wp: WorkProduct) -> str:
         for r in wp.form_8621:
             kind = "QEF (A)" if r["kind"] == "qef" else "Mark-to-market (C)" + (", disposed" if r["disposed"] else "")
             lines.append(f"| {r['name']} | {kind} | {_fmt(r['pf_ordinary'])} | {_fmt(r['pf_line7c'])} |")
+    if wp.form_8992:
+        f = wp.form_8992
+        lines += ["", "## Forms 5471 and 8992: controlled foreign corporations", "",
+                  "| CFC | Tested income | Tested loss | QBAI | Tested interest income | Tested interest expense | Schedule I (line 8n) |",
+                  "|---|---|---|---|---|---|---|"]
+        for r in f["cfcs"]:
+            lines.append(f"| {r['name']} | {_fmt(r['tested_income'])} | {_fmt(r['tested_loss'])} | {_fmt(r['qbai'])} | "
+                         f"{_fmt(r['tested_interest_income'])} | {_fmt(r['tested_interest_expense'])} | {_fmt(r['subpart_f'])} |")
+        lines += ["", f"Form 8992: net CFC tested income {_fmt(f['f8992_line3'])}, deemed tangible income return "
+                  f"{_fmt(f['f8992_dtir'])}, specified interest expense {_fmt(f['f8992_line3c'])}, net DTIR {_fmt(f['f8992_line4'])}; "
+                  f"Schedule 1 line 8o {_fmt(f['f8992_inclusion'])}."]
     if wp.gift_schedule:
         g = wp.gift_schedule
         lines += ["", "## Form 709 Schedule A: gifts by donee" + (" (gift splitting: the donor's half)" if g["split"] else ""), "",
@@ -777,7 +801,8 @@ def render_markdown(wp: WorkProduct) -> str:
             lines += ["", "| Partnership | Ending basis | Suspended by basis | At-risk carryforward |", "|---|---|---|---|"]
         for r in wp.schedule_k1["partnerships"]:
             held = ", ".join(f"{k} {_fmt(v)}" for k, v in r["suspended_by_basis"].items()) or "-"
-            lines.append(f"| {r['partnership']} | {_fmt(r['ending_basis'])} | {held} | {_fmt(r['at_risk_carryforward'])} |")
+            lines.append(f"| {r['partnership']}{' (Form 8865)' if r.get('form') == '8865' else ''} | {_fmt(r['ending_basis'])} | "
+                         f"{held} | {_fmt(r['at_risk_carryforward'])} |")
         if wp.schedule_k1.get("s_corporations"):
             lines += ["", "| S corporation | Ending stock basis | Ending debt basis | Suspended by basis (Form 7203 "
                           "column (e)) |", "|---|---|---|---|"]

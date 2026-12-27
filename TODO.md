@@ -403,13 +403,17 @@ Global acceptance rules (apply to every task):
   deduction (10% for corporations, 50%/30% for trusts), pre-2018 NOLs, the $1,000 specific deduction, the 21% rate or
   the Tax Rate Schedule for Trusts, Part III and the $1,000 filing requirement, for 2024-2026 (2026 from the IRS
   drafts, typed `form_draft`); and which of Form 990, 990-EZ or 990-N an organization files; refusals are TODO 13.24)
-- [ ] 13.13 International: foreign tax credit (Form 1116), FBAR/Form 8938 thresholds, and the Forms 5471/8865 and PFIC
+- [x] 13.13 International: foreign tax credit (Form 1116), FBAR/Form 8938 thresholds, and the Forms 5471/8865 and PFIC
   (8621) guards turned into computations
   (part 1 done 2026-12-26: Form 1116 for passive and general category income, with the election to claim the credit
   without the form, feeds Schedule 3 line 1 and the credit limits; the AMT is refused for a foreign tax credit only
   when Form 6251 line 7 is more than line 10; the FBAR and Form 8938 filing requirements for 2024-2026. Part 2 done
   2026-12-26: Form 8621 Parts III and IV from a case's `pfics` list, QEF ordinary earnings and mark-to-market amounts
-  on Schedule 1 line 8z and QEF net capital gain in Part II of Schedule D. Open: Forms 5471 and 8865)
+  on Schedule 1 line 8z and QEF net capital gain in Part II of Schedule D. Part 3 done 2026-12-26: a case's `cfcs`
+  list figures Form 8992 for an individual U.S. shareholder (GILTI with the deemed tangible income return for
+  2024-2025, net CFC tested income for 2026) on Schedule 1 line 8o and the Form 5471 Schedule I inclusions on line 8n;
+  a foreign partnership's Schedule K-1 (Form 8865) runs through the K-1 engine with "form": "8865". What is refused
+  or guarded is TODO 13.25)
 - [ ] 13.14 Excise taxes: Form 720 (common abstracts) and Form 2290
 - [ ] 13.15 The property transactions 13.2 refuses by name: Form 4684 casualties and thefts, related-party installment
   sales (Form 6252 Part III) and exchanges (Form 8824 Part II), the pledge rule and section 453A interest, multi-asset
@@ -456,7 +460,9 @@ Global acceptance rules (apply to every task):
   re-sourced, lump-sum), the high-tax kickout, the section 960(c) increase, the boycott reduction, the AMT foreign tax
   credit (Form 6251 line 8) and other Form 1040 line 16 taxes on Form 1116 line 20; Form 8621 Part V (section 1291 fund excess
   distributions and dispositions, now stated as the line 16e tax), Election B (the deferred tax, lines 8-9) and a
-  mark-to-market disposition loss beyond the unreversed inclusions (line 14c)
+  mark-to-market disposition loss beyond the unreversed inclusions (line 14c); Form 5471 Worksheets A and B (Schedule I
+  is stated), the section 962 election, Schedule B (Form 8992) for consolidated groups, Schedules K-2 and K-3 (Form
+  8865) and the Form 5471 and 8865 filer categories
 - [ ] 13.19 What 13.7 guards: partnership special allocations and section 704(c), changes in partners' or
   shareholders' interests during the year (section 706(d); the S corporation per-day allocation), Schedule K items
   other than Form 1065 lines 1-10, 14a and 18-19 and Form 1120-S lines 1-9 and 16a-16d, worksheet line 1b rentals,
@@ -655,6 +661,11 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (CFCs and foreign partnerships, 13.13 done):** Form 8992 from a case's `cfcs` list: net CFC tested
+  income, the deemed tangible income return (10% of QBAI) less specified interest expense for 2024-2025, and the
+  December 2026 revision's net CFC tested income with no DTIR, on Schedule 1 line 8o; Form 5471 Schedule I lines 1-4
+  on line 8n; Schedule K-1 (Form 8865) through the K-1 engine. Four hand-worked cases. Gate: 901 tests, bench 316/316 (77 source-proven, 239
+  hand-worked), 126 rules, 532 authorities, 358 snapshots.
 - **2026-12-26 (PFICs, 13.13 part 2):** Form 8621 Parts III and IV for each fund in a case's `pfics` list: QEF
   ordinary earnings and net capital gain (less the section 951 or 1293(g) parts), mark-to-market gains and the losses
   allowed up to the unreversed inclusions, at year end or on disposition. Ordinary amounts go to Schedule 1 line 8z,

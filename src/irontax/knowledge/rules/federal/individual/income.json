@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.income",
-    "version": "1.10.0",
+    "version": "1.11.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total income (Form 1040 line 9) for the supported income types",
@@ -75,6 +75,18 @@
         "default": 0,
         "assumption": "No Schedule C business",
         "description": "Schedule C line 31 net profit or (loss), carried to Schedule 1 line 3"
+      },
+      "section_951_inclusion": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No section 951(a) inclusion (Form 5471 Schedule I)",
+        "description": "Schedule 1 line 8n: section 951(a) inclusions, the total of Form 5471 Schedule I lines 1a-1h, 2 and 4 for each CFC (figured from the case's cfcs list)"
+      },
+      "section_951a_inclusion": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No section 951A(a) inclusion (Form 8992)",
+        "description": "Schedule 1 line 8o: the section 951A(a) inclusion, Form 8992 Part II line 5 (GILTI, 2024-2025) or line 3 (net CFC tested income, 2026) (figured from the case's cfcs list)"
       },
       "pfic_ordinary_income": {
         "type": "money",
@@ -159,8 +171,8 @@
       },
       {
         "name": "additional_income_before_passive",
-        "expr": "schedule_c_net_profit + form_4797_other_gains + schedule_e_nonpassive + other_income + pfic_ordinary_income + form_8814_line12 - (form_2555_line45 if files_form_2555 else 0) - nol_deduction",
-        "line": "Schedule 1, line 10 (line 8z with the Form 8621 ordinary amounts; line 8a: the NOL deduction, and line 8d: the Form 2555 exclusions, as negative amounts)",
+        "expr": "schedule_c_net_profit + form_4797_other_gains + schedule_e_nonpassive + other_income + pfic_ordinary_income + section_951_inclusion + section_951a_inclusion + form_8814_line12 - (form_2555_line45 if files_form_2555 else 0) - nol_deduction",
+        "line": "Schedule 1, line 10 (line 8n: section 951(a) inclusions from Form 5471 Schedule I; line 8o: the section 951A(a) inclusion from Form 8992; line 8z with the Form 8621 ordinary amounts; line 8a: the NOL deduction, and line 8d: the Form 2555 exclusions, as negative amounts)",
         "authority": [
           "f1040s1-2024-8a",
           "f1040s1-2025-8a",
@@ -182,7 +194,16 @@
           "f8621-2026",
           "i8621-2024",
           "i8621-2025",
-          "i8621-2026"
+          "i8621-2026",
+          "f8992-2024",
+          "f8992-2025",
+          "f8992-2026",
+          "i8992-2024",
+          "i8992-2025",
+          "i8992-2026",
+          "i5471-2024",
+          "i5471-2025",
+          "i5471-2026"
         ]
       },
       {

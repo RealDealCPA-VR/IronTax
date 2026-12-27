@@ -1,0 +1,20 @@
+{
+  "tax_year": 2025,
+  "facts": {
+    "filing_status": "single",
+    "wages": 150000
+  },
+  "cfcs": [
+    {
+      "name": "Alpha Ltd",
+      "tested_income": 60000,
+      "qbai": 200000,
+      "tested_interest_expense": 5000,
+      "subpart_f": 8000
+    },
+    {
+      "name": "Beta GmbH",
+      "tested_loss": 10000
+    }
+  ]
+}
