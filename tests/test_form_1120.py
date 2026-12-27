@@ -140,7 +140,8 @@ def test_earnings_and_profits_needs_the_federal_income_tax(kb):
     ({"corp_current_ep": -100}, [{"date": "2025-06-30", "amount": 100}], "current_ep_to_date"),
     ({"corp_current_ep": -100}, [{"date": "2025-06-30", "amount": 100, "current_ep_to_date": -200}], "between"),
     ({"corp_current_ep": 100}, [{"date": "2024-06-30", "amount": 100}], "outside tax year"),
-    ({"corp_current_ep": 100}, [{"date": "2025-06-30", "amount": 100, "class": "preferred"}], "more than one class"),
+    ({"corp_current_ep": 100}, [{"date": "2025-06-30", "amount": 200, "class": "preferred"}], "preferred stock"),
+    ({"corp_current_ep": 100}, [{"date": "2025-06-30", "amount": 100, "class": "voting"}], "preferred or common"),
     ({"corp_current_ep": 100}, [{"date": "2025-06-30", "amount": 0}], "more than zero"),
     ({"corp_current_ep": 100, "corp_distributions_total": 5}, [{"date": "2025-06-30", "amount": 5}], "not both"),
 ])
@@ -152,3 +153,21 @@ def test_distributions_refused_by_name(kb, facts, distributions, message):
 def test_an_individual_case_refuses_distributions(kb):
     with pytest.raises(ValueError, match="1120"):
         resolve({"tax_year": 2025, "facts": {}, "distributions": [{"date": "2025-06-30", "amount": 5}]}, kb)
+
+
+
+def test_preferred_stock_first_the_form_5452_example(kb):
+    # XYZ Corporation on Form 5452: current earnings and profits 171,050, accumulated 20,900. The four 10,000
+    # preferred distributions take 40,000 of current earnings and profits; the two 90,000 common distributions share
+    # the other 131,050 (65,525 each); the first common one also takes the 20,900 accumulated (nondividend 3,575),
+    # the second has 24,475 from other distribution.
+    pref = [{"date": f"2024-{m}-15", "amount": 10000, "class": "preferred"} for m in ("03", "06", "09", "12")]
+    common = [{"date": "2024-03-31", "amount": 90000}, {"date": "2024-09-30", "amount": 90000, "class": "common"}]
+    wp = resolve({"tax_year": 2024, "return": "1120", "facts": {"corp_current_ep": 171050,
+                                                                "corp_accumulated_ep_begin": 20900},
+                  "distributions": pref + common}, kb)
+    rows = {(r["date"], r.get("class", "common")): r for r in wp.form_5452["rows"]}
+    first, second = rows[("2024-03-31", "common")], rows[("2024-09-30", "common")]
+    assert (first["from_current"], first["from_accumulated"], first["nondividend"]) == (65525, 20900, 3575)
+    assert (second["from_current"], second["from_accumulated"], second["nondividend"]) == (65525, 0, 24475)
+    assert all(rows[(p["date"], "preferred")]["dividend"] == 10000 for p in pref)

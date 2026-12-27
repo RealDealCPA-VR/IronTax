@@ -546,7 +546,10 @@ Global acceptance rules (apply to every task):
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
   limits, consolidated returns, insurance companies, RICs, REITs and the tonnage tax, and distributions on more than
-  one class of stock (preferred stock first, as in the Form 5452 example)
+  one class of stock (preferred stock first, as in the Form 5452 example) (Part 1 done 2026-12-27: a distribution
+  names its class; preferred distributions take current earnings and profits first and the rest is shared pro rata
+  among the common ones, as in the Form 5452 XYZ Corporation example, a source-proven case. Current earnings and
+  profits below the preferred distributions stay refused by name.)
 - [ ] 13.18 What 13.6 refuses or guards: Schedule K-1 (Form 1041) for each beneficiary (DNI by class of income, and
   the beneficiary side, now guarded by fed.ind.guard.k1), the Schedule D Tax Worksheet, Schedule I alternative
   minimum tax (stated today), the net operating loss of an estate or trust, grantor trusts, ESBTs and other special
@@ -895,6 +898,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (preferred stock first on Form 5452, 13.17 part 1):** form5452.allocate classes; source-proven case.
+  Gate: 1,358 tests, bench 411/411 (90 source-proven, 321 hand-worked), 167 rules, 766 authorities, 454 snapshots.
 - **2026-12-27 (Form 6198 Part III, 13.16 part 20):** schedule_k1.part_iii; tests.
   Gate: 1,356 tests, bench 410/410 (89 source-proven, 321 hand-worked), 167 rules, 766 authorities, 454 snapshots.
 - **2026-12-27 (Form 6198 for S corporation shareholders, 13.16 part 19):** schedule_k1s.form_6198; tests.
