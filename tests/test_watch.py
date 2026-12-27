@@ -104,3 +104,27 @@ def test_watch_changes_nothing_on_disk(kb, monkeypatch, capsys):
     assert main(["watch", "--only", s.id, "--no-probe", "--json"]) == 2
     assert json.loads(capsys.readouterr().out)["placeholder"][0]["source"] == s.id
     assert {p: p.read_bytes() for p in kb.store.source_dir.glob("*.json")} == before
+
+
+
+def test_report_files_name_the_affected_benchmark_cases(kb, tmp_path):
+    b = _src(kb, "irs-i1120-2025")
+    new = b"%PDF-1.7 new"
+    rep = watch.watch(kb, fetch=_fake({b.url: new}), extract=_extract_from({new: _stored_text(kb, b)}),
+                      sources=[b], probe=False)
+    cases = [{"id": "uses-line-29b", "expect": {"values": {"corp_line29b": 1}}},
+             {"id": "quotes-it", "evidence": {"kind": "source", "source_id": b.id}, "expect": {"values": {}}},
+             {"id": "unrelated", "expect": {"values": {"total_income": 1}}}]
+    j, m = watch.write_report(rep, kb, tmp_path / "watch", cases)
+    data = json.loads(j.read_text(encoding="utf-8"))
+    assert j.name == f"{rep['date']}.json" and data["affected_benchmark_cases"] == {b.id: ["quotes-it", "uses-line-29b"]}
+    md = m.read_text(encoding="utf-8")
+    assert "## Changed sources" in md and "fed.corp.special_deductions" in md and "quotes-it, uses-line-29b" in md
+
+
+def test_cli_report_option(kb, monkeypatch, tmp_path, capsys):
+    s = _src(kb, "irs-f1120-2025")
+    monkeypatch.setattr(watch, "fetch_url", _fake({s.url: b"<html>gone</html>"}))
+    assert main(["watch", "--only", s.id, "--no-probe", "--report", str(tmp_path)]) == 2
+    (md,) = tmp_path.glob("*.md")
+    assert "## Placeholders" in md.read_text(encoding="utf-8") and str(md) in capsys.readouterr().err

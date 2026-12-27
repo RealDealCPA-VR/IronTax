@@ -21,6 +21,9 @@ Two release probes look for documents IronTax does not have yet:
 
 A current-year URL (``/pub/irs-pdf/<name>.pdf``) is re-fetched like every other source, so a new revision posted
 there shows as ``changed``.
+
+``write_report`` (``irontax watch --report``) saves the report as ``knowledge/watch/<date>.json`` and ``.md``, with the
+benchmark cases each changed source may affect (TODO 11.8).
 """
 from __future__ import annotations
 
@@ -180,3 +183,55 @@ def render(report: dict) -> str:
         lines.append(f"NEWER YEAR {d['source']}: {d['url']}")
     lines.append(report["note"])
     return "\n".join(lines)
+
+
+def affected_cases(report: dict, kb, cases: list[dict]) -> dict[str, list[str]]:
+    """Benchmark cases each changed source may affect, by id.
+
+    A case is affected when it is source-proven from that source, or when one of its expected values is a step or
+    output of a rule citing the source."""
+    out = {}
+    for c in report["changed"]:
+        names = set()
+        for rid in c["impact"]["rules"]:
+            r = kb.registry.rules.get(rid)
+            if r is not None:
+                names |= set(r.outputs) | set(r.steps)
+        out[c["source"]] = sorted(case["id"] for case in cases
+                                  if (case.get("evidence") or {}).get("source_id") == c["source"]
+                                  or names & set((case.get("expect") or {}).get("values", {})))
+    return out
+
+
+def write_report(report: dict, kb, directory, cases: list[dict]) -> list:
+    """Write ``<date>.json`` and ``<date>.md`` under ``directory``. Returns the two paths."""
+    from pathlib import Path
+    import json
+    d = Path(directory)
+    d.mkdir(parents=True, exist_ok=True)
+    full = {**report, "affected_benchmark_cases": affected_cases(report, kb, cases)}
+    jpath, mpath = d / f"{report['date']}.json", d / f"{report['date']}.md"
+    jpath.write_text(json.dumps(full, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    md = [f"# IronTax watch report, {report['date']}", "", render(report).splitlines()[0], ""]
+    if report["changed"]:
+        md += ["## Changed sources", "", "| Source | Authorities | Rules | Broken excerpts | Benchmark cases |",
+               "|---|---|---|---|---|"]
+        for c in report["changed"]:
+            imp = c["impact"]
+            md.append(f"| [{c['source']}]({c['url']}) | {', '.join(imp['authorities']) or '-'} | "
+                      f"{', '.join(imp['rules']) or '-'} | {len(c.get('broken_excerpts', []))} | "
+                      f"{', '.join(full['affected_benchmark_cases'][c['source']]) or '-'} |")
+        md.append("")
+    for key, head in (("placeholder", "Placeholders"), ("unreachable", "Unreachable")):
+        if report[key]:
+            md += [f"## {head}", ""] + [f"- [{c['source']}]({c['url']}): {c.get('detail') or c.get('error')}"
+                                        for c in report[key]] + [""]
+    if report["finals_released"]:
+        md += ["## Final releases of stored drafts", ""] + [
+            f"- {x['source']}: [{x['final_url']}]({x['final_url']}) names {x['year']}" for x in report["finals_released"]] + [""]
+    if report["newer_years"]:
+        md += ["## Newer years of stored documents", ""] + [
+            f"- {x['source']}: [{x['url']}]({x['url']})" for x in report["newer_years"]] + [""]
+    md += [report["note"], ""]
+    mpath.write_text("\n".join(md), encoding="utf-8")
+    return [jpath, mpath]

@@ -324,9 +324,14 @@ def cmd_sources(args) -> int:
 def cmd_watch(args) -> int:
     from .knowledge import KnowledgeBase
     from . import watch
-    rep = watch.watch(KnowledgeBase.load(), fetch=watch.fetch_url, only=args.only or None, probe=not args.no_probe,
+    kb = KnowledgeBase.load()
+    rep = watch.watch(kb, fetch=watch.fetch_url, only=args.only or None, probe=not args.no_probe,
                       workers=args.workers)
     _out(rep, args.json, watch.render(rep))
+    if args.report is not None:
+        from .bench import load_cases
+        paths = watch.write_report(rep, kb, args.report or kb.root / "watch", load_cases(Path(args.cases)))
+        print("wrote " + ", ".join(str(p) for p in paths), file=sys.stderr)
     attention = (rep["changed"], rep["placeholder"], rep["unreachable"], rep["finals_released"], rep["newer_years"])
     return 2 if any(attention) else 0
 
@@ -516,6 +521,9 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--only", nargs="+", metavar="ID", help="watch only these source ids")
     sp.add_argument("--no-probe", action="store_true", help="skip the final-release and next-year probes")
     sp.add_argument("--workers", type=int, default=4, help="parallel fetches (default 4)")
+    sp.add_argument("--report", nargs="?", const="", metavar="DIR",
+                    help="also write <date>.json and <date>.md (default directory: knowledge/watch/)")
+    sp.add_argument("--cases", default="benchmarks/cases", help="benchmark cases, for --report")
 
     sp = add("client", cmd_client, "client workspaces under clients/ (git-ignored; IRONTAX_KEY encrypts)")
     sp.add_argument("action", choices=["list", "init", "show", "keygen"], nargs="?", default="list")

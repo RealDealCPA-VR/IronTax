@@ -171,9 +171,14 @@ Global acceptance rules (apply to every task):
 - [ ] 11.7 New-law watch: track IRS newsroom and Internal Revenue Bulletin releases (revenue procedures, notices,
   inflation adjustments) and enacted public laws amending Title 26. Map each item to the rules and TODO items it may
   affect, and open a review entry
-- [ ] 11.8 Watchdog report and alerts: a dated report under `knowledge/watch/` (what changed, which rules, authorities
+- [x] 11.8 Watchdog report and alerts: a dated report under `knowledge/watch/` (what changed, which rules, authorities
   and benchmark cases are affected) and an optional scheduled run, for example in CI, that fails or opens an issue when
   a cited source has changed
+  (Done 2026-12-27: `irontax watch --report [DIR]` writes `<date>.json` and `<date>.md` (default `knowledge/watch/`).
+  For each changed source they give the authorities, the rules, the excerpts the new text breaks, and the benchmark
+  cases that are source-proven from it or expect a value one of those rules computes. `.github/workflows/watch.yml`
+  runs it every Monday and on demand; the job fails when anything needs review, and the report is kept as an
+  artifact.)
 
 ## Phase 12 — Individual coverage expansion (federal)
 
@@ -917,6 +922,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (watch report and weekly CI run, 11.8):** `irontax watch --report`, `.github/workflows/watch.yml`.
+  Gate: 1,395 tests, bench 416/416 (90 source-proven, 326 hand-worked), 166 rules, 770 authorities, 458 snapshots.
 - **2026-12-27 (`irontax watch`, 11.6):** source re-fetch with impact, draft-to-final and next-year probes.
   Gate: 1,393 tests, bench 416/416 (90 source-proven, 326 hand-worked), 166 rules, 770 authorities, 458 snapshots.
 - **2026-12-27 (Schedule C line 21, section 247, 13.17 part 7):** fed.corp.special_deductions 1.4.0; guard
