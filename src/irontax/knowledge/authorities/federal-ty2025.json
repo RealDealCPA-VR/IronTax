@@ -4519,5 +4519,38 @@
       "You can deduct the amounts on lines 4a, 4b, 4c, and 4d as rental expenses on Schedule E only to the extent they aren’t more than the amount on line 4f.",
       "If you can’t deduct all of the amount on line 4e or 6d this year, you can allocate the allowable deduction in any way you wish among the expenses included on line 4e or 6d."
     ]
+  },
+  {
+    "id": "i8582-2025-former-passive",
+    "citation": "Instructions for Form 8582 (2025)",
+    "title": "Former passive activities: the prior-year unallowed loss against the year's income (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i8582-2025",
+    "locator": "Former Passive Activities",
+    "verification": "verified",
+    "excerpts": [
+      "A former passive activity is any activity that was a passive activity in a prior tax year but is not a passive activity in the current tax year.",
+      "A prior-year unallowed loss from a former passive activity is allowed to the extent of current year income from the activity.",
+      "If current year net income from the activity is less than or equal to the prior-year unallowed loss, enter the prior-year unallowed loss and any current year net income from the activity on Form 8582.",
+      "If current year net income from the activity is more than the prior-year unallowed loss from the activity, enter the prior-year unallowed loss and the current year net income up to the amount of prior-year unallowed loss on Form 8582.",
+      "If the activity has a net loss for the current year, enter the prior-year unallowed loss (but not the current year loss) on Form 8582."
+    ]
+  },
+  {
+    "id": "p925-2025-former-passive",
+    "citation": "Publication 925 (2025)",
+    "title": "Treatment of former passive activities (2025)",
+    "type": "publication",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-p925-2025",
+    "locator": "Passive Activities, Treatment of former passive activities",
+    "verification": "verified",
+    "excerpts": [
+      "You can deduct a prior-year unallowed loss from the activity up to the amount of your current-year net income from the activity.",
+      "Treat any remaining prior-year unallowed loss like you treat any other passive loss."
+    ]
   }
 ]

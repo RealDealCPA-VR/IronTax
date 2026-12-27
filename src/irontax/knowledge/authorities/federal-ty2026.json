@@ -4307,5 +4307,23 @@
       "If you have multiple debts, the net increase is ! applied first to restore the reduction of basis in CAUTION any debt repaid in the tax year to the extent necessary to offset any gain that would otherwise be realized.",
       "any allocated reduction is prorated to the loans CAUTION based on the ratio that each individual loan basis bears to the aggregate bases of the loans."
     ]
+  },
+  {
+    "id": "i8582-2026-former-passive",
+    "citation": "Instructions for Form 8582 (2026)",
+    "title": "Former passive activities: the prior-year unallowed loss against the year's income (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i8582-2026",
+    "locator": "Former Passive Activities",
+    "verification": "verified",
+    "excerpts": [
+      "A former passive activity is any activity that was a passive activity in a prior tax year but is not a passive activity in the current tax year.",
+      "A prior-year unallowed loss from a former passive activity is allowed to the extent of current-year income from the activity.",
+      "If current-year net income from the activity is less than or equal to the prior-year unallowed loss, enter the prior-year unallowed loss and any current-year net income from the activity on Form 8582.",
+      "If current-year net income from the activity is more than the prior-year unallowed loss from the activity, enter the prior-year unallowed loss and the current-year net income up to the amount of prior-year unallowed loss on Form 8582.",
+      "If the activity has a net loss for the current year, enter the prior-year unallowed loss (but not the current-year loss) on Form 8582."
+    ]
   }
 ]

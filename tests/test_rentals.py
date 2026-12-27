@@ -281,7 +281,6 @@ def test_real_estate_professional_alongside_a_passive_rental(kb):
 
 
 @pytest.mark.parametrize("prop, message", [
-    (pro(prior_unallowed=1000), "former passive activity"),
     (pro(type=5), "real_estate_professional is for rental real estate"),
     (house(real_estate_professional="yes"), "real_estate_professional true or false"),
     (house(real_estate_professional=True), "net_investment_income true or false"),
@@ -384,3 +383,28 @@ def test_short_term_rental_income_with_material_participation_and_qbi(kb):
 def test_short_term_rental_answers_are_checked(kw, message):
     with pytest.raises(ValueError, match=message):
         rentals.prepare([{k: v for k, v in airbnb(**kw).items() if v is not None}], 2025)
+
+
+def test_former_passive_activity_prior_loss_up_to_the_years_income(kb):
+    # Instructions for Form 8582, Former Passive Activities: line 21 10,000 with a 4,000 prior loss: 4,000 of income
+    # and the 4,000 prior loss go on Form 8582 (all allowed); the other 6,000 is nonpassive. Line 22 (4,000).
+    wp, v = run(kb, [pro(rents=33000, prior_unallowed=4000)])
+    row = wp.schedule_e["rows"][0]
+    assert v["agi"] == 86000 and (row["line21"], row["line22"], row["unallowed"]) == (10000, -4000, 0)
+    assert row["former_passive"] and row["form_8582_part"] == "IV"
+
+
+def test_former_passive_activity_prior_loss_beyond_the_years_income(kb):
+    # A 15,000 prior loss against 10,000 of income: 10,000 of income on Form 8582, a 5,000 net passive loss that the
+    # special allowance (MAGI 90,000) allows. AGI 80,000 + 10,000 - 15,000.
+    wp, v = run(kb, [pro(rents=33000, prior_unallowed=15000)])
+    row = wp.schedule_e["rows"][0]
+    assert v["agi"] == 75000 and (row["line22"], row["unallowed"]) == (-15000, 0)
+
+
+def test_former_passive_activity_in_a_loss_year_keeps_the_prior_loss_passive(kb):
+    # A 5,000 loss year: the loss is nonpassive (allowed); the 2,000 prior loss goes on Form 8582 alone, in Part V
+    # without active participation, and stays unallowed.
+    wp, v = run(kb, [pro(prior_unallowed=2000, active_participation=False)])
+    row = wp.schedule_e["rows"][0]
+    assert v["agi"] == 75000 and (row["line22"], row["unallowed"], row["form_8582_part"]) == (-5000, 2000, "V")

@@ -519,7 +519,9 @@ Global acceptance rules (apply to every task):
   `direct_expenses` (expenses only for the rental, not divided by days). Casualty losses on the worksheet (lines 2c
   and 6a) and a worksheet carryover on a unit no longer used as a home are open (refused by name). Part 12 done
   2026-12-27: `irontax carryforward` carries each rental property into next year with its unallowed passive loss
-  (prior_unallowed) and Worksheet 5-1 lines 7a and 7b; before, rentals were dropped from the rolled case.)
+  (prior_unallowed) and Worksheet 5-1 lines 7a and 7b; before, rentals were dropped from the rolled case. Part 13
+  done 2026-12-27: a real estate professional's rental with a prior unallowed loss is a former passive activity
+  (Instructions for Form 8582): the prior loss and the year's income up to it on Form 8582, the rest nonpassive.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -759,6 +761,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (former passive activities, 13.16 part 13):** irontax.rentals splits a professional's rental
+  between Form 8582 and nonpassive; the Form 8582 instructions and Pub. 925 quoted. One hand-worked case.
+  Gate: 1,175 tests, bench 364/364 (77 source-proven, 287 hand-worked), 136 rules, 658 authorities, 387 snapshots.
 - **2026-12-27 (rentals rolled forward, 13.16 part 12):** irontax.carryforward keeps each Schedule E
   property and its carryovers; next year's amounts are listed for review.
   Gate: 1,173 tests, bench 363/363 (77 source-proven, 286 hand-worked), 136 rules, 653 authorities, 387 snapshots.

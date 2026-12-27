@@ -46,8 +46,10 @@ the at-risk rules (Form 6198) are refused by name.
 
 A real estate professional's rental in which they materially participated is not a passive activity (Instructions
 for Schedule E; Pub. 925): line 21 is nonpassive income or loss, line 22 the whole loss, and line 43 the net of these
-rentals. A loss also counts in the Form 461 screen. A prior unallowed loss on such a rental (a former passive
-activity) is refused by name (TODO 13.16).
+rentals. A loss also counts in the Form 461 screen. A prior unallowed loss on such a rental makes it a former passive
+activity (Pub. 925; Instructions for Form 8582, Former Passive Activities): the prior loss goes on Form 8582 with the
+year's net income up to that loss (none in a loss year), in Part IV or V by active_participation; the rest of the
+year's income, or the year's loss, stays nonpassive. Line 22 is the year's loss and the prior loss Form 8582 allows.
 
 A vacation or short-term rental (type 3) whose average period of customer use is 7 days or less is not a rental
 activity (Instructions for Form 8582, Exceptions): it must be a trade or business (trade_or_business true; one that is
@@ -331,15 +333,29 @@ def prepare(rentals: list, year: int) -> dict:
             continue
         if professional:
             # Instructions for Schedule E: not a passive activity; the whole of line 21 is reported
-            if prior:
-                raise ValueError(f"{what}: a prior unallowed loss on a real estate professional's rental (a former "
-                                 f"passive activity) is not supported ({TODO})")
-            facts["rental_nonpassive_income"] += line21
-            if _flag(p, "net_investment_income", what):
-                facts["rental_nonpassive_nii"] += line21
-            facts["rental_business_losses"] += max(Decimal(0), -line21)
             row.update(fair_rental_days=rented, personal_use_days=personal, real_estate_professional=True,
-                       prior_unallowed=prior, nonpassive=True, line22=min(Decimal(0), line21), unallowed=Decimal(0))
+                       prior_unallowed=prior)
+            # A former passive activity (Instructions for Form 8582): the prior loss and the year's net income up to
+            # it go on Form 8582; the rest is nonpassive.
+            on_8582 = min(max(Decimal(0), line21), prior)
+            nonpassive = line21 - on_8582
+            facts["rental_nonpassive_income"] += nonpassive
+            if _flag(p, "net_investment_income", what):
+                facts["rental_nonpassive_nii"] += nonpassive
+            facts["rental_business_losses"] += max(Decimal(0), -line21)
+            if not prior:
+                row.update(nonpassive=True, line22=min(Decimal(0), line21), unallowed=Decimal(0))
+                rows.append(row)
+                continue
+            active = _flag(p, "active_participation", what)
+            part = "IV" if active else "V"
+            act = {"partnership": None, "property": row["description"], "class": "rental_real_estate", "part": part,
+                   "income": on_8582, "loss": Decimal(0), "prior": prior}
+            line = "1" if active else "2"
+            facts[f"f8582_line{line}a"] += on_8582
+            facts[f"f8582_line{line}c"] += prior
+            row.update(former_passive=True, active_participation=active, form_8582_part=part)
+            passive.append(act)
             rows.append(row)
             continue
         active = False if short else _flag(p, "active_participation", what)
@@ -382,6 +398,12 @@ def finish(prepared: dict, activities: list | None) -> dict:
         if row["type"] == 6 or row.get("nonpassive"):
             continue
         a = allocated[row["description"]]
+        if row.get("former_passive"):
+            # Line 22: the year's (nonpassive) loss and the prior loss Form 8582 allows; only the income entered on
+            # Form 8582 is passive.
+            row["line22"], row["unallowed"] = min(Decimal(0), row["line21"]) - a["allowed"], a["unallowed"]
+            reported += a["income"] - a["allowed"]
+            continue
         # Line 22: the loss allowed, this year's and a prior year's unallowed loss alike (Instructions for
         # Schedule E, line 22).
         row["line22"], row["unallowed"] = -a["allowed"], a["unallowed"]
