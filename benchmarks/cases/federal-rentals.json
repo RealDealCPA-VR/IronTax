@@ -322,6 +322,42 @@
         "kind": "worked",
         "derivation": "Schedule E line 21 = 30,000 - 23,000 = 7,000 of passive income (Form 8582 not limiting). The 2025 Instructions for Form 8995: the rental of real property may be a trade or business (Rev. Proc. 2019-38 safe harbor); its income included in taxable income is QBI. AGI = 87,000; taxable income before the QBI deduction = 87,000 - 15,750 = 71,250 (below the 197,300 threshold, Form 8995). Line 5 = 20% x 7,000 = 1,400; line 14 = 20% x 71,250 = 14,250; deduction = 1,400."
       }
+    },
+    {
+      "id": "short-term-rental-no-material-participation-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 80000
+      },
+      "rentals": [
+        {
+          "description": "Beach bungalow",
+          "type": 3,
+          "fair_rental_days": 200,
+          "personal_use_days": 0,
+          "rents": 30000,
+          "expenses": {
+            "cleaning_maintenance": 6000,
+            "utilities": 3000,
+            "depreciation": 26000
+          },
+          "all_at_risk": true,
+          "trade_or_business": true,
+          "average_stay_7_days_or_less": true,
+          "material_participation": false
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 80000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Schedule E line 21 = 30,000 - 35,000 = (5,000). 2025 Instructions for Form 8582, Exceptions: an average period of customer use of 7 days or less is not a rental activity; a trade or business activity without material participation goes in Part V, so the special allowance for rental real estate does not apply. With no passive income, Form 8582 allows none of the loss. AGI = 80,000. (The same property as an ordinary rental with active participation would have AGI 75,000.)"
+      }
     }
   ]
 }

@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.schedule_e_partnerships",
-    "version": "1.6.0",
+    "version": "1.7.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Rental real estate, royalties, partnership and S corporation income on Schedule E (Parts I and II) and Schedule 1 line 5, with the Form 461 excess business loss screen",
@@ -55,7 +55,10 @@
       "f1040se-2025-line43",
       "f1040se-2026-line43",
       "p925-2024-reprofessional",
-      "p925-2025-reprofessional"
+      "p925-2025-reprofessional",
+      "i8582-2024-short-term",
+      "i8582-2025-short-term",
+      "i8582-2026-short-term"
     ],
     "forms": [
       "Schedule E (Form 1040) lines 4, 21-26, 28-32 and 41",
@@ -98,7 +101,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No land rental or self-rental with net income",
-        "description": "Schedule E lines 21 and 22 for rentals whose net income is not passive: land rentals (less than 30% depreciable) and self-rentals with net income after the prior unallowed loss (recharacterized, Pub. 925), and dwelling units used as a home and rented 15 days or more (not a passive activity, Pub. 527); and a real estate professional's rentals in which they materially participated (not passive, income or loss)"
+        "description": "Schedule E lines 21 and 22 for rentals whose net income is not passive: land rentals (less than 30% depreciable) and self-rentals with net income after the prior unallowed loss (recharacterized, Pub. 925), and dwelling units used as a home and rented 15 days or more (not a passive activity, Pub. 527); and a real estate professional's rentals in which they materially participated (not passive, income or loss); and short-term rentals (average stay of 7 days or less, not a rental activity) in which you materially participated"
       },
       "rental_nonpassive_nii": {
         "type": "money",
@@ -110,7 +113,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No loss on a real estate professional's rental",
-        "description": "Schedule E line 21 losses on rentals of a real estate professional who materially participated, as a positive amount (for the Form 461 screen)"
+        "description": "Schedule E line 21 losses on rentals of a real estate professional who materially participated, and on short-term rentals with material participation, as a positive amount (for the Form 461 screen)"
       }
     },
     "params": {
@@ -171,7 +174,10 @@
           "f1040se-2025-line43",
           "f1040se-2026-line43",
           "p925-2024-reprofessional",
-          "p925-2025-reprofessional"
+          "p925-2025-reprofessional",
+          "i8582-2024-short-term",
+          "i8582-2025-short-term",
+          "i8582-2026-short-term"
         ]
       },
       {
@@ -217,7 +223,10 @@
           "f1040se-2025-line43",
           "f1040se-2026-line43",
           "p925-2024-reprofessional",
-          "p925-2025-reprofessional"
+          "p925-2025-reprofessional",
+          "i8582-2024-short-term",
+          "i8582-2025-short-term",
+          "i8582-2026-short-term"
         ]
       }
     ],

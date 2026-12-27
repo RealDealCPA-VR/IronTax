@@ -87,7 +87,6 @@ def test_report_shows_schedule_e(kb):
 
 
 @pytest.mark.parametrize("kw, message", [
-    ({"type": 3}, "vacation or short-term"),
     ({"type": 9}, "type is 1, 2, 4, 5, 6, 7 or 8"),
     ({"all_at_risk": False}, "not at risk"),
     ({"active_participation": None}, "active_participation"),
@@ -334,3 +333,54 @@ def test_professional_and_self_rental_qbi(kb):
 def test_qbi_rental_limits_are_refused_by_name(prop, message):
     with pytest.raises(ValueError, match=message):
         rentals.prepare([prop], 2025)
+
+
+# ---- vacation and short-term rentals, type 3 (TODO 13.16 part 6)
+def airbnb(**kw):
+    p = {"description": "Beach bungalow", "type": 3, "fair_rental_days": 200, "personal_use_days": 0, "rents": 30000,
+         "expenses": {"cleaning_maintenance": 6000, "utilities": 3000, "depreciation": 26000},
+         "all_at_risk": True, "trade_or_business": True, "average_stay_7_days_or_less": True,
+         "material_participation": False}
+    p.update(kw)
+    return p
+
+
+def test_short_term_rental_without_material_participation_gets_no_special_allowance(kb):
+    # Line 21 = 30,000 - 35,000 = (5,000). Not a rental activity (average stay of 7 days or less): a passive trade or
+    # business activity in Form 8582 Part V, so without passive income none of the loss is allowed.
+    wp, v = run(kb, [airbnb()])
+    row = wp.schedule_e["rows"][0]
+    assert v["agi"] == 80000 and row["form_8582_part"] == "V" and row["unallowed"] == 5000
+    longer = airbnb(average_stay_7_days_or_less=False, significant_personal_services=False, active_participation=True)
+    del longer["material_participation"]
+    wp, v = run(kb, [longer])
+    assert v["agi"] == 75000 and wp.schedule_e["rows"][0]["form_8582_part"] == "IV"
+
+
+def test_short_term_rental_with_material_participation_is_nonpassive(kb):
+    wp, v = run(kb, [airbnb(material_participation=True, net_investment_income=False)], wages=200000)
+    row = wp.schedule_e["rows"][0]
+    assert v["agi"] == 195000 and row["line22"] == -5000 and "form_8582" not in wp.schedule_e
+    r = rentals.prepare([airbnb(material_participation=True, net_investment_income=False)], 2025)
+    assert r["facts"]["rental_business_losses"] == 5000
+
+
+def test_short_term_rental_income_with_material_participation_and_qbi(kb):
+    wp, v = run(kb, [airbnb(material_participation=True, net_investment_income=False, rents=45000)], wages=250000)
+    assert v["agi"] == 260000 and niit_steps(wp)["f8960_line8"] == 0
+    assert qbi_steps(wp)["qualified_business_income"] == 10000
+
+
+@pytest.mark.parametrize("kw, message", [
+    ({"trade_or_business": False}, "not a trade or business activity"),
+    ({"average_stay_7_days_or_less": False, "material_participation": None, "significant_personal_services": True,
+      "active_participation": True}, "significant personal services"),
+    ({"material_participation": None}, "material_participation true or false"),
+    ({"average_stay_7_days_or_less": None}, "average_stay_7_days_or_less true or false"),
+    ({"type": 1, "average_stay_7_days_or_less": None}, "material_participation is for type 3"),
+    ({"personal_use_days": 30, "fair_rental_days": 100}, "also used as a home"),
+    ({"material_participation": True, "net_investment_income": True, "prior_unallowed": 100}, "QBI Loss Tracking Worksheet"),
+])
+def test_short_term_rental_answers_are_checked(kw, message):
+    with pytest.raises(ValueError, match=message):
+        rentals.prepare([{k: v for k, v in airbnb(**kw).items() if v is not None}], 2025)

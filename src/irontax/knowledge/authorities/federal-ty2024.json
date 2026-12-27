@@ -4692,5 +4692,20 @@
       "The ownership and rental of real property may constitute a trade or business if it meets the standard described above. Also, Rev. Proc. 2019-38 provides a safe harbor under which a rental real estate enterprise will be treated as a trade or business for purposes of the QBI deduction.",
       "Losses or deductions from a qualified trade or business that are suspended by other provisions of the Internal Revenue Code are not qualified losses or deductions and, therefore, are not included in your QBI for the year. Such Code provisions include, but aren’t limited to, sections 163(j), 179, 461(l), 465, 469, 704(d), and 1366(d). Instead, qualified losses and deductions are taken into account in the tax year they’re included in calculating your taxable income."
     ]
+  },
+  {
+    "id": "i8582-2024-short-term",
+    "citation": "2024 Instructions for Form 8582",
+    "title": "A rental with an average customer use of 7 days or less is not a rental activity (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i8582-2024",
+    "locator": "Rental Activities, Exceptions; Reporting Income and Losses From the Activities",
+    "verification": "verified",
+    "excerpts": [
+      "Exceptions An activity is not a rental activity if any of the following apply. 1. The average period of customer use is: a. 7 days or less, or b. 30 days or less and significant personal services were provided in making the rental property available for customer use.",
+      "If an activity meets any of the five exceptions listed above, it’s not a rental activity. You must then determine: 1. Whether your rental of the property is a trade or business activity (see Trade or Business Activities, earlier), and, if so, 2. Whether you materially participated in the activity for the tax year (see Material Participation, later). If the activity is a trade or business activity in which you didn’t materially participate, enter the income and losses from the activity in Part V. If the activity is a trade or business activity in which you did materially participate, report any income or loss from the activity on the forms or schedules normally used."
+    ]
   }
 ]

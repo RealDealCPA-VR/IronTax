@@ -3,11 +3,10 @@
 A property is a dict:
 
     description         line 1a (the address or a short name)
-    type                line 1b: 1 single family residence, 2 multi-family residence, 4 commercial, 5 land, 6
-                        royalties, 7 self-rental or 8 other (rental real estate). 3 (vacation or short-term rental) is
-                        refused by name (TODO 13.16)
+    type                line 1b: 1 single family residence, 2 multi-family residence, 3 vacation or short-term
+                        rental, 4 commercial, 5 land, 6 royalties, 7 self-rental or 8 other (rental real estate)
     fair_rental_days    line 2, for rental real estate
-    personal_use_days   line 2, for rental real estate; more than 0 only for a dwelling unit (type 1, 2 or 8), whose
+    personal_use_days   line 2, for rental real estate; more than 0 only for a dwelling unit (type 1, 2, 3 or 8), whose
                         expenses are then the unit's total expenses for the year (see below)
     rents               line 3 (rental real estate) / royalties: line 4 (type 6)
     expenses            lines 5-19 by name: advertising, auto_travel, cleaning_maintenance, commissions, insurance,
@@ -26,6 +25,10 @@ A property is a dict:
                         not subject to the net investment income tax (Form 8960 line 4b); for a real estate
                         professional's rental, false when its income or loss is derived in the ordinary course of a
                         trade or business that is not a passive activity (Form 8960 line 4b)
+    average_stay_7_days_or_less  type 3: whether the average period of customer use is 7 days or less
+    significant_personal_services  type 3 with longer stays: whether you provided significant personal services with
+                        rentals averaging 30 days or less; true is refused by name (TODO 13.16)
+    material_participation  type 3 with stays of 7 days or less: whether you materially participated
     real_estate_professional  rental real estate (type 1, 2, 4 or 8): true when you qualified as a real estate
                         professional for the year (more than half of your personal services, and more than 750 hours,
                         in real property trades or businesses in which you materially participated) and materially
@@ -45,6 +48,12 @@ A real estate professional's rental in which they materially participated is not
 for Schedule E; Pub. 925): line 21 is nonpassive income or loss, line 22 the whole loss, and line 43 the net of these
 rentals. A loss also counts in the Form 461 screen. A prior unallowed loss on such a rental (a former passive
 activity) is refused by name (TODO 13.16).
+
+A vacation or short-term rental (type 3) whose average period of customer use is 7 days or less is not a rental
+activity (Instructions for Form 8582, Exceptions): it must be a trade or business (trade_or_business true; one that is
+not is refused by name), passive in Form 8582 Part V without the special allowance when you did not materially
+participate, and nonpassive (like a real estate professional's rental, Form 461 screen and net investment income
+asked) when you did. With longer stays it is a rental like type 1.
 
 A rental that is a trade or business for the QBI deduction adds to qualified business income what is included in
 taxable income (Instructions for Form 8995): line 21 when it is income, the loss Form 8582 allows (line 22) when it is
@@ -69,9 +78,10 @@ EXPENSES = ("advertising", "auto_travel", "cleaning_maintenance", "commissions",
 LINES = dict(zip(EXPENSES, range(5, 20)))
 KEYS = {"description", "type", "fair_rental_days", "personal_use_days", "rents", "expenses", "active_participation",
         "prior_unallowed", "all_at_risk", "trade_or_business", "less_than_30_percent_depreciable",
-        "net_investment_income", "real_estate_professional"}
-REAL_ESTATE = (1, 2, 4, 5, 7, 8)
-DWELLING = (1, 2, 8)
+        "net_investment_income", "real_estate_professional", "average_stay_7_days_or_less",
+        "significant_personal_services", "material_participation"}
+REAL_ESTATE = (1, 2, 3, 4, 5, 7, 8)
+DWELLING = (1, 2, 3, 8)
 CENT = Decimal("0.01")
 TODO = "TODO 13.16"
 
@@ -97,6 +107,25 @@ def _professional(p: dict, kind, what: str) -> bool:
     return p["real_estate_professional"]
 
 
+def _short_term(p: dict, kind, what: str) -> bool:
+    """Type 3: True when the average stay is 7 days or less (not a rental activity)."""
+    for key in ("average_stay_7_days_or_less", "significant_personal_services", "material_participation"):
+        if key in p and kind != 3:
+            raise ValueError(f"{what}: {key} is for type 3 (vacation or short-term rental)")
+    if kind != 3:
+        return False
+    if _flag(p, "average_stay_7_days_or_less", what):
+        if "significant_personal_services" in p:
+            raise ValueError(f"{what}: significant_personal_services is for average stays over 7 days")
+        return True
+    if "material_participation" in p:
+        raise ValueError(f"{what}: material_participation is for average stays of 7 days or less")
+    if _flag(p, "significant_personal_services", what):
+        raise ValueError(f"{what}: a rental averaging 30 days or less with significant personal services is not "
+                         f"supported ({TODO})")
+    return False
+
+
 def prepare(rentals: list, year: int) -> dict:
     """Lines 1-21 per property, the passive activities for Form 8582 and the facts for the Schedule E rule."""
     if not isinstance(rentals, list) or not rentals:
@@ -112,16 +141,15 @@ def prepare(rentals: list, year: int) -> dict:
         if not isinstance(p, dict) or set(p) - KEYS:
             raise ValueError(f"{what}: keys are {sorted(KEYS)}")
         kind = p.get("type")
-        if kind == 3:
-            raise ValueError(f"{what}: a vacation or short-term rental (type 3) is not supported ({TODO})")
         if kind not in REAL_ESTATE + (6,):
             raise ValueError(f"{what}: type is 1, 2, 4, 5, 6, 7 or 8 (Schedule E line 1b)")
         if "less_than_30_percent_depreciable" in p and kind != 5:
             raise ValueError(f"{what}: less_than_30_percent_depreciable is for type 5")
         professional = _professional(p, kind, what)
-        if "net_investment_income" in p and kind != 7 and not professional:
-            raise ValueError(f"{what}: net_investment_income is for type 7 (self-rental) or a real estate "
-                             f"professional's rental")
+        short = _short_term(p, kind, what)
+        if "net_investment_income" in p and kind != 7 and not professional and not short:
+            raise ValueError(f"{what}: net_investment_income is for type 7 (self-rental), a real estate "
+                             f"professional's rental or a short-term rental")
         expenses = p.get("expenses") or {}
         if not isinstance(expenses, dict) or set(expenses) - set(EXPENSES):
             raise ValueError(f"{what}: expenses are {', '.join(EXPENSES)}")
@@ -175,6 +203,9 @@ def prepare(rentals: list, year: int) -> dict:
         row["trade_or_business"] = business
         if home:
             # Pub. 527: renting a dwelling unit used as a home is not a passive activity
+            if short:
+                raise ValueError(f"{what}: a short-term rental (average stay of 7 days or less) that is also used as "
+                                 f"a home is not supported ({TODO})")
             if professional or business:
                 raise ValueError(f"{what}: {'real_estate_professional' if professional else 'trade_or_business'} "
                                  f"true is for a rental not used as a home")
@@ -190,6 +221,20 @@ def prepare(rentals: list, year: int) -> dict:
                        nonpassive=True, line22=Decimal(0), unallowed=Decimal(0))
             rows.append(row)
             continue
+        if short and not business:
+            raise ValueError(f"{what}: a short-term rental (not a rental activity) that is not a trade or business "
+                             f"activity is not supported ({TODO})")
+        if short and _flag(p, "material_participation", what):
+            # Instructions for Form 8582: a trade or business activity with material participation is not passive
+            # (a prior unallowed loss was refused above with the QBI rentals)
+            facts["rental_nonpassive_income"] += line21
+            if _flag(p, "net_investment_income", what):
+                facts["rental_nonpassive_nii"] += line21
+            facts["rental_business_losses"] += max(Decimal(0), -line21)
+            row.update(fair_rental_days=rented, personal_use_days=personal, material_participation=True,
+                       prior_unallowed=prior, nonpassive=True, line22=min(Decimal(0), line21), unallowed=Decimal(0))
+            rows.append(row)
+            continue
         if professional:
             # Instructions for Schedule E: not a passive activity; the whole of line 21 is reported
             if prior:
@@ -203,7 +248,7 @@ def prepare(rentals: list, year: int) -> dict:
                        prior_unallowed=prior, nonpassive=True, line22=min(Decimal(0), line21), unallowed=Decimal(0))
             rows.append(row)
             continue
-        active = _flag(p, "active_participation", what)
+        active = False if short else _flag(p, "active_participation", what)
         row.update(fair_rental_days=rented, personal_use_days=personal, active_participation=active,
                    prior_unallowed=prior)
         if (kind == 7 or (kind == 5 and _flag(p, "less_than_30_percent_depreciable", what))) and line21 - prior > 0:
@@ -216,7 +261,8 @@ def prepare(rentals: list, year: int) -> dict:
             rows.append(row)
             continue
         part = "IV" if active else "V"
-        act = {"partnership": None, "property": row["description"], "class": "rental_real_estate", "part": part,
+        act = {"partnership": None, "property": row["description"],
+               "class": "trade_or_business" if short else "rental_real_estate", "part": part,
                "income": max(Decimal(0), line21), "loss": max(Decimal(0), -line21), "prior": prior}
         line = "1" if active else "2"
         facts[f"f8582_line{line}a"] += act["income"]
