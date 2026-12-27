@@ -485,6 +485,12 @@ Global acceptance rules (apply to every task):
   limited, more than one shareholder loan, open-account repayment gains (Form 4797), nondeductible expenses beyond
   stock and debt basis, the Regulations section 1.1367-1(g) election, and K-1 boxes other than partnership 1-10, 14A,
   18A-C, 19A and 20Z and S corporation 1-9, 16A-D and 17V
+  (part 1 done 2026-12-27: a `rentals` list figures Schedule E Part I for rental real estate (types 1, 2, 4 and 8)
+  and royalties (type 6) held directly, 2024-2026: lines 3-21 by property; each rental a passive activity on the
+  same Form 8582 as the K-1s (Part IV with active participation, Part V without, prior unallowed losses in column
+  (c)), line 22 the loss Form 8582 allows, lines 23a-26 to Schedule 1 line 5; royalties nonpassive and net investment
+  income. Refused by name: types 3, 5 and 7, personal-use days (section 280A), a rental that is a QBI trade or
+  business, and a loss not all at risk. Still open: those, real estate professionals and the rest of this item.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -724,6 +730,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Schedule E Part I rentals and royalties, 13.16 part 1):** new module irontax.rentals; one Form 8582
+  for K-1s and rentals; the coverage map updated. Three hand-worked cases in a new benchmark file.
+  Gate: 1,096 tests, bench 351/351 (77 source-proven, 274 hand-worked), 136 rules, 615 authorities, 384 snapshots.
 - **2026-12-27 (postponed casualty gains, 13.15 part 18):** Pub. 547 (2024, 2025) stored. Two hand-worked cases.
   Gate: 1,075 tests, bench 348/348 (77 source-proven, 271 hand-worked), 136 rules, 609 authorities, 384 snapshots.
 - **2026-12-27 (condemnations, 13.15 part 17):** 26 U.S.C. 1033 and 1245 stored from govinfo for the 2026

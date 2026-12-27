@@ -1,0 +1,107 @@
+{
+  "description": "Schedule E Part I: rental real estate and royalties held directly (TODO 13.16). Expected values are worked by hand from Schedule E, Form 8582 and Form 8960 and their instructions.",
+  "cases": [
+    {
+      "id": "rental-loss-active-participation-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 80000
+      },
+      "rentals": [
+        {
+          "description": "12 Elm St",
+          "type": 1,
+          "fair_rental_days": 365,
+          "personal_use_days": 0,
+          "rents": 18000,
+          "expenses": {
+            "mortgage_interest": 8000,
+            "taxes": 3000,
+            "insurance": 1000,
+            "repairs": 2000,
+            "depreciation": 9000
+          },
+          "active_participation": true,
+          "all_at_risk": true,
+          "trade_or_business": false
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 75000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Schedule E line 3 18,000; lines 9, 12, 14, 16, 18 = 1,000 + 8,000 + 2,000 + 3,000 + 9,000 = 23,000 (line 20); line 21 (5,000). Active participation: Form 8582 Part IV, line 1b 5,000, line 4 5,000; MAGI 80,000, so line 7 = 150,000 - 80,000 = 70,000 and line 8 = the smaller of 35,000 or 25,000; line 9 = 5,000: the whole loss is allowed (Schedule E line 22 (5,000), line 26 (5,000)). AGI = 80,000 - 5,000 = 75,000."
+      }
+    },
+    {
+      "id": "rental-loss-allowance-phase-out-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 130000
+      },
+      "rentals": [
+        {
+          "description": "12 Elm St",
+          "type": 1,
+          "fair_rental_days": 365,
+          "personal_use_days": 0,
+          "rents": 18000,
+          "expenses": {
+            "mortgage_interest": 8000,
+            "taxes": 3000,
+            "insurance": 1000,
+            "repairs": 2000,
+            "depreciation": 19000
+          },
+          "active_participation": true,
+          "all_at_risk": true,
+          "trade_or_business": false
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 120000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Line 20 = 1,000 + 8,000 + 2,000 + 3,000 + 19,000 = 33,000; line 21 (15,000). Form 8582: line 4 15,000; MAGI 130,000, line 7 = 150,000 - 130,000 = 20,000, line 8 = 50% = 10,000, line 9 = 10,000; 5,000 is carried forward. Schedule E line 22 (10,000). AGI = 130,000 - 10,000 = 120,000."
+      }
+    },
+    {
+      "id": "royalties-held-directly-2025",
+      "category": "standard",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 250000
+      },
+      "rentals": [
+        {
+          "description": "Mineral rights",
+          "type": 6,
+          "rents": 10000,
+          "expenses": {
+            "other": 2000
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 258000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Schedule E type 6 (royalties): line 4 10,000, line 19 2,000, line 21 8,000; royalties are not a passive activity (Instructions for Schedule E, line 22: line 22 is not completed for royalties), so line 26 = 8,000 to Schedule 1 line 5. AGI = 250,000 + 8,000 = 258,000."
+      }
+    }
+  ]
+}

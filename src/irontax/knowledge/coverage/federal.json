@@ -135,6 +135,14 @@
           ]
         },
         {
+          "form": "Schedule E Part I rental real estate and royalties held directly, 2024-2026: lines 3-26 by property, each rental a passive activity on Form 8582 with the K-1s (Part IV with active participation and the special allowance, Part V without, prior unallowed losses), line 22 as allowed, royalties as nonpassive net investment income",
+          "rules": [
+            "fed.ind.schedule_e_partnerships",
+            "fed.ind.form_8582",
+            "fed.ind.form_8960"
+          ]
+        },
+        {
           "form": "Net operating losses of individuals, 2024-2026: the year's NOL (Form 172 Part I), the NOL deduction for losses from tax years after 2017 with the 80% limit (Schedule 1 line 8a), the Form 6251 line 2e add-back, and the NOL carried to the next year",
           "rules": [
             "fed.ind.form_172",
@@ -198,11 +206,11 @@
       ],
       "out_of_scope": [
         {
-          "form": "Schedule E Part I rentals, real estate professionals, Form 6198 Part III and at-risk limits for S corporation shareholders, and K-1 items other than those computed (partnership boxes 1-10, 14A, 18A-C, 19A and 20Z; S corporation boxes 1-9, 16A-D and 17V)",
+          "form": "Schedule E Part I vacation or short-term rentals, land rentals, self-rentals, dwelling units also used for personal purposes and rentals that are a trade or business for the QBI deduction; real estate professionals, Form 6198 for rentals and Part III, at-risk limits for S corporation shareholders, and K-1 items other than those computed (partnership boxes 1-10, 14A, 18A-C, 19A and 20Z; S corporation boxes 1-9, 16A-D and 17V)",
           "todo": "13.16"
         },
         {
-          "form": "related-party installment sales (Form 6252 Part III) and exchanges (Form 8824 Part II); the pledge rule and section 453A interest; multi-asset exchanges; dispositions of listed property and section 197 intangibles",
+          "form": "involuntary conversion gains postponed on depreciated section 1250 property or with replacement property from a related person, casualty gains on property used as an employee, and the 2026 section 453A interest (waits on the December 2026 underpayment rate, 12.19)",
           "todo": "13.15"
         },
         {

@@ -200,7 +200,7 @@
       2024,
       2026
     ],
-    "version": "1.1.0",
+    "version": "1.1.1",
     "id": "fed.ind.form_4684",
     "title": "Form 4684 Section A lines 16-18: the casualty and theft loss deduction on Schedule A",
     "authorities": [
@@ -215,7 +215,7 @@
       "Form 4684 lines 13-18",
       "Schedule A (Form 1040) line 15 (2026: line 16)"
     ],
-    "notes": "f4684_line13 and f4684_line14 come from a case's `casualties` list (irontax.casualty). When line 13 is more than line 14 the net gain goes to Schedule D by holding period (irontax.casualty adds it to Schedule D lines 4 and 11) and lines 16-18 are not completed. A qualified disaster loss (the $500 reduction, no 10% of AGI limit) is refused and stays guarded.",
+    "notes": "f4684_line13 and f4684_line14 come from a case's `casualties` list (irontax.casualty). When line 13 is more than line 14 the net gain goes to Schedule D by holding period (irontax.casualty adds it to Schedule D lines 4 and 11) and lines 16-18 are not completed. A qualified disaster loss (an event's qualified_disaster) takes the $500 reduction on line 11 and goes on line 15 with no 10% of AGI limit; a postponed gain (replacement property) is left off line 4.",
     "params": {
       "agi_percent": {
         "authority": [

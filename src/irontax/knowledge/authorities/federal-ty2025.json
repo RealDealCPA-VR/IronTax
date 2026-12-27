@@ -4258,5 +4258,38 @@
       "In 1970, you bought an oceanfront cottage for your personal use at a cost of $18,000. You made no further improvements or additions to it. When a storm destroyed the cottage in January, the cottage was worth $250,000. You received $146,000 from the insurance company in March. You had a gain of $128,000 ($146,000 − $18,000). You spent $144,000 to rebuild the cottage. Because this is less than the insurance proceeds received, you Publication 547 (2025) must include $2,000 ($146,000 − $144,000) in your income.",
       "You must reduce the basis of your replacement property (its cost) by the amount of postponed gain."
     ]
+  },
+  {
+    "id": "f1040se-2025-part1",
+    "citation": "Schedule E (Form 1040) (2025)",
+    "title": "Schedule E Part I: lines 21 and 24-26 for rental real estate and royalties (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f1040se-2025",
+    "locator": "Part I, lines 21-26",
+    "verification": "verified",
+    "excerpts": [
+      "21 Subtract line 20 from line 3 (rents) and/or 4 (royalties).",
+      "24 Income. Add positive amounts shown on line 21. Do not include any losses",
+      "25 Losses. Add royalty losses from line 21 and rental real estate losses from line 22. Enter total losses here",
+      "26 Total rental real estate and royalty income or (loss). Combine lines 24 and 25."
+    ]
+  },
+  {
+    "id": "i1040se-2025-part1",
+    "citation": "2025 Instructions for Schedule E (Form 1040)",
+    "title": "Schedule E lines 21 and 22: royalties, Form 8582 and Form 6198 (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1040se-2025",
+    "locator": "Lines 21 and 22",
+    "verification": "verified",
+    "excerpts": [
+      "Do not complete line 22 if the amount on line 21 is from royalty properties.",
+      "If you have an unallowed rental real estate loss from a prior year that after completing Form 8582 you can include this year, include that loss on line 22.",
+      "If you have amounts for which you are not at risk, use Form 6198 to determine the amount of your deductible loss."
+    ]
   }
 ]

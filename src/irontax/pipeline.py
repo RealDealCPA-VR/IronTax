@@ -56,6 +56,7 @@ class WorkProduct:
     form_8949: dict = field(default_factory=dict)
     form_8863: list = field(default_factory=list)
     schedule_k1: dict = field(default_factory=dict)
+    schedule_e: dict = field(default_factory=dict)
     form_5452: dict = field(default_factory=dict)
     owner_k1s: list = field(default_factory=list)
     gift_schedule: dict = field(default_factory=dict)
@@ -85,6 +86,7 @@ class WorkProduct:
             **({"form_8949": to_jsonable(self.form_8949)} if self.form_8949 else {}),
             **({"form_8863": to_jsonable(self.form_8863)} if self.form_8863 else {}),
             **({"schedule_k1": to_jsonable(self.schedule_k1)} if self.schedule_k1 else {}),
+            **({"schedule_e": to_jsonable(self.schedule_e)} if self.schedule_e else {}),
             **({"form_5452": to_jsonable(self.form_5452)} if self.form_5452 else {}),
             **({"owner_k1s": to_jsonable(self.owner_k1s)} if self.owner_k1s else {}),
             **({"gift_schedule": to_jsonable(self.gift_schedule)} if self.gift_schedule else {}),
@@ -116,7 +118,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         raise ValueError(f"return {return_type!r} is not supported: give one of {', '.join(RETURNS)}")
     if return_type != "1040":
         for key in ("transactions", "students", "assets", "property_sales", "installment_sales", "like_kind_exchanges",
-                    "partnership_k1s", "s_corporation_k1s", "pfics", "cfcs", "casualties"):
+                    "partnership_k1s", "s_corporation_k1s", "pfics", "cfcs", "casualties", "rentals"):
             if case.get(key):
                 raise ValueError(f"{key} is for an individual return (Form 1040), not Form {return_type}")
     if case.get("owners"):
@@ -166,6 +168,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     # Form 4562 from the case's assets; with the business's profit before depreciation, Schedule C net profit too.
     depreciation = _prepare_form_4562(case, year, kb, facts, sale_conflicts)
     partners = _prepare_k1s(case, year, facts, sale_conflicts, s_corps)
+    rentals = _prepare_rentals(case, year, facts, sale_conflicts)
     casualties = {}
     if case.get("casualties"):
         from . import casualty
@@ -189,8 +192,11 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         facts["other_taxes"] = Fact(Decimal(str(stated)) + interest_453a, "computed",
                                     "Interest on the deferred tax of installment obligations (section 453A, Schedule 2 line 15) "
                                     "plus the stated amount")
-    if partners.get("passive"):
-        _form_8582(partners, year, kb, facts)
+    if partners.get("passive") or rentals.get("passive"):
+        _form_8582(partners, rentals, year, kb, facts, sale_conflicts)
+    if rentals and not rentals.get("passive"):   # royalties only: no Form 8582
+        from . import rentals as rental_module
+        rental_module.finish(rentals, [])
     distributions = _form_5452(case, year, kb, facts) if case.get("distributions") else {}
     gift_schedule = {}
     if case.get("gifts") or case.get("spouse_gifts"):
@@ -368,6 +374,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         form_8949={"boxes": prepared["boxes"], "rows": prepared["rows"]} if prepared else {},
         form_8863=students.get("rows", []),
         schedule_k1=_k1_carryforwards(partners),
+        schedule_e={k: rentals[k] for k in ("rows", "totals", "form_8582") if k in rentals},
         form_5452=distributions,
         gift_schedule=gift_schedule,
         unrelated_trades=trades.get("rows", []),
@@ -626,19 +633,49 @@ def _k1_carryforwards(partners: dict) -> dict:
     return out
 
 
-def _form_8582(partners: dict, year: int, kb: KnowledgeBase, facts: dict) -> None:
-    """Form 8582 for the K-1s' passive activities: rule fed.ind.form_8582 gives lines 3 and 9-11 (line 6 needs the
-    return's other income, so this runs after Form 4797); the allowed and unallowed loss by activity follow, and
-    the passive income and allowed losses go to Pub. 596 Worksheet 1 lines 11-12."""
+def _prepare_rentals(case: dict, year: int, facts: dict, conflicts: list) -> dict:
+    """Schedule E Part I from case["rentals"] (irontax.rentals): the royalties as facts, and the rental real estate
+    as passive activities whose Form 8582 lines are added to the K-1s'."""
+    if not case.get("rentals"):
+        return {}
+    from . import rentals
+    prepared = rentals.prepare(case["rentals"], year)
+    ref = f"Schedule E Part I from {len(prepared['rows'])} properties"
+    for name, value in prepared["facts"].items():
+        if not value:
+            continue
+        if name in facts and (name.startswith("f8582_") or name.startswith("eic_ws1_")):
+            stated = facts[name].value
+            facts[name] = Fact(Decimal(str(stated)) + value, "computed", f"{stated} plus {value} from the {ref}")
+        else:
+            _computed(facts, conflicts, name, value, ref, "rentals-and-return-lines")
+    if (prepared["passive"] or prepared["facts"]["eic_ws1_royalty_rental_income"]) and "eic_worksheet1_items" not in facts:
+        facts["eic_worksheet1_items"] = Fact(True, "computed", f"{ref}: rental real estate or royalties")
+    return prepared
+
+
+def _form_8582(partners: dict, rentals: dict, year: int, kb: KnowledgeBase, facts: dict, conflicts: list) -> None:
+    """Form 8582 for the passive activities of the K-1s and the rental real estate held directly: rule
+    fed.ind.form_8582 gives lines 3 and 9-11 (line 6 needs the return's other income, so this runs after Form
+    4797); the allowed and unallowed loss by activity follow (Schedule E line 22 for each rental), and the passive
+    income and allowed losses go to Pub. 596 Worksheet 1 lines 11-12."""
     names = ["f8582_line3", "f8582_line9", "f8582_line10", "f8582_line11"]
     v = Evaluation(kb.registry, year, facts).run(names, guards=False).values
     if not all(n in v for n in names):
         return  # a fact Form 8582 needs is missing: the main evaluation asks for it
-    partners["form_8582"] = {"line3": v["f8582_line3"], "line9": v["f8582_line9"], "line10": v["f8582_line10"],
-                             "line11": v["f8582_line11"],
-                             "activities": schedule_k1.allocate_8582(partners["passive"], v["f8582_line3"],
-                                                                     v["f8582_line9"])}
-    ref = "Form 8582 for the partnership K-1s' passive activities"
+    activities = schedule_k1.allocate_8582((partners.get("passive") or []) + (rentals.get("passive") or []),
+                                           v["f8582_line3"], v["f8582_line9"])
+    lines = {"line3": v["f8582_line3"], "line9": v["f8582_line9"], "line10": v["f8582_line10"],
+             "line11": v["f8582_line11"]}
+    if partners.get("passive"):
+        partners["form_8582"] = {**lines, "activities": [a for a in activities if a.get("property") is None]}
+    if rentals.get("passive"):
+        from . import rentals as rental_module
+        rental_module.finish(rentals, [a for a in activities if a.get("property") is not None])
+        rentals["form_8582"] = lines
+        _computed(facts, conflicts, "rental_passive_reported", rentals["rental_passive_reported"],
+                  "Schedule E lines 21-22 for the rental real estate after Form 8582", "rentals-and-return-lines")
+    ref = "Form 8582 for the passive activities"
     for name, value in (("eic_ws1_passive_income", v["f8582_line10"]), ("eic_ws1_passive_losses", v["f8582_line11"])):
         if name in facts:
             stated = facts[name].value
@@ -900,6 +937,17 @@ def render_markdown(wp: WorkProduct) -> str:
             for x in f["activities"]:
                 lines.append(f"| {x['partnership']} ({x['class']}) | {x['part']} | {_fmt(x['income'])} | {_fmt(x['loss'])} | "
                              f"{_fmt(x['prior'])} | {_fmt(x['allowed'])} | {_fmt(x['unallowed'])} |")
+    if wp.schedule_e.get("totals"):
+        t = wp.schedule_e["totals"]
+        lines += ["", "## Schedule E Part I", "", "| Property | Type | Line 3 rents | Line 4 royalties | Line 20 expenses | "
+                  "Line 21 | Line 22 (Form 8582) | Unallowed (carried forward) |", "|---|---|---|---|---|---|---|---|"]
+        for r in wp.schedule_e["rows"]:
+            lines.append(f"| {r['description']} | {r['type']} | {_fmt(r['line3'])} | {_fmt(r['line4'])} | {_fmt(r['line20'])} | "
+                         f"{_fmt(r['line21'])} | {_fmt(r['line22']) if 'line22' in r else '-'} | "
+                         f"{_fmt(r['unallowed']) if 'unallowed' in r else '-'} |")
+        lines += ["", f"Lines 23a {_fmt(t['line23a'])}, 23b {_fmt(t['line23b'])}, 23c {_fmt(t['line23c'])}, 23d "
+                      f"{_fmt(t['line23d'])}, 23e {_fmt(t['line23e'])}; line 24 {_fmt(t['line24'])}, line 25 "
+                      f"{_fmt(t['line25'])}, line 26 {_fmt(t['line26'])}."]
     lines += ["", "## Independent challenge", ""]
     lines += [f"- {'PASS' if c['ok'] else 'FAIL'} {c['id']}: {c['detail']}" for c in wp.challenges] or ["- none applicable"]
     lines += ["", "## Calculation trace", "", "| Rule | Line | Step | Expression | Result |", "|---|---|---|---|---|"]

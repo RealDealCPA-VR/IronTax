@@ -1,0 +1,152 @@
+"""Schedule E Part I from a list of rental real estate and royalty properties held directly.
+
+A property is a dict:
+
+    description         line 1a (the address or a short name)
+    type                line 1b: 1 single family residence, 2 multi-family residence, 4 commercial, 6 royalties or
+                        8 other (rental real estate). 3 (vacation or short-term rental), 5 (land) and 7 (self-rental)
+                        are refused by name (TODO 13.16)
+    fair_rental_days    line 2, for rental real estate
+    personal_use_days   line 2, for rental real estate; more than 0 is refused (the dwelling unit rules of section
+                        280A, Pub. 527, are not figured)
+    rents               line 3 (rental real estate) / royalties: line 4 (type 6)
+    expenses            lines 5-19 by name: advertising, auto_travel, cleaning_maintenance, commissions, insurance,
+                        legal_professional, management, mortgage_interest, other_interest, repairs, supplies,
+                        taxes, utilities, depreciation, other
+    active_participation  rental real estate: whether you (and your spouse) actively participated (Form 8582 Part IV
+                        with the special allowance) or not (Part V)
+    prior_unallowed     rental real estate: the loss Form 8582 did not allow in earlier years (column (c)), positive
+    all_at_risk         asked for a loss: false (Form 6198) is refused
+    trade_or_business   rental real estate: whether the rental is a trade or business for the qualified business
+                        income deduction (section 199A); true is refused (TODO 13.16)
+
+Line 21 is line 3 or 4 less line 20. Royalties are not a passive activity (Instructions for Schedule E, line 22):
+their line 21 goes to line 26 as it is. Each rental real estate property is a passive activity (section 469),
+in Form 8582 Part IV with active participation and Part V without; rule fed.ind.form_8582 figures the loss
+allowed with the partnership and S corporation passive activities, and line 22 is the part of the property's loss
+(and prior unallowed loss) that Form 8582 allows. Real estate professionals and the at-risk rules (Form 6198) are
+refused by name.
+"""
+from __future__ import annotations
+
+from decimal import Decimal
+
+EXPENSES = ("advertising", "auto_travel", "cleaning_maintenance", "commissions", "insurance", "legal_professional",
+            "management", "mortgage_interest", "other_interest", "repairs", "supplies", "taxes", "utilities",
+            "depreciation", "other")
+LINES = dict(zip(EXPENSES, range(5, 20)))
+KEYS = {"description", "type", "fair_rental_days", "personal_use_days", "rents", "expenses", "active_participation",
+        "prior_unallowed", "all_at_risk", "trade_or_business"}
+REAL_ESTATE = (1, 2, 4, 8)
+TODO = "TODO 13.16"
+
+
+def _d(v, what: str) -> Decimal:
+    try:
+        return Decimal(str(v))
+    except Exception:
+        raise ValueError(f"{what}: {v!r} is not an amount") from None
+
+
+def _flag(p: dict, key: str, what: str) -> bool:
+    if not isinstance(p.get(key), bool):
+        raise ValueError(f"{what}: give {key} true or false")
+    return p[key]
+
+
+def prepare(rentals: list, year: int) -> dict:
+    """Lines 1-21 per property, the passive activities for Form 8582 and the facts for the Schedule E rule."""
+    if not isinstance(rentals, list) or not rentals:
+        raise ValueError("rentals is a list of rental real estate and royalty properties (Schedule E Part I)")
+    rows, passive = [], []
+    facts = {k: Decimal(0) for k in ("rental_royalty_income", "eic_ws1_royalty_rental_income",
+                                     "eic_ws1_royalty_rental_expenses", "f8582_line1a", "f8582_line1b",
+                                     "f8582_line1c", "f8582_line2a", "f8582_line2b", "f8582_line2c")}
+    for n, p in enumerate(rentals, 1):
+        what = f"rental {n} ({p.get('description', '') if isinstance(p, dict) else ''})"
+        if not isinstance(p, dict) or set(p) - KEYS:
+            raise ValueError(f"{what}: keys are {sorted(KEYS)}")
+        kind = p.get("type")
+        if kind in (3, 5, 7):
+            name = {3: "a vacation or short-term rental", 5: "a land rental", 7: "a self-rental"}[kind]
+            raise ValueError(f"{what}: {name} (type {kind}) is not supported ({TODO})")
+        if kind not in REAL_ESTATE + (6,):
+            raise ValueError(f"{what}: type is 1, 2, 4, 6 or 8 (Schedule E line 1b)")
+        expenses = p.get("expenses") or {}
+        if not isinstance(expenses, dict) or set(expenses) - set(EXPENSES):
+            raise ValueError(f"{what}: expenses are {', '.join(EXPENSES)}")
+        lines = {LINES[k]: _d(v, f"{what} {k}") for k, v in expenses.items()}
+        income = _d(p.get("rents", 0), f"{what} rents")
+        line20 = sum(lines.values(), Decimal(0))
+        line21 = income - line20
+        row = {"description": str(p.get("description", f"Property {chr(64 + n)}")), "type": kind,
+               "line3": income if kind != 6 else Decimal(0), "line4": income if kind == 6 else Decimal(0),
+               "expenses": {LINES[k]: lines[LINES[k]] for k in EXPENSES if LINES[k] in lines},
+               "line20": line20, "line21": line21}
+        if line21 < 0 and not _flag(p, "all_at_risk", what):
+            raise ValueError(f"{what}: amounts not at risk (Form 6198) are not supported ({TODO})")
+        if kind == 6:
+            if set(p) & {"fair_rental_days", "personal_use_days", "active_participation", "prior_unallowed",
+                         "trade_or_business"}:
+                raise ValueError(f"{what}: royalties take only description, type, rents, expenses and all_at_risk")
+            facts["rental_royalty_income"] += line21
+            facts["eic_ws1_royalty_rental_income"] += income
+            facts["eic_ws1_royalty_rental_expenses"] += line20
+            rows.append(row)
+            continue
+        for key in ("fair_rental_days", "personal_use_days"):
+            days = p.get(key)
+            if not isinstance(days, int) or isinstance(days, bool) or not 0 <= days <= 366:
+                raise ValueError(f"{what}: give {key} (Schedule E line 2) as a number of days")
+        if p["personal_use_days"]:
+            raise ValueError(f"{what}: a dwelling unit also used for personal purposes (section 280A, Pub. 527) is "
+                             f"not supported ({TODO})")
+        if _flag(p, "trade_or_business", what):
+            raise ValueError(f"{what}: a rental that is a trade or business for the qualified business income "
+                             f"deduction is not supported ({TODO})")
+        active = _flag(p, "active_participation", what)
+        prior = _d(p.get("prior_unallowed", 0), f"{what} prior_unallowed")
+        if prior < 0:
+            raise ValueError(f"{what}: prior_unallowed is a positive amount")
+        part = "IV" if active else "V"
+        act = {"partnership": None, "property": row["description"], "class": "rental_real_estate", "part": part,
+               "income": max(Decimal(0), line21), "loss": max(Decimal(0), -line21), "prior": prior}
+        line = "1" if active else "2"
+        facts[f"f8582_line{line}a"] += act["income"]
+        facts[f"f8582_line{line}b"] += act["loss"]
+        facts[f"f8582_line{line}c"] += act["prior"]
+        row.update(fair_rental_days=p["fair_rental_days"], personal_use_days=0, active_participation=active,
+                   form_8582_part=part, prior_unallowed=prior)
+        passive.append(act)
+        rows.append(row)
+    return {"rows": rows, "passive": passive, "facts": facts}
+
+
+def finish(prepared: dict, activities: list | None) -> dict:
+    """Line 22 per rental real estate property from Form 8582's allocation (``activities``: the allocated rows of
+    every passive activity, or None when Form 8582 could not be figured), lines 23a-26, and the rentals' passive
+    amount (their income less the losses Form 8582 allows)."""
+    rows = prepared["rows"]
+    if activities is None:
+        return prepared
+    allocated = {a["property"]: a for a in activities if a.get("property") is not None}
+    reported = Decimal(0)
+    for row in rows:
+        if row["type"] == 6:
+            continue
+        a = allocated[row["description"]]
+        # Line 22: the loss allowed, this year's and a prior year's unallowed loss alike (Instructions for
+        # Schedule E, line 22).
+        row["line22"], row["unallowed"] = -a["allowed"], a["unallowed"]
+        reported += max(Decimal(0), row["line21"]) - a["allowed"]
+    line24 = sum((r["line21"] for r in rows if r["line21"] > 0), Decimal(0))
+    line25 = sum((r["line21"] for r in rows if r["type"] == 6 and r["line21"] < 0), Decimal(0)) + \
+        sum((r["line22"] for r in rows if r["type"] != 6), Decimal(0))
+    prepared["totals"] = {"line23a": sum((r["line3"] for r in rows), Decimal(0)),
+                          "line23b": sum((r["line4"] for r in rows), Decimal(0)),
+                          "line23c": sum((r["expenses"].get(12, Decimal(0)) for r in rows), Decimal(0)),
+                          "line23d": sum((r["expenses"].get(18, Decimal(0)) for r in rows), Decimal(0)),
+                          "line23e": sum((r["line20"] for r in rows), Decimal(0)),
+                          "line24": line24, "line25": line25, "line26": line24 + line25}
+    prepared["rental_passive_reported"] = reported
+    return prepared
