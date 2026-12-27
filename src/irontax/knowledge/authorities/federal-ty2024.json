@@ -3062,7 +3062,8 @@
       "19 Total payments. Combine lines 13 through 18",
       "23 Total payments and credits. Add lines 19, 21, and 22. Enter here and on page 1, line 33",
       "23 Total dividends and inclusions. Add column (a), lines 9 through 20.",
-      "24 Total special deductions. Add column (c), lines 9 through 22."
+      "24 Total special deductions. Add column (c), lines 9 through 22.",
+      "21 Deduction for dividends paid on certain preferred stock of public utilities"
     ],
     "verification": "verified"
   },
@@ -3119,7 +3120,10 @@
       "Dividends received on certain debt-financed stock acquired after July 18, 1984, are not entitled to the full 50% or 65% dividends-received deduction under section 243 or 245(a). The 50% or 65% deduction is reduced by a percentage that is related to the amount of debt incurred to acquire the stock. See section 246A.",
       "Attach a statement to Form 1120 showing how the amount on line 3, column (c), was figured.",
       "Special rules apply if the corporation has an NOL carryover to the tax year. In figuring the charitable contributions deduction for the current tax year, the 10% limit is applied using the taxable income after taking into account any deduction for the NOL.",
-      "To the extent that contributions are used to reduce taxable income for this purpose and increase an NOL carryover, a contributions carryover is not allowed. See section 170(d)(2)(B)."
+      "To the extent that contributions are used to reduce taxable income for this purpose and increase an NOL carryover, a contributions carryover is not allowed. See section 170(d)(2)(B).",
+      "allows public utilities a deduction of 40% of the smaller of",
+      "dividends paid on their preferred stock during the tax year",
+      "taxable income computed without regard to this deduction. In a year in which an NOL occurs, compute the deduction without regard to section 247(a)(1)(B)."
     ],
     "verification": "verified"
   },

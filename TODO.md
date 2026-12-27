@@ -559,7 +559,9 @@ Global acceptance rules (apply to every task):
   the 2026 1% floor) with an NOL carryover uses taxable income after the NOL deduction when the carryovers are used
   in full; an NOL carryover left over (sections 172(b)(2) and 170(d)(2)(B)) stays refused by name. Part 6 done
   2026-12-27: line 3 from a debt_financed_stock list, figured stock by stock (foreign corporations on the U.S.-source
-  portion, section 245(a)(1)), with the per-stock statement in the work paper. Line 21 stays guarded.)
+  portion, section 245(a)(1)), with the per-stock statement in the work paper. Part 7 done 2026-12-27: line 21, the
+  section 247 deduction (40% of the smaller of preferred dividends paid or taxable income without it; refused by name
+  with an NOL carryover), and guard fed.corp.guard.other_dividends removed: every Schedule C line is computed.)
 - [ ] 13.18 What 13.6 refuses or guards: Schedule K-1 (Form 1041) for each beneficiary (DNI by class of income, and
   the beneficiary side, now guarded by fed.ind.guard.k1), the Schedule D Tax Worksheet, Schedule I alternative
   minimum tax (stated today), the net operating loss of an estate or trust, grantor trusts, ESBTs and other special
@@ -908,6 +910,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Schedule C line 21, section 247, 13.17 part 7):** fed.corp.special_deductions 1.4.0; guard
+  fed.corp.guard.other_dividends removed.
+  Gate: 1,386 tests, bench 416/416 (90 source-proven, 326 hand-worked), 166 rules, 770 authorities, 458 snapshots.
 - **2026-12-27 (Schedule C line 3 stock by stock, 13.17 part 6):** irontax.debt_financed; source usc-26-245-2023.
   Gate: 1,382 tests, bench 415/415 (90 source-proven, 325 hand-worked), 167 rules, 770 authorities, 458 snapshots.
 - **2026-12-27 (charitable limit after the NOL deduction, 13.17 part 5):** fed.corp.income and

@@ -66,11 +66,13 @@
         "corp_div_debt_financed_less_than_20 > 0",
         "corp_div_debt_financed_20_or_more > 0",
         "corp_subpart_f_964e4 > 0",
-        "corp_f8993_section_250 > 0"
+        "corp_f8993_section_250 > 0",
+        "corp_pu_preferred_dividends_paid > 0"
       ],
       "targets": [
         "corp_sch_c_line9c",
-        "corp_sch_c_line22c"
+        "corp_sch_c_line22c",
+        "corp_sch_c_line21c"
       ],
       "keywords": [
         "dividends-received deduction",

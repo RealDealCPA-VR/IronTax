@@ -118,15 +118,15 @@ def test_schedule_j_and_payments(kb):
 
 
 def test_a_corporation_case_runs_only_its_own_issues_and_guards(kb):
-    wp, v = corp(kb, 2026, {"corp_gross_receipts": 50000, "corp_has_other_dividends": True})
+    wp, v = corp(kb, 2026, {"corp_gross_receipts": 50000, "corp_nol_limited_by_ownership_change": True})
     assert v["corp_line31"] == 10500 and "total_income" not in v
-    assert [g["rule"] for g in wp.calculation["guards_fired"]] == ["fed.corp.guard.other_dividends"]
+    assert [g["rule"] for g in wp.calculation["guards_fired"]] == ["fed.corp.guard.ownership_change"]
     assert not wp.calculation.get("guards_undetermined")
     assert "(Form 1120)" in render_markdown(wp).splitlines()[0]
 
 
 def test_an_individual_case_does_not_run_corporation_guards(kb):
-    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 1000, "corp_has_other_dividends": True}}, kb)
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 1000, "corp_nol_limited_by_ownership_change": True}}, kb)
     assert not [g for g in wp.calculation["guards_fired"] if g["rule"].startswith("fed.corp.")]
 
 
@@ -257,3 +257,23 @@ def test_debt_financed_columns_can_be_stated(kb):
         resolve({"tax_year": 2025, "return": "1120", "facts": {"corp_div_debt_financed_20_or_more": 5},
                  "debt_financed_stock": [{"amount": 100, "owned_20_or_more": True, "average_indebtedness_pct": 0,
                                           "allocable_interest": 0}]}, kb)
+
+
+
+@pytest.mark.parametrize("facts, line21, line30", [
+    # Taxable income without the deduction 200,000: 40% of the 100,000 of dividends paid.
+    ({"corp_gross_receipts": 200000}, 40000, 160000),
+    # Taxable income without it 50,000 is smaller: 40% of 50,000.
+    ({"corp_gross_receipts": 50000}, 20000, 30000),
+    # A loss year: 40% of the dividends paid (section 247(a)(1)(B) does not apply).
+    ({"corp_gross_receipts": 10000, "corp_deductions": 30000}, 40000, -60000),
+])
+def test_public_utility_preferred_dividends_paid(kb, facts, line21, line30):
+    wp, v = corp(kb, 2025, {**facts, "corp_pu_preferred_dividends_paid": 100000})
+    assert (v["corp_line29b"], v["corp_line30"]) == (line21, line30)
+
+
+def test_public_utility_deduction_with_an_nol_carryover_is_refused(kb):
+    r = calc(kb, 2025, {"corp_gross_receipts": 100, "corp_pu_preferred_dividends_paid": 50,
+                        "corp_nol_carryover_post2017": 10}, ["corp_sch_c_line21c"])
+    assert "corp_sch_c_line21c" in r.abstained and "section 247" in r.abstained["corp_sch_c_line21c"]

@@ -25,7 +25,7 @@
     "forms": [
       "Form 1120 Schedule C lines 1-14, 16-20 and 23"
     ],
-    "notes": "Line 3 comes from the case's debt_financed_stock list (irontax.debt_financed: per stock, the 50% or 65% rate times 100% minus the average indebtedness percentage, applied to the U.S.-source portion for a foreign corporation, the reduction capped at the allocable interest; sections 245(a)(1) and 246A(a) and (e)), or its columns (a) and (c) are stated by ownership class. Line 21 (the public utility deduction for preferred dividends paid) is reported by guard fed.corp.guard.other_dividends. The section 250 deduction (line 22) is stated from Form 8993 and limited in rule fed.corp.special_deductions.",
+    "notes": "Line 3 comes from the case's debt_financed_stock list (irontax.debt_financed: per stock, the 50% or 65% rate times 100% minus the average indebtedness percentage, applied to the U.S.-source portion for a foreign corporation, the reduction capped at the allocable interest; sections 245(a)(1) and 246A(a) and (e)), or its columns (a) and (c) are stated by ownership class. Line 21 (the public utility deduction for preferred dividends paid, section 247) is figured in rule fed.corp.special_deductions. The section 250 deduction (line 22) is stated from Form 8993 and limited in rule fed.corp.special_deductions.",
     "inputs": {
       "corp_div_less_than_20": {
         "type": "money",
@@ -606,10 +606,10 @@
   },
   {
     "id": "fed.corp.special_deductions",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "calculation",
-    "title": "The dividends-received and section 250 deductions after the section 246(b) limit (Worksheet for Schedule C, Lines 9 and 22) and Form 1120 line 29b",
+    "title": "The dividends-received and section 250 deductions after the section 246(b) limit (Worksheet for Schedule C, Lines 9 and 22), the section 247 deduction, and Form 1120 line 29b",
     "jurisdiction": "US",
     "years": [
       2024,
@@ -624,17 +624,23 @@
       "i1120-2026"
     ],
     "forms": [
-      "Form 1120 Schedule C lines 9, 22 and 24",
+      "Form 1120 Schedule C lines 9, 21, 22 and 24",
       "Worksheet for Schedule C, Lines 9 and 22",
       "Form 1120 line 29b"
     ],
-    "notes": "Line 3 is split by ownership: the 20%-or-more part goes to worksheet lines 5 and 16, the rest to line 19. Line 6 is the section 250 deduction stated from Form 8993 Part III lines 28 and 29 (corp_f8993_section_250). The ratios on lines 9 and 22 are rounded to three places (the least the worksheet allows). Line 1 is page 1 line 28 (no section 1059 adjustment or capital loss carryback). A worksheet result below zero is entered as zero: a deduction is not negative. In a year with an NOL figured with the full deductions, neither limit applies. Line 16a column (c) is not part of the worksheet and goes to line 24 in full.",
+    "notes": "Line 3 is split by ownership: the 20%-or-more part goes to worksheet lines 5 and 16, the rest to line 19. Line 6 is the section 250 deduction stated from Form 8993 Part III lines 28 and 29 (corp_f8993_section_250). The ratios on lines 9 and 22 are rounded to three places (the least the worksheet allows). Line 1 is page 1 line 28 (no section 1059 adjustment or capital loss carryback). A worksheet result below zero is entered as zero: a deduction is not negative. In a year with an NOL figured with the full deductions, neither limit applies. Line 16a column (c) is not part of the worksheet and goes to line 24 in full. Line 21 is 40% of the smaller of the preferred dividends a public utility paid or taxable income without that deduction (page 1 line 28 less the other special deductions); in a year in which an NOL occurs it is 40% of the dividends paid. With an NOL carryover the taxable income it needs depends on the NOL deduction, which depends on it in turn: that case is refused by name.",
     "inputs": {
       "corp_f8993_section_250": {
         "type": "money",
         "default": 0,
         "assumption": "No section 250 deduction (no FDII or GILTI)",
         "description": "Form 8993 Part III lines 28 and 29: the section 250 deduction (FDII and GILTI through 2025; FDDEI and net CFC tested income from 2026) before the section 246(b) limit (Worksheet for Schedule C line 6)"
+      },
+      "corp_pu_preferred_dividends_paid": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Not a public utility paying dividends on preferred stock",
+        "description": "For Schedule C line 21: dividends the corporation, a public utility, paid on its preferred stock during the tax year (section 247, as the Instructions for Form 1120 describe)"
       }
     },
     "steps": [
@@ -879,8 +885,31 @@
         ]
       },
       {
+        "name": "corp_ti_without_247",
+        "expr": "corp_line28 - (corp_sch_c_line9c + corp_sch_c_line10c + corp_sch_c_line11c + corp_sch_c_line12c + corp_sch_c_line13c + corp_sch_c_line16ac + corp_sch_c_line22c)",
+        "line": "Line 21: taxable income computed without regard to the section 247 deduction (no NOL deduction)",
+        "authority": [
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_sch_c_line21c",
+        "expr": "0 if corp_pu_preferred_dividends_paid == 0 else (unsupported('the section 247 deduction with an NOL carryover (its taxable income limit and the NOL deduction depend on each other) is not computed') if corp_nol_carryover_pre2018 + corp_nol_carryover_post2017 > 0 else (corp_pu_preferred_dividends_paid * 0.40 if corp_ti_without_247 < 0 else min(corp_pu_preferred_dividends_paid, corp_ti_without_247) * 0.40))",
+        "line": "Schedule C line 21, column (c): 40% of the smaller of the dividends paid or taxable income without this deduction (in an NOL year, of the dividends paid)",
+        "authority": [
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026",
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026"
+        ]
+      },
+      {
         "name": "corp_line29b",
-        "expr": "corp_sch_c_line9c + corp_sch_c_line10c + corp_sch_c_line11c + corp_sch_c_line12c + corp_sch_c_line13c + corp_sch_c_line16ac + corp_sch_c_line22c",
+        "expr": "corp_sch_c_line9c + corp_sch_c_line10c + corp_sch_c_line11c + corp_sch_c_line12c + corp_sch_c_line13c + corp_sch_c_line16ac + corp_sch_c_line21c + corp_sch_c_line22c",
         "line": "Schedule C line 24 (column (c), lines 9 through 22); Form 1120 line 29b",
         "authority": [
           "f1120-2024",
@@ -892,7 +921,8 @@
     "outputs": [
       "corp_line29b",
       "corp_sch_c_line9c",
-      "corp_sch_c_line22c"
+      "corp_sch_c_line22c",
+      "corp_sch_c_line21c"
     ]
   },
   {
@@ -1216,39 +1246,6 @@
       "corp_line33",
       "corp_amount_owed",
       "corp_overpayment"
-    ]
-  },
-  {
-    "id": "fed.corp.guard.other_dividends",
-    "version": "1.4.0",
-    "status": "validated",
-    "kind": "guard",
-    "jurisdiction": "US",
-    "years": [
-      2024,
-      2026
-    ],
-    "title": "Schedule C line 21 on Form 1120",
-    "authorities": [
-      "f1120-2024",
-      "f1120-2025",
-      "f1120-2026"
-    ],
-    "inputs": {
-      "corp_has_other_dividends": {
-        "type": "bool",
-        "default": false,
-        "assumption": "No amount on Schedule C line 21",
-        "description": "An amount on Schedule C line 21: the deduction of a public utility for dividends paid on its preferred stock (section 247)"
-      }
-    },
-    "condition": "corp_has_other_dividends",
-    "provision": "Schedule C line 21 (section 247)",
-    "message": "Schedule C line 21 (the public utility deduction for preferred dividends paid) is not computed.",
-    "todo": "13.17",
-    "affects": [
-      "corp_line30",
-      "corp_line31"
     ]
   },
   {

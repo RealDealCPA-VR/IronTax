@@ -416,6 +416,29 @@
         "kind": "worked",
         "derivation": "Form 1120 (2025): line 4 (Schedule C line 23) 80,000 + 40,000 = 120,000; line 11 170,000; line 27 30,000; line 28 140,000. Schedule C line 3 (section 246A(a) and (e)): A Corp 80,000 x 65% = 52,000, reduction 52,000 x 50% = 26,000, capped at the 20,000 allocable interest, so 32,000; B Corp 40,000 x 50% = 20,000, reduction 20,000 x 25% = 5,000, capped at 2,000, so 18,000. Line 3 column (c) 50,000. Line 28 less 50,000 is not a loss, so the Worksheet for Schedule C, Lines 9 and 22 applies: line 3 140,000; line 4 91,000; line 5 32,000 (A Corp); line 8 59,000, zero or more, so 32,000; line 16 80,000; line 17 60,000; line 18 30,000; line 19 18,000 (B Corp); line 21 12,000, zero or more, so 18,000; line 29 50,000. Line 30 140,000 - 50,000 = 90,000; Schedule J line 1a 90,000 x 21% = 18,900."
       }
+    },
+    {
+      "id": "c-corporation-public-utility-preferred-dividends-paid-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "return": "1120",
+      "facts": {
+        "corp_gross_receipts": 300000,
+        "corp_deductions": 220000,
+        "corp_pu_preferred_dividends_paid": 250000
+      },
+      "expect": {
+        "values": {
+          "corp_line28": 80000,
+          "corp_line29b": 32000,
+          "corp_line30": 48000,
+          "corp_line31": 10080
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 1120 (2025): line 11 300,000; line 27 220,000; line 28 80,000. Schedule C line 21 (Instructions for Form 1120: section 247 allows a public utility 40% of the smaller of the dividends paid on its preferred stock, 250,000, or taxable income computed without this deduction, 80,000): 40% x 80,000 = 32,000; line 24 and page 1 line 29b 32,000. Line 30 48,000; Schedule J line 1a 48,000 x 21% = 10,080."
+      }
     }
   ]
 }
