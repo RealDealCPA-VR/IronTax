@@ -171,3 +171,26 @@ def test_roll_forward_assets_and_installment_sales(kb):
     # The desk (acquired after January 19, 2025) took a 100% special allowance.
     assert r["finished"] == [{"kind": "asset", "description": "desk", "reason": "fully deducted in its first year"}]
     assert ny["installment_sales"][0]["prior_payments"] == 20000 and "payments" not in ny["installment_sales"][0]
+
+
+def test_roll_forward_carries_each_rental_and_its_losses(kb):
+    # With 200,000 of wages the special allowance is gone (Form 8582 line 7 over 150,000): the 5,000 loss on the
+    # house is unallowed and carried as prior_unallowed. The cottage (a home) carries its Worksheet 5-1 lines 7a and
+    # 7b. Next year's rents, expenses and days are left to fill in.
+    house = {"description": "House", "type": 1, "fair_rental_days": 365, "personal_use_days": 0, "rents": 10000,
+             "expenses": {"repairs": 15000}, "active_participation": True, "all_at_risk": True,
+             "trade_or_business": False}
+    cottage = {"description": "Cottage", "type": 1, "fair_rental_days": 60, "personal_use_days": 30, "rents": 6000,
+               "expenses": {"mortgage_interest": 6000, "taxes": 3000, "utilities": 1500, "insurance": 900,
+                            "repairs": 600, "depreciation": 4500},
+               "direct_expenses": {"advertising": 300, "commissions": 600}, "trade_or_business": False,
+               "itemizes_deductions": False}
+    r = carryforward.roll_forward({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 200000},
+                                   "rentals": [house, cottage]}, kb)
+    assert r["next_year"]["rentals"] == [
+        {"description": "House", "type": 1, "active_participation": True, "all_at_risk": True,
+         "trade_or_business": False, "prior_unallowed": D("5000")},
+        {"description": "Cottage", "type": 1, "trade_or_business": False, "prior_operating_carryover": D("2900"),
+         "prior_depreciation_carryover": D("3000")}]
+    assert any("Each rental property" in x for x in r["review"])
+    assert "Rental property, House" in carryforward.render_markdown(r)

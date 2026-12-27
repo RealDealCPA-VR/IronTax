@@ -3,8 +3,10 @@
 ``roll_forward(case)`` resolves a return and lists what next year's return needs from it: each carryover the rules
 figured (capital losses, charitable contributions, the QBI and REIT/PTP losses, net operating losses, disallowed
 section 179) under the input
-name next year's rule reads, and each K-1's ending basis and suspended losses (basis, at risk, passive) under the keys
-next year's K-1 takes. A carryover the rules could not figure is listed with what it needs, never dropped.
+name next year's rule reads, each K-1's ending basis and suspended losses (basis, at risk, passive) under the keys
+next year's K-1 takes, and each Schedule E Part I property with its unallowed passive loss (prior_unallowed) and
+Pub. 527 Worksheet 5-1 carryovers (lines 7a and 7b). A carryover the rules could not figure is listed with what it
+needs, never dropped.
 """
 from __future__ import annotations
 
@@ -109,6 +111,37 @@ def _k1s(summary: dict) -> tuple[list[dict], list[dict]]:
     return partnerships, s_corps
 
 
+# The keys of a rental property that describe it rather than one year's amounts.
+RENTAL_KEEP = ("description", "type", "active_participation", "all_at_risk", "trade_or_business",
+               "less_than_30_percent_depreciable", "net_investment_income", "real_estate_professional",
+               "average_stay_7_days_or_less", "significant_personal_services", "material_participation")
+
+
+def _rentals(properties: list, schedule_e: dict) -> tuple[list[dict], list[dict]]:
+    """Next year's rentals (Schedule E Part I) with their carry keys, and what could not be figured: each property
+    keeps its descriptive keys; its unallowed loss (Form 8582) becomes prior_unallowed and its Worksheet 5-1 lines 7a
+    and 7b the operating and depreciation carryovers. Next year's rents, expenses and days are left to fill in."""
+    rows = {r["description"]: r for r in schedule_e.get("rows", [])}
+    out, not_figured = [], []
+    for n, p in enumerate(properties, 1):
+        name = str(p.get("description", f"Property {chr(64 + n)}"))
+        nxt = {k: p[k] for k in RENTAL_KEEP if k in p}
+        nxt.setdefault("description", name)
+        row = rows.get(name)
+        if row is not None and row["type"] != 6 and not row.get("nonpassive") and "unallowed" not in row:
+            not_figured.append({"carryover": f"rental {name}: unallowed passive loss", "into": "prior_unallowed",
+                                "needs": ["Form 8582"]})
+        elif row is not None and row.get("unallowed"):
+            nxt["prior_unallowed"] = row["unallowed"]
+        ws = (row or {}).get("worksheet_5_1") or {}
+        if ws.get("line7a"):
+            nxt["prior_operating_carryover"] = ws["line7a"]
+        if ws.get("line7b"):
+            nxt["prior_depreciation_carryover"] = ws["line7b"]
+        out.append(nxt)
+    return out, not_figured
+
+
 def roll_forward(case: dict, kb: KnowledgeBase | None = None) -> dict[str, Any]:
     """Resolve ``case`` and return {"work_product", "next_year": {tax_year, return, facts, partnership_k1s,
     s_corporation_k1s}, "carried": [...], "not_figured": [...], "review": [...]}."""
@@ -139,6 +172,8 @@ def roll_forward(case: dict, kb: KnowledgeBase | None = None) -> dict[str, Any]:
             next_facts[into] = values[out]
             carried.append({"from": out, "into": into, "value": values[out]})
     partnerships, s_corps = _k1s(wp.schedule_k1 or {})
+    rentals, missing = _rentals(case.get("rentals") or [], wp.schedule_e or {})
+    not_figured += missing
     assets, finished = [], []
     if case.get("assets"):
         status = facts["filing_status"].value if "filing_status" in facts else None
@@ -154,11 +189,15 @@ def roll_forward(case: dict, kb: KnowledgeBase | None = None) -> dict[str, Any]:
     next_year = {"tax_year": year + 1, **({"return": return_type} if return_type != "1040" else {}), "facts": next_facts,
                  **({"partnership_k1s": partnerships} if partnerships else {}),
                  **({"s_corporation_k1s": s_corps} if s_corps else {}),
+                 **({"rentals": rentals} if rentals else {}),
                  **({"assets": assets} if assets else {}),
                  **({"installment_sales": installments} if installments else {})}
     review = list(REVIEW.get(return_type, []))
     if installments:
         review.append("Each installment sale carried forward needs next year's payments (principal received).")
+    if rentals:
+        review.append("Each rental property carried forward needs next year's rents, expenses and days (and "
+                      "itemizes_deductions when Pub. 527 Worksheet 5-1 applies).")
     return {"work_product": wp, "next_year": next_year, "carried": carried, "not_figured": not_figured,
             "finished": finished, "review": review}
 
@@ -176,6 +215,9 @@ def render_markdown(result: dict) -> str:
             name = k1.get("partnership") or k1.get("corporation")
             rest = ", ".join(f"{k} {v}" for k, v in to_jsonable(k1).items() if k not in ("partnership", "corporation"))
             lines.append(f"\n**{label}, {name}:** {rest}")
+    for r in ny.get("rentals", []):
+        rest = ", ".join(f"{k} {v}" for k, v in to_jsonable(r).items() if k not in ("description", "type"))
+        lines.append(f"\n**Rental property, {r['description']}:** type {r.get('type')}" + (f", {rest}" if rest else ""))
     for key, label in (("assets", "Assets depreciated next year"), ("installment_sales", "Installment sales still due")):
         for item in ny.get(key, []):
             lines.append(f"\n**{label}:** {item.get('description', '')}"
