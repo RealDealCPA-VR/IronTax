@@ -3480,5 +3480,102 @@
       "If the amount on item 17 is more than the value of the property subject to claims, enter the greater of: • The value of the property subject to claims, or • The amount actually paid at the time the return is filed. In no event should you enter more on item 18 than the amount on item 17.",
       "The applicable exclusion amount is the sum of the basic exclusion amount for the year of death, any DSUE amount received from a predeceased spouse, if applicable, and any Restored Exclusion Amount."
     ]
+  },
+  {
+    "id": "f990t-2025",
+    "citation": "Form 990-T (2025)",
+    "title": "Exempt organization business income tax: Parts I-III (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f990t-2025",
+    "locator": "Part I lines 1-11; Part II lines 1-7; Part III lines 1e-10",
+    "verification": "verified",
+    "excerpts": [
+      "1 Total of unrelated business taxable income computed from all unrelated trades or businesses (see instructions)",
+      "4 Charitable contributions (see instructions for limitation rules)",
+      "5 Total unrelated business taxable income before net operating losses. Subtract line 4 from line 3",
+      "6 Deduction for net operating loss. See instructions",
+      "Subtract line 6 from line 5",
+      "8 Specific deduction (generally $1,000, but see instructions for exceptions)",
+      "9 Trusts. Section 199A deduction. See instructions",
+      "10 Total deductions. Add lines 8 and 9",
+      "11 Unrelated business taxable income. Subtract line 10 from line 7. If line 10 is greater than line 7, enter zero",
+      "1 Organizations taxable as corporations. Multiply Part I, line 11, by 21% (0.21)",
+      "2 Trusts taxable at trust rates. See instructions for tax computation.",
+      "7 Total. Add lines 3 through 6 to line 1 or 2, whichever applies",
+      "e Total credits. Add lines 1a through 1d",
+      "2 Subtract line 1e from Part II, line 7",
+      "f Total amounts due. Add lines 3a through 3e",
+      "4 Total tax. Add lines 2 and 3f",
+      "8 Estimated tax penalty (see instructions). Check if Form 2220 is attached",
+      "9 Tax due. If line 7 is smaller than the total of lines 4, 5a, 5b, and 8, enter amount owed",
+      "10 Overpayment. If line 7 is larger than the total of lines 4, 5a, 5b, and 8, enter amount overpaid"
+    ]
+  },
+  {
+    "id": "f990tsa-2025",
+    "citation": "Schedule A (Form 990-T) (2025)",
+    "title": "Unrelated business taxable income from one unrelated trade or business (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f990tsa-2025",
+    "locator": "Part I line 13; Part II lines 15-18",
+    "verification": "verified",
+    "excerpts": [
+      "Part I Unrelated Trade or Business Income (A) Income (B) Expenses (C) Net",
+      "13 Total. Combine lines 3 through 12",
+      "15 Total deductions. Add lines 1 through 14",
+      "16 Unrelated business income before net operating loss deduction. Subtract line 15 from Part I, line 13, column (C)",
+      "17 Deduction for net operating loss. See instructions",
+      "18 Unrelated business taxable income. Subtract line 17 from line 16"
+    ]
+  },
+  {
+    "id": "i990-2025",
+    "citation": "Instructions for Form 990 (2025)",
+    "title": "Who must file Form 990, 990-EZ or 990-N; the gross receipts test (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i990-2025",
+    "locator": "General Instructions Section A. Who Must File; Appendix B",
+    "verification": "verified",
+    "excerpts": [
+      "Form 990 must be filed by an organization exempt from income tax under section 501(a) (including an organization that hasn’t applied for recognition of exemption) if it has either (1) gross receipts greater than or equal to $200,000, or (2) total assets greater than or equal to $500,000 at the end of the tax year",
+      "If an organization normally has gross receipts of $50,000 or less, it must submit Form 990-N, if it chooses not to file Form 990 or 990-EZ",
+      "If an organization has gross receipts less than $200,000 and total assets at the end of the tax year less than $500,000, it can choose to file Form 990-EZ",
+      "Gross receipts are the total amounts the organization received from all sources during its annual tax year (including short years) without subtracting any costs or expenses",
+      "An organization’s gross receipts are considered to be normally $50,000 or less if the organization is: 1. Up to a year old and has received, or donors have pledged to give, $75,000 or less during its first tax year; 2. Between 1 and 3 years old and averaged $60,000 or less in gross receipts during each of its first 2 tax years; or 3. Three years old or more and averaged $50,000 or less in gross receipts for the immediately preceding 3 tax years (including the year for which the return would be filed)",
+      "Organizations that have $1,000 or more for the tax year of total gross income from all unrelated trades or businesses must file Form 990-T"
+    ]
+  },
+  {
+    "id": "i990t-2025",
+    "citation": "Instructions for Form 990-T (2025)",
+    "title": "Unrelated business taxable income, the charitable contribution limits, the specific deduction and the tax (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i990t-2025",
+    "locator": "Who Must File; Part I lines 1, 4, 6 and 8; Part II lines 1-2; Schedule A Part II line 17; Appendix B",
+    "verification": "verified",
+    "excerpts": [
+      "if it has gross income of Instructions for Form 990-T (2025) $1,000 or more from a regularly conducted unrelated trade or business",
+      "Line 1. Enter the sum of the positive amounts from all Schedules A (Form 990-T), Part II, line 18.",
+      "Line 6. Enter the smaller of (a) the amount of net operating loss (NOL) arising in tax years beginning before January 1, 2018, or (b) the amount shown on Part I, line 1.",
+      "Line 8. A specific deduction of $1,000 is allowed except for computing the NOL and the net operating loss deduction under section 172.",
+      "Only one specific deduction may be taken, regardless of the number of unrelated businesses conducted.",
+      "Line 1. Multiply Part I, line 11, by 21% (0.21).",
+      "Most trusts figure the tax on the UBTI amount on Part I, line 11, using the Tax Rate Schedule for Trusts, below.",
+      "Tax Rate Schedule for Trusts If the amount on Part II, line 2, is: Over— $0 3,150 11,450 15,650 But not over— $3,150 11,450 15,650 ----- Tax is: Of the amount over— 10% $315 + 24% 2,307 + 35% 3,777 + 37% $0 3,150 11,450 15,650",
+      "The Tax Cuts and Jobs Act also amended section 172(a)(2) to limit the allowable NOL 27 deduction to 80% of taxable income (calculated as described in section 172(a)(2)).",
+      "Enter on Schedule A (Form 990-T), Part II, line 17, the NOL carryover from other tax years attributable to that trade or business, but don’t enter more than the amount shown on Schedule A (Form 990-T), Part II, line 16.",
+      "Corporations. The total amount claimed normally can’t be more than 10% of UBTI figured without regard to the following.",
+      "In figuring the charitable contributions deduction, if the corporation has an NOL carryover to the tax year, the 10% limit is applied using the taxable income after taking into account any deduction for the NOL.",
+      "1. For contributions to organizations described in Instructions for Form 990-T (2025) section 170(b)(1)(A), the amount claimed may not be more than 50% of the UBTI figured without this deduction; and 2. For contributions to other organizations, the amount claimed may not be more than the smaller of: a. 30% of UBTI figured without this deduction; or b. The amount by which 50% of the UBTI is more than the contributions allowed in (1) above.",
+      "An increased limitation may be available for cash contributions under section 170(b)(1)(G)."
+    ]
   }
 ]

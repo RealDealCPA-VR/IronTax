@@ -1,0 +1,124 @@
+"""Exempt organizations (TODO 13.12): Form 990-T with separate unrelated trades, and the Form 990-series choice."""
+import re
+from decimal import Decimal
+from pathlib import Path
+
+import pytest
+
+from irontax.expr import bracket_tax
+from irontax.knowledge import load_knowledge
+from irontax.pipeline import resolve
+
+ROOT = Path(__file__).resolve().parents[1]
+KB = load_knowledge()
+
+
+def run(year=2025, trades=None, **facts):
+    case = {"tax_year": year, "return": "990T", "facts": facts}
+    if trades is not None:
+        case["unrelated_trades"] = trades
+    return resolve(case, KB)
+
+
+def value(wp, name):
+    c = {x.name: x for x in wp.conclusions}.get(name)
+    v = c.value if c else wp.calculation["values"][name]
+    return v if isinstance(v, (bool, str)) else Decimal(str(v))
+
+
+def refused(wp, name):
+    return name in wp.calculation["abstained"]
+
+
+def test_trust_rate_schedule_matches_the_instructions():
+    sched = KB.registry.rules["fed.eo.form_990t"].params["trust_rate_schedule"].by_year
+    for year in (2025, 2026):
+        text = " ".join((ROOT / f"src/irontax/knowledge/sources/irs-i990t-{year}{'-draft' if year == 2026 else ''}.txt")
+                        .read_text(encoding="utf-8").split())
+        table = re.search(r"Tax Rate Schedule for Trusts If the amount on Part II, line 2, is: Over— \$0 ([\d,]+) ([\d,]+) ([\d,]+)"
+                          r".*?10% \$([\d,]+) \+ 24% ([\d,]+) \+ 35% ([\d,]+) \+ 37%", text)
+        overs = [int(table.group(i).replace(",", "")) for i in (1, 2, 3)]
+        assert [b["over"] for b in sched[year][1:]] == overs
+        assert [int(bracket_tax(Decimal(o), sched[year])) for o in overs] == [int(table.group(i).replace(",", "")) for i in (4, 5, 6)]
+    assert KB.registry.rules["fed.fid.tax"].params["rate_schedule"].by_year[2024] == sched[2024]
+
+
+def test_separate_trades_losses_do_not_offset():
+    wp = run(trades=[{"activity": "Gift shop", "income": 150000, "expenses": 40000, "deductions": 30000, "nol_carryover": 50000},
+                     {"activity": "Parking", "income": 20000, "expenses": 5000, "deductions": 25000}],
+             eo_org_type="corporation", eo_payments=5000)
+    rows = {r["activity"]: r for r in wp.unrelated_trades}
+    assert rows["Gift shop"]["ut_line17"] == 50000 and rows["Parking"]["ut_line18"] == -10000
+    assert value(wp, "eo_line1") == 30000 and value(wp, "eo_tax") == 6090 and value(wp, "eo_p3_line9") == 1090
+    assert value(wp, "eo_990t_required") is True
+    assert "Schedules A (Form 990-T)" in wp.to_markdown()
+
+
+def test_nol_limited_to_80_percent_of_the_trade():
+    wp = run(trades=[{"activity": "Shop", "income": 100000, "nol_carryover": 90000}], eo_org_type="corporation")
+    assert wp.unrelated_trades[0]["ut_line17"] == 80000 and value(wp, "eo_line11") == 19000
+
+
+def test_pre_2018_nol_and_small_income():
+    wp = run(year=2024, eo_org_type="corporation", eo_ubti_trades=5000, eo_gross_income=800, eo_nol_pre2018=7000)
+    assert value(wp, "eo_line6") == 5000 and value(wp, "eo_line11") == 0 and value(wp, "eo_tax") == 0
+    assert value(wp, "eo_990t_required") is False
+
+
+def test_trust_contribution_limits_and_rates():
+    wp = run(year=2026, trades=[{"activity": "Rental", "income": 60000, "deductions": 10000}], eo_org_type="trust",
+             eo_contributions=30000, eo_contributions_other=10000)
+    assert value(wp, "eo_line4") == 25000 and value(wp, "eo_tax") == 6811
+    other_only = run(year=2025, eo_org_type="trust", eo_ubti_trades=50000, eo_gross_income=60000,
+                     eo_contributions=5000, eo_contributions_other=20000)
+    assert value(other_only, "eo_line4") == 5000 + 15000   # 30% of 50,000, within 50% less the 5,000
+
+
+def test_corporation_ten_percent_limit():
+    wp = run(year=2024, eo_org_type="corporation", eo_ubti_trades=40000, eo_gross_income=90000, eo_contributions=10000)
+    assert value(wp, "eo_line4") == 4000 and value(wp, "eo_tax") == 7350
+
+
+@pytest.mark.parametrize("year, facts, target", [
+    (2025, {"eo_org_type": "corporation", "eo_contributions": 100, "eo_nol_post2017": 10}, "eo_line4"),
+    (2026, {"eo_org_type": "corporation", "eo_contributions": 100}, "eo_line4"),
+    (2024, {"eo_org_type": "trust", "eo_contributions": 100}, "eo_line4"),
+    (2025, {"eo_org_type": "corporation", "eo_nol_pre2018": 100, "eo_nol_post2017": 10}, "eo_line6"),
+    (2025, {"eo_org_type": "trust", "eo_trust_schedule_d": True}, "eo_tax"),
+    (2025, {"eo_org_type": "corporation", "eo_trust_199a": 100}, "eo_line10"),
+    (2025, {"eo_org_type": "corporation", "eo_credits": 1e9}, "eo_p3_line2"),
+])
+def test_refusals(year, facts, target):
+    wp = run(year=year, eo_ubti_trades=20000, eo_gross_income=30000, **facts)
+    assert refused(wp, target)
+
+
+@pytest.mark.parametrize("case, message", [
+    ({"unrelated_trades": [{"activity": "Shop", "income": 1, "rent": 2}]}, "unknown keys"),
+    ({"unrelated_trades": [{"income": 1}]}, "activity"),
+    ({"unrelated_trades": [{"activity": "Shop", "income": 1}], "facts": {"eo_ubti_trades": 1}}, "figured from"),
+])
+def test_trade_list_refusals(case, message):
+    with pytest.raises(ValueError, match=message):
+        resolve({"tax_year": 2025, "return": "990T", **case}, KB)
+    with pytest.raises(ValueError, match="990T"):
+        resolve({"tax_year": 2025, "unrelated_trades": [{"activity": "Shop", "income": 1}], "facts": {}}, KB)
+
+
+@pytest.mark.parametrize("facts, form", [
+    ({"eo_gross_receipts": 30000, "eo_total_assets": 20000, "eo_age": "3_or_more",
+      "eo_receipts_prior_1": 55000, "eo_receipts_prior_2": 60000}, "990-N"),
+    ({"eo_gross_receipts": 70000, "eo_total_assets": 10000, "eo_age": "under_1", "eo_first_year_received": 75000}, "990-N"),
+    ({"eo_gross_receipts": 70000, "eo_total_assets": 10000, "eo_age": "1_to_3", "eo_first_two_years_receipts": 130000}, "990-EZ"),
+    ({"eo_gross_receipts": 30000, "eo_total_assets": 500000, "eo_age": "3_or_more",
+      "eo_receipts_prior_1": 0, "eo_receipts_prior_2": 0}, "990"),
+])
+def test_990_series(facts, form):
+    wp = run(year=2024, **facts)
+    assert value(wp, "eo_990_series_return") == form
+    assert "eo_tax" not in wp.calculation["values"]
+
+
+def test_guard():
+    wp = run(eo_org_type="corporation", eo_ubti_trades=1, eo_gross_income=1, eo_other_situation=True)
+    assert [g["rule"] for g in wp.calculation["guards_fired"]] == ["fed.eo.guard.other"]

@@ -437,10 +437,33 @@
     {
       "tax_type": "Exempt organizations",
       "returns": "Form 990 series, Form 990-T",
+      "computed": [
+        {
+          "form": "Form 990-T unrelated business income tax: each unrelated trade's UBTI with its post-2017 NOL (Schedule A), the charitable deduction, pre-2018 NOLs, the specific deduction, the 21% corporate rate or the trust rate schedule, total tax, payments and the filing requirement",
+          "rules": [
+            "fed.eo.schedule_a",
+            "fed.eo.form_990t"
+          ]
+        },
+        {
+          "form": "Which annual return an exempt organization files: Form 990, 990-EZ or 990-N (the $200,000 / $500,000 thresholds and the normally-$50,000 gross receipts test)",
+          "rules": [
+            "fed.eo.form_990_series"
+          ]
+        }
+      ],
+      "guarded": [
+        {
+          "form": "Private foundations, supporting and sponsoring organizations, consolidated returns, multiple specific deductions, the section 170(b)(1)(G) cash limit and section 965/1062 amounts",
+          "guards": [
+            "fed.eo.guard.other"
+          ]
+        }
+      ],
       "out_of_scope": [
         {
-          "form": "Form 990-T unrelated business income tax and the Form 990-series filing threshold",
-          "todo": "13.12"
+          "form": "What 13.12 refuses or takes as stated: charitable contributions with an NOL carryover, a 2024 trust's contribution limit, pre-2018 NOLs alongside post-2017 carryovers, Schedule D (Form 1041) rates for a trust, the proxy tax, the Schedule A Parts III-X detail, Form 990-PF and the excise taxes on private foundations",
+          "todo": "13.24"
         }
       ]
     },

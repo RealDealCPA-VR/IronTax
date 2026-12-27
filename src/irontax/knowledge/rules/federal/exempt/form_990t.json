@@ -1,0 +1,665 @@
+[
+  {
+    "id": "fed.eo.schedule_a",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Unrelated business taxable income of one unrelated trade or business (Schedule A (Form 990-T))",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f990tsa-2024",
+      "f990tsa-2025",
+      "f990tsa-2026",
+      "p598",
+      "i990t-2025",
+      "i990t-2026",
+      "irc-172-a"
+    ],
+    "forms": [
+      "Schedule A (Form 990-T) Part I line 13",
+      "Schedule A (Form 990-T) Part II lines 15-18"
+    ],
+    "notes": "A case's `unrelated_trades` list (irontax.ubit) runs this rule once per separate unrelated trade or business. Each trade's income, expenses and deductions are the preparer's totals of Schedule A Parts I-II (with Parts III-X behind them). The NOL deduction is the trade's own post-2017 carryover, limited to its line 16 and to 80% of it (section 172(a)(2)); a trade with a loss gives no deduction. Pre-2018 NOLs are deducted on Form 990-T Part I line 6, not here.",
+    "inputs": {
+      "ut_income": {
+        "type": "money",
+        "description": "Schedule A (Form 990-T) Part I line 13 column (A): the trade's income"
+      },
+      "ut_expenses": {
+        "type": "money",
+        "description": "Schedule A (Form 990-T) Part I line 13 column (B): expenses directly connected (rent, debt-financed, controlled-organization, exploited-activity and advertising parts)",
+        "default": 0,
+        "assumption": "No Part I column (B) expenses"
+      },
+      "ut_deductions": {
+        "type": "money",
+        "description": "Schedule A (Form 990-T) Part II line 15: deductions not taken elsewhere",
+        "default": 0,
+        "assumption": "No Part II deductions"
+      },
+      "ut_nol_carryover": {
+        "type": "money",
+        "description": "Post-2017 NOL carryover available to this trade (Form 990-T Part IV line 5)",
+        "default": 0,
+        "assumption": "No post-2017 NOL carryover"
+      }
+    },
+    "steps": [
+      {
+        "name": "ut_line13c",
+        "expr": "ut_income - ut_expenses",
+        "line": "Schedule A Part I line 13 column (C)",
+        "authority": [
+          "f990tsa-2024",
+          "f990tsa-2025",
+          "f990tsa-2026"
+        ]
+      },
+      {
+        "name": "ut_line16",
+        "expr": "ut_line13c - ut_deductions",
+        "line": "Schedule A Part II line 16",
+        "authority": [
+          "f990tsa-2024",
+          "f990tsa-2025",
+          "f990tsa-2026"
+        ]
+      },
+      {
+        "name": "ut_line17",
+        "expr": "0 if ut_line16 <= 0 else min(ut_nol_carryover, round_cents(ut_line16 * 0.80))",
+        "line": "Schedule A Part II line 17 (not more than line 16, and 80% of it)",
+        "authority": [
+          "p598",
+          "i990t-2025",
+          "i990t-2026",
+          "irc-172-a"
+        ]
+      },
+      {
+        "name": "ut_line18",
+        "expr": "ut_line16 - ut_line17",
+        "line": "Schedule A Part II line 18",
+        "authority": [
+          "f990tsa-2024",
+          "f990tsa-2025",
+          "f990tsa-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "ut_line13c",
+      "ut_line16",
+      "ut_line17",
+      "ut_line18"
+    ]
+  },
+  {
+    "id": "fed.eo.form_990t",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Exempt organization business income tax (Form 990-T Parts I-III)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f990t-2024",
+      "f990t-2025",
+      "f990t-2026",
+      "p598",
+      "i990t-2025",
+      "i990t-2026",
+      "rp-2023-34-3.01-t5",
+      "rp-2025-32-4.01-t5",
+      "irc-172-a"
+    ],
+    "forms": [
+      "Form 990-T Part I lines 1-11",
+      "Form 990-T Part II lines 1-7",
+      "Form 990-T Part III lines 1e-10"
+    ],
+    "notes": "Part I line 1 is the sum of the positive Schedule A line 18 amounts (from the case's `unrelated_trades`, or stated). The charitable deduction is limited to 10% of UBTI for a corporation and to the 50%/30% limits for a trust, both figured on line 3; it is refused with an NOL carryover (the limit is circular), for a 2026 corporation (the 2026 draft instructions state the 10% limit, while the 2026 Form 1120 instructions add a 1% floor: refused until the final 990-T instructions) and for a 2024 trust (the 2024 Instructions for Form 990-T could not be read as text). Pre-2018 NOLs (line 6) are refused alongside post-2017 carryovers (the 80% limit depends on the pre-2018 deduction). A corporation pays 21% of line 11; a trust uses the Tax Rate Schedule for Trusts (Schedule D (Form 1041) rates are refused). Proxy tax, other taxes, credits, other amounts due, payments and the penalty are stated totals.",
+    "params": {
+      "trust_rate_schedule": {
+        "authority": [
+          "rp-2023-34-3.01-t5",
+          "i990t-2025",
+          "i990t-2026",
+          "rp-2025-32-4.01-t5"
+        ],
+        "by_year": {
+          "2024": [
+            {
+              "over": 0,
+              "rate": 0.1
+            },
+            {
+              "over": 3100,
+              "rate": 0.24
+            },
+            {
+              "over": 11150,
+              "rate": 0.35
+            },
+            {
+              "over": 15200,
+              "rate": 0.37
+            }
+          ],
+          "2025": [
+            {
+              "over": 0,
+              "rate": 0.1
+            },
+            {
+              "over": 3150,
+              "rate": 0.24
+            },
+            {
+              "over": 11450,
+              "rate": 0.35
+            },
+            {
+              "over": 15650,
+              "rate": 0.37
+            }
+          ],
+          "2026": [
+            {
+              "over": 0,
+              "rate": 0.1
+            },
+            {
+              "over": 3300,
+              "rate": 0.24
+            },
+            {
+              "over": 11700,
+              "rate": 0.35
+            },
+            {
+              "over": 16000,
+              "rate": 0.37
+            }
+          ]
+        }
+      },
+      "specific_deduction": {
+        "authority": [
+          "p598",
+          "i990t-2025",
+          "i990t-2026",
+          "f990t-2024",
+          "f990t-2025",
+          "f990t-2026"
+        ],
+        "by_year": {
+          "2024": 1000,
+          "2025": 1000,
+          "2026": 1000
+        }
+      },
+      "corp_limit_figured": {
+        "authority": [
+          "p598",
+          "i990t-2025",
+          "i990t-2026",
+          "i1120-2026"
+        ],
+        "by_year": {
+          "2024": 1,
+          "2025": 1,
+          "2026": 0
+        }
+      },
+      "trust_limit_figured": {
+        "authority": [
+          "p598",
+          "i990t-2025",
+          "i990t-2026"
+        ],
+        "by_year": {
+          "2024": 0,
+          "2025": 1,
+          "2026": 1
+        }
+      },
+      "filing_threshold": {
+        "authority": [
+          "p598",
+          "i990t-2025",
+          "i990t-2026",
+          "i990-2024",
+          "i990-2025",
+          "i990-2026"
+        ],
+        "by_year": {
+          "2024": 1000,
+          "2025": 1000,
+          "2026": 1000
+        }
+      }
+    },
+    "inputs": {
+      "eo_org_type": {
+        "type": "enum",
+        "values": [
+          "corporation",
+          "trust"
+        ],
+        "description": "Form 990-T item G: taxable as a corporation (a 501(c) corporation) or at trust rates (a 501(c) trust, 401(a) trust or other trust)"
+      },
+      "eo_ubti_trades": {
+        "type": "money",
+        "description": "Form 990-T Part I line 1: the sum of the positive Schedule A (Form 990-T) line 18 amounts"
+      },
+      "eo_gross_income": {
+        "type": "money",
+        "description": "Gross income from all unrelated trades or businesses (gross receipts less cost of goods sold)"
+      },
+      "eo_contributions": {
+        "type": "money",
+        "description": "Part I line 4: charitable contributions paid in the year plus carryovers (for a trust: those to organizations described in section 170(b)(1)(A))",
+        "default": 0,
+        "assumption": "No charitable contributions"
+      },
+      "eo_contributions_other": {
+        "type": "money",
+        "description": "Part I line 4, trusts: contributions to other organizations (the 30% limit)",
+        "default": 0,
+        "assumption": "No contributions to other organizations"
+      },
+      "eo_nol_pre2018": {
+        "type": "money",
+        "description": "Form 990-T Part IV line 4: available pre-2018 NOL carryovers",
+        "default": 0,
+        "assumption": "No pre-2018 NOL carryover"
+      },
+      "eo_nol_post2017": {
+        "type": "money",
+        "description": "Form 990-T Part IV line 5: available post-2017 NOL carryovers, all trades",
+        "default": 0,
+        "assumption": "No post-2017 NOL carryover"
+      },
+      "eo_trust_199a": {
+        "type": "money",
+        "description": "Part I line 9: a trust's section 199A deduction (Form 8995 or 8995-A), as figured",
+        "default": 0,
+        "assumption": "No section 199A deduction"
+      },
+      "eo_trust_schedule_d": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The trust does not figure its tax on Schedule D (Form 1041)",
+        "description": "A trust with net capital gain or qualified dividends that figures its tax on Schedule D (Form 1041)"
+      },
+      "eo_proxy_tax": {
+        "type": "money",
+        "description": "Part II line 3: proxy tax under section 6033(e)(2), as figured",
+        "default": 0,
+        "assumption": "No proxy tax"
+      },
+      "eo_other_taxes": {
+        "type": "money",
+        "description": "Part II lines 4a-6: Form 4255, other tax amounts, alternative minimum tax and the tax on noncompliant facility income",
+        "default": 0,
+        "assumption": "No other taxes"
+      },
+      "eo_credits": {
+        "type": "money",
+        "description": "Part III line 1e: total credits (lines 1a-1d)",
+        "default": 0,
+        "assumption": "No credits"
+      },
+      "eo_other_amounts_due": {
+        "type": "money",
+        "description": "Part III line 3f: total amounts due (lines 3a-3e)",
+        "default": 0,
+        "assumption": "No other amounts due"
+      },
+      "eo_payments": {
+        "type": "money",
+        "description": "Part III lines 6a-6j: payments and credits (overpayment credited, estimated tax, Form 8868 deposit, withholding and the rest)",
+        "default": 0,
+        "assumption": "No payments"
+      },
+      "eo_penalty": {
+        "type": "money",
+        "description": "Part III line 8: estimated tax penalty (Form 2220)",
+        "default": 0,
+        "assumption": "No estimated tax penalty"
+      }
+    },
+    "steps": [
+      {
+        "name": "eo_line1",
+        "expr": "eo_ubti_trades",
+        "line": "Form 990-T Part I lines 1 and 3",
+        "authority": [
+          "f990t-2024",
+          "f990t-2025",
+          "f990t-2026",
+          "p598",
+          "i990t-2025",
+          "i990t-2026"
+        ]
+      },
+      {
+        "name": "eo_line4",
+        "expr": "0 if eo_contributions + eo_contributions_other == 0 else unsupported('charitable contributions with an NOL carryover are not figured: the contribution limit uses UBTI after the NOL deduction, which in turn depends on the contributions (TODO 13.24)') if eo_nol_pre2018 + eo_nol_post2017 > 0 else ((unsupported('the 2026 corporate charitable limit is refused until the final 2026 Instructions for Form 990-T: the draft states the 10% limit, while the 2026 Form 1120 instructions add a 1% floor (TODO 12.19)') if corp_limit_figured == 0 else min(eo_contributions + eo_contributions_other, round_cents(max(0, eo_line1) * 0.10))) if eo_org_type == 'corporation' else (unsupported('the 2024 trust charitable limit is not figured: the 2024 Instructions for Form 990-T could not be read as text (TODO 13.24)') if trust_limit_figured == 0 else min(eo_contributions, round_cents(max(0, eo_line1) * 0.50)) + min(eo_contributions_other, round_cents(max(0, eo_line1) * 0.30), max(0, round_cents(max(0, eo_line1) * 0.50) - min(eo_contributions, round_cents(max(0, eo_line1) * 0.50))))))",
+        "line": "Form 990-T Part I line 4 (corporations 10% of UBTI; trusts 50% and 30%)",
+        "authority": [
+          "p598",
+          "i990t-2025",
+          "i990t-2026",
+          "f990t-2024",
+          "f990t-2025",
+          "f990t-2026"
+        ]
+      },
+      {
+        "name": "eo_line5",
+        "expr": "eo_line1 - eo_line4",
+        "line": "Form 990-T Part I line 5",
+        "authority": [
+          "f990t-2024",
+          "f990t-2025",
+          "f990t-2026"
+        ]
+      },
+      {
+        "name": "eo_line6",
+        "expr": "0 if eo_nol_pre2018 == 0 else (unsupported('pre-2018 NOLs with post-2017 NOL carryovers are not figured: the 80% limit on the post-2017 deduction depends on the pre-2018 deduction (TODO 13.24)') if eo_nol_post2017 > 0 else min(eo_nol_pre2018, max(0, eo_line1)))",
+        "line": "Form 990-T Part I line 6 (the smaller of the pre-2018 NOL or line 1)",
+        "authority": [
+          "p598",
+          "i990t-2025",
+          "i990t-2026",
+          "f990t-2024",
+          "f990t-2025",
+          "f990t-2026"
+        ]
+      },
+      {
+        "name": "eo_line7",
+        "expr": "eo_line5 - eo_line6",
+        "line": "Form 990-T Part I line 7",
+        "authority": [
+          "f990t-2024",
+          "f990t-2025",
+          "f990t-2026"
+        ]
+      },
+      {
+        "name": "eo_line10",
+        "expr": "specific_deduction + (eo_trust_199a if eo_org_type == 'trust' else (unsupported('the section 199A deduction on line 9 is for trusts') if eo_trust_199a > 0 else 0))",
+        "line": "Form 990-T Part I lines 8-10 (specific deduction of $1,000; a trust's section 199A deduction)",
+        "authority": [
+          "p598",
+          "i990t-2025",
+          "i990t-2026",
+          "f990t-2024",
+          "f990t-2025",
+          "f990t-2026"
+        ]
+      },
+      {
+        "name": "eo_line11",
+        "expr": "max(0, eo_line7 - eo_line10)",
+        "line": "Form 990-T Part I line 11",
+        "authority": [
+          "f990t-2024",
+          "f990t-2025",
+          "f990t-2026"
+        ]
+      },
+      {
+        "name": "eo_tax",
+        "expr": "round_cents(eo_line11 * 0.21) if eo_org_type == 'corporation' else (unsupported('a trust that figures its tax on Schedule D (Form 1041) is not figured (TODO 13.24)') if eo_trust_schedule_d else round_cents(bracket_tax(eo_line11, trust_rate_schedule)))",
+        "line": "Form 990-T Part II line 1 (21%) or line 2 (Tax Rate Schedule for Trusts)",
+        "authority": [
+          "f990t-2024",
+          "f990t-2025",
+          "f990t-2026",
+          "p598",
+          "i990t-2025",
+          "i990t-2026",
+          "rp-2023-34-3.01-t5",
+          "rp-2025-32-4.01-t5"
+        ]
+      },
+      {
+        "name": "eo_p2_line7",
+        "expr": "eo_tax + eo_proxy_tax + eo_other_taxes",
+        "line": "Form 990-T Part II line 7",
+        "authority": [
+          "f990t-2024",
+          "f990t-2025",
+          "f990t-2026"
+        ]
+      },
+      {
+        "name": "eo_p3_line2",
+        "expr": "unsupported('credits larger than the tax on Part II line 7: figure each credit limit on its form') if eo_credits > eo_p2_line7 else eo_p2_line7 - eo_credits",
+        "line": "Form 990-T Part III line 2",
+        "authority": [
+          "f990t-2024",
+          "f990t-2025",
+          "f990t-2026"
+        ]
+      },
+      {
+        "name": "eo_p3_line4",
+        "expr": "eo_p3_line2 + eo_other_amounts_due",
+        "line": "Form 990-T Part III line 4 (total tax)",
+        "authority": [
+          "f990t-2024",
+          "f990t-2025",
+          "f990t-2026"
+        ]
+      },
+      {
+        "name": "eo_p3_line9",
+        "expr": "max(0, eo_p3_line4 + eo_penalty - eo_payments)",
+        "line": "Form 990-T Part III line 9 (tax due)",
+        "authority": [
+          "f990t-2024",
+          "f990t-2025",
+          "f990t-2026"
+        ]
+      },
+      {
+        "name": "eo_p3_line10",
+        "expr": "max(0, eo_payments - eo_p3_line4 - eo_penalty)",
+        "line": "Form 990-T Part III line 10 (overpayment)",
+        "authority": [
+          "f990t-2024",
+          "f990t-2025",
+          "f990t-2026"
+        ]
+      },
+      {
+        "name": "eo_990t_required",
+        "expr": "eo_gross_income >= filing_threshold",
+        "line": "Form 990-T filing requirement: gross income of $1,000 or more from unrelated trades or businesses",
+        "authority": [
+          "p598",
+          "i990t-2025",
+          "i990t-2026",
+          "i990-2024",
+          "i990-2025",
+          "i990-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "eo_line1",
+      "eo_line4",
+      "eo_line5",
+      "eo_line6",
+      "eo_line7",
+      "eo_line10",
+      "eo_line11",
+      "eo_tax",
+      "eo_p2_line7",
+      "eo_p3_line2",
+      "eo_p3_line4",
+      "eo_p3_line9",
+      "eo_p3_line10",
+      "eo_990t_required"
+    ]
+  },
+  {
+    "id": "fed.eo.form_990_series",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Which annual return an exempt organization files: Form 990, 990-EZ or 990-N",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "i990-2024",
+      "i990-2025",
+      "i990-2026"
+    ],
+    "forms": [
+      "Instructions for Form 990, General Instructions Section A and Appendix B"
+    ],
+    "notes": "For a section 501(a) organization that is not a private foundation (or another organization the guard names): Form 990 is required with gross receipts of $200,000 or more or total assets of $500,000 or more at year end; otherwise Form 990-EZ may be filed, and an organization whose gross receipts are normally $50,000 or less may submit Form 990-N instead (Appendix B's test by age). The output names the shortest return the organization may use; it may always file a longer one.",
+    "params": {
+      "form_990_receipts": {
+        "authority": [
+          "i990-2024",
+          "i990-2025",
+          "i990-2026"
+        ],
+        "by_year": {
+          "2024": 200000,
+          "2025": 200000,
+          "2026": 200000
+        }
+      },
+      "form_990_assets": {
+        "authority": [
+          "i990-2024",
+          "i990-2025",
+          "i990-2026"
+        ],
+        "by_year": {
+          "2024": 500000,
+          "2025": 500000,
+          "2026": 500000
+        }
+      }
+    },
+    "inputs": {
+      "eo_gross_receipts": {
+        "type": "money",
+        "description": "Gross receipts for the tax year: the total received from all sources without subtracting costs or expenses (Instructions for Form 990, Appendix B)"
+      },
+      "eo_total_assets": {
+        "type": "money",
+        "description": "Total assets at the end of the tax year"
+      },
+      "eo_age": {
+        "type": "enum",
+        "values": [
+          "under_1",
+          "1_to_3",
+          "3_or_more"
+        ],
+        "description": "How old the organization is: up to a year, between 1 and 3 years, or 3 years or more"
+      },
+      "eo_first_year_received": {
+        "type": "money",
+        "description": "Up to a year old: the amount received, or pledged by donors, in its first tax year"
+      },
+      "eo_first_two_years_receipts": {
+        "type": "money",
+        "description": "Between 1 and 3 years old: gross receipts of its first 2 tax years, together"
+      },
+      "eo_receipts_prior_1": {
+        "type": "money",
+        "description": "3 years old or more: gross receipts of the preceding tax year"
+      },
+      "eo_receipts_prior_2": {
+        "type": "money",
+        "description": "3 years old or more: gross receipts of the tax year before that"
+      }
+    },
+    "steps": [
+      {
+        "name": "eo_normally_50000",
+        "expr": "eo_first_year_received <= 75000 if eo_age == 'under_1' else (eo_first_two_years_receipts / 2 <= 60000 if eo_age == '1_to_3' else (eo_gross_receipts + eo_receipts_prior_1 + eo_receipts_prior_2) / 3 <= 50000)",
+        "line": "Appendix B: gross receipts normally $50,000 or less",
+        "authority": [
+          "i990-2024",
+          "i990-2025",
+          "i990-2026"
+        ]
+      },
+      {
+        "name": "eo_990_series_return",
+        "expr": "'990' if eo_gross_receipts >= form_990_receipts or eo_total_assets >= form_990_assets else ('990-N' if eo_normally_50000 else '990-EZ')",
+        "line": "Section A. Who Must File: Form 990, Form 990-EZ or Form 990-N",
+        "authority": [
+          "i990-2024",
+          "i990-2025",
+          "i990-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "eo_normally_50000",
+      "eo_990_series_return"
+    ]
+  },
+  {
+    "id": "fed.eo.guard.other",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "title": "Exempt organization situations IronTax does not figure",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "p598",
+      "i990t-2025",
+      "i990t-2026",
+      "i990-2024",
+      "i990-2025",
+      "i990-2026"
+    ],
+    "condition": "eo_other_situation",
+    "inputs": {
+      "eo_other_situation": {
+        "type": "bool",
+        "default": false,
+        "assumption": "None of the exempt organization situations IronTax does not figure",
+        "description": "The organization is a private foundation (Form 990-PF), a church or other organization not required to file, a section 509(a)(3) supporting organization, a sponsoring organization of a donor advised fund, a controlling organization under section 512(b)(13), a black lung trust, a political organization (Form 1120-POL), a section 4947(a)(1) trust, a diocese claiming a specific deduction for each local unit, a trust claiming the section 170(b)(1)(G) cash limit, files a consolidated Form 990-T, or has section 965 or 1062 amounts (Part III line 5)"
+      }
+    },
+    "provision": "Exempt organization returns: private foundations, supporting and sponsoring organizations, consolidated returns, multiple specific deductions and other special cases",
+    "message": "This organization's return involves rules IronTax does not figure (TODO 13.24).",
+    "todo": "13.24",
+    "affects": [
+      "eo_line4",
+      "eo_line10",
+      "eo_p3_line4",
+      "eo_990_series_return"
+    ]
+  }
+]

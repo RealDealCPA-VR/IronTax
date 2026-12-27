@@ -1,0 +1,55 @@
+{
+  "return": "990T",
+  "issues": [
+    {
+      "id": "fed.eo.form_990t",
+      "title": "Exempt organization business income tax return (Form 990-T)",
+      "trigger": [
+        "eo_ubti_trades >= 0",
+        "eo_gross_income >= 0"
+      ],
+      "targets": [
+        "eo_line1",
+        "eo_line4",
+        "eo_line5",
+        "eo_line6",
+        "eo_line7",
+        "eo_line10",
+        "eo_line11",
+        "eo_tax",
+        "eo_p2_line7",
+        "eo_p3_line2",
+        "eo_p3_line4",
+        "eo_p3_line9",
+        "eo_p3_line10",
+        "eo_990t_required"
+      ],
+      "keywords": [
+        "990-T",
+        "UBIT",
+        "unrelated business income",
+        "exempt organization"
+      ]
+    },
+    {
+      "id": "fed.eo.form_990_series",
+      "title": "Which annual return an exempt organization files (Form 990, 990-EZ or 990-N)",
+      "trigger": [
+        "eo_gross_receipts >= 0",
+        "eo_total_assets >= 0"
+      ],
+      "targets": [
+        "eo_normally_50000",
+        "eo_990_series_return"
+      ],
+      "keywords": [
+        "990",
+        "990-EZ",
+        "990-N",
+        "e-Postcard",
+        "gross receipts"
+      ]
+    }
+  ],
+  "conflicts": []
+}

@@ -3704,5 +3704,92 @@
       "If the amount on item 17 is more than the value of the property subject to claims, enter the greater of: • The value of the property subject to claims, or • The amount actually paid at the time the return is filed. In no event should you enter more on item 18 than the amount on item 17.",
       "The applicable exclusion amount is the sum of the basic exclusion amount for the year of death, any DSUE amount received from a predeceased spouse, if applicable, and any Restored Exclusion Amount."
     ]
+  },
+  {
+    "id": "f990t-2024",
+    "citation": "Form 990-T (2024)",
+    "title": "Exempt organization business income tax: Parts I-III (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f990t-2024",
+    "locator": "Part I lines 1-11; Part II lines 1-7; Part III lines 1e-10",
+    "verification": "verified",
+    "excerpts": [
+      "1 Total of unrelated business taxable income computed from all unrelated trades or businesses (see instructions)",
+      "4 Charitable contributions (see instructions for limitation rules)",
+      "5 Total unrelated business taxable income before net operating losses. Subtract line 4 from line 3",
+      "6 Deduction for net operating loss. See instructions",
+      "Subtract line 6 from line 5",
+      "8 Specific deduction (generally $1,000, but see instructions for exceptions)",
+      "9 Trusts. Section 199A deduction. See instructions",
+      "10 Total deductions. Add lines 8 and 9",
+      "11 Unrelated business taxable income. Subtract line 10 from line 7. If line 10 is greater than line 7, enter zero",
+      "1 Organizations taxable as corporations. Multiply Part I, line 11, by 21% (0.21)",
+      "2 Trusts taxable at trust rates. See instructions for tax computation.",
+      "7 Total. Add lines 3 through 6 to line 1 or 2, whichever applies",
+      "e Total credits. Add lines 1a through 1d",
+      "2 Subtract line 1e from Part II, line 7",
+      "f Total amounts due. Add lines 3a through 3e",
+      "4 Total tax. Add lines 2 and 3f",
+      "8 Estimated tax penalty (see instructions). Check if Form 2220 is attached",
+      "9 Tax due. If line 7 is smaller than the total of lines 4, 5, and 8, enter amount owed",
+      "10 Overpayment. If line 7 is larger than the total of lines 4, 5, and 8, enter amount overpaid"
+    ]
+  },
+  {
+    "id": "f990tsa-2024",
+    "citation": "Schedule A (Form 990-T) (2024)",
+    "title": "Unrelated business taxable income from one unrelated trade or business (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f990tsa-2024",
+    "locator": "Part I line 13; Part II lines 15-18",
+    "verification": "verified",
+    "excerpts": [
+      "Part I Unrelated Trade or Business Income (A) Income (B) Expenses (C) Net",
+      "13 Total. Combine lines 3 through 12",
+      "15 Total deductions. Add lines 1 through 14",
+      "16 Unrelated business income before net operating loss deduction. Subtract line 15 from Part I, line 13, column (C)",
+      "17 Deduction for net operating loss. See instructions",
+      "18 Unrelated business taxable income. Subtract line 17 from line 16"
+    ]
+  },
+  {
+    "id": "i990-2024",
+    "citation": "Instructions for Form 990 (2024)",
+    "title": "Who must file Form 990, 990-EZ or 990-N; the gross receipts test (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i990-2024",
+    "locator": "General Instructions Section A. Who Must File; Appendix B",
+    "verification": "verified",
+    "excerpts": [
+      "Form 990 must be filed by an organization exempt from income tax under section 501(a) (including an organization that hasn't applied for recognition of exemption) if it has either (1) gross receipts greater than or equal to $200,000, or (2) total assets greater than or equal to $500,000 at the end of the tax year",
+      "If an organization normally has gross receipts of $50,000 or less, it must submit Form 990-N, if it chooses not to file Form 990 or 990-EZ",
+      "If an organization has gross receipts less than $200,000 and total assets at the end of the tax year less than $500,000, it can choose to file Form 990-EZ",
+      "Gross receipts are the total amounts the organization received from all sources during its annual tax year (including short years) without subtracting any costs or expenses",
+      "An organization's gross receipts are considered to be normally $50,000 or less if the organization is: 1. Up to a year old and has received, or donors have pledged to give, $75,000 or less during its first tax year; 2. Between 1 and 3 years old and averaged $60,000 or less in gross receipts during each of its first 2 tax years; or 3. Three years old or more and averaged $50,000 or less in gross receipts for the immediately preceding 3 tax years (including the year for which the return would be filed)",
+      "Organizations that have $1,000 or more for the tax year ! of total gross income from all unrelated trades or CAUTION businesses must file Form 990-T"
+    ]
+  },
+  {
+    "id": "p598",
+    "citation": "Publication 598 (Rev. March 2021)",
+    "title": "Tax on unrelated business income of exempt organizations: who files Form 990-T, separate trades, the specific deduction and the contribution limits",
+    "type": "publication",
+    "source_id": "irs-p598-2021-03",
+    "locator": "Chapter 1 (Form 990-T); Chapter 4 (Unrelated Business Taxable Income)",
+    "verification": "verified",
+    "notes": "The current revision of Publication 598 when this record was made; used for 2024, whose Instructions for Form 990-T carry no readable text layer, and alongside the 2025 and 2026 instructions.",
+    "excerpts": [
+      "Form 990-T is required if the sum of the organization's gross income from all unrelated businesses is $1,000 or more.",
+      "The UBTI of the organization is the sum of the UBTI computed from each separate unrelated trade or business. For the purpose of this sum, the UBTI from any of the unrelated trades or businesses can't be less than zero.",
+      "In computing UBTI, a specific deduction of $1,000 is allowed. However, the specific deduction isn’t allowed in computing an NOL or the NOL deduction.",
+      "All exempt trusts subject to the tax on unrelated business income that, if not exempt, would be taxable as trusts are taxable at trust rates on that income.",
+      "is allowed a deduction for charitable contributions up to 10% of its UBTI computed without regard to the deduction for contributions."
+    ]
   }
 ]

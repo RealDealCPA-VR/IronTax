@@ -1,0 +1,130 @@
+{
+  "description": "Exempt organizations: Form 990-T unrelated business income tax (separate trades and their NOLs, the charitable contribution limits, the specific deduction, corporate and trust rates) and which Form 990-series return an organization files. Expected values are worked by hand from the forms, instructions and Publication 598; each case names its derivation.",
+  "cases": [
+    {
+      "id": "eo-990t-corporation-two-trades-nol-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "return": "990T",
+      "facts": {
+        "eo_org_type": "corporation",
+        "eo_payments": 5000
+      },
+      "unrelated_trades": [
+        {
+          "activity": "Gift shop",
+          "code": "453220",
+          "income": 150000,
+          "expenses": 40000,
+          "deductions": 30000,
+          "nol_carryover": 50000
+        },
+        {
+          "activity": "Parking lot",
+          "code": "812930",
+          "income": 20000,
+          "expenses": 5000,
+          "deductions": 25000
+        }
+      ],
+      "expect": {
+        "values": {
+          "eo_line1": 30000,
+          "eo_line11": 29000,
+          "eo_tax": 6090,
+          "eo_p3_line4": 6090,
+          "eo_p3_line9": 1090,
+          "eo_990t_required": true
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 990-T (2025) and its instructions. Gift shop Schedule A: line 13 column (C) 150,000 - 40,000 = 110,000; line 16 = 110,000 - 30,000 = 80,000; line 17 = the trade's post-2017 NOL 50,000, which is not more than 80% of line 16 (64,000); line 18 = 30,000. Parking lot: 20,000 - 5,000 - 25,000 = -10,000 on line 16 and line 18 (no NOL deduction). Part I line 1 is the sum of the positive line 18 amounts = 30,000 (the parking loss does not offset the shop). No contributions or pre-2018 NOLs: line 7 30,000; specific deduction 1,000; line 11 29,000. Part II line 1: 21% x 29,000 = 6,090 = total tax. Payments 5,000: tax due 1,090. Gross income 170,000 is $1,000 or more, so Form 990-T is required."
+      }
+    },
+    {
+      "id": "eo-990t-trust-contribution-limits-2026",
+      "category": "complex",
+      "tax_year": 2026,
+      "return": "990T",
+      "facts": {
+        "eo_org_type": "trust",
+        "eo_contributions": 30000,
+        "eo_contributions_other": 10000
+      },
+      "unrelated_trades": [
+        {
+          "activity": "Debt-financed rental",
+          "income": 60000,
+          "deductions": 10000
+        }
+      ],
+      "expect": {
+        "values": {
+          "eo_line1": 50000,
+          "eo_line4": 25000,
+          "eo_line11": 24000,
+          "eo_tax": 6811,
+          "eo_p3_line9": 6811
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2026 Instructions for Form 990-T (draft), Appendix B and the Tax Rate Schedule for Trusts. Schedule A: 60,000 - 10,000 = 50,000 = line 18 = Part I line 1. Contributions to section 170(b)(1)(A) organizations 30,000, limited to 50% of 50,000 = 25,000; contributions to other organizations 10,000, limited to the smaller of 30% of 50,000 (15,000) or 50% of UBTI less the contributions allowed in (1) (25,000 - 25,000 = 0), so 0. Line 4 25,000; line 7 25,000; specific deduction 1,000; line 11 24,000. Trust tax: 3,851 + 37% x (24,000 - 16,000) = 3,851 + 2,960 = 6,811."
+      }
+    },
+    {
+      "id": "eo-990t-and-990ez-corporation-2024",
+      "category": "complex",
+      "tax_year": 2024,
+      "return": "990T",
+      "facts": {
+        "eo_org_type": "corporation",
+        "eo_ubti_trades": 40000,
+        "eo_gross_income": 90000,
+        "eo_contributions": 10000,
+        "eo_gross_receipts": 180000,
+        "eo_total_assets": 400000,
+        "eo_age": "3_or_more",
+        "eo_receipts_prior_1": 40000,
+        "eo_receipts_prior_2": 45000
+      },
+      "expect": {
+        "values": {
+          "eo_line4": 4000,
+          "eo_line11": 35000,
+          "eo_tax": 7350,
+          "eo_990_series_return": "990-EZ",
+          "eo_normally_50000": false
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 990-T (2024) and Publication 598: a corporation deducts charitable contributions up to 10% of UBTI figured without them: 10% x 40,000 = 4,000 of the 10,000 paid. Line 5 36,000; specific deduction 1,000; line 11 35,000; tax 21% x 35,000 = 7,350. 2024 Instructions for Form 990: gross receipts 180,000 are under $200,000 and assets 400,000 under $500,000, so Form 990 is not required; the 3-year average (180,000 + 40,000 + 45,000) / 3 = 88,333 is more than $50,000, so Form 990-N is not available: Form 990-EZ."
+      }
+    },
+    {
+      "id": "eo-990-series-990n-and-990-2025",
+      "category": "simple",
+      "tax_year": 2025,
+      "return": "990T",
+      "facts": {
+        "eo_gross_receipts": 30000,
+        "eo_total_assets": 20000,
+        "eo_age": "3_or_more",
+        "eo_receipts_prior_1": 55000,
+        "eo_receipts_prior_2": 60000
+      },
+      "expect": {
+        "values": {
+          "eo_normally_50000": true,
+          "eo_990_series_return": "990-N"
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 Instructions for Form 990, Appendix B: an organization three years old or more whose gross receipts averaged $50,000 or less for the preceding 3 tax years including the return year: (30,000 + 55,000 + 60,000) / 3 = 48,333, so it may submit Form 990-N (receipts and assets are under the Form 990 thresholds)."
+      }
+    }
+  ]
+}

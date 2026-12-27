@@ -283,6 +283,18 @@ def _run_payroll(case: dict, kb: KnowledgeBase) -> dict:
             "conclusions": sum(len(wp.conclusions) for wp in every)}
 
 
+def _exact(want) -> bool:
+    """True/false and non-numeric text expected values are compared exactly (numbers, also as strings, by amount)."""
+    if isinstance(want, bool):
+        return True
+    if isinstance(want, str):
+        try:
+            D(want)
+        except Exception:
+            return True
+    return False
+
+
 def run_case(case: dict, kb: KnowledgeBase) -> dict:
     if case.get("owners"):
         return _run_flowthrough(case, kb)
@@ -292,7 +304,7 @@ def run_case(case: dict, kb: KnowledgeBase) -> dict:
         return _run_multiyear(case, kb)
     exp = case.get("expect", {})
     wp = resolve({"tax_year": case["tax_year"], "facts": case.get("facts", {}), "question": case.get("question", ""),
-                  "id": case["id"], **{k: case[k] for k in ("transactions", "students", "assets", "depreciation", "property_sales", "installment_sales", "like_kind_exchanges", "partnership_k1s", "s_corporation_k1s", "return", "distributions", "gifts", "spouse_gifts", "split_gifts") if k in case}}, kb)
+                  "id": case["id"], **{k: case[k] for k in ("transactions", "students", "assets", "depreciation", "property_sales", "installment_sales", "like_kind_exchanges", "partnership_k1s", "s_corporation_k1s", "return", "distributions", "gifts", "spouse_gifts", "split_gifts", "unrelated_trades") if k in case}}, kb)
     concl = {c.name: c for c in wp.conclusions}
     calc = wp.calculation
     values = {**calc["values"]}
@@ -302,11 +314,14 @@ def run_case(case: dict, kb: KnowledgeBase) -> dict:
         c = concl.get(name)
         got = c.value if c else None
         if got is None and name in values:
-            got = D(values[name])
+            got = values[name] if _exact(want) else D(values[name])
         computed = wp.facts["provided"].get(name)
         if got is None and computed and computed.get("source") == "computed":  # e.g. Schedule C profit from assets
             got = D(computed["value"])
-        ok = got is not None and abs(D(got) - D(want)) <= tol
+        if _exact(want):   # a filing requirement or the form to file: compared exactly
+            ok = got is not None and type(got) is type(want) and got == want
+        else:
+            ok = got is not None and not isinstance(got, (bool, str)) and abs(D(got) - D(want)) <= tol
         certified = c is not None and c.classification in ("established", "conditional")
         checks.append({"type": "value", "name": name, "expected": want, "got": to_jsonable(got), "ok": ok,
                        "certified": certified, "false_certification": bool(certified and not ok)})

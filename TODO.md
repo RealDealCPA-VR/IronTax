@@ -261,7 +261,8 @@ Global acceptance rules (apply to every task):
   `irontax bench`; add Pub. 936 and Pub. 526 (2026) when published so Table 1 and Worksheet 2 cover 2026
   (checked 2026-12-26: the drafts are unchanged and the final URLs still serve the 2025 editions); add the 2026
   Instructions for Form 2210 and the Penalty Worksheet rates when published (the 2026 Form 2210 is a draft; the posted
-  draft instructions are still the 2025 edition)
+  draft instructions are still the 2025 edition); replace the 2026 Form 990-T, Schedule A (Form 990-T) and Form 990
+  and 990-T instruction drafts (13.12) and settle the 2026 corporate charitable limit on Form 990-T
 - [x] 12.20 Form 1062 (2026): section 1062 installment of the tax on a sale of qualified farmland property to a
   qualified farmer (Form 1040 line 24b, Schedule 3 line 13e) — a guard flags it
   (computed: fed.ind.form_1062 lines 1-15; line 24b, line 24c and Schedule 3 line 13e in fed.ind.payments; abstains
@@ -396,7 +397,12 @@ Global acceptance rules (apply to every task):
   the Recapitulation, the tax on Table A, the credit with DSUE received, the filing requirement and the DSUE amount
   portable to a surviving spouse, for 2024 (Rev. August 2019) and 2025-2026 (Rev. August 2025); what is not figured is
   guarded, TODO 13.23)
-- [ ] 13.12 Exempt organizations: Form 990-T unrelated business income tax and the Form 990-series filing threshold
+- [x] 13.12 Exempt organizations: Form 990-T unrelated business income tax and the Form 990-series filing threshold
+  (done 2026-12-26: `"return": "990T"` with an `unrelated_trades` list figures each Schedule A (Form 990-T) with
+  its post-2017 NOL (80% of the trade's line 16), Part I line 1 from the positive trades only, the charitable
+  deduction (10% for corporations, 50%/30% for trusts), pre-2018 NOLs, the $1,000 specific deduction, the 21% rate or
+  the Tax Rate Schedule for Trusts, Part III and the $1,000 filing requirement, for 2024-2026 (2026 from the IRS
+  drafts, typed `form_draft`); and which of Form 990, 990-EZ or 990-N an organization files; refusals are TODO 13.24)
 - [ ] 13.13 International: foreign tax credit (Form 1116), FBAR/Form 8938 thresholds, and the Forms 5471/8865 and PFIC
   (8621) guards turned into computations
 - [ ] 13.14 Excise taxes: Form 720 (common abstracts) and Form 2290
@@ -434,6 +440,11 @@ Global acceptance rules (apply to every task):
   Schedule R), QTIP and QDOT elections and terminable interests, the section 529 5-year election, sections 2701-2702
   and 2032A valuations, nonresident donors and decedents (Form 706-NA), the Worksheet for Schedule B column (c) and
   the Form 706 Line 7 Worksheet from the donor's prior returns, and the Form 706 schedules behind each total
+- [ ] 13.24 What 13.12 refuses or takes as stated: charitable contributions with an NOL carryover, a 2024 trust's
+  contribution limit (the 2024 Instructions for Form 990-T have no readable text layer), the 2026 corporate limit until
+  the final instructions settle the 1% floor, pre-2018 NOLs alongside post-2017 carryovers, Schedule D (Form 1041)
+  rates for a trust, the proxy tax, the section 199A deduction of a trust, Schedule A Parts III-X, the guarded
+  organizations (private foundations and Form 990-PF, supporting and sponsoring organizations, consolidated returns)
 - [ ] 13.19 What 13.7 guards: partnership special allocations and section 704(c), changes in partners' or
   shareholders' interests during the year (section 706(d); the S corporation per-day allocation), Schedule K items
   other than Form 1065 lines 1-10, 14a and 18-19 and Form 1120-S lines 1-9 and 16a-16d, worksheet line 1b rentals,
@@ -632,6 +643,11 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (exempt organizations, 13.12 done):** Form 990-T from a list of unrelated trades (each trade's UBTI
+  and NOL, contributions, the specific deduction, corporate and trust rates, payments, the filing requirement) and the
+  Form 990 / 990-EZ / 990-N choice. Four hand-worked cases; the bench now compares true/false and text values
+  exactly. Refusals are TODO 13.24. Gate: 849 tests, bench 305/305 (77 source-proven, 228 hand-worked), 121 rules,
+  499 authorities, 330 snapshots.
 - **2026-12-26 (gift and estate taxes, 13.11 done):** Form 709 from a list of gifts (annual exclusion by donee,
   gift splitting, spouses and charities, prior gifts and the applicable credit) and Form 706 (Recapitulation, Table A,
   the applicable credit with DSUE, the filing requirement and the DSUE amount portable to a surviving spouse). Four
