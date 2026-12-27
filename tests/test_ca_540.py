@@ -74,7 +74,7 @@ def test_schedule_ca_amounts_and_schedule_p_must_be_stated():
 @pytest.mark.parametrize("facts, words", [
     ({"ca_rdp": True}, "registered domestic partner"),
     ({"ca_filing_status_differs": True}, "filing status different"),
-    ({"can_be_claimed_as_dependent": True}, "Worksheet for Dependents"),
+    ({"can_be_claimed_as_dependent": True}, "joint return on which"),
     ({"files_form_8615": True}, "FTB 3800"),
 ])
 def test_refused_cases_report_no_california_figures(facts, words):
@@ -149,3 +149,10 @@ def test_taxable_social_security_is_subtracted_on_schedule_ca():
     assert v["taxable_social_security"] > 0
     assert v["ca_line14"] == v["taxable_social_security"] + 300 + 1000 + 50
     assert v["ca_line17"] == v["agi"] - v["ca_line14"]
+
+
+@pytest.mark.parametrize("year, wages, std", [(2025, 3000, 3450), (2025, 500, 1350), (2025, 9000, 5706), (2024, 600, 1300)])
+def test_dependent_filer_uses_the_worksheet_and_gets_no_personal_credit(year, wages, std):
+    _, v, _ = _run(year, filing_status="single", wages=wages, can_be_claimed_as_dependent=True, taxpayer_65_or_older=True)
+    assert v["ca_line18"] == std                      # min(max(earned income + $450, minimum), $5,706)
+    assert v["ca_line11"] == 0 and v["ca_line32"] == 0
