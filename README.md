@@ -33,9 +33,9 @@ can't do something, it says so. It does not guess.
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
 | Benchmark cases (expected values from outside the engine) | **425 / 425**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **796 / 796**, 0 unverified |
-| Official source snapshots, hash-checked | **480** |
-| Tests | **1,463** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Authority excerpts verified against stored sources | **802 / 802**, 0 unverified |
+| Official source snapshots, hash-checked | **485** |
+| Tests | **1,468** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -280,6 +280,8 @@ IRC 7482(b)(1)) and applies the Golsen rule: the Tax Court follows the court of 
 The worked example is the conservation-easement proceeds regulation, Treas. Reg. 1.170A-14(g)(6)(ii). In Florida it
 falls (Hewitt, 11th Cir.). In Tennessee it stands (Oakbrook, 6th Cir.). In Colorado the Tax Court's own Valley Park
 Ranch controls. The opinions are stored from govinfo and the Tax Court's public API.
+
+**States rank their own authority.** California records carry jurisdiction `US-CA` and a hierarchy of their own: the Revenue and Taxation Code, Title 18 regulations, precedential Office of Tax Appeals opinions (and Board of Equalization ones from before 2018), FTB Legal Rulings, FTB Notices, then nonprecedential opinions, forms and publications. Each rank rests on a quote: the FTB says a Legal Ruling "is equivalent to an IRS Revenue Ruling", and OTA's own regulation says an opinion is not precedential unless OTA designates it. `irontax authorities conflict ... --jurisdiction US-CA` ranks California authority and sets federal records aside.
 
 An omitted fact that has a default is recorded as an **assumption** and shown to the reviewer. An omitted
 fact without a default is reported as missing. Nothing is guessed.

@@ -48,7 +48,16 @@ Global acceptance rules (apply to every task):
   the circuit is unknown, and drops what a later binding decision reversed or invalidated. A Tax Court overruling
   yields where the taxpayer's own circuit decided the other way (Golsen, as stated in Valley Park Ranch).
   `irontax authorities conflict ... --state XX` and the MCP tool's `state`. tests/test_courts.py.
-- [ ] 1.11 State authority records (first state: California) with state-specific hierarchy
+- [x] 1.11 State authority records (first state: California) with state-specific hierarchy
+  Done 2026-12-27: irontax.authority.STATE_TYPES["US-CA"] ranks California types like their federal
+  equivalents: ca_statute 100, ca_regulation 90, ota_precedential and boe_precedential 80, ftb_legal_ruling 70,
+  ftb_notice 65, ota_nonprecedential 40, ftb_form(_instructions) 30, ftb_publication 20. Each rank is backed by a
+  quoted record in knowledge/authorities/state-ca.json: the FTB pages on Legal Rulings ("equivalent to an IRS
+  Revenue Ruling") and Notices, and 18 CCR 30502(b) and 30504 (OTA's Rules for Tax Appeals). There are also
+  substantive records for Legal Ruling 2022-01 and Appeal of Savage, 2020-OTA-328P. A state type outside its
+  state fails `authorities verify`. A later precedential OTA opinion takes out what it overrules. California
+  conflicts exclude federal records. R&TC statute text is not stored: leginfo.legislature.ca.gov is behind a bot
+  challenge, and its bulk files exceed the source size limit (now part of 14.1). tests/test_state_ca_authorities.py.
 
 ## Phase 2 — Executable rule compiler (IR → Python)
 
@@ -814,7 +823,8 @@ Global acceptance rules (apply to every task):
 
 ## Phase 14 — State and local
 
-- [ ] 14.1 State framework (conformity to federal by date, additions/subtractions)
+- [ ] 14.1 State framework (conformity to federal by date, additions/subtractions); California Revenue and Taxation
+  Code snapshots (1.11 could not store them: leginfo.legislature.ca.gov answers with a bot challenge)
 - [ ] 14.2 California resident individual (Form 540) as first state slice
 - [ ] 14.3 Multistate apportionment / credits for taxes paid to other states
 
@@ -1004,6 +1014,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (California authority hierarchy, 1.11):** state-ca.json and STATE_TYPES.
+  Gate: 1,468 tests pass; bench 425/425 (90 source-proven, 335 hand-worked); 167 rules, 802 authorities, 485 snapshots.
 - **2026-12-27 (section 3509 rates on Forms 941-X and 944-X, 13.28 part 2):** lines 19-22 and 18-21 are figured.
   Gate: 1,463 tests pass; bench 425/425 (90 source-proven, 335 hand-worked); 167 rules, 796 authorities, 480 snapshots.
 - **2026-12-27 (Schedule H line 17 statement rows, 13.28 part 1):** rows 4-6 are figured.

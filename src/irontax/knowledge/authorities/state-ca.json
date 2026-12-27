@@ -1,0 +1,102 @@
+[
+  {
+    "id": "ftb-legal-rulings",
+    "citation": "FTB, Legal Rulings (web page)",
+    "title": "What an FTB Legal Ruling is",
+    "type": "ftb_publication",
+    "jurisdiction": "US-CA",
+    "source_id": "ftb-legal-rulings-page-2026",
+    "locator": "Legal Rulings",
+    "url": "https://www.ftb.ca.gov/tax-pros/law/legal-rulings/index.html",
+    "excerpts": [
+      "A Legal Ruling is the conclusion of the Chief Counsel of the FTB on how the law should be applied to a specific set of hypothetical facts, and is equivalent to an IRS Revenue Ruling.",
+      "Because Legal Rulings are generally interpretive of existing law, they have retroactive effect unless otherwise stated in the ruling."
+    ],
+    "notes": "The basis for ranking ftb_legal_ruling with the federal revenue_ruling (irontax.authority.STATE_TYPES).",
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-notices",
+    "citation": "FTB, FTB Notices (web page)",
+    "title": "What an FTB Notice is",
+    "type": "ftb_publication",
+    "jurisdiction": "US-CA",
+    "source_id": "ftb-notices-page-2026",
+    "locator": "FTB Notices",
+    "url": "https://www.ftb.ca.gov/tax-pros/law/ftb-notices/index.html",
+    "excerpts": [
+      "In these circumstances, an FTB Notice is equivalent to an IRS Revenue Procedure.",
+      "In these circumstances, an FTB Notice is equivalent to an IRS Notice or Announcement."
+    ],
+    "notes": "The basis for ranking ftb_notice with the federal notice, the lower of its two federal equivalents (irontax.authority.STATE_TYPES).",
+    "verification": "verified"
+  },
+  {
+    "id": "ccr-18-30502-b",
+    "citation": "Cal. Code Regs., tit. 18, § 30502, subd. (b)",
+    "title": "OTA opinions are not precedential unless designated",
+    "type": "ca_regulation",
+    "jurisdiction": "US-CA",
+    "effective_from": "2023-06-30",
+    "source_id": "ota-rules-for-tax-appeals-2023",
+    "locator": "Regulation 30502(b)",
+    "url": "https://ota.ca.gov/regulations/",
+    "excerpts": [
+      "(b) Nonprecedential Opinions. A published Opinion of OTA is not precedential in any other appeal before OTA unless OTA designates the published Opinion as precedential in accordance with Government Code section 11425.60."
+    ],
+    "notes": "The basis for the ota_precedential and ota_nonprecedential ranks (irontax.authority.STATE_TYPES).",
+    "verification": "verified"
+  },
+  {
+    "id": "ccr-18-30504",
+    "citation": "Cal. Code Regs., tit. 18, § 30504",
+    "title": "Precedential opinions of the Board of Equalization",
+    "type": "ca_regulation",
+    "jurisdiction": "US-CA",
+    "effective_from": "2023-06-30",
+    "source_id": "ota-rules-for-tax-appeals-2023",
+    "locator": "Regulation 30504",
+    "url": "https://ota.ca.gov/regulations/",
+    "excerpts": [
+      "A precedential opinion of the State Board of Equalization that was adopted prior to January 1, 2018, may be cited as precedential authority to OTA unless OTA removes, in whole or in part, the precedential status of that opinion pursuant to this chapter."
+    ],
+    "notes": "The basis for the boe_precedential rank (irontax.authority.STATE_TYPES).",
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-lr-2022-01",
+    "citation": "FTB Legal Ruling 2022-01",
+    "title": "Numerator assignment of gross receipts from sales of services to business entities",
+    "type": "ftb_legal_ruling",
+    "jurisdiction": "US-CA",
+    "effective_from": "2022-03-25",
+    "source_id": "ftb-lr-2022-01",
+    "locator": "Issue",
+    "url": "https://www.ftb.ca.gov/tax-pros/law/legal-rulings/2022-01.pdf",
+    "excerpts": [
+      "What are the relevant considerations and proper analysis to determine the assignment of gross receipts from the sales of services pursuant to California Revenue and Taxation Code (\"R&TC\") section 25136(a)(1) as supplemented by California Code of Regulations, title 18, (\"Regulation\") section 25136-2."
+    ],
+    "notes": "Issued March 25, 2022. Retroactive unless the ruling says otherwise (ftb-legal-rulings).",
+    "verification": "verified"
+  },
+  {
+    "id": "ota-2020-ota-328p",
+    "citation": "Appeal of Savage, 2020-OTA-328P",
+    "title": "OTA lacks jurisdiction over a bankruptcy discharge of a responsible person's liability",
+    "type": "ota_precedential",
+    "jurisdiction": "US-CA",
+    "court": "California Office of Tax Appeals",
+    "decided": "2020-09-23",
+    "docket": "OTA Case No. 18012052",
+    "effective_from": "2020-09-23",
+    "source_id": "ota-2020-ota-328p",
+    "locator": "Holding",
+    "url": "https://ota.ca.gov/wp-content/uploads/sites/54/2020/12/18012052_Savage_Opinion_Revised_103020_P.pdf",
+    "excerpts": [
+      "HOLDING OTA lacks jurisdiction to determine whether all or any portion of appellant’s liability was discharged in bankruptcy.",
+      "2020 – OTA – 328P Precedential"
+    ],
+    "notes": "Date issued 9/23/2020 (the posted copy is the revised opinion of October 30, 2020). A CDTFA (sales and use tax) appeal.",
+    "verification": "verified"
+  }
+]

@@ -41,8 +41,29 @@ AUTHORITY_TYPES: dict[str, tuple[int, bool]] = {
     "publication": (20, False),
     "private_letter_ruling": (10, False),  # no precedential value (IRC §6110(k)(3))
 }
-CASE_TYPES = {"supreme_court", "circuit_court", "tax_court", "tax_court_memo", "district_court"}
-PRECEDENTIAL = {"supreme_court", "circuit_court", "tax_court"}  # memorandum and district court opinions are not
+# A state's own authority types, ranked like their federal counterparts. Each rank rests on how the issuing body
+# describes its pronouncements; the records that quote those descriptions are in knowledge/authorities/<state>.json.
+STATE_TYPES: dict[str, dict[str, tuple[int, bool]]] = {
+    "US-CA": {
+        "ca_statute": (100, True),  # Revenue and Taxation Code
+        "ca_regulation": (90, True),  # California Code of Regulations, title 18
+        "ota_precedential": (80, True),  # an Office of Tax Appeals opinion designated precedential (18 CCR 30502)
+        "boe_precedential": (80, True),  # a Board of Equalization precedential opinion before 2018 (18 CCR 30504)
+        "ftb_legal_ruling": (70, True),  # "equivalent to an IRS Revenue Ruling" (FTB, Legal Rulings)
+        "ftb_notice": (65, True),  # "equivalent to an IRS Revenue Procedure" or "Notice or Announcement" (FTB)
+        "ota_nonprecedential": (40, False),  # "not precedential in any other appeal before OTA" (18 CCR 30502(b))
+        "ftb_form": (30, False),
+        "ftb_form_instructions": (30, False),
+        "ftb_publication": (20, False),
+    },
+}
+STATE_OF_TYPE = {t: state for state, types in STATE_TYPES.items() for t in types}
+for _types in STATE_TYPES.values():
+    AUTHORITY_TYPES.update(_types)
+CASE_TYPES = {"supreme_court", "circuit_court", "tax_court", "tax_court_memo", "district_court",
+              "ota_precedential", "boe_precedential", "ota_nonprecedential"}
+# memorandum and district court opinions, and nonprecedential OTA opinions, are not precedent
+PRECEDENTIAL = {"supreme_court", "circuit_court", "tax_court", "ota_precedential", "boe_precedential"}
 # subsequent history: how a later decision treated a case (or a regulation)
 NEGATIVE = {"reversed", "vacated", "overruled", "held_invalid"}
 POSITIVE = {"affirmed", "upheld"}
@@ -190,6 +211,9 @@ class AuthorityStore:
             if a.type not in AUTHORITY_TYPES:
                 problems.append(f"{where}: unknown type {a.type!r}")
                 continue
+            if a.type in STATE_OF_TYPE and a.jurisdiction != STATE_OF_TYPE[a.type]:
+                problems.append(f"{where}: a {a.type} record belongs to jurisdiction {STATE_OF_TYPE[a.type]}, not "
+                                f"{a.jurisdiction}")
             if a.is_case and not (a.court and a.decided):
                 problems.append(f"{where}: a case record needs its court and decision date")
             if a.type == "circuit_court" and a.circuit not in CIRCUITS:
@@ -268,6 +292,8 @@ class AuthorityStore:
                                  f"Court follows {own[0].citation} (Golsen rule)")
                 else:
                     return f"{what} by {b.citation}", notes
+            elif b.type in ("ota_precedential", "boe_precedential") and b.jurisdiction == a.jurisdiction:
+                return f"{what} by {b.citation}", notes
             else:
                 notes.append(f"{a.citation}: {what} by {b.citation}, which is not precedent")
         return None, notes

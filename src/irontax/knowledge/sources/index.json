@@ -5848,5 +5848,65 @@
   "text_sha256": "255482702569d994147e4197f0ec8320e725acad9817afb30b2211fb417c8b0b",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "ftb-legal-rulings-page-2026",
+  "title": "FTB: Legal Rulings (web page, retrieved December 2026)",
+  "url": "https://www.ftb.ca.gov/tax-pros/law/legal-rulings/index.html",
+  "retrieved": "2026-12-27",
+  "original_sha256": "096e61100a052f92b131c0c93acdf4fead840bbe47be8082da20ec1da8d11ec5",
+  "original_bytes": 52514,
+  "file": "ftb-legal-rulings-page-2026.txt",
+  "text_sha256": "a3cdee8efeae66d3b796e51ccddc5d56004c3e449bfa17e264bab51f16068056",
+  "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
+  "publisher": "California Franchise Tax Board"
+ },
+ {
+  "id": "ftb-notices-page-2026",
+  "title": "FTB: FTB Notices (web page, retrieved December 2026)",
+  "url": "https://www.ftb.ca.gov/tax-pros/law/ftb-notices/index.html",
+  "retrieved": "2026-12-27",
+  "original_sha256": "cab66039d2a5cf12eb43c0e29907e8ee4ebd294056a21469628aa7aa9188129a",
+  "original_bytes": 52436,
+  "file": "ftb-notices-page-2026.txt",
+  "text_sha256": "38941d2037f452b3d19833ab4dd33340ce2887e272c333766be6e63c13c2a7a5",
+  "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
+  "publisher": "California Franchise Tax Board"
+ },
+ {
+  "id": "ota-rules-for-tax-appeals-2023",
+  "title": "OTA's Rules for Tax Appeals (Cal. Code Regs., tit. 18, div. 4.1), effective June 30, 2023",
+  "url": "https://ota.ca.gov/wp-content/uploads/sites/54/2023/08/OTAs-Rules-for-Tax-Appeals-effective-June-30-2023-rev2.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "ff29ed21f66583fb5ec153de9b91cf9b7701371004a64a3e0fabaa81bb70d459",
+  "original_bytes": 506375,
+  "file": "ota-rules-for-tax-appeals-2023.txt",
+  "text_sha256": "36a2e8d11237cbe053b78e24821f56d01d8be3110d7e8c0a2b0930de5c41ad05",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "California Office of Tax Appeals"
+ },
+ {
+  "id": "ftb-lr-2022-01",
+  "title": "FTB Legal Ruling 2022-01: Numerator Assignment of Gross Receipts from Sales of Services to Business Entities",
+  "url": "https://www.ftb.ca.gov/tax-pros/law/legal-rulings/2022-01.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "ccaaa2ed0efd578e24f5b09e9b103c7112d353157ef5a15893cc2ed5fbf6412d",
+  "original_bytes": 115730,
+  "file": "ftb-lr-2022-01.txt",
+  "text_sha256": "617269b2c4b9ad5b3b9cdbe88b6dfe562800552b014a6513710a997ce5b8765c",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "California Franchise Tax Board"
+ },
+ {
+  "id": "ota-2020-ota-328p",
+  "title": "Appeal of Savage, 2020-OTA-328P (precedential)",
+  "url": "https://ota.ca.gov/wp-content/uploads/sites/54/2020/12/18012052_Savage_Opinion_Revised_103020_P.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "001621c2b344820dc15ecd20e212f1b03dbfb344165717874e6b2e0ca39ddc4e",
+  "original_bytes": 84465,
+  "file": "ota-2020-ota-328p.txt",
+  "text_sha256": "7310b763078849fe53021ab5ed5e6c93b13c623d14b1db7dde5cfcb26092aeb8",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "California Office of Tax Appeals"
  }
 ]
