@@ -117,7 +117,7 @@
       },
       {
         "name": "f944x_line13_tax",
-        "expr": "0 if f944x_line13 == 0 else (unsupported('Form 944-X line 13: a prior-year nonadministrative error corrects only the wages, not the tax (TODO 13.22)') if f944x_line13_prior_year_nonadministrative else round_cents(f944x_line13 * 0.009))",
+        "expr": "0 if f944x_line13 == 0 else (unsupported('Form 944-X line 13: a prior-year nonadministrative error corrects only the wages, not the tax (TODO 13.28)') if f944x_line13_prior_year_nonadministrative else round_cents(f944x_line13 * 0.009))",
         "line": "Form 944-X line 13 column 4 (column 3 x 0.009)",
         "authority": [
           "f944x-2024",
@@ -226,7 +226,7 @@
     "condition": "f944x_other_lines",
     "provision": "Form 944-X lines 9-10, 16-21, 25-40",
     "message": "Form 944-X COVID-era credit lines, section 3509 rates and mixed employer-share corrections are not figured.",
-    "todo": "13.22",
+    "todo": "13.28",
     "affects": [
       "f944x_line22",
       "f944x_line27"

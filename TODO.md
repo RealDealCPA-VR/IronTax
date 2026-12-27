@@ -568,7 +568,7 @@ Global acceptance rules (apply to every task):
   done 2026-12-27: Form 3800 Parts I-II, the general business credit allowed after the tax liability limit
   (tentative minimum tax or 25% of net regular tax over $25,000, $12,500 married filing separately) with specified
   credits apart, and the 20-year carryforward by year, earliest first. What 13.21 refuses by name is 13.27.)
-- [ ] 13.22 What 13.10 guards: Form 941 Part 2 and Schedule B (the deposit schedule and liability record), Form 944
+- [x] 13.22 What 13.10 guards: Form 941 Part 2 and Schedule B (the deposit schedule and liability record), Form 944
   Part 2 and Form 945-A, corrections (Forms 941-X and 944-X), Forms 943, 945 and CT-1, the Form 940 line 10
   worksheet, successor employers and multi-state wage splits, Schedule H Section B, household employees who are
   family members, and employers in U.S. territories
@@ -600,7 +600,10 @@ Global acceptance rules (apply to every task):
   depositor's Schedule B (Form 941), Form 945-A (with Forms 944, 945 and CT-1) and Form 943-A from the month totals
   of the daily liabilities, which must add up to the return. Part 14 done 2026-12-27: a successor employer counts
   the predecessor's Medicare wages (predecessor_medicare_wages) toward the social security wage base and the $200,000
-  Additional Medicare Tax withholding threshold, as in Pub. 15's successor employer example.)
+  Additional Medicare Tax withholding threshold, as in Pub. 15's successor employer example. Part 15 done
+  2026-12-27: multi-state wage splits: a quarter may list its payments, each with its state and the wages excluded
+  from that state's unemployment tax, and Schedule A takes each credit reduction state's FUTA taxable wages (the
+  Mary Smith example); the Form 940 guard is gone. What 13.22 guards or refuses by name is 13.28.)
 - [ ] 13.23 What 13.11 guards or takes as stated: generation-skipping transfer tax (Form 709 Schedule D, Form 706
   Schedule R), QTIP and QDOT elections and terminable interests, the section 529 5-year election, sections 2701-2702
   and 2032A valuations, nonresident donors and decedents (Form 706-NA), the Worksheet for Schedule B column (c) and
@@ -648,6 +651,12 @@ Global acceptance rules (apply to every task):
   other than Form 1065 lines 1-10, 14a and 18-19 and Form 1120-S lines 1-9 and 16a-16d, worksheet line 1b rentals,
   owners that are not individuals, and the entity-level taxes and payments (Form 1065 lines 24-32, Form 1120-S lines
   23-27)
+- [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
+  family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
+  both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
+  Forms 943-X and CT-1 X; wages exempt from social security and Medicare tax on Forms 941 and 944 (and an
+  employer's family members in irontax payroll); Form 940 for an employer in American Samoa, Guam or the Northern
+  Mariana Islands; and Schedule H with more than three line 17 rows
 
 ## Phase 14 — State and local
 
@@ -841,6 +850,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Multi-state wage splits, 13.22 part 15):** irontax payroll takes a quarter as its payments by
+  state; two tests and one source-proven case (Schedule A Example 2).
+  Gate: 1,269 tests, bench 399/399 (84 source-proven, 315 hand-worked), 158 rules, 755 authorities, 448 snapshots.
 - **2026-12-27 (Successor employer wage base, 13.22 part 14):** Pub. 15 for 2024-2026 stored and quoted;
   one test and one source-proven case (Pub. 15 (2025): $174,100).
   Gate: 1,267 tests, bench 398/398 (83 source-proven, 315 hand-worked), 159 rules, 755 authorities, 448 snapshots.

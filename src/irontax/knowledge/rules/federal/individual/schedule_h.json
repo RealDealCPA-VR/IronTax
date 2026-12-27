@@ -648,7 +648,7 @@
     "condition": "sch_h_section_b_more_rows",
     "provision": "Schedule H line 17 continuation statement",
     "message": "Schedule H Section B with more than three line 17 rows (states or rate periods) is not figured.",
-    "todo": "13.22",
+    "todo": "13.28",
     "affects": [
       "schedule_h_tax",
       "total_tax"

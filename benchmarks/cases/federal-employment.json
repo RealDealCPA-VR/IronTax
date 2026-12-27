@@ -717,6 +717,78 @@
         ],
         "derivation": "The successor pays Julian 180,000 in 2025: social security wages stop at 174,100 (box 3); Medicare wages are all 180,000 (box 5); 2,000 + 180,000 = 182,000 is under the $200,000 threshold."
       }
+    },
+    {
+      "id": "futa-employee-moves-to-credit-reduction-state-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "employer_return": "941",
+      "state": "TX",
+      "quarter_facts": [
+        {
+          "f941_line13": 0
+        },
+        {
+          "f941_line13": 0
+        },
+        {
+          "f941_line13": 0
+        },
+        {
+          "f941_line13": 0
+        }
+      ],
+      "futa_facts": {
+        "f940_line13": 0
+      },
+      "employees": [
+        {
+          "name": "Mary Smith",
+          "quarters": [
+            [
+              {
+                "wages": 4000,
+                "state": "TX"
+              },
+              {
+                "wages": 8000,
+                "state": "CA"
+              }
+            ],
+            {
+              "wages": 12000,
+              "state": "CA"
+            },
+            {
+              "wages": 12000,
+              "state": "CA"
+            },
+            {
+              "wages": 12000,
+              "state": "CA"
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "returns": {
+          "940": {
+            "values": {
+              "f940_line12": 78
+            }
+          }
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-f940sa-2025",
+        "quote": [
+          "Mary worked in State B (not subject to credit reduction) in January and then transferred to State C (subject to credit reduction) on February 1.",
+          "Therefore, the total FUTA taxable wages with respect to Mary in State C are $3,000 ($7,000 (FUTA wage base) - $4,000 (total FUTA taxable wages paid in State B)).",
+          "The credit reduction rate for California is 0.012 (1.2%)."
+        ],
+        "derivation": "State B is Texas and State C California for 2025: Schedule A credit reduction 3,000 x 0.012 = 36 (line 11). Line 8 = 7,000 x 0.006 = 42; line 12 = 42 + 36 = 78."
+      }
     }
   ]
 }

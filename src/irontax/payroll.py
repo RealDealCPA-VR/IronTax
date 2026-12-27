@@ -33,6 +33,11 @@ toward the social security wage base and the $200,000 Additional Medicare Tax wi
 section 9, Successor employer). Without them, an employee whose predecessor and own wages together could pass either
 is refused.
 
+A quarter may also be a list of the quarter's payments in order, each with its own "state" when the employee worked
+in more than one state (the $7,000 is used up in order); a payment's "suta_excluded" is the part of its FUTA taxable
+wages excluded from that state's unemployment tax. Schedule A (Form 940) takes the FUTA taxable wages paid in each
+credit reduction state less those excluded (Instructions for Schedule A, Example 2 and Step 2).
+
 A household employer ("household": true) gets Schedule H instead (fed.ind.schedule_h_employee), with "case" the
 employer's Form 1040 case to resolve with it. A household employee who is family gives "family": spouse,
 child_under_21, parent or under_18 (Instructions for Schedule H, line A; Schedule H line C and line 15). Their cash
@@ -51,9 +56,10 @@ from .engine import Evaluation, Fact
 from .knowledge import KnowledgeBase, load_knowledge
 from .money import round_half_up, to_jsonable
 
-TODO = "TODO 13.22"
+TODO = "TODO 13.28"
 NO_FORM_940 = {"AS", "GU", "MP"}   # American Samoa, Guam, Northern Mariana Islands: guard fed.f940.guard.territory
-QUARTER_KEYS = {"wages", "tips", "withholding", "box1_wages", "futa_exempt", "ss_withheld", "medicare_withheld"}
+QUARTER_KEYS = {"wages", "tips", "withholding", "box1_wages", "futa_exempt", "ss_withheld", "medicare_withheld",
+                "state", "suta_excluded"}
 HOUSEHOLD_KEYS = {"wages", "withholding"}
 W3_BOXES = ("box1", "box2", "box3", "box4", "box5", "box6", "box7")
 FIGURED_941 = {"f941_line2", "f941_line3", "f941_line5a", "f941_line5b", "f941_line5c", "f941_line5d", "f941_line7"}
@@ -95,17 +101,35 @@ def _employees(case: dict, keys: set[str]) -> list[dict]:
         quarters = e.get("quarters")
         if not isinstance(quarters, list) or not 1 <= len(quarters) <= 4:
             raise ValueError(f"employee {e['name']}: quarters is a list of up to four quarters, January-March first")
+        split = "state" in keys   # an employer's quarter may be a list of payments, each in its own state
         for q, row in enumerate(quarters, 1):
-            if not isinstance(row, dict):
-                raise ValueError(f"employee {e['name']} quarter {q}: give a quarter as an object (use {{}} for none)")
-            unknown = set(row) - keys
-            if unknown:
-                raise ValueError(f"employee {e['name']} quarter {q}: unknown keys {sorted(unknown)} "
-                                 f"(a quarter takes {', '.join(sorted(keys))})")
-            for k, v in row.items():
-                if _d(v, f"employee {e['name']} quarter {q} {k}") < 0:
-                    raise ValueError(f"employee {e['name']} quarter {q}: {k} cannot be negative")
+            if split and isinstance(row, list) and row:
+                rows = row
+            elif isinstance(row, dict):
+                rows = [row]
+            else:
+                raise ValueError(f"employee {e['name']} quarter {q}: give a quarter as an object (use {{}} for none)"
+                                 + (" or a list of the quarter's payments in order" if split else ""))
+            for sub in rows:
+                if not isinstance(sub, dict):
+                    raise ValueError(f"employee {e['name']} quarter {q}: each payment is an object")
+                unknown = set(sub) - keys
+                if unknown:
+                    raise ValueError(f"employee {e['name']} quarter {q}: unknown keys {sorted(unknown)} "
+                                     f"(a quarter takes {', '.join(sorted(keys))})")
+                for k, v in sub.items():
+                    if k == "state":
+                        if not isinstance(v, str) or not v:
+                            raise ValueError(f"employee {e['name']} quarter {q}: state is a two-letter abbreviation")
+                    elif _d(v, f"employee {e['name']} quarter {q} {k}") < 0:
+                        raise ValueError(f"employee {e['name']} quarter {q}: {k} cannot be negative")
     return employees
+
+
+def _payments(e: dict, q: int) -> list[dict]:
+    """An employer's quarter as its payments in order (a quarter given as one object is one payment)."""
+    row = _quarter(e, q)
+    return row if isinstance(row, list) else [row]
 
 
 def _quarter(e: dict, q: int) -> dict:
@@ -172,45 +196,51 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
         w2 = dict.fromkeys(W3_BOXES, ZERO)
         futa_wages = ZERO
         for q in range(1, 5):
-            row = _quarter(e, q)
-            wages, tips = _d(row.get("wages", 0), "wages"), _d(row.get("tips", 0), "tips")
-            exempt = _d(row.get("futa_exempt", 0), "futa_exempt")
-            if exempt > wages + tips:
-                raise ValueError(f"employee {e['name']} quarter {q}: futa_exempt is more than the wages and tips")
-            v = _calc(kb, year, {"emp_wages": wages, "emp_tips": tips, "emp_ss_ytd": ytd["ss"],
-                                 "emp_medicare_ytd": ytd["medicare"], "emp_futa_ytd": ytd["futa"],
-                                 "emp_futa_exempt": exempt},
-                      ["emp_ss_wages", "emp_ss_tips", "emp_medicare_wages", "emp_addl_medicare_wages",
-                       "emp_futa_wages", "emp_ss_tax", "emp_medicare_tax"], f"employee {e['name']} quarter {q}")
-            ytd["ss"] += v["emp_ss_wages"] + v["emp_ss_tips"]
-            ytd["medicare"] += v["emp_medicare_wages"]
-            ytd["futa"] += v["emp_futa_wages"]
-            ss_withheld = _d(row["ss_withheld"], "ss_withheld") if "ss_withheld" in row else v["emp_ss_tax"]
-            med_withheld = (_d(row["medicare_withheld"], "medicare_withheld") if "medicare_withheld" in row
-                            else v["emp_medicare_tax"])
-            box1 = _d(row["box1_wages"], "box1_wages") if "box1_wages" in row else wages + tips
-            withholding = _d(row.get("withholding", 0), "withholding")
-            t = quarters[q - 1]
-            t["line2"] += box1
-            t["line3"] += withholding
-            t["line5a"] += v["emp_ss_wages"]
-            t["line5b"] += v["emp_ss_tips"]
-            t["line5c"] += v["emp_medicare_wages"]
-            t["line5d"] += v["emp_addl_medicare_wages"]
-            t["withheld"] += ss_withheld + med_withheld
-            t["futa"] += v["emp_futa_wages"]
-            w2["box1"] += box1
-            w2["box2"] += withholding
-            w2["box3"] += v["emp_ss_wages"]
-            w2["box4"] += ss_withheld
-            w2["box5"] += v["emp_medicare_wages"]
-            w2["box6"] += med_withheld
-            w2["box7"] += v["emp_ss_tips"]
-            futa_wages += v["emp_futa_wages"]
-            line3_940 += wages + tips
-            line4_940 += exempt
-            if state in reductions and v["emp_futa_wages"]:
-                futa_by_state[state] = futa_by_state.get(state, ZERO) + v["emp_futa_wages"]
+            for row in _payments(e, q):
+                wages, tips = _d(row.get("wages", 0), "wages"), _d(row.get("tips", 0), "tips")
+                exempt = _d(row.get("futa_exempt", 0), "futa_exempt")
+                if exempt > wages + tips:
+                    raise ValueError(f"employee {e['name']} quarter {q}: futa_exempt is more than the wages and tips")
+                v = _calc(kb, year, {"emp_wages": wages, "emp_tips": tips, "emp_ss_ytd": ytd["ss"],
+                                     "emp_medicare_ytd": ytd["medicare"], "emp_futa_ytd": ytd["futa"],
+                                     "emp_futa_exempt": exempt},
+                          ["emp_ss_wages", "emp_ss_tips", "emp_medicare_wages", "emp_addl_medicare_wages",
+                           "emp_futa_wages", "emp_ss_tax", "emp_medicare_tax"], f"employee {e['name']} quarter {q}")
+                ytd["ss"] += v["emp_ss_wages"] + v["emp_ss_tips"]
+                ytd["medicare"] += v["emp_medicare_wages"]
+                ytd["futa"] += v["emp_futa_wages"]
+                ss_withheld = _d(row["ss_withheld"], "ss_withheld") if "ss_withheld" in row else v["emp_ss_tax"]
+                med_withheld = (_d(row["medicare_withheld"], "medicare_withheld") if "medicare_withheld" in row
+                                else v["emp_medicare_tax"])
+                box1 = _d(row["box1_wages"], "box1_wages") if "box1_wages" in row else wages + tips
+                withholding = _d(row.get("withholding", 0), "withholding")
+                t = quarters[q - 1]
+                t["line2"] += box1
+                t["line3"] += withholding
+                t["line5a"] += v["emp_ss_wages"]
+                t["line5b"] += v["emp_ss_tips"]
+                t["line5c"] += v["emp_medicare_wages"]
+                t["line5d"] += v["emp_addl_medicare_wages"]
+                t["withheld"] += ss_withheld + med_withheld
+                t["futa"] += v["emp_futa_wages"]
+                w2["box1"] += box1
+                w2["box2"] += withholding
+                w2["box3"] += v["emp_ss_wages"]
+                w2["box4"] += ss_withheld
+                w2["box5"] += v["emp_medicare_wages"]
+                w2["box6"] += med_withheld
+                w2["box7"] += v["emp_ss_tips"]
+                futa_wages += v["emp_futa_wages"]
+                line3_940 += wages + tips
+                line4_940 += exempt
+                paid_in = row.get("state") or state
+                excluded = _d(row.get("suta_excluded", 0), "suta_excluded")
+                if excluded > v["emp_futa_wages"]:
+                    raise ValueError(f"employee {e['name']} quarter {q}: suta_excluded is more than the payment's FUTA "
+                                       f"taxable wages ({v['emp_futa_wages']})")
+                # Schedule A (Form 940): FUTA taxable wages paid in the state, less those excluded from its unemployment tax
+                if paid_in in reductions and v["emp_futa_wages"] - excluded:
+                    futa_by_state[paid_in] = futa_by_state.get(paid_in, ZERO) + v["emp_futa_wages"] - excluded
         if prior and "predecessor_medicare_wages" not in e and prior + w2["box5"] > min(ss_base, addl_threshold):
             raise ValueError(f"employee {e['name']}: with the predecessor's wages the year's pay may pass the social "
                              "security wage base or the Additional Medicare Tax withholding threshold; give "
@@ -253,7 +283,8 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
         schedule_a.append({"state": state, "futa_wages": futa_by_state[state], "rate": reductions[state],
                            "credit_reduction": cr})
     futa_facts = dict(case.get("futa_facts") or {})
-    if {employer_state, *(e.get("state") for e in employees)} & NO_FORM_940:
+    paid_in = {r.get("state") for e in employees for q in range(1, 5) for r in _payments(e, q)}
+    if {employer_state, *(e.get("state") for e in employees), *paid_in} & NO_FORM_940:
         futa_facts["f940_employer_as_gu_mp"] = True   # reported by guard fed.f940.guard.territory
     total_futa = sum((t["futa"] for t in quarters), ZERO)
     futa_facts.update(f940_line3=line3_940, f940_line4=line4_940, f940_line5=line3_940 - line4_940 - total_futa,

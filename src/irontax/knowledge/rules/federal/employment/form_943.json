@@ -301,7 +301,7 @@
     "condition": "f943_other_situation",
     "provision": "Form 943-X",
     "message": "Form 943-X corrections are not figured.",
-    "todo": "13.22",
+    "todo": "13.28",
     "affects": [
       "f943_line13"
     ]

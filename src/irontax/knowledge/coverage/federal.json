@@ -376,7 +376,7 @@
           ]
         },
         {
-          "form": "Form 940 (lines 3-17) with the line 10 worksheet, a successor employer's predecessor wages (also toward the social security wage base and the Additional Medicare Tax threshold), the Schedule A (Form 940) credit reduction and the quarterly FUTA liability",
+          "form": "Form 940 (lines 3-17) with the line 10 worksheet, a successor employer's predecessor wages (also toward the social security wage base and the Additional Medicare Tax threshold), the Schedule A (Form 940) credit reduction (by state, for an employee paid in more than one state or wages excluded from a state's unemployment tax) and the quarterly FUTA liability",
           "rules": [
             "fed.f940.return",
             "fed.f940.quarter_liability",
@@ -465,12 +465,6 @@
           ]
         },
         {
-          "form": "Form 940 multi-state wage splits",
-          "guards": [
-            "fed.f940.guard.other"
-          ]
-        },
-        {
           "form": "Schedule H Section B with more than three line 17 rows",
           "guards": [
             "fed.ind.guard.schedule_h_section_b"
@@ -479,8 +473,8 @@
       ],
       "out_of_scope": [
         {
-          "form": "Form 941-X lines 9-10 and 17-40, Form 944-X lines 9-10 and 16-40, Form 943-X, Form CT-1 X, multi-state wage splits, Form 940 for employers in American Samoa, Guam and the CNMI",
-          "todo": "13.22"
+          "form": "Form 941-X lines 9-10 and 17-40, Form 944-X lines 9-10 and 16-40, Form 943-X, Form CT-1 X, Form 940 for employers in American Samoa, Guam and the CNMI",
+          "todo": "13.28"
         }
       ]
     },
