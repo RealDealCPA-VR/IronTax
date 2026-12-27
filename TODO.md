@@ -593,7 +593,10 @@ Global acceptance rules (apply to every task):
   column 3, with the employer-share-only rates; the COVID-era credit lines and section 3509 rates are guarded.
   Part 10 done 2026-12-27: Form 944-X (return "944X") the same way: lines 7, 8, 11-15, 22 and 27. Part 11 done
   2026-12-27: Form CT-1 (return "CT1", 2024-2026, the 2026 form from the IRS draft) from stated compensation at the
-  printed Tier 1 and Tier 2 rates, with the Part II monthly summary.)
+  printed Tier 1 and Tier 2 rates, with the Part II monthly summary. Part 12 done 2026-12-27: employers in U.S.
+  territories file Form 941 or 944 itself (Forms 941-SS and 941-PR ended after 2023), with federal income tax withheld
+  only for employees subject to U.S. withholding; Puerto Rico and the U.S. Virgin Islands earn the Form 940 credit,
+  and Form 940 for American Samoa, Guam and the CNMI is guarded.)
 - [ ] 13.23 What 13.11 guards or takes as stated: generation-skipping transfer tax (Form 709 Schedule D, Form 706
   Schedule R), QTIP and QDOT elections and terminable interests, the section 529 5-year election, sections 2701-2702
   and 2032A valuations, nonresident donors and decedents (Form 706-NA), the Worksheet for Schedule B column (c) and
@@ -834,6 +837,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (U.S. territory employers, 13.22 part 12):** the Forms 941 and 944 guards now cover only exempt
+  wages; fed.f940.guard.territory; two tests.
+  Gate: 1,267 tests, bench 397/397 (82 source-proven, 315 hand-worked), 164 rules, 743 authorities, 442 snapshots.
 - **2026-12-27 (Form CT-1, 13.22 part 11):** fed.ct1.return with Form CT-1 for 2024-2025 and the 2026 draft stored
   and quoted; five tests and one hand-worked case.
   Gate: 1,265 tests, bench 397/397 (82 source-proven, 315 hand-worked), 163 rules, 743 authorities, 442 snapshots.

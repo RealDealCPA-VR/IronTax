@@ -50,6 +50,7 @@ from .knowledge import KnowledgeBase, load_knowledge
 from .money import round_half_up, to_jsonable
 
 TODO = "TODO 13.22"
+NO_FORM_940 = {"AS", "GU", "MP"}   # American Samoa, Guam, Northern Mariana Islands: guard fed.f940.guard.territory
 QUARTER_KEYS = {"wages", "tips", "withholding", "box1_wages", "futa_exempt", "ss_withheld", "medicare_withheld"}
 HOUSEHOLD_KEYS = {"wages", "withholding"}
 W3_BOXES = ("box1", "box2", "box3", "box4", "box5", "box6", "box7")
@@ -245,6 +246,8 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
         schedule_a.append({"state": state, "futa_wages": futa_by_state[state], "rate": reductions[state],
                            "credit_reduction": cr})
     futa_facts = dict(case.get("futa_facts") or {})
+    if {employer_state, *(e.get("state") for e in employees)} & NO_FORM_940:
+        futa_facts["f940_employer_as_gu_mp"] = True   # reported by guard fed.f940.guard.territory
     total_futa = sum((t["futa"] for t in quarters), ZERO)
     futa_facts.update(f940_line3=line3_940, f940_line4=line4_940, f940_line5=line3_940 - line4_940 - total_futa,
                       f940_line11=sum((s["credit_reduction"] for s in schedule_a), ZERO))

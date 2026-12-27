@@ -837,7 +837,7 @@
   },
   {
     "id": "fed.f941.guard.other",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -858,13 +858,13 @@
       "f941_other_situation": {
         "type": "bool",
         "default": false,
-        "assumption": "No corrections of earlier quarters, no employer in a U.S. territory and no wages exempt from social security or Medicare tax",
-        "description": "Any of: corrections of earlier quarters (Form 941-X), employers in U.S. territories, or wages not subject to social security or Medicare tax (line 4)"
+        "assumption": "No wages exempt from social security or Medicare tax",
+        "description": "Wages not subject to social security or Medicare tax (line 4). Corrections of earlier quarters are Form 941-X (return \"941X\"); an employer in a U.S. territory files Form 941 itself, with federal income tax withheld (lines 2-3) only for employees subject to U.S. income tax withholding"
       }
     },
     "condition": "f941_other_situation",
-    "provision": "Form 941 Part 2 and Schedule B, Forms 941-X and 944-X, territories and exempt wages",
-    "message": "Form 941 corrections, U.S. territory employers and line 4 exempt wages are not figured.",
+    "provision": "Form 941 line 4 (wages not subject to social security or Medicare tax)",
+    "message": "Form 941 line 4 wages exempt from social security and Medicare tax are not figured.",
     "todo": "13.22",
     "affects": [
       "f941_line12"
@@ -937,6 +937,41 @@
     "condition": "f940_other_situation",
     "provision": "Form 940 multi-state wage splits",
     "message": "Multi-state wage splits are not figured.",
+    "todo": "13.22",
+    "affects": [
+      "f940_line12"
+    ]
+  },
+  {
+    "id": "fed.f940.guard.territory",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Form 940 for an employer in American Samoa, Guam or the Northern Mariana Islands",
+    "authorities": [
+      "i940-2024",
+      "i940-2025",
+      "i940-2026",
+      "i941-2024",
+      "i941-2025",
+      "i941-2026"
+    ],
+    "inputs": {
+      "f940_employer_as_gu_mp": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The employer is not in American Samoa, Guam or the Commonwealth of the Northern Mariana Islands",
+        "description": "The employer is in American Samoa, Guam or the Commonwealth of the Northern Mariana Islands (the Instructions for Form 940 name the District of Columbia, Puerto Rico and the U.S. Virgin Islands, not these, among the unemployment funds that earn the credit)"
+      }
+    },
+    "condition": "f940_employer_as_gu_mp",
+    "provision": "Form 940 for employers in American Samoa, Guam and the CNMI",
+    "message": "Form 940 for an employer in American Samoa, Guam or the Commonwealth of the Northern Mariana Islands is not figured.",
     "todo": "13.22",
     "affects": [
       "f940_line12"
@@ -1323,7 +1358,7 @@
   },
   {
     "id": "fed.f944.guard.other",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -1344,13 +1379,13 @@
       "f944_other_situation": {
         "type": "bool",
         "default": false,
-        "assumption": "No corrections of earlier years, no employer in a U.S. territory and no wages exempt from social security or Medicare tax",
-        "description": "Any of: corrections of earlier years (Form 944-X), employers in U.S. territories, or wages not subject to social security or Medicare tax (line 3)"
+        "assumption": "No wages exempt from social security or Medicare tax",
+        "description": "Wages not subject to social security or Medicare tax (line 3). Corrections of earlier years are Form 944-X (return \"944X\"); an employer in a U.S. territory files Form 944 like any other employer, with federal income tax withheld only for employees subject to U.S. income tax withholding"
       }
     },
     "condition": "f944_other_situation",
-    "provision": "Form 944 Part 2, Form 945-A, Form 944-X, territories and exempt wages",
-    "message": "Form 944 corrections, U.S. territory employers and line 3 exempt wages are not figured.",
+    "provision": "Form 944 line 3 (wages not subject to social security or Medicare tax)",
+    "message": "Form 944 line 3 wages exempt from social security and Medicare tax are not figured.",
     "todo": "13.22",
     "affects": [
       "f944_line9"

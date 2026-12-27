@@ -429,12 +429,18 @@
       ],
       "guarded": [
         {
-          "form": "Schedule B (Form 941) and Form 945-A for semiweekly schedule depositors, corrections (Forms 941-X and 944-X), territories and exempt wages",
+          "form": "Schedule B (Form 941) and Form 945-A for semiweekly schedule depositors, and wages exempt from social security and Medicare tax",
           "guards": [
             "fed.f941.guard.other",
             "fed.f941.guard.schedule_b",
             "fed.f944.guard.other",
             "fed.f944.guard.form_945a"
+          ]
+        },
+        {
+          "form": "Form 940 for an employer in American Samoa, Guam or the Northern Mariana Islands",
+          "guards": [
+            "fed.f940.guard.territory"
           ]
         },
         {
@@ -473,7 +479,7 @@
       ],
       "out_of_scope": [
         {
-          "form": "Schedule B (Form 941) and Form 945-A deposit records, Form 941-X lines 9-10 and 17-40, Form 944-X lines 9-10 and 16-40, Form 943-X, Form 943-A, Form CT-1 X, multi-state wage splits and employers in U.S. territories",
+          "form": "Schedule B (Form 941) and Form 945-A deposit records, Form 941-X lines 9-10 and 17-40, Form 944-X lines 9-10 and 16-40, Form 943-X, Form 943-A, Form CT-1 X, multi-state wage splits, Form 940 for employers in American Samoa, Guam and the CNMI",
           "todo": "13.22"
         }
       ]

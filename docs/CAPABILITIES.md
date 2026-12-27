@@ -150,13 +150,14 @@ Anything not listed here is **not supported**: IronTax abstains or flags it.
 | Exempt organization returns: private foundations, supporting and sponsoring organizations, consolidated returns, multiple specific deductions and other special cases | 2024–2026 | 13.24 (`fed.eo.guard.other`) |
 | Form 706 Schedule R (GST), section 2032A, QTIP and QDOT elections, Form 706-NA | 2024–2026 | 13.23 (`fed.estate.guard.other`) |
 | Form 940 multi-state wage splits | 2024–2026 | 13.22 (`fed.f940.guard.other`) |
-| Form 941 Part 2 and Schedule B, Forms 941-X and 944-X, territories and exempt wages | 2024–2026 | 13.22 (`fed.f941.guard.other`) |
+| Form 940 for employers in American Samoa, Guam and the CNMI | 2024–2026 | 13.22 (`fed.f940.guard.territory`) |
+| Form 941 line 4 (wages not subject to social security or Medicare tax) | 2024–2026 | 13.22 (`fed.f941.guard.other`) |
 | Schedule B (Form 941) | 2024–2026 | 13.22 (`fed.f941.guard.schedule_b`) |
 | Form 941-X lines 9-10, 17-22, 25-40 | 2024–2026 | 13.22 (`fed.f941x.guard.other`) |
 | Form 943-A | 2024–2026 | 13.22 (`fed.f943.guard.form_943a`) |
 | Form 943-X | 2024–2026 | 13.22 (`fed.f943.guard.other`) |
 | Form 945-A (Form 944 filers) | 2024–2026 | 13.22 (`fed.f944.guard.form_945a`) |
-| Form 944 Part 2, Form 945-A, Form 944-X, territories and exempt wages | 2024–2026 | 13.22 (`fed.f944.guard.other`) |
+| Form 944 line 3 (wages not subject to social security or Medicare tax) | 2024–2026 | 13.22 (`fed.f944.guard.other`) |
 | Form 944-X lines 9-10, 16-21, 25-40 | 2024–2026 | 13.22 (`fed.f944x.guard.other`) |
 | Form 945-A | 2024–2026 | 13.22 (`fed.f945.guard.form_945a`) |
 | The separate share rule, Schedule J accumulation distributions and tax-exempt income other than interest | 2024–2026 | 13.18 (`fed.fid.guard.distribution_rules`) |
@@ -240,13 +241,14 @@ Every rule and guard above is placed in this map; `irontax rules validate` fails
 | Employment taxes | Form CT-1 (Part I lines 1-18 and Part II line V): Tier 1 and Tier 2 railroad retirement taxes from stated compensation | computed | 2024–2026 | `fed.ct1.return` |
 | Employment taxes | Form 945 (lines 1-7m): nonpayroll withholding and backup withholding, the balance due or overpayment and the monthly liability summary | computed | 2024–2026 | `fed.f945.return` |
 | Employment taxes | Forms W-2 boxes 1-7 and W-3, and the W-3 reconciliation with Forms 941 or 944 | computed | 2024–2026 | `fed.f941.w3_reconciliation` |
-| Employment taxes | Schedule B (Form 941) and Form 945-A for semiweekly schedule depositors, corrections (Forms 941-X and 944-X), territories and exempt wages | guarded | 2024–2026 | `fed.f941.guard.other`, `fed.f941.guard.schedule_b`, `fed.f944.guard.other`, `fed.f944.guard.form_945a` |
+| Employment taxes | Schedule B (Form 941) and Form 945-A for semiweekly schedule depositors, and wages exempt from social security and Medicare tax | guarded | 2024–2026 | `fed.f941.guard.other`, `fed.f941.guard.schedule_b`, `fed.f944.guard.other`, `fed.f944.guard.form_945a` |
+| Employment taxes | Form 940 for an employer in American Samoa, Guam or the Northern Mariana Islands | guarded | 2024–2026 | `fed.f940.guard.territory` |
 | Employment taxes | Forms 941-X and 944-X COVID-era credit lines, section 3509 rates and mixed employer-share corrections | guarded | 2024–2026 | `fed.f941x.guard.other`, `fed.f944x.guard.other` |
 | Employment taxes | Form 943-A and Form 943-X (a semiweekly agricultural depositor's liability record and corrections) | guarded | 2024–2026 | `fed.f943.guard.form_943a`, `fed.f943.guard.other` |
 | Employment taxes | Form 945-A (a semiweekly schedule depositor's liability record, for Form 945 and Form CT-1) | guarded | 2024–2026 | `fed.f945.guard.form_945a`, `fed.ct1.guard.form_945a` |
 | Employment taxes | Form 940 multi-state wage splits | guarded | 2024–2026 | `fed.f940.guard.other` |
 | Employment taxes | Schedule H Section B with more than three line 17 rows | guarded | 2024–2026 | `fed.ind.guard.schedule_h_section_b` |
-| Employment taxes | Schedule B (Form 941) and Form 945-A deposit records, Form 941-X lines 9-10 and 17-40, Form 944-X lines 9-10 and 16-40, Form 943-X, Form 943-A, Form CT-1 X, multi-state wage splits and employers in U.S. territories | out of scope |  | TODO 13.22 |
+| Employment taxes | Schedule B (Form 941) and Form 945-A deposit records, Form 941-X lines 9-10 and 17-40, Form 944-X lines 9-10 and 16-40, Form 943-X, Form 943-A, Form CT-1 X, multi-state wage splits, Form 940 for employers in American Samoa, Guam and the CNMI | out of scope |  | TODO 13.22 |
 | Estate and gift taxes | Form 709 gift tax: the annual exclusion by donee (including a spouse who is not a U.S. citizen), gift splitting, gifts to a spouse and to charity, the tax and applicable credit with prior gifts and DSUE | computed | 2024–2026 | `fed.gift.donee`, `fed.gift.form_709` |
 | Estate and gift taxes | Form 706 estate tax: gross estate and deductions from the Recapitulation, the tentative tax, the applicable credit with DSUE, credits, the filing requirement and the DSUE amount portable to a surviving spouse | computed | 2024–2026 | `fed.estate.form_706` |
 | Estate and gift taxes | Generation-skipping transfers, QTIP and QDOT elections, section 529 5-year elections, special-use valuation and nonresident donors and decedents | guarded | 2024–2026 | `fed.gift.guard.other`, `fed.estate.guard.other` |
