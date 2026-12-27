@@ -782,6 +782,8 @@ Global acceptance rules (apply to every task):
   Forms 943-X and CT-1 X; wages exempt from social security and Medicare tax on Forms 941 and 944 (and an
   employer's family members in irontax payroll); Form 940 for an employer in American Samoa, Guam or the Northern
   Mariana Islands; and Schedule H with more than three line 17 rows
+  Part 1 done 2026-12-27: Schedule H line 17 takes six rows. The instructions say to attach a statement in the line
+  17 format when more space is needed, so rows 4-6 are figured like rows 1-3. The guard now covers more than six rows.
 - [ ] 13.29 What 13.26 leaves stated or refuses by name: Form 720 IRS No. 79 (other fuels), Nos. 51 and 117 (credit
   recaptures at the rate used for the credit), No. 142 (designated drugs) and No. 150 (stock repurchases, Form 7208);
   Schedule A (the semimonthly liability record), Schedule C claims and Schedule T (two-party exchange gallons); Form
@@ -999,6 +1001,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Schedule H line 17 statement rows, 13.28 part 1):** rows 4-6 are figured.
+  Gate: 1,461 tests pass; bench 424/424 (90 source-proven, 334 hand-worked); 167 rules, 796 authorities, 480 snapshots.
 - **2026-12-27 (designated drugs, section 5000D, 13.29 part 3):** Form 720 IRS No. 142 is figured.
   Gate: 1,460 tests pass; bench 423/423 (90 source-proven, 333 hand-worked); 167 rules, 796 authorities, 480 snapshots.
 - **2026-12-27 (Form 720 other fuels and credit recaptures, 13.29 part 2):** IRS Nos. 79, 51 and 117 are figured.

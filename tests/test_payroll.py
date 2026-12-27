@@ -248,7 +248,7 @@ def test_schedule_h_worksheets_1_and_2():
         resolve({"tax_year": 2025, "facts": {**ca, "sch_h_cr1_state": "California"}}, KB)
 
 
-def test_schedule_h_more_than_three_rows_is_guarded():
+def test_schedule_h_more_than_six_rows_is_guarded():
     wp = resolve({"tax_year": 2026, "facts": {"filing_status": "single", "wages": 80000, "sch_h_futa_wages": 7000,
                                               "sch_h_section_b": True, "sch_h_section_b_more_rows": True}}, KB)
     assert any(g["rule"] == "fed.ind.guard.schedule_h_section_b" for g in wp.unsupported)
@@ -270,3 +270,14 @@ def test_cli_payroll(tmp_path):
                          text=True, cwd=ROOT, env={**__import__("os").environ, "PYTHONPATH": str(ROOT / "src")})
     data = json.loads(out.stdout)
     assert data["reconciled"] is True and len(data["returns"]) == 4
+
+
+def test_schedule_h_section_b_rows_4_to_6_from_the_attached_statement():
+    # Rows 1-3: rates of 5.4% or more, 100 of contributions each (300). Row 4: 0% on 7,000 -> column (g) 378.
+    # Row 5: 3.4% on 7,000 -> 378 - 238 = 140, with 238 paid. Row 6: 50 paid. Line 19 = 378 + 140 + 300 + 238 + 50
+    # = 1,106; line 21 = 6.0% x 35,000 = 2,100; line 22 = 1,890; line 23 = 1,106; line 24 = 994.
+    facts = {"filing_status": "single", "wages": 80000, "sch_h_futa_wages": 35000, "sch_h_section_b": True,
+             "sch_h_b1_contributions": 100, "sch_h_b2_contributions": 100, "sch_h_b3_contributions": 100,
+             "sch_h_b4_wages": 7000, "sch_h_b4_rate": 0, "sch_h_b5_wages": 7000, "sch_h_b5_rate": 0.034,
+             "sch_h_b5_contributions": 238, "sch_h_b6_contributions": 50}
+    assert value(resolve({"tax_year": 2026, "facts": facts}, KB), "schedule_h_tax") == Decimal("994")

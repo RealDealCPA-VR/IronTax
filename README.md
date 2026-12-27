@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-423%2F423-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-424%2F424-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -32,10 +32,10 @@ can't do something, it says so. It does not guess.
 |---|---|
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
-| Benchmark cases (expected values from outside the engine) | **423 / 423**, false certification **0.0** |
+| Benchmark cases (expected values from outside the engine) | **424 / 424**, false certification **0.0** |
 | Authority excerpts verified against stored sources | **796 / 796**, 0 unverified |
 | Official source snapshots, hash-checked | **480** |
-| Tests | **1,460** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **1,461** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -164,7 +164,7 @@ All three years include:
 * **Employment taxes (Forms 941, 941-X, 943, 944, 944-X, 940, 945, CT-1, W-2/W-3 and Schedule H), 2024-2026:** `irontax payroll examples/payroll-employer.json` takes each employee's pay by quarter and does the payroll year-end in one pass. It stops social security at the year's wage base (wages first, then tips), starts Additional Medicare Tax withholding at $200,000, and counts only the first $7,000 toward FUTA. From there it produces the four quarterly Forms 941 (or one Form 944), with the fractions-of-cents adjustment from what was actually withheld; Form 940 for a successor employer (the predecessor's wages count toward the $7,000, and toward the social security wage base and the $200,000 threshold too), with the line 10 worksheet for state unemployment tax paid late or wages excluded from it, the Schedule A credit reduction for wages in a credit reduction state (state by state for an employee who moved, less wages excluded from the state's unemployment tax) (California and the Virgin Islands for 2025, California for 2026) and the quarterly FUTA liability; each employee's W-2 boxes 1-7 and the W-3; and the W-3 reconciliation with the returns, against the W-3 you actually filed if you give it. A household employer gets Schedule H instead (`examples/payroll-household.json`): the line A test per employee, the $1,000-a-quarter FUTA test, and the tax carried into the Form 1040. Pay your
   spouse, your 19-year-old or your mom to help around the house? Mark them as family and Schedule H leaves their
   wages out exactly as lines A, C and 15 say, including the parent and under-18 exceptions. Paid unemployment
-  contributions to two states? Section B figures the credit state by state, with the
+  contributions to two states? Section B figures the credit state by state (up to six line 17 rows, three on the form and three on the attached statement), with the
   90% rule for late contributions and the California credit reduction. Each of Forms 941, 944 and 940 also resolves on its own from stated lines (`"return": "941"`), and so do Form 943 for
   farmworkers (`"return": "943"`), Form CT-1 for railroads (`"return": "CT1"`, Tier 1 and Tier 2) and Form 945 for withholding on pensions, IRAs, gambling winnings and backup withholding (`"return": "945"`), with the
   monthly liability summary checked against line 3. Found a mistake on a filed Form 941? Form 941-X (`"return": "941X"`, or 944-X)

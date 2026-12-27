@@ -464,7 +464,7 @@
           ]
         },
         {
-          "form": "Schedule H Section B with more than three line 17 rows",
+          "form": "Schedule H Section B with more than six line 17 rows",
           "guards": [
             "fed.ind.guard.schedule_h_section_b"
           ]

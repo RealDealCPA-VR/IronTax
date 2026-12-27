@@ -379,6 +379,35 @@
       }
     },
     {
+      "id": "schedule-h-section-b-six-rows-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 80000,
+        "sch_h_futa_wages": 35000,
+        "sch_h_section_b": true,
+        "sch_h_b1_contributions": 100,
+        "sch_h_b2_contributions": 100,
+        "sch_h_b3_contributions": 100,
+        "sch_h_b4_wages": 7000,
+        "sch_h_b4_rate": 0,
+        "sch_h_b5_wages": 7000,
+        "sch_h_b5_rate": 0.034,
+        "sch_h_b5_contributions": 238,
+        "sch_h_b6_contributions": 50
+      },
+      "expect": {
+        "values": {
+          "schedule_h_tax": 994
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Schedule H (2026) Section B. The instructions for line 17 say to attach a statement in the line 17 format when more space is needed, so rows 4-6 are on the statement. Rows 1-3 at 5.4% or more: column (g) 0, column (h) 100 each = 300. Row 4, 7,000 at 0%: column (g) 7,000 x 0.054 = 378. Row 5, 7,000 at 3.4%: column (e) 378 - column (f) 238 = 140, column (h) 238. Row 6: column (h) 50. Line 19 = 378 + 140 + 300 + 238 + 50 = 1,106. Line 20 = 35,000; line 21 = 2,100; line 22 = 1,890; line 23 = smaller of 1,106 or 1,890 = 1,106; line 24 = 2,100 - 1,106 = 994. Line 25 = 0; line 26 = 994."
+      }
+    },
+    {
       "id": "schedule-h-late-contributions-credit-reduction-2025",
       "category": "edge",
       "tax_year": 2025,
