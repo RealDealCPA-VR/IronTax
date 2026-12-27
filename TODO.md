@@ -260,8 +260,8 @@ Global acceptance rules (apply to every task):
   for the Schedule D Tax Worksheet, Form 8615, Form 2555, line 2 additions and stated Schedule 3 credits; the guard is removed)
 - [x] 12.21 Schedule D Tax Worksheet: 28% rate gain (collectibles, §1202 exclusion) and unrecaptured section 1250 gain
   worksheets, and the Form 4952 line 4g election
-  (lines 1-9 of the §1250 worksheet come from Form 4797 when a case gives `property_sales` (13.2 part 1); the Form 6252
-  lines wait on 13.2 part 2 and are inputs until then)
+  (lines 1-9 of the §1250 worksheet come from Forms 4797 and 6252 when a case gives `property_sales` or
+  `installment_sales` (13.2 parts 1 and 2))
 - [x] 12.22 Form 8606 (nondeductible IRA basis, Roth distributions and conversions), the Simplified Method Worksheet for
   pensions, and Form 5329 Parts II-VIII (education and ABLE distributions, excess contributions) — guards flag them
   (Simplified Method Worksheet done for 2024-2026: lines 1-11 with Tables 1 and 2; the General Rule and several
@@ -287,9 +287,12 @@ Global acceptance rules (apply to every task):
   (part 1 done for 2024-2026: `irontax.form4797` places a case's `property_sales` in Form 4797 Parts I-III (section 1245
   recapture, straight-line MACRS real property with its unrecaptured section 1250 gain, held 1 year or less in Part II),
   and rule fed.ind.form_4797 nets section 1231 with the 5-year lookback into Schedule D line 11, Schedule 1 line 4, the
-  Unrecaptured Section 1250 Gain Worksheet and Form 8960 lines 5a-5b. Left: Form 6252 installment sales (part 2), Form
-  8824 like-kind exchanges (part 3), casualties (Form 4684), accelerated-depreciation section 1250 recapture, and a
-  sale linked to its Form 4562 asset with the year-of-disposition depreciation)
+  Unrecaptured Section 1250 Gain Worksheet and Form 8960 lines 5a-5b. Part 2 done for 2024-2026: `irontax.form6252`
+  figures Form 6252 lines 5-26 for a case's `installment_sales` (year-of-sale recapture, debt over basis as a payment,
+  the 4-digit gross profit percentage, unrecaptured section 1250 gain reported first) and sends line 26 to Form 4797
+  line 4 or 10 or Schedule D line 4 or 11; related-party sales, the pledge rule and section 453A interest are refused
+  by name. Left: Form 8824 like-kind exchanges (part 3), casualties (Form 4684), accelerated-depreciation section 1250
+  recapture, and a sale linked to its Form 4562 asset with the year-of-disposition depreciation)
 - [ ] 13.3 Partnerships (Form 1065): K-1 items, outside basis, at-risk and passive limits (§465, §469), §704(d)
 - [ ] 13.4 S corporations (Form 1120-S): shareholder basis and debt basis, distributions, reasonable compensation flag
 - [ ] 13.5 C corporations (Form 1120): 21% rate, dividends-received deduction, NOLs (80% limit), E&P
@@ -501,6 +504,10 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (Form 6252, 13.2 part 2):** installment sales for 2024-2026 from the stored Form 6252 with its
+  instructions (re-fetched in flow mode), Pub. 537 and the Schedule D instructions: lines 5-26 per sale, the
+  year-of-sale recapture, unrecaptured section 1250 gain reported first, and line 26 to Form 4797 or Schedule D. Three
+  Pub. 537 examples are source-proven cases. 259/259 benchmark cases; 610 tests pass.
 - **2026-12-26 (Form 4797, 13.2 part 1):** sales of business property for 2024-2026 from the stored Form 4797 and its
   instructions (2026 drafts, with the new line numbers), the Schedule D instructions' worksheet and Pub. 544: per-sale
   placement, section 1245 recapture, section 1231 netting with the 5-year lookback (the Pub. 544 example is a

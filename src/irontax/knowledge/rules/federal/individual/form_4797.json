@@ -1,10 +1,10 @@
 [
   {
     "id": "fed.ind.form_4797",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
-    "title": "Sales of business property (Form 4797): section 1231 netting with the 5-year lookback, ordinary gains and recapture, unrecaptured section 1250 gain",
+    "title": "Sales of business property and installment sales (Forms 4797 and 6252): section 1231 netting with the 5-year lookback, ordinary gains and recapture, unrecaptured section 1250 gain",
     "jurisdiction": "US",
     "years": [
       2024,
@@ -22,21 +22,30 @@
       "i1040sd-2026-1250-lines",
       "f1040s1-2024-4",
       "f1040s1-2025-4",
-      "f1040s1-2026-4"
+      "f1040s1-2026-4",
+      "i6252-2024",
+      "i6252-2025",
+      "i6252-2026",
+      "i1040sd-2024-1250-installment",
+      "i1040sd-2025-1250-installment",
+      "i1040sd-2026-1250-installment",
+      "p537-2024",
+      "p537-2025"
     ],
     "forms": [
       "Form 4797 Parts I-III",
-      "Schedule D line 11",
+      "Form 6252 Parts I-II",
+      "Schedule D lines 4 and 11",
       "Schedule 1 line 4",
       "Unrecaptured Section 1250 Gain Worksheet lines 1-9"
     ],
-    "notes": "The per-sale placement (Part I, Part II or Part III; section 1245 recapture; section 1250 gain of MACRS real property) comes from the case's property_sales, prepared by irontax.form4797. Form 4684, Form 6252 and Form 8824 amounts are not included yet. 2026 line numbers follow the draft Form 4797 (new livestock lines 7 and 18).",
+    "notes": "The per-sale placement (Form 4797 Part I, II or III; section 1245 recapture; section 1250 gain of MACRS real property) comes from the case's property_sales, prepared by irontax.form4797, and the installment sales (Form 6252 lines 5-26) from the case's installment_sales, prepared by irontax.form6252, whose line 26 amounts reach this rule as Form 4797 line 4 and 10 amounts or Schedule D amounts. Form 4684 and Form 8824 amounts are not included yet. 2026 line numbers follow the draft Form 4797 (new livestock lines 7 and 18).",
     "inputs": {
       "f4797_section_1231": {
         "type": "money",
         "default": 0,
         "assumption": "No section 1231 gain or loss (Form 4797 Part I)",
-        "description": "Form 4797 lines 2-6 (2026: 2-7): section 1231 gains and losses before netting, including the line 6 gain from Part III"
+        "description": "Form 4797 lines 2-6 (2026: 2-7): section 1231 gains and losses before netting, including the line 4 gain from Form 6252 and the line 6 gain from Part III"
       },
       "f4797_lookback": {
         "type": "money",
@@ -48,7 +57,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No ordinary gain or loss from Form 4797 Part II",
-        "description": "Form 4797 lines 10 and 13 (2026: 11 and 14): ordinary gains and losses, property held 1 year or less, and the Part III recapture"
+        "description": "Form 4797 lines 10 and 13 (2026: 11 and 14): ordinary gains and losses, property held 1 year or less (including Form 6252 line 26 for such property), and the Part III recapture (including the year-of-sale recapture on Form 6252 line 12)"
       },
       "f4797_unrecaptured_1250_property": {
         "type": "money",
@@ -61,6 +70,24 @@
         "default": 0,
         "assumption": "No unrecaptured section 1250 gain reported on a partnership or S corporation Schedule K-1",
         "description": "Unrecaptured Section 1250 Gain Worksheet line 5: amounts reported on a Schedule K-1 from a partnership or an S corporation as unrecaptured section 1250 gain"
+      },
+      "f6252_unrecaptured_1250": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No unrecaptured section 1250 gain in installment payments",
+        "description": "Unrecaptured Section 1250 Gain Worksheet line 4: for section 1250 property on Form 6252, the smaller of line 26 or the unrecaptured section 1250 gain not yet reported"
+      },
+      "f6252_schedule_d_short": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No short-term installment sale gain of a capital asset",
+        "description": "Form 6252 line 26 for capital assets held 1 year or less (Schedule D line 4)"
+      },
+      "f6252_schedule_d_long": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No long-term installment sale gain of a capital asset",
+        "description": "Form 6252 line 26 for capital assets held more than 1 year (Schedule D line 11)"
       }
     },
     "steps": [
@@ -112,19 +139,47 @@
       },
       {
         "name": "form_4797_unrecaptured_1250",
-        "expr": "0 if f4797_net_1231 <= 0 else max(0, min(f4797_unrecaptured_1250_property + unrecaptured_1250_k1, f4797_net_1231) - f4797_lookback)",
+        "expr": "0 if f4797_net_1231 <= 0 else max(0, min(f4797_unrecaptured_1250_property + f6252_unrecaptured_1250 + unrecaptured_1250_k1, f4797_net_1231) - f4797_lookback)",
         "line": "Unrecaptured Section 1250 Gain Worksheet, lines 1-9",
         "authority": [
           "i1040sd-2024-1250-lines",
           "i1040sd-2025-1250-lines",
-          "i1040sd-2026-1250-lines"
+          "i1040sd-2026-1250-lines",
+          "i1040sd-2024-1250-installment",
+          "i1040sd-2025-1250-installment",
+          "i1040sd-2026-1250-installment"
+        ]
+      },
+      {
+        "name": "forms_4797_6252_schedule_d_line11",
+        "expr": "form_4797_capital_gain + f6252_schedule_d_long",
+        "line": "Schedule D line 11: gain from Form 4797 Part I and long-term gain from Form 6252",
+        "authority": [
+          "f4797-2024",
+          "f4797-2025",
+          "f4797-2026",
+          "i6252-2024",
+          "i6252-2025",
+          "i6252-2026"
+        ]
+      },
+      {
+        "name": "form_6252_schedule_d_line4",
+        "expr": "f6252_schedule_d_short",
+        "line": "Schedule D line 4: short-term gain from Form 6252",
+        "authority": [
+          "i6252-2024",
+          "i6252-2025",
+          "i6252-2026"
         ]
       }
     ],
     "outputs": [
       "form_4797_capital_gain",
       "form_4797_ordinary_gain",
-      "form_4797_unrecaptured_1250"
+      "form_4797_unrecaptured_1250",
+      "forms_4797_6252_schedule_d_line11",
+      "form_6252_schedule_d_line4"
     ]
   }
 ]

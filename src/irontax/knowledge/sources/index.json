@@ -2254,15 +2254,24 @@
  },
  {
   "id": "irs-f6252-2026",
-  "title": "Form 6252 (2026), Installment Sale Income (with instructions)",
+  "title": "Form 6252, Installment Sale Income, with instructions (2026)",
   "url": "https://www.irs.gov/pub/irs-pdf/f6252.pdf",
   "retrieved": "2026-12-26",
   "original_sha256": "efecc62a9ed84ba8328eaceecc71305b7176ffa072ad24a30bb9cb4d5ded9310",
   "original_bytes": 119676,
   "file": "irs-f6252-2026.txt",
-  "text_sha256": "c18f2d39cf20183674f2043c158ff6788b8cd6535c766c20bcc1682b1babcb96",
-  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
-  "publisher": "Internal Revenue Service"
+  "text_sha256": "9f678a5ae061c86ce2a6c13c0a413438366cdbbe6c5fe5c5892557944c9ad408",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service",
+  "history": [
+   {
+    "retrieved": "2026-12-26",
+    "original_sha256": "efecc62a9ed84ba8328eaceecc71305b7176ffa072ad24a30bb9cb4d5ded9310",
+    "text_sha256": "c18f2d39cf20183674f2043c158ff6788b8cd6535c766c20bcc1682b1babcb96",
+    "url": "https://www.irs.gov/pub/irs-pdf/f6252.pdf",
+    "file": "history/irs-f6252-2026-c18f2d39cf20.txt"
+   }
+  ]
  },
  {
   "id": "irs-i8824-2026",
@@ -2326,27 +2335,45 @@
  },
  {
   "id": "irs-f6252-2024",
-  "title": "Form 6252 (2024), Installment Sale Income (with instructions)",
+  "title": "Form 6252, Installment Sale Income, with instructions (2024)",
   "url": "https://www.irs.gov/pub/irs-prior/f6252--2024.pdf",
   "retrieved": "2026-12-26",
   "original_sha256": "37d74e4592216ed0f69aacf3820129754a78eaa01ccdae24667a65d86995cbde",
   "original_bytes": 125487,
   "file": "irs-f6252-2024.txt",
-  "text_sha256": "f08924ae4ecd8e2c9fa7133366b4a0f30d3fca7cc62b671d4d4324d68f8c6552",
-  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
-  "publisher": "Internal Revenue Service"
+  "text_sha256": "ee6eff933c2d5f40d245f6b0f67f9490fd6a690462d7832547b40325b48e28cc",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service",
+  "history": [
+   {
+    "retrieved": "2026-12-26",
+    "original_sha256": "37d74e4592216ed0f69aacf3820129754a78eaa01ccdae24667a65d86995cbde",
+    "text_sha256": "f08924ae4ecd8e2c9fa7133366b4a0f30d3fca7cc62b671d4d4324d68f8c6552",
+    "url": "https://www.irs.gov/pub/irs-prior/f6252--2024.pdf",
+    "file": "history/irs-f6252-2024-f08924ae4ecd.txt"
+   }
+  ]
  },
  {
   "id": "irs-f6252-2025",
-  "title": "Form 6252 (2025), Installment Sale Income (with instructions)",
+  "title": "Form 6252, Installment Sale Income, with instructions (2025)",
   "url": "https://www.irs.gov/pub/irs-prior/f6252--2025.pdf",
   "retrieved": "2026-12-26",
   "original_sha256": "b2d42f3194dc715cc6c3e6ee3d168b5b8fb5cff6afd169940cf93d34a17e6a77",
   "original_bytes": 124606,
   "file": "irs-f6252-2025.txt",
-  "text_sha256": "9ad3a129dc860473e1dce8769933fc2dd42a1d34c258879dd15c7b3df02c6b05",
-  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
-  "publisher": "Internal Revenue Service"
+  "text_sha256": "33e438cb6a3945a7ecb3f9b81b4721aee7a1260644d3087523b8e088040383d5",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service",
+  "history": [
+   {
+    "retrieved": "2026-12-26",
+    "original_sha256": "b2d42f3194dc715cc6c3e6ee3d168b5b8fb5cff6afd169940cf93d34a17e6a77",
+    "text_sha256": "9ad3a129dc860473e1dce8769933fc2dd42a1d34c258879dd15c7b3df02c6b05",
+    "url": "https://www.irs.gov/pub/irs-prior/f6252--2025.pdf",
+    "file": "history/irs-f6252-2025-9ad3a129dc86.txt"
+   }
+  ]
  },
  {
   "id": "irs-i8824-2024",
@@ -2430,6 +2457,30 @@
   "file": "irs-i4797-2026-draft.txt",
   "text_sha256": "5840dd048870eb4ff49e30a1149552ed6e2254c76cc1a53c9b23f23214ce17bc",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p537-2025",
+  "title": "Publication 537, Installment Sales (2025)",
+  "url": "https://www.irs.gov/pub/irs-pdf/p537.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "2bca1db38d6d34e814bfd7e11bde7530be34d481f23a6583fc2d7ee26ebfce88",
+  "original_bytes": 1412141,
+  "file": "irs-p537-2025.txt",
+  "text_sha256": "368d7877ed6e586e008b20c0580ebaae790b3da470b40f8fb37971b693f71aab",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p537-2024",
+  "title": "Publication 537, Installment Sales (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/p537--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "6bfb0468c923f0c698c5a9b87e54f10e571dd985d68f78fbeea941f567b6f287",
+  "original_bytes": 1360354,
+  "file": "irs-p537-2024.txt",
+  "text_sha256": "5e4f3a836f40980f397576c608f09b2eb3c47cf45920cfc5f8adb6b6379944e1",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
  }
 ]

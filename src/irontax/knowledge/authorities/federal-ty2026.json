@@ -2412,5 +2412,47 @@
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i6252-2026",
+    "citation": "Form 6252 and its instructions (2026)",
+    "title": "Installment sale income: recapture in the year of sale, gross profit percentage, where line 26 goes, the pledge rule and section 453A thresholds (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f6252-2026",
+    "locator": "Lines 5-26; Pledge Rule; Interest on Deferred Tax",
+    "excerpts": [
+      "Any ordinary income recapture under section 1245 or 1250 (including sections 179 and 291) is fully taxable in the year of sale even if no payments were received.",
+      "Don’t file Form 6252 if line 14 is zero or less.",
+      "Enter the gross profit percentage determined for the year of sale even if you didn’t file Form 6252 for that year. Enter it as a decimal rounded to at least 4 digits",
+      "This amount is line 20 from the year of sale",
+      "You may use the installment method to report a sale only if the sale results in a gain.",
+      "For trade or business property held more than 1 year, enter this amount on Form 4797, line 4. If the property was held 1 year or less or you have an ordinary gain from the sale of a noncapital asset (even if the holding period is more than 1 year), enter this amount on Form 4797, line 10",
+      "For capital assets, enter this amount on Schedule D as a short- or long-term gain on the lines identified as from Form 6252.",
+      "The pledge rule applies to any installment sale after 1988 with a sales price of over $150,000",
+      "The property had a sales price over $150,000; and",
+      "The aggregate balance of all nondealer installment obligations arising during, and outstanding at the close of, the tax year is more than $5 million.",
+      "5 Selling price including mortgages and other debts.",
+      "17 Subtract line 13 from line 6. If zero or less, enter -0-",
+      "18 Contract price. Add line 7 and line 17",
+      "24 Installment sale income. Multiply line 22 by line 19."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1040sd-2026-1250-installment",
+    "citation": "Instructions for Schedule D (2026), Unrecaptured Section 1250 Gain Worksheet line 4",
+    "title": "Unrecaptured section 1250 gain in installment payments (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040sd-2026-draft",
+    "locator": "Line 19, Unrecaptured Section 1250 Gain Worksheet, line 4 instructions",
+    "excerpts": [
+      "Figure the amount of gain treated as unrecaptured section 1250 gain for installment payments received in 2026 as the smaller of (a) the amount from line 26 or line 37 of your 2026 Form 6252,"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

@@ -1,0 +1,382 @@
+6252 Form                                        Installment Sale Income                                                   OMB No. 1545-0228
+
+Department of the Treasury                                                  Attach to your tax return.                     2025
+Internal Revenue Service    Use a separate form for each sale or other disposition of property on the installment method.
+Name(s) shown on return                                                                                                    Attachment
+                                                       Go to www.irs.gov/Form6252 for the latest information.
+                                                                                                                           Sequence No. 67
+
+                                                                                               Identifying number
+
+1 Description of property
+
+2a Date acquired (mm/dd/yyyy)                                        b Date sold (mm/dd/yyyy)
+
+3 Was the property sold to a related party? See instructions. If “Yes,” complete Part III for the year of sale and 2
+
+   years after the year of the sale unless you received the final payment during the tax year . . . . . . .                Yes              No
+
+4 Can the total selling price be determined by the close of the tax year in which such sale or other disposition occurs? Yes No
+
+Part I Gross Profit and Contract Price. Complete this part for all years of the installment agreement.
+
+5 Selling price including mortgages and other debts. Don’t include interest, whether stated or unstated 5
+
+6 Mortgages, debts, and other liabilities the buyer assumed or took the property
+
+   subject to (see instructions) . . . . . . . . . . . . . . . . .                   6
+
+7 Subtract line 6 from line 5 . . . . . . . . . . . . . . . . . 7
+
+8 Cost or other basis of property sold . . . . . . . . . . . . . . 8
+
+9 Depreciation allowed or allowable . . . . . . . . . . . . . . . 9
+
+10 Adjusted basis. Subtract line 9 from line 8 . . . . . . . . . . . . 10
+
+11 Commissions and other expenses of sale . . . . . . . . . . . . 11
+
+12 Income recapture from Form 4797, Part III (see instructions) . . . . . . 12
+
+13 Add lines 10, 11, and 12 . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+14 Subtract line 13 from line 5. If zero or less, don’t complete the rest of this form. See instructions . . 14
+
+15 If the property described on line 1 above was your main home, enter the amount of your excluded
+
+   gain. See instructions. Otherwise, enter -0- . . . . . . . . . . . . . . . . . . . . 15
+
+16 Gross profit. Subtract line 15 from line 14 . . . . . . . . . . . . . . . . . . . . 16
+
+17 Subtract line 13 from line 6. If zero or less, enter -0- . . . . . . . . . . . . . . . . . 17
+
+18 Contract price. Add line 7 and line 17 . . . . . . . . . . . . . . . . . . . . . 18
+
+Part II Installment Sale Income. Complete this part for all years of the installment agreement.
+
+19 Gross profit percentage (expressed as a decimal amount). Divide line 16 by line 18. (For years after
+
+   the year of sale, see instructions.) . . . . . . . . . . . . . . . . . . . . . . . 19
+
+20 If this is the year of sale, enter the amount from line 17. Otherwise, enter -0- . . . . . . . . . 20
+
+21 Payments received during year (see instructions). Don’t include interest, whether stated or unstated . 21
+
+22 Add lines 20 and 21 . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+
+23 Payments received in prior years (see instructions). Don’t include interest,
+
+   whether stated or unstated . . . . . . . . . . . . . . . . . 23
+
+24 Installment sale income. Multiply line 22 by line 19. This amount cannot be less than zero. See instructions 24
+
+25 Enter the part of line 24 that is ordinary income under the recapture rules. See instructions . . . . 25
+
+26 Subtract line 25 from line 24. Enter here and on Schedule D or Form 4797. See instructions . . . 26
+
+Part III Related Party Installment Sale Income. Don’t complete if you received the final payment this tax year.
+
+27 Name, address, and taxpayer identifying number of related party
+
+28 Did the related party resell or dispose of the property (“second disposition”) during this tax year? . . . . . Yes No
+29 If the answer to question 28 is “Yes,” complete lines 30 through 37 below unless one of the following conditions is met.
+
+        Check the box that applies.
+
+a  The second disposition was more than 2 years after the first disposition (other than dispositions of marketable securities). If
+
+   this box is checked, enter the date of disposition (mm/dd/yyyy) . . . . . . . . . . . . .
+
+b  The first disposition was a sale or exchange of stock to the issuing corporation.
+
+c  The second disposition was an involuntary conversion and the threat of conversion occurred after the first disposition.
+
+d  The second disposition occurred after the death of the original seller or buyer.
+
+e  It can be established to the satisfaction of the IRS that tax avoidance wasn’t a principal purpose for either of the dispositions.
+
+   If this box is checked, attach an explanation. See instructions.
+
+30 Selling price of property sold by related party (see instructions) . . . . . . . . . . . . . 30
+
+31 Enter contract price from line 18 for year of first sale . . . . . . . . . . . . . . . . 31
+32 Enter the smaller of line 30 or line 31 . . . . . . . . . . . . . . . . . . . . . 32
+
+33 Total payments received by the end of this tax year (see instructions) . . . . . . . . . . . 33
+
+34 Subtract line 33 from line 32. If zero or less, enter -0- . . . . . . . . . . . . . . . . 34
+35 Multiply line 34 by the gross profit percentage on line 19 for year of first sale . . . . . . . . 35
+36 Enter the part of line 35 that is ordinary income under the recapture rules. See instructions . . . . 36
+
+37 Subtract line 36 from line 35. Enter here and on Schedule D or Form 4797. See instructions . . . 37
+
+For Paperwork Reduction Act Notice, see page 4.  Cat. No. 13601R                               Form 6252 (2025) Created 5/28/25
+Form 6252 (2025)                                  Note: If the property was sold to a related                                                    Page 2
+                                                  party, also complete Part III for the year of
+General Instructions                              sale and 2 years after the year of sale unless      Pledge Rule
+                                                  you received the final payment during the tax
+Section references are to the Internal Revenue    year.                                               For certain dispositions under the installment
+Code unless otherwise noted.                                                                          method, if an installment obligation is pledged
+                                                  Special Rules                                       as security on a debt, the net proceeds of the
+Future Developments                                                                                   secured debt are treated as payment on the
+                                                  Interest                                            installment obligation. However, the amount
+For the latest information about developments                                                         treated as payment can’t be more than the
+related to Form 6252 and its instructions,        If any part of an installment payment you           excess of the total installment contract price
+such as legislation enacted after they were       received is for interest or original issue          over any payments received under the
+published, go to www.irs.gov/Form6252.            discount, report that income on the                 contract before the secured debt was
+                                                  appropriate form or schedule for the tax year       obtained.
+Purpose of Form                                   the interest or original issue discount is
+                                                  includible in your income. Don’t report interest       An installment obligation is pledged as
+Use Form 6252 to report an installment sale       received, carrying charges received, original       security on a debt to the extent that payment
+under the installment method. File Form 6252      issue discount, or unstated interest on Form        of principal and interest on the debt is directly
+for the year of the disposition and all           6252. See Pub. 537, Installment Sales, for          secured by an interest in the installment
+subsequent years, regardless of whether a         details on unstated interest and original issue     obligation. For sales after December 16, 1999,
+payment is received in such year, until and       discount.                                           payment on a debt is treated as directly
+including the year final payment is received or                                                       secured by an interest in an installment
+the obligation is disposed of. Generally, an      Installment Sales to Related Party                  obligation to the extent an arrangement
+installment sale is a disposition of property                                                         allows you to satisfy all or part of the debt
+where at least one payment is received after      A special rule applies to a first disposition       with the installment obligation.
+the end of the tax year in which the              (sale or exchange) of property under the
+disposition occurs. Ordinarily, an installment    installment method to a related party who              The pledge rule applies to any installment
+sale doesn’t include a disposition of personal    then makes a second disposition (sale,              sale after 1988 with a sales price of over
+property by a person who regularly sells or       exchange, gift, or cancellation of installment      $150,000 except:
+otherwise disposes of personal property of        note) before making all payments on the first
+the same type, or a disposition of real           disposition. For this purpose, a related party      • Personal-use property disposed of by an
+property that is held by the taxpayer for sale    includes your spouse, child, grandchild,            individual,
+to customers in the ordinary course of the        parent, or sibling; or a related corporation, S
+taxpayer’s trade or business. However, gain       corporation, partnership, estate, or trust. See     • Farm property, and
+on some dispositions by dealers in real           section 453(f)(1) for more details.
+property or farmers who dispose of any                                                                • Timeshares and residential lots.
+property used or produced in the trade or            Under this rule, treat part or all of the
+business of farming may be reported on the        amount the related party realized (or the fair         However, the pledge rule doesn’t apply to
+installment method.                               market value (FMV) if the disposed property         pledges made after December 17, 1987, if the
+                                                  isn’t sold or exchanged) from the second            debt is incurred to refinance the principal
+   Don’t file Form 6252 for sales that don’t      disposition as if you received it from the first    amount of a debt that was outstanding on
+result in a gain, even if you will receive a      disposition at the time of the second               December 17, 1987, and was secured by
+payment in a tax year after the year of sale.     disposition. Figure the gain, if any, on lines 30   nondealer installment obligations on that date
+Instead, report the entire sale on Form 4797,     through 37. This rule doesn’t apply if any of       and at all times after that date until the
+Sales of Business Property; Form 8949, Sales      the conditions listed on line 29 are met.           refinancing. This exception doesn’t apply to
+and Other Dispositions of Capital Assets; or                                                          the extent that the principal amount of the
+the Schedule D for your tax return, whichever     Sale of Depreciable Property to                     debt resulting from the refinancing exceeds
+applies.                                          Related Person                                      the principal amount of the refinanced debt
+                                                                                                      immediately before the refinancing. Also, the
+   Don’t file Form 6252 to report sales during    Generally, if you sell depreciable property to a    pledge rule doesn’t affect refinancing due to
+the tax year of stock or securities traded on     related person (as defined in section               the calling of a debt by the creditor if the debt
+an established securities market. Instead,        453(g)(3)), you can’t report the sale using the     is then refinanced by a person other than this
+treat all payments as received during the year    installment method. For this purpose,               creditor or someone related to the creditor.
+of sale.                                          depreciable property is any property that (in
+                                                  the hands of the person or entity to whom you       Interest on Deferred Tax
+   Don’t file Form 6252 if you elect not to       transfer it) is subject to the allowance for
+report the sale on the installment method. To     depreciation. However, you can use the              Generally, you must pay interest on the
+elect out, report the selling price on a timely   installment method if you can show to the           deferred tax related to any obligation,
+filed return (including extensions) on Form       satisfaction of the IRS that avoidance of           including contingent obligations, that arises
+4797, Form 8949, or the Schedule D for your       federal income taxes wasn’t one of the              during a tax year from the disposition of
+tax return, whichever applies. If you filed your  principal purposes of the sale (for example, no     property under the installment method if:
+original return on time without making the        significant tax deferral benefits will result from
+election, you can make the election on an         the sale). If the installment method doesn’t        • The property had a sales price over
+amended return filed no later than 6 months       apply, report the sale on Form 4797, Form           $150,000; and
+after the due date of your tax return,            8949, or Schedule D, whichever applies. Treat
+excluding extensions. Enter “Filed pursuant to    all payments you will receive as if they were       • The aggregate balance of all nondealer
+section 301.9100-2” at the top of the             received in the year of sale. Use FMV for any       installment obligations arising during, and
+amended return.                                   payment that is contingent as to amount. If         outstanding at the close of, the tax year is
+                                                  the FMV can’t be readily determined, basis is       more than $5 million.
+Which Parts To Complete                           recovered ratably.
+                                                                                                         You must pay interest in subsequent years
+For All Years                                                                                         if installment obligations, including contingent
+                                                                                                      obligations, that originally required interest to
+Complete lines 1 through 4, Part I, and Part II.                                                      be paid are still outstanding at the close of a
+Complete these requirements for Form 6252                                                             tax year.
+for each year of the installment agreement,
+including the year of final payment, even if a                                                           The interest rules don’t apply to
+payment wasn’t received during the year.                                                              dispositions of:
+
+                                                                                                      • Farm property,
+
+                                                                                                      • Personal-use property by an individual,
+
+                                                                                                      • Real property before 1988, or
+
+                                                                                                      • Personal property before 1989.
+Form 6252 (2025)                                   Line 4                                                                                       Page 3
+
+   See section 453(l) for more information on      If you engaged in a sale or other disposition of  • Enhanced oil recovery credit.
+the sale of timeshares and residential lots        property and cannot determine the total
+under the installment method.                      selling price by the close of the tax year in     • Qualified plug-in electric drive motor vehicle
+                                                   which the sale or other disposition occurs, the   credit.
+How to report the interest. The interest isn’t     sale or other disposition is a contingent
+figured on Form 6252. See Pub. 537 for             payment sale. See Temporary Regulations           • Qualified plug-in electric vehicle credit.
+details and an example on how to report the        section 15a.453-1(c) for more information on
+interest under section 453A.                       contingent payment sales. If the sale is a        • Qualified electric vehicle credit.
+                                                   contingent payment sale because the total
+Gain or Loss From Disposition of                   selling price cannot be determined by the            For additional information, see Pub. 551,
+Installment Obligations                            close of the year in which the installment sale   Basis of Assets.
+                                                   occurs, check “No” on line 4. If you checked
+If the installment obligation was satisfied at     “No,” the answer for all subsequent years         Line 9
+other than its face value or was distributed,      must be “No.” See Line 5 below on how to
+transmitted, sold, or otherwise disposed of        report a contingent payment sale.                 Enter all depreciation or amortization you
+during the year, see section 453B for possible                                                       deducted or were allowed to deduct from the
+tax implications. Some examples of                 Line 5                                            date of purchase until the date of sale. Adjust
+dispositions include, but are not limited to, a                                                      the depreciation or amortization amount by
+sale, gift, or cancellation of an installment      Enter the total of any money, the face amount     adding any of the following deductions
+obligation, repossession in satisfaction of an     of the installment obligation, and the FMV of     previously taken with respect to the property.
+installment obligation, and distribution of an     other property or services that you received or
+installment obligation to a shareholder. For a     will receive in exchange for the property sold.   • Commercial revitalization deduction.
+taxable section 453B disposition, report the       Include on line 5 any existing mortgage or
+gain or loss on Form 4797, Form 8949, or           other debt the buyer assumed or took the          • Section 179 expense.
+Schedule D (Form 1040).                            property subject to. Don’t include stated
+                                                   interest, unstated interest, any amount           • Deduction for clean-fuel vehicles and
+Capital Gains                                      recomputed or recharacterized as interest, or     refueling property.
+                                                   original issue discount.
+If you have a capital gain, you can invest that                                                      • Deductions claimed under sections 190 and
+gain into a QOF and elect to defer part or all        If there is a contingent payment sale with a   193.
+of the gain that you would otherwise include       stated maximum selling price, the stated
+in income. The gain is deferred until you sell     maximum sales price should be reported on         • Deductions claimed under section
+or exchange the investment, you experience         line 5. The term “contingent payment sale”        1253(d)(2) and (3) (as in effect before
+an inclusion event with respect to the             means a sale or other disposition of property     enactment of P.L. 103-66).
+investment, or December 31, 2026, whichever        in which the aggregate selling price cannot be
+is earlier. You may also be able to                determined by the close of the tax year in        • Basis reduction to investment credit
+permanently exclude gain from the sale or          which such sale or other disposition occurs.      property.
+exchange of an investment in a QOF if the          See Temporary Regulations section
+investment is held for at least 10 years. For      15a.453-1(c). If there is no stated maximum          Subtract the following recapture amounts
+information about what types of gains entitle      selling price, attach a schedule showing the      and credits previously allowed with respect to
+you to elect these special rules, see the          computation of gain. Enter the taxable part of    the property.
+Instructions for Schedule D (Form 1040).           the payment on line 24 and also on line 35 if
+Report the eligible gain on the form and in the    Part III applies. See Temporary Regulations       • Section 179 or 280F.
+manner otherwise instructed. See the Form          section 15a.453-1.
+8949 instructions on how to report your                                                              • Clean-fuel vehicles and refueling property.
+election to defer eligible gains invested in a     Line 6
+QOF. If you held a qualified investment in a                                                         • Investment credit amount.
+QOF at any time during the year, you must file     Enter only mortgages, debts, or other
+your return with Form 8997 attached. See the       liabilities the buyer assumed from the seller or  • Credit for employer-provided childcare
+Form 8997 instructions.                            took the property subject to. Don’t include       facilities and services.
+                                                   new mortgages the buyer gets from a bank,
+Additional Information                             the seller, or other sources.                     • Alternative motor vehicle credit.
+
+See Pub. 537 for additional information,           Line 8                                            • Alternative fuel vehicle refueling property
+including details about reductions in selling                                                        credit.
+price, the single sale of several assets, like-    Enter the original cost and other expenses
+kind exchanges, dispositions of installment        you incurred in buying the property. Add the      • Qualified plug-in electric drive motor vehicle
+obligations, and repossessions.                    cost of improvements, etc., and subtract any      credit.
+                                                   casualty losses and any of the following
+Specific Instructions                              credits previously allowed with respect to the    • Qualified plug-in electric vehicle credit.
+                                                   property.
+Part I—Gross Profit and Contract                                                                     • Qualified electric vehicle credit.
+Price                                              • Nonbusiness energy property credit.
+                                                                                                     Line 11
+Line 1                                             • Residential energy efficient property credit.
+                                                                                                     Enter sales commissions, advertising
+Enter a code from the list below and               • Adoption credit.                                expenses, attorney and legal fees, and other
+describe the installment sale property.                                                              selling expenses incurred to sell the property.
+                                                   • District of Columbia first-time homebuyer
+Code:                                              credit.                                           Line 12
+
+   1. Sale property is timeshare or residential    • Disabled access credit.                         Any ordinary income recapture under section
+      lot.                                                                                           1245 or 1250 (including sections 179 and 291)
+                                                   • New markets credit.                             is fully taxable in the year of sale even if no
+   2. Sale by an individual of personal-use                                                          payments were received. To figure the
+      property (within the meaning of section      • Credit for employer-provided childcare          recapture amount, complete Form 4797, Part
+      1275(b)(3)).                                 facilities and services.                          III. The ordinary income recapture is the
+                                                                                                     amount on line 31 of Form 4797. Enter it on
+   3. Sale of any property used or produced in     • Energy efficient home credit.                   line 12 of Form 6252 and also on line 13 of
+      the trade or business of farming (within                                                       Form 4797. Don’t enter any gain for this
+      the meaning of section 2032A(e)(4) or (5)).  • Alternative motor vehicle credit.               property on line 32 of Form 4797. If you used
+                                                                                                     Form 4797 only to figure the recapture
+   4. All other installment sales not listed.      • Alternative fuel vehicle refueling property     amount on line 12 of Form 6252, enter “N/A”
+                                                   credit.                                           on line 32 of Form 4797. Partnerships and S
+                                                                                                     corporations and their partners and
+                                                   • Qualified railroad track maintenance credit.    shareholders, see the Instructions for Form
+                                                                                                     4797.
+
+                                                                                                     Line 14
+
+                                                                                                     Don’t file Form 6252 if line 14 is zero or less.
+                                                                                                     Instead, report the entire sale on Form 4797,
+                                                                                                     Form 8949, or the Schedule D for your tax
+                                                                                                     return.
+Form 6252 (2025)                                    4797 is the ordinary income recapture. Don’t                                                  Page 4
+                                                    enter any gain for this property on line 31 or
+Line 15                                             32 of Form 4797. If you used Form 4797 only        Line 33
+                                                    to figure the recapture on line 25 or 36 of
+If the property described on line 1 was your        Form 6252, enter “N/A” on lines 31 and 32 of       Enter the sum of lines 22 and 23 from Part II.
+main home, you may be able to exclude part          Form 4797.                                         This is equal to all money and the FMV of
+or all of your gain. See Pub. 523, Selling Your                                                        property you received by the end of this tax
+Home, for details.                                     Also report on this line any ordinary income    year from the sale. Include allocable
+                                                    recapture remaining from prior years on            installment income and any other deemed
+Part II—Installment Sale Income                     section 1245 or 1250 property sold before          payments from prior years. Don’t include
+                                                    June 7, 1984.                                      interest, whether stated or unstated.
+Line 19
+                                                       Don’t enter on line 25 more than the            Line 36
+Enter the gross profit percentage determined        amount shown on line 24. Any excess must
+for the year of sale even if you didn’t file Form   be reported in future years on Form 6252 up        See the instructions for line 25. Don’t enter on
+6252 for that year. Enter it as a decimal           to the taxable part of the installment sale until  line 36 more than the amount shown on line
+rounded to at least 4 digits, and include all       all of the recapture has been reported.            35. Any excess must be reported in future
+zeros (for example, 25% = 0.2500, 35.25% =                                                             years on Form 6252 up to the taxable part of
+0.3525, or 100% = 1.0000).                          Line 26                                            the installment sale until all of the recapture
+                                                                                                       has been reported.
+Line 21                                             For trade or business property held more than
+                                                    1 year, enter this amount on Form 4797, line       Line 37
+Enter all money and the FMV of any property         4. If the property was held 1 year or less or
+or services you received during this tax year.      you have an ordinary gain from the sale of a       See the instructions for line 26.
+Include as payments any amount withheld to          noncapital asset (even if the holding period is
+pay off a mortgage or other debt or to pay          more than 1 year), enter this amount on Form       Paperwork Reduction Act Notice. We ask
+broker and legal fees. Generally, don’t include     4797, line 10, and enter “From Form 6252.” If      for the information on this form to carry out
+as a payment the buyer’s note, a mortgage, or       the property was section 1250 property             the Internal Revenue laws of the United
+other debt assumed by the buyer. However, a         (generally, real property that you depreciated)    States. You are required to give us the
+note or other debt that is payable on demand        held more than 1 year, figure the total amount     information. We need it to ensure that you are
+or readily tradable on an established               of unrecaptured section 1250 gain included         complying with these laws and to allow us to
+securities market is considered a payment.          on line 26 using the Unrecaptured Section          figure and collect the right amount of tax.
+For sales occurring before October 22, 2004,        1250 Gain Worksheet in the Instructions for
+a note or other debt is considered a payment        Schedule D (Form 1040).                               You are not required to provide the
+only if it was issued by a corporation or                                                              information requested on a form that is
+governmental entity. If you didn’t receive any         For capital assets, enter this amount on        subject to the Paperwork Reduction Act
+payments during this tax year, enter zero. If in    Schedule D as a short- or long-term gain on        unless the form displays a valid OMB control
+prior years an amount was entered on the            the lines identified as from Form 6252.            number. Books or records relating to a form
+equivalent of line 34, don’t include it on this                                                        or its instructions must be retained as long as
+line. Instead, enter it on line 23. See Pledge      Part III—Related Party Installment                 their contents may become material in the
+Rule, earlier, for details about proceeds of        Sale Income                                        administration of any Internal Revenue law.
+debt secured by installment obligations that                                                           Generally, tax returns and return information
+must be treated as payments on installment          Line 29                                            are confidential, as required by section 6103.
+obligations.
+                                                    If one of the conditions is met, check the            The time needed to complete and file this
+Line 23                                             appropriate box and skip lines 30 through 37.      form will vary depending on individual
+                                                    If you checked box 29e, attach an                  circumstances. The estimated burden for
+Enter all money and the FMV of property or          explanation. Generally, the nontax avoidance       individual taxpayers filing this form is
+services you received before this tax year          exception will apply to the second disposition     approved under OMB control number
+from the sale. Include allocable installment        if:                                                1545-0074 and is included in the estimates
+income and any other deemed payments from                                                              shown in the instructions for their individual
+prior years.                                        • The disposition was involuntary (for             income tax return. The estimated burden for
+                                                    example, a creditor of the related party           all other taxpayers who file this form is shown
+   Deemed payments include amounts                  foreclosed on the property or the related party    below.
+deemed received because of:                         declared bankruptcy), or
+                                                                                                       Recordkeeping . . . . 1 hr., 18 min.
+• A second disposition by a related party,          • The disposition was an installment sale
+                                                    under which the terms of payment were              Learning about the law
+• The pledge rule of section 453A(d), or            substantially equal to or longer than those for    or the form . . . . . . . . 24 min.
+                                                    the first sale. However, the resale terms must
+• Liabilities assumed by the buyer in excess        not permit significant deferral of recognition of  Preparing the form . . . . . . 1 hr.
+of the seller’s basis. This amount is line 20       gain from the first sale (for example, amounts
+from the year of sale (within the meaning of        from the resale are being collected sooner).       Copying, assembling, and
+Regulations section 15a.453-1(b)(3)(i)).                                                               sending the form to the IRS . . 20 min.
+                                                    Line 30
+Line 24                                                                                                   If you have comments concerning the
+                                                    If the related party sold all or part of the       accuracy of these time estimates or
+You may use the installment method to report        property from the original sale during this tax    suggestions for making this form simpler, we
+a sale only if the sale results in a gain. Under    year, enter the amount realized from the part      would be happy to hear from you. See the
+section 453 and Rev. Rul. 70-430, you cannot        resold. If part was sold in an earlier year and    instructions for the tax return with which this
+claim a loss under the installment method.          part was sold this year, enter the cumulative      form is filed.
+Don’t file Form 6252 if the amount calculated       amount realized from the resale.
+for line 24 is less than zero. Instead, report the
+entire sale on Form 4797, Form 8949, or             Amount realized. The amount realized from a
+Schedule D (Form 1040).                             sale or exchange is the total of all money
+                                                    received plus the FMV of all property or
+Line 25                                             services received. The amount realized also
+                                                    includes any liabilities that were assumed by
+Enter here and on Form 4797, line 15, any           the buyer and any liabilities to which the
+ordinary income recapture on section 1252,          property transferred is subject, such as real
+1254, or 1255 property for the year of sale or      estate taxes or a mortgage. For details, see
+all remaining recapture from a prior year sale.     Pub. 544, Sales and Other Dispositions of
+Don’t enter ordinary income from a section          Assets.
+179 expense deduction. If this is the year of
+sale, complete Form 4797, Part III. The
+amount from line 27c, 28b, or 29b of Form
+

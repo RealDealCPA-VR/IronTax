@@ -1743,6 +1743,40 @@
         "kind": "worked",
         "derivation": "Form 4797 (2024): land loss 20,000 on line 2; truck gain 25,000 - 10,000 = 15,000, all section 1245 recapture (smaller of 15,000 or 30,000) to line 13; line 7 = -20,000, a loss, so line 11 -20,000; line 17 = -20,000 + 15,000 = -5,000 (Schedule 1 line 4); nothing to Schedule D."
       }
+    },
+    {
+      "id": "form-6252-later-year-payment-2024",
+      "category": "routine",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "single"
+      },
+      "installment_sales": [
+        {
+          "related_party": false,
+          "description": "land (Pub. 537 example: sold in 2023 with a $20,000 down payment)",
+          "property_type": "capital",
+          "date_acquired": "2010-05-01",
+          "date_sold": "2023-06-01",
+          "selling_price": 100000,
+          "cost": 40000,
+          "payments": 20000,
+          "prior_payments": 20000
+        }
+      ],
+      "expect": {
+        "values": {
+          "forms_4797_6252_schedule_d_line11": 12000
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-p537-2025",
+        "quote": [
+          "In 2023, you sold land with a basis of $40,000 for $100,000. Your gross profit was $60,000. In 2023, you received a $20,000 down payment and the buyer’s note for $80,000.",
+          "Your gross profit percentage is 60%. You reported a gain of $12,000 on each payment received in 2023 and 2024."
+        ]
+      }
     }
   ]
 }
