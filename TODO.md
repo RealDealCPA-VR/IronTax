@@ -842,6 +842,14 @@ Global acceptance rules (apply to every task):
   the refund or amount due (lines 71-115); registered domestic partners, dependent filers, forms FTB 3800 and 3803,
   and a California filing status that differs from the federal one (all refused). 2026 is guarded
   (ca.ind.form_540_2026) until the FTB publishes the 2026 booklet. Form 540NR is guarded (14.3).
+  Part 2 done 2026-12-27: ca.ind.form_540 1.1.0 runs to line 115. Line 46, the nonrefundable renter's credit,
+  comes from the Qualification Record: the California AGI test (question 2) and $60 or $120 by filing status
+  (question 11), with the married-filing-separately and homeowner's-exemption cases. The other questions are one
+  stated answer. Lines 71-73 and 91-92 are stated. Lines 74-77 (CalEITC, YCTC, FYTC, motion picture) are one
+  stated amount. Lines 93-100 carry the overpayment or tax due, and lines 110-115 the contributions, penalties
+  and refund or amount owed, as the line 111, 114 and 115 instructions order them. Still open from the list
+  above: Schedule CA (540), Schedule P (540), the line 40-45 credits, CalEITC, YCTC and FYTC, form FTB 5805,
+  registered domestic partners, dependent filers, FTB 3800 and 3803, and a different California filing status.
 - [ ] 14.3 Multistate apportionment / credits for taxes paid to other states
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
@@ -1030,8 +1038,10 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (California renter's credit, payments and refund, 14.2 part 2):** Form 540 lines 46 and 71-115.
+  Gate: 1,495 tests pass; bench 431/431 (92 source-proven, 339 hand-worked), every 2024 and 2025 California Tax Table value matched; 170 rules, 805 authorities, 488 snapshots.
 - **2026-12-27 (California Form 540 from federal AGI, 3.8 and 14.2 part 1):** ca.ind.form_540; every 2024 and 2025 FTB Tax Table row reproduced.
-  Gate: 1,497 tests pass; bench 429/429 (92 source-proven, 337 hand-worked), every 2024 and 2025 California Tax Table value matched; 170 rules, 805 authorities, 488 snapshots.
+  Gate: 1,485 tests pass; bench 429/429 (92 source-proven, 337 hand-worked), every 2024 and 2025 California Tax Table value matched; 170 rules, 805 authorities, 488 snapshots.
 - **2026-12-27 (California authority hierarchy, 1.11):** state-ca.json and STATE_TYPES.
   Gate: 1,468 tests pass; bench 425/425 (90 source-proven, 335 hand-worked); 167 rules, 802 authorities, 485 snapshots.
 - **2026-12-27 (section 3509 rates on Forms 941-X and 944-X, 13.28 part 2):** lines 19-22 and 18-21 are figured.

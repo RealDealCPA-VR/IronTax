@@ -659,7 +659,7 @@
       "returns": "Form 540 (full-year residents), from federal AGI",
       "computed": [
         {
-          "form": "Form 540 lines 7-64: exemption credits with the AGI limitation, California AGI from federal AGI and the stated Schedule CA (540) adjustments, standard or itemized deduction, Tax Table and Tax Rate Schedules, Behavioral (Mental) Health Services Tax, total tax",
+          "form": "Form 540 lines 7-115: exemption credits with the AGI limitation, California AGI from federal AGI and the stated Schedule CA (540) adjustments, standard or itemized deduction, Tax Table and Tax Rate Schedules, nonrefundable renter's credit, Behavioral (Mental) Health Services Tax, total tax, payments, overpayment and refund or amount due",
           "rules": [
             "ca.ind.form_540"
           ]
@@ -681,7 +681,7 @@
       ],
       "out_of_scope": [
         {
-          "form": "Schedule CA (540) adjustments and itemized deductions, Schedule P (540) AMT, credits (lines 40-46 and the refundable credits), payments and refund (lines 71-115), registered domestic partners, dependent filers, forms FTB 3800 and 3803",
+          "form": "Schedule CA (540) adjustments and itemized deductions, Schedule P (540) AMT, the line 40-45 credits and the refundable credits (CalEITC, YCTC, FYTC), the estimated tax penalty (FTB 5805), registered domestic partners, dependent filers, forms FTB 3800 and 3803",
           "todo": "14.2"
         },
         {

@@ -1,10 +1,10 @@
 [
   {
     "id": "ca.ind.form_540",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
-    "title": "California resident income tax (Form 540 lines 7-64)",
+    "title": "California resident income tax (Form 540 lines 7-115)",
     "jurisdiction": "US-CA",
     "years": [
       2024,
@@ -15,9 +15,10 @@
       "ftb-540-2025"
     ],
     "forms": [
-      "California Form 540, lines 7-64"
+      "California Form 540, lines 7-115",
+      "Nonrefundable Renter's Credit Qualification Record"
     ],
-    "notes": "Starts from federal AGI (Form 1040 line 11, rule fed.ind.agi) on line 13. Schedule CA (540) is not prepared: its Part I line 27 subtractions and additions (lines 14 and 16), Part II itemized deductions (line 18), the line 40-46 credits, Schedule P (540) alternative minimum tax (line 61) and line 63 other taxes are taken as stated. Line 31 uses the Tax Table at $100,000 or less (each $100 row valued at its centre, as the bench checks against every published row) and the Tax Rate Schedules above it. Line 32 applies the AGI Limitation Worksheet. Refused: registered domestic partners (a pro forma federal AGI), a California filing status different from the federal one, a filer someone else can claim as a dependent (line 6), and forms FTB 3800 and FTB 3803.",
+    "notes": "Starts from federal AGI (Form 1040 line 11, rule fed.ind.agi) on line 13. Schedule CA (540) is not prepared: its Part I line 27 subtractions and additions (lines 14 and 16), Part II itemized deductions (line 18), the line 40-45 credits, the refundable credits on lines 74-77 (CalEITC, YCTC, FYTC, motion picture), use tax, the individual shared responsibility penalty, contributions, penalties and interest, Schedule P (540) alternative minimum tax (line 61) and line 63 other taxes are taken as stated. Line 31 uses the Tax Table at $100,000 or less (each $100 row valued at its centre, as the bench checks against every published row) and the Tax Rate Schedules above it. Line 32 applies the AGI Limitation Worksheet. Line 46 is the nonrefundable renter's credit when the filer answers the Qualification Record's other questions favorably: the California AGI test (question 2) and the amount by filing status (question 11) are figured. Lines 93-115 carry payments to the refund or the amount due. Refused: registered domestic partners (a pro forma federal AGI), a California filing status different from the federal one, a filer someone else can claim as a dependent (line 6), and forms FTB 3800 and FTB 3803.",
     "inputs": {
       "ca_resident": {
         "type": "bool",
@@ -71,9 +72,9 @@
       },
       "ca_nonrefundable_credits": {
         "type": "money",
-        "description": "Form 540 line 47: total of the credits on lines 40-46, as figured",
+        "description": "Form 540 lines 40-45: the credits other than the renter's credit, as figured",
         "default": 0,
-        "assumption": "No California nonrefundable credits"
+        "assumption": "No California credits on lines 40-45"
       },
       "ca_amt": {
         "type": "money",
@@ -84,6 +85,84 @@
         "description": "Form 540 line 63: other taxes and credit recapture (FTB 3805P, NQDC, section 453A interest and others), as figured",
         "default": 0,
         "assumption": "No other California taxes"
+      },
+      "ca_renter_qualifies": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Does not qualify for the renter's credit",
+        "description": "Nonrefundable Renter's Credit Qualification Record questions 1 and 3-10 answered so that the filer qualifies: rent paid for at least half the year on a California principal residence, not living in the home of the person who can claim the filer as a dependent, property not exempt from property tax, and no homeowner's property tax exemption (or the exceptions the record gives). IronTax applies the California AGI test (question 2) and the amount (question 11)"
+      },
+      "ca_renter_mfs_full_credit": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Each spouse claims half ($60)",
+        "description": "Married/RDP filing separately, both spouses in the same rental and both qualify: this spouse claims the full $120"
+      },
+      "ca_renter_joint_homeowner_apart": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No homeowner's exemption exception",
+        "description": "Married/RDP filing jointly, one spouse claimed the homeowner's exemption and the spouses lived apart all year ($60, not $120)"
+      },
+      "ca_withholding": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No California withholding",
+        "description": "Form 540 line 71: California income tax withheld"
+      },
+      "ca_estimated_payments": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No California estimated payments",
+        "description": "Form 540 line 72: estimated tax and other payments (including an extension payment and an overpayment applied from the prior year)"
+      },
+      "ca_withholding_592b_593": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Form 592-B or 593 withholding",
+        "description": "Form 540 line 73: withholding from Form 592-B and Form 593"
+      },
+      "ca_refundable_credits": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No California refundable credits",
+        "description": "Form 540 lines 74-77: motion picture credit, CalEITC (FTB 3514), Young Child Tax Credit and Foster Youth Tax Credit, as figured"
+      },
+      "ca_use_tax": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No use tax",
+        "description": "Form 540 line 91: use tax"
+      },
+      "ca_isr_penalty": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Full-year health care coverage (no ISR penalty)",
+        "description": "Form 540 line 92: individual shared responsibility penalty from form FTB 3853"
+      },
+      "ca_applied_to_estimate": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No overpayment applied to next year",
+        "description": "Form 540 line 98: amount of line 97 applied to next year's estimated tax"
+      },
+      "ca_contributions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No voluntary contributions",
+        "description": "Form 540 line 110: voluntary contributions (codes 400-449)"
+      },
+      "ca_interest_penalties": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No interest or late penalties",
+        "description": "Form 540 line 112: interest, late return penalties and late payment penalties"
+      },
+      "ca_estimated_tax_penalty": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No estimated tax penalty",
+        "description": "Form 540 line 113: underpayment of estimated tax (form FTB 5805 or 5805F), as figured"
       }
     },
     "params": {
@@ -490,6 +569,38 @@
           "2024": 0.01,
           "2025": 0.01
         }
+      },
+      "ca_renter_agi": {
+        "authority": [
+          "ftb-540-2024",
+          "ftb-540-2025"
+        ],
+        "by_year": {
+          "2024": {
+            "single": 52421,
+            "joint": 104842
+          },
+          "2025": {
+            "single": 53994,
+            "joint": 107988
+          }
+        }
+      },
+      "ca_renter_credit": {
+        "authority": [
+          "ftb-540-2024",
+          "ftb-540-2025"
+        ],
+        "by_year": {
+          "2024": {
+            "half": 60,
+            "full": 120
+          },
+          "2025": {
+            "half": 60,
+            "full": 120
+          }
+        }
       }
     },
     "steps": [
@@ -608,9 +719,20 @@
         "expr": "ca_line33 + ca_line34_tax"
       },
       {
+        "name": "ca_line46",
+        "line": "Form 540 line 46",
+        "expr": "0 if not ca_renter_qualifies or ca_line17 > ca_renter_agi['single' if filing_status in ('single', 'mfs') else 'joint'] else (ca_renter_credit['full'] if (filing_status in ('hoh', 'qss') or (filing_status == 'mfj' and not ca_renter_joint_homeowner_apart) or (filing_status == 'mfs' and ca_renter_mfs_full_credit)) else ca_renter_credit['half'])",
+        "note": "Nonrefundable Renter's Credit Qualification Record, questions 2 and 11."
+      },
+      {
+        "name": "ca_line47",
+        "line": "Form 540 line 47",
+        "expr": "ca_nonrefundable_credits + ca_line46"
+      },
+      {
         "name": "ca_line48",
         "line": "Form 540 line 48",
-        "expr": "max(0, ca_line35 - ca_nonrefundable_credits)"
+        "expr": "max(0, ca_line35 - ca_line47)"
       },
       {
         "name": "ca_line62",
@@ -621,6 +743,61 @@
         "name": "ca_line64",
         "line": "Form 540 line 64",
         "expr": "ca_line48 + ca_amt + ca_line62 + ca_other_taxes"
+      },
+      {
+        "name": "ca_line78",
+        "line": "Form 540 line 78",
+        "expr": "ca_withholding + ca_estimated_payments + ca_withholding_592b_593 + ca_refundable_credits"
+      },
+      {
+        "name": "ca_line93",
+        "line": "Form 540 line 93",
+        "expr": "max(0, ca_line78 - ca_use_tax)"
+      },
+      {
+        "name": "ca_line94",
+        "line": "Form 540 line 94",
+        "expr": "max(0, ca_use_tax - ca_line78)"
+      },
+      {
+        "name": "ca_line95",
+        "line": "Form 540 line 95",
+        "expr": "max(0, ca_line93 - ca_isr_penalty)"
+      },
+      {
+        "name": "ca_line96",
+        "line": "Form 540 line 96",
+        "expr": "max(0, ca_isr_penalty - ca_line93)"
+      },
+      {
+        "name": "ca_line97",
+        "line": "Form 540 line 97",
+        "expr": "max(0, ca_line95 - ca_line64)"
+      },
+      {
+        "name": "ca_line99",
+        "line": "Form 540 line 99",
+        "expr": "unsupported('line 98 (applied to next year estimated tax) is more than the overpayment on line 97') if ca_applied_to_estimate > ca_line97 else ca_line97 - ca_applied_to_estimate"
+      },
+      {
+        "name": "ca_line100",
+        "line": "Form 540 line 100",
+        "expr": "max(0, ca_line64 - ca_line95)"
+      },
+      {
+        "name": "ca_line111",
+        "line": "Form 540 line 111",
+        "expr": "ca_line94 + ca_line96 + ca_line100 + ca_contributions if ca_line99 <= 0 else max(0, ca_contributions - ca_line99)"
+      },
+      {
+        "name": "ca_line114",
+        "line": "Form 540 line 114",
+        "expr": "ca_line111 + ca_interest_penalties + ca_estimated_tax_penalty if ca_line111 > 0 else max(0, ca_contributions + ca_interest_penalties + ca_estimated_tax_penalty - ca_line99)"
+      },
+      {
+        "name": "ca_line115",
+        "line": "Form 540 line 115",
+        "expr": "max(0, ca_line99 - ca_contributions - ca_interest_penalties - ca_estimated_tax_penalty)"
       }
     ],
     "outputs": [
@@ -634,7 +811,15 @@
       "ca_line35",
       "ca_line48",
       "ca_line62",
-      "ca_line64"
+      "ca_line64",
+      "ca_line46",
+      "ca_line47",
+      "ca_line78",
+      "ca_line97",
+      "ca_line100",
+      "ca_line111",
+      "ca_line114",
+      "ca_line115"
     ]
   },
   {

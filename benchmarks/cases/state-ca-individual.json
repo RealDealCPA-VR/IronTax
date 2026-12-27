@@ -117,6 +117,75 @@
         "kind": "worked",
         "derivation": "2024 Form 540 booklet (FTB): line 7 1 x $149, line 10 2 x $461, line 11 1,071. Line 18 head of household standard deduction $11,080; line 19 1,250,000 - 11,080 = 1,238,920. Line 31, Schedule Z over 980,987: 1,238,920 - 980,987 = 257,933 x 12.30% = 31,725.759, rounded 31,725.76, plus 94,633.85 = 126,359.61. AGI Limitation Worksheet: c 1,250,000 - 367,291 = 882,709; d 882,709 / 2,500 = 353.08, rounded up 354; e 2,124, more than each credit, so i and m are 0 and line 32 is 0. Line 62 Mental Health Services Tax: 1,238,920 - 1,000,000 = 238,920 x 1% = 2,389.20. Line 64 126,359.61 + 500 (Schedule P, stated) + 2,389.20 = 129,248.81."
       }
+    },
+    {
+      "id": "ca-540-renter-credit-and-refund-single-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 45000,
+        "ca_resident": true,
+        "ca_line14_subtractions": 0,
+        "ca_line16_additions": 0,
+        "ca_amt": 0,
+        "ca_renter_qualifies": true,
+        "ca_withholding": 1200,
+        "ca_use_tax": 30,
+        "ca_contributions": 10
+      },
+      "expect": {
+        "values": {
+          "ca_line19": 39294,
+          "ca_line31": 936,
+          "ca_line46": 60,
+          "ca_line48": 723,
+          "ca_line64": 723,
+          "ca_line78": 1200,
+          "ca_line97": 447,
+          "ca_line111": 0,
+          "ca_line114": 0,
+          "ca_line115": 437
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 Form 540 booklet (FTB): line 17 45,000; line 18 $5,706; line 19 39,294. Line 31 from the 2025 Tax Table row 39,251-39,350, column 1 or 3: 936. Line 32 $153; line 33 783; line 35 783. Renter's Credit Qualification Record: question 2, 45,000 is $53,994 or less; question 11, single, $60 on line 46; line 47 60; line 48 723; line 64 723. Line 78 1,200; line 91 30; line 93 1,170; line 95 1,170; line 97 1,170 - 723 = 447; line 99 447. Line 110 10 is not more than line 99, so line 111 is empty; line 115 447 - 10 = 437; line 114 empty."
+      }
+    },
+    {
+      "id": "ca-540-isr-penalty-and-tax-due-mfj-2024",
+      "category": "routine",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 90000,
+        "ca_resident": true,
+        "ca_line14_subtractions": 0,
+        "ca_line16_additions": 0,
+        "ca_amt": 0,
+        "ca_withholding": 1000,
+        "ca_isr_penalty": 800,
+        "ca_estimated_tax_penalty": 12
+      },
+      "expect": {
+        "values": {
+          "ca_line19": 78920,
+          "ca_line31": 1921,
+          "ca_line32": 298,
+          "ca_line64": 1623,
+          "ca_line78": 1000,
+          "ca_line97": 0,
+          "ca_line100": 1423,
+          "ca_line111": 1423,
+          "ca_line114": 1435,
+          "ca_line115": 0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2024 Form 540 booklet (FTB): line 17 90,000; line 18 $11,080; line 19 78,920. Line 31 from the 2024 Tax Table row 78,851-78,950, column 2 or 5: 1,921. Line 32 2 x $149 = 298; line 33 1,623; line 64 1,623. Line 78 1,000; line 93 1,000; line 92 ISR penalty 800; line 95 200; line 96 0; line 100 1,623 - 200 = 1,423; line 99 empty, so line 111 = 94 + 96 + 100 + 110 = 1,423; line 114 1,423 + 0 + 12 = 1,435; line 115 0."
+      }
     }
   ]
 }

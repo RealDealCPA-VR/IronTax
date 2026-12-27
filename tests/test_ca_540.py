@@ -101,3 +101,43 @@ def test_no_california_figures_without_a_california_resident():
     assert not any(k.startswith("ca_") for k in wp.calculation["values"])
     assert not [g for g in wp.calculation["guards_fired"] + wp.calculation["guards_undetermined"]
                 if g["rule"].startswith("ca.")]
+
+
+@pytest.mark.parametrize("year, status, wages, flags, credit", [
+    (2025, "single", 53994, {}, 60),
+    (2025, "single", 53995, {}, 0),                       # question 2: California AGI over $53,994
+    (2025, "hoh", 107988, {}, 120),
+    (2025, "mfj", 60000, {"ca_renter_joint_homeowner_apart": True}, 60),
+    (2025, "mfs", 30000, {}, 60),
+    (2025, "mfs", 30000, {"ca_renter_mfs_full_credit": True}, 120),
+    (2024, "single", 52422, {}, 0),
+])
+def test_renters_credit(year, status, wages, flags, credit):
+    _, v, _ = _run(year, filing_status=status, wages=wages, ca_renter_qualifies=True, **flags)
+    assert v["ca_line46"] == credit
+    assert v["ca_line47"] == credit
+
+
+def test_refund_after_contributions_and_amount_due_with_penalties():
+    _, v, _ = _run(2025, filing_status="single", wages=45000, ca_withholding=1200, ca_contributions=10,
+                   ca_interest_penalties=5, ca_estimated_tax_penalty=7)
+    assert v["ca_line97"] == 1200 - v["ca_line64"] and v["ca_line115"] == v["ca_line97"] - 22
+    _, v, _ = _run(2025, filing_status="single", wages=45000, ca_withholding=500, ca_use_tax=40, ca_contributions=3,
+                   ca_estimated_tax_penalty=9)
+    assert v["ca_line100"] == v["ca_line64"] - 460
+    assert v["ca_line111"] == v["ca_line100"] + 3 and v["ca_line114"] == v["ca_line111"] + 9 and v["ca_line115"] == 0
+
+
+def test_contributions_larger_than_the_overpayment_become_an_amount_due():
+    _, v, _ = _run(2025, filing_status="single", wages=45000, ca_withholding=v_tax_plus(5), ca_contributions=20)
+    assert v["ca_line97"] == 5 and v["ca_line111"] == 15 and v["ca_line114"] == 15 and v["ca_line115"] == 0
+
+
+def v_tax_plus(extra):
+    _, v, _ = _run(2025, filing_status="single", wages=45000)
+    return v["ca_line64"] + extra
+
+
+def test_applying_more_than_the_overpayment_is_refused():
+    _, v, abstained = _run(2025, filing_status="single", wages=45000, ca_withholding=100, ca_applied_to_estimate=50)
+    assert "ca_line115" not in v and "line 98" in abstained["ca_line115"]
