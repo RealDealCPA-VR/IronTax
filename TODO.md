@@ -552,7 +552,10 @@ Global acceptance rules (apply to every task):
   profits below the preferred distributions stay refused by name. Part 2 done 2026-12-27: Schedule C lines 4-8, 10,
   12, 14, 16b, 16c, 18 and 19, with the worksheet's lines 2, 5, 16 and 19 summing them. Part 3 done 2026-12-27:
   line 13 (section 245A), 16a (section 964(e)(4)), 17 (GILTI) and 22 (the section 250 deduction stated from Form
-  8993, limited by the full worksheet, lines 6-15 and 20-30). Lines 3 and 21 stay guarded.)
+  8993, limited by the full worksheet, lines 6-15 and 20-30). Part 4 done 2026-12-27: line 3 for domestic
+  debt-financed portfolio stock (section 246A: the rate times 100% minus the average indebtedness percentage, the
+  reduction capped at the allocable interest), and the 80% NOL limit figured without the section 250 deduction.
+  Line 3 for foreign corporations and line 21 stay guarded.)
 - [ ] 13.18 What 13.6 refuses or guards: Schedule K-1 (Form 1041) for each beneficiary (DNI by class of income, and
   the beneficiary side, now guarded by fed.ind.guard.k1), the Schedule D Tax Worksheet, Schedule I alternative
   minimum tax (stated today), the net operating loss of an estate or trust, grantor trusts, ESBTs and other special
@@ -901,6 +904,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Schedule C line 3, debt-financed stock, 13.17 part 4):** source usc-26-246a-2023; fed.corp.dividends 1.3.0.
+  Gate: 1,375 tests, bench 413/413 (90 source-proven, 323 hand-worked), 167 rules, 769 authorities, 457 snapshots.
 - **2026-12-27 (Schedule C lines 13, 16a, 17 and 22 with the full worksheet, 13.17 part 3):** sources
   usc-26-245a-2023 and usc-26-964-2023; fed.corp.dividends 1.2.0, fed.corp.special_deductions 1.2.0.
   Gate: 1,370 tests, bench 413/413 (90 source-proven, 323 hand-worked), 167 rules, 768 authorities, 456 snapshots.

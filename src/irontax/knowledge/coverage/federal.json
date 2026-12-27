@@ -305,7 +305,7 @@
           ]
         },
         {
-          "form": "Form 1120 Schedule C lines 3 and 21, sections 382 and 384, and consolidated returns and special computations",
+          "form": "Form 1120 Schedule C line 3 for foreign corporations and line 21, sections 382 and 384, and consolidated returns and special computations",
           "guards": [
             "fed.corp.guard.other_dividends",
             "fed.corp.guard.ownership_change",

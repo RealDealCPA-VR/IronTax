@@ -1,10 +1,10 @@
 [
   {
     "id": "fed.corp.dividends",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
-    "title": "Dividends, inclusions and the special deductions before the taxable income limit (Form 1120 Schedule C lines 1, 2, 4-8, 10-14, 16-20 and 23)",
+    "title": "Dividends, inclusions and the special deductions before the taxable income limit (Form 1120 Schedule C lines 1-8, 10-14, 16-20 and 23)",
     "jurisdiction": "US",
     "years": [
       2024,
@@ -18,12 +18,13 @@
       "i1120-2025",
       "i1120-2026",
       "irc-245a-a",
-      "irc-964-e-4"
+      "irc-964-e-4",
+      "irc-246a"
     ],
     "forms": [
-      "Form 1120 Schedule C lines 1, 2, 4-14, 16-20 and 23"
+      "Form 1120 Schedule C lines 1-14, 16-20 and 23"
     ],
-    "notes": "Schedule C line 3 (debt-financed stock) and line 21 (the public utility deduction for preferred dividends paid) are reported by guard fed.corp.guard.other_dividends. The section 250 deduction (line 22) is stated from Form 8993 and limited in rule fed.corp.special_deductions.",
+    "notes": "Line 3 covers debt-financed portfolio stock of domestic corporations (and RICs): the 50% or 65% rate times 100% minus the stated average indebtedness percentage, the reduction capped at the stated interest deduction allocable to the dividends (section 246A(a) and (e)). Debt-financed stock of foreign corporations (the section 245(a) limitation) and line 21 (the public utility deduction for preferred dividends paid) are reported by guard fed.corp.guard.other_dividends. The section 250 deduction (line 22) is stated from Form 8993 and limited in rule fed.corp.special_deductions.",
     "inputs": {
       "corp_div_less_than_20": {
         "type": "money",
@@ -138,6 +139,34 @@
         "default": 0,
         "assumption": "No GILTI inclusion",
         "description": "Form 1120 Schedule C line 17, column (a): amounts included in income under section 951A (GILTI through 2025, net CFC tested income from 2026; Form 8992)"
+      },
+      "corp_div_debt_financed_less_than_20": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No dividends on debt-financed stock of less-than-20%-owned domestic corporations",
+        "description": "Form 1120 Schedule C line 3, column (a): dividends on debt-financed portfolio stock of less-than-20%-owned domestic corporations or RICs (the 50% deduction, reduced under section 246A)"
+      },
+      "corp_debt_financed_pct_less_than_20": {
+        "type": "number",
+        "description": "The average indebtedness percentage (section 246A(d)) of the less-than-20%-owned debt-financed stock, as a decimal (0.40 for 40%)"
+      },
+      "corp_debt_financed_interest_less_than_20": {
+        "type": "money",
+        "description": "The interest deduction (including any deductible short sale expense) allocable to the less-than-20%-owned debt-financed dividends: the cap on the section 246A reduction"
+      },
+      "corp_div_debt_financed_20_or_more": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No dividends on debt-financed stock of 20%-or-more-owned domestic corporations",
+        "description": "Form 1120 Schedule C line 3, column (a): dividends on debt-financed portfolio stock of 20%-or-more-owned domestic corporations or RICs (the 65% deduction, reduced under section 246A)"
+      },
+      "corp_debt_financed_pct_20_or_more": {
+        "type": "number",
+        "description": "The average indebtedness percentage (section 246A(d)) of the 20%-or-more-owned debt-financed stock, as a decimal (0.40 for 40%)"
+      },
+      "corp_debt_financed_interest_20_or_more": {
+        "type": "money",
+        "description": "The interest deduction (including any deductible short sale expense) allocable to the 20%-or-more-owned debt-financed dividends: the cap on the section 246A reduction"
       }
     },
     "steps": [
@@ -165,6 +194,44 @@
         "name": "corp_sch_c_line11c",
         "expr": "corp_div_affiliated",
         "line": "Schedule C line 11, column (c) (100%)",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026"
+        ]
+      },
+      {
+        "name": "corp_sch_c_line3c_less_than_20",
+        "expr": "0 if corp_div_debt_financed_less_than_20 == 0 else corp_div_debt_financed_less_than_20 * 0.50 - min(corp_div_debt_financed_less_than_20 * 0.50 * corp_debt_financed_pct_less_than_20, max(0, corp_debt_financed_interest_less_than_20)) + (unsupported('the average indebtedness percentage is a decimal from 0 to 1') if corp_debt_financed_pct_less_than_20 < 0 or corp_debt_financed_pct_less_than_20 > 1 else 0)",
+        "line": "Schedule C line 3, column (c), less-than-20%-owned: 50% x (100% - average indebtedness percentage), the reduction at most the allocable interest",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026",
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026",
+          "irc-246a"
+        ]
+      },
+      {
+        "name": "corp_sch_c_line3c_20_or_more",
+        "expr": "0 if corp_div_debt_financed_20_or_more == 0 else corp_div_debt_financed_20_or_more * 0.65 - min(corp_div_debt_financed_20_or_more * 0.65 * corp_debt_financed_pct_20_or_more, max(0, corp_debt_financed_interest_20_or_more)) + (unsupported('the average indebtedness percentage is a decimal from 0 to 1') if corp_debt_financed_pct_20_or_more < 0 or corp_debt_financed_pct_20_or_more > 1 else 0)",
+        "line": "Schedule C line 3, column (c), 20%-or-more-owned: 65% x (100% - average indebtedness percentage), the reduction at most the allocable interest",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026",
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026",
+          "irc-246a"
+        ]
+      },
+      {
+        "name": "corp_sch_c_line3c",
+        "expr": "corp_sch_c_line3c_less_than_20 + corp_sch_c_line3c_20_or_more",
+        "line": "Schedule C line 3, column (c)",
         "authority": [
           "f1120-2024",
           "f1120-2025",
@@ -293,7 +360,7 @@
       },
       {
         "name": "corp_sch_c_line23",
-        "expr": "corp_div_less_than_20 + corp_div_20_or_more + corp_div_pu_pref_less_than_20 + corp_div_pu_pref_20_or_more + corp_div_foreign_less_than_20 + corp_div_foreign_20_or_more + corp_div_foreign_wholly_owned + corp_div_sbic + corp_div_affiliated + corp_div_fsc + corp_div_245a + corp_div_foreign_other + corp_subpart_f_964e4 + corp_subpart_f_hybrid + corp_subpart_f_other + corp_gilti + corp_foreign_tax_gross_up + corp_div_disc_not_eligible + corp_div_other",
+        "expr": "corp_div_less_than_20 + corp_div_20_or_more + corp_div_debt_financed_less_than_20 + corp_div_debt_financed_20_or_more + corp_div_pu_pref_less_than_20 + corp_div_pu_pref_20_or_more + corp_div_foreign_less_than_20 + corp_div_foreign_20_or_more + corp_div_foreign_wholly_owned + corp_div_sbic + corp_div_affiliated + corp_div_fsc + corp_div_245a + corp_div_foreign_other + corp_subpart_f_964e4 + corp_subpart_f_hybrid + corp_subpart_f_other + corp_gilti + corp_foreign_tax_gross_up + corp_div_disc_not_eligible + corp_div_other",
         "line": "Schedule C line 23 (column (a), lines 9 through 20); Form 1120 line 4",
         "authority": [
           "f1120-2024",
@@ -315,7 +382,10 @@
       "corp_sch_c_line10c",
       "corp_sch_c_line12c",
       "corp_sch_c_line13c",
-      "corp_sch_c_line16ac"
+      "corp_sch_c_line16ac",
+      "corp_sch_c_line3c",
+      "corp_sch_c_line3c_less_than_20",
+      "corp_sch_c_line3c_20_or_more"
     ]
   },
   {
@@ -531,7 +601,7 @@
   },
   {
     "id": "fed.corp.special_deductions",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "The dividends-received and section 250 deductions after the section 246(b) limit (Worksheet for Schedule C, Lines 9 and 22) and Form 1120 line 29b",
@@ -553,7 +623,7 @@
       "Worksheet for Schedule C, Lines 9 and 22",
       "Form 1120 line 29b"
     ],
-    "notes": "Without Schedule C line 3, worksheet lines 5 and 16 are lines 2, 5, 7 and 8 and line 19 is lines 1, 4 and 6. Line 6 is the section 250 deduction stated from Form 8993 Part III lines 28 and 29 (corp_f8993_section_250). The ratios on lines 9 and 22 are rounded to three places (the least the worksheet allows). Line 1 is page 1 line 28 (no section 1059 adjustment or capital loss carryback). A worksheet result below zero is entered as zero: a deduction is not negative. In a year with an NOL figured with the full deductions, neither limit applies. Line 16a column (c) is not part of the worksheet and goes to line 24 in full.",
+    "notes": "Line 3 is split by ownership: the 20%-or-more part goes to worksheet lines 5 and 16, the rest to line 19. Line 6 is the section 250 deduction stated from Form 8993 Part III lines 28 and 29 (corp_f8993_section_250). The ratios on lines 9 and 22 are rounded to three places (the least the worksheet allows). Line 1 is page 1 line 28 (no section 1059 adjustment or capital loss carryback). A worksheet result below zero is entered as zero: a deduction is not negative. In a year with an NOL figured with the full deductions, neither limit applies. Line 16a column (c) is not part of the worksheet and goes to line 24 in full.",
     "inputs": {
       "corp_f8993_section_250": {
         "type": "money",
@@ -595,7 +665,7 @@
       },
       {
         "name": "corp_drd_ws5",
-        "expr": "corp_sch_c_line2c + corp_sch_c_line5c + corp_sch_c_line7c + corp_sch_c_line8c",
+        "expr": "corp_sch_c_line2c + corp_sch_c_line3c_20_or_more + corp_sch_c_line5c + corp_sch_c_line7c + corp_sch_c_line8c",
         "line": "Worksheet line 5",
         "authority": [
           "i1120-2024",
@@ -675,7 +745,7 @@
       },
       {
         "name": "corp_drd_ws18",
-        "expr": "(corp_drd_ws3 - (corp_div_20_or_more + corp_div_pu_pref_20_or_more + corp_div_foreign_20_or_more + corp_div_foreign_wholly_owned)) * 0.50",
+        "expr": "(corp_drd_ws3 - (corp_div_20_or_more + corp_div_debt_financed_20_or_more + corp_div_pu_pref_20_or_more + corp_div_foreign_20_or_more + corp_div_foreign_wholly_owned)) * 0.50",
         "line": "Worksheet lines 16-18",
         "authority": [
           "i1120-2024",
@@ -685,7 +755,7 @@
       },
       {
         "name": "corp_drd_ws19",
-        "expr": "corp_sch_c_line1c + corp_sch_c_line4c + corp_sch_c_line6c",
+        "expr": "corp_sch_c_line1c + corp_sch_c_line3c_less_than_20 + corp_sch_c_line4c + corp_sch_c_line6c",
         "line": "Worksheet line 19",
         "authority": [
           "i1120-2024",
@@ -775,7 +845,7 @@
       },
       {
         "name": "corp_drd_nol_year",
-        "expr": "corp_line28 - (corp_sch_c_line1c + corp_sch_c_line2c + corp_sch_c_line4c + corp_sch_c_line5c + corp_sch_c_line6c + corp_sch_c_line7c + corp_sch_c_line8c + corp_sch_c_line10c + corp_sch_c_line11c + corp_sch_c_line12c + corp_sch_c_line13c + corp_sch_c_line16ac + corp_f8993_section_250) < 0",
+        "expr": "corp_line28 - (corp_sch_c_line1c + corp_sch_c_line2c + corp_sch_c_line3c + corp_sch_c_line4c + corp_sch_c_line5c + corp_sch_c_line6c + corp_sch_c_line7c + corp_sch_c_line8c + corp_sch_c_line10c + corp_sch_c_line11c + corp_sch_c_line12c + corp_sch_c_line13c + corp_sch_c_line16ac + corp_f8993_section_250) < 0",
         "line": "In a year in which an NOL occurs, the section 246(b)(1) limit does not apply",
         "authority": [
           "i1120-2024",
@@ -785,7 +855,7 @@
       },
       {
         "name": "corp_sch_c_line9c",
-        "expr": "corp_sch_c_line1c + corp_sch_c_line2c + corp_sch_c_line4c + corp_sch_c_line5c + corp_sch_c_line6c + corp_sch_c_line7c + corp_sch_c_line8c if corp_drd_nol_year else min(corp_sch_c_line1c + corp_sch_c_line2c + corp_sch_c_line4c + corp_sch_c_line5c + corp_sch_c_line6c + corp_sch_c_line7c + corp_sch_c_line8c, corp_drd_ws29)",
+        "expr": "corp_sch_c_line1c + corp_sch_c_line2c + corp_sch_c_line3c + corp_sch_c_line4c + corp_sch_c_line5c + corp_sch_c_line6c + corp_sch_c_line7c + corp_sch_c_line8c if corp_drd_nol_year else min(corp_sch_c_line1c + corp_sch_c_line2c + corp_sch_c_line3c + corp_sch_c_line4c + corp_sch_c_line5c + corp_sch_c_line6c + corp_sch_c_line7c + corp_sch_c_line8c, corp_drd_ws29)",
         "line": "Schedule C line 9, column (c)",
         "authority": [
           "i1120-2024",
@@ -822,7 +892,7 @@
   },
   {
     "id": "fed.corp.taxable_income",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "The NOL deduction (80% limit for post-2017 NOLs) and taxable income (Form 1120 lines 29a-30)",
@@ -842,7 +912,7 @@
     "forms": [
       "Form 1120 lines 29a, 29c and 30"
     ],
-    "notes": "NOLs arising in tax years beginning before 2018 are used first and in full against taxable income after special deductions; post-2017 NOLs are limited to 80% of the excess of that income over the pre-2018 carryover. A negative line 30 is the year's NOL, carried forward with the unused post-2017 carryover. Pre-2018 NOLs expire after 20 years: the input must leave out expired amounts. Section 382 and 384 limits are reported by guard fed.corp.guard.ownership_change.",
+    "notes": "NOLs arising in tax years beginning before 2018 are used first and in full against taxable income after special deductions; post-2017 NOLs are limited to 80% of the excess of that income, figured without the section 250 deduction, over the pre-2018 carryover. A negative line 30 is the year's NOL, carried forward with the unused post-2017 carryover. Pre-2018 NOLs expire after 20 years: the input must leave out expired amounts. Section 382 and 384 limits are reported by guard fed.corp.guard.ownership_change.",
     "inputs": {
       "corp_nol_carryover_pre2018": {
         "type": "money",
@@ -880,7 +950,7 @@
       },
       {
         "name": "corp_nol_post2017_used",
-        "expr": "min(corp_nol_carryover_post2017, max(0, corp_ti_after_special - corp_nol_carryover_pre2018) * 0.80)",
+        "expr": "min(corp_nol_carryover_post2017, max(0, corp_ti_after_special + corp_sch_c_line22c - corp_nol_carryover_pre2018) * 0.80)",
         "line": "Line 29a: post-2017 NOLs (80% limit)",
         "authority": [
           "i1120-2024",
@@ -1145,7 +1215,7 @@
   },
   {
     "id": "fed.corp.guard.other_dividends",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -1153,7 +1223,7 @@
       2024,
       2026
     ],
-    "title": "Schedule C line 3 or 21 on Form 1120",
+    "title": "Schedule C line 3 for foreign corporations, or line 21, on Form 1120",
     "authorities": [
       "f1120-2024",
       "f1120-2025",
@@ -1163,13 +1233,13 @@
       "corp_has_other_dividends": {
         "type": "bool",
         "default": false,
-        "assumption": "No amount on Schedule C line 3 or 21",
-        "description": "Any amount on Schedule C line 3 (dividends on debt-financed stock, section 246A) or 21 (the public utility deduction for preferred dividends paid, section 247)"
+        "assumption": "No debt-financed stock of foreign corporations and no amount on Schedule C line 21",
+        "description": "Dividends on debt-financed stock of foreign corporations (Schedule C line 3 with the section 245(a) limitation) or an amount on line 21 (the public utility deduction for preferred dividends paid, section 247)"
       }
     },
     "condition": "corp_has_other_dividends",
-    "provision": "Schedule C line 3 (section 246A) and line 21 (section 247)",
-    "message": "Schedule C lines 3 and 21 are not computed.",
+    "provision": "Schedule C line 3 for foreign corporations (sections 245(a) and 246A) and line 21 (section 247)",
+    "message": "Debt-financed stock of foreign corporations (Schedule C line 3) and Schedule C line 21 are not computed.",
     "todo": "13.17",
     "affects": [
       "corp_line30",

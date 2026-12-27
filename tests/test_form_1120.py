@@ -41,6 +41,16 @@ def corp(kb, year, facts):
     # Lines 10 and 12 (100%) come off worksheet line 1 like line 11.
     ({"corp_div_sbic": 50000, "corp_gross_receipts": 10000}, 50000, 10000),
     ({"corp_div_fsc": 50000, "corp_div_20_or_more": 100000, "corp_deductions": 20000}, 102000, 28000),
+    # Line 3: 100,000 of 20%-or-more debt-financed dividends, 40% average indebtedness: 65% x 60% = 39,000 (the
+    # 26,000 reduction under the 30,000 of allocable interest); line 28 90,000, so the 58,500 limit does not bind.
+    ({"corp_div_debt_financed_20_or_more": 100000, "corp_debt_financed_pct_20_or_more": 0.4,
+      "corp_debt_financed_interest_20_or_more": 30000, "corp_deductions": 10000}, 39000, 51000),
+    # The same with only 10,000 of allocable interest: the reduction is capped at 10,000, so 55,000.
+    ({"corp_div_debt_financed_20_or_more": 100000, "corp_debt_financed_pct_20_or_more": 0.4,
+      "corp_debt_financed_interest_20_or_more": 10000, "corp_deductions": 10000}, 55000, 35000),
+    # Less than 20% owned: 50% x 75% = 37,500, in worksheet line 19 (line 18 45,000 does not bind).
+    ({"corp_div_debt_financed_less_than_20": 100000, "corp_debt_financed_pct_less_than_20": 0.25,
+      "corp_debt_financed_interest_less_than_20": 50000, "corp_deductions": 10000}, 37500, 52500),
     # Line 13 (section 245A, 100%) comes off worksheet line 1; line 16a (100%) is outside the worksheet.
     ({"corp_div_245a": 50000, "corp_div_20_or_more": 100000, "corp_deductions": 20000}, 102000, 28000),
     ({"corp_subpart_f_964e4": 10000, "corp_gross_receipts": 5000}, 10000, 5000),
@@ -195,3 +205,20 @@ def test_preferred_stock_first_the_form_5452_example(kb):
     assert (first["from_current"], first["from_accumulated"], first["nondividend"]) == (65525, 20900, 3575)
     assert (second["from_current"], second["from_accumulated"], second["nondividend"]) == (65525, 0, 24475)
     assert all(rows[(p["date"], "preferred")]["dividend"] == 10000 for p in pref)
+
+
+
+def test_debt_financed_dividends_need_the_percentage_and_interest(kb):
+    wp, v = corp(kb, 2025, {"corp_div_debt_financed_less_than_20": 1000})
+    assert {"corp_debt_financed_pct_less_than_20", "corp_debt_financed_interest_less_than_20"} <= \
+        set(wp.calculation["missing_facts"])
+
+
+
+def test_the_80_percent_nol_limit_ignores_the_section_250_deduction(kb):
+    # Line 28 200,000; the section 250 deduction 50,000 (worksheet line 30 50,000); taxable income after special
+    # deductions 150,000. The 80% limit uses taxable income without the section 250 deduction: 80% of 200,000 is
+    # 160,000, so the whole 150,000 post-2017 carryover is deducted.
+    wp, v = corp(kb, 2025, {"corp_gross_receipts": 100000, "corp_gilti": 100000, "corp_f8993_section_250": 50000,
+                            "corp_nol_carryover_post2017": 150000})
+    assert (v["corp_line29b"], v["corp_line29a"], v["corp_line30"]) == (50000, 150000, 0)

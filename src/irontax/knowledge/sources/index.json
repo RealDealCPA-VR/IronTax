@@ -5560,5 +5560,17 @@
   "text_sha256": "7363c15178ca75136fe8739002bcbd01b60cf6699ff5168b00f18b6e4bbdada9",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "usc-26-246a-2023",
+  "title": "26 U.S.C. 246A, Dividends received deduction reduced where portfolio stock is debt financed (2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/246A?link-type=pdf&year=2023",
+  "retrieved": "2026-12-27",
+  "original_sha256": "24f4abd6bec44978a61ab32595ce7eaf35b66c75148b31137635c1830d33191e",
+  "original_bytes": 142175,
+  "file": "usc-26-246a-2023.txt",
+  "text_sha256": "8420ab1beafbd42fd8c26a646b6139a2185ba906c3b99dfe7475a1a096791874",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

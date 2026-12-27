@@ -3115,7 +3115,9 @@
       "15. Subtract line 14 from line 6",
       "20. Add line 15 (or, if line 15 is blank, line 6) and line 19",
       "28. Subtract line 27 from line 15 (or, if line 15 is blank, line 6)",
-      "30. Section 250 deduction after limitation (sec. 246(b)). Enter the amount on line 28 (or, if line 28 is blank, line 15, or, if line 28 and line 15 are blank, line 6) here and on Schedule C, line 22, column (c)"
+      "30. Section 250 deduction after limitation (sec. 246(b)). Enter the amount on line 28 (or, if line 28 is blank, line 15, or, if line 28 and line 15 are blank, line 6) here and on Schedule C, line 22, column (c)",
+      "Dividends received on certain debt-financed stock acquired after July 18, 1984, are not entitled to the full 50% or 65% dividends-received deduction under section 243 or 245(a). The 50% or 65% deduction is reduced by a percentage that is related to the amount of debt incurred to acquire the stock. See section 246A.",
+      "Attach a statement to Form 1120 showing how the amount on line 3, column (c), was figured."
     ],
     "verification": "verified"
   },
@@ -5907,6 +5909,21 @@
     "notes": "Used for every year (U.S. Code, 2023 edition; unchanged through 2026).",
     "excerpts": [
       "the deduction under section 245A(a) shall be allowable to the United States shareholder with respect to the subpart F income included in gross income under clause (ii) in the same manner as if such subpart F income were a dividend received by the shareholder from the selling controlled foreign corporation."
+    ]
+  },
+  {
+    "id": "irc-246a",
+    "citation": "26 U.S.C. 246A(a) and (e)",
+    "title": "The dividends-received deduction reduced for debt-financed portfolio stock, and the allocable-interest cap on the reduction",
+    "type": "statute",
+    "source_id": "usc-26-246a-2023",
+    "locator": "Section 246A(a) and (e)",
+    "verification": "verified",
+    "url": "https://www.govinfo.gov/link/uscode/26/246A?link-type=pdf&year=2023",
+    "notes": "Used for every year (U.S. Code, 2023 edition; unchanged through 2026).",
+    "excerpts": [
+      "In the case of any dividend on debt-financed portfolio stock, there shall be substituted for the percentage which (but for this subsection) would be used in determining the amount of the deduction allowable under section 243 or 245(a) a percentage equal to the product of— (1) 50 percent (65 percent in the case of any dividend from a 20-percent owned corporation as defined in section 243(c)(2)), and (2) 100 percent minus the average indebtedness percentage.",
+      "any reduction under this section in the amount allowable as a deduction under section 243 or 245 with respect to any dividend shall not exceed the amount of any interest deduction (including any deductible short sale expense) allocable to such dividend."
     ]
   }
 ]
