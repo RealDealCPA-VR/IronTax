@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.eo.schedule_a",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Unrelated business taxable income of one unrelated trade or business (Schedule A (Form 990-T))",
@@ -17,13 +17,14 @@
       "p598",
       "i990t-2025",
       "i990t-2026",
-      "irc-172-a"
+      "irc-172-a",
+      "reg-1.512a-6-h"
     ],
     "forms": [
       "Schedule A (Form 990-T) Part I line 13",
       "Schedule A (Form 990-T) Part II lines 15-18"
     ],
-    "notes": "A case's `unrelated_trades` list (irontax.ubit) runs this rule once per separate unrelated trade or business. Each trade's income, expenses and deductions are the preparer's totals of Schedule A Parts I-II (with Parts III-X behind them). The NOL deduction is the trade's own post-2017 carryover, limited to its line 16 and to 80% of it (section 172(a)(2)); a trade with a loss gives no deduction. Pre-2018 NOLs are deducted on Form 990-T Part I line 6, not here.",
+    "notes": "A case's `unrelated_trades` list (irontax.ubit) runs this rule once per separate unrelated trade or business. Each trade's income, expenses and deductions are the preparer's totals of Schedule A Parts I-II (with Parts III-X behind them). The NOL deduction is the trade's own post-2017 carryover, limited to its line 16 and to 80% of it (section 172(a)(2)); a trade with a loss gives no deduction. Pre-2018 NOLs are deducted on Form 990-T Part I line 6; with post-2017 carryovers they come off total UBTI first (Regulations section 1.512(a)-6(h)(2)), so the 80% limit applies to line 16 less the pre-2018 NOLs allocated to the trade. irontax.ubit allocates them where they displace the least post-2017 NOL: first to the part of each trade's line 16 beyond its carryover divided by 0.80, then in list order.",
     "inputs": {
       "ut_income": {
         "type": "money",
@@ -46,6 +47,12 @@
         "description": "Post-2017 NOL carryover available to this trade (Form 990-T Part IV line 5)",
         "default": 0,
         "assumption": "No post-2017 NOL carryover"
+      },
+      "ut_pre2018_allocated": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No pre-2018 NOL allocated to this trade",
+        "description": "Pre-2018 NOLs allocated to this trade (irontax.ubit: deducted from total UBTI before the post-2017 NOLs, Regulations section 1.512(a)-6(h)(2))"
       }
     },
     "steps": [
@@ -71,13 +78,14 @@
       },
       {
         "name": "ut_line17",
-        "expr": "0 if ut_line16 <= 0 else min(ut_nol_carryover, round_cents(ut_line16 * 0.80))",
-        "line": "Schedule A Part II line 17 (not more than line 16, and 80% of it)",
+        "expr": "0 if ut_line16 - ut_pre2018_allocated <= 0 else min(ut_nol_carryover, round_cents((ut_line16 - ut_pre2018_allocated) * 0.80))",
+        "line": "Schedule A Part II line 17 (80% of line 16 less the pre-2018 NOLs allocated to the trade)",
         "authority": [
           "p598",
           "i990t-2025",
           "i990t-2026",
-          "irc-172-a"
+          "irc-172-a",
+          "reg-1.512a-6-h"
         ]
       },
       {
@@ -100,7 +108,7 @@
   },
   {
     "id": "fed.eo.form_990t",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Exempt organization business income tax (Form 990-T Parts I-III)",
@@ -118,14 +126,16 @@
       "i990t-2026",
       "rp-2023-34-3.01-t5",
       "rp-2025-32-4.01-t5",
-      "irc-172-a"
+      "irc-172-a",
+      "reg-1.512a-6-h",
+      "irc-170-b-2-d"
     ],
     "forms": [
       "Form 990-T Part I lines 1-11",
       "Form 990-T Part II lines 1-7",
       "Form 990-T Part III lines 1e-10"
     ],
-    "notes": "Part I line 1 is the sum of the positive Schedule A line 18 amounts (from the case's `unrelated_trades`, or stated). The charitable deduction is limited to 10% of UBTI for a corporation and to the 50%/30% limits for a trust, both figured on line 3; it is refused with an NOL carryover (the limit is circular), for a 2026 corporation (the 2026 draft instructions state the 10% limit, while the 2026 Form 1120 instructions add a 1% floor: refused until the final 990-T instructions) and for a 2024 trust (the 2024 Instructions for Form 990-T could not be read as text). Pre-2018 NOLs (line 6) are refused alongside post-2017 carryovers (the 80% limit depends on the pre-2018 deduction). A corporation pays 21% of line 11; a trust uses the Tax Rate Schedule for Trusts (Schedule D (Form 1041) rates are refused). Proxy tax, other taxes, credits, other amounts due, payments and the penalty are stated totals.",
+    "notes": "Part I line 1 is the sum of the positive Schedule A line 18 amounts (from the case's `unrelated_trades`, or stated). The charitable deduction is limited to 10% of UBTI for a corporation and to the 50%/30% limits for a trust, both figured on line 3; with an NOL carryover the limit applies to line 1 less the line 6 pre-2018 NOL deduction (post-2017 NOLs are already off line 1, trade by trade, and total UBTI is the trades' UBTI less the charitable deduction and the pre-2018 NOLs, Regulations section 1.512(a)-6(g)(1); IRC 170(b)(2)(D) and the 990-T instructions), it is refused for a 2026 corporation (the 2026 draft instructions state the 10% limit, while the 2026 Form 1120 instructions add a 1% floor: refused until the final 990-T instructions) and for a 2024 trust (the 2024 Instructions for Form 990-T could not be read as text). Pre-2018 NOLs (line 6) alongside post-2017 carryovers are figured from the case's unrelated_trades (allocated among the trades first, Regulations section 1.512(a)-6(h)(2)) and refused when the totals are stated. A corporation pays 21% of line 11; a trust uses the Tax Rate Schedule for Trusts (Schedule D (Form 1041) rates are refused). Proxy tax, other taxes, credits, other amounts due, payments and the penalty are stated totals.",
     "params": {
       "trust_rate_schedule": {
         "authority": [
@@ -335,6 +345,12 @@
         "description": "Part III line 8: estimated tax penalty (Form 2220)",
         "default": 0,
         "assumption": "No estimated tax penalty"
+      },
+      "eo_nol_coordinated": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The NOL carryovers were not figured trade by trade",
+        "description": "Set by irontax.ubit: the pre-2018 NOLs were allocated among the case's unrelated trades before their post-2017 NOLs"
       }
     },
     "steps": [
@@ -352,16 +368,31 @@
         ]
       },
       {
-        "name": "eo_line4",
-        "expr": "0 if eo_contributions + eo_contributions_other == 0 else unsupported('charitable contributions with an NOL carryover are not figured: the contribution limit uses UBTI after the NOL deduction, which in turn depends on the contributions (TODO 13.24)') if eo_nol_pre2018 + eo_nol_post2017 > 0 else ((unsupported('the 2026 corporate charitable limit is refused until the final 2026 Instructions for Form 990-T: the draft states the 10% limit, while the 2026 Form 1120 instructions add a 1% floor (TODO 12.19)') if corp_limit_figured == 0 else min(eo_contributions + eo_contributions_other, round_cents(max(0, eo_line1) * 0.10))) if eo_org_type == 'corporation' else (unsupported('the 2024 trust charitable limit is not figured: the 2024 Instructions for Form 990-T could not be read as text (TODO 13.24)') if trust_limit_figured == 0 else min(eo_contributions, round_cents(max(0, eo_line1) * 0.50)) + min(eo_contributions_other, round_cents(max(0, eo_line1) * 0.30), max(0, round_cents(max(0, eo_line1) * 0.50) - min(eo_contributions, round_cents(max(0, eo_line1) * 0.50))))))",
-        "line": "Form 990-T Part I line 4 (corporations 10% of UBTI; trusts 50% and 30%)",
+        "name": "eo_line6",
+        "expr": "0 if eo_nol_pre2018 == 0 else (unsupported('pre-2018 NOLs with post-2017 NOL carryovers need the trades: give the case unrelated_trades so the pre-2018 NOLs are allocated among them before the post-2017 NOLs (Regulations section 1.512(a)-6(h)(2))') if eo_nol_post2017 > 0 and not eo_nol_coordinated else min(eo_nol_pre2018, max(0, eo_line1)))",
+        "line": "Form 990-T Part I line 6 (the smaller of the pre-2018 NOL or line 1)",
         "authority": [
           "p598",
           "i990t-2025",
           "i990t-2026",
           "f990t-2024",
           "f990t-2025",
-          "f990t-2026"
+          "f990t-2026",
+          "reg-1.512a-6-h"
+        ]
+      },
+      {
+        "name": "eo_line4",
+        "expr": "0 if eo_contributions + eo_contributions_other == 0 else ((unsupported('the 2026 corporate charitable limit is refused until the final 2026 Instructions for Form 990-T: the draft states the 10% limit, while the 2026 Form 1120 instructions add a 1% floor (TODO 12.19)') if corp_limit_figured == 0 else min(eo_contributions + eo_contributions_other, round_cents(max(0, eo_line1 - eo_line6) * 0.10))) if eo_org_type == 'corporation' else (unsupported('the 2024 trust charitable limit is not figured: the 2024 Instructions for Form 990-T could not be read as text (TODO 13.24)') if trust_limit_figured == 0 else min(eo_contributions, round_cents(max(0, eo_line1 - eo_line6) * 0.50)) + min(eo_contributions_other, round_cents(max(0, eo_line1 - eo_line6) * 0.30), max(0, round_cents(max(0, eo_line1 - eo_line6) * 0.50) - min(eo_contributions, round_cents(max(0, eo_line1 - eo_line6) * 0.50))))))",
+        "line": "Form 990-T Part I line 4 (corporations 10% of UBTI; trusts 50% and 30%) (the limit applies to UBTI after the NOL deduction)",
+        "authority": [
+          "p598",
+          "i990t-2025",
+          "i990t-2026",
+          "f990t-2024",
+          "f990t-2025",
+          "f990t-2026",
+          "irc-170-b-2-d"
         ]
       },
       {
@@ -369,19 +400,6 @@
         "expr": "eo_line1 - eo_line4",
         "line": "Form 990-T Part I line 5",
         "authority": [
-          "f990t-2024",
-          "f990t-2025",
-          "f990t-2026"
-        ]
-      },
-      {
-        "name": "eo_line6",
-        "expr": "0 if eo_nol_pre2018 == 0 else (unsupported('pre-2018 NOLs with post-2017 NOL carryovers are not figured: the 80% limit on the post-2017 deduction depends on the pre-2018 deduction (TODO 13.24)') if eo_nol_post2017 > 0 else min(eo_nol_pre2018, max(0, eo_line1)))",
-        "line": "Form 990-T Part I line 6 (the smaller of the pre-2018 NOL or line 1)",
-        "authority": [
-          "p598",
-          "i990t-2025",
-          "i990t-2026",
           "f990t-2024",
           "f990t-2025",
           "f990t-2026"

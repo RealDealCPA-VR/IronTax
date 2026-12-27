@@ -125,6 +125,44 @@
         "kind": "worked",
         "derivation": "2025 Instructions for Form 990, Appendix B: an organization three years old or more whose gross receipts averaged $50,000 or less for the preceding 3 tax years including the return year: (30,000 + 55,000 + 60,000) / 3 = 48,333, so it may submit Form 990-N (receipts and assets are under the Form 990 thresholds)."
       }
+    },
+    {
+      "id": "eo-990t-pre-2018-and-post-2017-nols-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "return": "990T",
+      "facts": {
+        "eo_org_type": "corporation",
+        "eo_nol_pre2018": 30000,
+        "eo_contributions": 10000
+      },
+      "unrelated_trades": [
+        {
+          "activity": "Gift shop",
+          "code": "453220",
+          "income": 100000,
+          "nol_carryover": 60000
+        },
+        {
+          "activity": "Parking lot",
+          "code": "812930",
+          "income": 50000
+        }
+      ],
+      "expect": {
+        "values": {
+          "eo_line1": 90000,
+          "eo_line6": 30000,
+          "eo_line4": 6000,
+          "eo_line7": 54000,
+          "eo_line11": 53000,
+          "eo_tax": 11130
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 990-T (2025), its instructions and Regulations section 1.512(a)-6(g)-(h). Pre-2018 NOLs (30,000) come off total UBTI before the post-2017 NOLs, allocated among the trades for the greatest use of the post-2017 NOLs (1.512(a)-6(h)(2)); the post-2017 deduction is limited to 80% of taxable income less the pre-2018 deduction (IRC 172(a)(2)(B)). The gift shop's 60,000 carryover is fully usable while its income less pre-2018 NOLs is at least 60,000 / 0.80 = 75,000, so 25,000 of pre-2018 NOL goes to the shop and 5,000 to the parking lot (no carryover). Shop Schedule A line 17 = 60,000, line 18 = 40,000; parking lot line 18 = 50,000. Part I line 1 = 90,000; line 6 = smaller of 30,000 or line 1 = 30,000. Contributions: 10% of UBTI after the NOL deduction (990-T instructions, Appendix B): 10% x (90,000 - 30,000) = 6,000 on line 4. Line 7 = 90,000 - 6,000 - 30,000 = 54,000; specific deduction 1,000; line 11 = 53,000; 21% = 11,130."
+      }
     }
   ]
 }

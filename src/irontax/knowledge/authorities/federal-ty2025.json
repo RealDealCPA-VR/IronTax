@@ -3699,7 +3699,8 @@
       "Corporations. The total amount claimed normally can’t be more than 10% of UBTI figured without regard to the following.",
       "In figuring the charitable contributions deduction, if the corporation has an NOL carryover to the tax year, the 10% limit is applied using the taxable income after taking into account any deduction for the NOL.",
       "1. For contributions to organizations described in Instructions for Form 990-T (2025) section 170(b)(1)(A), the amount claimed may not be more than 50% of the UBTI figured without this deduction; and 2. For contributions to other organizations, the amount claimed may not be more than the smaller of: a. 30% of UBTI figured without this deduction; or b. The amount by which 50% of the UBTI is more than the contributions allowed in (1) above.",
-      "An increased limitation may be available for cash contributions under section 170(b)(1)(G)."
+      "An increased limitation may be available for cash contributions under section 170(b)(1)(G).",
+      "if the corporation has an NOL carryover to the tax year, the 10% limit is applied using the taxable income after taking into account any deduction for the NOL."
     ]
   },
   {

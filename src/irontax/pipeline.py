@@ -135,6 +135,9 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         raise ValueError('debt_financed_stock is for a corporation return: give the case "return": "1120"')
     if return_type != "709" and (case.get("gifts") or case.get("spouse_gifts") or case.get("split_gifts")):
         raise ValueError('gifts are for a gift tax return: give the case "return": "709"')
+    coordinated = (case.get("facts") or {}).get("eo_nol_coordinated")
+    if (coordinated.get("value") if isinstance(coordinated, dict) else coordinated) is True:
+        raise ValueError("eo_nol_coordinated is set when the case's unrelated_trades are figured; leave it out of the facts")
     if return_type != "990T" and case.get("unrelated_trades"):
         raise ValueError('unrelated_trades are for an exempt organization business income tax return: give the case "return": "990T"')
     if return_type != "2290" and (case.get("vehicles") or case.get("weight_increases") or case.get("credits")):
@@ -934,10 +937,12 @@ def render_markdown(wp: WorkProduct) -> str:
             lines.append(f"| {o['name']} | {o['share']}% | {boxes} |")
     if wp.unrelated_trades:
         lines += ["", "## Schedules A (Form 990-T): unrelated trades or businesses", "",
-                  "| Trade or business | Line 13 (C) | Line 15 | Line 16 | NOL (line 17) | Line 18 |", "|---|---|---|---|---|---|"]
+                  "| Trade or business | Line 13 (C) | Line 15 | Line 16 | Pre-2018 NOL allocated | NOL (line 17) | Line 18 |",
+                  "|---|---|---|---|---|---|---|"]
         for r in wp.unrelated_trades:
             lines.append(f"| {r['activity']}{' (' + r['code'] + ')' if r['code'] else ''} | {_fmt(r['ut_line13c'])} | "
-                         f"{_fmt(r['deductions'])} | {_fmt(r['ut_line16'])} | {_fmt(r['ut_line17'])} | {_fmt(r['ut_line18'])} |")
+                         f"{_fmt(r['deductions'])} | {_fmt(r['ut_line16'])} | {_fmt(r.get('pre2018_allocated', 0))} | "
+                         f"{_fmt(r['ut_line17'])} | {_fmt(r['ut_line18'])} |")
     if wp.form_8621:
         lines += ["", "## Forms 8621: passive foreign investment companies", "",
                   "| PFIC | Election | Ordinary income or (loss) | QEF net capital gain (line 7c) |", "|---|---|---|---|"]

@@ -80,7 +80,6 @@ def test_corporation_ten_percent_limit():
 
 
 @pytest.mark.parametrize("year, facts, target", [
-    (2025, {"eo_org_type": "corporation", "eo_contributions": 100, "eo_nol_post2017": 10}, "eo_line4"),
     (2026, {"eo_org_type": "corporation", "eo_contributions": 100}, "eo_line4"),
     (2024, {"eo_org_type": "trust", "eo_contributions": 100}, "eo_line4"),
     (2025, {"eo_org_type": "corporation", "eo_nol_pre2018": 100, "eo_nol_post2017": 10}, "eo_line6"),
@@ -122,3 +121,46 @@ def test_990_series(facts, form):
 def test_guard():
     wp = run(eo_org_type="corporation", eo_ubti_trades=1, eo_gross_income=1, eo_other_situation=True)
     assert [g["rule"] for g in wp.calculation["guards_fired"]] == ["fed.eo.guard.other"]
+
+
+def test_pre_2018_nols_go_where_they_leave_post_2017_nols_usable():
+    # Reg. 1.512(a)-6(h)(2): pre-2018 NOLs come off total UBTI first, allocated for the greatest use of post-2017 NOLs.
+    # Shop: line 16 100,000 and a 60,000 carryover, which is fully usable while line 16 less the pre-2018 NOL
+    # stays at 75,000 or more (60,000 / 0.80), so 25,000 can go there at no cost; the other 5,000 goes to the
+    # parking lot, which has no carryover. Shop line 17 = 60,000 (80% of 75,000), line 18 = 40,000; lot 50,000.
+    # Line 1 = 90,000; line 6 = 30,000; the 10% limit applies to 90,000 - 30,000: line 4 = 6,000;
+    # line 7 = 90,000 - 6,000 - 30,000 = 54,000; less the 1,000 specific deduction, 53,000 x 21% = 11,130.
+    trades = [{"activity": "Shop", "income": 100000, "nol_carryover": 60000}, {"activity": "Lot", "income": 50000}]
+    wp = run(trades=trades, eo_org_type="corporation", eo_nol_pre2018=30000, eo_contributions=10000)
+    rows = {r["activity"]: r for r in wp.unrelated_trades}
+    assert rows["Shop"]["pre2018_allocated"] == 25000 and rows["Lot"]["pre2018_allocated"] == 5000
+    assert rows["Shop"]["ut_line17"] == 60000 and rows["Lot"]["ut_line17"] == 0
+    assert [value(wp, k) for k in ("eo_line1", "eo_line6", "eo_line4", "eo_line7", "eo_tax")] == [90000, 30000, 6000, 54000, 11130]
+    assert "Pre-2018 NOL allocated" in wp.to_markdown()
+
+
+def test_pre_2018_nol_beyond_the_free_room_cuts_the_80_percent_limit():
+    # IRC 172(a)(2)(B)(ii): 80% of taxable income less the pre-2018 deduction: 80% x (100,000 - 10,000) = 72,000.
+    wp = run(trades=[{"activity": "Shop", "income": 100000, "nol_carryover": 80000}], eo_org_type="corporation",
+             eo_nol_pre2018=10000)
+    assert wp.unrelated_trades[0]["ut_line17"] == 72000
+    assert [value(wp, k) for k in ("eo_line1", "eo_line6", "eo_line7")] == [28000, 10000, 18000]
+
+
+def test_contribution_limits_after_a_pre_2018_nol():
+    # The 10% limit uses UBTI after the NOL deduction: 10% x (20,000 - 5,000) = 1,500.
+    wp = run(eo_org_type="corporation", eo_ubti_trades=20000, eo_gross_income=30000, eo_nol_pre2018=5000, eo_contributions=5000)
+    assert [value(wp, k) for k in ("eo_line4", "eo_line6", "eo_line7")] == [1500, 5000, 13500]
+    # A trust's 50% limit: 50% x (20,000 - 4,000) = 8,000.
+    wp = run(eo_org_type="trust", eo_ubti_trades=20000, eo_gross_income=30000, eo_nol_pre2018=4000, eo_contributions=10000)
+    assert value(wp, "eo_line4") == 8000
+    # Post-2017 NOLs are already off line 1 (Schedule A line 17), so they do not change the limit again.
+    wp = run(eo_org_type="corporation", eo_ubti_trades=20000, eo_gross_income=30000, eo_nol_post2017=10, eo_contributions=5000)
+    assert value(wp, "eo_line4") == 2000
+
+
+def test_coordination_flag_is_not_a_fact():
+    with pytest.raises(ValueError, match="eo_nol_coordinated"):
+        run(eo_org_type="corporation", eo_ubti_trades=20000, eo_nol_pre2018=100, eo_nol_post2017=10, eo_nol_coordinated=True)
+    with pytest.raises(ValueError, match="eo_nol_coordinated"):
+        run(trades=[{"activity": "Shop", "income": 1}], eo_org_type="corporation", eo_nol_coordinated=True)

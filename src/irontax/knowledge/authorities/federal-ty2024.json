@@ -6042,5 +6042,39 @@
     ],
     "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo).",
     "verification": "verified"
+  },
+  {
+    "id": "reg-1.512a-6-h",
+    "citation": "Treas. Reg. §1.512(a)-6(g)(1), (h)(1)-(2)",
+    "title": "Total UBTI and the coordination of pre-2018 and post-2017 NOLs of an organization with more than one unrelated trade or business",
+    "type": "regulation_final",
+    "source_id": "cfr-26-1.512a-6-2024",
+    "locator": "26 CFR 1.512(a)-6(g)(1), (h)(1)-(2)",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol9/pdf/CFR-2024-title26-vol9-sec1-512a-6.pdf",
+    "excerpts": [
+      "is the sum of the UBTI computed with respect to each separate unrelated trade or business",
+      "less a charitable contribution deduction, an NOL deduction for losses arising in taxable years beginning before January 1, 2018 (pre-2018 NOLs)",
+      "determines the NOL deduction allowed by sections 172(a) and 512(b)(6) separately with respect to each of its unrelated trades or businesses.",
+      "deducts its pre-2018 NOLs from total UBTI before deducting any post-2017 NOLs with regard to a separate unrelated trade or",
+      "Pre-2018 NOLs are taken against the total UBTI as determined under paragraph (g) of this section in a manner that allows for maximum utilization of post-2017 NOLs in a taxable year.",
+      "or it could allocate its pre-2018 NOLs ratably among its separate unrelated trades or businesses, whichever results in the greatest utilization of the post2017 NOLs in that taxable year."
+    ],
+    "notes": "26 CFR, April 1, 2024 edition (govinfo).",
+    "verification": "verified"
+  },
+  {
+    "id": "irc-170-b-2-d",
+    "citation": "IRC §170(b)(2)(D)",
+    "title": "Corporations: taxable income for the 10 percent limit",
+    "type": "statute",
+    "source_id": "usc-26-170-2023",
+    "locator": "26 U.S.C. §170(b)(2)(D)",
+    "url": "https://www.govinfo.gov/link/uscode/26/170?link-type=pdf&year=2023",
+    "excerpts": [
+      "For purposes of this paragraph, taxable income shall be computed without regard to",
+      "any net operating loss carryback to the taxable year under section 172"
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo): a carryback is left out, so an NOL carryover is deducted before the 10 percent limit.",
+    "verification": "verified"
   }
 ]

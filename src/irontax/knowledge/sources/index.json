@@ -5656,5 +5656,17 @@
   "text_sha256": "c2a35d3def47175e9f0e676f34e1c711b21e4826b1a64eef8ed87f9c62b60f29",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "cfr-26-1.512a-6-2024",
+  "title": "26 CFR 1.512(a)-6, Special rule for organizations with more than one unrelated trade or business (April 1, 2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol9/pdf/CFR-2024-title26-vol9-sec1-512a-6.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "28899050e4e0c975f6bc3037943dbd3992d227cf60fb68c8523793538a8c0d2c",
+  "original_bytes": 177571,
+  "file": "cfr-26-1.512a-6-2024.txt",
+  "text_sha256": "e2797a18af4acc132a270fefe9e255ba1fef7ce6ca46f2d2eb3be055df20bfa3",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

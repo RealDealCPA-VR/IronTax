@@ -694,6 +694,11 @@ Global acceptance rules (apply to every task):
   the final instructions settle the 1% floor, pre-2018 NOLs alongside post-2017 carryovers, Schedule D (Form 1041)
   rates for a trust, the proxy tax, the section 199A deduction of a trust, Schedule A Parts III-X, the guarded
   organizations (private foundations and Form 990-PF, supporting and sponsoring organizations, consolidated returns)
+  Part 1 done 2026-12-27: charitable contributions with an NOL carryover (the limit applies to UBTI after the
+  pre-2018 NOL deduction; post-2017 NOLs are already off line 1, trade by trade) and pre-2018 NOLs alongside
+  post-2017 carryovers (from the case's unrelated_trades: allocated among the trades first, where they leave the
+  most post-2017 NOL usable, Regulations section 1.512(a)-6(g)-(h)). Stated totals with both kinds of NOL are
+  still refused. The rest of this item is open.
 - [ ] 13.25 What 13.13 refuses or guards: foreign source losses on Form 1116 (separate limitation loss allocation and
   the overall foreign loss recapture), foreign qualified dividends and capital gains that need adjusting (the Worksheet
   for Line 18), the categories other than passive and general (section 951A, foreign branch, section 901(j), treaty
@@ -964,6 +969,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form 990-T NOLs and contributions, 13.24 part 1):** pre-2018 NOLs are allocated among the trades
+  before the post-2017 NOLs (Reg. 1.512(a)-6(h)(2)); the charitable limit applies after the NOL deduction.
+  Gate: 1,431 tests pass; bench 417/417 (90 source-proven, 327 hand-worked); 166 rules, 778 authorities, 465 snapshots.
 - **2026-12-27 (IRA and SEP planning actions, 9.6):** three actions; planner resolves rule outputs.
   Gate: 1,428 tests pass; bench 416/416 (90 source-proven, 326 hand-worked); 166 rules, 776 authorities, 464 snapshots.
 - **2026-12-27 (Circular 230 position checklist, 6.5 part 1):** positions, four policies, four authority records.
