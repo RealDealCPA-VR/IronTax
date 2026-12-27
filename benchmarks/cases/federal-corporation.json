@@ -302,6 +302,29 @@
           "From other distribution 24,475"
         ]
       }
+    },
+    {
+      "id": "c-corporation-domestic-and-foreign-dividends-received-deduction-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "return": "1120",
+      "facts": {
+        "corp_div_less_than_20": 100000,
+        "corp_div_foreign_20_or_more": 100000,
+        "corp_deductions": 60000
+      },
+      "expect": {
+        "values": {
+          "corp_line28": 140000,
+          "corp_line29b": 85000,
+          "corp_line30": 55000,
+          "corp_line31": 11550
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 1120 (2025): line 4 (Schedule C line 23) 100,000 + 100,000 = 200,000; line 27 60,000; line 28 140,000. Schedule C line 1: 100,000 x 50% = 50,000; line 7 (U.S.-source dividends from a 20%-or-more-owned foreign corporation): 100,000 x 65% = 65,000. Line 28 less 115,000 is 25,000, not a loss, so the Worksheet for Schedule C, Lines 9 and 22 applies: line 1 140,000; line 2 0; line 3 140,000; line 4 91,000; lines 5 and 7 65,000 (line 7 of Schedule C); line 8 91,000 - 65,000 = 26,000, zero or more, so 65,000; line 16 100,000 (line 7 column (a)); line 17 40,000; line 18 20,000; lines 19 and 20 50,000 (line 1 column (c)); line 21 20,000 - 50,000 < 0, so line 22 1.000, line 23 30,000, line 24 30,000, line 25 20,000; line 29 65,000 + 20,000 = 85,000 (Schedule C line 9 and line 24; page 1 line 29b). Line 30 140,000 - 85,000 = 55,000; Schedule J line 1a 55,000 x 21% = 11,550."
+      }
     }
   ]
 }

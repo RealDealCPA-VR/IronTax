@@ -29,6 +29,21 @@ def corp(kb, year, facts):
     ({"corp_div_less_than_20": 100000, "corp_deductions": 10000}, 45000, 45000),
     # Affiliated dividends get 100% outside the limit.
     ({"corp_div_affiliated": 50000, "corp_gross_receipts": 10000}, 50000, 10000),
+    # Line 4 (23.3%): line 28 90,000; worksheet line 18 45,000 covers line 19's 23,300.
+    ({"corp_div_pu_pref_less_than_20": 100000, "corp_deductions": 10000}, 23300, 66700),
+    # Line 5 (26.7%) and line 7 (65%) sit with line 2 in worksheet line 5.
+    ({"corp_div_pu_pref_20_or_more": 100000, "corp_deductions": 10000}, 26700, 63300),
+    ({"corp_div_foreign_20_or_more": 100000, "corp_deductions": 20000}, 52000, 28000),
+    # Line 6 (50%) is limited like line 1.
+    ({"corp_div_foreign_less_than_20": 100000, "corp_deductions": 10000}, 45000, 45000),
+    # Line 8 (100%): line 28 60,000 less 100,000 is a loss, so no limit.
+    ({"corp_div_foreign_wholly_owned": 100000, "corp_deductions": 40000}, 100000, -40000),
+    # Lines 10 and 12 (100%) come off worksheet line 1 like line 11.
+    ({"corp_div_sbic": 50000, "corp_gross_receipts": 10000}, 50000, 10000),
+    ({"corp_div_fsc": 50000, "corp_div_20_or_more": 100000, "corp_deductions": 20000}, 102000, 28000),
+    # Lines 14, 16b, 16c, 18 and 19: income, no deduction.
+    ({"corp_div_foreign_other": 1000, "corp_subpart_f_hybrid": 2000, "corp_subpart_f_other": 3000,
+      "corp_foreign_tax_gross_up": 4000, "corp_div_disc_not_eligible": 5000}, 0, 15000),
 ])
 def test_dividends_received_deduction_and_its_limit(kb, facts, drd, line30):
     r = calc(kb, 2025, facts, ["corp_line29b", "corp_line30"])

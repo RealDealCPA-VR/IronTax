@@ -54,7 +54,14 @@
         "corp_div_less_than_20 > 0",
         "corp_div_20_or_more > 0",
         "corp_div_affiliated > 0",
-        "corp_div_other > 0"
+        "corp_div_other > 0",
+        "corp_div_pu_pref_less_than_20 > 0",
+        "corp_div_pu_pref_20_or_more > 0",
+        "corp_div_foreign_less_than_20 > 0",
+        "corp_div_foreign_20_or_more > 0",
+        "corp_div_foreign_wholly_owned > 0",
+        "corp_div_sbic > 0",
+        "corp_div_fsc > 0"
       ],
       "targets": [
         "corp_sch_c_line9c"

@@ -3060,7 +3060,9 @@
       "11a Total tax before deferred taxes. Add lines 7, 8, and 10",
       "12 Total tax. Subtract the sum of lines 11b and 11c from 11a. Enter here and on page 1, line 31",
       "19 Total payments. Combine lines 13 through 18",
-      "23 Total payments and credits. Add lines 19, 21, and 22. Enter here and on page 1, line 33"
+      "23 Total payments and credits. Add lines 19, 21, and 22. Enter here and on page 1, line 33",
+      "23 Total dividends and inclusions. Add column (a), lines 9 through 20.",
+      "24 Total special deductions. Add column (c), lines 9 through 22."
     ],
     "verification": "verified"
   },
@@ -3086,7 +3088,23 @@
       "Generally, the total amount claimed cannot be more than 10% of taxable income (line 30) computed without regard to the following.",
       "Charitable contributions over the 10% limitation cannot be deducted for the tax year but can be carried over to the next 5 tax years.",
       "• Any deduction for contributions. • The special deductions on line 29b.",
-      "In figuring the charitable contributions deduction for the current tax year, the 10% limit is applied using the taxable income after taking into account any deduction for the NOL."
+      "In figuring the charitable contributions deduction for the current tax year, the 10% limit is applied using the taxable income after taking into account any deduction for the NOL.",
+      "allowed the 23.3% deduction provided in sections 244 and 247",
+      "allowed the 26.7% deduction provided in sections 244 and 247",
+      "Qualify for the 50% deduction under section 245(a).",
+      "Qualify for the 65% deduction under sections 243 and 245(a).",
+      "Enter dividends received from wholly owned foreign subsidiaries that are eligible for the 100% deduction under section 245(b).",
+      "must enter dividends that are received from domestic corporations subject to income tax even though a deduction is allowed for the entire amount of those dividends.",
+      "Enter dividends from FSCs that are attributable to foreign trade income and that are eligible for the 100% deduction provided in section 245(c)(1)(A).",
+      "Enter the foreign dividends not reportable on line 3, 6, 7, 8, 11, 12, or 13 of column (a).",
+      "Enter the total subpart F inclusions attributable to tiered hybrid dividends.",
+      "Enter all other amounts included in income under section 951.",
+      "Include gross-up for taxes deemed paid under section 960.",
+      "Enter taxable distributions from an IC-DISC or former DISC that are designated as not eligible for a dividends-received deduction.",
+      "2. Complete Schedule C, lines 10, 11, 12, and 13, column (c), and enter the total here",
+      "5. Add Schedule C, lines 2, 5, 7, and 8, column (c), and the part of the deduction on line 3, column (c), that is attributable to dividends from 20%-or-more-owned corporations",
+      "16. Add the total amount of dividends from 20%-or-more-owned corporations that are included on Schedule C, lines 2, 3, 5, 7, and 8, column (a)",
+      "19. Add Schedule C, lines 1, 4, and 6, column (c), and the part of the deduction on line 3, column (c), that is not attributable to dividends from 20%-or-more-owned corporations"
     ],
     "verification": "verified"
   },

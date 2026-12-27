@@ -305,7 +305,7 @@
           ]
         },
         {
-          "form": "Form 1120 Schedule C lines 3-8, 10, 12-22, sections 382 and 384, and consolidated returns and special computations",
+          "form": "Form 1120 Schedule C lines 3, 13, 16a, 17, 21 and 22, sections 382 and 384, and consolidated returns and special computations",
           "guards": [
             "fed.corp.guard.other_dividends",
             "fed.corp.guard.ownership_change",

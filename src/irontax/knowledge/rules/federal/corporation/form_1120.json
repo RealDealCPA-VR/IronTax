@@ -1,10 +1,10 @@
 [
   {
     "id": "fed.corp.dividends",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
-    "title": "Dividends and the special deductions before the taxable income limit (Form 1120 Schedule C lines 1, 2, 11, 20 and 23)",
+    "title": "Dividends and the special deductions before the taxable income limit (Form 1120 Schedule C lines 1, 2, 4-8, 10-12, 14, 16b, 16c and 18-20, and line 23)",
     "jurisdiction": "US",
     "years": [
       2024,
@@ -13,12 +13,15 @@
     "authorities": [
       "f1120-2024",
       "f1120-2025",
-      "f1120-2026"
+      "f1120-2026",
+      "i1120-2024",
+      "i1120-2025",
+      "i1120-2026"
     ],
     "forms": [
-      "Form 1120 Schedule C lines 1, 2, 9, 11, 20 and 23"
+      "Form 1120 Schedule C lines 1, 2, 4-12, 14, 16b, 16c and 18-20, and line 23"
     ],
-    "notes": "Schedule C lines 3-8, 10, 12-19, 21 and 22 (debt-financed stock, public utility preferred stock, foreign corporations, small business investment companies, FSCs, subpart F and GILTI inclusions, the section 250 deduction) are reported by guard fed.corp.guard.other_dividends.",
+    "notes": "Schedule C line 3 (debt-financed stock), line 13 and 16a (the section 245A deduction), line 17 (GILTI), line 21 (the public utility deduction for preferred dividends paid) and line 22 (the section 250 deduction) are reported by guard fed.corp.guard.other_dividends.",
     "inputs": {
       "corp_div_less_than_20": {
         "type": "money",
@@ -43,6 +46,78 @@
         "default": 0,
         "assumption": "No other dividends",
         "description": "Form 1120 Schedule C line 20, column (a): other dividends, which get no special deduction"
+      },
+      "corp_div_pu_pref_less_than_20": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No dividends on preferred stock of less-than-20%-owned public utilities",
+        "description": "Form 1120 Schedule C line 4, column (a): dividends on certain preferred stock of less-than-20%-owned public utilities (the 23.3% deduction)"
+      },
+      "corp_div_pu_pref_20_or_more": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No dividends on preferred stock of 20%-or-more-owned public utilities",
+        "description": "Form 1120 Schedule C line 5, column (a): dividends on certain preferred stock of 20%-or-more-owned public utilities (the 26.7% deduction)"
+      },
+      "corp_div_foreign_less_than_20": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No dividends from less-than-20%-owned foreign corporations or FSCs",
+        "description": "Form 1120 Schedule C line 6, column (a): the U.S.-source portion of dividends from less-than-20%-owned foreign corporations and certain FSCs (the 50% deduction under section 245(a) or 245(c)(1)(B))"
+      },
+      "corp_div_foreign_20_or_more": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No dividends from 20%-or-more-owned foreign corporations or FSCs",
+        "description": "Form 1120 Schedule C line 7, column (a): the U.S.-source portion of dividends from 20%-or-more-owned foreign corporations and certain FSCs (the 65% deduction)"
+      },
+      "corp_div_foreign_wholly_owned": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No dividends from wholly owned foreign subsidiaries",
+        "description": "Form 1120 Schedule C line 8, column (a): dividends from wholly owned foreign subsidiaries eligible for the 100% deduction under section 245(b)"
+      },
+      "corp_div_sbic": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Not a small business investment company receiving dividends",
+        "description": "Form 1120 Schedule C line 10, column (a): dividends from domestic corporations received by a small business investment company operating under the Small Business Investment Act of 1958 (100%)"
+      },
+      "corp_div_fsc": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No dividends from FSCs attributable to foreign trade income",
+        "description": "Form 1120 Schedule C line 12, column (a): dividends from FSCs attributable to foreign trade income (the 100% deduction under section 245(c)(1)(A))"
+      },
+      "corp_div_foreign_other": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other foreign dividends",
+        "description": "Form 1120 Schedule C line 14, column (a): foreign dividends not reportable on line 3, 6, 7, 8, 11, 12 or 13 (no deduction)"
+      },
+      "corp_subpart_f_hybrid": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No subpart F inclusions from tiered hybrid dividends",
+        "description": "Form 1120 Schedule C line 16b, column (a): subpart F inclusions attributable to tiered hybrid dividends (Form 5471 Schedule I line 1b; no deduction)"
+      },
+      "corp_subpart_f_other": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other subpart F inclusions",
+        "description": "Form 1120 Schedule C line 16c, column (a): other amounts included in income under section 951 (Form 5471 Schedule I lines 1c-1h, 2 and 4; no deduction)"
+      },
+      "corp_foreign_tax_gross_up": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No gross-up for foreign taxes deemed paid",
+        "description": "Form 1120 Schedule C line 18, column (a): the gross-up for taxes deemed paid under section 960 (no deduction)"
+      },
+      "corp_div_disc_not_eligible": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No IC-DISC or former DISC dividends without a deduction",
+        "description": "Form 1120 Schedule C line 19, column (a): taxable distributions from an IC-DISC or former DISC designated as not eligible for a dividends-received deduction (no deduction)"
       }
     },
     "steps": [
@@ -77,9 +152,100 @@
         ]
       },
       {
+        "name": "corp_sch_c_line4c",
+        "expr": "corp_div_pu_pref_less_than_20 * 0.233",
+        "line": "Schedule C line 4, column (c) (23.3%)",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026",
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_sch_c_line5c",
+        "expr": "corp_div_pu_pref_20_or_more * 0.267",
+        "line": "Schedule C line 5, column (c) (26.7%)",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026",
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_sch_c_line6c",
+        "expr": "corp_div_foreign_less_than_20 * 0.50",
+        "line": "Schedule C line 6, column (c) (50%)",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026",
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_sch_c_line7c",
+        "expr": "corp_div_foreign_20_or_more * 0.65",
+        "line": "Schedule C line 7, column (c) (65%)",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026",
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_sch_c_line8c",
+        "expr": "corp_div_foreign_wholly_owned",
+        "line": "Schedule C line 8, column (c) (100%)",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026",
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_sch_c_line10c",
+        "expr": "corp_div_sbic",
+        "line": "Schedule C line 10, column (c) (100%)",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026",
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_sch_c_line12c",
+        "expr": "corp_div_fsc",
+        "line": "Schedule C line 12, column (c) (100%)",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026",
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
         "name": "corp_sch_c_line23",
-        "expr": "corp_div_less_than_20 + corp_div_20_or_more + corp_div_affiliated + corp_div_other",
-        "line": "Schedule C line 23; Form 1120 line 4",
+        "expr": "corp_div_less_than_20 + corp_div_20_or_more + corp_div_pu_pref_less_than_20 + corp_div_pu_pref_20_or_more + corp_div_foreign_less_than_20 + corp_div_foreign_20_or_more + corp_div_foreign_wholly_owned + corp_div_sbic + corp_div_affiliated + corp_div_fsc + corp_div_foreign_other + corp_subpart_f_hybrid + corp_subpart_f_other + corp_foreign_tax_gross_up + corp_div_disc_not_eligible + corp_div_other",
+        "line": "Schedule C line 23 (column (a), lines 9 through 20); Form 1120 line 4",
         "authority": [
           "f1120-2024",
           "f1120-2025",
@@ -91,7 +257,14 @@
       "corp_sch_c_line23",
       "corp_sch_c_line1c",
       "corp_sch_c_line2c",
-      "corp_sch_c_line11c"
+      "corp_sch_c_line11c",
+      "corp_sch_c_line4c",
+      "corp_sch_c_line5c",
+      "corp_sch_c_line6c",
+      "corp_sch_c_line7c",
+      "corp_sch_c_line8c",
+      "corp_sch_c_line10c",
+      "corp_sch_c_line12c"
     ]
   },
   {
@@ -307,7 +480,7 @@
   },
   {
     "id": "fed.corp.special_deductions",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "The dividends-received deduction after the section 246(b) limit (Worksheet for Schedule C, Lines 9 and 22) and Form 1120 line 29b",
@@ -329,7 +502,7 @@
       "Worksheet for Schedule C, Lines 9 and 22",
       "Form 1120 line 29b"
     ],
-    "notes": "Without Schedule C lines 3-8, 10, 12, 13 and the section 250 deduction (Form 8993 lines 28-29 are zero), the worksheet's lines 5 and 7 are Schedule C line 2 column (c), line 6 is zero, and lines 19 and 20 are line 1 column (c). Line 1 is page 1 line 28 (no section 1059 adjustment or capital loss carryback). A worksheet result below zero is entered as zero: a deduction is not negative. In a year with an NOL figured with the full deduction, the limit does not apply.",
+    "notes": "Without Schedule C lines 3 and 13 and the section 250 deduction (Form 8993 lines 28-29 are zero), worksheet line 2 is Schedule C lines 10, 11 and 12 column (c); lines 5 and 7 are lines 2, 5, 7 and 8 column (c); line 6 is zero (so lines 9 and 22 are 1.000); line 16 is lines 2, 5, 7 and 8 column (a); and lines 19 and 20 are lines 1, 4 and 6 column (c). Line 1 is page 1 line 28 (no section 1059 adjustment or capital loss carryback). A worksheet result below zero is entered as zero: a deduction is not negative. In a year with an NOL figured with the full deduction, the limit does not apply.",
     "inputs": {},
     "steps": [
       {
@@ -344,7 +517,7 @@
       },
       {
         "name": "corp_drd_ws3",
-        "expr": "corp_drd_ws1 - corp_sch_c_line11c",
+        "expr": "corp_drd_ws1 - (corp_sch_c_line10c + corp_sch_c_line11c + corp_sch_c_line12c)",
         "line": "Worksheet lines 2-3",
         "authority": [
           "i1120-2024",
@@ -364,7 +537,7 @@
       },
       {
         "name": "corp_drd_ws5",
-        "expr": "corp_sch_c_line2c",
+        "expr": "corp_sch_c_line2c + corp_sch_c_line5c + corp_sch_c_line7c + corp_sch_c_line8c",
         "line": "Worksheet lines 5 and 7",
         "authority": [
           "i1120-2024",
@@ -394,7 +567,7 @@
       },
       {
         "name": "corp_drd_ws18",
-        "expr": "(corp_drd_ws3 - corp_div_20_or_more) * 0.50",
+        "expr": "(corp_drd_ws3 - (corp_div_20_or_more + corp_div_pu_pref_20_or_more + corp_div_foreign_20_or_more + corp_div_foreign_wholly_owned)) * 0.50",
         "line": "Worksheet lines 16-18",
         "authority": [
           "i1120-2024",
@@ -404,7 +577,7 @@
       },
       {
         "name": "corp_drd_ws19",
-        "expr": "corp_sch_c_line1c",
+        "expr": "corp_sch_c_line1c + corp_sch_c_line4c + corp_sch_c_line6c",
         "line": "Worksheet lines 19-20",
         "authority": [
           "i1120-2024",
@@ -434,7 +607,7 @@
       },
       {
         "name": "corp_sch_c_line9c",
-        "expr": "corp_sch_c_line1c + corp_sch_c_line2c if corp_line28 - (corp_sch_c_line1c + corp_sch_c_line2c + corp_sch_c_line11c) < 0 else min(corp_sch_c_line1c + corp_sch_c_line2c, corp_drd_ws29)",
+        "expr": "corp_sch_c_line1c + corp_sch_c_line2c + corp_sch_c_line4c + corp_sch_c_line5c + corp_sch_c_line6c + corp_sch_c_line7c + corp_sch_c_line8c if corp_line28 - (corp_sch_c_line1c + corp_sch_c_line2c + corp_sch_c_line4c + corp_sch_c_line5c + corp_sch_c_line6c + corp_sch_c_line7c + corp_sch_c_line8c + corp_sch_c_line10c + corp_sch_c_line11c + corp_sch_c_line12c) < 0 else min(corp_sch_c_line1c + corp_sch_c_line2c + corp_sch_c_line4c + corp_sch_c_line5c + corp_sch_c_line6c + corp_sch_c_line7c + corp_sch_c_line8c, corp_drd_ws29)",
         "line": "Schedule C line 9, column (c) (no limit in a year with an NOL)",
         "authority": [
           "i1120-2024",
@@ -444,8 +617,8 @@
       },
       {
         "name": "corp_line29b",
-        "expr": "corp_sch_c_line9c + corp_sch_c_line11c",
-        "line": "Schedule C line 24; Form 1120 line 29b",
+        "expr": "corp_sch_c_line9c + corp_sch_c_line10c + corp_sch_c_line11c + corp_sch_c_line12c",
+        "line": "Schedule C line 24 (column (c), lines 9 through 22); Form 1120 line 29b",
         "authority": [
           "f1120-2024",
           "f1120-2025",
@@ -783,7 +956,7 @@
   },
   {
     "id": "fed.corp.guard.other_dividends",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -791,7 +964,7 @@
       2024,
       2026
     ],
-    "title": "Dividends or inclusions on Form 1120 Schedule C other than lines 1, 2, 11 and 20",
+    "title": "Schedule C line 3, 13, 16a, 17, 21 or 22 on Form 1120",
     "authorities": [
       "f1120-2024",
       "f1120-2025",
@@ -801,13 +974,13 @@
       "corp_has_other_dividends": {
         "type": "bool",
         "default": false,
-        "assumption": "No Schedule C dividends or inclusions other than lines 1, 2, 11 and 20",
-        "description": "Any amount on Schedule C lines 3-8, 10, 12-19, 21 or 22: debt-financed stock, public utility preferred stock, foreign corporations, small business investment companies, FSCs, subpart F and GILTI inclusions, the foreign tax gross-up, IC-DISC dividends, or the section 250 deduction"
+        "assumption": "No amount on Schedule C line 3, 13, 16a, 17, 21 or 22",
+        "description": "Any amount on Schedule C line 3 (debt-financed stock), 13 or 16a (the section 245A deduction), 17 (GILTI), 21 (the public utility deduction for preferred dividends paid) or 22 (the section 250 deduction, Form 8993)"
       }
     },
     "condition": "corp_has_other_dividends",
-    "provision": "Schedule C lines 3-8, 10, 12-19, 21 and 22 and the section 250 deduction (Form 8993)",
-    "message": "Dividends and inclusions other than Schedule C lines 1, 2, 11 and 20 are not computed.",
+    "provision": "Schedule C lines 3, 13, 16a, 17, 21 and 22 and the section 250 deduction (Form 8993)",
+    "message": "Schedule C lines 3, 13, 16a, 17, 21 and 22 are not computed.",
     "todo": "13.17",
     "affects": [
       "corp_line30",

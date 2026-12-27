@@ -549,7 +549,9 @@ Global acceptance rules (apply to every task):
   one class of stock (preferred stock first, as in the Form 5452 example) (Part 1 done 2026-12-27: a distribution
   names its class; preferred distributions take current earnings and profits first and the rest is shared pro rata
   among the common ones, as in the Form 5452 XYZ Corporation example, a source-proven case. Current earnings and
-  profits below the preferred distributions stay refused by name.)
+  profits below the preferred distributions stay refused by name. Part 2 done 2026-12-27: Schedule C lines 4-8, 10,
+  12, 14, 16b, 16c, 18 and 19, with the worksheet's lines 2, 5, 16 and 19 summing them; lines 3, 13, 16a, 17, 21 and
+  22 stay guarded.)
 - [ ] 13.18 What 13.6 refuses or guards: Schedule K-1 (Form 1041) for each beneficiary (DNI by class of income, and
   the beneficiary side, now guarded by fed.ind.guard.k1), the Schedule D Tax Worksheet, Schedule I alternative
   minimum tax (stated today), the net operating loss of an estate or trust, grantor trusts, ESBTs and other special
@@ -898,6 +900,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form 1120 Schedule C lines 4-8, 10, 12, 14, 16b, 16c, 18 and 19, 13.17 part 2):** fed.corp.dividends
+  1.1.0, fed.corp.special_deductions 1.1.0; worked case.
+  Gate: 1,366 tests, bench 412/412 (90 source-proven, 322 hand-worked), 167 rules, 766 authorities, 454 snapshots.
 - **2026-12-27 (preferred stock first on Form 5452, 13.17 part 1):** form5452.allocate classes; source-proven case.
   Gate: 1,358 tests, bench 411/411 (90 source-proven, 321 hand-worked), 167 rules, 766 authorities, 454 snapshots.
 - **2026-12-27 (Form 6198 Part III, 13.16 part 20):** schedule_k1.part_iii; tests.
