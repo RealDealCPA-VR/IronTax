@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.schedule_h",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Household employment taxes (Schedule H, Parts I-III, Sections A and B)",
@@ -21,7 +21,7 @@
     "forms": [
       "Schedule H (Form 1040)"
     ],
-    "notes": "Computed when any Schedule H amount is stated. The cash wages are those of each household employee paid at least the line A amount ($2,700 for 2024, $2,800 for 2025, $3,000 for 2026); FUTA is figured under Section A (one state, contributions paid on time, all FUTA wages taxable for the state). Section B (contributions to more than one state, or FUTA wages not all taxable for the state) takes up to three line 17 rows (a state or rate period each): column (g) is the taxable wages times 5.4% less the wages times the experience rate, line 19 adds columns (g) and (h), and line 24 is 6.0% of the FUTA wages less the smaller of line 19 or 5.4% of them. Late contributions (Worksheet 1) and a credit reduction state (Worksheet 2) are refused and reported by guard fed.ind.guard.schedule_h_section_b. The total goes to Schedule 2 line 9 (2026: line 17a).",
+    "notes": "Computed when any Schedule H amount is stated. The cash wages are those of each household employee paid at least the line A amount ($2,700 for 2024, $2,800 for 2025, $3,000 for 2026); FUTA is figured under Section A (one state, contributions paid on time, all FUTA wages taxable for the state). Section B (contributions to more than one state, or FUTA wages not all taxable for the state) takes up to three line 17 rows (a state or rate period each): column (g) is the taxable wages times 5.4% less the wages times the experience rate, line 19 adds columns (g) and (h), and line 24 is 6.0% of the FUTA wages less the smaller of line 19 or 5.4% of them. Line 23 comes from Worksheet 1 when contributions were paid after the due date (90% credit for the late part) and from Worksheet 2 in a credit reduction state (the credit reduction rates printed on the year's Worksheet 2: 2024 CA and NY 0.009, VI 0.042; 2025 CA 0.012, VI 0.045; 2026 CA 0.015), Worksheet 1 first. More than three line 17 rows is reported by guard fed.ind.guard.schedule_h_section_b. The total goes to Schedule 2 line 9 (2026: line 17a).",
     "inputs": {
       "sch_h_ss_wages": {
         "type": "money",
@@ -124,6 +124,209 @@
         "default": 0,
         "assumption": "No contributions paid on row 3",
         "description": "Schedule H line 17, row 3, column (h): contributions paid to the state unemployment fund by the due date of the return"
+      },
+      "sch_h_paid_late": {
+        "type": "money",
+        "description": "Schedule H Worksheet 1 line 4: total contributions paid to the state(s) after the Form 1040 due date"
+      },
+      "sch_h_cr1_state": {
+        "type": "enum",
+        "values": [
+          "AK",
+          "AL",
+          "AR",
+          "AZ",
+          "CA",
+          "CO",
+          "CT",
+          "DC",
+          "DE",
+          "FL",
+          "GA",
+          "HI",
+          "IA",
+          "ID",
+          "IL",
+          "IN",
+          "KS",
+          "KY",
+          "LA",
+          "MA",
+          "MD",
+          "ME",
+          "MI",
+          "MN",
+          "MO",
+          "MS",
+          "MT",
+          "NC",
+          "ND",
+          "NE",
+          "NH",
+          "NJ",
+          "NM",
+          "NV",
+          "NY",
+          "OH",
+          "OK",
+          "OR",
+          "PA",
+          "RI",
+          "SC",
+          "SD",
+          "TN",
+          "TX",
+          "UT",
+          "VA",
+          "VT",
+          "WA",
+          "WI",
+          "WV",
+          "WY",
+          "PR",
+          "VI"
+        ],
+        "description": "Schedule H Worksheet 2, state 1: postal abbreviation of a state in which you had to pay state unemployment tax and paid FUTA taxable wages"
+      },
+      "sch_h_cr1_wages": {
+        "type": "money",
+        "description": "Schedule H Worksheet 2, state 1: FUTA taxable wages in that state (not the state unemployment wages, and not wages excluded from state unemployment tax)"
+      },
+      "sch_h_cr2_state": {
+        "type": "enum",
+        "values": [
+          "AK",
+          "AL",
+          "AR",
+          "AZ",
+          "CA",
+          "CO",
+          "CT",
+          "DC",
+          "DE",
+          "FL",
+          "GA",
+          "HI",
+          "IA",
+          "ID",
+          "IL",
+          "IN",
+          "KS",
+          "KY",
+          "LA",
+          "MA",
+          "MD",
+          "ME",
+          "MI",
+          "MN",
+          "MO",
+          "MS",
+          "MT",
+          "NC",
+          "ND",
+          "NE",
+          "NH",
+          "NJ",
+          "NM",
+          "NV",
+          "NY",
+          "OH",
+          "OK",
+          "OR",
+          "PA",
+          "RI",
+          "SC",
+          "SD",
+          "TN",
+          "TX",
+          "UT",
+          "VA",
+          "VT",
+          "WA",
+          "WI",
+          "WV",
+          "WY",
+          "PR",
+          "VI",
+          "none"
+        ],
+        "description": "Schedule H Worksheet 2, state 2: postal abbreviation of a state in which you had to pay state unemployment tax and paid FUTA taxable wages ('none' if no other state)",
+        "default": "none",
+        "assumption": "No credit reduction state 2"
+      },
+      "sch_h_cr2_wages": {
+        "type": "money",
+        "description": "Schedule H Worksheet 2, state 2: FUTA taxable wages in that state (not the state unemployment wages, and not wages excluded from state unemployment tax)",
+        "default": 0,
+        "assumption": "No credit reduction state 2"
+      },
+      "sch_h_cr3_state": {
+        "type": "enum",
+        "values": [
+          "AK",
+          "AL",
+          "AR",
+          "AZ",
+          "CA",
+          "CO",
+          "CT",
+          "DC",
+          "DE",
+          "FL",
+          "GA",
+          "HI",
+          "IA",
+          "ID",
+          "IL",
+          "IN",
+          "KS",
+          "KY",
+          "LA",
+          "MA",
+          "MD",
+          "ME",
+          "MI",
+          "MN",
+          "MO",
+          "MS",
+          "MT",
+          "NC",
+          "ND",
+          "NE",
+          "NH",
+          "NJ",
+          "NM",
+          "NV",
+          "NY",
+          "OH",
+          "OK",
+          "OR",
+          "PA",
+          "RI",
+          "SC",
+          "SD",
+          "TN",
+          "TX",
+          "UT",
+          "VA",
+          "VT",
+          "WA",
+          "WI",
+          "WV",
+          "WY",
+          "PR",
+          "VI",
+          "none"
+        ],
+        "description": "Schedule H Worksheet 2, state 3: postal abbreviation of a state in which you had to pay state unemployment tax and paid FUTA taxable wages ('none' if no other state)",
+        "default": "none",
+        "assumption": "No credit reduction state 3"
+      },
+      "sch_h_cr3_wages": {
+        "type": "money",
+        "description": "Schedule H Worksheet 2, state 3: FUTA taxable wages in that state (not the state unemployment wages, and not wages excluded from state unemployment tax)",
+        "default": 0,
+        "assumption": "No credit reduction state 3"
       }
     },
     "steps": [
@@ -161,9 +364,55 @@
         ]
       },
       {
+        "name": "sch_h_line22",
+        "expr": "round_cents(sch_h_futa_wages * 0.054)",
+        "line": "Schedule H lines 20 and 22",
+        "authority": [
+          "f1040sh-2024",
+          "f1040sh-2025",
+          "f1040sh-2026",
+          "i1040sh-2024",
+          "i1040sh-2025",
+          "i1040sh-2026"
+        ]
+      },
+      {
+        "name": "sch_h_ws1_line8",
+        "expr": "min(sch_h_line22, sch_h_line19 + round_cents(min(max(0, sch_h_line22 - sch_h_line19), sch_h_paid_late) * 0.9))",
+        "line": "Schedule H Worksheet 1 (Credit for Late Contributions) lines 1-8",
+        "authority": [
+          "i1040sh-2024",
+          "i1040sh-2025",
+          "i1040sh-2026"
+        ]
+      },
+      {
+        "name": "sch_h_ws2_line4",
+        "expr": "(0 if sch_h_cr1_state not in hh_credit_reduction_rates else round_cents(sch_h_cr1_wages * hh_credit_reduction_rates[sch_h_cr1_state])) + (0 if sch_h_cr2_state not in hh_credit_reduction_rates else round_cents(sch_h_cr2_wages * hh_credit_reduction_rates[sch_h_cr2_state])) + (0 if sch_h_cr3_state not in hh_credit_reduction_rates else round_cents(sch_h_cr3_wages * hh_credit_reduction_rates[sch_h_cr3_state]))",
+        "line": "Schedule H Worksheet 2 line 3-4: the FUTA taxable wages in each credit reduction state times its reduction rate",
+        "authority": [
+          "i1040sh-2024",
+          "i1040sh-2025",
+          "i1040sh-2026"
+        ]
+      },
+      {
+        "name": "sch_h_line23",
+        "expr": "max(0, (sch_h_ws1_line8 if sch_h_late_contributions else min(sch_h_line19, sch_h_line22)) - (sch_h_ws2_line4 if sch_h_credit_reduction_state else 0))",
+        "line": "Schedule H line 23: the smaller of line 19 or line 22, or Worksheet 1 line 8, less the Worksheet 2 credit reduction",
+        "authority": [
+          "f1040sh-2024",
+          "f1040sh-2025",
+          "f1040sh-2026",
+          "i1040sh-2024",
+          "i1040sh-2025",
+          "i1040sh-2026"
+        ]
+      },
+      {
         "name": "sch_h_line24",
-        "expr": "unsupported('Schedule H line 23 with late state contributions (Worksheet 1) or a credit reduction state (Worksheet 2) is not implemented (TODO 13.22)') if sch_h_late_contributions or sch_h_credit_reduction_state else round_cents(sch_h_futa_wages * 0.06) - min(sch_h_line19, round_cents(sch_h_futa_wages * 0.054))",
-        "line": "Schedule H lines 20-24: 6.0% of the FUTA wages less the smaller of line 19 or 5.4% of them",
+        "expr": "round_cents(sch_h_futa_wages * 0.06) - sch_h_line23",
+        "line": "Schedule H lines 21 and 24: 6.0% of the FUTA wages less line 23",
         "authority": [
           "f1040sh-2024",
           "f1040sh-2025",
@@ -186,7 +435,30 @@
     ],
     "outputs": [
       "schedule_h_tax"
-    ]
+    ],
+    "params": {
+      "hh_credit_reduction_rates": {
+        "authority": [
+          "i1040sh-2024",
+          "i1040sh-2025",
+          "i1040sh-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "CA": 0.009,
+            "NY": 0.009,
+            "VI": 0.042
+          },
+          "2025": {
+            "CA": 0.012,
+            "VI": 0.045
+          },
+          "2026": {
+            "CA": 0.015
+          }
+        }
+      }
+    }
   },
   {
     "id": "fed.ind.schedule_h_employee",
@@ -351,7 +623,7 @@
   },
   {
     "id": "fed.ind.guard.schedule_h_section_b",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -359,35 +631,23 @@
       2024,
       2026
     ],
-    "title": "Schedule H line 23 with late contributions or a credit reduction state",
+    "title": "Schedule H Section B with more than three line 17 rows",
     "authorities": [
       "f1040sh-2024",
       "f1040sh-2025",
       "f1040sh-2026"
     ],
     "inputs": {
-      "sch_h_section_b": {
+      "sch_h_section_b_more_rows": {
         "type": "bool",
         "default": false,
-        "assumption": "Schedule H Section A applies: one state and all FUTA wages taxable for the state",
-        "description": "Schedule H lines 10 or 12: a 'No' answer (contributions to more than one state or to a credit reduction state, or FUTA wages not all taxable for the state): Section B"
-      },
-      "sch_h_late_contributions": {
-        "type": "bool",
-        "default": false,
-        "assumption": "All state unemployment contributions were paid by the due date of the return",
-        "description": "Schedule H line 11 'No': some state unemployment contributions were paid after the due date for filing Form 1040 (Section B, line 23 Worksheet 1)"
-      },
-      "sch_h_credit_reduction_state": {
-        "type": "bool",
-        "default": false,
-        "assumption": "Not a household employer in a credit reduction state",
-        "description": "Household employer in a credit reduction state (Section B, line 23 Worksheet 2)"
+        "assumption": "No more than three Schedule H line 17 rows",
+        "description": "Schedule H line 17 needs more than three rows (states or rate periods)"
       }
     },
-    "condition": "sch_h_late_contributions or sch_h_credit_reduction_state",
-    "provision": "Schedule H Section B line 23 (Worksheets 1 and 2)",
-    "message": "Schedule H line 23 with late state contributions (Worksheet 1) or a credit reduction state (Worksheet 2) is not figured.",
+    "condition": "sch_h_section_b_more_rows",
+    "provision": "Schedule H line 17 continuation statement",
+    "message": "Schedule H Section B with more than three line 17 rows (states or rate periods) is not figured.",
     "todo": "13.22",
     "affects": [
       "schedule_h_tax",

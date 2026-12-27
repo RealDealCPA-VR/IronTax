@@ -66,6 +66,27 @@ def test_form_940_line_10_worksheet_reproduces_the_instructions_example():
     assert "line 9 applies" in str(wp.calculation["abstained"].get("f940_line12"))
 
 
+SUCCESSOR = {"tax_year": 2025, "id": "succ", "state": "TX", "quarter_facts": [{"f941_line13": 0}] * 4,
+             "futa_facts": {"f940_line13": 0},
+             "employees": [{"name": "Susan Jones", "predecessor_wages": 5000, "quarters": [{}, {}, {"wages": 3000}, {}]}]}
+
+
+def test_successor_employer_counts_the_predecessors_wages_toward_futa():
+    # Instructions for Form 940, Example for Successor Employers: line 3 8,000; line 5 1,000 + 5,000 = 6,000.
+    f = payroll.figure(copy.deepcopy(SUCCESSOR), KB)["form_940"]
+    facts = f["case"]["facts"]
+    assert (facts["f940_line3"], facts["f940_line5"]) == (Decimal(8000), Decimal(6000))
+    assert value(f["work_product"], "f940_line7") == Decimal(2000) and value(f["work_product"], "f940_line8") == Decimal(12)
+    assert facts["f940_line16c"] == Decimal("12.00")
+    big = copy.deepcopy(SUCCESSOR)
+    big["employees"][0].update(predecessor_wages=150000, quarters=[{}, {}, {"wages": 60000}, {}])
+    with pytest.raises(ValueError, match="social security wage base"):
+        payroll.figure(big, KB)
+    hh = {"tax_year": 2025, "household": True, "employees": [{"name": "Kim", "predecessor_wages": 1, "quarters": [{"wages": 5000}]}]}
+    with pytest.raises(ValueError, match="successor employer"):
+        payroll.figure(hh, KB)
+
+
 def test_w2_boxes_and_reconciliation(employer):
     ann = next(w for w in employer["w2s"] if w["name"] == "Ann")
     assert ann["box3"] == Decimal("176100") and ann["box4"] == Decimal("10918.20") and ann["box6"] == Decimal("3840")
@@ -197,11 +218,32 @@ def test_schedule_h_section_b_two_states():
     assert value(resolve({"tax_year": 2025, "facts": facts}, KB), "schedule_h_tax") == Decimal("60")
 
 
-def test_schedule_h_late_contributions_are_guarded():
+def test_schedule_h_worksheets_1_and_2():
+    base = {"filing_status": "single", "wages": 80000, "sch_h_section_b": True}
+    # Worksheet 1: line 19 = 378 + 100 = 478, line 22 = 540, line 3 = 62, line 5 = 62, line 6 = 55.80, line 8 = 533.80;
+    # line 24 = 600 - 533.80 = 66.20.
+    late = {**base, "sch_h_futa_wages": 10000, "sch_h_b1_wages": 7000, "sch_h_b1_rate": 0, "sch_h_b2_wages": 3000,
+            "sch_h_b2_contributions": 100, "sch_h_late_contributions": True, "sch_h_paid_late": 100}
+    assert value(resolve({"tax_year": 2025, "facts": late}, KB), "schedule_h_tax") == Decimal("66.20")
+    # Worksheet 2 (2025, California 0.012): line 1 = 378, line 4 = 84, line 23 = 294, line 24 = 420 - 294 = 126.
+    ca = {**base, "sch_h_futa_wages": 7000, "sch_h_b1_wages": 7000, "sch_h_b1_contributions": 378,
+          "sch_h_credit_reduction_state": True, "sch_h_cr1_state": "CA", "sch_h_cr1_wages": 7000}
+    assert value(resolve({"tax_year": 2025, "facts": ca}, KB), "schedule_h_tax") == Decimal("126")
+    # 2024, New York 0.009: 7,000 x 0.009 = 63; line 24 = 420 - (378 - 63) = 105. A 0.000 state adds nothing.
+    ny = {**ca, "sch_h_cr1_state": "NY", "sch_h_cr2_state": "TX", "sch_h_cr2_wages": 1000}
+    assert value(resolve({"tax_year": 2024, "facts": ny}, KB), "schedule_h_tax") == Decimal("105")
+    # Both, Worksheet 1 first: contributions 300 on time, 78 late: line 8 = 300 + 70.20 = 370.20; Worksheet 2 line 5 =
+    # 370.20 - 84 = 286.20; line 24 = 420 - 286.20 = 133.80.
+    both = {**ca, "sch_h_b1_contributions": 300, "sch_h_late_contributions": True, "sch_h_paid_late": 78}
+    assert value(resolve({"tax_year": 2025, "facts": both}, KB), "schedule_h_tax") == Decimal("133.80")
+    with pytest.raises(Exception, match="expected one of"):
+        resolve({"tax_year": 2025, "facts": {**ca, "sch_h_cr1_state": "California"}}, KB)
+
+
+def test_schedule_h_more_than_three_rows_is_guarded():
     wp = resolve({"tax_year": 2026, "facts": {"filing_status": "single", "wages": 80000, "sch_h_futa_wages": 7000,
-                                              "sch_h_section_b": True, "sch_h_late_contributions": True}}, KB)
+                                              "sch_h_section_b": True, "sch_h_section_b_more_rows": True}}, KB)
     assert any(g["rule"] == "fed.ind.guard.schedule_h_section_b" for g in wp.unsupported)
-    assert "Worksheet 1" in str(wp.calculation["abstained"].get("schedule_h_tax"))
 
 
 def test_credit_reduction_rates_match_schedule_a():

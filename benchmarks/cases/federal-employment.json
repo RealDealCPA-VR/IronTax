@@ -377,6 +377,89 @@
         "kind": "worked",
         "derivation": "Schedule H (2025) Section B, line 17: state 1, taxable wages 7,000 at a 0% experience rate: column (e) 7,000 x 0.054 = 378, column (f) 0, column (g) 378, column (h) 0; state 2, 3,000 at 5.4%: column (g) 0, column (h) 100. Line 19 = 378 + 100 = 478. Line 20 = 10,000; line 21 = 600; line 22 = 540; line 23 = smaller of 478 or 540 = 478; line 24 = 600 - 478 = 122. Line 25 = 0 (no social security or Medicare wages); line 26 = 122."
       }
+    },
+    {
+      "id": "schedule-h-late-contributions-credit-reduction-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 80000,
+        "sch_h_section_b": true,
+        "sch_h_futa_wages": 7000,
+        "sch_h_b1_wages": 7000,
+        "sch_h_b1_contributions": 300,
+        "sch_h_late_contributions": true,
+        "sch_h_paid_late": 78,
+        "sch_h_credit_reduction_state": true,
+        "sch_h_cr1_state": "CA",
+        "sch_h_cr1_wages": 7000
+      },
+      "expect": {
+        "values": {
+          "schedule_h_tax": "133.80"
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Schedule H (2025) Section B, one California row: taxable wages 7,000 at 5.4%, column (g) 0, column (h) 300 paid by the due date; line 19 = 300. Line 20 = 7,000; line 21 = 420; line 22 = 378. Worksheet 1 (completed first, per the line 23 instructions): line 1 = 378, line 2 = 300, line 3 = 78, line 4 = 78 paid late, line 5 = 78, line 6 = 70.20, line 7 = 370.20, line 8 = 370.20. Worksheet 2: line 1 = 370.20; California's 2025 reduction rate on Worksheet 2 is 0.012, so 7,000 x 0.012 = 84 (line 4); line 5 = 286.20 = line 23. Line 24 = 420 - 286.20 = 133.80. Line 25 = 0; line 26 = 133.80."
+      }
+    },
+    {
+      "id": "employment-payroll-successor-employer-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "state": "TX",
+      "employees": [
+        {
+          "name": "Susan Jones",
+          "predecessor_wages": 5000,
+          "quarters": [
+            {},
+            {},
+            {
+              "wages": 3000
+            },
+            {}
+          ]
+        }
+      ],
+      "quarter_facts": [
+        {
+          "f941_line13": 0
+        },
+        {
+          "f941_line13": 0
+        },
+        {
+          "f941_line13": 0
+        },
+        {
+          "f941_line13": 0
+        }
+      ],
+      "futa_facts": {
+        "f940_line13": 0
+      },
+      "expect": {
+        "returns": {
+          "940": {
+            "values": {
+              "f940_line7": 2000
+            }
+          }
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-i940-2025",
+        "quote": [
+          "During the calendar year, the predecessor employer paid $5,000 to Susan Jones.",
+          "$5,000 Wages paid by predecessor employer + 3,000 Wages paid by you $8,000 Total payments to Susan. You would include this amount on line 3.",
+          "+ 5,000 Taxable FUTA wages paid by predecessor employer $6,000 You would include this amount on line 5."
+        ],
+        "derivation": "Form 940 line 7 = line 3 less line 6 (line 4 + line 5) = 8,000 - 6,000 = 2,000."
+      }
     }
   ]
 }

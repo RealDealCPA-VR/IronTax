@@ -391,7 +391,7 @@
       "Form 940 Parts 2-5",
       "Schedule A (Form 940)"
     ],
-    "notes": "Line 5 and the quarterly liability are figured per employee from the first $7,000 of FUTA wages; line 11 is the Schedule A credit reduction (fed.f940.schedule_a, for each credit reduction state). `irontax payroll` figures them from the employees' pay. Line 10 is the Worksheet—Line 10 (some taxable FUTA wages excluded from state unemployment tax, or state unemployment tax paid late), not rounded until line 7; successor employers and multi-state wage splits are reported by guard fed.f940.guard.other.",
+    "notes": "Line 5 and the quarterly liability are figured per employee from the first $7,000 of FUTA wages; line 11 is the Schedule A credit reduction (fed.f940.schedule_a, for each credit reduction state). `irontax payroll` figures them from the employees' pay. Line 10 is the Worksheet—Line 10 (some taxable FUTA wages excluded from state unemployment tax, or state unemployment tax paid late), not rounded until line 7; a successor employer's predecessor wages are on lines 3 and 5 (irontax payroll: predecessor_wages); multi-state wage splits are reported by guard fed.f940.guard.other.",
     "inputs": {
       "f940_line3": {
         "type": "money",
@@ -738,7 +738,7 @@
   },
   {
     "id": "fed.f940.guard.other",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -759,13 +759,13 @@
       "f940_other_situation": {
         "type": "bool",
         "default": false,
-        "assumption": "No predecessor employer wages and no multi-state wage split",
-        "description": "Either: a successor employer counting wages paid by a predecessor toward the $7,000, or a multi-state employer whose wages in a state are not all FUTA taxable wages subject to that state's unemployment tax (the line 10 worksheet itself is f940_line10_worksheet)"
+        "assumption": "No multi-state wage split",
+        "description": "A multi-state employer whose wages in a state are not all FUTA taxable wages subject to that state's unemployment tax, or an employee paid in more than one state during the year (a successor employer states the predecessor's wages on lines 3 and 5, or gives predecessor_wages to irontax payroll; the line 10 worksheet itself is f940_line10_worksheet)"
       }
     },
     "condition": "f940_other_situation",
-    "provision": "Form 940 successor employers and multi-state wage splits",
-    "message": "Successor employer wages and multi-state wage splits are not figured.",
+    "provision": "Form 940 multi-state wage splits",
+    "message": "Multi-state wage splits are not figured.",
     "todo": "13.22",
     "affects": [
       "f940_line12"

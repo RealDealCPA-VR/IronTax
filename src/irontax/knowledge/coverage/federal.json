@@ -376,7 +376,7 @@
           ]
         },
         {
-          "form": "Form 940 (lines 3-17) with the Schedule A (Form 940) credit reduction and the quarterly FUTA liability",
+          "form": "Form 940 (lines 3-17) with the line 10 worksheet, a successor employer's predecessor wages, the Schedule A (Form 940) credit reduction and the quarterly FUTA liability",
           "rules": [
             "fed.f940.return",
             "fed.f940.quarter_liability",
@@ -384,7 +384,7 @@
           ]
         },
         {
-          "form": "Schedule H (Form 1040) Parts I-III, Section A, from stated lines or from each household employee's cash wages",
+          "form": "Schedule H (Form 1040) Parts I-III, Sections A and B with line 23 Worksheets 1 and 2, from stated lines or from each household employee's cash wages, with family employees (lines A and C)",
           "rules": [
             "fed.ind.schedule_h",
             "fed.ind.schedule_h_employee"
@@ -406,13 +406,13 @@
           ]
         },
         {
-          "form": "Form 940 line 10 worksheet, successor employers and multi-state wage splits",
+          "form": "Form 940 multi-state wage splits",
           "guards": [
             "fed.f940.guard.other"
           ]
         },
         {
-          "form": "Schedule H Section B (several states, late contributions or a credit reduction state)",
+          "form": "Schedule H Section B with more than three line 17 rows",
           "guards": [
             "fed.ind.guard.schedule_h_section_b"
           ]
@@ -420,7 +420,7 @@
       ],
       "out_of_scope": [
         {
-          "form": "Form 941 Part 2 and Schedule B deposit records, Forms 941-X and 944-X, Form 943, Form 945, Form CT-1, Form 940 line 10 worksheet, Schedule H Section B and household employees who are family members",
+          "form": "Form 941 Part 2 and Schedule B deposit records, Forms 941-X and 944-X, Form 943, Form 945, Form CT-1, multi-state wage splits and employers in U.S. territories",
           "todo": "13.22"
         }
       ]

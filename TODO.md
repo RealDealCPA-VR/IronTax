@@ -579,8 +579,12 @@ Global acceptance rules (apply to every task):
   wages excluded from state unemployment tax, or state unemployment tax paid late), reproducing the instructions'
   example ($859.80); the guard now covers successor employers and multi-state wage splits only. Part 3 done
   2026-12-27: Schedule H Section B (contributions to more than one state, or FUTA wages not all taxable for the
-  state) with up to three line 17 rows; late contributions (Worksheet 1) and a credit reduction state (Worksheet 2)
-  are refused and guarded.)
+  state) with up to three line 17 rows. Part 4 done 2026-12-27: line 23 from Worksheet 1 (contributions paid late,
+  90% credit) and Worksheet 2 (credit reduction states at the rates printed on the year's worksheet), Worksheet 1
+  first; only more than three line 17 rows is guarded. Part 5 done 2026-12-27: a successor employer's Form 940
+  (an employee's predecessor_wages go on line 3 and count toward the $7,000, as in the instructions' Susan Jones
+  example); counting them toward the social security wage base or the $200,000 threshold is refused when it could
+  matter.)
 - [ ] 13.23 What 13.11 guards or takes as stated: generation-skipping transfer tax (Form 709 Schedule D, Form 706
   Schedule R), QTIP and QDOT elections and terminable interests, the section 529 5-year election, sections 2701-2702
   and 2032A valuations, nonresident donors and decedents (Form 706-NA), the Worksheet for Schedule B column (c) and
@@ -821,6 +825,13 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (successor employer, 13.22 part 5):** `irontax payroll` takes predecessor_wages; the Form 940
+  instructions' records quote the successor rules and example for 2024-2026; one test and one source-proven case.
+  Gate: 1,244 tests, bench 390/390 (79 source-proven, 311 hand-worked), 150 rules, 713 authorities, 420 snapshots.
+- **2026-12-27 (Schedule H Worksheets 1 and 2, 13.22 part 4):** fed.ind.schedule_h figures line 23 from the
+  worksheets with the 2024-2026 credit reduction rates quoted from the instructions; one test of four cases, one
+  hand-worked case.
+  Gate: 1,244 tests, bench 390/390 (79 source-proven, 311 hand-worked), 150 rules, 713 authorities, 420 snapshots.
 - **2026-12-27 (Schedule H Section B, 13.22 part 3):** fed.ind.schedule_h figures lines 17-24; the Schedule H
   records quote Section B for 2024-2026; two tests and one hand-worked case.
   Gate: 1,242 tests, bench 388/388 (78 source-proven, 310 hand-worked), 150 rules, 713 authorities, 420 snapshots.

@@ -24,6 +24,13 @@ default wages + tips), futa_exempt (the part of wages and tips exempt from FUTA 
 medicare_withheld (employee tax actually withheld; default the tax at the statutory rates). Line 7 of Form 941 (the
 fractions-of-cents part of Form 944 line 6) is what was withheld less the employee share figured on lines 5a-5d.
 
+An employee's "predecessor_wages" are wages a predecessor paid them earlier in the year, before you acquired the
+business, when you are a successor employer and the predecessor was required to file Form 940 (not counting payments
+exempt from FUTA tax). They go on your Form 940 line 3 and count toward the $7,000 FUTA wage base, so the line 5
+excess includes them (Instructions for Form 940, line 5, Example for Successor Employers). Counting them toward the
+social security wage base or the Additional Medicare Tax withholding threshold is not figured: an employee whose
+predecessor and own wages together pass either is refused.
+
 A household employer ("household": true) gets Schedule H instead (fed.ind.schedule_h_employee), with "case" the
 employer's Form 1040 case to resolve with it. A household employee who is family gives "family": spouse,
 child_under_21, parent or under_18 (Instructions for Schedule H, line A; Schedule H line C and line 15). Their cash
@@ -78,7 +85,8 @@ def _employees(case: dict, keys: set[str]) -> list[dict]:
         if not isinstance(e, dict) or not e.get("name") or e["name"] in names:
             raise ValueError(f"employee {i} needs a name of its own")
         names.add(e["name"])
-        extra = set(e) - {"name", "state", "quarters", "family", "parent_exception", "under_18_exception"}
+        extra = set(e) - {"name", "state", "quarters", "family", "parent_exception", "under_18_exception",
+                          "predecessor_wages"}
         if extra:
             raise ValueError(f"employee {e['name']}: unknown keys {sorted(extra)}")
         quarters = e.get("quarters")
@@ -135,6 +143,9 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
     clash = FIGURED_940 & set(case.get("futa_facts") or {})
     if clash:
         raise ValueError(f"{sorted(clash)} are figured from the employees' pay; leave them out of futa_facts")
+    limits = kb.registry.rules["fed.f941.employee_quarter"].params
+    ss_base = limits["ss_wage_base"].by_year[year]
+    addl_threshold = limits["additional_medicare_threshold"].by_year[year]
     employer_state = case.get("state")
     reductions = kb.registry.rules["fed.f940.schedule_a"].params["credit_reduction_rates"].by_year.get(year)
     if reductions is None:
@@ -146,7 +157,11 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
     line3_940 = line4_940 = ZERO
     for e in employees:
         state = e.get("state") or employer_state
-        ytd = {"ss": ZERO, "medicare": ZERO, "futa": ZERO}
+        prior = _d(e.get("predecessor_wages", 0), f"employee {e['name']} predecessor_wages")
+        if prior < 0:
+            raise ValueError(f"employee {e['name']}: predecessor_wages cannot be negative")
+        ytd = {"ss": ZERO, "medicare": ZERO, "futa": prior}
+        line3_940 += prior
         w2 = dict.fromkeys(W3_BOXES, ZERO)
         futa_wages = ZERO
         for q in range(1, 5):
@@ -189,6 +204,10 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
             line4_940 += exempt
             if state in reductions and v["emp_futa_wages"]:
                 futa_by_state[state] = futa_by_state.get(state, ZERO) + v["emp_futa_wages"]
+        if prior and (prior + w2["box5"] > min(ss_base, addl_threshold)):
+            raise ValueError(f"employee {e['name']}: with the predecessor's wages the year's pay may pass the social "
+                             "security wage base or the Additional Medicare Tax withholding threshold; counting a "
+                             f"predecessor's wages toward them is not figured ({TODO})")
         w2s.append({"name": e["name"], **w2})
 
     # ── Forms 941 (or Form 944)
@@ -299,6 +318,9 @@ def _household(case: dict, kb: KnowledgeBase, year: int) -> dict:
     if unknown:
         raise ValueError(f"unknown household payroll case keys {sorted(unknown)}")
     employees = _employees(case, HOUSEHOLD_KEYS)
+    if any("predecessor_wages" in e for e in employees):
+        raise ValueError("predecessor_wages are for a successor employer's Form 940; Schedule H counts only the "
+                         "household employer's own cash wages")
     counted = {e["name"]: _family(e) for e in employees}
     futa_employees = [e for e in employees if counted[e["name"]][1]]
     quarter_totals = [sum((_d(_quarter(e, q).get("wages", 0), "wages") for e in futa_employees), ZERO)

@@ -3305,7 +3305,7 @@
     "effective_from": "2025-01-01",
     "effective_to": "2025-12-31",
     "source_id": "irs-i940-2025",
-    "locator": "Lines 3-5 and 16; How Do You Figure Your FUTA Tax Liability for Each Quarter?; Line 10 and Worksheet—Line 10",
+    "locator": "Lines 3-5 and 16; How Do You Figure Your FUTA Tax Liability for Each Quarter?; Line 10 and Worksheet—Line 10; If you're a successor employer (line 5) and Example for Successor Employers",
     "verification": "verified",
     "excerpts": [
       "Only the first $7,000 you paid to each employee in a calendar year, after subtracting any payments exempt from FUTA tax, is subject to FUTA tax.",
@@ -3328,7 +3328,13 @@
       "5c. Which is smaller, line 5a or line 5b? Enter the smaller number here.",
       "5d. Your allowable credit for paying state unemployment taxes late (line 5c x 0.900 = line 5d)",
       "6. Your FUTA credit (line 4 + line 5d = line 6)",
-      "7. Your adjustment (line 1 – line 6 = line 7) Enter line 7 from this worksheet on"
+      "7. Your adjustment (line 1 – line 6 = line 7) Enter line 7 from this worksheet on",
+      "When you figure the payments made to each employee in excess of the FUTA wage base, you may include the payments that the predecessor made to the employees who continue to work for you only if the predecessor was an employer for",
+      "FUTA tax purposes resulting in the predecessor being required to file Form 940.",
+      "During the calendar year, the predecessor employer paid $5,000 to Susan Jones.",
+      "$5,000 Wages paid by predecessor employer + 3,000 Wages paid by you $8,000 Total payments to Susan. You would include this amount on line 3.",
+      "+ 5,000 Taxable FUTA wages paid by predecessor employer $6,000 You would include this amount on line 5.",
+      "You can include amounts paid by the predecessor on the Worksheet—Line 10 as if you paid them."
     ]
   },
   {
@@ -3402,7 +3408,7 @@
     "effective_from": "2025-01-01",
     "effective_to": "2025-12-31",
     "source_id": "irs-i1040sh-2025",
-    "locator": "Line 15; Line A (family employees and the exceptions for parents and employees under 18); Section B (lines 17 and 23)",
+    "locator": "Line 15; Line A (family employees and the exceptions for parents and employees under 18); Section B (lines 17 and 23); Worksheet 1 (Credit for Late Contributions); Worksheet 2 (Household Employers in a Credit Reduction State)",
     "verification": "verified",
     "excerpts": [
       "Enter the total of cash wages (see Cash wages, earlier) you paid in 2025 to each household employee, including employees paid less than $1,000.",
@@ -3416,7 +3422,20 @@
       "If you were given a rate of less than 5.4%, you must complete all columns.",
       "Column (b). Taxable wages. Enter the taxable wages on which you must pay taxes to the unemployment fund of the state shown in column (a).",
       "use Worksheet 1 to figure the amount to enter on line 23.",
-      "If you're in a credit reduction state, use Worksheet 2 to figure the amount to enter on line 23."
+      "If you're in a credit reduction state, use Worksheet 2 to figure the amount to enter on line 23.",
+      "3. Subtract line 2 from line 1. If zero or less, enter -0-",
+      "4. Enter total contributions paid to the state(s) after the Form 1040 or 1040-SR due date",
+      "5. Enter the smaller of line 3 or line 4",
+      "6. Multiply line 5 by 90% (0.90)",
+      "7. Add lines 2 and 6",
+      "8. Enter the smaller of the amount on line 1 or line 7",
+      "1. Enter the smaller of the amount from Schedule H, line 19 or line 22. (However, if you completed Worksheet 1, enter the amount from line 8 of that Worksheet 1.)",
+      "For each state with a credit reduction rate greater than zero, enter the FUTA taxable wages, multiply by the reduction rate, and then enter the credit reduction amount.",
+      "5. Subtract line 4 of this Worksheet 2 from line 1 of this Worksheet 2 and enter the result here and on Schedule H, line 23. If zero or less, enter -0-",
+      "If you paid state contributions late and you're also in a credit reduction state, complete Worksheet 1 before completing Worksheet 2.",
+      "If all of the states you check have a credit reduction rate of zero, you don't have to complete this Worksheet 2.",
+      "CA x 0.012",
+      "VI x 0.045"
     ]
   },
   {
