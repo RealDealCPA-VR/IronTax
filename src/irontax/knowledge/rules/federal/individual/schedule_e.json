@@ -1,0 +1,32 @@
+[
+  {
+    "id": "fed.ind.schedule_e_partnerships",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Partnership income on Schedule E (Parts I and II) and Schedule 1 line 5, with the Form 461 excess business loss screen",
+    "jurisdiction": "US",
+    "years": [2024, 2026],
+    "authorities": ["i1065sk1-2024", "i1065sk1-2025", "i1065sk1-2026", "f1040se-2024", "f1040se-2025", "f1040se-2026",
+                    "f1040s1-2024-5", "f1040s1-2025-5", "f1040s1-2026-5", "f461-2024", "f461-2025", "f461-2026"],
+    "forms": ["Schedule E (Form 1040) lines 4, 23b-26, 28-32 and 41", "Schedule 1 (Form 1040) line 5", "Form 461 line 15"],
+    "notes": "The per-K-1 amounts come from the case's partnership_k1s, prepared by irontax.schedule_k1: the Worksheet for Adjusting the Basis of a Partner's Interest limits each K-1's losses (section 704(d), pro rata by class) and the rest of the K-1 goes to Form 1040 lines 2a-3b, Schedule D lines 5 and 12, Form 4797 line 2 and Schedule SE line 2. Royalties are reported without Schedule E expenses. Losses from passive activities (Form 8582) and amounts not at risk (Form 6198) are refused, not computed. Form 461 is not computed: when the business losses that could reach it (a Schedule C loss, the K-1 business losses basis allows, a Form 4797 ordinary loss and up to $3,000 of capital loss) exceed the line 15 threshold, the return is refused, because the excess business loss could then be limited.",
+    "inputs": {
+      "k1_nonpassive_income": {"type": "money", "default": 0, "assumption": "No nonpassive partnership income or loss (Schedule E line 28, columns (i) and (k))", "description": "Schedule E line 28 columns (i) and (k): nonpassive box 1 income or loss after the basis limitation, and guaranteed payments (boxes 4a and 4b), from the case's partnership K-1s"},
+      "k1_passive_income": {"type": "money", "default": 0, "assumption": "No passive partnership income (Schedule E line 28, column (h))", "description": "Schedule E line 28 column (h): passive income from partnership K-1 boxes 1-3"},
+      "k1_royalties": {"type": "money", "default": 0, "assumption": "No partnership royalties (Schedule E line 4)", "description": "Schedule E line 4: royalties from partnership K-1 box 7"},
+      "k1_business_losses": {"type": "money", "default": 0, "assumption": "No partnership business losses allowed this year", "description": "Partnership K-1 losses from boxes 1-3 and 10 allowed after the basis limitation, as a positive amount (for the Form 461 screen)"}
+    },
+    "params": {
+      "f461_threshold": {"authority": ["f461-2024", "f461-2025", "f461-2026"], "by_year": {"2024": {"mfj": 610000, "other": 305000}, "2025": {"mfj": 626000, "other": 313000}, "2026": {"mfj": 512000, "other": 256000}}}
+    },
+    "steps": [
+      {"name": "schedule_e_line26", "expr": "k1_royalties", "line": "Schedule E lines 4, 23b and 26 (royalties from Schedule K-1 box 7, without expenses)", "authority": ["i1065sk1-2024", "i1065sk1-2025", "i1065sk1-2026", "f1040se-2024", "f1040se-2025", "f1040se-2026"]},
+      {"name": "schedule_e_line32", "expr": "k1_nonpassive_income + k1_passive_income", "line": "Schedule E lines 28-32 (partnerships)", "authority": ["i1065sk1-2024", "i1065sk1-2025", "i1065sk1-2026", "f1040se-2024", "f1040se-2025", "f1040se-2026"]},
+      {"name": "f461_line15", "expr": "f461_threshold['mfj' if filing_status == 'mfj' else 'other']", "line": "Form 461, line 15", "authority": ["f461-2024", "f461-2025", "f461-2026"]},
+      {"name": "f461_business_losses", "expr": "max(0, -schedule_c_net_profit) + k1_business_losses + max(0, -form_4797_other_gains) + 3000", "line": "Form 461 lines 2-8: the most the business losses could be (Schedule 1 lines 3-5 and up to $3,000 on Form 1040 line 7)"},
+      {"name": "schedule_e_line41", "expr": "schedule_e_line26 + schedule_e_line32 if f461_business_losses <= f461_line15 else unsupported('Form 461 (the excess business loss limitation, section 461(l)) is not implemented, and the business losses could exceed the Form 461 line 15 threshold')", "line": "Schedule E line 41; Schedule 1 line 5", "authority": ["f1040se-2024", "f1040se-2025", "f1040se-2026", "f1040s1-2024-5", "f1040s1-2025-5", "f1040s1-2026-5", "f461-2024", "f461-2025", "f461-2026"]}
+    ],
+    "outputs": ["schedule_e_line41", "schedule_e_line32", "schedule_e_line26"]
+  }
+]

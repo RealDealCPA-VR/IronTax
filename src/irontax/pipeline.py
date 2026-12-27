@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from typing import Any
 
-from . import __version__, form4562, form4797, form6252, form8824, form8863, form8949
+from . import __version__, form4562, form4797, form6252, form8824, form8863, form8949, schedule_k1
 from .compliance import (LABELS, Conclusion, apply_policies, classify, record_client_decisions, worst)
 from .engine import Evaluation, Fact, Result
 from .issues import alternatives_for, find_conflicts, spot_issues
@@ -117,8 +117,10 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
             facts[name] = Fact(value, "computed", f"Form 8863 Part III from {len(students['rows'])} students")
     # Form 4562 from the case's assets; with the business's profit before depreciation, Schedule C net profit too.
     depreciation = _prepare_form_4562(case, year, kb, facts, sale_conflicts)
+    partners = _prepare_k1s(case, year, facts, sale_conflicts)
     business_sales = _prepare_form_4797(case, year, kb, facts, sale_conflicts,
-                                        disposed=(depreciation or {}).get("sales", []))
+                                        disposed=(depreciation or {}).get("sales", []),
+                                        k1=(partners or {}).get("facts"))
     stages.append({"stage": "facts", "detail": f"{len(facts)} facts ({len(model_facts)} model-proposed)"
                    + (f"; Form 8949 from {len(prepared['rows'])} sales" if prepared else "")
                    + (f"; Form 8863 Part III for {len(students['rows'])} students" if students else "")
@@ -127,7 +129,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                    + (f"; Form 6252 from {len(business_sales['installments']['rows'])} installment sales"
                       if business_sales.get("installments") else "")
                    + (f"; Form 8824 from {len(business_sales['exchanges']['rows'])} like-kind exchanges"
-                      if business_sales.get("exchanges") else "")})
+                      if business_sales.get("exchanges") else "")
+                   + (f"; Schedule K-1 (Form 1065) from {len(partners['rows'])} partnerships" if partners else "")})
 
     # 2 ── issues
     issues = spot_issues(kb.issues, reg, facts, year)
@@ -406,8 +409,53 @@ def _computed(facts: dict, conflicts: list, name: str, value, ref: str, cid: str
         facts[name] = Fact(value, "computed", ref)
 
 
+# K-1 amounts that are added to a stated line (which must leave them out), and those that conflict with one.
+_K1_ADDED = ("taxable_interest", "tax_exempt_interest", "ordinary_dividends", "qualified_dividends", "schedule_d_line5",
+             "schedule_d_line12", "collectibles_gain_reported", "unrecaptured_1250_k1",
+             "eic_ws1_royalty_rental_income", "eic_ws1_passive_income")
+_K1_COMPUTED = ("k1_nonpassive_income", "k1_passive_income", "k1_royalties", "k1_business_losses", "k1_se_earnings",
+                "k1_qbi", "f8960_line4_k1")
+
+
+def _prepare_k1s(case: dict, year: int, facts: dict, conflicts: list) -> dict:
+    """Schedule K-1 (Form 1065) from case["partnership_k1s"]: each K-1's basis limit (irontax.schedule_k1), then its
+    amounts as facts. A K-1 amount for a Form 1040 or Schedule D line is added to the stated line, which must leave it
+    out; the Form 4797 line 2 and Form 8960 line 5b amounts go on to Form 4797."""
+    if not case.get("partnership_k1s"):
+        return {}
+    prepared = schedule_k1.prepare(case["partnership_k1s"], year)
+    ref = f"Schedule K-1 (Form 1065) from {len(prepared['rows'])} partnerships"
+    found = prepared["facts"]
+    for name in _K1_ADDED:
+        if found[name]:
+            if name in facts:
+                stated = facts[name].value
+                facts[name] = Fact(Decimal(str(stated)) + found[name], "computed",
+                                   f"stated {stated} plus {found[name]} from the {ref}")
+            else:
+                facts[name] = Fact(found[name], "computed", ref)
+    for name in _K1_COMPUTED:
+        if found[name]:
+            _computed(facts, conflicts, name, found[name], ref, "partnership-k1s-and-return-lines")
+    if found["eic_ws1_royalty_rental_income"] or found["eic_ws1_passive_income"]:
+        if "eic_worksheet1_items" not in facts:
+            facts["eic_worksheet1_items"] = Fact(True, "computed", f"{ref}: royalties or passive income")
+    qbi = prepared["qbi"]
+    if qbi:
+        businesses = len(qbi) + (1 if "schedule_c_net_profit" in facts and facts["schedule_c_net_profit"].value else 0)
+        if businesses > 1:
+            if "qbi_multiple_businesses" not in facts:
+                facts["qbi_multiple_businesses"] = Fact(True, "computed", f"{ref}: {businesses} trades or businesses")
+        else:
+            for key, name in (("w2_wages", "qbi_w2_wages"), ("ubia", "qbi_ubia"), ("sstb", "qbi_is_sstb")):
+                if key in qbi[0]:
+                    value = qbi[0][key] if key == "sstb" else Decimal(str(qbi[0][key]))
+                    _computed(facts, conflicts, name, value, f"{ref}: box 20 code Z", "partnership-k1s-and-return-lines")
+    return prepared
+
+
 def _prepare_form_4797(case: dict, year: int, kb: KnowledgeBase, facts: dict, conflicts: list,
-                       disposed: list | None = None) -> dict:
+                       disposed: list | None = None, k1: dict | None = None) -> dict:
     """Forms 4797, 6252 and 8824 from case["property_sales"], ["installment_sales"] and ["like_kind_exchanges"]: the
     section 1231 netting runs in
     rule fed.ind.form_4797, and its results become the Schedule D lines 4 and 11, Schedule 1 line 4, unrecaptured
@@ -415,11 +463,16 @@ def _prepare_form_4797(case: dict, year: int, kb: KnowledgeBase, facts: dict, co
     sales = list(case.get("property_sales") or []) + list(disposed or [])   # disposed: Form 4562 assets sold
     installments = case.get("installment_sales") or []
     exchanges = case.get("like_kind_exchanges") or []
-    if not sales and not installments and not exchanges:
+    k1 = {name: (k1 or {}).get(name, Decimal(0)) for name in ("f4797_section_1231", "f8960_line5b")}
+    if not sales and not installments and not exchanges and not any(k1.values()):
         return {}
     prepared = form4797.prepare(sales, year)
     totals = dict(prepared["facts"])
     parts = [f"Form 4797 from {len(prepared['rows'])} sales"] if sales else []
+    if any(k1.values()):  # Schedule K-1 (Form 1065) box 10 on Form 4797 line 2
+        for name, value in k1.items():
+            totals[name] = totals.get(name, Decimal(0)) + value
+        parts.append("Schedule K-1 (Form 1065) box 10")
     if installments:
         prepared["installments"] = form6252.prepare(installments, year)
         for name, value in prepared["installments"]["facts"].items():

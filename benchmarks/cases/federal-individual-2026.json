@@ -1868,6 +1868,45 @@
         "kind": "worked",
         "derivation": "Form 8824: line 15 = 30,000; line 17 = 300,000; line 18 = 150,000; line 19 = 150,000; line 20 = 30,000; line 21 = 0 (straight-line section 1250 property); line 22 = 30,000 to Form 4797 line 5. IRC section 1(h)(6)(A): the gain that would be ordinary if all 50,000 of depreciation counted, under the line 21 section 1250 rule = smaller of 50,000 or the larger of 30,000 (line 20) or 50,000 - 200,000 (FMV of section 1250 property received) = 30,000; unrecaptured = smaller of line 22 or that = 30,000. Form 4797 (2026 draft): line 8 = 30,000, line 9 lookback 4,000, line 10 = 26,000 to Schedule D line 11, line 13 = 4,000 ordinary. Worksheet: smaller of 30,000 or 30,000, less 4,000 = 26,000."
       }
+    },
+    {
+      "id": "partnership-k1-general-partner-se-and-qbi-2026",
+      "category": "routine",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 50000,
+        "ss_wages": 50000
+      },
+      "partnership_k1s": [
+        {
+          "partnership": "P",
+          "material_participation": true,
+          "trading_business": false,
+          "all_at_risk": true,
+          "beginning_basis": 25000,
+          "box1": 20000,
+          "box4a": 10000,
+          "box14a": 30000,
+          "box5": 1000,
+          "box7": 500,
+          "box19a": 25000,
+          "qbi": {
+            "amount": 20000
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "schedule_e_line41": 30500,
+          "total_income": 81500,
+          "se_tax": 4238.87
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Schedule E: line 28 box 1 20,000 (column k, materially participating) and box 4a guaranteed payments 10,000 (column k): line 32 30,000; box 7 royalties 500 on line 4 (line 26). Line 41 = 30,500 (Schedule 1 line 5). Basis: 25,000 + 20,000 + 1,000 + 500 = 46,500 - 25,000 distributed = 21,500, no loss to limit. Total income: 50,000 wages + 1,000 interest (box 5) + 30,500 = 81,500. Schedule SE line 2 (box 14 code A) 30,000 x 0.9235 = 27,705; line 10 27,705 x 12.4% = 3,435.42 (wage base 184,500 - 50,000 leaves room); line 11 27,705 x 2.9% = 803.445, 803.45; line 12 4,238.87."
+      }
     }
   ]
 }

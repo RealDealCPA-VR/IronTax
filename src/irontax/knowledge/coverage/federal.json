@@ -113,11 +113,17 @@
             "fed.ind.form_2210",
             "fed.ind.form_2210_penalty"
           ]
+        },
+        {
+          "form": "Partnership K-1s (Form 1065): the partner's basis worksheet and the section 704(d) limit, Schedule E Part II, royalties, Schedule SE line 2, box 20 code Z QBI, and the Form 461 screen",
+          "rules": [
+            "fed.ind.schedule_e_partnerships"
+          ]
         }
       ],
       "guarded": [
         {
-          "form": "Flow-through income from K-1s (Schedule E Parts II and III)",
+          "form": "Flow-through income from S corporation, estate and trust K-1s (Schedule E Parts II and III)",
           "guards": [
             "fed.ind.guard.k1"
           ]
@@ -164,7 +170,7 @@
       ],
       "out_of_scope": [
         {
-          "form": "Schedule E Part I (rental real estate and royalties), passive activity losses (Form 8582), at-risk limits (Form 6198)",
+          "form": "Passive activity losses (Form 8582), at-risk limits (Form 6198), Schedule E Part I rentals, and partnership K-1 items other than boxes 1-10, 14A, 18A-C, 19A and 20Z",
           "todo": "13.3"
         },
         {

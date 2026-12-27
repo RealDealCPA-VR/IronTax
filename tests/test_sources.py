@@ -95,7 +95,7 @@ def test_replacing_a_source_reports_impact_and_keeps_history(kb_copy, tmp_path):
     rep = sources.add_source(str(f), "irs-f1040sse-2024", "Schedule SE (revised)", kb_copy, replace=True)
     assert rep["status"] == "replaced"
     imp = rep["impact"]
-    assert imp["authorities"] == ["f1040sse-2024"] and imp["rules"] == ["fed.ind.se_tax"]
+    assert imp["authorities"] == ["f1040sse-2024", "f1040sse-2024-k1"] and imp["rules"] == ["fed.ind.se_tax"]
     assert imp["broken_excerpts"] and imp["broken_excerpts"][0]["authority"] == "f1040sse-2024"
     kb2 = KnowledgeBase.load(kb_copy.root)
     s = kb2.store.sources["irs-f1040sse-2024"]

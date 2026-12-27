@@ -300,6 +300,12 @@ Global acceptance rules (apply to every task):
   depreciation allowed or allowable to date from the tables, and its sale goes to Form 4797; 15-year section 1250
   property recaptures its depreciation over straight line (Table A-8) on line 26a-26b. What is left is TODO 13.15)
 - [ ] 13.3 Partnerships (Form 1065): K-1 items, outside basis, at-risk and passive limits (§465, §469), §704(d)
+  (part 1 done for 2024-2026: a case's `partnership_k1s` are run through the Partner's Instructions' Worksheet for
+  Adjusting the Basis of a Partner's Interest, losses are limited to basis pro rata by class with the rest carried
+  forward (section 704(d)), and boxes 1-10, 14A, 18A-C, 19A and 20Z go to Schedule E Part II, Form 1040 lines
+  2a-3b, Schedule D lines 5 and 12, the 28% and 1250 worksheets, Form 4797 line 2, Schedule SE line 2, Form 8995,
+  Form 8960 and Pub. 596 Worksheet 1; a Form 461 screen refuses business losses over the threshold. Left: Form 8582
+  passive activity losses and Form 6198 at-risk limits, refused by name until then)
 - [ ] 13.4 S corporations (Form 1120-S): shareholder basis and debt basis, distributions, reasonable compensation flag
 - [ ] 13.5 C corporations (Form 1120): 21% rate, dividends-received deduction, NOLs (80% limit), E&P
 - [ ] 13.6 Estates and trusts (Form 1041): DNI, distribution deduction, compressed brackets (Table 5 already snapshotted)
@@ -514,6 +520,11 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (partnership K-1s, 13.3 part 1):** `partnership_k1s` computes the partner's basis worksheet and the
+  section 704(d) limit (pro rata by class, suspended losses carried forward) and places every supported box on the
+  return, with self-employment, QBI, NIIT and EIC follow-through and a Form 461 screen. The K-1 guard now covers
+  S corporation, estate and trust K-1s (TODO 13.4). 270/270 benchmark cases (the Pub. 541 Juan and Teresa example
+  is source-proven); 664 tests pass.
 - **2026-12-26 (asset dispositions, 13.2 done):** a Form 4562 asset with a `disposed` entry gets the
   year-of-disposition depreciation from the stored Pub. 946 (half-year, the quarter's percentage, mid-month; the
   Pub. 946 rental example is a source-proven case) and its depreciation allowed or allowable to date, and its sale

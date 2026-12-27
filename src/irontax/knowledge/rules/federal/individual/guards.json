@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.guard.k1",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -9,7 +9,7 @@
       2024,
       2026
     ],
-    "title": "Schedule K-1 income present",
+    "title": "Schedule K-1 income from an S corporation, estate or trust present",
     "authorities": [
       "irc-702"
     ],
@@ -17,14 +17,14 @@
       "has_k1_income": {
         "type": "bool",
         "default": false,
-        "assumption": "No Schedule K-1 income from partnerships, S corporations, estates or trusts",
-        "description": "Any Schedule K-1 received"
+        "assumption": "No Schedule K-1 income from S corporations, estates or trusts",
+        "description": "Any Schedule K-1 received from an S corporation (Form 1120-S), estate or trust (Form 1041). Partnership K-1s (Form 1065) are computed: give them in the case's partnership_k1s"
       }
     },
     "condition": "has_k1_income",
-    "provision": "Flow-through income (Schedule E Part II/III, K-1 self-employment and QBI items)",
-    "message": "K-1 items (income character, self-employment earnings, basis/at-risk/passive limits) are not computed.",
-    "todo": "13.3",
+    "provision": "Flow-through income from S corporations, estates and trusts (Schedule E Part II/III, K-1 self-employment and QBI items)",
+    "message": "S corporation, estate and trust K-1 items (income character, basis, at-risk and passive limits, QBI) are not computed.",
+    "todo": "13.4",
     "affects": [
       "total_income",
       "se_tax"

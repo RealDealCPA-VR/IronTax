@@ -134,7 +134,7 @@
   },
   {
     "id": "fed.ind.ira_deduction",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "IRA deduction (Schedule 1 line 20, IRA Deduction Worksheet)",
@@ -178,7 +178,7 @@
       {"name": "ira_line2b", "expr": "ira_start['joint' if ira_covered_spouse else 'joint_not_covered']", "line": "Line 2b", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
       {"name": "ira_limit_b", "expr": "ira_limit['a50' if ira_age_50_spouse else 'u50']", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
       {"name": "ira_line7b", "expr": "ira_limit_b if not ira_any_covered else (0 if ira_line2b - ira_line5 <= 0 else (ira_limit_b if ira_line2b - ira_line5 >= (ira_range['joint'] if ira_bucket_b == 'joint' else ira_range['single']) else max(200, ceil_to((ira_line2b - ira_line5) * ira_mult[ira_bucket_b]['a50' if ira_age_50_spouse else 'u50'], 10))))", "line": "Lines 6b-7b", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
-      {"name": "ira_line10", "expr": "max(0, wages + dc_wages_added + ira_alimony_compensation + nontaxable_combat_pay) + max(0, schedule_c_net_profit - se_tax_deduction - self_employed_plan_deduction)", "line": "Lines 8-10", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
+      {"name": "ira_line10", "expr": "max(0, wages + dc_wages_added + ira_alimony_compensation + nontaxable_combat_pay) + max(0, schedule_c_net_profit + k1_se_earnings - se_tax_deduction - self_employed_plan_deduction)", "line": "Lines 8-10", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
       {"name": "ira_joint_check", "expr": "unsupported('Joint return with line 10 under the two IRA limits: the IRA deduction comes from Pub. 590-A') if ira_mfj and ira_line10 < 2 * ira_limit['a50'] and ira_line10 < ira_limit_a + ira_limit_b else True", "line": "Caution after line 10", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
       {"name": "ira_line12a", "expr": "0 if ira_contributions_you <= 0 else min(ira_line7a, ira_line10, ira_contributions_you)", "line": "Line 12a", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},
       {"name": "ira_line12b", "expr": "0 if not ira_mfj or ira_contributions_spouse <= 0 else min(ira_line7b, ira_line10, ira_contributions_spouse)", "line": "Line 12b", "authority": ["i1040gi-2024-ira", "i1040gi-2025-ira", "i1040gi-2026-ira"]},

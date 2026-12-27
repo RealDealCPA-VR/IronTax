@@ -1844,6 +1844,45 @@
         "kind": "worked",
         "derivation": "Pub. 946 Table A-5 (mid-quarter, fourth quarter), 5-year: 5.00%, 38.00%, 22.80%. 2022: 20,000 x 5.00% = 1,000; 2023: 7,600; a full 2024 year 4,560, disposed of in the second quarter: 37.5% = 1,710 (Form 4562 line 17). Depreciation to date 10,310; adjusted basis 9,690; Form 4797 Part III gain 12,000 - 9,690 = 2,310, all section 1245 recapture (smaller of 2,310 or 10,310), Form 4797 line 17 and Schedule 1 line 4."
       }
+    },
+    {
+      "id": "partnership-k1-pro-rata-basis-limit-2024",
+      "category": "routine",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "single",
+        "wages": 90000
+      },
+      "partnership_k1s": [
+        {
+          "partnership": "P",
+          "material_participation": true,
+          "trading_business": false,
+          "all_at_risk": true,
+          "beginning_basis": 10000,
+          "contributions": 2000,
+          "liabilities_begin": 5000,
+          "liabilities_end": 8000,
+          "box5": 500,
+          "box18a": 200,
+          "box18c": 300,
+          "box19a": 4000,
+          "box1": -20000,
+          "box9a": -1000
+        }
+      ],
+      "expect": {
+        "values": {
+          "schedule_e_line41": -10857.14,
+          "taxable_interest": 500,
+          "schedule_d_line12": -542.86,
+          "total_income": 79100.0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Partner's Instructions for Schedule K-1 (Form 1065) (2024), Worksheet for Adjusting the Basis of a Partner's Interest: line 1 10,000; line 2 2,000; line 3c 8,000 - 5,000 = 3,000 (line 3e); line 4d 500 and 4l 200 (box 18 code A), line 4o 700; line 7 15,700; line 8a 4,000; line 10 4,000; line 11a 11,700; line 12 (box 18 code C) 300, line 14 11,400. Lines 15a and 15f column C: 20,000 and 1,000 = 21,000 > 11,400, so column D is pro rata: 20,000 x 11,400 / 21,000 = 10,857.14 (Schedule E line 28) and 1,000 x 11,400 / 21,000 = 542.86 (Schedule D line 12); column E carries 9,142.86 and 457.14 forward. Total income: wages 90,000 + interest 500 - 10,857.14 - 542.86 (Form 1040 line 7) = 79,100.00."
+      }
     }
   ]
 }

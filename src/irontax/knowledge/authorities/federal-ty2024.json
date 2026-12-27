@@ -2715,5 +2715,122 @@
       "Treat the month of disposition as one-half month of use."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i1065sk1-2024",
+    "citation": "Partner's Instructions for Schedule K-1 (Form 1065) (2024)",
+    "title": "Where a partner reports each K-1 item; the basis worksheet and the order of the loss limitations (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1065sk1-2024",
+    "locator": "Limitations on Losses, Deductions, and Credits; Worksheet for Adjusting the Basis of a Partner's Interest in the Partnership; Boxes 1-10, 14, 18, 20",
+    "excerpts": [
+      "These limitations and the order in which you must apply them are as follows: the basis limitations, the at-risk limitations, and the passive activity limitations.",
+      "Generally, a partner may only claim their share of a partnership loss (including a capital loss) to the extent it doesn’t exceed their adjusted basis in the partnership at the end of the partnership’s tax year. Any losses and deductions not allowed can be carried forward.",
+      "Line 3c. Subtract line 3b from line 3a.",
+      "Enter only positive amounts from Schedule K-1 on line 4.",
+      "Line 9a. If the sum of lines 3c and 3d is negative, enter the amount here; otherwise, enter zero.",
+      "Line 11a. Add lines 7 and 10. If the amount is negative, enter zero on line 11a; otherwise, enter the positive amount on line 11b.",
+      "enter the pro rata amount on the corresponding line in column D.",
+      "Line 18. Add lines 14, 16, and 17.",
+      "Decrease the adjusted basis of your interest in the partnership by this amount.",
+      "you’ll have to complete Form 6198, At-Risk Limitations, to figure your allowable loss for the activity.",
+      "Report box 1 income (loss) from partnership trade or business activities in which you materially participated in Schedule E (Form 1040), line 28, column (i) or (k).",
+      "If income is reported in box 1, report the income in Schedule E (Form 1040), line 28, column (h).",
+      "If a loss is reported in box 1, follow the Instructions for Form 8582",
+      "Generally, the income (loss) reported in box 2 is a passive activity amount for all partners.",
+      "The amount in box 3 is a passive activity amount for all partners.",
+      "you should report them in Schedule E (Form 1040), line 28, column (k)",
+      "Report interest income on Form 1040 or 1040-SR, line 2b.",
+      "Report ordinary dividends on Form 1040 or 1040-SR, line 3b.",
+      "Report any qualified dividends on Form 1040 or 1040-SR, line 3a.",
+      "Report royalties on Schedule E (Form 1040), line 4.",
+      "Report the net short-term capital gain (loss) on Schedule D (Form 1040), line 5.",
+      "Report the net long-term capital gain (loss) on Schedule D (Form 1040), line 12.",
+      "Report collectibles gain or loss on line 4 of the 28% Rate Gain Worksheet",
+      "Report unrecaptured section 1250 gain from the sale or exchange of the partnership's business assets on line 5.",
+      "If the amount is either (a) a loss that isn't from a passive activity or (b) a gain, report it in Form 4797, line 2, column (g).",
+      "Individual partners include this amount on Form 1040 or 1040-SR, line 2a. Increase the adjusted basis of your interest in the partnership by this amount.",
+      "Code A. Net earnings (loss) from self-employment.",
+      "Code Z. Section 199A information."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f1040se-2024",
+    "citation": "Schedule E (Form 1040) (2024)",
+    "title": "Royalties, partnership income and the total carried to Schedule 1 line 5 (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f1040se-2024",
+    "locator": "Lines 4, 32 and 41",
+    "excerpts": [
+      "4 Royalties received",
+      "32 Total partnership and S corporation income or (loss). Combine lines 30 and 31",
+      "41 Total income or (loss). Combine lines 26, 32, 37, 39, and 40. Enter the result here and on Schedule"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f1040sse-2024-k1",
+    "citation": "Schedule SE (Form 1040) (2024), lines 2-3",
+    "title": "Partnership net earnings from self-employment on Schedule SE (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f1040sse-2024",
+    "locator": "Lines 2-3",
+    "excerpts": [
+      "2 Net profit or (loss) from Schedule C, line 31; and Schedule K-1 (Form 1065), box 14, code A (other than farming).",
+      "3 Combine lines 1a, 1b, and 2"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f461-2024",
+    "citation": "Form 461 (2024)",
+    "title": "Limitation on business losses: the threshold (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f461-2024",
+    "locator": "Lines 5, 15 and 16",
+    "excerpts": [
+      "5 Enter amount from Schedule 1 (Form 1040), line 5",
+      "15 Enter $305,000 (or $610,000 if married filing jointly)",
+      "16 Add lines 14 and 15. If less than zero, enter the amount from line 16 as a positive number on Schedule 1 (Form 1040), line 8p."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f1040s1-2024-5",
+    "citation": "Schedule 1 (Form 1040) (2024), line 5",
+    "title": "Schedule E income on Schedule 1 (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f1040s1-2024",
+    "locator": "Line 5",
+    "excerpts": [
+      "5 Rental real estate, royalties, partnerships, S corporations, trusts, etc. Attach Schedule E"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i8960-2024-4",
+    "citation": "Instructions for Form 8960 (2024), lines 4a-4b",
+    "title": "Schedule 1 line 5 income on Form 8960 line 4a, adjusted on line 4b (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i8960-2024",
+    "locator": "Lines 4a-4b",
+    "excerpts": [
+      "Schedule 1 (Form 1040), line 5.",
+      "use line 4b to adjust for certain types of"
+    ],
+    "verification": "verified"
   }
 ]

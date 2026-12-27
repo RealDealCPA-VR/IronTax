@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.income",
-    "version": "1.6.0",
+    "version": "1.7.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total income (Form 1040 line 9) for the supported income types",
@@ -147,7 +147,7 @@
       },
       {
         "name": "additional_income",
-        "expr": "schedule_c_net_profit + form_4797_other_gains + other_income + form_8814_line12 - (form_2555_line45 if files_form_2555 else 0)",
+        "expr": "schedule_c_net_profit + form_4797_other_gains + schedule_e_line41 + other_income + form_8814_line12 - (form_2555_line45 if files_form_2555 else 0)",
         "line": "Schedule 1, line 10 (line 8d: the Form 2555 exclusions, as a negative amount)",
         "authority": [
           "f1040s1-2024",
@@ -158,7 +158,10 @@
           "f1040s1-2026-2555",
           "f1040s1-2024-4",
           "f1040s1-2025-4",
-          "f1040s1-2026-4"
+          "f1040s1-2026-4",
+          "f1040s1-2024-5",
+          "f1040s1-2025-5",
+          "f1040s1-2026-5"
         ]
       },
       {
@@ -596,7 +599,7 @@
   },
   {
     "id": "fed.ind.earned_income",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Earned income (Schedule 8812 Earned Income Worksheet)",
@@ -622,7 +625,7 @@
     "steps": [
       {
         "name": "line3",
-        "expr": "wages + dc_wages_added + nontaxable_combat_pay + schedule_c_net_profit",
+        "expr": "wages + dc_wages_added + nontaxable_combat_pay + schedule_c_net_profit + k1_se_earnings",
         "line": "Earned Income Worksheet, line 3"
       },
       {

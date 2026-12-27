@@ -343,7 +343,7 @@
   },
   {
     "id": "fed.ind.earned_income_credit",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Earned income credit (Form 1040 line 27; EIC Worksheets A and B)",
@@ -754,7 +754,7 @@
       },
       {
         "name": "eic_earned_income",
-        "expr": "wages + dc_wages_added + (nontaxable_combat_pay if eic_include_combat_pay else 0) + schedule_c_net_profit - se_tax_deduction",
+        "expr": "wages + dc_wages_added + (nontaxable_combat_pay if eic_include_combat_pay else 0) + schedule_c_net_profit + k1_se_earnings - se_tax_deduction",
         "line": "EIC Worksheet B, line 4b (Step 5 earned income + Schedule SE line 3 - line 13)",
         "authority": [
           "i1040gi-2024-eic",

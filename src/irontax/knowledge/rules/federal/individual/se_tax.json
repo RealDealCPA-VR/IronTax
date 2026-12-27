@@ -1,6 +1,6 @@
 {
   "id": "fed.ind.se_tax",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "status": "validated",
   "kind": "calculation",
   "title": "Self-employment tax and the deduction for one-half of it (Schedule SE Part I)",
@@ -10,6 +10,7 @@
   "forms": ["Schedule SE (Form 1040)", "Schedule 2 (Form 1040), line 4", "Schedule 1 (Form 1040), line 15"],
   "notes": "Farm income (lines 1a-1b), optional methods (Part II), church employee income (line 5) and Forms 4137/8919 wages (lines 8b-8c) are not modeled. Cents are kept on each line.",
   "inputs": {
+    "k1_se_earnings": {"type": "money", "default": 0, "assumption": "No partnership self-employment earnings (Schedule K-1 (Form 1065) box 14 code A)", "description": "Schedule SE line 2: net earnings (loss) from self-employment from the case's partnership K-1s, box 14 code A"},
     "ss_wages": {"type": "money", "description": "Social security wages and tips of the self-employed individual: W-2 boxes 3 and 7 (Schedule SE line 8a). Asked only when there are wages and self-employment earnings."},
     "both_spouses_self_employed": {"type": "bool", "default": false, "assumption": "Only one spouse has self-employment income", "description": "Married filing jointly and both spouses have self-employment income (each needs a separate Schedule SE)"}
   },
@@ -17,7 +18,7 @@
     "wage_base": {"authority": ["f1040sse-2024", "f1040sse-2025", "f1040sse-2026"], "by_year": {"2024": 168600, "2025": 176100, "2026": 184500}}
   },
   "steps": [
-    {"name": "line3", "expr": "schedule_c_net_profit if (schedule_c_net_profit == 0 or filing_status != 'mfj' or not both_spouses_self_employed) else unsupported('Two Schedules SE (both spouses self-employed) are not implemented')", "line": "Schedule SE, line 3"},
+    {"name": "line3", "expr": "(schedule_c_net_profit + k1_se_earnings) if ((schedule_c_net_profit == 0 and k1_se_earnings == 0) or filing_status != 'mfj' or not both_spouses_self_employed) else unsupported('Two Schedules SE (both spouses self-employed) are not implemented')", "line": "Schedule SE, lines 2-3 (Schedule C line 31 and Schedule K-1 (Form 1065) box 14 code A)", "authority": ["f1040sse-2024-k1", "f1040sse-2025-k1", "f1040sse-2026-k1"]},
     {"name": "line4a", "expr": "round_cents(line3 * 0.9235) if line3 > 0 else line3", "line": "Schedule SE, line 4a"},
     {"name": "schedule_se_line4", "expr": "line4a", "line": "Schedule SE, line 4a (net earnings before the $400 test)"},
     {"name": "line6", "expr": "line4a if line4a >= 400 else 0", "line": "Schedule SE, lines 4c and 6", "note": "Below $400 no self-employment tax is owed"},
