@@ -3441,7 +3441,7 @@
     "effective_from": "2024-01-01",
     "effective_to": "2024-12-31",
     "source_id": "irs-f941-2024",
-    "locator": "Part 1 lines 2-15",
+    "locator": "Part 1 lines 2-15; Part 2 (line 16)",
     "verification": "verified",
     "excerpts": [
       "2 Wages, tips, and other compensation",
@@ -3455,7 +3455,11 @@
       "10 Total taxes after adjustments. Combine lines 6 through 9",
       "12 Total taxes after adjustments and nonrefundable credits. Subtract line 11 from line 10",
       "14 Balance due. If line 12 is more than line 13, enter the difference",
-      "15 Overpayment. If line 13 is more than line 12, enter the difference"
+      "15 Overpayment. If line 13 is more than line 12, enter the difference",
+      "Line 12 on this return is less than $2,500 or line 12 on the return for the prior quarter was less than $2,500, and you didn’t incur a $100,000 next-day deposit obligation during the current quarter.",
+      "You were a monthly schedule depositor for the entire quarter. Enter your tax liability for each month and total liability for the quarter, then go to Part 3.",
+      "Total liability for quarter . Total must equal line 12.",
+      "You were a semiweekly schedule depositor for any part of this quarter."
     ]
   },
   {
@@ -3487,7 +3491,7 @@
     "effective_from": "2024-01-01",
     "effective_to": "2024-12-31",
     "source_id": "irs-f944-2024",
-    "locator": "Part 1 lines 1-12a",
+    "locator": "Part 1 lines 1-12a; Part 2 (line 13)",
     "verification": "verified",
     "excerpts": [
       "4e Total social security and Medicare taxes. Add Column 2 from lines 4a, 4b, 4c, and 4d",
@@ -3495,7 +3499,11 @@
       "7 Total taxes after adjustments. Combine lines 5 and 6",
       "9 Total taxes after adjustments and nonrefundable credits. Subtract line 8 from line 7",
       "11 Balance due. If line 9 is more than line 10, enter the difference",
-      "12 Overpayment. If line 10 is more than line 9, enter the difference"
+      "12 Overpayment. If line 10 is more than line 9, enter the difference",
+      "Line 9 is less than $2,500. Go to Part 3.",
+      "Line 9 is $2,500 or more. Enter your tax liability for each month.",
+      "Total liability for year. Add lines 13a through 13l. Total must equal line 9.",
+      "If you’re a semiweekly schedule depositor or you became one because you accumulated $100,000 or more of liability on any day during a deposit period, you must complete Form 945-A instead of the boxes below."
     ]
   },
   {
@@ -5369,5 +5377,45 @@
       "You will figure the AMTFTC using the same limitation rules that apply to the foreign tax credit for regular tax purposes, but with AMT amounts."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f945-2024",
+    "citation": "Form 945 for 2024",
+    "title": "Annual return of withheld federal income tax (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f945-2024",
+    "locator": "Lines 1-7 (2024: line 6 and line 7 entries A-M)",
+    "verification": "verified",
+    "excerpts": [
+      "1 Federal income tax withheld from pensions, annuities, IRAs, gambling winnings, etc.",
+      "2 Backup withholding",
+      "5 Balance due. If line 3 is more than line 4, enter the difference and see the separate instructions",
+      "All filers: If line 3 is less than $2,500, don’t complete line 7 or Form 945-A.",
+      "Semiweekly schedule depositors: Complete Form 945-A and check here",
+      "3 Total taxes. If $2,500 or more, this must equal line 7M below or Form 945-A, line M",
+      "6 Overpayment. If line 4 is more than line 3, enter the difference",
+      "Monthly schedule depositors: Complete line 7, entries A through M, and check here",
+      "M Total liability for"
+    ]
+  },
+  {
+    "id": "i945-2024",
+    "citation": "Instructions for Form 945 (2024)",
+    "title": "Form 945 lines 1-6a (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i945-2024",
+    "locator": "Specific Instructions, Lines 1-6a (2024: line 6 and line 7 entries A-M)",
+    "verification": "verified",
+    "excerpts": [
+      "If line 3 is more than line 4, enter the difference on line 5.",
+      "Enter the federal income tax that you withheld (or were required to withhold) from pensions",
+      "Add lines 1 and 2. If total taxes are $2,500 or more, the amount reported on line 3 must equal the total liability for the year reported on line 7M of the Monthly Summary of Federal Tax Liability, or line M of Form 945-A.",
+      "If line 4 is more than line 3, enter the difference on line 6.",
+      "Never make an entry on both lines 5 and 6."
+    ]
   }
 ]

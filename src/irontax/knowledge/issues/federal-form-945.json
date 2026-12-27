@@ -1,0 +1,22 @@
+{
+  "return": "945",
+  "issues": [
+    {
+      "id": "fed.f945.return",
+      "title": "Annual return of withheld federal income tax (Form 945)",
+      "trigger": "true",
+      "targets": [
+        "f945_line3",
+        "f945_line5",
+        "f945_line6a",
+        "f945_line7m"
+      ],
+      "keywords": [
+        "945",
+        "backup withholding",
+        "nonpayroll withholding"
+      ]
+    }
+  ],
+  "conflicts": []
+}

@@ -5128,5 +5128,77 @@
   "text_sha256": "6f8330b50661f6b04408be8c3dc6596e8fc4368f7146b639a9378df203c2c611",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "irs-f945-2024",
+  "title": "Form 945 (2024), Annual Return of Withheld Federal Income Tax",
+  "url": "https://www.irs.gov/pub/irs-prior/f945--2024.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "27fdd1ef02ea95a331204fc617e0db39e1f507123c99ada6634ea23cc01af4d3",
+  "original_bytes": 103755,
+  "file": "irs-f945-2024.txt",
+  "text_sha256": "3b585c1b90932596a5e8969589e887b999ad9763ba7cbec4c2e991ef1dbddde8",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f945-2025",
+  "title": "Form 945 (2025), Annual Return of Withheld Federal Income Tax",
+  "url": "https://www.irs.gov/pub/irs-prior/f945--2025.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "9599523cd547d5273618cc57ba10084e464349d24ab00044101a384a7f16295f",
+  "original_bytes": 114271,
+  "file": "irs-f945-2025.txt",
+  "text_sha256": "5cf84f2176a168ebb2bb0ef40088327d2c76c16852f4b8edf0ac24db37dea9f3",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f945-2026",
+  "title": "Form 945 (2026), Annual Return of Withheld Federal Income Tax",
+  "url": "https://www.irs.gov/pub/irs-pdf/f945.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "494ceb0ec6107097ba461ab14a41f9c0f2645bac67a895d53cb9ad355fac979e",
+  "original_bytes": 106274,
+  "file": "irs-f945-2026.txt",
+  "text_sha256": "3c4d4bb936009d076df0aa1b61cdbe2ffb7d3f23ed3347dcddeba67a7bb1a626",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i945-2024",
+  "title": "Instructions for Form 945 (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i945--2024.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "89477d100b9da3500a8f3b126ebeb1fc6b17d718a99b229f6e111e1b049f6c51",
+  "original_bytes": 193378,
+  "file": "irs-i945-2024.txt",
+  "text_sha256": "95d123622621b1c1a731a602c53d572e74cc6201ea8fd133003a393d3f5c741f",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i945-2025",
+  "title": "Instructions for Form 945 (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/i945--2025.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "ccc2cd505ac885565dc53891da372e39aadc2ef77d11bc5a416237329f0170e3",
+  "original_bytes": 195496,
+  "file": "irs-i945-2025.txt",
+  "text_sha256": "6e40a3300fe3dfe6bacf1d5fb09256627937260041e0d657959400677080d5ad",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i945-2026",
+  "title": "Instructions for Form 945 (2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i945.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "54e298c293be2de66716fccecc6f4373b52f84898ec7971e682e471199a6d702",
+  "original_bytes": 227331,
+  "file": "irs-i945-2026.txt",
+  "text_sha256": "facf3ac4695b0b55a5567771b827d3d85a39657015e763fbeec446e94a4c4d5a",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

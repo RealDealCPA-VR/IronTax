@@ -104,7 +104,7 @@ class WorkProduct:
 # The returns IronTax prepares (a case's "return", default "1040") and the prefix of their rules' ids: an issue
 # catalog file names its return, and the guards of the other returns do not run.
 RETURNS = {"1040": "fed.ind.", "1120": "fed.corp.", "1041": "fed.fid.", "1065": "fed.pship.", "1120S": "fed.scorp.",
-           "941": "fed.f941.", "944": "fed.f944.", "940": "fed.f940.", "709": "fed.gift.", "706": "fed.estate.",
+           "941": "fed.f941.", "944": "fed.f944.", "940": "fed.f940.", "945": "fed.f945.", "709": "fed.gift.", "706": "fed.estate.",
            "990T": "fed.eo.", "2290": "fed.hvut.", "720": "fed.excise."}
 
 
@@ -348,6 +348,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
              "941": ("f941_line15", "f941_line14", "f941_line12"),
              "944": ("f944_line12a", "f944_line11", "f944_line9"),
              "940": ("f940_line15a", "f940_line14", "f940_line12"),
+             "945": ("f945_line6a", "f945_line5", "f945_line3"),
              "709": ("gift_line20a", "gift_line19", "gift_line17"),
              "706": ("estate_overpayment", "estate_balance_due", "estate_total_transfer_taxes"),
              "990T": ("eo_p3_line10", "eo_p3_line9", "eo_p3_line4"),

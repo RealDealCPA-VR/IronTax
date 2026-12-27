@@ -3209,7 +3209,7 @@
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
     "source_id": "irs-f941-2026",
-    "locator": "Part 1 lines 2-15",
+    "locator": "Part 1 lines 2-15; Part 2 (line 16)",
     "verification": "verified",
     "excerpts": [
       "2 Wages, tips, and other compensation",
@@ -3223,7 +3223,11 @@
       "10 Total taxes after adjustments. Combine lines 6 through 9",
       "12 Total taxes after adjustments and nonrefundable credits. Subtract line 11 from line 10",
       "14 Balance due. If line 12 is more than line 13, enter the difference",
-      "15a Overpayment. If line 13 is more than line 12, enter the difference"
+      "15a Overpayment. If line 13 is more than line 12, enter the difference",
+      "Line 12 on this return is less than $2,500 or line 12 on the return for the prior quarter was less than $2,500, and you didn’t incur a $100,000 next-day deposit obligation during the current quarter.",
+      "You were a monthly schedule depositor for the entire quarter. Enter your tax liability for each month and total liability for the quarter, then go to Part 3.",
+      "Total liability for quarter . Total must equal line 12.",
+      "You were a semiweekly schedule depositor for any part of this quarter."
     ]
   },
   {
@@ -3255,7 +3259,7 @@
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
     "source_id": "irs-f944-2026",
-    "locator": "Part 1 lines 1-12a",
+    "locator": "Part 1 lines 1-12a; Part 2 (line 13)",
     "verification": "verified",
     "excerpts": [
       "4e Total social security and Medicare taxes. Add Column 2 from lines 4a, 4b, 4c, and 4d",
@@ -3263,7 +3267,11 @@
       "7 Total taxes after adjustments. Combine lines 5 and 6",
       "9 Total taxes after adjustments and nonrefundable credits. Subtract line 8 from line 7",
       "11 Balance due. If line 9 is more than line 10, enter the difference",
-      "12a Overpayment. If line 10 is more than line 9, enter the difference"
+      "12a Overpayment. If line 10 is more than line 9, enter the difference",
+      "Line 9 is less than $2,500. Go to Part 3.",
+      "Line 9 is $2,500 or more. Enter your tax liability for each month.",
+      "Total liability for year. Add lines 13a through 13l. Total must equal line 9.",
+      "If you’re a semiweekly schedule depositor or you became one because you accumulated $100,000 or more of liability on any day during a deposit period, you must complete Form 945-A instead of the boxes below."
     ]
   },
   {
@@ -4773,5 +4781,45 @@
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "f945-2026",
+    "citation": "Form 945 for 2026",
+    "title": "Annual return of withheld federal income tax (2026)",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f945-2026",
+    "locator": "Lines 1-7",
+    "verification": "verified",
+    "excerpts": [
+      "1 Federal income tax withheld from pensions, annuities, IRAs, gambling winnings, etc.",
+      "2 Backup withholding",
+      "3 Total taxes. Add lines 1 and 2",
+      "5 Balance due. If line 3 is more than line 4, enter the difference and see the separate instructions",
+      "6a Overpayment. If line 4 is more than line 3, enter the difference",
+      "All filers: If line 3 is less than $2,500, don’t complete line 7 or Form 945-A.",
+      "Semiweekly schedule depositors: Complete Form 945-A and check here",
+      "Monthly schedule depositors: Complete line 7, entries 7a through 7m, and check here",
+      "Total liability for year. Add lines 7a through 7l. Total must equal line 3."
+    ]
+  },
+  {
+    "id": "i945-2026",
+    "citation": "Instructions for Form 945 (2026)",
+    "title": "Form 945 lines 1-6a (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i945-2026",
+    "locator": "Specific Instructions, Lines 1-6a",
+    "verification": "verified",
+    "excerpts": [
+      "Add lines 1 and 2. If total taxes are $2,500 or more, the amount reported on line 3 must equal the total liability for the year reported on line 7m of the Monthly Summary of Federal Tax Liability, or line M of Form 945-A.",
+      "If line 3 is more than line 4, enter the difference on line 5.",
+      "If line 4 is more than line 3, enter the difference on line 6a.",
+      "Never make an entry on both lines 5 and 6a.",
+      "Enter the federal income tax that you withheld (or were required to withhold) from pensions"
+    ]
   }
 ]

@@ -584,7 +584,10 @@ Global acceptance rules (apply to every task):
   first; only more than three line 17 rows is guarded. Part 5 done 2026-12-27: a successor employer's Form 940
   (an employee's predecessor_wages go on line 3 and count toward the $7,000, as in the instructions' Susan Jones
   example); counting them toward the social security wage base or the $200,000 threshold is refused when it could
-  matter.)
+  matter. Part 6 done 2026-12-27: Form 945 (return "945", 2024-2026): lines 1-6a and the line 7 monthly summary,
+  which must equal line 3; a semiweekly depositor's Form 945-A is guarded. Part 7 done 2026-12-27: Form 941 Part 2
+  line 16 and Form 944 Part 2 line 13 for a monthly schedule depositor (the months must total line 12 or line 9);
+  Schedule B (Form 941) and Form 945-A for a semiweekly depositor are guarded.)
 - [ ] 13.23 What 13.11 guards or takes as stated: generation-skipping transfer tax (Form 709 Schedule D, Form 706
   Schedule R), QTIP and QDOT elections and terminable interests, the section 529 5-year election, sections 2701-2702
   and 2032A valuations, nonresident donors and decedents (Form 706-NA), the Worksheet for Schedule B column (c) and
@@ -825,6 +828,13 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Forms 941 and 944 Part 2, 13.22 part 7):** f941_part2 / f944_part2 with the monthly
+  liability checked against line 12 or line 9; two guards for the semiweekly records; two tests and one hand-worked
+  case.
+  Gate: 1,252 tests, bench 392/392 (79 source-proven, 313 hand-worked), 154 rules, 719 authorities, 426 snapshots.
+- **2026-12-27 (Form 945, 13.22 part 6):** fed.f945.return with the 2024-2026 Form 945 and instructions stored
+  and quoted; four tests and one hand-worked case.
+  Gate: 1,252 tests, bench 392/392 (79 source-proven, 313 hand-worked), 154 rules, 719 authorities, 426 snapshots.
 - **2026-12-27 (successor employer, 13.22 part 5):** `irontax payroll` takes predecessor_wages; the Form 940
   instructions' records quote the successor rules and example for 2024-2026; one test and one source-proven case.
   Gate: 1,244 tests, bench 390/390 (79 source-proven, 311 hand-worked), 150 rules, 713 authorities, 420 snapshots.
