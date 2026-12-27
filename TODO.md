@@ -383,7 +383,12 @@ Global acceptance rules (apply to every task):
   information returns. Kept current by `irontax capabilities`
   (`knowledge/coverage/federal.json`, checked by `irontax rules validate`: every rule and guard must be mapped and
   every name must exist; the capability matrix renders it with each item's years)
-- [ ] 13.10 Employment taxes: Forms 941, 940 and 944, Schedule H household employers, and W-2/W-3 reconciliation
+- [x] 13.10 Employment taxes: Forms 941, 940 and 944, Schedule H household employers, and W-2/W-3 reconciliation
+  (done 2026-12-26: Forms 941, 944 and 940 resolve as returns from stated lines; `irontax payroll` figures them from
+  each employee's pay by quarter with the year's social security wage base, the $200,000 Additional Medicare Tax
+  withholding threshold and the $7,000 FUTA wage base, the Schedule A (Form 940) credit reduction, the quarterly
+  FUTA liability, Forms W-2 and W-3 and the W-3 reconciliation; a household employer gets Schedule H, carried into
+  Schedule 2 and the 2026 Schedule 3-A; what is not figured is guarded, TODO 13.22)
 - [ ] 13.11 Estate and gift taxes: Form 709 (annual exclusion, lifetime exemption, gift splitting) and Form 706
   (gross estate, deductions, unified credit, portability/DSUE)
 - [ ] 13.12 Exempt organizations: Form 990-T unrelated business income tax and the Form 990-series filing threshold
@@ -416,6 +421,10 @@ Global acceptance rules (apply to every task):
 - [ ] 13.21 Credits that carry forward, with their carryforwards: general business credit (Form 3800), residential
   clean energy credit (Form 5695), prior-year minimum tax credit (Form 8801), adoption credit (Form 8839), mortgage
   interest credit (Form 8396) and the foreign tax credit carryover (Form 1116, with 13.13)
+- [ ] 13.22 What 13.10 guards: Form 941 Part 2 and Schedule B (the deposit schedule and liability record), Form 944
+  Part 2 and Form 945-A, corrections (Forms 941-X and 944-X), Forms 943, 945 and CT-1, the Form 940 line 10
+  worksheet, successor employers and multi-state wage splits, Schedule H Section B, household employees who are
+  family members, and employers in U.S. territories
 - [ ] 13.19 What 13.7 guards: partnership special allocations and section 704(c), changes in partners' or
   shareholders' interests during the year (section 706(d); the S corporation per-day allocation), Schedule K items
   other than Form 1065 lines 1-10, 14a and 18-19 and Form 1120-S lines 1-9 and 16a-16d, worksheet line 1b rentals,
@@ -614,6 +623,11 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (employment taxes, 13.10 done):** Forms 941, 944 and 940 (with Schedule A) as returns of their own,
+  and `irontax payroll`, which takes each employee's pay by quarter and figures the four Forms 941 (or Form 944),
+  Form 940 with the credit reduction and quarterly liability, every W-2 and the W-3, and reconciles the W-3 with the
+  returns; household employers get Schedule H into their Form 1040. Five hand-worked cases; leftovers are TODO 13.22.
+  297/297 benchmark cases; 811 tests pass.
 - **2026-12-26 (multiyear, 3.7 done):** `irontax multiyear` runs consecutive years, carrying the carryovers, K-1 basis
   and suspended losses, depreciable assets and installment sales from each year into the next, refusing any silent
   replacement of carried state. One hand-worked two-year NOL case.

@@ -3201,5 +3201,181 @@
       "f Alternative tax net operating loss deduction"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f941-2025",
+    "citation": "Form 941 for 2025",
+    "title": "Employer's quarterly federal tax return, Part 1 (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f941-2025",
+    "locator": "Part 1 lines 2-15",
+    "verification": "verified",
+    "excerpts": [
+      "2 Wages, tips, and other compensation",
+      "3 Federal income tax withheld from wages, tips, and other compensation",
+      "5a Taxable social security wages",
+      "× 0.124 =",
+      "× 0.029 =",
+      "× 0.009 =",
+      "5e Total social security and Medicare taxes. Add Column 2 from lines 5a, 5b, 5c, and 5d",
+      "6 Total taxes before adjustments. Add lines 3, 5e, and 5f",
+      "10 Total taxes after adjustments. Combine lines 6 through 9",
+      "12 Total taxes after adjustments and nonrefundable credits. Subtract line 11 from line 10",
+      "14 Balance due. If line 12 is more than line 13, enter the difference",
+      "15 Overpayment. If line 13 is more than line 12, enter the difference"
+    ]
+  },
+  {
+    "id": "i941-2025",
+    "citation": "Instructions for Form 941 (2025 revision)",
+    "title": "Social security wage base, Additional Medicare Tax withholding and the line 5 amounts (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i941-2025",
+    "locator": "What's New; Purpose of Form 941; lines 5a-5d, 7 and 12",
+    "verification": "verified",
+    "excerpts": [
+      "The social security tax rate is 6.2% each for the employee and employer. The social security wage base limit is $176,100.",
+      "The Medicare tax rate is 1.45% each for the employee and employer",
+      "You must also withhold Additional Medicare Tax from wages you pay to an employee in excess of $200,000 in a calendar year.",
+      "Stop paying social security tax on and entering an employee's wages on line 5a when the employee's taxable wages and tips reach $176,100 for the year.",
+      "5b. Taxable social security tips. Enter all tips your employees reported to you during the quarter until the Instructions for Form 941 (Rev. 3-2025) total of the tips and taxable wages, including wages reported on line 5a, for an employee reaches",
+      "Unlike social security wages, there is no limit on the amount of wages subject to Medicare tax.",
+      "All wages that are 9 subject to Medicare tax are subject to Additional Medicare Tax withholding if paid in excess of the $200,000 withholding threshold.",
+      "The amount entered on line 12 can’t be less than zero."
+    ]
+  },
+  {
+    "id": "f944-2025",
+    "citation": "Form 944 for 2025",
+    "title": "Employer's annual federal tax return, Part 1 (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f944-2025",
+    "locator": "Part 1 lines 1-12a",
+    "verification": "verified",
+    "excerpts": [
+      "4e Total social security and Medicare taxes. Add Column 2 from lines 4a, 4b, 4c, and 4d",
+      "5 Total taxes before adjustments. Add lines 2 and 4e",
+      "7 Total taxes after adjustments. Combine lines 5 and 6",
+      "9 Total taxes after adjustments and nonrefundable credits. Subtract line 8 from line 7",
+      "11 Balance due. If line 9 is more than line 10, enter the difference",
+      "12a Overpayment. If line 10 is more than line 9, enter the difference"
+    ]
+  },
+  {
+    "id": "f940-2025",
+    "citation": "Form 940 for 2025",
+    "title": "Employer's annual federal unemployment (FUTA) tax return (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f940-2025",
+    "locator": "Parts 2-5 lines 3-17",
+    "verification": "verified",
+    "excerpts": [
+      "5 Total of payments made to each employee in excess of",
+      "6 Subtotal (line 4 + line 5 = line 6)",
+      "7 Total taxable FUTA wages (line 3 – line 6 = line 7)",
+      "8 FUTA tax before adjustments (line 7 x 0.006 = line 8)",
+      "multiply line 7 by 0.054 (line 7 × 0.054 = line 9)",
+      "11 If credit reduction applies, enter the total from Schedule A (Form 940)",
+      "12 Total FUTA tax after adjustments (lines 8 + 9 + 10 + 11 = line 12)",
+      "17 Total tax liability for the year (lines 16a + 16b + 16c + 16d = line 17)"
+    ]
+  },
+  {
+    "id": "i940-2025",
+    "citation": "Instructions for Form 940 (2025)",
+    "title": "The FUTA wage base and the quarterly FUTA liability (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i940-2025",
+    "locator": "Lines 3-5 and 16; How Do You Figure Your FUTA Tax Liability for Each Quarter?",
+    "verification": "verified",
+    "excerpts": [
+      "Only the first $7,000 you paid to each employee in a calendar year, after subtracting any payments exempt from FUTA tax, is subject to FUTA tax.",
+      "Every quarter, you must figure how much of the first $7,000 of each employee’s annual wages you paid during that quarter.",
+      "amount from line 12 onto line 17. Lastly, subtract the sum of lines 16a through 16c from line 17 and enter the result on line 16d.",
+      "However, if you entered an amount on line 9 because all the FUTA taxable wages you paid were excluded from state unemployment tax, skip line 11 and go to line 12.",
+      "To figure your tax liability, add the first $7,000 of each employee’s annual wages you paid during the quarter for FUTA wages paid and multiply that amount by 0.006.",
+      "you must pay FUTA tax at the 6.0% (0.060) rate.",
+      "Tips of $20 or more in a month that your employees reported to you."
+    ]
+  },
+  {
+    "id": "f940sa-2025",
+    "citation": "Schedule A (Form 940) for 2025",
+    "title": "FUTA credit reduction states and rates (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f940sa-2025",
+    "locator": "Instructions for Schedule A: Step 1 and the credit reduction rates",
+    "verification": "verified",
+    "excerpts": [
+      "Credit reduction states for 2025. The credit reduction rate for California is 0.012 (1.2%). The credit reduction rate for the U.S. Virgin Islands is 0.045 (4.5%).",
+      "For each state with a credit reduction rate greater than zero, enter the FUTA taxable wages, multiply by the reduction rate, and enter the credit reduction amount."
+    ]
+  },
+  {
+    "id": "f1040sh-2025",
+    "citation": "Schedule H (Form 1040) 2025",
+    "title": "Household employment taxes (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f1040sh-2025",
+    "locator": "Lines A-C, 1-8, 15-16 and 25-26",
+    "verification": "verified",
+    "excerpts": [
+      "A Did you pay any one household employee cash wages of $2,800 or more in 2025?",
+      "2 Social security tax. Multiply line 1 by 12.4% (0.124)",
+      "4 Medicare tax. Multiply line 3 by 2.9% (0.029)",
+      "6 Additional Medicare Tax withholding. Multiply line 5 by 0.9% (0.009)",
+      "8 Total social security, Medicare, and federal income taxes. Add lines 2, 4, 6, and 7",
+      "C Did you pay total cash wages of $1,000 or more in any calendar quarter of 2024 or 2025 to all household employees?",
+      "16 FUTA tax. Multiply line 15 by 0.6% (0.006)",
+      "26 Add line 16 (or line 24) and line 25",
+      "Include the amount from line 26 above on Schedule 2 (Form 1040), line 9"
+    ]
+  },
+  {
+    "id": "iw2w3-2025",
+    "citation": "General Instructions for Forms W-2 and W-3 (2025)",
+    "title": "Reconciling Forms W-2, W-3 and 941 (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-iw2w3-2025",
+    "locator": "Reconciling Forms W-2, W-3, 941, 943, 944, CT-1, and Schedule H (Form 1040)",
+    "verification": "verified",
+    "excerpts": [
+      "Reconcile the amounts shown in boxes 2, 3, 5, and 7 from all 2025 Forms W-3 with their respective amounts from the 2025 yearly totals from the quarterly Forms 941",
+      "Be sure that the amounts on Form W-3 are the total amounts from Forms W-2.",
+      "Box 4—Social security tax withheld. Show the total employee social security tax (not your share) withheld, including social security tax on tips.",
+      "Enter the total employee Medicare tax (including any Additional Medicare Tax) withheld. Do not include your share.",
+      "The amounts shown on the four quarterly Forms 941 (or annual Forms 943, 944, or Schedule H (Form 1040)), including current-year adjustments, should be approximately twice the amounts shown on Form W-3."
+    ]
+  },
+  {
+    "id": "i1040sh-2025",
+    "citation": "Instructions for Schedule H (Form 1040) (2025)",
+    "title": "Cash wages subject to FUTA tax on Schedule H line 15 (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1040sh-2025",
+    "locator": "Line 15",
+    "verification": "verified",
+    "excerpts": [
+      "Enter the total of cash wages (see Cash wages, earlier) you paid in 2025 to each household employee, including employees paid less than $1,000.",
+      "If you paid any household employee more than $7,000 in 2025, include on line 15 only the first $7,000 of that employee's cash wages."
+    ]
   }
 ]

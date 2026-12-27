@@ -1,0 +1,328 @@
+{
+  "description": "Employment taxes: Forms 941, 944 and 940 with Schedule A (Form 940), Forms W-2 and W-3, and Schedule H, stated by line or figured from employees' pay by `irontax payroll`. Expected values are worked by hand from the forms' own arithmetic and the rates and limits their instructions give; each case names its derivation.",
+  "cases": [
+    {
+      "id": "employment-941-stated-lines-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "return": "941",
+      "facts": {
+        "f941_line2": 60000,
+        "f941_line3": 7000,
+        "f941_line5a": 60000,
+        "f941_line5c": 60000,
+        "f941_line13": 16180
+      },
+      "expect": {
+        "values": {
+          "f941_line5e": 9180,
+          "f941_line6": 16180,
+          "f941_line12": 16180,
+          "f941_line14": 0,
+          "f941_line15": 0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 941 (Rev. March 2025): line 5a 60,000 x 0.124 = 7,440; line 5c 60,000 x 0.029 = 1,740; line 5e 9,180; line 6 = line 3 7,000 + 9,180 = 16,180; lines 10 and 12 16,180 with no adjustments or credit; deposits 16,180, so no balance due (line 14) and no overpayment (line 15)."
+      }
+    },
+    {
+      "id": "employment-940-all-wages-excluded-2024",
+      "category": "routine",
+      "tax_year": 2024,
+      "return": "940",
+      "facts": {
+        "f940_line3": 50000,
+        "f940_line5": 36000,
+        "f940_all_excluded": true,
+        "f940_line11": 126,
+        "f940_line13": 0
+      },
+      "expect": {
+        "values": {
+          "f940_line7": 14000,
+          "f940_line8": 84,
+          "f940_line12": 840,
+          "f940_line14": 840
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 940 (2024): line 6 = 0 + 36,000; line 7 = 50,000 - 36,000 = 14,000; line 8 14,000 x 0.006 = 84; line 9 (all taxable FUTA wages excluded from state unemployment tax) 14,000 x 0.054 = 756; the instructions skip line 11 when line 9 is used, so the stated 126 is not added; line 12 = 84 + 756 = 840; nothing deposited, line 14 840."
+      }
+    },
+    {
+      "id": "employment-payroll-941-two-employees-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "state": "TX",
+      "employees": [
+        {
+          "name": "Ann",
+          "state": "CA",
+          "quarters": [
+            {
+              "wages": 60000,
+              "withholding": 9000
+            },
+            {
+              "wages": 60000,
+              "withholding": 9000
+            },
+            {
+              "wages": 60000,
+              "withholding": 9000
+            },
+            {
+              "wages": 60000,
+              "withholding": 9000
+            }
+          ]
+        },
+        {
+          "name": "Bo",
+          "quarters": [
+            {
+              "wages": 5000,
+              "tips": 1000,
+              "withholding": 300
+            },
+            {
+              "wages": 5000,
+              "tips": 1000,
+              "withholding": 300
+            },
+            {},
+            {}
+          ]
+        }
+      ],
+      "quarter_facts": [
+        {
+          "f941_line13": 0
+        },
+        {
+          "f941_line13": 0
+        },
+        {
+          "f941_line13": 0
+        },
+        {
+          "f941_line13": 0
+        }
+      ],
+      "futa_facts": {
+        "f940_line13": 0
+      },
+      "expect": {
+        "returns": {
+          "941-Q1": {
+            "values": {
+              "f941_line5e": 10098,
+              "f941_line12": 19398
+            }
+          },
+          "941-Q3": {
+            "values": {
+              "f941_line5e": 8696.4,
+              "f941_line12": 17696.4
+            }
+          },
+          "941-Q4": {
+            "values": {
+              "f941_line5e": 2100,
+              "f941_line12": 11100
+            }
+          },
+          "940": {
+            "values": {
+              "f940_line7": 14000,
+              "f940_line8": 84,
+              "f940_line12": 168,
+              "f940_line16d": 84
+            }
+          }
+        },
+        "w2": {
+          "Ann": {
+            "box3": 176100,
+            "box4": 10918.2,
+            "box5": 240000,
+            "box6": 3840
+          },
+          "Bo": {
+            "box3": 10000,
+            "box4": 744,
+            "box7": 2000
+          }
+        },
+        "w3": {
+          "box1": 252000,
+          "box2": 36600,
+          "box3": 186100,
+          "box5": 252000
+        },
+        "reconciliation": {
+          "recon_box2": 0,
+          "recon_box3": 0,
+          "recon_box5": 0,
+          "recon_box7": 0,
+          "recon_taxes": 0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 social security wage base 176,100 (Instructions for Form 941). Ann (CA) is paid 60,000 a quarter: social security wages 60,000, 60,000, 56,100 and 0 (W-2 box 3 176,100; box 4 176,100 x 6.2% = 10,918.20, the maximum the W-2 instructions give); Medicare wages 240,000, of which 40,000 in Q4 is over the 200,000 Additional Medicare Tax withholding threshold (box 6 240,000 x 1.45% = 3,480 + 40,000 x 0.9% = 360 = 3,840). Bo (TX) is paid 5,000 wages and 1,000 tips in each of Q1 and Q2 (box 3 10,000, box 7 2,000, box 4 12,000 x 6.2% = 744). Q1: line 5a 65,000 x 0.124 = 8,060; 5b 1,000 x 0.124 = 124; 5c 66,000 x 0.029 = 1,914; 5e 10,098; withholding 9,300; line 12 19,398. Q3: 5a 56,100 x 0.124 = 6,956.40; 5c 60,000 x 0.029 = 1,740; 5e 8,696.40; + 9,000 = 17,696.40. Q4: 5c 60,000 x 0.029 = 1,740; 5d 40,000 x 0.009 = 360; 5e 2,100; + 9,000 = 11,100. Form 940: the first 7,000 of each employee, 14,000 x 0.006 = 84; Schedule A: California 2025 rate 0.012 x Ann's 7,000 = 84; line 12 168; quarterly liability Q1 13,000 x 0.006 = 78, Q2 1,000 x 0.006 = 6, line 16d 168 - 84 = 84. W-3 box 1 240,000 + 12,000 = 252,000; box 2 36,000 + 600 = 36,600; box 3 186,100; box 5 252,000. Withholding at the statutory rates leaves no line 7 adjustment, so the W-3 reconciles with the four Forms 941."
+      }
+    },
+    {
+      "id": "employment-payroll-944-filed-w3-2026",
+      "category": "complex",
+      "tax_year": 2026,
+      "employer_return": "944",
+      "state": "CA",
+      "employees": [
+        {
+          "name": "Cy",
+          "quarters": [
+            {
+              "wages": 3000.1,
+              "withholding": 200,
+              "ss_withheld": 186.01
+            },
+            {
+              "wages": 3000
+            },
+            {
+              "wages": 3000
+            },
+            {
+              "wages": 3000
+            }
+          ]
+        }
+      ],
+      "annual_facts": {
+        "f944_line10": 1800
+      },
+      "futa_facts": {
+        "f940_line13": 0
+      },
+      "w3": {
+        "box2": 200,
+        "box3": 12000.1,
+        "box4": 744.01,
+        "box5": 12000.1,
+        "box6": 174.0,
+        "box7": 0
+      },
+      "expect": {
+        "returns": {
+          "944": {
+            "values": {
+              "f944_line4e": 1836.01,
+              "f944_line5": 2036.01,
+              "f944_line9": 2036.01,
+              "f944_line11": 236.01
+            }
+          },
+          "940": {
+            "values": {
+              "f940_line7": 7000,
+              "f940_line8": 42,
+              "f940_line12": 147,
+              "f940_line16d": 105
+            }
+          }
+        },
+        "w2": {
+          "Cy": {
+            "box3": 12000.1,
+            "box4": 744.01,
+            "box6": 174
+          }
+        },
+        "reconciliation": {
+          "recon_box2": 0,
+          "recon_box3": 0,
+          "recon_box5": 0,
+          "recon_taxes": 0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 944 (2026): Cy is paid 3,000.10 + 3 x 3,000 = 12,000.10, under the 184,500 wage base. Line 4a 12,000.10 x 0.124 = 1,488.0124, 1,488.01; line 4c 12,000.10 x 0.029 = 348.0029, 348.00; line 4e 1,836.01; line 5 = 200 + 1,836.01 = 2,036.01. Employee share (1,488.01 + 348.00) / 2 = 918.005, 918.01; withheld social security 186.01 + 3 x 186.00 = 744.01 and Medicare 4 x 43.50 = 174.00, 918.01 in all, so the fractions-of-cents adjustment (line 6) is 0 and lines 7 and 9 are 2,036.01; deposits 1,800, balance due 236.01. Form 940: 7,000 x 0.006 = 42; Schedule A California 2026 rate 0.015 x 7,000 = 105; line 12 147; quarterly liability 18.00 + 18.00 + 6.00 (999.90 x 0.006 = 5.9994) = 42, line 16d 147 - 42 = 105. The W-3 as filed (box 4 744.01, box 6 174.00) equals the employee tax with adjustments, 918.01."
+      }
+    },
+    {
+      "id": "employment-household-schedule-h-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "household": true,
+      "employees": [
+        {
+          "name": "Nanny",
+          "quarters": [
+            {
+              "wages": 6000
+            },
+            {
+              "wages": 6000
+            },
+            {
+              "wages": 6000
+            },
+            {
+              "wages": 6000,
+              "withholding": 500
+            }
+          ]
+        },
+        {
+          "name": "Gardener",
+          "quarters": [
+            {
+              "wages": 600
+            },
+            {
+              "wages": 600
+            },
+            {
+              "wages": 600
+            },
+            {
+              "wages": 600
+            }
+          ]
+        }
+      ],
+      "case": {
+        "facts": {
+          "filing_status": "single",
+          "wages": 150000,
+          "federal_withholding": 25000
+        }
+      },
+      "expect": {
+        "returns": {
+          "1040": {
+            "values": {
+              "schedule_h_tax": 4228.4
+            }
+          }
+        },
+        "schedule_h_facts": {
+          "sch_h_ss_wages": 24000,
+          "sch_h_medicare_wages": 24000,
+          "sch_h_withholding": 500,
+          "sch_h_futa_wages": 9400
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Schedule H (2025): the nanny is paid 24,000 cash wages, at least the 2,800 line A amount, so lines 1 and 3 are 24,000; the gardener's 2,400 is under 2,800 and is left off lines 1 and 3. 6,000 + 600 = 6,600 was paid in a calendar quarter, at least 1,000 (line C), so FUTA applies to every household employee (the line 15 instructions include employees paid less than 1,000): line 15 = 7,000 + 2,400 = 9,400. Line 2 24,000 x 0.124 = 2,976; line 4 24,000 x 0.029 = 696; line 7 500; line 8 4,172; line 16 9,400 x 0.006 = 56.40; line 26 4,228.40, to Schedule 2 line 9."
+      }
+    }
+  ]
+}

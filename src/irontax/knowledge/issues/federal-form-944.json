@@ -1,0 +1,24 @@
+{
+  "return": "944",
+  "issues": [
+    {
+      "id": "fed.f944.return",
+      "title": "Employer's annual federal tax return (Form 944)",
+      "trigger": "true",
+      "targets": [
+        "f944_line4e",
+        "f944_line5",
+        "f944_line7",
+        "f944_line9",
+        "f944_line11",
+        "f944_line12a"
+      ],
+      "keywords": [
+        "944",
+        "payroll",
+        "annual"
+      ]
+    }
+  ],
+  "conflicts": []
+}

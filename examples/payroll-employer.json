@@ -1,0 +1,63 @@
+{
+  "tax_year": 2025,
+  "id": "acme",
+  "state": "TX",
+  "employees": [
+    {
+      "name": "Ann",
+      "state": "CA",
+      "quarters": [
+        {
+          "wages": 60000,
+          "withholding": 9000
+        },
+        {
+          "wages": 60000,
+          "withholding": 9000
+        },
+        {
+          "wages": 60000,
+          "withholding": 9000
+        },
+        {
+          "wages": 60000,
+          "withholding": 9000
+        }
+      ]
+    },
+    {
+      "name": "Bo",
+      "quarters": [
+        {
+          "wages": 5000,
+          "tips": 1000,
+          "withholding": 300
+        },
+        {
+          "wages": 5000,
+          "tips": 1000,
+          "withholding": 300
+        },
+        {},
+        {}
+      ]
+    }
+  ],
+  "quarter_facts": [
+    {
+      "f941_line13": 0
+    },
+    {
+      "f941_line13": 0
+    },
+    {
+      "f941_line13": 0
+    },
+    {
+      "f941_line13": 0
+    }
+  ],
+  "futa_facts": {
+    "f940_line13": 0
+  }
+}

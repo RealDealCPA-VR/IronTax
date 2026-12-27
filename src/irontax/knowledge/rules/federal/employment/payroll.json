@@ -1,0 +1,1116 @@
+[
+  {
+    "id": "fed.f941.return",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Employer's quarterly federal tax return (Form 941, Part 1)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f941-2024",
+      "f941-2025",
+      "f941-2026",
+      "i941-2024",
+      "i941-2025",
+      "i941-2026"
+    ],
+    "forms": [
+      "Form 941 Part 1"
+    ],
+    "notes": "Lines 5a-5d column 1 are the quarter's taxable amounts: `irontax payroll` figures them from the employees' pay (the social security wage base and the $200,000 Additional Medicare Tax withholding threshold apply per employee for the year), or a preparer states them. Part 2 (the deposit schedule and record of liability) is reported by guard fed.f941.guard.other.",
+    "inputs": {
+      "f941_line2": {
+        "type": "money",
+        "description": "Form 941 line 2: wages, tips, and other compensation paid in the quarter"
+      },
+      "f941_line3": {
+        "type": "money",
+        "description": "Form 941 line 3: federal income tax withheld from wages, tips, and other compensation"
+      },
+      "f941_line5a": {
+        "type": "money",
+        "description": "Form 941 line 5a column 1: taxable social security wages (each employee's wages and tips together up to the year's wage base)"
+      },
+      "f941_line5b": {
+        "type": "money",
+        "description": "Form 941 line 5b column 1: taxable social security tips",
+        "default": 0,
+        "assumption": "No tips reported by employees"
+      },
+      "f941_line5c": {
+        "type": "money",
+        "description": "Form 941 line 5c column 1: taxable Medicare wages and tips (no wage base)"
+      },
+      "f941_line5d": {
+        "type": "money",
+        "description": "Form 941 line 5d column 1: wages and tips subject to Additional Medicare Tax withholding (each employee's Medicare wages and tips over $200,000 for the year)",
+        "default": 0,
+        "assumption": "No employee paid more than $200,000 of Medicare wages and tips this year"
+      },
+      "f941_line5f": {
+        "type": "money",
+        "description": "Form 941 line 5f: tax due on unreported tips under a section 3121(q) Notice and Demand",
+        "default": 0,
+        "assumption": "No section 3121(q) Notice and Demand"
+      },
+      "f941_line7": {
+        "type": "money",
+        "description": "Form 941 line 7: adjustment for fractions of cents (the employee share actually withheld less the employee share figured on lines 5a-5d)",
+        "default": 0,
+        "assumption": "No fractions-of-cents adjustment"
+      },
+      "f941_line8": {
+        "type": "money",
+        "description": "Form 941 line 8: adjustment for third-party sick pay",
+        "default": 0,
+        "assumption": "No third-party sick pay adjustment"
+      },
+      "f941_line9": {
+        "type": "money",
+        "description": "Form 941 line 9: adjustments for uncollected employee tax on tips and group-term life insurance, as a negative amount",
+        "default": 0,
+        "assumption": "No uncollected tax on tips or group-term life insurance"
+      },
+      "f941_line11": {
+        "type": "money",
+        "description": "Form 941 line 11: qualified small business payroll tax credit for increasing research activities (Form 8974)",
+        "default": 0,
+        "assumption": "No Form 8974 credit"
+      },
+      "f941_line13": {
+        "type": "money",
+        "description": "Form 941 line 13: total deposits for the quarter, including overpayments applied"
+      }
+    },
+    "steps": [
+      {
+        "name": "f941_line5a_tax",
+        "expr": "round_cents(f941_line5a * 0.124)",
+        "line": "Form 941 line 5a column 2",
+        "authority": [
+          "f941-2024",
+          "f941-2025",
+          "f941-2026"
+        ]
+      },
+      {
+        "name": "f941_line5b_tax",
+        "expr": "round_cents(f941_line5b * 0.124)",
+        "line": "Form 941 line 5b column 2",
+        "authority": [
+          "f941-2024",
+          "f941-2025",
+          "f941-2026"
+        ]
+      },
+      {
+        "name": "f941_line5c_tax",
+        "expr": "round_cents(f941_line5c * 0.029)",
+        "line": "Form 941 line 5c column 2",
+        "authority": [
+          "f941-2024",
+          "f941-2025",
+          "f941-2026"
+        ]
+      },
+      {
+        "name": "f941_line5d_tax",
+        "expr": "round_cents(f941_line5d * 0.009)",
+        "line": "Form 941 line 5d column 2",
+        "authority": [
+          "f941-2024",
+          "f941-2025",
+          "f941-2026"
+        ]
+      },
+      {
+        "name": "f941_line5e",
+        "expr": "f941_line5a_tax + f941_line5b_tax + f941_line5c_tax + f941_line5d_tax",
+        "line": "Form 941 line 5e",
+        "authority": [
+          "f941-2024",
+          "f941-2025",
+          "f941-2026"
+        ]
+      },
+      {
+        "name": "f941_employee_share",
+        "expr": "round_cents((f941_line5a_tax + f941_line5b_tax + f941_line5c_tax) / 2) + f941_line5d_tax",
+        "line": "Form 941 lines 5a-5d column 2: the employee share (line 7 is what was withheld less this)",
+        "authority": [
+          "f941-2024",
+          "f941-2025",
+          "f941-2026",
+          "i941-2024",
+          "i941-2025",
+          "i941-2026"
+        ]
+      },
+      {
+        "name": "f941_line6",
+        "expr": "f941_line3 + f941_line5e + f941_line5f",
+        "line": "Form 941 line 6",
+        "authority": [
+          "f941-2024",
+          "f941-2025",
+          "f941-2026"
+        ]
+      },
+      {
+        "name": "f941_line10",
+        "expr": "f941_line6 + f941_line7 + f941_line8 + f941_line9",
+        "line": "Form 941 line 10",
+        "authority": [
+          "f941-2024",
+          "f941-2025",
+          "f941-2026"
+        ]
+      },
+      {
+        "name": "f941_line12",
+        "expr": "max(0, f941_line10 - f941_line11)",
+        "line": "Form 941 line 12",
+        "authority": [
+          "f941-2024",
+          "f941-2025",
+          "f941-2026",
+          "i941-2024",
+          "i941-2025",
+          "i941-2026"
+        ]
+      },
+      {
+        "name": "f941_line14",
+        "expr": "max(0, f941_line12 - f941_line13)",
+        "line": "Form 941 line 14",
+        "authority": [
+          "f941-2024",
+          "f941-2025",
+          "f941-2026"
+        ]
+      },
+      {
+        "name": "f941_line15",
+        "expr": "max(0, f941_line13 - f941_line12)",
+        "line": "Form 941 line 15",
+        "authority": [
+          "f941-2024",
+          "f941-2025",
+          "f941-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "f941_line5e",
+      "f941_employee_share",
+      "f941_line6",
+      "f941_line10",
+      "f941_line12",
+      "f941_line14",
+      "f941_line15"
+    ]
+  },
+  {
+    "id": "fed.f944.return",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Employer's annual federal tax return (Form 944, Part 1)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f944-2024",
+      "f944-2025",
+      "f944-2026",
+      "i941-2024",
+      "i941-2025",
+      "i941-2026"
+    ],
+    "forms": [
+      "Form 944 Part 1"
+    ],
+    "notes": "Form 944 is the annual form for employers the IRS notified to file it; its lines 4a-4d are figured like Form 941 lines 5a-5d for the whole year.",
+    "inputs": {
+      "f944_line1": {
+        "type": "money",
+        "description": "Form 944 line 1: wages, tips, and other compensation for the year"
+      },
+      "f944_line2": {
+        "type": "money",
+        "description": "Form 944 line 2: federal income tax withheld"
+      },
+      "f944_line4a": {
+        "type": "money",
+        "description": "Form 944 line 4a column 1: taxable social security wages"
+      },
+      "f944_line4b": {
+        "type": "money",
+        "description": "Form 944 line 4b column 1: taxable social security tips",
+        "default": 0,
+        "assumption": "No tips reported by employees"
+      },
+      "f944_line4c": {
+        "type": "money",
+        "description": "Form 944 line 4c column 1: taxable Medicare wages and tips"
+      },
+      "f944_line4d": {
+        "type": "money",
+        "description": "Form 944 line 4d column 1: wages and tips subject to Additional Medicare Tax withholding",
+        "default": 0,
+        "assumption": "No employee paid more than $200,000 of Medicare wages and tips this year"
+      },
+      "f944_line6": {
+        "type": "money",
+        "description": "Form 944 line 6: current year's adjustments (fractions of cents, sick pay, tips and group-term life insurance)",
+        "default": 0,
+        "assumption": "No adjustments"
+      },
+      "f944_line8": {
+        "type": "money",
+        "description": "Form 944 line 8: qualified small business payroll tax credit (Form 8974)",
+        "default": 0,
+        "assumption": "No Form 8974 credit"
+      },
+      "f944_line10": {
+        "type": "money",
+        "description": "Form 944 line 10: total deposits for the year, including overpayments applied"
+      }
+    },
+    "steps": [
+      {
+        "name": "f944_line4e",
+        "expr": "round_cents(f944_line4a * 0.124) + round_cents(f944_line4b * 0.124) + round_cents(f944_line4c * 0.029) + round_cents(f944_line4d * 0.009)",
+        "line": "Form 944 lines 4a-4e column 2",
+        "authority": [
+          "f944-2024",
+          "f944-2025",
+          "f944-2026"
+        ]
+      },
+      {
+        "name": "f944_employee_share",
+        "expr": "round_cents((round_cents(f944_line4a * 0.124) + round_cents(f944_line4b * 0.124) + round_cents(f944_line4c * 0.029)) / 2) + round_cents(f944_line4d * 0.009)",
+        "line": "Form 944 lines 4a-4d column 2: the employee share (the fractions-of-cents part of line 6 is what was withheld less this)",
+        "authority": [
+          "f944-2024",
+          "f944-2025",
+          "f944-2026",
+          "i941-2024",
+          "i941-2025",
+          "i941-2026"
+        ]
+      },
+      {
+        "name": "f944_line5",
+        "expr": "f944_line2 + f944_line4e",
+        "line": "Form 944 line 5",
+        "authority": [
+          "f944-2024",
+          "f944-2025",
+          "f944-2026"
+        ]
+      },
+      {
+        "name": "f944_line7",
+        "expr": "f944_line5 + f944_line6",
+        "line": "Form 944 line 7",
+        "authority": [
+          "f944-2024",
+          "f944-2025",
+          "f944-2026"
+        ]
+      },
+      {
+        "name": "f944_line9",
+        "expr": "max(0, f944_line7 - f944_line8)",
+        "line": "Form 944 line 9",
+        "authority": [
+          "f944-2024",
+          "f944-2025",
+          "f944-2026"
+        ]
+      },
+      {
+        "name": "f944_line11",
+        "expr": "max(0, f944_line9 - f944_line10)",
+        "line": "Form 944 line 11",
+        "authority": [
+          "f944-2024",
+          "f944-2025",
+          "f944-2026"
+        ]
+      },
+      {
+        "name": "f944_line12a",
+        "expr": "max(0, f944_line10 - f944_line9)",
+        "line": "Form 944 line 12a",
+        "authority": [
+          "f944-2024",
+          "f944-2025",
+          "f944-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "f944_line4e",
+      "f944_employee_share",
+      "f944_line5",
+      "f944_line7",
+      "f944_line9",
+      "f944_line11",
+      "f944_line12a"
+    ]
+  },
+  {
+    "id": "fed.f940.return",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Employer's annual federal unemployment (FUTA) tax return (Form 940)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f940-2024",
+      "f940-2025",
+      "f940-2026",
+      "i940-2024",
+      "i940-2025",
+      "i940-2026"
+    ],
+    "forms": [
+      "Form 940 Parts 2-5",
+      "Schedule A (Form 940)"
+    ],
+    "notes": "Line 5 and the quarterly liability are figured per employee from the first $7,000 of FUTA wages; line 11 is the Schedule A credit reduction (fed.f940.schedule_a, for each credit reduction state). `irontax payroll` figures them from the employees' pay. The line 10 worksheet is reported by guard fed.f940.guard.other.",
+    "inputs": {
+      "f940_line3": {
+        "type": "money",
+        "description": "Form 940 line 3: total payments to all employees"
+      },
+      "f940_line4": {
+        "type": "money",
+        "description": "Form 940 line 4: payments exempt from FUTA tax",
+        "default": 0,
+        "assumption": "No payments exempt from FUTA tax"
+      },
+      "f940_line5": {
+        "type": "money",
+        "description": "Form 940 line 5: total of payments made to each employee in excess of $7,000 (after the exempt payments)"
+      },
+      "f940_all_excluded": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The taxable FUTA wages were subject to state unemployment tax",
+        "description": "Form 940 line 9: all of the taxable FUTA wages were excluded from state unemployment tax"
+      },
+      "f940_line11": {
+        "type": "money",
+        "description": "Form 940 line 11: total credit reduction from Schedule A (Form 940)",
+        "default": 0,
+        "assumption": "No wages paid in a credit reduction state"
+      },
+      "f940_line13": {
+        "type": "money",
+        "description": "Form 940 line 13: FUTA tax deposited for the year, including any overpayment applied"
+      },
+      "f940_line16a": {
+        "type": "money",
+        "description": "Form 940 line 16a: FUTA tax liability for the 1st quarter",
+        "default": 0,
+        "assumption": "No first-quarter FUTA liability"
+      },
+      "f940_line16b": {
+        "type": "money",
+        "description": "Form 940 line 16b: FUTA tax liability for the 2nd quarter",
+        "default": 0,
+        "assumption": "No second-quarter FUTA liability"
+      },
+      "f940_line16c": {
+        "type": "money",
+        "description": "Form 940 line 16c: FUTA tax liability for the 3rd quarter",
+        "default": 0,
+        "assumption": "No third-quarter FUTA liability"
+      }
+    },
+    "steps": [
+      {
+        "name": "f940_line6",
+        "expr": "f940_line4 + f940_line5",
+        "line": "Form 940 line 6",
+        "authority": [
+          "f940-2024",
+          "f940-2025",
+          "f940-2026"
+        ]
+      },
+      {
+        "name": "f940_line7",
+        "expr": "f940_line3 - f940_line6",
+        "line": "Form 940 line 7",
+        "authority": [
+          "f940-2024",
+          "f940-2025",
+          "f940-2026"
+        ]
+      },
+      {
+        "name": "f940_line8",
+        "expr": "round_cents(f940_line7 * 0.006)",
+        "line": "Form 940 line 8",
+        "authority": [
+          "f940-2024",
+          "f940-2025",
+          "f940-2026"
+        ]
+      },
+      {
+        "name": "f940_line9",
+        "expr": "round_cents(f940_line7 * 0.054) if f940_all_excluded else 0",
+        "line": "Form 940 line 9",
+        "authority": [
+          "f940-2024",
+          "f940-2025",
+          "f940-2026"
+        ]
+      },
+      {
+        "name": "f940_line11_used",
+        "expr": "0 if f940_all_excluded else f940_line11",
+        "line": "Form 940 line 11 (skipped when line 9 applies)",
+        "authority": [
+          "f940-2024",
+          "f940-2025",
+          "f940-2026",
+          "i940-2024",
+          "i940-2025",
+          "i940-2026"
+        ]
+      },
+      {
+        "name": "f940_line12",
+        "expr": "f940_line8 + f940_line9 + f940_line11_used",
+        "line": "Form 940 line 12",
+        "authority": [
+          "f940-2024",
+          "f940-2025",
+          "f940-2026"
+        ]
+      },
+      {
+        "name": "f940_line14",
+        "expr": "max(0, f940_line12 - f940_line13)",
+        "line": "Form 940 line 14",
+        "authority": [
+          "f940-2024",
+          "f940-2025",
+          "f940-2026"
+        ]
+      },
+      {
+        "name": "f940_line15a",
+        "expr": "max(0, f940_line13 - f940_line12)",
+        "line": "Form 940 line 15a",
+        "authority": [
+          "f940-2024",
+          "f940-2025",
+          "f940-2026"
+        ]
+      },
+      {
+        "name": "f940_line16d",
+        "expr": "f940_line12 - (f940_line16a + f940_line16b + f940_line16c)",
+        "line": "Form 940 line 16d",
+        "authority": [
+          "i940-2024",
+          "i940-2025",
+          "i940-2026"
+        ]
+      },
+      {
+        "name": "f940_line17",
+        "expr": "f940_line16a + f940_line16b + f940_line16c + f940_line16d",
+        "line": "Form 940 line 17",
+        "authority": [
+          "f940-2024",
+          "f940-2025",
+          "f940-2026",
+          "i940-2024",
+          "i940-2025",
+          "i940-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "f940_line7",
+      "f940_line8",
+      "f940_line12",
+      "f940_line14",
+      "f940_line15a",
+      "f940_line16d",
+      "f940_line17"
+    ]
+  },
+  {
+    "id": "fed.f940.schedule_a",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Credit reduction for one state (Schedule A (Form 940))",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f940sa-2024",
+      "f940sa-2025",
+      "f940sa-2026"
+    ],
+    "forms": [
+      "Schedule A (Form 940)"
+    ],
+    "notes": "`irontax payroll` runs this for each credit reduction state where it paid FUTA taxable wages and puts the total on Form 940 line 11. The credit reduction states and rates are those printed on the year's Schedule A.",
+    "params": {
+      "credit_reduction_rates": {
+        "authority": [
+          "f940sa-2024",
+          "f940sa-2025",
+          "f940sa-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "CA": 0.009,
+            "NY": 0.009,
+            "VI": 0.042
+          },
+          "2025": {
+            "CA": 0.012,
+            "VI": 0.045
+          },
+          "2026": {
+            "CA": 0.015
+          }
+        }
+      }
+    },
+    "inputs": {
+      "sa_state": {
+        "type": "text",
+        "description": "The postal abbreviation of a credit reduction state"
+      },
+      "sa_futa_wages": {
+        "type": "money",
+        "description": "FUTA taxable wages paid in that state that were subject to its unemployment tax"
+      }
+    },
+    "steps": [
+      {
+        "name": "sa_credit_reduction",
+        "expr": "round_cents(sa_futa_wages * credit_reduction_rates[sa_state])",
+        "line": "Schedule A (Form 940): the state's credit reduction",
+        "authority": [
+          "f940sa-2024",
+          "f940sa-2025",
+          "f940sa-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "sa_credit_reduction"
+    ]
+  },
+  {
+    "id": "fed.f941.guard.other",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Form 941 and 944 items IronTax does not figure",
+    "authorities": [
+      "f941-2024",
+      "f941-2025",
+      "f941-2026",
+      "i941-2024",
+      "i941-2025",
+      "i941-2026"
+    ],
+    "inputs": {
+      "f941_other_situation": {
+        "type": "bool",
+        "default": false,
+        "assumption": "A monthly or annual depositor whose Part 2 the preparer fills in from the payroll records, with no corrections of earlier periods",
+        "description": "Any of: a semiweekly schedule depositor (Schedule B (Form 941)), the monthly record of tax liability in Part 2, corrections of earlier quarters (Form 941-X), employers in U.S. territories, or wages not subject to social security or Medicare tax (line 4)"
+      }
+    },
+    "condition": "f941_other_situation",
+    "provision": "Form 941 Part 2 and Schedule B, Forms 941-X and 944-X, territories and exempt wages",
+    "message": "Form 941 Part 2 (the deposit schedule and tax liability record), Schedule B and corrections are not figured.",
+    "todo": "13.22",
+    "affects": [
+      "f941_line12"
+    ]
+  },
+  {
+    "id": "fed.f940.guard.other",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Form 940 items IronTax does not figure",
+    "authorities": [
+      "f940-2024",
+      "f940-2025",
+      "f940-2026",
+      "i940-2024",
+      "i940-2025",
+      "i940-2026"
+    ],
+    "inputs": {
+      "f940_other_situation": {
+        "type": "bool",
+        "default": false,
+        "assumption": "State unemployment tax paid on time on all FUTA taxable wages, and no predecessor employer wages",
+        "description": "Any of: some taxable FUTA wages excluded from state unemployment tax or state unemployment tax paid late (the line 10 worksheet), a successor employer counting wages paid by a predecessor toward the $7,000, or a multi-state employer whose wages in a state are not all FUTA taxable wages subject to that state's unemployment tax"
+      }
+    },
+    "condition": "f940_other_situation",
+    "provision": "Form 940 line 10 worksheet, successor employers and multi-state wage splits",
+    "message": "The Form 940 line 10 worksheet and successor employer wages are not figured.",
+    "todo": "13.22",
+    "affects": [
+      "f940_line12"
+    ]
+  },
+  {
+    "id": "fed.f941.employee_quarter",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "One employee's pay for a quarter: social security, Medicare, Additional Medicare and FUTA wages",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "i941-2024",
+      "i941-2025",
+      "i941-2026",
+      "i940-2024",
+      "i940-2025",
+      "i940-2026",
+      "iw2w3-2024",
+      "iw2w3-2025",
+      "iw2w3-2026"
+    ],
+    "forms": [
+      "Form 941 lines 5a-5d",
+      "Form 940 lines 3-7",
+      "Form W-2 boxes 3-7"
+    ],
+    "notes": "`irontax payroll` runs this for each employee and quarter in order, carrying the year-to-date amounts, and totals the results onto Forms 941 (or 944), 940 and W-2. Wages fill the social security wage base before tips, as the line 5b instructions say. The employee tax is figured at the statutory rates; the amounts actually withheld can be stated instead.",
+    "params": {
+      "ss_wage_base": {
+        "authority": [
+          "i941-2024",
+          "i941-2025",
+          "i941-2026"
+        ],
+        "by_year": {
+          "2024": 168600,
+          "2025": 176100,
+          "2026": 184500
+        }
+      },
+      "additional_medicare_threshold": {
+        "authority": [
+          "i941-2024",
+          "i941-2025",
+          "i941-2026"
+        ],
+        "by_year": {
+          "2024": 200000,
+          "2025": 200000,
+          "2026": 200000
+        }
+      },
+      "futa_wage_base": {
+        "authority": [
+          "i940-2024",
+          "i940-2025",
+          "i940-2026"
+        ],
+        "by_year": {
+          "2024": 7000,
+          "2025": 7000,
+          "2026": 7000
+        }
+      }
+    },
+    "inputs": {
+      "emp_wages": {
+        "type": "money",
+        "description": "Wages paid to the employee in the quarter that are subject to social security and Medicare tax, before payroll deductions, not including tips"
+      },
+      "emp_tips": {
+        "type": "money",
+        "description": "Tips the employee reported in the quarter"
+      },
+      "emp_ss_ytd": {
+        "type": "money",
+        "description": "The employee's social security wages and tips earlier in the year"
+      },
+      "emp_medicare_ytd": {
+        "type": "money",
+        "description": "The employee's Medicare wages and tips earlier in the year"
+      },
+      "emp_futa_ytd": {
+        "type": "money",
+        "description": "The employee's FUTA wages (after exempt payments) earlier in the year"
+      },
+      "emp_futa_exempt": {
+        "type": "money",
+        "description": "The part of the quarter's wages and tips that is exempt from FUTA tax"
+      }
+    },
+    "steps": [
+      {
+        "name": "emp_ss_room",
+        "expr": "max(0, ss_wage_base - emp_ss_ytd)",
+        "line": "Form 941 line 5a instructions (the wage base)",
+        "authority": [
+          "i941-2024",
+          "i941-2025",
+          "i941-2026"
+        ]
+      },
+      {
+        "name": "emp_ss_wages",
+        "expr": "min(emp_wages, emp_ss_room)",
+        "line": "Form 941 line 5a column 1 (W-2 box 3)",
+        "authority": [
+          "i941-2024",
+          "i941-2025",
+          "i941-2026",
+          "iw2w3-2024",
+          "iw2w3-2025",
+          "iw2w3-2026"
+        ]
+      },
+      {
+        "name": "emp_ss_tips",
+        "expr": "min(emp_tips, emp_ss_room - emp_ss_wages)",
+        "line": "Form 941 line 5b column 1 (W-2 box 7)",
+        "authority": [
+          "i941-2024",
+          "i941-2025",
+          "i941-2026",
+          "iw2w3-2024",
+          "iw2w3-2025",
+          "iw2w3-2026"
+        ]
+      },
+      {
+        "name": "emp_medicare_wages",
+        "expr": "emp_wages + emp_tips",
+        "line": "Form 941 line 5c column 1 (W-2 box 5)",
+        "authority": [
+          "i941-2024",
+          "i941-2025",
+          "i941-2026",
+          "iw2w3-2024",
+          "iw2w3-2025",
+          "iw2w3-2026"
+        ]
+      },
+      {
+        "name": "emp_addl_medicare_wages",
+        "expr": "max(0, emp_medicare_ytd + emp_medicare_wages - additional_medicare_threshold) - max(0, emp_medicare_ytd - additional_medicare_threshold)",
+        "line": "Form 941 line 5d column 1",
+        "authority": [
+          "i941-2024",
+          "i941-2025",
+          "i941-2026"
+        ]
+      },
+      {
+        "name": "emp_futa_wages",
+        "expr": "min(max(0, emp_wages + emp_tips - emp_futa_exempt), max(0, futa_wage_base - emp_futa_ytd))",
+        "line": "Form 940 line 7 (the first $7,000 of each employee's FUTA wages)",
+        "authority": [
+          "i940-2024",
+          "i940-2025",
+          "i940-2026"
+        ]
+      },
+      {
+        "name": "emp_ss_tax",
+        "expr": "round_cents((emp_ss_wages + emp_ss_tips) * 0.062)",
+        "line": "Form W-2 box 4 (employee social security tax)",
+        "authority": [
+          "i941-2024",
+          "i941-2025",
+          "i941-2026",
+          "iw2w3-2024",
+          "iw2w3-2025",
+          "iw2w3-2026"
+        ]
+      },
+      {
+        "name": "emp_medicare_tax",
+        "expr": "round_cents(emp_medicare_wages * 0.0145) + round_cents(emp_addl_medicare_wages * 0.009)",
+        "line": "Form W-2 box 6 (employee Medicare tax, with Additional Medicare Tax)",
+        "authority": [
+          "i941-2024",
+          "i941-2025",
+          "i941-2026",
+          "iw2w3-2024",
+          "iw2w3-2025",
+          "iw2w3-2026",
+          "f941-2024",
+          "f941-2025",
+          "f941-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "emp_ss_wages",
+      "emp_ss_tips",
+      "emp_medicare_wages",
+      "emp_addl_medicare_wages",
+      "emp_futa_wages",
+      "emp_ss_tax",
+      "emp_medicare_tax"
+    ]
+  },
+  {
+    "id": "fed.f941.w3_reconciliation",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Reconciling Form W-3 with the year's Forms 941 (or Form 944)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "iw2w3-2024",
+      "iw2w3-2025",
+      "iw2w3-2026"
+    ],
+    "forms": [
+      "Form W-3 boxes 2-7"
+    ],
+    "notes": "Each difference is the W-3 amount less the year's employment tax return amount; zero means they agree. The employee tax on the returns is half of lines 5a-5c column 2, plus line 5d column 2 (Additional Medicare Tax has no employer share) and the current-year adjustments (lines 7 and 9).",
+    "inputs": {
+      "w3_box2": {
+        "type": "money",
+        "description": "Form W-3 box 2: federal income tax withheld"
+      },
+      "w3_box3": {
+        "type": "money",
+        "description": "Form W-3 box 3: social security wages"
+      },
+      "w3_box4": {
+        "type": "money",
+        "description": "Form W-3 box 4: social security tax withheld"
+      },
+      "w3_box5": {
+        "type": "money",
+        "description": "Form W-3 box 5: Medicare wages and tips"
+      },
+      "w3_box6": {
+        "type": "money",
+        "description": "Form W-3 box 6: Medicare tax withheld"
+      },
+      "w3_box7": {
+        "type": "money",
+        "description": "Form W-3 box 7: social security tips"
+      },
+      "year_withholding": {
+        "type": "money",
+        "description": "The year's federal income tax withheld on Forms 941 line 3 (or Form 944 line 2)"
+      },
+      "year_ss_wages": {
+        "type": "money",
+        "description": "The year's taxable social security wages, Forms 941 line 5a (or Form 944 line 4a)"
+      },
+      "year_ss_tips": {
+        "type": "money",
+        "description": "The year's taxable social security tips, Forms 941 line 5b (or Form 944 line 4b)"
+      },
+      "year_medicare_wages": {
+        "type": "money",
+        "description": "The year's taxable Medicare wages and tips, Forms 941 line 5c (or Form 944 line 4c)"
+      },
+      "year_employee_tax": {
+        "type": "money",
+        "description": "The year's employee social security and Medicare tax on the returns, with the current-year adjustments"
+      }
+    },
+    "steps": [
+      {
+        "name": "recon_box2",
+        "expr": "w3_box2 - year_withholding",
+        "line": "W-3 box 2 less Forms 941 line 3",
+        "authority": [
+          "iw2w3-2024",
+          "iw2w3-2025",
+          "iw2w3-2026"
+        ]
+      },
+      {
+        "name": "recon_box3",
+        "expr": "w3_box3 - year_ss_wages",
+        "line": "W-3 box 3 less Forms 941 line 5a",
+        "authority": [
+          "iw2w3-2024",
+          "iw2w3-2025",
+          "iw2w3-2026"
+        ]
+      },
+      {
+        "name": "recon_box5",
+        "expr": "w3_box5 - year_medicare_wages",
+        "line": "W-3 box 5 less Forms 941 line 5c",
+        "authority": [
+          "iw2w3-2024",
+          "iw2w3-2025",
+          "iw2w3-2026"
+        ]
+      },
+      {
+        "name": "recon_box7",
+        "expr": "w3_box7 - year_ss_tips",
+        "line": "W-3 box 7 less Forms 941 line 5b",
+        "authority": [
+          "iw2w3-2024",
+          "iw2w3-2025",
+          "iw2w3-2026"
+        ]
+      },
+      {
+        "name": "recon_taxes",
+        "expr": "w3_box4 + w3_box6 - year_employee_tax",
+        "line": "W-3 boxes 4 and 6 less the employee share on Forms 941",
+        "authority": [
+          "iw2w3-2024",
+          "iw2w3-2025",
+          "iw2w3-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "recon_box2",
+      "recon_box3",
+      "recon_box5",
+      "recon_box7",
+      "recon_taxes"
+    ]
+  },
+  {
+    "id": "fed.f940.quarter_liability",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "FUTA tax liability for a quarter (Form 940 lines 16a-16c)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "i940-2024",
+      "i940-2025",
+      "i940-2026",
+      "f940-2024",
+      "f940-2025",
+      "f940-2026"
+    ],
+    "forms": [
+      "Form 940 Part 5"
+    ],
+    "notes": "The quarter's FUTA wages (the first $7,000 of each employee's FUTA wages paid in the quarter) times 0.006, or 0.060 when all taxable FUTA wages were excluded from state unemployment tax (line 9). Line 16d is the rest of line 12, so the credit reduction falls in the fourth quarter.",
+    "inputs": {
+      "f940_quarter_futa_wages": {
+        "type": "money",
+        "description": "FUTA wages paid in the quarter (the first $7,000 of each employee's FUTA wages)"
+      },
+      "f940_all_excluded": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The taxable FUTA wages were subject to state unemployment tax",
+        "description": "Form 940 line 9: all of the taxable FUTA wages were excluded from state unemployment tax"
+      }
+    },
+    "steps": [
+      {
+        "name": "f940_quarter_liability",
+        "expr": "round_cents(f940_quarter_futa_wages * (0.060 if f940_all_excluded else 0.006))",
+        "line": "Form 940 lines 16a-16c",
+        "authority": [
+          "i940-2024",
+          "i940-2025",
+          "i940-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "f940_quarter_liability"
+    ]
+  },
+  {
+    "id": "fed.f944.guard.other",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Form 944 items IronTax does not figure",
+    "authorities": [
+      "f941-2024",
+      "f941-2025",
+      "f941-2026",
+      "i941-2024",
+      "i941-2025",
+      "i941-2026"
+    ],
+    "inputs": {
+      "f944_other_situation": {
+        "type": "bool",
+        "default": false,
+        "assumption": "An employer whose Form 944 Part 2 or Form 945-A the preparer fills in from the payroll records, with no corrections of earlier years",
+        "description": "Any of: a liability of $2,500 or more for the year (Part 2 or Form 945-A), corrections of earlier years (Form 944-X), employers in U.S. territories, or wages not subject to social security or Medicare tax (line 3)"
+      }
+    },
+    "condition": "f944_other_situation",
+    "provision": "Form 944 Part 2, Form 945-A, Form 944-X, territories and exempt wages",
+    "message": "Form 944 Part 2 (the monthly tax liability record), Form 945-A and corrections are not figured.",
+    "todo": "13.22",
+    "affects": [
+      "f944_line9"
+    ]
+  }
+]

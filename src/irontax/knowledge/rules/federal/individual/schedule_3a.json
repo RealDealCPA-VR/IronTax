@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.schedule_3a",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Federal public benefit, Schedule 3-A (2026): the refunded part of certain refundable credits (Form 1040 line 32b)",
@@ -47,7 +47,7 @@
       },
       {
         "name": "s3a_line4",
-        "expr": "f8959_line7 + f8959_rrta_tax + f5329_line54a + f5329_line54b + f5329_excess_contribution_tax + (other_taxes_schedule2_line20 if other_taxes > 0 else 0)",
+        "expr": "f8959_line7 + f8959_rrta_tax + f5329_line54a + f5329_line54b + f5329_excess_contribution_tax + schedule_h_tax + (other_taxes_schedule2_line20 if other_taxes > 0 else 0)",
         "line": "Schedule 3-A, line 4 (Schedule 2 line 20: Form 8959 line 12 on line 17b, Form 5329 Parts III-VIII and line 55 on line 18)",
         "authority": [
           "f1040s3a-2026",

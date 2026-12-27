@@ -842,10 +842,10 @@
       "title": "Net operating loss: the year's NOL (Form 172), the NOL deduction (Schedule 1 line 8a) and the NOL carried to the next year",
       "trigger": [
         "schedule_c_net_profit < 0",
-    "form_4797_other_gains < 0",
-    "other_income < 0",
-    "k1_nonpassive_income < 0",
-    "k1_business_losses > 0",
+        "form_4797_other_gains < 0",
+        "other_income < 0",
+        "k1_nonpassive_income < 0",
+        "k1_business_losses > 0",
         "nol_carryover > 0"
       ],
       "targets": [
@@ -860,6 +860,29 @@
         "nol carryover",
         "nol carryforward",
         "80% limitation"
+      ]
+    },
+    {
+      "id": "fed.ind.household_employment",
+      "title": "Household employment taxes (Schedule H): social security, Medicare and FUTA taxes on a household employee's cash wages",
+      "trigger": [
+        "sch_h_ss_wages > 0",
+        "sch_h_medicare_wages > 0",
+        "sch_h_addl_medicare_wages > 0",
+        "sch_h_withholding > 0",
+        "sch_h_futa_wages > 0",
+        "sch_h_section_b"
+      ],
+      "targets": [
+        "schedule_h_tax"
+      ],
+      "keywords": [
+        "household employee",
+        "nanny",
+        "schedule h",
+        "domestic worker",
+        "housekeeper",
+        "caregiver"
       ]
     }
   ],

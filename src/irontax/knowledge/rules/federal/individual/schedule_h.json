@@ -1,0 +1,284 @@
+[
+  {
+    "id": "fed.ind.schedule_h",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Household employment taxes (Schedule H, Parts I-III, Section A)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1040sh-2024",
+      "f1040sh-2025",
+      "f1040sh-2026"
+    ],
+    "forms": [
+      "Schedule H (Form 1040)"
+    ],
+    "notes": "Computed when any Schedule H amount is stated. The cash wages are those of each household employee paid at least the line A amount ($2,700 for 2024, $2,800 for 2025, $3,000 for 2026); FUTA is figured under Section A (one state, contributions paid on time, all FUTA wages taxable for the state). Section B is reported by guard fed.ind.guard.schedule_h_section_b. The total goes to Schedule 2 line 9 (2026: line 17a).",
+    "inputs": {
+      "sch_h_ss_wages": {
+        "type": "money",
+        "description": "Schedule H line 1: total cash wages subject to social security tax (household employees each paid at least the line A amount, up to the wage base)",
+        "default": 0,
+        "assumption": "No household employee paid cash wages of at least the Schedule H line A amount"
+      },
+      "sch_h_medicare_wages": {
+        "type": "money",
+        "description": "Schedule H line 3: total cash wages subject to Medicare tax",
+        "default": 0,
+        "assumption": "No household wages subject to Medicare tax"
+      },
+      "sch_h_addl_medicare_wages": {
+        "type": "money",
+        "description": "Schedule H line 5: total cash wages subject to Additional Medicare Tax withholding (each household employee's wages over $200,000)",
+        "default": 0,
+        "assumption": "No household employee paid more than $200,000"
+      },
+      "sch_h_withholding": {
+        "type": "money",
+        "description": "Schedule H line 7: federal income tax withheld from household employees",
+        "default": 0,
+        "assumption": "No federal income tax withheld from household employees"
+      },
+      "sch_h_futa_wages": {
+        "type": "money",
+        "description": "Schedule H line 15: total cash wages subject to FUTA tax (Section A; up to $7,000 per employee, when $1,000 or more was paid in any calendar quarter)",
+        "default": 0,
+        "assumption": "No household wages subject to FUTA tax"
+      }
+    },
+    "steps": [
+      {
+        "name": "sch_h_line8",
+        "expr": "round_cents(sch_h_ss_wages * 0.124) + round_cents(sch_h_medicare_wages * 0.029) + round_cents(sch_h_addl_medicare_wages * 0.009) + sch_h_withholding",
+        "line": "Schedule H lines 1-8",
+        "authority": [
+          "f1040sh-2024",
+          "f1040sh-2025",
+          "f1040sh-2026"
+        ]
+      },
+      {
+        "name": "sch_h_line16",
+        "expr": "round_cents(sch_h_futa_wages * 0.006)",
+        "line": "Schedule H lines 15-16",
+        "authority": [
+          "f1040sh-2024",
+          "f1040sh-2025",
+          "f1040sh-2026"
+        ]
+      },
+      {
+        "name": "schedule_h_tax",
+        "expr": "sch_h_line8 + sch_h_line16",
+        "line": "Schedule H line 26 (Schedule 2 line 9; 2026: line 17a)",
+        "authority": [
+          "f1040sh-2024",
+          "f1040sh-2025",
+          "f1040sh-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "schedule_h_tax"
+    ]
+  },
+  {
+    "id": "fed.ind.schedule_h_employee",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "One household employee's cash wages on Schedule H",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1040sh-2024",
+      "f1040sh-2025",
+      "f1040sh-2026",
+      "i941-2024",
+      "i941-2025",
+      "i941-2026",
+      "i940-2024",
+      "i940-2025",
+      "i940-2026",
+      "i1040sh-2024",
+      "i1040sh-2025",
+      "i1040sh-2026"
+    ],
+    "forms": [
+      "Schedule H lines A, 1, 3, 5 and 15"
+    ],
+    "notes": "`irontax payroll` with \"household\": true runs this for each household employee and totals the lines. Social security and Medicare taxes apply only to an employee paid at least the line A amount; FUTA applies to the first $7,000 of each employee's cash wages when total cash wages of $1,000 or more were paid in any calendar quarter of this year or last (line C), which the command decides.",
+    "params": {
+      "household_wage_threshold": {
+        "authority": [
+          "f1040sh-2024",
+          "f1040sh-2025",
+          "f1040sh-2026"
+        ],
+        "by_year": {
+          "2024": 2700,
+          "2025": 2800,
+          "2026": 3000
+        }
+      },
+      "hh_ss_wage_base": {
+        "authority": [
+          "i941-2024",
+          "i941-2025",
+          "i941-2026"
+        ],
+        "by_year": {
+          "2024": 168600,
+          "2025": 176100,
+          "2026": 184500
+        }
+      },
+      "hh_additional_medicare_threshold": {
+        "authority": [
+          "i941-2024",
+          "i941-2025",
+          "i941-2026"
+        ],
+        "by_year": {
+          "2024": 200000,
+          "2025": 200000,
+          "2026": 200000
+        }
+      },
+      "hh_futa_wage_base": {
+        "authority": [
+          "i940-2024",
+          "i940-2025",
+          "i940-2026"
+        ],
+        "by_year": {
+          "2024": 7000,
+          "2025": 7000,
+          "2026": 7000
+        }
+      }
+    },
+    "inputs": {
+      "hh_cash_wages": {
+        "type": "money",
+        "description": "Cash wages paid to the household employee in the year"
+      },
+      "hh_futa_applies": {
+        "type": "bool",
+        "description": "Schedule H line C: total cash wages of $1,000 or more were paid to all household employees in a calendar quarter of this year or last"
+      }
+    },
+    "steps": [
+      {
+        "name": "hh_covered",
+        "expr": "hh_cash_wages >= household_wage_threshold",
+        "line": "Schedule H line A",
+        "authority": [
+          "f1040sh-2024",
+          "f1040sh-2025",
+          "f1040sh-2026"
+        ]
+      },
+      {
+        "name": "hh_ss_wages",
+        "expr": "min(hh_cash_wages, hh_ss_wage_base) if hh_covered else 0",
+        "line": "Schedule H line 1",
+        "authority": [
+          "f1040sh-2024",
+          "f1040sh-2025",
+          "f1040sh-2026",
+          "i941-2024",
+          "i941-2025",
+          "i941-2026"
+        ]
+      },
+      {
+        "name": "hh_medicare_wages",
+        "expr": "hh_cash_wages if hh_covered else 0",
+        "line": "Schedule H line 3",
+        "authority": [
+          "f1040sh-2024",
+          "f1040sh-2025",
+          "f1040sh-2026"
+        ]
+      },
+      {
+        "name": "hh_addl_medicare_wages",
+        "expr": "max(0, hh_cash_wages - hh_additional_medicare_threshold) if hh_covered else 0",
+        "line": "Schedule H line 5",
+        "authority": [
+          "f1040sh-2024",
+          "f1040sh-2025",
+          "f1040sh-2026",
+          "i941-2024",
+          "i941-2025",
+          "i941-2026"
+        ]
+      },
+      {
+        "name": "hh_futa_wages",
+        "expr": "min(hh_cash_wages, hh_futa_wage_base) if hh_futa_applies else 0",
+        "line": "Schedule H line 15 (every household employee, including those paid less than the line A amount)",
+        "authority": [
+          "f1040sh-2024",
+          "f1040sh-2025",
+          "f1040sh-2026",
+          "i940-2024",
+          "i940-2025",
+          "i940-2026",
+          "i1040sh-2024",
+          "i1040sh-2025",
+          "i1040sh-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "hh_covered",
+      "hh_ss_wages",
+      "hh_medicare_wages",
+      "hh_addl_medicare_wages",
+      "hh_futa_wages"
+    ]
+  },
+  {
+    "id": "fed.ind.guard.schedule_h_section_b",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Schedule H Section B (FUTA with several states, late contributions or a credit reduction state)",
+    "authorities": [
+      "f1040sh-2024",
+      "f1040sh-2025",
+      "f1040sh-2026"
+    ],
+    "inputs": {
+      "sch_h_section_b": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Schedule H Section A applies: one state, contributions paid on time, all FUTA wages taxable for the state",
+        "description": "Schedule H lines 10-12: any 'No' answer (contributions to more than one state or to a credit reduction state, state contributions paid late, or FUTA wages not all taxable for the state)"
+      }
+    },
+    "condition": "sch_h_section_b",
+    "provision": "Schedule H Part II Section B",
+    "message": "Schedule H Section B (lines 17-24) is not figured.",
+    "todo": "13.22",
+    "affects": [
+      "schedule_h_tax",
+      "total_tax"
+    ]
+  }
+]

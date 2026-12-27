@@ -1,0 +1,25 @@
+{
+  "return": "940",
+  "issues": [
+    {
+      "id": "fed.f940.return",
+      "title": "Employer's annual federal unemployment (FUTA) tax return (Form 940)",
+      "trigger": "true",
+      "targets": [
+        "f940_line7",
+        "f940_line8",
+        "f940_line12",
+        "f940_line14",
+        "f940_line15a",
+        "f940_line16d",
+        "f940_line17"
+      ],
+      "keywords": [
+        "940",
+        "futa",
+        "unemployment"
+      ]
+    }
+  ],
+  "conflicts": []
+}

@@ -326,12 +326,67 @@
           "rules": [
             "fed.ind.form_8959"
           ]
+        },
+        {
+          "form": "Form 941 Part 1 (lines 2-15), from stated lines or from each employee's pay with the social security wage base and the Additional Medicare Tax withholding threshold",
+          "rules": [
+            "fed.f941.return",
+            "fed.f941.employee_quarter"
+          ]
+        },
+        {
+          "form": "Form 944 Part 1 (lines 1-12a)",
+          "rules": [
+            "fed.f944.return"
+          ]
+        },
+        {
+          "form": "Form 940 (lines 3-17) with the Schedule A (Form 940) credit reduction and the quarterly FUTA liability",
+          "rules": [
+            "fed.f940.return",
+            "fed.f940.quarter_liability",
+            "fed.f940.schedule_a"
+          ]
+        },
+        {
+          "form": "Schedule H (Form 1040) Parts I-III, Section A, from stated lines or from each household employee's cash wages",
+          "rules": [
+            "fed.ind.schedule_h",
+            "fed.ind.schedule_h_employee"
+          ]
+        },
+        {
+          "form": "Forms W-2 boxes 1-7 and W-3, and the W-3 reconciliation with Forms 941 or 944",
+          "rules": [
+            "fed.f941.w3_reconciliation"
+          ]
+        }
+      ],
+      "guarded": [
+        {
+          "form": "Form 941 Part 2 and Schedule B, Form 944 Part 2 and Form 945-A, corrections (Forms 941-X and 944-X), territories and exempt wages",
+          "guards": [
+            "fed.f941.guard.other",
+            "fed.f944.guard.other"
+          ]
+        },
+        {
+          "form": "Form 940 line 10 worksheet, successor employers and multi-state wage splits",
+          "guards": [
+            "fed.f940.guard.other"
+          ]
+        },
+        {
+          "form": "Schedule H Section B (several states, late contributions or a credit reduction state)",
+          "guards": [
+            "fed.ind.guard.schedule_h_section_b"
+          ]
         }
       ],
       "out_of_scope": [
         {
-          "form": "Forms 941, 940 and 944, Schedule H household employers, W-2/W-3 reconciliation",
-          "todo": "13.10"
+          "form": "Form 941 Part 2 and Schedule B deposit records, Forms 941-X and 944-X, Form 943, Form 945, Form CT-1, Form 940 line 10 worksheet, Schedule H Section B and household employees who are family members",
+          "todo": "13.22"
         }
       ]
     },

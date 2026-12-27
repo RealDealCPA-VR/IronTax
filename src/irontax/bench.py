@@ -235,9 +235,59 @@ def _run_flowthrough(case: dict, kb: KnowledgeBase) -> dict:
             "inference_calls": 0, "conclusions": sum(len(wp.conclusions) for wp in wps)}
 
 
+def _run_payroll(case: dict, kb: KnowledgeBase) -> dict:
+    """A payroll case (irontax.payroll): expect.returns gives each return's expected values by key ("941-Q1" to
+    "941-Q4", "944", "940", or "1040" for a household employer's Form 1040), and expect.w2 (by employee), expect.w3,
+    expect.reconciliation and expect.schedule_h_facts the figured amounts."""
+    from . import payroll
+    result = payroll.figure({k: v for k, v in case.items() if k not in ("expect", "evidence", "category", "_file")}, kb)
+    exp = case.get("expect", {})
+    tol = D(exp.get("tolerance", 0))
+    checks: list[dict] = []
+    if result["kind"] == "household":
+        wps = {"1040": result["work_product"]} if result["work_product"] is not None else {}
+    else:
+        wps = {("941-Q" + r["form"][-1] if r["form"].startswith("Form 941") else "944"): r["work_product"]
+               for r in result["returns"]}
+        wps["940"] = result["form_940"]["work_product"]
+
+    def amount(name: str, got, want) -> None:
+        checks.append({"type": "value", "name": name, "expected": want, "got": to_jsonable(got),
+                       "ok": got is not None and abs(D(got) - D(want)) <= tol, "certified": False,
+                       "false_certification": False})
+    for key, wanted in exp.get("returns", {}).items():
+        wp = wps.get(key)
+        for name, want in wanted.get("values", {}).items():
+            c = {x.name: x for x in wp.conclusions}.get(name) if wp else None
+            got = c.value if c else (wp.calculation["values"].get(name) if wp else None)
+            ok = got is not None and abs(D(got) - D(want)) <= tol
+            certified = c is not None and c.classification in ("established", "conditional")
+            checks.append({"type": "value", "name": f"{key}:{name}", "expected": want, "got": to_jsonable(got),
+                           "ok": ok, "certified": certified, "false_certification": bool(certified and not ok)})
+    w2s = {w["name"]: w for w in result.get("w2s", [])}
+    for name, boxes in exp.get("w2", {}).items():
+        for box, want in boxes.items():
+            amount(f"W-2 {name}:{box}", (w2s.get(name) or {}).get(box), want)
+    for box, want in exp.get("w3", {}).items():
+        amount(f"W-3:{box}", result.get("w3_figured", {}).get(box), want)
+    for name, want in exp.get("reconciliation", {}).items():
+        amount(f"reconciliation:{name}", result.get("reconciliation", {}).get(name), want)
+    for name, want in exp.get("schedule_h_facts", {}).items():
+        amount(f"schedule_h:{name}", result.get("schedule_h_facts", {}).get(name, 0), want)
+    every = list(wps.values())
+    return {"id": case["id"], "category": case.get("category", ""), "ok": all(c["ok"] for c in checks),
+            "checks": checks, "unexpected_abstentions": [k for wp in every for k in wp.calculation["abstained"]
+                                                         if any(k in w.get("values", {}) for w in exp.get("returns", {}).values())],
+            "authorities": sorted({a["id"] for wp in every for a in wp.authorities}),
+            "validation": [v for wp in every for v in wp.validation], "inference_calls": 0,
+            "conclusions": sum(len(wp.conclusions) for wp in every)}
+
+
 def run_case(case: dict, kb: KnowledgeBase) -> dict:
     if case.get("owners"):
         return _run_flowthrough(case, kb)
+    if case.get("employees"):
+        return _run_payroll(case, kb)
     if case.get("years"):
         return _run_multiyear(case, kb)
     exp = case.get("expect", {})

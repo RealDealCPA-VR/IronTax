@@ -1,0 +1,48 @@
+{
+  "tax_year": 2025,
+  "household": true,
+  "employees": [
+    {
+      "name": "Nanny",
+      "quarters": [
+        {
+          "wages": 6000
+        },
+        {
+          "wages": 6000
+        },
+        {
+          "wages": 6000
+        },
+        {
+          "wages": 6000,
+          "withholding": 500
+        }
+      ]
+    },
+    {
+      "name": "Gardener",
+      "quarters": [
+        {
+          "wages": 600
+        },
+        {
+          "wages": 600
+        },
+        {
+          "wages": 600
+        },
+        {
+          "wages": 600
+        }
+      ]
+    }
+  ],
+  "case": {
+    "facts": {
+      "filing_status": "single",
+      "wages": 150000,
+      "federal_withholding": 25000
+    }
+  }
+}

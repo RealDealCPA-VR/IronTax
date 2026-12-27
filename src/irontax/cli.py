@@ -99,6 +99,21 @@ def cmd_simulate(args) -> int:
     return 0 if all(wp.releasable for wp in wps) and not result["missing"] else 3
 
 
+def cmd_payroll(args) -> int:
+    from . import payroll
+    case = _load_json_arg(args.case)
+    if args.year:
+        case["tax_year"] = args.year
+    result = payroll.figure(case)
+    text, data = payroll.render_markdown(result), payroll.to_dict(result)
+    if args.out:
+        Path(args.out).write_text(json.dumps(data, indent=2, default=str) if args.json else text, encoding="utf-8")
+        print(f"wrote {args.out} ({len(payroll.work_products(result))} returns)")
+    else:
+        _out(data, args.json, text)
+    return 0 if all(wp.releasable for wp in payroll.work_products(result)) and payroll.reconciled(result) else 3
+
+
 def cmd_resolve(args) -> int:
     from .pipeline import resolve
     case = _load_json_arg(args.case)
@@ -411,6 +426,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     sp = add("simulate", cmd_simulate, "partnership or S corporation return with its owners' K-1s and Forms 1040")
     sp.add_argument("case", help='case JSON file: {tax_year, "return": "1065" or "1120S", facts, owners: [...]}')
+    sp.add_argument("--year", type=int)
+    sp.add_argument("--out")
+
+    sp = add("payroll", cmd_payroll, "Forms 941 or 944, 940, W-2 and W-3 from employees' pay (or Schedule H)")
+    sp.add_argument("case", help='case JSON file: {tax_year, employees: [{name, quarters: [...]}], ...}; '
+                                 '"household": true for Schedule H')
     sp.add_argument("--year", type=int)
     sp.add_argument("--out")
 
