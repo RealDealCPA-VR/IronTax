@@ -1631,7 +1631,10 @@
       "$300,000 if married filing separately,",
       "$600,050 if married filing jointly or qualifying surviving spouse, or",
       "$566,700 if head of household.",
-      "more than $900,350, see instructions."
+      "more than $900,350, see instructions.",
+      "8 Alternative minimum tax foreign tax credit (see instructions)",
+      "9 Tentative minimum tax. Subtract line 8 from line 7",
+      "11 AMT. Subtract line 10 from line 9. If zero or less, enter -0-."
     ],
     "verification": "verified"
   },
@@ -4802,14 +4805,22 @@
     "effective_from": "2025-01-01",
     "effective_to": "2025-12-31",
     "source_id": "irs-i8801-2025",
-    "locator": "Lines 2, 4, 11, 21 and 22",
+    "locator": "Lines 2, 4, 11, 21 and 22; Foreign Earned Income Tax Worksheet (line 11)",
     "url": "https://www.irs.gov/pub/irs-prior/i8801--2025.pdf",
     "excerpts": [
       "If your filing status was married filing separately for 2024 and line 4 is more than $875,950 , you must include an additional amount on line 4. If line 4 is $1,142,550 or more, include an additional $66,650 on line 4. Otherwise, include 25% of the excess of the amount on line 4 over $875,950 .",
       "Exclusion items are only the following AMT adjustments and preferences:",
       "If line 21 is zero or less, you don't have a minimum tax credit or a credit carryforward.",
       "Add the amounts from Form 1040, 1040-SR, or 1040-NR, line 16 and Schedule 2 (Form 1040), line 1z. Subtract from the result the total of any credits from Form 1040, 1040-SR, or 1040-NR, line 19 and Schedule 3 (Form 1040), lines 1 through 6z (not including any credit for prior year minimum tax on line 6b or any credit claimed on Form 8912,",
-      "If for 2024 you claimed the foreign earned income exclusion, housing exclusion, or housing deduction on Form 2555, you must use the Foreign Earned Income Tax Worksheet"
+      "If for 2024 you claimed the foreign earned income exclusion, housing exclusion, or housing deduction on Form 2555, you must use the Foreign Earned Income Tax Worksheet",
+      "Foreign Earned Income Tax Worksheet—Line 11",
+      "2a. Enter the amount from your (and your spouse's if filing jointly) 2024 Form 2555, lines 45 and 50",
+      "b. Enter the total amount of any itemized deductions or exclusion items you couldn't claim because they are related to excluded income",
+      "c. Subtract line 2b from line 2a. If zero or less, enter -0-",
+      "3. Add lines 1 and 2c",
+      "All others: If line 3 is $232,600 or less ($116,300 or less if married filing separately for 2024), multiply line 3 by 26% (0.26). Otherwise, multiply line 3 by 28% (0.28) and subtract $4,652 ($2,326 if married filing separately for 2024) from the result.",
+      "5. Tax on the amount on line 2c. If line 2c is $232,600 or less",
+      "6. Subtract line 5 from line 4. Enter the result here and on Form 8801, line 11"
     ],
     "verification": "verified"
   },
@@ -4959,6 +4970,23 @@
       "The amount allocable to you for qualified fuel cell property costs is the lesser of: 1. The amount you paid, or 2. The maximum qualifying cost of the property multiplied by a fraction. The numerator is the amount you paid and the denominator is the total amount paid by you and all other occupants. These rules don't apply to married individuals filing a joint return.",
       "The amount to be allocated is $16,670 ($1,667 x 10 (kilowatt capacity x 2)). The amount of cost allocable to Ava is $10,002 ($16,670 x $12,000/$20,000).",
       "The nameplate capacity must be 0.5 kW or greater to claim the credit and may only be claimed in half kW increments. Multiply the kW capacity by $1,000 and enter the result."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i6251-2025-amtftc",
+    "citation": "Instructions for Form 6251 (2025), line 8",
+    "title": "The AMT foreign tax credit when the foreign tax credit is claimed without Form 1116 (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i6251-2025",
+    "locator": "Line 8—Alternative Minimum Tax Foreign Tax Credit (AMTFTC)",
+    "url": "https://www.irs.gov/pub/irs-pdf/i6251.pdf",
+    "excerpts": [
+      "Figuring the AMTFTC. If you made an election to claim the foreign tax credit on your 2025 tax return without filing Form 1116, your AMTFTC is the same as the foreign tax credit",
+      "on Schedule 3 (Form 1040), line 1. Enter that amount on Form 6251, line 8.",
+      "You will figure the AMTFTC using the same limitation rules that apply to the foreign tax credit for regular tax purposes, but with AMT amounts."
     ],
     "verification": "verified"
   }

@@ -1652,7 +1652,10 @@
       "$545,500 if single,",
       "$306,850 if married filing separately,",
       "$613,700 if married filing jointly or qualifying surviving spouse, or",
-      "$579,600 if head of household."
+      "$579,600 if head of household.",
+      "8 Alternative minimum tax foreign tax credit (see instructions)",
+      "9 Tentative minimum tax. Subtract line 8 from line 7",
+      "11 AMT. Subtract line 10 from line 9. If zero or less, enter -0-."
     ],
     "verification": "verified"
   },
@@ -4575,14 +4578,22 @@
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
     "source_id": "irs-i8801-2026",
-    "locator": "Lines 2, 4, 11, 21 and 22",
+    "locator": "Lines 2, 4, 11, 21 and 22; Foreign Earned Income Tax Worksheet (line 11)",
     "url": "https://www.irs.gov/pub/irs-pdf/i8801.pdf",
     "excerpts": [
       "If your filing status was married filing separately for 2025 and line 4 is more than $900,350, you must include an additional amount on line 4. If line 4 is $1,174,350 or more, include an additional $68,500 on line 4. Otherwise, include 25% of the excess of the amount on line 4 over $900,350.",
       "Exclusion items are only the following AMT adjustments and preferences:",
       "If line 21 is zero or less, you don’t have a minimum tax credit or a credit carryforward.",
       "Add the amounts from Form 1040, 1040-SR, or 1040-NR, line 16 and Schedule 2 (Form 1040), line 1z. Subtract from the result the total of any credits from Form 1040, 1040-SR, or 1040-NR, line 19 and Schedule 3 (Form 1040), lines 1 through 6z (not including any credit for prior year minimum tax on line 6b or any credit claimed on Form 8912,",
-      "If for 2025 you claimed the foreign earned income exclusion, housing exclusion, or housing deduction on Form 2555, you must use the Foreign Earned Income Tax Worksheet"
+      "If for 2025 you claimed the foreign earned income exclusion, housing exclusion, or housing deduction on Form 2555, you must use the Foreign Earned Income Tax Worksheet",
+      "Foreign Earned Income Tax Worksheet—Line 11",
+      "2a. Enter the amount from your (and your spouse's if filing jointly) 2025 Form 2555, lines 45 and 50",
+      "b. Enter the total amount of any itemized deductions or exclusion items you couldn't claim because they are related to excluded income",
+      "c. Subtract line 2b from line 2a. If zero or less, enter -0-",
+      "3. Add lines 1 and 2c",
+      "All others: If line 3 is $239,100 or less ($119,550 or less if married filing separately for 2025), multiply line 3 by 26% (0.26). Otherwise, multiply line 3 by 28% (0.28) and subtract $4,782 ($2,391 if married filing separately for 2025) from the result.",
+      "5. Tax on the amount on line 2c. If line 2c is $239,100 or less",
+      "6. Subtract line 5 from line 4. Enter the result here and on Form 8801, line 11"
     ],
     "verification": "verified"
   },
@@ -4692,5 +4703,23 @@
       "See section 38(c)(6) for special rules that apply to married couples filing separate returns"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i6251-2026-amtftc",
+    "citation": "Instructions for Form 6251 (2026), line 8",
+    "title": "The AMT foreign tax credit when the foreign tax credit is claimed without Form 1116 (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i6251-2026-draft",
+    "locator": "Line 8—Alternative Minimum Tax Foreign Tax Credit (AMTFTC)",
+    "url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf",
+    "excerpts": [
+      "Figuring the AMTFTC. If you made an election to claim the foreign tax credit on your 2026 tax return without filing Form 1116, your AMTFTC is the same as the foreign tax credit",
+      "on Schedule 3 (Form 1040), line 1. Enter that amount on Form 6251, line 8.",
+      "You will figure the AMTFTC using the same limitation rules that apply to the foreign tax credit for regular tax purposes, but with AMT amounts."
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

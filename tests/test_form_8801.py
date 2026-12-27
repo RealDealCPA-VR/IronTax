@@ -71,8 +71,46 @@ def test_part_i_is_asked_only_when_there_is_a_credit(kb):
     assert resolve(case(), kb).calculation["missing_facts"] == []
 
 
+def test_foreign_earned_income_tax_worksheet_after_form_2555_last_year(kb):
+    # Line 10 = 114,300; Form 2555 lines 45 and 50 = 150,000. Worksheet line 3 = 264,300, over 232,600: 28% less
+    # 4,652 = 69,352; line 5 = 26% x 150,000 = 39,000; line 6 = line 11 = 30,352. Line 15 = 30,352 - 30,000 = 352;
+    # line 21 = 31,813 - 352 = 31,461; 7,973 allowed and 23,488 carried.
+    c = case(mtc_prior_amt=31813, mtc_prior_6251_line10=30000, mtc_prior_form_2555=True, mtc_prior_2555_exclusions=150000,
+             **PRIOR)
+    assert values(resolve(c, kb), "minimum_tax_credit", "mtc_carryforward_next_year") == (7973, 23488)
+    # Without Form 2555, line 11 = 26% x 114,300 = 29,718 < 30,000: line 15 = 0, 23,840 carried.
+    c = case(mtc_prior_amt=31813, mtc_prior_6251_line10=30000, **PRIOR)
+    assert values(resolve(c, kb), "minimum_tax_credit", "mtc_carryforward_next_year") == (7973, 23840)
+    # Line 2b: 30,000 lost to excluded income: line 2c = 120,000; line 3 = 234,300: 28% less 4,652 = 60,952;
+    # line 5 = 31,200; line 6 = 29,752 < 30,000, so line 15 = 0 again.
+    c = case(mtc_prior_amt=31813, mtc_prior_6251_line10=30000, mtc_prior_form_2555=True, mtc_prior_2555_exclusions=150000,
+             mtc_prior_2555_unclaimed=30000, **PRIOR)
+    assert values(resolve(c, kb), "minimum_tax_credit", "mtc_carryforward_next_year") == (7973, 23840)
+
+
+ELECTION = {"has_foreign_taxes": True, "ftc_election": True, "ftc_passive_taxes": 250}
+
+
+def test_amt_foreign_tax_credit_with_the_election_is_the_schedule_3_credit(kb):
+    # Form 6251 line 8 = 250 (Schedule 3 line 1, claimed without Form 1116); line 9 = 55,094 - 250 = 54,844;
+    # line 10 = 37,067 - 250 = 36,817; line 11 = 18,027. Total tax 37,067 - 250 + 18,027 = 54,844.
+    wp = resolve(case(amt_iso_adjustment=100000, **ELECTION), kb)
+    assert values(wp, "amt", "total_tax") == (18027, 54844)
+
+
+def test_form_8801_line_23_with_the_amt_foreign_tax_credit(kb):
+    # Line 23 (Form 6251 line 9) = 29,094 - 250 = 28,844; line 22 = 37,067 - 250 = 36,817; credit 7,973.
+    wp = resolve(case(mtc_prior_amt=31813, mtc_prior_6251_line10=37539, **PRIOR, **ELECTION), kb)
+    assert values(wp, "minimum_tax_credit", "mtc_carryforward_next_year", "total_tax") == (7973, 23840, 28844)
+
+
+def test_form_2555_with_a_capital_gain_worksheet_last_year_is_refused(kb):
+    wp = resolve(case(mtc_prior_amt=31813, mtc_prior_6251_line10=37539, mtc_prior_form_2555=True,
+                      **{**PRIOR, "mtc_prior_tax_worksheet": "qdcg", "mtc_prior_ws_line4": 20000, "mtc_prior_ws_line5": 165400}), kb)
+    assert "Form 2555" in str(wp.calculation["abstained"].get("minimum_tax_credit"))
+
+
 @pytest.mark.parametrize("facts, message", [
-    ({"mtc_prior_form_2555": True}, "Form 2555"),
     ({"foreign_tax_credit": 100}, "AMT foreign tax credit"),
 ])
 def test_cases_not_figured_are_refused_by_name(kb, facts, message):

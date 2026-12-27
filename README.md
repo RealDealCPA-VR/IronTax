@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-384%2F384-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-386%2F386-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -32,10 +32,10 @@ can't do something, it says so. It does not guess.
 |---|---|
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
-| Benchmark cases (expected values from outside the engine) | **384 / 384**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **710 / 710**, 0 unverified |
+| Benchmark cases (expected values from outside the engine) | **386 / 386**, false certification **0.0** |
+| Authority excerpts verified against stored sources | **713 / 713**, 0 unverified |
 | Official source snapshots, hash-checked | **420** |
-| Tests | **1,236** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **1,239** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -120,7 +120,7 @@ All three years include:
   an independent IRC §1(h) computation.
 * **Other taxes:** Additional Medicare Tax (Form 8959, wages, self-employment income and RRTA compensation, with the
   withholding reconciliation to line 25c) and the net investment income tax (Form 8960).
-* **Alternative minimum tax:** Form 6251 for 2024–2026, including the 2026 phase-out reset ($500,000 / $1,000,000 at 50%), the married-filing-separately add-back, Part III capital-gain rates reusing the regular-tax worksheets, and the senior deduction add-back; itemizers who give only a total are asked for Schedule A taxes only when AMT is possible.
+* **Alternative minimum tax:** Form 6251 for 2024–2026, including the 2026 phase-out reset ($500,000 / $1,000,000 at 50%), the married-filing-separately add-back, Part III capital-gain rates reusing the regular-tax worksheets, the senior deduction add-back, and the AMT foreign tax credit when the credit is claimed without Form 1116; itemizers who give only a total are asked for Schedule A taxes only when AMT is possible.
 * **Kiddie tax:** Form 8615 for 2024–2026: the child's net unearned income taxed at the parent's rate (with other children's share on line 12b) against the child's own tax, whichever is larger, with qualified dividends and capital gains split by the Line 5 Worksheets and taxed through the Qualified Dividends and Capital Gain Tax Worksheet at each filing status.
 * **Child's interest and dividends on the parent's return:** Form 8814 for 2024–2026, with the child's qualified dividends and capital gain distributions kept at their preferential rates on the parent's Form 1040 lines 3a and 7, the rest on Schedule 1, the 10% tax on line 16, and the amounts carried into the NIIT, the QBI limit and Form 6251.
 * **Form 5329, all parts:** early distributions, the 10% tax on Coverdell, QTP and ABLE distributions, the 6% taxes on excess contributions to IRAs, Roth IRAs, Coverdell ESAs, Archer MSAs, HSAs and ABLE accounts (capped by the year-end value, with last year's excess carried in), excess accumulation, and from 2026 the Trump account taxes (Parts X and XI).
@@ -189,7 +189,8 @@ All three years include:
   child ($5,120 for 2026) is refundable on Form 1040 line 30, and the rest is held to tax with a five-year carryforward
   used oldest first.
 * **Credit for prior year minimum tax (Form 8801, 2024-2026):** last year's AMT less the net minimum tax on exclusion
-  items (Part I, with the Part III capital gain rates and last year's exemption amounts), plus the carryforward, held to
+  items (Part I, with the Part III capital gain rates and last year's exemption amounts, and the Foreign Earned Income Tax
+  Worksheet after a Form 2555 exclusion), plus the carryforward, held to
   this year's regular tax over the tentative minimum tax, with the rest carried forward; rollforward carries the credit
   and this year's AMT.
 * **Foreign tax carryover by year (Schedule B (Form 1116)):** for the passive and general categories, the carryover

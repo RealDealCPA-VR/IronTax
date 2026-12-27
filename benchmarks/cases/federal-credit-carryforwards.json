@@ -401,6 +401,33 @@
         "kind": "worked",
         "derivation": "Instructions for Form 8839 (2025), line 2: when another person also paid expenses for the same child, the $17,280 limit is divided as agreed and your share goes on line 2: 8,000. Line 4 = 8,000; line 5 = 20,000; line 6 = 8,000. Modified AGI 80,000 is not over 259,190, so line 10 = 0 and line 11a = 8,000; line 11b = smaller of 8,000 or 5,000 = 5,000 = line 13 (refundable, Form 1040 line 30). Line 14 = 3,000. Taxable income 80,000 - 15,750 = 64,250; 2025 Tax Table 9,055; line 18 = 3,000. Total tax 9,055 - 3,000 = 6,055 (the refundable 5,000 is a payment, not a reduction of tax)."
       }
+    },
+    {
+      "id": "minimum-tax-credit-after-form-2555-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 200000,
+        "mtc_prior_amt": 31813,
+        "mtc_prior_6251_line10": 30000,
+        "mtc_prior_form_2555": true,
+        "mtc_prior_2555_exclusions": 150000,
+        "mtc_prior_filing_status": "single",
+        "mtc_prior_6251_income": 185400,
+        "mtc_prior_exclusion_items": 14600,
+        "mtc_prior_tax_worksheet": "none"
+      },
+      "expect": {
+        "values": {
+          "minimum_tax_credit": 7973,
+          "mtc_carryforward_next_year": 23488
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8801 (2025) Part I from the 2024 return: line 4 = 185,400 + 14,600 = 200,000; line 10 = 200,000 - 85,700 (2024 single exemption, no phase-out) = 114,300. Instructions for Form 8801 (2025), Foreign Earned Income Tax Worksheet: line 2c = 150,000 (2024 Form 2555 lines 45 and 50); line 3 = 264,300, over 232,600, so line 4 = 264,300 x 28% - 4,652 = 69,352; line 5 = 150,000 x 26% = 39,000; line 6 = 30,352 = Form 8801 line 11. Line 15 = 30,352 - 0 - 30,000 (2024 Form 6251 line 10) = 352. Line 21 = 31,813 - 352 = 31,461. 2025: taxable income 200,000 - 15,750 = 184,250, regular tax by the 2025 single rate schedule: 10% x 11,925 = 1,192.50 + 12% x 36,550 = 4,386 + 22% x 54,875 = 12,072.50 + 24% x 80,900 = 19,416, total 37,067; tentative minimum tax (200,000 - 88,100) x 26% = 29,094; line 25 = 37,067 - 29,094 = 7,973; line 26 = 7,973 allowed; line 27 carryforward = 31,461 - 7,973 = 23,488."
+      }
     }
   ]
 }

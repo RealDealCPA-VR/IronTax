@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_6251",
-    "version": "1.8.0",
+    "version": "1.9.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Alternative minimum tax (Form 6251; Schedule 2 line 2)",
@@ -19,14 +19,17 @@
       "i6251-2026",
       "f8801-2024",
       "f8801-2025",
-      "f8801-2026"
+      "f8801-2026",
+      "i6251-2024-amtftc",
+      "i6251-2025-amtftc",
+      "i6251-2026-amtftc"
     ],
     "forms": [
       "Form 6251, Parts I-III",
       "Exemption Worksheet—Line 5",
       "Schedule 2 (Form 1040), line 2"
     ],
-    "notes": "Line 1 (1b from 2025) is taxable income before the zero floor plus, from 2025, the enhanced deduction for seniors (Form 6251 subtracts Schedule 1-A line 37/43 from Form 1040 line 14; tips, overtime and car loan interest stay deducted). Line 2a adds back the standard deduction or Schedule A line 7 taxes. Lines 2b, 2g, 2i and the rest (lines 2c-3, net) are preparer amounts. Part III reuses the regular tax worksheets' lines (no gains refigured for the AMT). Line 10 is Form 1040 line 16 plus Schedule 2 line 1z less Schedule 3 line 1. When itemized deductions are given only as a total, Schedule A line 7 is asked only if an upper bound (the SALT limit plus Schedule A line 6, and at most twice the total) leaves the tentative minimum tax above line 10. Abstains: an AMT foreign tax credit when line 7 is more than line 10 (otherwise the AMT is zero whatever line 8 is), gains refigured for the AMT, a REMIC residual interest. When a minimum tax credit is available (Form 8801 line 21) or Form 3800 is filed, the upper-bound screen is skipped so that line 9 is exact for Form 8801 line 23.",
+    "notes": "Line 1 (1b from 2025) is taxable income before the zero floor plus, from 2025, the enhanced deduction for seniors (Form 6251 subtracts Schedule 1-A line 37/43 from Form 1040 line 14; tips, overtime and car loan interest stay deducted). Line 2a adds back the standard deduction or Schedule A line 7 taxes. Lines 2b, 2g, 2i and the rest (lines 2c-3, net) are preparer amounts. Part III reuses the regular tax worksheets' lines (no gains refigured for the AMT). Line 10 is Form 1040 line 16 plus Schedule 2 line 1z less Schedule 3 line 1. When itemized deductions are given only as a total, Schedule A line 7 is asked only if an upper bound (the SALT limit plus Schedule A line 6, and at most twice the total) leaves the tentative minimum tax above line 10. Abstains: an AMT foreign tax credit when line 7 is more than line 10 (otherwise the AMT is zero whatever line 8 is), gains refigured for the AMT, a REMIC residual interest. When a minimum tax credit is available (Form 8801 line 21) or Form 3800 is filed, the upper-bound screen is skipped so that line 9 is exact for Form 8801 line 23. Line 8, the AMT foreign tax credit, is figured when the foreign tax credit was claimed without Form 1116 (the same amount as Schedule 3 line 1); a stated credit or a Form 1116 credit is refused when it could change the AMT.",
     "inputs": {
       "amt_atnold": {
         "type": "money",
@@ -77,6 +80,18 @@
         "default": false,
         "assumption": "No REMIC residual interest",
         "description": "You held a residual interest in a REMIC (the line 4 floor at Schedule E line 38, column (c))"
+      },
+      "has_foreign_taxes": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No foreign income taxes paid or carried over (no foreign tax credit figured)",
+        "description": "The taxpayer paid or accrued foreign income taxes (or has a carryover) and the foreign tax credit is to be figured from the Form 1116 facts below (instead of a stated foreign_tax_credit)"
+      },
+      "ftc_election": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Form 1116 is completed (no election to claim the credit without it)",
+        "description": "Elect to claim the credit without Form 1116: all foreign income is passive category income reported on payee statements (Forms 1099-DIV, 1099-INT and similar) and creditable foreign taxes are not more than $300 ($600 married filing jointly)"
       }
     },
     "params": {
@@ -404,7 +419,7 @@
       },
       {
         "name": "amt_supported",
-        "expr": "True if amt_line6 <= 0 or amt_screen else (unsupported('Capital gains refigured for the AMT (Form 6251 Part III) are not implemented') if amt_gains_refigured else (unsupported('A REMIC residual interest (Form 6251 line 4 floor) is not implemented') if amt_remic_residual_interest else (unsupported('Form 6251 line 7 with Form 2555 (the Foreign Earned Income Tax Worksheet for the AMT) is not implemented') if files_form_2555 else (unsupported('Form 6251 line 8: the AMT foreign tax credit is not implemented (line 7 is more than line 10, so it could change the AMT)') if foreign_tax_credit + ftc_credit > 0 and amt_line7 > amt_line10 else True))))",
+        "expr": "True if amt_line6 <= 0 or amt_screen else (unsupported('Capital gains refigured for the AMT (Form 6251 Part III) are not implemented') if amt_gains_refigured else (unsupported('A REMIC residual interest (Form 6251 line 4 floor) is not implemented') if amt_remic_residual_interest else (unsupported('Form 6251 line 7 with Form 2555 (the Foreign Earned Income Tax Worksheet for the AMT) is not implemented') if files_form_2555 else (unsupported('Form 6251 line 8: the AMT foreign tax credit is figured only for a credit claimed without Form 1116 (ftc_election); a stated credit or a Form 1116 credit could change the AMT here because line 7 is more than line 10 (TODO 13.27)') if (foreign_tax_credit > 0 or (ftc_credit > 0 and not amt_ftc_by_election)) and amt_line7 > amt_line10 else True))))",
         "authority": [
           "f6251-2024",
           "f6251-2025",
@@ -516,23 +531,50 @@
         ]
       },
       {
+        "name": "amt_ftc_by_election",
+        "expr": "has_foreign_taxes and ftc_election",
+        "line": "The foreign tax credit was claimed without Form 1116"
+      },
+      {
+        "name": "amt_line8",
+        "expr": "ftc_credit if amt_ftc_by_election else 0",
+        "line": "Line 8: the AMT foreign tax credit (with the election to claim the credit without Form 1116, the Schedule 3 line 1 credit)",
+        "authority": [
+          "f6251-2024",
+          "f6251-2025",
+          "f6251-2026",
+          "i6251-2024-amtftc",
+          "i6251-2025-amtftc",
+          "i6251-2026-amtftc"
+        ]
+      },
+      {
         "name": "amt_line9",
-        "expr": "0 if amt_line6 <= 0 else (unsupported('Form 6251 line 8, the AMT foreign tax credit, is not implemented; Form 8801 line 23 needs line 9 (TODO 13.21)') if foreign_tax_credit + ftc_credit > 0 else (amt_line7 if amt_supported else 0))",
+        "expr": "0 if amt_line6 <= 0 else (unsupported('Form 6251 line 8, the AMT foreign tax credit, is figured only for a credit claimed without Form 1116 (ftc_election); Form 8801 line 23 and Form 3800 need line 9 (TODO 13.27)') if foreign_tax_credit > 0 or (ftc_credit > 0 and not amt_ftc_by_election) else (max(0, amt_line7 - amt_line8) if amt_supported else 0))",
         "line": "Line 9 (tentative minimum tax, for Form 8801 line 23)",
         "authority": [
+          "f6251-2024",
+          "f6251-2025",
+          "f6251-2026",
           "f8801-2024",
           "f8801-2025",
-          "f8801-2026"
+          "f8801-2026",
+          "i6251-2024-amtftc",
+          "i6251-2025-amtftc",
+          "i6251-2026-amtftc"
         ]
       },
       {
         "name": "amt",
-        "expr": "0 if amt_screen or amt_line6 <= 0 else (max(0, amt_line7 - amt_line10) if amt_supported else 0)",
-        "line": "Line 11: Schedule 2, line 2",
+        "expr": "0 if amt_screen or amt_line6 <= 0 else (max(0, amt_line7 - amt_line8 - amt_line10) if amt_supported else 0)",
+        "line": "Lines 9 and 11: Schedule 2, line 2",
         "authority": [
           "f6251-2024",
           "f6251-2025",
-          "f6251-2026"
+          "f6251-2026",
+          "i6251-2024-amtftc",
+          "i6251-2025-amtftc",
+          "i6251-2026-amtftc"
         ]
       }
     ],

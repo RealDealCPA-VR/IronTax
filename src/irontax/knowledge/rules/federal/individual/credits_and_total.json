@@ -4203,7 +4203,7 @@
   },
   {
     "id": "fed.ind.form_8801_part1",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Credit for prior year minimum tax available this year (Form 8801 Parts I and III, lines 1-21)",
@@ -4226,7 +4226,7 @@
     "documentation": [
       "Last year's Form 6251, Form 8801 and tax worksheet (Qualified Dividends and Capital Gain Tax Worksheet or Schedule D Tax Worksheet)"
     ],
-    "notes": "From last year's return only: the net minimum tax on exclusion items (Part I, with Part III when last year's tax used a capital gain worksheet, at last year's exemption amounts and rate brackets), subtracted from last year's AMT, plus last year's carryforward and unallowed electric vehicle credit. A Form 2555 exclusion last year is refused by name.",
+    "notes": "From last year's return only: the net minimum tax on exclusion items (Part I, with Part III when last year's tax used a capital gain worksheet, at last year's exemption amounts and rate brackets), subtracted from last year's AMT, plus last year's carryforward and unallowed electric vehicle credit. After a Form 2555 exclusion last year, line 11 comes from the Foreign Earned Income Tax Worksheet (the tax on line 10 plus the exclusions, less the tax on the exclusions) when last year's tax used no capital gain worksheet; with a capital gain worksheet (Part III with the Form 2555 modifications) it is refused by name.",
     "inputs": {
       "mtc_prior_amt": {
         "type": "money",
@@ -4317,6 +4317,16 @@
       "mtc_prior_6251_line10": {
         "type": "money",
         "description": "Last year's Form 6251 line 10 (Form 8801 line 14). Asked only when Form 8801 line 10 is more than zero"
+      },
+      "mtc_prior_2555_exclusions": {
+        "type": "money",
+        "description": "Last year's Form 2555 lines 45 and 50 (yours and your spouse's if filing jointly): the foreign earned income exclusion and housing exclusion (Foreign Earned Income Tax Worksheet line 2a)"
+      },
+      "mtc_prior_2555_unclaimed": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No deductions or exclusion items were lost to excluded income last year",
+        "description": "The itemized deductions or exclusion items you couldn't claim last year because they are related to excluded income (Foreign Earned Income Tax Worksheet line 2b)"
       }
     },
     "params": {
@@ -4728,9 +4738,35 @@
         ]
       },
       {
+        "name": "mtc_fei_line2c",
+        "expr": "max(0, mtc_prior_2555_exclusions - mtc_prior_2555_unclaimed)",
+        "line": "Foreign Earned Income Tax Worksheet line 2c (Form 2555 lines 45 and 50 less the items lost to excluded income)",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
+        "name": "mtc_fei_line6",
+        "expr": "(round_cents((mtc_line10 + mtc_fei_line2c) * 0.26) if (mtc_line10 + mtc_fei_line2c) <= mtc_rate_break[mtc_mfs_key] else round_cents((mtc_line10 + mtc_fei_line2c) * 0.28 - mtc_rate_subtract[mtc_mfs_key])) - (round_cents(mtc_fei_line2c * 0.26) if mtc_fei_line2c <= mtc_rate_break[mtc_mfs_key] else round_cents(mtc_fei_line2c * 0.28 - mtc_rate_subtract[mtc_mfs_key]))",
+        "line": "Foreign Earned Income Tax Worksheet lines 3-6: the tax on line 10 plus line 2c, less the tax on line 2c",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
         "name": "mtc_line11",
-        "expr": "0 if mtc_line10 <= 0 else (unsupported('Form 8801 line 11 after a Form 2555 exclusion last year (the Foreign Earned Income Tax Worksheet) is not implemented (TODO 13.21)') if mtc_prior_form_2555 else ((round_cents(mtc_line10 * 0.26) if mtc_line10 <= mtc_rate_break[mtc_mfs_key] else round_cents(mtc_line10 * 0.28 - mtc_rate_subtract[mtc_mfs_key])) if mtc_prior_tax_worksheet == 'none' else mtc_line55))",
-        "line": "Line 11",
+        "expr": "0 if mtc_line10 <= 0 else ((mtc_fei_line6 if mtc_prior_tax_worksheet == 'none' else unsupported('Form 8801 Part III after a Form 2555 exclusion last year with a capital gain worksheet (the AMT capital gain excess modifications) is not implemented (TODO 13.27)')) if mtc_prior_form_2555 else ((round_cents(mtc_line10 * 0.26) if mtc_line10 <= mtc_rate_break[mtc_mfs_key] else round_cents(mtc_line10 * 0.28 - mtc_rate_subtract[mtc_mfs_key])) if mtc_prior_tax_worksheet == 'none' else mtc_line55))",
+        "line": "Line 11; after Form 2555 last year, the Foreign Earned Income Tax Worksheet line 6",
         "authority": [
           "f8801-2024",
           "f8801-2025",

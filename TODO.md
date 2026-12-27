@@ -608,7 +608,12 @@ Global acceptance rules (apply to every task):
   and a reissued certificate (held to the original mortgage's scheduled interest times the original rate; in the
   year of the refinance, the part of the year under the original certificate added at its rate). Part 3 done
   2026-12-27: Form 8839 line 2 when another person also paid expenses for the same child: your agreed share of the
-  per-child limit, asked only for the children claimed.)
+  per-child limit, asked only for the children claimed. Part 4 done 2026-12-27: Form 8801 line 11 after a Form 2555
+  exclusion last year, by the Foreign Earned Income Tax Worksheet, when last year's tax used no capital gain
+  worksheet; with a capital gain worksheet (Part III with the AMT capital gain excess modifications) it is still
+  refused by name. Part 5 done 2026-12-27: Form 6251 line 8 when the foreign tax credit is claimed without Form 1116
+  (the AMTFTC is the Schedule 3 line 1 credit), so line 9 feeds Forms 8801 and 3800 and line 11 subtracts it; a
+  stated credit or a Form 1116 credit is still refused when it could change the AMT.)
 - [ ] 13.19 What 13.7 guards: partnership special allocations and section 704(c), changes in partners' or
   shareholders' interests during the year (section 706(d); the S corporation per-day allocation), Schedule K items
   other than Form 1065 lines 1-10, 14a and 18-19 and Form 1120-S lines 1-9 and 16a-16d, worksheet line 1b rentals,
@@ -807,6 +812,14 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (AMT foreign tax credit by election, 13.27 part 5):** fed.ind.form_6251 figures line 8 for the
+  election to claim the foreign tax credit without Form 1116; three Instructions for Form 6251 records (2026 from the
+  draft) and the Form 6251 line 8-11 text; two tests and one hand-worked case.
+  Gate: 1,239 tests, bench 386/386 (77 source-proven, 309 hand-worked), 150 rules, 713 authorities, 420 snapshots.
+- **2026-12-27 (minimum tax credit after Form 2555, 13.27 part 4):** fed.ind.form_8801_part1 figures the Foreign
+  Earned Income Tax Worksheet for line 11; the Instructions for Form 8801 records quote it for 2024-2026; two tests
+  and one hand-worked case.
+  Gate: 1,239 tests, bench 386/386 (77 source-proven, 309 hand-worked), 150 rules, 713 authorities, 420 snapshots.
 - **2026-12-27 (adoption credit, 13.27 part 3):** fed.ind.form_8839 takes the divided per-child limit on line 2
   instead of refusing it; the Instructions for Form 8839 records quote the line 2 text for 2024-2026; two tests and one
   hand-worked case.

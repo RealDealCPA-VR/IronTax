@@ -3138,6 +3138,29 @@
         "kind": "worked",
         "derivation": "Regulations section 1.1367-2(c)(2) and Form 7203 (Instructions, Rev. 12-2022) line 23: the net increase is 6,000 (box 1 income, no decreases). It restores first the loan repaid in the year (note A, reduced 10,000 - 6,000 = 4,000) as far as needed to offset its gain: 4,000, so line 24 = 10,000 = line 18 and the 2,000 repayment is all basis (line 26 = 2,000, line 34 = 0). The remaining 2,000 restores loan B (reduced 3,000). No stock basis is left (line 15 = 0). AGI = 50,000 wages + 6,000 box 1 = 56,000, with no repayment gain."
       }
+    },
+    {
+      "id": "amt-foreign-tax-credit-election-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 200000,
+        "amt_iso_adjustment": 100000,
+        "has_foreign_taxes": true,
+        "ftc_election": true,
+        "ftc_passive_taxes": 250
+      },
+      "expect": {
+        "values": {
+          "amt": 18027,
+          "total_tax": 54844
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 single: taxable income 200,000 - 15,750 = 184,250; regular tax by the 2025 rate schedule 1,192.50 + 4,386 + 12,072.50 + 24% x 80,900 = 19,416, total 37,067. Foreign tax credit by the election without Form 1116 (taxes of 250, not over 300): 250 (Schedule 3 line 1). Form 6251 (2025): line 1 = 184,250, line 2a = 15,750, line 2i = 100,000; line 4 = 300,000; exemption 88,100 (no phase-out under 626,350); line 6 = 211,900; line 7 = 26% x 211,900 = 55,094. Instructions for Form 6251, line 8: with the election, the AMTFTC is the Schedule 3 line 1 credit, 250. Line 9 = 54,844; line 10 = 37,067 - 250 = 36,817; line 11 = 18,027. Total tax 37,067 - 250 + 18,027 = 54,844."
+      }
     }
   ]
 }
