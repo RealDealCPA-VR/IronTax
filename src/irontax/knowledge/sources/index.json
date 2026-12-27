@@ -5572,5 +5572,17 @@
   "text_sha256": "8420ab1beafbd42fd8c26a646b6139a2185ba906c3b99dfe7475a1a096791874",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "usc-26-245-2023",
+  "title": "26 U.S.C. 245, Dividends received from certain foreign corporations (2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/245?link-type=pdf&year=2023",
+  "retrieved": "2026-12-27",
+  "original_sha256": "c741ecf81ffcd3629dcf3462e07b8b7be150c8111c0a5101aef9ca78ef1f012b",
+  "original_bytes": 149819,
+  "file": "usc-26-245-2023.txt",
+  "text_sha256": "9c0b04c3f9460e4c967b8aebc69186654e0664aaa8ea161efd0b73e4ad82efe9",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

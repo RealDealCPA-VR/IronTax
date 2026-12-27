@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.corp.dividends",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Dividends, inclusions and the special deductions before the taxable income limit (Form 1120 Schedule C lines 1-8, 10-14, 16-20 and 23)",
@@ -19,12 +19,13 @@
       "i1120-2026",
       "irc-245a-a",
       "irc-964-e-4",
-      "irc-246a"
+      "irc-246a",
+      "irc-245-a"
     ],
     "forms": [
       "Form 1120 Schedule C lines 1-14, 16-20 and 23"
     ],
-    "notes": "Line 3 covers debt-financed portfolio stock of domestic corporations (and RICs): the 50% or 65% rate times 100% minus the stated average indebtedness percentage, the reduction capped at the stated interest deduction allocable to the dividends (section 246A(a) and (e)). Debt-financed stock of foreign corporations (the section 245(a) limitation) and line 21 (the public utility deduction for preferred dividends paid) are reported by guard fed.corp.guard.other_dividends. The section 250 deduction (line 22) is stated from Form 8993 and limited in rule fed.corp.special_deductions.",
+    "notes": "Line 3 comes from the case's debt_financed_stock list (irontax.debt_financed: per stock, the 50% or 65% rate times 100% minus the average indebtedness percentage, applied to the U.S.-source portion for a foreign corporation, the reduction capped at the allocable interest; sections 245(a)(1) and 246A(a) and (e)), or its columns (a) and (c) are stated by ownership class. Line 21 (the public utility deduction for preferred dividends paid) is reported by guard fed.corp.guard.other_dividends. The section 250 deduction (line 22) is stated from Form 8993 and limited in rule fed.corp.special_deductions.",
     "inputs": {
       "corp_div_less_than_20": {
         "type": "money",
@@ -144,29 +145,21 @@
         "type": "money",
         "default": 0,
         "assumption": "No dividends on debt-financed stock of less-than-20%-owned domestic corporations",
-        "description": "Form 1120 Schedule C line 3, column (a): dividends on debt-financed portfolio stock of less-than-20%-owned domestic corporations or RICs (the 50% deduction, reduced under section 246A)"
-      },
-      "corp_debt_financed_pct_less_than_20": {
-        "type": "number",
-        "description": "The average indebtedness percentage (section 246A(d)) of the less-than-20%-owned debt-financed stock, as a decimal (0.40 for 40%)"
-      },
-      "corp_debt_financed_interest_less_than_20": {
-        "type": "money",
-        "description": "The interest deduction (including any deductible short sale expense) allocable to the less-than-20%-owned debt-financed dividends: the cap on the section 246A reduction"
+        "description": "Form 1120 Schedule C line 3, column (a): dividends on debt-financed portfolio stock of less-than-20%-owned corporations (the 50% deduction reduced under section 246A); from the debt_financed_stock list or stated"
       },
       "corp_div_debt_financed_20_or_more": {
         "type": "money",
         "default": 0,
         "assumption": "No dividends on debt-financed stock of 20%-or-more-owned domestic corporations",
-        "description": "Form 1120 Schedule C line 3, column (a): dividends on debt-financed portfolio stock of 20%-or-more-owned domestic corporations or RICs (the 65% deduction, reduced under section 246A)"
+        "description": "Form 1120 Schedule C line 3, column (a): dividends on debt-financed portfolio stock of 20%-or-more-owned corporations (the 65% deduction reduced under section 246A); from the debt_financed_stock list or stated"
       },
-      "corp_debt_financed_pct_20_or_more": {
-        "type": "number",
-        "description": "The average indebtedness percentage (section 246A(d)) of the 20%-or-more-owned debt-financed stock, as a decimal (0.40 for 40%)"
-      },
-      "corp_debt_financed_interest_20_or_more": {
+      "corp_debt_financed_deduction_less_than_20": {
         "type": "money",
-        "description": "The interest deduction (including any deductible short sale expense) allocable to the 20%-or-more-owned debt-financed dividends: the cap on the section 246A reduction"
+        "description": "Form 1120 Schedule C line 3, column (c), for the less-than-20%-owned debt-financed stock, as figured on the attached statement (the debt_financed_stock list figures it)"
+      },
+      "corp_debt_financed_deduction_20_or_more": {
+        "type": "money",
+        "description": "Form 1120 Schedule C line 3, column (c), for the 20%-or-more-owned debt-financed stock, as figured on the attached statement (the debt_financed_stock list figures it)"
       }
     },
     "steps": [
@@ -202,8 +195,8 @@
       },
       {
         "name": "corp_sch_c_line3c_less_than_20",
-        "expr": "0 if corp_div_debt_financed_less_than_20 == 0 else corp_div_debt_financed_less_than_20 * 0.50 - min(corp_div_debt_financed_less_than_20 * 0.50 * corp_debt_financed_pct_less_than_20, max(0, corp_debt_financed_interest_less_than_20)) + (unsupported('the average indebtedness percentage is a decimal from 0 to 1') if corp_debt_financed_pct_less_than_20 < 0 or corp_debt_financed_pct_less_than_20 > 1 else 0)",
-        "line": "Schedule C line 3, column (c), less-than-20%-owned: 50% x (100% - average indebtedness percentage), the reduction at most the allocable interest",
+        "expr": "0 if corp_div_debt_financed_less_than_20 == 0 else (unsupported('Schedule C line 3, column (c), can not be more than 50% of column (a) or less than zero') if corp_debt_financed_deduction_less_than_20 > corp_div_debt_financed_less_than_20 * 0.50 or corp_debt_financed_deduction_less_than_20 < 0 else corp_debt_financed_deduction_less_than_20)",
+        "line": "Schedule C line 3, column (c), less-than-20%-owned: from the per-stock statement (irontax.debt_financed)",
         "authority": [
           "f1120-2024",
           "f1120-2025",
@@ -211,13 +204,14 @@
           "i1120-2024",
           "i1120-2025",
           "i1120-2026",
-          "irc-246a"
+          "irc-246a",
+          "irc-245-a"
         ]
       },
       {
         "name": "corp_sch_c_line3c_20_or_more",
-        "expr": "0 if corp_div_debt_financed_20_or_more == 0 else corp_div_debt_financed_20_or_more * 0.65 - min(corp_div_debt_financed_20_or_more * 0.65 * corp_debt_financed_pct_20_or_more, max(0, corp_debt_financed_interest_20_or_more)) + (unsupported('the average indebtedness percentage is a decimal from 0 to 1') if corp_debt_financed_pct_20_or_more < 0 or corp_debt_financed_pct_20_or_more > 1 else 0)",
-        "line": "Schedule C line 3, column (c), 20%-or-more-owned: 65% x (100% - average indebtedness percentage), the reduction at most the allocable interest",
+        "expr": "0 if corp_div_debt_financed_20_or_more == 0 else (unsupported('Schedule C line 3, column (c), can not be more than 65% of column (a) or less than zero') if corp_debt_financed_deduction_20_or_more > corp_div_debt_financed_20_or_more * 0.65 or corp_debt_financed_deduction_20_or_more < 0 else corp_debt_financed_deduction_20_or_more)",
+        "line": "Schedule C line 3, column (c), 20%-or-more-owned: from the per-stock statement (irontax.debt_financed)",
         "authority": [
           "f1120-2024",
           "f1120-2025",
@@ -225,7 +219,8 @@
           "i1120-2024",
           "i1120-2025",
           "i1120-2026",
-          "irc-246a"
+          "irc-246a",
+          "irc-245-a"
         ]
       },
       {
@@ -1225,7 +1220,7 @@
   },
   {
     "id": "fed.corp.guard.other_dividends",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -1233,7 +1228,7 @@
       2024,
       2026
     ],
-    "title": "Schedule C line 3 for foreign corporations, or line 21, on Form 1120",
+    "title": "Schedule C line 21 on Form 1120",
     "authorities": [
       "f1120-2024",
       "f1120-2025",
@@ -1243,13 +1238,13 @@
       "corp_has_other_dividends": {
         "type": "bool",
         "default": false,
-        "assumption": "No debt-financed stock of foreign corporations and no amount on Schedule C line 21",
-        "description": "Dividends on debt-financed stock of foreign corporations (Schedule C line 3 with the section 245(a) limitation) or an amount on line 21 (the public utility deduction for preferred dividends paid, section 247)"
+        "assumption": "No amount on Schedule C line 21",
+        "description": "An amount on Schedule C line 21: the deduction of a public utility for dividends paid on its preferred stock (section 247)"
       }
     },
     "condition": "corp_has_other_dividends",
-    "provision": "Schedule C line 3 for foreign corporations (sections 245(a) and 246A) and line 21 (section 247)",
-    "message": "Debt-financed stock of foreign corporations (Schedule C line 3) and Schedule C line 21 are not computed.",
+    "provision": "Schedule C line 21 (section 247)",
+    "message": "Schedule C line 21 (the public utility deduction for preferred dividends paid) is not computed.",
     "todo": "13.17",
     "affects": [
       "corp_line30",

@@ -5927,5 +5927,19 @@
       "In the case of any dividend on debt-financed portfolio stock, there shall be substituted for the percentage which (but for this subsection) would be used in determining the amount of the deduction allowable under section 243 or 245(a) a percentage equal to the product of— (1) 50 percent (65 percent in the case of any dividend from a 20-percent owned corporation as defined in section 243(c)(2)), and (2) 100 percent minus the average indebtedness percentage.",
       "any reduction under this section in the amount allowable as a deduction under section 243 or 245 with respect to any dividend shall not exceed the amount of any interest deduction (including any deductible short sale expense) allocable to such dividend."
     ]
+  },
+  {
+    "id": "irc-245-a",
+    "citation": "26 U.S.C. 245(a)(1)",
+    "title": "The deduction for dividends from 10-percent owned foreign corporations: the section 243 percent of the U.S.-source portion",
+    "type": "statute",
+    "source_id": "usc-26-245-2023",
+    "locator": "Section 245(a)(1)",
+    "verification": "verified",
+    "url": "https://www.govinfo.gov/link/uscode/26/245?link-type=pdf&year=2023",
+    "notes": "Used for every year (U.S. Code, 2023 edition; unchanged through 2026).",
+    "excerpts": [
+      "there shall be allowed as a deduction an amount equal to the percent (specified in section 243 for the taxable year) of the U.S.-source portion of such dividends."
+    ]
   }
 ]

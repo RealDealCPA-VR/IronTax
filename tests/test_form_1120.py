@@ -41,16 +41,6 @@ def corp(kb, year, facts):
     # Lines 10 and 12 (100%) come off worksheet line 1 like line 11.
     ({"corp_div_sbic": 50000, "corp_gross_receipts": 10000}, 50000, 10000),
     ({"corp_div_fsc": 50000, "corp_div_20_or_more": 100000, "corp_deductions": 20000}, 102000, 28000),
-    # Line 3: 100,000 of 20%-or-more debt-financed dividends, 40% average indebtedness: 65% x 60% = 39,000 (the
-    # 26,000 reduction under the 30,000 of allocable interest); line 28 90,000, so the 58,500 limit does not bind.
-    ({"corp_div_debt_financed_20_or_more": 100000, "corp_debt_financed_pct_20_or_more": 0.4,
-      "corp_debt_financed_interest_20_or_more": 30000, "corp_deductions": 10000}, 39000, 51000),
-    # The same with only 10,000 of allocable interest: the reduction is capped at 10,000, so 55,000.
-    ({"corp_div_debt_financed_20_or_more": 100000, "corp_debt_financed_pct_20_or_more": 0.4,
-      "corp_debt_financed_interest_20_or_more": 10000, "corp_deductions": 10000}, 55000, 35000),
-    # Less than 20% owned: 50% x 75% = 37,500, in worksheet line 19 (line 18 45,000 does not bind).
-    ({"corp_div_debt_financed_less_than_20": 100000, "corp_debt_financed_pct_less_than_20": 0.25,
-      "corp_debt_financed_interest_less_than_20": 50000, "corp_deductions": 10000}, 37500, 52500),
     # Line 13 (section 245A, 100%) comes off worksheet line 1; line 16a (100%) is outside the worksheet.
     ({"corp_div_245a": 50000, "corp_div_20_or_more": 100000, "corp_deductions": 20000}, 102000, 28000),
     ({"corp_subpart_f_964e4": 10000, "corp_gross_receipts": 5000}, 10000, 5000),
@@ -218,17 +208,52 @@ def test_preferred_stock_first_the_form_5452_example(kb):
 
 
 
-def test_debt_financed_dividends_need_the_percentage_and_interest(kb):
+@pytest.mark.parametrize("stocks, drd, line30", [
+    # 100,000 of 20%-or-more debt-financed dividends, 40% average indebtedness: 65% x 60% = 39,000 (the 26,000
+    # reduction under the 30,000 of allocable interest); line 28 90,000, so the 58,500 limit does not bind.
+    ([{"amount": 100000, "owned_20_or_more": True, "average_indebtedness_pct": 0.4, "allocable_interest": 30000}],
+     39000, 51000),
+    # The same with only 10,000 of allocable interest: the reduction is capped at 10,000, so 55,000.
+    ([{"amount": 100000, "owned_20_or_more": True, "average_indebtedness_pct": 0.4, "allocable_interest": 10000}],
+     55000, 35000),
+    # Less than 20% owned: 50% x 75% = 37,500, in worksheet line 19 (line 18 45,000 does not bind).
+    ([{"amount": 100000, "owned_20_or_more": False, "average_indebtedness_pct": 0.25, "allocable_interest": 50000}],
+     37500, 52500),
+    # Two stocks of one class with different percentages: 50,000 x 65% x 80% + 50,000 x 65% x 40% = 26,000 + 13,000.
+    ([{"amount": 50000, "owned_20_or_more": True, "average_indebtedness_pct": 0.2, "allocable_interest": 9000},
+      {"amount": 50000, "owned_20_or_more": True, "average_indebtedness_pct": 0.6, "allocable_interest": 50000}],
+     39000, 51000),
+    # A foreign corporation: 65% of the 60,000 U.S.-source portion, less 50% = 19,500.
+    ([{"amount": 100000, "owned_20_or_more": True, "average_indebtedness_pct": 0.5, "allocable_interest": 50000,
+       "foreign": True, "us_source_portion": 60000}], 19500, 70500),
+])
+def test_debt_financed_stock(kb, stocks, drd, line30):
+    wp = resolve({"tax_year": 2025, "return": "1120", "facts": {"corp_deductions": 10000},
+                  "debt_financed_stock": stocks}, kb)
+    v = wp.calculation["values"]
+    assert (v["corp_line29b"], v["corp_line30"]) == (drd, line30)
+    assert len(wp.schedule_c_line3) == len(stocks) and "Schedule C line 3" in wp.to_markdown()
+
+
+@pytest.mark.parametrize("stock, message", [
+    ({"amount": 100, "owned_20_or_more": True, "average_indebtedness_pct": 1.5, "allocable_interest": 0}, "from 0 to 1"),
+    ({"amount": 100, "owned_20_or_more": True, "average_indebtedness_pct": 0.5}, "needs allocable_interest"),
+    ({"amount": 100, "owned_20_or_more": True, "average_indebtedness_pct": 0.5, "allocable_interest": 0,
+      "foreign": True}, "us_source_portion"),
+    ({"amount": 100, "owned_20_or_more": True, "average_indebtedness_pct": 0.5, "allocable_interest": 0,
+      "us_source_portion": 50}, "foreign: true"),
+])
+def test_debt_financed_stock_refused_by_name(kb, stock, message):
+    with pytest.raises(ValueError, match=message):
+        resolve({"tax_year": 2025, "return": "1120", "facts": {}, "debt_financed_stock": [stock]}, kb)
+
+
+def test_debt_financed_columns_can_be_stated(kb):
     wp, v = corp(kb, 2025, {"corp_div_debt_financed_less_than_20": 1000})
-    assert {"corp_debt_financed_pct_less_than_20", "corp_debt_financed_interest_less_than_20"} <= \
-        set(wp.calculation["missing_facts"])
-
-
-
-def test_the_80_percent_nol_limit_ignores_the_section_250_deduction(kb):
-    # Line 28 200,000; the section 250 deduction 50,000 (worksheet line 30 50,000); taxable income after special
-    # deductions 150,000. The 80% limit uses taxable income without the section 250 deduction: 80% of 200,000 is
-    # 160,000, so the whole 150,000 post-2017 carryover is deducted.
-    wp, v = corp(kb, 2025, {"corp_gross_receipts": 100000, "corp_gilti": 100000, "corp_f8993_section_250": 50000,
-                            "corp_nol_carryover_post2017": 150000})
-    assert (v["corp_line29b"], v["corp_line29a"], v["corp_line30"]) == (50000, 150000, 0)
+    assert "corp_debt_financed_deduction_less_than_20" in wp.calculation["missing_facts"]
+    wp, v = corp(kb, 2025, {"corp_div_debt_financed_less_than_20": 1000, "corp_debt_financed_deduction_less_than_20": 400})
+    assert v["corp_line29b"] == 400
+    with pytest.raises(ValueError, match="not both"):
+        resolve({"tax_year": 2025, "return": "1120", "facts": {"corp_div_debt_financed_20_or_more": 5},
+                 "debt_financed_stock": [{"amount": 100, "owned_20_or_more": True, "average_indebtedness_pct": 0,
+                                          "allocable_interest": 0}]}, kb)

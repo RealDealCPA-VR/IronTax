@@ -378,6 +378,44 @@
         "kind": "worked",
         "derivation": "Form 1120 (2025): line 11 500,000; deductions other than contributions 300,000; taxable income before contributions 200,000. Instructions for Form 1120, line 19: with an NOL carryover, the 10% limit is applied using taxable income after the NOL deduction: 200,000 - 50,000 (the pre-2018 carryover, deducted in full) = 150,000; 10% = 15,000 deducted, 15,000 carried over (no NOL carryover remains, so section 170(d)(2)(B) does not reduce it). Line 27 315,000; line 28 185,000; line 29a 50,000 (pre-2018 NOLs, no 80% limit); line 30 135,000; Schedule J line 1a 135,000 x 21% = 28,350."
       }
+    },
+    {
+      "id": "c-corporation-debt-financed-stock-section-246a-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "return": "1120",
+      "facts": {
+        "corp_gross_receipts": 50000,
+        "corp_deductions": 30000
+      },
+      "debt_financed_stock": [
+        {
+          "description": "A Corp (25% owned)",
+          "amount": 80000,
+          "owned_20_or_more": true,
+          "average_indebtedness_pct": 0.5,
+          "allocable_interest": 20000
+        },
+        {
+          "description": "B Corp (5% owned)",
+          "amount": 40000,
+          "owned_20_or_more": false,
+          "average_indebtedness_pct": 0.25,
+          "allocable_interest": 2000
+        }
+      ],
+      "expect": {
+        "values": {
+          "corp_line28": 140000,
+          "corp_line29b": 50000,
+          "corp_line30": 90000,
+          "corp_line31": 18900
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 1120 (2025): line 4 (Schedule C line 23) 80,000 + 40,000 = 120,000; line 11 170,000; line 27 30,000; line 28 140,000. Schedule C line 3 (section 246A(a) and (e)): A Corp 80,000 x 65% = 52,000, reduction 52,000 x 50% = 26,000, capped at the 20,000 allocable interest, so 32,000; B Corp 40,000 x 50% = 20,000, reduction 20,000 x 25% = 5,000, capped at 2,000, so 18,000. Line 3 column (c) 50,000. Line 28 less 50,000 is not a loss, so the Worksheet for Schedule C, Lines 9 and 22 applies: line 3 140,000; line 4 91,000; line 5 32,000 (A Corp); line 8 59,000, zero or more, so 32,000; line 16 80,000; line 17 60,000; line 18 30,000; line 19 18,000 (B Corp); line 21 12,000, zero or more, so 18,000; line 29 50,000. Line 30 140,000 - 50,000 = 90,000; Schedule J line 1a 90,000 x 21% = 18,900."
+      }
     }
   ]
 }

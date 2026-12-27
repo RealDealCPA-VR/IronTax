@@ -58,6 +58,7 @@ class WorkProduct:
     schedule_k1: dict = field(default_factory=dict)
     schedule_e: dict = field(default_factory=dict)
     form_5452: dict = field(default_factory=dict)
+    schedule_c_line3: list = field(default_factory=list)
     owner_k1s: list = field(default_factory=list)
     gift_schedule: dict = field(default_factory=dict)
     unrelated_trades: list = field(default_factory=list)
@@ -88,6 +89,7 @@ class WorkProduct:
             **({"schedule_k1": to_jsonable(self.schedule_k1)} if self.schedule_k1 else {}),
             **({"schedule_e": to_jsonable(self.schedule_e)} if self.schedule_e else {}),
             **({"form_5452": to_jsonable(self.form_5452)} if self.form_5452 else {}),
+            **({"schedule_c_line3": to_jsonable(self.schedule_c_line3)} if self.schedule_c_line3 else {}),
             **({"owner_k1s": to_jsonable(self.owner_k1s)} if self.owner_k1s else {}),
             **({"gift_schedule": to_jsonable(self.gift_schedule)} if self.gift_schedule else {}),
             **({"unrelated_trades": to_jsonable(self.unrelated_trades)} if self.unrelated_trades else {}),
@@ -126,6 +128,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                          "(irontax.flowthrough.simulate)")
     if return_type != "1120" and case.get("distributions"):
         raise ValueError('distributions are for a corporation return: give the case "return": "1120"')
+    if return_type != "1120" and case.get("debt_financed_stock"):
+        raise ValueError('debt_financed_stock is for a corporation return: give the case "return": "1120"')
     if return_type != "709" and (case.get("gifts") or case.get("spouse_gifts") or case.get("split_gifts")):
         raise ValueError('gifts are for a gift tax return: give the case "return": "709"')
     if return_type != "990T" and case.get("unrelated_trades"):
@@ -209,6 +213,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                   "Schedule E Part I rentals that are a trade or business, as included in taxable income",
                   "rentals-and-return-lines")
     distributions = _form_5452(case, year, kb, facts) if case.get("distributions") else {}
+    line3 = _schedule_c_line3(case, facts) if case.get("debt_financed_stock") else []
     gift_schedule = {}
     if case.get("gifts") or case.get("spouse_gifts"):
         from . import gifts
@@ -425,6 +430,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         schedule_k1=_k1_carryforwards(partners),
         schedule_e={k: rentals[k] for k in ("rows", "totals", "form_8582", "not_reported") if rentals.get(k)},
         form_5452=distributions,
+        schedule_c_line3=line3,
         gift_schedule=gift_schedule,
         unrelated_trades=trades.get("rows", []),
         form_8621=pfics.get("rows", []),
@@ -752,6 +758,21 @@ def _nol_first_pass(year: int, kb: KnowledgeBase, facts: dict) -> None:
                                                    "figured without the NOL and QBI deductions (first pass)")
 
 
+def _schedule_c_line3(case: dict, facts: dict) -> list:
+    """Form 1120 Schedule C line 3 from case["debt_financed_stock"] (irontax.debt_financed): columns (a) and (c) by
+    ownership class become facts of rule fed.corp.dividends; the rows are the statement for line 3."""
+    from . import debt_financed
+    for cls in ("less_than_20", "20_or_more"):
+        for name in (f"corp_div_debt_financed_{cls}", f"corp_debt_financed_deduction_{cls}"):
+            if name in facts:
+                raise ValueError(f"state the debt_financed_stock list or {name}, not both")
+    out = debt_financed.prepare(case["debt_financed_stock"])
+    for name, value in out["facts"].items():
+        facts[name] = Fact(value, "computed", f"Schedule C line 3 from {len(out['rows'])} debt-financed stocks "
+                                              "(sections 245(a) and 246A)")
+    return out["rows"]
+
+
 def _form_5452(case: dict, year: int, kb: KnowledgeBase, facts: dict) -> dict:
     """A Form 1120 case's distributions list, split by Pub. 542 into current and accumulated earnings and profits;
     the year's total and the part from accumulated earnings and profits become facts of rule fed.corp.distributions.
@@ -959,6 +980,15 @@ def render_markdown(wp: WorkProduct) -> str:
                          f"{_fmt(r['exclusion'])} | {_fmt(r['charitable'])} | {_fmt(r['taxable'])} |")
         for r in g["not_reported"]:
             lines.append(f"| {r['donee']} | U.S. citizen spouse (not on Schedule A: marital deduction) | {_fmt(r['value'])} | | | | 0 |")
+    if wp.schedule_c_line3:
+        lines += ["", "## Schedule C line 3: debt-financed stock (sections 245(a) and 246A)", "",
+                  "| Stock | Ownership | Dividends | Base (U.S.-source for foreign) | Rate | Average indebtedness | "
+                  "Reduction (capped at interest) | Column (c) |", "|---|---|---|---|---|---|---|---|"]
+        for r in wp.schedule_c_line3:
+            owned = "20% or more" if r["class"] == "20_or_more" else "less than 20%"
+            lines.append(f"| {r['description'] or '-'}{' (foreign)' if r['foreign'] else ''} | {owned} | {_fmt(r['amount'])} | "
+                         f"{_fmt(r['base'])} | {r['rate'] * 100:.0f}% | {r['average_indebtedness_pct'] * 100:.2f}% | "
+                         f"{_fmt(r['reduction'])} | {_fmt(r['deduction'])} |")
     if wp.form_5452:
         lines += ["", "## Form 5452: distributions and earnings and profits", "",
                   "| Date | Amount | From current E&P | From accumulated E&P | Dividend | Nondividend |",
