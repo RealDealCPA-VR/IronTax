@@ -51,8 +51,14 @@ loans repaid in the year, then the other loans in proportion to their reductions
 reductions are prorated by each loan's basis (line 27). Refused by name: a net increase too small to restore two or
 more loans repaid in the year.
 
-Not computed and refused by name: Form 6198 for S corporation shareholders, the
-Regulations section 1.1367-1(g) election, and boxes 10-15, 17 (other than code V) and 16 codes E and F.
+At risk (Form 6198): with all_at_risk false, at_risk gives the simplified computation's line 6 (adjusted basis on the
+first day of the year, figured as the Instructions for Form 1120-S direct), line 7 (increases) and line 9 (decreases,
+including amounts on line 6 not at risk), and prior_at_risk any box 1 loss the at-risk rules disallowed in earlier
+years. Box 1 (after the basis limit, plus that prior loss) is limited to the amount at risk; the rest carries forward.
+As for partnerships, Form 6198 with other boxes or Part III is refused by name.
+
+Not computed and refused by name: the Regulations section 1.1367-1(g) election, and boxes 10-15, 17 (other than code
+V) and 16 codes E and F.
 """
 from __future__ import annotations
 
@@ -65,7 +71,8 @@ MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8
          "box16a", "box16b", "box16c", "box16d", "beginning_stock_basis", "contributions", "wages_from_corporation")
 BOOLS = ("material_participation", "trading_business", "active_participation", "all_at_risk", "officer_services",
          "stock_held_over_one_year", "note_held_over_one_year", "section_1367_1g_election")
-OTHER = ("corporation", "loan", "prior_suspended", "prior_passive", "qbi")
+OTHER = ("corporation", "loan", "prior_suspended", "prior_passive", "qbi", "at_risk", "prior_at_risk")
+AT_RISK = ("adjusted_basis_begin", "increases", "decreases")
 LOAN_KEYS = ("balance_begin", "debt_basis_begin", "advances", "repayment", "formal_note", "held_over_one_year")
 # Form 7203 Part III lines for the loss classes (the boxes that feed them use Schedule K-1 (Form 1120-S) numbers).
 BOXES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3", "short_term": "box7",
@@ -120,6 +127,31 @@ def _restore(cols: list, net: Decimal, what: str) -> None:
     if rest and others:
         for n, v in _pro_rata(others, rest).items():
             cols[n]["line23"] = v
+
+
+def form_6198(k1: dict, a: dict, ordinary: Decimal, what: str) -> dict:
+    """Form 6198 Parts I, II and IV for an S corporation shareholder with amounts not at risk: box 1 (after the basis
+    limit, plus the ordinary loss the at-risk rules disallowed before) against the simplified amount at risk, lines
+    6 + 7 - 9 as the shareholder gives them (Instructions for Form 6198)."""
+    at = k1.get("at_risk")
+    if not isinstance(at, dict) or set(at) - set(AT_RISK) or "adjusted_basis_begin" not in at:
+        raise ValueError(f"{what}: some amounts are not at risk, so give at_risk {{\"adjusted_basis_begin\" (Form 6198 "
+                         f"line 6), \"increases\" (line 7), \"decreases\" (line 9)}}; Part III is not figured ({TODO})")
+    for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box2", "box3"):
+        if a[key]:
+            raise ValueError(f"{what}: Form 6198 with amounts other than box 1 ({key}) is not supported ({TODO})")
+    v = {k: _d(at.get(k, 0)) for k in AT_RISK}
+    if v["increases"] < 0 or v["decreases"] < 0:
+        raise ValueError(f"{what}: at_risk increases and decreases are positive amounts")
+    prior = _d(k1.get("prior_at_risk", 0))
+    if prior < 0:
+        raise ValueError(f"{what}: prior_at_risk is a positive amount")
+    line1 = ordinary - prior
+    line6 = max(Decimal(0), v["adjusted_basis_begin"])
+    line10b = max(Decimal(0), line6 + v["increases"] - v["decreases"])
+    line21 = max(line1, -line10b) if line1 < 0 else line1
+    return {"line1": line1, "line5": line1, "line6": line6, "line7": v["increases"], "line9": v["decreases"],
+            "line10b": line10b, "line20": line10b, "line21": line21, "carryforward": line21 - line1}
 
 
 def form_7203(k1: dict, what: str = "K-1") -> dict:
@@ -252,10 +284,13 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
         for box, same in AS_1065.items():
             a[same] = a7[box]
 
-        def at_risk_rule(net, loss_allowed, k1=k1, what=what):
-            if loss_allowed and not _flag(k1, "all_at_risk", what):
-                raise ValueError(f"{what}: amounts not at risk (Form 6198) for an S corporation shareholder are not "
-                                 f"supported ({TODO})")
+        def at_risk_rule(net, loss_allowed, k1=k1, a=a, what=what):
+            # At risk (section 465, Form 6198): applies to the losses the basis limit allows.
+            if loss_allowed or _d(k1.get("prior_at_risk", 0)):
+                if not _flag(k1, "all_at_risk", what):
+                    return form_6198(k1, a, net["ordinary"], what)
+                if "at_risk" in k1 or k1.get("prior_at_risk"):
+                    raise ValueError(f"{what}: all_at_risk is true, so at_risk and prior_at_risk can't be given")
             return None
         placed = place(t, k1, what, a, w["allowed"], w["wanted"], at_risk_rule)
         if a7["box16d"] and _flag(k1, "officer_services", what) and a7["wages_from_corporation"] < a7["box16d"]:

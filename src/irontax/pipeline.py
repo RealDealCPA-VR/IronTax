@@ -673,7 +673,8 @@ def _k1_carryforwards(partners: dict) -> dict:
                                   "ending_debt_basis": r["ending_debt_basis"],
                                   "ending_loan_balance": r["form_7203"]["line18"] - r["form_7203"]["line19"],
                                   "ending_loans": r["ending_loans"],
-                                  "suspended_by_basis": r["suspended"]}
+                                  "suspended_by_basis": r["suspended"],
+                                  "at_risk_carryforward": r["at_risk_carryforward"]}
                                  for r in partners["s_corporations"]]
     if partners.get("form_8582"):
         f = partners["form_8582"]
@@ -975,11 +976,11 @@ def render_markdown(wp: WorkProduct) -> str:
                          f"{held} | {_fmt(r['at_risk_carryforward'])} |")
         if wp.schedule_k1.get("s_corporations"):
             lines += ["", "| S corporation | Ending stock basis | Ending debt basis | Suspended by basis (Form 7203 "
-                          "column (e)) |", "|---|---|---|---|"]
+                          "column (e)) | At-risk carryforward |", "|---|---|---|---|---|"]
             for r in wp.schedule_k1["s_corporations"]:
                 held = ", ".join(f"{k} {_fmt(v)}" for k, v in r["suspended_by_basis"].items()) or "-"
                 lines.append(f"| {r['corporation']} | {_fmt(r['ending_stock_basis'])} | {_fmt(r['ending_debt_basis'])} "
-                             f"| {held} |")
+                             f"| {held} | {_fmt(r.get('at_risk_carryforward', 0))} |")
         f = wp.schedule_k1.get("form_8582")
         if f:
             lines += ["", f"Form 8582: line 3 {_fmt(f['line3'])}, line 9 {_fmt(f['line9'])}, line 10 {_fmt(f['line10'])}, "

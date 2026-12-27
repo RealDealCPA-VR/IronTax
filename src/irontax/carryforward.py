@@ -182,6 +182,8 @@ def _k1s(summary: dict) -> tuple[list[dict], list[dict]]:
             k1["loan"] = {"balance_begin": r["ending_loan_balance"], "debt_basis_begin": r["ending_debt_basis"]}
         if r["suspended_by_basis"]:
             k1["prior_suspended"] = dict(r["suspended_by_basis"])
+        if r.get("at_risk_carryforward"):
+            k1["prior_at_risk"] = r["at_risk_carryforward"]
         if r["corporation"] in passive:
             k1["prior_passive"] = passive[r["corporation"]]
         s_corps.append(k1)

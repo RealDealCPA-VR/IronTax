@@ -193,3 +193,27 @@ def test_a_gain_over_stock_basis_with_material_participation_is_flagged_when_nii
     assert any(e.get("kind") == "Form 8960 line 5c" for e in wp.escalations)
     case["facts"]["wages"] = 50000   # no NIIT, no flag
     assert not any(e.get("kind") == "Form 8960 line 5c" for e in resolve(case, kb).escalations)
+
+
+
+def test_form_6198_for_a_shareholder(kb):
+    # Stock basis 30,000 allows the whole 20,000 box 1 loss, but 18,000 of it was paid with a nonrecourse loan from
+    # the corporation's other owner (line 9): line 10b is 12,000, so 12,000 is deductible and 8,000 carries forward.
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 80000},
+            "s_corporation_k1s": [k1(beginning_stock_basis=30000, box1=-20000, all_at_risk=False,
+                                     at_risk={"adjusted_basis_begin": 30000, "decreases": 18000})]}
+    wp = resolve(case, kb)
+    assert Decimal(str(values(wp)["agi"])) == 68000
+    from irontax.carryforward import roll_forward
+    nxt = roll_forward(case, kb)["next_year"]
+    assert nxt["s_corporation_k1s"][0]["prior_at_risk"] == 8000
+
+
+def test_form_6198_shareholder_answers_are_checked(kb):
+    for kw, message in (({"at_risk": {"line_15": 1}}, "Part III"),
+                        ({"box4": 10, "at_risk": {"adjusted_basis_begin": 1}}, "other than box 1"),
+                        ({"all_at_risk": True, "prior_at_risk": 5}, "can't be given")):
+        case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 1000},
+                "s_corporation_k1s": [k1(beginning_stock_basis=100, box1=-50, **{"all_at_risk": False, **kw})]}
+        with pytest.raises(ValueError, match=message):
+            resolve(case, kb)
