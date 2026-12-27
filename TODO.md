@@ -540,6 +540,10 @@ Global acceptance rules (apply to every task):
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
+  (Part 1 done 2026-12-27: individual NOLs from tax years before 2018 are deducted in full ahead of the post-2017
+  80% limit (IRC §172(a)(2)(A)), absorbed earliest first by taxable income without the NOL and QBI deductions, and
+  carried on less the part in its 20th year (nol_carryover_pre2018, nol_carryover_pre2018_expiring); the guard now
+  covers carrybacks only.)
 - [ ] 13.21 Credits that carry forward, with their carryforwards: general business credit (Form 3800), residential
   clean energy credit (Form 5695), prior-year minimum tax credit (Form 8801), adoption credit (Form 8839), mortgage
   interest credit (Form 8396) and the foreign tax credit carryover (Form 1116, with 13.13)
@@ -767,6 +771,10 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (pre-2018 individual NOLs, 13.20 part 1):** rules fed.ind.nol_deduction and fed.ind.nol_carryover
+  1.1.0, authority irc-172-pre2018 and the Form 172 earliest-first quote; `irontax rollforward` carries the pre-2018
+  NOL as its own total. Three tests and one hand-worked case.
+  Gate: 1,181 tests, bench 366/366 (77 source-proven, 289 hand-worked), 137 rules, 662 authorities, 387 snapshots.
 - **2026-12-27 (short-term rentals with significant services, 13.16 part 16):** irontax.rentals applies
   exception 1b; the existing i8582 short-term quotes cover it. One hand-worked case.
   Gate: 1,178 tests, bench 365/365 (77 source-proven, 288 hand-worked), 137 rules, 661 authorities, 387 snapshots.

@@ -194,3 +194,38 @@ def test_roll_forward_carries_each_rental_and_its_losses(kb):
          "prior_depreciation_carryover": D("3000")}]
     assert any("Each rental property" in x for x in r["review"])
     assert "Rental property, House" in carryforward.render_markdown(r)
+
+
+def test_a_pre2018_nol_is_deducted_in_full_before_the_80_percent_limit(kb):
+    # 2025, single: 60,000 - 15,750 = 44,250 of taxable income without the NOL. §172(a)(2): the 10,000 pre-2018 NOL in
+    # full, plus the post-2017 NOL up to 80% x (44,250 - 10,000) = 27,400. Deduction 37,400; taxable income 6,850.
+    # The post-2017 NOL left: 50,000 - 27,400 = 22,600; the pre-2018 NOL is used up.
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000, "nol_carryover": 50000,
+                                              "nol_carryover_pre2018": 10000, "amt_atnold": 37400}}, kb)
+    assert values(wp, "nol_deduction", "taxable_income", "nol_carryover_next_year",
+                  "nol_pre2018_carryover_next_year") == (37400, 6850, 22600, 0)
+
+
+def test_a_pre2018_nol_over_taxable_income_carries_on_less_the_expiring_part(kb):
+    # 30,000 - 15,750 = 14,250 absorbs the earliest 14,250 of the 40,000: the 5,000 in its last year is used, and
+    # 40,000 - 14,250 = 25,750 carries to 2026. No post-2017 deduction: 80% x max(0, 14,250 - 40,000) = 0.
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 30000, "nol_carryover": 8000,
+                                        "nol_carryover_pre2018": 40000, "nol_carryover_pre2018_expiring": 5000,
+                                        **F172, "f172_nonbusiness_income": 0}}
+    # AGI 30,000 - 40,000 = (10,000), but Form 172 line 24 adds the NOL deduction back: no new NOL.
+    wp = resolve(case, kb)
+    assert values(wp, "nol_deduction", "taxable_income", "nol_carryover_next_year",
+                  "nol_pre2018_carryover_next_year") == (40000, 0, 8000, 25750)
+    # Had 20,000 been in its last year, 20,000 - 14,250 = 5,750 would drop off: 25,750 - 5,750 = 20,000 carries.
+    case["facts"]["nol_carryover_pre2018_expiring"] = 20000
+    assert values(resolve(case, kb), "nol_pre2018_carryover_next_year") == (20000,)
+    nxt = carryforward.roll_forward(case, kb)
+    assert nxt["next_year"]["facts"]["nol_carryover_pre2018"] == 20000
+    assert nxt["next_year"]["facts"]["nol_carryover"] == 8000
+    assert any("nol_carryover_pre2018_expiring" in r for r in nxt["review"])
+
+
+def test_a_pre2018_expiring_part_over_the_carryover_is_refused(kb):
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 30000, "nol_carryover_pre2018": 1000,
+                                              "nol_carryover_pre2018_expiring": 2000}}, kb)
+    assert "nol_pre2018_carryover_next_year" not in wp.calculation["values"]

@@ -28,6 +28,7 @@ CARRY = {
              ("qbi_loss_carryforward_next_year", "qbi_loss_carryforward"),
              ("reit_ptp_loss_carryforward_next_year", "reit_ptp_loss_carryforward"),
              ("nol_carryover_next_year", "nol_carryover"),
+             ("nol_pre2018_carryover_next_year", "nol_carryover_pre2018"),
              ("form_4562_line13", "f4562_line10")],
     "1120": [("corp_nol_pre2018_left", "corp_nol_carryover_pre2018"),
              ("corp_nol_post2017_left", "corp_nol_carryover_post2017"),
@@ -195,6 +196,9 @@ def roll_forward(case: dict, kb: KnowledgeBase | None = None) -> dict[str, Any]:
     review = list(REVIEW.get(return_type, []))
     if installments:
         review.append("Each installment sale carried forward needs next year's payments (principal received).")
+    if "nol_carryover_pre2018" in next_facts:
+        review.append("NOLs from tax years before 2018 are carried as one total: state next year's "
+                      "nol_carryover_pre2018_expiring (the part from the tax year 20 years earlier, in its last year).")
     if rentals:
         review.append("Each rental property carried forward needs next year's rents, expenses and days (and "
                       "itemizes_deductions when Pub. 527 Worksheet 5-1 applies).")

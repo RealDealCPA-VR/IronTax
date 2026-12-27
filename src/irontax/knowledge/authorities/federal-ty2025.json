@@ -3167,7 +3167,8 @@
       "Line 7—Nonbusiness Income Other Than Capital Gains Enter income that isn't from a trade or business.",
       "Your carryover is the excess of your NOL deduction over your modified taxable income for the carryback or carryforward year.",
       "2. You cannot claim a deduction for capital losses in excess of your capital gains. Also, you must increase your taxable income by the amount of any section 1202 exclusion.",
-      "Generally, you can only carry NOLs arising in tax years after 2020 to a later year."
+      "Generally, you can only carry NOLs arising in tax years after 2020 to a later year.",
+      "First, deduct the NOL from the earliest year, then the NOL from the next earliest year, etc."
     ],
     "verification": "verified",
     "notes": "A continuous-use form: the December 2024 revision is used for 2024 and later years until revised."

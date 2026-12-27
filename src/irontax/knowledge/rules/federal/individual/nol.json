@@ -249,7 +249,7 @@
   },
   {
     "id": "fed.ind.nol_deduction",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Net operating loss deduction and the NOL carried to the next year (Schedule 1 line 8a)",
@@ -259,6 +259,7 @@
       2026
     ],
     "authorities": [
+      "irc-172-pre2018",
       "irc-172-a",
       "irc-172-b-2",
       "i172-2024",
@@ -272,7 +273,7 @@
       "Schedule 1 line 8a",
       "Form 172"
     ],
-    "notes": "The deduction is the NOL carried to the year from tax years after 2017, at most 80% of taxable income figured without the NOL and QBI deductions; IronTax figures that taxable income in a first pass.",
+    "notes": "The NOLs carried to the year from tax years before 2018, in full, plus those from tax years after 2017 up to 80% of taxable income figured without the NOL and QBI deductions less the pre-2018 NOLs; IronTax figures that taxable income in a first pass.",
     "inputs": {
       "nol_carryover": {
         "type": "money",
@@ -283,14 +284,32 @@
       "nol_taxable_income_without_nol": {
         "type": "money",
         "description": "Taxable income figured without the NOL and QBI deductions (Form 1040 line 15 before the zero floor, plus the QBI deduction), figured by IronTax in a first pass"
+      },
+      "nol_carryover_pre2018": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No NOL carried from a tax year before 2018",
+        "description": "NOL carried to this year from tax years beginning before 2018 (within their 20-year carryforward), not yet used"
       }
     },
     "steps": [
       {
+        "name": "nol_post2017_deduction",
+        "expr": "0 if nol_carryover <= 0 else min(nol_carryover, round_cents(0.80 * max(0, nol_taxable_income_without_nol - max(0, nol_carryover_pre2018))))",
+        "line": "Part of Schedule 1 line 8a: NOLs from tax years after 2017 (80% limit)",
+        "authority": [
+          "irc-172-a",
+          "i172-2024",
+          "i172-2025",
+          "i172-2026"
+        ]
+      },
+      {
         "name": "nol_deduction",
-        "expr": "0 if nol_carryover <= 0 else min(nol_carryover, round_cents(0.80 * max(0, nol_taxable_income_without_nol)))",
+        "expr": "max(0, nol_carryover_pre2018) + nol_post2017_deduction",
         "line": "Schedule 1 line 8a (entered as a negative amount)",
         "authority": [
+          "irc-172-pre2018",
           "irc-172-a",
           "i172-2024",
           "i172-2025",
@@ -299,12 +318,13 @@
       }
     ],
     "outputs": [
+      "nol_post2017_deduction",
       "nol_deduction"
     ]
   },
   {
     "id": "fed.ind.nol_carryover",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "NOL carried to the next year",
@@ -314,6 +334,7 @@
       2026
     ],
     "authorities": [
+      "irc-172-pre2018",
       "irc-172-b-2",
       "i172-2024",
       "i172-2025",
@@ -322,13 +343,25 @@
     "forms": [
       "Form 172"
     ],
-    "notes": "The carryover less the deduction, plus this year's NOL. §172(b)(2) absorbs a carryover by modified taxable income less 20% of the 80% limit base, which equals the deduction when the year has no capital loss deduction and no section 1202 exclusion; otherwise the carryover out is refused by name (TODO 13.20).",
+    "notes": "NOLs from tax years after 2017: the carryover less the deduction, plus this year's NOL. §172(b)(2) absorbs a carryover by modified taxable income less 20% of the 80% limit base, which equals the deduction when the year has no capital loss deduction and no section 1202 exclusion. NOLs from tax years before 2018 are deducted first (earliest first) and absorbed by modified taxable income, here taxable income without the NOL and QBI deductions; the part in its 20th year does not carry on. With a capital loss deduction or a section 1202 exclusion and a carryover left, Form 172 Part II is refused by name (TODO 13.20).",
     "steps": [
       {
         "name": "nol_carryover_next_year",
-        "expr": "(0 if nol_carryover <= nol_deduction else (unsupported('The NOL carried to the next year with a capital loss deduction or a section 1202 exclusion this year needs Form 172 Part II modified taxable income, which is not implemented (TODO 13.20)') if capital_gain_line7 < 0 or f172_section_1202_exclusion > 0 else nol_carryover - nol_deduction)) + nol_generated",
-        "line": "NOL carried to the next year",
+        "expr": "(0 if nol_carryover <= nol_post2017_deduction else (unsupported('The NOL carried to the next year with a capital loss deduction or a section 1202 exclusion this year needs Form 172 Part II modified taxable income, which is not implemented (TODO 13.20)') if capital_gain_line7 < 0 or f172_section_1202_exclusion > 0 else nol_carryover - nol_post2017_deduction)) + nol_generated",
+        "line": "NOL carried to the next year (from tax years after 2017, with this year's NOL)",
         "authority": [
+          "irc-172-b-2",
+          "i172-2024",
+          "i172-2025",
+          "i172-2026"
+        ]
+      },
+      {
+        "name": "nol_pre2018_carryover_next_year",
+        "expr": "0 if nol_carryover_pre2018 <= 0 else (unsupported('nol_carryover_pre2018_expiring is part of nol_carryover_pre2018 and cannot exceed it') if nol_carryover_pre2018_expiring > nol_carryover_pre2018 or nol_carryover_pre2018_expiring < 0 else (0 if nol_carryover_pre2018 <= nol_taxable_income_without_nol else (unsupported('The NOL carried to the next year with a capital loss deduction or a section 1202 exclusion this year needs Form 172 Part II modified taxable income, which is not implemented (TODO 13.20)') if capital_gain_line7 < 0 or f172_section_1202_exclusion > 0 else nol_carryover_pre2018 - nol_taxable_income_without_nol - max(0, nol_carryover_pre2018_expiring - nol_taxable_income_without_nol))))",
+        "line": "NOL from tax years before 2018 carried to the next year (the earliest absorbed first; the part in its last year drops off)",
+        "authority": [
+          "irc-172-pre2018",
           "irc-172-b-2",
           "i172-2024",
           "i172-2025",
@@ -337,12 +370,21 @@
       }
     ],
     "outputs": [
-      "nol_carryover_next_year"
-    ]
+      "nol_carryover_next_year",
+      "nol_pre2018_carryover_next_year"
+    ],
+    "inputs": {
+      "nol_carryover_pre2018_expiring": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No pre-2018 NOL is in its last carryforward year",
+        "description": "The part of nol_carryover_pre2018 that arose in the tax year 20 years before this one, so this is its last carryforward year (IRC §172(b)(1)(A)(ii)(I))"
+      }
+    }
   },
   {
     "id": "fed.ind.guard.nol_other",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -362,13 +404,13 @@
       "nol_other_situation": {
         "type": "bool",
         "default": false,
-        "assumption": "No NOL from a year before 2018, no carryback, and no farming loss carried back",
-        "description": "An NOL arising in a tax year before 2018 carried to this year, a farming loss carried back two years, or an NOL of this year carried back"
+        "assumption": "No NOL carryback and no farming loss carried back",
+        "description": "A farming loss carried back two years, or an NOL of this year carried back"
       }
     },
     "condition": "nol_other_situation",
-    "provision": "Pre-2018 NOLs (20-year carryforward, modified taxable income) and NOL carrybacks (Form 172 Part II, Form 1045)",
-    "message": "NOLs from tax years before 2018 and NOL carrybacks are not figured.",
+    "provision": "NOL carrybacks (Form 172 Part II, Form 1045)",
+    "message": "NOL carrybacks are not figured.",
     "todo": "13.20",
     "affects": [
       "nol_deduction",

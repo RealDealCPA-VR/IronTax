@@ -710,10 +710,11 @@ def _form_8582(partners: dict, rentals: dict, year: int, kb: KnowledgeBase, fact
 
 def _nol_first_pass(year: int, kb: KnowledgeBase, facts: dict) -> None:
     """With an NOL carryover, figure taxable income without the NOL and QBI deductions (§172(a)(2)(B)(ii)(I)) in a
-    first pass, so rule fed.ind.nol_deduction can apply the 80% limit. Runs after every other fact-building pass."""
-    if "nol_carryover" not in facts or "nol_taxable_income_without_nol" in facts:
+    first pass, so rule fed.ind.nol_deduction can apply the 80% limit and rule fed.ind.nol_carryover can absorb a
+    pre-2018 NOL. Runs after every other fact-building pass."""
+    if "nol_taxable_income_without_nol" in facts:
         return
-    if Decimal(str(facts["nol_carryover"].value)) <= 0:
+    if all(Decimal(str(facts[n].value)) <= 0 for n in ("nol_carryover", "nol_carryover_pre2018") if n in facts):
         return
     trial = {**facts, "nol_deduction": Fact(Decimal(0), "computed", "first pass without the NOL deduction")}
     v = Evaluation(kb.registry, year, trial).run(["taxable_income_before_floor", "qbi_deduction_line"], guards=False).values

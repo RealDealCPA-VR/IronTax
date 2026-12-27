@@ -3361,7 +3361,8 @@
       "Line 7—Nonbusiness Income Other Than Capital Gains Enter income that isn't from a trade or business.",
       "Your carryover is the excess of your NOL deduction over your modified taxable income for the carryback or carryforward year.",
       "2. You cannot claim a deduction for capital losses in excess of your capital gains. Also, you must increase your taxable income by the amount of any section 1202 exclusion.",
-      "Generally, you can only carry NOLs arising in tax years after 2020 to a later year."
+      "Generally, you can only carry NOLs arising in tax years after 2020 to a later year.",
+      "First, deduct the NOL from the earliest year, then the NOL from the next earliest year, etc."
     ],
     "verification": "verified",
     "notes": "A continuous-use form: the December 2024 revision is used for 2024 and later years until revised."
@@ -4856,5 +4857,20 @@
       "If you have prior year unallowed CRDs limited by the passive loss rules, you may continue to include them in the calculations as shown in the Specific Instructions, beginning with Part I",
       "Enter the smallest of the amount of the prior unallowed CRD (as a positive amount), the amount on line A, or the amount on line C"
     ]
+  },
+  {
+    "id": "irc-172-pre2018",
+    "citation": "IRC §172(a)(2)(A), (b)(1)(A)(ii)(I)",
+    "title": "Net operating losses from tax years before 2018: deducted in full, carried 20 years",
+    "type": "statute",
+    "source_id": "usc-26-172-2023",
+    "locator": "26 U.S.C. §172(a)(2)(A); §172(b)(1)(A)(ii)(I)",
+    "url": "https://www.govinfo.gov/link/uscode/26/172?link-type=pdf&year=2023",
+    "excerpts": [
+      "(A) the aggregate amount of net operating losses arising in taxable years beginning before January 1, 2018, carried to such taxable year, plus",
+      "(I) in the case of a net operating loss arising in a taxable year beginning before January 1, 2018, to each of the 20 taxable years following the taxable year of the loss, and"
+    ],
+    "verification": "verified",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo)."
   }
 ]

@@ -851,12 +851,14 @@
         "other_income < 0",
         "k1_nonpassive_income < 0",
         "k1_business_losses > 0",
-        "nol_carryover > 0"
+        "nol_carryover > 0",
+        "nol_carryover_pre2018 > 0"
       ],
       "targets": [
         "nol_generated",
         "nol_deduction",
-        "nol_carryover_next_year"
+        "nol_carryover_next_year",
+        "nol_pre2018_carryover_next_year"
       ],
       "keywords": [
         "net operating loss",
@@ -864,7 +866,8 @@
         "form 172",
         "nol carryover",
         "nol carryforward",
-        "80% limitation"
+        "80% limitation",
+        "pre-2018 nol"
       ]
     },
     {

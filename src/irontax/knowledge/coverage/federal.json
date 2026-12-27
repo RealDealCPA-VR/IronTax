@@ -143,7 +143,7 @@
           ]
         },
         {
-          "form": "Net operating losses of individuals, 2024-2026: the year's NOL (Form 172 Part I), the NOL deduction for losses from tax years after 2017 with the 80% limit (Schedule 1 line 8a), the Form 6251 line 2e add-back, and the NOL carried to the next year",
+          "form": "Net operating losses of individuals, 2024-2026: the year's NOL (Form 172 Part I), the NOL deduction for losses from tax years before 2018 (in full, with the 20-year carryforward) and after 2017 (the 80% limit) (Schedule 1 line 8a), the Form 6251 line 2e add-back, and the NOL carried to the next year",
           "rules": [
             "fed.ind.form_172",
             "fed.ind.nol_deduction",
@@ -204,7 +204,7 @@
           ]
         },
         {
-          "form": "NOLs from tax years before 2018 and NOL carrybacks",
+          "form": "NOL carrybacks",
           "guards": [
             "fed.ind.guard.nol_other"
           ]
@@ -224,7 +224,7 @@
           "note": "no TODO item yet"
         },
         {
-          "form": "NOLs from tax years before 2018, carrybacks, Form 172 Part II modified taxable income (an NOL carryover in a year with a capital loss deduction or a section 1202 exclusion), and the ATNOL carryover",
+          "form": "NOL carrybacks, Form 172 Part II modified taxable income (an NOL carryover in a year with a capital loss deduction or a section 1202 exclusion), and the ATNOL carryover",
           "todo": "13.20"
         },
         {
