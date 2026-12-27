@@ -4150,7 +4150,8 @@
       "Part I IRS No. Environmental Taxes (attach Form 6627; ODCs are ozone-depleting chemicals)",
       "31 Obligations not in registered form $.01",
       "Casualty insurance and indemnity bonds 30 Life insurance, sickness and accident policies, and annuity contracts }$.04 .01 Reinsurance .01",
-      "64 Inland waterways fuel use tax $.29 125 LUST tax on inland waterways fuel use (see instructions) .001"
+      "64 Inland waterways fuel use tax $.29 125 LUST tax on inland waterways fuel use (see instructions) .001",
+      "104 Diesel-water fuel emulsion .198 105 Dyed diesel, LUST tax .001 107 Dyed kerosene, LUST tax .001 119 LUST tax, other exempt removals (see instructions) .001 35 (a) Kerosene, tax on removal at terminal rack (see instructions) (b) Kerosene, tax on taxable events other than removal at terminal rack } .244 .244 69 Kerosene for use in aviation (see instructions) .219 77 Kerosene for use in commercial aviation (other than foreign trade) .044 111 Kerosene for use in aviation, LUST tax on nontaxable uses .001 79 Other fuels (see instructions) 62 (a) Gasoline, tax on removal at terminal rack (b) Gasoline, tax on taxable events other than removal at terminal rack } .184 .184 13 Any liquid fuel used in a fractional ownership program aircraft (see instructions) .141 14 Aviation gasoline* .194 112 Liquefied petroleum gas (LPG) (see instructions) .183 118 “P Series” fuels .184 120 Compressed natural gas (CNG) (see instructions) .183 121 Liquefied hydrogen .184 122 Fischer-Tropsch process liquid fuel from coal (including peat) .244 123 Liquid fuel derived from biomass .244 124 Liquefied natural gas (LNG) (see instructions) .243"
     ]
   },
   {
@@ -4197,7 +4198,18 @@
       "If any taxable vaccine is combined with one or more additional taxable vaccines, then the tax is imposed on each vaccine included in the combination.",
       "Example. MMR contains three taxable vaccines: measles, mumps, and rubella. The tax per dose on MMR is $2.25 (3 x $.75).",
       "Inland waterways fuel use tax (IRS No. 64). If you are liable for the inland waterways fuel use tax, report the number of gallons subject to tax on the line for IRS No. 64.",
-      "The LUST tax must be paid on any liquid fuel used on inland waterways that isn't subject to LUST tax under section 4041(d) or 4081."
+      "The LUST tax must be paid on any liquid fuel used on inland waterways that isn't subject to LUST tax under section 4041(d) or 4081.",
+      "Tax is imposed at $.001 per gallon on removals, entries, and sales of gasoline, diesel, and kerosene described as exempt transactions.",
+      "Multiply the total number of gallons subject to tax on lines 35(a) and 35(b) by $.244 and make one entry in the tax column.",
+      "the tax rate is $.219 per gallon. This rate applies to kerosene used in noncommercial aviation.",
+      "If you're liable for kerosene tax on removal directly from a terminal into the fuel tank of an aircraft for use in commercial aviation (other than foreign trade), the tax rate is $.044 per gallon.",
+      "If you’re liable for kerosene tax on removal directly from a terminal into the fuel tank of an aircraft for nontaxable uses, the tax rate is $.001.",
+      "Aviation gasoline is taxed at the rate shown on Form 720.",
+      "LPG (includes propane, pentane, or mixtures of those gases), taxed at $.183 per GGE, has a GGE of 5.75 pounds or 1.353 gallons of LPG.",
+      "LNG, taxed at $.243 per DGE, has a DGE of 6.06 pounds or 1.71 gallons of LNG.",
+      "CNG, taxed at $.183 per GGE, has a GGE of 5.66 pounds or 123.57 cubic feet of CNG.",
+      "Example. 10,000 gallons of LNG ÷ 1.71 = 5,848 DGE x $.243 = $1,421.06 tax.",
+      "Also, a surtax of $.141 per gallon applies on fuel used in an aircraft which is part of a fractional ownership program."
     ]
   },
   {

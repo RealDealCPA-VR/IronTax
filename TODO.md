@@ -642,6 +642,8 @@ Global acceptance rules (apply to every task):
   with its 400/50/1,000-pound amounts (IRS No. 20). Part III (imported chemical substances) stays stated.)
   (Part 6 done 2026-12-27: Form 720 IRS Nos. 30, 31, 36-39, 44, 64, 97, 106, 108, 109, 113, 125 and 155 from their
   bases at the rates printed on the form or stated in the instructions.)
+  (Part 7 done 2026-12-27: Form 720 fuel lines printed with a rate: IRS Nos. 104, 105, 107, 119, 35, 69, 77, 111,
+  13, 14, 112, 118 and 120-124, LPG and CNG in gasoline gallon equivalents and LNG in diesel gallon equivalents.)
 - [ ] 13.27 What 13.21 refuses by name: Form 5695 fuel cell property; Form 8396 with a refinanced mortgage and a
   reissued certificate or the $2,000 limit shared with another owner; Form 8839 Part III (employer-provided adoption
   benefits), more than three children and a per-child limit divided with another person; Form 8801 after a Form 2555
@@ -868,6 +870,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form 720 fuel lines, 13.26 part 7):** fed.excise.form_720 1.6.0; tests and one source-proven
+  case (the instructions' LNG example, $1,421.06).
+  Gate: 1,328 tests, bench 406/406 (89 source-proven, 317 hand-worked), 166 rules, 764 authorities, 453 snapshots.
 - **2026-12-27 (Form 720 coal, tires, vaccines and other per-unit taxes, 13.26 part 6):** fed.excise.form_720
   1.5.0; tests and one source-proven case (the instructions' MMR dose, $2.25).
   Gate: 1,327 tests, bench 405/405 (88 source-proven, 317 hand-worked), 166 rules, 764 authorities, 453 snapshots.

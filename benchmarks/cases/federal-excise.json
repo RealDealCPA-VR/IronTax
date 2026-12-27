@@ -310,6 +310,30 @@
         ],
         "derivation": "One MMR dose counts three taxable vaccines (ex_vaccine_doses 3): 3 x $.75 = $2.25 on IRS No. 97 (Part I line 1; no deposits, so line 10 is $2.25)."
       }
+    },
+    {
+      "id": "form-720-lng-diesel-gallon-equivalents-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "return": "720",
+      "facts": {
+        "ex_fuel_124": 5848
+      },
+      "expect": {
+        "values": {
+          "ex_line1": 1421.06,
+          "ex_line10": 1421.06
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-i720-2025-12",
+        "quote": [
+          "LNG, taxed at $.243 per DGE, has a DGE of 6.06 pounds or 1.71 gallons of LNG.",
+          "Example. 10,000 gallons of LNG ÷ 1.71 = 5,848 DGE x $.243 = $1,421.06 tax."
+        ],
+        "derivation": "10,000 gallons of LNG is 5,848 diesel gallon equivalents (IRS No. 124); 5,848 x $.243 = $1,421.06 (Part I line 1; no deposits, so line 10 is $1,421.06)."
+      }
     }
   ]
 }

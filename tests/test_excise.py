@@ -174,3 +174,10 @@ def test_arrow_shaft_rate_by_year(year, tax):
 def test_remittance_transfers_before_2026_and_odd_tire_pounds_are_refused():
     assert "ex_line1" not in excise(year=2025, ex_remittance_transfers=100).calculation["values"]
     assert "ex_line1" not in excise(year=2025, ex_tire_108_pounds=1505).calculation["values"]
+
+
+def test_fuel_lines_printed_with_a_rate():
+    wp = excise(year=2026, ex_fuel_35=1000, ex_fuel_69=1000, ex_fuel_77=1000, ex_fuel_111=1000, ex_fuel_105=1000,
+                ex_fuel_13=100, ex_fuel_14=100, ex_fuel_112=100, ex_fuel_120=100, ex_fuel_124=100, ex_fuel_104=100)
+    assert value(wp, "ex_line1") == Decimal("244") + 219 + 44 + 1 + 1 + Decimal("14.10") + Decimal("19.40") + Decimal("18.30") \
+        + Decimal("18.30") + Decimal("24.30") + Decimal("19.80")
