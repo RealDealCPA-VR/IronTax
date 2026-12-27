@@ -20,7 +20,9 @@ does not itemize (Instructions for Form 4684).
 A property used in a trade or business, rental or royalty activity ("use": "business") or held for the production of
 income ("use": "income_producing") goes on Section B instead: give its own long_term, destroyed (totally destroyed or
 stolen: line 26 is the basis), and for business property net_investment_income (false when held in a nonpassive trade
-or business: Form 8960 line 5b). Part II nets them: line 31 and 38a go to Form 4797 line 14 (2026: 15), line 39 to
+or business: Form 8960 line 5b). Property used in performing services as an employee ("use": "employee") is shown
+but its loss is not deducted or netted (no miscellaneous itemized deductions; Instructions for Form 4684, Section B);
+a gain on it is refused. Part II nets them: line 31 and 38a go to Form 4797 line 14 (2026: 15), line 39 to
 Form 4797 line 3 and lines 32 and 38b to Schedule A as other itemized deductions. A gain on property with
 depreciation held more than 1 year goes through Form 4797 Part III: give property_type ("1245" or "1250") and, for
 section 1250 property, additional_depreciation (0 for straight-line MACRS real property); the recapture is ordinary
@@ -37,7 +39,7 @@ EVENT_KEYS = {"event", "declared_disaster", "long_term", "qualified_disaster", "
 PROPERTY_KEYS = {"description", "basis", "insurance", "fmv_before", "fmv_after"}
 BUSINESS_KEYS = PROPERTY_KEYS | {"use", "long_term", "destroyed", "depreciation", "net_investment_income",
                                  "property_type", "additional_depreciation"}
-USES = ("personal", "business", "income_producing")
+USES = ("personal", "business", "income_producing", "employee")
 FIGURED = {"f4684_line13", "f4684_line14", "f4684_qualified_line12"}
 
 
@@ -158,7 +160,7 @@ def _section_b(registry, year, e, p, pw, j) -> dict:
     term = p.get("long_term", e.get("long_term"))
     if not isinstance(term, bool):
         raise ValueError(f"{pw}: give long_term (held more than one year) true or false: Section B lines 29 and 34")
-    nii = True if p["use"] == "income_producing" else p.get("net_investment_income")
+    nii = True if p["use"] in ("income_producing", "employee") else p.get("net_investment_income")
     if not isinstance(nii, bool):
         raise ValueError(f"{pw}: give net_investment_income true (passive) or false (held in a nonpassive trade or "
                          "business; Form 8960 line 5b)")
@@ -175,6 +177,11 @@ def _section_b(registry, year, e, p, pw, j) -> dict:
     row = {"event": str(e["event"]), "description": str(p.get("description", f"Property {chr(65 + j)}")),
            "use": p["use"], "long_term": term, "net_investment_income": nii,
            **{k[3:]: x for k, x in facts.items()}, "line22": v["cb_line22"], "line27": v["cb_line27"]}
+    if p["use"] == "employee":
+        if v["cb_line22"] > 0:
+            raise ValueError(f"{pw}: a casualty gain on property used as an employee is not figured (TODO 13.15)")
+        row["deductible"] = False   # not deducted or applied in the netting process to offset gains
+        return row
     if v["cb_line22"] > 0 and dep > 0 and term:   # Form 4797 Part III, then line 33 instead of line 34
         from . import form4797
         kind = p.get("property_type")
@@ -198,6 +205,10 @@ def _section_b(registry, year, e, p, pw, j) -> dict:
 def _with_section_b(registry, year, out: dict, business: list, given: dict) -> dict:
     """Section B Part II, and the Form 4797, Schedule A and Form 8960 amounts it feeds."""
     out["form_4797"], out["section_b"] = {}, {}
+    out["employee_property"] = [b for b in business if b["use"] == "employee"]
+    business = [b for b in business if b["use"] != "employee"]
+    if out["employee_property"]:
+        out["authorities"] = _unique_list(out["authorities"] + [f"i4684-{year}-employee"])
     if not business:
         return out
     def total(term, use, col):

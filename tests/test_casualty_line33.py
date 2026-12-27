@@ -60,3 +60,23 @@ def test_line_33_answers_are_checked(kb, prop, message):
 def test_part3_split_matches_sales():
     assert form4797.part3_split("1245", Decimal(100), Decimal(40)) == (40, 0)
     assert form4797.part3_split("1250", Decimal(100), Decimal(40), Decimal(10)) == (10, 30)
+
+
+# ---- property used as an employee (TODO 13.15 part 14)
+def test_employee_property_loss_is_not_deducted_or_netted(kb):
+    art = {"description": "Office art", "use": "business", "basis": 10000, "insurance": 25000,
+           "net_investment_income": False}
+    laptop = {"description": "Laptop used as an employee", "use": "employee", "basis": 2000, "destroyed": True}
+    events = [{"event": "Fire", "declared_disaster": False, "long_term": True, "properties": [art, laptop]}]
+    r = casualty.prepare({"casualties": events}, 2025, kb.registry)
+    # The 2,000 employee loss is not netted: line 39 is the whole 15,000 gain.
+    assert r["section_b"]["line39"] == 15000 and r["employee_property"][0]["line27"] == 2000
+    assert r["employee_property"][0]["deductible"] is False
+    assert agi(kb, events)[0] == 65000
+
+
+def test_employee_property_gain_is_refused(kb):
+    laptop = {"description": "Laptop", "use": "employee", "basis": 2000, "insurance": 3000}
+    with pytest.raises(ValueError, match="used as an employee"):
+        casualty.prepare({"casualties": [{"event": "Theft", "declared_disaster": False, "long_term": True,
+                                          "properties": [laptop]}]}, 2025, kb.registry)

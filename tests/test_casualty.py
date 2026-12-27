@@ -154,7 +154,7 @@ def test_sections_a_and_b_in_one_event():
     ({**VAN, "insurance": 40000}, "Part III"),
     ({k: x for k, x in VAN.items() if k != "long_term"}, "long_term"),
     ({k: x for k, x in VAN.items() if k != "net_investment_income"}, "net_investment_income"),
-    ({**VAN, "use": "employee"}, "use is one of"),
+    ({**VAN, "use": "hobby"}, "use is one of"),
     ({**VAN, "destroyed": False}, "fmv_before and fmv_after"),
     ({**VAN, "colour": "red"}, "unknown keys"),
     ({"description": "Home", "basis": 1, "fmv_before": 1, "fmv_after": 0, "destroyed": True}, "business keys"),

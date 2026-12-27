@@ -4383,5 +4383,19 @@
       "If you had a casualty or theft gain from certain trade, business, or income-producing property held more than 1 year, you may have to recapture part or all of the gain as ordinary income.",
       "If recapture applies, complete Form 4797, Part III, and this line, instead of Form 4684, line 34."
     ]
+  },
+  {
+    "id": "i4684-2024-employee",
+    "citation": "2024 Instructions for Form 4684",
+    "title": "Form 4684 Section B: employee property losses are not deducted or netted (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i4684-2024",
+    "locator": "Section B, Business and Income-Producing Property (caution)",
+    "verification": "verified",
+    "excerpts": [
+      "business casualty and theft losses of property used CAUTION in performing services as an employee cannot be deducted or applied in the netting process to offset gains."
+    ]
   }
 ]

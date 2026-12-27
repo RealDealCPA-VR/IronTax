@@ -464,8 +464,9 @@ Global acceptance rules (apply to every task):
   10% of AGI reduction, on Schedule A line 16 or added to the standard deduction, and not added back for AMT); the
   guard now reports only a loss stated without a casualties list or the preceding-year election. Part 13 done
   2026-12-27: a casualty gain on depreciated property held more than 1 year goes through Form 4797 Part III (section
-  1245 or 1250 recapture as ordinary income, unrecaptured section 1250 gain) and the rest to Form 4684 line 33. Still
-  open: employee property, Section C, condemnations and collectibles gains.)
+  1245 or 1250 recapture as ordinary income, unrecaptured section 1250 gain) and the rest to Form 4684 line 33. Part 14
+  done 2026-12-27: property used as an employee is shown with its loss not deducted or netted (a gain on it is
+  refused). Still open: Section C (Ponzi-type schemes), condemnations and collectibles gains.)
 - [ ] 13.16 What 13.3 and 13.4 refuse by name: Schedule E Part I rentals held directly, real estate professionals,
   Form 8582 Part IX (a passive section 1231 amount alongside passive losses), commercial revitalization deductions,
   Form 6198 for amounts other than partnership box 1, Part III, and for S corporation shareholders, partnership
@@ -712,6 +713,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (employee property, 13.15 part 14):** the Section B caution quoted for 2024-2026. One hand-worked
+  case.
+  Gate: 1,043 tests, bench 343/343 (77 source-proven, 266 hand-worked), 135 rules, 588 authorities, 380 snapshots.
 - **2026-12-27 (casualty gains on depreciated property, 13.15 part 13):** Form 4684 line 33 through a shared
   Form 4797 Part III split (`form4797.part3_split`, now also used for sales). One hand-worked case.
   Gate: 1,041 tests, bench 342/342 (77 source-proven, 265 hand-worked), 135 rules, 585 authorities, 380 snapshots.

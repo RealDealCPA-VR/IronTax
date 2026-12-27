@@ -4038,5 +4038,20 @@
       "If recapture applies, complete Form 4797, Part III, and this line, instead of Form 4684, line 34."
     ],
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i4684-2026-employee",
+    "citation": "2026 Instructions for Form 4684 (early-release draft)",
+    "title": "Form 4684 Section B: employee property losses are not deducted or netted (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i4684-2026-draft",
+    "locator": "Section B, Business and Income-Producing Property (caution)",
+    "verification": "verified",
+    "excerpts": [
+      "business casualty and theft losses of property used in performing services as an employee cannot be deducted or applied in the netting process to offset gains."
+    ],
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]
