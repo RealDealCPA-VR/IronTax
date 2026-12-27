@@ -1,14 +1,14 @@
 [
   {
     "id": "fed.ind.section_453a_interest",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Interest on the deferred tax of an installment obligation (section 453A), Schedule 2",
     "jurisdiction": "US",
     "years": [
       2024,
-      2025
+      2026
     ],
     "authorities": [
       "p537-2024-453a",
@@ -16,42 +16,52 @@
       "i6252-2024-pledge",
       "i6252-2025-pledge",
       "i2210-2024-q4rate",
-      "i2210-2025-q4rate"
+      "i2210-2025-q4rate",
+      "irc-453a-c",
+      "rr-2026-15",
+      "rp-2025-32-4.01-t1",
+      "i1040gi-2026-qdcg"
     ],
     "forms": [
       "Schedule 2 (Form 1040) line 15",
       "Publication 537, Interest on Deferred Tax"
     ],
-    "notes": "irontax.form6252 runs this rule once per installment obligation that owes the interest; the total goes to other_taxes. 2026 is refused until the IRS publishes the December 2026 underpayment rate in the Instructions for Form 2210 (TODO 12.19).",
+    "notes": "irontax.form6252 runs this rule once per installment obligation that owes the interest; the total goes to other_taxes. For 2026 the method is IRC 453A(c) (Publication 537 for 2026 is not stored) and the December 2026 underpayment rate is Rev. Rul. 2026-15.",
     "params": {
       "max_ordinary_rate": {
         "authority": [
           "rp-2023-34-3.01-t1",
-          "rp-2024-40-3.01-t1"
+          "rp-2024-40-3.01-t1",
+          "rp-2025-32-4.01-t1"
         ],
         "by_year": {
           "2024": 0.37,
-          "2025": 0.37
+          "2025": 0.37,
+          "2026": 0.37
         }
       },
       "max_capital_gain_rate": {
         "authority": [
           "i1040gi-2024-qdcg",
-          "i1040gi-2025-qdcg"
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
         ],
         "by_year": {
           "2024": 0.2,
-          "2025": 0.2
+          "2025": 0.2,
+          "2026": 0.2
         }
       },
       "underpayment_rate": {
         "authority": [
           "i2210-2024-q4rate",
-          "i2210-2025-q4rate"
+          "i2210-2025-q4rate",
+          "rr-2026-15"
         ],
         "by_year": {
           "2024": 0.08,
-          "2025": 0.07
+          "2025": 0.07,
+          "2026": 0.07
         }
       }
     },
@@ -76,7 +86,8 @@
         "line": "Step 1: the deferred tax liability (the unrecognized gain times the maximum rate)",
         "authority": [
           "p537-2024-453a",
-          "p537-2025-453a"
+          "p537-2025-453a",
+          "irc-453a-c"
         ]
       },
       {
@@ -87,7 +98,9 @@
           "p537-2024-453a",
           "p537-2025-453a",
           "i2210-2024-q4rate",
-          "i2210-2025-q4rate"
+          "i2210-2025-q4rate",
+          "irc-453a-c",
+          "rr-2026-15"
         ]
       }
     ],

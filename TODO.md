@@ -792,6 +792,9 @@ Global acceptance rules (apply to every task):
   intangibles disposed of in one transaction and a loss on one while others from the same transaction are kept
   (section 197(f)(1)); Form 6252 reduced selling prices, contingent payments and line 25 recapture; and Form 8824
   exchanges with a section 121 exclusion, an installment note or additional depreciation
+  Part 1 done 2026-12-27: section 453A interest for 2026, at the December 2026 underpayment rate of 7% from
+  Rev. Rul. 2026-15, with the method quoted from IRC 453A(c) (Publication 537 for 2026 is not stored). The rest of
+  this item is open.
 
 ## Phase 14 — State and local
 
@@ -985,6 +988,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (2026 section 453A interest, 13.30 part 1):** Rev. Rul. 2026-15 gives the December 2026 rate (7%).
+  Gate: 1,443 tests pass; bench 420/420 (90 source-proven, 330 hand-worked); 166 rules, 789 authorities, 476 snapshots.
 - **2026-12-27 (court decisions and the Golsen rule, 1.9 and 1.10):** case records with subsequent history,
   circuits from 28 U.S.C. 41, Golsen in conflict resolution; HTML sources; Tax Court opinions from its public API.
   Gate: 1,443 tests pass; bench 419/419 (90 source-proven, 329 hand-worked); 166 rules, 787 authorities, 474 snapshots.

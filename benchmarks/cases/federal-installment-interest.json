@@ -68,6 +68,39 @@
       }
     },
     {
+      "id": "installment-453a-interest-2026",
+      "category": "complex",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 50000
+      },
+      "installment_sales": [
+        {
+          "description": "Land held for investment",
+          "property_type": "capital",
+          "related_party": false,
+          "date_acquired": "2015-01-01",
+          "date_sold": "2026-02-01",
+          "selling_price": 8500000,
+          "cost": 1700000,
+          "payments": 500000,
+          "pledged": false,
+          "section_453a_interest": true
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 450000,
+          "other_taxes": 33600
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2026 Form 6252: line 19 = 6,800,000 / 8,500,000 = 0.8; line 24 = 500,000 x 0.8 = 400,000; AGI 50,000 + 400,000 = 450,000. IRC 453A(c): obligations arising in 2026 outstanding at year end 8,500,000 - 500,000 = 8,000,000; applicable percentage (8,000,000 - 5,000,000) / 8,000,000 = 0.375; unrecognized gain 8,000,000 x 0.8 = 6,400,000; deferred tax at the 20% maximum rate on net capital gain (section 1(h)) 1,280,000; underpayment rate for December 2026 (Rev. Rul. 2026-15) 7%; interest = 1,280,000 x 0.375 x 0.07 = 33,600."
+      }
+    },
+    {
       "id": "installment-pledge-rule-2025",
       "category": "simple",
       "tax_year": 2025,

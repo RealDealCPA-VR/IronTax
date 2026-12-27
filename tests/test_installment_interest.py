@@ -78,9 +78,11 @@ def test_pledge_and_interest_answers_are_checked(bad, message):
         form6252.prepare([sale(**bad)], 2025)
 
 
-def test_2026_interest_waits_for_the_underpayment_rate():
-    with pytest.raises(ValueError, match="TODO 12.19"):
-        form6252.prepare([sale(date_sold="2026-03-01", **BIG)], 2026)
+def test_2026_interest_uses_the_december_2026_rate(kb):
+    # IRC 453A(c): 8,000,000 unrecognized gain x 20% = 1,600,000 deferred tax x 0.5 x 7% (Rev. Rul. 2026-15) = 56,000.
+    wp = resolve({"tax_year": 2026, "facts": {"filing_status": "single", "wages": 50000},
+                  "installment_sales": [sale(date_sold="2026-03-01", **BIG)]}, kb)
+    assert Decimal(str(wp.facts["provided"]["other_taxes"]["value"])) == 56000
 
 
 def test_a_farm_sale_is_left_out_of_the_5_million():

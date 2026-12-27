@@ -6151,5 +6151,21 @@
     ],
     "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo HTML). irontax.courts reads the circuit of each state from these rows.",
     "verification": "verified"
+  },
+  {
+    "id": "irc-453a-c",
+    "citation": "IRC §453A(c)(2)-(4)",
+    "title": "Interest on the deferred tax liability of large installment obligations",
+    "type": "statute",
+    "source_id": "usc-26-453a-2023",
+    "locator": "26 U.S.C. §453A(c)(2)-(4)",
+    "url": "https://www.govinfo.gov/link/uscode/26/453A?link-type=pdf&year=2023",
+    "excerpts": [
+      "the underpayment rate in effect under section 6621(a)(2) for the month with or within which the taxable year ends.",
+      "the maximum rate of tax in effect under section 1 or 11, whichever is appropriate, for such taxable year.",
+      "the maximum rate on net capital gain under section 1(h) shall be taken into account."
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo).",
+    "verification": "verified"
   }
 ]

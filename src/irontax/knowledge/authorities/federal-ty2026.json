@@ -5273,5 +5273,21 @@
       "Column (f). Figure the tax due by multiplying the number of products in column (b) by the ODC weight in column (c) by the tax per pound in column (d). If you are using the value method, multiply the 1% (0.01) rate in column (d) by the entry value in column (e).",
       "For 2026. You’re liable for the floor stocks tax if, on January 1, you hold any of the following. 1. At least 400 pounds of ODCs, other than halons or methyl chloroform, subject to the floor stocks tax. 2. At least 50 pounds of halons. 3. At least 1,000 pounds of methyl chloroform. Report the tax on Form 6627 and Form 720 for the second calendar quarter of 2026."
     ]
+  },
+  {
+    "id": "rr-2026-15",
+    "citation": "Rev. Rul. 2026-15, 2026-36 I.R.B.",
+    "title": "Interest rates for the calendar quarter beginning October 1, 2026",
+    "type": "revenue_ruling",
+    "effective_from": "2026-10-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-rr-2026-15",
+    "locator": "Rev. Rul. 2026-15",
+    "url": "https://www.irs.gov/pub/irs-drop/rr-26-15.pdf",
+    "excerpts": [
+      "Accordingly, an overpayment rate of 7 percent (6 percent in the case of a corporation) and an underpayment rate of 7 percent are established for the calendar quarter beginning October 1, 2026."
+    ],
+    "notes": "The underpayment rate for December 2026, the month a calendar 2026 tax year ends (IRC 453A(c)(2)(B)).",
+    "verification": "verified"
   }
 ]

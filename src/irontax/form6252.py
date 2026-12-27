@@ -54,7 +54,7 @@ Worksheet line 4). A loss, a sale to a related party, a reduced selling price, l
 already counted are left out of payments (they are on line 23). Interest on deferred tax (section 453A, Pub. 537):
 the applicable percentage is (aggregate - $5 million) / aggregate for the obligations arising this year from sales
 over $150,000, and the unrecognized gain at the close of the year (contract price less payments to date, times
-line 19) is priced by rule fed.ind.section_453a_interest; section 1250 property and 2026 are refused. Part III (a second disposition by a
+line 19) is priced by rule fed.ind.section_453a_interest; section 1250 property is refused. Part III (a second disposition by a
 related party): line 32 is the smaller of the amount realized or the year-of-sale contract price, line 33 lines 22
 plus 23, line 34 the excess, line 35 line 34 times line 19; line 36 is zero (the recapture was income in the year of
 sale) and line 37 goes where line 26 goes. Next year line 34 is a payment of a prior year (line 23).
@@ -134,9 +134,6 @@ def prepare(sales: list[dict], year: int) -> dict:
             if s["section_453a_interest"] and kind == "1250":
                 raise ValueError(f"{what}: section 453A interest on section 1250 property (the 25% rate on unrecaptured "
                                  "gain) is not supported (TODO 13.30)")
-            if s["section_453a_interest"] and year > 2025:
-                raise ValueError(f"{what}: section 453A interest for {year} needs the December {year} underpayment rate, "
-                                 "not yet in the stored Instructions for Form 2210 (TODO 12.19)")
         elif s.get("pledged") or s.get("section_453a_interest"):
             raise ValueError(f"{what}: the pledge rule and the interest on deferred tax apply only to a selling price "
                              "over $150,000")

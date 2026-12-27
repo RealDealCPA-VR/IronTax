@@ -5776,5 +5776,29 @@
   "text_sha256": "082fd6b0cc54666bee1869631a6c0446cab3b333ca4fd089b334683ba3ca3379",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "irs-rr-2026-15",
+  "title": "Rev. Rul. 2026-15 (interest rates, fourth quarter 2026)",
+  "url": "https://www.irs.gov/pub/irs-drop/rr-26-15.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "025d2ab1cc5bfddfc4d3e17a0bffbbf79fe13f28026d852c36356f8d91a307f1",
+  "original_bytes": 566258,
+  "file": "irs-rr-2026-15.txt",
+  "text_sha256": "4b92bf0cfb29d5a89a1cce99f5414d03666eeed01911308edfa771090fbf7d8e",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "usc-26-453a-2023",
+  "title": "26 U.S.C. 453A (2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/453A?link-type=pdf&year=2023",
+  "retrieved": "2026-12-27",
+  "original_sha256": "4b06c73a1675577bbc2a54c7d8399689d0530f64215663d2aa6654f742165d93",
+  "original_bytes": 146571,
+  "file": "usc-26-453a-2023.txt",
+  "text_sha256": "8fd6ae590ab165581005aa4943e802805e444debe85210ada396bb6a4018a5b5",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]
