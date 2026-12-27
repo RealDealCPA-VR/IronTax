@@ -4147,5 +4147,45 @@
       "b Enter the amount from line 35, column (b)(ii), here. Individuals, enter the amount from income-producing property on Schedule A (Form 1040), line 16;",
       "39 If the loss on line 37 is less than or equal to the gain on line 36, combine lines 36 and 37 and enter here. Partnerships, see the Note below. All others, enter this amount on Form 4797, line 3"
     ]
+  },
+  {
+    "id": "i6252-2024-related",
+    "citation": "2024 Form 6252 and instructions",
+    "title": "Installment sales to a related party: Part III and section 453(g) (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f6252-2024",
+    "locator": "Part III lines 27-37; Related Party; Sale of Depreciable Property to Related Person; lines 21, 23 and 33",
+    "verification": "verified",
+    "excerpts": [
+      "Under this rule, treat part or all of the amount the related party realized (or the fair market value (FMV) if the disposed property isn’t sold or exchanged) from the second disposition as if you received it from the first disposition at the time of the second disposition.",
+      "Generally, if you sell depreciable property to a related person (as defined in section 453(g)(3)), you can’t report the sale using the installment method.",
+      "However, you can use the installment method if you can show to the satisfaction of the IRS that avoidance of federal income taxes wasn’t one of the principal purposes of the sale",
+      "28 Did the related party resell or dispose of the property (“second disposition”) during this tax year?",
+      "31 Enter contract price from line 18 for year of first sale",
+      "32 Enter the smaller of line 30 or line 31",
+      "34 Subtract line 33 from line 32. If zero or less, enter -0-",
+      "35 Multiply line 34 by the gross profit percentage on line 19 for year of first sale",
+      "37 Subtract line 36 from line 35. Enter here and on Schedule D or Form 4797.",
+      "Line 33 Enter the sum of lines 22 and 23 from Part II.",
+      "If in prior years an amount was entered on the equivalent of line 34, don’t include it on this line. Instead, enter it on line 23."
+    ]
+  },
+  {
+    "id": "i8824-2024-related",
+    "citation": "2024 Instructions for Form 8824",
+    "title": "Like-kind exchanges with related parties: Part II (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i8824-2024",
+    "locator": "Line 7; Lines 11a through 11c",
+    "verification": "verified",
+    "excerpts": [
+      "An exchange structured to avoid the related party rules isn't a like-kind exchange. Don't report it on Form 8824. Instead, you should report the disposition of the property given up as if the exchange had been a sale.",
+      "If either line 9 or line 10 is “Yes,” and an exception on line 11 applies, check the applicable box on line 11, attach any required explanation, and stop.",
+      "If, after the exchange, you own replacement property that a related party sold into the exchange for cash, or other (non-like-kind) property, through an unrelated party such as a QI, don't report the transaction on Form 8824 unless one of the exceptions on line 11 applies."
+    ]
   }
 ]

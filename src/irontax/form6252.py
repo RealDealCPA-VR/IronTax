@@ -7,8 +7,16 @@ An installment sale is a dict (Form 6252 line numbers in brackets):
                           other section 1231 property used in a trade or business), "1245" or "1250"
     date_acquired         "YYYY-MM-DD" [2a]
     date_sold             "YYYY-MM-DD", this year or earlier [2b]
-    related_party         required: true if sold to a related party [3] (Part III and the related-party rules
-                          for depreciable property are not supported, so true is refused)
+    related_party         required: true if sold to a related party (section 453(f)(1): spouse, child, grandchild,
+                          parent, sibling, or a related corporation, S corporation, partnership, estate or trust) [3]
+    buyer_can_depreciate  required when related_party: true when the property is depreciable in the buyer's hands and
+                          the buyer is a related person under section 453(g)(3). The installment method is then not
+                          available (refused: report the sale on Form 4797 or Form 8949) unless no_tax_avoidance
+    no_tax_avoidance      true when you can show the IRS that tax avoidance was not a principal purpose (453(g)(2))
+    second_disposition    required when related_party, from the year of sale through 2 years after it, unless the
+                          final payment came this year [28]: false when the related party did not resell or dispose
+                          of the property this year, else {"amount_realized": the cumulative amount the related party
+                          realized (or the FMV) [30], "exception": "a"-"e" when a line 29 box applies}
     net_investment_income required for "nondepreciable", "1245" and "1250": false when the property was held in a
                           nonpassive trade or business (Form 8960 line 5b)
     selling_price         including mortgages and other debts the buyer assumed, without interest [5]
@@ -33,7 +41,10 @@ profit percentage, rounded here to 4 decimals; line 24 is line 22 times line 19;
 (capital assets). For section 1250 property the unrecaptured section 1250 gain is reported first: the smaller of
 line 26 or the unrecaptured gain not yet reported (Instructions for Schedule D, Unrecaptured Section 1250 Gain
 Worksheet line 4). A loss, a sale to a related party, a reduced selling price, line 25 recapture (sections 1252,
-1254, 1255) and the section 453A interest on deferred tax are refused by name.
+1254, 1255) and the section 453A interest on deferred tax are refused by name. Part III (a second disposition by a
+related party): line 32 is the smaller of the amount realized or the year-of-sale contract price, line 33 lines 22
+plus 23, line 34 the excess, line 35 line 34 times line 19; line 36 is zero (the recapture was income in the year of
+sale) and line 37 goes where line 26 goes. Next year line 34 is a payment of a prior year (line 23).
 """
 from __future__ import annotations
 from datetime import date
@@ -64,9 +75,17 @@ def prepare(sales: list[dict], year: int) -> dict:
         kind = str(s.get("property_type", ""))
         if kind not in TYPES:
             raise ValueError(f"{what}: property_type must be one of {', '.join(TYPES)}")
-        if s.get("related_party") is not False:
-            raise ValueError(f"{what}: give related_party false; a sale to a related party (Form 6252 Part III and the "
-                             "related-party rules for depreciable property) is not supported (TODO 13.15)")
+        related = s.get("related_party")
+        if not isinstance(related, bool):
+            raise ValueError(f"{what}: give related_party true or false (a sale to a related party, line 3)")
+        if related:
+            if not isinstance(s.get("buyer_can_depreciate"), bool):
+                raise ValueError(f"{what}: a sale to a related party: give buyer_can_depreciate true or false (property "
+                                 "depreciable by a related person under section 453(g)(3))")
+            if s["buyer_can_depreciate"] and s.get("no_tax_avoidance") is not True:
+                raise ValueError(f"{what}: a sale of depreciable property to a related person can't use the installment "
+                                 "method: all payments to be received are considered received in the year of sale. "
+                                 "Report it as a sale (property_sales or transactions), or give no_tax_avoidance true")
         for key in ("reduced_selling_price", "contingent_payments", "line_25_recapture"):
             if s.get(key):
                 raise ValueError(f"{what}: {key.replace('_', ' ')} is not supported (TODO 13.15)")
@@ -124,26 +143,48 @@ def prepare(sales: list[dict], year: int) -> dict:
         line[24] = max(ZERO, line[22] * line[19])
         line[25] = ZERO
         line[26] = line[24] - line[25]
+        line[37] = ZERO
+        if related and sold.year + 2 >= year and line[22] + line[23] < line[18]:   # Part III
+            second = s.get("second_disposition")
+            if second is not False and not isinstance(second, dict):
+                raise ValueError(f"{what}: a sale to a related party: give second_disposition false (no resale or "
+                                 "other disposition by the related party this year) or its amount_realized (line 28)")
+            if isinstance(second, dict):
+                if set(second) - {"amount_realized", "exception"}:
+                    raise ValueError(f"{what}: second_disposition keys are amount_realized and exception")
+                exception = second.get("exception")
+                if exception not in (None, "a", "b", "c", "d", "e"):
+                    raise ValueError(f"{what}: second_disposition exception is a line 29 box, a through e")
+                if exception is None:
+                    line[30] = _d(second.get("amount_realized"), f"{what} second_disposition amount_realized")
+                    line[31] = line[18]
+                    line[32] = min(line[30], line[31])
+                    line[33] = line[22] + line[23]
+                    line[34] = max(ZERO, line[32] - line[33])
+                    line[35] = line[34] * line[19]
+                    line[36] = ZERO
+                    line[37] = line[35] - line[36]
         row = {"description": s.get("description", ""), "property_type": kind, "term": term, "lines": line,
                "year_of_sale": sold.year == year, "unrecaptured_1250": ZERO}
         if sold.year == year:
             totals["f4797_ordinary"] += recapture                              # Form 4797 line 13
+        gain = line[26] + line[37]   # line 37 goes where line 26 goes
         if kind == "capital":
             row["to"] = "Schedule D line 4" if term == "short" else "Schedule D line 11"
-            totals["f6252_schedule_d_short" if term == "short" else "f6252_schedule_d_long"] += line[26]
+            totals["f6252_schedule_d_short" if term == "short" else "f6252_schedule_d_long"] += gain
         elif term == "short":
             row["to"] = "Form 4797 line 10"
-            totals["f4797_ordinary"] += line[26]
+            totals["f4797_ordinary"] += gain
         else:
             row["to"] = "Form 4797 line 4"
-            totals["f4797_section_1231"] += line[26]
+            totals["f4797_section_1231"] += gain
             if kind == "1250":   # Unrecaptured Section 1250 Gain Worksheet line 4: reported first
                 unrecaptured = min(dep, total_gain) - recapture
                 reported = max(ZERO, line[23] * line[19])
-                row["unrecaptured_1250"] = max(ZERO, min(line[26], unrecaptured - reported))
+                row["unrecaptured_1250"] = max(ZERO, min(gain, unrecaptured - reported))
                 totals["f6252_unrecaptured_1250"] += row["unrecaptured_1250"]
         if kind != "capital" and not nii:
-            totals["f8960_line5b"] -= line[26] + (recapture if sold.year == year else ZERO)
+            totals["f8960_line5b"] -= gain + (recapture if sold.year == year else ZERO)
         rows.append(row)
         if sold.year == year and price > PLEDGE_AND_453A_PRICE:
             arising += line[18] - line[22]
@@ -160,11 +201,13 @@ def next_year(sales: list[dict], prepared: dict) -> tuple[list[dict], list[dict]
     carried, finished = [], []
     for s, row in zip(sales, prepared["rows"]):
         line = row["lines"]
-        paid = line[22] + line[23]
+        paid = line[22] + line[23] + line.get(34, ZERO)   # line 34 is next year's line 23 (a deemed payment)
         if paid >= line[18]:
             finished.append({"description": s.get("description", ""), "reason": "contract price received"})
             continue
-        nxt = {k: v for k, v in s.items() if k != "payments"}
+        nxt = {k: v for k, v in s.items() if k not in ("payments", "second_disposition")}
+        if s.get("related_party"):
+            nxt["second_disposition"] = False   # next year's line 28: give the amount realized if it resells
         nxt["prior_payments"] = paid
         carried.append(nxt)
     return carried, finished

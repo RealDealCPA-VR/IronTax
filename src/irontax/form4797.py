@@ -57,7 +57,10 @@ def prepare(sales: list[dict], year: int) -> dict:
         kind = str(s.get("property_type", ""))
         if kind not in TYPES:
             raise ValueError(f"{what}: property_type must be one of {', '.join(TYPES)}")
-        for key in ("casualty", "installment", "like_kind_exchange"):
+        if s.get("casualty"):
+            raise ValueError(f"{what}: a casualty or theft goes in the case's casualties list (Form 4684 Section B), "
+                             "not property_sales")
+        for key in ("installment", "like_kind_exchange"):
             if s.get(key):
                 raise ValueError(f"{what}: a {key.replace('_', ' ')} is not supported yet (TODO 13.15)")
         try:

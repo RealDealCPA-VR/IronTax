@@ -11,7 +11,14 @@ An exchange is a dict (Form 8824 line numbers in brackets):
     date_transferred            you transferred it, in the tax year [4]
     date_identified             the replacement was identified in writing [5]
     date_received               you received the replacement [6]
-    related_party               required, and must be false (Part II is not supported) [7]
+    related_party               required: true for an exchange made directly or indirectly with a related party [7]
+    related_disposition         required when related_party: true when, this year and within 2 years of the last
+                                transfer, the related party or you disposed of property received in the exchange
+                                [9, 10]; with no exception the exchange is reported as a sale (refused here)
+    exception                   "a", "b" or "c" when a line 11 exception applies to that disposition
+    related_party_sold_in       true when a related party sold the replacement property into the exchange for cash or
+                                other property (through an intermediary); with no exception it is not a like-kind
+                                exchange (refused)
     net_investment_income       required for "business": false when held in a nonpassive trade or business
     adjusted_basis              of the like-kind property given up [18]
     like_kind_received_fmv      FMV of the like-kind property received [16]
@@ -72,9 +79,20 @@ def prepare(exchanges: list[dict], year: int) -> dict:
         use = x.get("property_use")
         if use not in USES:
             raise ValueError(f"{what}: property_use must be business or investment")
-        if x.get("related_party") is not False:
-            raise ValueError(f"{what}: give related_party false; a related party exchange (Part II) is not supported "
-                             "(TODO 13.15)")
+        related = x.get("related_party")
+        if not isinstance(related, bool):
+            raise ValueError(f"{what}: give related_party true or false (an exchange with a related party, line 7)")
+        if related:
+            exception = x.get("exception")
+            if exception not in (None, "a", "b", "c"):
+                raise ValueError(f"{what}: exception is a line 11 box, a, b or c")
+            if not isinstance(x.get("related_disposition"), bool):
+                raise ValueError(f"{what}: an exchange with a related party: give related_disposition true or false "
+                                 "(lines 9 and 10)")
+            if (x["related_disposition"] or x.get("related_party_sold_in")) and exception is None:
+                raise ValueError(f"{what}: with a disposition within 2 years (or replacement property a related party "
+                                 "sold into the exchange) and no line 11 exception, report the property given up as if "
+                                 "the exchange had been a sale (property_sales or transactions)")
         for key in ("other_property_given", "multi_asset", "section_121_exclusion", "installment_note",
                     "additional_depreciation"):
             if x.get(key):

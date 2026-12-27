@@ -1,0 +1,111 @@
+{
+  "description": "Installment sales to related parties: Form 6252 Part III (the second disposition rule) and its line 29 exceptions. Expected values are worked by hand from the form and its instructions; each case names its derivation.",
+  "cases": [
+    {
+      "id": "related-6252-second-disposition-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 50000
+      },
+      "installment_sales": [
+        {
+          "description": "Land held for investment, sold to a brother",
+          "property_type": "capital",
+          "related_party": true,
+          "buyer_can_depreciate": false,
+          "date_acquired": "2015-01-01",
+          "date_sold": "2025-02-01",
+          "selling_price": 100000,
+          "cost": 40000,
+          "payments": 20000,
+          "second_disposition": {
+            "amount_realized": 110000
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 110000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 Form 6252: line 14 gross profit 100,000 - 40,000 = 60,000; contract price 100,000; line 19 0.6; line 21 20,000; line 24 12,000. Part III (the brother resold the land in 2025 for 110,000, no line 29 exception): line 30 110,000; line 31 100,000; line 32 100,000; line 33 lines 22 + 23 = 20,000; line 34 80,000; line 35 = 80,000 x 0.6 = 48,000; line 36 0; line 37 48,000 to Schedule D line 11 with line 26. AGI = 50,000 + 12,000 + 48,000 = 110,000."
+      }
+    },
+    {
+      "id": "related-6252-partial-resale-later-year-2026",
+      "category": "complex",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 90000
+      },
+      "installment_sales": [
+        {
+          "description": "Land held for investment, sold to a brother",
+          "property_type": "capital",
+          "related_party": true,
+          "buyer_can_depreciate": false,
+          "date_acquired": "2015-01-01",
+          "date_sold": "2025-06-01",
+          "selling_price": 200000,
+          "pledged": false,
+          "section_453a_interest": false,
+          "cost": 50000,
+          "payments": 30000,
+          "prior_payments": 40000,
+          "second_disposition": {
+            "amount_realized": 120000
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 150000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2026 Form 6252 for a 2025 sale to a related party: line 19 = (200,000 - 50,000) / 200,000 = 0.75; line 21 30,000; line 23 40,000; line 24 = 30,000 x 0.75 = 22,500. Part III (part of the property resold in 2026 for 120,000): line 32 smaller of 120,000 or 200,000 = 120,000; line 33 = 30,000 + 40,000 = 70,000; line 34 50,000; line 35 = 50,000 x 0.75 = 37,500; line 37 37,500. Long-term capital gain 60,000; AGI = 90,000 + 60,000 = 150,000."
+      }
+    },
+    {
+      "id": "related-6252-line-29-exception-2024",
+      "category": "simple",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "single",
+        "wages": 40000
+      },
+      "installment_sales": [
+        {
+          "description": "Land held for investment, sold to a brother",
+          "property_type": "capital",
+          "related_party": true,
+          "buyer_can_depreciate": false,
+          "date_acquired": "2015-01-01",
+          "date_sold": "2024-03-01",
+          "selling_price": 60000,
+          "cost": 30000,
+          "payments": 10000,
+          "second_disposition": {
+            "amount_realized": 70000,
+            "exception": "e"
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 45000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2024 Form 6252: line 19 = 30,000 / 60,000 = 0.5; line 24 = 10,000 x 0.5 = 5,000. The related party resold the land, but line 29e applies (tax avoidance was not a principal purpose), so lines 30-37 are not completed. AGI = 40,000 + 5,000 = 45,000."
+      }
+    }
+  ]
+}

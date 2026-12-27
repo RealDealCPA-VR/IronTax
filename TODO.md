@@ -432,7 +432,14 @@ Global acceptance rules (apply to every task):
   20-27 (totally destroyed or stolen: the basis) and Part II lines 29-39, to Form 4797 lines 3 and 14 (2026: 15),
   Schedule A and Form 8960 line 5b. Still open: casualty gains on depreciated property (line 33, Form 4797 Part III),
   employee property, Section C and condemnations (guarded), qualified disaster losses ($500 reduction, with the
-  standard deduction, guarded), collectibles gains on the 28% worksheet, and the rest of this item)
+  standard deduction, guarded), collectibles gains on the 28% worksheet, and the rest of this item.
+  Part 3 done 2026-12-27: related-party installment sales figure Form 6252 Part III (a second disposition within 2
+  years, lines 30-37, the line 29 exceptions, and line 34 as next year's deemed payment), and section 453(g) sales
+  of depreciable property are refused with the direction to report a sale; related-party exchanges take the Form
+  8824 Part II answers and, with a disposition and no line 11 exception, are refused with the direction to report a
+  sale. Still open: a later-year related-party disposition after an exchange (the deferred gain reported as a sale),
+  the pledge rule and section 453A interest, multi-asset exchanges and other property given up, listed property,
+  section 197 and partly personal dispositions, and the straight-line comparison)
 - [ ] 13.16 What 13.3 and 13.4 refuse by name: Schedule E Part I rentals held directly, real estate professionals,
   Form 8582 Part IX (a passive section 1231 amount alongside passive losses), commercial revitalization deductions,
   Form 6198 for amounts other than partnership box 1, Part III, and for S corporation shareholders, partnership
@@ -679,6 +686,10 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (related parties, 13.15 part 3):** Form 6252 Part III for related-party installment sales (the
+  second disposition rule with its exceptions and next-year deemed payment), section 453(g) refused with the
+  direction to report a sale, and Form 8824 Part II answers for related-party exchanges. Three hand-worked cases.
+  Gate: 972 tests, bench 329/329 (77 source-proven, 252 hand-worked), 134 rules, 559 authorities, 376 snapshots.
 - **2026-12-27 (business casualties, 13.15 part 2):** Form 4684 Section B from the same `casualties` list: Part I
   per business or income-producing property and Part II netting to Form 4797 lines 3 and 14 (2026: 15), Schedule A
   and Form 8960 line 5b; the business casualty guard now covers only what is left. Three hand-worked cases.

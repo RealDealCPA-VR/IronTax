@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_4797",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Sales, installment sales and like-kind exchanges of business property (Forms 4797, 6252 and 8824): section 1231 netting with the 5-year lookback, ordinary gains and recapture, unrecaptured section 1250 gain",
@@ -37,7 +37,7 @@
       "f8824-2024",
       "f8824-2025",
       "f8824-2026",
-      "irc-1-h-6"
+      "irc-1-h-6", "i6252-2024-related", "i6252-2025-related", "i6252-2026-related", "i8824-2024-related", "i8824-2025-related", "i8824-2026-related"
     ],
     "forms": [
       "Form 4797 Parts I-III",
