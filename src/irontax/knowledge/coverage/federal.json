@@ -663,6 +663,12 @@
           "rules": [
             "ca.ind.form_540"
           ]
+        },
+        {
+          "form": "Form FTB 3803 (parents' election for one child, following federal Form 8814), with the line 6 difference on Schedule CA (540) line 8z",
+          "rules": [
+            "ca.ind.form_540"
+          ]
         }
       ],
       "guarded": [
@@ -681,7 +687,7 @@
       ],
       "out_of_scope": [
         {
-          "form": "Schedule CA (540) adjustments other than lines 1, 6 and 7 of column B, and its itemized deductions, Schedule P (540) AMT, the line 40-45 credits and the refundable credits (CalEITC, YCTC, FYTC), the estimated tax penalty (FTB 5805), registered domestic partners, a joint return with a spouse someone else can claim, forms FTB 3800 and 3803",
+          "form": "Schedule CA (540) adjustments other than lines 1, 6 and 7 of column B, and its itemized deductions, Schedule P (540) AMT, the line 40-45 credits and the refundable credits (CalEITC, YCTC, FYTC), the estimated tax penalty (FTB 5805), registered domestic partners, a joint return with a spouse someone else can claim, form FTB 3800 and FTB 3803 for more than one child",
           "todo": "14.2"
         },
         {

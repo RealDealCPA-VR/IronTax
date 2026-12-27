@@ -76,6 +76,8 @@ def test_schedule_ca_amounts_and_schedule_p_must_be_stated():
     ({"ca_filing_status_differs": True}, "filing status different"),
     ({"can_be_claimed_as_dependent": True}, "joint return on which"),
     ({"files_form_8615": True}, "FTB 3800"),
+    ({"files_form_8814": True, "form_8814_more_than_one": True, "child_taxable_interest_8814": 3000,
+      "child_ordinary_dividends_8814": 0}, "more than one child"),
 ])
 def test_refused_cases_report_no_california_figures(facts, words):
     _, v, abstained = _run(2025, wages=70000, **facts)
@@ -156,3 +158,32 @@ def test_dependent_filer_uses_the_worksheet_and_gets_no_personal_credit(year, wa
     _, v, _ = _run(year, filing_status="single", wages=wages, can_be_claimed_as_dependent=True, taxpayer_65_or_older=True)
     assert v["ca_line18"] == std                      # min(max(earned income + $450, minimum), $5,706)
     assert v["ca_line11"] == 0 and v["ca_line32"] == 0
+
+
+KID = {"files_form_8814": True, "child_taxable_interest_8814": 3000, "child_ordinary_dividends_8814": 1000,
+       "child_qualified_dividends_8814": 0}
+
+
+def test_form_ftb_3803_follows_federal_form_8814():
+    _, plain, _ = _run(2025, wages=90000)
+    _, v, _ = _run(2025, wages=90000, **KID)
+    assert v["ca_line13"] == plain["ca_line13"] + 1300           # federal Form 8814 line 6: 4,000 - 2,700
+    assert v["ca_line14"] == 0 and v["ca_line16"] == 0          # same line 6 on FTB 3803: no Schedule CA entry
+    _, same_agi, _ = _run(2025, wages=91300)
+    assert v["ca_line31"] == same_agi["ca_line31"] + 14       # line 8 2,650 is not less than $1,350: $14
+
+
+def test_form_ftb_3803_difference_goes_to_schedule_ca_line_8z():
+    # $500 of the child interest is U.S. savings bond interest, not taxable by California
+    _, v, _ = _run(2025, wages=90000, ca_child_interest_difference_3803=-500, **KID)
+    assert v["ca_line14"] == 500 and v["ca_line16"] == 0
+    _, v, _ = _run(2025, wages=90000, ca_child_interest_difference_3803=-3000, **KID)   # FTB 3803 line 4 1,000
+    assert v["ca_line14"] == 1300                                # all of federal line 6 comes off
+
+
+def test_form_ftb_3803_small_amount_is_taxed_at_one_percent():
+    _, v, _ = _run(2024, wages=60000, files_form_8814=True, child_taxable_interest_8814=1800,
+                   child_ordinary_dividends_8814=0)
+    _, plain, _ = _run(2024, wages=60000)
+    assert v["ca_line13"] == plain["ca_line13"]                  # line 4 1,800 is not over $2,600
+    assert v["ca_line31"] - plain["ca_line31"] == 5              # (1,800 - 1,300) x 1%

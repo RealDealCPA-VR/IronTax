@@ -858,6 +858,12 @@ Global acceptance rules (apply to every task):
   0 (single, head of household, married/RDP filing separately), with no blind or senior credit. Line 18 comes from the
   California Standard Deduction Worksheet for Dependents: line 1 is earned income plus $450 (federal worksheet line
   2), line 2 is $1,300 or $1,350. A joint return with a spouse someone else can claim stays refused.
+  Part 5 done 2026-12-27: ca.ind.form_540 1.4.0 figures form FTB 3803 for one child when the parent files federal
+  Form 8814. Line 4 uses the federal amounts plus a stated difference in California-taxable interest; at or over
+  the limit ($13,000/$13,500) it is refused. Line 9 ($13/$14, or 1% of line 8) is added to line 31. A line 6 that
+  differs from federal Form 8814 line 6 goes to Schedule CA (540) line 8z, column B or C, as the FTB 3803
+  instructions direct (new line 16 step). Sources: the 2024 and 2025 forms and HTML instructions. FTB 3803 for more
+  than one child and form FTB 3800 stay refused.
 - [ ] 14.3 Multistate apportionment / credits for taxes paid to other states
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
@@ -1046,6 +1052,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form FTB 3803, 14.2 part 5):** a parent's election for a child's interest and dividends on Form 540.
+  Gate: 1,504 tests pass; bench 434/434 (92 source-proven, 342 hand-worked); 170 rules, 809 authorities, 492 snapshots.
 - **2026-12-27 (California dependent filers, 14.2 part 4):** line 6, line 7 and the Standard Deduction Worksheet for Dependents.
   Gate: 1,500 tests pass; bench 433/433 (92 source-proven, 341 hand-worked); 170 rules, 805 authorities, 488 snapshots.
 - **2026-12-27 (Schedule CA social security subtraction, 14.2 part 3):** taxable social security off California AGI.

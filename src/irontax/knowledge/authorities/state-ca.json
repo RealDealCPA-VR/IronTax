@@ -264,5 +264,89 @@
     ],
     "notes": "The 2026 worksheet points to the 2025 tax table and exemption credits: the 2026 Form 540 figures were not published when it was issued (rule ca.ind.form_540_2026).",
     "verification": "verified"
+  },
+  {
+    "id": "ftb-3803-2024",
+    "citation": "FTB, 2024 Form FTB 3803, Parents' Election to Report Child's Interest and Dividends",
+    "title": "Form FTB 3803 lines 4-9 and where the line 6 difference from federal Form 8814 goes, tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-3803-2024",
+    "locator": "Form FTB 3803, Parts I and II",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-3803.pdf",
+    "excerpts": [
+      "4 Add line 1a, line 2, and line 3. If the total is $2,600 or less, skip line 5 and line 6 and go to line 7.",
+      "If the total is $13,000 or more, do not file this form.",
+      "5 Base amount. Enter 2,600.",
+      "6 Subtract line 5 from line 4.",
+      "7 Amount not taxed. Enter 1,300",
+      "8 Subtract line 7 from line 4. If zero or less, enter -0-",
+      "9 Tax. Is the amount on line 8 less than $1,300? No. Enter $13.00 here and see the Note below. Yes. Multiply line 8 by 1% (.01).",
+      "Add the amount of tax from each form FTB 3803, line 9 to any tax you enter on Form 540 or Form 540NR, line 31"
+    ],
+    "notes": "The instructions (source ftb-3803-instructions-2024) are quoted in record ftb-3803-instructions-2024.",
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-3803-instructions-2024",
+    "citation": "FTB, 2024 Instructions for Form FTB 3803",
+    "title": "Form FTB 3803 line 1a and line 6 instructions, tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-3803-instructions-2024",
+    "locator": "Specific Line Instructions, lines 1a and 6",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-3803-instructions.html",
+    "excerpts": [
+      "If the total amount on line 6 of all form(s) FTB 3803 is less than the total amount on line 6 of all your federal Form(s) 8814, enter the difference on Schedule CA (540), Part I or Schedule CA (540NR), Part II, Section B, line 8z, column B",
+      "If the total amount on line 6 of all form(s) FTB 3803 is more than the total amount on line 6 of all your federal Form(s) 8814, enter the difference on Schedule CA (540), Part I or Schedule CA (540NR), Part II, Section B, line 8z, column C",
+      "Enter all interest income taxable by California and received by your child in 2024."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-3803-2025",
+    "citation": "FTB, 2025 Form FTB 3803, Parents' Election to Report Child's Interest and Dividends",
+    "title": "Form FTB 3803 lines 4-9 and where the line 6 difference from federal Form 8814 goes, tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-3803-2025",
+    "locator": "Form FTB 3803, Parts I and II",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-3803.pdf",
+    "excerpts": [
+      "4 Add line 1a, line 2, and line 3. If the total is $2,700 or less, skip line 5 and line 6 and go to line 7.",
+      "If the total is $13,500 or more, do not file this form.",
+      "5 Base amount. Enter 2,700.",
+      "6 Subtract line 5 from line 4.",
+      "7 Amount not taxed. Enter 1,350",
+      "8 Subtract line 7 from line 4. If zero or less, enter -0-",
+      "9 Tax. Is the amount on line 8 less than $1,350? No. Enter $14.00 here and see the Note below. Yes. Multiply line 8 by 1% (.01).",
+      "Add the amount of tax from each form FTB 3803, line 9 to any tax you enter on Form 540 or Form 540NR, line 31"
+    ],
+    "notes": "The instructions (source ftb-3803-instructions-2025) are quoted in record ftb-3803-instructions-2025.",
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-3803-instructions-2025",
+    "citation": "FTB, 2025 Instructions for Form FTB 3803",
+    "title": "Form FTB 3803 line 1a and line 6 instructions, tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-3803-instructions-2025",
+    "locator": "Specific Line Instructions, lines 1a and 6",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-3803-instructions.html",
+    "excerpts": [
+      "If the total amount on line 6 of all form(s) FTB 3803 is less than the total amount on line 6 of all your federal Form(s) 8814, enter the difference on Schedule CA (540), Part I or Schedule CA (540NR), Part II, Section B, line 8z, column B",
+      "If the total amount on line 6 of all form(s) FTB 3803 is more than the total amount on line 6 of all your federal Form(s) 8814, enter the difference on Schedule CA (540), Part I or Schedule CA (540NR), Part II, Section B, line 8z, column C",
+      "Enter all interest income taxable by California and received by your child in 2025."
+    ],
+    "verification": "verified"
   }
 ]

@@ -5944,5 +5944,53 @@
   "text_sha256": "e0356d6f60e01654258b66ea6d99043909b8fba221f591b94a79ae45ff7542a4",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-3803-2024",
+  "title": "2024 Form FTB 3803, Parents' Election to Report Child's Interest and Dividends",
+  "url": "https://www.ftb.ca.gov/forms/2024/2024-3803.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "38a82c1190a6a688bc550dfa782c15d3ae722a9b477f577317a30e0c4c95d3ba",
+  "original_bytes": 48171,
+  "file": "ftb-3803-2024.txt",
+  "text_sha256": "10fd475a800b9a525a05df1a55fe4d8c547bc59913eb27b01272a62e16a1b58e",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-3803-instructions-2024",
+  "title": "2024 Instructions for Form FTB 3803",
+  "url": "https://www.ftb.ca.gov/forms/2024/2024-3803-instructions.html",
+  "retrieved": "2026-12-27",
+  "original_sha256": "48c007f76910d86b38aac4226f835297b3cea4621aaf5fe5599b7b80e63ae86d",
+  "original_bytes": 38094,
+  "file": "ftb-3803-instructions-2024.txt",
+  "text_sha256": "411f70ae5c42898bb739180226b521c1c42bbba76990ac50e04811ea12ba8fa1",
+  "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-3803-2025",
+  "title": "2025 Form FTB 3803, Parents' Election to Report Child's Interest and Dividends",
+  "url": "https://www.ftb.ca.gov/forms/2025/2025-3803.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "eaa49cf8eb37148ed9ac1037a189d0ef7e74c27601944719b2198c8fdeebb376",
+  "original_bytes": 86417,
+  "file": "ftb-3803-2025.txt",
+  "text_sha256": "195c52aff59cd14a76b6e0d6fa7af6b7ccbb6181ac77f360fdceab1e253e1531",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-3803-instructions-2025",
+  "title": "2025 Instructions for Form FTB 3803",
+  "url": "https://www.ftb.ca.gov/forms/2025/2025-3803-instructions.html",
+  "retrieved": "2026-12-27",
+  "original_sha256": "1878a061556c132c21dc205f396a678a4ab97ae52d260737a5088baba5ce81a8",
+  "original_bytes": 39975,
+  "file": "ftb-3803-instructions-2025.txt",
+  "text_sha256": "b3fd5863a3cae980cc34a9ad402e4a711eb6813a816fa24b4d0cf66f4a916042",
+  "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
+  "publisher": "Franchise Tax Board (California)"
  }
 ]
