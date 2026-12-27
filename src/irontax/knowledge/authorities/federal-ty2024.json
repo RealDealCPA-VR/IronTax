@@ -5106,5 +5106,64 @@
       "If for 2023 you claimed the foreign earned income exclusion, housing exclusion, or housing deduction on Form 2555, you must use the Foreign Earned Income Tax Worksheet"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f1116sb-2024",
+    "citation": "Schedule B (Form 1116) (Rev. December 2022)",
+    "title": "Foreign tax carryover reconciliation by year, used for 2024",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f1116sb-2022",
+    "locator": "Lines 1-8",
+    "url": "https://www.irs.gov/pub/irs-prior/f1116sb--2022.pdf",
+    "excerpts": [
+      "1 Foreign tax carryover from the prior tax year",
+      "3 Adjusted foreign tax carryover from prior tax year",
+      "4 Foreign tax carryover used in current tax year",
+      "5 Foreign tax carryover expired unused in current tax year",
+      "6 Foreign tax carryover generated in current tax year",
+      "7 Actual or estimated amount of line 6 to be carried back to prior tax year",
+      "8 Foreign tax carryover to the following tax year. Combine lines 3 through 7."
+    ],
+    "verification": "verified",
+    "notes": "Schedule B (Form 1116) has no annual revision for 2023-2025: the December 2022 revision is the one the IRS issued for those years (no later prior-year revision is posted, and the December 2026 revision supersedes it for 2026)."
+  },
+  {
+    "id": "i1116sb-2024",
+    "citation": "Instructions for Schedule B (Form 1116) (Rev. December 2022)",
+    "title": "Excess limitation, the carryover used oldest first, the expired 10th-year amount and the carryover generated, used for 2024",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1116sb-2022",
+    "locator": "Definitions; lines 1 and 4-7",
+    "url": "https://www.irs.gov/pub/irs-prior/i1116sb--2022.pdf",
+    "excerpts": [
+      "Excess limitation. If your foreign tax credit limitation (Form 1116, Part III, line 23) exceeds your current year foreign taxes available for credit (the sum of Form 1116, Part III, lines 9, 12, and 13), you have an excess limitation.",
+      "Enter on line 1 the amounts from the appropriate columns of line 8 of the prior year Schedule B. For example, enter on line 1, column (i) of the current year Schedule B the amount from line 8, column (ii) of the prior year Schedule B.",
+      "Starting with column (i), the amount to be entered on line 4 of a given column will be the amount on line 3 of that column, but only to the extent that it doesn’t exceed: • The amount of the current year excess limitation (defined earlier), less • The sum of all amounts entered in all previous columns of line 4.",
+      "For the 10th preceding tax year (column (i)), combine lines 3 and 4 and enter the result on line 5, column (i).",
+      "Enter in column (xiii) (the current tax year column) the amount of your unused foreign tax for the current tax year (that is, the amount by which the sum of Form 1116, Part III, lines 9, 12, and 13, exceeds the amount on Form 1116, Part III, line 23).",
+      "Enter the amount of line 6 carried back to the first preceding tax year."
+    ],
+    "verification": "verified",
+    "notes": "Schedule B (Form 1116) has no annual revision for 2023-2025: the December 2022 revision is the one the IRS issued for those years (no later prior-year revision is posted, and the December 2026 revision supersedes it for 2026)."
+  },
+  {
+    "id": "i1116-2024-carryover",
+    "citation": "Instructions for Form 1116 (2024), line 10",
+    "title": "Foreign tax carryback and carryover period (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1116-2024",
+    "locator": "Line 10",
+    "url": "https://www.irs.gov/pub/irs-prior/i1116--2024.pdf",
+    "excerpts": [
+      "You can carry back 1 year and then forward 10 years any foreign tax you paid or accrued",
+      "First, apply the excess to the earliest year to which it may be carried. Then, apply it to the next earliest year, and so on."
+    ],
+    "verification": "verified"
   }
 ]

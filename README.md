@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-376%2F376-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-378%2F378-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -32,10 +32,10 @@ can't do something, it says so. It does not guess.
 |---|---|
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
-| Benchmark cases (expected values from outside the engine) | **376 / 376**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **689 / 689**, 0 unverified |
-| Official source snapshots, hash-checked | **408** |
-| Tests | **1,212** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Benchmark cases (expected values from outside the engine) | **378 / 378**, false certification **0.0** |
+| Authority excerpts verified against stored sources | **698 / 698**, 0 unverified |
+| Official source snapshots, hash-checked | **412** |
+| Tests | **1,218** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -189,6 +189,9 @@ All three years include:
   items (Part I, with the Part III capital gain rates and last year's exemption amounts), plus the carryforward, held to
   this year's regular tax over the tentative minimum tax, with the rest carried forward; rollforward carries the credit
   and this year's AMT.
+* **Foreign tax carryover by year (Schedule B (Form 1116)):** for the passive and general categories, the carryover
+  is used oldest first, up to the excess limitation. The 10-year-old remainder expires, and this year's unused
+  foreign tax (less any carryback) joins next year's columns, which rollforward fills in.
 * **Earned income credit:** eligibility steps, Worksheets A and B, the EIC Table method, and the Pub. 596 investment income worksheets (royalties, rentals, passive activities, Form 4797, Form 8814).
 * **Bottom line:** total tax, refund or balance due.
 

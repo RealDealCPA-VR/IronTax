@@ -4984,5 +4984,53 @@
   "text_sha256": "3128c3fe5292f411917fae544e60cff834ce614fbd5c207b25ea0fa0bbb4a068",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1116sb-2022",
+  "title": "Schedule B (Form 1116), Foreign Tax Carryover Reconciliation Schedule (Rev. December 2022)",
+  "url": "https://www.irs.gov/pub/irs-prior/f1116sb--2022.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "32ca6e58c9396b4561ee111397b8b5d7fba8c71b09aaa7828d435e5fdb6c9ddf",
+  "original_bytes": 109219,
+  "file": "irs-f1116sb-2022.txt",
+  "text_sha256": "da7cbe0b0ba188f51c05af9af30f1f10de5fbbe47997cbe8d584b29a6ffddc22",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i1116sb-2022",
+  "title": "Instructions for Schedule B (Form 1116) (Rev. December 2022)",
+  "url": "https://www.irs.gov/pub/irs-prior/i1116sb--2022.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "84d287be4147447e9d3b715f3ff97f9a7e47519c47b4e67b0cbf1fe07136a76c",
+  "original_bytes": 152400,
+  "file": "irs-i1116sb-2022.txt",
+  "text_sha256": "243ac3cc22a299ddfd626a04b2c0584f47b23578b3bffaeafc00a0abd8411402",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1116sb-2026",
+  "title": "Schedule B (Form 1116), Foreign Tax Carryover Reconciliation Schedule (Rev. December 2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f1116sb.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "8b623bd0d94f892af224b23deeb5552eb72b3e813801a2a290b8052b7910d739",
+  "original_bytes": 104410,
+  "file": "irs-f1116sb-2026.txt",
+  "text_sha256": "bd966270d77e620f29ffb678f06fe7090bbea030ff08ae7d3ab8dee99eaf3135",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i1116sb-2026",
+  "title": "Instructions for Schedule B (Form 1116) (Rev. December 2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i1116sb.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "4a4c98c22450b5bc22581482215b590f5018983d05c9c08f0c4ce59058c831fc",
+  "original_bytes": 164972,
+  "file": "irs-i1116sb-2026.txt",
+  "text_sha256": "b05c9664b49963b90786a42302c1ab095459a65638e16ad4ff95643f58de8662",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

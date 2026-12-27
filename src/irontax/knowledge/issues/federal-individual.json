@@ -1011,7 +1011,11 @@
         "ftc_general_line17",
         "ftc_general_line19",
         "ftc_general_line24",
-        "ftc_general_unused"
+        "ftc_general_unused",
+        "ftc_passive_carryover_next_year",
+        "ftc_general_carryover_next_year",
+        "ftc_passive_carryover_expired",
+        "ftc_general_carryover_expired"
       ],
       "keywords": [
         "foreign tax",

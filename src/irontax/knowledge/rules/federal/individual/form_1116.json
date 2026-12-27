@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_1116",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Foreign tax credit (Form 1116, passive and general category income; Schedule 3 line 1)",
@@ -151,7 +151,7 @@
       },
       "ftc_passive_carryover": {
         "type": "money",
-        "description": "Form 1116 line 10, passive category: carryback or carryover of foreign taxes (Schedule B (Form 1116) line 3)",
+        "description": "Form 1116 line 10, passive category: carryback or carryover of foreign taxes (Schedule B (Form 1116) line 3); for the carryover to next year also give it by year (ftc_passive_carryover_1yr to ftc_passive_carryover_10yr)",
         "default": 0,
         "assumption": "No foreign tax carryover"
       },
@@ -215,7 +215,7 @@
       },
       "ftc_general_carryover": {
         "type": "money",
-        "description": "Form 1116 line 10, general category: carryback or carryover of foreign taxes (Schedule B (Form 1116) line 3)",
+        "description": "Form 1116 line 10, general category: carryback or carryover of foreign taxes (Schedule B (Form 1116) line 3); for the carryover to next year also give it by year (ftc_general_carryover_1yr to ftc_general_carryover_10yr)",
         "default": 0,
         "assumption": "No foreign tax carryover"
       },
@@ -503,6 +503,1062 @@
       "ftc_qdcg_ok",
       "ftc_line35",
       "ftc_credit"
+    ]
+  },
+  {
+    "id": "fed.ind.form_1116_schedule_b",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Foreign tax carryover by year and the carryover to next year (Schedule B (Form 1116))",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1116sb-2024",
+      "f1116sb-2025",
+      "f1116sb-2026",
+      "i1116sb-2024",
+      "i1116sb-2025",
+      "i1116sb-2026",
+      "i1116-2024-carryover",
+      "i1116-2025-carryover",
+      "i1116-2026-carryover"
+    ],
+    "forms": [
+      "Schedule B (Form 1116)"
+    ],
+    "documentation": [
+      "Last year's Schedule B (Form 1116) for each category, with any adjustments since it was filed"
+    ],
+    "notes": "For the passive and general categories: the carryover by year (10 years), used oldest first only up to the excess limitation (the Form 1116 limitation over this year's foreign taxes available); what is left of the 10-year-old column expires, the others move one column, and this year's unused foreign tax (less any carryback) becomes next year's 1-year-old column. The carryover by year must add up to Form 1116 line 10, or the carryover to next year is refused by name.",
+    "inputs": {
+      "ftc_passive_carryover_10yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No passive category foreign tax carried over from 10 years ago",
+        "description": "Schedule B (Form 1116) line 3, passive category, the 10th preceding tax year's column: foreign tax from 10 years ago still carried over (last year's line 8, one column to the right, with any line 2 adjustments)"
+      },
+      "ftc_passive_carryover_9yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No passive category foreign tax carried over from 9 years ago",
+        "description": "Schedule B (Form 1116) line 3, passive category, the 9th preceding tax year's column: foreign tax from 9 years ago still carried over (last year's line 8, one column to the right, with any line 2 adjustments)"
+      },
+      "ftc_passive_carryover_8yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No passive category foreign tax carried over from 8 years ago",
+        "description": "Schedule B (Form 1116) line 3, passive category, the 8th preceding tax year's column: foreign tax from 8 years ago still carried over (last year's line 8, one column to the right, with any line 2 adjustments)"
+      },
+      "ftc_passive_carryover_7yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No passive category foreign tax carried over from 7 years ago",
+        "description": "Schedule B (Form 1116) line 3, passive category, the 7th preceding tax year's column: foreign tax from 7 years ago still carried over (last year's line 8, one column to the right, with any line 2 adjustments)"
+      },
+      "ftc_passive_carryover_6yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No passive category foreign tax carried over from 6 years ago",
+        "description": "Schedule B (Form 1116) line 3, passive category, the 6th preceding tax year's column: foreign tax from 6 years ago still carried over (last year's line 8, one column to the right, with any line 2 adjustments)"
+      },
+      "ftc_passive_carryover_5yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No passive category foreign tax carried over from 5 years ago",
+        "description": "Schedule B (Form 1116) line 3, passive category, the 5th preceding tax year's column: foreign tax from 5 years ago still carried over (last year's line 8, one column to the right, with any line 2 adjustments)"
+      },
+      "ftc_passive_carryover_4yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No passive category foreign tax carried over from 4 years ago",
+        "description": "Schedule B (Form 1116) line 3, passive category, the 4th preceding tax year's column: foreign tax from 4 years ago still carried over (last year's line 8, one column to the right, with any line 2 adjustments)"
+      },
+      "ftc_passive_carryover_3yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No passive category foreign tax carried over from 3 years ago",
+        "description": "Schedule B (Form 1116) line 3, passive category, the 3rd preceding tax year's column: foreign tax from 3 years ago still carried over (last year's line 8, one column to the right, with any line 2 adjustments)"
+      },
+      "ftc_passive_carryover_2yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No passive category foreign tax carried over from 2 years ago",
+        "description": "Schedule B (Form 1116) line 3, passive category, the 2nd preceding tax year's column: foreign tax from 2 years ago still carried over (last year's line 8, one column to the right, with any line 2 adjustments)"
+      },
+      "ftc_passive_carryover_1yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No passive category foreign tax carried over from 1 years ago",
+        "description": "Schedule B (Form 1116) line 3, passive category, the 1st preceding tax year's column: foreign tax from 1 year ago still carried over (last year's line 8, one column to the right, with any line 2 adjustments)"
+      },
+      "ftc_passive_carryback": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None of this year's unused passive category foreign tax is carried back to last year",
+        "description": "Schedule B (Form 1116) line 7, passive category: the part of this year's unused foreign tax carried back to last year (it goes first to last year's excess limitation, on an amended return)"
+      },
+      "ftc_general_carryover_10yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general category foreign tax carried over from 10 years ago",
+        "description": "Schedule B (Form 1116) line 3, general category, the 10th preceding tax year's column: foreign tax from 10 years ago still carried over (last year's line 8, one column to the right, with any line 2 adjustments)"
+      },
+      "ftc_general_carryover_9yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general category foreign tax carried over from 9 years ago",
+        "description": "Schedule B (Form 1116) line 3, general category, the 9th preceding tax year's column: foreign tax from 9 years ago still carried over (last year's line 8, one column to the right, with any line 2 adjustments)"
+      },
+      "ftc_general_carryover_8yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general category foreign tax carried over from 8 years ago",
+        "description": "Schedule B (Form 1116) line 3, general category, the 8th preceding tax year's column: foreign tax from 8 years ago still carried over (last year's line 8, one column to the right, with any line 2 adjustments)"
+      },
+      "ftc_general_carryover_7yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general category foreign tax carried over from 7 years ago",
+        "description": "Schedule B (Form 1116) line 3, general category, the 7th preceding tax year's column: foreign tax from 7 years ago still carried over (last year's line 8, one column to the right, with any line 2 adjustments)"
+      },
+      "ftc_general_carryover_6yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general category foreign tax carried over from 6 years ago",
+        "description": "Schedule B (Form 1116) line 3, general category, the 6th preceding tax year's column: foreign tax from 6 years ago still carried over (last year's line 8, one column to the right, with any line 2 adjustments)"
+      },
+      "ftc_general_carryover_5yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general category foreign tax carried over from 5 years ago",
+        "description": "Schedule B (Form 1116) line 3, general category, the 5th preceding tax year's column: foreign tax from 5 years ago still carried over (last year's line 8, one column to the right, with any line 2 adjustments)"
+      },
+      "ftc_general_carryover_4yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general category foreign tax carried over from 4 years ago",
+        "description": "Schedule B (Form 1116) line 3, general category, the 4th preceding tax year's column: foreign tax from 4 years ago still carried over (last year's line 8, one column to the right, with any line 2 adjustments)"
+      },
+      "ftc_general_carryover_3yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general category foreign tax carried over from 3 years ago",
+        "description": "Schedule B (Form 1116) line 3, general category, the 3rd preceding tax year's column: foreign tax from 3 years ago still carried over (last year's line 8, one column to the right, with any line 2 adjustments)"
+      },
+      "ftc_general_carryover_2yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general category foreign tax carried over from 2 years ago",
+        "description": "Schedule B (Form 1116) line 3, general category, the 2nd preceding tax year's column: foreign tax from 2 years ago still carried over (last year's line 8, one column to the right, with any line 2 adjustments)"
+      },
+      "ftc_general_carryover_1yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general category foreign tax carried over from 1 years ago",
+        "description": "Schedule B (Form 1116) line 3, general category, the 1st preceding tax year's column: foreign tax from 1 year ago still carried over (last year's line 8, one column to the right, with any line 2 adjustments)"
+      },
+      "ftc_general_carryback": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None of this year's unused general category foreign tax is carried back to last year",
+        "description": "Schedule B (Form 1116) line 7, general category: the part of this year's unused foreign tax carried back to last year (it goes first to last year's excess limitation, on an amended return)"
+      }
+    },
+    "steps": [
+      {
+        "name": "ftc_passive_sb_years",
+        "expr": "(ftc_passive_carryover_10yr + ftc_passive_carryover_9yr + ftc_passive_carryover_8yr + ftc_passive_carryover_7yr + ftc_passive_carryover_6yr + ftc_passive_carryover_5yr + ftc_passive_carryover_4yr + ftc_passive_carryover_3yr + ftc_passive_carryover_2yr + ftc_passive_carryover_1yr) if ftc_passive_carryover_10yr + ftc_passive_carryover_9yr + ftc_passive_carryover_8yr + ftc_passive_carryover_7yr + ftc_passive_carryover_6yr + ftc_passive_carryover_5yr + ftc_passive_carryover_4yr + ftc_passive_carryover_3yr + ftc_passive_carryover_2yr + ftc_passive_carryover_1yr == ftc_passive_carryover else unsupported('Schedule B (Form 1116), passive category: give the carryover by year (ftc_passive_carryover_1yr to ftc_passive_carryover_10yr) adding up to Form 1116 line 10 (ftc_passive_carryover) to figure the carryover to next year')",
+        "line": "Schedule B line 3, column (xiv): the year columns, which must add up to Form 1116 line 10",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_sb_current",
+        "expr": "ftc_passive_taxes - ftc_passive_reduction",
+        "line": "Form 1116 lines 9, 12 and 13 (current-year foreign taxes available)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_sb_limit",
+        "expr": "round_cents(ftc_line20 * ftc_passive_line19)",
+        "line": "Form 1116 line 23 (the limitation)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_sb_excess_limitation",
+        "expr": "0 if not has_foreign_taxes or ftc_election or ftc_passive_sb_years <= 0 else max(0, ftc_passive_sb_limit - ftc_passive_sb_current)",
+        "line": "Definitions: excess limitation",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_sb_generated",
+        "expr": "0 if not has_foreign_taxes or ftc_election or ftc_passive_sb_current <= 0 else max(0, ftc_passive_sb_current - ftc_passive_sb_limit)",
+        "line": "Schedule B line 6, column (xiii)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_sb_left_10yr",
+        "expr": "0 if ftc_passive_sb_years <= 0 else max(0, (ftc_passive_carryover_10yr) - max(ftc_passive_sb_excess_limitation, 0))",
+        "line": "Schedule B lines 3-4, the 10-year-old column: what is left after the excess limitation is used oldest first",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_sb_left_9yr",
+        "expr": "0 if ftc_passive_sb_years <= 0 else max(0, (ftc_passive_carryover_10yr + ftc_passive_carryover_9yr) - max(ftc_passive_sb_excess_limitation, ftc_passive_carryover_10yr))",
+        "line": "Schedule B lines 3-4, the 9-year-old column: what is left after the excess limitation is used oldest first",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_sb_left_8yr",
+        "expr": "0 if ftc_passive_sb_years <= 0 else max(0, (ftc_passive_carryover_10yr + ftc_passive_carryover_9yr + ftc_passive_carryover_8yr) - max(ftc_passive_sb_excess_limitation, ftc_passive_carryover_10yr + ftc_passive_carryover_9yr))",
+        "line": "Schedule B lines 3-4, the 8-year-old column: what is left after the excess limitation is used oldest first",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_sb_left_7yr",
+        "expr": "0 if ftc_passive_sb_years <= 0 else max(0, (ftc_passive_carryover_10yr + ftc_passive_carryover_9yr + ftc_passive_carryover_8yr + ftc_passive_carryover_7yr) - max(ftc_passive_sb_excess_limitation, ftc_passive_carryover_10yr + ftc_passive_carryover_9yr + ftc_passive_carryover_8yr))",
+        "line": "Schedule B lines 3-4, the 7-year-old column: what is left after the excess limitation is used oldest first",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_sb_left_6yr",
+        "expr": "0 if ftc_passive_sb_years <= 0 else max(0, (ftc_passive_carryover_10yr + ftc_passive_carryover_9yr + ftc_passive_carryover_8yr + ftc_passive_carryover_7yr + ftc_passive_carryover_6yr) - max(ftc_passive_sb_excess_limitation, ftc_passive_carryover_10yr + ftc_passive_carryover_9yr + ftc_passive_carryover_8yr + ftc_passive_carryover_7yr))",
+        "line": "Schedule B lines 3-4, the 6-year-old column: what is left after the excess limitation is used oldest first",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_sb_left_5yr",
+        "expr": "0 if ftc_passive_sb_years <= 0 else max(0, (ftc_passive_carryover_10yr + ftc_passive_carryover_9yr + ftc_passive_carryover_8yr + ftc_passive_carryover_7yr + ftc_passive_carryover_6yr + ftc_passive_carryover_5yr) - max(ftc_passive_sb_excess_limitation, ftc_passive_carryover_10yr + ftc_passive_carryover_9yr + ftc_passive_carryover_8yr + ftc_passive_carryover_7yr + ftc_passive_carryover_6yr))",
+        "line": "Schedule B lines 3-4, the 5-year-old column: what is left after the excess limitation is used oldest first",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_sb_left_4yr",
+        "expr": "0 if ftc_passive_sb_years <= 0 else max(0, (ftc_passive_carryover_10yr + ftc_passive_carryover_9yr + ftc_passive_carryover_8yr + ftc_passive_carryover_7yr + ftc_passive_carryover_6yr + ftc_passive_carryover_5yr + ftc_passive_carryover_4yr) - max(ftc_passive_sb_excess_limitation, ftc_passive_carryover_10yr + ftc_passive_carryover_9yr + ftc_passive_carryover_8yr + ftc_passive_carryover_7yr + ftc_passive_carryover_6yr + ftc_passive_carryover_5yr))",
+        "line": "Schedule B lines 3-4, the 4-year-old column: what is left after the excess limitation is used oldest first",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_sb_left_3yr",
+        "expr": "0 if ftc_passive_sb_years <= 0 else max(0, (ftc_passive_carryover_10yr + ftc_passive_carryover_9yr + ftc_passive_carryover_8yr + ftc_passive_carryover_7yr + ftc_passive_carryover_6yr + ftc_passive_carryover_5yr + ftc_passive_carryover_4yr + ftc_passive_carryover_3yr) - max(ftc_passive_sb_excess_limitation, ftc_passive_carryover_10yr + ftc_passive_carryover_9yr + ftc_passive_carryover_8yr + ftc_passive_carryover_7yr + ftc_passive_carryover_6yr + ftc_passive_carryover_5yr + ftc_passive_carryover_4yr))",
+        "line": "Schedule B lines 3-4, the 3-year-old column: what is left after the excess limitation is used oldest first",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_sb_left_2yr",
+        "expr": "0 if ftc_passive_sb_years <= 0 else max(0, (ftc_passive_carryover_10yr + ftc_passive_carryover_9yr + ftc_passive_carryover_8yr + ftc_passive_carryover_7yr + ftc_passive_carryover_6yr + ftc_passive_carryover_5yr + ftc_passive_carryover_4yr + ftc_passive_carryover_3yr + ftc_passive_carryover_2yr) - max(ftc_passive_sb_excess_limitation, ftc_passive_carryover_10yr + ftc_passive_carryover_9yr + ftc_passive_carryover_8yr + ftc_passive_carryover_7yr + ftc_passive_carryover_6yr + ftc_passive_carryover_5yr + ftc_passive_carryover_4yr + ftc_passive_carryover_3yr))",
+        "line": "Schedule B lines 3-4, the 2-year-old column: what is left after the excess limitation is used oldest first",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_sb_left_1yr",
+        "expr": "0 if ftc_passive_sb_years <= 0 else max(0, (ftc_passive_carryover_10yr + ftc_passive_carryover_9yr + ftc_passive_carryover_8yr + ftc_passive_carryover_7yr + ftc_passive_carryover_6yr + ftc_passive_carryover_5yr + ftc_passive_carryover_4yr + ftc_passive_carryover_3yr + ftc_passive_carryover_2yr + ftc_passive_carryover_1yr) - max(ftc_passive_sb_excess_limitation, ftc_passive_carryover_10yr + ftc_passive_carryover_9yr + ftc_passive_carryover_8yr + ftc_passive_carryover_7yr + ftc_passive_carryover_6yr + ftc_passive_carryover_5yr + ftc_passive_carryover_4yr + ftc_passive_carryover_3yr + ftc_passive_carryover_2yr))",
+        "line": "Schedule B lines 3-4, the 1-year-old column: what is left after the excess limitation is used oldest first",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_carryover_expired",
+        "expr": "ftc_passive_sb_left_10yr",
+        "line": "Schedule B line 5, column (i): expired unused",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_carryover_10yr_next_year",
+        "expr": "ftc_passive_sb_left_9yr",
+        "line": "Schedule B line 8 (next year's line 1, one column to the left)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_carryover_9yr_next_year",
+        "expr": "ftc_passive_sb_left_8yr",
+        "line": "Schedule B line 8 (next year's line 1, one column to the left)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_carryover_8yr_next_year",
+        "expr": "ftc_passive_sb_left_7yr",
+        "line": "Schedule B line 8 (next year's line 1, one column to the left)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_carryover_7yr_next_year",
+        "expr": "ftc_passive_sb_left_6yr",
+        "line": "Schedule B line 8 (next year's line 1, one column to the left)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_carryover_6yr_next_year",
+        "expr": "ftc_passive_sb_left_5yr",
+        "line": "Schedule B line 8 (next year's line 1, one column to the left)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_carryover_5yr_next_year",
+        "expr": "ftc_passive_sb_left_4yr",
+        "line": "Schedule B line 8 (next year's line 1, one column to the left)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_carryover_4yr_next_year",
+        "expr": "ftc_passive_sb_left_3yr",
+        "line": "Schedule B line 8 (next year's line 1, one column to the left)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_carryover_3yr_next_year",
+        "expr": "ftc_passive_sb_left_2yr",
+        "line": "Schedule B line 8 (next year's line 1, one column to the left)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_carryover_2yr_next_year",
+        "expr": "ftc_passive_sb_left_1yr",
+        "line": "Schedule B line 8 (next year's line 1, one column to the left)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_carryover_1yr_next_year",
+        "expr": "0 if ftc_passive_sb_generated <= 0 else (unsupported('the passive category carryback (ftc_passive_carryback) is more than the unused foreign tax generated this year (Schedule B line 6)') if ftc_passive_carryback > ftc_passive_sb_generated else ftc_passive_sb_generated - ftc_passive_carryback)",
+        "line": "Schedule B lines 6-8, column (xiii)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_passive_carryover_next_year",
+        "expr": "ftc_passive_carryover_10yr_next_year + ftc_passive_carryover_9yr_next_year + ftc_passive_carryover_8yr_next_year + ftc_passive_carryover_7yr_next_year + ftc_passive_carryover_6yr_next_year + ftc_passive_carryover_5yr_next_year + ftc_passive_carryover_4yr_next_year + ftc_passive_carryover_3yr_next_year + ftc_passive_carryover_2yr_next_year + ftc_passive_carryover_1yr_next_year",
+        "line": "Schedule B line 8, column (xiv): next year's Form 1116 line 10",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_sb_years",
+        "expr": "(ftc_general_carryover_10yr + ftc_general_carryover_9yr + ftc_general_carryover_8yr + ftc_general_carryover_7yr + ftc_general_carryover_6yr + ftc_general_carryover_5yr + ftc_general_carryover_4yr + ftc_general_carryover_3yr + ftc_general_carryover_2yr + ftc_general_carryover_1yr) if ftc_general_carryover_10yr + ftc_general_carryover_9yr + ftc_general_carryover_8yr + ftc_general_carryover_7yr + ftc_general_carryover_6yr + ftc_general_carryover_5yr + ftc_general_carryover_4yr + ftc_general_carryover_3yr + ftc_general_carryover_2yr + ftc_general_carryover_1yr == ftc_general_carryover else unsupported('Schedule B (Form 1116), general category: give the carryover by year (ftc_general_carryover_1yr to ftc_general_carryover_10yr) adding up to Form 1116 line 10 (ftc_general_carryover) to figure the carryover to next year')",
+        "line": "Schedule B line 3, column (xiv): the year columns, which must add up to Form 1116 line 10",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_sb_current",
+        "expr": "ftc_general_taxes - ftc_general_reduction",
+        "line": "Form 1116 lines 9, 12 and 13 (current-year foreign taxes available)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_sb_limit",
+        "expr": "round_cents(ftc_line20 * ftc_general_line19)",
+        "line": "Form 1116 line 23 (the limitation)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_sb_excess_limitation",
+        "expr": "0 if not has_foreign_taxes or ftc_election or ftc_general_sb_years <= 0 else max(0, ftc_general_sb_limit - ftc_general_sb_current)",
+        "line": "Definitions: excess limitation",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_sb_generated",
+        "expr": "0 if not has_foreign_taxes or ftc_election or ftc_general_sb_current <= 0 else max(0, ftc_general_sb_current - ftc_general_sb_limit)",
+        "line": "Schedule B line 6, column (xiii)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_sb_left_10yr",
+        "expr": "0 if ftc_general_sb_years <= 0 else max(0, (ftc_general_carryover_10yr) - max(ftc_general_sb_excess_limitation, 0))",
+        "line": "Schedule B lines 3-4, the 10-year-old column: what is left after the excess limitation is used oldest first",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_sb_left_9yr",
+        "expr": "0 if ftc_general_sb_years <= 0 else max(0, (ftc_general_carryover_10yr + ftc_general_carryover_9yr) - max(ftc_general_sb_excess_limitation, ftc_general_carryover_10yr))",
+        "line": "Schedule B lines 3-4, the 9-year-old column: what is left after the excess limitation is used oldest first",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_sb_left_8yr",
+        "expr": "0 if ftc_general_sb_years <= 0 else max(0, (ftc_general_carryover_10yr + ftc_general_carryover_9yr + ftc_general_carryover_8yr) - max(ftc_general_sb_excess_limitation, ftc_general_carryover_10yr + ftc_general_carryover_9yr))",
+        "line": "Schedule B lines 3-4, the 8-year-old column: what is left after the excess limitation is used oldest first",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_sb_left_7yr",
+        "expr": "0 if ftc_general_sb_years <= 0 else max(0, (ftc_general_carryover_10yr + ftc_general_carryover_9yr + ftc_general_carryover_8yr + ftc_general_carryover_7yr) - max(ftc_general_sb_excess_limitation, ftc_general_carryover_10yr + ftc_general_carryover_9yr + ftc_general_carryover_8yr))",
+        "line": "Schedule B lines 3-4, the 7-year-old column: what is left after the excess limitation is used oldest first",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_sb_left_6yr",
+        "expr": "0 if ftc_general_sb_years <= 0 else max(0, (ftc_general_carryover_10yr + ftc_general_carryover_9yr + ftc_general_carryover_8yr + ftc_general_carryover_7yr + ftc_general_carryover_6yr) - max(ftc_general_sb_excess_limitation, ftc_general_carryover_10yr + ftc_general_carryover_9yr + ftc_general_carryover_8yr + ftc_general_carryover_7yr))",
+        "line": "Schedule B lines 3-4, the 6-year-old column: what is left after the excess limitation is used oldest first",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_sb_left_5yr",
+        "expr": "0 if ftc_general_sb_years <= 0 else max(0, (ftc_general_carryover_10yr + ftc_general_carryover_9yr + ftc_general_carryover_8yr + ftc_general_carryover_7yr + ftc_general_carryover_6yr + ftc_general_carryover_5yr) - max(ftc_general_sb_excess_limitation, ftc_general_carryover_10yr + ftc_general_carryover_9yr + ftc_general_carryover_8yr + ftc_general_carryover_7yr + ftc_general_carryover_6yr))",
+        "line": "Schedule B lines 3-4, the 5-year-old column: what is left after the excess limitation is used oldest first",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_sb_left_4yr",
+        "expr": "0 if ftc_general_sb_years <= 0 else max(0, (ftc_general_carryover_10yr + ftc_general_carryover_9yr + ftc_general_carryover_8yr + ftc_general_carryover_7yr + ftc_general_carryover_6yr + ftc_general_carryover_5yr + ftc_general_carryover_4yr) - max(ftc_general_sb_excess_limitation, ftc_general_carryover_10yr + ftc_general_carryover_9yr + ftc_general_carryover_8yr + ftc_general_carryover_7yr + ftc_general_carryover_6yr + ftc_general_carryover_5yr))",
+        "line": "Schedule B lines 3-4, the 4-year-old column: what is left after the excess limitation is used oldest first",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_sb_left_3yr",
+        "expr": "0 if ftc_general_sb_years <= 0 else max(0, (ftc_general_carryover_10yr + ftc_general_carryover_9yr + ftc_general_carryover_8yr + ftc_general_carryover_7yr + ftc_general_carryover_6yr + ftc_general_carryover_5yr + ftc_general_carryover_4yr + ftc_general_carryover_3yr) - max(ftc_general_sb_excess_limitation, ftc_general_carryover_10yr + ftc_general_carryover_9yr + ftc_general_carryover_8yr + ftc_general_carryover_7yr + ftc_general_carryover_6yr + ftc_general_carryover_5yr + ftc_general_carryover_4yr))",
+        "line": "Schedule B lines 3-4, the 3-year-old column: what is left after the excess limitation is used oldest first",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_sb_left_2yr",
+        "expr": "0 if ftc_general_sb_years <= 0 else max(0, (ftc_general_carryover_10yr + ftc_general_carryover_9yr + ftc_general_carryover_8yr + ftc_general_carryover_7yr + ftc_general_carryover_6yr + ftc_general_carryover_5yr + ftc_general_carryover_4yr + ftc_general_carryover_3yr + ftc_general_carryover_2yr) - max(ftc_general_sb_excess_limitation, ftc_general_carryover_10yr + ftc_general_carryover_9yr + ftc_general_carryover_8yr + ftc_general_carryover_7yr + ftc_general_carryover_6yr + ftc_general_carryover_5yr + ftc_general_carryover_4yr + ftc_general_carryover_3yr))",
+        "line": "Schedule B lines 3-4, the 2-year-old column: what is left after the excess limitation is used oldest first",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_sb_left_1yr",
+        "expr": "0 if ftc_general_sb_years <= 0 else max(0, (ftc_general_carryover_10yr + ftc_general_carryover_9yr + ftc_general_carryover_8yr + ftc_general_carryover_7yr + ftc_general_carryover_6yr + ftc_general_carryover_5yr + ftc_general_carryover_4yr + ftc_general_carryover_3yr + ftc_general_carryover_2yr + ftc_general_carryover_1yr) - max(ftc_general_sb_excess_limitation, ftc_general_carryover_10yr + ftc_general_carryover_9yr + ftc_general_carryover_8yr + ftc_general_carryover_7yr + ftc_general_carryover_6yr + ftc_general_carryover_5yr + ftc_general_carryover_4yr + ftc_general_carryover_3yr + ftc_general_carryover_2yr))",
+        "line": "Schedule B lines 3-4, the 1-year-old column: what is left after the excess limitation is used oldest first",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_carryover_expired",
+        "expr": "ftc_general_sb_left_10yr",
+        "line": "Schedule B line 5, column (i): expired unused",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_carryover_10yr_next_year",
+        "expr": "ftc_general_sb_left_9yr",
+        "line": "Schedule B line 8 (next year's line 1, one column to the left)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_carryover_9yr_next_year",
+        "expr": "ftc_general_sb_left_8yr",
+        "line": "Schedule B line 8 (next year's line 1, one column to the left)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_carryover_8yr_next_year",
+        "expr": "ftc_general_sb_left_7yr",
+        "line": "Schedule B line 8 (next year's line 1, one column to the left)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_carryover_7yr_next_year",
+        "expr": "ftc_general_sb_left_6yr",
+        "line": "Schedule B line 8 (next year's line 1, one column to the left)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_carryover_6yr_next_year",
+        "expr": "ftc_general_sb_left_5yr",
+        "line": "Schedule B line 8 (next year's line 1, one column to the left)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_carryover_5yr_next_year",
+        "expr": "ftc_general_sb_left_4yr",
+        "line": "Schedule B line 8 (next year's line 1, one column to the left)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_carryover_4yr_next_year",
+        "expr": "ftc_general_sb_left_3yr",
+        "line": "Schedule B line 8 (next year's line 1, one column to the left)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_carryover_3yr_next_year",
+        "expr": "ftc_general_sb_left_2yr",
+        "line": "Schedule B line 8 (next year's line 1, one column to the left)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_carryover_2yr_next_year",
+        "expr": "ftc_general_sb_left_1yr",
+        "line": "Schedule B line 8 (next year's line 1, one column to the left)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_carryover_1yr_next_year",
+        "expr": "0 if ftc_general_sb_generated <= 0 else (unsupported('the general category carryback (ftc_general_carryback) is more than the unused foreign tax generated this year (Schedule B line 6)') if ftc_general_carryback > ftc_general_sb_generated else ftc_general_sb_generated - ftc_general_carryback)",
+        "line": "Schedule B lines 6-8, column (xiii)",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      },
+      {
+        "name": "ftc_general_carryover_next_year",
+        "expr": "ftc_general_carryover_10yr_next_year + ftc_general_carryover_9yr_next_year + ftc_general_carryover_8yr_next_year + ftc_general_carryover_7yr_next_year + ftc_general_carryover_6yr_next_year + ftc_general_carryover_5yr_next_year + ftc_general_carryover_4yr_next_year + ftc_general_carryover_3yr_next_year + ftc_general_carryover_2yr_next_year + ftc_general_carryover_1yr_next_year",
+        "line": "Schedule B line 8, column (xiv): next year's Form 1116 line 10",
+        "authority": [
+          "f1116sb-2024",
+          "f1116sb-2025",
+          "f1116sb-2026",
+          "i1116sb-2024",
+          "i1116sb-2025",
+          "i1116sb-2026",
+          "i1116-2024-carryover",
+          "i1116-2025-carryover",
+          "i1116-2026-carryover"
+        ]
+      }
+    ],
+    "outputs": [
+      "ftc_passive_carryover_expired",
+      "ftc_passive_carryover_next_year",
+      "ftc_passive_carryover_10yr_next_year",
+      "ftc_passive_carryover_9yr_next_year",
+      "ftc_passive_carryover_8yr_next_year",
+      "ftc_passive_carryover_7yr_next_year",
+      "ftc_passive_carryover_6yr_next_year",
+      "ftc_passive_carryover_5yr_next_year",
+      "ftc_passive_carryover_4yr_next_year",
+      "ftc_passive_carryover_3yr_next_year",
+      "ftc_passive_carryover_2yr_next_year",
+      "ftc_passive_carryover_1yr_next_year",
+      "ftc_general_carryover_expired",
+      "ftc_general_carryover_next_year",
+      "ftc_general_carryover_10yr_next_year",
+      "ftc_general_carryover_9yr_next_year",
+      "ftc_general_carryover_8yr_next_year",
+      "ftc_general_carryover_7yr_next_year",
+      "ftc_general_carryover_6yr_next_year",
+      "ftc_general_carryover_5yr_next_year",
+      "ftc_general_carryover_4yr_next_year",
+      "ftc_general_carryover_3yr_next_year",
+      "ftc_general_carryover_2yr_next_year",
+      "ftc_general_carryover_1yr_next_year"
     ]
   },
   {

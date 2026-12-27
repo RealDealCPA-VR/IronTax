@@ -559,7 +559,10 @@ Global acceptance rules (apply to every task):
   employer-provided benefits (Part III), more than three children and a shared limit are refused by name. Part 4
   done 2026-12-27: Form 8801 Parts I-III, the credit for prior year minimum tax, from last year's Form 6251 figures
   (married filing separately add-back and Part III included), limited by this year's Form 6251 line 9, with its
-  carryforward; a Form 2555 exclusion last year and the AMT foreign tax credit are refused by name.)
+  carryforward; a Form 2555 exclusion last year and the AMT foreign tax credit are refused by name. Part 5 done
+  2026-12-27: Schedule B (Form 1116), the foreign tax carryover by year for the passive and general categories, used
+  oldest first up to the excess limitation, with the expired 10-year-old part, this year's unused tax less any
+  carryback, and the carryover to next year by column; a carryover not given by year is refused by name.)
 - [ ] 13.22 What 13.10 guards: Form 941 Part 2 and Schedule B (the deposit schedule and liability record), Form 944
   Part 2 and Form 945-A, corrections (Forms 941-X and 944-X), Forms 943, 945 and CT-1, the Form 940 line 10
   worksheet, successor employers and multi-state wage splits, Schedule H Section B, household employees who are
@@ -784,6 +787,11 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (foreign tax carryover, 13.21 part 5):** four Schedule B (Form 1116) snapshots (the December 2022
+  revision used for 2024-2025 and the December 2026 revision) and nine authority records, three of them quoting the
+  Form 1116 line 10 instructions already on file; rule fed.ind.form_1116_schedule_b. Six tests and two hand-worked
+  cases.
+  Gate: 1,218 tests, bench 378/378 (77 source-proven, 301 hand-worked), 147 rules, 698 authorities, 412 snapshots.
 - **2026-12-27 (prior year minimum tax credit, 13.21 part 4):** six Form 8801 snapshots (2024-2026) and six
   authority records; rules fed.ind.form_8801_part1 (lines 1-21 and Part III, last year's figures) and
   fed.ind.form_8801 (lines 22-26); Form 6251 exports line 9 and skips its upper-bound screen when the credit applies.

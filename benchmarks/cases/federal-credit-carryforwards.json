@@ -1,5 +1,5 @@
 {
-  "description": "Credits that carry forward (TODO 13.21): Form 5695 Part I (the residential clean energy credit) Form 8396 (the mortgage interest credit), Form 8839 (the adoption credit) and Form 8801 (the credit for prior year minimum tax), limited by tax with Schedule 8812 Credit Limit Worksheet B. Expected values are worked by hand from the forms and instructions; each case names its derivation.",
+  "description": "Credits that carry forward (TODO 13.21): Form 5695 Part I (the residential clean energy credit) Form 8396 (the mortgage interest credit), Form 8839 (the adoption credit) Form 8801 (the credit for prior year minimum tax) and Schedule B (Form 1116) (the foreign tax carryover), limited by tax with Schedule 8812 Credit Limit Worksheet B. Expected values are worked by hand from the forms and instructions; each case names its derivation.",
   "cases": [
     {
       "id": "residential-energy-credit-carryforward-2025",
@@ -223,6 +223,64 @@
       "evidence": {
         "kind": "worked",
         "derivation": "Form 8801 (2025): line 10 = 114,300 as lines 1-10 with 2024 single amounts (200,000 - 85,700). Part III (2024 Qualified Dividends and Capital Gain Tax Worksheet): line 27 = 114,300; line 28 = 20,000; line 30 = 20,000 (line 29 skipped); line 31 = 20,000; line 32 = 94,300; line 33 = 94,300 x 26% = 24,518; line 34 = 47,025; line 35 = 165,400; line 36 = 0; line 37 = 20,000; line 38 = 0; line 39 = 20,000; line 40 = 518,900; line 41 = 0; line 42 = 165,400; line 43 = 165,400; line 44 = 353,500; line 45 = 20,000; line 46 = 3,000; line 47 = 20,000; line 48 = 0; line 49 = 0; line 29 blank, so lines 50-52 skipped; line 53 = 27,518; line 54 = 29,718; line 55 = 27,518 = line 11. Line 15 = 27,518 - 25,000 = 2,518. Line 18 = 20,000 - 2,518 = 17,482; line 19 = 5,000; line 21 = 22,482. 2025: taxable income 200,000 - 15,750 = 184,250; 2025 Tax Rate Schedule X (single, 24% bracket over 103,350): 1,192.50 + 4,386 + 12,072.50 + 24% x 80,900 (19,416) = 37,067 = line 22 (no credits). Form 6251: line 1b 184,250 + line 2a 15,750 = 200,000; exemption 88,100 (phaseout from 626,350 not reached); line 6 = 111,900 x 26% = 29,094 = line 9 = Form 8801 line 23; line 24 = 37,067 - 29,094 = 7,973. Line 25 = 7,973; line 26 = 22,482 - 7,973 = 14,509."
+      }
+    },
+    {
+      "id": "foreign-tax-carryover-used-oldest-first-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 100000,
+        "has_foreign_taxes": true,
+        "ftc_general_income": 20000,
+        "ftc_general_gross_foreign": 20000,
+        "ftc_gross_income_all": 100000,
+        "ftc_general_taxes": 1000,
+        "ftc_general_carryover": 1900,
+        "ftc_general_carryover_10yr": 400,
+        "ftc_general_carryover_7yr": 900,
+        "ftc_general_carryover_1yr": 600
+      },
+      "expect": {
+        "values": {
+          "ftc_credit": 2691,
+          "ftc_general_carryover_expired": 0,
+          "ftc_general_carryover_next_year": 209,
+          "total_tax": 10764
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 single, wages 100,000 with 20,000 general category income earned abroad: taxable income 84,250; Tax Table 84,250-84,300: 13,454.50, shown as 13,455 = Form 1116 line 20. Line 3f = 0.2, line 3g = 3,150, line 7 = 16,850; line 19 = 16,850 / 84,250 = 0.2; line 21 (and 23) = 13,455 x 0.2 = 2,691. Line 9 = 1,000; line 10 = 1,900 (Schedule B line 3, column (xiv)); line 14 = 2,900; line 24 = smaller of 2,900 or 2,691 = 2,691 = line 35. Schedule B: excess limitation 2,691 - 1,000 = 1,691. Line 4 starting with column (i): 400 (10th preceding), then 900 (7th preceding), then 1,691 - 1,300 = 391 of the 600 in column (xii) (1st preceding). Line 5 = 400 - 400 = 0 expired. Line 8: column (xii) 209, all others 0; total 209, which is next year's 2nd preceding column. Total tax 13,455 - 2,691 = 10,764."
+      }
+    },
+    {
+      "id": "foreign-tax-carryover-excess-taxes-and-expiry-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 100000,
+        "has_foreign_taxes": true,
+        "ftc_general_income": 20000,
+        "ftc_general_gross_foreign": 20000,
+        "ftc_gross_income_all": 100000,
+        "ftc_general_taxes": 5000,
+        "ftc_general_carryover": 800,
+        "ftc_general_carryover_10yr": 300,
+        "ftc_general_carryover_4yr": 500
+      },
+      "expect": {
+        "values": {
+          "ftc_credit": 2691,
+          "ftc_general_carryover_expired": 300,
+          "ftc_general_carryover_next_year": 2809
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 single, wages 100,000 with 20,000 general category income earned abroad: taxable income 84,250; Tax Table 84,250-84,300: 13,454.50, shown as 13,455 = Form 1116 line 20. Line 3f = 0.2, line 3g = 3,150, line 7 = 16,850; line 19 = 16,850 / 84,250 = 0.2; line 21 (and 23) = 13,455 x 0.2 = 2,691. Line 9 = 5,000 is more than the 2,691 limitation, so there is no excess limitation and Schedule B line 4 is zero; line 24 = smaller of 5,800 or 2,691 = 2,691. Line 5, column (i): 300 expires. Line 6, column (xiii): 5,000 - 2,691 = 2,309 generated; line 7 = 0 (none carried back). Line 8: 500 (4th preceding, next year's 5th preceding) + 2,309 = 2,809 to next year."
       }
     }
   ]

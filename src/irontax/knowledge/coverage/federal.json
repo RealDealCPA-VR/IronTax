@@ -528,7 +528,8 @@
         {
           "form": "Foreign tax credit (Form 1116) for passive and general category income, and the election to claim it without Form 1116 (Schedule 3 line 1)",
           "rules": [
-            "fed.ind.form_1116"
+            "fed.ind.form_1116",
+            "fed.ind.form_1116_schedule_b"
           ]
         },
         {

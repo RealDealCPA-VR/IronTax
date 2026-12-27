@@ -39,6 +39,28 @@ CARRY = {
              ("adoption_credit_carryforward_2yr_next_year", "adoption_credit_carryforward_2yr"),
              ("adoption_credit_carryforward_1yr_next_year", "adoption_credit_carryforward_1yr"),
              ("mtc_carryforward_next_year", "mtc_prior_carryforward"),
+             ("ftc_passive_carryover_1yr_next_year", "ftc_passive_carryover_1yr"),
+             ("ftc_passive_carryover_2yr_next_year", "ftc_passive_carryover_2yr"),
+             ("ftc_passive_carryover_3yr_next_year", "ftc_passive_carryover_3yr"),
+             ("ftc_passive_carryover_4yr_next_year", "ftc_passive_carryover_4yr"),
+             ("ftc_passive_carryover_5yr_next_year", "ftc_passive_carryover_5yr"),
+             ("ftc_passive_carryover_6yr_next_year", "ftc_passive_carryover_6yr"),
+             ("ftc_passive_carryover_7yr_next_year", "ftc_passive_carryover_7yr"),
+             ("ftc_passive_carryover_8yr_next_year", "ftc_passive_carryover_8yr"),
+             ("ftc_passive_carryover_9yr_next_year", "ftc_passive_carryover_9yr"),
+             ("ftc_passive_carryover_10yr_next_year", "ftc_passive_carryover_10yr"),
+             ("ftc_general_carryover_1yr_next_year", "ftc_general_carryover_1yr"),
+             ("ftc_general_carryover_2yr_next_year", "ftc_general_carryover_2yr"),
+             ("ftc_general_carryover_3yr_next_year", "ftc_general_carryover_3yr"),
+             ("ftc_general_carryover_4yr_next_year", "ftc_general_carryover_4yr"),
+             ("ftc_general_carryover_5yr_next_year", "ftc_general_carryover_5yr"),
+             ("ftc_general_carryover_6yr_next_year", "ftc_general_carryover_6yr"),
+             ("ftc_general_carryover_7yr_next_year", "ftc_general_carryover_7yr"),
+             ("ftc_general_carryover_8yr_next_year", "ftc_general_carryover_8yr"),
+             ("ftc_general_carryover_9yr_next_year", "ftc_general_carryover_9yr"),
+             ("ftc_general_carryover_10yr_next_year", "ftc_general_carryover_10yr"),
+             ("ftc_passive_carryover_next_year", "ftc_passive_carryover"),
+             ("ftc_general_carryover_next_year", "ftc_general_carryover"),
              ("amt", "mtc_prior_amt"),
              ("form_4562_line13", "f4562_line10")],
     "1120": [("corp_nol_pre2018_left", "corp_nol_carryover_pre2018"),
@@ -53,8 +75,9 @@ REVIEW = {
              "The alternative tax NOL (ATNOL) carried to next year is not figured: with an NOL deduction next year, "
              "state amt_atnold (Form 6251 line 2f).",
              "Credit carryforwards other than the residential clean energy (Form 5695), mortgage interest (Form "
-             "8396), adoption (Form 8839) and prior year minimum tax (Form 8801) credits are not figured: Forms 3800 "
-             "and 1116 are not computed (TODO 13.21).",
+             "8396), adoption (Form 8839) and prior year minimum tax (Form 8801) credits and the foreign tax "
+             "carryover (Schedule B (Form 1116), passive and general categories) are not figured: Form 3800 is not "
+             "computed (TODO 13.21).",
              "Form 8801 next year also needs this year's Form 6251 lines 1b and 2e, the exclusion items (lines 2a-2d, "
              "2g, 2h), line 10, and the tax worksheet lines for Part III: they are asked for, not carried."],
     "1120": ["NOLs from tax years before 2018 are carried as one total: check each year's carryover period.",
