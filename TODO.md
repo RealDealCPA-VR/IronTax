@@ -451,8 +451,11 @@ Global acceptance rules (apply to every task):
   sale; depreciated property refused). Part 8 done 2026-12-27: the straight-line comparison for section 1250 property
   with no stored Table A-8 column or with the mid-quarter convention, figured without the tables (Pub. 946 chapter 4:
   a full year is the basis over the recovery period; the first year and the year of disposition take the convention).
-  Still open: multi-asset exchanges (Regulations section 1.1031(j)-1), passenger automobile dispositions, and the
-  deferred gain of depreciated property in a later related-party year)
+  Part 9 done 2026-12-27: passenger automobiles sold (the year-of-disposition amount reduced by the convention, then
+  capped by the limit, Pub. 463; the depreciation before this year as stated) and listed property on ADS sold (it
+  raised a KeyError after part 6: the half-year now applies and the prior depreciation is figured). Still open:
+  multi-asset exchanges (Regulations section 1.1031(j)-1) and the deferred gain of depreciated property in a later
+  related-party year)
 - [ ] 13.16 What 13.3 and 13.4 refuse by name: Schedule E Part I rentals held directly, real estate professionals,
   Form 8582 Part IX (a passive section 1231 amount alongside passive losses), commercial revitalization deductions,
   Form 6198 for amounts other than partnership box 1, Part III, and for S corporation shareholders, partnership
@@ -699,6 +702,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (car and ADS listed-property sales, 13.15 part 9):** Pub. 463 2024 and 2025 stored; a regression
+  from part 6 (listed property on ADS sold) fixed with a test. One hand-worked case.
+  Gate: 1,021 tests, bench 338/338 (77 source-proven, 261 hand-worked), 135 rules, 578 authorities, 379 snapshots.
 - **2026-12-27 (straight-line comparison, 13.15 part 8):** Pub. 946 chapter 4 straight-line method quoted for
   2024 and 2025, with the placed-in-service quarter percentages as a parameter. One hand-worked case.
   Gate: 1,018 tests, bench 337/337 (77 source-proven, 260 hand-worked), 135 rules, 576 authorities, 377 snapshots.

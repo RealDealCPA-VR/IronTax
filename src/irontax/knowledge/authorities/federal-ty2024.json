@@ -4318,5 +4318,21 @@
       "Figure your depreciation deduction for the year you place the property in service by dividing the depreciation for a full year by 2. If you dispose of the property before the end of the recovery period, figure your depreciation deduction for the year of the disposition the same way.",
       "Figure your depreciation deduction for the year you place the property in service by multiplying the deprecia- tion for a full year by the percentage listed below for the quarter you place the property in service. Quarter Percentage First . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 87.5% Second . . . . . . . . . . . . . . . . . . . . . . . . . . . 62.5 Third . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37.5 Fourth . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12.5"
     ]
+  },
+  {
+    "id": "p463-2024-car-disposition",
+    "citation": "Publication 463 (2024), chapter 4",
+    "title": "Depreciation of a car in the year of disposition (2024)",
+    "type": "publication",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-p463-2024",
+    "locator": "Disposition of a Car: Depreciation deduction for the year of disposition",
+    "verification": "verified",
+    "excerpts": [
+      "If you deduct actual car expenses and you dispose of your car before the end of the recovery period (years 2 through 5), you are allowed a reduced depreciation deduction in the year of disposition.",
+      "If you dispose of the vehicle in years 2 through 5 and the half-year convention applies, then the full year’s depreciation amount must be divided by 2.",
+      "If the car is subject to the Depreciation Limits, discussed earlier, reduce (but don’t increase) the computed depreciation to this amount."
+    ]
   }
 ]

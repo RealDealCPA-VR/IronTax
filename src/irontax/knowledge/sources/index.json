@@ -4567,5 +4567,29 @@
   "text_sha256": "9657b1b0e6197be0f9c36ade071c4ef296e2b3b8f1d7d59cd0a315ac65ef8dba",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "irs-p463-2024",
+  "title": "Publication 463 (2024), Travel, Gift, and Car Expenses",
+  "url": "https://www.irs.gov/pub/irs-prior/p463--2024.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "5c8bbbc377116174a94885935249ff090bb976cb9804b0e300e75256c6afe562",
+  "original_bytes": 1876085,
+  "file": "irs-p463-2024.txt",
+  "text_sha256": "9bf7e4501d2fda08fb54993602c13ae62acc916551ffc0e82ec1442c68da0ab2",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-p463-2025",
+  "title": "Publication 463 (2025), Travel, Gift, and Car Expenses",
+  "url": "https://www.irs.gov/pub/irs-prior/p463--2025.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "ddc3bb15e437bd65c37da2036debdae78c1a0bf5a080b19d5301c81f5ec5ae5d",
+  "original_bytes": 1851538,
+  "file": "irs-p463-2025.txt",
+  "text_sha256": "8b17b124a264b44d52691f4623c1b75b692fc9ec8a2ddd7ce3068c40bdc97f55",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
  }
 ]

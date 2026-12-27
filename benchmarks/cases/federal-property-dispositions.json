@@ -173,6 +173,41 @@
         "kind": "worked",
         "derivation": "Pub. 946 Table A-1, 20-year, half-year: 3.750%, 7.219%, 6.677%, 6.177% of 40,000 = 1,500 + 2,887.60 + 2,670.80 + 2,470.80, and for 2025 (year of disposition, half-year) half of 5.713% = 1,142.60; depreciation 10,671.80; adjusted basis 29,328.20; gain 45,000 - 29,328.20 = 15,671.80. Straight line (Pub. 946 chapter 4): 2,000 a full year, half in 2021 and 2025 = 8,000, so the additional depreciation is 2,671.80 (Form 4797 line 26a, ordinary) and 13,000 is section 1231 gain. No Schedule F is given, so 2025 depreciation is not deducted here. AGI = 50,000 + 2,671.80 + 13,000 = 65,671.80."
       }
+    },
+    {
+      "id": "passenger-auto-sale-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 50000
+      },
+      "assets": [
+        {
+          "description": "Car used only in the business",
+          "property_class": "5",
+          "cost": 200000,
+          "placed_in_service": "2022-03-01",
+          "convention": "HY",
+          "special_allowance_percent": 0,
+          "passenger_auto": true,
+          "disposed": {
+            "date": "2025-07-01",
+            "gross_sales_price": 160000,
+            "net_investment_income": false,
+            "prior_depreciation": 40000
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 56460
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Depreciation before 2025 as stated: the 2022-2024 limits for a car placed in service in 2022 (Pub. 946), 11,200 + 18,000 + 10,800 = 40,000. 2025 (year 4 of 5-year property, half-year): Table A-1 11.52% of 200,000 = 23,040, divided by 2 for the year of disposition = 11,520, reduced to the limit for later years, 6,460 (Pub. 463, Depreciation deduction for the year of disposition). Depreciation to date 46,460; adjusted basis 153,540; gain 160,000 - 153,540 = 6,460, all section 1245 recapture (ordinary). No Schedule C is given, so 2025 depreciation is not deducted here. AGI = 50,000 + 6,460 = 56,460."
+      }
     }
   ]
 }

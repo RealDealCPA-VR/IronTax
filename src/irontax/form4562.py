@@ -37,8 +37,11 @@ included) is sold in two parts (Pub. 544, Property Used Partly for Business or R
 expense of sale are allocated by business_use, the business part goes to Form 4797, and the personal part is
 returned in "personal" with its gain (a capital gain) or its loss (not deductible). What it does not compute raises
 ValueError naming the gap: short tax years, recapture of listed property, the ADS mid-quarter tables, passenger
-automobiles with section 179, a 100% allowance or past the recovery period, and dispositions of passenger
-automobiles, section 197 intangibles or an asset placed in service the same year.
+automobiles with section 179, a 100% allowance or past the recovery period, a loss on a section 197 intangible
+while others from the same transaction are kept, and an asset placed in service the same year. A passenger
+automobile sold this year takes its depreciation allowed before this year as stated (disposed.prior_depreciation,
+after the limits), and this year's reduced amount is capped by the limit (Pub. 463, Depreciation deduction for the
+year of disposition).
 """
 from __future__ import annotations
 from datetime import date
@@ -114,8 +117,9 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
             if placed.year == year:
                 raise ValueError(f"{what}: property placed in service and disposed of in the same year cannot be "
                                  "depreciated (Pub. 946); leave it out of assets and give the sale in property_sales")
-            if auto:
-                raise ValueError(f"{what}: the disposition of a passenger automobile is not supported (TODO 13.15)")
+            if auto and "prior_depreciation" not in disposed:
+                raise ValueError(f"{what}: give disposed.prior_depreciation, the depreciation allowed or allowable "
+                                 "before this year after the automobile limits")
             if cls == "197":
                 if "amortization" not in disposed:
                     raise ValueError(f"{what}: give disposed.amortization, this year's amortization of the intangible "
@@ -227,7 +231,13 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
                     raise ValueError(f"{i['what']}: listed property used 50% or less in the business needs "
                                      f"ads_period, one of {', '.join(tables['ADS'])}")
                 row["method"] = f"ADS straight line, {period} years"
-                dep = _cents(remaining * _rate(tables["ADS"][period], r))
+                table = tables["ADS"][period]
+                dep = _cents(remaining * _rate(table, r))
+                if sold:   # Table A-8 is half-year: a full year's depreciation divided by 2 before the last year
+                    if r < len(table):
+                        dep = _cents(dep / 2)
+                    row["allowable_before"] = i["s179"] + allowance + sum(
+                        (_cents(remaining * _rate(table, k)) for k in range(1, r)), Decimal(0))
             else:
                 dep = _cents(remaining * _rate(tables[conv][cls], r))
                 if sold:   # a full year times one half (HY) or the percentage for the quarter of disposition (MQ)
