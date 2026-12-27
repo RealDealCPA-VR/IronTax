@@ -3115,5 +3115,113 @@
     "file": "history/irs-f5452-current-cdb1b3561543.txt"
    }
   ]
+ },
+ {
+  "id": "irs-i1041-2024",
+  "title": "2024 Instructions for Form 1041 and Schedules A, B, G, J, and K-1",
+  "url": "https://www.irs.gov/pub/irs-prior/i1041--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "5c45d0369dc234465871673e9f10b5dd83aaf48968d4896b897794486c3e3ab5",
+  "original_bytes": 639705,
+  "file": "irs-i1041-2024.txt",
+  "text_sha256": "a8e76388e2f6568944257931374e5d4bb5f6d50681efd61c77a4ad66aaef1ed6",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1041-2024",
+  "title": "2024 Form 1041, U.S. Income Tax Return for Estates and Trusts",
+  "url": "https://www.irs.gov/pub/irs-prior/f1041--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "d697c2294b671b943b3d779d789b648573282ff735723c7bee5a18cb7d41feee",
+  "original_bytes": 174268,
+  "file": "irs-f1041-2024.txt",
+  "text_sha256": "dbe6a10cc04cfadf1ad222cd56f7b063ae530dc31e03edbe98029d4833f5443e",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i1041-2025",
+  "title": "2025 Instructions for Form 1041 and Schedules A, B, G, J, and K-1",
+  "url": "https://www.irs.gov/pub/irs-prior/i1041--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "46b0412208e267bc26c3fd1542983a9a376c2685279286f5e285773b3196ffbb",
+  "original_bytes": 661748,
+  "file": "irs-i1041-2025.txt",
+  "text_sha256": "852a3581c4d77aa86a96717340afac5a80f2cb4ef278dc04431c19f885a6b1d8",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1041-2025",
+  "title": "2025 Form 1041, U.S. Income Tax Return for Estates and Trusts",
+  "url": "https://www.irs.gov/pub/irs-prior/f1041--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "95540fbdb580102735b89866554bb0b556d37f3e6c8781c677c8398db7908c10",
+  "original_bytes": 181366,
+  "file": "irs-f1041-2025.txt",
+  "text_sha256": "eb992cb9d38f467a0894bea19955fb85f12eca1826ad3a3373cd5cb51c2ce9f4",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i1041-2026-draft",
+  "title": "2026 Instructions for Form 1041 and Schedules A, B, G, J, and K-1 (draft)",
+  "url": "https://www.irs.gov/pub/irs-dft/i1041--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "fba27ee4f294934eb5196badd4928bfe7e4823bf5d203d7f3ec605cba3d3f53e",
+  "original_bytes": 1349631,
+  "file": "irs-i1041-2026-draft.txt",
+  "text_sha256": "6d71dd7c3c445eaab1f809ba61c162849fa0034391d057e8b6dc85c1da466ef0",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1041-2026-draft",
+  "title": "2026 Form 1041, U.S. Income Tax Return for Estates and Trusts (draft)",
+  "url": "https://www.irs.gov/pub/irs-dft/f1041--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "da3f4c33f01ad1ba944fb066658d2a6307e0cb564e2ffd9c3e27d9aeb3c05333",
+  "original_bytes": 297240,
+  "file": "irs-f1041-2026-draft.txt",
+  "text_sha256": "d4be0c6031a95ae3e7168eb107e44baf53aa93f54a36840704bcdb9d15cff7e1",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1041sd-2024",
+  "title": "2024 Schedule D (Form 1041), Capital Gains and Losses",
+  "url": "https://www.irs.gov/pub/irs-prior/f1041sd--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "ef29f47e4077808a6a2102e39af65969c8ec4e069be7b2dfab5f74eaa53a5860",
+  "original_bytes": 108273,
+  "file": "irs-f1041sd-2024.txt",
+  "text_sha256": "3af6b7e6c8494ad2f7c7188134831f471de1a9156c65933b58fd9e5a7cf1fec4",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1041sd-2025",
+  "title": "2025 Schedule D (Form 1041), Capital Gains and Losses",
+  "url": "https://www.irs.gov/pub/irs-prior/f1041sd--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "de162bf099b473b182ff3d15dc0926bead7c1f86444ccbd669705d53db11fc3a",
+  "original_bytes": 109635,
+  "file": "irs-f1041sd-2025.txt",
+  "text_sha256": "17f4fd44d1f13c926861ae0164bf231a6d38359dca7daaa4d1368545e638c834",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1041sd-2026-draft",
+  "title": "2026 Schedule D (Form 1041), Capital Gains and Losses (draft)",
+  "url": "https://www.irs.gov/pub/irs-dft/f1041sd--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "73a807c5fa08863e85b4ba31703146ffb313a5e8c2468cdd06bc5a0a2ef7651d",
+  "original_bytes": 225379,
+  "file": "irs-f1041sd-2026-draft.txt",
+  "text_sha256": "473063e5a72f680fc9e383f04a5a6cb914891f0903d88e722ccd698d74ed128e",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

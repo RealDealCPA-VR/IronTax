@@ -1,0 +1,966 @@
+[
+  {
+    "id": "fed.fid.income",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Total income, deductions and adjusted total income (Form 1041 lines 1-17) and the charitable deduction (Schedule A)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1041-2024",
+      "f1041-2025",
+      "f1041-2026",
+      "f1041sd-2024",
+      "f1041sd-2025",
+      "f1041sd-2026"
+    ],
+    "forms": [
+      "Form 1041 lines 1-17",
+      "Schedule A (Form 1041)"
+    ],
+    "notes": "The income and deduction lines are stated as the preparer figured them (deductible fiduciary and preparer fees under section 67(e); capital gain or loss from Schedule D (Form 1041), with a net loss limited to $3,000 by Part IV). Schedule A is not completed for a simple trust.",
+    "inputs": {
+      "fid_entity": {
+        "type": "enum",
+        "values": [
+          "estate",
+          "simple_trust",
+          "complex_trust",
+          "qualified_disability_trust"
+        ],
+        "description": "Type of entity (Form 1041 box A): a decedent's estate, a simple trust, a complex trust, or a qualified disability trust"
+      },
+      "fid_interest": {
+        "type": "money",
+        "description": "Form 1041 line 1: interest income",
+        "default": 0,
+        "assumption": "No interest income"
+      },
+      "fid_ordinary_dividends": {
+        "type": "money",
+        "description": "Form 1041 line 2a: total ordinary dividends",
+        "default": 0,
+        "assumption": "No ordinary dividends"
+      },
+      "fid_qualified_dividends_beneficiaries": {
+        "type": "money",
+        "description": "Form 1041 line 2b(1): qualified dividends allocable to beneficiaries",
+        "default": 0,
+        "assumption": "No qualified dividends allocable to beneficiaries"
+      },
+      "fid_qualified_dividends_estate": {
+        "type": "money",
+        "description": "Form 1041 line 2b(2): qualified dividends allocable to the estate or trust (reduced by any section 691(c) deduction for qualified dividends that were income in respect of a decedent)",
+        "default": 0,
+        "assumption": "No qualified dividends allocable to the estate or trust"
+      },
+      "fid_business_income": {
+        "type": "money",
+        "description": "Form 1041 line 3: business income or (loss) (Schedule C)",
+        "default": 0,
+        "assumption": "No business income"
+      },
+      "fid_capital_gain": {
+        "type": "money",
+        "description": "Form 1041 line 4: capital gain or (loss) from Schedule D (Form 1041), line 19 column (3) or the Part IV loss",
+        "default": 0,
+        "assumption": "No capital gain or loss"
+      },
+      "fid_rents_royalties": {
+        "type": "money",
+        "description": "Form 1041 line 5: rents, royalties, partnerships, other estates and trusts (Schedule E)",
+        "default": 0,
+        "assumption": "No rents, royalties or flow-through income"
+      },
+      "fid_farm_income": {
+        "type": "money",
+        "description": "Form 1041 line 6: farm income or (loss) (Schedule F)",
+        "default": 0,
+        "assumption": "No farm income"
+      },
+      "fid_ordinary_gain": {
+        "type": "money",
+        "description": "Form 1041 line 7: ordinary gain or (loss) (Form 4797)",
+        "default": 0,
+        "assumption": "No ordinary gain or loss"
+      },
+      "fid_other_income": {
+        "type": "money",
+        "description": "Form 1041 line 8: other income",
+        "default": 0,
+        "assumption": "No other income"
+      },
+      "fid_interest_paid": {
+        "type": "money",
+        "description": "Form 1041 line 10: interest",
+        "default": 0,
+        "assumption": "No interest deduction"
+      },
+      "fid_taxes": {
+        "type": "money",
+        "description": "Form 1041 line 11: taxes",
+        "default": 0,
+        "assumption": "No deduction for taxes"
+      },
+      "fid_fiduciary_fees": {
+        "type": "money",
+        "description": "Form 1041 line 12: fiduciary fees (the part deductible under section 67(e))",
+        "default": 0,
+        "assumption": "No fiduciary fees"
+      },
+      "fid_professional_fees": {
+        "type": "money",
+        "description": "Form 1041 line 14: attorney, accountant and return preparer fees (the part deductible under section 67(e))",
+        "default": 0,
+        "assumption": "No attorney, accountant or preparer fees"
+      },
+      "fid_other_deductions": {
+        "type": "money",
+        "description": "Form 1041 line 15a: other deductions",
+        "default": 0,
+        "assumption": "No other deductions"
+      },
+      "fid_nol_deduction": {
+        "type": "money",
+        "description": "Form 1041 line 15b: net operating loss deduction",
+        "default": 0,
+        "assumption": "No net operating loss deduction"
+      },
+      "fid_charity_paid": {
+        "type": "money",
+        "description": "Schedule A line 1: amounts paid or permanently set aside for charitable purposes from gross income",
+        "default": 0,
+        "assumption": "No charitable contributions"
+      },
+      "fid_charity_tax_exempt": {
+        "type": "money",
+        "description": "Schedule A line 2: tax-exempt income allocable to charitable contributions",
+        "default": 0,
+        "assumption": "No tax-exempt income allocable to charitable contributions"
+      },
+      "fid_charity_corpus_gains": {
+        "type": "money",
+        "description": "Schedule A line 4: capital gains allocated to corpus and paid or permanently set aside for charitable purposes",
+        "default": 0,
+        "assumption": "No capital gains allocated to corpus for charity"
+      },
+      "fid_charity_1202": {
+        "type": "money",
+        "description": "Schedule A line 6: section 1202 exclusion allocable to capital gains paid or set aside for charity",
+        "default": 0,
+        "assumption": "No section 1202 exclusion allocable to charitable capital gains"
+      }
+    },
+    "steps": [
+      {
+        "name": "fid_line9",
+        "expr": "unsupported('Form 1041 line 4: a net capital loss is limited to $3,000 (Schedule D Part IV); state the limited loss') if fid_capital_gain < -3000 else (unsupported('Form 1041 line 2b: qualified dividends cannot exceed ordinary dividends') if fid_qualified_dividends_beneficiaries + fid_qualified_dividends_estate > fid_ordinary_dividends else fid_interest + fid_ordinary_dividends + fid_business_income + fid_capital_gain + fid_rents_royalties + fid_farm_income + fid_ordinary_gain + fid_other_income)",
+        "line": "Form 1041 line 9",
+        "authority": [
+          "f1041-2024",
+          "f1041-2025",
+          "f1041-2026",
+          "f1041sd-2024",
+          "f1041sd-2025",
+          "f1041sd-2026"
+        ]
+      },
+      {
+        "name": "fid_sch_a_line7",
+        "expr": "unsupported('a simple trust does not complete Schedule A (charitable deduction)') if fid_entity == 'simple_trust' and fid_charity_paid + fid_charity_corpus_gains > 0 else fid_charity_paid - fid_charity_tax_exempt + fid_charity_corpus_gains - fid_charity_1202",
+        "line": "Schedule A lines 1-7; Form 1041 line 13",
+        "authority": [
+          "f1041-2024",
+          "f1041-2025",
+          "f1041-2026"
+        ]
+      },
+      {
+        "name": "fid_line16",
+        "expr": "fid_interest_paid + fid_taxes + fid_fiduciary_fees + fid_sch_a_line7 + fid_professional_fees + fid_other_deductions + fid_nol_deduction",
+        "line": "Form 1041 line 16",
+        "authority": [
+          "f1041-2024",
+          "f1041-2025",
+          "f1041-2026"
+        ]
+      },
+      {
+        "name": "fid_line17",
+        "expr": "fid_line9 - fid_line16",
+        "line": "Form 1041 line 17",
+        "authority": [
+          "f1041-2024",
+          "f1041-2025",
+          "f1041-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "fid_line9",
+      "fid_sch_a_line7",
+      "fid_line17"
+    ]
+  },
+  {
+    "id": "fed.fid.distribution_deduction",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Distributable net income and the income distribution deduction (Schedule B (Form 1041))",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1041-2024",
+      "f1041-2025",
+      "f1041-2026",
+      "i1041-2024",
+      "i1041-2025",
+      "i1041-2026"
+    ],
+    "forms": [
+      "Schedule B (Form 1041) lines 1-15",
+      "Form 1041 line 18"
+    ],
+    "notes": "Line 12 is figured for tax-exempt interest, the only tax-exempt income the rule takes: all of line 2 when DNI is no more than the distributions, otherwise line 2 times distributions over DNI. Other tax-exempt income in the distributions, the separate share rule and accumulation distributions (Schedule J) are reported by guard fed.fid.guard.distribution_rules. A simple trust distributes no amounts other than income (line 10).",
+    "inputs": {
+      "fid_corpus_dividends": {
+        "type": "money",
+        "description": "Simple trusts: extraordinary or taxable stock dividends included on line 2 and allocable to corpus (subtracted on Schedule B line 1)",
+        "default": 0,
+        "assumption": "No dividends allocable to corpus"
+      },
+      "fid_adjusted_tax_exempt_interest": {
+        "type": "money",
+        "description": "Schedule B line 2: adjusted tax-exempt interest (tax-exempt interest less the part on Schedule A line 2 and allocable expenses)",
+        "default": 0,
+        "assumption": "No tax-exempt interest"
+      },
+      "fid_sch_d_line19_col1": {
+        "type": "money",
+        "description": "Schedule B line 3: total net gain from Schedule D (Form 1041), line 19, column (1) (capital gains attributable to income); a net loss is zero",
+        "default": 0,
+        "assumption": "No capital gains attributable to income"
+      },
+      "fid_sch_b_line5": {
+        "type": "money",
+        "description": "Schedule B line 5: capital gains for the tax year included on Schedule A line 1",
+        "default": 0,
+        "assumption": "No capital gains included in the charitable deduction"
+      },
+      "fid_accounting_income": {
+        "type": "money",
+        "description": "Schedule B line 8 (complex trusts): accounting income under the governing instrument and local law",
+        "default": 0,
+        "assumption": "Accounting income not given (used only to compare with total distributions)"
+      },
+      "fid_income_required": {
+        "type": "money",
+        "description": "Schedule B line 9: income required to be distributed currently (first-tier distributions)",
+        "default": 0,
+        "assumption": "No income required to be distributed currently"
+      },
+      "fid_other_distributions": {
+        "type": "money",
+        "description": "Schedule B line 10: other amounts paid, credited or required to be distributed (second-tier distributions)",
+        "default": 0,
+        "assumption": "No other amounts distributed"
+      }
+    },
+    "steps": [
+      {
+        "name": "fid_sch_b_line1",
+        "expr": "(max(fid_line17, fid_capital_gain) if fid_capital_gain < 0 else 0) if fid_line17 < 0 else fid_line17 - (fid_corpus_dividends if fid_entity == 'simple_trust' else 0)",
+        "line": "Schedule B line 1",
+        "authority": [
+          "i1041-2024",
+          "i1041-2025",
+          "i1041-2026"
+        ]
+      },
+      {
+        "name": "fid_sch_b_line7",
+        "expr": "max(0, fid_sch_b_line1 + fid_adjusted_tax_exempt_interest + max(0, fid_sch_d_line19_col1) + fid_charity_corpus_gains - fid_charity_1202 - fid_sch_b_line5 - fid_capital_gain)",
+        "line": "Schedule B lines 2-7: distributable net income",
+        "authority": [
+          "f1041-2024",
+          "f1041-2025",
+          "f1041-2026",
+          "i1041-2024",
+          "i1041-2025",
+          "i1041-2026"
+        ]
+      },
+      {
+        "name": "fid_sch_b_line11",
+        "expr": "unsupported('a simple trust distributes only income: other amounts (Schedule B line 10) make it a complex trust for the year') if fid_entity == 'simple_trust' and fid_other_distributions > 0 else fid_income_required + fid_other_distributions",
+        "line": "Schedule B lines 9-11",
+        "authority": [
+          "f1041-2024",
+          "f1041-2025",
+          "f1041-2026",
+          "i1041-2024",
+          "i1041-2025",
+          "i1041-2026"
+        ]
+      },
+      {
+        "name": "fid_sch_b_line12",
+        "expr": "fid_adjusted_tax_exempt_interest if fid_sch_b_line7 <= fid_sch_b_line11 else fid_adjusted_tax_exempt_interest * fid_sch_b_line11 / fid_sch_b_line7",
+        "line": "Schedule B line 12 (tax-exempt interest)",
+        "authority": [
+          "i1041-2024",
+          "i1041-2025",
+          "i1041-2026"
+        ]
+      },
+      {
+        "name": "fid_sch_b_line15",
+        "expr": "min(max(0, fid_sch_b_line11 - fid_sch_b_line12), max(0, fid_sch_b_line7 - fid_adjusted_tax_exempt_interest))",
+        "line": "Schedule B lines 13-15; Form 1041 line 18",
+        "authority": [
+          "f1041-2024",
+          "f1041-2025",
+          "f1041-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "fid_sch_b_line7",
+      "fid_sch_b_line11",
+      "fid_sch_b_line15"
+    ]
+  },
+  {
+    "id": "fed.fid.taxable_income",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "The exemption and taxable income (Form 1041 lines 18-23)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1041-2024",
+      "f1041-2025",
+      "f1041-2026",
+      "i1041-2024",
+      "i1041-2025",
+      "i1041-2026",
+      "rp-2023-34-3.35",
+      "rp-2024-40-3.35",
+      "rp-2025-32-4.35"
+    ],
+    "forms": [
+      "Form 1041 lines 18-23"
+    ],
+    "notes": "Exemption: $600 for a decedent's estate, $300 for a trust required to distribute all income currently, the section 642(b)(2)(C) amount for a qualified disability trust, and $100 for other trusts. For 2026 the qualified disability trust amount is Rev. Proc. 2025-32's $5,300 (the 2026 draft instructions still print 2025's $5,100). A net operating loss (line 23 figured without the charitable deduction, the distribution deduction and the exemption is a loss) is refused by name; a negative line 23 from the exemption alone is taxed at zero.",
+    "inputs": {
+      "fid_estate_tax_deduction": {
+        "type": "money",
+        "description": "Form 1041 line 19: estate tax deduction, including certain generation-skipping taxes (section 691(c))",
+        "default": 0,
+        "assumption": "No estate tax deduction"
+      },
+      "fid_qbi_deduction": {
+        "type": "money",
+        "description": "Form 1041 line 20: qualified business income deduction (Form 8995 or 8995-A)",
+        "default": 0,
+        "assumption": "No qualified business income deduction"
+      },
+      "fid_income_required_all": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The governing instrument does not require all income to be distributed currently",
+        "description": "Complex trusts: the governing instrument requires all income to be distributed currently ($300 exemption)"
+      }
+    },
+    "params": {
+      "qdt_exemption": {
+        "authority": [
+          "rp-2023-34-3.35",
+          "rp-2024-40-3.35",
+          "rp-2025-32-4.35"
+        ],
+        "by_year": {
+          "2024": 5000,
+          "2025": 5100,
+          "2026": 5300
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "fid_line21",
+        "expr": "600 if fid_entity == 'estate' else (qdt_exemption if fid_entity == 'qualified_disability_trust' else (300 if fid_entity == 'simple_trust' or fid_income_required_all else 100))",
+        "line": "Form 1041 line 21",
+        "authority": [
+          "i1041-2024",
+          "i1041-2025",
+          "i1041-2026",
+          "rp-2023-34-3.35",
+          "rp-2024-40-3.35",
+          "rp-2025-32-4.35"
+        ]
+      },
+      {
+        "name": "fid_line23",
+        "expr": "fid_line17 - (fid_sch_b_line15 + fid_estate_tax_deduction + fid_qbi_deduction + fid_line21)",
+        "line": "Form 1041 lines 22-23",
+        "authority": [
+          "f1041-2024",
+          "f1041-2025",
+          "f1041-2026"
+        ]
+      },
+      {
+        "name": "fid_nol_check",
+        "expr": "unsupported('the estate or trust has a net operating loss (line 23 figured without lines 13, 18 and 21 is a loss): it is not computed') if fid_line17 + fid_sch_a_line7 - fid_estate_tax_deduction - fid_qbi_deduction < 0 else 0",
+        "line": "Form 1041 line 23: a net operating loss (without lines 13, 18 and 21)",
+        "authority": [
+          "i1041-2024",
+          "i1041-2025",
+          "i1041-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "fid_line21",
+      "fid_line23",
+      "fid_nol_check"
+    ]
+  },
+  {
+    "id": "fed.fid.tax",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Schedule G: the tax on taxable income (rate schedule and Schedule D Part V), the net investment income tax, payments, and the amount owed or overpaid (Form 1041 lines 24-29)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1041-2024",
+      "f1041-2025",
+      "f1041-2026",
+      "i1041-2024",
+      "i1041-2025",
+      "i1041-2026",
+      "f1041sd-2024",
+      "f1041sd-2025",
+      "f1041sd-2026",
+      "f8960-2024-estates",
+      "f8960-2025-estates",
+      "f8960-2026-estates",
+      "rp-2023-34-3.01-t5",
+      "rp-2024-40-3.01-t5",
+      "rp-2025-32-4.01-t5",
+      "rp-2023-34-3.03-estates",
+      "rp-2024-40-3.03-estates",
+      "rp-2025-32-4.03-estates"
+    ],
+    "forms": [
+      "Schedule G (Form 1041) Parts I-II",
+      "Schedule D (Form 1041) Part V",
+      "Qualified Dividends Tax Worksheet",
+      "Form 8960 Part III",
+      "Form 1041 lines 24-29"
+    ],
+    "notes": "Line 1a uses Schedule D Part V (the Qualified Dividends Tax Worksheet is the same computation without capital gains) and is refused when the Schedule D Tax Worksheet is required (28% rate or unrecaptured section 1250 gain in column (2), or both line 2b(1) and Form 4952 line 4g). The 2026 rate schedule is Rev. Proc. 2025-32 Table 5. The net investment income tax is zero when total income less the distribution deduction and exemption (an upper bound on adjusted gross income) is no more than the start of the top bracket; otherwise Form 8960 lines 18a, 18b and 19a are needed. Alternative minimum tax (Schedule I), credits and other Schedule G amounts are stated. Lines 25b and 18c (section 1062) begin with 2025.",
+    "inputs": {
+      "fid_sch_d_line18a_col2": {
+        "type": "money",
+        "description": "Schedule D (Form 1041) line 18a, column (2): the estate's or trust's net long-term gain or (loss)",
+        "default": 0,
+        "assumption": "No long-term gain allocated to the estate or trust"
+      },
+      "fid_sch_d_line19_col2": {
+        "type": "money",
+        "description": "Schedule D (Form 1041) line 19, column (2): the estate's or trust's total net gain or (loss)",
+        "default": 0,
+        "assumption": "No net gain allocated to the estate or trust"
+      },
+      "fid_sch_d_28_or_1250_col2": {
+        "type": "money",
+        "description": "Schedule D (Form 1041) lines 18b and 18c, column (2): unrecaptured section 1250 gain and 28% rate gain of the estate or trust",
+        "default": 0,
+        "assumption": "No unrecaptured section 1250 or 28% rate gain"
+      },
+      "fid_form4952_line4g": {
+        "type": "money",
+        "description": "Form 4952 line 4g: qualified dividends and net capital gain elected as investment income",
+        "default": 0,
+        "assumption": "No Form 4952 election"
+      },
+      "fid_lump_sum_tax": {
+        "type": "money",
+        "description": "Schedule G line 1b: tax on lump-sum distributions (Form 4972)",
+        "default": 0,
+        "assumption": "No lump-sum distribution tax"
+      },
+      "fid_amt": {
+        "type": "money",
+        "description": "Schedule G line 1c: alternative minimum tax from Schedule I (Form 1041), line 54",
+        "default": 0,
+        "assumption": "No alternative minimum tax (Schedule I (Form 1041), line 54)"
+      },
+      "fid_recapture_1d": {
+        "type": "money",
+        "description": "Schedule G line 1d: Form 4255, Part I, line 3, column (q)",
+        "default": 0,
+        "assumption": "No Form 4255 amount"
+      },
+      "fid_credits": {
+        "type": "money",
+        "description": "Schedule G line 2e: total credits (foreign tax, general business, prior year minimum tax, bond credits)",
+        "default": 0,
+        "assumption": "No credits"
+      },
+      "fid_other_taxes": {
+        "type": "money",
+        "description": "Schedule G lines 6a-8: recapture taxes, household employment taxes and other taxes",
+        "default": 0,
+        "assumption": "No other taxes"
+      },
+      "fid_nii": {
+        "type": "money",
+        "description": "Form 8960 line 18a: net investment income (line 12)"
+      },
+      "fid_nii_deductions": {
+        "type": "money",
+        "description": "Form 8960 line 18b: deductions for distributions of net investment income and charitable deductions"
+      },
+      "fid_agi": {
+        "type": "money",
+        "description": "Form 8960 line 19a: adjusted gross income of the estate or trust (section 67(e))"
+      },
+      "fid_estimated_payments": {
+        "type": "money",
+        "description": "Schedule G line 10: estimated tax payments and the amount applied from the preceding year",
+        "default": 0,
+        "assumption": "No estimated tax payments"
+      },
+      "fid_estimates_to_beneficiaries": {
+        "type": "money",
+        "description": "Schedule G line 11: estimated tax payments allocated to beneficiaries (Form 1041-T)",
+        "default": 0,
+        "assumption": "No estimated payments allocated to beneficiaries"
+      },
+      "fid_other_payments": {
+        "type": "money",
+        "description": "Schedule G lines 13-18b: tax paid with Form 7004, withholding, net 965 tax liability, Forms 2439 and 4136, elective payment and other payments",
+        "default": 0,
+        "assumption": "No other payments"
+      },
+      "fid_965_liability": {
+        "type": "money",
+        "description": "Form 1041 line 25a: current year net 965 tax liability paid from Form 965-A",
+        "default": 0,
+        "assumption": "No section 965 liability"
+      },
+      "fid_section_1062_first_installment": {
+        "type": "money",
+        "description": "Form 1041 line 25b (2025 on): first installment of section 1062 applicable net tax liability (Form 1062 line 15)",
+        "default": 0,
+        "assumption": "No section 1062 installment"
+      },
+      "fid_section_1062_net_tax_liability": {
+        "type": "money",
+        "description": "Schedule G line 18c (2025 on): section 1062 applicable net tax liability (Form 1062 line 14)",
+        "default": 0,
+        "assumption": "No section 1062 net tax liability"
+      },
+      "fid_estimated_tax_penalty": {
+        "type": "money",
+        "description": "Form 1041 line 27: estimated tax penalty (Form 2210)",
+        "default": 0,
+        "assumption": "No estimated tax penalty"
+      }
+    },
+    "params": {
+      "rate_schedule": {
+        "authority": [
+          "i1041-2024",
+          "i1041-2025",
+          "rp-2023-34-3.01-t5",
+          "rp-2024-40-3.01-t5",
+          "rp-2025-32-4.01-t5"
+        ],
+        "by_year": {
+          "2024": [
+            {
+              "over": 0,
+              "rate": 0.1
+            },
+            {
+              "over": 3100,
+              "rate": 0.24
+            },
+            {
+              "over": 11150,
+              "rate": 0.35
+            },
+            {
+              "over": 15200,
+              "rate": 0.37
+            }
+          ],
+          "2025": [
+            {
+              "over": 0,
+              "rate": 0.1
+            },
+            {
+              "over": 3150,
+              "rate": 0.24
+            },
+            {
+              "over": 11450,
+              "rate": 0.35
+            },
+            {
+              "over": 15650,
+              "rate": 0.37
+            }
+          ],
+          "2026": [
+            {
+              "over": 0,
+              "rate": 0.1
+            },
+            {
+              "over": 3300,
+              "rate": 0.24
+            },
+            {
+              "over": 11700,
+              "rate": 0.35
+            },
+            {
+              "over": 16000,
+              "rate": 0.37
+            }
+          ]
+        }
+      },
+      "cg_zero_max": {
+        "authority": [
+          "f1041sd-2024",
+          "f1041sd-2025",
+          "f1041sd-2026",
+          "rp-2023-34-3.03-estates",
+          "rp-2024-40-3.03-estates",
+          "rp-2025-32-4.03-estates"
+        ],
+        "by_year": {
+          "2024": 3150,
+          "2025": 3250,
+          "2026": 3300
+        }
+      },
+      "cg_15_max": {
+        "authority": [
+          "f1041sd-2024",
+          "f1041sd-2025",
+          "f1041sd-2026",
+          "rp-2023-34-3.03-estates",
+          "rp-2024-40-3.03-estates",
+          "rp-2025-32-4.03-estates"
+        ],
+        "by_year": {
+          "2024": 15450,
+          "2025": 15900,
+          "2026": 16250
+        }
+      },
+      "niit_threshold": {
+        "authority": [
+          "f8960-2024-estates",
+          "f8960-2025-estates",
+          "f8960-2026-estates",
+          "rp-2023-34-3.01-t5",
+          "rp-2024-40-3.01-t5",
+          "rp-2025-32-4.01-t5"
+        ],
+        "by_year": {
+          "2024": 15200,
+          "2025": 15650,
+          "2026": 16000
+        }
+      },
+      "has_1062": {
+        "authority": [
+          "f1041-2024",
+          "f1041-2025",
+          "f1041-2026"
+        ],
+        "by_year": {
+          "2024": false,
+          "2025": true,
+          "2026": true
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "fid_pv_line21",
+        "expr": "max(0, fid_line23)",
+        "line": "Schedule D Part V line 21",
+        "authority": [
+          "f1041sd-2024",
+          "f1041sd-2025",
+          "f1041sd-2026"
+        ]
+      },
+      {
+        "name": "fid_pv_line26",
+        "expr": "max(0, max(0, min(fid_sch_d_line18a_col2, fid_sch_d_line19_col2)) + fid_qualified_dividends_estate - fid_form4952_line4g)",
+        "line": "Part V lines 22-26",
+        "authority": [
+          "f1041sd-2024",
+          "f1041sd-2025",
+          "f1041sd-2026"
+        ]
+      },
+      {
+        "name": "fid_pv_line27",
+        "expr": "max(0, fid_pv_line21 - fid_pv_line26)",
+        "line": "Part V line 27",
+        "authority": [
+          "f1041sd-2024",
+          "f1041sd-2025",
+          "f1041sd-2026"
+        ]
+      },
+      {
+        "name": "fid_pv_line30",
+        "expr": "max(0, min(fid_pv_line21, cg_zero_max) - min(fid_pv_line27, min(fid_pv_line21, cg_zero_max)))",
+        "line": "Part V lines 28-30 (0%)",
+        "authority": [
+          "f1041sd-2024",
+          "f1041sd-2025",
+          "f1041sd-2026",
+          "rp-2023-34-3.03-estates",
+          "rp-2024-40-3.03-estates",
+          "rp-2025-32-4.03-estates"
+        ]
+      },
+      {
+        "name": "fid_pv_line36",
+        "expr": "min(fid_pv_line26 - fid_pv_line30, max(0, min(fid_pv_line21, cg_15_max) - (fid_pv_line27 + fid_pv_line30)))",
+        "line": "Part V lines 31-36",
+        "authority": [
+          "f1041sd-2024",
+          "f1041sd-2025",
+          "f1041sd-2026",
+          "rp-2023-34-3.03-estates",
+          "rp-2024-40-3.03-estates",
+          "rp-2025-32-4.03-estates"
+        ]
+      },
+      {
+        "name": "fid_pv_line40",
+        "expr": "max(0, min(fid_pv_line21, fid_pv_line26) - (fid_pv_line30 + fid_pv_line36))",
+        "line": "Part V lines 38-40",
+        "authority": [
+          "f1041sd-2024",
+          "f1041sd-2025",
+          "f1041sd-2026"
+        ]
+      },
+      {
+        "name": "fid_pv_line45",
+        "expr": "min(round_cents(fid_pv_line36 * 0.15) + round_cents(fid_pv_line40 * 0.20) + round_cents(bracket_tax(fid_pv_line27, rate_schedule)), round_cents(bracket_tax(fid_pv_line21, rate_schedule)))",
+        "line": "Part V lines 37-45",
+        "authority": [
+          "f1041sd-2024",
+          "f1041sd-2025",
+          "f1041sd-2026",
+          "rp-2023-34-3.01-t5",
+          "rp-2024-40-3.01-t5",
+          "rp-2025-32-4.01-t5"
+        ]
+      },
+      {
+        "name": "fid_sch_g_line1a",
+        "expr": "0 if fid_pv_line21 <= 0 else (unsupported('the Schedule D Tax Worksheet (28% rate or unrecaptured section 1250 gain, or line 2b(1) with a Form 4952 election) is not implemented') if fid_sch_d_28_or_1250_col2 > 0 or (fid_qualified_dividends_beneficiaries > 0 and fid_form4952_line4g > 0) else (fid_pv_line45 if fid_pv_line26 > 0 else round_cents(bracket_tax(fid_pv_line21, rate_schedule))))",
+        "line": "Schedule G line 1a",
+        "authority": [
+          "i1041-2024",
+          "i1041-2025",
+          "i1041-2026",
+          "f1041sd-2024",
+          "f1041sd-2025",
+          "f1041sd-2026",
+          "rp-2023-34-3.01-t5",
+          "rp-2024-40-3.01-t5",
+          "rp-2025-32-4.01-t5"
+        ]
+      },
+      {
+        "name": "fid_sch_g_line3",
+        "expr": "max(0, fid_sch_g_line1a + fid_lump_sum_tax + fid_amt + fid_recapture_1d - fid_credits)",
+        "line": "Schedule G lines 1e-3",
+        "authority": [
+          "f1041-2024",
+          "f1041-2025",
+          "f1041-2026"
+        ]
+      },
+      {
+        "name": "fid_niit",
+        "expr": "0 if fid_line9 - fid_sch_b_line15 - fid_line21 <= niit_threshold else round_cents(min(max(0, fid_nii - fid_nii_deductions), max(0, fid_agi - niit_threshold)) * 0.038)",
+        "line": "Form 8960 lines 18a-21; Schedule G line 5",
+        "authority": [
+          "f8960-2024-estates",
+          "f8960-2025-estates",
+          "f8960-2026-estates",
+          "rp-2023-34-3.01-t5",
+          "rp-2024-40-3.01-t5",
+          "rp-2025-32-4.01-t5"
+        ]
+      },
+      {
+        "name": "fid_line24",
+        "expr": "fid_sch_g_line3 + fid_niit + fid_other_taxes",
+        "line": "Schedule G line 9; Form 1041 line 24",
+        "authority": [
+          "f1041-2024",
+          "f1041-2025",
+          "f1041-2026"
+        ]
+      },
+      {
+        "name": "fid_line25b",
+        "expr": "unsupported('Form 1041 has no section 1062 lines before 2025') if not has_1062 and fid_section_1062_first_installment + fid_section_1062_net_tax_liability != 0 else fid_section_1062_first_installment",
+        "line": "Form 1041 line 25b",
+        "authority": [
+          "f1041-2024",
+          "f1041-2025",
+          "f1041-2026"
+        ]
+      },
+      {
+        "name": "fid_line26",
+        "expr": "fid_estimated_payments - fid_estimates_to_beneficiaries + fid_other_payments + fid_section_1062_net_tax_liability",
+        "line": "Schedule G lines 10-19; Form 1041 line 26",
+        "authority": [
+          "f1041-2024",
+          "f1041-2025",
+          "f1041-2026"
+        ]
+      },
+      {
+        "name": "fid_amount_owed",
+        "expr": "max(0, fid_line24 + fid_965_liability + fid_line25b + fid_estimated_tax_penalty - fid_line26)",
+        "line": "Form 1041 line 28",
+        "authority": [
+          "f1041-2024",
+          "f1041-2025",
+          "f1041-2026"
+        ]
+      },
+      {
+        "name": "fid_overpayment",
+        "expr": "max(0, fid_line26 - (fid_line24 + fid_965_liability + fid_line25b + fid_estimated_tax_penalty))",
+        "line": "Form 1041 line 29",
+        "authority": [
+          "f1041-2024",
+          "f1041-2025",
+          "f1041-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "fid_sch_g_line1a",
+      "fid_niit",
+      "fid_line24",
+      "fid_line26",
+      "fid_amount_owed",
+      "fid_overpayment"
+    ]
+  },
+  {
+    "id": "fed.fid.guard.special_entities",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Grantor trusts, ESBTs, pooled income funds, bankruptcy estates and other special Form 1041 filers",
+    "authorities": [
+      "f1041-2024",
+      "f1041-2025",
+      "f1041-2026",
+      "i1041-2024",
+      "i1041-2025",
+      "i1041-2026"
+    ],
+    "inputs": {
+      "fid_special_entity": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Not a grantor trust, ESBT, QSST, pooled income fund, charitable trust, funeral trust, bankruptcy estate, section 645 election or foreign trust",
+        "description": "The filer is a grantor trust, an electing small business trust (ESBT), a qualified subchapter S trust, a pooled income fund, a charitable remainder or split-interest trust, a qualified funeral trust, a bankruptcy estate, a section 645 electing trust filing with an estate, or a foreign or nonresident trust"
+      }
+    },
+    "condition": "fid_special_entity",
+    "provision": "Grantor trusts, ESBTs, QSSTs, pooled income funds, charitable and funeral trusts, bankruptcy estates and foreign trusts",
+    "message": "These filers' special computations are not implemented.",
+    "todo": "13.18",
+    "affects": [
+      "fid_line23",
+      "fid_line24"
+    ]
+  },
+  {
+    "id": "fed.fid.guard.distribution_rules",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "The separate share rule, accumulation distributions and other special distribution rules",
+    "authorities": [
+      "f1041-2024",
+      "f1041-2025",
+      "f1041-2026",
+      "i1041-2024",
+      "i1041-2025",
+      "i1041-2026"
+    ],
+    "inputs": {
+      "fid_special_distribution_rules": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No separate shares, accumulation distribution or tax-exempt income other than interest in the distributions",
+        "description": "The separate share rule (section 663(c)) applies, a complex trust's distributions exceed accounting income and it has accumulated income from earlier years (Schedule J), or the distributions include tax-exempt income other than tax-exempt interest"
+      }
+    },
+    "condition": "fid_special_distribution_rules",
+    "provision": "The separate share rule, Schedule J accumulation distributions and tax-exempt income other than interest",
+    "message": "These distribution rules are not computed.",
+    "todo": "13.18",
+    "affects": [
+      "fid_line23",
+      "fid_line24"
+    ]
+  }
+]

@@ -1,0 +1,127 @@
+{
+  "description": "Form 1041 (estates and trusts) cases. Expected values are worked by hand from the form lines, the Instructions for Form 1041, Schedule D (Form 1041) Part V, Form 8960 Part III and the Rev. Proc. tax tables; each case names its derivation.",
+  "cases": [
+    {
+      "id": "complex-trust-distribution-deduction-and-niit-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "return": "1041",
+      "facts": {
+        "fid_entity": "complex_trust",
+        "fid_interest": 30000,
+        "fid_fiduciary_fees": 2000,
+        "fid_other_distributions": 10000,
+        "fid_nii": 28000,
+        "fid_nii_deductions": 10000,
+        "fid_agi": 17900,
+        "fid_estimated_payments": 5000
+      },
+      "expect": {
+        "values": {
+          "fid_line17": 28000,
+          "fid_sch_b_line7": 28000,
+          "fid_sch_b_line15": 10000,
+          "fid_line21": 100,
+          "fid_line23": 17900,
+          "fid_sch_g_line1a": 4609.5,
+          "fid_niit": 85.5,
+          "fid_line24": 4695,
+          "fid_overpayment": 305
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 1041 (2025): line 9 30,000; line 12 2,000; line 17 28,000. Schedule B: line 1 28,000, lines 2-6 zero, DNI (line 7) 28,000; line 10 10,000 = line 11; line 12 zero (no tax-exempt income); line 13 10,000; line 14 28,000; line 15 10,000. Line 21 $100 (a complex trust not required to distribute all income, Instructions line 21). Line 23 28,000 - 10,100 = 17,900. Schedule G line 1a from the 2025 Tax Rate Schedule: 3,777 + 37% x (17,900 - 15,650) = 4,609.50. Form 8960: line 18c 28,000 - 10,000 = 18,000; line 19c 17,900 - 15,650 = 2,250; line 21 3.8% x 2,250 = 85.50. Line 24 4,695.00; payments 5,000; overpayment 305."
+      }
+    },
+    {
+      "id": "estate-qualified-dividends-and-capital-gain-part-v-2024",
+      "category": "routine",
+      "tax_year": 2024,
+      "return": "1041",
+      "facts": {
+        "fid_entity": "estate",
+        "fid_interest": 5000,
+        "fid_ordinary_dividends": 10000,
+        "fid_qualified_dividends_beneficiaries": 4000,
+        "fid_qualified_dividends_estate": 4000,
+        "fid_capital_gain": 20000,
+        "fid_sch_d_line18a_col2": 20000,
+        "fid_sch_d_line19_col2": 20000,
+        "fid_professional_fees": 3000,
+        "fid_other_distributions": 6000,
+        "fid_nii": 32000,
+        "fid_nii_deductions": 6000,
+        "fid_agi": 25400,
+        "fid_estimated_payments": 4000
+      },
+      "expect": {
+        "values": {
+          "fid_line17": 32000,
+          "fid_sch_b_line7": 12000,
+          "fid_sch_b_line15": 6000,
+          "fid_line21": 600,
+          "fid_line23": 25400,
+          "fid_sch_g_line1a": 3975,
+          "fid_niit": 387.6,
+          "fid_line24": 4362.6,
+          "fid_amount_owed": 362.6
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 1041 (2024): line 9 5,000 + 10,000 + 20,000 = 35,000; line 14 3,000; line 17 32,000. Schedule B: line 1 32,000; line 6 -20,000 (the gain on page 1 line 4, allocated to corpus); DNI 12,000; line 10 6,000; line 15 6,000. Line 21 $600 (decedent's estate). Line 23 32,000 - 6,600 = 25,400. Schedule D (Form 1041) Part V (2024): line 21 25,400; line 22 20,000; line 23 4,000; line 26 24,000; line 27 1,400; line 28 3,150; line 29 1,400; line 30 1,750; line 31 24,000; line 32 22,250; line 33 15,450; line 34 3,150; line 35 12,300; line 36 12,300; line 37 1,845; line 39 14,050; line 40 9,950; line 41 1,990; line 42 tax on 1,400 = 140; line 43 3,975; line 44 tax on 25,400 = 3,659.50 + 37% x 10,200 = 7,433.50; line 45 3,975. Form 8960: line 18c 32,000 - 6,000 = 26,000; line 19c 25,400 - 15,200 = 10,200; NIIT 3.8% x 10,200 = 387.60. Line 24 4,362.60; payments 4,000; owed 362.60."
+      }
+    },
+    {
+      "id": "complex-trust-tax-exempt-interest-adjustment-2026",
+      "category": "routine",
+      "tax_year": 2026,
+      "return": "1041",
+      "facts": {
+        "fid_entity": "complex_trust",
+        "fid_interest": 40000,
+        "fid_adjusted_tax_exempt_interest": 10000,
+        "fid_other_distributions": 25000,
+        "fid_nii": 40000,
+        "fid_nii_deductions": 20000,
+        "fid_agi": 19900
+      },
+      "expect": {
+        "values": {
+          "fid_sch_b_line7": 50000,
+          "fid_sch_b_line15": 20000,
+          "fid_line23": 19900,
+          "fid_sch_g_line1a": 5294,
+          "fid_niit": 148.2,
+          "fid_amount_owed": 5442.2
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 1041 (2026 draft): line 17 40,000. Schedule B: line 2 10,000; DNI 50,000; line 11 25,000; DNI is more than line 11, so line 12 = 10,000 x 25,000 / 50,000 = 5,000 (Instructions, line 12); line 13 20,000; line 14 50,000 - 10,000 = 40,000; line 15 20,000. Line 21 $100; line 23 40,000 - 20,100 = 19,900. Rev. Proc. 2025-32 Table 5: 3,851 + 37% x (19,900 - 16,000) = 5,294. Form 8960: line 18c 20,000; line 19c 19,900 - 16,000 = 3,900; NIIT 148.20. Line 24 5,442.20, all owed."
+      }
+    },
+    {
+      "id": "qualified-disability-trust-exemption-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "return": "1041",
+      "facts": {
+        "fid_entity": "qualified_disability_trust",
+        "fid_interest": 12000
+      },
+      "expect": {
+        "values": {
+          "fid_line21": 5300,
+          "fid_line23": 6700,
+          "fid_sch_g_line1a": 1146
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Rev. Proc. 2025-32 section 4.35: the 2026 deduction under section 642(b)(2)(C)(i) is $5,300 (the 2026 draft Form 1041 instructions still print 2025's $5,100). Line 23 12,000 - 5,300 = 6,700; Table 5: $330 plus 24% of the excess over $3,300 = 330 + 816 = 1,146."
+      }
+    }
+  ]
+}

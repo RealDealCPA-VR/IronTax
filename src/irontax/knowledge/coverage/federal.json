@@ -226,6 +226,15 @@
             "fed.corp.earnings_and_profits",
             "fed.corp.distributions"
           ]
+        },
+        {
+          "form": "Estates and trusts (Form 1041), 2024-2026: total and adjusted total income, the charitable deduction (Schedule A), distributable net income and the income distribution deduction (Schedule B), the exemption, the tax on the compressed brackets with Schedule D Part V for qualified dividends and capital gains, the net investment income tax (Form 8960 Part III), payments and the amount owed or overpaid",
+          "rules": [
+            "fed.fid.income",
+            "fed.fid.distribution_deduction",
+            "fed.fid.taxable_income",
+            "fed.fid.tax"
+          ]
         }
       ],
       "guarded": [
@@ -242,6 +251,13 @@
             "fed.corp.guard.ownership_change",
             "fed.corp.guard.consolidated_return"
           ]
+        },
+        {
+          "form": "Grantor trusts, ESBTs and other special Form 1041 filers; the separate share rule, accumulation distributions and tax-exempt income other than interest in distributions",
+          "guards": [
+            "fed.fid.guard.special_entities",
+            "fed.fid.guard.distribution_rules"
+          ]
         }
       ],
       "out_of_scope": [
@@ -254,10 +270,6 @@
           "todo": "13.7"
         },
         {
-          "form": "Estates and trusts (Form 1041)",
-          "todo": "13.6"
-        },
-        {
           "form": "Entity-to-owner flow-through in one simulation",
           "todo": "13.7"
         },
@@ -268,6 +280,10 @@
         {
           "form": "The charitable contribution limit of a corporation with an NOL carryover, distributions on more than one class of stock, and what the Form 1120 guards report",
           "todo": "13.17"
+        },
+        {
+          "form": "Schedule K-1 (Form 1041) for each beneficiary (DNI by class of income), the Schedule D Tax Worksheet, Schedule I alternative minimum tax, the net operating loss of an estate or trust, and what the Form 1041 guards report",
+          "todo": "13.18"
         }
       ]
     },

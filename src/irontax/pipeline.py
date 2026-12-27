@@ -87,7 +87,7 @@ class WorkProduct:
 
 # The returns IronTax prepares (a case's "return", default "1040") and the prefix of their rules' ids: an issue
 # catalog file names its return, and the guards of the other returns do not run.
-RETURNS = {"1040": "fed.ind.", "1120": "fed.corp."}
+RETURNS = {"1040": "fed.ind.", "1120": "fed.corp.", "1041": "fed.fid."}
 
 
 def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) -> WorkProduct:
@@ -103,7 +103,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                     "partnership_k1s", "s_corporation_k1s"):
             if case.get(key):
                 raise ValueError(f"{key} is for an individual return (Form 1040), not Form {return_type}")
-    elif case.get("distributions"):
+    if return_type != "1120" and case.get("distributions"):
         raise ValueError('distributions are for a corporation return: give the case "return": "1120"')
 
     # 1 ── facts
@@ -248,7 +248,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     summary.update({"model_facts": len(model_facts)})
     # The firm policies name the Form 1040 amounts; a Form 1120 gives its own lines under those names.
     names = {"1040": ("refund", "amount_owed", "total_tax"),
-             "1120": ("corp_overpayment", "corp_amount_owed", "corp_line31")}[return_type]
+             "1120": ("corp_overpayment", "corp_amount_owed", "corp_line31"),
+             "1041": ("fid_overpayment", "fid_amount_owed", "fid_line24")}[return_type]
     for k, name in zip(("refund", "amount_owed", "total_tax"), names):
         if name in result.values:
             summary[k] = result.values[name]

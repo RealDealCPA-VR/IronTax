@@ -2920,5 +2920,141 @@
       "1. If the current year earnings and profits balance is negative, prorate the negative balance to the date of each distribution made during the year. 2. Figure the available accumulated earnings and profits balance on the date of each distribution by subtracting the prorated amount of current year earnings and profits from the accumulated balance. 18 Publication 542 (1-2024) 3. Treat each distribution as a distribution of these adjusted accumulated earnings and profits."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f1041-2025",
+    "citation": "Form 1041 (2025)",
+    "title": "U.S. income tax return for estates and trusts: page 1, Schedules A, B and G (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f1041-2025",
+    "locator": "Page 1 lines 1-29; Schedule A lines 1-7; Schedule B lines 1-15; Schedule G lines 1-19",
+    "excerpts": [
+      "1 Interest income",
+      "2a Total ordinary dividends",
+      "b Qualified dividends allocable to: (1) Beneficiaries (2) Estate or trust",
+      "9 Total income. Combine lines 1, 2a, and 3 through 8",
+      "16 Add lines 10 through 15b",
+      "17 Adjusted total income or (loss). Subtract line 16 from line 9",
+      "18 Income distribution deduction (from Schedule B, line 15)",
+      "21 Exemption",
+      "23 Taxable income. Subtract line 22 from line 17. If a loss, see instructions",
+      "24 Total tax (from Schedule G, Part I, line 9)",
+      "7 Charitable deduction. Subtract line 6 from line 5. Enter here and on page 1, line 13",
+      "6 Enter any gain from page 1, line 4, as a negative number. If page 1, line 4, is a loss, enter the loss as a positive number",
+      "7 Distributable net income. Combine lines 1 through 6. If zero or less, enter -0-",
+      "11 Total distributions. Add lines 9 and 10. If greater than line 8, see instructions",
+      "13 Tentative income distribution deduction. Subtract line 12 from line 11",
+      "14 Tentative income distribution deduction. Subtract line 2 from line 7. If zero or less, enter -0-",
+      "15 Income distribution deduction. Enter the smaller of line 13 or line 14 here and on page 1, line 18",
+      "3 Subtract line 2e from line 1e. If zero or less, enter -0-",
+      "9 Total tax. Add lines 3 through 8. Enter here and on page 1, line 24",
+      "b First installment of section 1062 applicable net tax liability. Enter amount from Form 1062, line 15"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1041-2025",
+    "citation": "Instructions for Form 1041 (2025)",
+    "title": "The exemption, Schedule B and the tax rate schedule for estates and trusts (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1041-2025",
+    "locator": "Line 21; Schedule B lines 1, 9, 10 and 12; Schedule G line 1a",
+    "excerpts": [
+      "Decedents’ estates. A decedent’s estate is allowed a $600 exemption.",
+      "A trust whose governing instrument requires that all income be distributed currently is allowed a $300 exemption, even if it distributed amounts other than income during the tax year.",
+      "All other trusts. A trust not described above is allowed a $100 exemption.",
+      "Generally, enter on Schedule B, line 1, the amount from line 17 on page 1 of Form 1041. However, if both line 4 and line 17 on page 1 of Form 1041 are losses, enter on Schedule B, line 1, the smaller of those losses. If line 4 is zero or a gain and line 17 is a loss, enter zero on line 1 of Schedule B.",
+      "If tax-exempt interest is the only tax-exempt income included in the total distributions (line 11), and the DNI (line 7) is less than or equal to line 11, then enter on line 12 the amount from line 2.",
+      "then figure the adjustment by multiplying line 2 by a fraction, the numerator of which is the total distributions (line 11), and the denominator of which is the DNI (line 7).",
+      "Line 9 is to be completed by all simple trusts as well as complex trusts and decedents’ estates that are required to distribute income currently, whether it is distributed or not.",
+      "Line 10 is to be completed only by a decedent’s estate or complex trust.",
+      "2025 Tax Rate Schedule If taxable income is: Over— But not over — Its tax is: $0 3,150 11,450 15,650 $3,150 11,450 15,650 ----- 10% $315.00 + 24% $2,307.00 + 35% $3,777.00 + 37% Of the amount over — $0 3,150 11,450 15,650",
+      "Qualified disability trusts. A qualified disability trust is allowed a $5,100 exemption."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f1041sd-2025",
+    "citation": "Schedule D (Form 1041) (2025)",
+    "title": "Capital loss limit and the tax using maximum capital gains rates for estates and trusts (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f1041sd-2025",
+    "locator": "Part IV line 20; Part V lines 21-45",
+    "excerpts": [
+      "21 Enter taxable income from Form 1041, line 23 (or Form 990-T, Part I, line 11)",
+      "22 Enter the smaller of line 18a or 19 in column (2) but not less than zero",
+      "28 Enter the smaller of the amount on line 21 or $3,250",
+      "33 Enter the smaller of line 21 or $15,900",
+      "45 Tax on all taxable income. Enter the smaller of line 43 or line 44 here and on Form 1041, Schedule G, Part I, line 1a",
+      "Skip this part and complete the Schedule D Tax Worksheet in the instructions if: • Either line 18b, column (2), or line 18c, column (2), is more than zero; • Both Form 1041, line 2b(1), and Form 4952, line 4g, are more than zero; or • There are amounts on lines 4e and 4g of Form 4952.",
+      "20 Enter here and enter as a (loss) on Form 1041, line 4 (or Schedule A (Form 990-T), Part I, line 4c, if a trust), the smaller of: a The loss on line 19, column (3); or b $3,000"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f8960-2025-estates",
+    "citation": "Form 8960 (2025), Part III",
+    "title": "Net investment income tax for estates and trusts (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f8960-2025",
+    "locator": "Part III lines 18a-21",
+    "excerpts": [
+      "18a Net investment income (line 12 above)",
+      "c Undistributed net investment income. Subtract line 18b from line 18a (see instructions). If zero or less, enter -0-",
+      "c Subtract line 19b from line 19a. If zero or less, enter -0-",
+      "20 Enter the smaller of line 18c or line 19c",
+      "21 Net investment income tax for estates and trusts. Multiply line 20 by 3.8% (0.038)"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "rp-2024-40-3.01-t5",
+    "citation": "Rev. Proc. 2024-40, §3.01, Table 5",
+    "title": "2025 tax rate table: estates and trusts (IRC §1(j)(2)(E))",
+    "type": "revenue_procedure",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-rp-2024-40",
+    "locator": "Section 3.01, Table 5",
+    "excerpts": [
+      "TABLE 5 - Section 1(j)(2)(E) – Estates and Trusts If Taxable Income Is: The Tax Is: Not over $3,150 10% of the taxable income Over $3,150 but $315 plus 24% of not over $11,450 the excess over $3,150 Over $11,450 but $2,307 plus 35% of not over $15,650 the excess over $11,450 Over $15,650 $3,777 plus 37% of the excess over $15,650"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "rp-2024-40-3.03-estates",
+    "citation": "Rev. Proc. 2024-40, §3.03",
+    "title": "2025 maximum zero rate and 15 percent rate amounts for estates and trusts (IRC §1(h))",
+    "type": "revenue_procedure",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-rp-2024-40",
+    "locator": "Section 3.03",
+    "excerpts": [
+      "Estates and Trusts $3,250 $15,900 .04 Adoption Credit"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "rp-2024-40-3.35",
+    "citation": "Rev. Proc. 2024-40, §3.35",
+    "title": "2025 exemption of a qualified disability trust (IRC §642(b)(2)(C))",
+    "type": "revenue_procedure",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-rp-2024-40",
+    "locator": "Section 3.35",
+    "excerpts": [
+      "the amount of the deduction under § 642(b)(2)(C)(i) is $5,100."
+    ],
+    "verification": "verified"
   }
 ]

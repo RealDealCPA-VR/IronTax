@@ -1,0 +1,64 @@
+{
+  "return": "1041",
+  "issues": [
+    {
+      "id": "fed.fid.tax_liability",
+      "title": "Estate or trust income tax, amount owed or overpayment (Form 1041)",
+      "trigger": "true",
+      "targets": [
+        "fid_line9",
+        "fid_line17",
+        "fid_line21",
+        "fid_line23",
+        "fid_nol_check",
+        "fid_sch_g_line1a",
+        "fid_niit",
+        "fid_line24",
+        "fid_line26",
+        "fid_amount_owed",
+        "fid_overpayment"
+      ],
+      "keywords": [
+        "estate",
+        "trust",
+        "1041",
+        "fiduciary"
+      ]
+    },
+    {
+      "id": "fed.fid.distributions",
+      "title": "Distributable net income and the income distribution deduction (Schedule B)",
+      "trigger": [
+        "fid_income_required > 0",
+        "fid_other_distributions > 0"
+      ],
+      "targets": [
+        "fid_sch_b_line7",
+        "fid_sch_b_line11",
+        "fid_sch_b_line15"
+      ],
+      "keywords": [
+        "DNI",
+        "distributable net income",
+        "distribution deduction",
+        "beneficiary"
+      ]
+    },
+    {
+      "id": "fed.fid.charitable",
+      "title": "Charitable deduction of an estate or trust (Schedule A)",
+      "trigger": [
+        "fid_charity_paid > 0",
+        "fid_charity_corpus_gains > 0"
+      ],
+      "targets": [
+        "fid_sch_a_line7"
+      ],
+      "keywords": [
+        "charitable",
+        "Schedule A"
+      ]
+    }
+  ],
+  "conflicts": []
+}

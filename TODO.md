@@ -337,7 +337,17 @@ Global acceptance rules (apply to every task):
   year-end accumulated E&P follow, with a Form 5452 table. The three Pub. 542 examples and the Form 5452 worksheet
   example are source-proven cases. The guarded items, distributions on more than one class of stock and the
   charitable limit with an NOL carryover are TODO 13.17)
-- [ ] 13.6 Estates and trusts (Form 1041): DNI, distribution deduction, compressed brackets (Table 5 already snapshotted)
+- [x] 13.6 Estates and trusts (Form 1041): DNI, distribution deduction, compressed brackets (Table 5 already snapshotted)
+  (done 2026-12-26: a case with `"return": "1041"` runs the `fed.fid.*` rules, issues and guards for 2024-2026 from the
+  stored Forms 1041, their instructions, Schedule D (Form 1041) and Form 8960 (2026 drafts). Total and adjusted total
+  income, the Schedule A charitable deduction, Schedule B (line 1 with the loss rules, DNI, the tax-exempt interest
+  adjustment on line 12, the distribution deduction), the exemption ($600, $300, $100, and the qualified disability
+  trust amount from the Rev. Procs., $5,300 for 2026 where the draft instructions still print $5,100), the tax on
+  the Table 5 brackets with Schedule D Part V for qualified dividends and capital gains, the trust net investment
+  income tax (Form 8960 Part III, screened by an upper bound on AGI), payments, section 1062 lines from 2025, and the
+  amount owed or overpaid. Refused by name: a net operating loss, the Schedule D Tax Worksheet, Schedule A for a
+  simple trust, corpus distributions by a simple trust; guards report special filers (grantor trusts, ESBTs and
+  others) and the separate share, accumulation distribution and other-tax-exempt-income rules. What is left is TODO 13.18)
 - [ ] 13.7 Entity-level ↔ owner-level flow-through in one simulation
 - [ ] 13.8 Carryforwards/carrybacks across years (NOL, capital loss, charitable, credit carryforwards)
 - [x] 13.9 Coverage map of every federal tax type, with what is computed, guarded or out of scope: individual income,
@@ -368,6 +378,10 @@ Global acceptance rules (apply to every task):
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
   limits, consolidated returns, insurance companies, RICs, REITs and the tonnage tax, and distributions on more than
   one class of stock (preferred stock first, as in the Form 5452 example)
+- [ ] 13.18 What 13.6 refuses or guards: Schedule K-1 (Form 1041) for each beneficiary (DNI by class of income, and
+  the beneficiary side, now guarded by fed.ind.guard.k1), the Schedule D Tax Worksheet, Schedule I alternative
+  minimum tax (stated today), the net operating loss of an estate or trust, grantor trusts, ESBTs and other special
+  filers, the separate share rule, Schedule J accumulation distributions, and tax-exempt income other than interest
 
 ## Phase 14 — State and local
 
@@ -561,6 +575,11 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (estates and trusts, 13.6 done):** a case with `"return": "1041"` runs the new `fed.fid.*` rules: Form 1041
+  income and Schedule A, Schedule B (DNI, the tax-exempt interest adjustment, the distribution deduction), the
+  exemption by entity, the Table 5 brackets with Schedule D Part V, the trust NIIT, payments and the balance. The
+  2026 rate table and qualified disability trust exemption come from Rev. Proc. 2025-32, since the 2026 draft
+  instructions still print 2025's figures. Four hand-worked cases; the rest is TODO 13.18.
 - **2026-12-26 (C corporations, 13.5 done):** a case with `"return": "1120"` runs the new `fed.corp.*` rules, a
   corporation issue catalog and only its own guards. Form 1120 for 2024-2026 from the stored forms and instructions
   (2026 drafts): total income, the charitable limit with the 2026 1% floor, the dividends-received deduction with the
