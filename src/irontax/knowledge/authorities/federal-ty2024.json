@@ -3117,7 +3117,9 @@
       "28. Subtract line 27 from line 15 (or, if line 15 is blank, line 6)",
       "30. Section 250 deduction after limitation (sec. 246(b)). Enter the amount on line 28 (or, if line 28 is blank, line 15, or, if line 28 and line 15 are blank, line 6) here and on Schedule C, line 22, column (c)",
       "Dividends received on certain debt-financed stock acquired after July 18, 1984, are not entitled to the full 50% or 65% dividends-received deduction under section 243 or 245(a). The 50% or 65% deduction is reduced by a percentage that is related to the amount of debt incurred to acquire the stock. See section 246A.",
-      "Attach a statement to Form 1120 showing how the amount on line 3, column (c), was figured."
+      "Attach a statement to Form 1120 showing how the amount on line 3, column (c), was figured.",
+      "Special rules apply if the corporation has an NOL carryover to the tax year. In figuring the charitable contributions deduction for the current tax year, the 10% limit is applied using the taxable income after taking into account any deduction for the NOL.",
+      "To the extent that contributions are used to reduce taxable income for this purpose and increase an NOL carryover, a contributions carryover is not allowed. See section 170(d)(2)(B)."
     ],
     "verification": "verified"
   },

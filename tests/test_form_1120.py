@@ -99,8 +99,18 @@ def test_charitable_contribution_limit(kb, year, contributions, deduction, carry
     assert (r.values["corp_line19"], r.values["corp_charitable_carryover_out"]) == (deduction, carryover)
 
 
+@pytest.mark.parametrize("nol", ["corp_nol_carryover_pre2018", "corp_nol_carryover_post2017"])
+def test_charitable_limit_after_the_nol_deduction(kb, nol):
+    # Taxable income before contributions 200,000; the 50,000 NOL carryover is deducted in full, so the 10% limit is
+    # 10% of 150,000 = 15,000 and 15,000 of the 30,000 carries over.
+    wp, v = corp(kb, 2025, {"corp_gross_receipts": 500000, "corp_deductions": 300000,
+                            "corp_charitable_contributions": 30000, nol: 50000})
+    assert (v["corp_line19"], v["corp_charitable_carryover_out"], v["corp_line29a"], v["corp_line30"]) == \
+        (15000, 15000, 50000, 135000)
+
+
 @pytest.mark.parametrize("year, facts, target, message", [
-    (2025, {"corp_charitable_contributions": 100, "corp_nol_carryover_post2017": 100}, "corp_line19", "NOL carryover"),
+    (2025, {"corp_charitable_contributions": 100, "corp_nol_carryover_post2017": 100}, "corp_line29a", "not used in full"),
     (2025, {"corp_capital_gain_net_income": -100}, "corp_line11", "never a loss"),
     (2024, {"corp_section_1062_first_installment": 100}, "corp_amount_owed", "before 2025"),
 ])

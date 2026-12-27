@@ -555,7 +555,9 @@ Global acceptance rules (apply to every task):
   8993, limited by the full worksheet, lines 6-15 and 20-30). Part 4 done 2026-12-27: line 3 for domestic
   debt-financed portfolio stock (section 246A: the rate times 100% minus the average indebtedness percentage, the
   reduction capped at the allocable interest), and the 80% NOL limit figured without the section 250 deduction.
-  Line 3 for foreign corporations and line 21 stay guarded.)
+  Line 3 for foreign corporations and line 21 stay guarded. Part 5 done 2026-12-27: the 10% charitable limit (and
+  the 2026 1% floor) with an NOL carryover uses taxable income after the NOL deduction when the carryovers are used
+  in full; an NOL carryover left over (sections 172(b)(2) and 170(d)(2)(B)) stays refused by name.)
 - [ ] 13.18 What 13.6 refuses or guards: Schedule K-1 (Form 1041) for each beneficiary (DNI by class of income, and
   the beneficiary side, now guarded by fed.ind.guard.k1), the Schedule D Tax Worksheet, Schedule I alternative
   minimum tax (stated today), the net operating loss of an estate or trust, grantor trusts, ESBTs and other special
@@ -904,6 +906,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (charitable limit after the NOL deduction, 13.17 part 5):** fed.corp.income and
+  fed.corp.taxable_income; worked case.
+  Gate: 1,377 tests, bench 414/414 (90 source-proven, 324 hand-worked), 167 rules, 769 authorities, 457 snapshots.
 - **2026-12-27 (Schedule C line 3, debt-financed stock, 13.17 part 4):** source usc-26-246a-2023; fed.corp.dividends 1.3.0.
   Gate: 1,375 tests, bench 413/413 (90 source-proven, 323 hand-worked), 167 rules, 769 authorities, 457 snapshots.
 - **2026-12-27 (Schedule C lines 13, 16a, 17 and 22 with the full worksheet, 13.17 part 3):** sources

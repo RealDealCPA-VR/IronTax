@@ -390,7 +390,7 @@
   },
   {
     "id": "fed.corp.income",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total income, deductions and the charitable contribution limit (Form 1120 lines 1a-28)",
@@ -551,8 +551,18 @@
         ]
       },
       {
+        "name": "corp_charitable_limit_base",
+        "expr": "max(0, corp_charitable_base - (corp_nol_carryover_pre2018 + corp_nol_carryover_post2017))",
+        "line": "Line 19: with an NOL carryover, the limits use taxable income after the NOL deduction (the carryovers, used in full; rule fed.corp.taxable_income checks that they are)",
+        "authority": [
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
         "name": "corp_line19",
-        "expr": "unsupported('the 10% limit on charitable contributions with an NOL carryover (the limit uses taxable income after the NOL deduction) is not implemented') if corp_charitable_total > 0 and corp_nol_carryover_pre2018 + corp_nol_carryover_post2017 > 0 else max(0, min(corp_charitable_total, corp_charitable_base * 0.10) - corp_charitable_base * charitable_floor)",
+        "expr": "max(0, min(corp_charitable_total, corp_charitable_limit_base * 0.10) - corp_charitable_limit_base * charitable_floor)",
         "line": "Form 1120 line 19 (the 10% ceiling; from 2026 the 1% floor)",
         "authority": [
           "i1120-2024",
@@ -562,7 +572,7 @@
       },
       {
         "name": "corp_charitable_carryover_out",
-        "expr": "corp_charitable_total - corp_line19 if corp_charitable_total > corp_charitable_base * 0.10 or charitable_floor == 0 else 0",
+        "expr": "corp_charitable_total - corp_line19 if corp_charitable_total > corp_charitable_limit_base * 0.10 or charitable_floor == 0 else 0",
         "line": "Line 19: contributions carried to the next 5 tax years (from 2026, the part under the 1% floor is lost unless the contributions exceed the 10% ceiling)",
         "authority": [
           "i1120-2024",
@@ -892,7 +902,7 @@
   },
   {
     "id": "fed.corp.taxable_income",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "The NOL deduction (80% limit for post-2017 NOLs) and taxable income (Form 1120 lines 29a-30)",
@@ -912,7 +922,7 @@
     "forms": [
       "Form 1120 lines 29a, 29c and 30"
     ],
-    "notes": "NOLs arising in tax years beginning before 2018 are used first and in full against taxable income after special deductions; post-2017 NOLs are limited to 80% of the excess of that income, figured without the section 250 deduction, over the pre-2018 carryover. A negative line 30 is the year's NOL, carried forward with the unused post-2017 carryover. Pre-2018 NOLs expire after 20 years: the input must leave out expired amounts. Section 382 and 384 limits are reported by guard fed.corp.guard.ownership_change.",
+    "notes": "NOLs arising in tax years beginning before 2018 are used first and in full against taxable income after special deductions; post-2017 NOLs are limited to 80% of the excess of that income, figured without the section 250 deduction, over the pre-2018 carryover. A negative line 30 is the year's NOL, carried forward with the unused post-2017 carryover. Pre-2018 NOLs expire after 20 years: the input must leave out expired amounts. Section 382 and 384 limits are reported by guard fed.corp.guard.ownership_change. With charitable contributions, the 10% limit uses taxable income after the NOL deduction, so the carryovers must be used in full; when they are not, the remaining NOL carryover and the contributions carryover (sections 172(b)(2) and 170(d)(2)(B)) are refused by name.",
     "inputs": {
       "corp_nol_carryover_pre2018": {
         "type": "money",
@@ -960,7 +970,7 @@
       },
       {
         "name": "corp_line29a",
-        "expr": "corp_nol_pre2018_used + corp_nol_post2017_used",
+        "expr": "unsupported('charitable contributions with an NOL carryover not used in full this year: the remaining NOL carryover and the contributions carryover (sections 172(b)(2) and 170(d)(2)(B)) are not computed') if corp_charitable_contributions + corp_charitable_carryover > 0 and (corp_nol_pre2018_used < corp_nol_carryover_pre2018 or corp_nol_post2017_used < corp_nol_carryover_post2017) else corp_nol_pre2018_used + corp_nol_post2017_used",
         "line": "Form 1120 line 29a",
         "authority": [
           "f1120-2024",
