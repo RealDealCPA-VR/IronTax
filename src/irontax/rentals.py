@@ -15,7 +15,10 @@ A property is a dict:
     active_participation  rental real estate: whether you (and your spouse) actively participated (Form 8582 Part IV
                         with the special allowance) or not (Part V)
     prior_unallowed     rental real estate: the loss Form 8582 did not allow in earlier years (column (c)), positive
-    all_at_risk         asked for a loss: false (Form 6198) is refused
+    all_at_risk         asked for a loss (or with prior_at_risk): false when some amounts are not at risk (Form 6198)
+    at_risk             with all_at_risk false: Form 6198 Part II, {"adjusted_basis_begin" (line 6), "increases"
+                        (line 7), "decreases" (line 9)}
+    prior_at_risk       the loss the at-risk rules did not allow in earlier years (positive), part of Form 6198 line 1
     trade_or_business   rental real estate: whether the rental is a trade or business for the qualified business
                         income deduction (section 199A; Rev. Proc. 2019-38 gives a safe harbor); true puts the part
                         of line 21 included in taxable income in qualified business income
@@ -42,7 +45,13 @@ allowed with the partnership and S corporation passive activities, and line 22 i
 property rented to a trade or business in which you materially participate (type 7, self-rental) are recharacterized
 (Pub. 925): when the year's line 21 less the prior unallowed loss is net income, it is nonpassive and stays off Form
 8582 (the prior loss is allowed on line 22); a net loss is passive like any rental. Real estate professionals and
-the at-risk rules (Form 6198) are refused by name.
+the at-risk rules (Form 6198) are figured: see below.
+
+A rental or royalty with a loss (line 21 less prior_at_risk) and amounts not at risk (all_at_risk false) goes through
+Form 6198 Parts I, II and IV (Instructions for Schedule E, line 21; Instructions for Form 6198): line 5 is line 21 less
+the prior at-risk loss, the amount at risk is the simplified computation (lines 6 + 7 - 9, not below zero), and the
+deductible loss (the smaller of the two) is line 21; the rest carries forward (at_risk_carryforward). A profit on line
+5 is line 21 in full. Part III (the detailed computation) is not figured.
 
 A real estate professional's rental in which they materially participated is not a passive activity (Instructions
 for Schedule E; Pub. 925): line 21 is nonpassive income or loss, line 22 the whole loss, and line 43 the net of these
@@ -99,7 +108,7 @@ KEYS = {"description", "type", "fair_rental_days", "personal_use_days", "rents",
         "net_investment_income", "real_estate_professional", "average_stay_7_days_or_less",
         "significant_personal_services", "material_participation", "direct_expenses", "itemizes_deductions",
         "excess_mortgage_interest", "excess_real_estate_taxes", "prior_operating_carryover",
-        "prior_depreciation_carryover"}
+        "prior_depreciation_carryover", "at_risk", "prior_at_risk"}
 WORKSHEET_5_1 = ("itemizes_deductions", "excess_mortgage_interest", "excess_real_estate_taxes",
                  "prior_operating_carryover", "prior_depreciation_carryover")
 REAL_ESTATE = (1, 2, 3, 4, 5, 7, 8)
@@ -113,6 +122,42 @@ def _d(v, what: str) -> Decimal:
         return Decimal(str(v))
     except Exception:
         raise ValueError(f"{what}: {v!r} is not an amount") from None
+
+
+AT_RISK = ("adjusted_basis_begin", "increases", "decreases")
+
+
+def _at_risk(p: dict, line21: Decimal, what: str) -> tuple:
+    """(Schedule E line 21, the Form 6198 lines or None) for a property (Instructions for Schedule E, line 21)."""
+    prior = _d(p.get("prior_at_risk", 0), f"{what} prior_at_risk")
+    if prior < 0:
+        raise ValueError(f"{what}: prior_at_risk is a positive amount")
+    if line21 >= 0 and not prior:
+        return line21, None
+    if _flag(p, "all_at_risk", what):
+        if "at_risk" in p or prior:
+            raise ValueError(f"{what}: all_at_risk is true, so at_risk and prior_at_risk can't be given")
+        return line21, None
+    at = p.get("at_risk")
+    if not isinstance(at, dict) or set(at) - set(AT_RISK) or "adjusted_basis_begin" not in at:
+        raise ValueError(f"{what}: some amounts are not at risk, so give at_risk {{\"adjusted_basis_begin\" (Form 6198 "
+                         f"line 6), \"increases\" (line 7), \"decreases\" (line 9)}}; Part III (the detailed "
+                         f"computation) is not figured ({TODO})")
+    v = {k: _d(at.get(k, 0), f"{what} at_risk {k}") for k in AT_RISK}
+    if v["increases"] < 0 or v["decreases"] < 0:
+        raise ValueError(f"{what}: at_risk increases and decreases are positive amounts")
+    line5 = line21 - prior
+    form = {"line1": line5, "line5": line5}
+    if line5 >= 0:   # a profit: the prior at-risk loss is absorbed in full
+        return line5, {**form, "line21": Decimal(0), "carryforward": Decimal(0)}
+    line6 = max(Decimal(0), v["adjusted_basis_begin"])
+    line8 = line6 + v["increases"]
+    line10a = line8 - v["decreases"]
+    line20 = max(Decimal(0), line10a)
+    deductible = min(-line5, line20)
+    return -deductible, {**form, "line6": line6, "line7": v["increases"], "line8": line8, "line9": v["decreases"],
+                         "line10a": line10a, "line10b": line20, "line20": line20, "line21": -deductible,
+                         "carryforward": -line5 - deductible}
 
 
 def _flag(p: dict, key: str, what: str) -> bool:
@@ -266,12 +311,15 @@ def prepare(rentals: list, year: int) -> dict:
                "line3": income if kind != 6 else Decimal(0), "line4": income if kind == 6 else Decimal(0),
                "expenses": {line: lines[line] for line in sorted(lines)},
                "line20": line20, "line21": line21}
-        if line21 < 0 and not home and not _flag(p, "all_at_risk", what):
-            raise ValueError(f"{what}: amounts not at risk (Form 6198) are not supported ({TODO})")
+        if not home:
+            line21, at_risk = _at_risk(p, line21, what)
+            if at_risk:
+                row.update(line21=line21, form_6198=at_risk, at_risk_carryforward=at_risk["carryforward"])
         if kind == 6:
             if set(p) & {"fair_rental_days", "personal_use_days", "active_participation", "prior_unallowed",
                          "trade_or_business", "direct_expenses", *WORKSHEET_5_1}:
-                raise ValueError(f"{what}: royalties take only description, type, rents, expenses and all_at_risk")
+                raise ValueError(f"{what}: royalties take only description, type, rents, expenses, all_at_risk, at_risk "
+                                 "and prior_at_risk")
             facts["rental_royalty_income"] += line21
             facts["eic_ws1_royalty_rental_income"] += income
             facts["eic_ws1_royalty_rental_expenses"] += line20
@@ -306,8 +354,9 @@ def prepare(rentals: list, year: int) -> dict:
             elif set(p) & set(WORKSHEET_5_1):
                 raise ValueError(f"{what}: {', '.join(sorted(set(p) & set(WORKSHEET_5_1)))} are for Pub. 527 "
                                  f"Worksheet 5-1 (a unit used as a home whose expenses are more than its rents)")
-            if line21 < 0 and not _flag(p, "all_at_risk", what):
-                raise ValueError(f"{what}: amounts not at risk (Form 6198) are not supported ({TODO})")
+            line21, at_risk = _at_risk(p, line21, what)
+            if at_risk:
+                row.update(line21=line21, form_6198=at_risk, at_risk_carryforward=at_risk["carryforward"])
             if prior:
                 raise ValueError(f"{what}: a prior unallowed loss on a dwelling unit used as a home is not "
                                  f"supported ({TODO})")

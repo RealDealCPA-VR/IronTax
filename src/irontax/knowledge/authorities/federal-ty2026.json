@@ -2695,7 +2695,9 @@
       "Loans used to finance the activity, to acquire property used in the activity, or to acquire your interest in the activity for which you are personally liable, and qualified nonrecourse financing",
       "Nonrecourse loans (including recourse loans changed to nonrecourse loans) other than qualified nonrecourse financing",
       "Withdrawals and distributions during the tax year",
-      "If the loss on line 5 is more than the amount on line 20, you must limit your deductible loss to the amount on line 20, subject to any other limitations."
+      "If the loss on line 5 is more than the amount on line 20, you must limit your deductible loss to the amount on line 20, subject to any other limitations.",
+      "Taxpayers other than partners or S corporation shareholders. Enter your ordinary income or loss from the at-risk activity without regard to the at-risk limitations. This is the amount you get when you subtract your total deductions (including prior year deductions that were not allowed because of the at-risk rules) from your total income from the activity for the current year.",
+      "If the loss on line 5 is more than the amount on line 20, you must limit your deductible loss to the amount on line 20, subject to any other limitations. Examples. (a) If line 5 is a loss of $400 and line 20 is $1,000, enter ($400) on line 21. (b) If line 5 is a loss of $1,600 and line 20 is $1,200, enter ($1,200) on line 21. (c) If line 5 is a loss of $800 and line 20 is zero, enter -0- on line 21."
     ],
     "verification": "verified",
     "notes": "The November 2025 revision of the instructions is for use with Form 6198 (Rev. November 2025) or later revisions, which the 2026 return uses."

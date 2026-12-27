@@ -510,6 +510,44 @@
         "kind": "worked",
         "derivation": "Pub. 527 (2025) chapter 5: 30 days of personal use are more than the greater of 14 days or 10% of the 100 fair rental days, so the unit is used as a home; it was rented 15 days or more, so the rent is reported. Expenses divided by days: 2,600 x 100 / 130 = 2,000; Schedule E line 21 = 10,000 - 2,000 = 8,000. Instructions for Form 8582 (2025), Activities That Are Not Passive Activities, item 4: the rental of a dwelling unit used as a residence (section 280A(c)(5)) is not a passive activity, so the average stay of 7 days or less does not matter and no Form 8582 is needed. AGI = 250,000 + 8,000 = 258,000."
       }
+    },
+    {
+      "id": "rental-loss-limited-by-form-6198-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 60000
+      },
+      "rentals": [
+        {
+          "description": "Duplex bought with seller financing (nonrecourse, not qualified)",
+          "type": 2,
+          "fair_rental_days": 365,
+          "personal_use_days": 0,
+          "rents": 10000,
+          "expenses": {
+            "other": 25000
+          },
+          "active_participation": true,
+          "trade_or_business": false,
+          "all_at_risk": false,
+          "at_risk": {
+            "adjusted_basis_begin": 8000,
+            "increases": 2000,
+            "decreases": 1000
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 51000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 6198 (Rev. November 2025) and its instructions: line 1 = line 5 = 10,000 - 25,000 = (15,000). Part II: line 6 adjusted basis 8,000, line 7 increases 2,000, line 8 = 10,000, line 9 decreases 1,000, line 10b = 9,000; line 20 = 9,000. Line 21 deductible loss = the smaller of 15,000 or 9,000 = (9,000); 6,000 carries forward. Instructions for Schedule E, line 21: enter the Form 6198 deductible loss on line 21. The rental is passive with active participation; MAGI 60,000 is under 100,000, so the $25,000 special allowance (Form 8582) allows the whole 9,000. AGI = 60,000 - 9,000 = 51,000."
+      }
     }
   ]
 }

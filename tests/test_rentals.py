@@ -89,6 +89,9 @@ def test_report_shows_schedule_e(kb):
 @pytest.mark.parametrize("kw, message", [
     ({"type": 9}, "type is 1, 2, 4, 5, 6, 7 or 8"),
     ({"all_at_risk": False}, "not at risk"),
+    ({"all_at_risk": True, "prior_at_risk": 100}, "can't be given"),
+    ({"all_at_risk": False, "at_risk": {"adjusted_basis_begin": 1, "line_15": 2}}, "Part III"),
+    ({"all_at_risk": False, "prior_at_risk": -1}, "positive"),
     ({"active_participation": None}, "active_participation"),
     ({"fair_rental_days": None}, "fair_rental_days"),
     ({"expenses": {"pets": 1}}, "expenses are"),
@@ -431,3 +434,43 @@ def test_stays_of_30_days_or_less_with_significant_services_are_not_a_rental_act
     wp, v = run(kb, [airbnb(average_stay_7_days_or_less=False, significant_personal_services=True)])
     row = wp.schedule_e["rows"][0]
     assert v["agi"] == 80000 and row["form_8582_part"] == "V" and row["unallowed"] == 5000
+
+
+
+def at_risk_rental(**kw):
+    p = {"description": "Duplex", "type": 2, "fair_rental_days": 365, "personal_use_days": 0, "rents": 10000,
+         "expenses": {"other": 25000},
+         "active_participation": True, "trade_or_business": False, "all_at_risk": False,
+         "at_risk": {"adjusted_basis_begin": 8000, "increases": 2000, "decreases": 1000}}
+    p.update(kw)
+    return p
+
+
+def test_form_6198_limits_a_rental_loss():
+    # Line 5 (15,000) is more than line 20 (8,000 + 2,000 - 1,000 = 9,000): line 21 is (9,000), 6,000 carries forward.
+    row = rentals.prepare([at_risk_rental()], 2025)["rows"][0]
+    assert (row["line21"], row["form_6198"]["line20"], row["at_risk_carryforward"]) == (-9000, 9000, 6000)
+    # Next year: the 6,000 is part of line 1; a 4,000 profit leaves a 2,000 loss, 500 at risk.
+    row = rentals.prepare([at_risk_rental(rents=29000, prior_at_risk=6000,
+                                          at_risk={"adjusted_basis_begin": 0, "increases": 500})], 2026)["rows"][0]
+    assert (row["form_6198"]["line5"], row["line21"], row["at_risk_carryforward"]) == (-2000, -500, 1500)
+    # A profit after the prior loss: the whole prior loss is absorbed.
+    row = rentals.prepare([at_risk_rental(rents=35000, prior_at_risk=6000)], 2026)["rows"][0]
+    assert (row["line21"], row["at_risk_carryforward"]) == (4000, 0)
+
+
+@pytest.mark.parametrize("loss, at_risk, line21", [(400, 1000, -400), (1600, 1200, -1200), (800, 0, 0)])
+def test_form_6198_instruction_examples(loss, at_risk, line21):
+    # Instructions for Form 6198, line 21, Examples (a), (b) and (c).
+    row = rentals.prepare([at_risk_rental(rents=0, expenses={"other": loss},
+                                          at_risk={"adjusted_basis_begin": at_risk})], 2025)["rows"][0]
+    assert row["line21"] == line21
+
+
+def test_form_6198_on_the_return_and_carried_forward(kb):
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000}, "rentals": [at_risk_rental()]}
+    wp = resolve(case, kb)
+    assert Decimal(str(wp.calculation["values"]["agi"])) == 51000
+    from irontax.carryforward import roll_forward
+    nxt = roll_forward(case, kb)["next_year"]
+    assert nxt["rentals"][0]["prior_at_risk"] == 6000

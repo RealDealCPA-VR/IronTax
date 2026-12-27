@@ -196,8 +196,8 @@ RENTAL_KEEP = ("description", "type", "active_participation", "all_at_risk", "tr
 
 def _rentals(properties: list, schedule_e: dict) -> tuple[list[dict], list[dict]]:
     """Next year's rentals (Schedule E Part I) with their carry keys, and what could not be figured: each property
-    keeps its descriptive keys; its unallowed loss (Form 8582) becomes prior_unallowed and its Worksheet 5-1 lines 7a
-    and 7b the operating and depreciation carryovers. Next year's rents, expenses and days are left to fill in."""
+    keeps its descriptive keys; its unallowed loss (Form 8582) becomes prior_unallowed, its Worksheet 5-1 lines 7a
+    and 7b the operating and depreciation carryovers, and the loss Form 6198 did not allow prior_at_risk. Next year's rents, expenses and days are left to fill in."""
     rows = {r["description"]: r for r in schedule_e.get("rows", [])}
     out, not_figured = [], []
     for n, p in enumerate(properties, 1):
@@ -215,6 +215,8 @@ def _rentals(properties: list, schedule_e: dict) -> tuple[list[dict], list[dict]
             nxt["prior_operating_carryover"] = ws["line7a"]
         if ws.get("line7b"):
             nxt["prior_depreciation_carryover"] = ws["line7b"]
+        if (row or {}).get("at_risk_carryforward"):   # Form 6198: the loss not allowed, into next year's line 1
+            nxt["prior_at_risk"] = row["at_risk_carryforward"]
         out.append(nxt)
     return out, not_figured
 
