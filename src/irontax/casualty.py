@@ -1,0 +1,112 @@
+"""Form 4684 Section A from a list of casualty and theft events of personal-use property.
+
+An individual case may list each event (one Form 4684 through line 12 each):
+
+    {"tax_year": 2025, "facts": {...},
+     "casualties": [{"event": "Hurricane damage to home", "declared_disaster": true, "long_term": true,
+                     "properties": [{"description": "Home", "basis": 300000, "insurance": 40000,
+                                     "fmv_before": 450000, "fmv_after": 380000}]}]}
+
+declared_disaster says whether the loss is attributable to a federally declared disaster (for 2026, a federally
+declared or state-declared disaster). Each property gives basis (line 2), insurance (line 3) and, unless insurance is
+more than basis, fmv_before and fmv_after (lines 5-6). long_term (more than one year held) is needed when the gains on
+line 13 are more than the losses on line 14: the net gain then goes to Schedule D, short-term on line 4 and long-term
+on line 11. Otherwise fed.ind.form_4684 figures lines 16-18 for Schedule A. A qualified disaster loss is refused.
+"""
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import Any
+
+from .engine import Evaluation, Fact
+
+EVENT_KEYS = {"event", "declared_disaster", "long_term", "qualified_disaster", "properties"}
+PROPERTY_KEYS = {"description", "basis", "insurance", "fmv_before", "fmv_after"}
+FIGURED = {"f4684_line13", "f4684_line14"}
+
+
+def _d(value: Any, what: str) -> Decimal:
+    if isinstance(value, bool) or not isinstance(value, (int, float, str, Decimal)):
+        raise ValueError(f"{what} must be a number, not {value!r}")
+    try:
+        d = Decimal(str(value))
+    except Exception:
+        raise ValueError(f"{what} must be a number, not {value!r}") from None
+    if d < 0:
+        raise ValueError(f"{what} is not negative")
+    return d
+
+
+def _run(registry, year, facts, targets, where):
+    r = Evaluation(registry, year, {k: Fact.of(v) for k, v in facts.items()}).run(targets, guards=False)
+    if r.unresolved or r.abstained:
+        raise ValueError(f"{where}: {'; '.join(map(str, r.abstained.values())) if r.abstained else r.missing}")
+    return r.values
+
+
+def prepare(case: dict, year: int, registry) -> dict:
+    """Lines 2-14 from the case's events; the net gain by holding period when gains exceed losses."""
+    events = case.get("casualties")
+    if not isinstance(events, list) or not events:
+        raise ValueError("casualties is a list of casualty or theft events of personal-use property")
+    given = case.get("facts") or {}
+    clash = (FIGURED | {"casualty_theft_losses"}) & set(given)
+    if clash:
+        raise ValueError(f"{sorted(clash)} are figured from the case's casualties; leave them out of the facts")
+    rows = []
+    for i, e in enumerate(events):
+        if not isinstance(e, dict) or not e.get("event"):
+            raise ValueError(f"casualty {i} needs an event (what happened)")
+        where = f"casualty {i} ({e['event']})"
+        unknown = set(e) - EVENT_KEYS
+        if unknown:
+            raise ValueError(f"{where}: unknown keys {sorted(unknown)}")
+        if e.get("qualified_disaster"):
+            raise ValueError(f"{where}: a qualified disaster loss ($500 reduction, no 10% of AGI limit, with the standard "
+                             "deduction) is not figured; set has_net_qualified_disaster_loss (TODO 13.15)")
+        if not isinstance(e.get("declared_disaster"), bool):
+            raise ValueError(f"{where}: declared_disaster is true or false (attributable to a federally declared"
+                             f"{' or state-declared' if year >= 2026 else ''} disaster)")
+        props = e.get("properties")
+        if not isinstance(props, list) or not props:
+            raise ValueError(f"{where} needs its properties")
+        lines = []
+        for j, p in enumerate(props):
+            pw = f"{where} property {j}"
+            if not isinstance(p, dict) or set(p) - PROPERTY_KEYS:
+                raise ValueError(f"{pw}: keys are {sorted(PROPERTY_KEYS)}")
+            if "basis" not in p:
+                raise ValueError(f"{pw} needs its basis (line 2)")
+            facts = {f"cl_{k}": _d(p[k], f"{pw} {k}") for k in ("basis", "insurance", "fmv_before", "fmv_after") if k in p}
+            if facts.get("cl_insurance", Decimal(0)) <= facts["cl_basis"] and not {"cl_fmv_before", "cl_fmv_after"} <= set(facts):
+                raise ValueError(f"{pw} needs fmv_before and fmv_after (lines 5-6)")
+            facts.setdefault("cl_fmv_before", Decimal(0))
+            facts.setdefault("cl_fmv_after", Decimal(0))
+            v = _run(registry, year, facts, ["cl_line4", "cl_line9"], pw)
+            lines.append({"description": str(p.get("description", f"Property {chr(65 + j)}")), **{k[3:]: x for k, x in facts.items()},
+                          "line4": v["cl_line4"], "line9": v["cl_line9"]})
+        line10 = sum((x["line9"] for x in lines), Decimal(0))
+        line12 = _run(registry, year, {"cl_line10": line10}, ["cl_line12"], where)["cl_line12"]
+        rows.append({"event": str(e["event"]), "declared_disaster": e["declared_disaster"], "long_term": e.get("long_term"),
+                     "properties": lines, "line4": sum((x["line4"] for x in lines), Decimal(0)), "line10": line10, "line12": line12})
+    line13 = sum((r["line4"] for r in rows), Decimal(0))
+    ws1 = sum((r["line12"] for r in rows if not r["declared_disaster"]), Decimal(0))
+    ws2 = sum((r["line12"] for r in rows if r["declared_disaster"]), Decimal(0))
+    line14 = _run(registry, year, {"cl_ws_line1": ws1, "cl_ws_line2": ws2, "cl_line13": line13}, ["cl_line14"],
+                  "Form 4684 Worksheet 1-1")["cl_line14"]
+    facts = {"f4684_line13": line13, "f4684_line14": line14}
+    by_term = {}
+    if line13 > line14:
+        for r in rows:
+            if (r["line4"] or r["line12"]) and not isinstance(r["long_term"], bool):
+                raise ValueError(f"casualty {r['event']}: the casualty gains are more than the losses, so the net gain goes "
+                                 "to Schedule D by holding period: give long_term (held more than one year) true or false")
+        for term, line in ((False, "schedule_d_line4"), (True, "schedule_d_line11")):
+            net = sum((r["line4"] - r["line12"] for r in rows if r["long_term"] is term), Decimal(0))
+            if net:
+                by_term[line] = net
+        if by_term and given.keys() & {"capital_gain_or_loss", "net_long_term_capital_gain"}:
+            raise ValueError("a net casualty gain goes on Schedule D: give the Schedule D lines instead of capital_gain_or_loss")
+    return {"facts": facts, "schedule_d": by_term, "rows": rows,
+            "summary": {"line13": line13, "line14": line14, "worksheet_1_1": {"line1": ws1, "line2": ws2}},
+            "authorities": [f"f4684-{year}", f"i4684-{year}"]}

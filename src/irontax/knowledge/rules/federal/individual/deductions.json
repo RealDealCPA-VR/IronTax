@@ -98,7 +98,7 @@
     "authorities": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026"],
     "forms": ["Schedule A (Form 1040)"],
     "steps": [
-      {"name": "schedule_a_from_lines", "expr": "supplied(medical_dental_expenses, salt_income_or_sales_taxes, salt_real_estate_taxes, salt_personal_property_taxes, other_deductible_taxes, mortgage_interest_form_1098, mortgage_interest_not_on_1098, points_not_on_1098, mortgage_insurance_premiums, investment_interest, gifts_by_cash_or_check, gifts_other_than_cash, charitable_carryover, casualty_theft_losses, other_itemized_deductions, mortgage_grandfathered_debt_average, mortgage_pre_2018_debt_average, mortgage_post_2017_debt_average, charity_qcc_farmer_100pct, charity_qcc_other, charity_cg_property_for_use_of, charity_other_for_use_of, charity_cg_property_non_50pct_org, charity_other_non_50pct_org, charity_cg_property_50pct_org_fmv, charity_noncash_50pct_org, charity_cash_50pct_org)", "note": "True when any Schedule A line fact was stated; Schedule A is then computed from its lines"}
+      {"name": "schedule_a_from_lines", "expr": "supplied(medical_dental_expenses, salt_income_or_sales_taxes, salt_real_estate_taxes, salt_personal_property_taxes, other_deductible_taxes, mortgage_interest_form_1098, mortgage_interest_not_on_1098, points_not_on_1098, mortgage_insurance_premiums, investment_interest, gifts_by_cash_or_check, gifts_other_than_cash, charitable_carryover, casualty_theft_losses, f4684_line14, other_itemized_deductions, mortgage_grandfathered_debt_average, mortgage_pre_2018_debt_average, mortgage_post_2017_debt_average, charity_qcc_farmer_100pct, charity_qcc_other, charity_cg_property_for_use_of, charity_other_for_use_of, charity_cg_property_non_50pct_org, charity_other_non_50pct_org, charity_cg_property_50pct_org_fmv, charity_noncash_50pct_org, charity_cash_50pct_org)", "note": "True when any Schedule A line fact was stated; Schedule A is then computed from its lines"}
     ],
     "outputs": ["schedule_a_from_lines"]
   },
@@ -278,7 +278,7 @@
   },
   {
     "id": "fed.ind.schedule_a",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule A itemized deductions computed from its lines (before the 2026 overall limitation)",
@@ -301,7 +301,8 @@
       "gifts_by_cash_or_check": {"type": "money", "default": 0, "assumption": "No gifts to charity by cash or check", "description": "Schedule A line 11: gifts to charity by cash or check"},
       "gifts_other_than_cash": {"type": "money", "default": 0, "assumption": "No noncash gifts to charity", "description": "Schedule A line 12: gifts to charity other than by cash or check"},
       "charitable_carryover": {"type": "money", "default": 0, "assumption": "No charitable contribution carryover from a prior year", "description": "Schedule A line 13 (2026: line 14): charitable contribution carryover from a prior year that is allowed this year"},
-      "casualty_theft_losses": {"type": "money", "default": 0, "assumption": "No casualty or theft loss from a declared disaster", "description": "Schedule A line 15 (2026: line 16): casualty and theft losses from a federally declared (from 2026, or state-declared) disaster, from Form 4684 line 18"},
+      "casualty_theft_losses": {"type": "money", "default": 0, "assumption": "No casualty or theft loss from a declared disaster", "description": "Schedule A line 15 (2026: line 16): casualty and theft losses from a federally declared (from 2026, or state-declared) disaster, from Form 4684 line 18, when the case does not list its casualties (a `casualties` list figures Form 4684 itself)"},
+      "f4684_line14": {"type": "money", "default": 0, "assumption": "No Form 4684 Section A casualty or theft", "description": "Form 4684 line 14: casualty losses after Worksheet 1-1"},
       "other_itemized_deductions": {"type": "money", "default": 0, "assumption": "No other itemized deductions", "description": "Schedule A line 16 (2026: line 17z): other itemized deductions from the list in the instructions, including a net qualified disaster loss of an itemizer"}
     },
     "params": {
@@ -328,7 +329,7 @@
       {"name": "charity_by_category", "expr": "(charitable_ws2_deduction if charitable_limits_computed else charity_qcc_farmer_100pct + charity_qcc_other + charity_cg_property_for_use_of + charity_other_for_use_of + charity_cg_property_non_50pct_org + charity_other_non_50pct_org + charity_cg_property_50pct_org_fmv + charity_noncash_50pct_org + charity_cash_50pct_org) if supplied(charity_qcc_farmer_100pct, charity_qcc_other, charity_cg_property_for_use_of, charity_other_for_use_of, charity_cg_property_non_50pct_org, charity_other_non_50pct_org, charity_cg_property_50pct_org_fmv, charity_noncash_50pct_org, charity_cash_50pct_org) else 0", "line": "Schedule A, lines 11-12 (Pub. 526 Worksheet 2, line 52)", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "p526-2024-ws2", "p526-2025-ws2"], "note": "For 2026 the categories are added without the percentage limits, and the guard flags them"},
       {"name": "gifts_total", "expr": "gifts_by_cash_or_check + gifts_other_than_cash + charity_by_category + charitable_carryover", "line": "Schedule A, line 14 (2026: Charitable Contribution Limitation Worksheet, line 4)"},
       {"name": "gifts_deduction", "expr": "max(0, gifts_total - agi * charitable_floor_rate)", "line": "Schedule A, line 14 (2026: line 15)", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "i1040sca-2026-gifts", "pl-119-21-70425"], "note": "From 2026 only the contributions above 0.5% of AGI"},
-      {"name": "schedule_a_before_overall_limit", "expr": "medical_deduction + taxes_paid + interest_paid + gifts_deduction + casualty_theft_losses + other_itemized_deductions", "line": "Schedule A, line 17 (2026: Itemized Deduction Worksheet, line 1)"}
+      {"name": "schedule_a_before_overall_limit", "expr": "medical_deduction + taxes_paid + interest_paid + gifts_deduction + casualty_theft_losses + f4684_line18 + other_itemized_deductions", "line": "Schedule A, line 17 (2026: Itemized Deduction Worksheet, line 1)"}
     ],
     "outputs": ["schedule_a_before_overall_limit", "mortgage_limit_computed", "charitable_limits_computed", "schedule_a_line7"]
   },

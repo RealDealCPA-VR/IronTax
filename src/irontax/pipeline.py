@@ -63,6 +63,7 @@ class WorkProduct:
     form_8621: list = field(default_factory=list)
     form_8992: dict = field(default_factory=dict)
     form_2290: list = field(default_factory=list)
+    form_4684: dict = field(default_factory=dict)
 
     @property
     def releasable(self) -> bool:
@@ -91,6 +92,7 @@ class WorkProduct:
             **({"form_8621": to_jsonable(self.form_8621)} if self.form_8621 else {}),
             **({"form_8992": to_jsonable(self.form_8992)} if self.form_8992 else {}),
             **({"form_2290": to_jsonable(self.form_2290)} if self.form_2290 else {}),
+            **({"form_4684": to_jsonable(self.form_4684)} if self.form_4684 else {}),
         }
 
     def to_markdown(self) -> str:
@@ -114,7 +116,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         raise ValueError(f"return {return_type!r} is not supported: give one of {', '.join(RETURNS)}")
     if return_type != "1040":
         for key in ("transactions", "students", "assets", "property_sales", "installment_sales", "like_kind_exchanges",
-                    "partnership_k1s", "s_corporation_k1s", "pfics", "cfcs"):
+                    "partnership_k1s", "s_corporation_k1s", "pfics", "cfcs", "casualties"):
             if case.get(key):
                 raise ValueError(f"{key} is for an individual return (Form 1040), not Form {return_type}")
     if case.get("owners"):
@@ -194,6 +196,16 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         vehicles = hvut.prepare(case, year, reg)
         for name, value in vehicles["facts"].items():
             facts[name] = Fact(value, "computed", f"Form 2290 page 2 from {len(vehicles['rows'])} vehicles")
+    casualties = {}
+    if case.get("casualties"):
+        from . import casualty
+        casualties = casualty.prepare(case, year, reg)
+        ref = f"Form 4684 Section A from {len(casualties['rows'])} casualty or theft events"
+        for name, value in casualties["facts"].items():
+            facts[name] = Fact(value, "computed", ref)
+        for name, value in casualties["schedule_d"].items():
+            stated = facts[name].value if name in facts else 0
+            facts[name] = Fact(Decimal(str(stated)) + value, "computed", f"{ref} (net casualty gain) plus the stated amount")
     cfcs = {}
     if case.get("cfcs"):
         from . import cfc
@@ -247,7 +259,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                        + [a for e in result.exceptions_applied for a in e["authority"]]
                        + prepared.get("authorities", []) + gift_schedule.get("authorities", [])
                        + trades.get("authorities", []) + pfics.get("authorities", []) + cfcs.get("authorities", [])
-                       + vehicles.get("authorities", [])
+                       + vehicles.get("authorities", []) + casualties.get("authorities", [])
                        + ([f"i8865-{year}"] if any(r.get("form") == "8865" for r in (partners or {}).get("rows", [])) else []))
     authorities = [kb.store.get(a).to_dict() for a in auth_ids if a in kb.store.authorities]
     stages.append({"stage": "authority", "detail": f"{len(authorities)} authorities, "
@@ -351,7 +363,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         unrelated_trades=trades.get("rows", []),
         form_8621=pfics.get("rows", []),
         form_8992={"cfcs": cfcs["rows"], **cfcs["form_8992"]} if cfcs else {},
-        form_2290=vehicles.get("rows", []))
+        form_2290=vehicles.get("rows", []),
+        form_4684={"events": casualties["rows"], **casualties["summary"], "schedule_d": casualties["schedule_d"]} if casualties else {})
 
 
 # ---------------------------------------------------------------------------- stages
@@ -781,6 +794,14 @@ def render_markdown(wp: WorkProduct) -> str:
         for r in wp.form_8621:
             kind = "QEF (A)" if r["kind"] == "qef" else "Mark-to-market (C)" + (", disposed" if r["disposed"] else "")
             lines.append(f"| {r['name']} | {kind} | {_fmt(r['pf_ordinary'])} | {_fmt(r['pf_line7c'])} |")
+    if wp.form_4684:
+        f = wp.form_4684
+        lines += ["", "## Form 4684 Section A: casualties and thefts", "", "| Event | Declared disaster | Property | Line 4 gain | Line 9 loss |", "|---|---|---|---|---|"]
+        for e in f["events"]:
+            for p in e["properties"]:
+                lines.append(f"| {e['event']} | {'yes' if e['declared_disaster'] else 'no'} | {p['description']} | {_fmt(p['line4'])} | {_fmt(p['line9'])} |")
+            lines.append(f"| {e['event']}: line 12 after the $100 reduction | | | | {_fmt(e['line12'])} |")
+        lines.append(f"\nLine 13 (gains) {_fmt(f['line13'])}; line 14 (losses, Worksheet 1-1) {_fmt(f['line14'])}.")
     if wp.form_2290:
         lines += ["", "## Form 2290 Schedule 1: vehicles", "", "| VIN | Taxable gross weight | Category | First used | Tax |", "|---|---|---|---|---|"]
         for r in wp.form_2290:

@@ -4483,5 +4483,77 @@
   "text_sha256": "77096e637d077beb41526ed4d2ad69c124838abc9edaaf3471b687097766ee55",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "IRS"
+ },
+ {
+  "id": "irs-f4684-2024",
+  "title": "2024 Form 4684",
+  "url": "https://www.irs.gov/pub/irs-prior/f4684--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "c38247ed62f49458253a7470b5f59eb854918faf31efcb5fbf09fa589dda5069",
+  "original_bytes": 155952,
+  "file": "irs-f4684-2024.txt",
+  "text_sha256": "a73759fba13566a6679c357d501cfaebc8533fd3463a97b03069c29152bdef0d",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-f4684-2025",
+  "title": "2025 Form 4684",
+  "url": "https://www.irs.gov/pub/irs-prior/f4684--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "911e0fe84adab9c721b4e32ae7cf8a8a8cabf169019f89383692d81fd61eda5a",
+  "original_bytes": 155627,
+  "file": "irs-f4684-2025.txt",
+  "text_sha256": "0046fe673a8d9fd7da9f3c7bf99a7ddb6cbb2d012032534533e7d94f347c9553",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-f4684-2026",
+  "title": "2026 Form 4684",
+  "url": "https://www.irs.gov/pub/irs-pdf/f4684.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "3959d42d8ab31b725aee9c28f7a05b40fe01e976256a143bf24e0a2453908cc0",
+  "original_bytes": 146838,
+  "file": "irs-f4684-2026.txt",
+  "text_sha256": "4142f4ef75b96befb4a52f0fb48ed26dc4ebe610797ca319b31fe2b0f3443784",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i4684-2024",
+  "title": "2024 Instructions for Form 4684",
+  "url": "https://www.irs.gov/pub/irs-prior/i4684--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "dde663d11ffe109a955f5793e08aa0d4a4e176ba31ec02fb3791fe8738c7d938",
+  "original_bytes": 238952,
+  "file": "irs-i4684-2024.txt",
+  "text_sha256": "7f0e4760b409e8ab24270cdfbb109a14a5d2fe0ce50e7755deec98d9234c3055",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i4684-2025",
+  "title": "2025 Instructions for Form 4684",
+  "url": "https://www.irs.gov/pub/irs-prior/i4684--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "830b752edd1e945dc98ccb0ea91992643106840091c42ce0fcc0bf319ba5271a",
+  "original_bytes": 251000,
+  "file": "irs-i4684-2025.txt",
+  "text_sha256": "3f2b6d1ce9a108b8fc95955e10ecd140a791b3da1f74c4c90872c1f32fc56786",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i4684-2026-draft",
+  "title": "2026 Instructions for Form 4684, early release draft",
+  "url": "https://www.irs.gov/pub/irs-dft/i4684--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "2f93db95ea3a178e6fac51a6108092de87a173748633d4e06afa9a7ecc1d33da",
+  "original_bytes": 535958,
+  "file": "irs-i4684-2026-draft.txt",
+  "text_sha256": "4302c7bf2d731d81b1f9f66c5c98e6468856acc9fd599969d652bab7822164d2",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
  }
 ]

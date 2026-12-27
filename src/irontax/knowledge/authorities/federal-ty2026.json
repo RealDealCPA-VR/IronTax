@@ -3862,5 +3862,48 @@
       "Multiply the total number of gallons subject to tax on lines 60(a), 60(b), and 60(c) by $.244",
       "the fee for a policy year ending on or after October 1, 2025, but before October 1, 2026, is $3.84 (line 133(b)) ($3.47 for a policy year ending on or after October 1, 2024, but before October 1, 2025 (line 133(a))"
     ]
+  },
+  {
+    "id": "f4684-2026",
+    "citation": "2026 Form 4684",
+    "title": "Casualties and thefts, Section A: personal-use property (2026)",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f4684-2026",
+    "locator": "Section A lines 2-18",
+    "verification": "verified",
+    "excerpts": [
+      "casualty or theft losses of personal-use property are deductible only if the loss is attributable to a federally declared or state-declared disaster.",
+      "4 Gain from casualty or theft. If line 3 is more than line 2, enter the difference here and skip lines 5 through 9",
+      "7 Subtract line 6 from line 5",
+      "8 Enter the smaller of line 2 or line 7",
+      "9 Subtract line 3 from line 8. If zero or less, enter -0-",
+      "11 Enter $100 ($500 if qualified disaster loss rules apply; see instructions)",
+      "12 Subtract line 11 from line 10. If zero or less, enter -0-",
+      "13 Add the amounts on line 4 of all Forms 4684",
+      "16 Add lines 13 and 15. Subtract the result from line 14",
+      "17 Enter 10% of your adjusted gross income from Form 1040, 1040-SR, or 1040-NR, line 11b.",
+      "18 Subtract line 17 from line 16. If zero or less, enter -0-. Also, enter the result on Schedule A (Form 1040), line 16"
+    ]
+  },
+  {
+    "id": "i4684-2026",
+    "citation": "2026 Instructions for Form 4684, early release draft",
+    "title": "Form 4684: Worksheet 1-1 and the net gain by holding period (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i4684-2026-draft",
+    "locator": "Line 14, Worksheet 1-1; Line 15, Net gain",
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19).",
+    "excerpts": [
+      "You will deduct the portion of your personal casualty losses not attributable to a federally declared disaster to the extent the loss doesn’t exceed your personal casualty gains.",
+      "3. Enter the smaller of line 1 or line 13 of Form 4684",
+      "4. Add lines 2 and 3. Enter the result here and on Form 4684, line 14",
+      "Net gain. If line 13 is more than line 14, you have a net gain. Report the gain as follows. • Combine your short-term gains with your short-term losses and include the net short-term gain or (loss) on Schedule D (Form 1040), line 4.",
+      "Combine your long-term gains with your long-term losses and include the net long-term gain or (loss) on Schedule D (Form 1040), line 11."
+    ]
   }
 ]

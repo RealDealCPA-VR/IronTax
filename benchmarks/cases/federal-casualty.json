@@ -1,0 +1,150 @@
+{
+  "description": "Form 4684 Section A: personal casualty and theft losses and gains (the $100 and 10% of AGI reductions, Worksheet 1-1, a net gain on Schedule D). Expected values are worked by hand from the forms and instructions; each case names its derivation.",
+  "cases": [
+    {
+      "id": "casualty-4684-declared-disaster-itemized-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 100000,
+        "salt_real_estate_taxes": 6000,
+        "mortgage_interest_form_1098": 9000
+      },
+      "casualties": [
+        {
+          "event": "Hurricane",
+          "declared_disaster": true,
+          "long_term": true,
+          "properties": [
+            {
+              "description": "Home",
+              "basis": 300000,
+              "insurance": 40000,
+              "fmv_before": 450000,
+              "fmv_after": 380000
+            },
+            {
+              "description": "Car",
+              "basis": 20000,
+              "insurance": 20000,
+              "fmv_before": 15000,
+              "fmv_after": 0
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "values": {
+          "f4684_line18": 19900,
+          "deduction": 34900,
+          "taxable_income": 65100
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 Form 4684 Section A. Home: line 2 300,000; line 3 40,000; line 7 = 450,000 - 380,000 = 70,000; line 8 smaller of 300,000 or 70,000 = 70,000; line 9 = 70,000 - 40,000 = 30,000. Car: line 3 20,000 is not more than line 2 20,000, so no gain; line 8 smaller of 20,000 or 15,000 = 15,000; line 9 = 15,000 - 20,000, zero. Line 10 30,000; line 11 $100; line 12 29,900. Line 13 0; line 14 29,900 (a federally declared disaster); line 16 29,900; line 17 10% of AGI 100,000 = 10,000; line 18 19,900 to Schedule A line 15. Schedule A: taxes 6,000 + interest 9,000 + casualty 19,900 = 34,900, more than the 2025 single standard deduction of 15,750. Taxable income 100,000 - 34,900 = 65,100."
+      }
+    },
+    {
+      "id": "casualty-4684-net-gain-schedule-d-2024",
+      "category": "simple",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 80000
+      },
+      "casualties": [
+        {
+          "event": "Fire",
+          "declared_disaster": true,
+          "long_term": true,
+          "properties": [
+            {
+              "description": "Cabin",
+              "basis": 50000,
+              "insurance": 80000
+            }
+          ]
+        },
+        {
+          "event": "Theft",
+          "declared_disaster": false,
+          "long_term": false,
+          "properties": [
+            {
+              "description": "Bicycle",
+              "basis": 1000,
+              "insurance": 3000
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 112000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2024 Form 4684 line 4: cabin 80,000 - 50,000 = 30,000 (held more than one year); bicycle 3,000 - 1,000 = 2,000 (held one year or less). Line 13 = 32,000; line 14 = 0. Line 13 is more than line 14, a net gain: per the instructions for line 15, the net short-term gain 2,000 goes on Schedule D line 4 and the net long-term gain 30,000 on Schedule D line 11. AGI = wages 80,000 + capital gain 32,000 = 112,000."
+      }
+    },
+    {
+      "id": "casualty-4684-worksheet-1-1-2026",
+      "category": "complex",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 120000,
+        "salt_real_estate_taxes": 8000,
+        "mortgage_interest_form_1098": 10000
+      },
+      "casualties": [
+        {
+          "event": "Burglary",
+          "declared_disaster": false,
+          "long_term": true,
+          "properties": [
+            {
+              "description": "Jewelry",
+              "basis": 8000,
+              "fmv_before": 9000,
+              "fmv_after": 0
+            }
+          ]
+        },
+        {
+          "event": "Wildfire (state-declared disaster)",
+          "declared_disaster": true,
+          "long_term": true,
+          "properties": [
+            {
+              "description": "Home",
+              "basis": 200000,
+              "insurance": 10000,
+              "fmv_before": 300000,
+              "fmv_after": 250000
+            },
+            {
+              "description": "Boat",
+              "basis": 10000,
+              "insurance": 13000
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "values": {
+          "f4684_line16": 39900,
+          "f4684_line17": 12000,
+          "f4684_line18": 27900
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2026 Form 4684 (state-declared disasters qualify from 2026). Burglary (not a declared disaster): line 8 smaller of 8,000 or 9,000 = 8,000; line 9 8,000; line 12 = 8,000 - 100 = 7,900. Wildfire: home line 8 smaller of 200,000 or 50,000 = 50,000, less 10,000 = 40,000; boat line 4 gain 13,000 - 10,000 = 3,000; line 10 40,000; line 12 39,900. Line 13 = 3,000. Worksheet 1-1: line 1 7,900; line 2 39,900; line 3 smaller of 7,900 or 3,000 = 3,000; line 4 = 42,900 = line 14. Line 15 0 (line 13 is less than line 14, no qualified disaster loss); line 16 = 42,900 - 3,000 = 39,900; line 17 10% of AGI 120,000 = 12,000; line 18 = 27,900."
+      }
+    }
+  ]
+}

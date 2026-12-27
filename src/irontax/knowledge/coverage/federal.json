@@ -47,6 +47,14 @@
           ]
         },
         {
+          "form": "Form 4684 Section A: casualties and thefts of personal-use property (lines 2-18 and Worksheet 1-1), the loss on Schedule A and a net gain on Schedule D",
+          "rules": [
+            "fed.ind.form_4684_property",
+            "fed.ind.form_4684_event",
+            "fed.ind.form_4684"
+          ]
+        },
+        {
           "form": "Schedule D and Form 8949 (sales from a case's transactions), with the 28% rate and section 1250 worksheets",
           "rules": [
             "fed.ind.schedule_d",

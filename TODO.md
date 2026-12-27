@@ -425,6 +425,11 @@ Global acceptance rules (apply to every task):
   sales (Form 6252 Part III) and exchanges (Form 8824 Part II), the pledge rule and section 453A interest, multi-asset
   exchanges and other property given up, dispositions of listed property, section 197 intangibles and partly personal
   assets, and the straight-line comparison for mid-quarter or 20-year section 1250 property
+  (part 1 done 2026-12-26: a `casualties` list figures Form 4684 Section A for 2024-2026: each property's gain
+  (line 4) or loss (lines 5-9), the $100 reduction per event, Worksheet 1-1 for losses not attributable to a declared
+  disaster, lines 16-18 with 10% of AGI to Schedule A, and a net gain to Schedule D lines 4 and 11 by holding period.
+  Still open: Section B (business and income-producing property, guarded), qualified disaster losses ($500 reduction,
+  with the standard deduction, guarded), collectibles gains on the 28% worksheet, and the rest of this item)
 - [ ] 13.16 What 13.3 and 13.4 refuse by name: Schedule E Part I rentals held directly, real estate professionals,
   Form 8582 Part IX (a passive section 1231 amount alongside passive losses), commercial revitalization deductions,
   Form 6198 for amounts other than partnership box 1, Part III, and for S corporation shareholders, partnership
@@ -671,6 +676,10 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (casualties and thefts, 13.15 part 1):** Form 4684 Section A from a `casualties` list: line 4 gains,
+  lines 5-9 losses, the $100 reduction, Worksheet 1-1, lines 16-18 to Schedule A and a net gain to Schedule D by
+  holding period. Three hand-worked cases. Gate: 942 tests, bench 323/323 (77 source-proven, 246 hand-worked),
+  132 rules, 550 authorities, 376 snapshots.
 - **2026-12-26 (excise taxes, 13.14 done):** Form 2290 by vehicle (weight category, annual tax or Partial-Period
   Table I, logging in July, suspended vehicles) and Form 720's common abstracts (communications, ship passengers,
   retail trucks, diesel, gasoline, sport fishing, electric outboard motors, tackle boxes, indoor tanning and the PCOR

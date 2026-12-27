@@ -1,0 +1,32 @@
+{
+  "tax_year": 2025,
+  "facts": {
+    "filing_status": "mfj",
+    "wages": 140000,
+    "salt_real_estate_taxes": 9000,
+    "mortgage_interest_form_1098": 12000
+  },
+  "casualties": [
+    {
+      "event": "Hurricane (federally declared disaster)",
+      "declared_disaster": true,
+      "long_term": true,
+      "properties": [
+        {
+          "description": "Home",
+          "basis": 300000,
+          "insurance": 40000,
+          "fmv_before": 450000,
+          "fmv_after": 380000
+        },
+        {
+          "description": "Car",
+          "basis": 20000,
+          "insurance": 20000,
+          "fmv_before": 15000,
+          "fmv_after": 0
+        }
+      ]
+    }
+  ]
+}
