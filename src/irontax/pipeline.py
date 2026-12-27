@@ -734,17 +734,17 @@ def _prepare_form_4797(case: dict, year: int, kb: KnowledgeBase, facts: dict, co
     sales = list(case.get("property_sales") or []) + list(disposed or [])   # disposed: Form 4562 assets sold
     installments = case.get("installment_sales") or []
     exchanges = case.get("like_kind_exchanges") or []
-    k1 = {name: (k1 or {}).get(name, Decimal(0)) for name in ("f4797_section_1231", "f8960_line5b")}
+    k1 = {name: (k1 or {}).get(name, Decimal(0)) for name in ("f4797_section_1231", "f4797_ordinary", "f8960_line5b")}
     casualty = {k: v for k, v in (casualty or {}).items() if v}
     if not sales and not installments and not exchanges and not any(k1.values()) and not casualty:
         return {}
     prepared = form4797.prepare(sales, year)
     totals = dict(prepared["facts"])
     parts = [f"Form 4797 from {len(prepared['rows'])} sales"] if sales else []
-    if any(k1.values()):  # Schedule K-1 (Form 1065) box 10 on Form 4797 line 2
+    if any(k1.values()):  # K-1 box 10 on Form 4797 line 2; an open-account loan repayment gain on line 10
         for name, value in k1.items():
             totals[name] = totals.get(name, Decimal(0)) + value
-        parts.append("Schedule K-1 (Form 1065) box 10")
+        parts.append("Schedule K-1 amounts")
     if casualty:  # Form 4684 Section B lines 31, 38a and 39 on Form 4797 lines 14 (2026: 15) and 3
         for name, value in casualty.items():
             totals[name] = totals.get(name, Decimal(0)) + value

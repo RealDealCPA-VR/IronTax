@@ -31,7 +31,8 @@ Form 7203 (Rev. December 2022): stock basis is increased by income (Part I lines
 distributions (line 6), then nondeductible expenses (lines 8a-9), then losses and deductions (line 11); a
 distribution over stock basis is a capital gain on Form 8949 and Schedule D. Losses beyond stock basis reduce debt
 basis (line 30); a net increase restores reduced debt basis first (line 23); a repayment of a loan with reduced
-basis is partly gain (lines 25-26, 32-34), capital for a formal note. Part III allocates the allowed losses pro rata
+basis is partly gain (lines 25-26, 32-34): capital for a formal note (Form 8949), ordinary for an open account
+(Form 4797 line 10, through the f4797_ordinary fact). Part III allocates the allowed losses pro rata
 by class (columns (c) and (d)) and carries the rest forward (column (e)). The amounts then go to the return as the
 Shareholder's Instructions say, through the same at-risk, passive (Form 8582) and line placement as partnership
 K-1s (irontax.schedule_k1.place). S corporation income is not self-employment income.
@@ -39,8 +40,8 @@ K-1s (irontax.schedule_k1.place). S corporation income is not self-employment in
 Reasonable compensation: when an officer receives distributions and less in wages, the work product flags it for
 review (Instructions for Form 1120-S, lines 7 and 8): it is not computed, because what is reasonable is a judgment.
 
-Not computed and refused by name: Form 6198 for S corporation shareholders, more than one loan, a gain on an
-open-account repayment (ordinary income on Form 4797), nondeductible expenses beyond stock and debt basis, the
+Not computed and refused by name: Form 6198 for S corporation shareholders, more than one loan, nondeductible
+expenses beyond stock and debt basis, the
 Regulations section 1.1367-1(g) election, and boxes 10-15, 17 (other than code V) and 16 codes E and F.
 """
 from __future__ import annotations
@@ -182,12 +183,12 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
             loan = k1.get("loan") or {}
             if not isinstance(loan.get("formal_note"), bool):
                 raise ValueError(f"{what}: loan formal_note must be given as true or false")
-            if not loan["formal_note"]:
-                raise ValueError(f"{what}: a gain on the repayment of an open account (ordinary income on Form "
-                                 f"4797) is not supported ({TODO})")
-            held = _flag(k1, "note_held_over_one_year", what)
-            sales.append(_sale(f"{name}: repayment of a loan with reduced basis (Form 7203 line 34)",
-                               w["line34"], held, year))
+            if loan["formal_note"]:
+                held = _flag(k1, "note_held_over_one_year", what)
+                sales.append(_sale(f"{name}: repayment of a loan with reduced basis (Form 7203 line 34)",
+                                   w["line34"], held, year))
+            else:   # Instructions for Form 7203, line 34: an open account gives ordinary gain on Form 4797
+                t["facts"]["f4797_ordinary"] += w["line34"]
         a = {k: Decimal(0) for k in K1065_MONEY}
         for box, same in AS_1065.items():
             a[same] = a7[box]

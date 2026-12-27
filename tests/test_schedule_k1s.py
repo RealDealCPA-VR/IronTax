@@ -63,7 +63,6 @@ def test_debt_basis_is_restored_before_stock_basis_and_a_repayment_is_partly_gai
     ({"loan": [{"balance_begin": 1}]}, "more than one is not supported"),
     ({"box16c": 5000}, "nondeductible expenses exceed"),
     ({"box1": 100, "box16d": 500}, "stock_held_over_one_year"),
-    ({"loan": {"balance_begin": 100, "debt_basis_begin": 0, "repayment": 100, "formal_note": False}}, "open account"),
     ({"loan": {"balance_begin": 100, "debt_basis_begin": 200}}, "at most balance_begin"),
     ({"box2": 100}, "active_participation"),
     ({"box5b": 10, "box5a": 5}, "box5b"),
@@ -118,3 +117,15 @@ def test_the_report_shows_stock_and_debt_basis(kb):
     assert wp.schedule_k1["s_corporations"][0]["suspended_by_basis"] == {"ordinary": 2000}
     text = render_markdown(wp)
     assert "| S corporation | Ending stock basis | Ending debt basis |" in text and "| S | " in text
+
+
+def test_an_open_account_repayment_gain_is_ordinary_on_form_4797(kb):
+    # Instructions for Form 7203, line 34: the 2,500 gain on repaying an open account (not a formal note) is ordinary
+    # gain on Form 4797, not a capital gain on Form 8949.
+    loan = {"balance_begin": 20000, "debt_basis_begin": 5000, "repayment": 10000, "formal_note": False}
+    r = schedule_k1s.prepare([k1(box1=30000, box16d=20000, officer_services=False, loan=loan)], 2025)
+    assert r["totals"]["facts"]["f4797_ordinary"] == 2500 and r["sales"] == []
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 50000},
+                  "s_corporation_k1s": [k1(box1=30000, box16d=20000, officer_services=False, loan=loan)]}, kb)
+    v = values(wp)
+    assert v["agi"] == 82500
