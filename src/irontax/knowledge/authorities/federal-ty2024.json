@@ -3362,7 +3362,10 @@
       "Your carryover is the excess of your NOL deduction over your modified taxable income for the carryback or carryforward year.",
       "2. You cannot claim a deduction for capital losses in excess of your capital gains. Also, you must increase your taxable income by the amount of any section 1202 exclusion.",
       "Generally, you can only carry NOLs arising in tax years after 2020 to a later year.",
-      "First, deduct the NOL from the earliest year, then the NOL from the next earliest year, etc."
+      "First, deduct the NOL from the earliest year, then the NOL from the next earliest year, etc.",
+      "4. You must figure any item affected by the amount of your AGI after making the changes in (1), (2), and (3) above, and certain other changes to your AGI that result from (1), (2), and (3).",
+      "Your taxable income as modified cannot be less than zero.",
+      "Enter on line 6 the total adjustments made to the listed items. Attach a computation showing how you figured the adjustments."
     ],
     "verification": "verified",
     "notes": "A continuous-use form: the December 2024 revision is used for 2024 and later years until revised."

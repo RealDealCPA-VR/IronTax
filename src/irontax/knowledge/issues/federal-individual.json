@@ -857,6 +857,7 @@
       "targets": [
         "nol_generated",
         "nol_deduction",
+        "nol_modified_taxable_income",
         "nol_carryover_next_year",
         "nol_pre2018_carryover_next_year"
       ],

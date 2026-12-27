@@ -720,7 +720,7 @@ def _nol_first_pass(year: int, kb: KnowledgeBase, facts: dict) -> None:
     v = Evaluation(kb.registry, year, trial).run(["taxable_income_before_floor", "qbi_deduction_line"], guards=False).values
     if "taxable_income_before_floor" not in v or "qbi_deduction_line" not in v:
         return   # the work product names what is missing
-    value = max(Decimal(0), Decimal(str(v["taxable_income_before_floor"])) + Decimal(str(v["qbi_deduction_line"])))
+    value = Decimal(str(v["taxable_income_before_floor"])) + Decimal(str(v["qbi_deduction_line"]))
     facts["nol_taxable_income_without_nol"] = Fact(value, "computed", "IRC §172(a)(2)(B)(ii)(I): taxable income "
                                                    "figured without the NOL and QBI deductions (first pass)")
 

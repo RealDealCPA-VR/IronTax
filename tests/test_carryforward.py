@@ -76,11 +76,24 @@ def test_atnold_asked_when_the_amt_could_apply(kb):
     assert wp.calculation["missing_facts"] == ["amt_atnold"]
 
 
-def test_carryover_out_refused_with_a_capital_loss_deduction(kb):
-    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000, "nol_carryover": 90000,
-                                              "amt_atnold": 0, "schedule_d_short_term_transactions": -5000}}, kb)
-    assert "nol_carryover_next_year" in wp.calculation["abstained"]
-    assert "TODO 13.20" in str(wp.calculation["abstained"]["nol_carryover_next_year"])
+def test_carryover_with_a_capital_loss_deduction_uses_modified_taxable_income(kb):
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000, "nol_carryover": 90000,
+                                        "amt_atnold": 0, "schedule_d_short_term_transactions": -5000}}
+    assert resolve(case, kb).calculation["missing_facts"] == ["f172_agi_item_adjustments"]
+    case["facts"]["f172_agi_item_adjustments"] = 0
+    wp = resolve(case, kb)
+    # Taxable income without the NOL: 100,000 - 3,000 - 15,750 = 81,250; deduction 80% = 65,000. Form 172 Part II
+    # line 9: 81,250 + the 3,000 capital loss deduction = 84,250, less 20% x 81,250 (§172(b)(2)(C)) = 68,000 absorbed;
+    # 90,000 - 68,000 = 22,000 carries to 2026.
+    assert values(wp, "nol_deduction", "nol_modified_taxable_income", "nol_carryover_next_year") == (65000, 84250, 22000)
+
+
+def test_a_pre2018_nol_absorbed_by_modified_taxable_income(kb):
+    # 20,000 - 3,000 - 15,750 = 1,250; Part II line 9: 1,250 + 3,000 + 500 of stated adjustments = 4,750 absorbed.
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 20000, "nol_carryover_pre2018": 10000,
+                                              "schedule_d_long_term_transactions": -4000, "f172_agi_item_adjustments": 500,
+                                              **F172, "f172_nonbusiness_income": 0, "f172_nonbusiness_capital_losses": 4000}}, kb)
+    assert values(wp, "nol_deduction", "nol_modified_taxable_income", "nol_pre2018_carryover_next_year") == (10000, 4750, 5250)
 
 
 def test_pre2018_nols_and_carrybacks_are_guarded(kb):
@@ -133,7 +146,7 @@ def test_unfigured_carryover_is_listed(kb):
                                                                "nol_carryover": 90000, "amt_atnold": 0,
                                                                "schedule_d_short_term_transactions": -5000}}, kb)
     assert [n["carryover"] for n in r["not_figured"]] == ["nol_carryover_next_year"]
-    assert "TODO 13.20" in r["not_figured"][0]["reason"]
+    assert r["not_figured"][0]["needs"] == ["f172_agi_item_adjustments"]
     assert r["next_year"]["facts"]["schedule_d_line6"] == D("2000.00")
 
 

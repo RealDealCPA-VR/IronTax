@@ -249,7 +249,7 @@
   },
   {
     "id": "fed.ind.nol_deduction",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Net operating loss deduction and the NOL carried to the next year (Schedule 1 line 8a)",
@@ -283,7 +283,7 @@
       },
       "nol_taxable_income_without_nol": {
         "type": "money",
-        "description": "Taxable income figured without the NOL and QBI deductions (Form 1040 line 15 before the zero floor, plus the QBI deduction), figured by IronTax in a first pass"
+        "description": "Taxable income figured without the NOL and QBI deductions (Form 1040 line 15 before the zero floor, plus the QBI deduction; it can be below zero), figured by IronTax in a first pass"
       },
       "nol_carryover_pre2018": {
         "type": "money",
@@ -324,7 +324,7 @@
   },
   {
     "id": "fed.ind.nol_carryover",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "NOL carried to the next year",
@@ -343,11 +343,22 @@
     "forms": [
       "Form 172"
     ],
-    "notes": "NOLs from tax years after 2017: the carryover less the deduction, plus this year's NOL. §172(b)(2) absorbs a carryover by modified taxable income less 20% of the 80% limit base, which equals the deduction when the year has no capital loss deduction and no section 1202 exclusion. NOLs from tax years before 2018 are deducted first (earliest first) and absorbed by modified taxable income, here taxable income without the NOL and QBI deductions; the part in its 20th year does not carry on. With a capital loss deduction or a section 1202 exclusion and a carryover left, Form 172 Part II is refused by name (TODO 13.20).",
+    "notes": "Each carryover is absorbed by modified taxable income (Form 172, Part II line 9): taxable income without the NOL and QBI deductions, plus the capital loss deduction and the section 1202 exclusion, plus the stated change in AGI-based items and itemized deductions (lines 6 and 7), at least zero. NOLs from tax years before 2018 are absorbed first (earliest first) and the part in its 20th year does not carry on; NOLs from tax years after 2017 are absorbed by what is left, less 20% of the 80% limit base (§172(b)(2)(C)), plus this year's NOL.",
     "steps": [
       {
+        "name": "nol_modified_taxable_income",
+        "expr": "0 if nol_carryover <= 0 and nol_carryover_pre2018 <= 0 else max(0, nol_taxable_income_without_nol + ((max(0, -capital_gain_line7) + f172_section_1202_exclusion + f172_agi_item_adjustments) if capital_gain_line7 < 0 or f172_section_1202_exclusion > 0 else 0))",
+        "line": "Form 172 Part II line 9: modified taxable income (lines 2-8: taxable income without the NOL and QBI deductions, the capital loss deduction, the section 1202 exclusion, the stated lines 6-7 adjustments)",
+        "authority": [
+          "irc-172-b-2",
+          "i172-2024",
+          "i172-2025",
+          "i172-2026"
+        ]
+      },
+      {
         "name": "nol_carryover_next_year",
-        "expr": "(0 if nol_carryover <= nol_post2017_deduction else (unsupported('The NOL carried to the next year with a capital loss deduction or a section 1202 exclusion this year needs Form 172 Part II modified taxable income, which is not implemented (TODO 13.20)') if capital_gain_line7 < 0 or f172_section_1202_exclusion > 0 else nol_carryover - nol_post2017_deduction)) + nol_generated",
+        "expr": "(0 if nol_carryover <= nol_post2017_deduction else max(0, nol_carryover - max(0, max(0, nol_modified_taxable_income - max(0, nol_carryover_pre2018)) - round_cents(0.20 * max(0, nol_taxable_income_without_nol - max(0, nol_carryover_pre2018)))))) + nol_generated",
         "line": "NOL carried to the next year (from tax years after 2017, with this year's NOL)",
         "authority": [
           "irc-172-b-2",
@@ -358,7 +369,7 @@
       },
       {
         "name": "nol_pre2018_carryover_next_year",
-        "expr": "0 if nol_carryover_pre2018 <= 0 else (unsupported('nol_carryover_pre2018_expiring is part of nol_carryover_pre2018 and cannot exceed it') if nol_carryover_pre2018_expiring > nol_carryover_pre2018 or nol_carryover_pre2018_expiring < 0 else (0 if nol_carryover_pre2018 <= nol_taxable_income_without_nol else (unsupported('The NOL carried to the next year with a capital loss deduction or a section 1202 exclusion this year needs Form 172 Part II modified taxable income, which is not implemented (TODO 13.20)') if capital_gain_line7 < 0 or f172_section_1202_exclusion > 0 else nol_carryover_pre2018 - nol_taxable_income_without_nol - max(0, nol_carryover_pre2018_expiring - nol_taxable_income_without_nol))))",
+        "expr": "0 if nol_carryover_pre2018 <= 0 else (unsupported('nol_carryover_pre2018_expiring is part of nol_carryover_pre2018 and cannot exceed it') if nol_carryover_pre2018_expiring > nol_carryover_pre2018 or nol_carryover_pre2018_expiring < 0 else (0 if nol_carryover_pre2018 <= nol_modified_taxable_income else nol_carryover_pre2018 - nol_modified_taxable_income - max(0, nol_carryover_pre2018_expiring - nol_modified_taxable_income)))",
         "line": "NOL from tax years before 2018 carried to the next year (the earliest absorbed first; the part in its last year drops off)",
         "authority": [
           "irc-172-pre2018",
@@ -370,6 +381,7 @@
       }
     ],
     "outputs": [
+      "nol_modified_taxable_income",
       "nol_carryover_next_year",
       "nol_pre2018_carryover_next_year"
     ],
@@ -379,6 +391,10 @@
         "default": 0,
         "assumption": "No pre-2018 NOL is in its last carryforward year",
         "description": "The part of nol_carryover_pre2018 that arose in the tax year 20 years before this one, so this is its last carryforward year (IRC §172(b)(1)(A)(ii)(I))"
+      },
+      "f172_agi_item_adjustments": {
+        "type": "money",
+        "description": "Form 172 Part II lines 6 and 7 for this year: the change in AGI-based items (the rental real estate special allowance, taxable social security, the IRA deduction, excludable savings bond interest, the adoption benefits exclusion, the student loan interest deduction) and in itemized deductions when AGI is increased by the capital loss deduction and the section 1202 exclusion; positive when it raises modified taxable income. Asked only for an NOL carried past a year with a capital loss deduction or a section 1202 exclusion; attach the computation, as the instructions require"
       }
     }
   },
