@@ -4786,5 +4786,27 @@
       "If you have multiple debts, the net increase is ! applied first to restore the reduction of basis in CAUTION any debt repaid in the tax year to the extent necessary to offset any gain that would otherwise be realized.",
       "any allocated reduction is prorated to the loans CAUTION based on the ratio that each individual loan basis bears to the aggregate bases of the loans."
     ]
+  },
+  {
+    "id": "p527-2024-worksheet-5-1",
+    "citation": "Publication 527 (2024)",
+    "title": "Worksheet 5-1: rental deductions for a dwelling unit used as a home, and expenses only for the rental (2024)",
+    "type": "publication",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-p527-2024",
+    "locator": "Chapter 4, Renting Part of Property; Chapter 5, Worksheet 5-1 and its instructions",
+    "verification": "verified",
+    "excerpts": [
+      "You don’t have to divide the expenses that belong only to the rental part of your property.",
+      "The excess expenses that can’t be used to offset income from other sources are carried forward to the next year and treated as rental expenses for the same property.",
+      "Enter the total of your rental expenses that are directly related only to the rental activity.",
+      "Also, include rental agency fees, advertising, office supplies, and depreciation on office equipment used in your rental activity.",
+      "You can deduct the amounts on lines 2a, 2b, 2c, and 2d as rental expenses even if your rental expenses are more than your rental income.",
+      "If you are claiming the standard deduction, do not report an amount on line 2a; instead, report the rental portion of your mortgage interest on line 4b.",
+      "If you are claiming the standard deduction, enter the rental portion of all the real estate taxes paid on the dwelling unit you rented.",
+      "You can deduct the amounts on lines 4a, 4b, 4c, and 4d as rental expenses on Schedule E only to the extent they aren’t more than the amount on line 4f.",
+      "If you can’t deduct all of the amount on line 4e or 6d this year, you can allocate the allowable deduction in any way you wish among the expenses included on line 4e or 6d."
+    ]
   }
 ]

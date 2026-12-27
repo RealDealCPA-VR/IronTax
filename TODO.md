@@ -514,7 +514,12 @@ Global acceptance rules (apply to every task):
   2026-12-27: more than one shareholder loan (Regulations section 1.1367-2): restoration first to loans repaid in the
   year, then by the reductions; lines 28 and 30 prorated by the loans' bases; a gain per loan; an open account over
   25,000 at year end carried forward as a formal note. Refused by name: a net increase too small for two or more
-  repaid loans.)
+  repaid loans. Part 11 done 2026-12-27: Pub. 527 Worksheet 5-1 for a unit used as a home whose expenses exceed its
+  rents (standard or itemizing as stated, flagged when the return's choice differs; carryovers in and out), and
+  `direct_expenses` (expenses only for the rental, not divided by days). Casualty losses on the worksheet (lines 2c
+  and 6a) and a worksheet carryover on a unit no longer used as a home are open (refused by name). Part 12 done
+  2026-12-27: `irontax carryforward` carries each rental property into next year with its unallowed passive loss
+  (prior_unallowed) and Worksheet 5-1 lines 7a and 7b; before, rentals were dropped from the rolled case.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -754,6 +759,12 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (rentals rolled forward, 13.16 part 12):** irontax.carryforward keeps each Schedule E
+  property and its carryovers; next year's amounts are listed for review.
+  Gate: 1,173 tests, bench 363/363 (77 source-proven, 286 hand-worked), 136 rules, 653 authorities, 387 snapshots.
+- **2026-12-27 (Pub. 527 Worksheet 5-1, 13.16 part 11):** irontax.rentals limits a home unit's rental
+  expenses; Worksheet 5-1 and its instructions quoted (2024, 2025). One hand-worked case.
+  Gate: 1,173 tests, bench 363/363 (77 source-proven, 286 hand-worked), 136 rules, 653 authorities, 387 snapshots.
 - **2026-12-27 (more than one shareholder loan, 13.16 part 10):** Form 7203 Part II by column in
   irontax.schedule_k1s; 26 CFR 1.1367-2 stored and quoted. One hand-worked case.
   Gate: 1,161 tests, bench 362/362 (77 source-proven, 285 hand-worked), 136 rules, 651 authorities, 387 snapshots.

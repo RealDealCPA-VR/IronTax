@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.schedule_e_partnerships",
-    "version": "1.10.0",
+    "version": "1.11.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Rental real estate, royalties, partnership and S corporation income on Schedule E (Parts I and II) and Schedule 1 line 5, with the Form 461 excess business loss screen",
@@ -70,7 +70,9 @@
       "reg-1.1367-2",
       "i7203-2024-loans",
       "i7203-2025-loans",
-      "i7203-2026-loans"
+      "i7203-2026-loans",
+      "p527-2024-worksheet-5-1",
+      "p527-2025-worksheet-5-1"
     ],
     "forms": [
       "Schedule E (Form 1040) lines 4, 21-26, 28-32 and 41",

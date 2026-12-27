@@ -358,6 +358,47 @@
         "kind": "worked",
         "derivation": "Schedule E line 21 = 30,000 - 35,000 = (5,000). 2025 Instructions for Form 8582, Exceptions: an average period of customer use of 7 days or less is not a rental activity; a trade or business activity without material participation goes in Part V, so the special allowance for rental real estate does not apply. With no passive income, Form 8582 allows none of the loss. AGI = 80,000. (The same property as an ordinary rental with active participation would have AGI 75,000.)"
       }
+    },
+    {
+      "id": "rental-home-worksheet-5-1-standard-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 50000
+      },
+      "rentals": [
+        {
+          "description": "Cottage",
+          "type": 1,
+          "fair_rental_days": 60,
+          "personal_use_days": 30,
+          "rents": 6000,
+          "expenses": {
+            "mortgage_interest": 6000,
+            "taxes": 3000,
+            "utilities": 1500,
+            "insurance": 900,
+            "repairs": 600,
+            "depreciation": 4500
+          },
+          "direct_expenses": {
+            "advertising": 300,
+            "commissions": 600
+          },
+          "itemizes_deductions": false,
+          "trade_or_business": false
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 50000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Pub. 527 (2025) Worksheet 5-1, standard deduction. Part I: line C 60 rental days, line D 30 personal days, line F = 60/90; used as a home (30 days > 14). Rental portions: mortgage interest 4,000, taxes 2,000, utilities 1,000, insurance 600, repairs 400, depreciation 3,000. Line 2d (rental only, not divided): advertising 300 + commissions 600 = 900 = line 2e. Line 3 = 6,000 - 900 = 5,100. Lines 4a 2,000, 4b 4,000 (standard deduction: all rental interest), 4c 2,000: 4e 8,000; 4f = 5,100. Line 5 = 0, so line 6e = 0 (depreciation 3,000 carried, line 7b; operating 2,900 carried, line 7a). Schedule E expenses 900 + 5,100 = 6,000 = rents: line 21 = 0. AGI = 50,000 wages."
+      }
     }
   ]
 }

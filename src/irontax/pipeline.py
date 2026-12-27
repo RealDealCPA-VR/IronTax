@@ -359,6 +359,14 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     policy_actions = apply_policies(kb.policies, summary)
     escalations = _escalations(missing, result, failed, conflicts, conclusions, authorities, policy_actions)
     escalations += (partners or {}).get("flags", [])
+    used = next((t.result for t in reversed(result.trace) if t.step == "uses_itemized"), None)
+    for chk in (rentals or {}).get("deduction_checks", []):
+        if used is not None and bool(used) != chk["itemizes"]:   # Pub. 527 Worksheet 5-1 lines 2a-2b and 4b-4c
+            escalations.append({"level": "review", "kind": "Pub. 527 Worksheet 5-1",
+                                "action": f"{chk['description']}: the worksheet was figured as if the return "
+                                          f"{'itemizes' if chk['itemizes'] else 'takes the standard deduction'}, but "
+                                          f"the return {'itemizes' if used else 'takes the standard deduction'}: "
+                                          "restate itemizes_deductions (and the excess interest and taxes)."})
 
     return WorkProduct(
         meta={"irontax_version": __version__, "tax_year": year, "jurisdiction": case.get("jurisdiction", "US"),
@@ -952,6 +960,13 @@ def render_markdown(wp: WorkProduct) -> str:
             lines.append(f"| {r['description']} | {r['type']} | {_fmt(r['line3'])} | {_fmt(r['line4'])} | {_fmt(r['line20'])} | "
                          f"{_fmt(r['line21'])} | {_fmt(r['line22']) if 'line22' in r else '-'} | "
                          f"{_fmt(r['unallowed']) if 'unallowed' in r else '-'} |")
+        for r in wp.schedule_e["rows"]:
+            ws = r.get("worksheet_5_1")
+            if ws:
+                lines += ["", f"Pub. 527 Worksheet 5-1, {r['description']}: line F {ws['line_f']}; line 2e "
+                              f"{_fmt(ws['line2e'])}, line 3 {_fmt(ws['line3'])}, line 4f {_fmt(ws['line4f'])}, line 6e "
+                              f"{_fmt(ws['line6e'])}; carried to next year: operating expenses (line 7a) "
+                              f"{_fmt(ws['line7a'])}, depreciation (line 7b) {_fmt(ws['line7b'])}."]
         lines += ["", f"Lines 23a {_fmt(t['line23a'])}, 23b {_fmt(t['line23b'])}, 23c {_fmt(t['line23c'])}, 23d "
                       f"{_fmt(t['line23d'])}, 23e {_fmt(t['line23e'])}; line 24 {_fmt(t['line24'])}, line 25 "
                       f"{_fmt(t['line25'])}, line 26 {_fmt(t['line26'])}"
