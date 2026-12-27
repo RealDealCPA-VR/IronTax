@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-371%2F371-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-374%2F374-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -32,10 +32,10 @@ can't do something, it says so. It does not guess.
 |---|---|
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
-| Benchmark cases (expected values from outside the engine) | **371 / 371**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **677 / 677**, 0 unverified |
-| Official source snapshots, hash-checked | **396** |
-| Tests | **1,194** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Benchmark cases (expected values from outside the engine) | **374 / 374**, false certification **0.0** |
+| Authority excerpts verified against stored sources | **683 / 683**, 0 unverified |
+| Official source snapshots, hash-checked | **402** |
+| Tests | **1,203** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -181,6 +181,10 @@ All three years include:
 * **Mortgage interest credit (Form 8396, 2024-2026):** the Mortgage Credit Certificate rate times the interest (at most
   $2,000 over 20%), held to tax in its place on Schedule 3, with the three-year carryforward tracked year by year
   (this year's credit first, then the oldest) and the Schedule A mortgage interest reduced by line 3.
+* **Adoption credit (Form 8839 Part II, 2024-2026):** per child (up to three), the limit against the qualified
+  expenses (the full limit for a special needs adoption), phased out over modified AGI; from 2025 up to $5,000 per
+  child ($5,120 for 2026) is refundable on Form 1040 line 30, and the rest is held to tax with a five-year carryforward
+  used oldest first.
 * **Earned income credit:** eligibility steps, Worksheets A and B, the EIC Table method, and the Pub. 596 investment income worksheets (royalties, rentals, passive activities, Form 4797, Form 8814).
 * **Bottom line:** total tax, refund or balance due.
 

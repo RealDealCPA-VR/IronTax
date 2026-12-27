@@ -553,7 +553,10 @@ Global acceptance rules (apply to every task):
   Residential Clean Energy Credit Limit Worksheet, and Schedule 8812 Credit Limit Worksheet B; 2026 takes only the
   carryforward. Fuel cell property is refused by name. Part 2 done 2026-12-27: Form 8396, the mortgage interest
   credit, with its 3-year carryforward by year, the Schedule A interest reduced by line 3, and Worksheet B; a
-  refinanced mortgage with a reissued certificate and the $2,000 limit shared with another owner are refused.)
+  refinanced mortgage with a reissued certificate and the $2,000 limit shared with another owner are refused. Part 3
+  done 2026-12-27: Form 8839 Part II, the adoption credit for up to three children, with the refundable part from 2025
+  (Form 1040 line 30, Schedule 3-A), the nonrefundable part held to tax and the 5-year carryforward worksheet;
+  employer-provided benefits (Part III), more than three children and a shared limit are refused by name.)
 - [ ] 13.22 What 13.10 guards: Form 941 Part 2 and Schedule B (the deposit schedule and liability record), Form 944
   Part 2 and Form 945-A, corrections (Forms 941-X and 944-X), Forms 943, 945 and CT-1, the Form 940 line 10
   worksheet, successor employers and multi-state wage splits, Schedule H Section B, household employees who are
@@ -778,6 +781,10 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (adoption credit, 13.21 part 3):** six Form 8839 snapshots (2024-2026, the final 2026 release)
+  and six authority records; rules fed.ind.form_8839 (lines 2-16, read by Schedule 8812 for Worksheet B) and
+  fed.ind.form_8839_limit. Nine tests and three hand-worked cases.
+  Gate: 1,203 tests, bench 374/374 (77 source-proven, 297 hand-worked), 144 rules, 683 authorities, 402 snapshots.
 - **2026-12-27 (mortgage interest credit, 13.21 part 2):** three Form 8396 snapshots and six authority records;
   rules fed.ind.form_8396_part1 (lines 1-7, read by Schedule A) and fed.ind.form_8396, and Form 5695 split into
   lines 6b-13 and fed.ind.form_5695_limit so Worksheet B can be decided in Schedule 8812. Seven tests and two

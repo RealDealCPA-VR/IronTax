@@ -915,6 +915,39 @@
       ]
     },
     {
+      "id": "fed.ind.adoption_credit",
+      "title": "Adoption credit: refundable part (Form 1040 line 30, from 2025), nonrefundable part (Schedule 3 line 6c) and its 5-year carryforward (Form 8839)",
+      "trigger": [
+        "adoption_child1_expenses > 0",
+        "adoption_child2_expenses > 0",
+        "adoption_child3_expenses > 0",
+        "adoption_child1_special_needs_final",
+        "adoption_child2_special_needs_final",
+        "adoption_child3_special_needs_final",
+        "adoption_credit_carryforward_5yr > 0",
+        "adoption_credit_carryforward_4yr > 0",
+        "adoption_credit_carryforward_3yr > 0",
+        "adoption_credit_carryforward_2yr > 0",
+        "adoption_credit_carryforward_1yr > 0",
+        "adoption_employer_benefits > 0"
+      ],
+      "targets": [
+        "adoption_refundable_credit",
+        "adoption_credit",
+        "adoption_credit_carryforward_5yr_next_year",
+        "adoption_credit_carryforward_4yr_next_year",
+        "adoption_credit_carryforward_3yr_next_year",
+        "adoption_credit_carryforward_2yr_next_year",
+        "adoption_credit_carryforward_1yr_next_year"
+      ],
+      "keywords": [
+        "form 8839",
+        "adoption credit",
+        "adoption expenses",
+        "special needs adoption"
+      ]
+    },
+    {
       "id": "fed.ind.household_employment",
       "title": "Household employment taxes (Schedule H): social security, Medicare and FUTA taxes on a household employee's cash wages",
       "trigger": [

@@ -4671,5 +4671,59 @@
       "subtract the amount shown on Form 8396, line 3, from the total"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f8839-2025",
+    "citation": "Form 8839 (2025), Part II",
+    "title": "Adoption credit per child, its phaseout and its limit (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f8839-2025",
+    "locator": "Part II",
+    "url": "https://www.irs.gov/pub/irs-prior/f8839--2025.pdf",
+    "excerpts": [
+      "2 Maximum adoption credit per child. Enter $17,280.",
+      "4 Subtract line 3 from line 2",
+      "6 Enter the smaller of line 4 or line 5",
+      "8 Is line 7 more than $259,190?",
+      "9 Divide line 8 by $40,000. Enter the result as a decimal (rounded to at least three places). Do not enter",
+      "10 Multiply each amount on line 6 by line 9",
+      "11a Subtract line 10 from line 6",
+      "b Enter the smaller of the amount on line 11a or $5,000",
+      "14 Subtract line 13 from line 12. If zero or less, enter -0-",
+      "16 Add lines 14 and 15",
+      "18 Nonrefundable adoption credit. Enter the smaller of line 16 or line 17"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i8839-2025",
+    "citation": "Instructions for Form 8839 (2025)",
+    "title": "Qualified adoption expenses, modified AGI, the Credit Limit Worksheet and the carryforward worksheet (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i8839-2025",
+    "locator": "Line 5; Line 7; Credit Limit Worksheet; Adoption Credit Carryforward Worksheet",
+    "url": "https://www.irs.gov/pub/irs-prior/i8839--2025.pdf",
+    "excerpts": [
+      "1. Enter the amount from Form 8839, line 16",
+      "Schedule 3 (Form 1040), lines 1 through 4, 5b, 6d, 6f, 6g, 6l, and 6m.",
+      "include the amount from line 14 of Credit Limit Worksheet B instead of the amount from Form 1040, 1040-SR, or 1040-NR, line 19.",
+      "5. Enter the smaller of line 1 or line 4 here and on Form 8839, line",
+      "1. Enter the amount from Form 8839, line 14",
+      "10. Subtract line 8 from line 2. If zero or less, enter -0-",
+      "11. Subtract line 2 from line 8. If zero or less, enter -0-",
+      "12. 2021 credit carryforward to 2026. Subtract line 11 from line 3. If zero or less, enter -0-",
+      "20. 2025 credit carryforward to 2026. Subtract line 19 from line 9. If zero or less, enter -0-",
+      "23. Total nonrefundable credit carryforward to 2026. Subtract line 22 from line 21",
+      "increased by the total of any: • Exclusion of income from Puerto Rico; • Amounts from Form 2555, lines 45 and 50; and • Amount from Form 4563, line 15.",
+      "Special needs adoption. If you adopted a U.S. child with special needs and the adoption became final in 2025, enter on line 5: • $17,280, minus",
+      "Expenses reimbursed by your employer under a written ! qualified adoption assistance program aren't qualified CAUTION adoption expenses",
+      "The refundable credit amount is determined per eligible child.",
+      "Any credit carryforward can only be a nonrefundable credit."
+    ],
+    "verification": "verified"
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "description": "Credits that carry forward (TODO 13.21): Form 5695 Part I (the residential clean energy credit) and Form 8396 (the mortgage interest credit), limited by tax with Schedule 8812 Credit Limit Worksheet B. Expected values are worked by hand from the forms and instructions; each case names its derivation.",
+  "description": "Credits that carry forward (TODO 13.21): Form 5695 Part I (the residential clean energy credit) Form 8396 (the mortgage interest credit) and Form 8839 (the adoption credit), limited by tax with Schedule 8812 Credit Limit Worksheet B. Expected values are worked by hand from the forms and instructions; each case names its derivation.",
   "cases": [
     {
       "id": "residential-energy-credit-carryforward-2025",
@@ -103,6 +103,72 @@
       "evidence": {
         "kind": "worked",
         "derivation": "Taxable income 40,000 - 31,500 = 8,500; 2025 Tax Table, MFJ, 8,500-8,550: 853. Schedule 8812 line 12 = 2,200. Credit Limit Worksheet B (Form 8396 and Form 5695 Part I claimed, one child, no Form 2555): line 1 = 2,200, line 2 = 1,700, line 5 = 15% x (40,000 - 2,500) = 5,625, line 12 = 5,625, line 13 = 1,700, line 14 = 500. Form 8396: line 3 = 5,000 x 20% = 1,000 = line 7; Credit Limit Worksheet: 853 - 500 (Worksheet B line 14 in place of Form 1040 line 19) = 353 = line 8; line 9 = 353; line 17 = 1,000 - 353 = 647. Form 5695: line 13 = 30% x 3,000 = 900; Residential Clean Energy Credit Limit Worksheet: 853 - 500 - 353 (mortgage interest credit, Schedule 3 line 6g) = 0, so line 15 = 0 and line 16 = 900. Credit Limit Worksheet A: 853 - (353 + 0) = 500 = Schedule 8812 line 13; line 14 = 500; ACTC: line 16a = 1,700, line 16b = 1,700, line 20 = 5,625, line 27 = 1,700. Total tax 853 - 500 - 353 = 0."
+      }
+    },
+    {
+      "id": "adoption-credit-refundable-and-carryforward-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 80000,
+        "adoption_child1_expenses": 20000
+      },
+      "expect": {
+        "values": {
+          "adoption_refundable_credit": 5000,
+          "adoption_credit": 9055,
+          "adoption_credit_carryforward_1yr_next_year": 3225,
+          "total_tax": 0,
+          "refund": 5000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8839 (2025): line 2 = 17,280; line 3 = 0; line 4 = 17,280; line 5 = 20,000 (paid; adoption final in 2025); line 6 = 17,280. Line 7 MAGI = 80,000, not over 259,190, so line 10 = 0 and line 11a = 17,280; line 11b = smaller of 17,280 or 5,000 = 5,000 = line 13, Form 1040 line 30. Line 14 = 17,280 - 5,000 = 12,280 = line 16. Taxable income 80,000 - 15,750 = 64,250; 2025 Tax Table, single, 64,250-64,300: 10% x 11,925 + 12% x 36,550 + 22% x (64,275 - 48,475) = 1,192.50 + 4,386 + 3,476 = 9,054.50, shown as 9,055. Credit Limit Worksheet line 4 = 9,055, so line 18 = 9,055; carryforward worksheet line 20: 12,280 - 9,055 = 3,225 to 2026. Total tax 0; with no withholding, the 5,000 refundable credit is the refund."
+      }
+    },
+    {
+      "id": "adoption-credit-phaseout-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 279190,
+        "adoption_child1_expenses": 25000
+      },
+      "expect": {
+        "values": {
+          "adoption_refundable_credit": 5000,
+          "adoption_credit": 3640
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8839 (2025): line 6 = smaller of 17,280 or 25,000 = 17,280. Line 7 MAGI 279,190; line 8 = 279,190 - 259,190 = 20,000; line 9 = 20,000 / 40,000 = 0.500; line 10 = 17,280 x 0.500 = 8,640; line 11a = 8,640; line 11b = 5,000 (refundable, line 13); line 14 = 3,640 = line 16. The MFJ tax on 279,190 - 31,500 of taxable income is far above 3,640, so line 18 = 3,640."
+      }
+    },
+    {
+      "id": "adoption-credit-carryforward-order-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 30000,
+        "adoption_credit_carryforward_5yr": 2000,
+        "adoption_credit_carryforward_1yr": 1000
+      },
+      "expect": {
+        "values": {
+          "adoption_credit": 1475,
+          "adoption_credit_carryforward_2yr_next_year": 1000,
+          "adoption_credit_carryforward_1yr_next_year": 0,
+          "adoption_credit_carryforward_5yr_next_year": 0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Taxable income 30,000 - 15,750 = 14,250; 2025 Tax Table, single, 14,250-14,300: 1,192.50 + 12% x (14,275 - 11,925) = 1,474.50, shown as 1,475. Form 8839: no new expenses, line 14 = 0; line 15 = 2,000 (2020 credit) + 1,000 (2024 credit) = 3,000 = line 16; line 18 = smaller of 3,000 or 1,475 = 1,475. Adoption Credit Carryforward Worksheet: line 1 = 0, line 2 = 2,000, line 6 = 1,000, line 7 = 3,000, line 8 = 1,475, line 9 = 1,525; line 10 = 2,000 - 1,475 = 525; line 11 = 0; lines 12, 14, 16 = 0; line 18 (2024 credit to 2026) = 1,000 - 0 = 1,000; line 19 = 1,525; line 20 = 1,525 - 1,525 = 0; line 23 = 1,525 - 525 = 1,000 carried (the 525 left of the 2020 credit expires)."
       }
     }
   ]

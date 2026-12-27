@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.child_tax_credit",
-    "version": "1.7.0",
+    "version": "1.8.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Child tax credit and credit for other dependents before the tax limit (Schedule 8812 lines 1-12, 16b and 18-26)",
@@ -352,7 +352,7 @@
       },
       {
         "name": "ctc_clwb_applies",
-        "expr": "(rce_line13 > 0 or mic_line7 > 0) and ctc_children > 0 and not files_form_2555",
+        "expr": "(rce_line13 > 0 or mic_line7 > 0 or adoption_line16 > 0) and ctc_children > 0 and not files_form_2555",
         "line": "Schedule 8812 Credit Limit Worksheet A line 3: Credit Limit Worksheet B applies (Form 8396 or Form 5695 Part I claimed, line 4 more than zero, no Form 2555)",
         "authority": [
           "i1040s8-2024-clwb",
@@ -373,7 +373,7 @@
   },
   {
     "id": "fed.ind.child_tax_credit_limit",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Child tax credit limited by tax, and the additional child tax credit (Schedule 8812 lines 13-17 and 27)",
@@ -397,7 +397,13 @@
       "f1040s8-2026-part2b",
       "f8396-2024",
       "f8396-2025",
-      "f8396-2026"
+      "f8396-2026",
+      "f8839-2024",
+      "f8839-2025",
+      "f8839-2026",
+      "i8839-2024",
+      "i8839-2025",
+      "i8839-2026"
     ],
     "forms": [
       "Schedule 8812 (Form 1040)",
@@ -410,7 +416,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No Schedule 3 nonrefundable credits other than those IronTax computes (dependent care, education, saver's credit)",
-        "description": "Schedule 3 nonrefundable credits that IronTax does not compute: Schedule 3 line 8 less the dependent care (line 2), education (line 3), saver's (line 4) residential clean energy (line 5a, from Form 5695 Part I) and mortgage interest (line 6g, from Form 8396) credits, e.g. the foreign tax credit or the energy efficient home improvement credit"
+        "description": "Schedule 3 nonrefundable credits that IronTax does not compute: Schedule 3 line 8 less the dependent care (line 2), education (line 3), saver's (line 4) residential clean energy (line 5a, from Form 5695 Part I) mortgage interest (line 6g, from Form 8396) and adoption (line 6c, from Form 8839) credits, e.g. the foreign tax credit or the energy efficient home improvement credit"
       },
       "decline_actc": {
         "type": "bool",
@@ -437,7 +443,7 @@
     "steps": [
       {
         "name": "line13",
-        "expr": "max(0, tax_line18 - schedule3_nonrefundable_credits - schedule3_computed_credits - (residential_energy_credit + mortgage_interest_credit if ctc_clwb_applies else 0))",
+        "expr": "max(0, tax_line18 - schedule3_nonrefundable_credits - schedule3_computed_credits - (residential_energy_credit + mortgage_interest_credit + adoption_credit if ctc_clwb_applies else 0))",
         "line": "Schedule 8812, line 13 (Credit Limit Worksheet A, line 4 from Credit Limit Worksheet B)",
         "authority": [
           "f1040s8-2024",
@@ -772,8 +778,537 @@
     ]
   },
   {
-    "id": "fed.ind.form_5695_limit",
+    "id": "fed.ind.form_8839",
     "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Adoption credit before the tax limit (Form 8839 Part II lines 2-16), with the refundable part from 2025",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f8839-2024",
+      "f8839-2025",
+      "f8839-2026",
+      "i8839-2024",
+      "i8839-2025",
+      "i8839-2026"
+    ],
+    "forms": [
+      "Form 8839, Part II",
+      "Form 1040, line 30"
+    ],
+    "documentation": [
+      "For each child: name, year of birth, identifying number, whether the child was a U.S. child with special needs or a foreign child, and when the adoption became final (Form 8839 Part I)",
+      "Receipts for the qualified adoption expenses and the year each was paid"
+    ],
+    "notes": "Per child (up to three): the limit less amounts used in prior years, against the qualified adoption expenses (the full limit for a U.S. child with special needs whose adoption became final this year), reduced over modified AGI by line 9 (rounded to three places). From 2025 up to the cap per child is refundable (Form 1040 line 30); the rest, with the carryforward, is nonrefundable. Employer-provided benefits (Part III), more than three children and a limit divided with another person are refused by name.",
+    "inputs": {
+      "adoption_child1_prior": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No adoption credit claimed for child 1 in a prior year",
+        "description": "Form 8839 line 3, child 1: the total of lines 3 and 6 of the last Form 8839 you filed for this child (qualified adoption expenses already used)"
+      },
+      "adoption_child1_expenses": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified adoption expenses for child 1",
+        "description": "Form 8839 line 5, child 1: qualified adoption expenses for this year's credit, by the timing rules of the line 5 instructions (expenses paid last year if the adoption was not final by year end, last year's and this year's if it became final this year, this year's if it became final earlier; for a foreign child only once final). Not expenses your employer reimbursed"
+      },
+      "adoption_child1_special_needs_final": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Child 1 is not a U.S. child with special needs whose adoption became final this year",
+        "description": "Child 1 is a U.S. child with special needs and the adoption became final this year (line 5 is then the full limit less line 3, whatever was paid)"
+      },
+      "adoption_child2_prior": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No adoption credit claimed for child 2 in a prior year",
+        "description": "Form 8839 line 3, child 2: the total of lines 3 and 6 of the last Form 8839 you filed for this child (qualified adoption expenses already used)"
+      },
+      "adoption_child2_expenses": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified adoption expenses for child 2",
+        "description": "Form 8839 line 5, child 2: qualified adoption expenses for this year's credit, by the timing rules of the line 5 instructions (expenses paid last year if the adoption was not final by year end, last year's and this year's if it became final this year, this year's if it became final earlier; for a foreign child only once final). Not expenses your employer reimbursed"
+      },
+      "adoption_child2_special_needs_final": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Child 2 is not a U.S. child with special needs whose adoption became final this year",
+        "description": "Child 2 is a U.S. child with special needs and the adoption became final this year (line 5 is then the full limit less line 3, whatever was paid)"
+      },
+      "adoption_child3_prior": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No adoption credit claimed for child 3 in a prior year",
+        "description": "Form 8839 line 3, child 3: the total of lines 3 and 6 of the last Form 8839 you filed for this child (qualified adoption expenses already used)"
+      },
+      "adoption_child3_expenses": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified adoption expenses for child 3",
+        "description": "Form 8839 line 5, child 3: qualified adoption expenses for this year's credit, by the timing rules of the line 5 instructions (expenses paid last year if the adoption was not final by year end, last year's and this year's if it became final this year, this year's if it became final earlier; for a foreign child only once final). Not expenses your employer reimbursed"
+      },
+      "adoption_child3_special_needs_final": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Child 3 is not a U.S. child with special needs whose adoption became final this year",
+        "description": "Child 3 is a U.S. child with special needs and the adoption became final this year (line 5 is then the full limit less line 3, whatever was paid)"
+      },
+      "adoption_more_than_three_children": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Adoption credit for three children or fewer",
+        "description": "You claim the adoption credit for more than three children this year"
+      },
+      "adoption_limit_shared": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No one other than your spouse paid qualified adoption expenses for the same child",
+        "description": "You and another person (other than your spouse if filing jointly) each paid qualified adoption expenses for the same child, so the per-child limit is divided (Form 8839 line 2)"
+      },
+      "adoption_employer_benefits": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No employer-provided adoption benefits (Form W-2 box 12, code T)",
+        "description": "Employer-provided adoption benefits received this year (Form W-2 box 12, code T; Form 8839 Part III)"
+      },
+      "adoption_credit_carryforward_5yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No adoption credit carried from five years ago",
+        "description": "Adoption credit from five tax years ago still carried forward (carryforward worksheet line 2; last year's line 12); this is its last year"
+      },
+      "adoption_credit_carryforward_4yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No adoption credit carried from four years ago",
+        "description": "Adoption credit from four tax years ago still carried forward (carryforward worksheet line 3; last year's line 14)"
+      },
+      "adoption_credit_carryforward_3yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No adoption credit carried from three years ago",
+        "description": "Adoption credit from three tax years ago still carried forward (carryforward worksheet line 4; last year's line 16)"
+      },
+      "adoption_credit_carryforward_2yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No adoption credit carried from two years ago",
+        "description": "Adoption credit from two tax years ago still carried forward (carryforward worksheet line 5; last year's line 18)"
+      },
+      "adoption_credit_carryforward_1yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No adoption credit carried from last year",
+        "description": "Last year's adoption credit carried forward (carryforward worksheet line 6; last year's line 20)"
+      }
+    },
+    "params": {
+      "adoption_max_credit": {
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ],
+        "by_year": {
+          "2024": 16810,
+          "2025": 17280,
+          "2026": 17670
+        }
+      },
+      "adoption_phaseout_start": {
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ],
+        "by_year": {
+          "2024": 252150,
+          "2025": 259190,
+          "2026": 265080
+        }
+      },
+      "adoption_phaseout_range": {
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ],
+        "by_year": {
+          "2024": 40000,
+          "2025": 40000,
+          "2026": 40000
+        }
+      },
+      "adoption_refundable_cap": {
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ],
+        "by_year": {
+          "2024": 0,
+          "2025": 5000,
+          "2026": 5120
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "adoption_c1_line6",
+        "expr": "min(max(0, adoption_max_credit - adoption_child1_prior), max(0, adoption_max_credit - adoption_child1_prior) if adoption_child1_special_needs_final else adoption_child1_expenses)",
+        "line": "Form 8839 lines 2-6, child 1",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_c2_line6",
+        "expr": "min(max(0, adoption_max_credit - adoption_child2_prior), max(0, adoption_max_credit - adoption_child2_prior) if adoption_child2_special_needs_final else adoption_child2_expenses)",
+        "line": "Form 8839 lines 2-6, child 2",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_c3_line6",
+        "expr": "min(max(0, adoption_max_credit - adoption_child3_prior), max(0, adoption_max_credit - adoption_child3_prior) if adoption_child3_special_needs_final else adoption_child3_expenses)",
+        "line": "Form 8839 lines 2-6, child 3",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_line9",
+        "expr": "0 if adoption_c1_line6 + adoption_c2_line6 + adoption_c3_line6 <= 0 else (unsupported('Employer-provided adoption benefits (Form 8839 Part III, the exclusion and the expenses it covers) are not implemented (TODO 13.21)') if adoption_employer_benefits > 0 else (unsupported('The adoption credit for more than three children is not implemented (TODO 13.21)') if adoption_more_than_three_children else (unsupported('A per-child limit divided with another person who paid expenses for the same child (Form 8839 line 2) is not implemented (TODO 13.21)') if adoption_limit_shared else min(1, round_to(max(0, agi + magi_additions + form_2555_exclusions - adoption_phaseout_start) / adoption_phaseout_range, 3)))))",
+        "line": "Form 8839 lines 7-9 (modified AGI: line 11 plus the Puerto Rico, Form 2555 and Form 4563 exclusions)",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_c1_line11a",
+        "expr": "adoption_c1_line6 - round_cents(adoption_c1_line6 * adoption_line9)",
+        "line": "Form 8839 lines 10-11a, child 1",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_c2_line11a",
+        "expr": "adoption_c2_line6 - round_cents(adoption_c2_line6 * adoption_line9)",
+        "line": "Form 8839 lines 10-11a, child 2",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_c3_line11a",
+        "expr": "adoption_c3_line6 - round_cents(adoption_c3_line6 * adoption_line9)",
+        "line": "Form 8839 lines 10-11a, child 3",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_line12",
+        "expr": "adoption_c1_line11a + adoption_c2_line11a + adoption_c3_line11a",
+        "line": "Form 8839 line 12 (2024: line 12)",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_refundable_credit",
+        "expr": "min(adoption_c1_line11a, adoption_refundable_cap) + min(adoption_c2_line11a, adoption_refundable_cap) + min(adoption_c3_line11a, adoption_refundable_cap)",
+        "line": "Form 8839 lines 11b, 11c and 13 (from 2025): refundable adoption credit, Form 1040 line 30",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_line14",
+        "expr": "max(0, adoption_line12 - adoption_refundable_credit)",
+        "line": "Form 8839 line 14 (2024: line 12)",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_line16",
+        "expr": "adoption_line14 + adoption_credit_carryforward_5yr + adoption_credit_carryforward_4yr + adoption_credit_carryforward_3yr + adoption_credit_carryforward_2yr + adoption_credit_carryforward_1yr",
+        "line": "Form 8839 lines 15-16 (2024: lines 13-14)",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "adoption_refundable_credit",
+      "adoption_line14",
+      "adoption_line16"
+    ]
+  },
+  {
+    "id": "fed.ind.form_8839_limit",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Adoption credit limited by tax, and its 5-year carryforward (Form 8839 lines 17-18 and the carryforward worksheet)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f8839-2024",
+      "f8839-2025",
+      "f8839-2026",
+      "i8839-2024",
+      "i8839-2025",
+      "i8839-2026",
+      "i1040s8-2024-clwb",
+      "i1040s8-2025-clwb",
+      "i1040s8-2026-clwb"
+    ],
+    "forms": [
+      "Form 8839",
+      "Schedule 3 (Form 1040), line 6c"
+    ],
+    "notes": "Credit Limit Worksheet: Form 1040 line 18 less the child tax credit (Schedule 8812 Credit Limit Worksheet B line 14 when that worksheet applies), the mortgage interest credit and the other Schedule 3 credits ahead of it. The credit used is taken from the oldest carryforward first and this year's credit last; what is left of the five-year-old credit expires.",
+    "steps": [
+      {
+        "name": "adoption_line17",
+        "expr": "0 if adoption_line16 <= 0 else max(0, tax_line18 - schedule3_nonrefundable_credits - schedule3_computed_credits - mortgage_interest_credit - (ctc_clwb_line14 if ctc_clwb_applies else (0 if s8812_line12 <= 0 else min(s8812_line12, max(0, tax_line18 - schedule3_nonrefundable_credits - schedule3_computed_credits)))))",
+        "line": "Form 8839 line 17 (2024: line 15): Credit Limit Worksheet line 4",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026",
+          "i1040s8-2024-clwb",
+          "i1040s8-2025-clwb",
+          "i1040s8-2026-clwb"
+        ]
+      },
+      {
+        "name": "adoption_credit",
+        "expr": "0 if adoption_line16 <= 0 else min(adoption_line16, adoption_line17)",
+        "line": "Form 8839 line 18 (2024: line 16; 2026: line 18a); Schedule 3 line 6c",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_ws11",
+        "expr": "max(0, adoption_credit - adoption_credit_carryforward_5yr)",
+        "line": "Carryforward worksheet lines 10-11 (the oldest credit used first)",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_credit_carryforward_5yr_next_year",
+        "expr": "max(0, adoption_credit_carryforward_4yr - adoption_ws11)",
+        "line": "Carryforward worksheet line 12 (next year's line 2)",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_ws13",
+        "expr": "max(0, adoption_ws11 - adoption_credit_carryforward_4yr)",
+        "line": "Carryforward worksheet line 13",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_credit_carryforward_4yr_next_year",
+        "expr": "max(0, adoption_credit_carryforward_3yr - adoption_ws13)",
+        "line": "Carryforward worksheet line 14 (next year's line 3)",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_ws15",
+        "expr": "max(0, adoption_ws13 - adoption_credit_carryforward_3yr)",
+        "line": "Carryforward worksheet line 15",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_credit_carryforward_3yr_next_year",
+        "expr": "max(0, adoption_credit_carryforward_2yr - adoption_ws15)",
+        "line": "Carryforward worksheet line 16 (next year's line 4)",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_ws17",
+        "expr": "max(0, adoption_ws15 - adoption_credit_carryforward_2yr)",
+        "line": "Carryforward worksheet line 17",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_credit_carryforward_2yr_next_year",
+        "expr": "max(0, adoption_credit_carryforward_1yr - adoption_ws17)",
+        "line": "Carryforward worksheet line 18 (next year's line 5)",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_credit_carryforward_1yr_next_year",
+        "expr": "max(0, adoption_line16 - adoption_credit - (max(0, adoption_credit_carryforward_5yr - adoption_credit) + adoption_credit_carryforward_5yr_next_year + adoption_credit_carryforward_4yr_next_year + adoption_credit_carryforward_3yr_next_year + adoption_credit_carryforward_2yr_next_year))",
+        "line": "Carryforward worksheet lines 9, 19-20: this year's credit carried to next year (next year's line 6); what is left of the five-year-old credit (line 10) expires",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "adoption_credit",
+      "adoption_credit_carryforward_5yr_next_year",
+      "adoption_credit_carryforward_4yr_next_year",
+      "adoption_credit_carryforward_3yr_next_year",
+      "adoption_credit_carryforward_2yr_next_year",
+      "adoption_credit_carryforward_1yr_next_year"
+    ]
+  },
+  {
+    "id": "fed.ind.form_5695_limit",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Residential clean energy credit limited by tax, and its carryforward (Form 5695 lines 14-16; 2026: lines 2-4)",
@@ -800,11 +1335,11 @@
       "Form 5695, Part I",
       "Schedule 3 (Form 1040), line 5a"
     ],
-    "notes": "The Residential Clean Energy Credit Limit Worksheet: Form 1040 line 18 less the Schedule 3 credits ahead of it, the child tax credit (Schedule 8812 Credit Limit Worksheet B line 14 when that worksheet applies) and the mortgage interest credit. Schedule 3 credits given as one amount are all taken first.",
+    "notes": "The Residential Clean Energy Credit Limit Worksheet: Form 1040 line 18 less the Schedule 3 credits ahead of it, the child tax credit (Schedule 8812 Credit Limit Worksheet B line 14 when that worksheet applies) the mortgage interest credit and the adoption credit. Schedule 3 credits given as one amount are all taken first.",
     "steps": [
       {
         "name": "rce_line14",
-        "expr": "0 if rce_line13 <= 0 else max(0, tax_line18 - schedule3_nonrefundable_credits - schedule3_computed_credits - mortgage_interest_credit - (ctc_clwb_line14 if ctc_clwb_applies else (0 if s8812_line12 <= 0 else min(s8812_line12, max(0, tax_line18 - schedule3_nonrefundable_credits - schedule3_computed_credits)))))",
+        "expr": "0 if rce_line13 <= 0 else max(0, tax_line18 - schedule3_nonrefundable_credits - schedule3_computed_credits - mortgage_interest_credit - adoption_credit - (ctc_clwb_line14 if ctc_clwb_applies else (0 if s8812_line12 <= 0 else min(s8812_line12, max(0, tax_line18 - schedule3_nonrefundable_credits - schedule3_computed_credits)))))",
         "line": "Form 5695 line 14 (2026: line 2): Residential Clean Energy Credit Limit Worksheet",
         "authority": [
           "f5695-2024-part1",
@@ -1403,7 +1938,7 @@
   },
   {
     "id": "fed.ind.total_tax",
-    "version": "1.9.0",
+    "version": "1.10.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total tax, payments, refund or amount owed (Form 1040 lines 18-37)",
@@ -1427,7 +1962,13 @@
       "f5695-2026-carryforward",
       "f8396-2024",
       "f8396-2025",
-      "f8396-2026"
+      "f8396-2026",
+      "f8839-2024",
+      "f8839-2025",
+      "f8839-2026",
+      "i8839-2024",
+      "i8839-2025",
+      "i8839-2026"
     ],
     "forms": [
       "Form 1040"
@@ -1452,7 +1993,7 @@
       },
       {
         "name": "nonrefundable_credits",
-        "expr": "ctc_odc_nonrefundable + schedule3_nonrefundable_credits + schedule3_computed_credits + residential_energy_credit + mortgage_interest_credit",
+        "expr": "ctc_odc_nonrefundable + schedule3_nonrefundable_credits + schedule3_computed_credits + residential_energy_credit + mortgage_interest_credit + adoption_credit",
         "line": "Form 1040, line 21"
       },
       {
@@ -1493,7 +2034,7 @@
   },
   {
     "id": "fed.ind.payments",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total payments, refund and amount owed (Form 1040 lines 24b-24c and 33-37)",
@@ -1516,7 +2057,9 @@
       "f1040s3a-2026",
       "f1040-2026-24",
       "f1040s3-2026-13e",
-      "f1062-2026"
+      "f1062-2026",
+      "f8839-2025",
+      "f8839-2026"
     ],
     "forms": [
       "Form 1040"
@@ -1539,7 +2082,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No other refundable credits (Form 1040 lines 30 and 31)",
-        "description": "Form 1040 lines 30 (from 2025) and 31 (Schedule 3 line 15), already determined by the preparer, less the net premium tax credit (Schedule 3 line 9), which IronTax computes from Form 8962. The refundable American opportunity credit (line 29) is computed from Form 8863; do not include it"
+        "description": "Form 1040 lines 30 (from 2025) and 31 (Schedule 3 line 15), already determined by the preparer, less the net premium tax credit (Schedule 3 line 9), which IronTax computes from Form 8962. The refundable American opportunity credit (line 29) is computed from Form 8863 and the refundable adoption credit (line 30) from Form 8839 when its inputs are given; do not include them"
       },
       "federal_public_benefit_eligible": {
         "type": "bool",
@@ -1571,7 +2114,7 @@
       },
       {
         "name": "total_payments",
-        "expr": "federal_withholding + additional_medicare_withholding + estimated_payments + earned_income_credit + additional_child_tax_credit + refundable_aotc + net_ptc + other_refundable_credits - line_32b + schedule3_line13e",
+        "expr": "federal_withholding + additional_medicare_withholding + estimated_payments + earned_income_credit + additional_child_tax_credit + refundable_aotc + adoption_refundable_credit + net_ptc + other_refundable_credits - line_32b + schedule3_line13e",
         "line": "Form 1040, line 33 (lines 25d, 26, 27/27a, 28, 29, 30, 31; 2026: line 32c, line 32a less the Schedule 3-A amount on line 32b)",
         "authority": [
           "f1040-2024",

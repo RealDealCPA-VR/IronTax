@@ -4840,5 +4840,77 @@
   "text_sha256": "be6a93d01c4ef058be1ae4f01565e134c5248ea4d11a3deebb3cf310ad250ac6",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8839-2024",
+  "title": "Form 8839, Qualified Adoption Expenses (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/f8839--2024.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "2357f0ff462cb02793ee188b3c4e076d11ab2cbc78a70a9053e93dfe474e1fd8",
+  "original_bytes": 121764,
+  "file": "irs-f8839-2024.txt",
+  "text_sha256": "6c04397661e25147b69af4d234f493e0367d23215ae17643bb168372e68bac66",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8839-2025",
+  "title": "Form 8839, Qualified Adoption Expenses (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/f8839--2025.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "3d3102f9b3dc3e4e87676ef1cdc8b6d39e93a79d1df68729df7c9591ecb53d12",
+  "original_bytes": 125260,
+  "file": "irs-f8839-2025.txt",
+  "text_sha256": "5c8a2b37392d60ff668933896132caa817062d5dec180349a863c2799562cf72",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8839-2026",
+  "title": "Form 8839, Qualified Adoption Expenses (2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f8839.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "6e32ea8ea4120914b66b7ec1de2847dccf538278e8801ad48adb0c818c0c4e8b",
+  "original_bytes": 119754,
+  "file": "irs-f8839-2026.txt",
+  "text_sha256": "10c9e918ac66f87faebe0e8cefbedb3c2f114a48b7157b6bc40f801be408d78e",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8839-2024",
+  "title": "Instructions for Form 8839 (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i8839--2024.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "337e508eccc7214541c41a2b7887eb4e3972d5687d5a6750dd25fff502f6837e",
+  "original_bytes": 227756,
+  "file": "irs-i8839-2024.txt",
+  "text_sha256": "87ae467f214924c764d745827bf6aebae4508c28048e82b7c423bcc83ebc2994",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8839-2025",
+  "title": "Instructions for Form 8839 (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/i8839--2025.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "90dd5f4de0ca435d4e92666b5b50434e1ece488c67fc43a8c6697765bfb684eb",
+  "original_bytes": 239505,
+  "file": "irs-i8839-2025.txt",
+  "text_sha256": "0771ebc476be70093fd2a054651519f438721c14c29e18ebbcbf2a1b64eaf917",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8839-2026",
+  "title": "Instructions for Form 8839 (2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i8839.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "0e933be6f55ae82476b3d52581b27de02cc468ff69a425410948f54628c1da15",
+  "original_bytes": 273070,
+  "file": "irs-i8839-2026.txt",
+  "text_sha256": "9c0eea6b50c22703a229afdef951d90d109adc64285443d8f9ba5c858749476d",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]
