@@ -35,7 +35,7 @@ can't do something, it says so. It does not guess.
 | Benchmark cases (expected values from outside the engine) | **416 / 416**, false certification **0.0** |
 | Authority excerpts verified against stored sources | **770 / 770**, 0 unverified |
 | Official source snapshots, hash-checked | **458** |
-| Tests | **1,386** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **1,393** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -291,6 +291,7 @@ irontax rules tree <id>                           # the rule as if/then/else bra
 irontax rules constraints [<id>]                  # every predicate, and when a rule abstains
 irontax sources list | check | impact <id>        # snapshots; what a changed source affects
 irontax sources add <file|url> --id <id> --title "<title>" --url <official url> [--replace] [--mode layout|flow|raw]
+irontax watch [--only <id>...] [--no-probe] [--json]  # re-fetch every source; new finals and years (changes nothing)
 irontax authorities list | show <id> | verify | conflict <id> <id> --year 2024
 irontax bench                                     # benchmark metrics (full IRS Tax Table included)
 irontax capabilities --write                      # regenerate docs/CAPABILITIES.md

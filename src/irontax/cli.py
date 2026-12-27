@@ -321,6 +321,16 @@ def cmd_sources(args) -> int:
     return 0
 
 
+def cmd_watch(args) -> int:
+    from .knowledge import KnowledgeBase
+    from . import watch
+    rep = watch.watch(KnowledgeBase.load(), fetch=watch.fetch_url, only=args.only or None, probe=not args.no_probe,
+                      workers=args.workers)
+    _out(rep, args.json, watch.render(rep))
+    attention = (rep["changed"], rep["placeholder"], rep["unreachable"], rep["finals_released"], rep["newer_years"])
+    return 2 if any(attention) else 0
+
+
 def _load_wp(args) -> tuple[dict, Any]:
     """A work product dict from a JSON file, or from a client workspace; plus a save function."""
     if args.client:
@@ -501,6 +511,11 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--replace", action="store_true", help="record a new version of an existing source")
     sp.add_argument("--mode", choices=["layout", "flow", "raw"], default="layout",
                     help="PDF text extraction: layout (forms, tables), flow (multi-column text), raw (row per line)")
+
+    sp = add("watch", cmd_watch, "re-fetch every stored source and look for newer IRS releases (changes nothing)")
+    sp.add_argument("--only", nargs="+", metavar="ID", help="watch only these source ids")
+    sp.add_argument("--no-probe", action="store_true", help="skip the final-release and next-year probes")
+    sp.add_argument("--workers", type=int, default=4, help="parallel fetches (default 4)")
 
     sp = add("client", cmd_client, "client workspaces under clients/ (git-ignored; IRONTAX_KEY encrypts)")
     sp.add_argument("action", choices=["list", "init", "show", "keygen"], nargs="?", default="list")

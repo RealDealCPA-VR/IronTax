@@ -156,11 +156,18 @@ Global acceptance rules (apply to every task):
 - [x] 11.3 `irontax knowledge regress` re-runs every asset and reports drift
 - [ ] 11.4 Pattern mining: recurring LLM-resolved questions proposed as new draft rules
 - [x] 11.5 Revalidation trigger when a cited authority is amended (ties to 1.8)
-- [ ] 11.6 Starter watchdog: `irontax watch` re-fetches every stored source URL and the IRS early-release, prior-year and
+- [x] 11.6 Starter watchdog: `irontax watch` re-fetches every stored source URL and the IRS early-release, prior-year and
   current-form indexes on a schedule. It reports a changed hash (feeding 1.8), a new revision or year of a form,
   publication or instruction IronTax cites, a draft replaced by a final release (12.19) and a placeholder page that now
   holds the real document. It changes nothing in `knowledge/`: a human reviews and ingests through `sources add`
   (CLAUDE.md rule 1)
+  (Done 2026-12-27: `irontax watch [--only ID...] [--no-probe] [--json]`, module `irontax.watch`. Each stored source is
+  re-fetched and compared with its recorded SHA-256. A change carries the `sources impact` report (authorities, rules,
+  planning actions) and the excerpts the new text breaks. A PDF URL that now serves a page is a placeholder; a near-empty
+  snapshot whose document is now full is marked `placeholder_filled`. Each `irs-dft` draft is checked against its
+  `irs-pdf` final, which counts as released when its first lines name the draft's year. Each `irs-prior` document is
+  probed for the year after the latest stored. Exit code 2 when anything needs review. Scheduling is the caller's
+  (cron, Task Scheduler or CI; 11.8 covers the CI run and the dated report).)
 - [ ] 11.7 New-law watch: track IRS newsroom and Internal Revenue Bulletin releases (revenue procedures, notices,
   inflation adjustments) and enacted public laws amending Title 26. Map each item to the rules and TODO items it may
   affect, and open a review entry
@@ -910,6 +917,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (`irontax watch`, 11.6):** source re-fetch with impact, draft-to-final and next-year probes.
+  Gate: 1,393 tests, bench 416/416 (90 source-proven, 326 hand-worked), 166 rules, 770 authorities, 458 snapshots.
 - **2026-12-27 (Schedule C line 21, section 247, 13.17 part 7):** fed.corp.special_deductions 1.4.0; guard
   fed.corp.guard.other_dividends removed.
   Gate: 1,386 tests, bench 416/416 (90 source-proven, 326 hand-worked), 166 rules, 770 authorities, 458 snapshots.
