@@ -291,8 +291,13 @@ Global acceptance rules (apply to every task):
   figures Form 6252 lines 5-26 for a case's `installment_sales` (year-of-sale recapture, debt over basis as a payment,
   the 4-digit gross profit percentage, unrecaptured section 1250 gain reported first) and sends line 26 to Form 4797
   line 4 or 10 or Schedule D line 4 or 11; related-party sales, the pledge rule and section 453A interest are refused
-  by name. Left: Form 8824 like-kind exchanges (part 3), casualties (Form 4684), accelerated-depreciation section 1250
-  recapture, and a sale linked to its Form 4562 asset with the year-of-disposition depreciation)
+  by name. Part 3 done for 2024-2026: `irontax.form8824` figures Form 8824 lines 15-25 for a case's
+  `like_kind_exchanges` of real property (liabilities netted as in the instructions' Taylor and Finley example, section
+  1245 real property recapture, the 45- and 180-day limits), sends line 21 to Form 4797 line 16 (2026: 17) and line 22
+  to Form 4797 line 5 or Schedule D, and figures the unrecaptured section 1250 gain in line 22 from section 1(h)(6)
+  (the Schedule D worksheet has no Form 8824 line). Left: a sale linked to its Form 4562 asset with the
+  year-of-disposition depreciation (part 4); casualties (Form 4684), related-party sales and exchanges and accelerated
+  section 1250 recapture stay refused by name)
 - [ ] 13.3 Partnerships (Form 1065): K-1 items, outside basis, at-risk and passive limits (§465, §469), §704(d)
 - [ ] 13.4 S corporations (Form 1120-S): shareholder basis and debt basis, distributions, reasonable compensation flag
 - [ ] 13.5 C corporations (Form 1120): 21% rate, dividends-received deduction, NOLs (80% limit), E&P
@@ -504,6 +509,10 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (Form 8824, 13.2 part 3):** like-kind exchanges of real property for 2024-2026 from the stored Form
+  8824 and its instructions: lines 15-25, section 1245 real property recapture, the 45- and 180-day limits, and line
+  22 to Form 4797 or Schedule D, with the unrecaptured section 1250 gain from IRC section 1(h)(6). The instructions'
+  Taylor and Finley example gives three source-proven cases. 264/264 benchmark cases; 630 tests pass.
 - **2026-12-26 (Form 6252, 13.2 part 2):** installment sales for 2024-2026 from the stored Form 6252 with its
   instructions (re-fetched in flow mode), Pub. 537 and the Schedule D instructions: lines 5-26 per sale, the
   year-of-sale recapture, unrecaptured section 1250 gain reported first, and line 26 to Form 4797 or Schedule D. Three

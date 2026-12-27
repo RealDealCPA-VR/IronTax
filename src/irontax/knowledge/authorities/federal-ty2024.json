@@ -2638,5 +2638,60 @@
       "The recapture income reported in the year of sale is included in your installment sale basis in determining your gross profit on the installment sale."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i8824-2024",
+    "citation": "Instructions for Form 8824 (2024)",
+    "title": "Like-kind exchanges of real property: timing, lines 15-22, section 1245 and 1250 recapture (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i8824-2024",
+    "locator": "Like-Kind Exchanges; Lines 18-22",
+    "excerpts": [
+      "section 1031 like-kind exchange treatment applies only to exchanges of real property held for use in a trade or business or for investment, other than real property held primarily for sale.",
+      "The replacement property for the exchange must be identified within 45 days after the property being given up is transferred. The replacement property must be received within 180 days, or by the due date of your tax return (including extensions), whichever is earlier.",
+      "Include on line 18 the sum of: • The adjusted basis of the like-kind real property you gave up; • Exchange expenses, if any (except for expenses used to reduce the amount reported on line 15); and • The net amount paid to the other party",
+      "Section 1245 real property. Enter the smaller of: 1. The total adjustments for deductions (whether for the same or other property) allowed or allowable to you or any other person for depreciation or amortization (up to the amount of gain shown on line 19); or 2. The gain shown on line 20, if any, plus the FMV of non-section 1245 like-kind property received.",
+      "Section 1250 property. Enter the smaller of: 1. The gain you would have had to report as ordinary income because of additional depreciation if you had sold the property (see the Form 4797 instructions for line 26); or 2. The larger of: a. The gain shown on line 20, if any; or b. The excess, if any, of the gain in (1) above over the FMV of the section 1250 property received.",
+      "Report a gain from the exchange of property used in a trade or business (and other noncapital assets) on Form 4797, line 5 or line 16. Report a gain from the exchange of capital assets according to the Schedule D (Form 1040) instructions for your tax return.",
+      "Taylor enters $35,000 on line 21",
+      "Finley enters $30,000 on line 20, the lesser of line 15 or line 19."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f8824-2024",
+    "citation": "Form 8824 (2024), Part III",
+    "title": "Realized, recognized and deferred gain, and the basis of the property received (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f8824-2024",
+    "locator": "Lines 15-25",
+    "excerpts": [
+      "15 Cash received, FMV of other property received, plus net liabilities assumed by other party, reduced",
+      "19 Realized gain or (loss). Subtract line 18 from line 17",
+      "20 Enter the smaller of line 15 or line 19, but not less than zero",
+      "22 Subtract line 21 from line 20. If zero or less, enter -0-.",
+      "24 Deferred gain or (loss). Subtract line 23 from line 19.",
+      "25 Basis of like-kind property received. Subtract line 15 from the sum of lines 18 and 23."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "irc-1-h-6",
+    "citation": "IRC §1(h)(6)",
+    "title": "Unrecaptured section 1250 gain: definition and the section 1231 limit",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/1?link-type=pdf&year=2023",
+    "source_id": "usc-26-1-2023",
+    "locator": "26 U.S.C. §1(h)(6)",
+    "verification": "verified",
+    "excerpts": [
+      "The term ‘‘unrecaptured section 1250 gain’’ means the excess (if any) of— (i) the amount of long-term capital gain (not otherwise treated as ordinary income) which would be treated as ordinary income if section 1250(b)(1) included all depreciation and the applicable percentage under section 1250(a) were 100 percent, over",
+      "The amount described in subparagraph (A)(i) from sales, exchanges, and conversions described in section 1231(a)(3)(A) for any taxable year shall not exceed the net section 1231 gain (as defined in section 1231(c)(3)) for such year."
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo). Used for the unrecaptured section 1250 gain in the recognized gain of a like-kind exchange, for which the Schedule D worksheet has no line."
   }
 ]

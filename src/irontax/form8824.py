@@ -1,0 +1,147 @@
+"""Form 8824 (like-kind exchanges), Parts I and III, from a list of exchanges of real property.
+
+An exchange is a dict (Form 8824 line numbers in brackets):
+
+    description                 the real property given up and received [1, 2]
+    real_property               must be true: since 2018 section 1031 applies only to real property held for use in
+                                a trade or business or for investment
+    property_use                "business" (a trade or business: Form 4797) or "investment" (a capital asset:
+                                Schedule D)
+    date_acquired               the property given up was originally acquired [3]
+    date_transferred            you transferred it, in the tax year [4]
+    date_identified             the replacement was identified in writing [5]
+    date_received               you received the replacement [6]
+    related_party               required, and must be false (Part II is not supported) [7]
+    net_investment_income       required for "business": false when held in a nonpassive trade or business
+    adjusted_basis              of the like-kind property given up [18]
+    like_kind_received_fmv      FMV of the like-kind property received [16]
+    cash_received               cash and FMV of other (non-like-kind) property received [15] (0)
+    liabilities_relieved        liabilities the other party assumed [15] (0)
+    liabilities_assumed         liabilities you assumed [18] (0)
+    cash_paid                   cash you paid [18] (0)
+    exchange_expenses           [15, 18] (0)
+    section_1245_depreciation   depreciation on section 1245 real property given up [21] (0)
+    depreciation                for "business": all other depreciation of the property given up (section 1250,
+                                straight line), allowed or allowable (required; 0 for land)
+    received_section_1250_fmv   FMV of the section 1250 property received; required when depreciation and line 20
+                                are more than zero
+
+Lines (Instructions for Form 8824): line 15 is cash and other property received plus the liabilities relieved over
+those assumed and the cash paid, less exchange expenses; line 18 is the adjusted basis plus the rest of the expenses
+plus the net amount paid; line 21 is section 1245 recapture, the smaller of the depreciation (up to the line 19
+gain) or the line 20 gain plus the FMV of the non-section 1245 property received; line 22 goes to Form 4797 line 5
+(business, held more than 1 year), Form 4797 line 16 (2026: 17; held 1 year or less) or Schedule D. The Schedule D
+worksheet has no Form 8824 line, so the unrecaptured section 1250 gain in line 22 is figured from section
+1(h)(6)(A): the gain that would be ordinary under the line 21 section 1250 rule if all depreciation counted. Other
+property given up (lines 12-14), multi-asset exchanges, section 121 exclusions, installment notes, accelerated
+section 1250 depreciation and the 45- and 180-day limits being missed are refused by name.
+"""
+from __future__ import annotations
+from datetime import date, timedelta
+from decimal import Decimal
+
+from .form8949 import holding_term
+
+ZERO = Decimal(0)
+USES = ("business", "investment")
+
+
+def _d(v, what: str) -> Decimal:
+    try:
+        return Decimal(str(v))
+    except Exception:
+        raise ValueError(f"{what}: {v!r} is not an amount") from None
+
+
+def _date(v, what: str) -> date:
+    try:
+        return date.fromisoformat(str(v))
+    except ValueError:
+        raise ValueError(f"{what}: {v!r} is not a date (YYYY-MM-DD)") from None
+
+
+def prepare(exchanges: list[dict], year: int) -> dict:
+    """Lines 15-25 per exchange, and the totals for Form 4797, Schedule D, the section 1250 amounts and Form 8960."""
+    totals = {"f4797_section_1231": ZERO, "f4797_ordinary": ZERO, "f8824_schedule_d_short": ZERO,
+              "f8824_schedule_d_long": ZERO, "f8824_unrecaptured_1250": ZERO, "f8960_line5b": ZERO}
+    rows = []
+    for n, x in enumerate(exchanges, 1):
+        what = f"exchange {n} ({x.get('description', '')})"
+        if x.get("real_property") is not True:
+            raise ValueError(f"{what}: section 1031 applies only to real property; give real_property true")
+        use = x.get("property_use")
+        if use not in USES:
+            raise ValueError(f"{what}: property_use must be business or investment")
+        if x.get("related_party") is not False:
+            raise ValueError(f"{what}: give related_party false; a related party exchange (Part II) is not supported "
+                             "(TODO 13.2)")
+        for key in ("other_property_given", "multi_asset", "section_121_exclusion", "installment_note",
+                    "additional_depreciation"):
+            if x.get(key):
+                raise ValueError(f"{what}: {key.replace('_', ' ')} is not supported (TODO 13.2)")
+        transferred = _date(x.get("date_transferred"), f"{what} date_transferred")
+        if transferred.year != year:
+            raise ValueError(f"{what}: transferred in {transferred.year}, not {year}")
+        identified = _date(x.get("date_identified"), f"{what} date_identified")
+        received = _date(x.get("date_received"), f"{what} date_received")
+        if identified > transferred + timedelta(days=45) or received > transferred + timedelta(days=180):
+            raise ValueError(f"{what}: the replacement must be identified within 45 days and received within 180 "
+                             "days of the transfer; this exchange does not qualify (report it as a sale)")
+        term = holding_term(str(x.get("date_acquired")), transferred)
+        a = {k: _d(x.get(k, 0), f"{what} {k}") for k in (
+            "cash_received", "liabilities_relieved", "liabilities_assumed", "cash_paid", "exchange_expenses",
+            "section_1245_depreciation")}
+        basis = _d(x.get("adjusted_basis"), f"{what} adjusted_basis")
+        received_fmv = _d(x.get("like_kind_received_fmv"), f"{what} like_kind_received_fmv")
+        if use == "business":
+            if "depreciation" not in x:
+                raise ValueError(f"{what}: give depreciation (the section 1250 depreciation allowed or allowable on "
+                                 "the property given up; 0 for land)")
+            if not isinstance(x.get("net_investment_income"), bool):
+                raise ValueError(f"{what}: give net_investment_income true (passive or investment property) or "
+                                 "false (held in a nonpassive trade or business; Form 8960 line 5b)")
+        dep = _d(x.get("depreciation", 0), f"{what} depreciation")
+        if use == "investment" and (dep or a["section_1245_depreciation"]):
+            raise ValueError(f"{what}: depreciated property is business property; give property_use business")
+        net_relief = a["liabilities_relieved"] - a["liabilities_assumed"] - a["cash_paid"]
+        line = {16: received_fmv}
+        before_expenses = a["cash_received"] + max(ZERO, net_relief)
+        used = min(a["exchange_expenses"], before_expenses)
+        line[15] = before_expenses - used
+        line[17] = line[15] + line[16]
+        line[18] = basis + (a["exchange_expenses"] - used) + max(ZERO, -net_relief)
+        line[19] = line[17] - line[18]
+        line[20] = max(ZERO, min(line[15], line[19]))
+        received_non_1245 = line[16]   # the replacement is real property; section 1245 property received is refused
+        line[21] = ZERO
+        if a["section_1245_depreciation"] and line[19] > 0:
+            line[21] = min(min(a["section_1245_depreciation"], line[19]), line[20] + received_non_1245)
+        line[22] = max(ZERO, line[20] - line[21])
+        line[23] = line[21] + line[22]
+        line[24] = line[19] if line[19] < 0 else line[19] - line[23]
+        line[25] = line[18] + line[23] - line[15]
+        row = {"description": x.get("description", ""), "property_use": use, "term": term, "lines": line,
+               "unrecaptured_1250": ZERO}
+        totals["f4797_ordinary"] += line[21]                     # Form 4797 line 16 (2026: 17)
+        if use == "investment":
+            row["to"] = "Schedule D line 4" if term == "short" else "Schedule D line 11"
+            totals["f8824_schedule_d_short" if term == "short" else "f8824_schedule_d_long"] += line[22]
+        elif term == "short":
+            row["to"] = "Form 4797 line 16" if year < 2026 else "Form 4797 line 17"
+            totals["f4797_ordinary"] += line[22]
+        else:
+            row["to"] = "Form 4797 line 5"
+            totals["f4797_section_1231"] += line[22]
+            if dep and line[22] > 0:
+                if "received_section_1250_fmv" not in x:
+                    raise ValueError(f"{what}: give received_section_1250_fmv (the FMV of the section 1250 property "
+                                     "received) to figure the unrecaptured section 1250 gain")
+                fmv_1250 = _d(x["received_section_1250_fmv"], f"{what} received_section_1250_fmv")
+                all_dep = min(dep, max(ZERO, line[19] - line[21]))
+                would_be_ordinary = min(all_dep, max(line[20] - line[21], all_dep - fmv_1250))
+                row["unrecaptured_1250"] = max(ZERO, min(line[22], would_be_ordinary))
+                totals["f8824_unrecaptured_1250"] += row["unrecaptured_1250"]
+        if use == "business" and not x["net_investment_income"]:
+            totals["f8960_line5b"] -= line[21] + line[22]
+        rows.append(row)
+    return {"rows": rows, "facts": totals}

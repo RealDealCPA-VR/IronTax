@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from typing import Any
 
-from . import __version__, form4562, form4797, form6252, form8863, form8949
+from . import __version__, form4562, form4797, form6252, form8824, form8863, form8949
 from .compliance import (LABELS, Conclusion, apply_policies, classify, record_client_decisions, worst)
 from .engine import Evaluation, Fact, Result
 from .issues import alternatives_for, find_conflicts, spot_issues
@@ -124,7 +124,9 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                    + (f"; Form 4562 from {len(depreciation['rows'])} assets" if depreciation else "")
                    + (f"; Form 4797 from {len(business_sales['rows'])} sales" if business_sales.get("rows") else "")
                    + (f"; Form 6252 from {len(business_sales['installments']['rows'])} installment sales"
-                      if business_sales.get("installments") else "")})
+                      if business_sales.get("installments") else "")
+                   + (f"; Form 8824 from {len(business_sales['exchanges']['rows'])} like-kind exchanges"
+                      if business_sales.get("exchanges") else "")})
 
     # 2 ── issues
     issues = spot_issues(kb.issues, reg, facts, year)
@@ -404,11 +406,13 @@ def _computed(facts: dict, conflicts: list, name: str, value, ref: str, cid: str
 
 
 def _prepare_form_4797(case: dict, year: int, kb: KnowledgeBase, facts: dict, conflicts: list) -> dict:
-    """Forms 4797 and 6252 from case["property_sales"] and case["installment_sales"]: the section 1231 netting runs in
+    """Forms 4797, 6252 and 8824 from case["property_sales"], ["installment_sales"] and ["like_kind_exchanges"]: the
+    section 1231 netting runs in
     rule fed.ind.form_4797, and its results become the Schedule D lines 4 and 11, Schedule 1 line 4, unrecaptured
     section 1250 gain and Form 8960 line 5b facts."""
     sales, installments = case.get("property_sales") or [], case.get("installment_sales") or []
-    if not sales and not installments:
+    exchanges = case.get("like_kind_exchanges") or []
+    if not sales and not installments and not exchanges:
         return {}
     prepared = form4797.prepare(sales, year)
     totals = dict(prepared["facts"])
@@ -418,11 +422,16 @@ def _prepare_form_4797(case: dict, year: int, kb: KnowledgeBase, facts: dict, co
         for name, value in prepared["installments"]["facts"].items():
             totals[name] = totals.get(name, Decimal(0)) + value
         parts.append(f"Form 6252 from {len(installments)} installment sales")
+    if exchanges:
+        prepared["exchanges"] = form8824.prepare(exchanges, year)
+        for name, value in prepared["exchanges"]["facts"].items():
+            totals[name] = totals.get(name, Decimal(0)) + value
+        parts.append(f"Form 8824 from {len(exchanges)} like-kind exchanges")
     ref = " and ".join(parts)
     for name, value in totals.items():
         if value or name.startswith("f4797_"):
             _computed(facts, conflicts, name, value, ref, "property-sales-and-form-4797-lines")
-    outs = {"forms_4797_6252_schedule_d_line11": "schedule_d_line11", "form_6252_schedule_d_line4": "schedule_d_line4",
+    outs = {"forms_schedule_d_line11": "schedule_d_line11", "forms_schedule_d_line4": "schedule_d_line4",
             "form_4797_ordinary_gain": "form_4797_other_gains", "form_4797_unrecaptured_1250": "unrecaptured_1250_form_4797"}
     r = Evaluation(kb.registry, year, facts).run(list(outs) + ["form_4797_capital_gain"])
     v = r.values

@@ -711,19 +711,21 @@
     },
     {
       "id": "fed.ind.form_4797",
-      "title": "Sales of business property and installment sales (Forms 4797 and 6252): section 1231 gain or loss, depreciation recapture, unrecaptured section 1250 gain",
+      "title": "Sales, installment sales and like-kind exchanges (Forms 4797, 6252 and 8824): section 1231 gain or loss, depreciation recapture, unrecaptured section 1250 gain",
       "trigger": [
         "f4797_section_1231 != 0",
         "f4797_ordinary != 0",
         "f6252_schedule_d_short != 0",
-        "f6252_schedule_d_long != 0"
+        "f6252_schedule_d_long != 0",
+        "f8824_schedule_d_short != 0",
+        "f8824_schedule_d_long != 0"
       ],
       "targets": [
         "form_4797_capital_gain",
         "form_4797_ordinary_gain",
         "form_4797_unrecaptured_1250",
-        "forms_4797_6252_schedule_d_line11",
-        "form_6252_schedule_d_line4"
+        "forms_schedule_d_line11",
+        "forms_schedule_d_line4"
       ],
       "keywords": [
         "form 4797",
@@ -733,7 +735,10 @@
         "section 1250",
         "sale of business property",
         "form 6252",
-        "installment sale"
+        "installment sale",
+        "form 8824",
+        "like-kind exchange",
+        "section 1031"
       ]
     },
     {

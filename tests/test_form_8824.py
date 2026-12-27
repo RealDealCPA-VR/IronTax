@@ -1,0 +1,108 @@
+"""Form 8824: like-kind exchanges of real property, lines 15-25, recapture and where line 22 goes."""
+from decimal import Decimal
+
+import pytest
+
+from irontax import form8824
+from irontax.knowledge import KnowledgeBase
+from irontax.pipeline import resolve
+
+
+@pytest.fixture(scope="module")
+def kb():
+    return KnowledgeBase.load()
+
+
+def ex(**kw):
+    base = {"description": "x", "real_property": True, "property_use": "business", "related_party": False,
+            "net_investment_income": True, "date_acquired": "2015-01-01", "date_transferred": "2025-03-01",
+            "date_identified": "2025-03-20", "date_received": "2025-05-01", "depreciation": 0,
+            "adjusted_basis": 100000, "like_kind_received_fmv": 250000, "cash_received": 40000,
+            "liabilities_relieved": 80000, "liabilities_assumed": 150000}
+    base.update(kw)
+    return base
+
+
+def lines(**kw):
+    return form8824.prepare([ex(**kw)], 2025)["rows"][0]["lines"]
+
+
+def test_instructions_example_taylor_and_finley():
+    t = lines()
+    assert (t[15], t[16], t[17], t[18], t[19], t[20]) == (40000, 250000, 290000, 170000, 120000, 40000)
+    f = lines(adjusted_basis=175000, like_kind_received_fmv=220000, cash_received=0, liabilities_relieved=150000,
+              liabilities_assumed=80000, cash_paid=40000)
+    assert (f[15], f[17], f[18], f[19], f[20]) == (30000, 250000, 175000, 75000, 30000)
+
+
+def test_section_1245_real_property_recapture():
+    t = lines(section_1245_depreciation=35000)
+    assert (t[21], t[22], t[23], t[24], t[25]) == (35000, 5000, 40000, 80000, 170000)
+    t = lines(section_1245_depreciation=50000)
+    assert (t[21], t[22], t[23], t[24]) == (50000, 0, 50000, 70000)
+
+
+def test_exchange_expenses_reduce_line_15_first_and_a_loss_is_deferred():
+    t = lines(property_use="investment", net_investment_income=None, cash_received=2000, liabilities_relieved=0,
+              liabilities_assumed=0, exchange_expenses=3000, adjusted_basis=60000, like_kind_received_fmv=90000)
+    assert (t[15], t[18], t[19], t[20]) == (0, 61000, 29000, 0)
+    t = lines(adjusted_basis=400000, cash_received=0, liabilities_relieved=0, liabilities_assumed=0)
+    assert (t[19], t[20], t[23], t[24], t[25]) == (-150000, 0, 0, -150000, 400000)
+
+
+def test_placement_and_form_8960():
+    r = form8824.prepare([ex(net_investment_income=False),
+                          ex(date_acquired="2024-12-01", net_investment_income=True),
+                          ex(property_use="investment", net_investment_income=None)], 2025)
+    assert [x["to"] for x in r["rows"]] == ["Form 4797 line 5", "Form 4797 line 16", "Schedule D line 11"]
+    assert r["facts"]["f4797_section_1231"] == 40000 and r["facts"]["f4797_ordinary"] == 40000
+    assert r["facts"]["f8824_schedule_d_long"] == 40000 and r["facts"]["f8960_line5b"] == -40000
+    assert form8824.prepare([ex(date_acquired="2025-06-01", date_transferred="2026-03-01", date_identified="2026-03-05",
+                                date_received="2026-04-01")], 2026)["rows"][0]["to"] == "Form 4797 line 17"
+
+
+def test_unrecaptured_1250_gain_follows_section_1_h_6():
+    r = form8824.prepare([ex(adjusted_basis=150000, depreciation=50000, like_kind_received_fmv=270000,
+                             received_section_1250_fmv=200000, cash_received=30000, liabilities_relieved=0,
+                             liabilities_assumed=0)], 2025)
+    assert r["facts"]["f8824_unrecaptured_1250"] == 30000
+    r = form8824.prepare([ex(adjusted_basis=150000, depreciation=10000, like_kind_received_fmv=270000,
+                             received_section_1250_fmv=200000, cash_received=30000, liabilities_relieved=0,
+                             liabilities_assumed=0)], 2025)
+    assert r["facts"]["f8824_unrecaptured_1250"] == 10000   # no more than the depreciation
+
+
+@pytest.mark.parametrize("bad, message", [
+    ({"real_property": False}, "real property"),
+    ({"property_use": "personal"}, "property_use"),
+    ({"related_party": True}, "related party"),
+    ({"date_identified": "2025-04-20"}, "45 days"),
+    ({"date_received": "2025-09-01"}, "180"),
+    ({"date_transferred": "2024-12-01"}, "not 2025"),
+    ({"multi_asset": True}, "multi asset"),
+    ({"other_property_given": True}, "other property given"),
+    ({"additional_depreciation": True}, "additional depreciation"),
+    ({"net_investment_income": "yes"}, "net_investment_income"),
+    ({"property_use": "investment", "depreciation": 5}, "business property"),
+    ({"depreciation": 20000}, "received_section_1250_fmv"),
+    ({"adjusted_basis": "abc"}, "not an amount"),
+])
+def test_unsupported_or_incomplete_exchanges_are_refused(bad, message):
+    with pytest.raises(ValueError, match=message):
+        form8824.prepare([ex(**bad)], 2025)
+
+
+def test_business_exchange_needs_its_depreciation():
+    x = ex()
+    del x["depreciation"]
+    with pytest.raises(ValueError, match="give depreciation"):
+        form8824.prepare([x], 2025)
+
+
+def test_pipeline_sends_line_22_through_form_4797(kb):
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 50000},
+                  "like_kind_exchanges": [ex(section_1245_depreciation=35000)]}, kb)
+    f = wp.facts["provided"]
+    assert Decimal(str(f["schedule_d_line11"]["value"])) == 5000
+    assert Decimal(str(f["form_4797_other_gains"]["value"])) == 35000
+    assert {c.name: c.value for c in wp.conclusions}["total_income"] == 90000

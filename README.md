@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-259%2F259-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-264%2F264-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -32,10 +32,10 @@ can't do something, it says so. It does not guess.
 |---|---|
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
-| Benchmark cases (expected values from outside the engine) | **259 / 259**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **335 / 335**, 0 unverified |
+| Benchmark cases (expected values from outside the engine) | **264 / 264**, false certification **0.0** |
+| Authority excerpts verified against stored sources | **342 / 342**, 0 unverified |
 | Official source snapshots, hash-checked | **168** |
-| Tests | **610** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **630** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -133,7 +133,8 @@ All three years include:
 * **Estimated tax penalty:** Form 2210 for 2024 and 2025: the $1,000 tests, the 90% / 100% / 110% safe harbors, the four installments, and the Penalty Worksheet day by day across each rate period, with withholding spread over the due dates and payments applied to the oldest shortfall first. The penalty comes off the refund or adds to the balance due (line 38). The prior-year tax is asked only when a penalty is possible.
 * **Dependent care:** Form 2441 credit (with the 2026 50% schedule and second phase-down) and Part III benefits: excluded amount, taxable amount on line 1e, and the reduced expense base.
 * **Depreciation (Form 4562), 2024-2025:** give the case an `assets` list (and `depreciation.profit_before_depreciation` to get Schedule C net profit): section 179 with the dollar limit, phase-out, SUV cap and business income limit; the special allowance by acquisition date (60% for 2024; 40%, or 100% after January 19, 2025); MACRS from the Pub. 946 percentage tables, extracted from the stored publication and checked to total 100%, with half-year, mid-quarter and mid-month conventions; listed property (the more-than-50% test, ADS, the passenger automobile limits); and section 197 amortization. Dispositions, recapture and short years are refused by name, not guessed.
-* **Sales of business property (Form 4797), 2024-2026:** give the case a `property_sales` list: each sale is placed in Part I, II or III by the instructions, section 1245 depreciation is recaptured as ordinary income, straight-line MACRS real property carries its unrecaptured section 1250 gain to the Schedule D worksheet, and the section 1231 net gain or loss is netted against the 5-year lookback (checked against the Pub. 544 example). The results flow to Schedule D line 11, Schedule 1 line 4 and Form 8960. Like-kind exchanges and casualties are refused by name.
+* **Sales of business property (Form 4797), 2024-2026:** give the case a `property_sales` list: each sale is placed in Part I, II or III by the instructions, section 1245 depreciation is recaptured as ordinary income, straight-line MACRS real property carries its unrecaptured section 1250 gain to the Schedule D worksheet, and the section 1231 net gain or loss is netted against the 5-year lookback (checked against the Pub. 544 example). The results flow to Schedule D line 11, Schedule 1 line 4 and Form 8960. Casualties are refused by name.
+* **Like-kind exchanges (Form 8824), 2024-2026:** give the case a `like_kind_exchanges` list of real property exchanges: liabilities and cash netted as the instructions require, section 1245 real property recapture, the 45- and 180-day limits checked, the recognized gain sent to Form 4797 or Schedule D, the deferred gain and the basis of the property received, and the unrecaptured section 1250 gain in the boot from IRC section 1(h)(6). The instructions' Taylor and Finley example is reproduced line for line.
 * **Installment sales (Form 6252), 2024-2026:** give the case an `installment_sales` list, for the year of sale or any later year: the gross profit percentage, the debt over basis treated as a payment, depreciation recapture taxed in the year of sale, unrecaptured section 1250 gain reported first, and line 26 sent to Form 4797 or Schedule D. Three Pub. 537 examples are benchmark cases. Related-party sales, the pledge rule and section 453A interest are refused by name.
 * **Education credits:** Form 8863 with a per-student Part III (give the case a `students` list): American opportunity credit, its refundable 40% and the under-24 bar, lifetime learning credit, the MAGI phase-out and the 2026 SSN requirement.
 * **IRA deduction:** the IRA Deduction Worksheet with each year's limits and phase-outs, both columns on a joint return, married-filing-separately coverage through the spouse, the $10 rounding and $200 minimum.

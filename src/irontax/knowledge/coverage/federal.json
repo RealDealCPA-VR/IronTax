@@ -57,7 +57,7 @@
           ]
         },
         {
-          "form": "Form 4797 sales of business property (a case's property_sales) and Form 6252 installment sales (installment_sales): section 1231 netting with the lookback, section 1245 recapture, unrecaptured section 1250 gain",
+          "form": "Form 4797 sales of business property (a case's property_sales), Form 6252 installment sales (installment_sales) and Form 8824 like-kind exchanges (like_kind_exchanges): section 1231 netting with the lookback, section 1245 recapture, unrecaptured section 1250 gain",
           "rules": [
             "fed.ind.form_4797"
           ]
@@ -162,7 +162,7 @@
           "todo": "13.3"
         },
         {
-          "form": "Form 8824 like-kind exchanges",
+          "form": "Form 4684 casualties and thefts; related-party installment sales and exchanges; recapture of accelerated section 1250 depreciation",
           "todo": "13.2"
         },
         {
@@ -196,7 +196,7 @@
           ]
         },
         {
-          "form": "Form 4797 sales of business property and Form 6252 installment sales",
+          "form": "Form 4797 sales, Form 6252 installment sales and Form 8824 like-kind exchanges of business property",
           "rules": [
             "fed.ind.form_4797"
           ]
@@ -232,7 +232,7 @@
           "todo": "13.7"
         },
         {
-          "form": "Form 8824 like-kind exchanges of business property",
+          "form": "Form 4684 casualties and thefts; related-party installment sales and exchanges; recapture of accelerated section 1250 depreciation",
           "todo": "13.2"
         }
       ]

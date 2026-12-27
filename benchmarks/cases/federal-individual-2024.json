@@ -1766,7 +1766,7 @@
       ],
       "expect": {
         "values": {
-          "forms_4797_6252_schedule_d_line11": 12000
+          "forms_schedule_d_line11": 12000
         }
       },
       "evidence": {
@@ -1776,6 +1776,39 @@
           "In 2023, you sold land with a basis of $40,000 for $100,000. Your gross profit was $60,000. In 2023, you received a $20,000 down payment and the buyer’s note for $80,000.",
           "Your gross profit percentage is 60%. You reported a gain of $12,000 on each payment received in 2023 and 2024."
         ]
+      }
+    },
+    {
+      "id": "form-8824-investment-land-with-boot-2024",
+      "category": "routine",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "mfj"
+      },
+      "like_kind_exchanges": [
+        {
+          "description": "investment land for investment land and cash",
+          "real_property": true,
+          "property_use": "investment",
+          "related_party": false,
+          "date_acquired": "2016-05-01",
+          "date_transferred": "2024-06-01",
+          "date_identified": "2024-07-01",
+          "date_received": "2024-09-15",
+          "adjusted_basis": 60000,
+          "like_kind_received_fmv": 90000,
+          "cash_received": 15000,
+          "exchange_expenses": 3000
+        }
+      ],
+      "expect": {
+        "values": {
+          "forms_schedule_d_line11": 12000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8824 (2024): line 15 = 15,000 cash less 3,000 exchange expenses = 12,000; line 16 = 90,000; line 17 = 102,000; line 18 = 60,000 (all expenses used on line 15); line 19 = 42,000; line 20 = smaller of 12,000 or 42,000 = 12,000; line 21 = 0; line 22 = 12,000, a capital asset held more than 1 year, to Schedule D line 11; line 24 = 30,000 deferred; line 25 = 60,000 + 12,000 - 12,000 = 60,000."
       }
     }
   ]
