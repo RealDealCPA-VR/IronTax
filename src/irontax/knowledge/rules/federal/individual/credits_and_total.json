@@ -485,10 +485,10 @@
   },
   {
     "id": "fed.ind.form_5695",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
-    "title": "Residential clean energy credit before the tax limit (Form 5695 Part I lines 6a-13; 2026: line 1)",
+    "title": "Residential clean energy credit before the tax limit (Form 5695 Part I lines 6a-13, fuel cell property included; 2026: line 1)",
     "jurisdiction": "US",
     "years": [
       2024,
@@ -500,7 +500,11 @@
       "f5695-2026-carryforward",
       "i5695-2024-limit",
       "i5695-2025-limit",
-      "i5695-2026-limit"
+      "i5695-2026-limit",
+      "f5695-2024-fuel-cell",
+      "f5695-2025-fuel-cell",
+      "i5695-2024-fuel-cell",
+      "i5695-2025-fuel-cell"
     ],
     "forms": [
       "Form 5695, Part I",
@@ -509,7 +513,7 @@
     "documentation": [
       "Receipts for the qualified property and its installation, with the home's address (Form 5695 Part I)"
     ],
-    "notes": "30% of the qualified property costs (lines 1-5b) plus the carryforward, limited by the Residential Clean Energy Credit Limit Worksheet: Form 1040 line 18 less the Schedule 3 credits ahead of it and the child tax credit (Schedule 8812 Credit Limit Worksheet B line 14 when that worksheet applies). Schedule 3 credits given as one amount are all taken first (the credit-order guard reports it when that limits this credit). Fuel cell property (lines 7a-11) is refused by name; 2026 has only the carryforward.",
+    "notes": "30% of the qualified property costs (lines 1-5b) plus the carryforward, limited by the Residential Clean Energy Credit Limit Worksheet: Form 1040 line 18 less the Schedule 3 credits ahead of it and the child tax credit (Schedule 8812 Credit Limit Worksheet B line 14 when that worksheet applies). Schedule 3 credits given as one amount are all taken first (the credit-order guard reports it when that limits this credit). Fuel cell property (lines 7a-11): 30% of the costs, at most $1,000 per kilowatt of capacity (0.5 kW or more; 2025 in half kW increments), and for joint occupants $1,667 per half kW shared by what each paid; 2026 has only the carryforward.",
     "inputs": {
       "rce_property_costs": {
         "type": "money",
@@ -521,13 +525,31 @@
         "type": "money",
         "default": 0,
         "assumption": "No qualified fuel cell property",
-        "description": "Form 5695 line 8: qualified fuel cell property costs (2024 and 2025)"
+        "description": "Form 5695 line 8: the amounts you paid for qualified fuel cell property installed on or in connection with your main home in the United States (2024 and 2025); on a joint return, both spouses' costs together"
       },
       "residential_energy_carryforward": {
         "type": "money",
         "default": 0,
         "assumption": "No residential clean energy credit carried from last year",
         "description": "Residential clean energy credit carried from last year (last year's Form 5695 line 16; Form 5695 line 12, or line 1 for 2026)"
+      },
+      "rce_fuel_cell_main_home": {
+        "type": "bool",
+        "description": "Form 5695 line 7a: whether the qualified fuel cell property was installed on, or in connection with, your main home located in the United States (if not, no credit for it)"
+      },
+      "rce_fuel_cell_kw": {
+        "type": "number",
+        "description": "Form 5695 line 10: the nameplate kilowatt (kW) capacity of the fuel cell property (for example 5); under 0.5 kW does not qualify"
+      },
+      "rce_fuel_cell_joint_occupancy": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The special rule for joint occupants does not apply (Form 5695 line 7c)",
+        "description": "Form 5695 line 7c: you occupied the home jointly with someone other than a spouse on your joint return, and each occupant claims the credit on their own Form 5695"
+      },
+      "rce_fuel_cell_all_occupants_paid": {
+        "type": "money",
+        "description": "Joint occupancy: the total paid for the fuel cell property by you and all other occupants (including your own payment)"
       }
     },
     "params": {
@@ -545,12 +567,40 @@
           "2025": true,
           "2026": false
         }
+      },
+      "rce_fc_half_kw_increments": {
+        "authority": [
+          "f5695-2024-fuel-cell",
+          "f5695-2025-fuel-cell",
+          "i5695-2024-fuel-cell",
+          "i5695-2025-fuel-cell",
+          "i5695-2026-limit"
+        ],
+        "by_year": {
+          "2024": false,
+          "2025": true,
+          "2026": true
+        }
+      },
+      "rce_fc_cost_per_half_kw": {
+        "authority": [
+          "f5695-2024-fuel-cell",
+          "f5695-2025-fuel-cell",
+          "i5695-2024-fuel-cell",
+          "i5695-2025-fuel-cell",
+          "i5695-2026-limit"
+        ],
+        "by_year": {
+          "2024": 1667,
+          "2025": 1667,
+          "2026": 1667
+        }
       }
     },
     "steps": [
       {
         "name": "rce_line6b",
-        "expr": "(unsupported('Form 5695 fuel cell property (lines 7a-11: the kilowatt limit and joint occupants) is not implemented (TODO 13.21)') if rce_fuel_cell_costs > 0 else (round_cents(0.30 * rce_property_costs) if rce_new_property else (unsupported('Residential clean energy property bought after 2025 does not qualify: the 2026 Form 5695 takes only the carryforward from 2025 (give residential_energy_carryforward)') if rce_property_costs > 0 else 0)))",
+        "expr": "round_cents(0.30 * rce_property_costs) if rce_new_property else (unsupported('Residential clean energy property bought after 2025 does not qualify: the 2026 Form 5695 takes only the carryforward from 2025 (give residential_energy_carryforward)') if rce_property_costs > 0 else 0)",
         "line": "Form 5695 line 6b (30% of lines 1-5b)",
         "authority": [
           "f5695-2024-part1",
@@ -562,8 +612,44 @@
         ]
       },
       {
+        "name": "rce_fc_capacity",
+        "expr": "0 if rce_fuel_cell_kw < 0.5 else (floor_to(rce_fuel_cell_kw, 0.5) if rce_fc_half_kw_increments else rce_fuel_cell_kw)",
+        "line": "Form 5695 line 10: kilowatt capacity (at least 0.5 kW; 2025: in half kW increments)",
+        "authority": [
+          "f5695-2024-fuel-cell",
+          "f5695-2025-fuel-cell",
+          "i5695-2024-fuel-cell",
+          "i5695-2025-fuel-cell",
+          "i5695-2026-limit"
+        ]
+      },
+      {
+        "name": "rce_line8",
+        "expr": "0 if rce_fuel_cell_costs <= 0 else (unsupported('Fuel cell property bought after 2025 does not qualify: the 2026 Form 5695 takes only the carryforward from 2025 (give residential_energy_carryforward)') if not rce_new_property else (0 if not rce_fuel_cell_main_home else (rce_fuel_cell_costs if not rce_fuel_cell_joint_occupancy else (unsupported('Joint occupancy: rce_fuel_cell_all_occupants_paid is the total paid by you and all other occupants, so it cannot be less than rce_fuel_cell_costs') if rce_fuel_cell_all_occupants_paid < rce_fuel_cell_costs else min(rce_fuel_cell_costs, round_cents(rce_fc_cost_per_half_kw * 2 * rce_fc_capacity * rce_fuel_cell_costs / rce_fuel_cell_all_occupants_paid))))))",
+        "line": "Form 5695 lines 7a, 7c and 8: qualified fuel cell property costs (joint occupants: $1,667 per half kW, shared by what each paid)",
+        "authority": [
+          "f5695-2024-fuel-cell",
+          "f5695-2025-fuel-cell",
+          "i5695-2024-fuel-cell",
+          "i5695-2025-fuel-cell",
+          "i5695-2026-limit"
+        ]
+      },
+      {
+        "name": "rce_line11",
+        "expr": "0 if rce_line8 <= 0 else min(round_cents(0.30 * rce_line8), 1000 * rce_fc_capacity)",
+        "line": "Form 5695 lines 9-11: the smaller of 30% of line 8 or the kilowatt capacity times $1,000",
+        "authority": [
+          "f5695-2024-fuel-cell",
+          "f5695-2025-fuel-cell",
+          "i5695-2024-fuel-cell",
+          "i5695-2025-fuel-cell",
+          "i5695-2026-limit"
+        ]
+      },
+      {
         "name": "rce_line13",
-        "expr": "rce_line6b + residential_energy_carryforward",
+        "expr": "rce_line6b + rce_line11 + residential_energy_carryforward",
         "line": "Form 5695 line 13 (2026: line 1)",
         "authority": [
           "f5695-2024-part1",
@@ -581,7 +667,7 @@
   },
   {
     "id": "fed.ind.form_8396_part1",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Mortgage interest credit before the tax limit (Form 8396 lines 1-7)",
@@ -601,17 +687,17 @@
     "documentation": [
       "The Mortgage Credit Certificate (issuer, number, certificate credit rate) and Form 1098 for the interest paid on the certified indebtedness"
     ],
-    "notes": "Line 3: interest on the certified indebtedness times the certificate credit rate, at most $2,000 when the rate is over 20% (the excess does not carry forward). A refinanced mortgage with a reissued certificate, and the $2,000 limit shared with another owner, are refused by name.",
+    "notes": "Line 3: interest on the certified indebtedness times the certificate credit rate, at most $2,000 when the rate is over 20% (the excess does not carry forward); with another owner (not a spouse on a joint return), the $2,000 is prorated by the interest held. A refinanced mortgage with a reissued certificate: line 3 is held to the interest scheduled on the original mortgage times the original rate; in the year of the refinance, the part of the year under the original certificate is added at its rate. The $2,000 limit applies when the original rate is over 20%, since the reissued certificate cannot give a larger line 3 than the original would have.",
     "inputs": {
       "mcc_interest_paid": {
         "type": "money",
         "default": 0,
         "assumption": "No Mortgage Credit Certificate",
-        "description": "Form 8396 line 1: interest paid on the certified indebtedness amount on your Mortgage Credit Certificate (your share, if someone other than your spouse also held an interest in the home)"
+        "description": "Form 8396 line 1: interest paid on the certified indebtedness amount on your Mortgage Credit Certificate (your share, if someone other than your spouse also held an interest in the home); with a reissued certificate, only the interest for the period it was in effect"
       },
       "mcc_credit_rate": {
         "type": "number",
-        "description": "Form 8396 line 2: the certificate credit rate on your Mortgage Credit Certificate, as a percent (for example 20); not the mortgage interest rate"
+        "description": "Form 8396 line 2: the certificate credit rate on your Mortgage Credit Certificate, as a percent (for example 20); not the mortgage interest rate; with a reissued certificate, the rate on the reissued certificate"
       },
       "mcc_refinanced_reissued": {
         "type": "bool",
@@ -642,12 +728,50 @@
         "default": 0,
         "assumption": "No mortgage interest credit carried from last year",
         "description": "Form 8396 line 6: last year's credit carried forward (last year's Form 8396 line 17)"
+      },
+      "mcc_ownership_percent": {
+        "type": "number",
+        "description": "Your interest in the home as a percent (for example 50), when someone other than your spouse on a joint return also held an interest (the $2,000 limit is allocated in proportion to the interest held)"
+      },
+      "mcc_original_credit_rate": {
+        "type": "number",
+        "description": "Reissued certificate: the certificate credit rate on your original Mortgage Credit Certificate, as a percent"
+      },
+      "mcc_original_scheduled_interest": {
+        "type": "money",
+        "description": "Reissued certificate: the interest that was scheduled to be paid on your original mortgage for the period the reissued certificate was in effect this year (Form 8396 instructions, Refinanced Mortgage)"
+      },
+      "mcc_original_interest_paid": {
+        "type": "money",
+        "default": 0,
+        "assumption": "The original certificate was not in effect for part of this year",
+        "description": "The year you refinanced: the interest you paid on the certified indebtedness while the original certificate was still in effect (figured at the original rate and added to line 3)"
       }
     },
     "steps": [
       {
+        "name": "mic_cap",
+        "expr": "2000 if not mcc_other_owner else (unsupported('mcc_ownership_percent is your interest in the home, more than 0 and less than 100') if mcc_ownership_percent <= 0 or mcc_ownership_percent >= 100 else round_cents(2000 * mcc_ownership_percent / 100))",
+        "line": "Form 8396 line 3: the $2,000 limit (allocated in proportion to the interest held when someone else also held an interest)",
+        "authority": [
+          "f8396-2024",
+          "f8396-2025",
+          "f8396-2026"
+        ]
+      },
+      {
+        "name": "mic_refinanced",
+        "expr": "unsupported('mcc_original_credit_rate must be from 10% to 50% (Form 8396 instructions, line 2)') if mcc_original_credit_rate < 10 or mcc_original_credit_rate > 50 else (unsupported('The credit rate of the reissued certificate cannot exceed the credit rate of the existing certificate (Form 8396 instructions, Refinanced Mortgage)') if mcc_credit_rate > mcc_original_credit_rate else ((round_cents(mcc_original_interest_paid * mcc_original_credit_rate / 100) + min(round_cents(mcc_interest_paid * mcc_credit_rate / 100), round_cents(mcc_original_scheduled_interest * mcc_original_credit_rate / 100))) if mcc_original_credit_rate <= 20 else min(mic_cap, round_cents(mcc_original_interest_paid * mcc_original_credit_rate / 100) + min(round_cents(mcc_interest_paid * mcc_credit_rate / 100), round_cents(mcc_original_scheduled_interest * mcc_original_credit_rate / 100)))))",
+        "line": "Form 8396 line 3 with a reissued certificate: no larger than the original certificate would have allowed (the scheduled interest on the original mortgage times the original rate), plus the part of the year under the original certificate",
+        "authority": [
+          "f8396-2024",
+          "f8396-2025",
+          "f8396-2026"
+        ]
+      },
+      {
         "name": "mic_line3",
-        "expr": "0 if mcc_interest_paid <= 0 else (unsupported('Form 8396 line 3 for a refinanced mortgage with a reissued certificate is not implemented (TODO 13.21)') if mcc_refinanced_reissued else (unsupported('The certificate credit rate must be from 10% to 50% (Form 8396 instructions, line 2)') if mcc_credit_rate < 10 or mcc_credit_rate > 50 else (round_cents(mcc_interest_paid * mcc_credit_rate / 100) if mcc_credit_rate <= 20 else (unsupported('The $2,000 limit shared with another owner of the home (Pub. 530, Dividing the Credit) is not implemented (TODO 13.21)') if mcc_other_owner else min(2000, round_cents(mcc_interest_paid * mcc_credit_rate / 100))))))",
+        "expr": "0 if mcc_interest_paid <= 0 and mcc_original_interest_paid <= 0 else (unsupported('The certificate credit rate must be from 10% to 50% (Form 8396 instructions, line 2)') if mcc_credit_rate < 10 or mcc_credit_rate > 50 else (mic_refinanced if mcc_refinanced_reissued else (unsupported('mcc_original_interest_paid is for a refinanced mortgage with a reissued certificate') if mcc_original_interest_paid > 0 else (round_cents(mcc_interest_paid * mcc_credit_rate / 100) if mcc_credit_rate <= 20 else min(mic_cap, round_cents(mcc_interest_paid * mcc_credit_rate / 100))))))",
         "line": "Form 8396 line 3 (line 1 x line 2; at most $2,000 when line 2 is over 20%)",
         "authority": [
           "f8396-2024",
@@ -779,7 +903,7 @@
   },
   {
     "id": "fed.ind.form_8839",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Adoption credit before the tax limit (Form 8839 Part II lines 2-16), with the refundable part from 2025",
@@ -804,7 +928,7 @@
       "For each child: name, year of birth, identifying number, whether the child was a U.S. child with special needs or a foreign child, and when the adoption became final (Form 8839 Part I)",
       "Receipts for the qualified adoption expenses and the year each was paid"
     ],
-    "notes": "Per child (up to three): the limit less amounts used in prior years, against the qualified adoption expenses (the full limit for a U.S. child with special needs whose adoption became final this year), reduced over modified AGI by line 9 (rounded to three places). From 2025 up to the cap per child is refundable (Form 1040 line 30); the rest, with the carryforward, is nonrefundable. Employer-provided benefits (Part III), more than three children and a limit divided with another person are refused by name.",
+    "notes": "Per child (up to three): the limit less amounts used in prior years, against the qualified adoption expenses (the full limit for a U.S. child with special needs whose adoption became final this year), reduced over modified AGI by line 9 (rounded to three places). From 2025 up to the cap per child is refundable (Form 1040 line 30); the rest, with the carryforward, is nonrefundable. Employer-provided benefits (Part III) and more than three children are refused by name. When another person (not a spouse on a joint return) also paid expenses for the same child, line 2 is your agreed share of the limit.",
     "inputs": {
       "adoption_child1_prior": {
         "type": "money",
@@ -870,7 +994,7 @@
         "type": "bool",
         "default": false,
         "assumption": "No one other than your spouse paid qualified adoption expenses for the same child",
-        "description": "You and another person (other than your spouse if filing jointly) each paid qualified adoption expenses for the same child, so the per-child limit is divided (Form 8839 line 2)"
+        "description": "You and another person (other than your spouse if filing jointly) each paid qualified adoption expenses for the same child, so the per-child limit is divided (Form 8839 line 2): give adoption_child1_limit_share (and for children 2 and 3 as claimed)"
       },
       "adoption_employer_benefits": {
         "type": "money",
@@ -907,6 +1031,18 @@
         "default": 0,
         "assumption": "No adoption credit carried from last year",
         "description": "Last year's adoption credit carried forward (carryforward worksheet line 6; last year's line 20)"
+      },
+      "adoption_child1_limit_share": {
+        "type": "money",
+        "description": "Form 8839 line 2, child 1, when the limit is divided: your share of the per-child limit, as you and the other person agree (the full limit if no one else paid expenses for this child)"
+      },
+      "adoption_child2_limit_share": {
+        "type": "money",
+        "description": "Form 8839 line 2, child 2, when the limit is divided: your share of the per-child limit, as you and the other person agree (the full limit if no one else paid expenses for this child)"
+      },
+      "adoption_child3_limit_share": {
+        "type": "money",
+        "description": "Form 8839 line 2, child 3, when the limit is divided: your share of the per-child limit, as you and the other person agree (the full limit if no one else paid expenses for this child)"
       }
     },
     "params": {
@@ -973,8 +1109,21 @@
     },
     "steps": [
       {
+        "name": "adoption_c1_line2",
+        "expr": "adoption_max_credit if not adoption_limit_shared else (unsupported('adoption_child1_limit_share is your share of the per-child limit: from 0 up to the limit (Form 8839 line 2)') if adoption_child1_limit_share < 0 or adoption_child1_limit_share > adoption_max_credit else adoption_child1_limit_share)",
+        "line": "Form 8839 line 2, child 1: the maximum credit per child, or your share of it when it is divided with another person",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
         "name": "adoption_c1_line6",
-        "expr": "min(max(0, adoption_max_credit - adoption_child1_prior), max(0, adoption_max_credit - adoption_child1_prior) if adoption_child1_special_needs_final else adoption_child1_expenses)",
+        "expr": "0 if adoption_child1_expenses <= 0 and not adoption_child1_special_needs_final else min(max(0, adoption_c1_line2 - adoption_child1_prior), max(0, adoption_c1_line2 - adoption_child1_prior) if adoption_child1_special_needs_final else adoption_child1_expenses)",
         "line": "Form 8839 lines 2-6, child 1",
         "authority": [
           "f8839-2024",
@@ -986,8 +1135,21 @@
         ]
       },
       {
+        "name": "adoption_c2_line2",
+        "expr": "adoption_max_credit if not adoption_limit_shared else (unsupported('adoption_child2_limit_share is your share of the per-child limit: from 0 up to the limit (Form 8839 line 2)') if adoption_child2_limit_share < 0 or adoption_child2_limit_share > adoption_max_credit else adoption_child2_limit_share)",
+        "line": "Form 8839 line 2, child 2: the maximum credit per child, or your share of it when it is divided with another person",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
         "name": "adoption_c2_line6",
-        "expr": "min(max(0, adoption_max_credit - adoption_child2_prior), max(0, adoption_max_credit - adoption_child2_prior) if adoption_child2_special_needs_final else adoption_child2_expenses)",
+        "expr": "0 if adoption_child2_expenses <= 0 and not adoption_child2_special_needs_final else min(max(0, adoption_c2_line2 - adoption_child2_prior), max(0, adoption_c2_line2 - adoption_child2_prior) if adoption_child2_special_needs_final else adoption_child2_expenses)",
         "line": "Form 8839 lines 2-6, child 2",
         "authority": [
           "f8839-2024",
@@ -999,8 +1161,21 @@
         ]
       },
       {
+        "name": "adoption_c3_line2",
+        "expr": "adoption_max_credit if not adoption_limit_shared else (unsupported('adoption_child3_limit_share is your share of the per-child limit: from 0 up to the limit (Form 8839 line 2)') if adoption_child3_limit_share < 0 or adoption_child3_limit_share > adoption_max_credit else adoption_child3_limit_share)",
+        "line": "Form 8839 line 2, child 3: the maximum credit per child, or your share of it when it is divided with another person",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
         "name": "adoption_c3_line6",
-        "expr": "min(max(0, adoption_max_credit - adoption_child3_prior), max(0, adoption_max_credit - adoption_child3_prior) if adoption_child3_special_needs_final else adoption_child3_expenses)",
+        "expr": "0 if adoption_child3_expenses <= 0 and not adoption_child3_special_needs_final else min(max(0, adoption_c3_line2 - adoption_child3_prior), max(0, adoption_c3_line2 - adoption_child3_prior) if adoption_child3_special_needs_final else adoption_child3_expenses)",
         "line": "Form 8839 lines 2-6, child 3",
         "authority": [
           "f8839-2024",
@@ -1013,7 +1188,7 @@
       },
       {
         "name": "adoption_line9",
-        "expr": "0 if adoption_c1_line6 + adoption_c2_line6 + adoption_c3_line6 <= 0 else (unsupported('Employer-provided adoption benefits (Form 8839 Part III, the exclusion and the expenses it covers) are not implemented (TODO 13.21)') if adoption_employer_benefits > 0 else (unsupported('The adoption credit for more than three children is not implemented (TODO 13.21)') if adoption_more_than_three_children else (unsupported('A per-child limit divided with another person who paid expenses for the same child (Form 8839 line 2) is not implemented (TODO 13.21)') if adoption_limit_shared else min(1, round_to(max(0, agi + magi_additions + form_2555_exclusions - adoption_phaseout_start) / adoption_phaseout_range, 3)))))",
+        "expr": "0 if adoption_c1_line6 + adoption_c2_line6 + adoption_c3_line6 <= 0 else (unsupported('Employer-provided adoption benefits (Form 8839 Part III, the exclusion and the expenses it covers) are not implemented (TODO 13.21)') if adoption_employer_benefits > 0 else (unsupported('The adoption credit for more than three children is not implemented (TODO 13.21)') if adoption_more_than_three_children else min(1, round_to(max(0, agi + magi_additions + form_2555_exclusions - adoption_phaseout_start) / adoption_phaseout_range, 3))))",
         "line": "Form 8839 lines 7-9 (modified AGI: line 11 plus the Puerto Rico, Form 2555 and Form 4563 exclusions)",
         "authority": [
           "f8839-2024",

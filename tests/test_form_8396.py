@@ -67,10 +67,45 @@ def test_worksheet_b_takes_the_mortgage_credit_before_the_refundable_ctc(kb):
                   "ctc_odc_nonrefundable", "additional_child_tax_credit") == (353, 0, 900, 500, 1700)
 
 
+def test_the_2000_limit_is_shared_by_the_interest_held(kb):
+    # Form 8396 instructions, line 3: a 40% owner's limit is 40% x 2,000 = 800 (6,000 x 25% = 1,500 is over it).
+    wp = resolve(case(mcc_interest_paid=6000, mcc_credit_rate=25, mcc_other_owner=True, mcc_ownership_percent=40), kb)
+    assert values(wp, *CF) == (800, 0, 0, 0)
+    # At 20% or less there is no $2,000 limit to share: 6,000 x 20% = 1,200.
+    wp = resolve(case(mcc_interest_paid=6000, mcc_credit_rate=20, mcc_other_owner=True), kb)
+    assert values(wp, "mortgage_interest_credit") == (1200,)
+
+
+REFI = {"mcc_refinanced_reissued": True, "mcc_original_credit_rate": 20}
+
+
+def test_a_reissued_certificate_is_held_to_what_the_original_allowed(kb):
+    # Refinanced Mortgage: 9,000 of interest on the new loan x 20% = 1,800, but the original mortgage was scheduled to
+    # pay 7,000 x 20% = 1,400: line 3 is 1,400.
+    wp = resolve(case(mcc_interest_paid=9000, mcc_credit_rate=20, mcc_original_scheduled_interest=7000, **REFI), kb)
+    assert values(wp, "mortgage_interest_credit") == (1400,)
+    # A lower-rate loan: 5,000 x 20% = 1,000 is under the 1,400, so line 3 is 1,000.
+    wp = resolve(case(mcc_interest_paid=5000, mcc_credit_rate=20, mcc_original_scheduled_interest=7000, **REFI), kb)
+    assert values(wp, "mortgage_interest_credit") == (1000,)
+
+
+def test_the_year_of_the_refinance_adds_the_original_certificates_part(kb):
+    # Rates differ in the year of the refinance: original 25% on 4,000 paid before = 1,000; reissued 15% on 3,000 =
+    # 450, under the 3,500 x 25% = 875 scheduled; 1,450 in all, within the $2,000 (the original rate is over 20%).
+    wp = resolve(case(mcc_interest_paid=3000, mcc_credit_rate=15, mcc_original_scheduled_interest=3500,
+                      mcc_original_interest_paid=4000, mcc_refinanced_reissued=True, mcc_original_credit_rate=25), kb)
+    assert values(wp, "mortgage_interest_credit") == (1450,)
+    # With 9,000 before the refinance: 2,250 + 450 = 2,700, held to 2,000.
+    wp = resolve(case(mcc_interest_paid=3000, mcc_credit_rate=15, mcc_original_scheduled_interest=3500,
+                      mcc_original_interest_paid=9000, mcc_refinanced_reissued=True, mcc_original_credit_rate=25), kb)
+    assert values(wp, "mortgage_interest_credit") == (2000,)
+
+
 @pytest.mark.parametrize("facts, message", [
-    ({"mcc_refinanced_reissued": True}, "reissued certificate"),
     ({"mcc_credit_rate": 60}, "from 10% to 50%"),
-    ({"mcc_credit_rate": 25, "mcc_other_owner": True}, "shared with another owner"),
+    ({"mcc_credit_rate": 25, "mcc_other_owner": True, "mcc_ownership_percent": 100}, "more than 0 and less than 100"),
+    ({"mcc_credit_rate": 25, "mcc_original_scheduled_interest": 9000, **REFI}, "cannot exceed the credit rate"),
+    ({"mcc_original_interest_paid": 500}, "is for a refinanced mortgage"),
 ])
 def test_cases_not_figured_are_refused_by_name(kb, facts, message):
     wp = resolve(case(mcc_interest_paid=10000, **{"mcc_credit_rate": 20, **facts}), kb)

@@ -4410,7 +4410,7 @@
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
     "source_id": "irs-f8396-2026",
-    "locator": "Lines 1-17; Line 2; Line 3; Line 8—Credit Limit Worksheet; Part II",
+    "locator": "Lines 1-17; Line 2; Line 3; Line 8—Credit Limit Worksheet; Part II; Refinanced Mortgage; line 3 (owners sharing the $2,000 limit)",
     "url": "https://www.irs.gov/pub/irs-pdf/f8396.pdf",
     "excerpts": [
       "3 If line 2 is 20% or less, multiply line 1 by line 2.",
@@ -4425,7 +4425,12 @@
       "multiply line 1 by line 2, but do not enter more than $2,000 on line 3.",
       "1. Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 18",
       "include the amount from line 14 of Credit Limit Worksheet B instead of the amount from Form 1040, 1040-SR, or 1040-NR, line 19.",
-      "The current-year credit is used first and then the prior-year credits, beginning with the earliest prior year."
+      "The current-year credit is used first and then the prior-year credits, beginning with the earliest prior year.",
+      "If you and someone else (other than your spouse if filing jointly) held an interest in the home, the $2,000 limit must be allocated to each owner in proportion to the interest held.",
+      "The credit rate of the reissued certificate cannot exceed the credit rate of the existing certificate.",
+      "The reissued certificate cannot result in a larger amount on line 3 than would have otherwise been allowable under the existing certificate for any tax year.",
+      "To do this, multiply the interest that was scheduled to be paid on your original mortgage by the certificate rate on your original MCC.",
+      "If the certificate credit rates are different in the year you refinanced, attach a statement showing separate calculations for lines 1, 2, and 3 for the applicable parts of the year when the original MCC and the reissued MCC were in effect. Combine the amounts from both calculations for line 3."
     ],
     "verification": "verified"
   },
@@ -4478,7 +4483,7 @@
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
     "source_id": "irs-i8839-2026",
-    "locator": "Line 5; Line 7; Credit Limit Worksheet; Adoption Credit Carryforward Worksheet",
+    "locator": "Line 5; Line 7; Credit Limit Worksheet; Adoption Credit Carryforward Worksheet; Line 2",
     "url": "https://www.irs.gov/pub/irs-pdf/i8839.pdf",
     "excerpts": [
       "1. Enter the amount from Form 8839, line 16",
@@ -4495,7 +4500,8 @@
       "Special needs adoption. If you adopted a U.S. child with special needs and the adoption became final in 2026, enter on line 5: • $17,670, minus",
       "Expenses reimbursed by your employer under a written ! qualified adoption assistance program aren’t qualified CAUTION adoption expenses",
       "The refundable credit amount is determined per eligible child.",
-      "Any credit carryforward can only be a nonrefundable credit."
+      "Any credit carryforward can only be a nonrefundable credit.",
+      "If you and another person (other than your spouse if filing jointly) each paid qualified adoption expenses to adopt the same child, the $17,670 limit must be divided between the two of you. You can divide it in any way you both agree. Enter your share of the $17,670 limit on line 2 for that child."
     ],
     "verification": "verified"
   },

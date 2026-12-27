@@ -601,6 +601,14 @@ Global acceptance rules (apply to every task):
   Form 3800 Section B (the empowerment zone employment credit, Form 8844), elective payment and transfer elections
   (sections 6417 and 6418), carrybacks into the year (amended returns) and Part IV by credit; a Schedule B (Form
   1116) carryover not given by year
+  (Part 1 done 2026-12-27: Form 5695 lines 7a-11, qualified fuel cell property for 2024 and 2025: 30% of the costs
+  for the main home, at most $1,000 per kilowatt of capacity (0.5 kW or more; 2025 in half kW increments), and for
+  joint occupants $1,667 per half kW shared by what each paid (the Instructions for Form 5695 example). Part 2 done
+  2026-12-27: Form 8396 line 3 with the $2,000 limit allocated by the interest held, and with a refinanced mortgage
+  and a reissued certificate (held to the original mortgage's scheduled interest times the original rate; in the
+  year of the refinance, the part of the year under the original certificate added at its rate). Part 3 done
+  2026-12-27: Form 8839 line 2 when another person also paid expenses for the same child: your agreed share of the
+  per-child limit, asked only for the children claimed.)
 - [ ] 13.19 What 13.7 guards: partnership special allocations and section 704(c), changes in partners' or
   shareholders' interests during the year (section 706(d); the S corporation per-day allocation), Schedule K items
   other than Form 1065 lines 1-10, 14a and 18-19 and Form 1120-S lines 1-9 and 16a-16d, worksheet line 1b rentals,
@@ -799,6 +807,17 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (adoption credit, 13.27 part 3):** fed.ind.form_8839 takes the divided per-child limit on line 2
+  instead of refusing it; the Instructions for Form 8839 records quote the line 2 text for 2024-2026; two tests and one
+  hand-worked case.
+  Gate: 1,236 tests, bench 384/384 (77 source-proven, 307 hand-worked), 150 rules, 710 authorities, 420 snapshots.
+- **2026-12-27 (mortgage interest credit, 13.27 part 2):** fed.ind.form_8396_part1 figures line 3 for a shared
+  $2,000 limit and a reissued certificate instead of refusing them; the Form 8396 authority records quote the
+  Refinanced Mortgage and line 3 text for 2024-2026; four tests and one hand-worked case.
+  Gate: 1,236 tests, bench 384/384 (77 source-proven, 307 hand-worked), 150 rules, 710 authorities, 420 snapshots.
+- **2026-12-27 (fuel cell property, 13.27 part 1):** fed.ind.form_5695 figures lines 7a-11 instead of refusing
+  them; four authority records from the stored 2024 and 2025 Form 5695 snapshots; four tests and one hand-worked case.
+  Gate: 1,236 tests, bench 384/384 (77 source-proven, 307 hand-worked), 150 rules, 710 authorities, 420 snapshots.
 - **2026-12-27 (short-term rental used as a home, 13.16 part 17):** rentals.py takes a type 3 unit used as a home
   through the used-as-home path (Worksheet 5-1 for a loss); trade_or_business true is still refused for it, as for
   types 1, 2 and 8. Two tests and one hand-worked case.

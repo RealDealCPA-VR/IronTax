@@ -4638,7 +4638,7 @@
     "effective_from": "2025-01-01",
     "effective_to": "2025-12-31",
     "source_id": "irs-f8396-2025",
-    "locator": "Lines 1-17; Line 2; Line 3; Line 8—Credit Limit Worksheet; Part II",
+    "locator": "Lines 1-17; Line 2; Line 3; Line 8—Credit Limit Worksheet; Part II; Refinanced Mortgage; line 3 (owners sharing the $2,000 limit)",
     "url": "https://www.irs.gov/pub/irs-prior/f8396--2025.pdf",
     "excerpts": [
       "3 If line 2 is 20% or less, multiply line 1 by line 2.",
@@ -4653,7 +4653,12 @@
       "multiply line 1 by line 2, but do not enter more than $2,000 on line 3.",
       "1. Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 18",
       "include the amount from line 14 of Credit Limit Worksheet B instead of the amount from Form 1040, 1040-SR, or 1040-NR, line 19.",
-      "The current-year credit is used first and then the prior-year credits, beginning with the earliest prior year."
+      "The current-year credit is used first and then the prior-year credits, beginning with the earliest prior year.",
+      "If you and someone else (other than your spouse if filing jointly) held an interest in the home, the $2,000 limit must be allocated to each owner in proportion to the interest held.",
+      "The credit rate of the reissued certificate cannot exceed the credit rate of the existing certificate.",
+      "The reissued certificate cannot result in a larger amount on line 3 than would have otherwise been allowable under the existing certificate for any tax year.",
+      "To do this, multiply the interest that was scheduled to be paid on your original mortgage by the certificate rate on your original MCC.",
+      "If the certificate credit rates are different in the year you refinanced, attach a statement showing separate calculations for lines 1, 2, and 3 for the applicable parts of the year when the original MCC and the reissued MCC were in effect. Combine the amounts from both calculations for line 3."
     ],
     "verification": "verified"
   },
@@ -4705,7 +4710,7 @@
     "effective_from": "2025-01-01",
     "effective_to": "2025-12-31",
     "source_id": "irs-i8839-2025",
-    "locator": "Line 5; Line 7; Credit Limit Worksheet; Adoption Credit Carryforward Worksheet",
+    "locator": "Line 5; Line 7; Credit Limit Worksheet; Adoption Credit Carryforward Worksheet; Line 2",
     "url": "https://www.irs.gov/pub/irs-prior/i8839--2025.pdf",
     "excerpts": [
       "1. Enter the amount from Form 8839, line 16",
@@ -4722,7 +4727,8 @@
       "Special needs adoption. If you adopted a U.S. child with special needs and the adoption became final in 2025, enter on line 5: • $17,280, minus",
       "Expenses reimbursed by your employer under a written ! qualified adoption assistance program aren't qualified CAUTION adoption expenses",
       "The refundable credit amount is determined per eligible child.",
-      "Any credit carryforward can only be a nonrefundable credit."
+      "Any credit carryforward can only be a nonrefundable credit.",
+      "If you and another person (other than your spouse if filing jointly) each paid qualified adoption expenses to adopt the same child, the $17,280 limit must be divided between the two of you. You can divide it in any way you both agree. Enter your share of the $17,280 limit on line 2 for that child."
     ],
     "verification": "verified"
   },
@@ -4912,6 +4918,47 @@
       "In general, unused general business credits may be carried back 1 year and carried forward 20 years.",
       "Individuals. Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 19; and Schedule 3 (Form 1040), lines 2 through 6 4, 5a, 5b, and 7. Don’t include any general business credit claimed on Form 3800, any credit for prior-year minimum tax, or any credit claimed on Form 8912",
       "See section 38(c)(6) for special rules that apply to married couples filing separate returns"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f5695-2025-fuel-cell",
+    "citation": "Form 5695 (2025), lines 7a-11",
+    "title": "Qualified fuel cell property credit (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f5695-2025",
+    "locator": "Part I, lines 7a-11",
+    "url": "https://www.irs.gov/pub/irs-prior/f5695--2025.pdf",
+    "excerpts": [
+      "7a Qualified fuel cell property. Was qualified fuel cell property installed on, or in connection with, your",
+      "If you checked the “No” box, you cannot claim a credit for qualified fuel cell property. Skip lines 7b through 11.",
+      "c If the special rule for joint occupants applies, check here and attach a statement.",
+      "9 Multiply line 8 by 30% (0.30)",
+      "10 Kilowatt capacity of property on line 8 above",
+      "11 Enter the smaller of line 9 or line 10",
+      "10 Kilowatt capacity of property on line 8 above. If less than 0.5 kW, enter -0-."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i5695-2025-fuel-cell",
+    "citation": "Instructions for Form 5695 (2025)",
+    "title": "Fuel cell property: the kilowatt limit and joint occupancy (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i5695-2025",
+    "locator": "Part I: Qualified fuel cell property costs; Joint occupancy; Lines 7a through 7c; Line 10",
+    "url": "https://www.irs.gov/pub/irs-prior/i5695--2025.pdf",
+    "excerpts": [
+      "The credit amount for costs paid for qualified fuel cell property is limited to $500 for each one-half kilowatt of capacity of the property.",
+      "To qualify for the credit, the fuel cell property must have a nameplate capacity of at least one-half kilowatt of electricity",
+      "the maximum qualifying costs that can be taken into account by all occupants for qualified fuel cell property costs is $1,667 for each one-half kilowatt of capacity of the property.",
+      "The amount allocable to you for qualified fuel cell property costs is the lesser of: 1. The amount you paid, or 2. The maximum qualifying cost of the property multiplied by a fraction. The numerator is the amount you paid and the denominator is the total amount paid by you and all other occupants. These rules don't apply to married individuals filing a joint return.",
+      "The amount to be allocated is $16,670 ($1,667 x 10 (kilowatt capacity x 2)). The amount of cost allocable to Ava is $10,002 ($16,670 x $12,000/$20,000).",
+      "The nameplate capacity must be 0.5 kW or greater to claim the credit and may only be claimed in half kW increments. Multiply the kW capacity by $1,000 and enter the result."
     ],
     "verification": "verified"
   }

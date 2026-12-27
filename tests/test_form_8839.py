@@ -69,10 +69,21 @@ def test_worksheet_b_takes_the_adoption_credit_before_the_refundable_ctc(kb):
                   "additional_child_tax_credit") == (353, 647, 500, 1700)
 
 
+def test_a_limit_divided_with_another_person_is_your_share_on_line_2(kb):
+    # Instructions for Form 8839, line 2: the 17,280 divided as agreed; your share 8,000. Line 6 = min(8,000, 20,000) =
+    # 8,000; line 11b = 5,000 refundable; line 14 = 3,000, within the 9,055 of tax.
+    wp = resolve(case(adoption_child1_expenses=20000, adoption_limit_shared=True, adoption_child1_limit_share=8000), kb)
+    assert values(wp, "adoption_refundable_credit", "adoption_credit", "adoption_credit_carryforward_1yr_next_year") == (
+        5000, 3000, 0)
+    # Only the children claimed are asked for a share.
+    wp = resolve(case(adoption_child1_expenses=20000, adoption_limit_shared=True), kb)
+    assert wp.calculation["missing_facts"] == ["adoption_child1_limit_share"]
+
+
 @pytest.mark.parametrize("facts, message", [
     ({"adoption_employer_benefits": 4000}, "Part III"),
     ({"adoption_more_than_three_children": True}, "more than three children"),
-    ({"adoption_limit_shared": True}, "divided with another person"),
+    ({"adoption_limit_shared": True, "adoption_child1_limit_share": 20000}, "from 0 up to the limit"),
 ])
 def test_cases_not_figured_are_refused_by_name(kb, facts, message):
     wp = resolve(case(adoption_child1_expenses=10000, **facts), kb)

@@ -329,6 +329,78 @@
         "kind": "worked",
         "derivation": "2025 single, wages 200,000: taxable income 184,250; Tax Rate Schedule X: 1,192.50 + 4,386 + 12,072.50 + 24% x 80,900 = 37,067 = Form 3800 line 7 (no AMT, no other credits: lines 9, 11 and 12 = 37,067). Form 6251 line 9: (200,000 - 88,100) x 26% = 29,094 = line 14. Line 13 = 25% x (37,067 - 25,000) = 3,016.75; line 15 = 29,094; line 16 = 37,067 - 29,094 = 7,973. Line 6 = 9,000 (a 2005 carryforward, in its last year); line 17 = 7,973, so 1,027 expires. Line 27 = 37,067 - 3,016.75 = 34,050.25; line 28 = 7,973; line 29 = 26,077.25; line 36 = 6,000; line 37 = 6,000. Line 38 = 7,973 + 6,000 = 13,973. Total tax 37,067 - 13,973 = 23,094."
       }
+    },
+    {
+      "id": "fuel-cell-joint-occupancy-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 60000,
+        "rce_fuel_cell_costs": 12000,
+        "rce_fuel_cell_main_home": true,
+        "rce_fuel_cell_kw": 5,
+        "rce_fuel_cell_joint_occupancy": true,
+        "rce_fuel_cell_all_occupants_paid": 20000
+      },
+      "expect": {
+        "values": {
+          "residential_energy_credit": "3000.60",
+          "residential_energy_carryforward_next_year": 0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Instructions for Form 5695 (2025), Joint occupancy: Ava paid 12,000 of a 20,000 fuel cell system of 5 kW; the amount to be allocated is 1,667 x 10 = 16,670 and Ava's allocable cost is 16,670 x 12,000 / 20,000 = 10,002 (the example's own figures). Form 5695 line 8: 10,002; line 9: 30% = 3,000.60; line 10: 5 kW x 1,000 = 5,000; line 11: 3,000.60 = line 13. Taxable income 60,000 - 15,750 = 44,250, tax 5,075 (2025 Tax Table), so line 15 allows all 3,000.60 and nothing carries forward."
+      }
+    },
+    {
+      "id": "mortgage-credit-shared-limit-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 60000,
+        "mcc_interest_paid": 6000,
+        "mcc_credit_rate": 25,
+        "mcc_other_owner": true,
+        "mcc_ownership_percent": 40
+      },
+      "expect": {
+        "values": {
+          "mortgage_interest_credit": 800,
+          "mortgage_credit_carryforward_1yr_next_year": 0,
+          "total_tax": 4275
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8396 (2025) instructions, line 3: the rate is over 20%, so line 3 is 6,000 x 25% = 1,500 but no more than $2,000, and with another owner the $2,000 is allocated by the interest held: 40% x 2,000 = 800. Line 3 = 800. Taxable income 60,000 - 15,750 = 44,250, tax 5,075 (2025 Tax Table), so the 800 is allowed in full (line 9) and nothing carries forward (the excess over the limit never carries). Total tax 5,075 - 800 = 4,275."
+      }
+    },
+    {
+      "id": "adoption-credit-divided-limit-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 80000,
+        "adoption_child1_expenses": 20000,
+        "adoption_limit_shared": true,
+        "adoption_child1_limit_share": 8000
+      },
+      "expect": {
+        "values": {
+          "adoption_refundable_credit": 5000,
+          "adoption_credit": 3000,
+          "adoption_credit_carryforward_1yr_next_year": 0,
+          "total_tax": 6055
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Instructions for Form 8839 (2025), line 2: when another person also paid expenses for the same child, the $17,280 limit is divided as agreed and your share goes on line 2: 8,000. Line 4 = 8,000; line 5 = 20,000; line 6 = 8,000. Modified AGI 80,000 is not over 259,190, so line 10 = 0 and line 11a = 8,000; line 11b = smaller of 8,000 or 5,000 = 5,000 = line 13 (refundable, Form 1040 line 30). Line 14 = 3,000. Taxable income 80,000 - 15,750 = 64,250; 2025 Tax Table 9,055; line 18 = 3,000. Total tax 9,055 - 3,000 = 6,055 (the refundable 5,000 is a payment, not a reduction of tax)."
+      }
     }
   ]
 }
