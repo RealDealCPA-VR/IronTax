@@ -3104,7 +3104,18 @@
       "2. Complete Schedule C, lines 10, 11, 12, and 13, column (c), and enter the total here",
       "5. Add Schedule C, lines 2, 5, 7, and 8, column (c), and the part of the deduction on line 3, column (c), that is attributable to dividends from 20%-or-more-owned corporations",
       "16. Add the total amount of dividends from 20%-or-more-owned corporations that are included on Schedule C, lines 2, 3, 5, 7, and 8, column (a)",
-      "19. Add Schedule C, lines 1, 4, and 6, column (c), and the part of the deduction on line 3, column (c), that is not attributable to dividends from 20%-or-more-owned corporations"
+      "19. Add Schedule C, lines 1, 4, and 6, column (c), and the part of the deduction on line 3, column (c), that is not attributable to dividends from 20%-or-more-owned corporations",
+      "Enter the foreign-source portion of dividends that: • Are received from specified 10%-owned foreign corporations (as defined in section 245A(b))",
+      "Enter the foreign-source portion of any subpart F inclusions attributable to the sale or exchange by a CFC of stock in another foreign corporation described in section 964(e)(4).",
+      "Enter amounts included in income under section 951A.",
+      "Enter the section 250 deduction claimed for foreign-derived intangible income (FDII) and global intangible low-taxed income (GILTI). Generally, this amount cannot exceed the amount on line 30 of the Worksheet for Schedule C, Lines 9 and 22.",
+      "However, in a year in which an NOL occurs, the limitation in section 246(b)(1) does not apply. See sections 172(c), 172(d)(5), and 246(b).",
+      "6. Enter the sum of the amounts on Form 8993, Part III, lines 28 and 29",
+      "9. Divide line 5 by line 7. Enter the result as a decimal (rounded to at least three places)",
+      "15. Subtract line 14 from line 6",
+      "20. Add line 15 (or, if line 15 is blank, line 6) and line 19",
+      "28. Subtract line 27 from line 15 (or, if line 15 is blank, line 6)",
+      "30. Section 250 deduction after limitation (sec. 246(b)). Enter the amount on line 28 (or, if line 28 is blank, line 15, or, if line 28 and line 15 are blank, line 6) here and on Schedule C, line 22, column (c)"
     ],
     "verification": "verified"
   },
@@ -5868,6 +5879,34 @@
       "With respect to any transaction, the amount determined under this subparagraph shall be the excess of— (i) the amount of gain which would (but for this paragraph) be taken into account under subsection (a), over (ii) the fair market value (or cost in the case of a transaction described in section 1033(a)(2)) of the section 1250 property acquired in the transaction.",
       "In the case of any transaction described in section 1031 or 1033, the additional depreciation in respect of the section 1250 property acquired which is attributable to the section 1250 property disposed of shall be an amount equal to the amount of the gain which was not taken into account under subsection (a) by reason of the application of this paragraph.",
       "The term ‘‘additional depreciation’’ means, in the case of any property, the depreciation adjustments in respect of such property; except that, in the case of property held more than one year, it means such adjustments only to the extent that they exceed the amount of the depreciation adjustments which would have resulted if such adjustments had been determined for each taxable year under the straight line method of adjustment."
+    ]
+  },
+  {
+    "id": "irc-245a-a",
+    "citation": "26 U.S.C. 245A(a)",
+    "title": "The deduction for the foreign-source portion of dividends from specified 10-percent owned foreign corporations",
+    "type": "statute",
+    "source_id": "usc-26-245a-2023",
+    "locator": "Section 245A(a)",
+    "verification": "verified",
+    "url": "https://www.govinfo.gov/link/uscode/26/245A?link-type=pdf&year=2023",
+    "notes": "Used for every year (U.S. Code, 2023 edition; unchanged through 2026).",
+    "excerpts": [
+      "there shall be allowed as a deduction an amount equal to the foreign-source portion of such dividend."
+    ]
+  },
+  {
+    "id": "irc-964-e-4",
+    "citation": "26 U.S.C. 964(e)(4)(A)(iii)",
+    "title": "The section 245A deduction for subpart F income from a controlled foreign corporation's sale of lower-tier stock",
+    "type": "statute",
+    "source_id": "usc-26-964-2023",
+    "locator": "Section 964(e)(4)(A)(iii)",
+    "verification": "verified",
+    "url": "https://www.govinfo.gov/link/uscode/26/964?link-type=pdf&year=2023",
+    "notes": "Used for every year (U.S. Code, 2023 edition; unchanged through 2026).",
+    "excerpts": [
+      "the deduction under section 245A(a) shall be allowable to the United States shareholder with respect to the subpart F income included in gross income under clause (ii) in the same manner as if such subpart F income were a dividend received by the shareholder from the selling controlled foreign corporation."
     ]
   }
 ]

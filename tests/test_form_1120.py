@@ -41,6 +41,15 @@ def corp(kb, year, facts):
     # Lines 10 and 12 (100%) come off worksheet line 1 like line 11.
     ({"corp_div_sbic": 50000, "corp_gross_receipts": 10000}, 50000, 10000),
     ({"corp_div_fsc": 50000, "corp_div_20_or_more": 100000, "corp_deductions": 20000}, 102000, 28000),
+    # Line 13 (section 245A, 100%) comes off worksheet line 1; line 16a (100%) is outside the worksheet.
+    ({"corp_div_245a": 50000, "corp_div_20_or_more": 100000, "corp_deductions": 20000}, 102000, 28000),
+    ({"corp_subpart_f_964e4": 10000, "corp_gross_receipts": 5000}, 10000, 5000),
+    # GILTI 130,000 with its 65,000 section 250 deduction and 100,000 of line 2 dividends: line 28 160,000; worksheet
+    # lines 9 and 13 0.500; line 12 52,000; line 15 52,000; line 18 30,000; line 22 0.000; line 28 30,000.
+    ({"corp_gross_receipts": 100000, "corp_div_20_or_more": 100000, "corp_gilti": 130000,
+      "corp_f8993_section_250": 65000, "corp_deductions": 170000}, 82000, 78000),
+    # A loss year: no limit on either deduction.
+    ({"corp_gilti": 100000, "corp_f8993_section_250": 50000, "corp_deductions": 80000}, 50000, -30000),
     # Lines 14, 16b, 16c, 18 and 19: income, no deduction.
     ({"corp_div_foreign_other": 1000, "corp_subpart_f_hybrid": 2000, "corp_subpart_f_other": 3000,
       "corp_foreign_tax_gross_up": 4000, "corp_div_disc_not_eligible": 5000}, 0, 15000),

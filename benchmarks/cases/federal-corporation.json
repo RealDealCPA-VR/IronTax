@@ -325,6 +325,33 @@
         "kind": "worked",
         "derivation": "Form 1120 (2025): line 4 (Schedule C line 23) 100,000 + 100,000 = 200,000; line 27 60,000; line 28 140,000. Schedule C line 1: 100,000 x 50% = 50,000; line 7 (U.S.-source dividends from a 20%-or-more-owned foreign corporation): 100,000 x 65% = 65,000. Line 28 less 115,000 is 25,000, not a loss, so the Worksheet for Schedule C, Lines 9 and 22 applies: line 1 140,000; line 2 0; line 3 140,000; line 4 91,000; lines 5 and 7 65,000 (line 7 of Schedule C); line 8 91,000 - 65,000 = 26,000, zero or more, so 65,000; line 16 100,000 (line 7 column (a)); line 17 40,000; line 18 20,000; lines 19 and 20 50,000 (line 1 column (c)); line 21 20,000 - 50,000 < 0, so line 22 1.000, line 23 30,000, line 24 30,000, line 25 20,000; line 29 65,000 + 20,000 = 85,000 (Schedule C line 9 and line 24; page 1 line 29b). Line 30 140,000 - 85,000 = 55,000; Schedule J line 1a 55,000 x 21% = 11,550."
       }
+    },
+    {
+      "id": "c-corporation-gilti-section-250-limit-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "return": "1120",
+      "facts": {
+        "corp_gross_receipts": 100000,
+        "corp_div_20_or_more": 100000,
+        "corp_gilti": 130000,
+        "corp_f8993_section_250": 65000,
+        "corp_deductions": 170000
+      },
+      "expect": {
+        "values": {
+          "corp_line28": 160000,
+          "corp_sch_c_line9c": 52000,
+          "corp_sch_c_line22c": 30000,
+          "corp_line29b": 82000,
+          "corp_line30": 78000,
+          "corp_line31": 16380
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 1120 (2025): line 4 (Schedule C line 23) 100,000 (line 2) + 130,000 (line 17, GILTI) = 230,000; line 11 330,000; line 27 170,000; line 28 160,000. Schedule C line 2 column (c) 65,000; Form 8993 lines 28 and 29 (stated) 65,000. Line 28 less 130,000 is 30,000, not a loss, so the Worksheet for Schedule C, Lines 9 and 22 applies: line 1 160,000; line 2 0; line 3 160,000; line 4 104,000; line 5 65,000; line 6 65,000; line 7 130,000; line 8 -26,000 (less than zero); line 9 0.500; line 10 26,000; line 11 13,000; line 12 52,000; line 13 0.500; line 14 13,000; line 15 52,000; line 16 100,000; line 17 60,000; line 18 30,000; line 19 0; line 20 52,000; line 21 -22,000 (less than zero); line 22 0.000; line 23 22,000; line 24 0; line 25 0; line 26 1.000; line 27 22,000; line 28 30,000; line 29 52,000 (Schedule C line 9); line 30 30,000 (Schedule C line 22). Line 24 52,000 + 30,000 = 82,000 (page 1 line 29b); line 30 78,000; Schedule J line 1a 78,000 x 21% = 16,380."
+      }
     }
   ]
 }

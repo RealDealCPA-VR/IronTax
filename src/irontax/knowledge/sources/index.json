@@ -5536,5 +5536,29 @@
   "text_sha256": "65c1473613214ab51e2b4d5327a54dc73f270426ec7d67e0e769fb97008998e0",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "usc-26-245a-2023",
+  "title": "26 U.S.C. 245A, Deduction for foreign source-portion of dividends received by domestic corporations from specified 10-percent owned foreign corporations (2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/245A?link-type=pdf&year=2023",
+  "retrieved": "2026-12-27",
+  "original_sha256": "44984e985ce61658a2fcffacb9f6f060579b17d91ae6509e140fac6d5eb1d144",
+  "original_bytes": 125367,
+  "file": "usc-26-245a-2023.txt",
+  "text_sha256": "8e922522dc531b6bcf56b0a0b4c19ec9afe6b8239a28aae72e0a5d0c11594e60",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "usc-26-964-2023",
+  "title": "26 U.S.C. 964, Miscellaneous provisions (2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/964?link-type=pdf&year=2023",
+  "retrieved": "2026-12-27",
+  "original_sha256": "87c4ce0c970f1b499c096c32318783d5a6143e95076b4fad9ead27f632120fcd",
+  "original_bytes": 129766,
+  "file": "usc-26-964-2023.txt",
+  "text_sha256": "7363c15178ca75136fe8739002bcbd01b60cf6699ff5168b00f18b6e4bbdada9",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

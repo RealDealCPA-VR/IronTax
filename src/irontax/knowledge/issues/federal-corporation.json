@@ -61,10 +61,14 @@
         "corp_div_foreign_20_or_more > 0",
         "corp_div_foreign_wholly_owned > 0",
         "corp_div_sbic > 0",
-        "corp_div_fsc > 0"
+        "corp_div_fsc > 0",
+        "corp_div_245a > 0",
+        "corp_subpart_f_964e4 > 0",
+        "corp_f8993_section_250 > 0"
       ],
       "targets": [
-        "corp_sch_c_line9c"
+        "corp_sch_c_line9c",
+        "corp_sch_c_line22c"
       ],
       "keywords": [
         "dividends-received deduction",
