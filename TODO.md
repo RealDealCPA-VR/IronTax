@@ -441,9 +441,13 @@ Global acceptance rules (apply to every task):
   contract price) and the section 453A interest on deferred tax (Pub. 537: applicable percentage from the year of
   sale, unrecognized gain at the maximum ordinary or capital gain rate, the December underpayment rate from the
   Instructions for Form 2210) to Schedule 2 for 2024 and 2025; 2026 waits on the December 2026 rate (12.19) and
-  section 1250 property is refused. Still open: a later-year related-party disposition after an exchange (the deferred
-  gain reported as a sale), multi-asset exchanges and other property given up, listed property, section 197 and
-  partly personal dispositions, and the straight-line comparison)
+  section 1250 property is refused. Parts 5-6 done 2026-12-27: other property given up in a like-kind exchange
+  (Form 8824 lines 12-14, with its FMV netted on lines 15 and 18 and line 14 reported as a sale) and the sale of an
+  asset used partly for personal purposes, listed property included (Pub. 544: price, expense and basis split by
+  business use, the business part to Form 4797, a personal gain to Schedule D, a personal loss not deductible).
+  Still open: a later-year related-party disposition after an exchange (the deferred gain reported as a sale),
+  multi-asset exchanges (Regulations section 1.1031(j)-1), dispositions of passenger automobiles and section 197
+  intangibles, and the straight-line comparison for mid-quarter or 20-year section 1250 property)
 - [ ] 13.16 What 13.3 and 13.4 refuse by name: Schedule E Part I rentals held directly, real estate professionals,
   Form 8582 Part IX (a passive section 1231 amount alongside passive losses), commercial revitalization deductions,
   Form 6198 for amounts other than partnership box 1, Part III, and for S corporation shareholders, partnership
@@ -690,6 +694,10 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (other property given up and partly personal sales, 13.15 parts 5-6):** Form 8824 lines 12-14
+  and the Pub. 544 split of an asset used partly for personal purposes (listed property included, which also fixes
+  listed property skipping its sale). Two hand-worked cases.
+  Gate: 1,000 tests, bench 334/334 (77 source-proven, 257 hand-worked), 135 rules, 571 authorities, 376 snapshots.
 - **2026-12-27 (pledge rule and section 453A interest, 13.15 part 4):** pledged installment obligations and the
   interest on deferred tax for obligations over $150,000 when this year's exceed $5 million, priced by rule
   fed.ind.section_453a_interest. Three hand-worked cases.

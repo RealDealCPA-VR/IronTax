@@ -1,0 +1,83 @@
+{
+  "description": "Property dispositions IronTax splits or adds to: an asset used partly for personal purposes (Pub. 544) and other property given up in a like-kind exchange (Form 8824 lines 12-14). Expected values are worked by hand; each case names its derivation.",
+  "cases": [
+    {
+      "id": "partly-personal-asset-sale-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 50000
+      },
+      "assets": [
+        {
+          "description": "Equipment used 60% in the business",
+          "property_class": "5",
+          "cost": 10000,
+          "placed_in_service": "2023-01-01",
+          "convention": "HY",
+          "special_allowance_percent": 0,
+          "business_use": 0.6,
+          "disposed": {
+            "date": "2025-05-01",
+            "gross_sales_price": 12000,
+            "net_investment_income": false
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 55696
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Pub. 544 (property used partly for business): split the 12,000 price and the 10,000 cost 60/40. Business part: basis 6,000; MACRS 5-year half-year (Pub. 946 Table A-1) 2023 20% = 1,200, 2024 32% = 1,920, 2025 half of 19.20% = 576 (year of disposition, half-year convention); depreciation 3,696; adjusted basis 2,304; price 7,200; gain 4,896 = section 1245 recapture 3,696 (ordinary, Form 4797 Part III) + 1,200 section 1231 gain (long-term capital gain). Personal part: price 4,800 less basis 4,000 = 800 long-term capital gain. AGI = 50,000 + 3,696 + 1,200 + 800 = 55,696."
+      }
+    },
+    {
+      "id": "like-kind-other-property-given-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 60000
+      },
+      "like_kind_exchanges": [
+        {
+          "description": "Rental building for rental building, plus stock given up",
+          "real_property": true,
+          "property_use": "business",
+          "related_party": false,
+          "net_investment_income": true,
+          "date_acquired": "2015-01-01",
+          "date_transferred": "2025-03-01",
+          "date_identified": "2025-03-20",
+          "date_received": "2025-05-01",
+          "depreciation": 0,
+          "adjusted_basis": 100000,
+          "like_kind_received_fmv": 250000,
+          "cash_received": 40000,
+          "liabilities_relieved": 80000,
+          "liabilities_assumed": 150000,
+          "other_property_given": {
+            "description": "Stock",
+            "property_type": "capital",
+            "date_acquired": "2020-01-01",
+            "fmv": 20000,
+            "cost": 12000
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 108000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 Form 8824. Lines 12-14: stock given up, FMV 20,000, adjusted basis 12,000, gain 8,000 reported as if sold (long-term capital gain). Line 15: cash 40,000 plus net liabilities assumed by the other party, the excess of 80,000 over 150,000 + 20,000 (none) = 40,000. Line 16 250,000; line 17 290,000; line 18 = 100,000 + the net amount paid (150,000 + 20,000 - 80,000 = 90,000) = 190,000; line 19 100,000; line 20 smaller of line 15 or 19 = 40,000; line 21 0; line 22 40,000 to Form 4797 line 5 (section 1231, long-term capital gain). AGI = 60,000 + 40,000 + 8,000 = 108,000."
+      }
+    }
+  ]
+}

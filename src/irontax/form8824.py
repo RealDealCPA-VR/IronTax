@@ -32,15 +32,21 @@ An exchange is a dict (Form 8824 line numbers in brackets):
                                 straight line), allowed or allowable (required; 0 for land)
     received_section_1250_fmv   FMV of the section 1250 property received; required when depreciation and line 20
                                 are more than zero
+    other_property_given        other (non-like-kind) property you gave up [12-14]: {"description", "property_type":
+                                "capital", "nondepreciable", "1245" or "1250" (with the Form 4797 sale keys:
+                                macrs_real_property or additional_depreciation, net_investment_income), "date_acquired",
+                                "fmv" [12], "cost" and "depreciation" (0), so line 13 is cost less depreciation}. Line 14
+                                is reported as if the property were sold: a capital asset on Schedule D (line 4 or 11,
+                                with the Form 8824 amounts), other property through Form 4797
 
 Lines (Instructions for Form 8824): line 15 is cash and other property received plus the liabilities relieved over
-those assumed and the cash paid, less exchange expenses; line 18 is the adjusted basis plus the rest of the expenses
+those assumed, the cash paid and the FMV of other property given up, less exchange expenses; line 18 is the adjusted basis plus the rest of the expenses
 plus the net amount paid; line 21 is section 1245 recapture, the smaller of the depreciation (up to the line 19
 gain) or the line 20 gain plus the FMV of the non-section 1245 property received; line 22 goes to Form 4797 line 5
 (business, held more than 1 year), Form 4797 line 16 (2026: 17; held 1 year or less) or Schedule D. The Schedule D
 worksheet has no Form 8824 line, so the unrecaptured section 1250 gain in line 22 is figured from section
-1(h)(6)(A): the gain that would be ordinary under the line 21 section 1250 rule if all depreciation counted. Other
-property given up (lines 12-14), multi-asset exchanges, section 121 exclusions, installment notes, accelerated
+1(h)(6)(A): the gain that would be ordinary under the line 21 section 1250 rule if all depreciation counted.
+Multi-asset exchanges, section 121 exclusions, installment notes, accelerated
 section 1250 depreciation and the 45- and 180-day limits being missed are refused by name.
 """
 from __future__ import annotations
@@ -93,8 +99,7 @@ def prepare(exchanges: list[dict], year: int) -> dict:
                 raise ValueError(f"{what}: with a disposition within 2 years (or replacement property a related party "
                                  "sold into the exchange) and no line 11 exception, report the property given up as if "
                                  "the exchange had been a sale (property_sales or transactions)")
-        for key in ("other_property_given", "multi_asset", "section_121_exclusion", "installment_note",
-                    "additional_depreciation"):
+        for key in ("multi_asset", "section_121_exclusion", "installment_note", "additional_depreciation"):
             if x.get(key):
                 raise ValueError(f"{what}: {key.replace('_', ' ')} is not supported (TODO 13.15)")
         transferred = _date(x.get("date_transferred"), f"{what} date_transferred")
@@ -121,8 +126,9 @@ def prepare(exchanges: list[dict], year: int) -> dict:
         dep = _d(x.get("depreciation", 0), f"{what} depreciation")
         if use == "investment" and (dep or a["section_1245_depreciation"]):
             raise ValueError(f"{what}: depreciated property is business property; give property_use business")
-        net_relief = a["liabilities_relieved"] - a["liabilities_assumed"] - a["cash_paid"]
-        line = {16: received_fmv}
+        other = _other_given(x.get("other_property_given"), what, transferred, totals)
+        net_relief = a["liabilities_relieved"] - a["liabilities_assumed"] - a["cash_paid"] - other.get(12, ZERO)
+        line = {16: received_fmv, **other}
         before_expenses = a["cash_received"] + max(ZERO, net_relief)
         used = min(a["exchange_expenses"], before_expenses)
         line[15] = before_expenses - used
@@ -163,3 +169,32 @@ def prepare(exchanges: list[dict], year: int) -> dict:
             totals["f8960_line5b"] -= line[21] + line[22]
         rows.append(row)
     return {"rows": rows, "facts": totals}
+
+
+OTHER_KEYS = {"description", "property_type", "date_acquired", "fmv", "cost", "depreciation", "macrs_real_property",
+              "additional_depreciation", "net_investment_income"}
+
+
+def _other_given(o, what: str, transferred: date, totals: dict) -> dict:
+    """Lines 12-14 for other (non-like-kind) property given up; line 14 is reported as if the property were sold."""
+    if not o:
+        return {}
+    if not isinstance(o, dict) or set(o) - OTHER_KEYS:
+        raise ValueError(f"{what}: other_property_given keys are {sorted(OTHER_KEYS)}")
+    ow = f"{what} other property given up"
+    kind = o.get("property_type")
+    fmv, cost = _d(o.get("fmv"), f"{ow} fmv"), _d(o.get("cost"), f"{ow} cost")
+    dep = _d(o.get("depreciation", 0), f"{ow} depreciation")
+    lines = {12: fmv, 13: cost - dep, 14: fmv - (cost - dep)}
+    if kind == "capital":
+        if dep:
+            raise ValueError(f"{ow}: a capital asset has no depreciation")
+        term = holding_term(str(o.get("date_acquired")), transferred)
+        totals["f8824_schedule_d_short" if term == "short" else "f8824_schedule_d_long"] += lines[14]
+        return lines
+    from . import form4797
+    sale = {k: v for k, v in o.items() if k not in ("fmv",)}
+    sale.update(date_sold=transferred.isoformat(), gross_sales_price=fmv)
+    for name, value in form4797.prepare([sale], transferred.year)["facts"].items():
+        totals[name] = totals.get(name, ZERO) + value
+    return lines

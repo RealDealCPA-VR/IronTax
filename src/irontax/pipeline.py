@@ -522,6 +522,12 @@ def _prepare_form_4562(case: dict, year: int, kb: KnowledgeBase, facts: dict, co
                                          "IronTax kept the stated amount. Give one or the other."})
         else:
             facts[name] = Fact(value, "computed", f"Form 4562 from {len(prepared['rows'])} assets")
+    for term, name in (("short", "schedule_d_short_term_transactions"), ("long", "schedule_d_long_term_transactions")):
+        gain = sum((p["gain"] for p in prepared.get("personal", []) if p["term"] == term and p["gain"] > 0), Decimal(0))
+        if gain:   # the personal part of a partly personal asset sold at a gain (Form 8949 box C or F)
+            stated = facts[name].value if name in facts else 0
+            facts[name] = Fact(Decimal(str(stated)) + gain, "computed",
+                               "the personal-use part of assets sold (Pub. 544) plus any stated or figured amount")
     if opts.get("profit_before_depreciation") is not None:
         r = Evaluation(kb.registry, year, facts).run(["form_4562_line22"])
         if "form_4562_line22" in r.values:

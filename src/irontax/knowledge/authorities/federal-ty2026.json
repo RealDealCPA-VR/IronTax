@@ -3986,5 +3986,22 @@
       "You must pay interest in subsequent years if installment obligations, including contingent obligations, that originally required interest to be paid are still outstanding at the close of a tax year.",
       "The interest rules don’t apply to dispositions of: • Farm property, • Personal-use property by an individual,"
     ]
+  },
+  {
+    "id": "i8824-2026-other",
+    "citation": "2026 Instructions for Form 8824",
+    "title": "Other property given up in a like-kind exchange: lines 12-15 and 18 (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i8824-2026",
+    "locator": "Lines 12a through 15a; Line 18",
+    "verification": "verified",
+    "excerpts": [
+      "Line 13. On line 13, enter the adjusted basis of the other property given up.",
+      "The gain or (loss) from the other property given up is figured on line 14 and must be reported on your tax return. Report gain or (loss) as if the exchange were a sale.",
+      "Net liabilities assumed by the other party—the excess, if any, of liabilities (including mortgages) assumed by the other party over the total of (a) any liabilities you assumed, (b) cash you paid to the other party, and (c) the FMV of the other (non-like-kind) property you gave up.",
+      "The net amount paid to the other party—the excess, if any, of the total of (a) any liabilities you assumed, (b) cash you paid to the other party, and (c) the FMV of the other (non-like-kind) property you gave up over any liabilities assumed by the other party."
+    ]
   }
 ]

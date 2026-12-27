@@ -80,7 +80,7 @@ def test_unrecaptured_1250_gain_follows_section_1_h_6():
     ({"date_received": "2025-09-01"}, "180"),
     ({"date_transferred": "2024-12-01"}, "not 2025"),
     ({"multi_asset": True}, "multi asset"),
-    ({"other_property_given": True}, "other property given"),
+    ({"other_property_given": True}, "other_property_given keys"),
     ({"additional_depreciation": True}, "additional depreciation"),
     ({"net_investment_income": "yes"}, "net_investment_income"),
     ({"property_use": "investment", "depreciation": 5}, "business property"),

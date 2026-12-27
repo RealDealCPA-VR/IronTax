@@ -4239,5 +4239,38 @@
       "October 1, 2024–December 31, 2024 8 Computation starting dates for this period",
       "10 Underpayment on line 1a × Number of days on line 9 366 × 0.08"
     ]
+  },
+  {
+    "id": "i8824-2024-other",
+    "citation": "2024 Instructions for Form 8824",
+    "title": "Other property given up in a like-kind exchange: lines 12-15 and 18 (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i8824-2024",
+    "locator": "Lines 12a through 15a; Line 18",
+    "verification": "verified",
+    "excerpts": [
+      "Line 13. On line 13, enter the adjusted basis of the other property given up.",
+      "The gain or (loss) from the other property given up is figured on line 14 and must be reported on your tax return. Report gain or (loss) as if the exchange were a sale.",
+      "Net liabilities assumed by the other party—the excess, if any, of liabilities (including mortgages) assumed by the other party over the total of (a) any liabilities you assumed, (b) cash you paid to the other party, and (c) the FMV of the other (non-like-kind) property you gave up.",
+      "The net amount paid to the other party—the excess, if any, of the total of (a) any liabilities you assumed, (b) cash you paid to the other party, and (c) the FMV of the other (non-like-kind) property you gave up over any liabilities assumed by the other party."
+    ]
+  },
+  {
+    "id": "p544-2024-partly",
+    "citation": "Publication 544 (2024)",
+    "title": "Property used partly for business or rental (2024)",
+    "type": "publication",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-p544-2024",
+    "locator": "Property Used Partly for Business or Rental",
+    "verification": "verified",
+    "excerpts": [
+      "if you sell or exchange property you used partly for business or rental purposes and partly for personal purposes, you must figure the gain or loss on the sale or exchange separately for the business or rental part and the personal-use part.",
+      "You must allocate the selling price, the selling expenses, and the basis of the property between the business or rental part and the per- sonal part.",
+      "You can’t deduct a loss on the personal part."
+    ]
   }
 ]

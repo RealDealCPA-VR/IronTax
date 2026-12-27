@@ -32,14 +32,19 @@ percentage tables, the section 179 limits, the special allowance rates and the p
 A disposed asset takes the year-of-disposition depreciation (Pub. 946: half a full year under the half-year
 convention, the quarter's percentage under the mid-quarter convention, the months in service with the month of
 disposition as one half under the mid-month convention), and its sale is returned for Form 4797 with the depreciation
-allowed or allowable to date. What it does not compute raises ValueError naming the gap: short tax years,
-recapture of listed property, the ADS mid-quarter tables, passenger automobiles with section 179, a 100% allowance
-or past the recovery period, and dispositions of listed property, section 197 intangibles, partly personal assets
-or an asset placed in service the same year.
+allowed or allowable to date. An asset used partly for personal purposes (business_use under 1, listed property
+included) is sold in two parts (Pub. 544, Property Used Partly for Business or Rental): the selling price and
+expense of sale are allocated by business_use, the business part goes to Form 4797, and the personal part is
+returned in "personal" with its gain (a capital gain) or its loss (not deductible). What it does not compute raises
+ValueError naming the gap: short tax years, recapture of listed property, the ADS mid-quarter tables, passenger
+automobiles with section 179, a 100% allowance or past the recovery period, and dispositions of passenger
+automobiles, section 197 intangibles or an asset placed in service the same year.
 """
 from __future__ import annotations
 from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
+
+from .form8949 import holding_term
 
 RULE = "fed.ind.form_4562"
 PERSONAL = ("3", "5", "7", "10", "15", "20")
@@ -109,9 +114,9 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
             if placed.year == year:
                 raise ValueError(f"{what}: property placed in service and disposed of in the same year cannot be "
                                  "depreciated (Pub. 946); leave it out of assets and give the sale in property_sales")
-            if cls == "197" or auto or a.get("listed") or bu != 1:
-                raise ValueError(f"{what}: the disposition of a section 197 intangible, listed property or a partly "
-                                 "personal asset is not supported (TODO 13.15)")
+            if cls == "197" or auto:
+                raise ValueError(f"{what}: the disposition of a section 197 intangible or a passenger automobile is "
+                                 "not supported (TODO 13.15)")
             if not isinstance(disposed.get("net_investment_income"), bool):
                 raise ValueError(f"{what}: give disposed.net_investment_income true or false (Form 8960 line 5b)")
             if cls in ("15", "20") and not isinstance(disposed.get("section_1245"), bool):
@@ -149,7 +154,7 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
     q4 = sum(b for m, b in bases if m >= 10)
     mid_quarter = total > 0 and q4 > total * Decimal("0.4")
     lines = {k: Decimal(0) for k in ("2", "8", "14", "17", "19", "21", "42", "43")}
-    rows, sales = [], []
+    rows, sales, personal = [], [], []
     for i in items:
         a, cls, basis = i["a"], i["cls"], i["basis"]
         row = {"description": a.get("description", ""), "property_class": cls, "placed_in_service": str(i["placed"]),
@@ -243,22 +248,32 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
                 lines["2"] += basis
             if i["current"]:
                 lines["8"] += i["s179"]
-            if i["listed"]:
+            if i["listed"]:   # Part V line 21 takes the special allowance and the depreciation together
                 lines["21"] += row["special_allowance"] + dep
-                rows.append(row)
-                continue
-            lines["14"] += row["special_allowance"]
-        lines[row["form_line"]] += row["depreciation"]
+            else:
+                lines["14"] += row["special_allowance"]
+        if row["form_line"] != "21":
+            lines[row["form_line"]] += row["depreciation"]
         rows.append(row)
         if sold:
             before = _d(sold["prior_depreciation"], f"{i['what']} prior_depreciation") \
                 if "prior_depreciation" in sold else row["allowable_before"]
             row["depreciation_to_date"] = before + row["depreciation"]
             real = cls in REAL or sold.get("section_1245") is False
+            price = _d(sold.get("gross_sales_price"), f"{i['what']} gross_sales_price")
+            expense = _d(sold.get("expense_of_sale", 0), f"{i['what']} expense_of_sale")
+            acquired = str(a.get("acquired", a["placed_in_service"]))
+            bu_price, bu_expense = (price, expense) if i["bu"] == 1 else (_cents(price * i["bu"]), _cents(expense * i["bu"]))
+            if i["bu"] != 1:   # Pub. 544: the personal part is figured separately; its loss is not deductible
+                p_basis = _d(a.get("cost"), f"{i['what']} cost") - basis + (expense - bu_expense)
+                gain = price - bu_price - p_basis
+                personal.append({"description": a.get("description", ""), "proceeds": price - bu_price,
+                                 "basis": p_basis, "gain": gain, "term": holding_term(acquired, sold["when"]),
+                                 "deductible": gain > 0})
             sale = {"description": a.get("description", ""), "property_type": "1250" if real else "1245",
-                          "macrs_real_property": cls in REAL, "date_acquired": str(a.get("acquired", a["placed_in_service"])),
-                          "date_sold": str(sold["when"]), "gross_sales_price": sold.get("gross_sales_price"),
-                          "cost": basis + _d(sold.get("expense_of_sale", 0), f"{i['what']} expense_of_sale"),
+                          "macrs_real_property": cls in REAL, "date_acquired": acquired,
+                          "date_sold": str(sold["when"]), "gross_sales_price": bu_price,
+                          "cost": basis + bu_expense,
                           "depreciation": row["depreciation_to_date"],
                           "net_investment_income": sold["net_investment_income"]}
             if real and cls not in REAL:   # Form 4797 line 26a: actual depreciation over straight line
@@ -279,7 +294,7 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
     amortization = lines["42"] + lines["43"]
     facts = {"f4562_line2": lines["2"], "f4562_line8": lines["8"], "f4562_other_depreciation": other}
     return {"rows": rows, "lines": {**lines, "44": amortization}, "mid_quarter": mid_quarter,
-            "amortization": amortization, "facts": facts, "sales": sales}
+            "amortization": amortization, "facts": facts, "sales": sales, "personal": personal}
 
 
 def next_year(assets: list[dict], prepared: dict, year: int, registry) -> tuple[list[dict], list[dict]]:
