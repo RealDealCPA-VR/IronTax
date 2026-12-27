@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.schedule_e_partnerships",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Rental real estate, royalties, partnership and S corporation income on Schedule E (Parts I and II) and Schedule 1 line 5, with the Form 461 excess business loss screen",
@@ -37,7 +37,12 @@
       "f1040se-2025-part1",
       "i1040se-2025-part1",
       "f1040se-2026-part1",
-      "i1040se-2026-part1"
+      "i1040se-2026-part1",
+      "i8582-2024-recharacterization",
+      "i8582-2025-recharacterization",
+      "i8582-2026-recharacterization",
+      "p925-2024-recharacterization",
+      "p925-2025-recharacterization"
     ],
     "forms": [
       "Schedule E (Form 1040) lines 4, 21-26, 28-32 and 41",
@@ -75,6 +80,18 @@
         "default": 0,
         "assumption": "No rental real estate held directly (Schedule E Part I)",
         "description": "Schedule E lines 21 and 22 for the rental real estate held directly: the positive line 21 amounts less the losses Form 8582 allows (line 22)"
+      },
+      "rental_nonpassive_income": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No land rental or self-rental with net income",
+        "description": "Schedule E lines 21 and 22 for land rentals (less than 30% depreciable) and self-rentals with net income after the prior unallowed loss: recharacterized as nonpassive (Pub. 925)"
+      },
+      "rental_nonpassive_nii": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No recharacterized rental income that is net investment income",
+        "description": "The part of rental_nonpassive_income that is net investment income (land rentals, and self-rentals to a trade or business subject to the net investment income tax)"
       }
     },
     "params": {
@@ -103,7 +120,7 @@
     "steps": [
       {
         "name": "schedule_e_line26",
-        "expr": "k1_royalties + rental_royalty_income + rental_passive_reported",
+        "expr": "k1_royalties + rental_royalty_income + rental_nonpassive_income + rental_passive_reported",
         "line": "Schedule E lines 21-26: rental real estate and royalties held directly (line 22 as Form 8582 allows), and royalties from Schedule K-1 box 7",
         "authority": [
           "i1065sk1-2024",
@@ -117,7 +134,12 @@
           "f1040se-2025-part1",
           "i1040se-2025-part1",
           "f1040se-2026-part1",
-          "i1040se-2026-part1"
+          "i1040se-2026-part1",
+          "i8582-2024-recharacterization",
+          "i8582-2025-recharacterization",
+          "i8582-2026-recharacterization",
+          "p925-2024-recharacterization",
+          "p925-2025-recharacterization"
         ]
       },
       {
@@ -137,7 +159,7 @@
       },
       {
         "name": "schedule_e_nonpassive",
-        "expr": "k1_royalties + rental_royalty_income + k1_nonpassive_income if f461_business_losses <= f461_line15 else unsupported('Form 461 (the excess business loss limitation, section 461(l)) is not implemented, and the business losses could exceed the Form 461 line 15 threshold')",
+        "expr": "k1_royalties + rental_royalty_income + rental_nonpassive_income + k1_nonpassive_income if f461_business_losses <= f461_line15 else unsupported('Form 461 (the excess business loss limitation, section 461(l)) is not implemented, and the business losses could exceed the Form 461 line 15 threshold')",
         "line": "Schedule E lines 26 and 28 columns (i) and (k): the amounts that are not passive (royalties and nonpassive K-1 amounts)",
         "authority": [
           "i1065sk1-2024",
@@ -145,7 +167,12 @@
           "i1065sk1-2026",
           "f461-2024",
           "f461-2025",
-          "f461-2026"
+          "f461-2026",
+          "i8582-2024-recharacterization",
+          "i8582-2025-recharacterization",
+          "i8582-2026-recharacterization",
+          "p925-2024-recharacterization",
+          "p925-2025-recharacterization"
         ]
       }
     ],

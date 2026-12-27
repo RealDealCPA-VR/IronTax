@@ -4563,5 +4563,37 @@
       "If you have an unallowed rental real estate loss from a prior year that after completing Form 8582 you can include this year, include that loss on line 22.",
       "If you have amounts for which you are not at risk, use Form 6198 to determine the amount of your deductible loss."
     ]
+  },
+  {
+    "id": "i8582-2024-recharacterization",
+    "citation": "2024 Instructions for Form 8582",
+    "title": "Recharacterization of passive income: nondepreciable property and rentals to a nonpassive activity (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i8582-2024",
+    "locator": "Recharacterization of Passive Income",
+    "verification": "verified",
+    "excerpts": [
+      "Certain income from passive activities must be recharacterized and excluded from passive activity income. The amount of income recharacterized equals the net income from the sources given below.",
+      "• Rental of property if less than 30% of the unadjusted basis of the property is subject to depreciation.",
+      "• Rental of property to a nonpassive activity."
+    ]
+  },
+  {
+    "id": "p925-2024-recharacterization",
+    "citation": "Publication 925 (2024)",
+    "title": "Net income from land rentals and self-rentals is nonpassive (2024)",
+    "type": "publication",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-p925-2024",
+    "locator": "Recharacterization of Passive Income; Rental of Nondepreciable Property; Rental of Property to a Nonpassive Activity",
+    "verification": "verified",
+    "excerpts": [
+      "If the result is a net loss, treat the income and losses the same as any other income or losses from that type of passive activity (trade or business activity or rental activity). If the result is net income, don’t enter any of the income or losses from the activity or property on Form 8582 or its separate parts, as they are recharacterized as nonpassive. Instead, enter income or losses on the form and schedules you normally use.",
+      "If you have net passive income (including prior-year unallowed losses) from renting property in a rental activity, and less than 30% of the unadjusted basis of the property is subject to depreciation, you treat the net passive income as nonpassive income.",
+      "If you rent property to a trade or business activity in which you materially participated, net rental income from the property is treated as nonpassive income."
+    ]
   }
 ]

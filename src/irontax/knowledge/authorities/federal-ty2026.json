@@ -4163,5 +4163,21 @@
       "If you have an unallowed rental real estate loss from a prior year that after completing Form 8582 you can include this year, include that loss on line 22.",
       "If you have amounts for which you are not at risk, use Form 6198 to determine the amount of your deductible loss."
     ]
+  },
+  {
+    "id": "i8582-2026-recharacterization",
+    "citation": "2026 Instructions for Form 8582",
+    "title": "Recharacterization of passive income: nondepreciable property and rentals to a nonpassive activity (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i8582-2026",
+    "locator": "Recharacterization of Passive Income",
+    "verification": "verified",
+    "excerpts": [
+      "Certain income from passive activities must be recharacterized and excluded from passive activity income. The amount of income recharacterized equals the net income from the sources given below.",
+      "• Rental of property if less than 30% of the unadjusted basis of the property is subject to depreciation.",
+      "• Rental of property to a nonpassive activity."
+    ]
   }
 ]

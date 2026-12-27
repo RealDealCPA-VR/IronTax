@@ -88,9 +88,7 @@ def test_report_shows_schedule_e(kb):
 
 @pytest.mark.parametrize("kw, message", [
     ({"type": 3}, "vacation or short-term"),
-    ({"type": 5}, "land rental"),
-    ({"type": 7}, "self-rental"),
-    ({"type": 9}, "type is 1, 2, 4, 6 or 8"),
+    ({"type": 9}, "type is 1, 2, 4, 5, 6, 7 or 8"),
     ({"personal_use_days": 10}, "personal purposes"),
     ({"trade_or_business": True}, "qualified business income"),
     ({"all_at_risk": False}, "not at risk"),
@@ -103,3 +101,71 @@ def test_rental_answers_are_checked(kw, message):
     p = {k: v for k, v in house(**kw).items() if v is not None}
     with pytest.raises(ValueError, match=message):
         rentals.prepare([p], 2025)
+
+
+# ---- land rentals and self-rentals: recharacterized net income (TODO 13.16 part 2)
+def land(**kw):
+    p = {"description": "Farm land", "type": 5, "fair_rental_days": 365, "personal_use_days": 0, "rents": 12000,
+         "expenses": {"taxes": 2000}, "active_participation": True, "all_at_risk": True, "trade_or_business": False,
+         "less_than_30_percent_depreciable": True}
+    p.update(kw)
+    return p
+
+
+def shop(**kw):
+    p = {"description": "Building rented to my S corporation", "type": 7, "fair_rental_days": 365,
+         "personal_use_days": 0, "rents": 30000, "expenses": {"taxes": 4000, "depreciation": 6000},
+         "active_participation": True, "all_at_risk": True, "trade_or_business": False, "net_investment_income": False}
+    p.update(kw)
+    return p
+
+
+def niit_steps(wp):
+    return {t["step"]: Decimal(str(t["result"])) for t in wp.calculation["trace"] if t.get("step") in ("f8960_line8", "niit")}
+
+
+def test_land_net_income_is_nonpassive_investment_income(kb):
+    wp, v = run(kb, [land()], wages=250000)
+    row = wp.schedule_e["rows"][0]
+    assert row["nonpassive"] and row["line21"] == 10000 and "form_8582" not in wp.schedule_e
+    assert v["agi"] == 260000 and niit_steps(wp)["f8960_line8"] == 10000
+
+
+def test_land_with_mostly_depreciable_basis_stays_passive():
+    r = rentals.prepare([land(less_than_30_percent_depreciable=False)], 2025)
+    assert r["passive"][0]["income"] == 10000 and r["facts"]["rental_nonpassive_income"] == 0
+
+
+def test_land_loss_is_passive():
+    r = rentals.prepare([land(rents=1000)], 2025)
+    assert r["passive"][0]["loss"] == 1000 and r["facts"]["f8582_line1b"] == 1000
+
+
+def test_self_rental_income_is_nonpassive_and_can_be_outside_niit(kb):
+    wp, v = run(kb, [shop()], wages=250000)
+    assert v["agi"] == 270000 and niit_steps(wp)["f8960_line8"] == 0
+    wp, _ = run(kb, [shop(net_investment_income=True)], wages=250000)
+    assert niit_steps(wp) == {"f8960_line8": 20000, "niit": Decimal("760")}
+
+
+def test_self_rental_prior_loss_is_used_first(kb):
+    # 20,000 of net income less the 5,000 unallowed last year: 15,000 nonpassive, the 5,000 allowed on line 22.
+    wp, v = run(kb, [shop(prior_unallowed=5000)])
+    row = wp.schedule_e["rows"][0]
+    assert (row["line21"], row["line22"]) == (20000, -5000) and v["agi"] == 95000
+
+
+def test_self_rental_net_loss_with_prior_losses_stays_passive():
+    r = rentals.prepare([shop(prior_unallowed=25000)], 2025)
+    assert r["passive"][0]["income"] == 20000 and r["passive"][0]["prior"] == 25000
+
+
+@pytest.mark.parametrize("prop, message", [
+    (land(less_than_30_percent_depreciable=None), "less_than_30_percent_depreciable"),
+    (shop(net_investment_income=None), "net_investment_income"),
+    (house(net_investment_income=True), "net_investment_income is for type 7"),
+    (house(less_than_30_percent_depreciable=True), "less_than_30_percent_depreciable is for type 5"),
+])
+def test_land_and_self_rental_answers_are_checked(prop, message):
+    with pytest.raises(ValueError, match=message):
+        rentals.prepare([{k: v for k, v in prop.items() if v is not None}], 2025)

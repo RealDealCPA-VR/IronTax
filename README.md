@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-351%2F351-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-353%2F353-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -32,10 +32,10 @@ can't do something, it says so. It does not guess.
 |---|---|
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
-| Benchmark cases (expected values from outside the engine) | **351 / 351**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **615 / 615**, 0 unverified |
+| Benchmark cases (expected values from outside the engine) | **353 / 353**, false certification **0.0** |
+| Authority excerpts verified against stored sources | **620 / 620**, 0 unverified |
 | Official source snapshots, hash-checked | **384** |
-| Tests | **1,096** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **1,104** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -138,7 +138,7 @@ All three years include:
 * **S corporation K-1s (Form 1120-S) with Form 7203, 2024-2026:** give the case an `s_corporation_k1s` list. IronTax completes Form 7203 for each K-1. Distributions come out of stock basis before nondeductible expenses, and those before losses; a distribution over stock basis becomes a capital gain on Form 8949. Losses beyond stock basis run against your loan's debt basis, which a later year's net increase restores first; repaying a note with reduced basis is partly a capital gain. Part III allocates the allowed losses pro rata and carries the rest forward. Every box then follows the partnership path (passive activities share one Form 8582) with no self-employment tax. An officer who takes distributions with less in wages is flagged for a reasonable compensation review, citing the Form 1120-S instructions.
 * **C corporations (Form 1120), 2024-2026:** give the case `"return": "1120"` and the corporation's lines. IronTax runs only the corporate rules, issues and guards: total income, the charitable contribution limit (10% of taxable income, with the 5-year carryover and, for 2026, the new 1% floor), the dividends-received deduction at 50%, 65% and 100% with the section 246(b) taxable income limit from the Worksheet for Schedule C (lifted in a loss year), the NOL deduction with pre-2018 NOLs first and post-2017 NOLs held to 80%, the 21% tax on Schedule J, and the amount owed or overpaid. NOL and charitable carryovers come out for next year, and the firm's review policies read the corporation's balance due. Add a `distributions` list and IronTax figures current earnings and profits on the Form 5452 worksheet and splits each distribution the way Pub. 542 does: current E&P pro rata, accumulated E&P in date order, and the rest a nondividend distribution, with a Form 5452 table.
 * **Estates and trusts (Form 1041), 2024-2026:** give the case `"return": "1041"` and the entity type. IronTax figures distributable net income and the income distribution deduction on Schedule B (with the tax-exempt interest adjustment), the exemption for an estate, a simple or complex trust or a qualified disability trust, the tax on the compressed trust brackets with Schedule D Part V for qualified dividends and capital gains, and the 3.8% net investment income tax on undistributed income above the top bracket. The 2026 tables come from Rev. Proc. 2025-32, not the stale draft instructions.
-* **Rental properties and royalties on Schedule E:** list each rental house, apartment building or commercial unit with its rents and expenses. IronTax figures line 21 for each property and runs one Form 8582 across the rentals and any K-1s: the $25,000 special allowance with its phase-out, passive income absorbing passive losses, and prior-year losses coming back. Each property's allowed loss lands on line 22 and what's left is carried forward by property. Royalties count as net investment income.
+* **Rental properties and royalties on Schedule E:** list each rental house, apartment building or commercial unit with its rents and expenses. IronTax figures line 21 for each property and runs one Form 8582 across the rentals and any K-1s: the $25,000 special allowance with its phase-out, passive income absorbing passive losses, and prior-year losses coming back. Each property's allowed loss lands on line 22 and what's left is carried forward by property. Royalties count as net investment income. Rent a building to your own S corporation, or rent out bare land, and the net income is recharacterized as nonpassive the way Pub. 925 says, so it can't soak up other passive losses.
 * **Rebuild after a fire or storm, and pay tax only on what you didn't reinvest:** give a casualty property's replacement cost and IronTax postpones the gain the way Pub. 547 does. Only the unspent part of the insurance reaches Form 4684 and Schedule D, and the replacement property's reduced basis is shown.
 * **Condemnations and the section 1033 replacement election:** mark a business property sale as a condemnation and give what the replacement property cost. IronTax reports gain only up to the unspent award, carries the rest into the replacement property's basis, and limits section 1245 recapture the way Pub. 544's examples do.
 * **Ponzi-scheme theft losses and stolen collectibles:** IronTax figures the Revenue Procedure 2009-20 safe harbor on Form 4684 Section C (95% or 75% of the qualified investment, less recoveries), with no $100 floor or 10%-of-AGI cut. An insured gain on a stolen painting or coin collection is taxed as 28% collectibles gain.

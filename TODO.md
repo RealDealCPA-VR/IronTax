@@ -490,7 +490,11 @@ Global acceptance rules (apply to every task):
   same Form 8582 as the K-1s (Part IV with active participation, Part V without, prior unallowed losses in column
   (c)), line 22 the loss Form 8582 allows, lines 23a-26 to Schedule 1 line 5; royalties nonpassive and net investment
   income. Refused by name: types 3, 5 and 7, personal-use days (section 280A), a rental that is a QBI trade or
-  business, and a loss not all at risk. Still open: those, real estate professionals and the rest of this item.)
+  business, and a loss not all at risk. Part 2 done 2026-12-27: land with less than 30% of its basis depreciable
+  (type 5) and self-rentals (type 7) are recharacterized as Pub. 925 directs: net income after the prior unallowed
+  loss is nonpassive and stays off Form 8582 (land is net investment income; a self-rental asks), a net loss stays
+  passive. Still open: type 3, personal-use days, QBI rentals, Form 6198, real estate professionals and the rest of
+  this item.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -730,6 +734,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (land rentals and self-rentals, 13.16 part 2):** Pub. 925 and the Form 8582 instructions quoted
+  for 2024-2026. Two hand-worked cases.
+  Gate: 1,104 tests, bench 353/353 (77 source-proven, 276 hand-worked), 136 rules, 620 authorities, 384 snapshots.
 - **2026-12-27 (Schedule E Part I rentals and royalties, 13.16 part 1):** new module irontax.rentals; one Form 8582
   for K-1s and rentals; the coverage map updated. Three hand-worked cases in a new benchmark file.
   Gate: 1,096 tests, bench 351/351 (77 source-proven, 274 hand-worked), 136 rules, 615 authorities, 384 snapshots.

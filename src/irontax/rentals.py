@@ -3,9 +3,9 @@
 A property is a dict:
 
     description         line 1a (the address or a short name)
-    type                line 1b: 1 single family residence, 2 multi-family residence, 4 commercial, 6 royalties or
-                        8 other (rental real estate). 3 (vacation or short-term rental), 5 (land) and 7 (self-rental)
-                        are refused by name (TODO 13.16)
+    type                line 1b: 1 single family residence, 2 multi-family residence, 4 commercial, 5 land, 6
+                        royalties, 7 self-rental or 8 other (rental real estate). 3 (vacation or short-term rental) is
+                        refused by name (TODO 13.16)
     fair_rental_days    line 2, for rental real estate
     personal_use_days   line 2, for rental real estate; more than 0 is refused (the dwelling unit rules of section
                         280A, Pub. 527, are not figured)
@@ -19,13 +19,20 @@ A property is a dict:
     all_at_risk         asked for a loss: false (Form 6198) is refused
     trade_or_business   rental real estate: whether the rental is a trade or business for the qualified business
                         income deduction (section 199A); true is refused (TODO 13.16)
+    less_than_30_percent_depreciable  land (type 5): whether less than 30% of the property's unadjusted basis is
+                        subject to depreciation
+    net_investment_income  self-rental (type 7) with net income: false when the trade or business it is rented to is
+                        not subject to the net investment income tax (Form 8960 line 4b)
 
 Line 21 is line 3 or 4 less line 20. Royalties are not a passive activity (Instructions for Schedule E, line 22):
 their line 21 goes to line 26 as it is. Each rental real estate property is a passive activity (section 469),
 in Form 8582 Part IV with active participation and Part V without; rule fed.ind.form_8582 figures the loss
 allowed with the partnership and S corporation passive activities, and line 22 is the part of the property's loss
-(and prior unallowed loss) that Form 8582 allows. Real estate professionals and the at-risk rules (Form 6198) are
-refused by name.
+(and prior unallowed loss) that Form 8582 allows. Land with less than 30% of its basis depreciable (type 5) and
+property rented to a trade or business in which you materially participate (type 7, self-rental) are recharacterized
+(Pub. 925): when the year's line 21 less the prior unallowed loss is net income, it is nonpassive and stays off Form
+8582 (the prior loss is allowed on line 22); a net loss is passive like any rental. Real estate professionals and
+the at-risk rules (Form 6198) are refused by name.
 """
 from __future__ import annotations
 
@@ -36,8 +43,9 @@ EXPENSES = ("advertising", "auto_travel", "cleaning_maintenance", "commissions",
             "depreciation", "other")
 LINES = dict(zip(EXPENSES, range(5, 20)))
 KEYS = {"description", "type", "fair_rental_days", "personal_use_days", "rents", "expenses", "active_participation",
-        "prior_unallowed", "all_at_risk", "trade_or_business"}
-REAL_ESTATE = (1, 2, 4, 8)
+        "prior_unallowed", "all_at_risk", "trade_or_business", "less_than_30_percent_depreciable",
+        "net_investment_income"}
+REAL_ESTATE = (1, 2, 4, 5, 7, 8)
 TODO = "TODO 13.16"
 
 
@@ -59,7 +67,8 @@ def prepare(rentals: list, year: int) -> dict:
     if not isinstance(rentals, list) or not rentals:
         raise ValueError("rentals is a list of rental real estate and royalty properties (Schedule E Part I)")
     rows, passive = [], []
-    facts = {k: Decimal(0) for k in ("rental_royalty_income", "eic_ws1_royalty_rental_income",
+    facts = {k: Decimal(0) for k in ("rental_royalty_income", "rental_nonpassive_income", "rental_nonpassive_nii",
+                                     "eic_ws1_royalty_rental_income",
                                      "eic_ws1_royalty_rental_expenses", "f8582_line1a", "f8582_line1b",
                                      "f8582_line1c", "f8582_line2a", "f8582_line2b", "f8582_line2c")}
     for n, p in enumerate(rentals, 1):
@@ -67,11 +76,13 @@ def prepare(rentals: list, year: int) -> dict:
         if not isinstance(p, dict) or set(p) - KEYS:
             raise ValueError(f"{what}: keys are {sorted(KEYS)}")
         kind = p.get("type")
-        if kind in (3, 5, 7):
-            name = {3: "a vacation or short-term rental", 5: "a land rental", 7: "a self-rental"}[kind]
-            raise ValueError(f"{what}: {name} (type {kind}) is not supported ({TODO})")
+        if kind == 3:
+            raise ValueError(f"{what}: a vacation or short-term rental (type 3) is not supported ({TODO})")
         if kind not in REAL_ESTATE + (6,):
-            raise ValueError(f"{what}: type is 1, 2, 4, 6 or 8 (Schedule E line 1b)")
+            raise ValueError(f"{what}: type is 1, 2, 4, 5, 6, 7 or 8 (Schedule E line 1b)")
+        for key, only in (("less_than_30_percent_depreciable", 5), ("net_investment_income", 7)):
+            if key in p and kind != only:
+                raise ValueError(f"{what}: {key} is for type {only}")
         expenses = p.get("expenses") or {}
         if not isinstance(expenses, dict) or set(expenses) - set(EXPENSES):
             raise ValueError(f"{what}: expenses are {', '.join(EXPENSES)}")
@@ -108,6 +119,17 @@ def prepare(rentals: list, year: int) -> dict:
         prior = _d(p.get("prior_unallowed", 0), f"{what} prior_unallowed")
         if prior < 0:
             raise ValueError(f"{what}: prior_unallowed is a positive amount")
+        row.update(fair_rental_days=p["fair_rental_days"], personal_use_days=0, active_participation=active,
+                   prior_unallowed=prior)
+        if (kind == 7 or (kind == 5 and _flag(p, "less_than_30_percent_depreciable", what))) and line21 - prior > 0:
+            # Pub. 925: net income with the prior unallowed loss is nonpassive and stays off Form 8582
+            net = line21 - prior
+            facts["rental_nonpassive_income"] += net
+            if kind == 5 or _flag(p, "net_investment_income", what):
+                facts["rental_nonpassive_nii"] += net
+            row.update(nonpassive=True, line22=-prior, unallowed=Decimal(0))
+            rows.append(row)
+            continue
         part = "IV" if active else "V"
         act = {"partnership": None, "property": row["description"], "class": "rental_real_estate", "part": part,
                "income": max(Decimal(0), line21), "loss": max(Decimal(0), -line21), "prior": prior}
@@ -115,8 +137,7 @@ def prepare(rentals: list, year: int) -> dict:
         facts[f"f8582_line{line}a"] += act["income"]
         facts[f"f8582_line{line}b"] += act["loss"]
         facts[f"f8582_line{line}c"] += act["prior"]
-        row.update(fair_rental_days=p["fair_rental_days"], personal_use_days=0, active_participation=active,
-                   form_8582_part=part, prior_unallowed=prior)
+        row["form_8582_part"] = part
         passive.append(act)
         rows.append(row)
     return {"rows": rows, "passive": passive, "facts": facts}
@@ -132,7 +153,7 @@ def finish(prepared: dict, activities: list | None) -> dict:
     allocated = {a["property"]: a for a in activities if a.get("property") is not None}
     reported = Decimal(0)
     for row in rows:
-        if row["type"] == 6:
+        if row["type"] == 6 or row.get("nonpassive"):
             continue
         a = allocated[row["description"]]
         # Line 22: the loss allowed, this year's and a prior year's unallowed loss alike (Instructions for
