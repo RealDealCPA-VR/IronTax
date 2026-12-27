@@ -455,8 +455,11 @@ Global acceptance rules (apply to every task):
   capped by the limit, Pub. 463; the depreciation before this year as stated) and listed property on ADS sold (it
   raised a KeyError after part 6: the half-year now applies and the prior depreciation is figured). Part 10 done
   2026-12-27: the deferred gain of depreciated property in the later related-party year takes the recapture a sale
-  would have had (section 1245 and unrecaptured section 1250 gain), less what the exchange year reported. Still open:
-  multi-asset exchanges (Regulations section 1.1031(j)-1))
+  would have had (section 1245 and unrecaptured section 1250 gain), less what the exchange year reported. Part 11 done
+  2026-12-27: multi-asset exchanges (Regulations section 1.1031(j)-1, stored from govinfo): since 2018 only real
+  property is like kind, so the real property received is one exchange group and money and other property received
+  are the residual group; each property received gets its basis (line 25 allocated by FMV; other property its FMV).
+  Item 13.15's open pieces are now the casualty ones listed for parts 1-2 above.)
 - [ ] 13.16 What 13.3 and 13.4 refuse by name: Schedule E Part I rentals held directly, real estate professionals,
   Form 8582 Part IX (a passive section 1231 amount alongside passive losses), commercial revitalization deductions,
   Form 6198 for amounts other than partnership box 1, Part III, and for S corporation shareholders, partnership
@@ -703,6 +706,10 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (multi-asset exchanges, 13.15 part 11):** Regulations section 1.1031(j)-1 stored (the first
+  regulation in the corpus, type regulation_final). One hand-worked case.
+  Gate: 1,028 tests (the full run of 1,023 and the 5 part 11 tests run on their own after the full run, a missed
+  append), bench 340/340 (77 source-proven, 263 hand-worked), 135 rules, 579 authorities, 380 snapshots.
 - **2026-12-27 (depreciated property in a later related-party year, 13.15 part 10):** recapture as if the exchange
   had been a sale, net of the exchange year's line 21 and unrecaptured section 1250 gain. One hand-worked case.
   Gate: 1,023 tests, bench 339/339 (77 source-proven, 262 hand-worked), 135 rules, 578 authorities, 379 snapshots.

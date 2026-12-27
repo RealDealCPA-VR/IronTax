@@ -108,3 +108,33 @@ def test_depreciated_deferred_gain_needs_the_exchange_year_figures():
         form8824.prepare([{**BUILDING, "deferred_gain": 250000}], 2025)
     with pytest.raises(ValueError, match="business property"):
         form8824.prepare([{**BUILDING, "property_use": "investment"}], 2025)
+
+
+# ---- several properties received (TODO 13.15 part 11, Regulations section 1.1031(j)-1)
+MULTI = {"description": "Building for two buildings and equipment", "real_property": True, "property_use": "investment",
+         "related_party": False, "date_acquired": "2015-01-01", "date_transferred": "2025-03-01",
+         "date_identified": "2025-03-20", "date_received": "2025-05-01", "adjusted_basis": 300000,
+         "received_properties": [{"description": "Building A", "fmv": 300000, "like_kind": True},
+                                 {"description": "Building B", "fmv": 200000, "like_kind": True},
+                                 {"description": "Furniture", "fmv": 20000, "like_kind": False}],
+         "cash_received": 10000}
+
+
+def test_several_properties_received_get_their_bases():
+    r = form8824.prepare([MULTI], 2025)
+    line, bases = r["rows"][0]["lines"], r["rows"][0]["received_bases"]
+    # Line 15: 10,000 cash + 20,000 furniture = 30,000; line 17 530,000; line 19 230,000; line 20 30,000 recognized.
+    # Line 25: 300,000 + 30,000 - 30,000 = 300,000, allocated 3:2 between the buildings; the furniture takes its FMV.
+    assert (line[15], line[20], line[25]) == (30000, 30000, 300000)
+    assert [b["basis"] for b in bases] == [Decimal("180000.00"), Decimal("120000.00"), Decimal("20000")]
+
+
+@pytest.mark.parametrize("bad, message", [
+    ({"like_kind_received_fmv": 1}, "not both"),
+    ({"received_properties": [{"description": "x", "fmv": 1, "like_kind": False}]}, "this is a sale"),
+    ({"received_properties": [{"description": "x", "fmv": 1}]}, "like_kind"),
+    ({"received_properties": []}, "is a list"),
+])
+def test_received_properties_are_checked(bad, message):
+    with pytest.raises(ValueError, match=message):
+        form8824.prepare([{**MULTI, **bad}], 2025)

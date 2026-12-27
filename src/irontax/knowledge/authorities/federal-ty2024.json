@@ -4334,5 +4334,21 @@
       "If you dispose of the vehicle in years 2 through 5 and the half-year convention applies, then the full year’s depreciation amount must be divided by 2.",
       "If the car is subject to the Depreciation Limits, discussed earlier, reduce (but don’t increase) the computed depreciation to this amount."
     ]
+  },
+  {
+    "id": "reg-1.1031j-1",
+    "citation": "26 CFR 1.1031(j)-1(b)(2), (c)",
+    "title": "Exchanges of multiple properties: exchange groups, the residual group and the basis of properties received",
+    "type": "regulation_final",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol13/pdf/CFR-2024-title26-vol13-sec1-1031j-1.pdf",
+    "source_id": "cfr-26-1.1031j-1-2024",
+    "locator": "Section 1.1031(j)-1(b)(2)(i), (c)",
+    "verification": "verified",
+    "notes": "Quoted from the Code of Federal Regulations, April 1, 2024 edition (govinfo). Since 2018 only real property is like kind, so an exchange has one exchange group of real property; money and other property received form the residual group.",
+    "excerpts": [
+      "Each exchange group consists of the properties transferred and received in the exchange, all of which are of a like kind or like class.",
+      "The resulting aggregate basis of each exchange group is allocated proportionately to each property received in the exchange group in accordance with its fair market value.",
+      "The basis of each property received within the residual group (other than money) is equal to its fair market value."
+    ]
   }
 ]

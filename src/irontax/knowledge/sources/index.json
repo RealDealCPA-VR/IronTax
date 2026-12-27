@@ -4591,5 +4591,17 @@
   "text_sha256": "8b17b124a264b44d52691f4623c1b75b692fc9ec8a2ddd7ce3068c40bdc97f55",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "IRS"
+ },
+ {
+  "id": "cfr-26-1.1031j-1-2024",
+  "title": "26 CFR 1.1031(j)-1, Exchanges of multiple properties (April 1, 2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol13/pdf/CFR-2024-title26-vol13-sec1-1031j-1.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "e1b59b8d8e62ecf70104e5fb495f3d55934ec804716ab74985356ba70b41aa75",
+  "original_bytes": 289818,
+  "file": "cfr-26-1.1031j-1-2024.txt",
+  "text_sha256": "56b0e4885f4237115181859a6d02c0d70471f0ca04c76211c31919191e0ed440",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

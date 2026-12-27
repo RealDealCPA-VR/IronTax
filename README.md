@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-339%2F339-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-340%2F340-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -32,10 +32,10 @@ can't do something, it says so. It does not guess.
 |---|---|
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
-| Benchmark cases (expected values from outside the engine) | **339 / 339**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **578 / 578**, 0 unverified |
-| Official source snapshots, hash-checked | **379** |
-| Tests | **1,023** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Benchmark cases (expected values from outside the engine) | **340 / 340**, false certification **0.0** |
+| Authority excerpts verified against stored sources | **579 / 579**, 0 unverified |
+| Official source snapshots, hash-checked | **380** |
+| Tests | **1,028** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -138,6 +138,7 @@ All three years include:
 * **S corporation K-1s (Form 1120-S) with Form 7203, 2024-2026:** give the case an `s_corporation_k1s` list. IronTax completes Form 7203 for each K-1. Distributions come out of stock basis before nondeductible expenses, and those before losses; a distribution over stock basis becomes a capital gain on Form 8949. Losses beyond stock basis run against your loan's debt basis, which a later year's net increase restores first; repaying a note with reduced basis is partly a capital gain. Part III allocates the allowed losses pro rata and carries the rest forward. Every box then follows the partnership path (passive activities share one Form 8582) with no self-employment tax. An officer who takes distributions with less in wages is flagged for a reasonable compensation review, citing the Form 1120-S instructions.
 * **C corporations (Form 1120), 2024-2026:** give the case `"return": "1120"` and the corporation's lines. IronTax runs only the corporate rules, issues and guards: total income, the charitable contribution limit (10% of taxable income, with the 5-year carryover and, for 2026, the new 1% floor), the dividends-received deduction at 50%, 65% and 100% with the section 246(b) taxable income limit from the Worksheet for Schedule C (lifted in a loss year), the NOL deduction with pre-2018 NOLs first and post-2017 NOLs held to 80%, the 21% tax on Schedule J, and the amount owed or overpaid. NOL and charitable carryovers come out for next year, and the firm's review policies read the corporation's balance due. Add a `distributions` list and IronTax figures current earnings and profits on the Form 5452 worksheet and splits each distribution the way Pub. 542 does: current E&P pro rata, accumulated E&P in date order, and the rest a nondividend distribution, with a Form 5452 table.
 * **Estates and trusts (Form 1041), 2024-2026:** give the case `"return": "1041"` and the entity type. IronTax figures distributable net income and the income distribution deduction on Schedule B (with the tax-exempt interest adjustment), the exemption for an estate, a simple or complex trust or a qualified disability trust, the tax on the compressed trust brackets with Schedule D Part V for qualified dividends and capital gains, and the 3.8% net investment income tax on undistributed income above the top bracket. The 2026 tables come from Rev. Proc. 2025-32, not the stale draft instructions.
+* **Multi-property exchanges:** swap one building for two buildings plus furniture and IronTax applies Regulations section 1.1031(j)-1. The furniture and cash are boot, and each property you receive gets its own basis.
 * **Selling a business car:** the year-of-sale depreciation is cut by the convention and then capped by the luxury-auto limit, as Pub. 463 directs. Listed property on the alternative system is sold the same way.
 * **Section 1250 recapture for any recovery period:** when you sell a farm building or land improvement, IronTax compares the depreciation taken with straight line, under either the half-year or the mid-quarter convention, and figures straight line the way Pub. 946 chapter 4 describes. The excess is ordinary income on Form 4797.
 * **Selling goodwill and other intangibles, and related-party follow-ups:** a section 197 intangible you sell has its amortization recaptured as ordinary income, and the rest of the gain is section 1231. A loss the law disallows is refused, never guessed. If a related party sells exchanged property within two years, the gain you deferred is reported as a sale in the year they sell it, with the depreciation recapture that sale would have carried.

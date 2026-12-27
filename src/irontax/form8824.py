@@ -23,6 +23,11 @@ An exchange is a dict (Form 8824 line numbers in brackets):
     adjusted_basis              of the like-kind property given up [18]
     like_kind_received_fmv      FMV of the like-kind property received [16]
     cash_received               cash and FMV of other (non-like-kind) property received [15] (0)
+    received_properties         instead of like_kind_received_fmv, each property received: {"description", "fmv",
+                                "like_kind" (true for real property like kind to the property given up)}; the FMV
+                                of other property is added to cash_received (then cash only), and each property's
+                                basis is returned in "received_bases" (Regulations section 1.1031(j)-1(c): line 25
+                                allocated over the like-kind properties by FMV; other property takes its FMV)
     liabilities_relieved        liabilities the other party assumed [15] (0)
     liabilities_assumed         liabilities you assumed [18] (0)
     cash_paid                   cash you paid [18] (0)
@@ -125,7 +130,12 @@ def prepare(exchanges: list[dict], year: int) -> dict:
             "cash_received", "liabilities_relieved", "liabilities_assumed", "cash_paid", "exchange_expenses",
             "section_1245_depreciation")}
         basis = _d(x.get("adjusted_basis"), f"{what} adjusted_basis")
-        received_fmv = _d(x.get("like_kind_received_fmv"), f"{what} like_kind_received_fmv")
+        props = _received(x, what)
+        if props:
+            received_fmv = sum((q["fmv"] for q in props if q["like_kind"]), ZERO)
+            a["cash_received"] += sum((q["fmv"] for q in props if not q["like_kind"]), ZERO)
+        else:
+            received_fmv = _d(x.get("like_kind_received_fmv"), f"{what} like_kind_received_fmv")
         if use == "business":
             if "depreciation" not in x:
                 raise ValueError(f"{what}: give depreciation (the section 1250 depreciation allowed or allowable on "
@@ -156,6 +166,8 @@ def prepare(exchanges: list[dict], year: int) -> dict:
         line[25] = line[18] + line[23] - line[15]
         row = {"description": x.get("description", ""), "property_use": use, "term": term, "lines": line,
                "unrecaptured_1250": ZERO}
+        if props:
+            row["received_bases"] = _allocate(props, line[25])
         totals["f4797_ordinary"] += line[21]                     # Form 4797 line 16 (2026: 17)
         if use == "investment":
             row["to"] = "Schedule D line 4" if term == "short" else "Schedule D line 11"
@@ -179,6 +191,44 @@ def prepare(exchanges: list[dict], year: int) -> dict:
             totals["f8960_line5b"] -= line[21] + line[22]
         rows.append(row)
     return {"rows": rows, "facts": totals}
+
+
+def _received(x: dict, what: str) -> list:
+    props = x.get("received_properties")
+    if props is None:
+        return []
+    if "like_kind_received_fmv" in x:
+        raise ValueError(f"{what}: give like_kind_received_fmv or received_properties, not both")
+    if not isinstance(props, list) or not props:
+        raise ValueError(f"{what}: received_properties is a list of {{description, fmv, like_kind}}")
+    out = []
+    for n, q in enumerate(props, 1):
+        if not isinstance(q, dict) or set(q) - {"description", "fmv", "like_kind"} or \
+                not isinstance(q.get("like_kind"), bool):
+            raise ValueError(f"{what}: received property {n} takes description, fmv and like_kind (true or false)")
+        fmv = _d(q.get("fmv"), f"{what} received property {n} fmv")
+        if fmv < 0:
+            raise ValueError(f"{what}: received property {n} fmv is negative")
+        out.append({"description": q.get("description", ""), "fmv": fmv, "like_kind": q["like_kind"]})
+    if not any(q["like_kind"] for q in out):
+        raise ValueError(f"{what}: no like-kind property received; this is a sale, not a like-kind exchange")
+    return out
+
+
+def _allocate(props: list, basis: Decimal) -> list:
+    """Regulations section 1.1031(j)-1(c): the exchange group's basis to each like-kind property by FMV (the last takes
+    the rounding), and each other property received its FMV."""
+    like = [q for q in props if q["like_kind"]]
+    total = sum((q["fmv"] for q in like), ZERO)
+    out, left = [], basis
+    for q in props:
+        if not q["like_kind"]:
+            out.append({"description": q["description"], "basis": q["fmv"]})
+            continue
+        share = left if q is like[-1] else (basis * q["fmv"] / total).quantize(Decimal("0.01")) if total else ZERO
+        left -= share
+        out.append({"description": q["description"], "basis": share})
+    return out
 
 
 FOLLOWUP_KEYS = {"description", "related_party_disposition", "property_use", "date_acquired", "date_transferred",
