@@ -168,9 +168,19 @@ Global acceptance rules (apply to every task):
   `irs-pdf` final, which counts as released when its first lines name the draft's year. Each `irs-prior` document is
   probed for the year after the latest stored. Exit code 2 when anything needs review. Scheduling is the caller's
   (cron, Task Scheduler or CI; 11.8 covers the CI run and the dated report).)
-- [ ] 11.7 New-law watch: track IRS newsroom and Internal Revenue Bulletin releases (revenue procedures, notices,
+- [x] 11.7 New-law watch: track IRS newsroom and Internal Revenue Bulletin releases (revenue procedures, notices,
   inflation adjustments) and enacted public laws amending Title 26. Map each item to the rules and TODO items it may
   affect, and open a review entry
+  (Done 2026-12-27: `irontax newlaw [--bulletins N] [--year Y] [--report [DIR]]`, module `irontax.newlaw`.
+  - Bulletins: the latest bulletins on the Internal Revenue Bulletin index (irs.gov/irb), split into the items of
+    each one's "Highlights of this issue".
+  - Public laws: the laws the Office of the Law Revision Counsel's classification table for the session
+    (uscode.house.gov) lists against title 26, with the sections they amend, add or repeal.
+  - Mapping: each item's Code sections and forms are matched to the rules (cited statutes, "section N" in titles,
+    forms) and to open TODO items.
+  - Output: each item becomes a review entry with status open, written to `new-law-<date>.json` and `.md`. The weekly
+    workflow runs it too.
+  The IRS newsroom is not read: its releases point to the bulletin items and forms that carry the law.)
 - [x] 11.8 Watchdog report and alerts: a dated report under `knowledge/watch/` (what changed, which rules, authorities
   and benchmark cases are affected) and an optional scheduled run, for example in CI, that fails or opens an issue when
   a cited source has changed
@@ -922,6 +932,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (`irontax newlaw`, 11.7):** bulletin highlights and title 26 public laws mapped to rules and TODO items.
+  Gate: 1,402 tests, bench 416/416 (90 source-proven, 326 hand-worked), 166 rules, 770 authorities, 458 snapshots.
 - **2026-12-27 (watch report and weekly CI run, 11.8):** `irontax watch --report`, `.github/workflows/watch.yml`.
   Gate: 1,395 tests, bench 416/416 (90 source-proven, 326 hand-worked), 166 rules, 770 authorities, 458 snapshots.
 - **2026-12-27 (`irontax watch`, 11.6):** source re-fetch with impact, draft-to-final and next-year probes.

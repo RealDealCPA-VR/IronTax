@@ -1,6 +1,7 @@
 name: Source watch
 
-# Re-fetch every stored official source each Monday and look for newer IRS releases (TODO 11.6, 11.8).
+# Re-fetch every stored official source each Monday and look for newer IRS releases (TODO 11.6, 11.8), and list
+# the latest Internal Revenue Bulletin items and title 26 public laws for review (TODO 11.7).
 # The job fails when anything needs review, so GitHub notifies the maintainers; the dated report is kept as an
 # artifact. Nothing is ingested here: a human reviews the report and runs `irontax sources add` (CLAUDE.md rule 1).
 
@@ -31,6 +32,10 @@ jobs:
       - name: Watch
         id: watch
         run: python -m irontax watch --report watch-report
+
+      - name: New law
+        if: always()
+        run: python -m irontax newlaw --report watch-report || [ $? -eq 2 ]
 
       - name: Keep the report
         if: always()

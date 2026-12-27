@@ -336,6 +336,19 @@ def cmd_watch(args) -> int:
     return 2 if any(attention) else 0
 
 
+def cmd_newlaw(args) -> int:
+    from .knowledge import KnowledgeBase
+    from . import newlaw, watch
+    kb = KnowledgeBase.load()
+    todo = Path(args.todo).read_text(encoding="utf-8") if Path(args.todo).is_file() else ""
+    rep = newlaw.scan(kb, watch.fetch_url, todo, count=args.bulletins, year=args.year)
+    _out(rep, args.json, newlaw.render(rep))
+    if args.report is not None:
+        paths = newlaw.write_report(rep, args.report or kb.root / "watch")
+        print("wrote " + ", ".join(str(p) for p in paths), file=sys.stderr)
+    return 2 if rep["entries"] or rep["errors"] else 0
+
+
 def _load_wp(args) -> tuple[dict, Any]:
     """A work product dict from a JSON file, or from a client workspace; plus a save function."""
     if args.client:
@@ -524,6 +537,13 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--report", nargs="?", const="", metavar="DIR",
                     help="also write <date>.json and <date>.md (default directory: knowledge/watch/)")
     sp.add_argument("--cases", default="benchmarks/cases", help="benchmark cases, for --report")
+
+    sp = add("newlaw", cmd_newlaw, "new Internal Revenue Bulletin items and title 26 public laws, mapped to rules")
+    sp.add_argument("--bulletins", type=int, default=4, help="how many of the latest bulletins (default 4)")
+    sp.add_argument("--year", type=int, help="the session of Congress meeting in this year (default: this year)")
+    sp.add_argument("--todo", default="TODO.md", help="the TODO file whose open items are matched")
+    sp.add_argument("--report", nargs="?", const="", metavar="DIR",
+                    help="also write new-law-<date>.json and .md (default directory: knowledge/watch/)")
 
     sp = add("client", cmd_client, "client workspaces under clients/ (git-ignored; IRONTAX_KEY encrypts)")
     sp.add_argument("action", choices=["list", "init", "show", "keygen"], nargs="?", default="list")
