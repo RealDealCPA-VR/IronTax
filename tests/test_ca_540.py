@@ -6,7 +6,7 @@ import pytest
 from irontax.bench import ca_tax_table_benchmark
 from irontax.pipeline import resolve
 
-BASE = {"filing_status": "mfj", "ca_resident": True, "ca_line14_subtractions": 0, "ca_line16_additions": 0,
+BASE = {"filing_status": "mfj", "ca_resident": True, "ca_other_subtractions": 0, "ca_line16_additions": 0,
         "ca_amt": 0}
 
 
@@ -23,7 +23,7 @@ def test_every_published_tax_table_row(kb, year):
 
 
 def test_line_13_is_federal_agi_and_line_17_adds_the_schedule_ca_adjustments():
-    _, v, _ = _run(2025, wages=80000, taxable_interest=500, ca_line14_subtractions=300, ca_line16_additions=200)
+    _, v, _ = _run(2025, wages=80000, taxable_interest=500, ca_other_subtractions=300, ca_line16_additions=200)
     assert v["ca_line13"] == v["agi"] == 80500
     assert v["ca_line17"] == 80400
 
@@ -68,7 +68,7 @@ def test_behavioral_health_services_tax_and_total():
 def test_schedule_ca_amounts_and_schedule_p_must_be_stated():
     wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 50000, "ca_resident": True}})
     missing = set(wp.calculation["missing_facts"])
-    assert {"ca_line14_subtractions", "ca_line16_additions", "ca_amt"} <= missing
+    assert {"ca_other_subtractions", "ca_line16_additions", "ca_amt"} <= missing
 
 
 @pytest.mark.parametrize("facts, words", [
@@ -141,3 +141,11 @@ def v_tax_plus(extra):
 def test_applying_more_than_the_overpayment_is_refused():
     _, v, abstained = _run(2025, filing_status="single", wages=45000, ca_withholding=100, ca_applied_to_estimate=50)
     assert "ca_line115" not in v and "line 98" in abstained["ca_line115"]
+
+
+def test_taxable_social_security_is_subtracted_on_schedule_ca():
+    _, v, _ = _run(2025, filing_status="single", wages=40000, social_security_benefits=24000, ca_state_tax_refund=300,
+                   ca_unemployment_compensation=1000, ca_other_subtractions=50)
+    assert v["taxable_social_security"] > 0
+    assert v["ca_line14"] == v["taxable_social_security"] + 300 + 1000 + 50
+    assert v["ca_line17"] == v["agi"] - v["ca_line14"]

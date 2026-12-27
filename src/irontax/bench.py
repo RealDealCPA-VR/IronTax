@@ -107,7 +107,7 @@ def ca_tax_table_benchmark(kb: KnowledgeBase, year: int) -> dict:
     for lo, (hi, taxes) in sorted(rows.items()):
         ti = Decimal(lo) + Decimal(hi - lo) / 2
         for status, expected in zip(CA_TABLE_STATUSES, taxes):
-            facts = {"filing_status": status, "wages": ti + std[status], "ca_line14_subtractions": 0,
+            facts = {"filing_status": status, "wages": ti + std[status], "ca_other_subtractions": 0,
                      "ca_line16_additions": 0}
             got = evaluate(kb.registry, year, facts, ["ca_line31"]).values.get("ca_line31")
             if got != expected:

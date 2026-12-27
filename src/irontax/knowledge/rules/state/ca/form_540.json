@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California resident income tax (Form 540 lines 7-115)",
@@ -16,9 +16,10 @@
     ],
     "forms": [
       "California Form 540, lines 7-115",
-      "Nonrefundable Renter's Credit Qualification Record"
+      "Nonrefundable Renter's Credit Qualification Record",
+      "Schedule CA (540) Part I, column B lines 1, 6 and 7"
     ],
-    "notes": "Starts from federal AGI (Form 1040 line 11, rule fed.ind.agi) on line 13. Schedule CA (540) is not prepared: its Part I line 27 subtractions and additions (lines 14 and 16), Part II itemized deductions (line 18), the line 40-45 credits, the refundable credits on lines 74-77 (CalEITC, YCTC, FYTC, motion picture), use tax, the individual shared responsibility penalty, contributions, penalties and interest, Schedule P (540) alternative minimum tax (line 61) and line 63 other taxes are taken as stated. Line 31 uses the Tax Table at $100,000 or less (each $100 row valued at its centre, as the bench checks against every published row) and the Tax Rate Schedules above it. Line 32 applies the AGI Limitation Worksheet. Line 46 is the nonrefundable renter's credit when the filer answers the Qualification Record's other questions favorably: the California AGI test (question 2) and the amount by filing status (question 11) are figured. Lines 93-115 carry payments to the refund or the amount due. Refused: registered domestic partners (a pro forma federal AGI), a California filing status different from the federal one, a filer someone else can claim as a dependent (line 6), and forms FTB 3800 and FTB 3803.",
+    "notes": "Starts from federal AGI (Form 1040 line 11, rule fed.ind.agi) on line 13. Schedule CA (540) Part I column B takes taxable social security from the federal return (line 6, rule fed.ind.social_security) and the state income tax refund (line 1) and unemployment compensation (line 7) as stated; the rest of Schedule CA is not prepared: its other subtractions, its additions (line 16), Part II itemized deductions (line 18), the line 40-45 credits, the refundable credits on lines 74-77 (CalEITC, YCTC, FYTC, motion picture), use tax, the individual shared responsibility penalty, contributions, penalties and interest, Schedule P (540) alternative minimum tax (line 61) and line 63 other taxes are taken as stated. Line 31 uses the Tax Table at $100,000 or less (each $100 row valued at its centre, as the bench checks against every published row) and the Tax Rate Schedules above it. Line 32 applies the AGI Limitation Worksheet. Line 46 is the nonrefundable renter's credit when the filer answers the Qualification Record's other questions favorably: the California AGI test (question 2) and the amount by filing status (question 11) are figured. Lines 93-115 carry payments to the refund or the amount due. Refused: registered domestic partners (a pro forma federal AGI), a California filing status different from the federal one, a filer someone else can claim as a dependent (line 6), and forms FTB 3800 and FTB 3803.",
     "inputs": {
       "ca_resident": {
         "type": "bool",
@@ -38,13 +39,9 @@
         "assumption": "California filing status is the federal one",
         "description": "The California filing status differs from the federal filing status"
       },
-      "ca_line14_subtractions": {
-        "type": "money",
-        "description": "Form 540 line 14: Schedule CA (540) Part I line 27 column B subtractions, as figured (enter 0 if none); IronTax does not prepare Schedule CA"
-      },
       "ca_line16_additions": {
         "type": "money",
-        "description": "Form 540 line 16: Schedule CA (540) Part I line 27 column C additions, as figured (enter 0 if none); IronTax does not prepare Schedule CA"
+        "description": "Form 540 line 16: Schedule CA (540) Part I line 27 column C additions, as figured (enter 0 if none); IronTax does not figure column C"
       },
       "ca_itemized_deductions": {
         "type": "money",
@@ -163,6 +160,22 @@
         "default": 0,
         "assumption": "No estimated tax penalty",
         "description": "Form 540 line 113: underpayment of estimated tax (form FTB 5805 or 5805F), as figured"
+      },
+      "ca_other_subtractions": {
+        "type": "money",
+        "description": "Schedule CA (540) Part I column B subtractions other than lines 1, 6 and 7 (the state income tax refund, social security and unemployment compensation, which IronTax enters), as figured (enter 0 if none)"
+      },
+      "ca_state_tax_refund": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No state income tax refund in federal income",
+        "description": "Schedule CA (540) Part I line 1: state income tax refund included in federal income (Schedule 1 line 1)"
+      },
+      "ca_unemployment_compensation": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No unemployment compensation or paid family leave in federal income",
+        "description": "Schedule CA (540) Part I line 7: unemployment compensation (and paid family leave) included in federal income"
       }
     },
     "params": {
@@ -638,9 +651,15 @@
         "expr": "agi if ca_supported else 0"
       },
       {
+        "name": "ca_line14",
+        "line": "Form 540 line 14 (Schedule CA (540) Part I line 27, column B)",
+        "expr": "ca_state_tax_refund + taxable_social_security + ca_unemployment_compensation + ca_other_subtractions",
+        "note": "Column B line 1 (state refund), line 6 (taxable social security from Form 1040 line 6b) and line 7 (unemployment compensation), plus the other subtractions as stated."
+      },
+      {
         "name": "ca_line15",
         "line": "Form 540 line 15",
-        "expr": "ca_line13 - ca_line14_subtractions"
+        "expr": "ca_line13 - ca_line14"
       },
       {
         "name": "ca_line17",
@@ -803,6 +822,7 @@
     "outputs": [
       "ca_line11",
       "ca_line13",
+      "ca_line14",
       "ca_line17",
       "ca_line18",
       "ca_line19",

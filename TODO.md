@@ -850,6 +850,10 @@ Global acceptance rules (apply to every task):
   and refund or amount owed, as the line 111, 114 and 115 instructions order them. Still open from the list
   above: Schedule CA (540), Schedule P (540), the line 40-45 credits, CalEITC, YCTC and FYTC, form FTB 5805,
   registered domestic partners, dependent filers, FTB 3800 and 3803, and a different California filing status.
+  Part 3 done 2026-12-27: ca.ind.form_540 1.2.0 figures line 14 as Schedule CA (540) Part I column B line 1 (state
+  income tax refund, stated), line 6 (taxable social security from the federal return, rule fed.ind.social_security)
+  and line 7 (unemployment compensation, stated), plus the other subtractions (ca_other_subtractions, which replaces
+  ca_line14_subtractions). The rest of Schedule CA stays open.
 - [ ] 14.3 Multistate apportionment / credits for taxes paid to other states
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
@@ -1038,6 +1042,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Schedule CA social security subtraction, 14.2 part 3):** taxable social security off California AGI.
+  Gate: 1,496 tests pass; bench 432/432 (92 source-proven, 340 hand-worked); 170 rules, 805 authorities, 488 snapshots.
 - **2026-12-27 (California renter's credit, payments and refund, 14.2 part 2):** Form 540 lines 46 and 71-115.
   Gate: 1,495 tests pass; bench 431/431 (92 source-proven, 339 hand-worked), every 2024 and 2025 California Tax Table value matched; 170 rules, 805 authorities, 488 snapshots.
 - **2026-12-27 (California Form 540 from federal AGI, 3.8 and 14.2 part 1):** ca.ind.form_540; every 2024 and 2025 FTB Tax Table row reproduced.

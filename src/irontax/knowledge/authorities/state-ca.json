@@ -108,7 +108,7 @@
     "effective_from": "2024-01-01",
     "effective_to": "2024-12-31",
     "source_id": "ftb-540-booklet-2024-raw",
-    "locator": "Form 540, Side 1-3; instructions for lines 7-10, 18, 31, 32 46, 62 and 111-115; Nonrefundable Renter's Credit Qualification Record; Tax Rate Schedules",
+    "locator": "Form 540, Side 1-3; instructions for lines 7-10, 18, 31, 32 46, 62 and 111-115; Nonrefundable Renter's Credit Qualification Record; Tax Rate Schedules; Instructions for Schedule CA (540), Part I lines 1, 6, 7 and 27",
     "url": "https://www.ftb.ca.gov/forms/2024/2024-540-booklet.pdf",
     "excerpts": [
       "6 If someone can claim you (or your spouse/RDP) as a dependent, check the box here.",
@@ -157,7 +157,12 @@
       "100 Tax due. If line 95 is less than line 64, subtract line 95 from line 64",
       "If you do not have an amount on line 99, add the amount on line 94, line 96, line 100, and line 110, if any. Enter the result on line 111. If you have an amount on line 99 and the amount on line 110 is more than line 99, subtract line 99 from line 110 and enter the difference on line 111.",
       "Is there an amount on line 111? Yes Add line 111, line 112, and line 113. Enter the result on line 114.",
-      "• Less than line 99, subtract the sum of line 110, line 112, and line 113 from line 99 and enter the result on line 115. This is your refund amount. • More than line 99, subtract line 99 from the sum of line 110, line 112, and line 113 and enter the result on line 114."
+      "• Less than line 99, subtract the sum of line 110, line 112, and line 113 from line 99 and enter the result on line 115. This is your refund amount. • More than line 99, subtract line 99 from the sum of line 110, line 112, and line 113 and enter the result on line 114.",
+      "California excludes U.S. social security benefits or equivalent Tier 1 railroad retirement benefits from taxable income. Enter in column B the amount of taxable U.S. social security benefits or equivalent Tier 1 railroad retirement benefits shown on line 6b, column A.",
+      "California excludes unemployment compensation from taxable income. Enter on line 7, column B the amount of unemployment compensation shown in column A.",
+      "California does not tax the state income tax refund. Enter in column B the amount of state tax refund entered in column A.",
+      "Line 27, column B to Form 540, line 14. If column B is a negative number, transfer the amount as a positive number to Form 540, line 16.",
+      "Line 27, column C to Form 540, line 16. If column C is a negative number, transfer the amount as a positive number to Form 540, line 14."
     ],
     "notes": "The Tax Table rows are not quoted record by record: the bench reads every row of the stored booklet and checks the engine against it (irontax.bench.ca_tax_table_benchmark).",
     "verification": "verified"
@@ -171,7 +176,7 @@
     "effective_from": "2025-01-01",
     "effective_to": "2025-12-31",
     "source_id": "ftb-540-booklet-2025-raw",
-    "locator": "Form 540, Side 1-3; instructions for lines 7-10, 18, 31, 32 46, 62 and 111-115; Nonrefundable Renter's Credit Qualification Record; Tax Rate Schedules",
+    "locator": "Form 540, Side 1-3; instructions for lines 7-10, 18, 31, 32 46, 62 and 111-115; Nonrefundable Renter's Credit Qualification Record; Tax Rate Schedules; Instructions for Schedule CA (540), Part I lines 1, 6, 7 and 27",
     "url": "https://www.ftb.ca.gov/forms/2025/2025-540-booklet.pdf",
     "excerpts": [
       "6 If someone can claim you (or your spouse/RDP) as a dependent, check the box here.",
@@ -220,7 +225,12 @@
       "100 Tax due. If line 95 is less than line 64, subtract line 95 from line 64",
       "If you do not have an amount on line 99, add the amount on line 94, line 96, line 100, and line 110, if any. Enter the result on line 111. If you have an amount on line 99 and the amount on line 110 is more than line 99, subtract line 99 from line 110 and enter the difference on line 111.",
       "Is there an amount on line 111? Yes Add line 111, line 112, and line 113. Enter the result on line 114.",
-      "• Less than line 99, subtract the sum of line 110, line 112, and line 113 from line 99 and enter the result on line 115. This is your refund amount. • More than line 99, subtract line 99 from the sum of line 110, line 112, and line 113 and enter the result on line 114."
+      "• Less than line 99, subtract the sum of line 110, line 112, and line 113 from line 99 and enter the result on line 115. This is your refund amount. • More than line 99, subtract line 99 from the sum of line 110, line 112, and line 113 and enter the result on line 114.",
+      "California excludes U.S. social security benefits or equivalent Tier 1 railroad retirement benefits from taxable income. Enter in column B the amount of taxable U.S. social security benefits or equivalent Tier 1 railroad retirement benefits shown on line 6b, column A.",
+      "California excludes unemployment compensation from taxable income. Enter on line 7, column B the amount of unemployment compensation shown in column A.",
+      "California does not tax the state income tax refund. Enter in column B the amount of state tax refund entered in column A.",
+      "Line 27, column B to Form 540, line 14. If column B is a negative number, transfer the amount as a positive number to Form 540, line 16.",
+      "Line 27, column C to Form 540, line 16. If column C is a negative number, transfer the amount as a positive number to Form 540, line 14."
     ],
     "notes": "The Tax Table rows are not quoted record by record: the bench reads every row of the stored booklet and checks the engine against it (irontax.bench.ca_tax_table_benchmark).",
     "verification": "verified"
