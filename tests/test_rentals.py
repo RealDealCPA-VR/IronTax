@@ -244,3 +244,52 @@ def test_dwelling_unit_limits_are_refused_by_name(kw, message):
 def test_rental_and_royalty_income_raise_the_niit_issue(kb, props):
     wp, _ = run(kb, props, wages=250000)
     assert "fed.ind.niit" in [i["id"] for i in wp.issues]
+
+
+# ---- real estate professionals (TODO 13.16 part 4)
+def pro(**kw):
+    return house(**{"real_estate_professional": True, "net_investment_income": True, **kw})
+
+
+def test_real_estate_professional_loss_is_not_limited(kb):
+    # Line 21 = 18,000 - 73,000 = (55,000). Passive, MAGI 200,000 would allow none of it; a real estate
+    # professional who materially participated deducts all of it (line 22) and reports it on line 43.
+    big = {"mortgage_interest": 8000, "taxes": 3000, "insurance": 1000, "repairs": 2000, "depreciation": 59000}
+    wp, v = run(kb, [house(expenses=big)], wages=200000)
+    assert v["agi"] == 200000 and wp.schedule_e["rows"][0]["unallowed"] == 55000
+    wp, v = run(kb, [pro(expenses=big)], wages=200000)
+    row, t = wp.schedule_e["rows"][0], wp.schedule_e["totals"]
+    assert v["agi"] == 145000 and row["line22"] == -55000 and "form_8582" not in wp.schedule_e
+    assert (t["line25"], t["line26"], t["line43"]) == (-55000, -55000, -55000)
+    assert "; line 43 " in render_markdown(wp)
+
+
+def test_real_estate_professional_income_and_niit(kb):
+    wp, v = run(kb, [pro(rents=40000)], wages=250000)
+    assert v["agi"] == 267000 and niit_steps(wp) == {"f8960_line8": 17000, "niit": Decimal("646")}
+    wp, _ = run(kb, [pro(rents=40000, net_investment_income=False)], wages=250000)
+    assert niit_steps(wp)["f8960_line8"] == 0
+
+
+def test_real_estate_professional_loss_counts_in_the_form_461_screen():
+    r = rentals.prepare([pro()], 2025)
+    assert r["facts"]["rental_business_losses"] == 5000 and r["facts"]["rental_nonpassive_income"] == -5000
+
+
+def test_real_estate_professional_alongside_a_passive_rental(kb):
+    # The professional's 5,000 loss is nonpassive; the other house's 5,000 loss is passive and allowed (MAGI 75,000).
+    wp, v = run(kb, [pro(), house(description="9 Oak St")])
+    assert v["agi"] == 70000 and [r.get("form_8582_part") for r in wp.schedule_e["rows"]] == [None, "IV"]
+
+
+@pytest.mark.parametrize("prop, message", [
+    (pro(prior_unallowed=1000), "former passive activity"),
+    (pro(type=5), "real_estate_professional is for rental real estate"),
+    (house(real_estate_professional="yes"), "real_estate_professional true or false"),
+    (house(real_estate_professional=True), "net_investment_income true or false"),
+    (cabin(fair_rental_days=30, personal_use_days=20, real_estate_professional=True, net_investment_income=True),
+     "not used as a home"),
+])
+def test_real_estate_professional_answers_are_checked(prop, message):
+    with pytest.raises(ValueError, match=message):
+        rentals.prepare([prop], 2025)

@@ -22,7 +22,13 @@ A property is a dict:
     less_than_30_percent_depreciable  land (type 5): whether less than 30% of the property's unadjusted basis is
                         subject to depreciation
     net_investment_income  self-rental (type 7) with net income: false when the trade or business it is rented to is
-                        not subject to the net investment income tax (Form 8960 line 4b)
+                        not subject to the net investment income tax (Form 8960 line 4b); for a real estate
+                        professional's rental, false when its income or loss is derived in the ordinary course of a
+                        trade or business that is not a passive activity (Form 8960 line 4b)
+    real_estate_professional  rental real estate (type 1, 2, 4 or 8): true when you qualified as a real estate
+                        professional for the year (more than half of your personal services, and more than 750 hours,
+                        in real property trades or businesses in which you materially participated) and materially
+                        participated in this rental
 
 Line 21 is line 3 or 4 less line 20. Royalties are not a passive activity (Instructions for Schedule E, line 22):
 their line 21 goes to line 26 as it is. Each rental real estate property is a passive activity (section 469),
@@ -33,6 +39,11 @@ property rented to a trade or business in which you materially participate (type
 (Pub. 925): when the year's line 21 less the prior unallowed loss is net income, it is nonpassive and stays off Form
 8582 (the prior loss is allowed on line 22); a net loss is passive like any rental. Real estate professionals and
 the at-risk rules (Form 6198) are refused by name.
+
+A real estate professional's rental in which they materially participated is not a passive activity (Instructions
+for Schedule E; Pub. 925): line 21 is nonpassive income or loss, line 22 the whole loss, and line 43 the net of these
+rentals. A loss also counts in the Form 461 screen. A prior unallowed loss on such a rental (a former passive
+activity) is refused by name (TODO 13.16).
 
 A dwelling unit with personal-use days (Instructions for Schedule E, line 2; Pub. 527 chapter 5): each expense is
 multiplied by fair rental days / (fair rental days + personal-use days), to the cent. The unit is used as a home when
@@ -53,7 +64,7 @@ EXPENSES = ("advertising", "auto_travel", "cleaning_maintenance", "commissions",
 LINES = dict(zip(EXPENSES, range(5, 20)))
 KEYS = {"description", "type", "fair_rental_days", "personal_use_days", "rents", "expenses", "active_participation",
         "prior_unallowed", "all_at_risk", "trade_or_business", "less_than_30_percent_depreciable",
-        "net_investment_income"}
+        "net_investment_income", "real_estate_professional"}
 REAL_ESTATE = (1, 2, 4, 5, 7, 8)
 DWELLING = (1, 2, 8)
 CENT = Decimal("0.01")
@@ -73,12 +84,21 @@ def _flag(p: dict, key: str, what: str) -> bool:
     return p[key]
 
 
+def _professional(p: dict, kind, what: str) -> bool:
+    if "real_estate_professional" not in p:
+        return False
+    if _flag(p, "real_estate_professional", what) and kind not in (1, 2, 4, 8):
+        raise ValueError(f"{what}: real_estate_professional is for rental real estate of type 1, 2, 4 or 8")
+    return p["real_estate_professional"]
+
+
 def prepare(rentals: list, year: int) -> dict:
     """Lines 1-21 per property, the passive activities for Form 8582 and the facts for the Schedule E rule."""
     if not isinstance(rentals, list) or not rentals:
         raise ValueError("rentals is a list of rental real estate and royalty properties (Schedule E Part I)")
     rows, passive, not_reported = [], [], []
     facts = {k: Decimal(0) for k in ("rental_royalty_income", "rental_nonpassive_income", "rental_nonpassive_nii",
+                                     "rental_business_losses",
                                      "eic_ws1_royalty_rental_income",
                                      "eic_ws1_royalty_rental_expenses", "f8582_line1a", "f8582_line1b",
                                      "f8582_line1c", "f8582_line2a", "f8582_line2b", "f8582_line2c")}
@@ -91,9 +111,12 @@ def prepare(rentals: list, year: int) -> dict:
             raise ValueError(f"{what}: a vacation or short-term rental (type 3) is not supported ({TODO})")
         if kind not in REAL_ESTATE + (6,):
             raise ValueError(f"{what}: type is 1, 2, 4, 5, 6, 7 or 8 (Schedule E line 1b)")
-        for key, only in (("less_than_30_percent_depreciable", 5), ("net_investment_income", 7)):
-            if key in p and kind != only:
-                raise ValueError(f"{what}: {key} is for type {only}")
+        if "less_than_30_percent_depreciable" in p and kind != 5:
+            raise ValueError(f"{what}: less_than_30_percent_depreciable is for type 5")
+        professional = _professional(p, kind, what)
+        if "net_investment_income" in p and kind != 7 and not professional:
+            raise ValueError(f"{what}: net_investment_income is for type 7 (self-rental) or a real estate "
+                             f"professional's rental")
         expenses = p.get("expenses") or {}
         if not isinstance(expenses, dict) or set(expenses) - set(EXPENSES):
             raise ValueError(f"{what}: expenses are {', '.join(EXPENSES)}")
@@ -145,6 +168,8 @@ def prepare(rentals: list, year: int) -> dict:
             raise ValueError(f"{what}: prior_unallowed is a positive amount")
         if home:
             # Pub. 527: renting a dwelling unit used as a home is not a passive activity
+            if professional:
+                raise ValueError(f"{what}: real_estate_professional is for a rental not used as a home")
             if line21 < 0:
                 raise ValueError(f"{what}: a net loss on a dwelling unit used as a home (Pub. 527 Worksheet 5-1) is "
                                  f"not supported ({TODO})")
@@ -155,6 +180,19 @@ def prepare(rentals: list, year: int) -> dict:
             facts["rental_nonpassive_nii"] += line21
             row.update(fair_rental_days=rented, personal_use_days=personal, used_as_home=True, prior_unallowed=prior,
                        nonpassive=True, line22=Decimal(0), unallowed=Decimal(0))
+            rows.append(row)
+            continue
+        if professional:
+            # Instructions for Schedule E: not a passive activity; the whole of line 21 is reported
+            if prior:
+                raise ValueError(f"{what}: a prior unallowed loss on a real estate professional's rental (a former "
+                                 f"passive activity) is not supported ({TODO})")
+            facts["rental_nonpassive_income"] += line21
+            if _flag(p, "net_investment_income", what):
+                facts["rental_nonpassive_nii"] += line21
+            facts["rental_business_losses"] += max(Decimal(0), -line21)
+            row.update(fair_rental_days=rented, personal_use_days=personal, real_estate_professional=True,
+                       prior_unallowed=prior, nonpassive=True, line22=min(Decimal(0), line21), unallowed=Decimal(0))
             rows.append(row)
             continue
         active = _flag(p, "active_participation", what)
@@ -208,5 +246,8 @@ def finish(prepared: dict, activities: list | None) -> dict:
                           "line23d": sum((r["expenses"].get(18, Decimal(0)) for r in rows), Decimal(0)),
                           "line23e": sum((r["line20"] for r in rows), Decimal(0)),
                           "line24": line24, "line25": line25, "line26": line24 + line25}
+    if any(r.get("real_estate_professional") for r in rows):
+        prepared["totals"]["line43"] = sum((r["line21"] for r in rows if r.get("real_estate_professional")),
+                                           Decimal(0))
     prepared["rental_passive_reported"] = reported
     return prepared

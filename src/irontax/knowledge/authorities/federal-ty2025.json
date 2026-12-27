@@ -4360,5 +4360,50 @@
       "If you had a net profit from renting the dwelling unit for the year (that is, if your rental income is more than the total of your rental expenses, including depreciation), deduct all of your rental expenses.",
       "The expenses for personal use aren’t deductible as rental expenses."
     ]
+  },
+  {
+    "id": "i1040se-2025-reprofessional",
+    "citation": "2025 Instructions for Schedule E (Form 1040)",
+    "title": "Rental real estate of a real estate professional who materially participated is not passive (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1040se-2025",
+    "locator": "Passive Activity Loss Rules, Activities of real estate professionals",
+    "verification": "verified",
+    "excerpts": [
+      "If you were a real estate professional for 2025, any rental real estate activity in which you materially participated is not a passive activity.",
+      "You were a real estate professional for the year only if you met both of the following conditions. • More than half of the personal services you performed in trades or businesses during the year were performed in real property trades or businesses in which you materially participated. • You performed more than 750 hours of services during the year in real property trades or businesses in which you materially participated.",
+      "If you were a real estate professional for 2025, complete Schedule E, line 43."
+    ]
+  },
+  {
+    "id": "f1040se-2025-line43",
+    "citation": "2025 Schedule E (Form 1040)",
+    "title": "Schedule E line 43, reconciliation for real estate professionals (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f1040se-2025",
+    "locator": "Line 43",
+    "verification": "verified",
+    "excerpts": [
+      "Reconciliation for real estate professionals. If you were a real estate professional (see instructions), enter the net income or (loss) you reported anywhere on Form 1040, Form 1040-SR, or Form 1040-NR from all rental real estate activities in which you materially participated under the passive activity loss rules"
+    ]
+  },
+  {
+    "id": "p925-2025-reprofessional",
+    "citation": "Publication 925 (2025)",
+    "title": "Real estate professionals: rental real estate with material participation is nonpassive (2025)",
+    "type": "publication",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-p925-2025",
+    "locator": "Real Estate Professional",
+    "verification": "verified",
+    "excerpts": [
+      "Generally, rental activities are passive activities even if you materially participated in them. However, if you qualified as a real estate professional, rental real estate activities in which you materially participated aren’t passive activities.",
+      "If you qualified as a real estate professional for 2025, report income or losses from rental real estate activities in which you materially participated as nonpassive income or losses, and complete line 43 of Schedule E (Form 1040). If you also have an unallowed loss from these activities from an earlier year when you didn’t qualify, see Treatment of former passive activities under Passive Activities, earlier."
+    ]
   }
 ]

@@ -4197,5 +4197,35 @@
       "If you did use the unit as a home and rented the unit out for 15 or more days in 2026, you may not be able to deduct all your rental expenses. See Pub. 527 for more information.",
       "You must allocate your expenses based on the number of days of personal use to total use of the property."
     ]
+  },
+  {
+    "id": "i1040se-2026-reprofessional",
+    "citation": "2026 Instructions for Schedule E (Form 1040)",
+    "title": "Rental real estate of a real estate professional who materially participated is not passive (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040se-2026",
+    "locator": "Passive Activity Loss Rules, Activities of real estate professionals",
+    "verification": "verified",
+    "excerpts": [
+      "If you were a real estate professional for 2026, any rental real estate 4 activity in which you materially participated is not a passive activity.",
+      "You were a real estate professional for the year only if you met both of the following conditions. • More than half of the personal services you performed in trades or businesses during the year were performed in real property trades or businesses in which you materially participated. • You performed more than 750 hours of services during the year in real property trades or businesses in which you materially participated.",
+      "If you were a real estate professional for 2026, complete Schedule E, line 43."
+    ]
+  },
+  {
+    "id": "f1040se-2026-line43",
+    "citation": "2026 Schedule E (Form 1040)",
+    "title": "Schedule E line 43, reconciliation for real estate professionals (2026)",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f1040se-2026",
+    "locator": "Line 43",
+    "verification": "verified",
+    "excerpts": [
+      "Reconciliation for real estate professionals. If you were a real estate professional (see instructions), enter the net income or (loss) you reported anywhere on Form 1040, Form 1040-SR, or Form 1040-NR from all rental real estate activities in which you materially participated under the passive activity loss rules"
+    ]
   }
 ]

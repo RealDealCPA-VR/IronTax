@@ -947,7 +947,8 @@ def render_markdown(wp: WorkProduct) -> str:
                          f"{_fmt(r['unallowed']) if 'unallowed' in r else '-'} |")
         lines += ["", f"Lines 23a {_fmt(t['line23a'])}, 23b {_fmt(t['line23b'])}, 23c {_fmt(t['line23c'])}, 23d "
                       f"{_fmt(t['line23d'])}, 23e {_fmt(t['line23e'])}; line 24 {_fmt(t['line24'])}, line 25 "
-                      f"{_fmt(t['line25'])}, line 26 {_fmt(t['line26'])}."]
+                      f"{_fmt(t['line25'])}, line 26 {_fmt(t['line26'])}"
+                      + (f"; line 43 {_fmt(t['line43'])}." if "line43" in t else ".")]
     for r in wp.schedule_e.get("not_reported", []):
         lines += ["", f"Not on Schedule E: {r['description']} ({r['fair_rental_days']} days rented, "
                       f"{r['personal_use_days']} of personal use): {r['reason']}."]

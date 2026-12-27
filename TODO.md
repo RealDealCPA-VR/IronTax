@@ -495,9 +495,11 @@ Global acceptance rules (apply to every task):
   loss is nonpassive and stays off Form 8582 (land is net investment income; a self-rental asks), a net loss stays
   passive. Part 3 done 2026-12-27: dwelling units (types 1, 2 and 8) with personal-use days: expenses divided by
   days (to the cent); not used as a home, a passive rental; used as a home and rented under 15 days, left off Schedule
-  E; rented 15 days or more with net income, nonpassive net investment income. Still open: a net loss on a unit used
-  as a home (Pub. 527 Worksheet 5-1, refused by name), type 3, QBI rentals, Form 6198, real estate professionals and
-  the rest of this item.)
+  E; rented 15 days or more with net income, nonpassive net investment income. Part 4 done 2026-12-27: a real estate
+  professional's rental with material participation is nonpassive (line 22 the whole loss, line 43, the loss in the
+  Form 461 screen; net investment income asked). Still open: a net loss on a unit used as a home (Pub. 527 Worksheet
+  5-1), a former passive activity's prior loss, type 3, QBI rentals, Form 6198 and the rest of this item (all refused
+  by name).)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -737,6 +739,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (real estate professionals, 13.16 part 4):** the Schedule E instructions, line 43 and Pub. 925
+  quoted. One hand-worked case.
+  Gate: 1,130 tests, bench 356/356 (77 source-proven, 279 hand-worked), 136 rules, 633 authorities, 386 snapshots.
 - **2026-12-27 (vacation homes and personal-use days, 13.16 part 3):** Pub. 527 (2024, 2025) stored; the
   Schedule E line 2 instructions quoted for 2024-2026. Two hand-worked cases. Fixed: the NIIT issue now triggers
   on rental and royalty income (it listed only interest, dividends, K-1 and capital gain facts).

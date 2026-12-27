@@ -245,6 +245,45 @@
         "kind": "worked",
         "derivation": "2025 Instructions for Schedule E, line 2: 20 personal-use days is more than the greater of 14 or 10% of 30, so the unit was used as a home; rented 15 days or more. Expenses allocated 30/50: 1,200 + 1,800 = 3,000. Pub. 527 (2025): with a net profit every rental expense is deducted, and renting a dwelling unit used as a home is not a passive activity. Line 21 = 6,000 - 3,000 = 3,000. AGI = 253,000. Form 8960: rents are net investment income; NIIT = 3.8% x the smaller of 3,000 or 253,000 - 200,000 = 114."
       }
+    },
+    {
+      "id": "real-estate-professional-loss-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 200000
+      },
+      "rentals": [
+        {
+          "description": "12 Elm St",
+          "type": 1,
+          "fair_rental_days": 365,
+          "personal_use_days": 0,
+          "rents": 18000,
+          "expenses": {
+            "mortgage_interest": 8000,
+            "taxes": 3000,
+            "insurance": 1000,
+            "repairs": 2000,
+            "depreciation": 59000
+          },
+          "active_participation": true,
+          "all_at_risk": true,
+          "trade_or_business": false,
+          "real_estate_professional": true,
+          "net_investment_income": true
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 145000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Schedule E line 21 = 18,000 - (8,000 + 3,000 + 1,000 + 2,000 + 59,000) = (55,000). 2025 Instructions for Schedule E and Pub. 925 (2025): a real estate professional's rental real estate in which they materially participated is not a passive activity, so the loss is not limited by Form 8582 (which, at MAGI 200,000, would allow none of it) and is reported on line 43. Form 461 line 15 (313,000 single) is not reached. AGI = 200,000 - 55,000 = 145,000."
+      }
     }
   ]
 }
