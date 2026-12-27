@@ -312,7 +312,15 @@ Global acceptance rules (apply to every task):
   $75,000, none if the spouses lived together) and the losses allowed (line 11); Parts VI-VII allocate the allowed
   and unallowed losses by activity, and the report shows each partner's ending basis and every carryforward. The
   three Pub. 925 examples are source-proven cases. What is left is TODO 13.16)
-- [ ] 13.4 S corporations (Form 1120-S): shareholder basis and debt basis, distributions, reasonable compensation flag
+- [x] 13.4 S corporations (Form 1120-S): shareholder basis and debt basis, distributions, reasonable compensation flag
+  (done for 2024-2026 at the shareholder level: a case's `s_corporation_k1s` run through Form 7203 (Rev. December
+  2022): stock basis with distributions before nondeductible expenses before losses, a distribution over stock basis
+  as a capital gain on Form 8949, losses beyond stock basis against debt basis, debt basis restored by a net increase
+  first, a repayment of a formal note with reduced basis partly a capital gain, and Part III's pro rata allocation
+  with the rest carried forward. Boxes 1-9, 16A-D and 17V go to the return through the same passive (Form 8582) and
+  line placement as partnership K-1s, without self-employment tax. An officer who takes distributions and less in
+  wages is flagged for review (Instructions for Form 1120-S, lines 7 and 8). The K-1 guard now covers estate and
+  trust K-1s only (TODO 13.6), and what 13.4 refuses by name is in TODO 13.16)
 - [ ] 13.5 C corporations (Form 1120): 21% rate, dividends-received deduction, NOLs (80% limit), E&P
 - [ ] 13.6 Estates and trusts (Form 1041): DNI, distribution deduction, compressed brackets (Table 5 already snapshotted)
 - [ ] 13.7 Entity-level ↔ owner-level flow-through in one simulation
@@ -333,10 +341,13 @@ Global acceptance rules (apply to every task):
   sales (Form 6252 Part III) and exchanges (Form 8824 Part II), the pledge rule and section 453A interest, multi-asset
   exchanges and other property given up, dispositions of listed property, section 197 intangibles and partly personal
   assets, and the straight-line comparison for mid-quarter or 20-year section 1250 property
-- [ ] 13.16 What 13.3 refuses by name: Schedule E Part I rentals held directly, real estate professionals, Form 8582
-  Part IX (a passive box 10 amount alongside passive losses), commercial revitalization deductions, Form 6198 for
-  amounts other than box 1 and Part III, distributions in excess of basis (worksheet line 11b), the QBI or
-  self-employment loss of a K-1 whose losses are limited, and K-1 boxes other than 1-10, 14A, 18A-C, 19A and 20Z
+- [ ] 13.16 What 13.3 and 13.4 refuse by name: Schedule E Part I rentals held directly, real estate professionals,
+  Form 8582 Part IX (a passive section 1231 amount alongside passive losses), commercial revitalization deductions,
+  Form 6198 for amounts other than partnership box 1, Part III, and for S corporation shareholders, partnership
+  distributions in excess of basis (worksheet line 11b), the QBI or self-employment loss of a K-1 whose losses are
+  limited, more than one shareholder loan, open-account repayment gains (Form 4797), nondeductible expenses beyond
+  stock and debt basis, the Regulations section 1.1367-1(g) election, and K-1 boxes other than partnership 1-10, 14A,
+  18A-C, 19A and 20Z and S corporation 1-9, 16A-D and 17V
 
 ## Phase 14 — State and local
 
@@ -530,6 +541,12 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (S corporation K-1s, 13.4 done):** `s_corporation_k1s` run through Form 7203: stock basis,
+  distributions over basis to Form 8949, losses against debt basis, debt basis restoration and the gain on repaying
+  a reduced-basis note, and Part III's pro rata allocation and carryforward. The boxes share the partnership path
+  and Form 8582; an officer's distributions with less in wages are flagged for a reasonable compensation review.
+  The K-1 guard now covers estates and trusts (TODO 13.6), citing the Schedule K-1 (Form 1041) instructions.
+  276/276 benchmark cases; 694 tests pass.
 - **2026-12-26 (at-risk and passive limits, 13.3 done):** Form 6198 holds a K-1's box 1 to the simplified amount
   at risk and carries the rest forward; passive K-1 activities go through Form 8582 (modified AGI, the $25,000
   special allowance and its phase-out, the MFS rules, the losses allowed), with the allowed and unallowed loss

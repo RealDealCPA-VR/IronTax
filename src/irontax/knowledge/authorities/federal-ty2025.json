@@ -2715,5 +2715,110 @@
       "If the loss on line 5 is more than the amount on line 20, you must limit your deductible loss to the amount on line 20, subject to any other limitations."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i1120ssk-2025",
+    "citation": "Shareholder's Instructions for Schedule K-1 (Form 1120-S) (2025)",
+    "title": "Limits on losses, the basis limitation, and where each box goes (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1120ssk-2025",
+    "locator": "Limitations on Losses, Deductions, and Credits; Boxes 1-9; Box 16 codes A-D; Box 17 code V",
+    "excerpts": [
+      "These limitations and the order in which you must apply them are as follows: the basis limitations, the at-risk limitations, the passive activity limitations, and the excess business loss limitations.",
+      "Generally, the deduction for your share of aggregate losses and deductions reported on Schedule K-1 is limited to the basis of your stock and loans from you to the corporation.",
+      "Any losses and deductions not allowed this year because of the basis limit can be carried forward indefinitely and deducted in a later year subject to the basis limit for that year.",
+      "Report box 1 income (loss) from corporate trade or business activities in which you materially participated in column (i) or (k) of Schedule E (Form 1040), line 28.",
+      "If a loss is reported in box 1, follow the Instructions for Form 8582 to figure how much of the loss can be reported in column (g) of Schedule E (Form 1040), line 28.",
+      "Generally, the income (loss) reported in box 2 is a passive activity amount for all shareholders.",
+      "The amount in box 3 is a passive activity amount for all shareholders.",
+      "Report interest income on Form 1040 or 1040-SR, line 2b.",
+      "Report ordinary dividends on Form 1040 or 1040-SR, line 3b.",
+      "Report any qualified dividends on Form 1040 or 1040-SR, line 3a.",
+      "Report royalties on Schedule E (Form 1040), line 4.",
+      "report the net short-term capital gain (loss) on Schedule D (Form 1040), Capital Gains and Losses, line 5.",
+      "report the net long-term capital gain (loss) on Schedule D (Form 1040), line 12.",
+      "report collectibles gain or loss on line 4 of the 28% Rate Gain Worksheet",
+      "Report unrecaptured section 1250 gain from the sale or exchange of the corporation’s business assets on line 5.",
+      "If the amount is either (a) a loss that isn’t from a passive activity, or (b) a gain, report it in column (g) of Form 4797, Sales of Business Property, line 2",
+      "Individual shareholders include this amount on Form 1040 or 1040-SR, line 2a.",
+      "If these distributions exceed the basis of your stock, the excess is treated as capital gain from the sale or exchange of property and is reported on Form 8949 and Schedule D (Form 1040).",
+      "Code V. Section 199A information."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f7203-2025",
+    "citation": "Form 7203 (Rev. December 2022)",
+    "title": "S corporation shareholder stock and debt basis limitations (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f7203-current",
+    "locator": "Parts I-III",
+    "excerpts": [
+      "1 Stock basis at the beginning of the corporation’s tax year",
+      "6 Distributions (excluding dividend distributions)",
+      "Note: If line 6 is larger than line 5, subtract line 5 from line 6 and report the result as a capital gain on Form 8949 and Schedule D.",
+      "7 Stock basis after distributions. Subtract line 6 from line 5.",
+      "10 Stock basis before loss and deduction items. Subtract line 9 from line 7.",
+      "11 Allowable loss and deduction items. Enter the amount from line 47, column (c)",
+      "25 Divide line 24 by line 18",
+      "26 Nontaxable debt repayment. Multiply line 25 by line 19",
+      "29 Debt basis before losses and deductions. Subtract line 28 from line 27.",
+      "30 Allowable losses in excess of stock basis. Enter the amount from line 47, column (d)",
+      "34 Reportable gain. Subtract line 33 from line 32"
+    ],
+    "verification": "verified",
+    "notes": "The December 2022 revision is the current revision of Form 7203 and is used for 2024 through 2026."
+  },
+  {
+    "id": "i7203-2025",
+    "citation": "Instructions for Form 7203 (Rev. December 2022)",
+    "title": "Debt basis restoration, the pro rata allocation of losses, and gain on loan repayment (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i7203-current",
+    "locator": "Line 23; Line 34; Part III",
+    "excerpts": [
+      "if debt basis has been reduced, it can only be restored with a net increase.",
+      "If the net increase figured exceeds the total reduction in debt basis (line 16 minus line 21), then the restoration is limited to the amount needed to restore debt basis to the face of the loan.",
+      "When stock and debt basis is insufficient, and there is more than one type of loss or deduction item that reduces basis, the amounts allowed as a loss or deduction are allocated on a pro rata basis.",
+      "Loss and deductions in excess of basis are suspended and carried forward indefinitely and the character of the loss and deduction items is retained.",
+      "Debt evidenced by a formal note will result in capital gain, and should be reported on Form 8949 and Schedule D.",
+      "Any open account debt (including debt referenced in Regulations section 1.1367-2(a)(2)(ii)) will result in ordinary gain and should be reported on Form 4797, Sales of Business Property."
+    ],
+    "verification": "verified",
+    "notes": "The December 2022 revision is the current revision of the instructions and is used for 2024 through 2026."
+  },
+  {
+    "id": "i1120s-2025-officers",
+    "citation": "Instructions for Form 1120-S (2025), lines 7 and 8",
+    "title": "Reasonable compensation of corporate officers (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1120s-2025",
+    "locator": "Line 7. Compensation of Officers and Line 8. Salaries and Wages",
+    "excerpts": [
+      "Distributions and other payments by an S corporation to a corporate officer must be treated as wages to the extent the amounts are reasonable compensation for services rendered to the corporation."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1041sk1-2025",
+    "citation": "Instructions for Schedule K-1 (Form 1041) for a Beneficiary Filing Form 1040 or 1040-SR (2025)",
+    "title": "A beneficiary's share of estate or trust income, deductions and credits (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1041sk1-2025",
+    "locator": "Part III—Beneficiary's Share of Current Year Income, Deductions, Credits, and Other Items",
+    "excerpts": [
+      "The amounts shown in boxes 1 through 14 reflect your share of income, loss, deductions, credits, etc., from an estate or trust."
+    ],
+    "verification": "verified"
   }
 ]

@@ -115,7 +115,7 @@
           ]
         },
         {
-          "form": "Partnership K-1s (Form 1065): the partner's basis worksheet and the section 704(d) limit, the at-risk limit (Form 6198 Part II), passive activity losses (Form 8582), Schedule E Part II, royalties, Schedule SE line 2, box 20 code Z QBI, and the Form 461 screen",
+          "form": "Partnership K-1s (Form 1065) and S corporation K-1s (Form 1120-S): the partner's basis worksheet and section 704(d), the shareholder's stock and debt basis (Form 7203) with distributions over basis and loan repayments, the at-risk limit for partners (Form 6198 Part II), passive activity losses (Form 8582), Schedule E Part II, royalties, Schedule SE line 2, QBI, the Form 461 screen and a reasonable compensation flag for S corporation officers",
           "rules": [
             "fed.ind.schedule_e_partnerships",
             "fed.ind.form_8582",
@@ -125,7 +125,7 @@
       ],
       "guarded": [
         {
-          "form": "Flow-through income from S corporation, estate and trust K-1s (Schedule E Parts II and III)",
+          "form": "Flow-through income from estate and trust K-1s (Schedule E Part III)",
           "guards": [
             "fed.ind.guard.k1"
           ]
@@ -172,7 +172,7 @@
       ],
       "out_of_scope": [
         {
-          "form": "Schedule E Part I rentals, real estate professionals, Form 6198 Part III, and partnership K-1 items other than boxes 1-10, 14A, 18A-C, 19A and 20Z",
+          "form": "Schedule E Part I rentals, real estate professionals, Form 6198 Part III and at-risk limits for S corporation shareholders, and K-1 items other than those computed (partnership boxes 1-10, 14A, 18A-C, 19A and 20Z; S corporation boxes 1-9, 16A-D and 17V)",
           "todo": "13.16"
         },
         {
@@ -230,8 +230,8 @@
           "todo": "13.7"
         },
         {
-          "form": "S corporations (Form 1120-S)",
-          "todo": "13.4"
+          "form": "S corporation returns (Form 1120-S) at the entity level (the shareholder's K-1 is computed)",
+          "todo": "13.7"
         },
         {
           "form": "C corporations (Form 1120)",

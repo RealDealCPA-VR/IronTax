@@ -122,7 +122,7 @@ def test_the_k1_guard_now_names_other_flow_through_entities(kb):
     r = evaluate(kb.registry, 2025, {"filing_status": "single", "wages": 1000, "has_k1_income": True},
                  ["total_income"])
     fired = [g for g in r.guards_fired if g["rule"] == "fed.ind.guard.k1"]
-    assert fired and "S corporation" in fired[0]["provision"]
+    assert fired and "estates and trusts" in fired[0]["provision"] and "S corporation" not in fired[0]["provision"]
 
 
 @pytest.mark.parametrize("year, limit", [(2024, 305000), (2025, 313000), (2026, 256000)])
@@ -225,5 +225,5 @@ def test_the_report_shows_the_carryforwards(kb):
     wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 120000},
                   "partnership_k1s": [rental()]}, kb)
     text = render_markdown(wp)
-    assert "## Partnership K-1s (carried to next year)" in text and "Form 8582: line 3" in text
+    assert "## Schedule K-1s (carried to next year)" in text and "Form 8582: line 3" in text
     assert wp.to_dict()["schedule_k1"]["form_8582"]["activities"][0]["unallowed"] == 15000

@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from typing import Any
 
-from . import __version__, form4562, form4797, form6252, form8824, form8863, form8949, schedule_k1
+from . import __version__, form4562, form4797, form6252, form8824, form8863, form8949, schedule_k1, schedule_k1s
 from .compliance import (LABELS, Conclusion, apply_policies, classify, record_client_decisions, worst)
 from .engine import Evaluation, Fact, Result
 from .issues import alternatives_for, find_conflicts, spot_issues
@@ -99,8 +99,12 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                 model_facts[name] = value
     # Form 8949 from the case's sales, totaled into the Schedule D lines; a line also stated directly is a conflict.
     prepared, sale_conflicts = {}, []
-    if case.get("transactions"):
-        prepared = form8949.prepare(case["transactions"], year)
+    # S corporation K-1s first: Form 7203 sends distributions over stock basis and gains on loan repayments to
+    # Form 8949.
+    s_corps = schedule_k1s.prepare(case["s_corporation_k1s"], year) if case.get("s_corporation_k1s") else {}
+    sales = list(case.get("transactions") or []) + (s_corps.get("sales") or [])
+    if sales:
+        prepared = form8949.prepare(sales, year)
         for name, value in prepared["facts"].items():
             if name in facts:
                 sale_conflicts.append({"id": "transactions-and-schedule-d-lines", "facts": [name],
@@ -119,7 +123,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
             facts[name] = Fact(value, "computed", f"Form 8863 Part III from {len(students['rows'])} students")
     # Form 4562 from the case's assets; with the business's profit before depreciation, Schedule C net profit too.
     depreciation = _prepare_form_4562(case, year, kb, facts, sale_conflicts)
-    partners = _prepare_k1s(case, year, facts, sale_conflicts)
+    partners = _prepare_k1s(case, year, facts, sale_conflicts, s_corps)
     business_sales = _prepare_form_4797(case, year, kb, facts, sale_conflicts,
                                         disposed=(depreciation or {}).get("sales", []),
                                         k1=(partners or {}).get("facts"))
@@ -134,7 +138,9 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                       if business_sales.get("installments") else "")
                    + (f"; Form 8824 from {len(business_sales['exchanges']['rows'])} like-kind exchanges"
                       if business_sales.get("exchanges") else "")
-                   + (f"; Schedule K-1 (Form 1065) from {len(partners['rows'])} partnerships" if partners else "")})
+                   + (f"; Schedule K-1 (Form 1065) from {len(partners['rows'])} partnerships" if partners.get("rows") else "")
+                   + (f"; Schedule K-1 (Form 1120-S) from {len(partners['s_corporations'])} S corporations"
+                      if partners.get("s_corporations") else "")})
 
     # 2 ── issues
     issues = spot_issues(kb.issues, reg, facts, year)
@@ -225,6 +231,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
             summary[k] = result.values[k]
     policy_actions = apply_policies(kb.policies, summary)
     escalations = _escalations(missing, result, failed, conflicts, conclusions, authorities, policy_actions)
+    escalations += (partners or {}).get("flags", [])
 
     return WorkProduct(
         meta={"irontax_version": __version__, "tax_year": year, "jurisdiction": case.get("jurisdiction", "US"),
@@ -423,14 +430,21 @@ _K1_COMPUTED = ("k1_nonpassive_income", "k1_royalties", "k1_business_losses", "k
                 "f8582_line2c")
 
 
-def _prepare_k1s(case: dict, year: int, facts: dict, conflicts: list) -> dict:
-    """Schedule K-1 (Form 1065) from case["partnership_k1s"]: each K-1's basis limit (irontax.schedule_k1), then its
-    amounts as facts. A K-1 amount for a Form 1040 or Schedule D line is added to the stated line, which must leave it
-    out; the Form 4797 line 2 and Form 8960 line 5b amounts go on to Form 4797."""
-    if not case.get("partnership_k1s"):
+def _prepare_k1s(case: dict, year: int, facts: dict, conflicts: list, s_corps: dict | None = None) -> dict:
+    """Schedule K-1 (Form 1065) from case["partnership_k1s"] and Schedule K-1 (Form 1120-S) from
+    case["s_corporation_k1s"] (already through Form 7203 in ``s_corps``): each K-1's basis limit, then its amounts as
+    facts. A K-1 amount for a Form 1040 or Schedule D line is added to the stated line, which must leave it out; the
+    Form 4797 line 2 and Form 8960 line 5b amounts go on to Form 4797."""
+    if not case.get("partnership_k1s") and not s_corps:
         return {}
-    prepared = schedule_k1.prepare(case["partnership_k1s"], year)
-    ref = f"Schedule K-1 (Form 1065) from {len(prepared['rows'])} partnerships"
+    prepared = schedule_k1.prepare(case.get("partnership_k1s") or [], year,
+                                   s_corps["totals"] if s_corps else None)
+    prepared["s_corporations"] = (s_corps or {}).get("rows", [])
+    prepared["flags"] = (s_corps or {}).get("flags", [])
+    ref = " and ".join(x for x in (
+        f"Schedule K-1 (Form 1065) from {len(prepared['rows'])} partnerships" if prepared["rows"] else "",
+        f"Schedule K-1 (Form 1120-S) from {len(prepared['s_corporations'])} S corporations"
+        if prepared["s_corporations"] else "") if x)
     found = prepared["facts"]
     for name in _K1_ADDED:
         if found[name]:
@@ -456,7 +470,7 @@ def _prepare_k1s(case: dict, year: int, facts: dict, conflicts: list) -> dict:
             for key, name in (("w2_wages", "qbi_w2_wages"), ("ubia", "qbi_ubia"), ("sstb", "qbi_is_sstb")):
                 if key in qbi[0]:
                     value = qbi[0][key] if key == "sstb" else Decimal(str(qbi[0][key]))
-                    _computed(facts, conflicts, name, value, f"{ref}: box 20 code Z", "partnership-k1s-and-return-lines")
+                    _computed(facts, conflicts, name, value, f"{ref}: section 199A information", "partnership-k1s-and-return-lines")
     return prepared
 
 
@@ -468,6 +482,10 @@ def _k1_carryforwards(partners: dict) -> dict:
     out = {"partnerships": [{"partnership": r["partnership"], "ending_basis": r["ending_basis"],
                              "suspended_by_basis": {k: v for k, v in r["suspended"].items() if v},
                              "at_risk_carryforward": r["at_risk_carryforward"]} for r in partners["rows"]]}
+    if partners.get("s_corporations"):
+        out["s_corporations"] = [{"corporation": r["corporation"], "ending_stock_basis": r["ending_stock_basis"],
+                                  "ending_debt_basis": r["ending_debt_basis"], "suspended_by_basis": r["suspended"]}
+                                 for r in partners["s_corporations"]]
     if partners.get("form_8582"):
         f = partners["form_8582"]
         out["form_8582"] = {**{k: f[k] for k in ("line3", "line9", "line10", "line11")},
@@ -609,11 +627,19 @@ def render_markdown(wp: WorkProduct) -> str:
             lines.append(f"| {r['name']} | {r['credit'] or '-'} | {_fmt(r['expenses'])} | {_fmt(r['line30'])} | "
                          f"{_fmt(r['line31'])} | {r['note']} |")
     if wp.schedule_k1:
-        lines += ["", "## Partnership K-1s (carried to next year)", "",
-                  "| Partnership | Ending basis | Suspended by basis | At-risk carryforward |", "|---|---|---|---|"]
+        lines += ["", "## Schedule K-1s (carried to next year)"]
+        if wp.schedule_k1["partnerships"]:
+            lines += ["", "| Partnership | Ending basis | Suspended by basis | At-risk carryforward |", "|---|---|---|---|"]
         for r in wp.schedule_k1["partnerships"]:
             held = ", ".join(f"{k} {_fmt(v)}" for k, v in r["suspended_by_basis"].items()) or "-"
             lines.append(f"| {r['partnership']} | {_fmt(r['ending_basis'])} | {held} | {_fmt(r['at_risk_carryforward'])} |")
+        if wp.schedule_k1.get("s_corporations"):
+            lines += ["", "| S corporation | Ending stock basis | Ending debt basis | Suspended by basis (Form 7203 "
+                          "column (e)) |", "|---|---|---|---|"]
+            for r in wp.schedule_k1["s_corporations"]:
+                held = ", ".join(f"{k} {_fmt(v)}" for k, v in r["suspended_by_basis"].items()) or "-"
+                lines.append(f"| {r['corporation']} | {_fmt(r['ending_stock_basis'])} | {_fmt(r['ending_debt_basis'])} "
+                             f"| {held} |")
         f = wp.schedule_k1.get("form_8582")
         if f:
             lines += ["", f"Form 8582: line 3 {_fmt(f['line3'])}, line 9 {_fmt(f['line9'])}, line 10 {_fmt(f['line10'])}, "

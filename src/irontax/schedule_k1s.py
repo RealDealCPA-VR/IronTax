@@ -1,0 +1,213 @@
+"""Schedule K-1 (Form 1120-S): the shareholder's stock and debt basis (Form 7203) and where each box goes.
+
+A case's ``s_corporation_k1s`` is a list, one entry per K-1:
+
+    corporation              name (for the report)
+    beginning_stock_basis    Form 7203 line 1: stock basis at the beginning of the corporation's tax year (required)
+    contributions            line 2: capital contributions and stock acquired during the year
+    box1 ... box9            Schedule K-1 (Form 1120-S) boxes 1 (ordinary business income or loss), 2 (net rental
+                             real estate), 3 (other net rental), 4 (interest), 5a and 5b (dividends), 6 (royalties),
+                             7 (net short-term capital gain or loss), 8a (net long-term), 8b (collectibles 28%),
+                             8c (unrecaptured section 1250 gain), 9 (net section 1231 gain or loss)
+    box16a ... box16d        box 16 codes A (tax-exempt interest), B (other tax-exempt income), C (nondeductible
+                             expenses) and D (distributions)
+    loan                     a loan from the shareholder to the corporation (Form 7203 Part II, one debt):
+                             balance_begin (line 16), debt_basis_begin (line 21), advances (line 17),
+                             repayment (line 19), formal_note (true: a written note; false: an open account)
+    prior_suspended          losses and deductions carried over from earlier years for lack of basis (Form 7203
+                             Part III column (b)), under ordinary, rental_real_estate, other_rental, short_term,
+                             long_term and section_1231
+    prior_passive            unallowed passive losses from earlier years, as for partnership K-1s
+    qbi                      box 17 code V: {"amount", "w2_wages", "ubia", "sstb"}
+    wages_from_corporation   the shareholder's Form W-2 wages from this corporation (already in the return's
+                             wages; used only for the reasonable compensation flag)
+
+Asked only when they matter: material_participation (box 1 or box 9), trading_business, active_participation
+(box 2), all_at_risk (a loss allowed after the basis limit), officer_services (box 16 code D: you performed
+services for the corporation as an officer or employee), stock_held_over_one_year (a distribution in excess of
+stock basis) and note_held_over_one_year (a repayment of a formal note with reduced basis).
+
+Form 7203 (Rev. December 2022): stock basis is increased by income (Part I lines 3a-3k) and reduced by
+distributions (line 6), then nondeductible expenses (lines 8a-9), then losses and deductions (line 11); a
+distribution over stock basis is a capital gain on Form 8949 and Schedule D. Losses beyond stock basis reduce debt
+basis (line 30); a net increase restores reduced debt basis first (line 23); a repayment of a loan with reduced
+basis is partly gain (lines 25-26, 32-34), capital for a formal note. Part III allocates the allowed losses pro rata
+by class (columns (c) and (d)) and carries the rest forward (column (e)). The amounts then go to the return as the
+Shareholder's Instructions say, through the same at-risk, passive (Form 8582) and line placement as partnership
+K-1s (irontax.schedule_k1.place). S corporation income is not self-employment income.
+
+Reasonable compensation: when an officer receives distributions and less in wages, the work product flags it for
+review (Instructions for Form 1120-S, lines 7 and 8): it is not computed, because what is reasonable is a judgment.
+
+Not computed and refused by name: Form 6198 for S corporation shareholders, more than one loan, a gain on an
+open-account repayment (ordinary income on Form 4797), nondeductible expenses beyond stock and debt basis, the
+Regulations section 1.1367-1(g) election, and boxes 10-15, 17 (other than code V) and 16 codes E and F.
+"""
+from __future__ import annotations
+
+from decimal import Decimal
+
+from .schedule_k1 import MONEY as K1065_MONEY, _cents, _d, _flag, new_totals, place
+
+TODO = "TODO 13.16"
+MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8a", "box8b", "box8c", "box9",
+         "box16a", "box16b", "box16c", "box16d", "beginning_stock_basis", "contributions", "wages_from_corporation")
+BOOLS = ("material_participation", "trading_business", "active_participation", "all_at_risk", "officer_services",
+         "stock_held_over_one_year", "note_held_over_one_year")
+OTHER = ("corporation", "loan", "prior_suspended", "prior_passive", "qbi")
+LOAN_KEYS = ("balance_begin", "debt_basis_begin", "advances", "repayment", "formal_note")
+# Form 7203 Part III lines for the loss classes (the boxes that feed them use Schedule K-1 (Form 1120-S) numbers).
+BOXES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3", "short_term": "box7",
+         "long_term": "box8a", "section_1231": "box9"}
+# Schedule K-1 (Form 1120-S) box -> the Schedule K-1 (Form 1065) box with the same line on the return.
+AS_1065 = {"box1": "box1", "box2": "box2", "box3": "box3", "box4": "box5", "box5a": "box6a", "box5b": "box6b",
+           "box6": "box7", "box7": "box8", "box8a": "box9a", "box8b": "box9b", "box8c": "box9c", "box9": "box10",
+           "box16a": "box18a"}
+
+
+def _pro_rata(wanted: dict, limit: Decimal) -> dict:
+    """Allocate ``limit`` over ``wanted`` in proportion, rounded to cents, with the rounding on the largest."""
+    total = sum(wanted.values(), Decimal(0))
+    if total <= limit:
+        return dict(wanted)
+    out = {c: _cents(v * limit / total) for c, v in wanted.items()}
+    diff = limit - sum(out.values(), Decimal(0))
+    if diff:
+        out[max(out, key=lambda c: wanted[c])] += diff
+    return out
+
+
+def form_7203(k1: dict, what: str = "K-1") -> dict:
+    """Form 7203 Parts I-III for one S corporation K-1."""
+    a = {k: _d(k1.get(k, 0)) for k in MONEY}
+    for k in ("beginning_stock_basis", "contributions", "box4", "box5a", "box5b", "box6", "box16a", "box16b",
+              "box16c", "box16d", "wages_from_corporation"):
+        if a[k] < 0:
+            raise ValueError(f"{what}: {k} can't be negative")
+    prior = {k: _d(v) for k, v in (k1.get("prior_suspended") or {}).items()}
+    for k, v in prior.items():
+        if k not in BOXES or v < 0:
+            raise ValueError(f"{what}: prior_suspended {k} must be one of {', '.join(BOXES)}, as a positive amount")
+    loan = k1.get("loan") or {}
+    if not isinstance(loan, dict):
+        raise ValueError(f"{what}: loan must be one loan; more than one is not supported ({TODO})")
+    for k in loan:
+        if k not in LOAN_KEYS:
+            raise ValueError(f"{what}: loan {k} is not supported ({TODO})")
+    # Part I, lines 1-10.
+    line3 = {"3a": max(Decimal(0), a["box1"]), "3b": max(Decimal(0), a["box2"]), "3c": max(Decimal(0), a["box3"]),
+             "3d": a["box4"], "3e": a["box5a"], "3f": a["box6"],
+             "3g": max(Decimal(0), a["box7"]) + max(Decimal(0), a["box8a"]), "3h": max(Decimal(0), a["box9"]),
+             "3k": a["box16a"] + a["box16b"]}
+    line4 = sum(line3.values(), Decimal(0))
+    line5 = a["beginning_stock_basis"] + a["contributions"] + line4
+    line6 = a["box16d"]
+    excess_distribution = max(Decimal(0), line6 - line5)
+    line7 = max(Decimal(0), line5 - line6)
+    line9 = a["box16c"]
+    line10 = max(Decimal(0), line7 - line9)
+    nondeductible_excess = max(Decimal(0), line9 - line7)
+    # Part III columns (a) and (b).
+    col_a = {c: max(Decimal(0), -a[box]) for c, box in BOXES.items()}
+    col_b = {c: prior.get(c, Decimal(0)) for c in BOXES}
+    wanted = {c: col_a[c] + col_b[c] for c in BOXES}
+    # Part II, lines 16-29 (one debt).
+    line16 = _d(loan.get("balance_begin", 0))
+    line17 = _d(loan.get("advances", 0))
+    line18 = line16 + line17
+    line19 = _d(loan.get("repayment", 0))
+    line21 = _d(loan.get("debt_basis_begin", loan.get("balance_begin", 0)))
+    if min(line16, line17, line19, line21) < 0 or line21 > line16 or line19 > line18:
+        raise ValueError(f"{what}: the loan amounts must be zero or more, debt_basis_begin at most balance_begin, "
+                         "and the repayment at most the balance plus advances")
+    net_increase = line4 - line6 - line9 - sum(col_a.values(), Decimal(0)) - sum(col_b.values(), Decimal(0))
+    line23 = min(max(Decimal(0), net_increase), line16 - line21)
+    line24 = line21 + line17 + line23
+    line26 = min(line24, _cents(line24 / line18 * line19)) if line18 else Decimal(0)
+    line27 = line24 - line26
+    if nondeductible_excess > line27:
+        raise ValueError(f"{what}: nondeductible expenses exceed stock and debt basis; this is not supported ({TODO})")
+    line28 = nondeductible_excess
+    line29 = max(Decimal(0), line27 - line28)
+    # Part III columns (c), (d) and (e).
+    col_c = _pro_rata(wanted, line10) if line10 else {c: Decimal(0) for c in BOXES}
+    rest = {c: wanted[c] - col_c[c] for c in BOXES}
+    col_d = _pro_rata(rest, line29) if line29 else {c: Decimal(0) for c in BOXES}
+    col_e = {c: wanted[c] - col_c[c] - col_d[c] for c in BOXES}
+    line11 = sum(col_c.values(), Decimal(0))
+    line30 = sum(col_d.values(), Decimal(0))
+    line15 = max(Decimal(0), line10 - line11 - line23)
+    line31 = max(Decimal(0), line29 - line30)
+    line34 = line19 - line26
+    return {"line1": a["beginning_stock_basis"], "line2": a["contributions"], "line3": line3, "line4": line4,
+            "line5": line5, "line6": line6, "excess_distribution": excess_distribution, "line7": line7,
+            "line9": line9, "line10": line10, "line11": line11, "line12": line23, "line15": line15,
+            "line16": line16, "line17": line17, "line18": line18, "line19": line19, "line21": line21,
+            "line23": line23, "line24": line24, "line26": line26, "line27": line27, "line28": line28,
+            "line29": line29, "line30": line30, "line31": line31, "line34": line34,
+            "column_a": col_a, "column_b": col_b, "column_c": col_c, "column_d": col_d, "column_e": col_e,
+            "allowed": {c: col_c[c] + col_d[c] for c in BOXES}, "wanted": wanted}
+
+
+def _sale(description: str, gain: Decimal, long_term: bool, year: int) -> dict:
+    """A Form 8949 row (box C or F: not reported on Form 1099-B) for a gain Form 7203 sends to Form 8949."""
+    return {"description": description, "date_acquired": "VARIOUS", "term": "long" if long_term else "short",
+            "date_sold": f"{year}-12-31", "proceeds": str(gain), "cost": "0", "reported_on": "none",
+            "digital_asset": False}
+
+
+def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
+    """S corporation K-1s -> per-K-1 Form 7203 rows, the Form 8949 sales Form 7203 sends there, the reasonable
+    compensation flags, and the facts (added to ``totals``, which partnership K-1s may share)."""
+    t = totals if totals is not None else new_totals()
+    rows, sales, flags = [], [], []
+    for i, k1 in enumerate(k1s, 1):
+        name = k1.get("corporation", "S corporation")
+        what = f"S corporation K-1 {i} ({name})"
+        for key in k1:
+            if key not in MONEY + BOOLS + OTHER:
+                raise ValueError(f"{what}: {key} is not supported ({TODO})")
+        if "beginning_stock_basis" not in k1:
+            raise ValueError(f"{what}: beginning_stock_basis (Form 7203 line 1, the stock basis at the beginning of "
+                             "the corporation's tax year) is required")
+        a7 = {k: _d(k1.get(k, 0)) for k in MONEY}
+        if a7["box5b"] > a7["box5a"]:
+            raise ValueError(f"{what}: box5b (qualified dividends) can't exceed box5a")
+        w = form_7203(k1, what)
+        if w["excess_distribution"]:
+            held = _flag(k1, "stock_held_over_one_year", what)
+            sales.append(_sale(f"{name}: distributions in excess of stock basis (Form 7203 line 6)",
+                               w["excess_distribution"], held, year))
+        if w["line34"]:
+            loan = k1.get("loan") or {}
+            if not isinstance(loan.get("formal_note"), bool):
+                raise ValueError(f"{what}: loan formal_note must be given as true or false")
+            if not loan["formal_note"]:
+                raise ValueError(f"{what}: a gain on the repayment of an open account (ordinary income on Form "
+                                 f"4797) is not supported ({TODO})")
+            held = _flag(k1, "note_held_over_one_year", what)
+            sales.append(_sale(f"{name}: repayment of a loan with reduced basis (Form 7203 line 34)",
+                               w["line34"], held, year))
+        a = {k: Decimal(0) for k in K1065_MONEY}
+        for box, same in AS_1065.items():
+            a[same] = a7[box]
+
+        def at_risk_rule(net, loss_allowed, k1=k1, what=what):
+            if loss_allowed and not _flag(k1, "all_at_risk", what):
+                raise ValueError(f"{what}: amounts not at risk (Form 6198) for an S corporation shareholder are not "
+                                 f"supported ({TODO})")
+            return None
+        placed = place(t, k1, what, a, w["allowed"], w["wanted"], at_risk_rule)
+        if a7["box16d"] and _flag(k1, "officer_services", what) and a7["wages_from_corporation"] < a7["box16d"]:
+            flags.append({"level": "review", "kind": "reasonable compensation",
+                          "action": f"{name}: you received {a7['box16d']} of distributions and "
+                                    f"{a7['wages_from_corporation']} of wages for services as an officer. "
+                                    "Distributions and other payments by an S corporation to a corporate officer must "
+                                    "be treated as wages to the extent they are reasonable compensation for services "
+                                    "(Instructions for Form 1120-S, lines 7 and 8): a preparer must review whether "
+                                    "the wages are reasonable."})
+        rows.append({"corporation": name, "form_7203": w, **placed, "ending_stock_basis": w["line15"],
+                     "ending_debt_basis": w["line31"],
+                     "suspended": {c: v for c, v in w["column_e"].items() if v}})
+    return {"rows": rows, "sales": sales, "flags": flags, "totals": t}
+
