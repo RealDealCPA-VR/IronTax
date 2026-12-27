@@ -59,6 +59,18 @@ def cmd_calc(args) -> int:
     return 0
 
 
+def cmd_multiyear(args) -> int:
+    from . import multiyear
+    result = multiyear.simulate_years(_load_json_arg(args.case))
+    text, data = multiyear.render_markdown(result), multiyear.to_dict(result)
+    if args.out:
+        Path(args.out).write_text(json.dumps(data, indent=2, default=str) if args.json else text, encoding="utf-8")
+        print(f"wrote {args.out} ({len(result['years'])} years)")
+    else:
+        _out(data, args.json, text)
+    return 0 if all(y["work_product"].releasable and not y["not_figured"] for y in result["years"]) else 3
+
+
 def cmd_rollforward(args) -> int:
     from . import carryforward
     case = _load_json_arg(args.case)
@@ -388,6 +400,10 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--out")
     sp.add_argument("--client", help="also save the case and work product in this client workspace")
     sp.add_argument("--model", help="optional LLM: anthropic[:model] (default claude-opus-5-6; needs IRONTAX_ALLOW_REMOTE=1), ollama:<model>, local:<model>")
+
+    sp = add("multiyear", cmd_multiyear, "consecutive years, each carrying the state the year before leaves")
+    sp.add_argument("case", help='case JSON file: {"years": [case, case, ...]}')
+    sp.add_argument("--out")
 
     sp = add("rollforward", cmd_rollforward, "carry a return's carryovers and K-1 basis into next year's facts")
     sp.add_argument("case", help="case JSON file for this year")

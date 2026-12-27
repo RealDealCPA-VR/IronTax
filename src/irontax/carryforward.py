@@ -11,6 +11,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any
 
+from . import form4562, form6252
 from .engine import Evaluation, Fact
 from .knowledge import KnowledgeBase, load_knowledge
 from .money import to_jsonable
@@ -134,11 +135,28 @@ def roll_forward(case: dict, kb: KnowledgeBase | None = None) -> dict[str, Any]:
             next_facts[into] = values[out]
             carried.append({"from": out, "into": into, "value": values[out]})
     partnerships, s_corps = _k1s(wp.schedule_k1 or {})
+    assets, finished = [], []
+    if case.get("assets"):
+        status = facts["filing_status"].value if "filing_status" in facts else None
+        prepared = form4562.prepare(case["assets"], year, kb.registry, filing_status=status,
+                                    elect_40_percent=bool((case.get("depreciation") or {}).get("elect_40_percent")))
+        assets, done = form4562.next_year(case["assets"], prepared, year, kb.registry)
+        finished += [{"kind": "asset", **d} for d in done]
+    installments = []
+    if case.get("installment_sales"):
+        installments, done = form6252.next_year(case["installment_sales"],
+                                                form6252.prepare(case["installment_sales"], year))
+        finished += [{"kind": "installment sale", **d} for d in done]
     next_year = {"tax_year": year + 1, **({"return": return_type} if return_type != "1040" else {}), "facts": next_facts,
                  **({"partnership_k1s": partnerships} if partnerships else {}),
-                 **({"s_corporation_k1s": s_corps} if s_corps else {})}
+                 **({"s_corporation_k1s": s_corps} if s_corps else {}),
+                 **({"assets": assets} if assets else {}),
+                 **({"installment_sales": installments} if installments else {})}
+    review = list(REVIEW.get(return_type, []))
+    if installments:
+        review.append("Each installment sale carried forward needs next year's payments (principal received).")
     return {"work_product": wp, "next_year": next_year, "carried": carried, "not_figured": not_figured,
-            "review": REVIEW.get(return_type, [])}
+            "finished": finished, "review": review}
 
 
 def to_dict(result: dict) -> dict:
@@ -154,6 +172,13 @@ def render_markdown(result: dict) -> str:
             name = k1.get("partnership") or k1.get("corporation")
             rest = ", ".join(f"{k} {v}" for k, v in to_jsonable(k1).items() if k not in ("partnership", "corporation"))
             lines.append(f"\n**{label}, {name}:** {rest}")
+    for key, label in (("assets", "Assets depreciated next year"), ("installment_sales", "Installment sales still due")):
+        for item in ny.get(key, []):
+            lines.append(f"\n**{label}:** {item.get('description', '')}"
+                         + (f" (prior payments {item['prior_payments']})" if "prior_payments" in item else ""))
+    if result.get("finished"):
+        lines += ["", "## Finished this year", ""]
+        lines += [f"- {f['kind']} {f['description']}: {f['reason']}" for f in result["finished"]]
     if result["not_figured"]:
         lines += ["", "## Not figured", ""]
         lines += [f"- {n['carryover']} (into {n['into']})" + (f": needs {', '.join(n['needs'])}" if n["needs"] else "")

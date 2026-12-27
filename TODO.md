@@ -59,7 +59,15 @@ Global acceptance rules (apply to every task):
 - [x] 3.4 Tax-year selection: a rule or parameter that is not effective for the year makes the engine abstain (no extrapolation)
 - [x] 3.5 Inspectable mathematical trace: each step's expression, the values it used, its result, and its authorities
 - [x] 3.6 Collect forms, documentation and substantiation requirements, and elections from every rule that applied
-- [ ] 3.7 Multiyear simulation: carry state (carryforwards, basis, holding periods) from one year's result into the next year's facts
+- [x] 3.7 Multiyear simulation: carry state (carryforwards, basis, holding periods) from one year's result into the next year's facts
+  (done 2026-12-26: `irontax multiyear` (irontax.multiyear) runs {"years": [case, ...]} in order; each year is rolled
+  forward (13.8) and the next year's case gets the carryovers as facts, each K-1's ending basis and suspended losses,
+  the assets still being depreciated with their placed-in-service dates, first-year convention and special allowance
+  rate (fully deducted or sold assets drop out), and the installment sales still due with their prior payments and
+  original dates. A later year may add to the state but never silently replace it: restating a carried fact or K-1
+  key, leaving out a carried K-1 or installment sale, or relisting a carried asset other than to give its disposition
+  is refused by name, and a carryover the year before could not figure must be stated. The bench runs multiyear cases
+  with per-year expectations)
 - [ ] 3.8 Federal/state interaction (state starts from federal AGI with modifications)
 
 ## Phase 4 — Vertical slice 1: TY2024 Form 1040 core (individual)
@@ -606,6 +614,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (multiyear, 3.7 done):** `irontax multiyear` runs consecutive years, carrying the carryovers, K-1 basis
+  and suspended losses, depreciable assets and installment sales from each year into the next, refusing any silent
+  replacement of carried state. One hand-worked two-year NOL case.
 - **2026-12-26 (carryforwards, 13.8 done):** individual NOLs (Form 172 Part I, the 80% NOL deduction on Schedule 1
   line 8a with a first pass, the carryover under §172(b)(2), Form 6251 lines 2e-2f) and `irontax rollforward`, which
   carries every figured carryover and each K-1's basis and suspended losses into next year's case. Two hand-worked

@@ -152,3 +152,19 @@ def prepare(sales: list[dict], year: int) -> dict:
                          f"{arising}, more than $5 million: interest on the deferred tax (section 453A) is due and is "
                          "not supported (TODO 13.15)")
     return {"rows": rows, "facts": totals}
+
+
+def next_year(sales: list[dict], prepared: dict) -> tuple[list[dict], list[dict]]:
+    """The installment sales with principal still due, for next year: prior_payments becomes this year's lines 22 plus
+    23 and payments is left for next year's case to give. Returns (carried, finished)."""
+    carried, finished = [], []
+    for s, row in zip(sales, prepared["rows"]):
+        line = row["lines"]
+        paid = line[22] + line[23]
+        if paid >= line[18]:
+            finished.append({"description": s.get("description", ""), "reason": "contract price received"})
+            continue
+        nxt = {k: v for k, v in s.items() if k != "payments"}
+        nxt["prior_payments"] = paid
+        carried.append(nxt)
+    return carried, finished

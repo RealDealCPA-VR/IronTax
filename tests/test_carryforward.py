@@ -151,3 +151,23 @@ def test_roll_forward_disallowed_section_179(kb):
                                                                "f4562_line10": 5000, "f4562_business_income": 1000,
                                                                "schedule_c_net_profit": 1000}}, kb)
     assert r["next_year"]["facts"].get("f4562_line10") == D("2000.00")
+
+
+def test_roll_forward_assets_and_installment_sales(kb):
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 50000},
+            "assets": [{"description": "truck", "property_class": "5", "cost": 30000, "placed_in_service": "2025-03-01",
+                        "special_allowance": False},
+                       {"description": "desk", "property_class": "7", "cost": 3000, "placed_in_service": "2025-05-01"},
+                       {"description": "office", "property_class": "39", "cost": 390000,
+                        "placed_in_service": "2024-07-15"}],
+            "depreciation": {"profit_before_depreciation": 100000},
+            "installment_sales": [{"description": "land", "property_type": "capital", "date_acquired": "2015-01-01",
+                                   "date_sold": "2025-06-01", "related_party": False, "selling_price": 100000,
+                                   "cost": 40000, "payments": 20000}]}
+    r = carryforward.roll_forward(case, kb)
+    ny = r["next_year"]
+    assert [a["description"] for a in ny["assets"]] == ["truck", "office"]
+    assert (ny["assets"][0]["convention"], ny["assets"][0]["special_allowance_percent"]) == ("HY", 0)
+    # The desk (acquired after January 19, 2025) took a 100% special allowance.
+    assert r["finished"] == [{"kind": "asset", "description": "desk", "reason": "fully deducted in its first year"}]
+    assert ny["installment_sales"][0]["prior_payments"] == 20000 and "payments" not in ny["installment_sales"][0]

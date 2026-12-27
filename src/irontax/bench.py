@@ -171,6 +171,31 @@ def check_evidence(case: dict, kb: KnowledgeBase) -> tuple[str, str]:
     return "none", "case has no evidence for its expected values"
 
 
+def _run_multiyear(case: dict, kb: KnowledgeBase) -> dict:
+    """A multiyear case: expect.years maps each tax year to its expected values."""
+    from . import multiyear
+    result = multiyear.simulate_years({"years": case["years"]}, kb)
+    exp = case.get("expect", {})
+    tol = D(exp.get("tolerance", 0))
+    by_year = {str(y["tax_year"]): y["work_product"] for y in result["years"]}
+    checks: list[dict] = []
+    for year, wanted in exp.get("years", {}).items():
+        wp = by_year.get(year)
+        concl = {c.name: c for c in wp.conclusions} if wp else {}
+        for name, want in wanted.get("values", {}).items():
+            c = concl.get(name)
+            got = c.value if c else (wp.calculation["values"].get(name) if wp else None)
+            ok = got is not None and abs(D(got) - D(want)) <= tol
+            certified = c is not None and c.classification in ("established", "conditional")
+            checks.append({"type": "value", "name": f"{year}:{name}", "expected": want, "got": to_jsonable(got),
+                           "ok": ok, "certified": certified, "false_certification": bool(certified and not ok)})
+    wps = list(by_year.values())
+    return {"id": case["id"], "category": case.get("category", ""), "ok": bool(checks) and all(c["ok"] for c in checks),
+            "checks": checks, "unexpected_abstentions": [], "validation": [v for wp in wps for v in wp.validation],
+            "authorities": sorted({a["id"] for wp in wps for a in wp.authorities}), "inference_calls": 0,
+            "conclusions": sum(len(wp.conclusions) for wp in wps)}
+
+
 def _run_flowthrough(case: dict, kb: KnowledgeBase) -> dict:
     """A partnership or S corporation case with owners: expect.values are the entity's, and expect.owners gives
     each owner's expected values by name."""
@@ -213,6 +238,8 @@ def _run_flowthrough(case: dict, kb: KnowledgeBase) -> dict:
 def run_case(case: dict, kb: KnowledgeBase) -> dict:
     if case.get("owners"):
         return _run_flowthrough(case, kb)
+    if case.get("years"):
+        return _run_multiyear(case, kb)
     exp = case.get("expect", {})
     wp = resolve({"tax_year": case["tax_year"], "facts": case.get("facts", {}), "question": case.get("question", ""),
                   "id": case["id"], **{k: case[k] for k in ("transactions", "students", "assets", "depreciation", "property_sales", "installment_sales", "like_kind_exchanges", "partnership_k1s", "s_corporation_k1s", "return", "distributions") if k in case}}, kb)

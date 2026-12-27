@@ -280,3 +280,45 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
     facts = {"f4562_line2": lines["2"], "f4562_line8": lines["8"], "f4562_other_depreciation": other}
     return {"rows": rows, "lines": {**lines, "44": amortization}, "mid_quarter": mid_quarter,
             "amortization": amortization, "facts": facts, "sales": sales}
+
+
+def next_year(assets: list[dict], prepared: dict, year: int, registry) -> tuple[list[dict], list[dict]]:
+    """The assets to depreciate next year, from this year's assets and their prepared rows: each keeps its first-year
+    convention and special allowance rate (and its section 179 amount, which reduced its basis). Returns
+    (carried, finished): sold assets and those with nothing left to depreciate are finished, with the reason."""
+    if len(prepared["rows"]) != len(assets):
+        raise ValueError("the Form 4562 rows do not match the assets")
+    tables = _params(registry, year)["macrs_tables"]
+    carried, finished = [], []
+    for a, row in zip(assets, prepared["rows"]):
+        what = a.get("description", "")
+        if a.get("disposed"):
+            finished.append({"description": what, "reason": f"sold in {year}"})
+            continue
+        cls, placed = str(a["property_class"]), _date(a["placed_in_service"], what)
+        nxt = dict(a)
+        r = year + 1 - placed.year + 1          # next year's recovery year
+        if cls == "197":
+            used = (year + 1 - placed.year) * 12 - (placed.month - 1)
+            if used >= 180:
+                finished.append({"description": what, "reason": "amortized over its 180 months"})
+                continue
+        elif cls in REAL:
+            if r > len(tables[REAL[cls]][str(placed.month)]):
+                finished.append({"description": what, "reason": "past its recovery period"})
+                continue
+        else:
+            if placed.year == year:
+                nxt["convention"], nxt["special_allowance_percent"] = row["convention"], row["special_allowance_percent"]
+            pct = _d(nxt["special_allowance_percent"], f"{what} special_allowance_percent")
+            left = row["business_use_basis"] - row["section_179"]
+            if left - _cents(left * pct / 100) <= 0:
+                finished.append({"description": what, "reason": "fully deducted in its first year"})
+                continue
+            table = tables["ADS"][str(a.get("ads_period"))] if (a.get("listed") or a.get("passenger_auto")) and \
+                _d(a.get("business_use", 1), what) <= Decimal("0.5") else tables[str(nxt["convention"])][cls]
+            if r > len(table):
+                finished.append({"description": what, "reason": "past its recovery period"})
+                continue
+        carried.append(nxt)
+    return carried, finished
