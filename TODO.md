@@ -188,7 +188,8 @@ Global acceptance rules (apply to every task):
   less the deductible part of SE tax and other stated deductions, or is given directly)
 - [x] 12.6 Additional Medicare Tax (Form 8959) and NIIT (Form 8960)
   (Form 8959 Parts I-V with the 2026 draft's new order; Form 8960 lines 1-17 for individuals, with the investment part
-  of other income asked for above the threshold; CFC/PFIC adjustments abstain; Form 4797 gains wait on 13.2)
+  of other income asked for above the threshold; CFC/PFIC adjustments abstain; Schedule 1 line 4 is in line 5a and a
+  sale's net_investment_income flag gives line 5b)
 - [x] 12.7 Earned income credit (incl. investment-income limit)
 - [x] 12.8 ACTC Part II-B (three or more children)
   (lines 21-26 with the Additional Medicare Tax and RRTA Tax Worksheet lines 1-7; tier 1 RRTA taxes abstain;
@@ -259,7 +260,8 @@ Global acceptance rules (apply to every task):
   for the Schedule D Tax Worksheet, Form 8615, Form 2555, line 2 additions and stated Schedule 3 credits; the guard is removed)
 - [x] 12.21 Schedule D Tax Worksheet: 28% rate gain (collectibles, §1202 exclusion) and unrecaptured section 1250 gain
   worksheets, and the Form 4952 line 4g election
-  (lines 9-12 of the §1250 worksheet come from Form 4797/6252, which 13.2 will prepare: until then they are inputs)
+  (lines 1-9 of the §1250 worksheet come from Form 4797 when a case gives `property_sales` (13.2 part 1); the Form 6252
+  lines wait on 13.2 part 2 and are inputs until then)
 - [x] 12.22 Form 8606 (nondeductible IRA basis, Roth distributions and conversions), the Simplified Method Worksheet for
   pensions, and Form 5329 Parts II-VIII (education and ABLE distributions, excess contributions) — guards flag them
   (Simplified Method Worksheet done for 2024-2026: lines 1-11 with Tables 1 and 2; the General Rule and several
@@ -282,6 +284,12 @@ Global acceptance rules (apply to every task):
   automobiles with section 179, a 100% allowance or past the recovery period, qualified real property, and a
   current-year election cut by the business income limit. 2026 is guarded until the 2026 Pub. 946 is out (12.19))
 - [ ] 13.2 Property transactions: basis tracking, §1231, recapture (§1245/§1250), like-kind exchanges (§1031), installment sales
+  (part 1 done for 2024-2026: `irontax.form4797` places a case's `property_sales` in Form 4797 Parts I-III (section 1245
+  recapture, straight-line MACRS real property with its unrecaptured section 1250 gain, held 1 year or less in Part II),
+  and rule fed.ind.form_4797 nets section 1231 with the 5-year lookback into Schedule D line 11, Schedule 1 line 4, the
+  Unrecaptured Section 1250 Gain Worksheet and Form 8960 lines 5a-5b. Left: Form 6252 installment sales (part 2), Form
+  8824 like-kind exchanges (part 3), casualties (Form 4684), accelerated-depreciation section 1250 recapture, and a
+  sale linked to its Form 4562 asset with the year-of-disposition depreciation)
 - [ ] 13.3 Partnerships (Form 1065): K-1 items, outside basis, at-risk and passive limits (§465, §469), §704(d)
 - [ ] 13.4 S corporations (Form 1120-S): shareholder basis and debt basis, distributions, reasonable compensation flag
 - [ ] 13.5 C corporations (Form 1120): 21% rate, dividends-received deduction, NOLs (80% limit), E&P
@@ -493,6 +501,11 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (Form 4797, 13.2 part 1):** sales of business property for 2024-2026 from the stored Form 4797 and its
+  instructions (2026 drafts, with the new line numbers), the Schedule D instructions' worksheet and Pub. 544: per-sale
+  placement, section 1245 recapture, section 1231 netting with the 5-year lookback (the Pub. 544 example is a
+  source-proven case), unrecaptured section 1250 gain, Schedule 1 line 4 (new in total income) and Form 8960 lines
+  5a-5b. 254/254 benchmark cases; 588 tests pass.
 - **2026-12-26 (coverage map, 13.9 done):** seven federal tax types mapped to computed rules, guards and out-of-scope
   items with their TODO numbers; validation fails on an unmapped rule. 568 tests pass.
 - **2026-12-26 (Form 4562, 13.1 done):** depreciation and amortization for 2024-2025 from Pub. 946 and the Form 4562

@@ -710,6 +710,27 @@
       ]
     },
     {
+      "id": "fed.ind.form_4797",
+      "title": "Sales of business property (Form 4797): section 1231 gain or loss, depreciation recapture, unrecaptured section 1250 gain",
+      "trigger": [
+        "f4797_section_1231 != 0",
+        "f4797_ordinary != 0"
+      ],
+      "targets": [
+        "form_4797_capital_gain",
+        "form_4797_ordinary_gain",
+        "form_4797_unrecaptured_1250"
+      ],
+      "keywords": [
+        "form 4797",
+        "section 1231",
+        "depreciation recapture",
+        "section 1245",
+        "section 1250",
+        "sale of business property"
+      ]
+    },
+    {
       "id": "fed.ind.form_4562",
       "title": "Depreciation and amortization (Form 4562): section 179, the special allowance, MACRS, listed property and section 197 amortization",
       "trigger": [

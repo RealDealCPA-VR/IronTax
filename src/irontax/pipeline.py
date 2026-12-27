@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from typing import Any
 
-from . import __version__, form4562, form8863, form8949
+from . import __version__, form4562, form4797, form8863, form8949
 from .compliance import (LABELS, Conclusion, apply_policies, classify, record_client_decisions, worst)
 from .engine import Evaluation, Fact, Result
 from .issues import alternatives_for, find_conflicts, spot_issues
@@ -117,10 +117,12 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
             facts[name] = Fact(value, "computed", f"Form 8863 Part III from {len(students['rows'])} students")
     # Form 4562 from the case's assets; with the business's profit before depreciation, Schedule C net profit too.
     depreciation = _prepare_form_4562(case, year, kb, facts, sale_conflicts)
+    business_sales = _prepare_form_4797(case, year, kb, facts, sale_conflicts)
     stages.append({"stage": "facts", "detail": f"{len(facts)} facts ({len(model_facts)} model-proposed)"
                    + (f"; Form 8949 from {len(prepared['rows'])} sales" if prepared else "")
                    + (f"; Form 8863 Part III for {len(students['rows'])} students" if students else "")
-                   + (f"; Form 4562 from {len(depreciation['rows'])} assets" if depreciation else "")})
+                   + (f"; Form 4562 from {len(depreciation['rows'])} assets" if depreciation else "")
+                   + (f"; Form 4797 from {len(business_sales['rows'])} sales" if business_sales else "")})
 
     # 2 ── issues
     issues = spot_issues(kb.issues, reg, facts, year)
@@ -388,6 +390,40 @@ def _prepare_form_4562(case: dict, year: int, kb: KnowledgeBase, facts: dict, co
             else:
                 facts["schedule_c_net_profit"] = Fact(net, "computed", "profit before depreciation less Form 4562 "
                                                       "line 22 and the Part VI amortization")
+    return prepared
+
+
+def _computed(facts: dict, conflicts: list, name: str, value, ref: str, cid: str) -> None:
+    if name in facts:
+        conflicts.append({"id": cid, "facts": [name], "message": f"{name} was stated and also figured from the case; "
+                                                                  "IronTax kept the stated amount. Give one or the other."})
+    else:
+        facts[name] = Fact(value, "computed", ref)
+
+
+def _prepare_form_4797(case: dict, year: int, kb: KnowledgeBase, facts: dict, conflicts: list) -> dict:
+    """Form 4797 from case["property_sales"]: the section 1231 netting runs in rule fed.ind.form_4797, and its
+    results become the Schedule D line 11, Schedule 1 line 4 and unrecaptured section 1250 gain facts."""
+    if not case.get("property_sales"):
+        return {}
+    prepared = form4797.prepare(case["property_sales"], year)
+    ref = f"Form 4797 from {len(prepared['rows'])} sales"
+    for name, value in prepared["facts"].items():
+        _computed(facts, conflicts, name, value, ref, "property-sales-and-form-4797-lines")
+    r = Evaluation(kb.registry, year, facts).run(["form_4797_capital_gain", "form_4797_ordinary_gain",
+                                                  "form_4797_unrecaptured_1250"])
+    v = r.values
+    for out, fact in (("form_4797_capital_gain", "schedule_d_line11"), ("form_4797_ordinary_gain", "form_4797_other_gains"),
+                      ("form_4797_unrecaptured_1250", "unrecaptured_1250_form_4797")):
+        if out in v and (v[out] or fact in facts):
+            _computed(facts, conflicts, fact, v[out], f"{ref} (rule fed.ind.form_4797)", "property-sales-and-return-lines")
+    gain = v.get("form_4797_capital_gain") if facts.get("f4797_lookback") and facts["f4797_lookback"].value else \
+        max(Decimal(0), prepared["facts"]["f4797_section_1231"])
+    if gain:  # EIC Worksheet 1 counts a Form 4797 gain
+        _computed(facts, conflicts, "eic_ws1_form_4797_gain", gain, f"{ref}: line 7 (2026: line 8) or line 9 gain",
+                  "property-sales-and-eic")
+        if "eic_worksheet1_items" not in facts:
+            facts["eic_worksheet1_items"] = Fact(True, "computed", f"{ref}: a Form 4797 gain")
     return prepared
 
 

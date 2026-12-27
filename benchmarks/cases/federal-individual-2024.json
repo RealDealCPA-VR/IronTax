@@ -1703,6 +1703,46 @@
         "kind": "worked",
         "derivation": "Pub. 946 (2024): business-use basis 50,000 x 80% = 40,000; 60% special allowance 24,000 (i4562 2024); MACRS 20% (Table A-1, 5-year, year 1) of 16,000 = 3,200; total 27,200 is over the first-year limit for a car placed in service in 2024 with the allowance, 20,400 x 80% business use = 16,320."
       }
+    },
+    {
+      "id": "form-4797-net-section-1231-loss-2024",
+      "category": "routine",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 90000
+      },
+      "property_sales": [
+        {
+          "description": "land",
+          "property_type": "nondepreciable",
+          "date_acquired": "2012-01-01",
+          "date_sold": "2024-04-01",
+          "gross_sales_price": 60000,
+          "cost": 80000,
+          "net_investment_income": false
+        },
+        {
+          "description": "truck",
+          "property_type": "1245",
+          "date_acquired": "2021-02-01",
+          "date_sold": "2024-10-01",
+          "gross_sales_price": 25000,
+          "cost": 40000,
+          "depreciation": 30000,
+          "net_investment_income": false
+        }
+      ],
+      "expect": {
+        "values": {
+          "form_4797_ordinary_gain": -5000,
+          "form_4797_capital_gain": 0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 4797 (2024): land loss 20,000 on line 2; truck gain 25,000 - 10,000 = 15,000, all section 1245 recapture (smaller of 15,000 or 30,000) to line 13; line 7 = -20,000, a loss, so line 11 -20,000; line 17 = -20,000 + 15,000 = -5,000 (Schedule 1 line 4); nothing to Schedule D."
+      }
     }
   ]
 }

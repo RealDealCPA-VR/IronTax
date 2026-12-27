@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.income",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total income (Form 1040 line 9) for the supported income types",
@@ -24,7 +24,10 @@
       "irc-1211-b",
       "f1040sd-2024-parts",
       "f1040sd-2025-parts",
-      "f1040sd-2026-parts"
+      "f1040sd-2026-parts",
+      "f1040s1-2024-4",
+      "f1040s1-2025-4",
+      "f1040s1-2026-4"
     ],
     "forms": [
       "Form 1040",
@@ -98,6 +101,12 @@
       "net_long_term_capital_gain": {
         "type": "money",
         "description": "Schedule D line 15 (net long-term capital gain or loss) without the child's capital gain distributions from Form 8814 line 10; if Schedule D is not required, the capital gain distributions reported on Form 1040 line 7 (line 7a from 2025). Asked only when Form 1040 line 7 has a gain and Schedule D is not computed from its lines"
+      },
+      "form_4797_other_gains": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other gains or losses (Schedule 1 line 4, Form 4797)",
+        "description": "Schedule 1 line 4: other gains or (losses) from Form 4797 (line 18b; 2026: line 20b)"
       }
     },
     "steps": [
@@ -138,7 +147,7 @@
       },
       {
         "name": "additional_income",
-        "expr": "schedule_c_net_profit + other_income + form_8814_line12 - (form_2555_line45 if files_form_2555 else 0)",
+        "expr": "schedule_c_net_profit + form_4797_other_gains + other_income + form_8814_line12 - (form_2555_line45 if files_form_2555 else 0)",
         "line": "Schedule 1, line 10 (line 8d: the Form 2555 exclusions, as a negative amount)",
         "authority": [
           "f1040s1-2024",
@@ -146,7 +155,10 @@
           "f1040s1-2025",
           "f1040s1-2025-2555",
           "f1040s1-2026",
-          "f1040s1-2026-2555"
+          "f1040s1-2026-2555",
+          "f1040s1-2024-4",
+          "f1040s1-2025-4",
+          "f1040s1-2026-4"
         ]
       },
       {

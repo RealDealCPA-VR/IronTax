@@ -57,6 +57,12 @@
           ]
         },
         {
+          "form": "Form 4797 sales of business property (from a case's property_sales): section 1231 netting with the lookback, section 1245 recapture, unrecaptured section 1250 gain",
+          "rules": [
+            "fed.ind.form_4797"
+          ]
+        },
+        {
           "form": "Retirement income: IRAs, pensions (Simplified Method), social security, Form 8606, Form 4972",
           "rules": [
             "fed.ind.retirement_income",
@@ -156,7 +162,7 @@
           "todo": "13.3"
         },
         {
-          "form": "Form 4797, Form 6252 installment sales, Form 8824 like-kind exchanges",
+          "form": "Form 6252 installment sales, Form 8824 like-kind exchanges",
           "todo": "13.2"
         },
         {
@@ -188,6 +194,12 @@
           "rules": [
             "fed.ind.se_tax"
           ]
+        },
+        {
+          "form": "Form 4797 sales of business property",
+          "rules": [
+            "fed.ind.form_4797"
+          ]
         }
       ],
       "guarded": [
@@ -199,10 +211,6 @@
         }
       ],
       "out_of_scope": [
-        {
-          "form": "Form 4797 sales of business property, recapture",
-          "todo": "13.2"
-        },
         {
           "form": "Partnerships (Form 1065)",
           "todo": "13.3"
@@ -222,6 +230,10 @@
         {
           "form": "Entity-to-owner flow-through in one simulation",
           "todo": "13.7"
+        },
+        {
+          "form": "Form 6252 installment sales and Form 8824 like-kind exchanges of business property",
+          "todo": "13.2"
         }
       ]
     },

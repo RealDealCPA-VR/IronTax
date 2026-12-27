@@ -1741,6 +1741,47 @@
         "kind": "worked",
         "derivation": "Form 5329 (2026 draft) Part X: line 56 0 (no Trump accounts in 2025); line 57 2,000; line 58 2,000; line 59 500 distributed; line 60 1,500; line 61 6% = 90 (Schedule 2 line 18). Part XI: line 62 120 earnings (Form 1099-R box 7d); line 63 100% = 120 (Schedule 2 line 5). Total 210."
       }
+    },
+    {
+      "id": "form-4797-short-term-and-lookback-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 60000,
+        "f4797_lookback": 8000
+      },
+      "property_sales": [
+        {
+          "description": "equipment held under a year",
+          "property_type": "1245",
+          "date_acquired": "2025-11-01",
+          "date_sold": "2026-05-01",
+          "gross_sales_price": 9000,
+          "cost": 10000,
+          "depreciation": 2000,
+          "net_investment_income": false
+        },
+        {
+          "description": "land",
+          "property_type": "nondepreciable",
+          "date_acquired": "2019-01-01",
+          "date_sold": "2026-07-01",
+          "gross_sales_price": 45000,
+          "cost": 40000,
+          "net_investment_income": false
+        }
+      ],
+      "expect": {
+        "values": {
+          "form_4797_ordinary_gain": 6000,
+          "form_4797_capital_gain": 0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 4797 (2026 draft): the equipment held 1 year or less goes to Part II line 11, gain 9,000 - 8,000 = 1,000; the land gain 5,000 on line 2; line 8 = 5,000; line 9 8,000 of nonrecaptured losses; line 10 = 0, so the line 8 gain goes on line 13; line 19 = 1,000 + 5,000 = 6,000 (Schedule 1 line 4)."
+      }
     }
   ]
 }

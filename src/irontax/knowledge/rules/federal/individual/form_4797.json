@@ -1,0 +1,130 @@
+[
+  {
+    "id": "fed.ind.form_4797",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Sales of business property (Form 4797): section 1231 netting with the 5-year lookback, ordinary gains and recapture, unrecaptured section 1250 gain",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f4797-2024",
+      "f4797-2025",
+      "f4797-2026",
+      "i4797-2024",
+      "i4797-2025",
+      "i4797-2026",
+      "i1040sd-2024-1250-lines",
+      "i1040sd-2025-1250-lines",
+      "i1040sd-2026-1250-lines",
+      "f1040s1-2024-4",
+      "f1040s1-2025-4",
+      "f1040s1-2026-4"
+    ],
+    "forms": [
+      "Form 4797 Parts I-III",
+      "Schedule D line 11",
+      "Schedule 1 line 4",
+      "Unrecaptured Section 1250 Gain Worksheet lines 1-9"
+    ],
+    "notes": "The per-sale placement (Part I, Part II or Part III; section 1245 recapture; section 1250 gain of MACRS real property) comes from the case's property_sales, prepared by irontax.form4797. Form 4684, Form 6252 and Form 8824 amounts are not included yet. 2026 line numbers follow the draft Form 4797 (new livestock lines 7 and 18).",
+    "inputs": {
+      "f4797_section_1231": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No section 1231 gain or loss (Form 4797 Part I)",
+        "description": "Form 4797 lines 2-6 (2026: 2-7): section 1231 gains and losses before netting, including the line 6 gain from Part III"
+      },
+      "f4797_lookback": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No nonrecaptured net section 1231 losses from the 5 preceding years",
+        "description": "Form 4797 line 8 (2026: line 9): nonrecaptured net section 1231 losses from the 5 preceding tax years"
+      },
+      "f4797_ordinary": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No ordinary gain or loss from Form 4797 Part II",
+        "description": "Form 4797 lines 10 and 13 (2026: 11 and 14): ordinary gains and losses, property held 1 year or less, and the Part III recapture"
+      },
+      "f4797_unrecaptured_1250_property": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No section 1250 property gain in Form 4797 Part III",
+        "description": "Unrecaptured Section 1250 Gain Worksheet line 3: for section 1250 property in Form 4797 Part III, the smaller of the depreciation or the gain, less line 26g (2026: 28g)"
+      },
+      "unrecaptured_1250_k1": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No unrecaptured section 1250 gain reported on a partnership or S corporation Schedule K-1",
+        "description": "Unrecaptured Section 1250 Gain Worksheet line 5: amounts reported on a Schedule K-1 from a partnership or an S corporation as unrecaptured section 1250 gain"
+      }
+    },
+    "steps": [
+      {
+        "name": "f4797_net_1231",
+        "expr": "f4797_section_1231",
+        "line": "Form 4797, line 7 (2026: line 8)",
+        "authority": [
+          "f4797-2024",
+          "f4797-2025",
+          "f4797-2026"
+        ]
+      },
+      {
+        "name": "form_4797_capital_gain",
+        "expr": "max(0, f4797_net_1231 - f4797_lookback) if f4797_net_1231 > 0 else 0",
+        "line": "Form 4797, line 9 (2026: line 10), to Schedule D line 11",
+        "authority": [
+          "f4797-2024",
+          "f4797-2025",
+          "f4797-2026",
+          "i4797-2024",
+          "i4797-2025",
+          "i4797-2026"
+        ]
+      },
+      {
+        "name": "f4797_1231_ordinary",
+        "expr": "f4797_net_1231 if f4797_net_1231 <= 0 or form_4797_capital_gain == 0 else f4797_lookback",
+        "line": "Form 4797, lines 11-12 (2026: 12-13)",
+        "authority": [
+          "f4797-2024",
+          "f4797-2025",
+          "f4797-2026"
+        ]
+      },
+      {
+        "name": "form_4797_ordinary_gain",
+        "expr": "f4797_ordinary + f4797_1231_ordinary",
+        "line": "Form 4797, lines 17 and 18b (2026: 19 and 20b), to Schedule 1 line 4",
+        "authority": [
+          "f4797-2024",
+          "f4797-2025",
+          "f4797-2026",
+          "f1040s1-2024-4",
+          "f1040s1-2025-4",
+          "f1040s1-2026-4"
+        ]
+      },
+      {
+        "name": "form_4797_unrecaptured_1250",
+        "expr": "0 if f4797_net_1231 <= 0 else max(0, min(f4797_unrecaptured_1250_property + unrecaptured_1250_k1, f4797_net_1231) - f4797_lookback)",
+        "line": "Unrecaptured Section 1250 Gain Worksheet, lines 1-9",
+        "authority": [
+          "i1040sd-2024-1250-lines",
+          "i1040sd-2025-1250-lines",
+          "i1040sd-2026-1250-lines"
+        ]
+      }
+    ],
+    "outputs": [
+      "form_4797_capital_gain",
+      "form_4797_ordinary_gain",
+      "form_4797_unrecaptured_1250"
+    ]
+  }
+]

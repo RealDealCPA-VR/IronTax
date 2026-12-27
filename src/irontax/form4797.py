@@ -1,0 +1,100 @@
+"""Form 4797 from a list of sales of business property: where each goes (Part I, II or III) and the recapture.
+
+A sale is a dict:
+
+    description         what was sold
+    property_type       "1245" (depreciable personal property, amortizable section 197 intangibles), "1250"
+                        (depreciable real property) or "nondepreciable" (land and other section 1231 property)
+    date_acquired       "YYYY-MM-DD" (or "INHERITED")
+    date_sold           "YYYY-MM-DD", in the tax year
+    gross_sales_price   column (d) / line 20 (2026: line 22)
+    cost                cost or other basis plus expense of sale, column (f) / line 21 (2026: line 23)
+    depreciation        depreciation allowed or allowable, including any section 179 deduction and special
+                        allowance (default 0)
+    macrs_real_property for "1250": true when it is 27.5- or 39-year MACRS real property depreciated straight line
+                        with no special allowance, so there is no section 1250 recapture (required)
+    net_investment_income   required: false when the property was held in a trade or business that is not subject
+                        to the net investment income tax (nonpassive, not trading in financial instruments), so its
+                        gain or loss goes on Form 8960 line 5b; true for passive or investment property
+
+Placement (Instructions for Form 4797): held 1 year or less goes to Part II line 10 (2026: 11). Held more than
+1 year: depreciable property sold at a gain goes to Part III, where section 1245 recapture is the smaller of the
+gain or the depreciation (line 25b; 2026: 27b) and the rest is section 1231 gain on line 6; MACRS straight-line
+real property has no section 1250 recapture (line 26g; 2026: 28g = 0), and the smaller of its depreciation or
+gain is unrecaptured section 1250 gain (Schedule D worksheet line 1). Other property held more than 1 year, and
+depreciable property sold at a loss, goes to Part I line 2. Casualties, involuntary conversions, installment
+sales, like-kind exchanges and accelerated-depreciation real property raise ValueError.
+"""
+from __future__ import annotations
+from datetime import date
+from decimal import Decimal
+
+from .form8949 import holding_term
+
+TYPES = ("1245", "1250", "nondepreciable")
+
+
+def _d(v, what: str) -> Decimal:
+    try:
+        return Decimal(str(v))
+    except Exception:
+        raise ValueError(f"{what}: {v!r} is not an amount") from None
+
+
+def prepare(sales: list[dict], year: int) -> dict:
+    """Rows per sale, the Form 4797 totals and the facts for rule fed.ind.form_4797."""
+    totals = {"f4797_section_1231": Decimal(0), "f4797_ordinary": Decimal(0),
+              "f4797_unrecaptured_1250_property": Decimal(0), "f8960_line5b": Decimal(0)}
+    rows = []
+    part3 = 2026 <= year  # line numbers moved in the 2026 form
+    for n, s in enumerate(sales, 1):
+        what = f"sale {n} ({s.get('description', '')})"
+        kind = str(s.get("property_type", ""))
+        if kind not in TYPES:
+            raise ValueError(f"{what}: property_type must be one of {', '.join(TYPES)}")
+        for key in ("casualty", "installment", "like_kind_exchange"):
+            if s.get(key):
+                raise ValueError(f"{what}: a {key.replace('_', ' ')} is not supported yet (TODO 13.2)")
+        try:
+            sold = date.fromisoformat(str(s.get("date_sold")))
+        except ValueError:
+            raise ValueError(f"{what}: date_sold {s.get('date_sold')!r} is not a date (YYYY-MM-DD)") from None
+        if sold.year != year:
+            raise ValueError(f"{what}: sold in {sold.year}, not {year}")
+        term = holding_term(str(s.get("date_acquired")), sold)
+        price = _d(s.get("gross_sales_price"), f"{what} gross_sales_price")
+        cost = _d(s.get("cost"), f"{what} cost")
+        dep = _d(s.get("depreciation", 0), f"{what} depreciation")
+        if kind == "nondepreciable" and dep:
+            raise ValueError(f"{what}: nondepreciable property has no depreciation")
+        if kind == "1250" and not s.get("macrs_real_property"):
+            raise ValueError(f"{what}: section 1250 recapture of accelerated depreciation or a special allowance "
+                             "is not supported; give macrs_real_property true for 27.5- or 39-year straight-line "
+                             "MACRS real property")
+        nii = s.get("net_investment_income")
+        if not isinstance(nii, bool):
+            raise ValueError(f"{what}: give net_investment_income true (passive or investment property) or false "
+                             "(held in a nonpassive trade or business; Form 8960 line 5b)")
+        gain = price - (cost - dep)
+        row = {"description": s.get("description", ""), "property_type": kind, "term": term, "gain": gain,
+               "recapture": Decimal(0), "section_1231": Decimal(0), "ordinary": Decimal(0),
+               "unrecaptured_1250": Decimal(0)}
+        if term == "short":
+            row["part"], row["ordinary"] = ("II, line 11" if part3 else "II, line 10"), gain
+        elif kind != "nondepreciable" and gain > 0:
+            row["part"] = "III"
+            if kind == "1245":
+                row["recapture"] = min(gain, dep)
+            else:
+                row["unrecaptured_1250"] = min(gain, dep)
+            row["ordinary"] = row["recapture"]
+            row["section_1231"] = gain - row["recapture"]
+        else:
+            row["part"], row["section_1231"] = "I, line 2", gain
+        totals["f4797_section_1231"] += row["section_1231"]
+        totals["f4797_ordinary"] += row["ordinary"]
+        totals["f4797_unrecaptured_1250_property"] += row["unrecaptured_1250"]
+        if not nii:
+            totals["f8960_line5b"] -= gain
+        rows.append(row)
+    return {"rows": rows, "facts": totals}
