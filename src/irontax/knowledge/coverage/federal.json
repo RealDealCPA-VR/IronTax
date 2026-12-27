@@ -376,7 +376,7 @@
           ]
         },
         {
-          "form": "Form 940 (lines 3-17) with the line 10 worksheet, a successor employer's predecessor wages, the Schedule A (Form 940) credit reduction and the quarterly FUTA liability",
+          "form": "Form 940 (lines 3-17) with the line 10 worksheet, a successor employer's predecessor wages (also toward the social security wage base and the Additional Medicare Tax threshold), the Schedule A (Form 940) credit reduction and the quarterly FUTA liability",
           "rules": [
             "fed.f940.return",
             "fed.f940.quarter_liability",

@@ -82,6 +82,14 @@ def test_successor_employer_counts_the_predecessors_wages_toward_futa():
     big["employees"][0].update(predecessor_wages=150000, quarters=[{}, {}, {"wages": 60000}, {}])
     with pytest.raises(ValueError, match="social security wage base"):
         payroll.figure(big, KB)
+    # With the predecessor's Medicare wages (Pub. 15, section 9): 150,000 + 60,000 passes the $200,000 threshold by 10,000,
+    # and social security stops at 176,100 - 150,000 = 26,100.
+    big["employees"][0]["predecessor_medicare_wages"] = 150000
+    r = payroll.figure(big, KB)
+    assert (r["w2s"][0]["box3"], r["w2s"][0]["box5"]) == (Decimal("26100"), Decimal("60000"))
+    q3 = r["returns"][2]["case"]["facts"]
+    assert (q3["f941_line5a"], q3["f941_line5d"]) == (Decimal("26100"), Decimal("10000"))
+    assert "p15-2025-successor" in r["authorities"]
     hh = {"tax_year": 2025, "household": True, "employees": [{"name": "Kim", "predecessor_wages": 1, "quarters": [{"wages": 5000}]}]}
     with pytest.raises(ValueError, match="successor employer"):
         payroll.figure(hh, KB)

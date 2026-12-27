@@ -970,7 +970,7 @@
   },
   {
     "id": "fed.f941.employee_quarter",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "One employee's pay for a quarter: social security, Medicare, Additional Medicare and FUTA wages",
@@ -988,7 +988,10 @@
       "i940-2026",
       "iw2w3-2024",
       "iw2w3-2025",
-      "iw2w3-2026"
+      "iw2w3-2026",
+      "p15-2024-successor",
+      "p15-2025-successor",
+      "p15-2026-successor"
     ],
     "forms": [
       "Form 941 lines 5a-5d",
@@ -1045,11 +1048,11 @@
       },
       "emp_ss_ytd": {
         "type": "money",
-        "description": "The employee's social security wages and tips earlier in the year"
+        "description": "The employee's social security wages and tips earlier in the year; a successor employer includes the wages the predecessor paid (Pub. 15, section 9, Successor employer)"
       },
       "emp_medicare_ytd": {
         "type": "money",
-        "description": "The employee's Medicare wages and tips earlier in the year"
+        "description": "The employee's Medicare wages and tips earlier in the year; a successor employer includes the wages the predecessor paid (Pub. 15, section 9, Successor employer)"
       },
       "emp_futa_ytd": {
         "type": "money",

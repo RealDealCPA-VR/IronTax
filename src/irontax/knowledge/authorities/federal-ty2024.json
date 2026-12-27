@@ -5658,5 +5658,23 @@
       "M Total tax liability for year (add lines A through L). This must equal line 13 on Form 943"
     ],
     "notes": "A continuous-use revision; the IRS posts this revision as the current form, used for 2024."
+  },
+  {
+    "id": "p15-2024-successor",
+    "citation": "Publication 15 (2024), section 9",
+    "title": "A successor employer's social security wage base and Additional Medicare Tax threshold (2024)",
+    "type": "publication",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-p15-2024",
+    "locator": "Section 9, Successor employer",
+    "verification": "verified",
+    "excerpts": [
+      "When corporate acquisitions meet certain requirements, wages paid by the predecessor are treated as if paid by the successor for purposes of applying the social security wage base and for applying the Additional Medicare Tax withholding threshold (that is, $200,000 in a calendar year).",
+      "Early in 2024, you bought all of the assets of a plumbing business from Mr. Martin.",
+      "Mr. Brown, who had been employed by Mr. Martin and received $2,000 in wages before the date of purchase, continued to work for you.",
+      "The wages you paid to Mr. Brown are subject to social security taxes on the first $166,600 ($168,600 minus $2,000).",
+      "You should include the $2,000 Mr. Brown received while employed by Mr. Martin in determining whether Mr. Brown's wages exceed the $200,000"
+    ]
   }
 ]

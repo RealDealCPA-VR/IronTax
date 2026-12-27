@@ -5428,5 +5428,41 @@
   "text_sha256": "c14b9ad037e2b94fb05018c3f76fd508b09566eaf78c9680e04fdbd80474cf74",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p15-2024",
+  "title": "Publication 15 (Circular E), Employer's Tax Guide (for use in 2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/p15--2024.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "3a15da95e39b24f2b6c61f4abc85298c897f57600c3508f9381fab7180a092e0",
+  "original_bytes": 1638730,
+  "file": "irs-p15-2024.txt",
+  "text_sha256": "5bd4d4ffcee61d45638fadead9996e6dce3555d5cad33b04e54f8b7396508b10",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p15-2025",
+  "title": "Publication 15 (Circular E), Employer's Tax Guide (for use in 2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/p15--2025.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "168837bd5f666d8c0a7cd59a1309512c0429974b5b7b982ae781a3b9f925b7a0",
+  "original_bytes": 1638723,
+  "file": "irs-p15-2025.txt",
+  "text_sha256": "87b9e04db650b89f44bd79e5e69cf67ef35cd3139fc960b4b27c3dd0c85a2944",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p15-2026",
+  "title": "Publication 15 (Circular E), Employer's Tax Guide (for use in 2026)",
+  "url": "https://www.irs.gov/pub/irs-prior/p15--2026.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "b46c3622439d8521e3a0faca4cd5b5ece3451b526f65f06a5e38d5c9f804c88b",
+  "original_bytes": 1713916,
+  "file": "irs-p15-2026.txt",
+  "text_sha256": "fa6fea59d2e39a3daffe112a98ecc96dc763ea12f29c4d8d45c6d5609981049d",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

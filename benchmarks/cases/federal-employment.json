@@ -656,6 +656,67 @@
         "kind": "worked",
         "derivation": "Form CT-1 (2025) Part I at the printed rates: line 1 640,000 x 6.2% = 39,680; line 2 700,000 x 1.45% = 10,150; line 3 520,000 x 13.1% = 68,120; line 4 640,000 x 6.2% = 39,680; line 5 700,000 x 1.45% = 10,150; line 6 20,000 x 0.9% = 180; line 7 520,000 x 4.9% = 25,480; lines 8-12 none. Line 13 = 39,680 + 10,150 + 68,120 + 39,680 + 10,150 + 180 + 25,480 = 193,440; no adjustments, so line 15 = 193,440. Deposits 190,000 (line 16): line 15 is more than line 16, so line 17 = 3,440 and line 18a is blank."
       }
+    },
+    {
+      "id": "successor-employer-social-security-wage-base-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "employer_return": "941",
+      "state": "TX",
+      "quarter_facts": [
+        {
+          "f941_line13": 0
+        },
+        {
+          "f941_line13": 0
+        },
+        {
+          "f941_line13": 0
+        },
+        {
+          "f941_line13": 0
+        }
+      ],
+      "futa_facts": {
+        "f940_line13": 0
+      },
+      "employees": [
+        {
+          "name": "Julian Gold",
+          "predecessor_wages": 2000,
+          "predecessor_medicare_wages": 2000,
+          "quarters": [
+            {
+              "wages": 60000
+            },
+            {
+              "wages": 60000
+            },
+            {
+              "wages": 60000
+            },
+            {}
+          ]
+        }
+      ],
+      "expect": {
+        "w2": {
+          "Julian Gold": {
+            "box3": 174100,
+            "box5": 180000
+          }
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-p15-2025",
+        "quote": [
+          "Julian Gold, who had been employed by Adam and received $2,000 in wages before the date of purchase, continued to work for you.",
+          "The wages you paid to Julian are subject to social security tax on the first $174,100 ($176,100 minus $2,000).",
+          "Medicare tax is due on all of the wages you pay Julian during the calendar year."
+        ],
+        "derivation": "The successor pays Julian 180,000 in 2025: social security wages stop at 174,100 (box 3); Medicare wages are all 180,000 (box 5); 2,000 + 180,000 = 182,000 is under the $200,000 threshold."
+      }
     }
   ]
 }
