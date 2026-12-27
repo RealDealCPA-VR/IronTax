@@ -384,11 +384,14 @@
       2024,
       2026
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "authorities": [
       "f4684b-2024",
       "f4684b-2025",
-      "f4684b-2026"
+      "f4684b-2026",
+      "i4684-2024-line33",
+      "i4684-2025-line33",
+      "i4684-2026-line33"
     ],
     "id": "fed.ind.form_4684_b",
     "title": "Form 4684 Section B Part II: the summary of gains and losses (lines 29-39)",
@@ -396,7 +399,7 @@
       "Form 4684 lines 29-39",
       "Form 4797 line 3 and line 14 (2026: line 15)"
     ],
-    "notes": "The inputs are the Part I amounts of all events, by holding period and column. Line 33 (gains from Form 4797 line 34, depreciable property) is not figured: irontax.casualty refuses a gain on depreciated property.",
+    "notes": "The inputs are the Part I amounts of all events, by holding period and column. Line 33 is the gain on depreciated property held more than 1 year less its Form 4797 Part III recapture; irontax.casualty adds it to cb_lt_gain in place of line 34.",
     "inputs": {
       "cb_st_business_loss": {
         "type": "money",

@@ -304,6 +304,54 @@
         "kind": "worked",
         "derivation": "2025 Instructions for Form 4684: the home's loss is the smaller of the 200,000 basis or the 30,000 drop in FMV, less 0 insurance = 30,000 (line 10). A qualified disaster loss whose line 10 is more than the gains on line 4 of all Forms 4684 (none) takes $500 on line 11: line 12 = 29,500, line 14 = 29,500. Line 15, the net qualified disaster loss, is the smaller of line 14 less line 13 (29,500) or line 12 (29,500) = 29,500, with no 10% of AGI reduction. A filer who does not itemize adds it to the standard deduction ($15,750 single for 2025, 2025 Instructions for Form 1040). Taxable income = 60,000 - 15,750 - 29,500 = 14,750."
       }
+    },
+    {
+      "id": "casualty-gain-depreciated-building-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 50000
+      },
+      "casualties": [
+        {
+          "event": "Fire",
+          "declared_disaster": false,
+          "long_term": true,
+          "properties": [
+            {
+              "description": "Rental building",
+              "use": "business",
+              "destroyed": true,
+              "net_investment_income": false,
+              "basis": 200000,
+              "insurance": 280000,
+              "depreciation": 50000,
+              "property_type": "1250",
+              "additional_depreciation": 0
+            },
+            {
+              "description": "Equipment",
+              "use": "business",
+              "destroyed": true,
+              "net_investment_income": false,
+              "basis": 10000,
+              "insurance": 25000,
+              "depreciation": 30000,
+              "property_type": "1245"
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 145000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Instructions for Form 4684, Line 33: a casualty gain on depreciated business property held more than 1 year goes through Form 4797 Part III. Building: gain 280,000 - 200,000 = 80,000; straight-line MACRS, so no additional depreciation and no recapture (Form 4797 line 26); 80,000 on Form 4684 line 33. Equipment: gain 25,000 - 10,000 = 15,000, all section 1245 recapture (the smaller of the gain or the 30,000 depreciation), ordinary income on Form 4797 line 31 (2026: 33); line 33 gets 0. Section B line 36 = 80,000, line 39 = 80,000 to Form 4797 line 3 (section 1231 gain, long-term). AGI = 50,000 + 15,000 + 80,000 = 145,000."
+      }
     }
   ]
 }

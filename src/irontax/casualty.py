@@ -22,7 +22,9 @@ income ("use": "income_producing") goes on Section B instead: give its own long_
 stolen: line 26 is the basis), and for business property net_investment_income (false when held in a nonpassive trade
 or business: Form 8960 line 5b). Part II nets them: line 31 and 38a go to Form 4797 line 14 (2026: 15), line 39 to
 Form 4797 line 3 and lines 32 and 38b to Schedule A as other itemized deductions. A gain on property with
-depreciation goes through Form 4797 Part III (line 33) and is refused.
+depreciation held more than 1 year goes through Form 4797 Part III: give property_type ("1245" or "1250") and, for
+section 1250 property, additional_depreciation (0 for straight-line MACRS real property); the recapture is ordinary
+income and the rest of the gain is Form 4684 line 33 (Instructions for Form 4684, Line 33).
 """
 from __future__ import annotations
 
@@ -33,7 +35,8 @@ from .engine import Evaluation, Fact
 
 EVENT_KEYS = {"event", "declared_disaster", "long_term", "qualified_disaster", "properties"}
 PROPERTY_KEYS = {"description", "basis", "insurance", "fmv_before", "fmv_after"}
-BUSINESS_KEYS = PROPERTY_KEYS | {"use", "long_term", "destroyed", "depreciation", "net_investment_income"}
+BUSINESS_KEYS = PROPERTY_KEYS | {"use", "long_term", "destroyed", "depreciation", "net_investment_income",
+                                 "property_type", "additional_depreciation"}
 USES = ("personal", "business", "income_producing")
 FIGURED = {"f4684_line13", "f4684_line14", "f4684_qualified_line12"}
 
@@ -166,14 +169,30 @@ def _section_b(registry, year, e, p, pw, j) -> dict:
     gain = facts.get("cb_insurance", Decimal(0)) > facts["cb_basis"]
     if not gain and not destroyed and not {"cb_fmv_before", "cb_fmv_after"} <= set(facts):
         raise ValueError(f"{pw} needs fmv_before and fmv_after (lines 23-24), or destroyed true")
-    if gain and _d(p.get("depreciation", 0), f"{pw} depreciation") > 0:
-        raise ValueError(f"{pw}: a casualty gain on depreciated property goes through Form 4797 Part III (Form 4684 "
-                         "line 33) for the recapture; it is not figured (TODO 13.15)")
+    dep = _d(p.get("depreciation", 0), f"{pw} depreciation")
     facts["cb_destroyed"] = destroyed
     v = _run(registry, year, facts, ["cb_line22", "cb_line27"], pw)
-    return {"event": str(e["event"]), "description": str(p.get("description", f"Property {chr(65 + j)}")),
-            "use": p["use"], "long_term": term, "net_investment_income": nii,
-            **{k[3:]: x for k, x in facts.items()}, "line22": v["cb_line22"], "line27": v["cb_line27"]}
+    row = {"event": str(e["event"]), "description": str(p.get("description", f"Property {chr(65 + j)}")),
+           "use": p["use"], "long_term": term, "net_investment_income": nii,
+           **{k[3:]: x for k, x in facts.items()}, "line22": v["cb_line22"], "line27": v["cb_line27"]}
+    if v["cb_line22"] > 0 and dep > 0 and term:   # Form 4797 Part III, then line 33 instead of line 34
+        from . import form4797
+        kind = p.get("property_type")
+        if kind not in ("1245", "1250"):
+            raise ValueError(f"{pw}: a gain on depreciated property goes through Form 4797 Part III: give "
+                             "property_type 1245 or 1250")
+        additional = Decimal(0)
+        if kind == "1250":
+            if "additional_depreciation" not in p:
+                raise ValueError(f"{pw}: give additional_depreciation (the depreciation over straight line; 0 for "
+                                 "straight-line MACRS real property)")
+            additional = _d(p["additional_depreciation"], f"{pw} additional_depreciation")
+            if additional > dep:
+                raise ValueError(f"{pw}: additional_depreciation is more than the depreciation")
+        recapture, unrecaptured = form4797.part3_split(kind, v["cb_line22"], dep, additional)
+        row.update(depreciation=dep, property_type=kind, recapture=recapture, unrecaptured_1250=unrecaptured,
+                   line33=v["cb_line22"] - recapture)
+    return row
 
 
 def _with_section_b(registry, year, out: dict, business: list, given: dict) -> dict:
@@ -185,11 +204,16 @@ def _with_section_b(registry, year, out: dict, business: list, given: dict) -> d
         return sum((b[col] for b in business if b["long_term"] is term and (use is None or b["use"] == use)), Decimal(0))
     facts = {"cb_st_business_loss": total(False, "business", "line27"), "cb_st_income_loss": total(False, "income_producing", "line27"),
              "cb_st_gain": total(False, None, "line22"), "cb_lt_business_loss": total(True, "business", "line27"),
-             "cb_lt_income_loss": total(True, "income_producing", "line27"), "cb_lt_gain": total(True, None, "line22")}
+             "cb_lt_income_loss": total(True, "income_producing", "line27"),
+             "cb_lt_gain": sum((b.get("line33", b["line22"]) for b in business if b["long_term"]), Decimal(0))}
     names = ["f4684_line31", "f4684_line32", "f4684_line38a", "f4684_line38b", "f4684_line39"]
     v = _run(registry, year, facts, names, "Form 4684 Section B Part II")
     out["section_b"] = {"properties": business, **{n[6:]: v[n] for n in names}}
-    out["form_4797"] = {"f4797_ordinary": v["f4684_line31"] + v["f4684_line38a"], "f4797_section_1231": v["f4684_line39"],
+    out["form_4797"] = {"f4797_ordinary": v["f4684_line31"] + v["f4684_line38a"] +
+                                          sum((b.get("recapture", Decimal(0)) for b in business), Decimal(0)),
+                        "f4797_unrecaptured_1250_property": sum((b.get("unrecaptured_1250", Decimal(0)) for b in business),
+                                                                Decimal(0)),
+                        "f4797_section_1231": v["f4684_line39"],
                         "f8960_line5b": -sum((b["line22"] - b["line27"] for b in business if not b["net_investment_income"]), Decimal(0))}
     other = v["f4684_line32"] + v["f4684_line38b"]
     if other:

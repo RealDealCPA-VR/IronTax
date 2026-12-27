@@ -347,7 +347,7 @@
   },
   {
     "id": "fed.ind.guard.business_casualty",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -366,7 +366,7 @@
         "type": "bool",
         "default": false,
         "assumption": "No casualty or theft of business or income-producing property that a casualties list cannot figure (Form 4684 Section B)",
-        "description": "The filer had a casualty, theft or involuntary conversion of business or income-producing property that a casualties list does not figure: a gain on depreciated property (Form 4684 line 33 and Form 4797 Part III), property used as an employee, a Ponzi-type scheme loss (Section C) or a condemnation"
+        "description": "The filer had a casualty, theft or involuntary conversion of business or income-producing property that a casualties list does not figure: property used as an employee, a Ponzi-type scheme loss (Section C) or a condemnation"
       }
     },
     "condition": "has_business_casualty_or_theft",

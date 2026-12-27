@@ -46,6 +46,17 @@ def _d(v, what: str) -> Decimal:
         raise ValueError(f"{what}: {v!r} is not an amount") from None
 
 
+def part3_split(kind: str, gain: Decimal, dep: Decimal, additional: Decimal = Decimal(0)) -> tuple:
+    """Part III for a gain on depreciated property held more than 1 year: (the ordinary recapture, the unrecaptured
+    section 1250 gain). Section 1245: the smaller of the gain or the depreciation (line 25b; 2026: 27b); section 1250:
+    the smaller of the gain or the additional depreciation (line 26b; 2026: 28b), and the rest of the depreciation in
+    the gain is unrecaptured section 1250 gain."""
+    if kind == "1245":
+        return min(gain, dep), Decimal(0)
+    recapture = min(gain, additional)
+    return recapture, min(gain, dep) - recapture
+
+
 def prepare(sales: list[dict], year: int) -> dict:
     """Rows per sale, the Form 4797 totals and the facts for rule fed.ind.form_4797."""
     totals = {"f4797_section_1231": Decimal(0), "f4797_ordinary": Decimal(0),
@@ -95,11 +106,7 @@ def prepare(sales: list[dict], year: int) -> dict:
             row["part"], row["ordinary"] = ("II, line 11" if part3 else "II, line 10"), gain
         elif kind != "nondepreciable" and gain > 0:
             row["part"] = "III"
-            if kind == "1245":
-                row["recapture"] = min(gain, dep)
-            else:   # line 26b: 100% of the smaller of the gain or the additional depreciation (line 26g)
-                row["recapture"] = min(gain, additional)
-                row["unrecaptured_1250"] = min(gain, dep) - row["recapture"]
+            row["recapture"], row["unrecaptured_1250"] = part3_split(kind, gain, dep, additional)
             row["ordinary"] = row["recapture"]
             row["section_1231"] = gain - row["recapture"]
         else:

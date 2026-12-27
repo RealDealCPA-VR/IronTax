@@ -462,8 +462,10 @@ Global acceptance rules (apply to every task):
   Part 12 done 2026-12-27: qualified disaster losses for 2024-2026 (an event's qualified_disaster: $500 on line 11
   when its line 10 is more than the gains on line 4 of all events, line 15 the net qualified disaster loss with no
   10% of AGI reduction, on Schedule A line 16 or added to the standard deduction, and not added back for AMT); the
-  guard now reports only a loss stated without a casualties list or the preceding-year election. Still open: casualty
-  gains on depreciated property, employee property, Section C, condemnations and collectibles gains.)
+  guard now reports only a loss stated without a casualties list or the preceding-year election. Part 13 done
+  2026-12-27: a casualty gain on depreciated property held more than 1 year goes through Form 4797 Part III (section
+  1245 or 1250 recapture as ordinary income, unrecaptured section 1250 gain) and the rest to Form 4684 line 33. Still
+  open: employee property, Section C, condemnations and collectibles gains.)
 - [ ] 13.16 What 13.3 and 13.4 refuse by name: Schedule E Part I rentals held directly, real estate professionals,
   Form 8582 Part IX (a passive section 1231 amount alongside passive losses), commercial revitalization deductions,
   Form 6198 for amounts other than partnership box 1, Part III, and for S corporation shareholders, partnership
@@ -710,6 +712,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (casualty gains on depreciated property, 13.15 part 13):** Form 4684 line 33 through a shared
+  Form 4797 Part III split (`form4797.part3_split`, now also used for sales). One hand-worked case.
+  Gate: 1,041 tests, bench 342/342 (77 source-proven, 265 hand-worked), 135 rules, 585 authorities, 380 snapshots.
 - **2026-12-27 (qualified disaster losses, 13.15 part 12):** Form 4684 lines 11 and 15, the deduction rules and Form
   6251 line 2a, quoted from the 2024, 2025 and 2026-draft Instructions for Form 4684. One hand-worked case.
   Gate: 1,035 tests, bench 341/341 (77 source-proven, 264 hand-worked), 135 rules, 582 authorities, 380 snapshots.

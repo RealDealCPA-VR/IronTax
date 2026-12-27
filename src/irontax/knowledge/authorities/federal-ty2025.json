@@ -4123,5 +4123,20 @@
       "If you have a net qualified disaster loss and aren’t itemizing your deductions, you can claim an increased standard deduction using Schedule A (Form 1040) or Schedule A (Form 1040-NR), by doing the following.",
       "enter zero on Form 6251, line 2a. Next, include the amount of your standard deduction (before it is increased by any net qualified disaster loss) in the total on line 3."
     ]
+  },
+  {
+    "id": "i4684-2025-line33",
+    "citation": "2025 Instructions for Form 4684",
+    "title": "Form 4684 line 33: casualty gains on depreciated property through Form 4797 Part III (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i4684-2025",
+    "locator": "Section B, Line 33",
+    "verification": "verified",
+    "excerpts": [
+      "If you had a casualty or theft gain from certain trade, business, or income-producing property held more than 1 year, you may have to recapture part or all of the gain as ordinary income.",
+      "If recapture applies, complete Form 4797, Part III, and this line, instead of Form 4684, line 34."
+    ]
   }
 ]
