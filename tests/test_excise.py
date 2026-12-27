@@ -54,7 +54,7 @@ def test_lines_3_and_5():
 
 
 @pytest.mark.parametrize("bad, msg", [
-    ({"vin": "X", "weight": 70000, "logging": True, "first_used": "September"}, "Table II"),
+    ({"vin": "X", "weight": 80000, "private_used": True}, "month after the sale"),
     ({"vin": "X", "weight": 66000, "suspended": True, "expected_miles": 6000}, "mileage use limit"),
     ({"vin": "X", "weight": 66000, "suspended": True}, "expected_miles"),
     ({"vin": "X", "weight": 50000}, "under 55,000"),
@@ -114,3 +114,26 @@ def test_examples_resolve():
     for name in ("excise-2290.json", "excise-720.json"):
         wp = resolve(json.loads((ROOT / "examples" / name).read_text()), KB)
         assert not wp.calculation["abstained"] and not wp.missing_facts
+
+
+def test_logging_vehicle_partial_period_table_ii():
+    # Table II, September row, category P: $268.74 (not 10/12 of the $322.50 annual tax).
+    wp = hvut([{"vin": "L", "weight": 70000, "logging": True, "first_used": "September"},
+               {"vin": "M", "weight": 55000, "logging": True, "first_used": "June"}])
+    assert taxes(wp) == {"L": ("P", Decimal("268.74")), "M": ("A", Decimal("6.24"))}
+
+
+def test_used_vehicle_bought_from_a_private_seller():
+    # Instructions, Used vehicles example: bought September 9, 2025; 9/12 of $550 = $412.50 from October.
+    wp = hvut([{"vin": "J", "weight": 80000, "private_used": True, "first_used": "October"}])
+    assert taxes(wp) == {"J": ("V", Decimal("412.50"))}
+
+
+def test_line_3_weight_increase():
+    # Line 3 worksheet: 60,000 lb (F) to 70,000 lb (P) in November: Table I P 286.67 - F 140.00 = 146.67.
+    wp = resolve({"tax_year": 2025, "return": "2290", "weight_increases": [
+        {"vin": "W", "month": "November", "from_weight": 60000, "to_weight": 70000}]}, KB)
+    assert (value(wp, "hvut_line4"), value(wp, "hvut_line6")) == (Decimal("146.67"), Decimal("146.67"))
+    with pytest.raises(ValueError, match="heavier"):
+        resolve({"tax_year": 2025, "return": "2290", "weight_increases": [
+            {"vin": "W", "month": "November", "from_weight": 70000, "to_weight": 60000}]}, KB)

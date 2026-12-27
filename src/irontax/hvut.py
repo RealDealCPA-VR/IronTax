@@ -10,7 +10,13 @@ A Form 2290 case ("return": "2290") for the period beginning July 1 of its tax y
 
 weight is the taxable gross weight in pounds; first_used the month the vehicle was first used on public highways in
 the period (default July); logging, suspended and agricultural are true or false, and a suspended vehicle needs
-expected_miles. fed.hvut.vehicle figures each vehicle's tax (column (4)); their total is Part I line 2.
+expected_miles. A used vehicle bought from a seller who paid the tax for the period, first used in the month of sale,
+has "private_used": true and first_used the month after the sale. fed.hvut.vehicle figures each vehicle's tax
+(column (4)); their total is Part I line 2.
+
+A vehicle whose taxable gross weight increased into a new category during the period goes in "weight_increases":
+[{"vin": ..., "month": "November", "from_weight": 60000, "to_weight": 70000, "logging": false}]. fed.hvut.weight_increase
+figures the line 3 worksheet for each; their total is Part I line 3 (with no vehicles listed, line 2 is zero).
 """
 from __future__ import annotations
 
@@ -19,7 +25,8 @@ from typing import Any
 
 from .engine import Evaluation, Fact
 
-KEYS = {"vin", "weight", "first_used", "logging", "suspended", "agricultural", "expected_miles"}
+KEYS = {"vin", "weight", "first_used", "logging", "suspended", "agricultural", "expected_miles", "private_used"}
+INCREASE_KEYS = {"vin", "month", "from_weight", "to_weight", "logging"}
 CATEGORIES = "BCDEFGHIJKLMNOPQRSTU"
 
 
@@ -44,9 +51,17 @@ def category(weight: Decimal) -> str:
 def prepare(case: dict, year: int, registry) -> dict:
     """Part I line 2 from the case's vehicles, with a row per vehicle."""
     vehicles = case.get("vehicles")
-    if not isinstance(vehicles, list) or not vehicles:
+    increases = case.get("weight_increases")
+    if increases is not None:
+        if not isinstance(increases, list) or not increases:
+            raise ValueError("weight_increases is a list of the vehicles whose taxable gross weight increased")
+        if "hvut_line3" in (case.get("facts") or {}):
+            raise ValueError("hvut_line3 is figured from the case's weight_increases; leave it out of the facts")
+    if vehicles is None and increases:
+        vehicles = []
+    elif not isinstance(vehicles, list) or not vehicles:
         raise ValueError("vehicles is a list of the taxable highway motor vehicles reported on Form 2290")
-    if "hvut_line2" in (case.get("facts") or {}):
+    if vehicles and "hvut_line2" in (case.get("facts") or {}):
         raise ValueError("hvut_line2 is figured from the case's vehicles; leave it out of the facts")
     rows = []
     for i, v in enumerate(vehicles):
@@ -61,7 +76,7 @@ def prepare(case: dict, year: int, registry) -> dict:
         weight = _number(v["weight"], f"{where} weight")
         if weight < 55000:
             raise ValueError(f"{where}: a vehicle under 55,000 pounds taxable gross weight is not reported on Form 2290")
-        flags = {k: v.get(k, False) for k in ("logging", "suspended", "agricultural")}
+        flags = {k: v.get(k, False) for k in ("logging", "suspended", "agricultural", "private_used")}
         for k, x in flags.items():
             if not isinstance(x, bool):
                 raise ValueError(f"{where}: {k} is true or false")
@@ -70,7 +85,7 @@ def prepare(case: dict, year: int, registry) -> dict:
         cat = "W" if flags["suspended"] else category(weight)
         facts = {"hv_weight": Fact.of(weight), "hv_category": Fact.of(cat), "hv_first_used": Fact.of(v.get("first_used", "July")),
                  "hv_logging": Fact.of(flags["logging"]), "hv_suspended": Fact.of(flags["suspended"]),
-                 "hv_agricultural": Fact.of(flags["agricultural"])}
+                 "hv_agricultural": Fact.of(flags["agricultural"]), "hv_private_used": Fact.of(flags["private_used"])}
         if "expected_miles" in v:
             facts["hv_expected_miles"] = Fact.of(_number(v["expected_miles"], f"{where} expected_miles"))
         r = Evaluation(registry, year, facts).run(["hv_tax"], guards=False)
@@ -78,5 +93,30 @@ def prepare(case: dict, year: int, registry) -> dict:
             raise ValueError(f"{where}: {'; '.join(map(str, r.abstained.values())) if r.abstained else r.missing}")
         rows.append({"vin": str(v["vin"]), "weight": weight, "category": cat, "first_used": v.get("first_used", "July"),
                      "logging": flags["logging"], "tax": r.values["hv_tax"]})
-    return {"facts": {"hvut_line2": sum((r["tax"] for r in rows), Decimal(0))}, "rows": rows,
+    facts = {"hvut_line2": sum((r["tax"] for r in rows), Decimal(0))} if rows or "hvut_line2" not in (case.get("facts") or {}) else {}
+    increased = []
+    for i, w in enumerate(increases or []):
+        if not isinstance(w, dict) or not w.get("vin"):
+            raise ValueError(f"weight increase {i} needs its vin")
+        where = f"weight increase {i} ({w['vin']})"
+        unknown = set(w) - INCREASE_KEYS
+        if unknown:
+            raise ValueError(f"{where}: unknown keys {sorted(unknown)}")
+        for k in ("month", "from_weight", "to_weight"):
+            if k not in w:
+                raise ValueError(f"{where} needs {k}")
+        logging = w.get("logging", False)
+        if not isinstance(logging, bool):
+            raise ValueError(f"{where}: logging is true or false")
+        old, new = (category(_number(w[k], f"{where} {k}")) for k in ("from_weight", "to_weight"))
+        r = Evaluation(registry, year, {"hvw_month": Fact.of(w["month"]), "hvw_old_category": Fact.of(old),
+                                        "hvw_new_category": Fact.of(new), "hvw_logging": Fact.of(logging)}
+                       ).run(["hvw_additional_tax"], guards=False)
+        if r.unresolved or r.abstained:
+            raise ValueError(f"{where}: {'; '.join(map(str, r.abstained.values())) if r.abstained else r.missing}")
+        increased.append({"vin": str(w["vin"]), "month": w["month"], "from": old, "to": new,
+                          "tax": r.values["hvw_additional_tax"]})
+    if increased:
+        facts["hvut_line3"] = sum((r["tax"] for r in increased), Decimal(0))
+    return {"facts": facts, "rows": rows, "increases": increased,
             "authorities": [f"f2290-{year}", f"i2290-{year}"]}

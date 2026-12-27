@@ -517,15 +517,16 @@
       "returns": "Forms 720 and 2290",
       "out_of_scope": [
         {
-          "form": "Form 2290 Table II (logging vehicles first used after July), used vehicles bought from a private seller, and the line 3 and line 5 amounts (stated); Form 720 abstracts other than the common ones (their tax is stated), Schedules A, C and T, Forms 6197 and 6627, and Form 8849 claims",
+          "form": "Form 2290 line 5 credits (stated); Form 720 abstracts other than the common ones (their tax is stated), Schedules A, C and T, Forms 6197 and 6627, and Form 8849 claims",
           "todo": "13.26"
         }
       ],
       "computed": [
         {
-          "form": "Form 2290: the tax for each vehicle by weight category, from the annual tax or Partial-Period Table I, suspended vehicles, and Part I lines 2-6",
+          "form": "Form 2290: the tax for each vehicle by weight category, from the annual tax or Partial-Period Table I (Table II for logging vehicles), a privately bought used vehicle's prorated tax, suspended vehicles, the line 3 worksheet for a weight increase, and Part I lines 2-6",
           "rules": [
             "fed.hvut.vehicle",
+            "fed.hvut.weight_increase",
             "fed.hvut.form_2290"
           ]
         },

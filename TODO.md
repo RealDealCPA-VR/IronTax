@@ -626,6 +626,9 @@ Global acceptance rules (apply to every task):
   vehicles bought from a private seller (prorated tax), the line 3 additional tax and line 5 credits (stated); Form
   720 abstracts other than the common ones (their tax is stated), the fishing rod $10 cap (IRS No. 110), air
   transportation (IRS Nos. 26-28), Schedules A, C and T, Forms 6197 and 6627, and Form 8849 claims
+  (Part 1 done 2026-12-27: Form 2290 Table II for logging vehicles first used after July, a used vehicle bought from a
+  seller who paid the tax (the full period's tax times the months from the month after the sale, the instructions'
+  $412.50 example) and the line 3 worksheet for a weight increase (weight_increases).)
 - [ ] 13.27 What 13.21 refuses by name: Form 5695 fuel cell property; Form 8396 with a refinanced mortgage and a
   reissued certificate or the $2,000 limit shared with another owner; Form 8839 Part III (employer-provided adoption
   benefits), more than three children and a per-child limit divided with another person; Form 8801 after a Form 2555
@@ -852,6 +855,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form 2290 Table II, used vehicles and line 3, 13.26 part 1):** fed.hvut.vehicle 1.1.0 and
+  fed.hvut.weight_increase; three tests and one source-proven case.
+  Gate: 1,273 tests, bench 400/400 (85 source-proven, 315 hand-worked), 159 rules, 755 authorities, 448 snapshots.
 - **2026-12-27 (Form 8839 with more than three children, 13.27 part 6):** fed.ind.form_8839 1.2.0; one test.
   Gate: 1,270 tests, bench 399/399 (84 source-proven, 315 hand-worked), 158 rules, 755 authorities, 448 snapshots.
 - **2026-12-27 (Multi-state wage splits, 13.22 part 15):** irontax payroll takes a quarter as its payments by
