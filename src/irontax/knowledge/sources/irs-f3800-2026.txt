@@ -1,0 +1,611 @@
+3800 Form                                General Business Credit                                                    OMB No. 1545-0074
+
+Department of the Treasury  Go to www.irs.gov/Form3800 for instructions and the latest information.                 2026
+Internal Revenue Service              You must include all pages of Form 3800 with your return.                     Attachment
+Name(s) shown on return                                                                                             Sequence No.  22
+
+                                                                                                        Identifying number
+
+A Corporate Alternative Minimum Tax (CAMT) and Base Erosion Anti-Abuse Tax (BEAT). Are you
+
+both (a) an “applicable corporation” within the meaning of section 59(k)(1) for the CAMT, and (b) an
+
+“applicable taxpayer” within the meaning of section 59A(e) for the BEAT? See instructions . . . . A                         Yes       No
+
+B (i) Did you make an entry in Part III, column (f)? . . . . . . . . . . . . . . . . . . B(i) Yes No
+
+       (ii) If “Yes,” enter the number of transfer election statements attached to your return . . . . . . B(ii)
+
+Part I Credits Not Allowed Against Tentative Minimum Tax (TMT)
+             Complete applicable portions of Parts III and IV before Parts I and II. See instructions.
+
+ 1 Credits not subject to the passive activity limit from Part III, line 2: combine column (e) with
+       non-passive amounts from column (f) . . . . . . . . . . . . . . . . . . . . . 1
+
+ 2 Credits subject to the passive activity limit. Combine Part III, line 2, column (d), and passive amounts
+       included in line 2, column (f); and Part IV, line 6, column (d) . . . . . . . . . . . . . . . 2
+
+3 Enter the portion of line 2 allowed for 2026 . . . . . . . . . . . . . . . . . . . . 3
+
+4 Enter the portion of Part IV, line 6, column (f), that is from carryforwards to 2026 . . . . . . . 4
+      Check this box if the carryforward was changed or revised from the original reported amount . .
+
+5 Enter the portion of Part IV, line 6, column (f), that is from carrybacks from 2027 . . . . . . . 5
+
+6 Add lines 1, 3, 4, and 5 . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+Part II Figuring Credit Allowed After Limitations
+
+Section A—Figuring Credit Allowed After Section 38(c)(1) Limitation Based on Amount of Tax
+
+7 Regular tax before credits:
+
+• Individuals. Enter the sum of the amounts from Form 1040, 1040-SR, or  }    .      .  .  .  .      .  .  .  7
+  1040-NR, line 16; and Schedule 2 (Form 1040), line 1z.
+
+• Corporations. Enter the amount from Form 1120, Schedule J, line 2
+  (excluding the base erosion minimum tax entered on line 1f); or the
+  applicable line of your return.
+
+• Estates and trusts. Enter the sum of the amounts from Form 1041,
+
+Schedule G, lines 1a, 1b, and 1d, plus any Form 8978 amount included
+
+on line 1e; or the amount from the applicable line of your return.
+
+8 Alternative minimum tax:
+
+• Individuals. Enter the amount from Form 6251, line 11.                      }....... 8
+• Corporations. Enter the amount from Form 4626, Part II, line 13.
+
+• Estates and trusts. Enter the amount from Schedule I (Form 1041), line 54.
+
+9 Add lines 7 and 8 . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+
+10a Foreign tax credit . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10a
+
+10b Certain allowable credits (see instructions) . . . . . . . . . . . . . . . . . . . . 10b
+
+10c Add lines 10a and 10b . . . . . . . . . . . . . . . . . . . . . . . . . . 10c
+
+11 Net income tax. Subtract line 10c from line 9. If zero, skip lines 12 through 15 and enter -0- on line 16 11
+
+12 Net regular tax. Subtract line 10c from line 7. If zero or less, enter -0- . . . . . . . . . . . 12
+
+13 Enter 25% (0.25) of the excess, if any, of line 12 (line 11 for corporations) over $25,000. See instructions 13
+
+14 Tentative minimum tax:
+
+} • Individuals. Enter the amount from Form 6251, line 9.                            .  .  .  .      .  .  .  14
+
+• Corporations. Enter -0-.
+• Estates and trusts. Enter the amount from Schedule I (Form 1041), line 52.
+
+15 Enter the greater of line 13 or line 14 . . . . . . . . . . . . . . . . . . . . . . 15
+
+16 Subtract line 15 from line 11. If zero or less, enter -0- . . . . . . . . . . . . . . . . 16
+
+17 Enter the smaller of line 6 or line 16. This is the amount of your credit allowed after the limitation of
+
+section 38(c)(1) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+C corporations: See the line 17 instructions if there has been an ownership change, acquisition, or
+reorganization.
+
+For Paperwork Reduction Act Notice, see separate instructions.      Cat. No. 12392F                        Form 3800 (2026) Created 3/13/26
+Form 3800 (2026)                                                                                                                     Page 2
+
+Part II Figuring Credit Allowed After Limitations (continued)
+
+Section B—Figuring Section 38(c)(2) Empowerment Zone and Renewal Community Employment Credit Allowed
+
+Note: If you are not required to report any amounts on line 22 or line 24 below, skip lines 18 through 25 and enter -0- on line 26.
+
+18 Multiply line 14 by 75% (0.75). See instructions . . . . . . . . . . . . . . . . . . 18
+
+19 Enter the greater of line 13 or line 18 . . . . . . . . . . . . . . . . . . . . . . 19
+
+20 Subtract line 19 from line 11. If zero or less, enter -0- . . . . . . . . . . . . . . . . 20
+
+21 Subtract line 17 from line 20. If zero or less, enter -0- . . . . . . . . . . . . . . . . 21
+
+22 Combine the amounts from Part III, line 3, column (e), with the amount from Part IV, line 3, column (f) 22
+
+23 Passive activity credit from Part III, line 3, column (d), plus the amount from Part IV, line 3, column (d) 23
+
+24 Enter the applicable passive activity credit allowed for 2026. See instructions . . . . . . . . 24
+
+25 Add lines 22 and 24 . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+
+ 26 Empowerment zone and renewal community employment credit allowed. Enter the smaller of line 21
+         or line 25 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+
+Section C—Figuring the Specified Credit Amount Allowed Under Section 38(c)(4)
+
+27 Subtract line 13 from line 11. If zero or less, enter -0- . . . . . . . . . . . . . . . . 27
+
+28 Add lines 17 and 26 . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+
+29 Subtract line 28 from line 27. If zero or less, enter -0- . . . . . . . . . . . . . . . . 29
+
+30 Enter the general business credit from line 5 of Part III: combine column (e) with non-passive amounts
+        in column (f). See instructions . . . . . . . . . . . . . . . . . . . . . . . . 30
+
+31 Reserved for future use . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+
+32 Passive activity credits from line 5 of Part III: combine column (d) with passive amounts in column (f).
+        Also, include passive specified credit carryovers from Part IV, line 5, column (d). See instructions . . 32
+
+33 Enter the applicable passive activity credits allowed for 2026. See instructions . . . . . . . . 33
+
+34 Carryforward of business credit to 2026. If completing Part IV and carrying forward a business
+        credit(s), see instructions . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+
+        Check this box if the carryforward was changed or revised from the original reported amount . .
+
+ 35 Carryback of business credit from 2027. If completing Part IV and carrying back a business credit(s),
+         see instructions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+
+ 36 Add lines 30, 33, 34, and 35 . . . . . . . . . . . . . . . . . . . . . . . . . 36
+
+ 37 Enter the smaller of line 29 or line 36. This is the amount allowed for specified credits . . . . . 37
+Section D—Credits Allowed After Limitations
+
+38 Credit allowed for the current year. Add lines 28 and 37.
+
+Report the amount from line 38 (if smaller than the sum of Part I, line 6, and Part II, lines 25 and 36;
+see instructions) as indicated below or on the applicable line of your return.
+
+• Individuals. Schedule 3 (Form 1040), line 6a.        } ..............                                   38
+• Corporations. Form 1120, Schedule J, line 5c.
+
+• Estates and trusts. Form 1041, Schedule G, line 2b.
+
+                                                                                                                     Form 3800 (2026)
+Form 3800 (2026)                                                                                                                                                             Page 3
+
+Part III Current Year General Business Credits (GBCs) (see instructions). If there is more than one number applicable for column (b) or (c) for a line in Part
+              III, enter the number of such items in column (a), complete Part V, and see instructions for what to report on that line in Part III.
+
+                         (a)        (b)      (c)  (d)                       (e)              (f)  (g)                                             (h)               (i)                (j)
+                         No.     Elective                                                                                                 Gross elective      Amount of      Net EPE amount.
+                          of   payment or    Pass-through Credits subject   Credits not subject Credit transfer Combine columns          payment election     column (g)     Enter the smaller
+                        items    transfer                                                                                                  (EPE) amount    applied against   of column (h) or
+Current year                   registration  or transferor to the passive   to the passive election amount (e) and (f) with the                              tax in Part II  column (g) minus
+credits from:                    number
+                                             credit entity activity limit,  activity limits  (enter amounts credit from column                                                    column (i)
+
+                                             EIN  before application                         transferred out as a (d) allowed after the
+
+                                                  of the limit                               negative amount) passive activity limit
+
+1a Form 3468, Part II
+
+1b Form 7207
+
+1c Form 6765
+
+1d Form 3468, Part III
+
+1e Form 8826
+
+1f Form 8835, Part II
+
+1g Form 7210
+
+1h Form 8820
+
+1i Form 8874
+
+1j Form 8881, Part I
+
+1k Form 8882
+
+1l Form 8864 (diesel)
+
+1m Form 8896
+
+1n Form 8906
+
+1o Form 3468, Part IV
+
+1p Form 8908
+
+1q Form 7218, Part II
+
+1r Reserved
+
+1s Form 8911, Part I
+
+1t Form 8830
+
+1u Form 7213, Part II
+
+1v Form 3468, Part V
+
+1w Form 8932
+
+1x Form 8933
+
+                                                                                                                                                                             Form 3800 (2026)
+Form 3800 (2026)                                                                                                                                                                   Page 4
+
+Part III Current Year General Business Credits (GBCs) (see instructions). If there is more than one number applicable for column (b) or (c) for a line in Part
+              III, enter the number of such items in column (a), complete Part V, and see instructions for what to report on that line in Part III. (continued)
+
+                          (a)        (b)             (c)               (d)        (e)              (f)  (g)                                             (h)               (i)                (j)
+                          No.     Elective    Pass-through     Credits subject                                                                  Gross elective      Amount of      Net EPE amount.
+                           of   payment or    or transferor     to the passive    Credits not subject Credit transfer Combine columns          payment election     column (g)     Enter the smaller
+                         items    transfer     credit entity                                                                                     (EPE) amount    applied against   of column (h) or
+Current year                    registration                     activity limit,  to the passive election amount (e) and (f) with the                              tax in Part II  column (g) minus
+credits from:                     number            EIN       before application
+                                                                                  activity limits  (enter amounts credit from column                                                    column (i)
+                                                                  of the limit
+                                                                                                   transferred out as a (d) allowed after the
+
+                                                                                                   negative amount) passive activity limit
+
+1y Form 8936, Part II
+
+1z Reserved
+
+1aa Form 8936, Part V
+
+1bb Form 8904
+
+1cc Form 7213, Part I
+
+1dd Form 8881, Part II
+
+1ee Form 8881, Part III
+
+1ff Reserved
+
+1gg Form 7211, Part II
+
+1hh Reserved
+
+1ii Reserved
+
+1zz Other credits
+
+2 Add lines 1a–1zz
+
+3 Form 8844
+
+4 Specified credits:
+
+4a Form 3468, Part VI
+
+4b Form 5884
+
+4c Reserved
+
+4d Form 8586
+
+4e Form 8835, Part II
+
+4f Form 8846
+
+4g Form 8900
+
+4h Form 8941
+
+4i Form 6765 (ESB)
+
+                                                                                                                                                                                   Form 3800 (2026)
+Form 3800 (2026)                                                                                                                                                                  Page 5
+
+Part III Current Year General Business Credits (GBCs) (see instructions). If there is more than one number applicable for column (b) or (c) for a line in Part
+              III, enter the number of such items in column (a), complete Part V, and see instructions for what to report on that line in Part III. (continued)
+
+                         (a)        (b)             (c)               (d)        (e)              (f)  (g)                                             (h)               (i)                (j)
+                         No.     Elective    Pass-through     Credits subject                                                                  Gross elective      Amount of      Net EPE amount.
+                          of   payment or    or transferor     to the passive    Credits not subject Credit transfer Combine columns          payment election     column (g)     Enter the smaller
+                        items    transfer     credit entity                                                                                     (EPE) amount    applied against   of column (h) or
+Current year                   registration                     activity limit,  to the passive election amount (e) and (f) with the                              tax in Part II  column (g) minus
+credits from:                    number            EIN       before application
+                                                                                 activity limits  (enter amounts credit from column                                                    column (i)
+                                                                 of the limit
+                                                                                                  transferred out as a (d) allowed after the
+
+                                                                                                  negative amount) passive activity limit
+
+4j Form 8994
+
+4k Form 3468, Part VII
+
+4l Reserved
+
+4m Reserved
+
+4z Other specified
+       credits
+
+5 Add lines 4a–4z
+
+6 Add lines 2, 3,
+       and 5
+
+                                                                                                                                                                                  Form 3800 (2026)
+Form 3800 (2026)                                                                                                                                                 Page 6
+
+Part IV Carryovers of General Business Credits (GBCs) (see instructions)
+
+                         (a)        (b)            (c)                          Carryover                                                              (h)                   (i)
+                         No.   Originating  Pass-through                                                                                         Amount of       Carryforward to 2027.
+                          of                              Subject to the passive activity limits             (f)                  (g)       columns (e) and (f)  Subtract the sum of
+                        items   tax year      entity EIN                                              Not subject           Amount of          recaptured or      columns (g) and (h)
+Credits carried over                                                 (d)                  (e)          to passive      columns (e) and (f)  otherwise adjusted
+to tax year 2026                                          Before the passive    After the passive     activity limits  applied against tax                          from the sum of
+                                                          activity limitations  activity limitations                          in Part II                          columns (e) and (f)
+
+1a Form 3468, Part II
+1b Form 7207
+1c Form 6765
+1d Form 3468, Part III
+1e Form 8826
+1f Form 8835, Part II
+1g Form 7210
+1h Form 8820
+1i Form 8874
+1j Form 8881, Part I
+1k Form 8882
+1l Form 8864
+1m Form 8896
+1n Form 8906
+1o Form 3468, Part IV
+1p Form 8908
+1q Form 7218, Part II
+1r Reserved
+1s Form 8911
+1t Form 8830
+1u Form 7213, Part II
+1v Form 3468, Part V
+1w Form 8932
+1x Form 8933
+
+                                                                                                                                                                 Form 3800 (2026)
+Form 3800 (2026)                                                                                                                                                    Page 7
+
+Part IV Carryovers of General Business Credits (GBCs) (see instructions) (continued)
+
+Credits carried over        (a)        (b)            (c)                          Carryover                                                              (h)                   (i)
+to tax year 2026            No.   Originating  Pass-through                                                                                         Amount of       Carryforward to 2027.
+                             of                              Subject to the passive activity limits             (f)                  (g)       columns (e) and (f)  Subtract the sum of
+Note: Credits on lines 2a  items   tax year      entity EIN                                              Not subject           Amount of          recaptured or      columns (g) and (h)
+through 2x are expired.                                                 (d)                  (e)          to passive      columns (e) and (f)  otherwise adjusted
+Only carryforwards are                                       Before the passive    After the passive     activity limits  applied against tax                          from the sum of
+allowed.                                                     activity limitations  activity limitations                          in Part II                          columns (e) and (f)
+
+1y Form 8936, Part II
+
+1z Reserved
+
+1aa Form 8936, Part V
+
+1bb Form 8904
+
+1cc Form 7213, Part I
+
+1dd Form 8881, Part II
+
+1ee Form 8881, Part III
+
+1ff Form 8864 (SAF)
+
+1gg Form 7211, Part II
+
+1hh Reserved
+
+1ii Reserved
+
+1jj Reserved
+
+1zz Other
+
+2a Form 5884-A
+
+2b Form 8586 (pre-2008)
+
+2c Form 8845
+
+2d Form 8907
+
+2e Form 8909
+
+2f Form 8923
+
+2g Form 8834
+
+2h Form 8931
+
+2i Form 1065-B
+
+2j Form 5884 (pre-2007)
+
+2k Reserved
+
+                                                                                                                                                                    Form 3800 (2026)
+Form 3800 (2026)                                                                                                                                                        Page 8
+
+Part IV Carryovers of General Business Credits (GBCs) (see instructions) (continued)
+
+                                (a)        (b)            (c)                          Carryover                                                              (h)                   (i)
+                                No.   Originating  Pass-through                                                                                         Amount of       Carryforward to 2027.
+                                 of                              Subject to the passive activity limits             (f)                  (g)       columns (e) and (f)  Subtract the sum of
+                               items   tax year      entity EIN                                              Not subject           Amount of          recaptured or      columns (g) and (h)
+Credits carried over                                                      (d)                  (e)            to passive      columns (e) and (f)  otherwise adjusted
+to tax year 2026                                                 Before the passive    After the passive     activity limits  applied against tax                          from the sum of
+                                                                 activity limitations  activity limitations                          in Part II                          columns (e) and (f)
+
+2l Form 8846 (pre-2007)
+2m Form 8900 (pre-2008)
+2n Reserved
+2o Form 5884-A, Section A
+2p Form 5884-A, Section B
+2q Form 5884-A, Section A
+2r Form 5884-A, Section B
+2s Form 5884-B
+2t Form 8847
+2u Form 8861
+2v Reserved
+2w Form 8942
+2x Form 8910
+2y Reserved
+2z Reserved
+2zz Other credits (see inst.)
+3 Form 8844
+4 Specified credits:
+4a Form 3468, Part VI
+4b Form 5884
+4c Form 6478
+4d Form 8586 (post-2007)
+4e Form 8835
+4f Form 8846
+
+                                                                                                                                                                        Form 3800 (2026)
+Form 3800 (2026)                                                                                                                                                     Page 9
+
+Part IV Carryovers of General Business Credits (GBCs) (see instructions) (continued)
+
+                             (a)        (b)            (c)                          Carryover                                                              (h)                   (i)
+                             No.   Originating  Pass-through                                                                                         Amount of       Carryforward to 2027.
+                              of                              Subject to the passive activity limits             (f)                  (g)       columns (e) and (f)  Subtract the sum of
+                            items   tax year      entity EIN                                              Not subject           Amount of          recaptured or      columns (g) and (h)
+Credits carried over                                                     (d)                  (e)          to passive      columns (e) and (f)  otherwise adjusted
+to tax year 2026                                              Before the passive    After the passive     activity limits  applied against tax                          from the sum of
+                                                              activity limitations  activity limitations                          in Part II                          columns (e) and (f)
+
+4g Form 8900
+4h Form 8941
+4i Form 6765 ESB credit
+4j Form 8994
+4k Form 3468, Part VII
+
+       (post-2007)
+4l Reserved
+4m Reserved
+4y ESBC (see inst.)
+4z Other specified credits
+5 Add lines 4a–4z
+6 Add lines 1a through 2zz
+7 Add lines 3, 5, and 6
+
+                                                                                                                                                                     Form 3800 (2026)
+Form 3800 (2026)                                                                                                                                                             Page 10
+
+Part V Breakdown of Aggregate Amounts on Part III for Facility-by-Facility, Multiple Pass-Through Entities, etc.
+
+          (a)          (b)              EIN                                   Credits subject to the passive activity limit                        Not subject to the limit
+       Part III     Elective
+    line number   payment or    (c)(1)            (c)(2)                      Before applying the limit                               (d)(4)                 (e)                 (f)(1)
+                    transfer                                                                                                     Credits from      Credits other than     Transfer election
+                  registration  Pass-through Transferor           (d)(1)               (d)(2)                  (d)(3)           columns (d)(1)      transfer election
+                    number                                Credits other than     Credit transfer         Credit transfer     (less column (d)(2))                            credits sold
+                                entity EIN entity EIN                            election credits        election credits    and (d)(3) allowed           credits
+                                                            credit transfer
+                                                           election credits             sold                purchased              after limit
+
+1                                                                             (                    )                                                                   (                       )
+
+2                                                                             (                    )                                                                   (                       )
+
+3                                                                             (                    )                                                                   (                       )
+
+4                                                                             (                    )                                                                   (                       )
+
+5                                                                             (                    )                                                                   (                       )
+
+6                                                                             (                    )                                                                   (                       )
+
+7                                                                             (                    )                                                                   (                       )
+
+8                                                                             (                    )                                                                   (                       )
+
+9                                                                             (                    )                                                                   (                       )
+
+10                                                                            (                    )                                                                   (                       )
+
+              (f)(2)                  (g)                   (h)(1)                  (h)(2)              (i)(1)                 (i)(2)                    (j)                        (k)
+    Purchased transfer            Combine         Gross EPE amount.      Subtract column (h)(1)     Amount of      Amount of EPE eligible     Net EPE amount.          Carryforward to 2027.
+                            columns (d)(4), (e),  Portion of column (g)                           column (h)(2)    credit in column (h)(1)  Subtract column (i)(2)     Subtract column (i)(1)
+       election credits       (f)(1), and (f)(2)                             from column (g)     applied against                              from column (h)(1)
+        not subject to                                 eligible for an   (credit excluding EPE)    tax in Part II       applied against                                  from column (h)(2)
+    passive activity limit                             EPE election                                                       tax in Part II
+
+ 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+
+                                                                                                                                                                                                     Form 3800 (2026)
+Form 3800 (2026)                                                                                                                                                                   Page 11
+
+Part VI Breakdown of Aggregate Amounts in Part IV (see instructions)                                                                                                            (i)
+                                                                                                                                                                   Carryforward to 2027.
+       (a)                (b)             (c)                                            Carryover                                    (h)                           Subtract the sum of
+      Line        Originating tax  Pass-through
+    number                                       Subject to the passive activity limits                  (f)          (g)             Amount of columns (e)         columns (g) and (h)
+      from              year         entity EIN                                                  Not subject to                                                        from the sum of
+    Part IV                                                (d)                  (e)          passive activity limits  Amount of columns (e) and (f) recaptured or
+                                                 Before the passive    After the passive                              and (f) applied against otherwise adjusted     columns (e) and (f)
+
+                                                 activity limitations  activity limitations                           tax in Part II
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+10
+
+11
+
+12
+
+13
+
+14
+
+15
+
+16
+
+17
+
+18
+
+19
+
+20
+
+21
+
+22
+
+23
+
+24
+
+                                                                                                                                                                                                    Form 3800 (2026)
+

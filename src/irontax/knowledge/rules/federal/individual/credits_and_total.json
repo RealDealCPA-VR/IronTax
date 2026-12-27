@@ -373,7 +373,7 @@
   },
   {
     "id": "fed.ind.child_tax_credit_limit",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Child tax credit limited by tax, and the additional child tax credit (Schedule 8812 lines 13-17 and 27)",
@@ -416,7 +416,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No Schedule 3 nonrefundable credits other than those IronTax computes (dependent care, education, saver's credit)",
-        "description": "Schedule 3 nonrefundable credits that IronTax does not compute: Schedule 3 line 8 less the dependent care (line 2), education (line 3), saver's (line 4) residential clean energy (line 5a, from Form 5695 Part I) mortgage interest (line 6g, from Form 8396), adoption (line 6c, from Form 8839) and prior year minimum tax (line 6b, from Form 8801) credits, e.g. the foreign tax credit or the energy efficient home improvement credit"
+        "description": "Schedule 3 nonrefundable credits that IronTax does not compute: Schedule 3 line 8 less the dependent care (line 2), education (line 3), saver's (line 4) residential clean energy (line 5a, from Form 5695 Part I) mortgage interest (line 6g, from Form 8396), adoption (line 6c, from Form 8839) prior year minimum tax (line 6b, from Form 8801) and general business (line 6a, from Form 3800) credits, e.g. the foreign tax credit or the energy efficient home improvement credit"
       },
       "decline_actc": {
         "type": "bool",
@@ -1937,6 +1937,2096 @@
     ]
   },
   {
+    "id": "fed.ind.form_3800_part1",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "General business credits available this year (Form 3800 Part I line 6 and Part II line 36)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f3800-2024",
+      "f3800-2025",
+      "f3800-2026",
+      "i3800-2024",
+      "i3800-2025",
+      "i3800-2026"
+    ],
+    "forms": [
+      "Form 3800, Parts I-II"
+    ],
+    "documentation": [
+      "Each credit's source form (Part III), last year's Form 3800 Part IV carryforwards by credit and year, and Form 8582-CR for passive credits"
+    ],
+    "notes": "The credits other than specified credits (Part I line 6) and the specified credits (Part II line 36): this year's credits not subject to the passive activity limit, the passive credits allowed, and the carryforwards by year. Carrybacks from a later year (lines 5 and 35) belong on an amended return and are not taken. The empowerment zone credit and elective payment or transfer elections are refused by name.",
+    "inputs": {
+      "gbc_current_nonpassive": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No current-year general business credits",
+        "description": "Form 3800 Part I line 1: this year's general business credits other than specified credits that are not subject to the passive activity limit (Part III line 2, column (e), with the non-passive amounts in column (f)), after any credit-specific limits"
+      },
+      "gbc_passive_allowed": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No passive activity general business credits allowed",
+        "description": "Form 3800 Part I line 3: the part of this year's passive activity credits (other than specified credits) allowed after the passive activity limit (Form 8582-CR); the rest stays suspended under Form 8582-CR, not here"
+      },
+      "gbc_specified_current": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No current-year specified credits",
+        "description": "Form 3800 Part II line 30: this year's specified credits not subject to the passive activity limit (Part III line 5, column (e), with the non-passive amounts in column (f))"
+      },
+      "gbc_specified_passive_allowed": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No passive activity specified credits allowed",
+        "description": "Form 3800 Part II line 33: the passive activity specified credits allowed after the passive activity limit (Form 8582-CR)"
+      },
+      "gbc_carryforward_20yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 20 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 20 years ago still carried forward (from the 20th preceding tax year); this is its last year"
+      },
+      "gbc_carryforward_19yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 19 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 19 years ago still carried forward (from the 19th preceding tax year)"
+      },
+      "gbc_carryforward_18yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 18 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 18 years ago still carried forward (from the 18th preceding tax year)"
+      },
+      "gbc_carryforward_17yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 17 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 17 years ago still carried forward (from the 17th preceding tax year)"
+      },
+      "gbc_carryforward_16yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 16 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 16 years ago still carried forward (from the 16th preceding tax year)"
+      },
+      "gbc_carryforward_15yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 15 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 15 years ago still carried forward (from the 15th preceding tax year)"
+      },
+      "gbc_carryforward_14yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 14 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 14 years ago still carried forward (from the 14th preceding tax year)"
+      },
+      "gbc_carryforward_13yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 13 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 13 years ago still carried forward (from the 13th preceding tax year)"
+      },
+      "gbc_carryforward_12yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 12 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 12 years ago still carried forward (from the 12th preceding tax year)"
+      },
+      "gbc_carryforward_11yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 11 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 11 years ago still carried forward (from the 11th preceding tax year)"
+      },
+      "gbc_carryforward_10yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 10 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 10 years ago still carried forward (from the 10th preceding tax year)"
+      },
+      "gbc_carryforward_9yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 9 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 9 years ago still carried forward (from the 9th preceding tax year)"
+      },
+      "gbc_carryforward_8yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 8 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 8 years ago still carried forward (from the 8th preceding tax year)"
+      },
+      "gbc_carryforward_7yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 7 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 7 years ago still carried forward (from the 7th preceding tax year)"
+      },
+      "gbc_carryforward_6yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 6 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 6 years ago still carried forward (from the 6th preceding tax year)"
+      },
+      "gbc_carryforward_5yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 5 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 5 years ago still carried forward (from the 5th preceding tax year)"
+      },
+      "gbc_carryforward_4yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 4 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 4 years ago still carried forward (from the 4th preceding tax year)"
+      },
+      "gbc_carryforward_3yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 3 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 3 years ago still carried forward (from the 3rd preceding tax year)"
+      },
+      "gbc_carryforward_2yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 2 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 2 years ago still carried forward (from the 2nd preceding tax year)"
+      },
+      "gbc_carryforward_1yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 1 year ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 1 year ago still carried forward (from the 1st preceding tax year)"
+      },
+      "gbc_specified_carryforward_20yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 20 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 20 years ago still carried forward (from the 20th preceding tax year); this is its last year"
+      },
+      "gbc_specified_carryforward_19yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 19 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 19 years ago still carried forward (from the 19th preceding tax year)"
+      },
+      "gbc_specified_carryforward_18yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 18 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 18 years ago still carried forward (from the 18th preceding tax year)"
+      },
+      "gbc_specified_carryforward_17yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 17 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 17 years ago still carried forward (from the 17th preceding tax year)"
+      },
+      "gbc_specified_carryforward_16yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 16 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 16 years ago still carried forward (from the 16th preceding tax year)"
+      },
+      "gbc_specified_carryforward_15yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 15 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 15 years ago still carried forward (from the 15th preceding tax year)"
+      },
+      "gbc_specified_carryforward_14yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 14 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 14 years ago still carried forward (from the 14th preceding tax year)"
+      },
+      "gbc_specified_carryforward_13yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 13 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 13 years ago still carried forward (from the 13th preceding tax year)"
+      },
+      "gbc_specified_carryforward_12yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 12 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 12 years ago still carried forward (from the 12th preceding tax year)"
+      },
+      "gbc_specified_carryforward_11yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 11 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 11 years ago still carried forward (from the 11th preceding tax year)"
+      },
+      "gbc_specified_carryforward_10yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 10 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 10 years ago still carried forward (from the 10th preceding tax year)"
+      },
+      "gbc_specified_carryforward_9yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 9 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 9 years ago still carried forward (from the 9th preceding tax year)"
+      },
+      "gbc_specified_carryforward_8yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 8 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 8 years ago still carried forward (from the 8th preceding tax year)"
+      },
+      "gbc_specified_carryforward_7yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 7 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 7 years ago still carried forward (from the 7th preceding tax year)"
+      },
+      "gbc_specified_carryforward_6yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 6 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 6 years ago still carried forward (from the 6th preceding tax year)"
+      },
+      "gbc_specified_carryforward_5yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 5 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 5 years ago still carried forward (from the 5th preceding tax year)"
+      },
+      "gbc_specified_carryforward_4yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 4 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 4 years ago still carried forward (from the 4th preceding tax year)"
+      },
+      "gbc_specified_carryforward_3yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 3 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 3 years ago still carried forward (from the 3rd preceding tax year)"
+      },
+      "gbc_specified_carryforward_2yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 2 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 2 years ago still carried forward (from the 2nd preceding tax year)"
+      },
+      "gbc_specified_carryforward_1yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 1 year ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 1 year ago still carried forward (from the 1st preceding tax year)"
+      },
+      "gbc_empowerment_zone": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No empowerment zone employment credit (Form 8844)",
+        "description": "Form 3800 Part II lines 22-24: the empowerment zone employment credit (Form 8844), current, carried forward or carried back"
+      },
+      "gbc_elective_payment_or_transfer": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No elective payment election or credit transfer (sections 6417 and 6418)",
+        "description": "A credit on Form 3800 is subject to an elective payment election (section 6417) or a transfer election (section 6418), as transferor or transferee"
+      }
+    },
+    "steps": [
+      {
+        "name": "gbc_line6",
+        "expr": "gbc_current_nonpassive + gbc_passive_allowed + gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr + gbc_carryforward_8yr + gbc_carryforward_7yr + gbc_carryforward_6yr + gbc_carryforward_5yr + gbc_carryforward_4yr + gbc_carryforward_3yr + gbc_carryforward_2yr + gbc_carryforward_1yr",
+        "line": "Part I lines 1, 3, 4 and 6",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026"
+        ]
+      },
+      {
+        "name": "gbc_line36",
+        "expr": "gbc_specified_current + gbc_specified_passive_allowed + gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr + gbc_specified_carryforward_8yr + gbc_specified_carryforward_7yr + gbc_specified_carryforward_6yr + gbc_specified_carryforward_5yr + gbc_specified_carryforward_4yr + gbc_specified_carryforward_3yr + gbc_specified_carryforward_2yr + gbc_specified_carryforward_1yr",
+        "line": "Part II lines 30, 33, 34 and 36",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026"
+        ]
+      },
+      {
+        "name": "gbc_needed",
+        "expr": "gbc_line6 + gbc_line36 + gbc_empowerment_zone > 0",
+        "line": "Form 3800 is filed"
+      },
+      {
+        "name": "gbc_supported",
+        "expr": "unsupported('The empowerment zone employment credit (Form 8844, Form 3800 Part II Section B) is not implemented (TODO 13.21)') if gbc_empowerment_zone > 0 else (unsupported('Elective payment and transfer elections (sections 6417 and 6418, Form 3800 Part III columns (f)-(j)) are not implemented (TODO 13.21)') if gbc_elective_payment_or_transfer else True)",
+        "line": "Part II Section B; Part III columns (f)-(j)",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "gbc_line6",
+      "gbc_line36",
+      "gbc_needed",
+      "gbc_supported"
+    ]
+  },
+  {
+    "id": "fed.ind.form_3800",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "General business credit allowed (Form 3800 Part II, Schedule 3 line 6a)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f3800-2024",
+      "f3800-2025",
+      "f3800-2026",
+      "i3800-2024",
+      "i3800-2025",
+      "i3800-2026",
+      "irc-38-c"
+    ],
+    "forms": [
+      "Form 3800, Part II",
+      "Schedule 3 (Form 1040), line 6a"
+    ],
+    "notes": "Net income tax (regular tax plus AMT, less the foreign tax credit and the other nonrefundable credits but not the prior year minimum tax credit or Form 8912) less the greater of the tentative minimum tax or 25% of net regular tax over $25,000 ($12,500 married filing separately when the spouse has business credits); specified credits use the same limit with the tentative minimum tax treated as zero, less the other credits allowed.",
+    "inputs": {
+      "gbc_mfs_spouse_has_credit": {
+        "type": "bool",
+        "description": "Married filing separately: your spouse has a current year business credit or a business credit carryforward or carryback for the year (Form 3800 line 13 then uses $12,500). Asked only when it changes line 13"
+      },
+      "mtc_schedule3_line6k": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No credit to holders of tax credit bonds (Form 8912)",
+        "description": "The part of schedule3_nonrefundable_credits that is the credit to holders of tax credit bonds (Form 8912, Schedule 3 line 6k), which Form 8801 line 22 does not subtract"
+      }
+    },
+    "params": {
+      "gbc_threshold": {
+        "authority": [
+          "irc-38-c",
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "other": 25000,
+            "mfs": 12500
+          },
+          "2025": {
+            "other": 25000,
+            "mfs": 12500
+          },
+          "2026": {
+            "other": 25000,
+            "mfs": 12500
+          }
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "gbc_line7",
+        "expr": "tax_line16 + excess_aptc_repayment",
+        "line": "Line 7: Form 1040 line 16 plus Schedule 2 line 1z",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026"
+        ]
+      },
+      {
+        "name": "gbc_line10c",
+        "expr": "ctc_odc_nonrefundable + schedule3_nonrefundable_credits - mtc_schedule3_line6k + schedule3_computed_credits + residential_energy_credit + mortgage_interest_credit + adoption_credit",
+        "line": "Lines 10a-10c: the foreign tax credit, Form 1040 line 19 and Schedule 3 lines 2-5 and 6 other than 6a, 6b and 6k",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026"
+        ]
+      },
+      {
+        "name": "gbc_line11",
+        "expr": "max(0, gbc_line7 + amt - gbc_line10c)",
+        "line": "Lines 8-11 (net income tax)",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026"
+        ]
+      },
+      {
+        "name": "gbc_line12",
+        "expr": "max(0, gbc_line7 - gbc_line10c)",
+        "line": "Line 12 (net regular tax)",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026"
+        ]
+      },
+      {
+        "name": "gbc_line13",
+        "expr": "round_cents(0.25 * max(0, gbc_line12 - (gbc_threshold['mfs'] if filing_status == 'mfs' and gbc_line12 > gbc_threshold['mfs'] and gbc_mfs_spouse_has_credit else gbc_threshold['other'])))",
+        "line": "Line 13 (section 38(c)(6)(A) for married filing separately)",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-38-c"
+        ]
+      },
+      {
+        "name": "gbc_line17",
+        "expr": "0 if gbc_line6 <= 0 else min(gbc_line6, max(0, gbc_line11 - max(gbc_line13, amt_line9)))",
+        "line": "Lines 14-17",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026"
+        ]
+      },
+      {
+        "name": "gbc_line37",
+        "expr": "0 if gbc_line36 <= 0 else min(gbc_line36, max(0, max(0, gbc_line11 - gbc_line13) - gbc_line17))",
+        "line": "Lines 27-29 and 37 (no empowerment zone credit, line 26 = 0)",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-38-c"
+        ]
+      },
+      {
+        "name": "general_business_credit",
+        "expr": "0 if not gbc_needed else (gbc_line17 + gbc_line37 if gbc_supported else 0)",
+        "line": "Line 38: Schedule 3 line 6a",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "general_business_credit",
+      "gbc_line17",
+      "gbc_line37"
+    ]
+  },
+  {
+    "id": "fed.ind.form_3800_carryforward",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "General business credit carryforward by year (Form 3800 Part IV, 20 years)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f3800-2024",
+      "f3800-2025",
+      "f3800-2026",
+      "i3800-2024",
+      "i3800-2025",
+      "i3800-2026",
+      "irc-39-a"
+    ],
+    "forms": [
+      "Form 3800, Part IV"
+    ],
+    "notes": "Separately for specified credits and the others: the credit allowed is used on carryforwards earliest first, then on this year's credits; what is left of the 20-year-old carryforward expires, the rest moves one year, and this year's unused credit less any carryback becomes next year's 1-year-old carryforward. Credits are tracked by year, not by credit type (Part IV lists them by credit).",
+    "inputs": {
+      "gbc_current_nonpassive": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No current-year general business credits",
+        "description": "Form 3800 Part I line 1: this year's general business credits other than specified credits that are not subject to the passive activity limit (Part III line 2, column (e), with the non-passive amounts in column (f)), after any credit-specific limits"
+      },
+      "gbc_passive_allowed": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No passive activity general business credits allowed",
+        "description": "Form 3800 Part I line 3: the part of this year's passive activity credits (other than specified credits) allowed after the passive activity limit (Form 8582-CR); the rest stays suspended under Form 8582-CR, not here"
+      },
+      "gbc_specified_current": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No current-year specified credits",
+        "description": "Form 3800 Part II line 30: this year's specified credits not subject to the passive activity limit (Part III line 5, column (e), with the non-passive amounts in column (f))"
+      },
+      "gbc_specified_passive_allowed": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No passive activity specified credits allowed",
+        "description": "Form 3800 Part II line 33: the passive activity specified credits allowed after the passive activity limit (Form 8582-CR)"
+      },
+      "gbc_carryforward_20yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 20 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 20 years ago still carried forward (from the 20th preceding tax year); this is its last year"
+      },
+      "gbc_carryforward_19yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 19 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 19 years ago still carried forward (from the 19th preceding tax year)"
+      },
+      "gbc_carryforward_18yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 18 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 18 years ago still carried forward (from the 18th preceding tax year)"
+      },
+      "gbc_carryforward_17yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 17 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 17 years ago still carried forward (from the 17th preceding tax year)"
+      },
+      "gbc_carryforward_16yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 16 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 16 years ago still carried forward (from the 16th preceding tax year)"
+      },
+      "gbc_carryforward_15yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 15 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 15 years ago still carried forward (from the 15th preceding tax year)"
+      },
+      "gbc_carryforward_14yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 14 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 14 years ago still carried forward (from the 14th preceding tax year)"
+      },
+      "gbc_carryforward_13yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 13 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 13 years ago still carried forward (from the 13th preceding tax year)"
+      },
+      "gbc_carryforward_12yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 12 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 12 years ago still carried forward (from the 12th preceding tax year)"
+      },
+      "gbc_carryforward_11yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 11 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 11 years ago still carried forward (from the 11th preceding tax year)"
+      },
+      "gbc_carryforward_10yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 10 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 10 years ago still carried forward (from the 10th preceding tax year)"
+      },
+      "gbc_carryforward_9yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 9 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 9 years ago still carried forward (from the 9th preceding tax year)"
+      },
+      "gbc_carryforward_8yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 8 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 8 years ago still carried forward (from the 8th preceding tax year)"
+      },
+      "gbc_carryforward_7yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 7 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 7 years ago still carried forward (from the 7th preceding tax year)"
+      },
+      "gbc_carryforward_6yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 6 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 6 years ago still carried forward (from the 6th preceding tax year)"
+      },
+      "gbc_carryforward_5yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 5 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 5 years ago still carried forward (from the 5th preceding tax year)"
+      },
+      "gbc_carryforward_4yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 4 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 4 years ago still carried forward (from the 4th preceding tax year)"
+      },
+      "gbc_carryforward_3yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 3 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 3 years ago still carried forward (from the 3rd preceding tax year)"
+      },
+      "gbc_carryforward_2yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 2 years ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 2 years ago still carried forward (from the 2nd preceding tax year)"
+      },
+      "gbc_carryforward_1yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general business credits other than specified credits carried forward from 1 year ago",
+        "description": "Form 3800 Part I line 4 (Part IV line 6, column (f)): general business credits other than specified credits from 1 year ago still carried forward (from the 1st preceding tax year)"
+      },
+      "gbc_specified_carryforward_20yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 20 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 20 years ago still carried forward (from the 20th preceding tax year); this is its last year"
+      },
+      "gbc_specified_carryforward_19yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 19 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 19 years ago still carried forward (from the 19th preceding tax year)"
+      },
+      "gbc_specified_carryforward_18yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 18 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 18 years ago still carried forward (from the 18th preceding tax year)"
+      },
+      "gbc_specified_carryforward_17yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 17 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 17 years ago still carried forward (from the 17th preceding tax year)"
+      },
+      "gbc_specified_carryforward_16yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 16 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 16 years ago still carried forward (from the 16th preceding tax year)"
+      },
+      "gbc_specified_carryforward_15yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 15 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 15 years ago still carried forward (from the 15th preceding tax year)"
+      },
+      "gbc_specified_carryforward_14yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 14 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 14 years ago still carried forward (from the 14th preceding tax year)"
+      },
+      "gbc_specified_carryforward_13yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 13 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 13 years ago still carried forward (from the 13th preceding tax year)"
+      },
+      "gbc_specified_carryforward_12yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 12 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 12 years ago still carried forward (from the 12th preceding tax year)"
+      },
+      "gbc_specified_carryforward_11yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 11 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 11 years ago still carried forward (from the 11th preceding tax year)"
+      },
+      "gbc_specified_carryforward_10yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 10 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 10 years ago still carried forward (from the 10th preceding tax year)"
+      },
+      "gbc_specified_carryforward_9yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 9 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 9 years ago still carried forward (from the 9th preceding tax year)"
+      },
+      "gbc_specified_carryforward_8yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 8 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 8 years ago still carried forward (from the 8th preceding tax year)"
+      },
+      "gbc_specified_carryforward_7yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 7 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 7 years ago still carried forward (from the 7th preceding tax year)"
+      },
+      "gbc_specified_carryforward_6yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 6 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 6 years ago still carried forward (from the 6th preceding tax year)"
+      },
+      "gbc_specified_carryforward_5yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 5 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 5 years ago still carried forward (from the 5th preceding tax year)"
+      },
+      "gbc_specified_carryforward_4yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 4 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 4 years ago still carried forward (from the 4th preceding tax year)"
+      },
+      "gbc_specified_carryforward_3yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 3 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 3 years ago still carried forward (from the 3rd preceding tax year)"
+      },
+      "gbc_specified_carryforward_2yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 2 years ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 2 years ago still carried forward (from the 2nd preceding tax year)"
+      },
+      "gbc_specified_carryforward_1yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No specified credits (section 38(c)(4)(B)) carried forward from 1 year ago",
+        "description": "Form 3800 Part II line 34 (Part IV line 5, column (f)): specified credits (section 38(c)(4)(B)) from 1 year ago still carried forward (from the 1st preceding tax year)"
+      },
+      "gbc_carryback": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None of this year's unused general business credit is carried back to last year",
+        "description": "The part of this year's unused general business credit (other than specified credits) carried back to last year (section 39(a): to last year first, on an amended return)"
+      },
+      "gbc_specified_carryback": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None of this year's unused specified credits is carried back to last year",
+        "description": "The part of this year's unused specified credits carried back to last year (section 39(a): to last year first, on an amended return)"
+      }
+    },
+    "steps": [
+      {
+        "name": "gbc_left_20yr",
+        "expr": "0 if gbc_carryforward_20yr <= 0 else max(0, (gbc_carryforward_20yr) - max(gbc_line17, 0))",
+        "line": "The 20-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_left_19yr",
+        "expr": "0 if gbc_carryforward_19yr <= 0 else max(0, (gbc_carryforward_20yr + gbc_carryforward_19yr) - max(gbc_line17, gbc_carryforward_20yr))",
+        "line": "The 19-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_left_18yr",
+        "expr": "0 if gbc_carryforward_18yr <= 0 else max(0, (gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr) - max(gbc_line17, gbc_carryforward_20yr + gbc_carryforward_19yr))",
+        "line": "The 18-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_left_17yr",
+        "expr": "0 if gbc_carryforward_17yr <= 0 else max(0, (gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr) - max(gbc_line17, gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr))",
+        "line": "The 17-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_left_16yr",
+        "expr": "0 if gbc_carryforward_16yr <= 0 else max(0, (gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr) - max(gbc_line17, gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr))",
+        "line": "The 16-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_left_15yr",
+        "expr": "0 if gbc_carryforward_15yr <= 0 else max(0, (gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr) - max(gbc_line17, gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr))",
+        "line": "The 15-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_left_14yr",
+        "expr": "0 if gbc_carryforward_14yr <= 0 else max(0, (gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr) - max(gbc_line17, gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr))",
+        "line": "The 14-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_left_13yr",
+        "expr": "0 if gbc_carryforward_13yr <= 0 else max(0, (gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr) - max(gbc_line17, gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr))",
+        "line": "The 13-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_left_12yr",
+        "expr": "0 if gbc_carryforward_12yr <= 0 else max(0, (gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr) - max(gbc_line17, gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr))",
+        "line": "The 12-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_left_11yr",
+        "expr": "0 if gbc_carryforward_11yr <= 0 else max(0, (gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr) - max(gbc_line17, gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr))",
+        "line": "The 11-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_left_10yr",
+        "expr": "0 if gbc_carryforward_10yr <= 0 else max(0, (gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr) - max(gbc_line17, gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr))",
+        "line": "The 10-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_left_9yr",
+        "expr": "0 if gbc_carryforward_9yr <= 0 else max(0, (gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr) - max(gbc_line17, gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr))",
+        "line": "The 9-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_left_8yr",
+        "expr": "0 if gbc_carryforward_8yr <= 0 else max(0, (gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr + gbc_carryforward_8yr) - max(gbc_line17, gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr))",
+        "line": "The 8-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_left_7yr",
+        "expr": "0 if gbc_carryforward_7yr <= 0 else max(0, (gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr + gbc_carryforward_8yr + gbc_carryforward_7yr) - max(gbc_line17, gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr + gbc_carryforward_8yr))",
+        "line": "The 7-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_left_6yr",
+        "expr": "0 if gbc_carryforward_6yr <= 0 else max(0, (gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr + gbc_carryforward_8yr + gbc_carryforward_7yr + gbc_carryforward_6yr) - max(gbc_line17, gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr + gbc_carryforward_8yr + gbc_carryforward_7yr))",
+        "line": "The 6-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_left_5yr",
+        "expr": "0 if gbc_carryforward_5yr <= 0 else max(0, (gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr + gbc_carryforward_8yr + gbc_carryforward_7yr + gbc_carryforward_6yr + gbc_carryforward_5yr) - max(gbc_line17, gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr + gbc_carryforward_8yr + gbc_carryforward_7yr + gbc_carryforward_6yr))",
+        "line": "The 5-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_left_4yr",
+        "expr": "0 if gbc_carryforward_4yr <= 0 else max(0, (gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr + gbc_carryforward_8yr + gbc_carryforward_7yr + gbc_carryforward_6yr + gbc_carryforward_5yr + gbc_carryforward_4yr) - max(gbc_line17, gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr + gbc_carryforward_8yr + gbc_carryforward_7yr + gbc_carryforward_6yr + gbc_carryforward_5yr))",
+        "line": "The 4-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_left_3yr",
+        "expr": "0 if gbc_carryforward_3yr <= 0 else max(0, (gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr + gbc_carryforward_8yr + gbc_carryforward_7yr + gbc_carryforward_6yr + gbc_carryforward_5yr + gbc_carryforward_4yr + gbc_carryforward_3yr) - max(gbc_line17, gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr + gbc_carryforward_8yr + gbc_carryforward_7yr + gbc_carryforward_6yr + gbc_carryforward_5yr + gbc_carryforward_4yr))",
+        "line": "The 3-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_left_2yr",
+        "expr": "0 if gbc_carryforward_2yr <= 0 else max(0, (gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr + gbc_carryforward_8yr + gbc_carryforward_7yr + gbc_carryforward_6yr + gbc_carryforward_5yr + gbc_carryforward_4yr + gbc_carryforward_3yr + gbc_carryforward_2yr) - max(gbc_line17, gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr + gbc_carryforward_8yr + gbc_carryforward_7yr + gbc_carryforward_6yr + gbc_carryforward_5yr + gbc_carryforward_4yr + gbc_carryforward_3yr))",
+        "line": "The 2-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_left_1yr",
+        "expr": "0 if gbc_carryforward_1yr <= 0 else max(0, (gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr + gbc_carryforward_8yr + gbc_carryforward_7yr + gbc_carryforward_6yr + gbc_carryforward_5yr + gbc_carryforward_4yr + gbc_carryforward_3yr + gbc_carryforward_2yr + gbc_carryforward_1yr) - max(gbc_line17, gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr + gbc_carryforward_8yr + gbc_carryforward_7yr + gbc_carryforward_6yr + gbc_carryforward_5yr + gbc_carryforward_4yr + gbc_carryforward_3yr + gbc_carryforward_2yr))",
+        "line": "The 1-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_current_left",
+        "expr": "0 if gbc_current_nonpassive + gbc_passive_allowed <= 0 else max(0, (gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr + gbc_carryforward_8yr + gbc_carryforward_7yr + gbc_carryforward_6yr + gbc_carryforward_5yr + gbc_carryforward_4yr + gbc_carryforward_3yr + gbc_carryforward_2yr + gbc_carryforward_1yr) + gbc_current_nonpassive + gbc_passive_allowed - max(gbc_line17, gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr + gbc_carryforward_8yr + gbc_carryforward_7yr + gbc_carryforward_6yr + gbc_carryforward_5yr + gbc_carryforward_4yr + gbc_carryforward_3yr + gbc_carryforward_2yr + gbc_carryforward_1yr))",
+        "line": "This year's credit left after the carryforwards are used",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_carryforward_expired",
+        "expr": "gbc_left_20yr",
+        "line": "The 20-year-old carryforward not used expires",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_carryforward_20yr_next_year",
+        "expr": "gbc_left_19yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_carryforward_19yr_next_year",
+        "expr": "gbc_left_18yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_carryforward_18yr_next_year",
+        "expr": "gbc_left_17yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_carryforward_17yr_next_year",
+        "expr": "gbc_left_16yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_carryforward_16yr_next_year",
+        "expr": "gbc_left_15yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_carryforward_15yr_next_year",
+        "expr": "gbc_left_14yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_carryforward_14yr_next_year",
+        "expr": "gbc_left_13yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_carryforward_13yr_next_year",
+        "expr": "gbc_left_12yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_carryforward_12yr_next_year",
+        "expr": "gbc_left_11yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_carryforward_11yr_next_year",
+        "expr": "gbc_left_10yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_carryforward_10yr_next_year",
+        "expr": "gbc_left_9yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_carryforward_9yr_next_year",
+        "expr": "gbc_left_8yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_carryforward_8yr_next_year",
+        "expr": "gbc_left_7yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_carryforward_7yr_next_year",
+        "expr": "gbc_left_6yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_carryforward_6yr_next_year",
+        "expr": "gbc_left_5yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_carryforward_5yr_next_year",
+        "expr": "gbc_left_4yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_carryforward_4yr_next_year",
+        "expr": "gbc_left_3yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_carryforward_3yr_next_year",
+        "expr": "gbc_left_2yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_carryforward_2yr_next_year",
+        "expr": "gbc_left_1yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_carryforward_1yr_next_year",
+        "expr": "0 if gbc_current_left <= 0 else (unsupported('gbc_carryback is more than this year\\u2019s unused credit') if gbc_carryback > gbc_current_left else gbc_current_left - gbc_carryback)",
+        "line": "This year's unused credit less any carryback, to the first following year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_carryforward_next_year",
+        "expr": "gbc_carryforward_20yr_next_year + gbc_carryforward_19yr_next_year + gbc_carryforward_18yr_next_year + gbc_carryforward_17yr_next_year + gbc_carryforward_16yr_next_year + gbc_carryforward_15yr_next_year + gbc_carryforward_14yr_next_year + gbc_carryforward_13yr_next_year + gbc_carryforward_12yr_next_year + gbc_carryforward_11yr_next_year + gbc_carryforward_10yr_next_year + gbc_carryforward_9yr_next_year + gbc_carryforward_8yr_next_year + gbc_carryforward_7yr_next_year + gbc_carryforward_6yr_next_year + gbc_carryforward_5yr_next_year + gbc_carryforward_4yr_next_year + gbc_carryforward_3yr_next_year + gbc_carryforward_2yr_next_year + gbc_carryforward_1yr_next_year",
+        "line": "Total carried to next year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_left_20yr",
+        "expr": "0 if gbc_specified_carryforward_20yr <= 0 else max(0, (gbc_specified_carryforward_20yr) - max(gbc_line37, 0))",
+        "line": "The 20-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_left_19yr",
+        "expr": "0 if gbc_specified_carryforward_19yr <= 0 else max(0, (gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr) - max(gbc_line37, gbc_specified_carryforward_20yr))",
+        "line": "The 19-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_left_18yr",
+        "expr": "0 if gbc_specified_carryforward_18yr <= 0 else max(0, (gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr) - max(gbc_line37, gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr))",
+        "line": "The 18-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_left_17yr",
+        "expr": "0 if gbc_specified_carryforward_17yr <= 0 else max(0, (gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr) - max(gbc_line37, gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr))",
+        "line": "The 17-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_left_16yr",
+        "expr": "0 if gbc_specified_carryforward_16yr <= 0 else max(0, (gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr) - max(gbc_line37, gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr))",
+        "line": "The 16-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_left_15yr",
+        "expr": "0 if gbc_specified_carryforward_15yr <= 0 else max(0, (gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr) - max(gbc_line37, gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr))",
+        "line": "The 15-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_left_14yr",
+        "expr": "0 if gbc_specified_carryforward_14yr <= 0 else max(0, (gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr) - max(gbc_line37, gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr))",
+        "line": "The 14-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_left_13yr",
+        "expr": "0 if gbc_specified_carryforward_13yr <= 0 else max(0, (gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr) - max(gbc_line37, gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr))",
+        "line": "The 13-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_left_12yr",
+        "expr": "0 if gbc_specified_carryforward_12yr <= 0 else max(0, (gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr) - max(gbc_line37, gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr))",
+        "line": "The 12-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_left_11yr",
+        "expr": "0 if gbc_specified_carryforward_11yr <= 0 else max(0, (gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr) - max(gbc_line37, gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr))",
+        "line": "The 11-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_left_10yr",
+        "expr": "0 if gbc_specified_carryforward_10yr <= 0 else max(0, (gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr) - max(gbc_line37, gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr))",
+        "line": "The 10-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_left_9yr",
+        "expr": "0 if gbc_specified_carryforward_9yr <= 0 else max(0, (gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr) - max(gbc_line37, gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr))",
+        "line": "The 9-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_left_8yr",
+        "expr": "0 if gbc_specified_carryforward_8yr <= 0 else max(0, (gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr + gbc_specified_carryforward_8yr) - max(gbc_line37, gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr))",
+        "line": "The 8-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_left_7yr",
+        "expr": "0 if gbc_specified_carryforward_7yr <= 0 else max(0, (gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr + gbc_specified_carryforward_8yr + gbc_specified_carryforward_7yr) - max(gbc_line37, gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr + gbc_specified_carryforward_8yr))",
+        "line": "The 7-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_left_6yr",
+        "expr": "0 if gbc_specified_carryforward_6yr <= 0 else max(0, (gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr + gbc_specified_carryforward_8yr + gbc_specified_carryforward_7yr + gbc_specified_carryforward_6yr) - max(gbc_line37, gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr + gbc_specified_carryforward_8yr + gbc_specified_carryforward_7yr))",
+        "line": "The 6-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_left_5yr",
+        "expr": "0 if gbc_specified_carryforward_5yr <= 0 else max(0, (gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr + gbc_specified_carryforward_8yr + gbc_specified_carryforward_7yr + gbc_specified_carryforward_6yr + gbc_specified_carryforward_5yr) - max(gbc_line37, gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr + gbc_specified_carryforward_8yr + gbc_specified_carryforward_7yr + gbc_specified_carryforward_6yr))",
+        "line": "The 5-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_left_4yr",
+        "expr": "0 if gbc_specified_carryforward_4yr <= 0 else max(0, (gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr + gbc_specified_carryforward_8yr + gbc_specified_carryforward_7yr + gbc_specified_carryforward_6yr + gbc_specified_carryforward_5yr + gbc_specified_carryforward_4yr) - max(gbc_line37, gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr + gbc_specified_carryforward_8yr + gbc_specified_carryforward_7yr + gbc_specified_carryforward_6yr + gbc_specified_carryforward_5yr))",
+        "line": "The 4-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_left_3yr",
+        "expr": "0 if gbc_specified_carryforward_3yr <= 0 else max(0, (gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr + gbc_specified_carryforward_8yr + gbc_specified_carryforward_7yr + gbc_specified_carryforward_6yr + gbc_specified_carryforward_5yr + gbc_specified_carryforward_4yr + gbc_specified_carryforward_3yr) - max(gbc_line37, gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr + gbc_specified_carryforward_8yr + gbc_specified_carryforward_7yr + gbc_specified_carryforward_6yr + gbc_specified_carryforward_5yr + gbc_specified_carryforward_4yr))",
+        "line": "The 3-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_left_2yr",
+        "expr": "0 if gbc_specified_carryforward_2yr <= 0 else max(0, (gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr + gbc_specified_carryforward_8yr + gbc_specified_carryforward_7yr + gbc_specified_carryforward_6yr + gbc_specified_carryforward_5yr + gbc_specified_carryforward_4yr + gbc_specified_carryforward_3yr + gbc_specified_carryforward_2yr) - max(gbc_line37, gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr + gbc_specified_carryforward_8yr + gbc_specified_carryforward_7yr + gbc_specified_carryforward_6yr + gbc_specified_carryforward_5yr + gbc_specified_carryforward_4yr + gbc_specified_carryforward_3yr))",
+        "line": "The 2-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_left_1yr",
+        "expr": "0 if gbc_specified_carryforward_1yr <= 0 else max(0, (gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr + gbc_specified_carryforward_8yr + gbc_specified_carryforward_7yr + gbc_specified_carryforward_6yr + gbc_specified_carryforward_5yr + gbc_specified_carryforward_4yr + gbc_specified_carryforward_3yr + gbc_specified_carryforward_2yr + gbc_specified_carryforward_1yr) - max(gbc_line37, gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr + gbc_specified_carryforward_8yr + gbc_specified_carryforward_7yr + gbc_specified_carryforward_6yr + gbc_specified_carryforward_5yr + gbc_specified_carryforward_4yr + gbc_specified_carryforward_3yr + gbc_specified_carryforward_2yr))",
+        "line": "The 1-year-old carryforward left after the credit allowed is used earliest first",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_current_left",
+        "expr": "0 if gbc_specified_current + gbc_specified_passive_allowed <= 0 else max(0, (gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr + gbc_specified_carryforward_8yr + gbc_specified_carryforward_7yr + gbc_specified_carryforward_6yr + gbc_specified_carryforward_5yr + gbc_specified_carryforward_4yr + gbc_specified_carryforward_3yr + gbc_specified_carryforward_2yr + gbc_specified_carryforward_1yr) + gbc_specified_current + gbc_specified_passive_allowed - max(gbc_line37, gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr + gbc_specified_carryforward_8yr + gbc_specified_carryforward_7yr + gbc_specified_carryforward_6yr + gbc_specified_carryforward_5yr + gbc_specified_carryforward_4yr + gbc_specified_carryforward_3yr + gbc_specified_carryforward_2yr + gbc_specified_carryforward_1yr))",
+        "line": "This year's credit left after the carryforwards are used",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_carryforward_expired",
+        "expr": "gbc_specified_left_20yr",
+        "line": "The 20-year-old carryforward not used expires",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_carryforward_20yr_next_year",
+        "expr": "gbc_specified_left_19yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_carryforward_19yr_next_year",
+        "expr": "gbc_specified_left_18yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_carryforward_18yr_next_year",
+        "expr": "gbc_specified_left_17yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_carryforward_17yr_next_year",
+        "expr": "gbc_specified_left_16yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_carryforward_16yr_next_year",
+        "expr": "gbc_specified_left_15yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_carryforward_15yr_next_year",
+        "expr": "gbc_specified_left_14yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_carryforward_14yr_next_year",
+        "expr": "gbc_specified_left_13yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_carryforward_13yr_next_year",
+        "expr": "gbc_specified_left_12yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_carryforward_12yr_next_year",
+        "expr": "gbc_specified_left_11yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_carryforward_11yr_next_year",
+        "expr": "gbc_specified_left_10yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_carryforward_10yr_next_year",
+        "expr": "gbc_specified_left_9yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_carryforward_9yr_next_year",
+        "expr": "gbc_specified_left_8yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_carryforward_8yr_next_year",
+        "expr": "gbc_specified_left_7yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_carryforward_7yr_next_year",
+        "expr": "gbc_specified_left_6yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_carryforward_6yr_next_year",
+        "expr": "gbc_specified_left_5yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_carryforward_5yr_next_year",
+        "expr": "gbc_specified_left_4yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_carryforward_4yr_next_year",
+        "expr": "gbc_specified_left_3yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_carryforward_3yr_next_year",
+        "expr": "gbc_specified_left_2yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_carryforward_2yr_next_year",
+        "expr": "gbc_specified_left_1yr",
+        "line": "Carried forward one more year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_carryforward_1yr_next_year",
+        "expr": "0 if gbc_specified_current_left <= 0 else (unsupported('gbc_specified_carryback is more than this year\\u2019s unused credit') if gbc_specified_carryback > gbc_specified_current_left else gbc_specified_current_left - gbc_specified_carryback)",
+        "line": "This year's unused credit less any carryback, to the first following year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      },
+      {
+        "name": "gbc_specified_carryforward_next_year",
+        "expr": "gbc_specified_carryforward_20yr_next_year + gbc_specified_carryforward_19yr_next_year + gbc_specified_carryforward_18yr_next_year + gbc_specified_carryforward_17yr_next_year + gbc_specified_carryforward_16yr_next_year + gbc_specified_carryforward_15yr_next_year + gbc_specified_carryforward_14yr_next_year + gbc_specified_carryforward_13yr_next_year + gbc_specified_carryforward_12yr_next_year + gbc_specified_carryforward_11yr_next_year + gbc_specified_carryforward_10yr_next_year + gbc_specified_carryforward_9yr_next_year + gbc_specified_carryforward_8yr_next_year + gbc_specified_carryforward_7yr_next_year + gbc_specified_carryforward_6yr_next_year + gbc_specified_carryforward_5yr_next_year + gbc_specified_carryforward_4yr_next_year + gbc_specified_carryforward_3yr_next_year + gbc_specified_carryforward_2yr_next_year + gbc_specified_carryforward_1yr_next_year",
+        "line": "Total carried to next year",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026",
+          "irc-39-a"
+        ]
+      }
+    ],
+    "outputs": [
+      "gbc_carryforward_expired",
+      "gbc_carryforward_next_year",
+      "gbc_carryforward_20yr_next_year",
+      "gbc_carryforward_19yr_next_year",
+      "gbc_carryforward_18yr_next_year",
+      "gbc_carryforward_17yr_next_year",
+      "gbc_carryforward_16yr_next_year",
+      "gbc_carryforward_15yr_next_year",
+      "gbc_carryforward_14yr_next_year",
+      "gbc_carryforward_13yr_next_year",
+      "gbc_carryforward_12yr_next_year",
+      "gbc_carryforward_11yr_next_year",
+      "gbc_carryforward_10yr_next_year",
+      "gbc_carryforward_9yr_next_year",
+      "gbc_carryforward_8yr_next_year",
+      "gbc_carryforward_7yr_next_year",
+      "gbc_carryforward_6yr_next_year",
+      "gbc_carryforward_5yr_next_year",
+      "gbc_carryforward_4yr_next_year",
+      "gbc_carryforward_3yr_next_year",
+      "gbc_carryforward_2yr_next_year",
+      "gbc_carryforward_1yr_next_year",
+      "gbc_specified_carryforward_expired",
+      "gbc_specified_carryforward_next_year",
+      "gbc_specified_carryforward_20yr_next_year",
+      "gbc_specified_carryforward_19yr_next_year",
+      "gbc_specified_carryforward_18yr_next_year",
+      "gbc_specified_carryforward_17yr_next_year",
+      "gbc_specified_carryforward_16yr_next_year",
+      "gbc_specified_carryforward_15yr_next_year",
+      "gbc_specified_carryforward_14yr_next_year",
+      "gbc_specified_carryforward_13yr_next_year",
+      "gbc_specified_carryforward_12yr_next_year",
+      "gbc_specified_carryforward_11yr_next_year",
+      "gbc_specified_carryforward_10yr_next_year",
+      "gbc_specified_carryforward_9yr_next_year",
+      "gbc_specified_carryforward_8yr_next_year",
+      "gbc_specified_carryforward_7yr_next_year",
+      "gbc_specified_carryforward_6yr_next_year",
+      "gbc_specified_carryforward_5yr_next_year",
+      "gbc_specified_carryforward_4yr_next_year",
+      "gbc_specified_carryforward_3yr_next_year",
+      "gbc_specified_carryforward_2yr_next_year",
+      "gbc_specified_carryforward_1yr_next_year"
+    ]
+  },
+  {
     "id": "fed.ind.form_8801_part1",
     "version": "1.0.0",
     "status": "validated",
@@ -2508,7 +4598,7 @@
   },
   {
     "id": "fed.ind.form_8801",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Credit for prior year minimum tax and its carryforward (Form 8801 lines 22-26)",
@@ -2541,7 +4631,7 @@
     "steps": [
       {
         "name": "mtc_line22",
-        "expr": "max(0, tax_line16 + excess_aptc_repayment - (ctc_odc_nonrefundable + schedule3_nonrefundable_credits - mtc_schedule3_line6k + schedule3_computed_credits + residential_energy_credit + mortgage_interest_credit + adoption_credit))",
+        "expr": "max(0, tax_line16 + excess_aptc_repayment - (ctc_odc_nonrefundable + schedule3_nonrefundable_credits - mtc_schedule3_line6k + schedule3_computed_credits + residential_energy_credit + mortgage_interest_credit + adoption_credit + general_business_credit))",
         "line": "Line 22: Form 1040 line 16 plus Schedule 2 line 1z, less Form 1040 line 19 and Schedule 3 lines 1-6z other than 6b and 6k",
         "authority": [
           "f8801-2024",
@@ -2586,7 +4676,7 @@
   },
   {
     "id": "fed.ind.total_tax",
-    "version": "1.11.0",
+    "version": "1.12.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total tax, payments, refund or amount owed (Form 1040 lines 18-37)",
@@ -2622,7 +4712,13 @@
       "f8801-2026",
       "i8801-2024",
       "i8801-2025",
-      "i8801-2026"
+      "i8801-2026",
+      "f3800-2024",
+      "f3800-2025",
+      "f3800-2026",
+      "i3800-2024",
+      "i3800-2025",
+      "i3800-2026"
     ],
     "forms": [
       "Form 1040"
@@ -2647,7 +4743,7 @@
       },
       {
         "name": "nonrefundable_credits",
-        "expr": "ctc_odc_nonrefundable + schedule3_nonrefundable_credits + schedule3_computed_credits + residential_energy_credit + mortgage_interest_credit + adoption_credit + minimum_tax_credit",
+        "expr": "ctc_odc_nonrefundable + schedule3_nonrefundable_credits + schedule3_computed_credits + residential_energy_credit + mortgage_interest_credit + adoption_credit + general_business_credit + minimum_tax_credit",
         "line": "Form 1040, line 21"
       },
       {

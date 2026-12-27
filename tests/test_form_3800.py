@@ -1,0 +1,71 @@
+"""Form 3800: the general business credit, specified credits and the 20-year carryforward by year (TODO 13.21)."""
+import pytest
+
+from irontax import carryforward
+from irontax.knowledge import load_knowledge
+from irontax.pipeline import resolve
+
+
+@pytest.fixture(scope="module")
+def kb():
+    return load_knowledge()
+
+
+# 2025 single, wages 200,000: regular tax 37,067 (line 7 = 11 = 12); tentative minimum tax 29,094 (line 14);
+# line 13 = 25% x (37,067 - 25,000) = 3,016.75; line 16 = 37,067 - 29,094 = 7,973.
+def case(**facts):
+    return {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 200000, **facts}}
+
+
+def values(wp, *names):
+    v = wp.calculation["values"]
+    return tuple(v.get(n) for n in names)
+
+
+def test_carryforwards_are_used_earliest_first_then_this_years_credit(kb):
+    c = case(gbc_current_nonpassive=5000, gbc_carryforward_3yr=4000, gbc_carryforward_20yr=1000)
+    wp = resolve(c, kb)
+    # 7,973 allowed: 1,000 (20 years) + 4,000 (3 years) + 2,973 of this year's 5,000; 2,027 carried.
+    assert values(wp, "general_business_credit", "gbc_carryforward_next_year", "gbc_carryforward_expired", "total_tax") == (
+        7973, 2027, 0, 29094)
+    facts = carryforward.roll_forward(c, kb)["next_year"]["facts"]
+    assert {k: v for k, v in facts.items() if k.startswith("gbc_")} == {"gbc_carryforward_1yr": 2027}
+
+
+def test_specified_credits_offset_the_tentative_minimum_tax_and_old_credits_expire(kb):
+    wp = resolve(case(gbc_carryforward_20yr=9000, gbc_specified_current=6000), kb)
+    # Line 17 = 7,973 (1,027 of the 20-year-old credit expires); line 29 = 37,067 - 3,016.75 - 7,973 = 26,077.25,
+    # so all 6,000 specified credits are allowed: 13,973.
+    assert values(wp, "general_business_credit", "gbc_carryforward_expired", "gbc_carryforward_next_year",
+                  "gbc_specified_carryforward_next_year", "total_tax") == (13973, 1027, 0, 0, 23094)
+
+
+@pytest.mark.parametrize("spouse, credit", [(True, 30925.25), (False, 34050.25)])
+def test_married_filing_separately_uses_12500_when_the_spouse_has_business_credits(kb, spouse, credit):
+    # MFS line 12 = 37,067: line 13 = 25% x (37,067 - 12,500) = 6,141.75, or 3,016.75 with the $25,000 amount.
+    wp = resolve(case(filing_status="mfs", gbc_specified_current=40000, gbc_mfs_spouse_has_credit=spouse), kb)
+    assert values(wp, "general_business_credit") == (credit,)
+
+
+def test_the_general_business_credit_comes_before_the_minimum_tax_credit(kb):
+    wp = resolve(case(gbc_current_nonpassive=10000, mtc_prior_amt=5000, mtc_prior_filing_status="single",
+                      mtc_prior_6251_income=185400, mtc_prior_exclusion_items=14600, mtc_prior_tax_worksheet="none",
+                      mtc_prior_6251_line10=37539), kb)
+    # Form 3800 takes the 7,973 over the tentative minimum tax, so Form 8801 line 24 is zero.
+    assert values(wp, "general_business_credit", "minimum_tax_credit", "mtc_carryforward_next_year") == (7973, 0, 5000)
+
+
+def test_carryback_reduces_the_carryforward(kb):
+    wp = resolve(case(gbc_current_nonpassive=10000, gbc_carryback=1000), kb)
+    assert values(wp, "gbc_carryforward_next_year") == (1027,)
+    wp = resolve(case(gbc_current_nonpassive=10000, gbc_carryback=3000), kb)
+    assert "carryback" in str(wp.calculation["abstained"].get("gbc_carryforward_next_year"))
+
+
+@pytest.mark.parametrize("facts, message", [
+    ({"gbc_empowerment_zone": 1000}, "empowerment zone"),
+    ({"gbc_current_nonpassive": 1000, "gbc_elective_payment_or_transfer": True}, "Elective payment"),
+])
+def test_cases_not_figured_are_refused_by_name(kb, facts, message):
+    wp = resolve(case(**facts), kb)
+    assert message in str(wp.calculation["abstained"].get("general_business_credit"))

@@ -546,7 +546,7 @@ Global acceptance rules (apply to every task):
   covers carrybacks only. Part 2 done 2026-12-27: in a year with a capital loss deduction or a section 1202
   exclusion, the carryovers use Form 172 Part II modified taxable income (the AGI-based adjustments of lines 6-7 are
   stated as f172_agi_item_adjustments) instead of being refused.)
-- [ ] 13.21 Credits that carry forward, with their carryforwards: general business credit (Form 3800), residential
+- [x] 13.21 Credits that carry forward, with their carryforwards: general business credit (Form 3800), residential
   clean energy credit (Form 5695), prior-year minimum tax credit (Form 8801), adoption credit (Form 8839), mortgage
   interest credit (Form 8396) and the foreign tax credit carryover (Form 1116, with 13.13)
   (Part 1 done 2026-12-27: Form 5695 Part I, the residential clean energy credit, with its carryforward and the
@@ -562,7 +562,10 @@ Global acceptance rules (apply to every task):
   carryforward; a Form 2555 exclusion last year and the AMT foreign tax credit are refused by name. Part 5 done
   2026-12-27: Schedule B (Form 1116), the foreign tax carryover by year for the passive and general categories, used
   oldest first up to the excess limitation, with the expired 10-year-old part, this year's unused tax less any
-  carryback, and the carryover to next year by column; a carryover not given by year is refused by name.)
+  carryback, and the carryover to next year by column; a carryover not given by year is refused by name. Part 6
+  done 2026-12-27: Form 3800 Parts I-II, the general business credit allowed after the tax liability limit
+  (tentative minimum tax or 25% of net regular tax over $25,000, $12,500 married filing separately) with specified
+  credits apart, and the 20-year carryforward by year, earliest first. What 13.21 refuses by name is 13.27.)
 - [ ] 13.22 What 13.10 guards: Form 941 Part 2 and Schedule B (the deposit schedule and liability record), Form 944
   Part 2 and Form 945-A, corrections (Forms 941-X and 944-X), Forms 943, 945 and CT-1, the Form 940 line 10
   worksheet, successor employers and multi-state wage splits, Schedule H Section B, household employees who are
@@ -589,6 +592,13 @@ Global acceptance rules (apply to every task):
   vehicles bought from a private seller (prorated tax), the line 3 additional tax and line 5 credits (stated); Form
   720 abstracts other than the common ones (their tax is stated), the fishing rod $10 cap (IRS No. 110), air
   transportation (IRS Nos. 26-28), Schedules A, C and T, Forms 6197 and 6627, and Form 8849 claims
+- [ ] 13.27 What 13.21 refuses by name: Form 5695 fuel cell property; Form 8396 with a refinanced mortgage and a
+  reissued certificate or the $2,000 limit shared with another owner; Form 8839 Part III (employer-provided adoption
+  benefits), more than three children and a per-child limit divided with another person; Form 8801 after a Form 2555
+  exclusion last year and Form 6251 line 8 (the AMT foreign tax credit) when Form 8801 or Form 3800 needs line 9;
+  Form 3800 Section B (the empowerment zone employment credit, Form 8844), elective payment and transfer elections
+  (sections 6417 and 6418), carrybacks into the year (amended returns) and Part IV by credit; a Schedule B (Form
+  1116) carryover not given by year
 - [ ] 13.19 What 13.7 guards: partnership special allocations and section 704(c), changes in partners' or
   shareholders' interests during the year (section 706(d); the S corporation per-day allocation), Schedule K items
   other than Form 1065 lines 1-10, 14a and 18-19 and Form 1120-S lines 1-9 and 16a-16d, worksheet line 1b rentals,
@@ -787,6 +797,12 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (general business credit, 13.21 part 6; 13.21 done):** six Form 3800 snapshots (2024-2026) and the
+  U.S. Code sections 38 and 39 (2023 edition, flow text); eight authority records; rules fed.ind.form_3800_part1,
+  fed.ind.form_3800 and fed.ind.form_3800_carryforward. Form 8801 line 22 now subtracts the general business credit,
+  and the Form 6251 screen is skipped when Form 3800 is filed. Eight tests and two hand-worked cases; 13.27 lists what
+  13.21 refuses.
+  Gate: 1,226 tests, bench 380/380 (77 source-proven, 303 hand-worked), 150 rules, 706 authorities, 420 snapshots.
 - **2026-12-27 (foreign tax carryover, 13.21 part 5):** four Schedule B (Form 1116) snapshots (the December 2022
   revision used for 2024-2025 and the December 2026 revision) and nine authority records, three of them quoting the
   Form 1116 line 10 instructions already on file; rule fed.ind.form_1116_schedule_b. Six tests and two hand-worked

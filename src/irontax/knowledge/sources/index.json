@@ -5032,5 +5032,101 @@
   "text_sha256": "b05c9664b49963b90786a42302c1ab095459a65638e16ad4ff95643f58de8662",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f3800-2024",
+  "title": "Form 3800, General Business Credit (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/f3800--2024.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "47057e8576cbbcf9d130b8d6fe5325e0dea4fb04c0abf71ba3d7fbc07c10f407",
+  "original_bytes": 576794,
+  "file": "irs-f3800-2024.txt",
+  "text_sha256": "61ca4231bcae41ab1532c9e78f474e3ba1def7b607cdf41bee0014eb14745596",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f3800-2025",
+  "title": "Form 3800, General Business Credit (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/f3800--2025.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "cdfb169a69206370955214883611058e5d31ec89542e14cb7dccebdb7feef555",
+  "original_bytes": 575438,
+  "file": "irs-f3800-2025.txt",
+  "text_sha256": "8a31239f10c27b61a3f27138c27a5b6ed3464e96e4f780a4d1b5122bcb303bc1",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f3800-2026",
+  "title": "Form 3800, General Business Credit (2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f3800.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "77fe328264a3616500423630c4e67a714999686693e29ebc0d05689edefd9d46",
+  "original_bytes": 507597,
+  "file": "irs-f3800-2026.txt",
+  "text_sha256": "d7b26b0054415700d537f03af3b6dd7675620ad7397302d91c1b7e83746eab0a",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i3800-2024",
+  "title": "Instructions for Form 3800 (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i3800--2024.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "8a31e8ea89608280c146fa1e1711f13e35a44f22a3d79013091b6685f316e85c",
+  "original_bytes": 256606,
+  "file": "irs-i3800-2024.txt",
+  "text_sha256": "6bff0e8f8bd78d83fac41495a6ee00c3b4abe53b7a0f6ed31d6699d94fe1075c",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i3800-2025",
+  "title": "Instructions for Form 3800 (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/i3800--2025.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "97e4570dab8ffdfad85f43c1582f4167d05fce5a86033f60570d0a39a49a146e",
+  "original_bytes": 248327,
+  "file": "irs-i3800-2025.txt",
+  "text_sha256": "1bee30014b72803bd66b1d47428aef54b0fa60b50c16242e927c60f812592d44",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i3800-2026",
+  "title": "Instructions for Form 3800 and Schedule A (2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i3800.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "11ba7277de76a0410ce4b2ab72d5d2d8771f39947bbf4f9f46600e267181e223",
+  "original_bytes": 286517,
+  "file": "irs-i3800-2026.txt",
+  "text_sha256": "e37aafa9419f7aa1816e399de27e231c3096506a3a71dc7d225c6f92f5642404",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "usc-26-38-2023",
+  "title": "26 U.S.C. 38, General business credit (U.S. Code, 2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/38?link-type=pdf&year=2023",
+  "retrieved": "2026-12-27",
+  "original_sha256": "9771d62b1394fe5b77e458738fb4945916577d3b6ead6899a287cc484395da18",
+  "original_bytes": 189179,
+  "file": "usc-26-38-2023.txt",
+  "text_sha256": "0026f58d501055537e23535bf95427c2e4d39d732b1dc93b60ab31d6dbc75ac9",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "usc-26-39-2023",
+  "title": "26 U.S.C. 39, Carryback and carryforward of unused credits (U.S. Code, 2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/39?link-type=pdf&year=2023",
+  "retrieved": "2026-12-27",
+  "original_sha256": "5a2b7f19f47460816e53564604688c7a4b3c33b56ea0d227c3b40a83d7f59abc",
+  "original_bytes": 141212,
+  "file": "usc-26-39-2023.txt",
+  "text_sha256": "6f8330b50661f6b04408be8c3dc6596e8fc4368f7146b639a9378df203c2c611",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

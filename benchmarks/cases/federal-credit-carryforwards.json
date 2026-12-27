@@ -1,5 +1,5 @@
 {
-  "description": "Credits that carry forward (TODO 13.21): Form 5695 Part I (the residential clean energy credit) Form 8396 (the mortgage interest credit), Form 8839 (the adoption credit) Form 8801 (the credit for prior year minimum tax) and Schedule B (Form 1116) (the foreign tax carryover), limited by tax with Schedule 8812 Credit Limit Worksheet B. Expected values are worked by hand from the forms and instructions; each case names its derivation.",
+  "description": "Credits that carry forward (TODO 13.21): Form 5695 Part I (the residential clean energy credit) Form 8396 (the mortgage interest credit), Form 8839 (the adoption credit) Form 8801 (the credit for prior year minimum tax), Schedule B (Form 1116) (the foreign tax carryover) and Form 3800 (the general business credit), limited by tax with Schedule 8812 Credit Limit Worksheet B. Expected values are worked by hand from the forms and instructions; each case names its derivation.",
   "cases": [
     {
       "id": "residential-energy-credit-carryforward-2025",
@@ -281,6 +281,53 @@
       "evidence": {
         "kind": "worked",
         "derivation": "2025 single, wages 100,000 with 20,000 general category income earned abroad: taxable income 84,250; Tax Table 84,250-84,300: 13,454.50, shown as 13,455 = Form 1116 line 20. Line 3f = 0.2, line 3g = 3,150, line 7 = 16,850; line 19 = 16,850 / 84,250 = 0.2; line 21 (and 23) = 13,455 x 0.2 = 2,691. Line 9 = 5,000 is more than the 2,691 limitation, so there is no excess limitation and Schedule B line 4 is zero; line 24 = smaller of 5,800 or 2,691 = 2,691. Line 5, column (i): 300 expires. Line 6, column (xiii): 5,000 - 2,691 = 2,309 generated; line 7 = 0 (none carried back). Line 8: 500 (4th preceding, next year's 5th preceding) + 2,309 = 2,809 to next year."
+      }
+    },
+    {
+      "id": "general-business-credit-carryforward-order-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 200000,
+        "gbc_current_nonpassive": 5000,
+        "gbc_carryforward_3yr": 4000,
+        "gbc_carryforward_20yr": 1000
+      },
+      "expect": {
+        "values": {
+          "general_business_credit": 7973,
+          "gbc_carryforward_next_year": 2027,
+          "gbc_carryforward_expired": 0,
+          "total_tax": 29094
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 single, wages 200,000: taxable income 184,250; Tax Rate Schedule X: 1,192.50 + 4,386 + 12,072.50 + 24% x 80,900 = 37,067 = Form 3800 line 7 (no AMT, no other credits: lines 9, 11 and 12 = 37,067). Form 6251 line 9: (200,000 - 88,100) x 26% = 29,094 = line 14. Line 13 = 25% x (37,067 - 25,000) = 3,016.75; line 15 = 29,094; line 16 = 37,067 - 29,094 = 7,973. Line 6 = 5,000 + 4,000 + 1,000 = 10,000; line 17 = 7,973 = line 38 (Schedule 3 line 6a). Credit ordering rule: the 2005 carryforward (1,000) first, then the 2022 carryforward (4,000), then 2,973 of the 2025 credit; 5,000 - 2,973 = 2,027 carried to 2026 (to each of the 20 following years, section 39(a)(1)). Total tax 37,067 - 7,973 = 29,094."
+      }
+    },
+    {
+      "id": "general-business-credit-specified-and-expiry-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 200000,
+        "gbc_carryforward_20yr": 9000,
+        "gbc_specified_current": 6000
+      },
+      "expect": {
+        "values": {
+          "general_business_credit": 13973,
+          "gbc_carryforward_expired": 1027,
+          "gbc_carryforward_next_year": 0,
+          "total_tax": 23094
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 single, wages 200,000: taxable income 184,250; Tax Rate Schedule X: 1,192.50 + 4,386 + 12,072.50 + 24% x 80,900 = 37,067 = Form 3800 line 7 (no AMT, no other credits: lines 9, 11 and 12 = 37,067). Form 6251 line 9: (200,000 - 88,100) x 26% = 29,094 = line 14. Line 13 = 25% x (37,067 - 25,000) = 3,016.75; line 15 = 29,094; line 16 = 37,067 - 29,094 = 7,973. Line 6 = 9,000 (a 2005 carryforward, in its last year); line 17 = 7,973, so 1,027 expires. Line 27 = 37,067 - 3,016.75 = 34,050.25; line 28 = 7,973; line 29 = 26,077.25; line 36 = 6,000; line 37 = 6,000. Line 38 = 7,973 + 6,000 = 13,973. Total tax 37,067 - 13,973 = 23,094."
       }
     }
   ]
