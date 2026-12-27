@@ -645,7 +645,9 @@ Global acceptance rules (apply to every task):
   worksheet; with a capital gain worksheet (Part III with the AMT capital gain excess modifications) it is still
   refused by name. Part 5 done 2026-12-27: Form 6251 line 8 when the foreign tax credit is claimed without Form 1116
   (the AMTFTC is the Schedule 3 line 1 credit), so line 9 feeds Forms 8801 and 3800 and line 11 subtracts it; a
-  stated credit or a Form 1116 credit is still refused when it could change the AMT.)
+  stated credit or a Form 1116 credit is still refused when it could change the AMT. Part 6 done 2026-12-27: Form
+  8839 for more than three children: children 4 to 6 on a second Form 8839, combined on one form's lines 7-9 and
+  12-18 (Instructions for Form 8839, More Than Three Eligible Children); more than six is refused by name.)
 - [ ] 13.19 What 13.7 guards: partnership special allocations and section 704(c), changes in partners' or
   shareholders' interests during the year (section 706(d); the S corporation per-day allocation), Schedule K items
   other than Form 1065 lines 1-10, 14a and 18-19 and Form 1120-S lines 1-9 and 16a-16d, worksheet line 1b rentals,
@@ -850,6 +852,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form 8839 with more than three children, 13.27 part 6):** fed.ind.form_8839 1.2.0; one test.
+  Gate: 1,270 tests, bench 399/399 (84 source-proven, 315 hand-worked), 158 rules, 755 authorities, 448 snapshots.
 - **2026-12-27 (Multi-state wage splits, 13.22 part 15):** irontax payroll takes a quarter as its payments by
   state; two tests and one source-proven case (Schedule A Example 2).
   Gate: 1,269 tests, bench 399/399 (84 source-proven, 315 hand-worked), 158 rules, 755 authorities, 448 snapshots.

@@ -921,15 +921,22 @@
         "adoption_child1_expenses > 0",
         "adoption_child2_expenses > 0",
         "adoption_child3_expenses > 0",
+        "adoption_child4_expenses > 0",
+        "adoption_child5_expenses > 0",
+        "adoption_child6_expenses > 0",
         "adoption_child1_special_needs_final",
         "adoption_child2_special_needs_final",
         "adoption_child3_special_needs_final",
+        "adoption_child6_special_needs_final",
+        "adoption_child5_special_needs_final",
+        "adoption_child4_special_needs_final",
         "adoption_credit_carryforward_5yr > 0",
         "adoption_credit_carryforward_4yr > 0",
         "adoption_credit_carryforward_3yr > 0",
         "adoption_credit_carryforward_2yr > 0",
         "adoption_credit_carryforward_1yr > 0",
-        "adoption_employer_benefits > 0"
+        "adoption_employer_benefits > 0",
+        "adoption_more_than_three_children"
       ],
       "targets": [
         "adoption_refundable_credit",

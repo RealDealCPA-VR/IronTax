@@ -903,7 +903,7 @@
   },
   {
     "id": "fed.ind.form_8839",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Adoption credit before the tax limit (Form 8839 Part II lines 2-16), with the refundable part from 2025",
@@ -928,7 +928,7 @@
       "For each child: name, year of birth, identifying number, whether the child was a U.S. child with special needs or a foreign child, and when the adoption became final (Form 8839 Part I)",
       "Receipts for the qualified adoption expenses and the year each was paid"
     ],
-    "notes": "Per child (up to three): the limit less amounts used in prior years, against the qualified adoption expenses (the full limit for a U.S. child with special needs whose adoption became final this year), reduced over modified AGI by line 9 (rounded to three places). From 2025 up to the cap per child is refundable (Form 1040 line 30); the rest, with the carryforward, is nonrefundable. Employer-provided benefits (Part III) and more than three children are refused by name. When another person (not a spouse on a joint return) also paid expenses for the same child, line 2 is your agreed share of the limit.",
+    "notes": "Per child (up to three): the limit less amounts used in prior years, against the qualified adoption expenses (the full limit for a U.S. child with special needs whose adoption became final this year), reduced over modified AGI by line 9 (rounded to three places). From 2025 up to the cap per child is refundable (Form 1040 line 30); the rest, with the carryforward, is nonrefundable. Children 4 to 6 go on a second Form 8839, combined on one form's lines 7-9 and 12-18 (Instructions for Form 8839, More Than Three Eligible Children); employer-provided benefits (Part III) and more than six children are refused by name. When another person (not a spouse on a joint return) also paid expenses for the same child, line 2 is your agreed share of the limit.",
     "inputs": {
       "adoption_child1_prior": {
         "type": "money",
@@ -984,11 +984,65 @@
         "assumption": "Child 3 is not a U.S. child with special needs whose adoption became final this year",
         "description": "Child 3 is a U.S. child with special needs and the adoption became final this year (line 5 is then the full limit less line 3, whatever was paid)"
       },
+      "adoption_child4_prior": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No adoption credit claimed for child 4 in a prior year",
+        "description": "Form 8839 line 3, child 4: the total of lines 3 and 6 of the last Form 8839 you filed for this child (qualified adoption expenses already used) (children 4 to 6 go on a second Form 8839)"
+      },
+      "adoption_child4_expenses": {
+        "type": "money",
+        "description": "Form 8839 line 5, child 4: qualified adoption expenses for this year's credit, by the timing rules of the line 5 instructions (expenses paid last year if the adoption was not final by year end, last year's and this year's if it became final this year, this year's if it became final earlier; for a foreign child only once final). Not expenses your employer reimbursed (children 4 to 6 go on a second Form 8839)",
+        "default": 0,
+        "assumption": "No qualified adoption expenses for child 4"
+      },
+      "adoption_child4_special_needs_final": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Child 4 is not a U.S. child with special needs whose adoption became final this year",
+        "description": "Child 4 is a U.S. child with special needs and the adoption became final this year (line 5 is then the full limit less line 3, whatever was paid) (children 4 to 6 go on a second Form 8839)"
+      },
+      "adoption_child5_prior": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No adoption credit claimed for child 5 in a prior year",
+        "description": "Form 8839 line 3, child 5: the total of lines 3 and 6 of the last Form 8839 you filed for this child (qualified adoption expenses already used) (children 4 to 6 go on a second Form 8839)"
+      },
+      "adoption_child5_expenses": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified adoption expenses for child 5",
+        "description": "Form 8839 line 5, child 5: qualified adoption expenses for this year's credit, by the timing rules of the line 5 instructions (expenses paid last year if the adoption was not final by year end, last year's and this year's if it became final this year, this year's if it became final earlier; for a foreign child only once final). Not expenses your employer reimbursed (children 4 to 6 go on a second Form 8839)"
+      },
+      "adoption_child5_special_needs_final": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Child 5 is not a U.S. child with special needs whose adoption became final this year",
+        "description": "Child 5 is a U.S. child with special needs and the adoption became final this year (line 5 is then the full limit less line 3, whatever was paid) (children 4 to 6 go on a second Form 8839)"
+      },
+      "adoption_child6_prior": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No adoption credit claimed for child 6 in a prior year",
+        "description": "Form 8839 line 3, child 6: the total of lines 3 and 6 of the last Form 8839 you filed for this child (qualified adoption expenses already used) (children 4 to 6 go on a second Form 8839)"
+      },
+      "adoption_child6_expenses": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified adoption expenses for child 6",
+        "description": "Form 8839 line 5, child 6: qualified adoption expenses for this year's credit, by the timing rules of the line 5 instructions (expenses paid last year if the adoption was not final by year end, last year's and this year's if it became final this year, this year's if it became final earlier; for a foreign child only once final). Not expenses your employer reimbursed (children 4 to 6 go on a second Form 8839)"
+      },
+      "adoption_child6_special_needs_final": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Child 6 is not a U.S. child with special needs whose adoption became final this year",
+        "description": "Child 6 is a U.S. child with special needs and the adoption became final this year (line 5 is then the full limit less line 3, whatever was paid) (children 4 to 6 go on a second Form 8839)"
+      },
       "adoption_more_than_three_children": {
         "type": "bool",
         "default": false,
         "assumption": "Adoption credit for three children or fewer",
-        "description": "You claim the adoption credit for more than three children this year"
+        "description": "You claim the adoption credit for more than three children this year: children 4 to 6 go on a second Form 8839 (give adoption_child4_expenses and, as needed, children 5 and 6)"
       },
       "adoption_limit_shared": {
         "type": "bool",
@@ -1043,6 +1097,24 @@
       "adoption_child3_limit_share": {
         "type": "money",
         "description": "Form 8839 line 2, child 3, when the limit is divided: your share of the per-child limit, as you and the other person agree (the full limit if no one else paid expenses for this child)"
+      },
+      "adoption_child4_limit_share": {
+        "type": "money",
+        "description": "Form 8839 line 2, child 4, when the limit is divided: your share of the per-child limit, as you and the other person agree (the full limit if no one else paid expenses for this child)"
+      },
+      "adoption_child5_limit_share": {
+        "type": "money",
+        "description": "Form 8839 line 2, child 5, when the limit is divided: your share of the per-child limit, as you and the other person agree (the full limit if no one else paid expenses for this child)"
+      },
+      "adoption_child6_limit_share": {
+        "type": "money",
+        "description": "Form 8839 line 2, child 6, when the limit is divided: your share of the per-child limit, as you and the other person agree (the full limit if no one else paid expenses for this child)"
+      },
+      "adoption_more_than_six_children": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Adoption credit for six children or fewer",
+        "description": "You claim the adoption credit for more than six children this year (a third Form 8839)"
       }
     },
     "params": {
@@ -1187,8 +1259,86 @@
         ]
       },
       {
+        "name": "adoption_c4_line2",
+        "expr": "adoption_max_credit if not adoption_limit_shared else (unsupported('adoption_child4_limit_share is your share of the per-child limit: from 0 up to the limit (Form 8839 line 2)') if adoption_child4_limit_share < 0 or adoption_child4_limit_share > adoption_max_credit else adoption_child4_limit_share)",
+        "line": "Form 8839 line 2, child 4: the maximum credit per child, or your share of it when it is divided with another person",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_c4_line6",
+        "expr": "0 if adoption_child4_expenses <= 0 and not adoption_child4_special_needs_final else min(max(0, adoption_c4_line2 - adoption_child4_prior), max(0, adoption_c4_line2 - adoption_child4_prior) if adoption_child4_special_needs_final else adoption_child4_expenses)",
+        "line": "Form 8839 lines 2-6, child 4 (second Form 8839)",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_c5_line2",
+        "expr": "adoption_max_credit if not adoption_limit_shared else (unsupported('adoption_child5_limit_share is your share of the per-child limit: from 0 up to the limit (Form 8839 line 2)') if adoption_child5_limit_share < 0 or adoption_child5_limit_share > adoption_max_credit else adoption_child5_limit_share)",
+        "line": "Form 8839 line 2, child 5: the maximum credit per child, or your share of it when it is divided with another person",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_c5_line6",
+        "expr": "0 if adoption_child5_expenses <= 0 and not adoption_child5_special_needs_final else min(max(0, adoption_c5_line2 - adoption_child5_prior), max(0, adoption_c5_line2 - adoption_child5_prior) if adoption_child5_special_needs_final else adoption_child5_expenses)",
+        "line": "Form 8839 lines 2-6, child 5 (second Form 8839)",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_c6_line2",
+        "expr": "adoption_max_credit if not adoption_limit_shared else (unsupported('adoption_child6_limit_share is your share of the per-child limit: from 0 up to the limit (Form 8839 line 2)') if adoption_child6_limit_share < 0 or adoption_child6_limit_share > adoption_max_credit else adoption_child6_limit_share)",
+        "line": "Form 8839 line 2, child 6: the maximum credit per child, or your share of it when it is divided with another person",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_c6_line6",
+        "expr": "0 if adoption_child6_expenses <= 0 and not adoption_child6_special_needs_final else min(max(0, adoption_c6_line2 - adoption_child6_prior), max(0, adoption_c6_line2 - adoption_child6_prior) if adoption_child6_special_needs_final else adoption_child6_expenses)",
+        "line": "Form 8839 lines 2-6, child 6 (second Form 8839)",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
         "name": "adoption_line9",
-        "expr": "0 if adoption_c1_line6 + adoption_c2_line6 + adoption_c3_line6 <= 0 else (unsupported('Employer-provided adoption benefits (Form 8839 Part III, the exclusion and the expenses it covers) are not implemented (TODO 13.21)') if adoption_employer_benefits > 0 else (unsupported('The adoption credit for more than three children is not implemented (TODO 13.21)') if adoption_more_than_three_children else min(1, round_to(max(0, agi + magi_additions + form_2555_exclusions - adoption_phaseout_start) / adoption_phaseout_range, 3))))",
+        "expr": "0 if adoption_c1_line6 + adoption_c2_line6 + adoption_c3_line6 + adoption_c4_line6 + adoption_c5_line6 + adoption_c6_line6 <= 0 else (unsupported('Employer-provided adoption benefits (Form 8839 Part III, the exclusion and the expenses it covers) are not implemented (TODO 13.21)') if adoption_employer_benefits > 0 else (unsupported('You claim more than three children: give the second Form 8839 amounts for children 4 to 6 (adoption_child4_expenses and the like)') if adoption_more_than_three_children and adoption_c4_line6 + adoption_c5_line6 + adoption_c6_line6 <= 0 else (unsupported('The adoption credit for more than six children (a third Form 8839) is not implemented (TODO 13.27)') if adoption_more_than_six_children else min(1, round_to(max(0, agi + magi_additions + form_2555_exclusions - adoption_phaseout_start) / adoption_phaseout_range, 3)))))",
         "line": "Form 8839 lines 7-9 (modified AGI: line 11 plus the Puerto Rico, Form 2555 and Form 4563 exclusions)",
         "authority": [
           "f8839-2024",
@@ -1239,9 +1389,48 @@
         ]
       },
       {
+        "name": "adoption_c4_line11a",
+        "expr": "adoption_c4_line6 - round_cents(adoption_c4_line6 * adoption_line9)",
+        "line": "Form 8839 lines 10-11a, child 4",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_c5_line11a",
+        "expr": "adoption_c5_line6 - round_cents(adoption_c5_line6 * adoption_line9)",
+        "line": "Form 8839 lines 10-11a, child 5",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_c6_line11a",
+        "expr": "adoption_c6_line6 - round_cents(adoption_c6_line6 * adoption_line9)",
+        "line": "Form 8839 lines 10-11a, child 6",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
         "name": "adoption_line12",
-        "expr": "adoption_c1_line11a + adoption_c2_line11a + adoption_c3_line11a",
-        "line": "Form 8839 line 12 (2024: line 12)",
+        "expr": "adoption_c1_line11a + adoption_c2_line11a + adoption_c3_line11a + adoption_c4_line11a + adoption_c5_line11a + adoption_c6_line11a",
+        "line": "Form 8839 line 12 (2024: line 12); with more than three children, the combined line 11a of all Forms 8839",
         "authority": [
           "f8839-2024",
           "f8839-2025",
@@ -1253,7 +1442,7 @@
       },
       {
         "name": "adoption_refundable_credit",
-        "expr": "min(adoption_c1_line11a, adoption_refundable_cap) + min(adoption_c2_line11a, adoption_refundable_cap) + min(adoption_c3_line11a, adoption_refundable_cap)",
+        "expr": "min(adoption_c1_line11a, adoption_refundable_cap) + min(adoption_c2_line11a, adoption_refundable_cap) + min(adoption_c3_line11a, adoption_refundable_cap) + min(adoption_c4_line11a, adoption_refundable_cap) + min(adoption_c5_line11a, adoption_refundable_cap) + min(adoption_c6_line11a, adoption_refundable_cap)",
         "line": "Form 8839 lines 11b, 11c and 13 (from 2025): refundable adoption credit, Form 1040 line 30",
         "authority": [
           "f8839-2024",

@@ -35,7 +35,7 @@ can't do something, it says so. It does not guess.
 | Benchmark cases (expected values from outside the engine) | **399 / 399**, false certification **0.0** |
 | Authority excerpts verified against stored sources | **755 / 755**, 0 unverified |
 | Official source snapshots, hash-checked | **448** |
-| Tests | **1,269** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **1,270** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -193,7 +193,7 @@ All three years include:
   $2,000 over 20%, prorated when someone else also owns the home; after a refinance, no more than the original
   certificate would have allowed), held to tax in its place on Schedule 3, with the three-year carryforward tracked year by year
   (this year's credit first, then the oldest) and the Schedule A mortgage interest reduced by line 3.
-* **Adoption credit (Form 8839 Part II, 2024-2026):** per child (up to three), the limit (or your agreed share of it
+* **Adoption credit (Form 8839 Part II, 2024-2026):** per child (up to six, on two Forms 8839), the limit (or your agreed share of it
   when someone else also paid for the same child) against the qualified expenses (the full limit for a special needs
   adoption), phased out over modified AGI; from 2025 up to $5,000 per
   child ($5,120 for 2026) is refundable on Form 1040 line 30, and the rest is held to tax with a five-year carryforward

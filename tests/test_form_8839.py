@@ -82,9 +82,24 @@ def test_a_limit_divided_with_another_person_is_your_share_on_line_2(kb):
 
 @pytest.mark.parametrize("facts, message", [
     ({"adoption_employer_benefits": 4000}, "Part III"),
-    ({"adoption_more_than_three_children": True}, "more than three children"),
+    ({"adoption_more_than_six_children": True}, "more than six children"),
     ({"adoption_limit_shared": True, "adoption_child1_limit_share": 20000}, "from 0 up to the limit"),
 ])
 def test_cases_not_figured_are_refused_by_name(kb, facts, message):
     wp = resolve(case(adoption_child1_expenses=10000, **facts), kb)
     assert message in str(wp.calculation["abstained"].get("adoption_credit"))
+
+
+def test_more_than_three_children_on_a_second_form(kb):
+    # Four children, $10,000 of expenses each (2025): line 6 is 10,000 per child and line 12 their total, 40,000;
+    # up to $5,000 per child is refundable (4 x 5,000 = 20,000); the other 20,000 is nonrefundable or carried forward.
+    facts = {f"adoption_child{n}_expenses": 10000 for n in (1, 2, 3, 4)}
+    wp = resolve(case(adoption_more_than_three_children=True, **facts), kb)
+    refundable, credit, carry = values(wp, "adoption_refundable_credit", "adoption_credit",
+                                       "adoption_credit_carryforward_1yr_next_year")
+    assert refundable == 20000 and credit + carry == 20000
+    # Claiming more than three children without a fourth child's amounts is refused by name.
+    wp = resolve(case(adoption_child1_expenses=10000, adoption_more_than_three_children=True), kb)
+    assert "children 4 to 6" in str(wp.calculation["abstained"].get("adoption_credit"))
+    wp = resolve(case(adoption_child1_expenses=10000, adoption_child4_expenses=10000), kb)
+    assert values(wp, "adoption_refundable_credit") == (10000,)
