@@ -4197,5 +4197,35 @@
     "excerpts": [
       "Enter the total of all collectibles gain or (loss) from Form 4684, line 4 (but only if Form 4684, line 15, is more than zero); Form 6252; Form 6781, Part II; and Form 8824"
     ]
+  },
+  {
+    "id": "p544-2025-condemnation",
+    "citation": "Publication 544 (2025), chapter 1 and chapter 3",
+    "title": "Condemnations: the net award, postponing the gain, and the section 1245 limit (2025)",
+    "type": "publication",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-p544-2025",
+    "locator": "Chapter 1, Condemnations (Net condemnation award; Postponement of Gain); chapter 3, Depreciable personal property",
+    "verification": "verified",
+    "excerpts": [
+      "To postpone reporting all the gain, you must buy re- placement property costing at least as much as the amount realized for the condemned property. If the cost of the replacement property is less than the amount realized, you must report the gain up to the unspent part of the amount realized. The basis of the replacement property is its cost re- duced by the postponed gain.",
+      "A net condemnation award is the total award you received or are considered to have received for the condemned property minus your ex- penses of obtaining the award.",
+      "the amount to be reported as ordinary income from depreciation is the amount figured under the rules explained earlier (see Section 1245 Property), limited to the sum of the following amounts. • The gain that must be included in income under the rules for involuntary conversions. • The FMV of the replacement property other than de- preciable personal property acquired in the transac- tion."
+    ]
+  },
+  {
+    "id": "i4797-2025-condemnation",
+    "citation": "2025 Instructions for Form 4797",
+    "title": "Form 4797: involuntary conversions other than casualty or theft (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i4797-2025",
+    "locator": "Purpose of Form",
+    "verification": "verified",
+    "excerpts": [
+      "The involuntary conversion (from other than casualty or theft) of property used in your trade or business and capital assets held for more than 1 year in connection with a trade or business or a transaction entered into for profit"
+    ]
   }
 ]

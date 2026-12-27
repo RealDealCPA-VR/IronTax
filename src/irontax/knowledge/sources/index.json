@@ -4603,5 +4603,29 @@
   "text_sha256": "56b0e4885f4237115181859a6d02c0d70471f0ca04c76211c31919191e0ed440",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "usc-26-1033-2023",
+  "title": "26 U.S.C. 1033, Involuntary conversions (2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/1033?link-type=pdf&year=2023",
+  "retrieved": "2026-12-27",
+  "original_sha256": "1484273091a955695a0089312a02973b29b790fa286bb4d1b714520d51324efd",
+  "original_bytes": 157769,
+  "file": "usc-26-1033-2023.txt",
+  "text_sha256": "2cf052fe2b1f3fe5b9921fcbe7558b8cfeef993161eb5107282453562681e552",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "usc-26-1245-2023",
+  "title": "26 U.S.C. 1245, Gain from dispositions of certain depreciable property (2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/1245?link-type=pdf&year=2023",
+  "retrieved": "2026-12-27",
+  "original_sha256": "1fdc204b289923fa694b51322a6a257b312677763f422a29b0cb039d88d4049d",
+  "original_bytes": 154067,
+  "file": "usc-26-1245-2023.txt",
+  "text_sha256": "ccc1a37448e093cefdd2d813eae9f6ae9729325f993da5fa5cbf723fcbaa73e3",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

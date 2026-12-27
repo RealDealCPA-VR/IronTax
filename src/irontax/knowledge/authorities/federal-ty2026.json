@@ -4100,5 +4100,20 @@
       "Enter the total of all collectibles gain or (loss) from Form 4684, line 4 (but only if Form 4684, line 15, is more than zero); Form 6252; Form 6781, Part II; and Form 8824"
     ],
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i4797-2026-condemnation",
+    "citation": "2026 Instructions for Form 4797 (early-release draft)",
+    "title": "Form 4797: involuntary conversions other than casualty or theft (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i4797-2026-draft",
+    "locator": "Purpose of Form",
+    "verification": "verified",
+    "excerpts": [
+      "The involuntary conversion (from other than casualty or theft) of property used in your trade or business and capital assets held for more than 1 year in connection with a trade or business or a transaction entered into for profit"
+    ],
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

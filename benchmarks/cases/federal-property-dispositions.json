@@ -291,6 +291,70 @@
         "kind": "worked",
         "derivation": "Regulations section 1.1031(j)-1: the two buildings are one exchange group (real property); the furniture and the 10,000 cash are the residual group. Form 8824: line 15 = 10,000 + 20,000 = 30,000; line 16 = 500,000; line 17 = 530,000; line 18 = 300,000; line 19 = 230,000 realized; line 20 = the smaller of 30,000 or 230,000 = 30,000 recognized, a long-term capital gain on Schedule D (investment property held since 2015). AGI = 50,000 + 30,000 = 80,000. Line 25 basis 300,000, allocated 180,000 and 120,000 to the buildings by FMV; the furniture's basis is its 20,000 FMV."
       }
+    },
+    {
+      "id": "condemned-land-partly-replaced-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 60000
+      },
+      "property_sales": [
+        {
+          "description": "Business land condemned for a highway",
+          "property_type": "nondepreciable",
+          "date_acquired": "2015-03-01",
+          "date_sold": "2025-06-01",
+          "gross_sales_price": 250000,
+          "cost": 100000,
+          "net_investment_income": false,
+          "condemnation": true,
+          "replacement_cost": 200000
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 110000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Pub. 544 (2025), chapter 1, Postponement of Gain: the net condemnation award is 250,000 and the adjusted basis 100,000, a 150,000 gain. Replacement property cost 200,000, so the gain is reported up to the unspent part of the amount realized: 250,000 - 200,000 = 50,000; 100,000 is postponed (replacement basis 200,000 - 100,000 = 100,000). Land used in the business held more than 1 year is an involuntary conversion on Form 4797 Part I (Instructions for Form 4797): a 50,000 section 1231 gain, long-term capital gain after netting. AGI = 60,000 + 50,000 = 110,000."
+      }
+    },
+    {
+      "id": "condemned-machinery-recapture-limit-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 50000
+      },
+      "property_sales": [
+        {
+          "description": "Office machinery condemned",
+          "property_type": "1245",
+          "date_acquired": "2023-01-10",
+          "date_sold": "2025-06-01",
+          "gross_sales_price": 117000,
+          "cost": 116000,
+          "depreciation": 91640,
+          "net_investment_income": false,
+          "condemnation": true,
+          "replacement_cost": 114000,
+          "replacement_other_fmv": 9000
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 62000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Pub. 544 (2025), chapter 3, Depreciable personal property, Example 2 (the same figures, here a condemnation award instead of insurance): gain realized 92,640; 114,000 of the 117,000 spent on replacement property (9,000 of it stock), so the gain included under the involuntary conversion rules is 3,000; ordinary income is the lesser of 91,640 (gain limited to depreciation) or 3,000 + 9,000 = 12,000, as the example states. Nothing more is section 1231 gain. AGI = 50,000 + 12,000 = 62,000."
+      }
     }
   ]
 }

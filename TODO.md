@@ -469,7 +469,12 @@ Global acceptance rules (apply to every task):
   refused). Parts 15-16 done 2026-12-27: Section C for a qualified investor under Revenue Procedure 2009-20 (lines
   40-51, 95% or 75%, recoveries; line 51 an income-producing loss on Section B line 28) and collectibles: a
   long-term personal-use collectible's line 4 gain goes to the 28% Rate Gain Worksheet line 3 when Form 4684 has a
-  net gain. Still open: condemnations (Form 4797 involuntary conversions and section 1033 replacement).)
+  net gain. Part 17 done 2026-12-27: condemned business property in property_sales (condemnation: true, the net
+  award as the price) is an involuntary conversion on Form 4797, and replacement_cost elects to postpone the gain
+  (section 1033: the gain reported up to the unspent award, the replacement basis its cost less the postponed gain,
+  section 1245 recapture limited to that gain plus the FMV of other replacement property; Pub. 544 Examples 1 and 2).
+  Still open: postponing a casualty gain (Form 4684 with replacement property), the section 1250(d)(4) limit for
+  depreciated real property, and replacement property bought from a related person (refused and guarded).)
 - [ ] 13.16 What 13.3 and 13.4 refuse by name: Schedule E Part I rentals held directly, real estate professionals,
   Form 8582 Part IX (a passive section 1231 amount alongside passive losses), commercial revitalization deductions,
   Form 6198 for amounts other than partnership box 1, Part III, and for S corporation shareholders, partnership
@@ -716,6 +721,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (condemnations, 13.15 part 17):** 26 U.S.C. 1033 and 1245 stored from govinfo for the 2026
+  citations (Pub. 544 for 2026 is not out). Two hand-worked cases.
+  Gate: 1,064 tests, bench 346/346 (77 source-proven, 269 hand-worked), 136 rules, 604 authorities, 382 snapshots.
 - **2026-12-27 (Ponzi-type scheme losses and collectibles, 13.15 parts 15-16):** new rule fed.ind.form_4684_c;
   Form 4684 Section C and the 28% worksheet line quoted for 2024-2026. One hand-worked case.
   Gate: 1,052 tests, bench 344/344 (77 source-proven, 267 hand-worked), 136 rules, 597 authorities, 380 snapshots.

@@ -19,6 +19,14 @@ A sale is a dict:
     net_investment_income   required: false when the property was held in a trade or business that is not subject
                         to the net investment income tax (nonpassive, not trading in financial instruments), so its
                         gain or loss goes on Form 8960 line 5b; true for passive or investment property
+    condemnation        true for property condemned or sold under threat of condemnation (an involuntary conversion
+                        other than a casualty or theft); gross_sales_price is then the net condemnation award (the award,
+                        amounts paid to a mortgage holder included, less the expenses of getting it; Pub. 544)
+    replacement_cost    with condemnation, to elect to postpone the gain (section 1033): the cost of property similar
+                        or related in service or use bought within the replacement period. The gain is reported up to
+                        the unspent part of the award, and the replacement property's basis is its cost less the
+                        postponed gain. Section 1245 recapture is limited to that reported gain plus replacement_other_fmv
+                        (the FMV of replacement property that is not depreciable personal property; default 0)
 
 Placement (Instructions for Form 4797): held 1 year or less goes to Part II line 10 (2026: 11). Held more than
 1 year: depreciable property sold at a gain goes to Part III, where section 1245 recapture is the smaller of the
@@ -27,8 +35,10 @@ real property has no section 1250 recapture (line 26g; 2026: 28g = 0), and the s
 gain is unrecaptured section 1250 gain (Schedule D worksheet line 1). Other property held more than 1 year, and
 depreciable property sold at a loss, goes to Part I line 2. Other section 1250 property recaptures its additional
 depreciation (line 26a-26b: 100% of the smaller of the gain or the depreciation over straight line), and the rest of
-the smaller of its depreciation or gain is unrecaptured section 1250 gain. Casualties, involuntary conversions,
+the smaller of its depreciation or gain is unrecaptured section 1250 gain. Casualties,
 installment sales and like-kind exchanges given here raise ValueError (use installment_sales or like_kind_exchanges).
+A postponed gain on section 1250 property with depreciation, or replacement property bought from a related person,
+is refused (not figured).
 """
 from __future__ import annotations
 from datetime import date
@@ -55,6 +65,43 @@ def part3_split(kind: str, gain: Decimal, dep: Decimal, additional: Decimal = De
         return min(gain, dep), Decimal(0)
     recapture = min(gain, additional)
     return recapture, min(gain, dep) - recapture
+
+
+def _condemnation(s: dict, what: str, kind: str, price: Decimal, gain: Decimal, dep: Decimal, row: dict):
+    """None unless the sale is a condemnation; then the gain postponed under section 1033 (0 when none is), with the
+    reported gain, the replacement cost and its basis on the row."""
+    condemned = s.get("condemnation", False)
+    if not isinstance(condemned, bool):
+        raise ValueError(f"{what}: condemnation is true or false")
+    extra = {"replacement_cost", "replacement_other_fmv", "replacement_from_related_person"} & set(s)
+    if not condemned:
+        if extra:
+            raise ValueError(f"{what}: {', '.join(sorted(extra))} go with condemnation: true")
+        return None
+    row["condemnation"] = True
+    if "replacement_cost" not in s:
+        if extra:
+            raise ValueError(f"{what}: give replacement_cost to postpone the gain")
+        return Decimal(0)
+    if gain <= 0:
+        raise ValueError(f"{what}: only a gain can be postponed; leave replacement_cost out (a condemnation loss is "
+                         "reported in the year it happened)")
+    if s.get("replacement_from_related_person"):
+        raise ValueError(f"{what}: replacement property bought from a related person (Pub. 544) is not figured "
+                         "(TODO 13.15)")
+    cost = _d(s["replacement_cost"], f"{what} replacement_cost")
+    other = _d(s.get("replacement_other_fmv", 0), f"{what} replacement_other_fmv")
+    if cost < 0 or not 0 <= other <= cost:
+        raise ValueError(f"{what}: replacement_cost must be 0 or more and replacement_other_fmv from 0 to it")
+    reported = min(gain, max(Decimal(0), price - cost))   # the gain up to the unspent part of the amount realized
+    if kind == "1250" and dep and reported < gain:
+        raise ValueError(f"{what}: a postponed gain on depreciated section 1250 property (the section 1250(d)(4) limit) "
+                         "is not figured (TODO 13.15)")
+    row.update(reported_gain=reported, replacement_cost=cost, replacement_other_fmv=other)
+    if reported == gain:
+        row.update(postponed_gain=Decimal(0), replacement_basis=cost)
+        return Decimal(0)
+    return gain - reported
 
 
 def prepare(sales: list[dict], year: int) -> dict:
@@ -102,6 +149,26 @@ def prepare(sales: list[dict], year: int) -> dict:
         row = {"description": s.get("description", ""), "property_type": kind, "term": term, "gain": gain,
                "recapture": Decimal(0), "section_1231": Decimal(0), "ordinary": Decimal(0),
                "unrecaptured_1250": Decimal(0)}
+        postponed = _condemnation(s, what, kind, price, gain, dep, row)
+        if postponed:   # section 1033: only the gain up to the unspent award is reported (Pub. 544)
+            reported = row["reported_gain"]
+            if term == "short":
+                row.update(part="II, line 11" if part3 else "II, line 10", ordinary=reported)
+            else:
+                recapture = Decimal(0)
+                if kind == "1245":   # limited to the reported gain plus the FMV of other replacement property
+                    recapture = min(dep, gain, reported + row["replacement_other_fmv"])
+                    reported = max(reported, recapture)
+                row.update(part="I, line 2" if kind == "nondepreciable" else "III", recapture=recapture,
+                           ordinary=recapture, section_1231=reported - recapture)
+            row.update(reported_gain=reported, postponed_gain=gain - reported,
+                       replacement_basis=row["replacement_cost"] - (gain - reported))
+            totals["f4797_section_1231"] += row["section_1231"]
+            totals["f4797_ordinary"] += row["ordinary"]
+            if not nii:
+                totals["f8960_line5b"] -= reported
+            rows.append(row)
+            continue
         if term == "short":
             row["part"], row["ordinary"] = ("II, line 11" if part3 else "II, line 10"), gain
         elif kind != "nondepreciable" and gain > 0:
