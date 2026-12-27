@@ -9,8 +9,8 @@ from irontax.pipeline import resolve
 KB = load_knowledge()
 
 
-def excise(year=2025, chemicals=None, **facts):
-    case = {"tax_year": year, "return": "720", "facts": facts}
+def excise(year=2025, chemicals=None, lists=None, **facts):
+    case = {"tax_year": year, "return": "720", "facts": facts, **(lists or {})}
     if chemicals is not None:
         case["chemicals"] = chemicals
     return resolve(case, KB)
@@ -53,3 +53,46 @@ def test_bad_chemicals_are_refused(bad, msg):
 def test_chemicals_only_on_form_720():
     with pytest.raises(ValueError, match='"return": "720"'):
         resolve({"tax_year": 2025, "chemicals": [{"line": 8, "tons": 1}]}, KB)
+    with pytest.raises(ValueError, match='"return": "720"'):
+        resolve({"tax_year": 2025, "odcs": [{"odc": "CFC-11", "pounds": 1}]}, KB)
+
+
+@pytest.mark.parametrize("year, odc, rate", [(2024, "CFC-11", "18.4"), (2025, "Halon-1301", "188.5"),
+                                             (2026, "Carbon tetrachloride", "21.225"), (2026, "CFC-215", "19.3")])
+def test_odc_tax_per_pound_by_year(year, odc, rate):
+    wp = excise(year=year, lists={"odcs": [{"odc": odc, "pounds": 10}]})
+    assert value(wp, "ex_line1") == (Decimal(rate) * 10).quantize(Decimal("0.01"))
+
+
+def test_odc_on_imported_products_exact_and_value_methods():
+    wp = excise(year=2025, lists={"odc_products": [{"product": "Chiller", "odc": "CFC-12", "count": 3, "pounds_each": 4},
+                                                   {"product": "Foam", "odc": "CFC-11", "entry_value": 1234.5}]})
+    assert value(wp, "ex_line1") == Decimal("226.20") + Decimal("12.35")
+
+
+@pytest.mark.parametrize("stocks, tax", [
+    ([{"odc": "CFC-11", "pounds": 400}], "180.00"),
+    ([{"odc": "CFC-11", "pounds": 399}], "0"),
+    ([{"odc": "Halon-1301", "pounds": 50}, {"odc": "Halon-1211", "pounds": 10}], "238.50"),
+    ([{"odc": "Methyl chloroform", "pounds": 1000}], "45.00"),
+])
+def test_floor_stocks_amounts(stocks, tax):
+    wp = excise(year=2026, lists={"odc_floor_stocks": stocks})
+    assert value(wp, "ex_line2") == Decimal(tax)
+
+
+def test_floor_stocks_with_one_kind_below_its_amount_is_refused():
+    with pytest.raises(ValueError, match="below its floor stocks amount"):
+        excise(year=2026, lists={"odc_floor_stocks": [{"odc": "CFC-11", "pounds": 500}, {"odc": "Halon-1301", "pounds": 10}]})
+
+
+@pytest.mark.parametrize("kind, bad, msg", [
+    ("odcs", {"odc": "CFC-11"}, "needs pounds"), ("odcs", {"pounds": 1}, "needs odc"),
+    ("odcs", {"odc": "Freon", "pounds": 1}, "expected one of"),
+    ("odc_products", {"odc": "CFC-11", "count": 1}, "pounds_each"),
+    ("odc_products", {"odc": "CFC-11", "count": 1, "pounds_each": 1, "entry_value": 5}, "value method"),
+    ("odc_floor_stocks", {"odc": "CFC-11", "pounds": -5}, "negative"),
+])
+def test_bad_odc_entries_are_refused(kind, bad, msg):
+    with pytest.raises(Exception, match=msg):
+        excise(lists={kind: [bad]})

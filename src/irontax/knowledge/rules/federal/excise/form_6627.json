@@ -758,5 +758,591 @@
     "outputs": [
       "chem_tax"
     ]
+  },
+  {
+    "id": "fed.excise.odc",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "forms": [
+      "Form 6627",
+      "Form 720"
+    ],
+    "title": "Form 6627 Part IV: tax on one ozone-depleting chemical (Form 720 IRS No. 98)",
+    "authorities": [
+      "f6627-2024",
+      "f6627-2025",
+      "f6627-2026",
+      "i6627-2024",
+      "i6627-2025",
+      "i6627-2026"
+    ],
+    "notes": "irontax.form6627 runs this rule once per entry in a Form 720 case's odcs list; their total is Part IV line 4 and Form 720 IRS No. 98. The tax per pound is the instructions' chart for the year, already figured with the ozone-depletion factor (not multiplied by it again). The mixture elections only change when the tax is imposed, not the amount.",
+    "inputs": {
+      "odc_name": {
+        "type": "enum",
+        "values": [
+          "CFC-11",
+          "CFC-12",
+          "CFC-113",
+          "CFC-114",
+          "CFC-115",
+          "Halon-1211",
+          "Halon-1301",
+          "Halon-2402",
+          "Carbon tetrachloride",
+          "Methyl chloroform",
+          "CFC-13",
+          "CFC-111",
+          "CFC-112",
+          "CFC-211",
+          "CFC-212",
+          "CFC-213",
+          "CFC-214",
+          "CFC-215",
+          "CFC-216",
+          "CFC-217"
+        ],
+        "description": "Column (a): the ozone-depleting chemical"
+      },
+      "odc_pounds": {
+        "type": "number",
+        "description": "Column (b): pounds sold or used"
+      }
+    },
+    "params": {
+      "odc_rate": {
+        "authority": [
+          "i6627-2024",
+          "i6627-2025",
+          "i6627-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "CFC-11": 18.4,
+            "CFC-12": 18.4,
+            "CFC-113": 14.72,
+            "CFC-114": 18.4,
+            "CFC-115": 11.04,
+            "Halon-1211": 55.2,
+            "Halon-1301": 184.0,
+            "Halon-2402": 110.4,
+            "Carbon tetrachloride": 20.235,
+            "Methyl chloroform": 1.835,
+            "CFC-13": 18.4,
+            "CFC-111": 18.4,
+            "CFC-112": 18.4,
+            "CFC-211": 18.4,
+            "CFC-212": 18.4,
+            "CFC-213": 18.4,
+            "CFC-214": 18.4,
+            "CFC-215": 18.4,
+            "CFC-216": 18.4,
+            "CFC-217": 18.4
+          },
+          "2025": {
+            "CFC-11": 18.85,
+            "CFC-12": 18.85,
+            "CFC-113": 15.08,
+            "CFC-114": 18.85,
+            "CFC-115": 11.31,
+            "Halon-1211": 56.55,
+            "Halon-1301": 188.5,
+            "Halon-2402": 113.1,
+            "Carbon tetrachloride": 20.73,
+            "Methyl chloroform": 1.88,
+            "CFC-13": 18.85,
+            "CFC-111": 18.85,
+            "CFC-112": 18.85,
+            "CFC-211": 18.85,
+            "CFC-212": 18.85,
+            "CFC-213": 18.85,
+            "CFC-214": 18.85,
+            "CFC-215": 18.85,
+            "CFC-216": 18.85,
+            "CFC-217": 18.85
+          },
+          "2026": {
+            "CFC-11": 19.3,
+            "CFC-12": 19.3,
+            "CFC-113": 15.44,
+            "CFC-114": 19.3,
+            "CFC-115": 11.58,
+            "Halon-1211": 57.9,
+            "Halon-1301": 193.0,
+            "Halon-2402": 115.8,
+            "Carbon tetrachloride": 21.225,
+            "Methyl chloroform": 1.925,
+            "CFC-13": 19.3,
+            "CFC-111": 19.3,
+            "CFC-112": 19.3,
+            "CFC-211": 19.3,
+            "CFC-212": 19.3,
+            "CFC-213": 19.3,
+            "CFC-214": 19.3,
+            "CFC-215": 19.3,
+            "CFC-216": 19.3,
+            "CFC-217": 19.3
+          }
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "odc_tax",
+        "expr": "round_cents(odc_pounds * odc_rate[odc_name])",
+        "line": "Part IV column (d): column (b) times column (c)",
+        "authority": [
+          "f6627-2024",
+          "f6627-2025",
+          "f6627-2026",
+          "i6627-2024",
+          "i6627-2025",
+          "i6627-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "odc_tax"
+    ]
+  },
+  {
+    "id": "fed.excise.odc_product",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "forms": [
+      "Form 6627",
+      "Form 720"
+    ],
+    "title": "Form 6627 Part V: ODC tax on one imported product (Form 720 IRS No. 19)",
+    "authorities": [
+      "f6627-2024",
+      "f6627-2025",
+      "f6627-2026",
+      "i6627-2024",
+      "i6627-2025",
+      "i6627-2026"
+    ],
+    "notes": "irontax.form6627 runs this rule once per entry in a Form 720 case's odc_products list; their total is Part V line 4 and Form 720 IRS No. 19. The exact or table method multiplies the number of products by the ODC weight of each and the Part IV tax per pound; the value method is 1% of the entry value.",
+    "inputs": {
+      "odcp_name": {
+        "type": "enum",
+        "values": [
+          "CFC-11",
+          "CFC-12",
+          "CFC-113",
+          "CFC-114",
+          "CFC-115",
+          "Halon-1211",
+          "Halon-1301",
+          "Halon-2402",
+          "Carbon tetrachloride",
+          "Methyl chloroform",
+          "CFC-13",
+          "CFC-111",
+          "CFC-112",
+          "CFC-211",
+          "CFC-212",
+          "CFC-213",
+          "CFC-214",
+          "CFC-215",
+          "CFC-216",
+          "CFC-217"
+        ],
+        "description": "Column (a): the applicable ODC"
+      },
+      "odcp_value_method": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The ODC weight is known (exact or table method)",
+        "description": "The value method (the ODC weight cannot be determined): 1% of the entry value"
+      },
+      "odcp_count": {
+        "type": "number",
+        "default": 0,
+        "assumption": "No products",
+        "description": "Column (b): number of products"
+      },
+      "odcp_weight": {
+        "type": "number",
+        "default": 0,
+        "assumption": "No ODC weight",
+        "description": "Column (c): ODC weight of each product, in pounds"
+      },
+      "odcp_entry_value": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No entry value",
+        "description": "Column (e): entry value of the products (value method)"
+      }
+    },
+    "params": {
+      "odc_rate": {
+        "authority": [
+          "i6627-2024",
+          "i6627-2025",
+          "i6627-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "CFC-11": 18.4,
+            "CFC-12": 18.4,
+            "CFC-113": 14.72,
+            "CFC-114": 18.4,
+            "CFC-115": 11.04,
+            "Halon-1211": 55.2,
+            "Halon-1301": 184.0,
+            "Halon-2402": 110.4,
+            "Carbon tetrachloride": 20.235,
+            "Methyl chloroform": 1.835,
+            "CFC-13": 18.4,
+            "CFC-111": 18.4,
+            "CFC-112": 18.4,
+            "CFC-211": 18.4,
+            "CFC-212": 18.4,
+            "CFC-213": 18.4,
+            "CFC-214": 18.4,
+            "CFC-215": 18.4,
+            "CFC-216": 18.4,
+            "CFC-217": 18.4
+          },
+          "2025": {
+            "CFC-11": 18.85,
+            "CFC-12": 18.85,
+            "CFC-113": 15.08,
+            "CFC-114": 18.85,
+            "CFC-115": 11.31,
+            "Halon-1211": 56.55,
+            "Halon-1301": 188.5,
+            "Halon-2402": 113.1,
+            "Carbon tetrachloride": 20.73,
+            "Methyl chloroform": 1.88,
+            "CFC-13": 18.85,
+            "CFC-111": 18.85,
+            "CFC-112": 18.85,
+            "CFC-211": 18.85,
+            "CFC-212": 18.85,
+            "CFC-213": 18.85,
+            "CFC-214": 18.85,
+            "CFC-215": 18.85,
+            "CFC-216": 18.85,
+            "CFC-217": 18.85
+          },
+          "2026": {
+            "CFC-11": 19.3,
+            "CFC-12": 19.3,
+            "CFC-113": 15.44,
+            "CFC-114": 19.3,
+            "CFC-115": 11.58,
+            "Halon-1211": 57.9,
+            "Halon-1301": 193.0,
+            "Halon-2402": 115.8,
+            "Carbon tetrachloride": 21.225,
+            "Methyl chloroform": 1.925,
+            "CFC-13": 19.3,
+            "CFC-111": 19.3,
+            "CFC-112": 19.3,
+            "CFC-211": 19.3,
+            "CFC-212": 19.3,
+            "CFC-213": 19.3,
+            "CFC-214": 19.3,
+            "CFC-215": 19.3,
+            "CFC-216": 19.3,
+            "CFC-217": 19.3
+          }
+        }
+      },
+      "odcp_value_rate": {
+        "authority": [
+          "i6627-2024",
+          "i6627-2025",
+          "i6627-2026"
+        ],
+        "by_year": {
+          "2024": 0.01,
+          "2025": 0.01,
+          "2026": 0.01
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "odcp_tax",
+        "expr": "round_cents(odcp_entry_value * odcp_value_rate) if odcp_value_method else round_cents(odcp_count * odcp_weight * odc_rate[odcp_name])",
+        "line": "Part V column (f)",
+        "authority": [
+          "f6627-2024",
+          "f6627-2025",
+          "f6627-2026",
+          "i6627-2024",
+          "i6627-2025",
+          "i6627-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "odcp_tax"
+    ]
+  },
+  {
+    "id": "fed.excise.odc_floor_stock",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "forms": [
+      "Form 6627",
+      "Form 720"
+    ],
+    "title": "Form 6627 Part VI: floor stocks tax on one ODC held on January 1",
+    "authorities": [
+      "f6627-2024",
+      "f6627-2025",
+      "f6627-2026",
+      "i6627-2024",
+      "i6627-2025",
+      "i6627-2026"
+    ],
+    "notes": "irontax.form6627 runs this rule once per entry in a Form 720 case's odc_floor_stocks list; fed.excise.odc_floor_stocks totals them (Part VI line 4, Form 720 IRS No. 20, reported for the second calendar quarter).",
+    "inputs": {
+      "odcf_name": {
+        "type": "enum",
+        "values": [
+          "CFC-11",
+          "CFC-12",
+          "CFC-113",
+          "CFC-114",
+          "CFC-115",
+          "Halon-1211",
+          "Halon-1301",
+          "Halon-2402",
+          "Carbon tetrachloride",
+          "Methyl chloroform",
+          "CFC-13",
+          "CFC-111",
+          "CFC-112",
+          "CFC-211",
+          "CFC-212",
+          "CFC-213",
+          "CFC-214",
+          "CFC-215",
+          "CFC-216",
+          "CFC-217"
+        ],
+        "description": "Column (a): the ozone-depleting chemical"
+      },
+      "odcf_pounds": {
+        "type": "number",
+        "description": "Column (b): pounds held on January 1"
+      }
+    },
+    "params": {
+      "odcf_rate": {
+        "authority": [
+          "i6627-2024",
+          "i6627-2025",
+          "i6627-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "CFC-11": 0.45,
+            "CFC-12": 0.45,
+            "CFC-113": 0.36,
+            "CFC-114": 0.45,
+            "CFC-115": 0.27,
+            "Halon-1211": 1.35,
+            "Halon-1301": 4.5,
+            "Halon-2402": 2.7,
+            "Carbon tetrachloride": 0.495,
+            "Methyl chloroform": 0.045,
+            "CFC-13": 0.45,
+            "CFC-111": 0.45,
+            "CFC-112": 0.45,
+            "CFC-211": 0.45,
+            "CFC-212": 0.45,
+            "CFC-213": 0.45,
+            "CFC-214": 0.45,
+            "CFC-215": 0.45,
+            "CFC-216": 0.45,
+            "CFC-217": 0.45
+          },
+          "2025": {
+            "CFC-11": 0.45,
+            "CFC-12": 0.45,
+            "CFC-113": 0.36,
+            "CFC-114": 0.45,
+            "CFC-115": 0.27,
+            "Halon-1211": 1.35,
+            "Halon-1301": 4.5,
+            "Halon-2402": 2.7,
+            "Carbon tetrachloride": 0.495,
+            "Methyl chloroform": 0.045,
+            "CFC-13": 0.45,
+            "CFC-111": 0.45,
+            "CFC-112": 0.45,
+            "CFC-211": 0.45,
+            "CFC-212": 0.45,
+            "CFC-213": 0.45,
+            "CFC-214": 0.45,
+            "CFC-215": 0.45,
+            "CFC-216": 0.45,
+            "CFC-217": 0.45
+          },
+          "2026": {
+            "CFC-11": 0.45,
+            "CFC-12": 0.45,
+            "CFC-113": 0.36,
+            "CFC-114": 0.45,
+            "CFC-115": 0.27,
+            "Halon-1211": 1.35,
+            "Halon-1301": 4.5,
+            "Halon-2402": 2.7,
+            "Carbon tetrachloride": 0.495,
+            "Methyl chloroform": 0.045,
+            "CFC-13": 0.45,
+            "CFC-111": 0.45,
+            "CFC-112": 0.45,
+            "CFC-211": 0.45,
+            "CFC-212": 0.45,
+            "CFC-213": 0.45,
+            "CFC-214": 0.45,
+            "CFC-215": 0.45,
+            "CFC-216": 0.45,
+            "CFC-217": 0.45
+          }
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "odcf_tax",
+        "expr": "round_cents(odcf_pounds * odcf_rate[odcf_name])",
+        "line": "Part VI column (d): column (b) times column (c)",
+        "authority": [
+          "f6627-2024",
+          "f6627-2025",
+          "f6627-2026",
+          "i6627-2024",
+          "i6627-2025",
+          "i6627-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "odcf_tax"
+    ]
+  },
+  {
+    "id": "fed.excise.odc_floor_stocks",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "forms": [
+      "Form 6627",
+      "Form 720"
+    ],
+    "title": "Form 6627 Part VI line 4: floor stocks tax (Form 720 IRS No. 20)",
+    "authorities": [
+      "f6627-2024",
+      "f6627-2025",
+      "f6627-2026",
+      "i6627-2024",
+      "i6627-2025",
+      "i6627-2026"
+    ],
+    "notes": "You are liable for the floor stocks tax if on January 1 you hold at least 400 pounds of ODCs other than halons or methyl chloroform, 50 pounds of halons or 1,000 pounds of methyl chloroform. Holding none of those amounts, there is no floor stocks tax. When one amount is met but another kind is held below its amount, whether that kind is taxed is not settled by the instructions, so it is refused (TODO 13.26).",
+    "inputs": {
+      "odcf_tax_total": {
+        "type": "money",
+        "description": "Part VI column (d) total for every ODC listed"
+      },
+      "odcf_other_pounds": {
+        "type": "number",
+        "description": "Pounds of ODCs other than halons or methyl chloroform held on January 1"
+      },
+      "odcf_halon_pounds": {
+        "type": "number",
+        "description": "Pounds of halons held on January 1"
+      },
+      "odcf_mc_pounds": {
+        "type": "number",
+        "description": "Pounds of methyl chloroform held on January 1"
+      }
+    },
+    "params": {
+      "odcf_threshold": {
+        "authority": [
+          "i6627-2024",
+          "i6627-2025",
+          "i6627-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "other": 400,
+            "halon": 50,
+            "methyl_chloroform": 1000
+          },
+          "2025": {
+            "other": 400,
+            "halon": 50,
+            "methyl_chloroform": 1000
+          },
+          "2026": {
+            "other": 400,
+            "halon": 50,
+            "methyl_chloroform": 1000
+          }
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "odcf_liable",
+        "expr": "odcf_other_pounds >= odcf_threshold['other'] or odcf_halon_pounds >= odcf_threshold['halon'] or odcf_mc_pounds >= odcf_threshold['methyl_chloroform']",
+        "line": "Part VI instructions: who is liable",
+        "authority": [
+          "i6627-2024",
+          "i6627-2025",
+          "i6627-2026"
+        ]
+      },
+      {
+        "name": "odcf_line4",
+        "expr": "(unsupported('a kind of ODC held below its floor stocks amount while another kind meets its amount (TODO 13.26)') if (0 < odcf_other_pounds < odcf_threshold['other']) or (0 < odcf_halon_pounds < odcf_threshold['halon']) or (0 < odcf_mc_pounds < odcf_threshold['methyl_chloroform']) else odcf_tax_total) if odcf_liable else 0",
+        "line": "Part VI line 4: total floor stocks tax (Form 720 IRS No. 20)",
+        "authority": [
+          "f6627-2024",
+          "f6627-2025",
+          "f6627-2026",
+          "i6627-2024",
+          "i6627-2025",
+          "i6627-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "odcf_liable",
+      "odcf_line4"
+    ]
   }
 ]

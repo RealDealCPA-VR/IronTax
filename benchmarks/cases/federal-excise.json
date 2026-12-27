@@ -243,6 +243,49 @@
         "kind": "worked",
         "derivation": "Form 6627 (Rev. January 2024) and its instructions (Rev. December 2024), used for 2025: 'The petroleum oil spill tax rate is $0.09 per barrel. For 2024 and 2025, the petroleum Superfund tax rate is $0.17 per barrel.' Line 3: 100,000 - 20,000 = 80,000 barrels. Line 5 (IRS No. 53): 80,000 x $0.17 = $13,600. Line 6 (IRS No. 18): 80,000 x $0.09 = $7,200. Line 7 (IRS No. 16): 5,000 x $0.17 = $850. Line 8 (IRS No. 21): 5,000 x $0.09 = $450. Part II line 8, benzene (C6H6) at $9.74 a ton: 250 x $9.74 = $2,435 (line 43, IRS No. 54). Form 720 Part I line 1: 13,600 + 7,200 + 850 + 450 + 2,435 = $24,535; no deposits, so line 10 is $24,535."
       }
+    },
+    {
+      "id": "form-6627-odcs-imports-and-floor-stocks-2026",
+      "category": "complex",
+      "tax_year": 2026,
+      "return": "720",
+      "facts": {},
+      "odcs": [
+        {
+          "odc": "CFC-12",
+          "pounds": 100
+        }
+      ],
+      "odc_products": [
+        {
+          "product": "Air conditioner",
+          "odc": "CFC-12",
+          "count": 40,
+          "pounds_each": 2.5
+        },
+        {
+          "product": "Foam",
+          "odc": "CFC-11",
+          "entry_value": 20000
+        }
+      ],
+      "odc_floor_stocks": [
+        {
+          "odc": "CFC-11",
+          "pounds": 500
+        }
+      ],
+      "expect": {
+        "values": {
+          "ex_line1": 4060,
+          "ex_line2": 225,
+          "ex_line3": 4285
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Instructions for Form 6627 (Rev. January 2026): CFC-12 is $19.3 a pound in 2026 (Part IV chart); the floor stocks tax on CFC-11 is $0.45 a pound and applies to a holder of at least 400 pounds of ODCs other than halons or methyl chloroform; the value method is 1% of entry value. Part IV: 100 x $19.3 = $1,930 (IRS No. 98). Part V: 40 products x 2.5 pounds x $19.3 = $1,930, plus 1% x $20,000 = $200, $2,130 (IRS No. 19). Form 720 Part I line 1: 1,930 + 2,130 = $4,060. Part VI: 500 pounds of CFC-11 (at least 400) x $0.45 = $225 (IRS No. 20, Part II line 2). Line 3: $4,285."
+      }
     }
   ]
 }

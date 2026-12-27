@@ -5404,7 +5404,7 @@
     "effective_from": "2025-01-01",
     "effective_to": "2025-12-31",
     "source_id": "irs-f6627-2024-01",
-    "locator": "Part I lines 1-8 (petroleum); Part II lines 1-43 (chemicals other than ODCs)",
+    "locator": "Part I lines 1-8 (petroleum); Part II lines 1-43 (chemicals other than ODCs); Parts IV-VI line 4",
     "verification": "verified",
     "notes": "The revision in use for 2025 returns.",
     "excerpts": [
@@ -5414,7 +5414,10 @@
       "7 Imported petroleum products superfund tax. Enter the number of barrels imported in column (a). (Must agree with line 8, column (a).) Enter in column (c) the amount of tax by multiplying column (a) by column (b), and also enter it on Form 720 on the line for IRS No. 16 . . . . . . . $ .17 bbl",
       "8 Imported petroleum products oil spill tax. Enter the number of barrels imported in column (a). (Must agree with line 7, column (a).) Multiply column (a) by column (b) and enter the amount of tax in column (c). Also enter the amount on Form 720 on the line for IRS No. 21 . . . . . $ .09 bbl",
       "1 Acetylene (C2 H2 ) $9.74 2 Ammonia (NH3 ) . 5.28 3 Antimony (Sb) . 8.90 4 Antimony trioxide (Sb2 O3 ) . . . 7.50 5 Arsenic (As) . . 8.90 6 Arsenic trioxide (As2 O3 ) . . . . 6.82 7 Barium sulfide (BaS) 4.60 8 Benzene (C6 H6 ) . 9.74 9 Bromine (Br) . . 8.90 10 Butadiene (C4 H6 ) 9.74 11 Butane (C4 H10 ) . 9.74 12 Butylene (C4 H8 ) . 9.74 13 Cadmium (Cd) . 8.90 14 Chlorine (Cl) . . 5.40 15 Chromite (FeCr2 O4 ) 3.04 16 Chromium (Cr) . 8.90 17 Cobalt (Co) . . 8.90 18 Cupric oxide (CuO) 7.18 19 Cupric sulfate (CuSO4 ) 3.74 20 Cuprous oxide (Cu2 O) 7.94 21 Ethylene (C2 H4 ) . 9.74 22 Hydrochloric acid (HCI) 0.58 23 Hydrogen fluoride (HF) 8.46 Chemical (general formula or symbol) (a) Tons (b) Rate (c) Tax (multiply column (a) by column (b)) 24 Lead oxide (PbO) $8.28 25 Mercury (Hg) . . 8.90 26 Methane (CH4 ) . 6.88 27 Naphthalene (C10 H8 ) 9.74 28 Nickel (Ni) . . . 8.90 29 Nitric acid (HNO3 ) 0.48 30 Phosphorus (P) . 8.90 31 Potassium dichromate (K2 Cr2 O7 ) 3.38 32 Potassium hydroxide (KOH) . 0.44 33 Propylene (C3 H6 ) . 9.74 34 Sodium dichromate (NaCr2 O7 ) . . . 3.74 35 Sodium hydroxide (NaOH) . . . . 0.56 36 Stannic chloride (SnCl4 ) . . . . 4.24 37 Stannous chloride (SnCl2 ) . . . . 5.70 38 Sulfuric acid (H2 SO4 ) 0.52 39 Toluene (C7 H8 ) . 9.74 40 Xylene (C8 H10 ) . 9.74 41 Zinc chloride (ZnCl2 ) 4.44 42 Zinc sulfate (ZnSO4 ) 3.80",
-      "43 Total Chemical Tax (add lines 1–42, column (c)). Enter here and on Form 720 on the line for IRS No. 54"
+      "43 Total Chemical Tax (add lines 1–42, column (c)). Enter here and on Form 720 on the line for IRS No. 54",
+      "4 Total ozone-depleting chemicals tax. Add all amounts in column (d). Include amounts from any additional sheets. Enter the total here and on Form 720 on the line for IRS No. 98",
+      "4 Total ODC tax on imported products. Add all amounts in column (f). Include amounts from any additional sheets. Enter the total here and on Form 720 on the line for IRS No. 19",
+      "4 Total floor stocks tax. Add all amounts in column (d). Include amounts from any additional sheets. Enter the total here and on Form 720 on the line for IRS No. 20"
     ]
   },
   {
@@ -5425,13 +5428,19 @@
     "effective_from": "2025-01-01",
     "effective_to": "2025-12-31",
     "source_id": "irs-i6627-2024-12",
-    "locator": "Specific Instructions, Part I. Tax on Petroleum",
+    "locator": "Specific Instructions, Part I. Tax on Petroleum; Parts IV-VI (ozone-depleting chemicals, imported products, floor stocks)",
     "verification": "verified",
     "notes": "The revision in use for 2025 returns.",
     "excerpts": [
       "The petroleum oil spill tax rate is $0.09 per barrel. For 2024 and 2025, the petroleum Superfund tax rate is $0.17 per barrel.",
       "For section 4611 these instructions are to be used for tax ! years 2024 and 2025.",
-      "Fractional barrels are taxed at a proportionate rate using the fraction produced by the number of gallons in the barrel over 42 gallons."
+      "Fractional barrels are taxed at a proportionate rate using the fraction produced by the number of gallons in the barrel over 42 gallons.",
+      "ODCs for 2025. The following ODCs are taxed for 2025 as follows. Post-1989 ODCs Tax per Pound in 2025 CFC-11 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $18.85 CFC-12 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18.85 CFC-113 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15.08 CFC-114 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18.85 CFC-115 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11.31 Halon-1211 . . . . . . . . . . . . . . . . . . . . . . . . . . . 56.55 Halon-1301 . . . . . . . . . . . . . . . . . . . . . . . . . . . 188.5 Halon-2402 . . . . . . . . . . . . . . . . . . . . . . . . . . . 113.1 Post-1990 ODCs Tax per Pound in 2025 Carbon tetrachloride . . . . . . . . . . . . . . . . . . . . . 20.73 Methyl chloroform . . . . . . . . . . . . . . . . . . . . . . . 1.88 CFC-13, CFC-111, CFC-112, and CFC-211 through CFC-217 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18.85",
+      "Tax on floor stocks. The floor stocks tax is imposed on the following ODCs. ODCs Tax per Pound CFC-11 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . CFC-12 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . CFC-113 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . CFC-114 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . CFC-115 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . Halon-1211 . . . . . . . . . . . . . . . . . . . . . . . . . . . . Halon-1301 . . . . . . . . . . . . . . . . . . . . . . . . . . . . Halon-2402 . . . . . . . . . . . . . . . . . . . . . . . . . . . . Carbon tetrachloride . . . . . . . . . . . . . . . . . . . . . . Methyl chloroform . . . . . . . . . . . . . . . . . . . . . . . . CFC-13, CFC-111, CFC-112, and CFC-211 through CFC-217 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $0.45 0.45 0.36 0.45 0.27 1.35 4.50 2.70 0.495 0.045 0.45",
+      "The tax per pound rates above are figured using the ! ozone-depletion factor. Do not multiply the tax per pound CAUTION by the ozone-depletion factor.",
+      "If the weight can’t be determined under the exact method or table method (see below), the tax is 1% of the entry value of the product (value method).",
+      "Column (f). Figure the tax due by multiplying the number of products in column (b) by the ODC weight in column (c) by the tax per pound in column (d). If you are using the value method, multiply the 1% (0.01) rate in column (d) by the entry value in column (e).",
+      "For 2025. You are liable for the floor stocks tax if, on January 1, you hold any of the following. 1. At least 400 pounds of ODCs, other than halons or methyl chloroform, subject to the floor stocks tax. 2. At least 50 pounds of halons. 3. At least 1,000 pounds of methyl chloroform. Report the tax on Form 6627 and Form 720 for the second calendar quarter of 2025."
     ]
   }
 ]

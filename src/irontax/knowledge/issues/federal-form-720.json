@@ -10,6 +10,9 @@
         "env_crude_used_before >= 0",
         "env_imported_barrels >= 0",
         "ex_chemical_tax >= 0",
+        "ex_odc_tax >= 0",
+        "ex_odc_products_tax >= 0",
+        "ex_odc_floor_tax >= 0",
         "ex_communications_paid >= 0",
         "ex_air_persons_paid >= 0",
         "ex_air_domestic_segments >= 0",
@@ -53,7 +56,9 @@
         "Form 6197",
         "Form 6627",
         "petroleum superfund tax",
-        "chemicals"
+        "chemicals",
+        "ozone-depleting chemicals",
+        "ODC"
       ]
     }
   ],

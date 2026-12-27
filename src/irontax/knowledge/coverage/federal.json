@@ -517,7 +517,7 @@
       "returns": "Forms 720 and 2290",
       "out_of_scope": [
         {
-          "form": "Form 2290 line 5 credits (stated); Form 720 abstracts other than the common ones (their tax is stated), Schedules A, C and T, Form 6627 Parts III-VI (imported chemical substances, ozone-depleting chemicals and their floor stocks), and Form 8849 claims",
+          "form": "Form 2290 line 5 credits (stated); Form 720 abstracts other than the common ones (their tax is stated), Schedules A, C and T, Form 6627 Part III (imported chemical substances) and floor stocks of more than one kind of ODC when one is held below its amount, and Form 8849 claims",
           "todo": "13.26"
         }
       ],
@@ -531,10 +531,14 @@
           ]
         },
         {
-          "form": "Form 6627 Parts I and II: the petroleum superfund and oil spill taxes by the barrel and the tax on chemicals other than ODCs by the ton (Form 720 IRS Nos. 16, 18, 21, 53 and 54)",
+          "form": "Form 6627 Parts I, II and IV-VI: the petroleum superfund and oil spill taxes by the barrel, chemicals other than ODCs by the ton, ozone-depleting chemicals by the pound, the ODC tax on imported products and the floor stocks tax (Form 720 IRS Nos. 16, 18, 19, 20, 21, 53, 54 and 98)",
           "rules": [
             "fed.excise.form_6627_petroleum",
-            "fed.excise.chemical"
+            "fed.excise.chemical",
+            "fed.excise.odc",
+            "fed.excise.odc_product",
+            "fed.excise.odc_floor_stock",
+            "fed.excise.odc_floor_stocks"
           ]
         },
         {

@@ -304,7 +304,7 @@ def run_case(case: dict, kb: KnowledgeBase) -> dict:
         return _run_multiyear(case, kb)
     exp = case.get("expect", {})
     wp = resolve({"tax_year": case["tax_year"], "facts": case.get("facts", {}), "question": case.get("question", ""),
-                  "id": case["id"], **{k: case[k] for k in ("transactions", "students", "assets", "depreciation", "property_sales", "installment_sales", "like_kind_exchanges", "partnership_k1s", "s_corporation_k1s", "return", "distributions", "gifts", "spouse_gifts", "split_gifts", "unrelated_trades", "pfics", "cfcs", "vehicles", "weight_increases", "automobiles", "chemicals", "casualties", "rentals") if k in case}}, kb)
+                  "id": case["id"], **{k: case[k] for k in ("transactions", "students", "assets", "depreciation", "property_sales", "installment_sales", "like_kind_exchanges", "partnership_k1s", "s_corporation_k1s", "return", "distributions", "gifts", "spouse_gifts", "split_gifts", "unrelated_trades", "pfics", "cfcs", "vehicles", "weight_increases", "automobiles", "chemicals", "odcs", "odc_products", "odc_floor_stocks", "casualties", "rentals") if k in case}}, kb)
     concl = {c.name: c for c in wp.conclusions}
     calc = wp.calculation
     values = {**calc["values"]}

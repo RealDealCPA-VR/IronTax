@@ -637,6 +637,9 @@ Global acceptance rules (apply to every task):
   (Part 4 done 2026-12-27: Form 6627 Parts I and II: the petroleum superfund tax (2024-2025 $0.17, 2026 $0.18 a
   barrel) and oil spill tax ($0.09, expired after 2025) and the 42 chemicals other than ODCs by the ton, Form 720
   IRS Nos. 16, 18, 21, 53 and 54. Form 6627 Parts III-VI (imported chemical substances and ODCs) stay stated.)
+  (Part 5 done 2026-12-27: Form 6627 Parts IV-VI: ozone-depleting chemicals by the year's tax per pound (IRS No.
+  98), the ODC tax on imported products by ODC weight or the 1% value method (IRS No. 19) and the floor stocks tax
+  with its 400/50/1,000-pound amounts (IRS No. 20). Part III (imported chemical substances) stays stated.)
 - [ ] 13.27 What 13.21 refuses by name: Form 5695 fuel cell property; Form 8396 with a refinanced mortgage and a
   reissued certificate or the $2,000 limit shared with another owner; Form 8839 Part III (employer-provided adoption
   benefits), more than three children and a per-child limit divided with another person; Form 8801 after a Form 2555
@@ -863,6 +866,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form 6627 ozone-depleting chemicals, 13.26 part 5):** fed.excise.odc, odc_product,
+  odc_floor_stock and odc_floor_stocks; tests and a worked case.
+  Gate: 1,322 tests, bench 404/404 (87 source-proven, 317 hand-worked), 166 rules, 764 authorities, 453 snapshots.
 - **2026-12-27 (Form 6627 petroleum and chemicals, 13.26 part 4):** fed.excise.form_6627_petroleum,
   fed.excise.chemical and irontax.form6627; Form 6627 and instruction snapshots for 2024-2025 and 2026; tests and a
   worked case.
