@@ -55,7 +55,8 @@ At risk (Form 6198): with all_at_risk false, at_risk gives the simplified comput
 first day of the year, figured as the Instructions for Form 1120-S direct), line 7 (increases) and line 9 (decreases,
 including amounts on line 6 not at risk), and prior_at_risk any box 1 loss the at-risk rules disallowed in earlier
 years. Box 1 (after the basis limit, plus that prior loss) is limited to the amount at risk; the rest carries forward.
-As for partnerships, Form 6198 with other boxes or Part III is refused by name.
+at_risk may add part_iii (Form 6198 Part III, as for partnerships). As for partnerships, Form 6198 with other boxes
+is refused by name.
 
 Not computed and refused by name: the Regulations section 1.1367-1(g) election, and boxes 10-15, 17 (other than code
 V) and 16 codes E and F.
@@ -64,7 +65,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from .schedule_k1 import MONEY as K1065_MONEY, _cents, _d, _flag, new_totals, place
+from .schedule_k1 import MONEY as K1065_MONEY, _cents, _d, _flag, new_totals, part_iii, place
 
 TODO = "TODO 13.16"
 MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8a", "box8b", "box8c", "box9",
@@ -72,7 +73,7 @@ MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8
 BOOLS = ("material_participation", "trading_business", "active_participation", "all_at_risk", "officer_services",
          "stock_held_over_one_year", "note_held_over_one_year", "section_1367_1g_election")
 OTHER = ("corporation", "loan", "prior_suspended", "prior_passive", "qbi", "at_risk", "prior_at_risk")
-AT_RISK = ("adjusted_basis_begin", "increases", "decreases")
+AT_RISK = ("adjusted_basis_begin", "increases", "decreases", "part_iii")
 LOAN_KEYS = ("balance_begin", "debt_basis_begin", "advances", "repayment", "formal_note", "held_over_one_year")
 # Form 7203 Part III lines for the loss classes (the boxes that feed them use Schedule K-1 (Form 1120-S) numbers).
 BOXES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3", "short_term": "box7",
@@ -136,11 +137,11 @@ def form_6198(k1: dict, a: dict, ordinary: Decimal, what: str) -> dict:
     at = k1.get("at_risk")
     if not isinstance(at, dict) or set(at) - set(AT_RISK) or "adjusted_basis_begin" not in at:
         raise ValueError(f"{what}: some amounts are not at risk, so give at_risk {{\"adjusted_basis_begin\" (Form 6198 "
-                         f"line 6), \"increases\" (line 7), \"decreases\" (line 9)}}; Part III is not figured ({TODO})")
+                         f"line 6), \"increases\" (line 7), \"decreases\" (line 9), and \"part_iii\" for Part III}}")
     for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box2", "box3"):
         if a[key]:
             raise ValueError(f"{what}: Form 6198 with amounts other than box 1 ({key}) is not supported ({TODO})")
-    v = {k: _d(at.get(k, 0)) for k in AT_RISK}
+    v = {k: _d(at.get(k, 0)) for k in AT_RISK[:3]}
     if v["increases"] < 0 or v["decreases"] < 0:
         raise ValueError(f"{what}: at_risk increases and decreases are positive amounts")
     prior = _d(k1.get("prior_at_risk", 0))
@@ -149,9 +150,10 @@ def form_6198(k1: dict, a: dict, ordinary: Decimal, what: str) -> dict:
     line1 = ordinary - prior
     line6 = max(Decimal(0), v["adjusted_basis_begin"])
     line10b = max(Decimal(0), line6 + v["increases"] - v["decreases"])
-    line21 = max(line1, -line10b) if line1 < 0 else line1
+    p3 = part_iii(at, line10b, what)
+    line21 = max(line1, -p3["line20"]) if line1 < 0 else line1
     return {"line1": line1, "line5": line1, "line6": line6, "line7": v["increases"], "line9": v["decreases"],
-            "line10b": line10b, "line20": line10b, "line21": line21, "carryforward": line21 - line1}
+            "line10b": line10b, **p3, "line21": line21, "carryforward": line21 - line1}
 
 
 def form_7203(k1: dict, what: str = "K-1") -> dict:

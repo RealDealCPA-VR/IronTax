@@ -227,3 +227,13 @@ def test_the_report_shows_the_carryforwards(kb):
     text = render_markdown(wp)
     assert "## Schedule K-1s (carried to next year)" in text and "Form 8582: line 3" in text
     assert wp.to_dict()["schedule_k1"]["form_8582"]["activities"][0]["unallowed"] == 15000
+
+
+
+def test_form_6198_part_iii_for_a_partner():
+    # Part II gives 10,000 (as above); Part III 18,000 (line 19b): 18,000 of the 25,000 loss is deductible.
+    a = k1(beginning_basis=30000, liabilities_begin=20000, liabilities_end=20000, box1=-25000, all_at_risk=False,
+           at_risk={"nonrecourse_begin": 20000, "nonrecourse_end": 20000,
+                    "part_iii": {"line15": 15000, "line16": 4000, "line18": 1000}})
+    f6198 = schedule_k1.prepare([a], 2025)["rows"][0]["form_6198"]
+    assert (f6198["line10b"], f6198["line19b"], f6198["line20"], f6198["line21"]) == (10000, 18000, 18000, -18000)

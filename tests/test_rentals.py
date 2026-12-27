@@ -90,7 +90,8 @@ def test_report_shows_schedule_e(kb):
     ({"type": 9}, "type is 1, 2, 4, 5, 6, 7 or 8"),
     ({"all_at_risk": False}, "not at risk"),
     ({"all_at_risk": True, "prior_at_risk": 100}, "can't be given"),
-    ({"all_at_risk": False, "at_risk": {"adjusted_basis_begin": 1, "line_15": 2}}, "Part III"),
+    ({"all_at_risk": False, "at_risk": {"adjusted_basis_begin": 1, "line_15": 2}}, "part_iii"),
+    ({"all_at_risk": False, "at_risk": {"adjusted_basis_begin": 1, "part_iii": {"line16": 2}}}, "part_iii gives line15"),
     ({"all_at_risk": False, "prior_at_risk": -1}, "positive"),
     ({"active_participation": None}, "active_participation"),
     ({"fair_rental_days": None}, "fair_rental_days"),
@@ -474,3 +475,18 @@ def test_form_6198_on_the_return_and_carried_forward(kb):
     from irontax.carryforward import roll_forward
     nxt = roll_forward(case, kb)["next_year"]
     assert nxt["rentals"][0]["prior_at_risk"] == 6000
+
+
+
+def test_form_6198_part_iii():
+    # Part II gives 9,000; Part III 5,000 + 7,000 - 1,000 = 11,000 (line 19b): line 20 is the larger, 11,000.
+    row = rentals.prepare([at_risk_rental(at_risk={"adjusted_basis_begin": 8000, "increases": 2000, "decreases": 1000,
+                                                   "part_iii": {"line15": 5000, "line16": 7000, "line18": 1000}})],
+                          2025)["rows"][0]
+    f = row["form_6198"]
+    assert (f["line17"], f["line19b"], f["line20"], row["line21"], row["at_risk_carryforward"]) == \
+        (12000, 11000, 11000, -11000, 4000)
+    # Part III lower than Part II: line 20 stays 9,000.
+    row = rentals.prepare([at_risk_rental(at_risk={"adjusted_basis_begin": 8000, "increases": 2000, "decreases": 1000,
+                                                   "part_iii": {"line15": 1000}})], 2025)["rows"][0]
+    assert row["line21"] == -9000

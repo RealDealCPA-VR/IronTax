@@ -210,10 +210,20 @@ def test_form_6198_for_a_shareholder(kb):
 
 
 def test_form_6198_shareholder_answers_are_checked(kb):
-    for kw, message in (({"at_risk": {"line_15": 1}}, "Part III"),
+    for kw, message in (({"at_risk": {"line_15": 1}}, "part_iii"),
                         ({"box4": 10, "at_risk": {"adjusted_basis_begin": 1}}, "other than box 1"),
                         ({"all_at_risk": True, "prior_at_risk": 5}, "can't be given")):
         case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 1000},
                 "s_corporation_k1s": [k1(beginning_stock_basis=100, box1=-50, **{"all_at_risk": False, **kw})]}
         with pytest.raises(ValueError, match=message):
             resolve(case, kb)
+
+
+
+def test_form_6198_part_iii_for_a_shareholder(kb):
+    # Part II 12,000; Part III 15,000: 15,000 of the 20,000 loss is deductible.
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 80000},
+            "s_corporation_k1s": [k1(beginning_stock_basis=30000, box1=-20000, all_at_risk=False,
+                                     at_risk={"adjusted_basis_begin": 30000, "decreases": 18000,
+                                              "part_iii": {"line15": 15000}})]}
+    assert Decimal(str(values(resolve(case, kb))["agi"])) == 65000

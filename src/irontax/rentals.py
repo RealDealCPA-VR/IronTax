@@ -51,7 +51,8 @@ A rental or royalty with a loss (line 21 less prior_at_risk) and amounts not at 
 Form 6198 Parts I, II and IV (Instructions for Schedule E, line 21; Instructions for Form 6198): line 5 is line 21 less
 the prior at-risk loss, the amount at risk is the simplified computation (lines 6 + 7 - 9, not below zero), and the
 deductible loss (the smaller of the two) is line 21; the rest carries forward (at_risk_carryforward). A profit on line
-5 is line 21 in full. Part III (the detailed computation) is not figured.
+5 is line 21 in full. at_risk may add part_iii, Form 6198 Part III (irontax.schedule_k1.part_iii): line 20 is then
+the larger of line 10b or line 19b.
 
 A real estate professional's rental in which they materially participated is not a passive activity (Instructions
 for Schedule E; Pub. 925): line 21 is nonpassive income or loss, line 22 the whole loss, and line 43 the net of these
@@ -124,7 +125,7 @@ def _d(v, what: str) -> Decimal:
         raise ValueError(f"{what}: {v!r} is not an amount") from None
 
 
-AT_RISK = ("adjusted_basis_begin", "increases", "decreases")
+AT_RISK = ("adjusted_basis_begin", "increases", "decreases")   # and part_iii (irontax.schedule_k1.part_iii)
 
 
 def _at_risk(p: dict, line21: Decimal, what: str) -> tuple:
@@ -139,10 +140,10 @@ def _at_risk(p: dict, line21: Decimal, what: str) -> tuple:
             raise ValueError(f"{what}: all_at_risk is true, so at_risk and prior_at_risk can't be given")
         return line21, None
     at = p.get("at_risk")
-    if not isinstance(at, dict) or set(at) - set(AT_RISK) or "adjusted_basis_begin" not in at:
+    if not isinstance(at, dict) or set(at) - set(AT_RISK) - {"part_iii"} or "adjusted_basis_begin" not in at:
         raise ValueError(f"{what}: some amounts are not at risk, so give at_risk {{\"adjusted_basis_begin\" (Form 6198 "
-                         f"line 6), \"increases\" (line 7), \"decreases\" (line 9)}}; Part III (the detailed "
-                         f"computation) is not figured ({TODO})")
+                         f"line 6), \"increases\" (line 7), \"decreases\" (line 9), and \"part_iii\" for Part III "
+                         f"(the detailed computation)}}")
     v = {k: _d(at.get(k, 0), f"{what} at_risk {k}") for k in AT_RISK}
     if v["increases"] < 0 or v["decreases"] < 0:
         raise ValueError(f"{what}: at_risk increases and decreases are positive amounts")
@@ -153,10 +154,12 @@ def _at_risk(p: dict, line21: Decimal, what: str) -> tuple:
     line6 = max(Decimal(0), v["adjusted_basis_begin"])
     line8 = line6 + v["increases"]
     line10a = line8 - v["decreases"]
-    line20 = max(Decimal(0), line10a)
-    deductible = min(-line5, line20)
+    line10b = max(Decimal(0), line10a)
+    from .schedule_k1 import part_iii
+    p3 = part_iii(at, line10b, what)
+    deductible = min(-line5, p3["line20"])
     return -deductible, {**form, "line6": line6, "line7": v["increases"], "line8": line8, "line9": v["decreases"],
-                         "line10a": line10a, "line10b": line20, "line20": line20, "line21": -deductible,
+                         "line10a": line10a, "line10b": line10b, **p3, "line21": -deductible,
                          "carryforward": -line5 - deductible}
 
 

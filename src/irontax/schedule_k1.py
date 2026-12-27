@@ -27,7 +27,8 @@ limit) and active_participation (a box 2 rental real estate amount).
 At risk (Form 6198): when all_at_risk is false, at_risk gives nonrecourse_begin and nonrecourse_end, the partner's
 share of nonrecourse liabilities other than qualified nonrecourse financing (item K1), and prior_at_risk any box 1
 loss the at-risk rules disallowed in earlier years. Box 1 is limited to the amount at risk from the simplified
-computation (Part II, lines 6-10b); the rest is carried forward.
+computation (Part II, lines 6-10b), or the larger of that and Part III (line 19b) when at_risk gives part_iii; the
+rest is carried forward.
 
 Passive activities (Form 8582): box 1 without material participation, box 2 and box 3 are passive activities (one
 activity per box per K-1); prior_passive gives their unallowed losses from earlier years under ordinary,
@@ -42,7 +43,7 @@ is refused by name) and material_participation (true is refused by name: the For
 disposition of an interest in a nonpassive trade or business is not figured).
 
 Not computed and refused by name: real estate professionals, a passive box 10 amount alongside passive losses
-(Form 8582 Part IX), Form 6198 for amounts other than box 1 or with Part III, any other box or code, and the QBI or
+(Form 8582 Part IX), Form 6198 for amounts other than box 1, any other box or code, and the QBI or
 self-employment loss of a K-1 whose losses are limited.
 """
 from __future__ import annotations
@@ -158,11 +159,33 @@ def excess_distribution_sales(k1s: list, year: int) -> list:
     return rows
 
 
+PART_III = ("line15", "line16", "line18")
+
+
+def part_iii(at: dict, line10b: Decimal, what: str) -> dict:
+    """Form 6198 Part III when at_risk gives "part_iii" {"line15" (the amount at risk at the effective date, or the
+    prior year's line 19b), "line16" (increases since), "line18" (decreases since)}: lines 17-19b and line 20, the
+    larger of line 10b or line 19b. Without it, line 20 is line 10b."""
+    p3 = at.get("part_iii")
+    if p3 is None:
+        return {"line20": line10b}
+    if not isinstance(p3, dict) or set(p3) - set(PART_III) or "line15" not in p3:
+        raise ValueError(f"{what}: at_risk part_iii gives line15 (the amount at risk at the effective date, or the "
+                         "prior year's line 19b), line16 (increases) and line18 (decreases)")
+    v = {k: _d(p3.get(k, 0)) for k in PART_III}
+    if min(v.values()) < 0:
+        raise ValueError(f"{what}: at_risk part_iii amounts are not negative")
+    line17 = v["line15"] + v["line16"]
+    line19a = line17 - v["line18"]
+    line19b = max(Decimal(0), line19a)
+    return {**v, "line17": line17, "line19a": line19a, "line19b": line19b, "line20": max(line10b, line19b)}
+
+
 def form_6198(k1: dict, a: dict, ordinary: Decimal, what: str) -> dict:
     """Form 6198 Parts I, II and IV for a K-1 that has amounts not at risk: box 1 (after the basis limit, plus the
     ordinary loss the at-risk rules disallowed before) against the simplified amount at risk (lines 6-10b)."""
     at = k1.get("at_risk")
-    if not isinstance(at, dict) or set(at) - {"nonrecourse_begin", "nonrecourse_end"}:
+    if not isinstance(at, dict) or set(at) - {"nonrecourse_begin", "nonrecourse_end", "part_iii"}:
         raise ValueError(f"{what}: at_risk must give nonrecourse_begin and nonrecourse_end, the partner's share of "
                          "nonrecourse liabilities other than qualified nonrecourse financing (item K1)")
     for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box2", "box3"):
@@ -178,9 +201,10 @@ def form_6198(k1: dict, a: dict, ordinary: Decimal, what: str) -> dict:
     line7 = a["contributions"] + max(Decimal(0), change)
     line9 = nr_begin + a["box19a"] + max(Decimal(0), -change)
     line10b = max(Decimal(0), line6 + line7 - line9)
-    line21 = max(line1, -line10b) if line1 < 0 else line1
+    p3 = part_iii(at, line10b, what)
+    line21 = max(line1, -p3["line20"]) if line1 < 0 else line1
     return {"line1": line1, "line5": line1, "line6": line6, "line7": line7, "line9": line9, "line10b": line10b,
-            "line21": line21, "carryforward": line21 - line1}
+            **p3, "line21": line21, "carryforward": line21 - line1}
 
 
 def allocate_8582(activities: list, line3: Decimal, line9: Decimal) -> list:

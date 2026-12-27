@@ -540,7 +540,8 @@ Global acceptance rules (apply to every task):
   royalties held directly (Parts I, II and IV: line 21 less the prior at-risk loss, the simplified amount at risk,
   the deductible loss on Schedule E line 21 and the rest carried forward by `irontax carryforward`). Part 19 done
   2026-12-27: Form 6198 for S corporation shareholders (box 1 after the basis limit, the shareholder's lines 6, 7
-  and 9, the loss carried forward). Part III and K-1 amounts other than box 1 stay refused by name.)
+  and 9, the loss carried forward). Part 20 done 2026-12-27: Form 6198 Part III (lines 15-19b, line 20 the larger
+  of line 10b or line 19b) for rentals, partners and shareholders. K-1 amounts other than box 1 stay refused by name.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -894,6 +895,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form 6198 Part III, 13.16 part 20):** schedule_k1.part_iii; tests.
+  Gate: 1,356 tests, bench 410/410 (89 source-proven, 321 hand-worked), 167 rules, 766 authorities, 454 snapshots.
 - **2026-12-27 (Form 6198 for S corporation shareholders, 13.16 part 19):** schedule_k1s.form_6198; tests.
   Gate: 1,352 tests, bench 410/410 (89 source-proven, 321 hand-worked), 167 rules, 766 authorities, 454 snapshots.
 - **2026-12-27 (Form 6198 for rentals held directly, 13.16 part 18):** rentals._at_risk; tests and a worked case.

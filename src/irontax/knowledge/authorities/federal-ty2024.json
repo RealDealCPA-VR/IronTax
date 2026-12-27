@@ -2892,7 +2892,10 @@
       "6 Adjusted basis (as defined in section 1011) in the activity (or in your interest in the activity) on the first day of the tax year. Do not enter less than zero",
       "7 Increases for the tax year (see instructions)",
       "9 Decreases for the tax year (see instructions)",
-      "10a Subtract line 9 from line 8"
+      "10a Subtract line 9 from line 8",
+      "17 Add lines 15 and 16",
+      "19a Subtract line 18 from line 17",
+      "20 Amount at risk. Enter the larger of line 10b or line 19b"
     ],
     "verification": "verified"
   },
