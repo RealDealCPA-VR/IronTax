@@ -4405,5 +4405,20 @@
       "Generally, rental activities are passive activities even if you materially participated in them. However, if you qualified as a real estate professional, rental real estate activities in which you materially participated aren’t passive activities.",
       "If you qualified as a real estate professional for 2025, report income or losses from rental real estate activities in which you materially participated as nonpassive income or losses, and complete line 43 of Schedule E (Form 1040). If you also have an unallowed loss from these activities from an earlier year when you didn’t qualify, see Treatment of former passive activities under Passive Activities, earlier."
     ]
+  },
+  {
+    "id": "i8995-2025-rental",
+    "citation": "2025 Instructions for Form 8995",
+    "title": "Rental real estate as a trade or business, and suspended losses, for the QBI deduction (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i8995-2025",
+    "locator": "Trade or business; Determining Your Qualified Business Income",
+    "verification": "verified",
+    "excerpts": [
+      "The ownership and rental of real property may constitute a trade or business if it meets the standard described above. Also, Rev. Proc. 2019-38 provides a safe harbor under which a rental real estate enterprise will be treated as a trade or business for purposes of the QBI deduction.",
+      "Losses or deductions from a qualified trade or business that are suspended by other provisions of the Internal Revenue Code are not qualified losses or deductions and, therefore, are not included in your QBI for the year. Such Code provisions include, but aren’t limited to, sections 163(j), 179, 461(l), 465, 469, 704(d), and 1366(d). Instead, qualified losses and deductions are taken into account in the tax year they’re included in calculating your taxable income."
+    ]
   }
 ]

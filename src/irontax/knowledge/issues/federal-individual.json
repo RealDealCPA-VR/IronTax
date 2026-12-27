@@ -200,6 +200,7 @@
       "trigger": [
         "schedule_c_net_profit != 0",
         "k1_qbi != 0",
+        "rental_qbi != 0",
         "qualified_reit_ptp_income != 0",
         "qbi_loss_carryforward > 0",
         "reit_ptp_loss_carryforward > 0"

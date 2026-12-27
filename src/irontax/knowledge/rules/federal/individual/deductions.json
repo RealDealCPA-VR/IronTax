@@ -74,7 +74,7 @@
   },
   {
     "id": "fed.ind.line_13",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "QBI deduction on Form 1040 line 13 (2025: line 13a; 2026: line 13b)",
@@ -83,7 +83,7 @@
     "authorities": ["f1040-2024", "f1040-2025", "f1040-2026"],
     "forms": ["Form 1040, line 13 (2025: lines 13a and 13b; 2026: lines 13a and 13b)", "Schedule 1-A (Form 1040), from 2025"],
     "steps": [
-      {"name": "qbi_deduction_line", "expr": "qbi_deduction if schedule_c_net_profit != 0 or k1_qbi != 0 or supplied(qualified_reit_ptp_income, qbi_loss_carryforward, reit_ptp_loss_carryforward, qbi_other_business_deductions, qualified_business_income, qbi_deduction) else 0", "line": "Form 1040, line 13 (2025: line 13a; 2026: line 13b)", "authority": ["f1040-2024", "f1040-2025", "f1040-2026", "irc-199a", "f8995-2024", "f8995-2025", "f8995-2026"]}
+      {"name": "qbi_deduction_line", "expr": "qbi_deduction if schedule_c_net_profit != 0 or k1_qbi != 0 or rental_qbi != 0 or supplied(qualified_reit_ptp_income, qbi_loss_carryforward, reit_ptp_loss_carryforward, qbi_other_business_deductions, qualified_business_income, qbi_deduction) else 0", "line": "Form 1040, line 13 (2025: line 13a; 2026: line 13b)", "authority": ["f1040-2024", "f1040-2025", "f1040-2026", "irc-199a", "f8995-2024", "f8995-2025", "f8995-2026"]}
     ],
     "outputs": ["qbi_deduction_line"]
   },
@@ -144,16 +144,17 @@
   },
   {
     "id": "fed.ind.qbi_form_8995",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Qualified business income deduction before the 2026 minimum: Form 8995, or Form 8995-A for one trade or business above the threshold",
     "jurisdiction": "US",
     "years": [2024, 2026],
-    "authorities": ["f8995-2024", "f8995-2025", "f8995-2026", "f8995a-2024", "f8995a-2025", "f8995a-2026", "f8995aa-2024", "f8995aa-2025", "f8995aa-2026", "i8995-2024", "i8995-2025", "i8995-2026", "irc-199a", "pl-119-21-70105"],
+    "authorities": ["f8995-2024", "f8995-2025", "f8995-2026", "f8995a-2024", "f8995a-2025", "f8995a-2026", "f8995aa-2024", "f8995aa-2025", "f8995aa-2026", "i8995-2024", "i8995-2025", "i8995-2026", "irc-199a", "pl-119-21-70105", "i8995-2024-rental", "i8995-2025-rental", "i8995-2026-rental"],
     "forms": ["Form 8995", "Form 8995-A, Parts II-IV", "Schedule A (Form 8995-A), Part I"],
-    "notes": "QBI is figured for a sole proprietorship (Schedule C profit less the deductible part of self-employment tax and other deductions attributable to the business), or stated directly as qualified_business_income. Above the threshold IronTax prepares Form 8995-A for one trade or business (or an aggregation) and abstains for several separate businesses, a patron of a cooperative, a loss carryforward that needs Schedule C (Form 8995-A) netting, or SSTB income from a PTP. The phase-in fraction is not rounded.",
+    "notes": "QBI is figured for a sole proprietorship (Schedule C profit less the deductible part of self-employment tax and other deductions attributable to the business), partnership K-1s and Schedule E rentals that are a trade or business (the part included in taxable income), or stated directly as qualified_business_income. Above the threshold IronTax prepares Form 8995-A for one trade or business (or an aggregation) and abstains for several separate businesses, a patron of a cooperative, a loss carryforward that needs Schedule C (Form 8995-A) netting, or SSTB income from a PTP. The phase-in fraction is not rounded.",
     "inputs": {
+      "rental_qbi": {"type": "money", "default": 0, "assumption": "No rental real estate that is a trade or business for the QBI deduction", "description": "Schedule E Part I rentals that are a trade or business for the QBI deduction: line 21 income, or the loss allowed in taxable income (irontax.rentals)"},
       "k1_qbi": {"type": "money", "default": 0, "assumption": "No qualified business income from partnerships (Schedule K-1 (Form 1065) box 20 code Z)", "description": "Qualified business income (loss) from the case's partnership K-1s, box 20 code Z statements, before the deductions attributable to it that are on the partner's return (the deductible part of self-employment tax)"},
       "qbi_other_business_deductions": {"type": "money", "description": "Deductions attributable to the business that are not on Schedule C: the self-employed health insurance deduction, retirement plan contributions other than the Schedule 1 line 16 deduction IronTax computes, and (from 2025) any qualified tips deduction for tips earned in the business (instructions for Form 8995, Determining your qualified business income)", "default": 0, "assumption": "No self-employed health insurance, retirement contributions or tips deduction attributable to the business"},
       "qualified_reit_ptp_income": {"type": "money", "description": "Form 8995 line 6 / 8995-A line 28: qualified REIT dividends (Form 1099-DIV box 5) and qualified PTP income or (loss)", "default": 0, "assumption": "No qualified REIT dividends or PTP income"},
@@ -171,7 +172,7 @@
       "qbi_phase_in_range": {"authority": ["f8995a-2024", "f8995a-2025", "f8995a-2026", "f8995aa-2024", "f8995aa-2025", "f8995aa-2026", "pl-119-21-70105"], "by_year": {"2024": {"mfj": 100000, "other": 50000}, "2025": {"mfj": 100000, "other": 50000}, "2026": {"mfj": 150000, "other": 75000}}}
     },
     "steps": [
-      {"name": "qualified_business_income", "expr": "schedule_c_net_profit + k1_qbi - se_tax_deduction - self_employed_plan_deduction - qbi_other_business_deductions", "line": "Form 8995, lines 1-2 (Form 8995-A, line 2): Schedule C and the partnerships' Schedule K-1 box 20 code Z QBI", "authority": ["i8995-2024", "i8995-2025", "i8995-2026", "i1065sk1-2024", "i1065sk1-2025", "i1065sk1-2026"]},
+      {"name": "qualified_business_income", "expr": "schedule_c_net_profit + k1_qbi + rental_qbi - se_tax_deduction - self_employed_plan_deduction - qbi_other_business_deductions", "line": "Form 8995, lines 1-2 (Form 8995-A, line 2): Schedule C and the partnerships' Schedule K-1 box 20 code Z QBI", "authority": ["i8995-2024", "i8995-2025", "i8995-2026", "i1065sk1-2024", "i1065sk1-2025", "i1065sk1-2026"]},
       {"name": "qbi_taxable_income", "expr": "agi - deduction_before_overall_limit - schedule_1a_deduction_line", "line": "Form 8995, line 11 (Form 8995-A, line 33)", "authority": ["i8995-2024", "i8995-2025", "i8995-2026"]},
       {"name": "qbi_threshold_amount", "expr": "qbi_threshold['mfj' if filing_status == 'mfj' else ('mfs' if filing_status == 'mfs' else 'other')]"},
       {"name": "qbi_above_threshold", "expr": "qbi_taxable_income > qbi_threshold_amount", "line": "Form 8995 or Form 8995-A"},

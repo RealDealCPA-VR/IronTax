@@ -284,6 +284,44 @@
         "kind": "worked",
         "derivation": "Schedule E line 21 = 18,000 - (8,000 + 3,000 + 1,000 + 2,000 + 59,000) = (55,000). 2025 Instructions for Schedule E and Pub. 925 (2025): a real estate professional's rental real estate in which they materially participated is not a passive activity, so the loss is not limited by Form 8582 (which, at MAGI 200,000, would allow none of it) and is reported on line 43. Form 461 line 15 (313,000 single) is not reached. AGI = 200,000 - 55,000 = 145,000."
       }
+    },
+    {
+      "id": "rental-trade-or-business-qbi-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 80000
+      },
+      "rentals": [
+        {
+          "description": "12 Elm St",
+          "type": 1,
+          "fair_rental_days": 365,
+          "personal_use_days": 0,
+          "rents": 30000,
+          "expenses": {
+            "mortgage_interest": 8000,
+            "taxes": 3000,
+            "insurance": 1000,
+            "repairs": 2000,
+            "depreciation": 9000
+          },
+          "active_participation": true,
+          "all_at_risk": true,
+          "trade_or_business": true
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 87000,
+          "qbi_deduction_line": 1400
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Schedule E line 21 = 30,000 - 23,000 = 7,000 of passive income (Form 8582 not limiting). The 2025 Instructions for Form 8995: the rental of real property may be a trade or business (Rev. Proc. 2019-38 safe harbor); its income included in taxable income is QBI. AGI = 87,000; taxable income before the QBI deduction = 87,000 - 15,750 = 71,250 (below the 197,300 threshold, Form 8995). Line 5 = 20% x 7,000 = 1,400; line 14 = 20% x 71,250 = 14,250; deduction = 1,400."
+      }
     }
   ]
 }

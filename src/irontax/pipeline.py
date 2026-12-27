@@ -197,6 +197,10 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     if rentals and not rentals.get("passive"):   # royalties only: no Form 8582
         from . import rentals as rental_module
         rental_module.finish(rentals, [])
+    if rentals.get("rental_qbi"):
+        _computed(facts, sale_conflicts, "rental_qbi", rentals["rental_qbi"],
+                  "Schedule E Part I rentals that are a trade or business, as included in taxable income",
+                  "rentals-and-return-lines")
     distributions = _form_5452(case, year, kb, facts) if case.get("distributions") else {}
     gift_schedule = {}
     if case.get("gifts") or case.get("spouse_gifts"):

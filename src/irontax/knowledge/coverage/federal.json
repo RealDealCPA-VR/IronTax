@@ -135,7 +135,7 @@
           ]
         },
         {
-          "form": "Schedule E Part I rental real estate and royalties held directly, 2024-2026: lines 3-26 by property, each rental a passive activity on Form 8582 with the K-1s (Part IV with active participation and the special allowance, Part V without, prior unallowed losses), line 22 as allowed, royalties as nonpassive net investment income, and land and self-rental net income recharacterized as nonpassive (Pub. 925), and dwelling units with personal-use days (expenses divided by days; used as a home and rented under 15 days left off, rented 15 days or more with net income nonpassive), and real estate professionals' rentals with material participation (nonpassive, line 43, the Form 461 screen)",
+          "form": "Schedule E Part I rental real estate and royalties held directly, 2024-2026: lines 3-26 by property, each rental a passive activity on Form 8582 with the K-1s (Part IV with active participation and the special allowance, Part V without, prior unallowed losses), line 22 as allowed, royalties as nonpassive net investment income, and land and self-rental net income recharacterized as nonpassive (Pub. 925), and dwelling units with personal-use days (expenses divided by days; used as a home and rented under 15 days left off, rented 15 days or more with net income nonpassive), real estate professionals' rentals with material participation (nonpassive, line 43, the Form 461 screen), and rentals that are a trade or business adding the part included in taxable income to QBI",
           "rules": [
             "fed.ind.schedule_e_partnerships",
             "fed.ind.form_8582",
@@ -206,7 +206,7 @@
       ],
       "out_of_scope": [
         {
-          "form": "Schedule E Part I vacation or short-term rentals (type 3), a net loss on a dwelling unit used as a home (Pub. 527 Worksheet 5-1), rentals that are a trade or business for the QBI deduction; a real estate professional's prior unallowed loss (former passive activity), Form 6198 for rentals and Part III, at-risk limits for S corporation shareholders, and K-1 items other than those computed (partnership boxes 1-10, 14A, 18A-C, 19A and 20Z; S corporation boxes 1-9, 16A-D and 17V)",
+          "form": "Schedule E Part I vacation or short-term rentals (type 3), a net loss on a dwelling unit used as a home (Pub. 527 Worksheet 5-1), a prior unallowed loss on a rental that is a trade or business for the QBI deduction (the QBI Loss Tracking Worksheet), a real estate professional's prior unallowed loss (former passive activity), Form 6198 for rentals and Part III, at-risk limits for S corporation shareholders, and K-1 items other than those computed (partnership boxes 1-10, 14A, 18A-C, 19A and 20Z; S corporation boxes 1-9, 16A-D and 17V)",
           "todo": "13.16"
         },
         {

@@ -1023,13 +1023,22 @@
   "id": "irs-i8995-2024",
   "title": "2024 Instructions for Form 8995",
   "url": "https://www.irs.gov/pub/irs-prior/i8995--2024.pdf",
-  "retrieved": "2026-12-26",
+  "retrieved": "2026-12-27",
   "original_sha256": "fb99c8d2a74b4fcbd7cd6fd085e4733dcb40dfaa167121c5f7a6e69a1a16eb95",
   "original_bytes": 227556,
   "file": "irs-i8995-2024.txt",
-  "text_sha256": "90083975b3c423bad9c271aeec8aa15c43ab0b32e4a8d3654cb55e3483a86660",
-  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
-  "publisher": "Internal Revenue Service"
+  "text_sha256": "2da6f03542a94ddea9aaf49eca3ec3502f81ef6878a0290c86f167ba0764e375",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service",
+  "history": [
+   {
+    "retrieved": "2026-12-26",
+    "original_sha256": "fb99c8d2a74b4fcbd7cd6fd085e4733dcb40dfaa167121c5f7a6e69a1a16eb95",
+    "text_sha256": "90083975b3c423bad9c271aeec8aa15c43ab0b32e4a8d3654cb55e3483a86660",
+    "url": "https://www.irs.gov/pub/irs-prior/i8995--2024.pdf",
+    "file": "history/irs-i8995-2024-90083975b3c4.txt"
+   }
+  ]
  },
  {
   "id": "irs-f8995a-2024",
@@ -1071,13 +1080,22 @@
   "id": "irs-i8995-2025",
   "title": "2025 Instructions for Form 8995",
   "url": "https://www.irs.gov/pub/irs-prior/i8995--2025.pdf",
-  "retrieved": "2026-12-26",
+  "retrieved": "2026-12-27",
   "original_sha256": "875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684",
   "original_bytes": 216021,
   "file": "irs-i8995-2025.txt",
-  "text_sha256": "86e57a4d9043242454679b1f83e0d9bfba3042a36130360f66119ca2c4821a46",
-  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
-  "publisher": "Internal Revenue Service"
+  "text_sha256": "ee0bf46293c9c9c9d739f2c3da23b74a29c0de33ae332bd80a602667ef113523",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service",
+  "history": [
+   {
+    "retrieved": "2026-12-26",
+    "original_sha256": "875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684",
+    "text_sha256": "86e57a4d9043242454679b1f83e0d9bfba3042a36130360f66119ca2c4821a46",
+    "url": "https://www.irs.gov/pub/irs-prior/i8995--2025.pdf",
+    "file": "history/irs-i8995-2025-86e57a4d9043.txt"
+   }
+  ]
  },
  {
   "id": "irs-f8995a-2025",
@@ -1119,13 +1137,22 @@
   "id": "irs-i8995-2026-draft",
   "title": "2026 Instructions for Form 8995 (IRS early-release DRAFT, not for filing)",
   "url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf",
-  "retrieved": "2026-12-26",
+  "retrieved": "2026-12-27",
   "original_sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
   "original_bytes": 391811,
   "file": "irs-i8995-2026-draft.txt",
-  "text_sha256": "c81f3e96eeed455c543ca0dcf9e2c832f2934c51634cfec93a0685966f5afc80",
-  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
-  "publisher": "Internal Revenue Service"
+  "text_sha256": "4eb75d859396efd4f0dd179c292d7835ce05c1c1ef754a91df7a0acd4d7348dd",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service",
+  "history": [
+   {
+    "retrieved": "2026-12-26",
+    "original_sha256": "08734962e67437d741b4d3f234a10296f230ac161058f01b2185d4c7e07125c4",
+    "text_sha256": "c81f3e96eeed455c543ca0dcf9e2c832f2934c51634cfec93a0685966f5afc80",
+    "url": "https://www.irs.gov/pub/irs-dft/i8995--dft.pdf",
+    "file": "history/irs-i8995-2026-draft-c81f3e96eeed.txt"
+   }
+  ]
  },
  {
   "id": "irs-f8995a-2026-draft",

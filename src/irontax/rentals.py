@@ -18,7 +18,8 @@ A property is a dict:
     prior_unallowed     rental real estate: the loss Form 8582 did not allow in earlier years (column (c)), positive
     all_at_risk         asked for a loss: false (Form 6198) is refused
     trade_or_business   rental real estate: whether the rental is a trade or business for the qualified business
-                        income deduction (section 199A); true is refused (TODO 13.16)
+                        income deduction (section 199A; Rev. Proc. 2019-38 gives a safe harbor); true puts the part
+                        of line 21 included in taxable income in qualified business income
     less_than_30_percent_depreciable  land (type 5): whether less than 30% of the property's unadjusted basis is
                         subject to depreciation
     net_investment_income  self-rental (type 7) with net income: false when the trade or business it is rented to is
@@ -44,6 +45,10 @@ A real estate professional's rental in which they materially participated is not
 for Schedule E; Pub. 925): line 21 is nonpassive income or loss, line 22 the whole loss, and line 43 the net of these
 rentals. A loss also counts in the Form 461 screen. A prior unallowed loss on such a rental (a former passive
 activity) is refused by name (TODO 13.16).
+
+A rental that is a trade or business for the QBI deduction adds to qualified business income what is included in
+taxable income (Instructions for Form 8995): line 21 when it is income, the loss Form 8582 allows (line 22) when it is
+a loss. Its prior unallowed losses would need the QBI Loss Tracking Worksheet and are refused by name (TODO 13.16).
 
 A dwelling unit with personal-use days (Instructions for Schedule E, line 2; Pub. 527 chapter 5): each expense is
 multiplied by fair rental days / (fair rental days + personal-use days), to the cent. The unit is used as a home when
@@ -160,16 +165,19 @@ def prepare(rentals: list, year: int) -> dict:
             facts["eic_ws1_royalty_rental_expenses"] += line20
             rows.append(row)
             continue
-        if _flag(p, "trade_or_business", what):
-            raise ValueError(f"{what}: a rental that is a trade or business for the qualified business income "
-                             f"deduction is not supported ({TODO})")
+        business = _flag(p, "trade_or_business", what)
         prior = _d(p.get("prior_unallowed", 0), f"{what} prior_unallowed")
         if prior < 0:
             raise ValueError(f"{what}: prior_unallowed is a positive amount")
+        if business and prior:
+            raise ValueError(f"{what}: a prior unallowed loss on a rental that is a trade or business for the QBI "
+                             f"deduction (the QBI Loss Tracking Worksheet) is not supported ({TODO})")
+        row["trade_or_business"] = business
         if home:
             # Pub. 527: renting a dwelling unit used as a home is not a passive activity
-            if professional:
-                raise ValueError(f"{what}: real_estate_professional is for a rental not used as a home")
+            if professional or business:
+                raise ValueError(f"{what}: {'real_estate_professional' if professional else 'trade_or_business'} "
+                                 f"true is for a rental not used as a home")
             if line21 < 0:
                 raise ValueError(f"{what}: a net loss on a dwelling unit used as a home (Pub. 527 Worksheet 5-1) is "
                                  f"not supported ({TODO})")
@@ -250,4 +258,7 @@ def finish(prepared: dict, activities: list | None) -> dict:
         prepared["totals"]["line43"] = sum((r["line21"] for r in rows if r.get("real_estate_professional")),
                                            Decimal(0))
     prepared["rental_passive_reported"] = reported
+    # Instructions for Form 8995: only the part of a loss included in taxable income is qualified business income
+    prepared["rental_qbi"] = sum((r["line21"] if r["line21"] >= 0 else r["line22"] for r in rows
+                                  if r.get("trade_or_business")), Decimal(0))
     return prepared

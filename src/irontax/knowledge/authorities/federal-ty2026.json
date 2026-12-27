@@ -4227,5 +4227,21 @@
     "excerpts": [
       "Reconciliation for real estate professionals. If you were a real estate professional (see instructions), enter the net income or (loss) you reported anywhere on Form 1040, Form 1040-SR, or Form 1040-NR from all rental real estate activities in which you materially participated under the passive activity loss rules"
     ]
+  },
+  {
+    "id": "i8995-2026-rental",
+    "citation": "2026 Instructions for Form 8995",
+    "title": "Rental real estate as a trade or business, and suspended losses, for the QBI deduction (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i8995-2026-draft",
+    "locator": "Trade or business; Determining Your Qualified Business Income",
+    "verification": "verified",
+    "excerpts": [
+      "The ownership and rental of real property may constitute a trade or business if it meets the standard described above. Also, Rev. Proc. 2019-38 provides a safe harbor under which a rental real estate enterprise will be treated as a trade or business for purposes of the QBI deduction.",
+      "Losses or deductions from a qualified trade or business that are suspended by other provisions of the Internal Revenue Code are not qualified losses or deductions and, therefore, are not included in your QBI for the year. Such Code provisions include, but aren’t limited to, sections 163(j), 179, 461(l), 465, 469, 704(d), and 1366(d). Instead, qualified losses and deductions are taken into account in the tax year they’re included in calculating your taxable income."
+    ],
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

@@ -89,7 +89,6 @@ def test_report_shows_schedule_e(kb):
 @pytest.mark.parametrize("kw, message", [
     ({"type": 3}, "vacation or short-term"),
     ({"type": 9}, "type is 1, 2, 4, 5, 6, 7 or 8"),
-    ({"trade_or_business": True}, "qualified business income"),
     ({"all_at_risk": False}, "not at risk"),
     ({"active_participation": None}, "active_participation"),
     ({"fair_rental_days": None}, "fair_rental_days"),
@@ -288,8 +287,50 @@ def test_real_estate_professional_alongside_a_passive_rental(kb):
     (house(real_estate_professional="yes"), "real_estate_professional true or false"),
     (house(real_estate_professional=True), "net_investment_income true or false"),
     (cabin(fair_rental_days=30, personal_use_days=20, real_estate_professional=True, net_investment_income=True),
-     "not used as a home"),
+     "real_estate_professional true is for a rental not used as a home"),
 ])
 def test_real_estate_professional_answers_are_checked(prop, message):
+    with pytest.raises(ValueError, match=message):
+        rentals.prepare([prop], 2025)
+
+
+# ---- rentals that are a trade or business for the QBI deduction (TODO 13.16 part 5)
+def qbi_steps(wp):
+    names = ("qualified_business_income", "qbi_before_minimum", "qbi_loss_carryforward_next_year")
+    return {t["step"]: Decimal(str(t["result"])) for t in wp.calculation["trace"] if t.get("step") in names}
+
+
+def test_rental_trade_or_business_income_is_qbi(kb):
+    # Line 21 = 30,000 - 23,000 = 7,000 of QBI; 20% = 1,400, under 20% of taxable income (87,000 - 15,750).
+    wp, v = run(kb, [house(rents=30000, trade_or_business=True)])
+    assert v["agi"] == 87000
+    assert qbi_steps(wp) == {"qualified_business_income": 7000, "qbi_before_minimum": 1400,
+                             "qbi_loss_carryforward_next_year": 0}
+    assert Decimal(str(wp.calculation["values"]["qbi_deduction_line"])) == 1400
+
+
+def test_only_the_allowed_loss_is_qbi(kb):
+    # MAGI 130,000: Form 8582 allows 10,000 of the 15,000 loss; only that 10,000 is a qualified loss this year.
+    big = {"mortgage_interest": 8000, "taxes": 3000, "insurance": 1000, "repairs": 2000, "depreciation": 19000}
+    wp, _ = run(kb, [house(expenses=big, trade_or_business=True)], wages=130000)
+    q = qbi_steps(wp)
+    assert q["qualified_business_income"] == -10000 and q["qbi_loss_carryforward_next_year"] == 10000
+
+
+def test_a_rental_not_in_business_adds_no_qbi(kb):
+    wp, _ = run(kb, [house(rents=30000)])
+    assert qbi_steps(wp).get("qualified_business_income", 0) == 0
+
+
+def test_professional_and_self_rental_qbi(kb):
+    wp, _ = run(kb, [pro(rents=30000, trade_or_business=True), shop(trade_or_business=True)])
+    assert qbi_steps(wp)["qualified_business_income"] == 27000
+
+
+@pytest.mark.parametrize("prop, message", [
+    (house(trade_or_business=True, prior_unallowed=1000), "QBI Loss Tracking Worksheet"),
+    (cabin(fair_rental_days=30, personal_use_days=20, trade_or_business=True), "trade_or_business true is for a rental not"),
+])
+def test_qbi_rental_limits_are_refused_by_name(prop, message):
     with pytest.raises(ValueError, match=message):
         rentals.prepare([prop], 2025)
