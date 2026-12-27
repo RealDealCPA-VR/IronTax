@@ -893,6 +893,28 @@
       ]
     },
     {
+      "id": "fed.ind.mortgage_interest_credit",
+      "title": "Mortgage interest credit and its 3-year carryforward (Form 8396, Schedule 3 line 6g)",
+      "trigger": [
+        "mcc_interest_paid > 0",
+        "mortgage_credit_carryforward_3yr > 0",
+        "mortgage_credit_carryforward_2yr > 0",
+        "mortgage_credit_carryforward_1yr > 0"
+      ],
+      "targets": [
+        "mortgage_interest_credit",
+        "mortgage_credit_carryforward_3yr_next_year",
+        "mortgage_credit_carryforward_2yr_next_year",
+        "mortgage_credit_carryforward_1yr_next_year"
+      ],
+      "keywords": [
+        "form 8396",
+        "mortgage interest credit",
+        "mortgage credit certificate",
+        "mcc"
+      ]
+    },
+    {
       "id": "fed.ind.household_employment",
       "title": "Household employment taxes (Schedule H): social security, Medicare and FUTA taxes on a household employee's cash wages",
       "trigger": [

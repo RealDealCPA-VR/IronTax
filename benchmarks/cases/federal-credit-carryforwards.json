@@ -1,5 +1,5 @@
 {
-  "description": "Credits that carry forward (TODO 13.21): Form 5695 Part I, the residential clean energy credit, limited by tax with Schedule 8812 Credit Limit Worksheet B. Expected values are worked by hand from the forms and instructions; each case names its derivation.",
+  "description": "Credits that carry forward (TODO 13.21): Form 5695 Part I (the residential clean energy credit) and Form 8396 (the mortgage interest credit), limited by tax with Schedule 8812 Credit Limit Worksheet B. Expected values are worked by hand from the forms and instructions; each case names its derivation.",
   "cases": [
     {
       "id": "residential-energy-credit-carryforward-2025",
@@ -47,6 +47,62 @@
       "evidence": {
         "kind": "worked",
         "derivation": "Taxable income 40,000 - 31,500 (2025 MFJ standard deduction) = 8,500; 2025 Tax Table, MFJ, 8,500-8,550: 10% x 8,525 = 852.50, shown as 853. Schedule 8812 line 12: one child x 2,200 = 2,200 (AGI under the threshold). Form 5695 line 6b: 30% x 3,000 = 900 = line 13. Credit Limit Worksheet B applies (Form 5695 Part I claimed, line 4 of Schedule 8812 is 1, no Form 2555): line 1 = 2,200; line 2 = 1 x 1,700 = 1,700; line 3 earned income 40,000; line 5 = 15% x (40,000 - 2,500) = 5,625; line 2 is under 5,100, so line 11 = 0 and line 12 = 5,625; line 13 = smaller of 1,700 or 5,625 = 1,700; line 14 = 2,200 - 1,700 = 500. Residential Clean Energy Credit Limit Worksheet: 853 - 500 (Worksheet B line 14 in place of Form 1040 line 19) = 353, so line 15 = 353 and line 16 = 900 - 353 = 547. Credit Limit Worksheet A: line 3 = 853, line 4 = 353 (Worksheet B line 15, Schedule 3 line 5a), line 5 = 500 = Schedule 8812 line 13; line 14 = smaller of 2,200 or 500 = 500. Line 16a = 1,700; line 16b = 1,700; line 17 = 1,700; line 20 = 5,625; line 27 = 1,700. Total tax 853 - 500 - 353 = 0."
+      }
+    },
+    {
+      "id": "mortgage-interest-credit-carryforward-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 25000,
+        "mcc_interest_paid": 10000,
+        "mcc_credit_rate": 20,
+        "mortgage_credit_carryforward_3yr": 300,
+        "mortgage_credit_carryforward_2yr": 400,
+        "mortgage_credit_carryforward_1yr": 500
+      },
+      "expect": {
+        "values": {
+          "mortgage_interest_credit": 928,
+          "total_tax": 0,
+          "mortgage_credit_carryforward_3yr_next_year": 400,
+          "mortgage_credit_carryforward_2yr_next_year": 500,
+          "mortgage_credit_carryforward_1yr_next_year": 1072
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Taxable income 25,000 - 15,750 = 9,250; 2025 Tax Table, single, 9,250-9,300: 10% x 9,275 = 927.50, shown as 928. Form 8396 (2025): line 3 = 10,000 x 20% = 2,000; lines 4-6 = 300 (2022 credit), 400 (2023), 500 (2024); line 7 = 3,200. Credit Limit Worksheet: 928 less no other credits = 928 = line 8; line 9 = 928. Part II: line 10 = 2,000 + 300 = 2,300; line 11 = 3,200; line 12 = larger of 928 or 2,300 = 2,300; line 13 = 900; line 14 (2024 credit to 2026) = smaller of 500 or 900 = 500; line 15 = 400; line 16 (2023 credit to 2026) = smaller of 400 or 400 = 400; line 17 (2025 credit to 2026) = 2,000 - 928 = 1,072. Total tax 0."
+      }
+    },
+    {
+      "id": "mortgage-interest-credit-worksheet-b-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 40000,
+        "qualifying_children_under_17": 1,
+        "taxpayer_valid_ssn": true,
+        "mcc_interest_paid": 5000,
+        "mcc_credit_rate": 20,
+        "rce_property_costs": 3000
+      },
+      "expect": {
+        "values": {
+          "mortgage_interest_credit": 353,
+          "mortgage_credit_carryforward_1yr_next_year": 647,
+          "residential_energy_credit": 0,
+          "residential_energy_carryforward_next_year": 900,
+          "ctc_odc_nonrefundable": 500,
+          "additional_child_tax_credit": 1700,
+          "total_tax": 0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Taxable income 40,000 - 31,500 = 8,500; 2025 Tax Table, MFJ, 8,500-8,550: 853. Schedule 8812 line 12 = 2,200. Credit Limit Worksheet B (Form 8396 and Form 5695 Part I claimed, one child, no Form 2555): line 1 = 2,200, line 2 = 1,700, line 5 = 15% x (40,000 - 2,500) = 5,625, line 12 = 5,625, line 13 = 1,700, line 14 = 500. Form 8396: line 3 = 5,000 x 20% = 1,000 = line 7; Credit Limit Worksheet: 853 - 500 (Worksheet B line 14 in place of Form 1040 line 19) = 353 = line 8; line 9 = 353; line 17 = 1,000 - 353 = 647. Form 5695: line 13 = 30% x 3,000 = 900; Residential Clean Energy Credit Limit Worksheet: 853 - 500 - 353 (mortgage interest credit, Schedule 3 line 6g) = 0, so line 15 = 0 and line 16 = 900. Credit Limit Worksheet A: 853 - (353 + 0) = 500 = Schedule 8812 line 13; line 14 = 500; ACTC: line 16a = 1,700, line 16b = 1,700, line 20 = 5,625, line 27 = 1,700. Total tax 853 - 500 - 353 = 0."
       }
     }
   ]

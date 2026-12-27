@@ -6,32 +6,200 @@
     "kind": "calculation",
     "title": "Standard deduction incl. aged/blind additions and the dependent limitation",
     "jurisdiction": "US",
-    "years": [2024, 2026],
-    "authorities": ["rp-2023-34-3.15", "rp-2024-40-3.15", "pl-119-21-70102", "i1040gi-2025-std", "rp-2025-32-4.14", "irc-63-c-5", "irc-63-f", "f1040-2024", "f1040-2025", "f1040-2026"],
-    "forms": ["Form 1040, line 12"],
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "rp-2023-34-3.15",
+      "rp-2024-40-3.15",
+      "pl-119-21-70102",
+      "i1040gi-2025-std",
+      "rp-2025-32-4.14",
+      "irc-63-c-5",
+      "irc-63-f",
+      "f1040-2024",
+      "f1040-2025",
+      "f1040-2026"
+    ],
+    "forms": [
+      "Form 1040, line 12"
+    ],
     "notes": "65 or older at the end of the year means born before January 2, 1960 for 2024, before January 2, 1961 for 2025 and before January 2, 1962 for 2026 (from 2025 the Form 1040 asks the birth date). Spouse aged/blind boxes are counted for joint returns only; the married-filing-separately case where the spouse had no income and was not a dependent is not modeled.",
     "inputs": {
-      "taxpayer_65_or_older": {"type": "bool", "default": false, "assumption": "Taxpayer was under 65 at the end of the year", "description": "Taxpayer was 65 or older at the end of the tax year"},
-      "taxpayer_blind": {"type": "bool", "default": false, "assumption": "Taxpayer is not blind", "description": "Taxpayer is blind"},
-      "spouse_65_or_older": {"type": "bool", "default": false, "assumption": "Spouse was under 65 at the end of the year", "description": "Spouse (joint return) was 65 or older at the end of the tax year"},
-      "spouse_blind": {"type": "bool", "default": false, "assumption": "Spouse is not blind", "description": "Spouse (joint return) is blind"},
-      "can_be_claimed_as_dependent": {"type": "bool", "default": false, "assumption": "No one can claim the taxpayer as a dependent", "description": "Someone else can claim the taxpayer (or spouse on a joint return) as a dependent"},
-      "spouse_itemizes": {"type": "bool", "default": false, "assumption": "The spouse filing separately does not itemize", "description": "Married filing separately and the spouse itemizes deductions"}
+      "taxpayer_65_or_older": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Taxpayer was under 65 at the end of the year",
+        "description": "Taxpayer was 65 or older at the end of the tax year"
+      },
+      "taxpayer_blind": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Taxpayer is not blind",
+        "description": "Taxpayer is blind"
+      },
+      "spouse_65_or_older": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Spouse was under 65 at the end of the year",
+        "description": "Spouse (joint return) was 65 or older at the end of the tax year"
+      },
+      "spouse_blind": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Spouse is not blind",
+        "description": "Spouse (joint return) is blind"
+      },
+      "can_be_claimed_as_dependent": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No one can claim the taxpayer as a dependent",
+        "description": "Someone else can claim the taxpayer (or spouse on a joint return) as a dependent"
+      },
+      "spouse_itemizes": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The spouse filing separately does not itemize",
+        "description": "Married filing separately and the spouse itemizes deductions"
+      }
     },
     "params": {
-      "basic_amount": {"authority": ["rp-2023-34-3.15", "pl-119-21-70102", "i1040gi-2025-std", "rp-2025-32-4.14"], "by_year": {"2024": {"single": 14600, "mfj": 29200, "mfs": 14600, "hoh": 21900, "qss": 29200}, "2025": {"single": 15750, "mfj": 31500, "mfs": 15750, "hoh": 23625, "qss": 31500}, "2026": {"single": 16100, "mfj": 32200, "mfs": 16100, "hoh": 24150, "qss": 32200}}},
-      "dependent_minimum": {"authority": ["rp-2023-34-3.15", "rp-2024-40-3.15", "i1040gi-2025-std", "rp-2025-32-4.14"], "by_year": {"2024": 1300, "2025": 1350, "2026": 1350}},
-      "dependent_addition": {"authority": ["rp-2023-34-3.15", "rp-2024-40-3.15", "i1040gi-2025-std", "rp-2025-32-4.14"], "by_year": {"2024": 450, "2025": 450, "2026": 450}},
-      "additional_married": {"authority": ["rp-2023-34-3.15", "rp-2024-40-3.15", "i1040gi-2025-std", "rp-2025-32-4.14"], "by_year": {"2024": 1550, "2025": 1600, "2026": 1650}},
-      "additional_unmarried": {"authority": ["rp-2023-34-3.15", "rp-2024-40-3.15", "i1040gi-2025-std", "rp-2025-32-4.14"], "by_year": {"2024": 1950, "2025": 2000, "2026": 2050}}
+      "basic_amount": {
+        "authority": [
+          "rp-2023-34-3.15",
+          "pl-119-21-70102",
+          "i1040gi-2025-std",
+          "rp-2025-32-4.14"
+        ],
+        "by_year": {
+          "2024": {
+            "single": 14600,
+            "mfj": 29200,
+            "mfs": 14600,
+            "hoh": 21900,
+            "qss": 29200
+          },
+          "2025": {
+            "single": 15750,
+            "mfj": 31500,
+            "mfs": 15750,
+            "hoh": 23625,
+            "qss": 31500
+          },
+          "2026": {
+            "single": 16100,
+            "mfj": 32200,
+            "mfs": 16100,
+            "hoh": 24150,
+            "qss": 32200
+          }
+        }
+      },
+      "dependent_minimum": {
+        "authority": [
+          "rp-2023-34-3.15",
+          "rp-2024-40-3.15",
+          "i1040gi-2025-std",
+          "rp-2025-32-4.14"
+        ],
+        "by_year": {
+          "2024": 1300,
+          "2025": 1350,
+          "2026": 1350
+        }
+      },
+      "dependent_addition": {
+        "authority": [
+          "rp-2023-34-3.15",
+          "rp-2024-40-3.15",
+          "i1040gi-2025-std",
+          "rp-2025-32-4.14"
+        ],
+        "by_year": {
+          "2024": 450,
+          "2025": 450,
+          "2026": 450
+        }
+      },
+      "additional_married": {
+        "authority": [
+          "rp-2023-34-3.15",
+          "rp-2024-40-3.15",
+          "i1040gi-2025-std",
+          "rp-2025-32-4.14"
+        ],
+        "by_year": {
+          "2024": 1550,
+          "2025": 1600,
+          "2026": 1650
+        }
+      },
+      "additional_unmarried": {
+        "authority": [
+          "rp-2023-34-3.15",
+          "rp-2024-40-3.15",
+          "i1040gi-2025-std",
+          "rp-2025-32-4.14"
+        ],
+        "by_year": {
+          "2024": 1950,
+          "2025": 2000,
+          "2026": 2050
+        }
+      }
     },
     "steps": [
-      {"name": "basic", "expr": "basic_amount[filing_status]", "authority": ["rp-2023-34-3.15", "pl-119-21-70102", "i1040gi-2025-std", "rp-2025-32-4.14"]},
-      {"name": "dependent_limit", "expr": "max(dependent_minimum, earned_income + dependent_addition)", "authority": ["rp-2023-34-3.15", "rp-2024-40-3.15", "i1040gi-2025-std", "rp-2025-32-4.14", "irc-63-c-5"]},
-      {"name": "limited", "expr": "min(basic, dependent_limit) if can_be_claimed_as_dependent else basic", "authority": ["irc-63-c-5"]},
-      {"name": "boxes", "expr": "(1 if taxpayer_65_or_older else 0) + (1 if taxpayer_blind else 0) + ((1 if spouse_65_or_older else 0) + (1 if spouse_blind else 0) if filing_status == 'mfj' else 0)", "authority": ["irc-63-f"]},
-      {"name": "additional_each", "expr": "additional_unmarried if filing_status in ['single', 'hoh'] else additional_married", "authority": ["rp-2023-34-3.15", "rp-2024-40-3.15", "i1040gi-2025-std", "rp-2025-32-4.14"]},
-      {"name": "standard_deduction", "expr": "limited + boxes * additional_each", "line": "Form 1040, line 12 (line 12e from 2025) (standard deduction)"}
+      {
+        "name": "basic",
+        "expr": "basic_amount[filing_status]",
+        "authority": [
+          "rp-2023-34-3.15",
+          "pl-119-21-70102",
+          "i1040gi-2025-std",
+          "rp-2025-32-4.14"
+        ]
+      },
+      {
+        "name": "dependent_limit",
+        "expr": "max(dependent_minimum, earned_income + dependent_addition)",
+        "authority": [
+          "rp-2023-34-3.15",
+          "rp-2024-40-3.15",
+          "i1040gi-2025-std",
+          "rp-2025-32-4.14",
+          "irc-63-c-5"
+        ]
+      },
+      {
+        "name": "limited",
+        "expr": "min(basic, dependent_limit) if can_be_claimed_as_dependent else basic",
+        "authority": [
+          "irc-63-c-5"
+        ]
+      },
+      {
+        "name": "boxes",
+        "expr": "(1 if taxpayer_65_or_older else 0) + (1 if taxpayer_blind else 0) + ((1 if spouse_65_or_older else 0) + (1 if spouse_blind else 0) if filing_status == 'mfj' else 0)",
+        "authority": [
+          "irc-63-f"
+        ]
+      },
+      {
+        "name": "additional_each",
+        "expr": "additional_unmarried if filing_status in ['single', 'hoh'] else additional_married",
+        "authority": [
+          "rp-2023-34-3.15",
+          "rp-2024-40-3.15",
+          "i1040gi-2025-std",
+          "rp-2025-32-4.14"
+        ]
+      },
+      {
+        "name": "standard_deduction",
+        "expr": "limited + boxes * additional_each",
+        "line": "Form 1040, line 12 (line 12e from 2025) (standard deduction)"
+      }
     ],
     "exceptions": [
       {
@@ -39,11 +207,15 @@
         "target": "standard_deduction",
         "when": "filing_status == 'mfs' and spouse_itemizes",
         "value": "0",
-        "authority": ["irc-63-c-6-a"],
+        "authority": [
+          "irc-63-c-6-a"
+        ],
         "description": "Married filing separately and the spouse itemizes: the standard deduction is zero"
       }
     ],
-    "outputs": ["standard_deduction"]
+    "outputs": [
+      "standard_deduction"
+    ]
   },
   {
     "id": "fed.ind.deduction",
@@ -52,25 +224,111 @@
     "kind": "calculation",
     "title": "Standard or itemized deduction (Form 1040 line 12)",
     "jurisdiction": "US",
-    "years": [2024, 2026],
-    "authorities": ["f1040-2024", "f1040-2025", "f1040-2026"],
-    "forms": ["Form 1040, line 12 (line 12e from 2025)"],
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1040-2024",
+      "f1040-2025",
+      "f1040-2026"
+    ],
+    "forms": [
+      "Form 1040, line 12 (line 12e from 2025)"
+    ],
     "notes": "Itemized deductions come from Schedule A computed from its lines (fed.ind.schedule_a) when any Schedule A line fact is stated; otherwise a documented Schedule A total (itemized_deductions) is accepted as given. From 2026 a filer who does not itemize may also deduct cash charitable contributions on line 12f, so the automatic choice compares itemized deductions with the standard deduction plus that deduction.",
     "inputs": {
-      "itemized_deductions": {"type": "money", "default": 0, "assumption": "No itemized deductions (no Schedule A total provided)", "description": "Total itemized deductions from Schedule A (the amount carried to Form 1040 line 12 or 12e), determined by the preparer. Not used when Schedule A line facts are given; IronTax then computes Schedule A itself"},
-      "deduction_method": {"type": "enum", "values": ["auto", "itemize", "standard"], "default": "auto", "election": true, "description": "Election to itemize or take the standard deduction; auto takes the larger"}
+      "itemized_deductions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No itemized deductions (no Schedule A total provided)",
+        "description": "Total itemized deductions from Schedule A (the amount carried to Form 1040 line 12 or 12e), determined by the preparer. Not used when Schedule A line facts are given; IronTax then computes Schedule A itself"
+      },
+      "deduction_method": {
+        "type": "enum",
+        "values": [
+          "auto",
+          "itemize",
+          "standard"
+        ],
+        "default": "auto",
+        "election": true,
+        "description": "Election to itemize or take the standard deduction; auto takes the larger"
+      }
     },
     "params": {
-      "form_has_line_12f": {"authority": ["f1040-2024", "f1040-2025", "f1040-2026", "pl-119-21-70424"], "by_year": {"2024": false, "2025": false, "2026": true}}
+      "form_has_line_12f": {
+        "authority": [
+          "f1040-2024",
+          "f1040-2025",
+          "f1040-2026",
+          "pl-119-21-70424"
+        ],
+        "by_year": {
+          "2024": false,
+          "2025": false,
+          "2026": true
+        }
+      }
     },
     "steps": [
-      {"name": "standard_side", "expr": "standard_deduction + (nonitemizer_charitable_deduction if form_has_line_12f else 0) + f4684_line15", "line": "Form 1040, line 12 (2026: lines 12e and 12f)", "authority": ["f1040-2024", "f1040-2025", "f1040-2026", "i1040gi-2026-12f"]},
-      {"name": "itemized", "expr": "schedule_a_total if schedule_a_from_lines else itemized_deductions", "line": "Schedule A, line 17 (2026: line 18)", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026"]},
-      {"name": "uses_itemized", "expr": "itemized > standard_side if deduction_method == 'auto' else deduction_method == 'itemize'"},
-      {"name": "deduction", "expr": "itemized if uses_itemized else standard_deduction + f4684_line15", "line": "Form 1040, line 12 (line 12e from 2025): a filer who does not itemize adds the net qualified disaster loss (Form 4684 line 15) to the standard deduction (2026: a separate deduction, also on line 12e)", "authority": ["i4684-2024-qualified", "i4684-2025-qualified", "i4684-2026-qualified", "i1040gi-2024-ndl", "i1040gi-2025-ndl", "i1040gi-2026-ndl"]},
-      {"name": "charitable_deduction_12f", "expr": "0 if uses_itemized else (nonitemizer_charitable_deduction if form_has_line_12f else 0)", "line": "Form 1040, line 12f (from 2026)", "authority": ["f1040-2024", "f1040-2025", "f1040-2026", "pl-119-21-70424", "i1040gi-2026-12f"], "note": "Only a filer who does not itemize; the 2024 and 2025 Forms 1040 have no such line"}
+      {
+        "name": "standard_side",
+        "expr": "standard_deduction + (nonitemizer_charitable_deduction if form_has_line_12f else 0) + f4684_line15",
+        "line": "Form 1040, line 12 (2026: lines 12e and 12f)",
+        "authority": [
+          "f1040-2024",
+          "f1040-2025",
+          "f1040-2026",
+          "i1040gi-2026-12f"
+        ]
+      },
+      {
+        "name": "itemized",
+        "expr": "schedule_a_total if schedule_a_from_lines else itemized_deductions",
+        "line": "Schedule A, line 17 (2026: line 18)",
+        "authority": [
+          "f1040sa-2024",
+          "f1040sa-2025",
+          "f1040sa-2026"
+        ]
+      },
+      {
+        "name": "uses_itemized",
+        "expr": "itemized > standard_side if deduction_method == 'auto' else deduction_method == 'itemize'"
+      },
+      {
+        "name": "deduction",
+        "expr": "itemized if uses_itemized else standard_deduction + f4684_line15",
+        "line": "Form 1040, line 12 (line 12e from 2025): a filer who does not itemize adds the net qualified disaster loss (Form 4684 line 15) to the standard deduction (2026: a separate deduction, also on line 12e)",
+        "authority": [
+          "i4684-2024-qualified",
+          "i4684-2025-qualified",
+          "i4684-2026-qualified",
+          "i1040gi-2024-ndl",
+          "i1040gi-2025-ndl",
+          "i1040gi-2026-ndl"
+        ]
+      },
+      {
+        "name": "charitable_deduction_12f",
+        "expr": "0 if uses_itemized else (nonitemizer_charitable_deduction if form_has_line_12f else 0)",
+        "line": "Form 1040, line 12f (from 2026)",
+        "authority": [
+          "f1040-2024",
+          "f1040-2025",
+          "f1040-2026",
+          "pl-119-21-70424",
+          "i1040gi-2026-12f"
+        ],
+        "note": "Only a filer who does not itemize; the 2024 and 2025 Forms 1040 have no such line"
+      }
     ],
-    "outputs": ["deduction", "uses_itemized", "charitable_deduction_12f"]
+    "outputs": [
+      "deduction",
+      "uses_itemized",
+      "charitable_deduction_12f"
+    ]
   },
   {
     "id": "fed.ind.line_13",
@@ -79,13 +337,38 @@
     "kind": "calculation",
     "title": "QBI deduction on Form 1040 line 13 (2025: line 13a; 2026: line 13b)",
     "jurisdiction": "US",
-    "years": [2024, 2026],
-    "authorities": ["f1040-2024", "f1040-2025", "f1040-2026"],
-    "forms": ["Form 1040, line 13 (2025: lines 13a and 13b; 2026: lines 13a and 13b)", "Schedule 1-A (Form 1040), from 2025"],
-    "steps": [
-      {"name": "qbi_deduction_line", "expr": "qbi_deduction if schedule_c_net_profit != 0 or k1_qbi != 0 or rental_qbi != 0 or supplied(qualified_reit_ptp_income, qbi_loss_carryforward, reit_ptp_loss_carryforward, qbi_other_business_deductions, qualified_business_income, qbi_deduction) else 0", "line": "Form 1040, line 13 (2025: line 13a; 2026: line 13b)", "authority": ["f1040-2024", "f1040-2025", "f1040-2026", "irc-199a", "f8995-2024", "f8995-2025", "f8995-2026"]}
+    "years": [
+      2024,
+      2026
     ],
-    "outputs": ["qbi_deduction_line"]
+    "authorities": [
+      "f1040-2024",
+      "f1040-2025",
+      "f1040-2026"
+    ],
+    "forms": [
+      "Form 1040, line 13 (2025: lines 13a and 13b; 2026: lines 13a and 13b)",
+      "Schedule 1-A (Form 1040), from 2025"
+    ],
+    "steps": [
+      {
+        "name": "qbi_deduction_line",
+        "expr": "qbi_deduction if schedule_c_net_profit != 0 or k1_qbi != 0 or rental_qbi != 0 or supplied(qualified_reit_ptp_income, qbi_loss_carryforward, reit_ptp_loss_carryforward, qbi_other_business_deductions, qualified_business_income, qbi_deduction) else 0",
+        "line": "Form 1040, line 13 (2025: line 13a; 2026: line 13b)",
+        "authority": [
+          "f1040-2024",
+          "f1040-2025",
+          "f1040-2026",
+          "irc-199a",
+          "f8995-2024",
+          "f8995-2025",
+          "f8995-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "qbi_deduction_line"
+    ]
   },
   {
     "id": "fed.ind.schedule_a_selection",
@@ -94,13 +377,28 @@
     "kind": "calculation",
     "title": "Whether Schedule A is computed from its lines or taken as a stated total",
     "jurisdiction": "US",
-    "years": [2024, 2026],
-    "authorities": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026"],
-    "forms": ["Schedule A (Form 1040)"],
-    "steps": [
-      {"name": "schedule_a_from_lines", "expr": "supplied(medical_dental_expenses, salt_income_or_sales_taxes, salt_real_estate_taxes, salt_personal_property_taxes, other_deductible_taxes, mortgage_interest_form_1098, mortgage_interest_not_on_1098, points_not_on_1098, mortgage_insurance_premiums, investment_interest, gifts_by_cash_or_check, gifts_other_than_cash, charitable_carryover, casualty_theft_losses, f4684_line14, other_itemized_deductions, mortgage_grandfathered_debt_average, mortgage_pre_2018_debt_average, mortgage_post_2017_debt_average, charity_qcc_farmer_100pct, charity_qcc_other, charity_cg_property_for_use_of, charity_other_for_use_of, charity_cg_property_non_50pct_org, charity_other_non_50pct_org, charity_cg_property_50pct_org_fmv, charity_noncash_50pct_org, charity_cash_50pct_org)", "note": "True when any Schedule A line fact was stated; Schedule A is then computed from its lines"}
+    "years": [
+      2024,
+      2026
     ],
-    "outputs": ["schedule_a_from_lines"]
+    "authorities": [
+      "f1040sa-2024",
+      "f1040sa-2025",
+      "f1040sa-2026"
+    ],
+    "forms": [
+      "Schedule A (Form 1040)"
+    ],
+    "steps": [
+      {
+        "name": "schedule_a_from_lines",
+        "expr": "supplied(medical_dental_expenses, salt_income_or_sales_taxes, salt_real_estate_taxes, salt_personal_property_taxes, other_deductible_taxes, mortgage_interest_form_1098, mortgage_interest_not_on_1098, points_not_on_1098, mortgage_insurance_premiums, investment_interest, gifts_by_cash_or_check, gifts_other_than_cash, charitable_carryover, casualty_theft_losses, f4684_line14, other_itemized_deductions, mortgage_grandfathered_debt_average, mortgage_pre_2018_debt_average, mortgage_post_2017_debt_average, charity_qcc_farmer_100pct, charity_qcc_other, charity_cg_property_for_use_of, charity_other_for_use_of, charity_cg_property_non_50pct_org, charity_other_non_50pct_org, charity_cg_property_50pct_org_fmv, charity_noncash_50pct_org, charity_cash_50pct_org)",
+        "note": "True when any Schedule A line fact was stated; Schedule A is then computed from its lines"
+      }
+    ],
+    "outputs": [
+      "schedule_a_from_lines"
+    ]
   },
   {
     "id": "fed.ind.deduction_before_overall_limit",
@@ -109,20 +407,63 @@
     "kind": "calculation",
     "title": "Standard or itemized deduction before the 2026 overall limitation, for the QBI deduction's taxable income (Form 8995 line 11)",
     "jurisdiction": "US",
-    "years": [2024, 2026],
-    "authorities": ["i8995-2024", "i8995-2025", "i8995-2026", "f1040-2024", "f1040-2025", "f1040-2026"],
-    "forms": ["Form 8995, line 11", "Form 8995-A, line 33"],
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "i8995-2024",
+      "i8995-2025",
+      "i8995-2026",
+      "f1040-2024",
+      "f1040-2025",
+      "f1040-2026"
+    ],
+    "forms": [
+      "Form 8995, line 11",
+      "Form 8995-A, line 33"
+    ],
     "notes": "The same choice as fed.ind.deduction, made with Schedule A before the 2026 overall limitation (line 11 subtracts Schedule A lines 4 through 17z, not line 18; the 2026 instructions say taxable income is figured without regard to section 68). For 2024 and 2025 it equals the deduction on line 12. If the overall limitation alone changes whether itemizing is better, guard fed.ind.guard.qbi_itemize_choice flags it.",
     "params": {
-      "form_has_line_12f": {"authority": ["f1040-2024", "f1040-2025", "f1040-2026", "pl-119-21-70424"], "by_year": {"2024": false, "2025": false, "2026": true}}
+      "form_has_line_12f": {
+        "authority": [
+          "f1040-2024",
+          "f1040-2025",
+          "f1040-2026",
+          "pl-119-21-70424"
+        ],
+        "by_year": {
+          "2024": false,
+          "2025": false,
+          "2026": true
+        }
+      }
     },
     "steps": [
-      {"name": "itemized_before_overall_limit", "expr": "schedule_a_before_overall_limit if schedule_a_from_lines else itemized_deductions", "line": "Schedule A, lines 4-17z (before line 18)"},
-      {"name": "standard_side_before_overall_limit", "expr": "standard_deduction + (nonitemizer_charitable_deduction if form_has_line_12f else 0) + f4684_line15", "line": "Form 1040, line 12e (2026: lines 12e and 12f)"},
-      {"name": "itemizes_before_overall_limit", "expr": "itemized_before_overall_limit > standard_side_before_overall_limit if deduction_method == 'auto' else deduction_method == 'itemize'"},
-      {"name": "deduction_before_overall_limit", "expr": "itemized_before_overall_limit if itemizes_before_overall_limit else standard_side_before_overall_limit", "line": "Form 8995, line 11: the amounts subtracted from Form 1040 line 11"}
+      {
+        "name": "itemized_before_overall_limit",
+        "expr": "schedule_a_before_overall_limit if schedule_a_from_lines else itemized_deductions",
+        "line": "Schedule A, lines 4-17z (before line 18)"
+      },
+      {
+        "name": "standard_side_before_overall_limit",
+        "expr": "standard_deduction + (nonitemizer_charitable_deduction if form_has_line_12f else 0) + f4684_line15",
+        "line": "Form 1040, line 12e (2026: lines 12e and 12f)"
+      },
+      {
+        "name": "itemizes_before_overall_limit",
+        "expr": "itemized_before_overall_limit > standard_side_before_overall_limit if deduction_method == 'auto' else deduction_method == 'itemize'"
+      },
+      {
+        "name": "deduction_before_overall_limit",
+        "expr": "itemized_before_overall_limit if itemizes_before_overall_limit else standard_side_before_overall_limit",
+        "line": "Form 8995, line 11: the amounts subtracted from Form 1040 line 11"
+      }
     ],
-    "outputs": ["deduction_before_overall_limit", "itemizes_before_overall_limit"]
+    "outputs": [
+      "deduction_before_overall_limit",
+      "itemizes_before_overall_limit"
+    ]
   },
   {
     "id": "fed.ind.schedule_1a_line",
@@ -131,16 +472,50 @@
     "kind": "calculation",
     "title": "Schedule 1-A deduction on Form 1040 (2025: line 13b; 2026: line 13a)",
     "jurisdiction": "US",
-    "years": [2024, 2026],
-    "authorities": ["f1040-2024", "f1040-2025", "f1040-2026"],
-    "forms": ["Schedule 1-A (Form 1040), from 2025"],
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1040-2024",
+      "f1040-2025",
+      "f1040-2026"
+    ],
+    "forms": [
+      "Schedule 1-A (Form 1040), from 2025"
+    ],
     "params": {
-      "form_has_schedule_1a_line": {"authority": ["f1040-2024", "f1040-2025", "f1040-2026"], "by_year": {"2024": false, "2025": true, "2026": true}}
+      "form_has_schedule_1a_line": {
+        "authority": [
+          "f1040-2024",
+          "f1040-2025",
+          "f1040-2026"
+        ],
+        "by_year": {
+          "2024": false,
+          "2025": true,
+          "2026": true
+        }
+      }
     },
     "steps": [
-      {"name": "schedule_1a_deduction_line", "expr": "schedule_1a_deductions if form_has_schedule_1a_line else 0", "line": "Form 1040, line 13b (2025) or line 13a (2026)", "authority": ["f1040-2024", "f1040-2025", "f1040s1a-2025", "f1040-2026", "f1040s1a-2026"], "note": "The 2024 Form 1040 has no Schedule 1-A line"}
+      {
+        "name": "schedule_1a_deduction_line",
+        "expr": "schedule_1a_deductions if form_has_schedule_1a_line else 0",
+        "line": "Form 1040, line 13b (2025) or line 13a (2026)",
+        "authority": [
+          "f1040-2024",
+          "f1040-2025",
+          "f1040s1a-2025",
+          "f1040-2026",
+          "f1040s1a-2026"
+        ],
+        "note": "The 2024 Form 1040 has no Schedule 1-A line"
+      }
     ],
-    "outputs": ["schedule_1a_deduction_line"]
+    "outputs": [
+      "schedule_1a_deduction_line"
+    ]
   },
   {
     "id": "fed.ind.qbi_form_8995",
@@ -149,53 +524,374 @@
     "kind": "calculation",
     "title": "Qualified business income deduction before the 2026 minimum: Form 8995, or Form 8995-A for one trade or business above the threshold",
     "jurisdiction": "US",
-    "years": [2024, 2026],
-    "authorities": ["f8995-2024", "f8995-2025", "f8995-2026", "f8995a-2024", "f8995a-2025", "f8995a-2026", "f8995aa-2024", "f8995aa-2025", "f8995aa-2026", "i8995-2024", "i8995-2025", "i8995-2026", "irc-199a", "pl-119-21-70105", "i8995-2024-rental", "i8995-2025-rental", "i8995-2026-rental"],
-    "forms": ["Form 8995", "Form 8995-A, Parts II-IV", "Schedule A (Form 8995-A), Part I"],
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f8995-2024",
+      "f8995-2025",
+      "f8995-2026",
+      "f8995a-2024",
+      "f8995a-2025",
+      "f8995a-2026",
+      "f8995aa-2024",
+      "f8995aa-2025",
+      "f8995aa-2026",
+      "i8995-2024",
+      "i8995-2025",
+      "i8995-2026",
+      "irc-199a",
+      "pl-119-21-70105",
+      "i8995-2024-rental",
+      "i8995-2025-rental",
+      "i8995-2026-rental"
+    ],
+    "forms": [
+      "Form 8995",
+      "Form 8995-A, Parts II-IV",
+      "Schedule A (Form 8995-A), Part I"
+    ],
     "notes": "QBI is figured for a sole proprietorship (Schedule C profit less the deductible part of self-employment tax and other deductions attributable to the business), partnership K-1s and Schedule E rentals that are a trade or business (the part included in taxable income), or stated directly as qualified_business_income. Above the threshold IronTax prepares Form 8995-A for one trade or business (or an aggregation) and abstains for several separate businesses, a patron of a cooperative, a loss carryforward that needs Schedule C (Form 8995-A) netting, or SSTB income from a PTP. The phase-in fraction is not rounded.",
     "inputs": {
-      "rental_qbi": {"type": "money", "default": 0, "assumption": "No rental real estate that is a trade or business for the QBI deduction", "description": "Schedule E Part I rentals that are a trade or business for the QBI deduction: line 21 income, or the loss allowed in taxable income (irontax.rentals)"},
-      "k1_qbi": {"type": "money", "default": 0, "assumption": "No qualified business income from partnerships (Schedule K-1 (Form 1065) box 20 code Z)", "description": "Qualified business income (loss) from the case's partnership K-1s, box 20 code Z statements, before the deductions attributable to it that are on the partner's return (the deductible part of self-employment tax)"},
-      "qbi_other_business_deductions": {"type": "money", "description": "Deductions attributable to the business that are not on Schedule C: the self-employed health insurance deduction, retirement plan contributions other than the Schedule 1 line 16 deduction IronTax computes, and (from 2025) any qualified tips deduction for tips earned in the business (instructions for Form 8995, Determining your qualified business income)", "default": 0, "assumption": "No self-employed health insurance, retirement contributions or tips deduction attributable to the business"},
-      "qualified_reit_ptp_income": {"type": "money", "description": "Form 8995 line 6 / 8995-A line 28: qualified REIT dividends (Form 1099-DIV box 5) and qualified PTP income or (loss)", "default": 0, "assumption": "No qualified REIT dividends or PTP income"},
-      "qbi_loss_carryforward": {"type": "money", "description": "Form 8995 line 3, as a positive amount: qualified business net loss carried forward from the prior year", "default": 0, "assumption": "No qualified business loss carried forward"},
-      "reit_ptp_loss_carryforward": {"type": "money", "description": "Form 8995 line 7, as a positive amount: qualified REIT dividends and PTP loss carried forward", "default": 0, "assumption": "No REIT/PTP loss carried forward"},
-      "qbi_is_sstb": {"type": "bool", "description": "The trade or business is a specified service trade or business (health, law, accounting, consulting, financial services, performing arts, athletics, brokerage, or one whose principal asset is the reputation or skill of its owners or employees). Asked only above the threshold"},
-      "qbi_w2_wages": {"type": "money", "description": "Form 8995-A line 4: W-2 wages paid by the trade or business. Asked only above the threshold"},
-      "qbi_ubia": {"type": "money", "description": "Form 8995-A line 7: unadjusted basis immediately after acquisition of qualified property. Asked only above the threshold"},
-      "qbi_multiple_businesses": {"type": "bool", "description": "More than one trade or business not aggregated under Regulations section 1.199A-4", "default": false, "assumption": "One trade or business, or businesses aggregated under Regulations section 1.199A-4"},
-      "qbi_cooperative_patron": {"type": "bool", "description": "A patron of an agricultural or horticultural cooperative (Schedule D, Form 8995-A)", "default": false, "assumption": "Not a patron of an agricultural or horticultural cooperative"},
-      "ptp_income_from_sstb": {"type": "bool", "description": "Qualified PTP income comes from a specified service trade or business (Schedule A, Form 8995-A, Part II)", "default": false, "assumption": "No PTP income from a specified service trade or business"}
+      "rental_qbi": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No rental real estate that is a trade or business for the QBI deduction",
+        "description": "Schedule E Part I rentals that are a trade or business for the QBI deduction: line 21 income, or the loss allowed in taxable income (irontax.rentals)"
+      },
+      "k1_qbi": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified business income from partnerships (Schedule K-1 (Form 1065) box 20 code Z)",
+        "description": "Qualified business income (loss) from the case's partnership K-1s, box 20 code Z statements, before the deductions attributable to it that are on the partner's return (the deductible part of self-employment tax)"
+      },
+      "qbi_other_business_deductions": {
+        "type": "money",
+        "description": "Deductions attributable to the business that are not on Schedule C: the self-employed health insurance deduction, retirement plan contributions other than the Schedule 1 line 16 deduction IronTax computes, and (from 2025) any qualified tips deduction for tips earned in the business (instructions for Form 8995, Determining your qualified business income)",
+        "default": 0,
+        "assumption": "No self-employed health insurance, retirement contributions or tips deduction attributable to the business"
+      },
+      "qualified_reit_ptp_income": {
+        "type": "money",
+        "description": "Form 8995 line 6 / 8995-A line 28: qualified REIT dividends (Form 1099-DIV box 5) and qualified PTP income or (loss)",
+        "default": 0,
+        "assumption": "No qualified REIT dividends or PTP income"
+      },
+      "qbi_loss_carryforward": {
+        "type": "money",
+        "description": "Form 8995 line 3, as a positive amount: qualified business net loss carried forward from the prior year",
+        "default": 0,
+        "assumption": "No qualified business loss carried forward"
+      },
+      "reit_ptp_loss_carryforward": {
+        "type": "money",
+        "description": "Form 8995 line 7, as a positive amount: qualified REIT dividends and PTP loss carried forward",
+        "default": 0,
+        "assumption": "No REIT/PTP loss carried forward"
+      },
+      "qbi_is_sstb": {
+        "type": "bool",
+        "description": "The trade or business is a specified service trade or business (health, law, accounting, consulting, financial services, performing arts, athletics, brokerage, or one whose principal asset is the reputation or skill of its owners or employees). Asked only above the threshold"
+      },
+      "qbi_w2_wages": {
+        "type": "money",
+        "description": "Form 8995-A line 4: W-2 wages paid by the trade or business. Asked only above the threshold"
+      },
+      "qbi_ubia": {
+        "type": "money",
+        "description": "Form 8995-A line 7: unadjusted basis immediately after acquisition of qualified property. Asked only above the threshold"
+      },
+      "qbi_multiple_businesses": {
+        "type": "bool",
+        "description": "More than one trade or business not aggregated under Regulations section 1.199A-4",
+        "default": false,
+        "assumption": "One trade or business, or businesses aggregated under Regulations section 1.199A-4"
+      },
+      "qbi_cooperative_patron": {
+        "type": "bool",
+        "description": "A patron of an agricultural or horticultural cooperative (Schedule D, Form 8995-A)",
+        "default": false,
+        "assumption": "Not a patron of an agricultural or horticultural cooperative"
+      },
+      "ptp_income_from_sstb": {
+        "type": "bool",
+        "description": "Qualified PTP income comes from a specified service trade or business (Schedule A, Form 8995-A, Part II)",
+        "default": false,
+        "assumption": "No PTP income from a specified service trade or business"
+      }
     },
     "params": {
-      "qbi_threshold": {"authority": ["f8995-2024", "f8995-2025", "f8995-2026", "f8995a-2024", "f8995a-2025", "f8995a-2026"], "by_year": {"2024": {"mfj": 383900, "mfs": 191950, "other": 191950}, "2025": {"mfj": 394600, "mfs": 197300, "other": 197300}, "2026": {"mfj": 403500, "mfs": 201775, "other": 201750}}},
-      "qbi_phase_in_range": {"authority": ["f8995a-2024", "f8995a-2025", "f8995a-2026", "f8995aa-2024", "f8995aa-2025", "f8995aa-2026", "pl-119-21-70105"], "by_year": {"2024": {"mfj": 100000, "other": 50000}, "2025": {"mfj": 100000, "other": 50000}, "2026": {"mfj": 150000, "other": 75000}}}
+      "qbi_threshold": {
+        "authority": [
+          "f8995-2024",
+          "f8995-2025",
+          "f8995-2026",
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "mfj": 383900,
+            "mfs": 191950,
+            "other": 191950
+          },
+          "2025": {
+            "mfj": 394600,
+            "mfs": 197300,
+            "other": 197300
+          },
+          "2026": {
+            "mfj": 403500,
+            "mfs": 201775,
+            "other": 201750
+          }
+        }
+      },
+      "qbi_phase_in_range": {
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026",
+          "pl-119-21-70105"
+        ],
+        "by_year": {
+          "2024": {
+            "mfj": 100000,
+            "other": 50000
+          },
+          "2025": {
+            "mfj": 100000,
+            "other": 50000
+          },
+          "2026": {
+            "mfj": 150000,
+            "other": 75000
+          }
+        }
+      }
     },
     "steps": [
-      {"name": "qualified_business_income", "expr": "schedule_c_net_profit + k1_qbi + rental_qbi - se_tax_deduction - self_employed_plan_deduction - qbi_other_business_deductions", "line": "Form 8995, lines 1-2 (Form 8995-A, line 2): Schedule C and the partnerships' Schedule K-1 box 20 code Z QBI", "authority": ["i8995-2024", "i8995-2025", "i8995-2026", "i1065sk1-2024", "i1065sk1-2025", "i1065sk1-2026"]},
-      {"name": "qbi_taxable_income", "expr": "agi - deduction_before_overall_limit - schedule_1a_deduction_line", "line": "Form 8995, line 11 (Form 8995-A, line 33)", "authority": ["i8995-2024", "i8995-2025", "i8995-2026"]},
-      {"name": "qbi_threshold_amount", "expr": "qbi_threshold['mfj' if filing_status == 'mfj' else ('mfs' if filing_status == 'mfs' else 'other')]"},
-      {"name": "qbi_above_threshold", "expr": "qbi_taxable_income > qbi_threshold_amount", "line": "Form 8995 or Form 8995-A"},
-      {"name": "qbi_phase_fraction", "expr": "min(1, max(0, (qbi_taxable_income - qbi_threshold_amount) / qbi_phase_in_range['mfj' if filing_status == 'mfj' else 'other']))", "line": "Form 8995-A, lines 20-24; Schedule A, lines 5-9"},
-      {"name": "qbi_line4", "expr": "max(0, qualified_business_income - qbi_loss_carryforward)", "line": "Form 8995, lines 2-4", "authority": ["f8995-2024", "f8995-2025", "f8995-2026"]},
-      {"name": "qbi_8995a_applies", "expr": "unsupported('Form 8995-A Schedule D (patrons of agricultural or horticultural cooperatives) is not implemented') if qbi_cooperative_patron else (unsupported('Form 8995-A for more than one trade or business is not implemented; state the QBI deduction from a prepared Form 8995-A') if qbi_multiple_businesses else (unsupported('A qualified business loss carryforward above the threshold needs Schedule C (Form 8995-A) loss netting, which is not implemented') if qbi_loss_carryforward > 0 else (unsupported('PTP income from a specified service trade or business (Schedule A, Form 8995-A, Part II) is not implemented') if ptp_income_from_sstb and qualified_reit_ptp_income != 0 else True)))", "line": "Form 8995-A: when IronTax can prepare it", "authority": ["f8995a-2024", "f8995a-2025", "f8995a-2026"]},
-      {"name": "qbi_applicable_percentage", "expr": "1 - qbi_phase_fraction if qbi_is_sstb else 1", "line": "Schedule A (Form 8995-A), line 10", "authority": ["f8995aa-2024", "f8995aa-2025", "f8995aa-2026"]},
-      {"name": "qbi_a_line2", "expr": "0 if qualified_business_income <= 0 else round_cents(qualified_business_income * qbi_applicable_percentage)", "line": "Form 8995-A, line 2 (Schedule A, line 11)", "authority": ["f8995a-2024", "f8995a-2025", "f8995a-2026", "f8995aa-2024", "f8995aa-2025", "f8995aa-2026"]},
-      {"name": "qbi_a_line3", "expr": "round_cents(qbi_a_line2 * 0.20)", "line": "Form 8995-A, line 3", "authority": ["f8995a-2024", "f8995a-2025", "f8995a-2026"]},
-      {"name": "qbi_a_w2_wages", "expr": "round_cents(qbi_w2_wages * qbi_applicable_percentage)", "line": "Form 8995-A, line 4 (Schedule A, line 12)", "authority": ["f8995a-2024", "f8995a-2025", "f8995a-2026", "f8995aa-2024", "f8995aa-2025", "f8995aa-2026"]},
-      {"name": "qbi_a_ubia", "expr": "round_cents(qbi_ubia * qbi_applicable_percentage)", "line": "Form 8995-A, line 7 (Schedule A, line 13)", "authority": ["f8995a-2024", "f8995a-2025", "f8995a-2026", "f8995aa-2024", "f8995aa-2025", "f8995aa-2026"]},
-      {"name": "qbi_a_line10", "expr": "round_cents(max(qbi_a_w2_wages * 0.50, qbi_a_w2_wages * 0.25 + qbi_a_ubia * 0.025))", "line": "Form 8995-A, lines 4-10 (Schedule A, lines 12-13)", "authority": ["f8995a-2024", "f8995a-2025", "f8995a-2026", "f8995aa-2024", "f8995aa-2025", "f8995aa-2026"]},
-      {"name": "qbi_a_line12", "expr": "round_cents(qbi_a_line3 - (qbi_a_line3 - qbi_a_line10) * qbi_phase_fraction) if qbi_phase_fraction < 1 and qbi_a_line10 < qbi_a_line3 else 0", "line": "Form 8995-A, lines 12 and 17-26 (Part III)", "authority": ["f8995a-2024", "f8995a-2025", "f8995a-2026"]},
-      {"name": "qbi_a_line15", "expr": "0 if qbi_a_line2 <= 0 else max(min(qbi_a_line3, qbi_a_line10), qbi_a_line12)", "line": "Form 8995-A, lines 11-16", "authority": ["f8995a-2024", "f8995a-2025", "f8995a-2026"]},
-      {"name": "qbi_component", "expr": "(qbi_a_line15 if qbi_8995a_applies else 0) if qbi_above_threshold else round_cents(qbi_line4 * 0.20)", "line": "Form 8995, line 5; Form 8995-A, line 27"},
-      {"name": "qbi_reit_ptp_component", "expr": "round_cents(max(0, qualified_reit_ptp_income - reit_ptp_loss_carryforward) * 0.20)", "line": "Form 8995, lines 6-9; Form 8995-A, lines 28-31"},
-      {"name": "qbi_net_capital_gain", "expr": "qualified_dividends_line3a + (0 if capital_gain_line7 <= 0 else max(0, min(long_term_gain_line15, capital_gain_line7)))", "line": "Form 8995, line 12; Form 8995-A, line 34", "authority": ["i8995-2024", "i8995-2025", "i8995-2026"]},
-      {"name": "qbi_before_minimum", "expr": "min(qbi_component + qbi_reit_ptp_component, round_cents(max(0, qbi_taxable_income - qbi_net_capital_gain) * 0.20))", "line": "Form 8995, lines 10-15; Form 8995-A, lines 32-37"},
-      {"name": "qbi_taken_into_account", "expr": "round_cents(qualified_business_income * qbi_applicable_percentage) if qbi_above_threshold else qualified_business_income", "line": "Qualified business income taken into account on the form (Schedule A (Form 8995-A), line 11, above the threshold)", "authority": ["f8995aa-2024", "f8995aa-2025", "f8995aa-2026", "i8995-2026"]},
-      {"name": "qbi_loss_carryforward_next_year", "expr": "max(0, qbi_loss_carryforward - ((qualified_business_income * qbi_applicable_percentage) if qbi_above_threshold and qualified_business_income < 0 else qualified_business_income))", "line": "Form 8995, line 16 (2026: line 18), as a positive amount; above the threshold a specified service business loss counts only at its applicable percentage (Schedule A, line 11)", "authority": ["f8995-2024", "f8995-2025", "f8995-2026"]},
-      {"name": "reit_ptp_loss_carryforward_next_year", "expr": "max(0, reit_ptp_loss_carryforward - qualified_reit_ptp_income)", "line": "Form 8995, line 17 (2026: line 19); Form 8995-A, line 40", "authority": ["f8995-2024", "f8995-2025", "f8995-2026", "f8995a-2024", "f8995a-2025", "f8995a-2026"]}
+      {
+        "name": "qualified_business_income",
+        "expr": "schedule_c_net_profit + k1_qbi + rental_qbi - se_tax_deduction - self_employed_plan_deduction - qbi_other_business_deductions",
+        "line": "Form 8995, lines 1-2 (Form 8995-A, line 2): Schedule C and the partnerships' Schedule K-1 box 20 code Z QBI",
+        "authority": [
+          "i8995-2024",
+          "i8995-2025",
+          "i8995-2026",
+          "i1065sk1-2024",
+          "i1065sk1-2025",
+          "i1065sk1-2026"
+        ]
+      },
+      {
+        "name": "qbi_taxable_income",
+        "expr": "agi - deduction_before_overall_limit - schedule_1a_deduction_line",
+        "line": "Form 8995, line 11 (Form 8995-A, line 33)",
+        "authority": [
+          "i8995-2024",
+          "i8995-2025",
+          "i8995-2026"
+        ]
+      },
+      {
+        "name": "qbi_threshold_amount",
+        "expr": "qbi_threshold['mfj' if filing_status == 'mfj' else ('mfs' if filing_status == 'mfs' else 'other')]"
+      },
+      {
+        "name": "qbi_above_threshold",
+        "expr": "qbi_taxable_income > qbi_threshold_amount",
+        "line": "Form 8995 or Form 8995-A"
+      },
+      {
+        "name": "qbi_phase_fraction",
+        "expr": "min(1, max(0, (qbi_taxable_income - qbi_threshold_amount) / qbi_phase_in_range['mfj' if filing_status == 'mfj' else 'other']))",
+        "line": "Form 8995-A, lines 20-24; Schedule A, lines 5-9"
+      },
+      {
+        "name": "qbi_line4",
+        "expr": "max(0, qualified_business_income - qbi_loss_carryforward)",
+        "line": "Form 8995, lines 2-4",
+        "authority": [
+          "f8995-2024",
+          "f8995-2025",
+          "f8995-2026"
+        ]
+      },
+      {
+        "name": "qbi_8995a_applies",
+        "expr": "unsupported('Form 8995-A Schedule D (patrons of agricultural or horticultural cooperatives) is not implemented') if qbi_cooperative_patron else (unsupported('Form 8995-A for more than one trade or business is not implemented; state the QBI deduction from a prepared Form 8995-A') if qbi_multiple_businesses else (unsupported('A qualified business loss carryforward above the threshold needs Schedule C (Form 8995-A) loss netting, which is not implemented') if qbi_loss_carryforward > 0 else (unsupported('PTP income from a specified service trade or business (Schedule A, Form 8995-A, Part II) is not implemented') if ptp_income_from_sstb and qualified_reit_ptp_income != 0 else True)))",
+        "line": "Form 8995-A: when IronTax can prepare it",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026"
+        ]
+      },
+      {
+        "name": "qbi_applicable_percentage",
+        "expr": "1 - qbi_phase_fraction if qbi_is_sstb else 1",
+        "line": "Schedule A (Form 8995-A), line 10",
+        "authority": [
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
+        "name": "qbi_a_line2",
+        "expr": "0 if qualified_business_income <= 0 else round_cents(qualified_business_income * qbi_applicable_percentage)",
+        "line": "Form 8995-A, line 2 (Schedule A, line 11)",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
+        "name": "qbi_a_line3",
+        "expr": "round_cents(qbi_a_line2 * 0.20)",
+        "line": "Form 8995-A, line 3",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026"
+        ]
+      },
+      {
+        "name": "qbi_a_w2_wages",
+        "expr": "round_cents(qbi_w2_wages * qbi_applicable_percentage)",
+        "line": "Form 8995-A, line 4 (Schedule A, line 12)",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
+        "name": "qbi_a_ubia",
+        "expr": "round_cents(qbi_ubia * qbi_applicable_percentage)",
+        "line": "Form 8995-A, line 7 (Schedule A, line 13)",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
+        "name": "qbi_a_line10",
+        "expr": "round_cents(max(qbi_a_w2_wages * 0.50, qbi_a_w2_wages * 0.25 + qbi_a_ubia * 0.025))",
+        "line": "Form 8995-A, lines 4-10 (Schedule A, lines 12-13)",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
+        "name": "qbi_a_line12",
+        "expr": "round_cents(qbi_a_line3 - (qbi_a_line3 - qbi_a_line10) * qbi_phase_fraction) if qbi_phase_fraction < 1 and qbi_a_line10 < qbi_a_line3 else 0",
+        "line": "Form 8995-A, lines 12 and 17-26 (Part III)",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026"
+        ]
+      },
+      {
+        "name": "qbi_a_line15",
+        "expr": "0 if qbi_a_line2 <= 0 else max(min(qbi_a_line3, qbi_a_line10), qbi_a_line12)",
+        "line": "Form 8995-A, lines 11-16",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026"
+        ]
+      },
+      {
+        "name": "qbi_component",
+        "expr": "(qbi_a_line15 if qbi_8995a_applies else 0) if qbi_above_threshold else round_cents(qbi_line4 * 0.20)",
+        "line": "Form 8995, line 5; Form 8995-A, line 27"
+      },
+      {
+        "name": "qbi_reit_ptp_component",
+        "expr": "round_cents(max(0, qualified_reit_ptp_income - reit_ptp_loss_carryforward) * 0.20)",
+        "line": "Form 8995, lines 6-9; Form 8995-A, lines 28-31"
+      },
+      {
+        "name": "qbi_net_capital_gain",
+        "expr": "qualified_dividends_line3a + (0 if capital_gain_line7 <= 0 else max(0, min(long_term_gain_line15, capital_gain_line7)))",
+        "line": "Form 8995, line 12; Form 8995-A, line 34",
+        "authority": [
+          "i8995-2024",
+          "i8995-2025",
+          "i8995-2026"
+        ]
+      },
+      {
+        "name": "qbi_before_minimum",
+        "expr": "min(qbi_component + qbi_reit_ptp_component, round_cents(max(0, qbi_taxable_income - qbi_net_capital_gain) * 0.20))",
+        "line": "Form 8995, lines 10-15; Form 8995-A, lines 32-37"
+      },
+      {
+        "name": "qbi_taken_into_account",
+        "expr": "round_cents(qualified_business_income * qbi_applicable_percentage) if qbi_above_threshold else qualified_business_income",
+        "line": "Qualified business income taken into account on the form (Schedule A (Form 8995-A), line 11, above the threshold)",
+        "authority": [
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026",
+          "i8995-2026"
+        ]
+      },
+      {
+        "name": "qbi_loss_carryforward_next_year",
+        "expr": "max(0, qbi_loss_carryforward - ((qualified_business_income * qbi_applicable_percentage) if qbi_above_threshold and qualified_business_income < 0 else qualified_business_income))",
+        "line": "Form 8995, line 16 (2026: line 18), as a positive amount; above the threshold a specified service business loss counts only at its applicable percentage (Schedule A, line 11)",
+        "authority": [
+          "f8995-2024",
+          "f8995-2025",
+          "f8995-2026"
+        ]
+      },
+      {
+        "name": "reit_ptp_loss_carryforward_next_year",
+        "expr": "max(0, reit_ptp_loss_carryforward - qualified_reit_ptp_income)",
+        "line": "Form 8995, line 17 (2026: line 19); Form 8995-A, line 40",
+        "authority": [
+          "f8995-2024",
+          "f8995-2025",
+          "f8995-2026",
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026"
+        ]
+      }
     ],
-    "outputs": ["qbi_before_minimum", "qualified_business_income", "qbi_taken_into_account", "qbi_loss_carryforward_next_year", "reit_ptp_loss_carryforward_next_year"]
+    "outputs": [
+      "qbi_before_minimum",
+      "qualified_business_income",
+      "qbi_taken_into_account",
+      "qbi_loss_carryforward_next_year",
+      "reit_ptp_loss_carryforward_next_year"
+    ]
   },
   {
     "id": "fed.ind.qbi_minimum_deduction",
@@ -204,20 +900,56 @@
     "kind": "calculation",
     "title": "Minimum QBI deduction for active qualified business income (from 2026)",
     "jurisdiction": "US",
-    "years": [2026, 2026],
-    "authorities": ["f8995-2026", "i8995-2026", "pl-119-21-70105"],
-    "forms": ["Form 8995, line 16 (2026)", "Form 8995-A, line 40 (2026)"],
+    "years": [
+      2026,
+      2026
+    ],
+    "authorities": [
+      "f8995-2026",
+      "i8995-2026",
+      "pl-119-21-70105"
+    ],
+    "forms": [
+      "Form 8995, line 16 (2026)",
+      "Form 8995-A, line 40 (2026)"
+    ],
     "inputs": {
-      "qbi_material_participation": {"type": "bool", "description": "The taxpayer materially participates (IRC 469(h)) in the trade or business, so its QBI is active qualified business income. Asked only when the minimum deduction could apply"}
+      "qbi_material_participation": {
+        "type": "bool",
+        "description": "The taxpayer materially participates (IRC 469(h)) in the trade or business, so its QBI is active qualified business income. Asked only when the minimum deduction could apply"
+      }
     },
     "params": {
-      "qbi_minimum_amount": {"authority": ["i8995-2026", "pl-119-21-70105"], "by_year": {"2026": 400}},
-      "qbi_minimum_active_income": {"authority": ["i8995-2026", "pl-119-21-70105"], "by_year": {"2026": 1000}}
+      "qbi_minimum_amount": {
+        "authority": [
+          "i8995-2026",
+          "pl-119-21-70105"
+        ],
+        "by_year": {
+          "2026": 400
+        }
+      },
+      "qbi_minimum_active_income": {
+        "authority": [
+          "i8995-2026",
+          "pl-119-21-70105"
+        ],
+        "by_year": {
+          "2026": 1000
+        }
+      }
     },
     "steps": [
-      {"name": "qbi_with_minimum", "expr": "qbi_minimum_amount if qbi_before_minimum < qbi_minimum_amount and qbi_taken_into_account >= qbi_minimum_active_income and qbi_material_participation else qbi_before_minimum", "line": "Form 8995, lines 16-17 (2026)", "note": "Active qualified business income is the QBI taken into account on the form, so a specified service business above the threshold counts only at its applicable percentage"}
+      {
+        "name": "qbi_with_minimum",
+        "expr": "qbi_minimum_amount if qbi_before_minimum < qbi_minimum_amount and qbi_taken_into_account >= qbi_minimum_active_income and qbi_material_participation else qbi_before_minimum",
+        "line": "Form 8995, lines 16-17 (2026)",
+        "note": "Active qualified business income is the QBI taken into account on the form, so a specified service business above the threshold counts only at its applicable percentage"
+      }
     ],
-    "outputs": ["qbi_with_minimum"]
+    "outputs": [
+      "qbi_with_minimum"
+    ]
   },
   {
     "id": "fed.ind.qbi_deduction",
@@ -226,17 +958,50 @@
     "kind": "calculation",
     "title": "Qualified business income deduction (Form 8995 line 15 / 17, Form 8995-A line 39 / 41)",
     "jurisdiction": "US",
-    "years": [2024, 2026],
-    "authorities": ["f8995-2024", "f8995-2025", "f8995-2026", "f8995a-2024", "f8995a-2025", "f8995a-2026", "irc-199a", "pl-119-21-70105"],
-    "forms": ["Form 8995", "Form 8995-A"],
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f8995-2024",
+      "f8995-2025",
+      "f8995-2026",
+      "f8995a-2024",
+      "f8995a-2025",
+      "f8995a-2026",
+      "irc-199a",
+      "pl-119-21-70105"
+    ],
+    "forms": [
+      "Form 8995",
+      "Form 8995-A"
+    ],
     "notes": "A QBI deduction stated as a fact (from a prepared Form 8995 or 8995-A) is used as given.",
     "params": {
-      "qbi_has_minimum": {"authority": ["f8995-2024", "f8995-2025", "f8995-2026", "pl-119-21-70105"], "by_year": {"2024": false, "2025": false, "2026": true}}
+      "qbi_has_minimum": {
+        "authority": [
+          "f8995-2024",
+          "f8995-2025",
+          "f8995-2026",
+          "pl-119-21-70105"
+        ],
+        "by_year": {
+          "2024": false,
+          "2025": false,
+          "2026": true
+        }
+      }
     },
     "steps": [
-      {"name": "qbi_deduction", "expr": "qbi_with_minimum if qbi_has_minimum else qbi_before_minimum", "line": "Form 8995, line 15 (2026: line 17)"}
+      {
+        "name": "qbi_deduction",
+        "expr": "qbi_with_minimum if qbi_has_minimum else qbi_before_minimum",
+        "line": "Form 8995, line 15 (2026: line 17)"
+      }
     ],
-    "outputs": ["qbi_deduction"]
+    "outputs": [
+      "qbi_deduction"
+    ]
   },
   {
     "id": "fed.ind.taxable_income",
@@ -245,14 +1010,35 @@
     "kind": "calculation",
     "title": "Taxable income (Form 1040 line 15)",
     "jurisdiction": "US",
-    "years": [2024, 2026],
-    "authorities": ["f1040-2024", "f1040-2025", "f1040-2026"],
-    "forms": ["Form 1040, line 15"],
-    "steps": [
-      {"name": "taxable_income_before_floor", "expr": "agi - deduction - charitable_deduction_12f - qbi_deduction_line - schedule_1a_deduction_line", "line": "Form 1040, line 15, before it is limited to zero", "note": "Negative when deductions exceed income; the Capital Loss Carryover Worksheet uses this amount"},
-      {"name": "taxable_income", "expr": "max(0, taxable_income_before_floor)", "line": "Form 1040, line 15"}
+    "years": [
+      2024,
+      2026
     ],
-    "outputs": ["taxable_income", "taxable_income_before_floor"]
+    "authorities": [
+      "f1040-2024",
+      "f1040-2025",
+      "f1040-2026"
+    ],
+    "forms": [
+      "Form 1040, line 15"
+    ],
+    "steps": [
+      {
+        "name": "taxable_income_before_floor",
+        "expr": "agi - deduction - charitable_deduction_12f - qbi_deduction_line - schedule_1a_deduction_line",
+        "line": "Form 1040, line 15, before it is limited to zero",
+        "note": "Negative when deductions exceed income; the Capital Loss Carryover Worksheet uses this amount"
+      },
+      {
+        "name": "taxable_income",
+        "expr": "max(0, taxable_income_before_floor)",
+        "line": "Form 1040, line 15"
+      }
+    ],
+    "outputs": [
+      "taxable_income",
+      "taxable_income_before_floor"
+    ]
   },
   {
     "id": "fed.ind.charitable_nonitemizer",
@@ -261,78 +1047,399 @@
     "kind": "calculation",
     "title": "Charitable contribution deduction for non-itemizers (Form 1040 line 12f)",
     "jurisdiction": "US",
-    "years": [2026, 2026],
-    "authorities": ["pl-119-21-70424", "i1040gi-2026-12f", "f1040-2026"],
-    "forms": ["Form 1040, line 12f"],
-    "documentation": ["Records of each cash contribution and the organization it was made to (see the line 12f instructions and Pub. 526)"],
+    "years": [
+      2026,
+      2026
+    ],
+    "authorities": [
+      "pl-119-21-70424",
+      "i1040gi-2026-12f",
+      "f1040-2026"
+    ],
+    "forms": [
+      "Form 1040, line 12f"
+    ],
+    "documentation": [
+      "Records of each cash contribution and the organization it was made to (see the line 12f instructions and Pub. 526)"
+    ],
     "notes": "The cap is applied; which contributions qualify is the preparer's determination: cash only, to organizations that are religious, charitable, educational, scientific or literary in purpose, not to a section 509(a)(3) supporting organization or a donor-advised fund, and not carried forward from earlier years. Whether the filer itemizes is decided in fed.ind.deduction.",
     "inputs": {
-      "nonitemizer_cash_contributions": {"type": "money", "default": 0, "assumption": "No cash charitable contributions for the line 12f deduction", "description": "Cash contributions made in the tax year that qualify for the line 12f deduction (see the line 12f instructions), by you or your spouse on a joint return"}
+      "nonitemizer_cash_contributions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No cash charitable contributions for the line 12f deduction",
+        "description": "Cash contributions made in the tax year that qualify for the line 12f deduction (see the line 12f instructions), by you or your spouse on a joint return"
+      }
     },
     "params": {
-      "nonitemizer_charitable_cap": {"authority": ["pl-119-21-70424", "i1040gi-2026-12f"], "by_year": {"2026": {"mfj": 2000, "other": 1000}}}
+      "nonitemizer_charitable_cap": {
+        "authority": [
+          "pl-119-21-70424",
+          "i1040gi-2026-12f"
+        ],
+        "by_year": {
+          "2026": {
+            "mfj": 2000,
+            "other": 1000
+          }
+        }
+      }
     },
     "steps": [
-      {"name": "nonitemizer_charitable_deduction", "expr": "min(nonitemizer_cash_contributions, nonitemizer_charitable_cap['mfj' if filing_status == 'mfj' else 'other'])", "line": "Form 1040, line 12f"}
+      {
+        "name": "nonitemizer_charitable_deduction",
+        "expr": "min(nonitemizer_cash_contributions, nonitemizer_charitable_cap['mfj' if filing_status == 'mfj' else 'other'])",
+        "line": "Form 1040, line 12f"
+      }
     ],
-    "outputs": ["nonitemizer_charitable_deduction"]
+    "outputs": [
+      "nonitemizer_charitable_deduction"
+    ]
   },
   {
     "id": "fed.ind.schedule_a",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule A itemized deductions computed from its lines (before the 2026 overall limitation)",
     "jurisdiction": "US",
-    "years": [2024, 2026],
-    "authorities": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026"],
-    "forms": ["Schedule A (Form 1040)"],
-    "documentation": ["Receipts and statements for each Schedule A amount: medical bills, state and local tax payments, Forms 1098, Form 4952, charitable acknowledgments (Form 8283 for noncash gifts over $500), Form 4684"],
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1040sa-2024",
+      "f1040sa-2025",
+      "f1040sa-2026"
+    ],
+    "forms": [
+      "Schedule A (Form 1040)"
+    ],
+    "documentation": [
+      "Receipts and statements for each Schedule A amount: medical bills, state and local tax payments, Forms 1098, Form 4952, charitable acknowledgments (Form 8283 for noncash gifts over $500), Form 4684"
+    ],
     "notes": "Used when any Schedule A line fact is stated (see fed.ind.deduction). Computed: the 7.5% medical floor, the SALT limit with the 2025-2026 MAGI phasedown worksheet, the 2026 mortgage insurance premiums worksheet, the 2026 0.5% charitable floor and the 2026 overall limitation (Itemized Deduction Worksheet). Taken as entered: home mortgage interest and points, investment interest (Form 4952), the casualty and theft loss (Form 4684 line 18) and other itemized deductions. For 2024 and 2025 the Pub. 936 Table 1 limit runs when the average mortgage balances are stated, and Pub. 526 Worksheet 2 runs when contributions are stated by its categories; otherwise, and for 2026, guards flag the limits. The 2026 lines follow the IRS early-release draft (TODO 12.19). The 2025-2026 SALT phasedown, the 2026 line 8d worksheet and the 2026 overall limitation are separate rules (fed.ind.schedule_a_salt_phasedown, fed.ind.schedule_a_mip, fed.ind.schedule_a_overall_limit) because they exist only in those years.",
     "inputs": {
-      "medical_dental_expenses": {"type": "money", "default": 0, "assumption": "No medical and dental expenses", "description": "Schedule A line 1: medical and dental expenses paid, not reimbursed or paid by others"},
-      "salt_income_or_sales_taxes": {"type": "money", "default": 0, "assumption": "No state and local income or general sales taxes", "description": "Schedule A line 5a: state and local income taxes, or general sales taxes if elected instead (not both)"},
-      "salt_real_estate_taxes": {"type": "money", "default": 0, "assumption": "No state and local real estate taxes", "description": "Schedule A line 5b: state and local real estate taxes"},
-      "salt_personal_property_taxes": {"type": "money", "default": 0, "assumption": "No state and local personal property taxes", "description": "Schedule A line 5c: state and local personal property taxes"},
-      "other_deductible_taxes": {"type": "money", "default": 0, "assumption": "No other deductible taxes (Schedule A line 6)", "description": "Schedule A line 6: other taxes, such as income taxes paid to a foreign country"},
-      "mortgage_interest_form_1098": {"type": "money", "default": 0, "assumption": "No home mortgage interest or points reported on Form 1098", "description": "Schedule A line 8a: home mortgage interest and points reported on Form 1098 (the Pub. 936 limits are flagged, not applied)"},
-      "mortgage_interest_not_on_1098": {"type": "money", "default": 0, "assumption": "No home mortgage interest not reported on Form 1098", "description": "Schedule A line 8b: home mortgage interest not reported on Form 1098"},
-      "points_not_on_1098": {"type": "money", "default": 0, "assumption": "No points not reported on Form 1098", "description": "Schedule A line 8c: points not reported on Form 1098"},
-      "investment_interest": {"type": "money", "default": 0, "assumption": "No investment interest", "description": "Schedule A line 9: deductible investment interest (from Form 4952 when required)"},
-      "gifts_by_cash_or_check": {"type": "money", "default": 0, "assumption": "No gifts to charity by cash or check", "description": "Schedule A line 11: gifts to charity by cash or check"},
-      "gifts_other_than_cash": {"type": "money", "default": 0, "assumption": "No noncash gifts to charity", "description": "Schedule A line 12: gifts to charity other than by cash or check"},
-      "charitable_carryover": {"type": "money", "default": 0, "assumption": "No charitable contribution carryover from a prior year", "description": "Schedule A line 13 (2026: line 14): charitable contribution carryover from a prior year that is allowed this year"},
-      "casualty_theft_losses": {"type": "money", "default": 0, "assumption": "No casualty or theft loss from a declared disaster", "description": "Schedule A line 15 (2026: line 16): casualty and theft losses from a federally declared (from 2026, or state-declared) disaster, from Form 4684 line 18, when the case does not list its casualties (a `casualties` list figures Form 4684 itself)"},
-      "f4684_line14": {"type": "money", "default": 0, "assumption": "No Form 4684 Section A casualty or theft", "description": "Form 4684 line 14: casualty losses after Worksheet 1-1"},
-      "other_itemized_deductions": {"type": "money", "default": 0, "assumption": "No other itemized deductions", "description": "Schedule A line 16 (2026: line 17z): other itemized deductions from the list in the instructions, including a net qualified disaster loss of an itemizer"}
+      "medical_dental_expenses": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No medical and dental expenses",
+        "description": "Schedule A line 1: medical and dental expenses paid, not reimbursed or paid by others"
+      },
+      "salt_income_or_sales_taxes": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No state and local income or general sales taxes",
+        "description": "Schedule A line 5a: state and local income taxes, or general sales taxes if elected instead (not both)"
+      },
+      "salt_real_estate_taxes": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No state and local real estate taxes",
+        "description": "Schedule A line 5b: state and local real estate taxes"
+      },
+      "salt_personal_property_taxes": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No state and local personal property taxes",
+        "description": "Schedule A line 5c: state and local personal property taxes"
+      },
+      "other_deductible_taxes": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other deductible taxes (Schedule A line 6)",
+        "description": "Schedule A line 6: other taxes, such as income taxes paid to a foreign country"
+      },
+      "mortgage_interest_form_1098": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No home mortgage interest or points reported on Form 1098",
+        "description": "Schedule A line 8a: home mortgage interest and points reported on Form 1098 (the Pub. 936 limits are flagged, not applied)"
+      },
+      "mortgage_interest_not_on_1098": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No home mortgage interest not reported on Form 1098",
+        "description": "Schedule A line 8b: home mortgage interest not reported on Form 1098"
+      },
+      "points_not_on_1098": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No points not reported on Form 1098",
+        "description": "Schedule A line 8c: points not reported on Form 1098"
+      },
+      "investment_interest": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No investment interest",
+        "description": "Schedule A line 9: deductible investment interest (from Form 4952 when required)"
+      },
+      "gifts_by_cash_or_check": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No gifts to charity by cash or check",
+        "description": "Schedule A line 11: gifts to charity by cash or check"
+      },
+      "gifts_other_than_cash": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No noncash gifts to charity",
+        "description": "Schedule A line 12: gifts to charity other than by cash or check"
+      },
+      "charitable_carryover": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No charitable contribution carryover from a prior year",
+        "description": "Schedule A line 13 (2026: line 14): charitable contribution carryover from a prior year that is allowed this year"
+      },
+      "casualty_theft_losses": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No casualty or theft loss from a declared disaster",
+        "description": "Schedule A line 15 (2026: line 16): casualty and theft losses from a federally declared (from 2026, or state-declared) disaster, from Form 4684 line 18, when the case does not list its casualties (a `casualties` list figures Form 4684 itself)"
+      },
+      "f4684_line14": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Form 4684 Section A casualty or theft",
+        "description": "Form 4684 line 14: casualty losses after Worksheet 1-1"
+      },
+      "other_itemized_deductions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other itemized deductions",
+        "description": "Schedule A line 16 (2026: line 17z): other itemized deductions from the list in the instructions, including a net qualified disaster loss of an itemizer"
+      }
     },
     "params": {
-      "medical_floor_rate": {"authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "irc-213-a"], "by_year": {"2024": 0.075, "2025": 0.075, "2026": 0.075}},
-      "salt_limit_amount": {"authority": ["f1040sa-2024", "i1040sca-2025-salt", "i1040sca-2026-salt", "pl-119-21-70120"], "by_year": {"2024": 10000, "2025": 40000, "2026": 40400}},
-      "salt_has_phasedown": {"authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "pl-119-21-70120"], "by_year": {"2024": false, "2025": true, "2026": true}},
-      "form_has_line_8d_mip": {"authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "pl-119-21-70108"], "by_year": {"2024": false, "2025": false, "2026": true}},
-      "charitable_floor_rate": {"authority": ["f1040sa-2024", "f1040sa-2025", "i1040sca-2026-gifts", "pl-119-21-70425"], "by_year": {"2024": 0, "2025": 0, "2026": 0.005}},
-      "pub936_available": {"authority": ["p936-2024-table1", "p936-2025-table1", "i1040sca-2026-limits"], "by_year": {"2024": true, "2025": true, "2026": false}},
-      "pub526_available": {"authority": ["p526-2024-ws2", "p526-2025-ws2", "i1040sca-2026-limits"], "by_year": {"2024": true, "2025": true, "2026": false}}
+      "medical_floor_rate": {
+        "authority": [
+          "f1040sa-2024",
+          "f1040sa-2025",
+          "f1040sa-2026",
+          "irc-213-a"
+        ],
+        "by_year": {
+          "2024": 0.075,
+          "2025": 0.075,
+          "2026": 0.075
+        }
+      },
+      "salt_limit_amount": {
+        "authority": [
+          "f1040sa-2024",
+          "i1040sca-2025-salt",
+          "i1040sca-2026-salt",
+          "pl-119-21-70120"
+        ],
+        "by_year": {
+          "2024": 10000,
+          "2025": 40000,
+          "2026": 40400
+        }
+      },
+      "salt_has_phasedown": {
+        "authority": [
+          "f1040sa-2024",
+          "f1040sa-2025",
+          "f1040sa-2026",
+          "pl-119-21-70120"
+        ],
+        "by_year": {
+          "2024": false,
+          "2025": true,
+          "2026": true
+        }
+      },
+      "form_has_line_8d_mip": {
+        "authority": [
+          "f1040sa-2024",
+          "f1040sa-2025",
+          "f1040sa-2026",
+          "pl-119-21-70108"
+        ],
+        "by_year": {
+          "2024": false,
+          "2025": false,
+          "2026": true
+        }
+      },
+      "charitable_floor_rate": {
+        "authority": [
+          "f1040sa-2024",
+          "f1040sa-2025",
+          "i1040sca-2026-gifts",
+          "pl-119-21-70425"
+        ],
+        "by_year": {
+          "2024": 0,
+          "2025": 0,
+          "2026": 0.005
+        }
+      },
+      "pub936_available": {
+        "authority": [
+          "p936-2024-table1",
+          "p936-2025-table1",
+          "i1040sca-2026-limits"
+        ],
+        "by_year": {
+          "2024": true,
+          "2025": true,
+          "2026": false
+        }
+      },
+      "pub526_available": {
+        "authority": [
+          "p526-2024-ws2",
+          "p526-2025-ws2",
+          "i1040sca-2026-limits"
+        ],
+        "by_year": {
+          "2024": true,
+          "2025": true,
+          "2026": false
+        }
+      }
     },
     "steps": [
-      {"name": "medical_floor", "expr": "agi * medical_floor_rate", "line": "Schedule A, line 3", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "irc-213-a"]},
-      {"name": "medical_deduction", "expr": "max(0, medical_dental_expenses - medical_floor)", "line": "Schedule A, line 4", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "irc-213-a"]},
-      {"name": "salt_total", "expr": "salt_income_or_sales_taxes + salt_real_estate_taxes + salt_personal_property_taxes", "line": "Schedule A, line 5d"},
-      {"name": "salt_deduction", "expr": "salt_deduction_phased if salt_has_phasedown else min(salt_total, salt_limit_amount / 2 if filing_status == 'mfs' else salt_limit_amount)", "line": "Schedule A, line 5e", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "pl-119-21-70120"], "note": "2024: the smaller of line 5d or $10,000 ($5,000 MFS); 2025-2026: the State and Local Tax Deduction Worksheet"},
-      {"name": "taxes_paid", "expr": "salt_deduction + other_deductible_taxes", "line": "Schedule A, line 7"},
-      {"name": "schedule_a_line7", "expr": "taxes_paid", "line": "Schedule A, line 7"},
-      {"name": "line_8d", "expr": "mip_deduction if form_has_line_8d_mip else 0", "line": "Schedule A, line 8d (from 2026)", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "pl-119-21-70108"], "note": "The 2024 and 2025 Schedules A have no mortgage insurance premiums line"},
-      {"name": "mortgage_limit_computed", "expr": "pub936_available and supplied(mortgage_grandfathered_debt_average, mortgage_pre_2018_debt_average, mortgage_post_2017_debt_average)", "note": "Pub. 936 Table 1 is run when the average mortgage balances are stated (2024 and 2025; Pub. 936 for 2026 is not yet published)"},
-      {"name": "home_mortgage_interest", "expr": "(mortgage_interest_form_1098 + mortgage_interest_not_on_1098 + points_not_on_1098) * (qualified_loan_share if mortgage_limit_computed else 1)", "line": "Schedule A, lines 8a-8c (Pub. 936 Table 1, line 15)", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "p936-2024-table1", "p936-2025-table1"]},
-      {"name": "interest_paid", "expr": "home_mortgage_interest + line_8d + investment_interest", "line": "Schedule A, line 10"},
-      {"name": "charitable_limits_computed", "expr": "pub526_available and supplied(charity_qcc_farmer_100pct, charity_qcc_other, charity_cg_property_for_use_of, charity_other_for_use_of, charity_cg_property_non_50pct_org, charity_other_non_50pct_org, charity_cg_property_50pct_org_fmv, charity_noncash_50pct_org, charity_cash_50pct_org)", "note": "Pub. 526 Worksheet 2 is run when contributions are stated by its categories (2024 and 2025; Pub. 526 for 2026 is not yet published)"},
-      {"name": "charity_by_category", "expr": "(charitable_ws2_deduction if charitable_limits_computed else charity_qcc_farmer_100pct + charity_qcc_other + charity_cg_property_for_use_of + charity_other_for_use_of + charity_cg_property_non_50pct_org + charity_other_non_50pct_org + charity_cg_property_50pct_org_fmv + charity_noncash_50pct_org + charity_cash_50pct_org) if supplied(charity_qcc_farmer_100pct, charity_qcc_other, charity_cg_property_for_use_of, charity_other_for_use_of, charity_cg_property_non_50pct_org, charity_other_non_50pct_org, charity_cg_property_50pct_org_fmv, charity_noncash_50pct_org, charity_cash_50pct_org) else 0", "line": "Schedule A, lines 11-12 (Pub. 526 Worksheet 2, line 52)", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "p526-2024-ws2", "p526-2025-ws2"], "note": "For 2026 the categories are added without the percentage limits, and the guard flags them"},
-      {"name": "gifts_total", "expr": "gifts_by_cash_or_check + gifts_other_than_cash + charity_by_category + charitable_carryover", "line": "Schedule A, line 14 (2026: Charitable Contribution Limitation Worksheet, line 4)"},
-      {"name": "gifts_deduction", "expr": "max(0, gifts_total - agi * charitable_floor_rate)", "line": "Schedule A, line 14 (2026: line 15)", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "i1040sca-2026-gifts", "pl-119-21-70425"], "note": "From 2026 only the contributions above 0.5% of AGI"},
-      {"name": "schedule_a_before_overall_limit", "expr": "medical_deduction + taxes_paid + interest_paid + gifts_deduction + casualty_theft_losses + f4684_line15 + f4684_line18 + other_itemized_deductions", "line": "Schedule A, line 17 (2026: Itemized Deduction Worksheet, line 1)"}
+      {
+        "name": "medical_floor",
+        "expr": "agi * medical_floor_rate",
+        "line": "Schedule A, line 3",
+        "authority": [
+          "f1040sa-2024",
+          "f1040sa-2025",
+          "f1040sa-2026",
+          "irc-213-a"
+        ]
+      },
+      {
+        "name": "medical_deduction",
+        "expr": "max(0, medical_dental_expenses - medical_floor)",
+        "line": "Schedule A, line 4",
+        "authority": [
+          "f1040sa-2024",
+          "f1040sa-2025",
+          "f1040sa-2026",
+          "irc-213-a"
+        ]
+      },
+      {
+        "name": "salt_total",
+        "expr": "salt_income_or_sales_taxes + salt_real_estate_taxes + salt_personal_property_taxes",
+        "line": "Schedule A, line 5d"
+      },
+      {
+        "name": "salt_deduction",
+        "expr": "salt_deduction_phased if salt_has_phasedown else min(salt_total, salt_limit_amount / 2 if filing_status == 'mfs' else salt_limit_amount)",
+        "line": "Schedule A, line 5e",
+        "authority": [
+          "f1040sa-2024",
+          "f1040sa-2025",
+          "f1040sa-2026",
+          "pl-119-21-70120"
+        ],
+        "note": "2024: the smaller of line 5d or $10,000 ($5,000 MFS); 2025-2026: the State and Local Tax Deduction Worksheet"
+      },
+      {
+        "name": "taxes_paid",
+        "expr": "salt_deduction + other_deductible_taxes",
+        "line": "Schedule A, line 7"
+      },
+      {
+        "name": "schedule_a_line7",
+        "expr": "taxes_paid",
+        "line": "Schedule A, line 7"
+      },
+      {
+        "name": "line_8d",
+        "expr": "mip_deduction if form_has_line_8d_mip else 0",
+        "line": "Schedule A, line 8d (from 2026)",
+        "authority": [
+          "f1040sa-2024",
+          "f1040sa-2025",
+          "f1040sa-2026",
+          "pl-119-21-70108"
+        ],
+        "note": "The 2024 and 2025 Schedules A have no mortgage insurance premiums line"
+      },
+      {
+        "name": "mortgage_limit_computed",
+        "expr": "pub936_available and supplied(mortgage_grandfathered_debt_average, mortgage_pre_2018_debt_average, mortgage_post_2017_debt_average)",
+        "note": "Pub. 936 Table 1 is run when the average mortgage balances are stated (2024 and 2025; Pub. 936 for 2026 is not yet published)"
+      },
+      {
+        "name": "home_mortgage_interest",
+        "expr": "max(0, (mortgage_interest_form_1098 + mortgage_interest_not_on_1098 + points_not_on_1098) * (qualified_loan_share if mortgage_limit_computed else 1) - mic_line3)",
+        "line": "Schedule A, lines 8a-8c (Pub. 936 Table 1, line 15), less Form 8396 line 3",
+        "authority": [
+          "f1040sa-2024",
+          "f1040sa-2025",
+          "f1040sa-2026",
+          "p936-2024-table1",
+          "p936-2025-table1",
+          "i1040sca-2024-8396",
+          "i1040sca-2025-8396",
+          "i1040sca-2026-8396",
+          "f8396-2024",
+          "f8396-2025",
+          "f8396-2026"
+        ]
+      },
+      {
+        "name": "interest_paid",
+        "expr": "home_mortgage_interest + line_8d + investment_interest",
+        "line": "Schedule A, line 10"
+      },
+      {
+        "name": "charitable_limits_computed",
+        "expr": "pub526_available and supplied(charity_qcc_farmer_100pct, charity_qcc_other, charity_cg_property_for_use_of, charity_other_for_use_of, charity_cg_property_non_50pct_org, charity_other_non_50pct_org, charity_cg_property_50pct_org_fmv, charity_noncash_50pct_org, charity_cash_50pct_org)",
+        "note": "Pub. 526 Worksheet 2 is run when contributions are stated by its categories (2024 and 2025; Pub. 526 for 2026 is not yet published)"
+      },
+      {
+        "name": "charity_by_category",
+        "expr": "(charitable_ws2_deduction if charitable_limits_computed else charity_qcc_farmer_100pct + charity_qcc_other + charity_cg_property_for_use_of + charity_other_for_use_of + charity_cg_property_non_50pct_org + charity_other_non_50pct_org + charity_cg_property_50pct_org_fmv + charity_noncash_50pct_org + charity_cash_50pct_org) if supplied(charity_qcc_farmer_100pct, charity_qcc_other, charity_cg_property_for_use_of, charity_other_for_use_of, charity_cg_property_non_50pct_org, charity_other_non_50pct_org, charity_cg_property_50pct_org_fmv, charity_noncash_50pct_org, charity_cash_50pct_org) else 0",
+        "line": "Schedule A, lines 11-12 (Pub. 526 Worksheet 2, line 52)",
+        "authority": [
+          "f1040sa-2024",
+          "f1040sa-2025",
+          "f1040sa-2026",
+          "p526-2024-ws2",
+          "p526-2025-ws2"
+        ],
+        "note": "For 2026 the categories are added without the percentage limits, and the guard flags them"
+      },
+      {
+        "name": "gifts_total",
+        "expr": "gifts_by_cash_or_check + gifts_other_than_cash + charity_by_category + charitable_carryover",
+        "line": "Schedule A, line 14 (2026: Charitable Contribution Limitation Worksheet, line 4)"
+      },
+      {
+        "name": "gifts_deduction",
+        "expr": "max(0, gifts_total - agi * charitable_floor_rate)",
+        "line": "Schedule A, line 14 (2026: line 15)",
+        "authority": [
+          "f1040sa-2024",
+          "f1040sa-2025",
+          "f1040sa-2026",
+          "i1040sca-2026-gifts",
+          "pl-119-21-70425"
+        ],
+        "note": "From 2026 only the contributions above 0.5% of AGI"
+      },
+      {
+        "name": "schedule_a_before_overall_limit",
+        "expr": "medical_deduction + taxes_paid + interest_paid + gifts_deduction + casualty_theft_losses + f4684_line15 + f4684_line18 + other_itemized_deductions",
+        "line": "Schedule A, line 17 (2026: Itemized Deduction Worksheet, line 1)"
+      }
     ],
-    "outputs": ["schedule_a_before_overall_limit", "mortgage_limit_computed", "charitable_limits_computed", "schedule_a_line7"]
+    "outputs": [
+      "schedule_a_before_overall_limit",
+      "mortgage_limit_computed",
+      "charitable_limits_computed",
+      "schedule_a_line7"
+    ]
   },
   {
     "id": "fed.ind.pub936_table1",
@@ -341,26 +1448,99 @@
     "kind": "calculation",
     "title": "Pub. 936 Table 1: qualified loan limit and the deductible share of home mortgage interest",
     "jurisdiction": "US",
-    "years": [2024, 2025],
-    "authorities": ["p936-2024-table1", "p936-2025-table1"],
-    "forms": ["Pub. 936, Table 1"],
+    "years": [
+      2024,
+      2025
+    ],
+    "authorities": [
+      "p936-2024-table1",
+      "p936-2025-table1"
+    ],
+    "forms": [
+      "Pub. 936, Table 1"
+    ],
     "notes": "Used when the average mortgage balances are stated. Applies the share (line 14) to the interest and points on Schedule A lines 8a-8c (Table 1 line 15 and the instructions for points). Home equity debt not used to buy, build or improve the home, and debt above the home's value, are not modeled (guard fed.ind.guard.schedule_a_mortgage_limits). Pub. 936 for 2026 is not yet published.",
     "inputs": {
-      "mortgage_grandfathered_debt_average": {"type": "money", "default": 0, "assumption": "No grandfathered home mortgage debt (taken out before October 14, 1987)", "description": "Pub. 936 Table 1 line 1: average balance of grandfathered home mortgage debt (taken out before October 14, 1987) (see the Table 1 instructions)"},
-      "mortgage_pre_2018_debt_average": {"type": "money", "default": 0, "assumption": "No home acquisition debt incurred after October 13, 1987, and before December 16, 2017", "description": "Pub. 936 Table 1 line 2: average balance of home acquisition debt incurred after October 13, 1987, and before December 16, 2017 (see the Table 1 instructions)"},
-      "mortgage_post_2017_debt_average": {"type": "money", "default": 0, "assumption": "No home acquisition debt incurred after December 15, 2017", "description": "Pub. 936 Table 1 line 7: average balance of home acquisition debt incurred after December 15, 2017 (see the Table 1 instructions)"}
+      "mortgage_grandfathered_debt_average": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No grandfathered home mortgage debt (taken out before October 14, 1987)",
+        "description": "Pub. 936 Table 1 line 1: average balance of grandfathered home mortgage debt (taken out before October 14, 1987) (see the Table 1 instructions)"
+      },
+      "mortgage_pre_2018_debt_average": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No home acquisition debt incurred after October 13, 1987, and before December 16, 2017",
+        "description": "Pub. 936 Table 1 line 2: average balance of home acquisition debt incurred after October 13, 1987, and before December 16, 2017 (see the Table 1 instructions)"
+      },
+      "mortgage_post_2017_debt_average": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No home acquisition debt incurred after December 15, 2017",
+        "description": "Pub. 936 Table 1 line 7: average balance of home acquisition debt incurred after December 15, 2017 (see the Table 1 instructions)"
+      }
     },
     "params": {
-      "grandfathered_debt_limit": {"authority": ["p936-2024-table1", "p936-2025-table1"], "by_year": {"2024": {"mfs": 500000, "other": 1000000}, "2025": {"mfs": 500000, "other": 1000000}}},
-      "acquisition_debt_limit": {"authority": ["p936-2024-table1", "p936-2025-table1"], "by_year": {"2024": {"mfs": 375000, "other": 750000}, "2025": {"mfs": 375000, "other": 750000}}}
+      "grandfathered_debt_limit": {
+        "authority": [
+          "p936-2024-table1",
+          "p936-2025-table1"
+        ],
+        "by_year": {
+          "2024": {
+            "mfs": 500000,
+            "other": 1000000
+          },
+          "2025": {
+            "mfs": 500000,
+            "other": 1000000
+          }
+        }
+      },
+      "acquisition_debt_limit": {
+        "authority": [
+          "p936-2024-table1",
+          "p936-2025-table1"
+        ],
+        "by_year": {
+          "2024": {
+            "mfs": 375000,
+            "other": 750000
+          },
+          "2025": {
+            "mfs": 375000,
+            "other": 750000
+          }
+        }
+      }
     },
     "steps": [
-      {"name": "table1_line6", "expr": "min(max(mortgage_grandfathered_debt_average, grandfathered_debt_limit['mfs' if filing_status == 'mfs' else 'other']), mortgage_grandfathered_debt_average + mortgage_pre_2018_debt_average)", "line": "Table 1, lines 3-6"},
-      {"name": "qualified_loan_limit", "expr": "min(max(table1_line6, acquisition_debt_limit['mfs' if filing_status == 'mfs' else 'other']), table1_line6 + mortgage_post_2017_debt_average)", "line": "Table 1, lines 8-11", "note": "With no debt after December 15, 2017, or line 6 at least the limit, this equals line 6, as the worksheet directs"},
-      {"name": "table1_line12", "expr": "mortgage_grandfathered_debt_average + mortgage_pre_2018_debt_average + mortgage_post_2017_debt_average", "line": "Table 1, line 12"},
-      {"name": "qualified_loan_share", "expr": "1 if qualified_loan_limit >= table1_line12 else round_to(qualified_loan_limit / table1_line12, 3)", "line": "Table 1, line 14 (rounded to three places)", "note": "1 when line 11 is equal to or more than line 12: all the interest is deductible"}
+      {
+        "name": "table1_line6",
+        "expr": "min(max(mortgage_grandfathered_debt_average, grandfathered_debt_limit['mfs' if filing_status == 'mfs' else 'other']), mortgage_grandfathered_debt_average + mortgage_pre_2018_debt_average)",
+        "line": "Table 1, lines 3-6"
+      },
+      {
+        "name": "qualified_loan_limit",
+        "expr": "min(max(table1_line6, acquisition_debt_limit['mfs' if filing_status == 'mfs' else 'other']), table1_line6 + mortgage_post_2017_debt_average)",
+        "line": "Table 1, lines 8-11",
+        "note": "With no debt after December 15, 2017, or line 6 at least the limit, this equals line 6, as the worksheet directs"
+      },
+      {
+        "name": "table1_line12",
+        "expr": "mortgage_grandfathered_debt_average + mortgage_pre_2018_debt_average + mortgage_post_2017_debt_average",
+        "line": "Table 1, line 12"
+      },
+      {
+        "name": "qualified_loan_share",
+        "expr": "1 if qualified_loan_limit >= table1_line12 else round_to(qualified_loan_limit / table1_line12, 3)",
+        "line": "Table 1, line 14 (rounded to three places)",
+        "note": "1 when line 11 is equal to or more than line 12: all the interest is deductible"
+      }
     ],
-    "outputs": ["qualified_loan_share"]
+    "outputs": [
+      "qualified_loan_share"
+    ]
   },
   {
     "id": "fed.ind.pub526_worksheet2",
@@ -369,39 +1549,170 @@
     "kind": "calculation",
     "title": "Pub. 526 Worksheet 2: applying the percentage limits to charitable contributions",
     "jurisdiction": "US",
-    "years": [2024, 2025],
-    "authorities": ["p526-2024-ws2", "p526-2025-ws2", "irc-170-b"],
-    "forms": ["Pub. 526, Worksheet 2", "Schedule A (Form 1040), lines 11-12"],
+    "years": [
+      2024,
+      2025
+    ],
+    "authorities": [
+      "p526-2024-ws2",
+      "p526-2025-ws2",
+      "irc-170-b"
+    ],
+    "forms": [
+      "Pub. 526, Worksheet 2",
+      "Schedule A (Form 1040), lines 11-12"
+    ],
     "notes": "Used when contributions are stated by Worksheet 2 category. Not for a year with a carryover from an earlier year (Pub. 526 says so); the guard flags that case. Property is entered at fair market value unless it was reduced as Pub. 526 explains. Pub. 526 for 2026 is not yet published.",
     "inputs": {
-      "charity_qcc_farmer_100pct": {"type": "money", "default": 0, "assumption": "No qualified conservation contributions subject to the 100% limit (qualified farmer or rancher)", "description": "Pub. 526 Worksheet 2 line 1: qualified conservation contributions subject to the 100% limit (qualified farmer or rancher)"},
-      "charity_qcc_other": {"type": "money", "default": 0, "assumption": "No other qualified conservation contributions", "description": "Pub. 526 Worksheet 2 line 2: other qualified conservation contributions"},
-      "charity_cg_property_for_use_of": {"type": "money", "default": 0, "assumption": "No contributions of capital gain property for the use of any qualified organization", "description": "Pub. 526 Worksheet 2 line 4: contributions of capital gain property for the use of any qualified organization"},
-      "charity_other_for_use_of": {"type": "money", "default": 0, "assumption": "No other contributions for the use of any qualified organization", "description": "Pub. 526 Worksheet 2 line 5: other contributions for the use of any qualified organization"},
-      "charity_cg_property_non_50pct_org": {"type": "money", "default": 0, "assumption": "No contributions of capital gain property to organizations that are not 50% limit organizations", "description": "Pub. 526 Worksheet 2 line 6: contributions of capital gain property to organizations that are not 50% limit organizations"},
-      "charity_other_non_50pct_org": {"type": "money", "default": 0, "assumption": "No other contributions to organizations that are not 50% limit organizations", "description": "Pub. 526 Worksheet 2 line 7: other contributions to organizations that are not 50% limit organizations"},
-      "charity_cg_property_50pct_org_fmv": {"type": "money", "default": 0, "assumption": "No contributions of capital gain property to 50% limit organizations deducted at fair market value", "description": "Pub. 526 Worksheet 2 line 8: contributions of capital gain property to 50% limit organizations deducted at fair market value"},
-      "charity_noncash_50pct_org": {"type": "money", "default": 0, "assumption": "No noncash contributions to 50% limit organizations other than capital gain property deducted at fair market value", "description": "Pub. 526 Worksheet 2 line 9: noncash contributions to 50% limit organizations other than capital gain property deducted at fair market value"},
-      "charity_cash_50pct_org": {"type": "money", "default": 0, "assumption": "No cash contributions to 50% limit organizations", "description": "Pub. 526 Worksheet 2 line 10: cash contributions to 50% limit organizations"}
+      "charity_qcc_farmer_100pct": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified conservation contributions subject to the 100% limit (qualified farmer or rancher)",
+        "description": "Pub. 526 Worksheet 2 line 1: qualified conservation contributions subject to the 100% limit (qualified farmer or rancher)"
+      },
+      "charity_qcc_other": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other qualified conservation contributions",
+        "description": "Pub. 526 Worksheet 2 line 2: other qualified conservation contributions"
+      },
+      "charity_cg_property_for_use_of": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No contributions of capital gain property for the use of any qualified organization",
+        "description": "Pub. 526 Worksheet 2 line 4: contributions of capital gain property for the use of any qualified organization"
+      },
+      "charity_other_for_use_of": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other contributions for the use of any qualified organization",
+        "description": "Pub. 526 Worksheet 2 line 5: other contributions for the use of any qualified organization"
+      },
+      "charity_cg_property_non_50pct_org": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No contributions of capital gain property to organizations that are not 50% limit organizations",
+        "description": "Pub. 526 Worksheet 2 line 6: contributions of capital gain property to organizations that are not 50% limit organizations"
+      },
+      "charity_other_non_50pct_org": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other contributions to organizations that are not 50% limit organizations",
+        "description": "Pub. 526 Worksheet 2 line 7: other contributions to organizations that are not 50% limit organizations"
+      },
+      "charity_cg_property_50pct_org_fmv": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No contributions of capital gain property to 50% limit organizations deducted at fair market value",
+        "description": "Pub. 526 Worksheet 2 line 8: contributions of capital gain property to 50% limit organizations deducted at fair market value"
+      },
+      "charity_noncash_50pct_org": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No noncash contributions to 50% limit organizations other than capital gain property deducted at fair market value",
+        "description": "Pub. 526 Worksheet 2 line 9: noncash contributions to 50% limit organizations other than capital gain property deducted at fair market value"
+      },
+      "charity_cash_50pct_org": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No cash contributions to 50% limit organizations",
+        "description": "Pub. 526 Worksheet 2 line 10: cash contributions to 50% limit organizations"
+      }
     },
     "params": {
-      "cash_limit_rate": {"authority": ["p526-2024-ws2", "p526-2025-ws2"], "by_year": {"2024": 0.6, "2025": 0.6}},
-      "half_limit_rate": {"authority": ["p526-2024-ws2", "p526-2025-ws2"], "by_year": {"2024": 0.5, "2025": 0.5}},
-      "thirty_limit_rate": {"authority": ["p526-2024-ws2", "p526-2025-ws2"], "by_year": {"2024": 0.3, "2025": 0.3}},
-      "twenty_limit_rate": {"authority": ["p526-2024-ws2", "p526-2025-ws2"], "by_year": {"2024": 0.2, "2025": 0.2}}
+      "cash_limit_rate": {
+        "authority": [
+          "p526-2024-ws2",
+          "p526-2025-ws2"
+        ],
+        "by_year": {
+          "2024": 0.6,
+          "2025": 0.6
+        }
+      },
+      "half_limit_rate": {
+        "authority": [
+          "p526-2024-ws2",
+          "p526-2025-ws2"
+        ],
+        "by_year": {
+          "2024": 0.5,
+          "2025": 0.5
+        }
+      },
+      "thirty_limit_rate": {
+        "authority": [
+          "p526-2024-ws2",
+          "p526-2025-ws2"
+        ],
+        "by_year": {
+          "2024": 0.3,
+          "2025": 0.3
+        }
+      },
+      "twenty_limit_rate": {
+        "authority": [
+          "p526-2024-ws2",
+          "p526-2025-ws2"
+        ],
+        "by_year": {
+          "2024": 0.2,
+          "2025": 0.2
+        }
+      }
     },
     "steps": [
-      {"name": "ws2_line13", "expr": "min(charity_cash_50pct_org, max(0, agi * cash_limit_rate))", "line": "Worksheet 2, lines 11-13"},
-      {"name": "ws2_line17", "expr": "min(charity_noncash_50pct_org, max(0, agi * half_limit_rate - ws2_line13))", "line": "Worksheet 2, lines 15-17"},
-      {"name": "ws2_line24", "expr": "min(max(0, agi * half_limit_rate - (charity_cg_property_50pct_org_fmv + charity_noncash_50pct_org + charity_cash_50pct_org)), max(0, agi * thirty_limit_rate), charity_other_for_use_of + charity_other_non_50pct_org)", "line": "Worksheet 2, lines 19-24"},
-      {"name": "ws2_line30", "expr": "min(charity_cg_property_50pct_org_fmv, max(0, agi * half_limit_rate - (charity_noncash_50pct_org + charity_cash_50pct_org)), max(0, agi * thirty_limit_rate))", "line": "Worksheet 2, lines 26-30"},
-      {"name": "ws2_line40", "expr": "min(max(0, agi * half_limit_rate - (ws2_line13 + ws2_line17 + ws2_line24 + ws2_line30)), max(0, agi * thirty_limit_rate - ws2_line24), max(0, agi * thirty_limit_rate - ws2_line30), max(0, agi * twenty_limit_rate), charity_cg_property_for_use_of + charity_cg_property_non_50pct_org)", "line": "Worksheet 2, lines 32-40"},
-      {"name": "ws2_line45", "expr": "min(charity_qcc_other, max(0, agi * half_limit_rate - (ws2_line13 + ws2_line17 + ws2_line24 + ws2_line30 + ws2_line40)))", "line": "Worksheet 2, lines 42-45"},
-      {"name": "ws2_line50", "expr": "min(charity_qcc_farmer_100pct, max(0, agi - (ws2_line13 + ws2_line17 + ws2_line24 + ws2_line30 + ws2_line40 + ws2_line45)))", "line": "Worksheet 2, lines 47-50"},
-      {"name": "charitable_ws2_deduction", "expr": "ws2_line13 + ws2_line17 + ws2_line24 + ws2_line30 + ws2_line40 + ws2_line45 + ws2_line50", "line": "Worksheet 2, line 52 (to Schedule A, lines 11 and 12)"},
-      {"name": "charitable_ws2_carryover", "expr": "charity_qcc_farmer_100pct + charity_qcc_other + charity_cg_property_for_use_of + charity_other_for_use_of + charity_cg_property_non_50pct_org + charity_other_non_50pct_org + charity_cg_property_50pct_org_fmv + charity_noncash_50pct_org + charity_cash_50pct_org - charitable_ws2_deduction", "line": "Worksheet 2, lines 14, 18, 25, 31, 41, 46 and 51", "note": "Not deductible this year; may be carried over (5 years; 15 for some qualified conservation contributions)"}
+      {
+        "name": "ws2_line13",
+        "expr": "min(charity_cash_50pct_org, max(0, agi * cash_limit_rate))",
+        "line": "Worksheet 2, lines 11-13"
+      },
+      {
+        "name": "ws2_line17",
+        "expr": "min(charity_noncash_50pct_org, max(0, agi * half_limit_rate - ws2_line13))",
+        "line": "Worksheet 2, lines 15-17"
+      },
+      {
+        "name": "ws2_line24",
+        "expr": "min(max(0, agi * half_limit_rate - (charity_cg_property_50pct_org_fmv + charity_noncash_50pct_org + charity_cash_50pct_org)), max(0, agi * thirty_limit_rate), charity_other_for_use_of + charity_other_non_50pct_org)",
+        "line": "Worksheet 2, lines 19-24"
+      },
+      {
+        "name": "ws2_line30",
+        "expr": "min(charity_cg_property_50pct_org_fmv, max(0, agi * half_limit_rate - (charity_noncash_50pct_org + charity_cash_50pct_org)), max(0, agi * thirty_limit_rate))",
+        "line": "Worksheet 2, lines 26-30"
+      },
+      {
+        "name": "ws2_line40",
+        "expr": "min(max(0, agi * half_limit_rate - (ws2_line13 + ws2_line17 + ws2_line24 + ws2_line30)), max(0, agi * thirty_limit_rate - ws2_line24), max(0, agi * thirty_limit_rate - ws2_line30), max(0, agi * twenty_limit_rate), charity_cg_property_for_use_of + charity_cg_property_non_50pct_org)",
+        "line": "Worksheet 2, lines 32-40"
+      },
+      {
+        "name": "ws2_line45",
+        "expr": "min(charity_qcc_other, max(0, agi * half_limit_rate - (ws2_line13 + ws2_line17 + ws2_line24 + ws2_line30 + ws2_line40)))",
+        "line": "Worksheet 2, lines 42-45"
+      },
+      {
+        "name": "ws2_line50",
+        "expr": "min(charity_qcc_farmer_100pct, max(0, agi - (ws2_line13 + ws2_line17 + ws2_line24 + ws2_line30 + ws2_line40 + ws2_line45)))",
+        "line": "Worksheet 2, lines 47-50"
+      },
+      {
+        "name": "charitable_ws2_deduction",
+        "expr": "ws2_line13 + ws2_line17 + ws2_line24 + ws2_line30 + ws2_line40 + ws2_line45 + ws2_line50",
+        "line": "Worksheet 2, line 52 (to Schedule A, lines 11 and 12)"
+      },
+      {
+        "name": "charitable_ws2_carryover",
+        "expr": "charity_qcc_farmer_100pct + charity_qcc_other + charity_cg_property_for_use_of + charity_other_for_use_of + charity_cg_property_non_50pct_org + charity_other_non_50pct_org + charity_cg_property_50pct_org_fmv + charity_noncash_50pct_org + charity_cash_50pct_org - charitable_ws2_deduction",
+        "line": "Worksheet 2, lines 14, 18, 25, 31, 41, 46 and 51",
+        "note": "Not deductible this year; may be carried over (5 years; 15 for some qualified conservation contributions)"
+      }
     ],
-    "outputs": ["charitable_ws2_deduction", "charitable_ws2_carryover"]
+    "outputs": [
+      "charitable_ws2_deduction",
+      "charitable_ws2_carryover"
+    ]
   },
   {
     "id": "fed.ind.schedule_a_salt_phasedown",
@@ -410,25 +1721,98 @@
     "kind": "calculation",
     "title": "State and Local Tax Deduction Worksheet: SALT limit with the MAGI phasedown (Schedule A line 5e, 2025-2026)",
     "jurisdiction": "US",
-    "years": [2025, 2026],
-    "authorities": ["i1040sca-2025-salt", "i1040sca-2026-salt", "pl-119-21-70120"],
-    "forms": ["Schedule A (Form 1040), line 5e"],
+    "years": [
+      2025,
+      2026
+    ],
+    "authorities": [
+      "i1040sca-2025-salt",
+      "i1040sca-2026-salt",
+      "pl-119-21-70120"
+    ],
+    "forms": [
+      "Schedule A (Form 1040), line 5e"
+    ],
     "inputs": {
-      "excluded_territory_income": {"type": "money", "default": 0, "assumption": "No income excluded under section 931 (Form 4563) or section 933 (Puerto Rico)", "description": "Income excluded from Puerto Rico plus Form 4563 line 15 (State and Local Tax Deduction Worksheet lines 3a and 3d, 2025-2026); asked only when line 5d is over $10,000 ($5,000 if married filing separately)"}
+      "excluded_territory_income": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No income excluded under section 931 (Form 4563) or section 933 (Puerto Rico)",
+        "description": "Income excluded from Puerto Rico plus Form 4563 line 15 (State and Local Tax Deduction Worksheet lines 3a and 3d, 2025-2026); asked only when line 5d is over $10,000 ($5,000 if married filing separately)"
+      }
     },
     "params": {
-      "salt_applicable_limit": {"authority": ["i1040sca-2025-salt", "i1040sca-2026-salt", "pl-119-21-70120"], "by_year": {"2025": 40000, "2026": 40400}},
-      "salt_threshold": {"authority": ["i1040sca-2025-salt", "i1040sca-2026-salt", "pl-119-21-70120"], "by_year": {"2025": 500000, "2026": 505000}},
-      "salt_phasedown_rate": {"authority": ["i1040sca-2025-salt", "i1040sca-2026-salt", "pl-119-21-70120"], "by_year": {"2025": 0.3, "2026": 0.3}},
-      "salt_floor": {"authority": ["i1040sca-2025-salt", "i1040sca-2026-salt", "pl-119-21-70120"], "by_year": {"2025": 10000, "2026": 10000}}
+      "salt_applicable_limit": {
+        "authority": [
+          "i1040sca-2025-salt",
+          "i1040sca-2026-salt",
+          "pl-119-21-70120"
+        ],
+        "by_year": {
+          "2025": 40000,
+          "2026": 40400
+        }
+      },
+      "salt_threshold": {
+        "authority": [
+          "i1040sca-2025-salt",
+          "i1040sca-2026-salt",
+          "pl-119-21-70120"
+        ],
+        "by_year": {
+          "2025": 500000,
+          "2026": 505000
+        }
+      },
+      "salt_phasedown_rate": {
+        "authority": [
+          "i1040sca-2025-salt",
+          "i1040sca-2026-salt",
+          "pl-119-21-70120"
+        ],
+        "by_year": {
+          "2025": 0.3,
+          "2026": 0.3
+        }
+      },
+      "salt_floor": {
+        "authority": [
+          "i1040sca-2025-salt",
+          "i1040sca-2026-salt",
+          "pl-119-21-70120"
+        ],
+        "by_year": {
+          "2025": 10000,
+          "2026": 10000
+        }
+      }
     },
     "steps": [
-      {"name": "salt_total_5d", "expr": "salt_income_or_sales_taxes + salt_real_estate_taxes + salt_personal_property_taxes", "line": "Schedule A, line 5d"},
-      {"name": "salt_magi", "expr": "agi + excluded_territory_income", "line": "Worksheet, lines 2-4"},
-      {"name": "salt_reduced_limit", "expr": "max(salt_applicable_limit - salt_phasedown_rate * max(0, salt_magi - (salt_threshold / 2 if filing_status == 'mfs' else salt_threshold)), salt_floor)", "line": "Worksheet, lines 1 and 5-9"},
-      {"name": "salt_deduction_phased", "expr": "salt_total_5d if salt_total_5d <= (salt_floor / 2 if filing_status == 'mfs' else salt_floor) else min(salt_total_5d, salt_reduced_limit / 2 if filing_status == 'mfs' else salt_reduced_limit)", "line": "Worksheet, line 10 (Schedule A, line 5e)", "note": "At or under $10,000 ($5,000 MFS) the worksheet is not needed; half the limit if married filing separately"}
+      {
+        "name": "salt_total_5d",
+        "expr": "salt_income_or_sales_taxes + salt_real_estate_taxes + salt_personal_property_taxes",
+        "line": "Schedule A, line 5d"
+      },
+      {
+        "name": "salt_magi",
+        "expr": "agi + excluded_territory_income",
+        "line": "Worksheet, lines 2-4"
+      },
+      {
+        "name": "salt_reduced_limit",
+        "expr": "max(salt_applicable_limit - salt_phasedown_rate * max(0, salt_magi - (salt_threshold / 2 if filing_status == 'mfs' else salt_threshold)), salt_floor)",
+        "line": "Worksheet, lines 1 and 5-9"
+      },
+      {
+        "name": "salt_deduction_phased",
+        "expr": "salt_total_5d if salt_total_5d <= (salt_floor / 2 if filing_status == 'mfs' else salt_floor) else min(salt_total_5d, salt_reduced_limit / 2 if filing_status == 'mfs' else salt_reduced_limit)",
+        "line": "Worksheet, line 10 (Schedule A, line 5e)",
+        "note": "At or under $10,000 ($5,000 MFS) the worksheet is not needed; half the limit if married filing separately"
+      }
     ],
-    "outputs": ["salt_deduction_phased"]
+    "outputs": [
+      "salt_deduction_phased"
+    ]
   },
   {
     "id": "fed.ind.schedule_a_mip",
@@ -437,22 +1821,78 @@
     "kind": "calculation",
     "title": "Mortgage Insurance Premiums Deduction Worksheet (Schedule A line 8d, 2026)",
     "jurisdiction": "US",
-    "years": [2026, 2026],
-    "authorities": ["i1040sca-2026-mip", "pl-119-21-70108"],
-    "forms": ["Schedule A (Form 1040), line 8d"],
+    "years": [
+      2026,
+      2026
+    ],
+    "authorities": [
+      "i1040sca-2026-mip",
+      "pl-119-21-70108"
+    ],
+    "forms": [
+      "Schedule A (Form 1040), line 8d"
+    ],
     "inputs": {
-      "mortgage_insurance_premiums": {"type": "money", "default": 0, "assumption": "No qualified mortgage insurance premiums", "description": "Premiums paid in the tax year for qualified mortgage insurance on a contract issued after December 31, 2006 (2026 Mortgage Insurance Premiums Deduction Worksheet line 1; Schedule A line 8d from 2026, no deduction for 2024 or 2025)"}
+      "mortgage_insurance_premiums": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified mortgage insurance premiums",
+        "description": "Premiums paid in the tax year for qualified mortgage insurance on a contract issued after December 31, 2006 (2026 Mortgage Insurance Premiums Deduction Worksheet line 1; Schedule A line 8d from 2026, no deduction for 2024 or 2025)"
+      }
     },
     "params": {
-      "mip_threshold": {"authority": ["i1040sca-2026-mip"], "by_year": {"2026": {"mfs": 50000, "other": 100000}}},
-      "mip_step": {"authority": ["i1040sca-2026-mip"], "by_year": {"2026": {"mfs": 500, "other": 1000}}},
-      "mip_divisor": {"authority": ["i1040sca-2026-mip"], "by_year": {"2026": {"mfs": 5000, "other": 10000}}}
+      "mip_threshold": {
+        "authority": [
+          "i1040sca-2026-mip"
+        ],
+        "by_year": {
+          "2026": {
+            "mfs": 50000,
+            "other": 100000
+          }
+        }
+      },
+      "mip_step": {
+        "authority": [
+          "i1040sca-2026-mip"
+        ],
+        "by_year": {
+          "2026": {
+            "mfs": 500,
+            "other": 1000
+          }
+        }
+      },
+      "mip_divisor": {
+        "authority": [
+          "i1040sca-2026-mip"
+        ],
+        "by_year": {
+          "2026": {
+            "mfs": 5000,
+            "other": 10000
+          }
+        }
+      }
     },
     "steps": [
-      {"name": "mip_reduction_share", "expr": "min(1, ceil_to(max(0, agi - mip_threshold['mfs' if filing_status == 'mfs' else 'other']), mip_step['mfs' if filing_status == 'mfs' else 'other']) / mip_divisor['mfs' if filing_status == 'mfs' else 'other'])", "line": "Mortgage Insurance Premiums Deduction Worksheet, lines 2-5", "authority": ["i1040sca-2026-mip"]},
-      {"name": "mip_deduction", "expr": "mortgage_insurance_premiums - mortgage_insurance_premiums * mip_reduction_share", "line": "Worksheet, lines 6-7 (Schedule A, line 8d)"}
+      {
+        "name": "mip_reduction_share",
+        "expr": "min(1, ceil_to(max(0, agi - mip_threshold['mfs' if filing_status == 'mfs' else 'other']), mip_step['mfs' if filing_status == 'mfs' else 'other']) / mip_divisor['mfs' if filing_status == 'mfs' else 'other'])",
+        "line": "Mortgage Insurance Premiums Deduction Worksheet, lines 2-5",
+        "authority": [
+          "i1040sca-2026-mip"
+        ]
+      },
+      {
+        "name": "mip_deduction",
+        "expr": "mortgage_insurance_premiums - mortgage_insurance_premiums * mip_reduction_share",
+        "line": "Worksheet, lines 6-7 (Schedule A, line 8d)"
+      }
     ],
-    "outputs": ["mip_deduction"]
+    "outputs": [
+      "mip_deduction"
+    ]
   },
   {
     "id": "fed.ind.schedule_a_overall_limit",
@@ -461,19 +1901,61 @@
     "kind": "calculation",
     "title": "Itemized Deduction Worksheet: overall limitation on itemized deductions (Schedule A line 18, 2026)",
     "jurisdiction": "US",
-    "years": [2026, 2026],
-    "authorities": ["i1040sca-2026-overall", "pl-119-21-70111"],
-    "forms": ["Schedule A (Form 1040), line 18"],
+    "years": [
+      2026,
+      2026
+    ],
+    "authorities": [
+      "i1040sca-2026-overall",
+      "pl-119-21-70111"
+    ],
+    "forms": [
+      "Schedule A (Form 1040), line 18"
+    ],
     "notes": "The IRS worksheet multiplies by 5.4%; Pub. L. 119-21 §70111 says 2/37 (about 5.405%). IronTax follows the worksheet (an early-release draft, TODO 12.19).",
     "params": {
-      "overall_threshold": {"authority": ["i1040sca-2026-overall", "pl-119-21-70111"], "by_year": {"2026": {"mfj": 768700, "qss": 768700, "hoh": 640600, "single": 640600, "mfs": 384350}}},
-      "overall_rate": {"authority": ["i1040sca-2026-overall"], "by_year": {"2026": 0.054}}
+      "overall_threshold": {
+        "authority": [
+          "i1040sca-2026-overall",
+          "pl-119-21-70111"
+        ],
+        "by_year": {
+          "2026": {
+            "mfj": 768700,
+            "qss": 768700,
+            "hoh": 640600,
+            "single": 640600,
+            "mfs": 384350
+          }
+        }
+      },
+      "overall_rate": {
+        "authority": [
+          "i1040sca-2026-overall"
+        ],
+        "by_year": {
+          "2026": 0.054
+        }
+      }
     },
     "steps": [
-      {"name": "overall_excess", "expr": "max(0, agi - qbi_deduction_line - schedule_1a_deduction_line - overall_threshold[filing_status])", "line": "Worksheet, lines 2-6"},
-      {"name": "schedule_a_overall_reduction", "expr": "overall_rate * min(schedule_a_before_overall_limit, overall_excess)", "line": "Worksheet, lines 7-8", "authority": ["i1040sca-2026-overall"]}
+      {
+        "name": "overall_excess",
+        "expr": "max(0, agi - qbi_deduction_line - schedule_1a_deduction_line - overall_threshold[filing_status])",
+        "line": "Worksheet, lines 2-6"
+      },
+      {
+        "name": "schedule_a_overall_reduction",
+        "expr": "overall_rate * min(schedule_a_before_overall_limit, overall_excess)",
+        "line": "Worksheet, lines 7-8",
+        "authority": [
+          "i1040sca-2026-overall"
+        ]
+      }
     ],
-    "outputs": ["schedule_a_overall_reduction"]
+    "outputs": [
+      "schedule_a_overall_reduction"
+    ]
   },
   {
     "id": "fed.ind.schedule_a_total",
@@ -482,15 +1964,48 @@
     "kind": "calculation",
     "title": "Total itemized deductions (Schedule A line 17; 2026 line 18)",
     "jurisdiction": "US",
-    "years": [2024, 2026],
-    "authorities": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026"],
-    "forms": ["Schedule A (Form 1040), line 17 (2026: line 18)"],
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1040sa-2024",
+      "f1040sa-2025",
+      "f1040sa-2026"
+    ],
+    "forms": [
+      "Schedule A (Form 1040), line 17 (2026: line 18)"
+    ],
     "params": {
-      "form_has_overall_limit": {"authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "pl-119-21-70111"], "by_year": {"2024": false, "2025": false, "2026": true}}
+      "form_has_overall_limit": {
+        "authority": [
+          "f1040sa-2024",
+          "f1040sa-2025",
+          "f1040sa-2026",
+          "pl-119-21-70111"
+        ],
+        "by_year": {
+          "2024": false,
+          "2025": false,
+          "2026": true
+        }
+      }
     },
     "steps": [
-      {"name": "schedule_a_total", "expr": "schedule_a_before_overall_limit - (schedule_a_overall_reduction if form_has_overall_limit else 0)", "line": "Schedule A, line 17 (2026: line 18; Itemized Deduction Worksheet, line 9)", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "i1040sca-2026-overall"]}
+      {
+        "name": "schedule_a_total",
+        "expr": "schedule_a_before_overall_limit - (schedule_a_overall_reduction if form_has_overall_limit else 0)",
+        "line": "Schedule A, line 17 (2026: line 18; Itemized Deduction Worksheet, line 9)",
+        "authority": [
+          "f1040sa-2024",
+          "f1040sa-2025",
+          "f1040sa-2026",
+          "i1040sca-2026-overall"
+        ]
+      }
     ],
-    "outputs": ["schedule_a_total"]
+    "outputs": [
+      "schedule_a_total"
+    ]
   }
 ]

@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.child_tax_credit",
-    "version": "1.6.0",
+    "version": "1.7.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Child tax credit and credit for other dependents before the tax limit (Schedule 8812 lines 1-12, 16b and 18-26)",
@@ -349,6 +349,16 @@
           "i1040s8-2025-clwb",
           "i1040s8-2026-clwb"
         ]
+      },
+      {
+        "name": "ctc_clwb_applies",
+        "expr": "(rce_line13 > 0 or mic_line7 > 0) and ctc_children > 0 and not files_form_2555",
+        "line": "Schedule 8812 Credit Limit Worksheet A line 3: Credit Limit Worksheet B applies (Form 8396 or Form 5695 Part I claimed, line 4 more than zero, no Form 2555)",
+        "authority": [
+          "i1040s8-2024-clwb",
+          "i1040s8-2025-clwb",
+          "i1040s8-2026-clwb"
+        ]
       }
     ],
     "outputs": [
@@ -357,12 +367,13 @@
       "s8812_line16b",
       "s8812_line20",
       "s8812_line26",
-      "ctc_clwb_line14"
+      "ctc_clwb_line14",
+      "ctc_clwb_applies"
     ]
   },
   {
     "id": "fed.ind.child_tax_credit_limit",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Child tax credit limited by tax, and the additional child tax credit (Schedule 8812 lines 13-17 and 27)",
@@ -383,7 +394,10 @@
       "i1040s8-2026-clwb",
       "f1040s8-2024-part2b",
       "f1040s8-2025-part2b",
-      "f1040s8-2026-part2b"
+      "f1040s8-2026-part2b",
+      "f8396-2024",
+      "f8396-2025",
+      "f8396-2026"
     ],
     "forms": [
       "Schedule 8812 (Form 1040)",
@@ -396,7 +410,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No Schedule 3 nonrefundable credits other than those IronTax computes (dependent care, education, saver's credit)",
-        "description": "Schedule 3 nonrefundable credits that IronTax does not compute: Schedule 3 line 8 less the dependent care (line 2), education (line 3), saver's (line 4) and residential clean energy (line 5a, from Form 5695 Part I) credits, e.g. the foreign tax credit or the energy efficient home improvement credit"
+        "description": "Schedule 3 nonrefundable credits that IronTax does not compute: Schedule 3 line 8 less the dependent care (line 2), education (line 3), saver's (line 4) residential clean energy (line 5a, from Form 5695 Part I) and mortgage interest (line 6g, from Form 8396) credits, e.g. the foreign tax credit or the energy efficient home improvement credit"
       },
       "decline_actc": {
         "type": "bool",
@@ -423,7 +437,7 @@
     "steps": [
       {
         "name": "line13",
-        "expr": "max(0, tax_line18 - schedule3_nonrefundable_credits - schedule3_computed_credits - (residential_energy_credit if rce_clwb_applies else 0))",
+        "expr": "max(0, tax_line18 - schedule3_nonrefundable_credits - schedule3_computed_credits - (residential_energy_credit + mortgage_interest_credit if ctc_clwb_applies else 0))",
         "line": "Schedule 8812, line 13 (Credit Limit Worksheet A, line 4 from Credit Limit Worksheet B)",
         "authority": [
           "f1040s8-2024",
@@ -465,10 +479,10 @@
   },
   {
     "id": "fed.ind.form_5695",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
-    "title": "Residential clean energy credit and its carryforward (Form 5695 Part I; 2026: the carryforward only)",
+    "title": "Residential clean energy credit before the tax limit (Form 5695 Part I lines 6a-13; 2026: line 1)",
     "jurisdiction": "US",
     "years": [
       2024,
@@ -480,10 +494,7 @@
       "f5695-2026-carryforward",
       "i5695-2024-limit",
       "i5695-2025-limit",
-      "i5695-2026-limit",
-      "i1040s8-2024-clwb",
-      "i1040s8-2025-clwb",
-      "i1040s8-2026-clwb"
+      "i5695-2026-limit"
     ],
     "forms": [
       "Form 5695, Part I",
@@ -556,20 +567,244 @@
           "i5695-2025-limit",
           "i5695-2026-limit"
         ]
+      }
+    ],
+    "outputs": [
+      "rce_line13"
+    ]
+  },
+  {
+    "id": "fed.ind.form_8396_part1",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Mortgage interest credit before the tax limit (Form 8396 lines 1-7)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f8396-2024",
+      "f8396-2025",
+      "f8396-2026"
+    ],
+    "forms": [
+      "Form 8396"
+    ],
+    "documentation": [
+      "The Mortgage Credit Certificate (issuer, number, certificate credit rate) and Form 1098 for the interest paid on the certified indebtedness"
+    ],
+    "notes": "Line 3: interest on the certified indebtedness times the certificate credit rate, at most $2,000 when the rate is over 20% (the excess does not carry forward). A refinanced mortgage with a reissued certificate, and the $2,000 limit shared with another owner, are refused by name.",
+    "inputs": {
+      "mcc_interest_paid": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Mortgage Credit Certificate",
+        "description": "Form 8396 line 1: interest paid on the certified indebtedness amount on your Mortgage Credit Certificate (your share, if someone other than your spouse also held an interest in the home)"
+      },
+      "mcc_credit_rate": {
+        "type": "number",
+        "description": "Form 8396 line 2: the certificate credit rate on your Mortgage Credit Certificate, as a percent (for example 20); not the mortgage interest rate"
+      },
+      "mcc_refinanced_reissued": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The mortgage was not refinanced with a reissued certificate",
+        "description": "You refinanced the mortgage and received a reissued Mortgage Credit Certificate"
+      },
+      "mcc_other_owner": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No one other than your spouse held an interest in the home",
+        "description": "Someone other than your spouse (if filing jointly) also held an interest in the home"
+      },
+      "mortgage_credit_carryforward_3yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No mortgage interest credit carried from three years ago",
+        "description": "Form 8396 line 4: the credit from three tax years ago still carried forward (last year's Form 8396 line 16); this is its last year"
+      },
+      "mortgage_credit_carryforward_2yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No mortgage interest credit carried from two years ago",
+        "description": "Form 8396 line 5: the credit from two tax years ago still carried forward (last year's Form 8396 line 14)"
+      },
+      "mortgage_credit_carryforward_1yr": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No mortgage interest credit carried from last year",
+        "description": "Form 8396 line 6: last year's credit carried forward (last year's Form 8396 line 17)"
+      }
+    },
+    "steps": [
+      {
+        "name": "mic_line3",
+        "expr": "0 if mcc_interest_paid <= 0 else (unsupported('Form 8396 line 3 for a refinanced mortgage with a reissued certificate is not implemented (TODO 13.21)') if mcc_refinanced_reissued else (unsupported('The certificate credit rate must be from 10% to 50% (Form 8396 instructions, line 2)') if mcc_credit_rate < 10 or mcc_credit_rate > 50 else (round_cents(mcc_interest_paid * mcc_credit_rate / 100) if mcc_credit_rate <= 20 else (unsupported('The $2,000 limit shared with another owner of the home (Pub. 530, Dividing the Credit) is not implemented (TODO 13.21)') if mcc_other_owner else min(2000, round_cents(mcc_interest_paid * mcc_credit_rate / 100))))))",
+        "line": "Form 8396 line 3 (line 1 x line 2; at most $2,000 when line 2 is over 20%)",
+        "authority": [
+          "f8396-2024",
+          "f8396-2025",
+          "f8396-2026"
+        ]
       },
       {
-        "name": "rce_clwb_applies",
-        "expr": "rce_line13 > 0 and ctc_children > 0 and not files_form_2555",
-        "line": "Schedule 8812 Credit Limit Worksheet A line 3: Credit Limit Worksheet B applies",
+        "name": "mic_line7",
+        "expr": "mic_line3 + mortgage_credit_carryforward_3yr + mortgage_credit_carryforward_2yr + mortgage_credit_carryforward_1yr",
+        "line": "Form 8396 line 7 (lines 3-6)",
         "authority": [
+          "f8396-2024",
+          "f8396-2025",
+          "f8396-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "mic_line3",
+      "mic_line7"
+    ]
+  },
+  {
+    "id": "fed.ind.form_8396",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Mortgage interest credit limited by tax, and its carryforward (Form 8396 lines 8-17)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f8396-2024",
+      "f8396-2025",
+      "f8396-2026",
+      "i1040s8-2024-clwb",
+      "i1040s8-2025-clwb",
+      "i1040s8-2026-clwb"
+    ],
+    "forms": [
+      "Form 8396",
+      "Schedule 3 (Form 1040), line 6g"
+    ],
+    "notes": "Line 8, the Credit Limit Worksheet: Form 1040 line 18 less the child tax credit (Schedule 8812 Credit Limit Worksheet B line 14 when that worksheet applies) and the Schedule 3 credits ahead of it. Part II: the current-year credit is used first, then the prior-year credits from the earliest; a credit carries forward three years.",
+    "steps": [
+      {
+        "name": "mic_line8",
+        "expr": "0 if mic_line7 <= 0 else max(0, tax_line18 - schedule3_nonrefundable_credits - schedule3_computed_credits - (ctc_clwb_line14 if ctc_clwb_applies else (0 if s8812_line12 <= 0 else min(s8812_line12, max(0, tax_line18 - schedule3_nonrefundable_credits - schedule3_computed_credits)))))",
+        "line": "Form 8396 line 8 (Credit Limit Worksheet)",
+        "authority": [
+          "f8396-2024",
+          "f8396-2025",
+          "f8396-2026",
           "i1040s8-2024-clwb",
           "i1040s8-2025-clwb",
           "i1040s8-2026-clwb"
         ]
       },
       {
+        "name": "mortgage_interest_credit",
+        "expr": "0 if mic_line7 <= 0 else min(mic_line7, mic_line8)",
+        "line": "Form 8396 line 9; Schedule 3 line 6g",
+        "authority": [
+          "f8396-2024",
+          "f8396-2025",
+          "f8396-2026"
+        ]
+      },
+      {
+        "name": "mic_line12",
+        "expr": "max(mortgage_interest_credit, mic_line3 + mortgage_credit_carryforward_3yr)",
+        "line": "Form 8396 lines 10-12",
+        "authority": [
+          "f8396-2024",
+          "f8396-2025",
+          "f8396-2026"
+        ]
+      },
+      {
+        "name": "mic_line13",
+        "expr": "max(0, mic_line7 - mic_line12)",
+        "line": "Form 8396 line 13",
+        "authority": [
+          "f8396-2024",
+          "f8396-2025",
+          "f8396-2026"
+        ]
+      },
+      {
+        "name": "mortgage_credit_carryforward_2yr_next_year",
+        "expr": "min(mortgage_credit_carryforward_1yr, mic_line13)",
+        "line": "Form 8396 line 14: last year's credit carried to next year (next year's line 5)",
+        "authority": [
+          "f8396-2024",
+          "f8396-2025",
+          "f8396-2026"
+        ]
+      },
+      {
+        "name": "mortgage_credit_carryforward_3yr_next_year",
+        "expr": "min(mortgage_credit_carryforward_2yr, mic_line13 - mortgage_credit_carryforward_2yr_next_year)",
+        "line": "Form 8396 lines 15-16: the credit from two years ago carried to next year (next year's line 4)",
+        "authority": [
+          "f8396-2024",
+          "f8396-2025",
+          "f8396-2026"
+        ]
+      },
+      {
+        "name": "mortgage_credit_carryforward_1yr_next_year",
+        "expr": "max(0, mic_line3 - mortgage_interest_credit)",
+        "line": "Form 8396 line 17: this year's credit carried to next year (next year's line 6)",
+        "authority": [
+          "f8396-2024",
+          "f8396-2025",
+          "f8396-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "mortgage_interest_credit",
+      "mortgage_credit_carryforward_3yr_next_year",
+      "mortgage_credit_carryforward_2yr_next_year",
+      "mortgage_credit_carryforward_1yr_next_year"
+    ]
+  },
+  {
+    "id": "fed.ind.form_5695_limit",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Residential clean energy credit limited by tax, and its carryforward (Form 5695 lines 14-16; 2026: lines 2-4)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f5695-2024-part1",
+      "f5695-2025-part1",
+      "f5695-2026-carryforward",
+      "i5695-2024-limit",
+      "i5695-2025-limit",
+      "i5695-2026-limit",
+      "i1040s8-2024-clwb",
+      "i1040s8-2025-clwb",
+      "i1040s8-2026-clwb",
+      "f8396-2024",
+      "f8396-2025",
+      "f8396-2026"
+    ],
+    "forms": [
+      "Form 5695, Part I",
+      "Schedule 3 (Form 1040), line 5a"
+    ],
+    "notes": "The Residential Clean Energy Credit Limit Worksheet: Form 1040 line 18 less the Schedule 3 credits ahead of it, the child tax credit (Schedule 8812 Credit Limit Worksheet B line 14 when that worksheet applies) and the mortgage interest credit. Schedule 3 credits given as one amount are all taken first.",
+    "steps": [
+      {
         "name": "rce_line14",
-        "expr": "0 if rce_line13 <= 0 else max(0, tax_line18 - schedule3_nonrefundable_credits - schedule3_computed_credits - (ctc_clwb_line14 if rce_clwb_applies else (0 if s8812_line12 <= 0 else min(s8812_line12, max(0, tax_line18 - schedule3_nonrefundable_credits - schedule3_computed_credits)))))",
+        "expr": "0 if rce_line13 <= 0 else max(0, tax_line18 - schedule3_nonrefundable_credits - schedule3_computed_credits - mortgage_interest_credit - (ctc_clwb_line14 if ctc_clwb_applies else (0 if s8812_line12 <= 0 else min(s8812_line12, max(0, tax_line18 - schedule3_nonrefundable_credits - schedule3_computed_credits)))))",
         "line": "Form 5695 line 14 (2026: line 2): Residential Clean Energy Credit Limit Worksheet",
         "authority": [
           "f5695-2024-part1",
@@ -611,8 +846,6 @@
       }
     ],
     "outputs": [
-      "rce_line13",
-      "rce_clwb_applies",
       "residential_energy_credit",
       "residential_energy_carryforward_next_year"
     ]
@@ -1170,7 +1403,7 @@
   },
   {
     "id": "fed.ind.total_tax",
-    "version": "1.8.0",
+    "version": "1.9.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total tax, payments, refund or amount owed (Form 1040 lines 18-37)",
@@ -1191,7 +1424,10 @@
       "i1040gi-2026-file",
       "f5695-2024-part1",
       "f5695-2025-part1",
-      "f5695-2026-carryforward"
+      "f5695-2026-carryforward",
+      "f8396-2024",
+      "f8396-2025",
+      "f8396-2026"
     ],
     "forms": [
       "Form 1040"
@@ -1216,7 +1452,7 @@
       },
       {
         "name": "nonrefundable_credits",
-        "expr": "ctc_odc_nonrefundable + schedule3_nonrefundable_credits + schedule3_computed_credits + residential_energy_credit",
+        "expr": "ctc_odc_nonrefundable + schedule3_nonrefundable_credits + schedule3_computed_credits + residential_energy_credit + mortgage_interest_credit",
         "line": "Form 1040, line 21"
       },
       {

@@ -4804,5 +4804,41 @@
   "text_sha256": "1982be3f85b573455a3c8d6f6ea05fe51f41d89304304761194940b7b575947b",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8396-2024",
+  "title": "Form 8396, Mortgage Interest Credit (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/f8396--2024.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "d8700b31555f6bd57b22dced764b7193f2fcb57f652a2dbd7f5db1f2b12a8906",
+  "original_bytes": 85994,
+  "file": "irs-f8396-2024.txt",
+  "text_sha256": "d9d995d930bae82aa4f9704d686b14e02c677c583750faf4e7803060d4dffaa2",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8396-2025",
+  "title": "Form 8396, Mortgage Interest Credit (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/f8396--2025.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "5c035af748405ec42ef6da99efc4315ca6e666d5ba0fcdd82fc05808803dee0d",
+  "original_bytes": 86825,
+  "file": "irs-f8396-2025.txt",
+  "text_sha256": "6f7c8b33616eca35b2775ca74a52801b32c3c3777fb60ca10f835ec0be006936",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8396-2026",
+  "title": "Form 8396, Mortgage Interest Credit (2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f8396.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "03a71f003aceca829496943bbd59e016417a64b38f826e42abbc7b27abd0d546",
+  "original_bytes": 82005,
+  "file": "irs-f8396-2026.txt",
+  "text_sha256": "be6a93d01c4ef058be1ae4f01565e134c5248ea4d11a3deebb3cf310ad250ac6",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

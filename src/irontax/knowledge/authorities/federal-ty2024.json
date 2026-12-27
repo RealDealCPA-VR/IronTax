@@ -4933,5 +4933,47 @@
       "Enter this amount on line 4 of Credit Limit Worksheet A."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f8396-2024",
+    "citation": "Form 8396 (2024) and its instructions",
+    "title": "Mortgage interest credit, its limit and its 3-year carryforward (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f8396-2024",
+    "locator": "Lines 1-17; Line 2; Line 3; Line 8—Credit Limit Worksheet; Part II",
+    "url": "https://www.irs.gov/pub/irs-prior/f8396--2024.pdf",
+    "excerpts": [
+      "3 If line 2 is 20% or less, multiply line 1 by line 2.",
+      "You must reduce your deduction for home mortgage interest on Schedule A (Form 1040) by the amount on line 3.",
+      "10 Add lines 3 and 4",
+      "12 Enter the larger of line 9 or line 10",
+      "13 Subtract line 12 from line 11",
+      "14 2023 credit carryforward to 2025. Enter the smaller of line 6 or line 13",
+      "16 2022 credit carryforward to 2025. Enter the smaller of line 5 or line 15",
+      "17 2024 credit carryforward to 2025. Subtract line 9 from line 3. If zero or less, enter -0-",
+      "The certificate credit rate cannot be less than 10% or more than 50%.",
+      "multiply line 1 by line 2, but do not enter more than $2,000 on line 3.",
+      "1. Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 18",
+      "include the amount from line 14 of Credit Limit Worksheet B instead of the amount from Form 1040, 1040-SR, or 1040-NR, line 19.",
+      "The current year credit is used first and then the prior year credits, beginning with the earliest prior year."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1040sca-2024-8396",
+    "citation": "Instructions for Schedule A (2024), Line 8",
+    "title": "Home mortgage interest less the mortgage interest credit (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1040sca-2024",
+    "locator": "Line 8, Home Mortgage Interest and Points",
+    "url": "https://www.irs.gov/pub/irs-prior/i1040sca--2024.pdf",
+    "excerpts": [
+      "subtract the amount shown on Form 8396, line 3, from the total"
+    ],
+    "verification": "verified"
   }
 ]

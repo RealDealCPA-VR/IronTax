@@ -4401,5 +4401,48 @@
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "f8396-2026",
+    "citation": "Form 8396 (2026) and its instructions",
+    "title": "Mortgage interest credit, its limit and its 3-year carryforward (2026)",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f8396-2026",
+    "locator": "Lines 1-17; Line 2; Line 3; Line 8—Credit Limit Worksheet; Part II",
+    "url": "https://www.irs.gov/pub/irs-pdf/f8396.pdf",
+    "excerpts": [
+      "3 If line 2 is 20% or less, multiply line 1 by line 2.",
+      "You must reduce your deduction for home mortgage interest on Schedule A (Form 1040) by the amount on line 3.",
+      "10 Add lines 3 and 4",
+      "12 Enter the larger of line 9 or line 10",
+      "13 Subtract line 12 from line 11",
+      "14 2025 credit carryforward to 2027. Enter the smaller of line 6 or line 13",
+      "16 2024 credit carryforward to 2027. Enter the smaller of line 5 or line 15",
+      "17 2026 credit carryforward to 2027. Subtract line 9 from line 3. If zero or less, enter -0-",
+      "The certificate credit rate cannot be less than 10% or more than 50%.",
+      "multiply line 1 by line 2, but do not enter more than $2,000 on line 3.",
+      "1. Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 18",
+      "include the amount from line 14 of Credit Limit Worksheet B instead of the amount from Form 1040, 1040-SR, or 1040-NR, line 19.",
+      "The current-year credit is used first and then the prior-year credits, beginning with the earliest prior year."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1040sca-2026-8396",
+    "citation": "Instructions for Schedule A (2026), Line 8",
+    "title": "Home mortgage interest less the mortgage interest credit (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040sca-2026-draft",
+    "locator": "Line 8, Home Mortgage Interest and Points",
+    "url": "https://www.irs.gov/pub/irs-dft/i1040sca--dft.pdf",
+    "excerpts": [
+      "subtract the amount shown on Form 8396, line 3, from the total"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

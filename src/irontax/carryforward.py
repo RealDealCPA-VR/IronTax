@@ -30,6 +30,9 @@ CARRY = {
              ("nol_carryover_next_year", "nol_carryover"),
              ("nol_pre2018_carryover_next_year", "nol_carryover_pre2018"),
              ("residential_energy_carryforward_next_year", "residential_energy_carryforward"),
+             ("mortgage_credit_carryforward_3yr_next_year", "mortgage_credit_carryforward_3yr"),
+             ("mortgage_credit_carryforward_2yr_next_year", "mortgage_credit_carryforward_2yr"),
+             ("mortgage_credit_carryforward_1yr_next_year", "mortgage_credit_carryforward_1yr"),
              ("form_4562_line13", "f4562_line10")],
     "1120": [("corp_nol_pre2018_left", "corp_nol_carryover_pre2018"),
              ("corp_nol_post2017_left", "corp_nol_carryover_post2017"),
@@ -42,8 +45,9 @@ REVIEW = {
              "the Schedule A charitable guard reports the carryover where the percentage limits apply.",
              "The alternative tax NOL (ATNOL) carried to next year is not figured: with an NOL deduction next year, "
              "state amt_atnold (Form 6251 line 2f).",
-             "Credit carryforwards other than the residential clean energy credit (Form 5695) are not figured: "
-             "Forms 3800, 8801, 8839, 8396 and 1116 are not computed (TODO 13.21)."],
+             "Credit carryforwards other than the residential clean energy credit (Form 5695) and the mortgage "
+             "interest credit (Form 8396) are not figured: Forms 3800, 8801, 8839 and 1116 are not computed "
+             "(TODO 13.21)."],
     "1120": ["NOLs from tax years before 2018 are carried as one total: check each year's carryover period.",
              "A charitable contribution carryover is carried as one total: check each year's carryover period."],
     "1041": ["Form 1041 carryovers (capital loss, NOL) are not figured: the rules refuse them by name (TODO 13.18)."],
