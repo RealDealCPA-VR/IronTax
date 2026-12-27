@@ -7,8 +7,8 @@ A property is a dict:
                         royalties, 7 self-rental or 8 other (rental real estate). 3 (vacation or short-term rental) is
                         refused by name (TODO 13.16)
     fair_rental_days    line 2, for rental real estate
-    personal_use_days   line 2, for rental real estate; more than 0 is refused (the dwelling unit rules of section
-                        280A, Pub. 527, are not figured)
+    personal_use_days   line 2, for rental real estate; more than 0 only for a dwelling unit (type 1, 2 or 8), whose
+                        expenses are then the unit's total expenses for the year (see below)
     rents               line 3 (rental real estate) / royalties: line 4 (type 6)
     expenses            lines 5-19 by name: advertising, auto_travel, cleaning_maintenance, commissions, insurance,
                         legal_professional, management, mortgage_interest, other_interest, repairs, supplies,
@@ -33,10 +33,19 @@ property rented to a trade or business in which you materially participate (type
 (Pub. 925): when the year's line 21 less the prior unallowed loss is net income, it is nonpassive and stays off Form
 8582 (the prior loss is allowed on line 22); a net loss is passive like any rental. Real estate professionals and
 the at-risk rules (Form 6198) are refused by name.
+
+A dwelling unit with personal-use days (Instructions for Schedule E, line 2; Pub. 527 chapter 5): each expense is
+multiplied by fair rental days / (fair rental days + personal-use days), to the cent. The unit is used as a home when
+its personal-use days are more than the greater of 14 and 10% of its fair rental days. Not used as a home, it is a
+rental like any other. Used as a home and rented fewer than 15 days, it is left off Schedule E (``not_reported``;
+its interest, taxes and casualty losses go on Schedule A as the case states them). Used as a home and rented 15 days
+or more, it is not a passive activity: with net income (or none) every rental expense is deducted and line 21 is
+nonpassive net investment income; a net loss needs Pub. 527 Worksheet 5-1 and is refused by name (TODO 13.16), as
+is a prior unallowed loss on such a unit.
 """
 from __future__ import annotations
 
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 
 EXPENSES = ("advertising", "auto_travel", "cleaning_maintenance", "commissions", "insurance", "legal_professional",
             "management", "mortgage_interest", "other_interest", "repairs", "supplies", "taxes", "utilities",
@@ -46,6 +55,8 @@ KEYS = {"description", "type", "fair_rental_days", "personal_use_days", "rents",
         "prior_unallowed", "all_at_risk", "trade_or_business", "less_than_30_percent_depreciable",
         "net_investment_income"}
 REAL_ESTATE = (1, 2, 4, 5, 7, 8)
+DWELLING = (1, 2, 8)
+CENT = Decimal("0.01")
 TODO = "TODO 13.16"
 
 
@@ -66,7 +77,7 @@ def prepare(rentals: list, year: int) -> dict:
     """Lines 1-21 per property, the passive activities for Form 8582 and the facts for the Schedule E rule."""
     if not isinstance(rentals, list) or not rentals:
         raise ValueError("rentals is a list of rental real estate and royalty properties (Schedule E Part I)")
-    rows, passive = [], []
+    rows, passive, not_reported = [], [], []
     facts = {k: Decimal(0) for k in ("rental_royalty_income", "rental_nonpassive_income", "rental_nonpassive_nii",
                                      "eic_ws1_royalty_rental_income",
                                      "eic_ws1_royalty_rental_expenses", "f8582_line1a", "f8582_line1b",
@@ -88,6 +99,27 @@ def prepare(rentals: list, year: int) -> dict:
             raise ValueError(f"{what}: expenses are {', '.join(EXPENSES)}")
         lines = {LINES[k]: _d(v, f"{what} {k}") for k, v in expenses.items()}
         income = _d(p.get("rents", 0), f"{what} rents")
+        home = False
+        if kind != 6:
+            for key in ("fair_rental_days", "personal_use_days"):
+                days = p.get(key)
+                if not isinstance(days, int) or isinstance(days, bool) or not 0 <= days <= 366:
+                    raise ValueError(f"{what}: give {key} (Schedule E line 2) as a number of days")
+            rented, personal = p["fair_rental_days"], p["personal_use_days"]
+            if personal and kind not in DWELLING:
+                raise ValueError(f"{what}: personal-use days are for a dwelling unit (type 1, 2 or 8)")
+            if personal:
+                # Instructions for Schedule E, line 2: expenses are allocated by days of personal use to total use
+                share = Decimal(rented) / Decimal(rented + personal)
+                lines = {k: (v * share).quantize(CENT, ROUND_HALF_UP) for k, v in lines.items()}
+                home = personal > max(Decimal(14), Decimal(rented) / 10)
+                if home and rented < 15:
+                    not_reported.append({
+                        "description": str(p.get("description", f"Property {chr(64 + n)}")), "type": kind,
+                        "fair_rental_days": rented, "personal_use_days": personal, "rents": income,
+                        "reason": "used as a home and rented fewer than 15 days: the rent is not reported and no "
+                                  "rental expense is deducted (Instructions for Schedule E, line 2)"})
+                    continue
         line20 = sum(lines.values(), Decimal(0))
         line21 = income - line20
         row = {"description": str(p.get("description", f"Property {chr(64 + n)}")), "type": kind,
@@ -105,21 +137,28 @@ def prepare(rentals: list, year: int) -> dict:
             facts["eic_ws1_royalty_rental_expenses"] += line20
             rows.append(row)
             continue
-        for key in ("fair_rental_days", "personal_use_days"):
-            days = p.get(key)
-            if not isinstance(days, int) or isinstance(days, bool) or not 0 <= days <= 366:
-                raise ValueError(f"{what}: give {key} (Schedule E line 2) as a number of days")
-        if p["personal_use_days"]:
-            raise ValueError(f"{what}: a dwelling unit also used for personal purposes (section 280A, Pub. 527) is "
-                             f"not supported ({TODO})")
         if _flag(p, "trade_or_business", what):
             raise ValueError(f"{what}: a rental that is a trade or business for the qualified business income "
                              f"deduction is not supported ({TODO})")
-        active = _flag(p, "active_participation", what)
         prior = _d(p.get("prior_unallowed", 0), f"{what} prior_unallowed")
         if prior < 0:
             raise ValueError(f"{what}: prior_unallowed is a positive amount")
-        row.update(fair_rental_days=p["fair_rental_days"], personal_use_days=0, active_participation=active,
+        if home:
+            # Pub. 527: renting a dwelling unit used as a home is not a passive activity
+            if line21 < 0:
+                raise ValueError(f"{what}: a net loss on a dwelling unit used as a home (Pub. 527 Worksheet 5-1) is "
+                                 f"not supported ({TODO})")
+            if prior:
+                raise ValueError(f"{what}: a prior unallowed loss on a dwelling unit used as a home is not "
+                                 f"supported ({TODO})")
+            facts["rental_nonpassive_income"] += line21
+            facts["rental_nonpassive_nii"] += line21
+            row.update(fair_rental_days=rented, personal_use_days=personal, used_as_home=True, prior_unallowed=prior,
+                       nonpassive=True, line22=Decimal(0), unallowed=Decimal(0))
+            rows.append(row)
+            continue
+        active = _flag(p, "active_participation", what)
+        row.update(fair_rental_days=rented, personal_use_days=personal, active_participation=active,
                    prior_unallowed=prior)
         if (kind == 7 or (kind == 5 and _flag(p, "less_than_30_percent_depreciable", what))) and line21 - prior > 0:
             # Pub. 925: net income with the prior unallowed loss is nonpassive and stays off Form 8582
@@ -140,7 +179,7 @@ def prepare(rentals: list, year: int) -> dict:
         row["form_8582_part"] = part
         passive.append(act)
         rows.append(row)
-    return {"rows": rows, "passive": passive, "facts": facts}
+    return {"rows": rows, "passive": passive, "facts": facts, "not_reported": not_reported}
 
 
 def finish(prepared: dict, activities: list | None) -> dict:

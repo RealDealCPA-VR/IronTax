@@ -89,7 +89,6 @@ def test_report_shows_schedule_e(kb):
 @pytest.mark.parametrize("kw, message", [
     ({"type": 3}, "vacation or short-term"),
     ({"type": 9}, "type is 1, 2, 4, 5, 6, 7 or 8"),
-    ({"personal_use_days": 10}, "personal purposes"),
     ({"trade_or_business": True}, "qualified business income"),
     ({"all_at_risk": False}, "not at risk"),
     ({"active_participation": None}, "active_participation"),
@@ -169,3 +168,79 @@ def test_self_rental_net_loss_with_prior_losses_stays_passive():
 def test_land_and_self_rental_answers_are_checked(prop, message):
     with pytest.raises(ValueError, match=message):
         rentals.prepare([{k: v for k, v in prop.items() if v is not None}], 2025)
+
+
+# ---- dwelling units with personal-use days (TODO 13.16 part 3)
+def cabin(**kw):
+    p = {"description": "Lake cabin", "type": 1, "fair_rental_days": 63, "personal_use_days": 7, "rents": 9000,
+         "expenses": {"mortgage_interest": 5000, "taxes": 2000, "repairs": 1000},
+         "active_participation": True, "all_at_risk": True, "trade_or_business": False}
+    p.update(kw)
+    return p
+
+
+def test_personal_use_days_divide_the_expenses():
+    # Instructions for Schedule E, line 2: 7 days of personal use and 63 rented, so 63/70 of each expense is rental.
+    r = rentals.prepare([cabin()], 2025)
+    row = r["rows"][0]
+    assert row["expenses"] == {12: 4500, 16: 1800, 14: 900} and row["line21"] == 1800
+    assert r["passive"][0]["income"] == 1800 and not row.get("used_as_home")
+
+
+def test_division_is_to_the_cent():
+    r = rentals.prepare([cabin(fair_rental_days=100, personal_use_days=50, expenses={"repairs": 1000})], 2025)
+    assert r["rows"][0]["expenses"] == {14: Decimal("666.67")}
+
+
+@pytest.mark.parametrize("rented, personal, home", [(365, 14, False), (365, 36, False), (365, 37, True),
+                                                    (100, 15, True), (63, 7, False)])
+def test_used_as_a_home_is_more_than_the_greater_of_14_days_and_10_percent(rented, personal, home):
+    r = rentals.prepare([cabin(fair_rental_days=rented, personal_use_days=personal, rents=20000)], 2025)
+    assert bool(r["rows"][0].get("used_as_home")) is home
+
+
+def test_not_used_as_a_home_is_a_passive_rental(kb):
+    wp, v = run(kb, [cabin()])
+    assert v["agi"] == 81800 and wp.schedule_e["rows"][0]["form_8582_part"] == "IV"
+
+
+def test_used_as_a_home_with_net_income_is_nonpassive_investment_income(kb):
+    # 30 days rented, 20 of personal use (more than 14): a home. 30/50 of 5,000 of expenses = 3,000; 6,000 - 3,000.
+    wp, v = run(kb, [cabin(fair_rental_days=30, personal_use_days=20, rents=6000,
+                           expenses={"utilities": 2000, "taxes": 3000})], wages=250000)
+    row = wp.schedule_e["rows"][0]
+    assert row["used_as_home"] and row["line21"] == 3000 and row["line22"] == 0 and "form_8582" not in wp.schedule_e
+    assert v["agi"] == 253000 and niit_steps(wp) == {"f8960_line8": 3000, "niit": Decimal("114")}
+
+
+def test_used_as_a_home_and_rented_under_15_days_is_left_off(kb):
+    wp, v = run(kb, [cabin(fair_rental_days=10, personal_use_days=30, rents=5000), house()])
+    assert v["agi"] == 75000 and [r["description"] for r in wp.schedule_e["rows"]] == ["12 Elm St"]
+    assert wp.schedule_e["not_reported"][0]["description"] == "Lake cabin"
+    assert "Not on Schedule E: Lake cabin" in render_markdown(wp)
+
+
+def test_only_a_short_home_rental_reports_nothing(kb):
+    wp, v = run(kb, [cabin(fair_rental_days=10, personal_use_days=30, rents=5000)])
+    assert v["agi"] == 80000 and wp.schedule_e["totals"]["line26"] == 0
+
+
+@pytest.mark.parametrize("kw, message", [
+    ({"fair_rental_days": 30, "personal_use_days": 20, "rents": 1000}, "Worksheet 5-1"),
+    ({"fair_rental_days": 30, "personal_use_days": 20, "prior_unallowed": 500}, "prior unallowed loss on a dwelling"),
+    ({"type": 4}, "dwelling unit"),
+    ({"type": 7, "net_investment_income": True}, "dwelling unit"),
+])
+def test_dwelling_unit_limits_are_refused_by_name(kw, message):
+    with pytest.raises(ValueError, match=message):
+        rentals.prepare([cabin(**kw)], 2025)
+
+
+@pytest.mark.parametrize("props", [
+    [{"description": "Song", "type": 6, "rents": 5000, "expenses": {}}],
+    [house(rents=30000)],
+    [cabin(fair_rental_days=30, personal_use_days=20, rents=6000, expenses={"utilities": 2000})],
+])
+def test_rental_and_royalty_income_raise_the_niit_issue(kb, props):
+    wp, _ = run(kb, props, wages=250000)
+    assert "fed.ind.niit" in [i["id"] for i in wp.issues]

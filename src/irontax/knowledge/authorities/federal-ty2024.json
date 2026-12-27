@@ -4595,5 +4595,42 @@
       "If you have net passive income (including prior-year unallowed losses) from renting property in a rental activity, and less than 30% of the unadjusted basis of the property is subject to depreciation, you treat the net passive income as nonpassive income.",
       "If you rent property to a trade or business activity in which you materially participated, net rental income from the property is treated as nonpassive income."
     ]
+  },
+  {
+    "id": "i1040se-2024-line2",
+    "citation": "2024 Instructions for Schedule E (Form 1040)",
+    "title": "Schedule E line 2: a dwelling unit also used for personal purposes (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1040se-2024",
+    "locator": "Line 2",
+    "verification": "verified",
+    "excerpts": [
+      "Whether or not you can deduct expenses for the unit de- pends on whether or not you used the unit as a home in 2024. You used the unit as a home if your personal use of the unit was more than the greater of: •• 14 days, or 10% of the total days it was rented to others at a fair rent- al price.",
+      "If you did not use the unit as a home, you can deduct all your expenses for the rental part, subject to the at-risk rules and the passive activity loss rules explained earlier.",
+      "If you did use the unit as a home and rented the unit out for fewer than 15 days in 2024, do not report the rental income and do not deduct any rental expenses.",
+      "If you did use the unit as a home and rented the unit out for 15 or more days in 2024, you may not be able to deduct all your rental expenses. See Pub. 527 for more information.",
+      "You must allocate your expenses based on the number of days of personal use to total use of the property."
+    ]
+  },
+  {
+    "id": "p527-2024-home",
+    "citation": "Publication 527 (2024)",
+    "title": "Personal use of a dwelling unit, including a vacation home (2024)",
+    "type": "publication",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-p527-2024",
+    "locator": "Chapter 5, Dividing Expenses; Dwelling Unit Used as a Home; Reporting Income and Deductions",
+    "verification": "verified",
+    "excerpts": [
+      "You use a dwelling unit as a home during the tax year if you use it for personal purposes more than the greater of: 1. 14 days, or 2. 10% of the total days it is rented to others at a fair rental price.",
+      "If you use a dwelling unit for both rental and personal purposes, divide your expenses between the rental use and the personal use based on the number of days used for each purpose.",
+      "If you use a dwelling unit as a home and you rent it less than 15 days during the year, its primary function isn’t considered to be rental and it shouldn’t be reported on Schedule E (Form 1040).",
+      "Renting a dwelling unit that is considered a home isn’t a passive activity.",
+      "If you had a net profit from renting the dwelling unit for the year (that is, if your rental income is more than the total of your rental expenses, including depreciation), deduct all of your rental expenses.",
+      "The expenses for personal use aren’t deductible as rental expenses."
+    ]
   }
 ]

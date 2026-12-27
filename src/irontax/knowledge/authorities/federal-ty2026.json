@@ -4179,5 +4179,23 @@
       "• Rental of property if less than 30% of the unadjusted basis of the property is subject to depreciation.",
       "• Rental of property to a nonpassive activity."
     ]
+  },
+  {
+    "id": "i1040se-2026-line2",
+    "citation": "2026 Instructions for Schedule E (Form 1040)",
+    "title": "Schedule E line 2: a dwelling unit also used for personal purposes (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040se-2026",
+    "locator": "Line 2",
+    "verification": "verified",
+    "excerpts": [
+      "Whether or not you can deduct expenses for the unit depends on whether or not you used the unit as a home in 2026. You used the unit as a home if your personal use of the unit was more than the greater of: • 14 days, or • 10% of the total days it was rented to others at a fair rental price.",
+      "If you did not use the unit as a home, you can deduct all your expenses for the rental part, subject to the at-risk rules and the passive activity loss rules, explained earlier.",
+      "If you did use the unit as a home and rented the unit out for fewer than 15 days in 2026, do not report the rental income and do not deduct any rental expenses.",
+      "If you did use the unit as a home and rented the unit out for 15 or more days in 2026, you may not be able to deduct all your rental expenses. See Pub. 527 for more information.",
+      "You must allocate your expenses based on the number of days of personal use to total use of the property."
+    ]
   }
 ]

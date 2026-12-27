@@ -493,8 +493,11 @@ Global acceptance rules (apply to every task):
   business, and a loss not all at risk. Part 2 done 2026-12-27: land with less than 30% of its basis depreciable
   (type 5) and self-rentals (type 7) are recharacterized as Pub. 925 directs: net income after the prior unallowed
   loss is nonpassive and stays off Form 8582 (land is net investment income; a self-rental asks), a net loss stays
-  passive. Still open: type 3, personal-use days, QBI rentals, Form 6198, real estate professionals and the rest of
-  this item.)
+  passive. Part 3 done 2026-12-27: dwelling units (types 1, 2 and 8) with personal-use days: expenses divided by
+  days (to the cent); not used as a home, a passive rental; used as a home and rented under 15 days, left off Schedule
+  E; rented 15 days or more with net income, nonpassive net investment income. Still open: a net loss on a unit used
+  as a home (Pub. 527 Worksheet 5-1, refused by name), type 3, QBI rentals, Form 6198, real estate professionals and
+  the rest of this item.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -734,6 +737,10 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (vacation homes and personal-use days, 13.16 part 3):** Pub. 527 (2024, 2025) stored; the
+  Schedule E line 2 instructions quoted for 2024-2026. Two hand-worked cases. Fixed: the NIIT issue now triggers
+  on rental and royalty income (it listed only interest, dividends, K-1 and capital gain facts).
+  Gate: 1,121 tests, bench 355/355 (77 source-proven, 278 hand-worked), 136 rules, 625 authorities, 386 snapshots.
 - **2026-12-27 (land rentals and self-rentals, 13.16 part 2):** Pub. 925 and the Form 8582 instructions quoted
   for 2024-2026. Two hand-worked cases.
   Gate: 1,104 tests, bench 353/353 (77 source-proven, 276 hand-worked), 136 rules, 620 authorities, 384 snapshots.

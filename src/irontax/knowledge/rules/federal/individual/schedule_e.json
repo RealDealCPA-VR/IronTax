@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.schedule_e_partnerships",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Rental real estate, royalties, partnership and S corporation income on Schedule E (Parts I and II) and Schedule 1 line 5, with the Form 461 excess business loss screen",
@@ -42,7 +42,12 @@
       "i8582-2025-recharacterization",
       "i8582-2026-recharacterization",
       "p925-2024-recharacterization",
-      "p925-2025-recharacterization"
+      "p925-2025-recharacterization",
+      "i1040se-2024-line2",
+      "i1040se-2025-line2",
+      "i1040se-2026-line2",
+      "p527-2024-home",
+      "p527-2025-home"
     ],
     "forms": [
       "Schedule E (Form 1040) lines 4, 21-26, 28-32 and 41",
@@ -85,13 +90,13 @@
         "type": "money",
         "default": 0,
         "assumption": "No land rental or self-rental with net income",
-        "description": "Schedule E lines 21 and 22 for land rentals (less than 30% depreciable) and self-rentals with net income after the prior unallowed loss: recharacterized as nonpassive (Pub. 925)"
+        "description": "Schedule E lines 21 and 22 for rentals whose net income is not passive: land rentals (less than 30% depreciable) and self-rentals with net income after the prior unallowed loss (recharacterized, Pub. 925), and dwelling units used as a home and rented 15 days or more (not a passive activity, Pub. 527)"
       },
       "rental_nonpassive_nii": {
         "type": "money",
         "default": 0,
         "assumption": "No recharacterized rental income that is net investment income",
-        "description": "The part of rental_nonpassive_income that is net investment income (land rentals, and self-rentals to a trade or business subject to the net investment income tax)"
+        "description": "The part of rental_nonpassive_income that is net investment income (land rentals, dwelling units used as a home, and self-rentals to a trade or business subject to the net investment income tax)"
       }
     },
     "params": {
@@ -139,7 +144,12 @@
           "i8582-2025-recharacterization",
           "i8582-2026-recharacterization",
           "p925-2024-recharacterization",
-          "p925-2025-recharacterization"
+          "p925-2025-recharacterization",
+          "i1040se-2024-line2",
+          "i1040se-2025-line2",
+          "i1040se-2026-line2",
+          "p527-2024-home",
+          "p527-2025-home"
         ]
       },
       {
@@ -172,7 +182,12 @@
           "i8582-2025-recharacterization",
           "i8582-2026-recharacterization",
           "p925-2024-recharacterization",
-          "p925-2025-recharacterization"
+          "p925-2025-recharacterization",
+          "i1040se-2024-line2",
+          "i1040se-2025-line2",
+          "i1040se-2026-line2",
+          "p527-2024-home",
+          "p527-2025-home"
         ]
       }
     ],

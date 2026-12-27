@@ -172,6 +172,79 @@
         "kind": "worked",
         "derivation": "Schedule E line 21 = 12,000 - 2,000 = 10,000. Pub. 925 (2025), Rental of Nondepreciable Property: net passive income from renting property with less than 30% of its unadjusted basis depreciable is nonpassive income; line 26 = 10,000 to Schedule 1 line 5. AGI = 60,000 + 10,000 = 70,000."
       }
+    },
+    {
+      "id": "dwelling-unit-not-used-as-home-2025",
+      "category": "standard",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 80000
+      },
+      "rentals": [
+        {
+          "description": "Lake cabin",
+          "type": 1,
+          "fair_rental_days": 63,
+          "personal_use_days": 7,
+          "rents": 9000,
+          "expenses": {
+            "mortgage_interest": 5000,
+            "taxes": 2000,
+            "repairs": 1000
+          },
+          "active_participation": true,
+          "all_at_risk": true,
+          "trade_or_business": false
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 81800
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 Instructions for Schedule E, line 2: expenses are allocated by personal-use days to total use, so 63/70 (90%) of each expense is rental: 4,500 + 1,800 + 900 = 7,200. Personal use of 7 days is not more than the greater of 14 days or 10% of 63, so the unit was not used as a home and the rental part is deducted subject to the passive activity rules. Line 21 = 9,000 - 7,200 = 1,800 of passive income (Form 8582 not limiting). AGI = 80,000 + 1,800 = 81,800."
+      }
+    },
+    {
+      "id": "dwelling-unit-used-as-home-net-income-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 250000
+      },
+      "rentals": [
+        {
+          "description": "Beach condo",
+          "type": 1,
+          "fair_rental_days": 30,
+          "personal_use_days": 20,
+          "rents": 6000,
+          "expenses": {
+            "utilities": 2000,
+            "taxes": 3000
+          },
+          "active_participation": true,
+          "all_at_risk": true,
+          "trade_or_business": false
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 253000,
+          "niit": 114
+        },
+        "issues": [
+          "fed.ind.niit"
+        ]
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 Instructions for Schedule E, line 2: 20 personal-use days is more than the greater of 14 or 10% of 30, so the unit was used as a home; rented 15 days or more. Expenses allocated 30/50: 1,200 + 1,800 = 3,000. Pub. 527 (2025): with a net profit every rental expense is deducted, and renting a dwelling unit used as a home is not a passive activity. Line 21 = 6,000 - 3,000 = 3,000. AGI = 253,000. Form 8960: rents are net investment income; NIIT = 3.8% x the smaller of 3,000 or 253,000 - 200,000 = 114."
+      }
     }
   ]
 }

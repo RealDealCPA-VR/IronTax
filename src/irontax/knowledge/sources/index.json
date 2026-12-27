@@ -4669,5 +4669,29 @@
     "file": "history/irs-p547-2024-073992e71aca.txt"
    }
   ]
+ },
+ {
+  "id": "irs-p527-2024",
+  "title": "Publication 527 (2024), Residential Rental Property",
+  "url": "https://www.irs.gov/pub/irs-prior/p527--2024.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "ea48f23105b0380da10916c2e93c9a3df26f74e3b2b6f308dcdca0caf816c6d7",
+  "original_bytes": 1456858,
+  "file": "irs-p527-2024.txt",
+  "text_sha256": "2db0e96412e8a52367a6330fd5b8ca1e8da9b9b01629ec4b8e9440fffa081c65",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-p527-2025",
+  "title": "Publication 527 (2025), Residential Rental Property",
+  "url": "https://www.irs.gov/pub/irs-pdf/p527.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "20c826e98dce23d20f80ab89da7e668a8ee7162a2194f480ce417cff651201d6",
+  "original_bytes": 1515629,
+  "file": "irs-p527-2025.txt",
+  "text_sha256": "12025338be3e7d776ff632b3912d1e338a822cdf074a72480ba37fae04aaf1ba",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
  }
 ]

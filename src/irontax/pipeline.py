@@ -374,7 +374,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         form_8949={"boxes": prepared["boxes"], "rows": prepared["rows"]} if prepared else {},
         form_8863=students.get("rows", []),
         schedule_k1=_k1_carryforwards(partners),
-        schedule_e={k: rentals[k] for k in ("rows", "totals", "form_8582") if k in rentals},
+        schedule_e={k: rentals[k] for k in ("rows", "totals", "form_8582", "not_reported") if rentals.get(k)},
         form_5452=distributions,
         gift_schedule=gift_schedule,
         unrelated_trades=trades.get("rows", []),
@@ -948,6 +948,9 @@ def render_markdown(wp: WorkProduct) -> str:
         lines += ["", f"Lines 23a {_fmt(t['line23a'])}, 23b {_fmt(t['line23b'])}, 23c {_fmt(t['line23c'])}, 23d "
                       f"{_fmt(t['line23d'])}, 23e {_fmt(t['line23e'])}; line 24 {_fmt(t['line24'])}, line 25 "
                       f"{_fmt(t['line25'])}, line 26 {_fmt(t['line26'])}."]
+    for r in wp.schedule_e.get("not_reported", []):
+        lines += ["", f"Not on Schedule E: {r['description']} ({r['fair_rental_days']} days rented, "
+                      f"{r['personal_use_days']} of personal use): {r['reason']}."]
     lines += ["", "## Independent challenge", ""]
     lines += [f"- {'PASS' if c['ok'] else 'FAIL'} {c['id']}: {c['detail']}" for c in wp.challenges] or ["- none applicable"]
     lines += ["", "## Calculation trace", "", "| Rule | Line | Step | Expression | Result |", "|---|---|---|---|---|"]
