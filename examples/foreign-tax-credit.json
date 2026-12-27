@@ -1,0 +1,12 @@
+{
+  "tax_year": 2025,
+  "facts": {
+    "filing_status": "single",
+    "wages": 100000,
+    "has_foreign_taxes": true,
+    "ftc_general_income": 20000,
+    "ftc_general_gross_foreign": 20000,
+    "ftc_general_taxes": 5000,
+    "ftc_gross_income_all": 100000
+  }
+}

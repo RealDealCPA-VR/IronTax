@@ -3577,5 +3577,92 @@
       "1. For contributions to organizations described in Instructions for Form 990-T (2025) section 170(b)(1)(A), the amount claimed may not be more than 50% of the UBTI figured without this deduction; and 2. For contributions to other organizations, the amount claimed may not be more than the smaller of: a. 30% of UBTI figured without this deduction; or b. The amount by which 50% of the UBTI is more than the contributions allowed in (1) above.",
       "An increased limitation may be available for cash contributions under section 170(b)(1)(G)."
     ]
+  },
+  {
+    "id": "f1116-2025",
+    "citation": "Form 1116 (2025)",
+    "title": "Foreign tax credit: Parts I, III and IV (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f1116-2025",
+    "locator": "Part I lines 1a-7; Part III lines 9-24; Part IV lines 25-35",
+    "verification": "verified",
+    "excerpts": [
+      "c Passive category income",
+      "d General category income",
+      "c Add lines 3a and 3b",
+      "f Divide line 3d by line 3e (see instructions)",
+      "g Multiply line 3c by line 3f",
+      "6 Add lines 2, 3g, 4a, 4b, and 5",
+      "7 Subtract line 6 from line 1a. Enter the result here and on line 15, page 2",
+      "11 Add lines 9 and 10",
+      "14 Combine lines 11, 12, and 13. This is the total amount of foreign taxes available for credit",
+      "17 Combine the amounts on lines 15 and 16. This is your net foreign source taxable income.",
+      "18 Individuals: Enter the sum of (i) Form 1040, 1040-SR, or 1040-NR, line 11b, minus Form 1040, 1040-SR, or 1040-NR, line 14, and (ii) Schedule 1-A (Form 1040), line 37.",
+      "19 Divide line 17 by line 18. If line 17 is more than line 18, enter “1”",
+      "20 Individuals: Enter the total of Form 1040, 1040-SR, or 1040-NR, line 16, and Schedule 2 (Form 1040), line 1z.",
+      "21 Multiply line 20 by line 19 (maximum amount of credit)",
+      "24 Enter the smaller of line 14 or line 23.",
+      "32 Add lines 25 through 31",
+      "33 Enter the smaller of line 20 or line 32",
+      "35 Subtract line 34 from line 33. This is your foreign tax credit. Enter here and on Schedule 3 (Form 1040), line 1"
+    ]
+  },
+  {
+    "id": "i1116-2025",
+    "citation": "Instructions for Form 1116 (2025)",
+    "title": "Foreign tax credit: the election without Form 1116, lines 3a-3f, 18-20 and the adjustment exception (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1116-2025",
+    "locator": "Election To Claim the Foreign Tax Credit Without Filing Form 1116; Part I lines 3a-3f; Part III lines 18-20; Adjustment exception",
+    "verification": "verified",
+    "excerpts": [
+      "Your total creditable foreign taxes aren’t more than $300 ($600 if married filing a joint return).",
+      "All of your foreign source gross income was “passive category income” (which includes most interest and dividends).",
+      "enter on the foreign tax credit line of your tax return (for example, Schedule 3 (Form 1040), Part I, line 1) the smaller of (a) your total foreign tax, or (b) your regular tax.",
+      "If you don’t itemize deductions, enter your standard deduction on line 3a.",
+      "Enter on line 3e in each column your gross income from all sources and all categories, both U.S. and foreign.",
+      "Divide line 3d by line 3e and round off the result to at least four decimal places",
+      "If line 18 is zero, enter “0.” If line 18 is greater than zero and line 17 is more than line 18, enter “1.”",
+      "Individuals. Enter the total of Form 1040, 1040-SR, or 1040-NR, line 16, and Schedule 2 (Form 1040), Part I, line 1z, less any tax included on line 16 from Form 4972",
+      "1. Line 5 of the Qualified Dividends and Capital Gain Tax Worksheet doesn’t exceed: a. $394,600 if married filing jointly or qualifying surviving spouse, b. $197,300 if married filing separately, c. $197,300 if single, or d. $197,300 if head of household. 2. The amount of your foreign source capital gain distributions plus the amount of your foreign source qualified dividends is less than $20,000."
+    ]
+  },
+  {
+    "id": "i1040sb-2025",
+    "citation": "Instructions for Schedule B (Form 1040) (2025)",
+    "title": "Foreign accounts: when FinCEN Form 114 (FBAR) must be filed (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1040sb-2025",
+    "locator": "Part III, line 7a",
+    "verification": "verified",
+    "excerpts": [
+      "A U.S. person that has a financial interest in or signature authority over foreign financial accounts must file the form if the aggregate value of foreign financial accounts exceeds $10,000 at any time during 2025."
+    ]
+  },
+  {
+    "id": "i8938-2025",
+    "citation": "Instructions for Form 8938 (Rev. November 2021)",
+    "title": "Form 8938 reporting thresholds for specified individuals (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i8938-2021-11",
+    "locator": "Who Must File: Specified individuals; reporting thresholds",
+    "verification": "verified",
+    "notes": "Continuous-use revision: Rev. November 2021, used until the December 2026 revision (for tax years beginning in 2026).",
+    "excerpts": [
+      "Unmarried taxpayers. If you are not married, you satisfy the reporting threshold only if the total value of your specified foreign financial assets is more than $50,000 on the last day of the tax year or more than $75,000 at any time during the tax year.",
+      "If you are married and you and your spouse file a joint income tax return, you satisfy the reporting threshold only if the total value of your specified foreign financial assets is more than $100,000 on the last day of the tax year or more than $150,000 at any time during the tax year.",
+      "If you are married and file a separate income tax return from your spouse, you satisfy the reporting threshold only if the total value of your specified foreign financial assets is more than $50,000 on the last day of the tax year or more than $75,000 at any time during the tax year.",
+      "If you are not married, you satisfy the reporting threshold only if the total value of your specified foreign financial assets is more than $200,000 on the last day of the tax year or more than $300,000 at any time during the tax year.",
+      "If you are married and you and your spouse file a joint income tax return, you satisfy the reporting threshold only if the total value of your specified foreign financial assets is more than $400,000 on the last day of the tax year or more than $600,000 at any time during the tax year.",
+      "If you are married and file a separate income tax return from your spouse, you satisfy the reporting threshold only if the total value of your specified foreign financial assets is more than $200,000 on the last day of the tax year or more than $300,000 at any time during the tax year."
+    ]
   }
 ]

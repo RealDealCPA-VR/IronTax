@@ -194,10 +194,6 @@
           "todo": "13.15"
         },
         {
-          "form": "Foreign tax credit (Form 1116)",
-          "todo": "13.13"
-        },
-        {
           "form": "Schedule F (farm income), Schedule H, Form 1040-NR",
           "note": "no TODO item yet"
         },
@@ -477,12 +473,36 @@
             "fed.ind.income",
             "fed.ind.regular_tax"
           ]
+        },
+        {
+          "form": "Foreign tax credit (Form 1116) for passive and general category income, and the election to claim it without Form 1116 (Schedule 3 line 1)",
+          "rules": [
+            "fed.ind.form_1116"
+          ]
+        },
+        {
+          "form": "FBAR (FinCEN Form 114) and Form 8938 filing requirements",
+          "rules": [
+            "fed.ind.foreign_reporting"
+          ]
         }
       ],
       "out_of_scope": [
         {
-          "form": "Foreign tax credit (Form 1116), FBAR and Form 8938 thresholds, Forms 5471, 8865 and 8621",
+          "form": "Forms 5471, 8865 and 8621 computations",
           "todo": "13.13"
+        },
+        {
+          "form": "What 13.13 refuses or guards: foreign source losses (separate limitation loss allocation and recapture), adjustments for foreign qualified dividends and capital gains, other categories and the AMT foreign tax credit",
+          "todo": "13.25"
+        }
+      ],
+      "guarded": [
+        {
+          "form": "Form 1116 categories other than passive and general, the high-tax kickout, the section 960(c) increase and the boycott reduction",
+          "guards": [
+            "fed.ind.guard.foreign_tax_other"
+          ]
         }
       ]
     }

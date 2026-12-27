@@ -405,6 +405,10 @@ Global acceptance rules (apply to every task):
   drafts, typed `form_draft`); and which of Form 990, 990-EZ or 990-N an organization files; refusals are TODO 13.24)
 - [ ] 13.13 International: foreign tax credit (Form 1116), FBAR/Form 8938 thresholds, and the Forms 5471/8865 and PFIC
   (8621) guards turned into computations
+  (part 1 done 2026-12-26: Form 1116 for passive and general category income, with the election to claim the credit
+  without the form, feeds Schedule 3 line 1 and the credit limits; the AMT is refused for a foreign tax credit only
+  when Form 6251 line 7 is more than line 10; the FBAR and Form 8938 filing requirements for 2024-2026. Open: Forms
+  5471, 8865 and 8621)
 - [ ] 13.14 Excise taxes: Form 720 (common abstracts) and Form 2290
 - [ ] 13.15 The property transactions 13.2 refuses by name: Form 4684 casualties and thefts, related-party installment
   sales (Form 6252 Part III) and exchanges (Form 8824 Part II), the pledge rule and section 453A interest, multi-asset
@@ -445,6 +449,11 @@ Global acceptance rules (apply to every task):
   the final instructions settle the 1% floor, pre-2018 NOLs alongside post-2017 carryovers, Schedule D (Form 1041)
   rates for a trust, the proxy tax, the section 199A deduction of a trust, Schedule A Parts III-X, the guarded
   organizations (private foundations and Form 990-PF, supporting and sponsoring organizations, consolidated returns)
+- [ ] 13.25 What 13.13 refuses or guards: foreign source losses on Form 1116 (separate limitation loss allocation and
+  the overall foreign loss recapture), foreign qualified dividends and capital gains that need adjusting (the Worksheet
+  for Line 18), the categories other than passive and general (section 951A, foreign branch, section 901(j), treaty
+  re-sourced, lump-sum), the high-tax kickout, the section 960(c) increase, the boycott reduction, the AMT foreign tax
+  credit (Form 6251 line 8) and other Form 1040 line 16 taxes on Form 1116 line 20
 - [ ] 13.19 What 13.7 guards: partnership special allocations and section 704(c), changes in partners' or
   shareholders' interests during the year (section 706(d); the S corporation per-day allocation), Schedule K items
   other than Form 1065 lines 1-10, 14a and 18-19 and Form 1120-S lines 1-9 and 16a-16d, worksheet line 1b rentals,
@@ -643,6 +652,11 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (foreign tax credit, FBAR and Form 8938, 13.13 part 1):** Form 1116 for passive and general
+  category income (the apportioned deductions, the limitation from taxable income and regular tax, the unused taxes) and
+  the election without the form, on Schedule 3 line 1; the AMT now abstains for a foreign tax credit only when it could
+  change the AMT; the FBAR and Form 8938 requirements. Four hand-worked cases; refusals are TODO 13.25. Gate: 861 tests, bench 309/309 (77 source-proven, 232 hand-worked), 124 rules,
+  511 authorities, 341 snapshots.
 - **2026-12-26 (exempt organizations, 13.12 done):** Form 990-T from a list of unrelated trades (each trade's UBTI
   and NOL, contributions, the specific deduction, corporate and trust rates, payments, the filing requirement) and the
   Form 990 / 990-EZ / 990-N choice. Four hand-worked cases; the bench now compares true/false and text values

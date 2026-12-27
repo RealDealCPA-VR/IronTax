@@ -884,6 +884,56 @@
         "housekeeper",
         "caregiver"
       ]
+    },
+    {
+      "id": "fed.ind.foreign_tax_credit",
+      "title": "Foreign tax credit (Form 1116, or the election to claim it without the form)",
+      "trigger": [
+        "has_foreign_taxes"
+      ],
+      "targets": [
+        "ftc_credit",
+        "ftc_line18",
+        "ftc_line20",
+        "ftc_passive_line7",
+        "ftc_passive_line14",
+        "ftc_passive_line17",
+        "ftc_passive_line19",
+        "ftc_passive_line24",
+        "ftc_passive_unused",
+        "ftc_general_line7",
+        "ftc_general_line14",
+        "ftc_general_line17",
+        "ftc_general_line19",
+        "ftc_general_line24",
+        "ftc_general_unused"
+      ],
+      "keywords": [
+        "foreign tax",
+        "1116",
+        "foreign tax credit",
+        "taxes paid abroad"
+      ]
+    },
+    {
+      "id": "fed.ind.foreign_reporting",
+      "title": "Foreign accounts and assets: FinCEN Form 114 (FBAR) and Form 8938",
+      "trigger": [
+        "foreign_accounts_max_aggregate >= 0",
+        "f8938_value_year_end >= 0",
+        "f8938_value_max >= 0"
+      ],
+      "targets": [
+        "fbar_required",
+        "form_8938_required"
+      ],
+      "keywords": [
+        "FBAR",
+        "FinCEN 114",
+        "8938",
+        "foreign account",
+        "foreign bank"
+      ]
     }
   ],
   "conflicts": [

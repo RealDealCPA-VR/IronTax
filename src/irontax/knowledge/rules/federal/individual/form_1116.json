@@ -1,0 +1,700 @@
+[
+  {
+    "id": "fed.ind.form_1116",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Foreign tax credit (Form 1116, passive and general category income; Schedule 3 line 1)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1116-2024",
+      "f1116-2025",
+      "f1116-2026",
+      "i1116-2024",
+      "i1116-2025",
+      "i1116-2026"
+    ],
+    "forms": [
+      "Form 1116 Parts I, III and IV (categories c and d)",
+      "Schedule 3 (Form 1040) line 1"
+    ],
+    "notes": "Runs only when has_foreign_taxes is true. Each of the passive and general categories gets its own Part I and Part III; the limitation is the regular tax (line 20: Form 1040 line 16 plus Schedule 2 line 1z, less Form 4972 tax) times the category's share of taxable income (line 18). Foreign qualified dividends and capital gains are used unadjusted only under the adjustment exception. Refused: foreign source losses (separate limitation loss allocation and recapture), adjustments for qualified dividends and capital gains, other line 16 taxes, a stated foreign_tax_credit alongside Form 1116 facts. Not figured and guarded: other categories (section 951A, foreign branch, section 901(j), treaty re-sourced, lump-sum), the high-tax kickout, the section 960(c) increase and the international boycott reduction (fed.ind.guard.foreign_tax_other).",
+    "params": {
+      "ftc_line18_adds_senior": {
+        "authority": [
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026"
+        ],
+        "by_year": {
+          "2024": false,
+          "2025": true,
+          "2026": true
+        }
+      },
+      "ftc_election_limit": {
+        "authority": [
+          "i1116-2024",
+          "i1116-2025",
+          "i1116-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "mfj": 600,
+            "other": 300
+          },
+          "2025": {
+            "mfj": 600,
+            "other": 300
+          },
+          "2026": {
+            "mfj": 600,
+            "other": 300
+          }
+        }
+      },
+      "ftc_adjustment_exception": {
+        "authority": [
+          "i1116-2024",
+          "i1116-2025",
+          "i1116-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "mfj": 383900,
+            "qss": 383900,
+            "mfs": 191950,
+            "single": 191950,
+            "hoh": 191950
+          },
+          "2025": {
+            "mfj": 394600,
+            "qss": 394600,
+            "mfs": 197300,
+            "single": 197300,
+            "hoh": 197300
+          },
+          "2026": {
+            "mfj": 403550,
+            "qss": 403550,
+            "mfs": 201775,
+            "single": 201775,
+            "hoh": 201750
+          }
+        }
+      }
+    },
+    "inputs": {
+      "has_foreign_taxes": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No foreign income taxes paid or carried over (no foreign tax credit figured)",
+        "description": "The taxpayer paid or accrued foreign income taxes (or has a carryover) and the foreign tax credit is to be figured from the Form 1116 facts below (instead of a stated foreign_tax_credit)"
+      },
+      "ftc_election": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Form 1116 is completed (no election to claim the credit without it)",
+        "description": "Elect to claim the credit without Form 1116: all foreign income is passive category income reported on payee statements (Forms 1099-DIV, 1099-INT and similar) and creditable foreign taxes are not more than $300 ($600 married filing jointly)"
+      },
+      "ftc_itemized_line3a": {
+        "type": "money",
+        "description": "Form 1116 line 3a when itemizing: Schedule A medical expenses (line 4), general sales taxes, real estate taxes for the home and personal property taxes"
+      },
+      "ftc_gross_income_all": {
+        "type": "money",
+        "description": "Form 1116 line 3e: gross income from all sources and all categories, U.S. and foreign (including foreign earned income excluded on Form 2555)"
+      },
+      "ftc_passive_income": {
+        "type": "money",
+        "description": "Form 1116 line 1a, passive category income (most interest and dividends): gross foreign source income",
+        "default": 0,
+        "assumption": "No foreign source passive category income"
+      },
+      "ftc_passive_expenses": {
+        "type": "money",
+        "description": "Form 1116 line 2, passive category: expenses definitely related to the income on line 1a",
+        "default": 0,
+        "assumption": "No definitely related expenses"
+      },
+      "ftc_passive_other_deductions": {
+        "type": "money",
+        "description": "Form 1116 line 3b, passive category: other deductions not definitely related (adjustments to income and the like; not the seniors deduction)",
+        "default": 0,
+        "assumption": "No other deductions on line 3b"
+      },
+      "ftc_passive_gross_foreign": {
+        "type": "money",
+        "description": "Form 1116 line 3d, passive category: gross foreign source income in the category (before any qualified dividend or capital gain adjustment)"
+      },
+      "ftc_passive_interest": {
+        "type": "money",
+        "description": "Form 1116 lines 4a-4b, passive category: apportioned home mortgage and other interest",
+        "default": 0,
+        "assumption": "No interest apportioned to foreign income"
+      },
+      "ftc_passive_losses": {
+        "type": "money",
+        "description": "Form 1116 line 5, passive category: losses from foreign sources",
+        "default": 0,
+        "assumption": "No foreign source losses"
+      },
+      "ftc_passive_taxes": {
+        "type": "money",
+        "description": "Form 1116 line 8, passive category: foreign taxes paid or accrued, in U.S. dollars",
+        "default": 0,
+        "assumption": "No foreign taxes on passive category income"
+      },
+      "ftc_passive_carryover": {
+        "type": "money",
+        "description": "Form 1116 line 10, passive category: carryback or carryover of foreign taxes (Schedule B (Form 1116) line 3)",
+        "default": 0,
+        "assumption": "No foreign tax carryover"
+      },
+      "ftc_passive_reduction": {
+        "type": "money",
+        "description": "Form 1116 line 12, passive category: reduction in foreign taxes (as a positive amount)",
+        "default": 0,
+        "assumption": "No reduction in foreign taxes"
+      },
+      "ftc_passive_adjustments": {
+        "type": "money",
+        "description": "Form 1116 line 16, passive category: adjustments to line 15 (as figured)",
+        "default": 0,
+        "assumption": "No adjustments to line 15"
+      },
+      "ftc_passive_qdcg": {
+        "type": "money",
+        "description": "Foreign source qualified dividends and capital gains included in line 1a, passive category",
+        "default": 0,
+        "assumption": "No foreign source qualified dividends or capital gains"
+      },
+      "ftc_general_income": {
+        "type": "money",
+        "description": "Form 1116 line 1a, general category income (wages, business income and other income not in another category): gross foreign source income",
+        "default": 0,
+        "assumption": "No foreign source general category income"
+      },
+      "ftc_general_expenses": {
+        "type": "money",
+        "description": "Form 1116 line 2, general category: expenses definitely related to the income on line 1a",
+        "default": 0,
+        "assumption": "No definitely related expenses"
+      },
+      "ftc_general_other_deductions": {
+        "type": "money",
+        "description": "Form 1116 line 3b, general category: other deductions not definitely related (adjustments to income and the like; not the seniors deduction)",
+        "default": 0,
+        "assumption": "No other deductions on line 3b"
+      },
+      "ftc_general_gross_foreign": {
+        "type": "money",
+        "description": "Form 1116 line 3d, general category: gross foreign source income in the category (before any qualified dividend or capital gain adjustment)"
+      },
+      "ftc_general_interest": {
+        "type": "money",
+        "description": "Form 1116 lines 4a-4b, general category: apportioned home mortgage and other interest",
+        "default": 0,
+        "assumption": "No interest apportioned to foreign income"
+      },
+      "ftc_general_losses": {
+        "type": "money",
+        "description": "Form 1116 line 5, general category: losses from foreign sources",
+        "default": 0,
+        "assumption": "No foreign source losses"
+      },
+      "ftc_general_taxes": {
+        "type": "money",
+        "description": "Form 1116 line 8, general category: foreign taxes paid or accrued, in U.S. dollars",
+        "default": 0,
+        "assumption": "No foreign taxes on general category income"
+      },
+      "ftc_general_carryover": {
+        "type": "money",
+        "description": "Form 1116 line 10, general category: carryback or carryover of foreign taxes (Schedule B (Form 1116) line 3)",
+        "default": 0,
+        "assumption": "No foreign tax carryover"
+      },
+      "ftc_general_reduction": {
+        "type": "money",
+        "description": "Form 1116 line 12, general category: reduction in foreign taxes (as a positive amount)",
+        "default": 0,
+        "assumption": "No reduction in foreign taxes"
+      },
+      "ftc_general_adjustments": {
+        "type": "money",
+        "description": "Form 1116 line 16, general category: adjustments to line 15 (as figured)",
+        "default": 0,
+        "assumption": "No adjustments to line 15"
+      },
+      "ftc_general_qdcg": {
+        "type": "money",
+        "description": "Foreign source qualified dividends and capital gains included in line 1a, general category",
+        "default": 0,
+        "assumption": "No foreign source qualified dividends or capital gains"
+      }
+    },
+    "steps": [
+      {
+        "name": "ftc_line18",
+        "expr": "taxable_income_before_floor + (senior_deduction if ftc_line18_adds_senior and schedule_1a_deduction_line > 0 else 0) if ftc_line18_adds_senior else taxable_income",
+        "line": "Form 1116 line 18 (2024: Form 1040 line 15; from 2025: line 11b less line 14, plus the Schedule 1-A seniors deduction)",
+        "authority": [
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026",
+          "i1116-2024",
+          "i1116-2025",
+          "i1116-2026"
+        ]
+      },
+      {
+        "name": "ftc_line20",
+        "expr": "unsupported('Form 1116 line 20 with other Form 1040 line 16 taxes (section 962, Form 8621, Form 8978 or section 965) is not figured (TODO 13.25)') if has_other_line16_taxes else max(0, tax_line16 + excess_aptc_repayment - form_4972_tax)",
+        "line": "Form 1116 line 20: Form 1040 line 16 plus Schedule 2 line 1z, less any Form 4972 tax",
+        "authority": [
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026",
+          "i1116-2024",
+          "i1116-2025",
+          "i1116-2026"
+        ]
+      },
+      {
+        "name": "ftc_line3a",
+        "expr": "ftc_itemized_line3a if uses_itemized else deduction",
+        "line": "Form 1116 line 3a: certain itemized deductions, or the standard deduction",
+        "authority": [
+          "i1116-2024",
+          "i1116-2025",
+          "i1116-2026"
+        ]
+      },
+      {
+        "name": "ftc_passive_line3c",
+        "expr": "ftc_line3a + ftc_passive_other_deductions",
+        "line": "Form 1116 line 3c"
+      },
+      {
+        "name": "ftc_passive_line3f",
+        "expr": "0 if ftc_gross_income_all <= 0 else min(1, round_to(ftc_passive_gross_foreign / ftc_gross_income_all, 4))",
+        "line": "Form 1116 line 3f (rounded to four decimal places, not more than 1)",
+        "authority": [
+          "i1116-2024",
+          "i1116-2025",
+          "i1116-2026"
+        ]
+      },
+      {
+        "name": "ftc_passive_line6",
+        "expr": "ftc_passive_expenses + round_cents(ftc_passive_line3c * ftc_passive_line3f) + ftc_passive_interest + ftc_passive_losses",
+        "line": "Form 1116 lines 3g and 6",
+        "authority": [
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026"
+        ]
+      },
+      {
+        "name": "ftc_passive_line7",
+        "expr": "ftc_passive_income - ftc_passive_line6",
+        "line": "Form 1116 line 7 (and line 15)",
+        "authority": [
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026"
+        ]
+      },
+      {
+        "name": "ftc_passive_line14",
+        "expr": "ftc_passive_taxes + ftc_passive_carryover - ftc_passive_reduction",
+        "line": "Form 1116 lines 9-14 (no high-tax kickout)",
+        "authority": [
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026"
+        ]
+      },
+      {
+        "name": "ftc_passive_line17",
+        "expr": "unsupported('a foreign source loss on Form 1116 line 15 (the allocation of separate limitation losses and the overall foreign loss recapture) is not figured (TODO 13.25)') if ftc_passive_line7 < 0 else ftc_passive_line7 + ftc_passive_adjustments",
+        "line": "Form 1116 line 17",
+        "authority": [
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026"
+        ]
+      },
+      {
+        "name": "ftc_passive_line19",
+        "expr": "0 if ftc_passive_line17 <= 0 or ftc_line18 <= 0 else min(1, ftc_passive_line17 / ftc_line18)",
+        "line": "Form 1116 line 19 (0 if line 18 is zero; not more than 1)",
+        "authority": [
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026",
+          "i1116-2024",
+          "i1116-2025",
+          "i1116-2026"
+        ]
+      },
+      {
+        "name": "ftc_passive_line24",
+        "expr": "0 if not (ftc_passive_taxes + ftc_passive_carryover > 0) else min(ftc_passive_line14, round_cents(ftc_line20 * ftc_passive_line19))",
+        "line": "Form 1116 lines 21-24 (the smaller of the taxes and the limitation; no section 960(c) increase)",
+        "authority": [
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026"
+        ]
+      },
+      {
+        "name": "ftc_passive_unused",
+        "expr": "0 if not (ftc_passive_taxes + ftc_passive_carryover > 0) else max(0, ftc_passive_line14 - ftc_passive_line24)",
+        "line": "Foreign taxes over the limitation, available to carry (Schedule B (Form 1116); TODO 13.21)",
+        "authority": [
+          "i1116-2024",
+          "i1116-2025",
+          "i1116-2026"
+        ]
+      },
+      {
+        "name": "ftc_general_line3c",
+        "expr": "ftc_line3a + ftc_general_other_deductions",
+        "line": "Form 1116 line 3c"
+      },
+      {
+        "name": "ftc_general_line3f",
+        "expr": "0 if ftc_gross_income_all <= 0 else min(1, round_to(ftc_general_gross_foreign / ftc_gross_income_all, 4))",
+        "line": "Form 1116 line 3f (rounded to four decimal places, not more than 1)",
+        "authority": [
+          "i1116-2024",
+          "i1116-2025",
+          "i1116-2026"
+        ]
+      },
+      {
+        "name": "ftc_general_line6",
+        "expr": "ftc_general_expenses + round_cents(ftc_general_line3c * ftc_general_line3f) + ftc_general_interest + ftc_general_losses",
+        "line": "Form 1116 lines 3g and 6",
+        "authority": [
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026"
+        ]
+      },
+      {
+        "name": "ftc_general_line7",
+        "expr": "ftc_general_income - ftc_general_line6",
+        "line": "Form 1116 line 7 (and line 15)",
+        "authority": [
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026"
+        ]
+      },
+      {
+        "name": "ftc_general_line14",
+        "expr": "ftc_general_taxes + ftc_general_carryover - ftc_general_reduction",
+        "line": "Form 1116 lines 9-14 (no high-tax kickout)",
+        "authority": [
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026"
+        ]
+      },
+      {
+        "name": "ftc_general_line17",
+        "expr": "unsupported('a foreign source loss on Form 1116 line 15 (the allocation of separate limitation losses and the overall foreign loss recapture) is not figured (TODO 13.25)') if ftc_general_line7 < 0 else ftc_general_line7 + ftc_general_adjustments",
+        "line": "Form 1116 line 17",
+        "authority": [
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026"
+        ]
+      },
+      {
+        "name": "ftc_general_line19",
+        "expr": "0 if ftc_general_line17 <= 0 or ftc_line18 <= 0 else min(1, ftc_general_line17 / ftc_line18)",
+        "line": "Form 1116 line 19 (0 if line 18 is zero; not more than 1)",
+        "authority": [
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026",
+          "i1116-2024",
+          "i1116-2025",
+          "i1116-2026"
+        ]
+      },
+      {
+        "name": "ftc_general_line24",
+        "expr": "0 if not (ftc_general_taxes + ftc_general_carryover > 0) else min(ftc_general_line14, round_cents(ftc_line20 * ftc_general_line19))",
+        "line": "Form 1116 lines 21-24 (the smaller of the taxes and the limitation; no section 960(c) increase)",
+        "authority": [
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026"
+        ]
+      },
+      {
+        "name": "ftc_general_unused",
+        "expr": "0 if not (ftc_general_taxes + ftc_general_carryover > 0) else max(0, ftc_general_line14 - ftc_general_line24)",
+        "line": "Foreign taxes over the limitation, available to carry (Schedule B (Form 1116); TODO 13.21)",
+        "authority": [
+          "i1116-2024",
+          "i1116-2025",
+          "i1116-2026"
+        ]
+      },
+      {
+        "name": "ftc_qdcg_ok",
+        "expr": "ftc_passive_qdcg + ftc_general_qdcg == 0 or (tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' and qdcgtw_line5 <= ftc_adjustment_exception[filing_status] and ftc_passive_qdcg + ftc_general_qdcg < 20000)",
+        "line": "Foreign qualified dividends and capital gains: no adjustment needed under the adjustment exception",
+        "authority": [
+          "i1116-2024",
+          "i1116-2025",
+          "i1116-2026"
+        ]
+      },
+      {
+        "name": "ftc_line35",
+        "expr": "unsupported('foreign qualified dividends and capital gains that need adjusting (the Worksheet for Line 18 and the 0.4054 or 0.5405 factors) are not figured (TODO 13.25)') if not ftc_qdcg_ok else min(ftc_line20, ftc_passive_line24 + ftc_general_line24)",
+        "line": "Form 1116 lines 32-35 (the smaller of line 20 or the total; no boycott reduction)",
+        "authority": [
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026"
+        ]
+      },
+      {
+        "name": "ftc_credit",
+        "expr": "0 if not has_foreign_taxes else (unsupported('give the foreign tax credit either stated (foreign_tax_credit, inside the stated Schedule 3 credits) or from the Form 1116 facts, not both') if foreign_tax_credit > 0 else ((unsupported('the election to claim the credit without Form 1116 needs passive income only, no carryover and creditable foreign taxes of not more than $300 ($600 married filing jointly)') if ftc_general_income + ftc_general_taxes + ftc_passive_carryover + ftc_general_carryover > 0 or ftc_passive_taxes - ftc_passive_reduction > ftc_election_limit['mfj' if filing_status == 'mfj' else 'other'] else min(ftc_passive_taxes - ftc_passive_reduction, ftc_line20)) if ftc_election else ftc_line35))",
+        "line": "Schedule 3 line 1: the foreign tax credit (Form 1116 line 35, or with the election the smaller of the foreign taxes or the regular tax)",
+        "authority": [
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026",
+          "i1116-2024",
+          "i1116-2025",
+          "i1116-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "ftc_line18",
+      "ftc_line20",
+      "ftc_passive_line7",
+      "ftc_passive_line14",
+      "ftc_passive_line17",
+      "ftc_passive_line19",
+      "ftc_passive_line24",
+      "ftc_passive_unused",
+      "ftc_general_line7",
+      "ftc_general_line14",
+      "ftc_general_line17",
+      "ftc_general_line19",
+      "ftc_general_line24",
+      "ftc_general_unused",
+      "ftc_qdcg_ok",
+      "ftc_line35",
+      "ftc_credit"
+    ]
+  },
+  {
+    "id": "fed.ind.foreign_reporting",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Foreign account and asset reporting: FinCEN Form 114 (FBAR) and Form 8938",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "i1040sb-2024",
+      "i1040sb-2025",
+      "i1040sb-2026",
+      "i8938-2024",
+      "i8938-2025",
+      "i8938-2026"
+    ],
+    "forms": [
+      "Schedule B (Form 1040) Part III line 7a",
+      "Form 8938 reporting thresholds"
+    ],
+    "notes": "FBAR: a U.S. person with a financial interest in or signature authority over foreign financial accounts files FinCEN Form 114 when their aggregate value exceeds $10,000 at any time in the year. Form 8938: a specified individual files when the total value of specified foreign financial assets is more than the threshold on the last day of the year or at any time during it; the thresholds depend on filing jointly and on living abroad. Excepted assets, specified domestic entities and the bona fide residence and physical presence tests themselves are the preparer's.",
+    "params": {
+      "fbar_threshold": {
+        "authority": [
+          "i1040sb-2024",
+          "i1040sb-2025",
+          "i1040sb-2026"
+        ],
+        "by_year": {
+          "2024": 10000,
+          "2025": 10000,
+          "2026": 10000
+        }
+      },
+      "f8938_thresholds": {
+        "authority": [
+          "i8938-2024",
+          "i8938-2025",
+          "i8938-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "us": {
+              "joint": {
+                "end": 100000,
+                "any": 150000
+              },
+              "other": {
+                "end": 50000,
+                "any": 75000
+              }
+            },
+            "abroad": {
+              "joint": {
+                "end": 400000,
+                "any": 600000
+              },
+              "other": {
+                "end": 200000,
+                "any": 300000
+              }
+            }
+          },
+          "2025": {
+            "us": {
+              "joint": {
+                "end": 100000,
+                "any": 150000
+              },
+              "other": {
+                "end": 50000,
+                "any": 75000
+              }
+            },
+            "abroad": {
+              "joint": {
+                "end": 400000,
+                "any": 600000
+              },
+              "other": {
+                "end": 200000,
+                "any": 300000
+              }
+            }
+          },
+          "2026": {
+            "us": {
+              "joint": {
+                "end": 100000,
+                "any": 150000
+              },
+              "other": {
+                "end": 50000,
+                "any": 75000
+              }
+            },
+            "abroad": {
+              "joint": {
+                "end": 400000,
+                "any": 600000
+              },
+              "other": {
+                "end": 200000,
+                "any": 300000
+              }
+            }
+          }
+        }
+      }
+    },
+    "inputs": {
+      "foreign_accounts_max_aggregate": {
+        "type": "money",
+        "description": "The highest total value of all foreign financial accounts the taxpayer had a financial interest in or signature authority over, at any time during the year (FBAR)"
+      },
+      "f8938_value_year_end": {
+        "type": "money",
+        "description": "Total value of specified foreign financial assets on the last day of the tax year (Form 8938)"
+      },
+      "f8938_value_max": {
+        "type": "money",
+        "description": "Highest total value of specified foreign financial assets at any time during the tax year (Form 8938)"
+      },
+      "f8938_lives_abroad": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The taxpayer lives in the United States (not abroad under the Form 8938 tests)",
+        "description": "The taxpayer (or for a joint return, either spouse) meets the presence abroad test of the Instructions for Form 8938"
+      }
+    },
+    "steps": [
+      {
+        "name": "fbar_required",
+        "expr": "foreign_accounts_max_aggregate > fbar_threshold",
+        "line": "FinCEN Form 114 is required (aggregate value over $10,000 at any time)",
+        "authority": [
+          "i1040sb-2024",
+          "i1040sb-2025",
+          "i1040sb-2026"
+        ]
+      },
+      {
+        "name": "form_8938_required",
+        "expr": "f8938_value_year_end > f8938_thresholds['abroad' if f8938_lives_abroad else 'us']['joint' if filing_status == 'mfj' else 'other']['end'] or f8938_value_max > f8938_thresholds['abroad' if f8938_lives_abroad else 'us']['joint' if filing_status == 'mfj' else 'other']['any']",
+        "line": "Form 8938 is required (the reporting threshold for the filing status and residence)",
+        "authority": [
+          "i8938-2024",
+          "i8938-2025",
+          "i8938-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "fbar_required",
+      "form_8938_required"
+    ]
+  },
+  {
+    "id": "fed.ind.guard.foreign_tax_other",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "title": "Foreign tax credit items IronTax does not figure",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "i1116-2024",
+      "i1116-2025",
+      "i1116-2026"
+    ],
+    "inputs": {
+      "ftc_other_situation": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Only passive and general category income, with no high-tax kickout, section 960(c) increase or boycott reduction",
+        "description": "Foreign income in section 951A, foreign branch, section 901(j), treaty re-sourced or lump-sum categories; taxes reclassified under the high-tax kickout; a section 960(c) increase in limitation; or a reduction for international boycott operations"
+      }
+    },
+    "condition": "ftc_other_situation",
+    "provision": "Form 1116 categories a, b, e, f and g; lines 13, 22 and 34",
+    "message": "Foreign tax credit categories other than passive and general, the high-tax kickout, the section 960(c) increase and the boycott reduction are not figured (TODO 13.25).",
+    "todo": "13.25",
+    "affects": [
+      "ftc_credit"
+    ]
+  }
+]

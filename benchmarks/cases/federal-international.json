@@ -1,0 +1,101 @@
+{
+  "description": "International: the foreign tax credit (Form 1116 passive and general categories and the election without the form) and the FBAR and Form 8938 filing requirements. Expected values are worked by hand from the forms, instructions and Tax Tables; each case names its derivation.",
+  "cases": [
+    {
+      "id": "ftc-1116-general-category-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 100000,
+        "has_foreign_taxes": true,
+        "ftc_general_income": 20000,
+        "ftc_general_gross_foreign": 20000,
+        "ftc_general_taxes": 5000,
+        "ftc_gross_income_all": 100000
+      },
+      "expect": {
+        "values": {
+          "ftc_line18": 84250,
+          "ftc_line20": 13455,
+          "ftc_general_line7": 16850,
+          "ftc_general_line19": "0.2",
+          "ftc_credit": 2691,
+          "ftc_general_unused": 2309,
+          "total_tax": 10764
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025, single, wages 100,000 of which 20,000 earned abroad (general category) with 5,000 foreign tax. Standard deduction 15,750, taxable income 84,250. Tax Table row 84,250-84,300 (midpoint 84,275): 1,192.50 + 12% x 36,550 + 22% x 35,800 = 13,454.50, so 13,455 = Form 1116 line 20. Form 1116: line 3a 15,750 (standard deduction); 3f = 20,000 / 100,000 = 0.2; 3g = 3,150; line 7 = 20,000 - 3,150 = 16,850 = line 17. Line 18 = line 11b 100,000 - line 14 15,750 = 84,250 (no Schedule 1-A seniors deduction). Line 19 = 16,850 / 84,250 = 0.2. Line 21 = 13,455 x 0.2 = 2,691. Line 24 = smaller of 5,000 and 2,691 = 2,691 = line 35 = Schedule 3 line 1. Total tax 13,455 - 2,691 = 10,764; 2,309 of foreign tax is over the limitation."
+      }
+    },
+    {
+      "id": "ftc-election-without-1116-mfj-2024",
+      "category": "simple",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 80000,
+        "has_foreign_taxes": true,
+        "ftc_election": true,
+        "ftc_passive_taxes": 450
+      },
+      "expect": {
+        "values": {
+          "ftc_line20": 5635,
+          "ftc_credit": 450,
+          "total_tax": 5185
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Instructions for Form 1116 (2024): the election without Form 1116 is available with passive income reported on payee statements and creditable foreign taxes of not more than $600 on a joint return; the credit is the smaller of the foreign tax (450) or the regular tax. 2024 MFJ: 80,000 - 29,200 standard deduction = 50,800 taxable income; Tax Table row 50,800-50,850 (midpoint 50,825): 10% x 23,200 + 12% x 27,625 = 2,320 + 3,315 = 5,635. Credit 450; total tax 5,185."
+      }
+    },
+    {
+      "id": "fbar-and-8938-joint-abroad-2026",
+      "category": "simple",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "mfj",
+        "foreign_accounts_max_aggregate": 25000,
+        "f8938_lives_abroad": true,
+        "f8938_value_year_end": 350000,
+        "f8938_value_max": 500000
+      },
+      "expect": {
+        "values": {
+          "fbar_required": true,
+          "form_8938_required": false
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2026 Instructions for Schedule B: FinCEN Form 114 is required when the aggregate value of foreign financial accounts exceeds $10,000 at any time (25,000 does). Instructions for Form 8938 (Rev. December 2026): a married couple filing jointly and living abroad files only if specified foreign financial assets are more than $400,000 on the last day of the year or more than $600,000 at any time; 350,000 and 500,000 are under both, so no Form 8938."
+      }
+    },
+    {
+      "id": "fbar-and-8938-single-us-2025",
+      "category": "simple",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 60000,
+        "foreign_accounts_max_aggregate": 9000,
+        "f8938_value_year_end": 40000,
+        "f8938_value_max": 80000
+      },
+      "expect": {
+        "values": {
+          "fbar_required": false,
+          "form_8938_required": true
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 Instructions for Schedule B: FBAR only when the aggregate exceeds $10,000 (9,000 does not). Instructions for Form 8938 (Rev. November 2021): an unmarried taxpayer in the United States files if the assets are more than $50,000 on the last day of the year or more than $75,000 at any time; 80,000 at some time during the year is more than $75,000, so Form 8938 is required."
+      }
+    }
+  ]
+}
