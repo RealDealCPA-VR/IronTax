@@ -1,0 +1,162 @@
+"""Entity-level to owner-level flow-through in one simulation.
+
+A Form 1065 or Form 1120-S case lists its owners. The entity's page 1 and Schedule K come from rules fed.pship.income or
+fed.scorp.income; each Schedule K line is split by the owner's share (Form 1065 instructions, How Income Is Shared
+Among Partners; Form 1120-S instructions, item G), the partnership's guaranteed payments go to the partner they were
+paid to, and box 14 code A follows the Worksheet for Figuring Net Earnings (Loss) From Self-Employment. Each owner's
+Schedule K-1 then joins that owner's Form 1040 case (partnership_k1s or s_corporation_k1s), which is resolved as usual.
+"""
+from __future__ import annotations
+
+import copy
+from decimal import ROUND_HALF_UP, Decimal
+from typing import Any
+
+from .engine import Evaluation, Fact
+from .knowledge import KnowledgeBase, load_knowledge
+
+TODO = "TODO 13.19"
+CENT = Decimal("0.01")
+OWNER_KEYS = {"name", "share", "general_partner", "guaranteed_payments_services", "guaranteed_payments_capital",
+              "distributions", "k1", "case"}
+# Schedule K-1 box -> the entity's Schedule K amount it shares in.
+PARTNERSHIP_BOXES = {"box1": "pship_line23", "box2": "pship_k_rental_real_estate", "box3": "pship_k_other_rental",
+                     "box5": "pship_k_interest", "box6a": "pship_k_ordinary_dividends",
+                     "box6b": "pship_k_qualified_dividends", "box7": "pship_k_royalties", "box8": "pship_k_short_term",
+                     "box9a": "pship_k_long_term", "box9b": "pship_k_collectibles", "box9c": "pship_k_unrecaptured_1250",
+                     "box10": "pship_k_section_1231", "box18a": "pship_k_tax_exempt_interest",
+                     "box18b": "pship_k_other_tax_exempt", "box18c": "pship_k_nondeductible", "se_base": "pship_se_base"}
+S_CORPORATION_BOXES = {"box1": "scorp_line22", "box2": "scorp_k_rental_real_estate", "box3": "scorp_k_other_rental",
+                       "box4": "scorp_k_interest", "box5a": "scorp_k_ordinary_dividends",
+                       "box5b": "scorp_k_qualified_dividends", "box6": "scorp_k_royalties", "box7": "scorp_k_short_term",
+                       "box8a": "scorp_k_long_term", "box8b": "scorp_k_collectibles", "box8c": "scorp_k_unrecaptured_1250",
+                       "box9": "scorp_k_section_1231", "box16a": "scorp_k_tax_exempt_interest",
+                       "box16b": "scorp_k_other_tax_exempt", "box16c": "scorp_k_nondeductible",
+                       "box16d": "scorp_k_distributions"}
+
+
+def _d(value, what: str) -> Decimal:
+    try:
+        return Decimal(str(value))
+    except Exception:
+        raise ValueError(f"{what} must be a number, not {value!r}") from None
+
+
+def split(amount: Decimal, shares: list[Decimal]) -> list[Decimal]:
+    """``amount`` times each share (percent), to the cent; the rounding goes to the largest share so the parts add up."""
+    parts = [(amount * s / 100).quantize(CENT, ROUND_HALF_UP) for s in shares]
+    if parts:
+        parts[shares.index(max(shares))] += amount - sum(parts)
+    return parts
+
+
+def _owners(case: dict) -> list[dict]:
+    owners = case.get("owners") or []
+    if not owners:
+        raise ValueError("a flow-through simulation needs the case's owners list")
+    names = set()
+    for i, o in enumerate(owners, 1):
+        unknown = set(o) - OWNER_KEYS
+        if unknown:
+            raise ValueError(f"owner {i}: unknown keys {sorted(unknown)} ({TODO})")
+        if not o.get("name") or o["name"] in names:
+            raise ValueError(f"owner {i} needs a name of its own")
+        names.add(o["name"])
+        share = _d(o.get("share"), f"owner {o['name']} share")
+        if not 0 < share <= 100:
+            raise ValueError(f"owner {o['name']}: share must be a percentage above 0 and at most 100")
+        if case["return"] == "1120S" and {"general_partner", "guaranteed_payments_services",
+                                          "guaranteed_payments_capital", "distributions"} & set(o):
+            raise ValueError(f"owner {o['name']}: general partners, guaranteed payments and per-owner distributions "
+                             "are for partnerships; an S corporation's distributions are scorp_k_distributions, "
+                             "shared pro rata")
+        if case["return"] == "1065" and "general_partner" not in o:
+            raise ValueError(f"owner {o['name']}: say whether the partner is a general partner (general_partner), "
+                             "which decides self-employment earnings (box 14, code A)")
+    total = sum(_d(o["share"], "share") for o in owners)
+    if total != 100:
+        raise ValueError(f"the owners' shares add up to {total}%, not 100%")
+    return owners
+
+
+def simulate(case: dict, kb: KnowledgeBase | None = None) -> dict:
+    """Resolve the entity's return, build each owner's Schedule K-1 and resolve each owner's Form 1040 case.
+
+    Returns {"entity": WorkProduct, "owners": [{"name", "share", "k1", "work_product"}]}."""
+    from .pipeline import resolve   # the pipeline imports this module's callers, not this module
+
+    kb = kb or load_knowledge()
+    rt = str(case.get("return", ""))
+    if rt not in ("1065", "1120S"):
+        raise ValueError('a flow-through simulation is for a partnership ("return": "1065") or an S corporation '
+                         '("return": "1120S")')
+    owners = _owners(case)
+    year = int(case["tax_year"])
+    entity_name = case.get("entity_name") or case.get("id") or ("partnership" if rt == "1065" else "S corporation")
+    facts = dict(case.get("facts") or {})
+    if rt == "1065":
+        if "pship_guaranteed_payments" in facts:
+            raise ValueError("give guaranteed payments on the owners (guaranteed_payments_services and "
+                             "guaranteed_payments_capital), not as pship_guaranteed_payments")
+        facts["pship_guaranteed_payments"] = sum(
+            (_d(o.get("guaranteed_payments_services", 0), "guaranteed payments")
+             + _d(o.get("guaranteed_payments_capital", 0), "guaranteed payments") for o in owners), Decimal(0))
+    entity_case = {k: v for k, v in case.items() if k != "owners"}
+    entity_case["facts"] = facts
+    entity = resolve(entity_case, kb)
+
+    boxes = PARTNERSHIP_BOXES if rt == "1065" else S_CORPORATION_BOXES
+    v = Evaluation(kb.registry, year, {k: Fact.of(x) for k, x in facts.items()}).run(
+        sorted(set(boxes.values())), guards=False).values
+    missing = sorted(n for n in set(boxes.values()) if n not in v)
+    out = {"entity": entity, "owners": [], "missing": missing}
+    if missing:   # the entity's work product says what it needs; no K-1 is built from a partial Schedule K
+        return out
+    shares = [_d(o["share"], "share") for o in owners]
+    parts = {box: split(Decimal(v[name]), shares) for box, name in boxes.items()}
+    k1s = []
+    for n, o in enumerate(owners):
+        k1 = {box: parts[box][n] for box in boxes if box != "se_base"}
+        if rt == "1065":
+            services = _d(o.get("guaranteed_payments_services", 0), "guaranteed payments")
+            capital = _d(o.get("guaranteed_payments_capital", 0), "guaranteed payments")
+            k1.update(box4a=services, box4b=capital, box19a=_d(o.get("distributions", 0), "distributions"))
+            # Worksheet lines 3c and 4c: a general partner's share of line 3a and guaranteed payments; a limited
+            # partner's guaranteed payments for services only.
+            k1["box14a"] = (parts["se_base"][n] + services + capital) if o["general_partner"] else services
+        k1 = {key: value for key, value in k1.items() if value}
+        extra = dict(o.get("k1") or {})
+        clash = set(extra) & set(k1)
+        if clash:
+            raise ValueError(f"owner {o['name']}: {sorted(clash)} come from the entity's return, not the owner's k1")
+        k1 = {("partnership" if rt == "1065" else "corporation"): entity_name, **k1, **extra}
+        k1s.append(k1)
+    entity.owner_k1s = [{"name": o["name"], "share": _d(o["share"], "share"), "k1": k} for o, k in zip(owners, k1s)]
+    for o, k1 in zip(owners, k1s):
+        owner_case = copy.deepcopy(o.get("case") or {})
+        if owner_case.get("tax_year", year) != year:
+            raise ValueError(f"owner {o['name']}: the owner's case is for {owner_case['tax_year']}, the entity's for {year}")
+        owner_case["tax_year"] = year
+        owner_case.setdefault("id", f"{case.get('id', entity_name)}:{o['name']}")
+        key = "partnership_k1s" if rt == "1065" else "s_corporation_k1s"
+        owner_case[key] = list(owner_case.get(key) or []) + [k1]
+        try:
+            wp = resolve(owner_case, kb)
+        except ValueError as exc:
+            raise ValueError(f"owner {o['name']}: {exc}") from None
+        out["owners"].append({"name": o["name"], "share": _d(o["share"], "share"), "k1": k1, "work_product": wp})
+    return out
+
+
+def render_markdown(result: dict) -> str:
+    parts = [result["entity"].to_markdown()]
+    for o in result["owners"]:
+        parts.append(f"\n\n---\n\n# Owner: {o['name']} ({o['share']}%)\n\n" + o["work_product"].to_markdown())
+    return "".join(parts)
+
+
+def to_dict(result: dict) -> dict[str, Any]:
+    return {"entity": result["entity"].to_dict(), "missing": result["missing"],
+            "owners": [{"name": o["name"], "share": str(o["share"]), "k1": {k: str(x) if isinstance(x, Decimal) else x
+                                                                             for k, x in o["k1"].items()},
+                        "work_product": o["work_product"].to_dict()} for o in result["owners"]]}

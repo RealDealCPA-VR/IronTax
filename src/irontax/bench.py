@@ -171,7 +171,48 @@ def check_evidence(case: dict, kb: KnowledgeBase) -> tuple[str, str]:
     return "none", "case has no evidence for its expected values"
 
 
+def _run_flowthrough(case: dict, kb: KnowledgeBase) -> dict:
+    """A partnership or S corporation case with owners: expect.values are the entity's, and expect.owners gives
+    each owner's expected values by name."""
+    from . import flowthrough
+    result = flowthrough.simulate({k: v for k, v in case.items() if k not in ("expect", "evidence", "category", "_file")}, kb)
+    exp = case.get("expect", {})
+    tol = D(exp.get("tolerance", 0))
+    checks: list[dict] = []
+
+    def check(prefix: str, wp, wanted: dict) -> None:
+        concl = {c.name: c for c in wp.conclusions}
+        for name, want in wanted.items():
+            c = concl.get(name)
+            got = c.value if c else wp.calculation["values"].get(name)
+            ok = got is not None and abs(D(got) - D(want)) <= tol
+            certified = c is not None and c.classification in ("established", "conditional")
+            checks.append({"type": "value", "name": prefix + name, "expected": want, "got": to_jsonable(got), "ok": ok,
+                           "certified": certified, "false_certification": bool(certified and not ok)})
+    check("", result["entity"], exp.get("values", {}))
+    owners = {o["name"]: o for o in result["owners"]}
+    for name, wanted in exp.get("owners", {}).items():
+        if name not in owners:
+            checks.append({"type": "value", "name": f"{name}:", "expected": "an owner work product", "got": None,
+                           "ok": False, "certified": False, "false_certification": False})
+            continue
+        check(f"{name}:", owners[name]["work_product"], wanted.get("values", {}))
+        for box, want in wanted.get("k1", {}).items():
+            got = owners[name]["k1"].get(box)
+            checks.append({"type": "value", "name": f"{name}:k1.{box}", "expected": want, "got": to_jsonable(got),
+                           "ok": got is not None and abs(D(got) - D(want)) <= tol, "certified": False,
+                           "false_certification": False})
+    wps = [result["entity"]] + [o["work_product"] for o in result["owners"]]
+    return {"id": case["id"], "category": case.get("category", ""), "ok": all(c["ok"] for c in checks),
+            "checks": checks, "unexpected_abstentions": [k for wp in wps for k in wp.calculation["abstained"]
+                                                         if k in exp.get("values", {})],
+            "authorities": sorted({a["id"] for wp in wps for a in wp.authorities}), "validation": result["entity"].validation,
+            "inference_calls": 0, "conclusions": sum(len(wp.conclusions) for wp in wps)}
+
+
 def run_case(case: dict, kb: KnowledgeBase) -> dict:
+    if case.get("owners"):
+        return _run_flowthrough(case, kb)
     exp = case.get("expect", {})
     wp = resolve({"tax_year": case["tax_year"], "facts": case.get("facts", {}), "question": case.get("question", ""),
                   "id": case["id"], **{k: case[k] for k in ("transactions", "students", "assets", "depreciation", "property_sales", "installment_sales", "like_kind_exchanges", "partnership_k1s", "s_corporation_k1s", "return", "distributions") if k in case}}, kb)

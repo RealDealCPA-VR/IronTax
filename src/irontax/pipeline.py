@@ -57,6 +57,7 @@ class WorkProduct:
     form_8863: list = field(default_factory=list)
     schedule_k1: dict = field(default_factory=dict)
     form_5452: dict = field(default_factory=dict)
+    owner_k1s: list = field(default_factory=list)
 
     @property
     def releasable(self) -> bool:
@@ -79,6 +80,7 @@ class WorkProduct:
             **({"form_8863": to_jsonable(self.form_8863)} if self.form_8863 else {}),
             **({"schedule_k1": to_jsonable(self.schedule_k1)} if self.schedule_k1 else {}),
             **({"form_5452": to_jsonable(self.form_5452)} if self.form_5452 else {}),
+            **({"owner_k1s": to_jsonable(self.owner_k1s)} if self.owner_k1s else {}),
         }
 
     def to_markdown(self) -> str:
@@ -87,7 +89,7 @@ class WorkProduct:
 
 # The returns IronTax prepares (a case's "return", default "1040") and the prefix of their rules' ids: an issue
 # catalog file names its return, and the guards of the other returns do not run.
-RETURNS = {"1040": "fed.ind.", "1120": "fed.corp.", "1041": "fed.fid."}
+RETURNS = {"1040": "fed.ind.", "1120": "fed.corp.", "1041": "fed.fid.", "1065": "fed.pship.", "1120S": "fed.scorp."}
 
 
 def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) -> WorkProduct:
@@ -103,6 +105,9 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                     "partnership_k1s", "s_corporation_k1s"):
             if case.get(key):
                 raise ValueError(f"{key} is for an individual return (Form 1040), not Form {return_type}")
+    if case.get("owners"):
+        raise ValueError("a case with owners is a flow-through simulation: run it with `irontax simulate` "
+                         "(irontax.flowthrough.simulate)")
     if return_type != "1120" and case.get("distributions"):
         raise ValueError('distributions are for a corporation return: give the case "return": "1120"')
 
@@ -249,7 +254,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     # The firm policies name the Form 1040 amounts; a Form 1120 gives its own lines under those names.
     names = {"1040": ("refund", "amount_owed", "total_tax"),
              "1120": ("corp_overpayment", "corp_amount_owed", "corp_line31"),
-             "1041": ("fid_overpayment", "fid_amount_owed", "fid_line24")}[return_type]
+             "1041": ("fid_overpayment", "fid_amount_owed", "fid_line24")}.get(return_type, ())
     for k, name in zip(("refund", "amount_owed", "total_tax"), names):
         if name in result.values:
             summary[k] = result.values[name]
@@ -671,6 +676,11 @@ def render_markdown(wp: WorkProduct) -> str:
         for r in wp.form_8863:
             lines.append(f"| {r['name']} | {r['credit'] or '-'} | {_fmt(r['expenses'])} | {_fmt(r['line30'])} | "
                          f"{_fmt(r['line31'])} | {r['note']} |")
+    if wp.owner_k1s:
+        lines += ["", "## Schedule K-1s to the owners", "", "| Owner | Share | Schedule K-1 boxes |", "|---|---|---|"]
+        for o in wp.owner_k1s:
+            boxes = ", ".join(f"{k} {_fmt(v)}" for k, v in o["k1"].items() if k.startswith("box"))
+            lines.append(f"| {o['name']} | {o['share']}% | {boxes} |")
     if wp.form_5452:
         lines += ["", "## Form 5452: distributions and earnings and profits", "",
                   "| Date | Amount | From current E&P | From accumulated E&P | Dividend | Nondividend |",

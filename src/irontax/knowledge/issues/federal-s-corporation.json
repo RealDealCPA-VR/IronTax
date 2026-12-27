@@ -1,0 +1,20 @@
+{
+  "return": "1120S",
+  "issues": [
+    {
+      "id": "fed.scorp.income",
+      "title": "S corporation ordinary business income and Schedule K (Form 1120-S)",
+      "trigger": "true",
+      "targets": [
+        "scorp_line6",
+        "scorp_line21",
+        "scorp_line22"
+      ],
+      "keywords": [
+        "S corporation",
+        "1120-S"
+      ]
+    }
+  ],
+  "conflicts": []
+}

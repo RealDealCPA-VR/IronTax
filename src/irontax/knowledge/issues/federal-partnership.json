@@ -1,0 +1,22 @@
+{
+  "return": "1065",
+  "issues": [
+    {
+      "id": "fed.pship.income",
+      "title": "Partnership ordinary business income and Schedule K (Form 1065)",
+      "trigger": "true",
+      "targets": [
+        "pship_line8",
+        "pship_line22",
+        "pship_line23",
+        "pship_se_base",
+        "pship_net_income"
+      ],
+      "keywords": [
+        "partnership",
+        "1065"
+      ]
+    }
+  ],
+  "conflicts": []
+}

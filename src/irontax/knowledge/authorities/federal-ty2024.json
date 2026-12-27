@@ -3250,5 +3250,78 @@
       "the amount of the deduction under § 642(b)(2)(C)(i) is $5,000."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f1065-2024",
+    "citation": "Form 1065 (2024)",
+    "title": "U.S. return of partnership income: page 1 and Schedule K (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f1065-2024",
+    "locator": "Page 1 lines 1a-23; Schedule K lines 1-14a; Analysis of Net Income (Loss) line 1",
+    "excerpts": [
+      "3 Gross profit. Subtract line 2 from line 1c",
+      "8 Total income (loss). Combine lines 3 through 7",
+      "10 Guaranteed payments to partners",
+      "22 Total deductions. Add the amounts shown in the far right column for lines 9 through 21",
+      "23 Ordinary business income (loss). Subtract line 22 from line 8",
+      "1 Ordinary business income (loss) (page 1, line 23)",
+      "4 Guaranteed payments: a Services 4a b Capital 4b 9a c Total. Add lines 4a and 4b",
+      "14a Net earnings (loss) from self-employment",
+      "1 Net income (loss). Combine Schedule K, lines 1 through 11. From the result, subtract the sum of Schedule K, lines 12 through 13e, and 21"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1065-2024",
+    "citation": "Instructions for Form 1065 (2024)",
+    "title": "Partners' distributive shares and net earnings from self-employment (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1065-2024",
+    "locator": "How Income Is Shared Among Partners; Schedule K line 14a and the Worksheet for Figuring Net Earnings (Loss) From Self-Employment",
+    "excerpts": [
+      "Allocate shares of income, gain, loss, deduction, or credit among the partners according to the partnership agreement for sharing income or loss generally.",
+      "Enter in box 14 of Schedule K-1 each individual general partner's share of the combined amounts shown on the worksheet, lines 3c and 4c; and each individual limited partner’s share of the amount shown on the worksheet, line 4c, using code A.",
+      "Line 4c. Guaranteed payments to general partners and limited partners for services provided to the partnership are net earnings from self-employment and are reported on this line.",
+      "3a Subtract line 2 from line 1e. If line 1e is a loss, increase the loss on line 1e by the amount on line 2",
+      "Generally, a limited partner's share of partnership income (loss) isn't included in net earnings (loss) from self-employment."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f1120s-2024",
+    "citation": "Form 1120-S (2024)",
+    "title": "U.S. income tax return for an S corporation: page 1 and Schedule K (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f1120s-2024",
+    "locator": "Page 1 lines 1a-22; Schedule K line 1",
+    "excerpts": [
+      "6 Total income (loss). Add lines 3 through 5",
+      "7 Compensation of officers",
+      "21 Total deductions. Add lines 7 through 20",
+      "22 Ordinary business income (loss). Subtract line 21 from line 6",
+      "1 Ordinary business income (loss) (page 1, line 22)"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1120s-2024-pro-rata",
+    "citation": "Instructions for Form 1120-S (2024)",
+    "title": "Shareholders' pro rata share items (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1120s-2024",
+    "locator": "Shareholder's Pro Rata Share Items; Item G",
+    "excerpts": [
+      "Each shareholder's pro rata share items (boxes 1 through 17 of Schedule K-1) are figured by multiplying the corresponding Schedule K amount by the percentage in item G.",
+      "Items of income, gain, loss, deduction, or credit are allocated to a shareholder on a daily basis, according to the number of shares of stock held by the shareholder on each day of the corporation's tax year."
+    ],
+    "verification": "verified"
   }
 ]

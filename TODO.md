@@ -348,7 +348,16 @@ Global acceptance rules (apply to every task):
   amount owed or overpaid. Refused by name: a net operating loss, the Schedule D Tax Worksheet, Schedule A for a
   simple trust, corpus distributions by a simple trust; guards report special filers (grantor trusts, ESBTs and
   others) and the separate share, accumulation distribution and other-tax-exempt-income rules. What is left is TODO 13.18)
-- [ ] 13.7 Entity-level ↔ owner-level flow-through in one simulation
+- [x] 13.7 Entity-level ↔ owner-level flow-through in one simulation
+  (done 2026-12-26: `irontax simulate` (irontax.flowthrough.simulate) runs a partnership (`"return": "1065"`) or S
+  corporation (`"return": "1120S"`) case with its `owners`. Rules fed.pship.income and fed.scorp.income compute page 1
+  ordinary business income from the stored 2024-2026 Forms 1065 and 1120-S, and the Schedule K items are split by
+  each owner's share (Form 1065 instructions, How Income Is Shared Among Partners; Form 1120-S instructions, item G),
+  rounded to the cent with the remainder on the largest share. Partners get their own guaranteed payments and
+  distributions, and box 14 code A from the self-employment worksheet (general partners: share of line 3a plus
+  guaranteed payments; limited partners: guaranteed payments for services). Each K-1 joins the owner's Form 1040 case,
+  which is resolved through the existing K-1 paths. Guards report the Schedule K items not carried, special allocations,
+  changes in ownership and entity-level taxes; the rest is TODO 13.19)
 - [ ] 13.8 Carryforwards/carrybacks across years (NOL, capital loss, charitable, credit carryforwards)
 - [x] 13.9 Coverage map of every federal tax type, with what is computed, guarded or out of scope: individual income,
   business and entity income, employment taxes, estate and gift, excise, exempt organizations, international
@@ -382,6 +391,11 @@ Global acceptance rules (apply to every task):
   the beneficiary side, now guarded by fed.ind.guard.k1), the Schedule D Tax Worksheet, Schedule I alternative
   minimum tax (stated today), the net operating loss of an estate or trust, grantor trusts, ESBTs and other special
   filers, the separate share rule, Schedule J accumulation distributions, and tax-exempt income other than interest
+- [ ] 13.19 What 13.7 guards: partnership special allocations and section 704(c), changes in partners' or
+  shareholders' interests during the year (section 706(d); the S corporation per-day allocation), Schedule K items
+  other than Form 1065 lines 1-10, 14a and 18-19 and Form 1120-S lines 1-9 and 16a-16d, worksheet line 1b rentals,
+  owners that are not individuals, and the entity-level taxes and payments (Form 1065 lines 24-32, Form 1120-S lines
+  23-27)
 
 ## Phase 14 — State and local
 
@@ -575,6 +589,10 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (flow-through, 13.7 done):** `irontax simulate` runs a Form 1065 or Form 1120-S case with its owners:
+  entity page 1 and Schedule K, each owner's K-1 (shares, guaranteed payments, box 14 code A, distributions), and each
+  owner's Form 1040 through the existing K-1 paths, in one result. Two hand-worked cases check the entity lines, the
+  K-1 boxes and each owner's total income; leftovers are TODO 13.19.
 - **2026-12-26 (estates and trusts, 13.6 done):** a case with `"return": "1041"` runs the new `fed.fid.*` rules: Form 1041
   income and Schedule A, Schedule B (DNI, the tax-exempt interest adjustment, the distribution deduction), the
   exemption by entity, the Table 5 brackets with Schedule D Part V, the trust NIIT, payments and the balance. The

@@ -235,6 +235,13 @@
             "fed.fid.taxable_income",
             "fed.fid.tax"
           ]
+        },
+        {
+          "form": "Partnership (Form 1065) and S corporation (Form 1120-S) returns at the entity level, 2024-2026: ordinary business income and the Schedule K items, split into each owner's Schedule K-1 (partnership guaranteed payments and self-employment earnings; S corporation pro rata shares) and carried into each owner's Form 1040 in one simulation",
+          "rules": [
+            "fed.pship.income",
+            "fed.scorp.income"
+          ]
         }
       ],
       "guarded": [
@@ -258,21 +265,16 @@
             "fed.fid.guard.special_entities",
             "fed.fid.guard.distribution_rules"
           ]
+        },
+        {
+          "form": "Partnership and S corporation Schedule K items other than those carried, special allocations, changes in ownership and entity-level taxes",
+          "guards": [
+            "fed.pship.guard.other_items",
+            "fed.scorp.guard.other_items"
+          ]
         }
       ],
       "out_of_scope": [
-        {
-          "form": "Partnership returns (Form 1065) at the entity level (the partner's K-1 is computed)",
-          "todo": "13.7"
-        },
-        {
-          "form": "S corporation returns (Form 1120-S) at the entity level (the shareholder's K-1 is computed)",
-          "todo": "13.7"
-        },
-        {
-          "form": "Entity-to-owner flow-through in one simulation",
-          "todo": "13.7"
-        },
         {
           "form": "related-party installment sales (Form 6252 Part III) and exchanges (Form 8824 Part II); the pledge rule and section 453A interest; multi-asset exchanges; dispositions of listed property and section 197 intangibles",
           "todo": "13.15"
@@ -284,6 +286,10 @@
         {
           "form": "Schedule K-1 (Form 1041) for each beneficiary (DNI by class of income), the Schedule D Tax Worksheet, Schedule I alternative minimum tax, the net operating loss of an estate or trust, and what the Form 1041 guards report",
           "todo": "13.18"
+        },
+        {
+          "form": "Partnership special allocations and section 704(c), changes in interests during the year, and the Schedule K items the flow-through does not carry",
+          "todo": "13.19"
         }
       ]
     },

@@ -1,0 +1,526 @@
+[
+  {
+    "id": "fed.pship.income",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Partnership ordinary business income, Schedule K and net earnings from self-employment (Form 1065)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1065-2024",
+      "f1065-2025",
+      "f1065-2026",
+      "i1065-2024",
+      "i1065-2025",
+      "i1065-2026"
+    ],
+    "forms": [
+      "Form 1065 page 1",
+      "Form 1065 Schedule K",
+      "Worksheet for Figuring Net Earnings (Loss) From Self-Employment"
+    ],
+    "notes": "The separately stated items are the preparer's Schedule K amounts. The self-employment base is worksheet line 3a: ordinary business income plus other net rental income, less the Form 4797 gain included in it (a loss is added back); worksheet line 1b (dealer rentals and rentals with services) is reported by guard fed.pship.guard.other_items. Each partner's share is figured when the case lists its owners.",
+    "inputs": {
+      "pship_gross_receipts": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No gross receipts",
+        "description": "Form 1065 line 1a: gross receipts or sales"
+      },
+      "pship_returns_allowances": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No returns and allowances",
+        "description": "Form 1065 line 1b: returns and allowances"
+      },
+      "pship_cost_of_goods_sold": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No cost of goods sold",
+        "description": "Form 1065 line 2: cost of goods sold (Form 1125-A)"
+      },
+      "pship_flowthrough_income": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No ordinary income from other partnerships, estates or trusts",
+        "description": "Form 1065 line 4: ordinary income (loss) from other partnerships, estates and trusts"
+      },
+      "pship_farm_profit": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No farm profit or loss",
+        "description": "Form 1065 line 5: net farm profit (loss)"
+      },
+      "pship_form_4797_gain": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Form 4797 ordinary gain or loss",
+        "description": "Form 1065 line 6: net gain (loss) from Form 4797, Part II, line 17"
+      },
+      "pship_other_income": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other income",
+        "description": "Form 1065 line 7: other income (loss)"
+      },
+      "pship_salaries": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No salaries and wages",
+        "description": "Form 1065 line 9: salaries and wages (other than to partners)"
+      },
+      "pship_guaranteed_payments": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No guaranteed payments",
+        "description": "Form 1065 line 10 and Schedule K line 4c: guaranteed payments to partners (from the owners list)"
+      },
+      "pship_deductions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other deductions",
+        "description": "Form 1065 lines 11-21: every other deduction, as the preparer determined it"
+      },
+      "pship_k_rental_real_estate": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No net rental real estate income",
+        "description": "Schedule K line 2: net rental real estate income (loss)"
+      },
+      "pship_k_other_rental": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other net rental income",
+        "description": "Schedule K line 3c: other net rental income (loss)"
+      },
+      "pship_k_interest": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No interest income",
+        "description": "Schedule K line 5: interest income"
+      },
+      "pship_k_ordinary_dividends": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No ordinary dividends",
+        "description": "Schedule K line 6a: ordinary dividends"
+      },
+      "pship_k_qualified_dividends": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified dividends",
+        "description": "Schedule K line 6b: qualified dividends"
+      },
+      "pship_k_royalties": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No royalties",
+        "description": "Schedule K line 7: royalties"
+      },
+      "pship_k_short_term": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No net short-term capital gain",
+        "description": "Schedule K line 8: net short-term capital gain (loss)"
+      },
+      "pship_k_long_term": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No net long-term capital gain",
+        "description": "Schedule K line 9a: net long-term capital gain (loss)"
+      },
+      "pship_k_collectibles": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No collectibles",
+        "description": "Schedule K line 9b: collectibles (28%) gain (loss)"
+      },
+      "pship_k_unrecaptured_1250": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No unrecaptured section 1250 gain",
+        "description": "Schedule K line 9c: unrecaptured section 1250 gain"
+      },
+      "pship_k_section_1231": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No net section 1231 gain",
+        "description": "Schedule K line 10: net section 1231 gain (loss)"
+      },
+      "pship_k_tax_exempt_interest": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No tax-exempt interest income",
+        "description": "Schedule K line 18a: tax-exempt interest income"
+      },
+      "pship_k_other_tax_exempt": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other tax-exempt income",
+        "description": "Schedule K line 18b: other tax-exempt income"
+      },
+      "pship_k_nondeductible": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No nondeductible expenses",
+        "description": "Schedule K line 18c: nondeductible expenses"
+      }
+    },
+    "steps": [
+      {
+        "name": "pship_line3",
+        "expr": "pship_gross_receipts - pship_returns_allowances - pship_cost_of_goods_sold",
+        "line": "Form 1065 lines 1c-3",
+        "authority": [
+          "f1065-2024",
+          "f1065-2025",
+          "f1065-2026"
+        ]
+      },
+      {
+        "name": "pship_line8",
+        "expr": "pship_line3 + pship_flowthrough_income + pship_farm_profit + pship_form_4797_gain + pship_other_income",
+        "line": "Form 1065 line 8",
+        "authority": [
+          "f1065-2024",
+          "f1065-2025",
+          "f1065-2026"
+        ]
+      },
+      {
+        "name": "pship_line22",
+        "expr": "pship_salaries + pship_guaranteed_payments + pship_deductions",
+        "line": "Form 1065 line 22",
+        "authority": [
+          "f1065-2024",
+          "f1065-2025",
+          "f1065-2026"
+        ]
+      },
+      {
+        "name": "pship_line23",
+        "expr": "unsupported('Schedule K line 6b: qualified dividends cannot exceed ordinary dividends') if pship_k_qualified_dividends > pship_k_ordinary_dividends else pship_line8 - pship_line22",
+        "line": "Form 1065 line 23; Schedule K line 1",
+        "authority": [
+          "f1065-2024",
+          "f1065-2025",
+          "f1065-2026"
+        ]
+      },
+      {
+        "name": "pship_se_base",
+        "expr": "pship_line23 + pship_k_other_rental - pship_form_4797_gain",
+        "line": "Worksheet for Figuring Net Earnings (Loss) From Self-Employment lines 1a-3a",
+        "authority": [
+          "i1065-2024",
+          "i1065-2025",
+          "i1065-2026"
+        ]
+      },
+      {
+        "name": "pship_net_income",
+        "expr": "pship_line23 + pship_k_rental_real_estate + pship_k_other_rental + pship_guaranteed_payments + pship_k_interest + pship_k_ordinary_dividends + pship_k_royalties + pship_k_short_term + pship_k_long_term + pship_k_section_1231",
+        "line": "Analysis of Net Income (Loss) per Return line 1",
+        "authority": [
+          "f1065-2024",
+          "f1065-2025",
+          "f1065-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "pship_line8",
+      "pship_line22",
+      "pship_line23",
+      "pship_se_base",
+      "pship_net_income"
+    ]
+  },
+  {
+    "id": "fed.scorp.income",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "S corporation ordinary business income and Schedule K (Form 1120-S)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1120s-2024",
+      "f1120s-2025",
+      "f1120s-2026",
+      "i1120s-2024-pro-rata",
+      "i1120s-2025-pro-rata",
+      "i1120s-2026-pro-rata"
+    ],
+    "forms": [
+      "Form 1120-S page 1",
+      "Form 1120-S Schedule K"
+    ],
+    "notes": "The separately stated items are the preparer's Schedule K amounts. Each shareholder's pro rata share is the Schedule K amount times the item G percentage, figured when the case lists its owners.",
+    "inputs": {
+      "scorp_gross_receipts": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No gross receipts",
+        "description": "Form 1120-S line 1a: gross receipts or sales"
+      },
+      "scorp_returns_allowances": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No returns and allowances",
+        "description": "Form 1120-S line 1b: returns and allowances"
+      },
+      "scorp_cost_of_goods_sold": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No cost of goods sold",
+        "description": "Form 1120-S line 2: cost of goods sold (Form 1125-A)"
+      },
+      "scorp_form_4797_gain": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Form 4797 ordinary gain or loss",
+        "description": "Form 1120-S line 4: net gain (loss) from Form 4797, Part II, line 17"
+      },
+      "scorp_other_income": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other income",
+        "description": "Form 1120-S line 5: other income (loss)"
+      },
+      "scorp_officer_compensation": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No officer compensation",
+        "description": "Form 1120-S line 7: compensation of officers (Form 1125-E)"
+      },
+      "scorp_salaries": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No salaries and wages",
+        "description": "Form 1120-S line 8: salaries and wages"
+      },
+      "scorp_deductions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other deductions",
+        "description": "Form 1120-S lines 9-20: every other deduction, as the preparer determined it"
+      },
+      "scorp_k_rental_real_estate": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No net rental real estate income",
+        "description": "Schedule K line 2: net rental real estate income (loss)"
+      },
+      "scorp_k_other_rental": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other net rental income",
+        "description": "Schedule K line 3c: other net rental income (loss)"
+      },
+      "scorp_k_interest": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No interest income",
+        "description": "Schedule K line 4: interest income"
+      },
+      "scorp_k_ordinary_dividends": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No ordinary dividends",
+        "description": "Schedule K line 5a: ordinary dividends"
+      },
+      "scorp_k_qualified_dividends": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified dividends",
+        "description": "Schedule K line 5b: qualified dividends"
+      },
+      "scorp_k_royalties": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No royalties",
+        "description": "Schedule K line 6: royalties"
+      },
+      "scorp_k_short_term": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No net short-term capital gain",
+        "description": "Schedule K line 7: net short-term capital gain (loss)"
+      },
+      "scorp_k_long_term": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No net long-term capital gain",
+        "description": "Schedule K line 8a: net long-term capital gain (loss)"
+      },
+      "scorp_k_collectibles": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No collectibles",
+        "description": "Schedule K line 8b: collectibles (28%) gain (loss)"
+      },
+      "scorp_k_unrecaptured_1250": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No unrecaptured section 1250 gain",
+        "description": "Schedule K line 8c: unrecaptured section 1250 gain"
+      },
+      "scorp_k_section_1231": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No net section 1231 gain",
+        "description": "Schedule K line 9: net section 1231 gain (loss)"
+      },
+      "scorp_k_tax_exempt_interest": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No tax-exempt interest income",
+        "description": "Schedule K line 16a: tax-exempt interest income"
+      },
+      "scorp_k_other_tax_exempt": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other tax-exempt income",
+        "description": "Schedule K line 16b: other tax-exempt income"
+      },
+      "scorp_k_nondeductible": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No nondeductible expenses",
+        "description": "Schedule K line 16c: nondeductible expenses"
+      },
+      "scorp_k_distributions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No distributions",
+        "description": "Schedule K line 16d: distributions"
+      }
+    },
+    "steps": [
+      {
+        "name": "scorp_line3",
+        "expr": "scorp_gross_receipts - scorp_returns_allowances - scorp_cost_of_goods_sold",
+        "line": "Form 1120-S lines 1c-3",
+        "authority": [
+          "f1120s-2024",
+          "f1120s-2025",
+          "f1120s-2026"
+        ]
+      },
+      {
+        "name": "scorp_line6",
+        "expr": "scorp_line3 + scorp_form_4797_gain + scorp_other_income",
+        "line": "Form 1120-S line 6",
+        "authority": [
+          "f1120s-2024",
+          "f1120s-2025",
+          "f1120s-2026"
+        ]
+      },
+      {
+        "name": "scorp_line21",
+        "expr": "scorp_officer_compensation + scorp_salaries + scorp_deductions",
+        "line": "Form 1120-S line 21",
+        "authority": [
+          "f1120s-2024",
+          "f1120s-2025",
+          "f1120s-2026"
+        ]
+      },
+      {
+        "name": "scorp_line22",
+        "expr": "unsupported('Schedule K line 5b: qualified dividends cannot exceed ordinary dividends') if scorp_k_qualified_dividends > scorp_k_ordinary_dividends else scorp_line6 - scorp_line21",
+        "line": "Form 1120-S line 22; Schedule K line 1",
+        "authority": [
+          "f1120s-2024",
+          "f1120s-2025",
+          "f1120s-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "scorp_line6",
+      "scorp_line21",
+      "scorp_line22"
+    ]
+  },
+  {
+    "id": "fed.pship.guard.other_items",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Partnership items the flow-through does not compute",
+    "authorities": [
+      "f1065-2024",
+      "f1065-2025",
+      "f1065-2026",
+      "i1065-2024",
+      "i1065-2025",
+      "i1065-2026"
+    ],
+    "inputs": {
+      "pship_has_other_items": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No Schedule K items other than lines 1-10, 14a and 18-19, no special allocations or changes in interests, and no page 1 tax lines",
+        "description": "Any of: Schedule K lines 11-13e (other income, section 179, charitable contributions, investment interest, other deductions), 14b-14c, 15-17, 20c or 21; special allocations that differ from the partners' profit shares or section 704(c) allocations; a change in a partner's interest during the year; worksheet line 1b rentals; or page 1 lines 24-27 (look-back interest, BBA imputed underpayment)"
+      }
+    },
+    "condition": "pship_has_other_items",
+    "provision": "Partnership items other than Schedule K lines 1-10, 14a and 18-19, special allocations and changes in interests",
+    "message": "These partnership items are not computed or allocated.",
+    "todo": "13.19",
+    "affects": [
+      "pship_line23",
+      "pship_net_income"
+    ]
+  },
+  {
+    "id": "fed.scorp.guard.other_items",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "S corporation items the flow-through does not compute",
+    "authorities": [
+      "f1120s-2024",
+      "f1120s-2025",
+      "f1120s-2026",
+      "i1120s-2024-pro-rata",
+      "i1120s-2025-pro-rata",
+      "i1120s-2026-pro-rata"
+    ],
+    "inputs": {
+      "scorp_has_other_items": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No Schedule K items other than lines 1-9 and 16a-16d, no change in stock ownership, and no entity-level tax",
+        "description": "Any of: Schedule K lines 10-15, 16e, 16f or 17 (other income, section 179, charitable contributions, investment interest, other deductions, credits, international and AMT items, loan repayments, foreign taxes); a change in stock ownership during the year (per-day allocation or the section 1377(a)(2) election); or page 1 line 23 (excess net passive income, LIFO recapture or built-in gains tax)"
+      }
+    },
+    "condition": "scorp_has_other_items",
+    "provision": "S corporation items other than Schedule K lines 1-9 and 16a-16d, changes in ownership and entity-level taxes",
+    "message": "These S corporation items are not computed or allocated.",
+    "todo": "13.19",
+    "affects": [
+      "scorp_line22"
+    ]
+  }
+]

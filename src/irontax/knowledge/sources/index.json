@@ -3223,5 +3223,113 @@
   "text_sha256": "473063e5a72f680fc9e383f04a5a6cb914891f0903d88e722ccd698d74ed128e",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1065-2024",
+  "title": "2024 Form 1065, U.S. Return of Partnership Income",
+  "url": "https://www.irs.gov/pub/irs-prior/f1065--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "0e090f62c33132f08628c72c964cc7359f4cbbf75581786d1ffb7999ee2f01e4",
+  "original_bytes": 322667,
+  "file": "irs-f1065-2024.txt",
+  "text_sha256": "4e343af71003459e034f5ebb6d38d1eca2077ceaa9bf0e9e238fc807dc96cead",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i1065-2024",
+  "title": "2024 Instructions for Form 1065",
+  "url": "https://www.irs.gov/pub/irs-prior/i1065--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "20a11d2179071c84e0ad5f76571f252933c9a0e2c17f678c55846e3cb5fb4e25",
+  "original_bytes": 863892,
+  "file": "irs-i1065-2024.txt",
+  "text_sha256": "0973bb91c40754649eb7eaae019d1399d65401779be19aef675371407100bd88",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1120s-2024",
+  "title": "2024 Form 1120-S, U.S. Income Tax Return for an S Corporation",
+  "url": "https://www.irs.gov/pub/irs-prior/f1120s--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "02cd70856f7387b51a628fc116a7f12745e45781ccc48bf0d5b86d97a5a3167c",
+  "original_bytes": 259254,
+  "file": "irs-f1120s-2024.txt",
+  "text_sha256": "0248bdab0f14962de9def4320e565269767a915b373e99e09d34011916bfc164",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1065-2025",
+  "title": "2025 Form 1065, U.S. Return of Partnership Income",
+  "url": "https://www.irs.gov/pub/irs-prior/f1065--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "0f19f556e12ef53c41ba27e5930b4373103f3abcf64693c4ea686451b2a8f56f",
+  "original_bytes": 334608,
+  "file": "irs-f1065-2025.txt",
+  "text_sha256": "e95f94de4179a121638f47c7f5087e593a616095a9b160b257a9bfda033ce91b",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i1065-2025",
+  "title": "2025 Instructions for Form 1065",
+  "url": "https://www.irs.gov/pub/irs-prior/i1065--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "f4a35a24c7abac486908d3610754397a66b2130f0eb425dda897d78a9d91b786",
+  "original_bytes": 820966,
+  "file": "irs-i1065-2025.txt",
+  "text_sha256": "b290e386e111943b34a5a55ff3201f5f11cf8c9d5d705d196bc7c4ac8f99d21e",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1120s-2025",
+  "title": "2025 Form 1120-S, U.S. Income Tax Return for an S Corporation",
+  "url": "https://www.irs.gov/pub/irs-prior/f1120s--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "c4b7cae7f2283a2e3225523ea001a710109fee34aad909461421025b287cd18d",
+  "original_bytes": 267113,
+  "file": "irs-f1120s-2025.txt",
+  "text_sha256": "06740d4d0cd1bc525de02300f64cb533ef1440f3d6de4954cf9adf8390f71e3e",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1065-2026-draft",
+  "title": "2026 f1065 (draft)",
+  "url": "https://www.irs.gov/pub/irs-dft/f1065--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "7babcb78397fa24d1e4d6176563b628c5214714dad1fd9b7460b5233f9247001",
+  "original_bytes": 419315,
+  "file": "irs-f1065-2026-draft.txt",
+  "text_sha256": "d8255d751fe97b9bdda4c49c223e4563bdf5a3f783050b992e82bd6a8e80d1f6",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i1065-2026-draft",
+  "title": "2026 i1065 (draft)",
+  "url": "https://www.irs.gov/pub/irs-dft/i1065--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "1da8b5edd10e64c98f7890f094974c1aa00dd0cc39611fdded1bd3d3d2e3afaa",
+  "original_bytes": 1223949,
+  "file": "irs-i1065-2026-draft.txt",
+  "text_sha256": "b33ca6ca40a0877df421bb77b5c6acd67dc8caa4ba1ceb4c8492539c1735894f",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1120s-2026-draft",
+  "title": "2026 f1120s (draft)",
+  "url": "https://www.irs.gov/pub/irs-dft/f1120s--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "852430ce2687814dbc107ef7205ad3c09bf8a3b359b06398b543e501bcc4819f",
+  "original_bytes": 357117,
+  "file": "irs-f1120s-2026-draft.txt",
+  "text_sha256": "5ddae12ede991e1937f4208e182dbbf990a4b05d250c4207261e06c0c4e4af85",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

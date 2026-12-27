@@ -59,6 +59,22 @@ def cmd_calc(args) -> int:
     return 0
 
 
+def cmd_simulate(args) -> int:
+    from . import flowthrough
+    case = _load_json_arg(args.case)
+    if args.year:
+        case["tax_year"] = args.year
+    result = flowthrough.simulate(case)
+    text, data = flowthrough.render_markdown(result), flowthrough.to_dict(result)
+    if args.out:
+        Path(args.out).write_text(json.dumps(data, indent=2, default=str) if args.json else text, encoding="utf-8")
+        print(f"wrote {args.out} (entity and {len(result['owners'])} owners)")
+    else:
+        _out(data, args.json, text)
+    wps = [result["entity"]] + [o["work_product"] for o in result["owners"]]
+    return 0 if all(wp.releasable for wp in wps) and not result["missing"] else 3
+
+
 def cmd_resolve(args) -> int:
     from .pipeline import resolve
     case = _load_json_arg(args.case)
@@ -360,6 +376,11 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--out")
     sp.add_argument("--client", help="also save the case and work product in this client workspace")
     sp.add_argument("--model", help="optional LLM: anthropic[:model] (default claude-opus-5-6; needs IRONTAX_ALLOW_REMOTE=1), ollama:<model>, local:<model>")
+
+    sp = add("simulate", cmd_simulate, "partnership or S corporation return with its owners' K-1s and Forms 1040")
+    sp.add_argument("case", help='case JSON file: {tax_year, "return": "1065" or "1120S", facts, owners: [...]}')
+    sp.add_argument("--year", type=int)
+    sp.add_argument("--out")
 
     sp = add("ask", cmd_ask, "ask a question (facts via --facts, or extracted by --model)")
     sp.add_argument("question")
