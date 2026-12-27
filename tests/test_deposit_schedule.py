@@ -1,4 +1,4 @@
-"""Forms 941 and 944 Part 2: the monthly schedule depositor's record of tax liability (TODO 13.22 part 7)."""
+"""Forms 941 and 944 Part 2, Schedule B (Form 941) and Form 945-A: the record of tax liability (TODO 13.22 parts 7 and 13)."""
 from decimal import Decimal
 
 from irontax.knowledge import load_knowledge
@@ -22,8 +22,12 @@ def test_form_941_line_16_monthly_total_equals_line_12():
     assert "must total line 12" in str(wp.calculation["abstained"].get("f941_line16_total"))
     # Left to the preparer (the default) or under $2,500: no record is figured.
     assert val(resolve({"tax_year": 2025, "return": "941", "facts": Q}, KB), "f941_line16_total") == 0
-    wp = resolve({"tax_year": 2026, "return": "941", "facts": {**Q, "f941_part2": "semiweekly"}}, KB)
-    assert any(g["rule"] == "fed.f941.guard.schedule_b" for g in wp.unsupported)
+    # A semiweekly schedule depositor: Schedule B's month totals add up to line 12.
+    wp = resolve({"tax_year": 2026, "return": "941", "facts": {**Q, "f941_part2": "semiweekly", "f941_month1": 1265,
+                                                               "f941_month3": 1265}}, KB)
+    assert val(wp, "f941_schedule_b_total") == Decimal("2530") and val(wp, "f941_line16_total") == 0
+    wp = resolve({"tax_year": 2026, "return": "941", "facts": {**Q, "f941_part2": "semiweekly", "f941_month2": 2000}}, KB)
+    assert "must add up to the return" in str(wp.calculation["abstained"].get("f941_schedule_b_total"))
 
 
 def test_form_944_line_13_monthly_total_equals_line_9():
@@ -33,5 +37,5 @@ def test_form_944_line_13_monthly_total_equals_line_9():
     assert val(wp, "f944_line9") == Decimal("19650") and val(wp, "f944_line13m") == Decimal("19650")
     wp = resolve({"tax_year": 2024, "return": "944", "facts": {**Y, "f944_part2": "monthly", **months, "f944_line13l": 0}}, KB)
     assert "must total line 9" in str(wp.calculation["abstained"].get("f944_line13m"))
-    wp = resolve({"tax_year": 2026, "return": "944", "facts": {**Y, "f944_part2": "semiweekly"}}, KB)
-    assert any(g["rule"] == "fed.f944.guard.form_945a" for g in wp.unsupported)
+    wp = resolve({"tax_year": 2026, "return": "944", "facts": {**Y, "f944_part2": "semiweekly", **months}}, KB)
+    assert val(wp, "f944_form_945a_line_m") == Decimal("19650") and val(wp, "f944_line13m") == 0

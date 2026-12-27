@@ -596,7 +596,9 @@ Global acceptance rules (apply to every task):
   printed Tier 1 and Tier 2 rates, with the Part II monthly summary. Part 12 done 2026-12-27: employers in U.S.
   territories file Form 941 or 944 itself (Forms 941-SS and 941-PR ended after 2023), with federal income tax withheld
   only for employees subject to U.S. withholding; Puerto Rico and the U.S. Virgin Islands earn the Form 940 credit,
-  and Form 940 for American Samoa, Guam and the CNMI is guarded.)
+  and Form 940 for American Samoa, Guam and the CNMI is guarded. Part 13 done 2026-12-27: a semiweekly schedule
+  depositor's Schedule B (Form 941), Form 945-A (with Forms 944, 945 and CT-1) and Form 943-A from the month totals
+  of the daily liabilities, which must add up to the return.)
 - [ ] 13.23 What 13.11 guards or takes as stated: generation-skipping transfer tax (Form 709 Schedule D, Form 706
   Schedule R), QTIP and QDOT elections and terminable interests, the section 529 5-year election, sections 2701-2702
   and 2032A valuations, nonresident donors and decedents (Form 706-NA), the Worksheet for Schedule B column (c) and
@@ -837,6 +839,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Schedule B, Forms 945-A and 943-A, 13.22 part 13):** the five semiweekly guards are replaced by
+  the record's total, checked against the return; Schedule B and Forms 945-A and 943-A stored and quoted.
+  Gate: 1,267 tests, bench 397/397 (82 source-proven, 315 hand-worked), 159 rules, 752 authorities, 445 snapshots.
 - **2026-12-27 (U.S. territory employers, 13.22 part 12):** the Forms 941 and 944 guards now cover only exempt
   wages; fed.f940.guard.territory; two tests.
   Gate: 1,267 tests, bench 397/397 (82 source-proven, 315 hand-worked), 164 rules, 743 authorities, 442 snapshots.

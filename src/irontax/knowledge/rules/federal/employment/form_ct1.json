@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ct1.return",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Employer's annual railroad retirement tax return (Form CT-1)",
@@ -16,12 +16,15 @@
       "fct1-2026",
       "ict1-2024",
       "ict1-2025",
-      "ict1-2026"
+      "ict1-2026",
+      "f945a-2024",
+      "f945a-2025",
+      "f945a-2026"
     ],
     "forms": [
       "Form CT-1"
     ],
-    "notes": "Form CT-1 from stated compensation: the preparer applies each employee's tier 1 and tier 2 compensation bases and the $200,000 Additional Medicare Tax threshold. Each line's tax is its compensation times the rate printed on the form (Tier 1 6.2% and 1.45% each for employer and employee, Additional Medicare Tax 0.9%, Tier 2 13.1% employer and 4.9% employee, the same for 2024-2026; the 2026 form is the IRS early-release draft). Line 15 is line 13 as adjusted by line 14; line 17 is the balance due and line 18a (line 18 in 2024) the overpayment. A monthly schedule depositor with line 15 of $2,500 or more gives Part II by month, whose total (line V) must equal line 15; Form 945-A is reported by guard fed.ct1.guard.form_945a.",
+    "notes": "Form CT-1 from stated compensation: the preparer applies each employee's tier 1 and tier 2 compensation bases and the $200,000 Additional Medicare Tax threshold. Each line's tax is its compensation times the rate printed on the form (Tier 1 6.2% and 1.45% each for employer and employee, Additional Medicare Tax 0.9%, Tier 2 13.1% employer and 4.9% employee, the same for 2024-2026; the 2026 form is the IRS early-release draft). Line 15 is line 13 as adjusted by line 14; line 17 is the balance due and line 18a (line 18 in 2024) the overpayment. A monthly schedule depositor with line 15 of $2,500 or more gives Part II by month, whose total (line V) must equal line 15; Form 945-A is reported by guard fed.ct1.guard.form_945a. A semiweekly schedule depositor's Form 945-A is figured from its month totals (each the month's daily liabilities, entered on the numbered day the wages were paid), whose total must equal the return.",
     "inputs": {
       "ct1_comp1": {
         "type": "money",
@@ -102,79 +105,79 @@
         ],
         "default": "preparer",
         "assumption": "Form CT-1 Part II is filled in by the preparer from the payroll records",
-        "description": "Form CT-1 Part II: 'monthly' to give the monthly schedule depositor's Tier 1 and Tier 2 liability by month (ct1_month1 to ct1_month12), checked against line 15; 'semiweekly' for Form 945-A; 'preparer' to leave it to the preparer"
+        "description": "Form CT-1 Part II: 'monthly' to give the monthly schedule depositor's Tier 1 and Tier 2 liability by month (ct1_month1 to ct1_month12), checked against line 15; 'semiweekly' for a semiweekly schedule depositor: the Form 945-A month totals (each month's daily liabilities added) in ct1_month1 to ct1_month12, checked against line 15; 'preparer' to leave it to the preparer"
       },
       "ct1_month1": {
         "type": "money",
         "default": 0,
         "assumption": "No liability in January",
-        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for January (monthly schedule depositor)"
+        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for January (monthly schedule depositor); for a semiweekly schedule depositor, the Form 945-A line A total (the daily liabilities added)"
       },
       "ct1_month2": {
         "type": "money",
         "default": 0,
         "assumption": "No liability in February",
-        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for February (monthly schedule depositor)"
+        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for February (monthly schedule depositor); for a semiweekly schedule depositor, the Form 945-A line B total (the daily liabilities added)"
       },
       "ct1_month3": {
         "type": "money",
         "default": 0,
         "assumption": "No liability in March",
-        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for March (monthly schedule depositor)"
+        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for March (monthly schedule depositor); for a semiweekly schedule depositor, the Form 945-A line C total (the daily liabilities added)"
       },
       "ct1_month4": {
         "type": "money",
         "default": 0,
         "assumption": "No liability in April",
-        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for April (monthly schedule depositor)"
+        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for April (monthly schedule depositor); for a semiweekly schedule depositor, the Form 945-A line D total (the daily liabilities added)"
       },
       "ct1_month5": {
         "type": "money",
         "default": 0,
         "assumption": "No liability in May",
-        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for May (monthly schedule depositor)"
+        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for May (monthly schedule depositor); for a semiweekly schedule depositor, the Form 945-A line E total (the daily liabilities added)"
       },
       "ct1_month6": {
         "type": "money",
         "default": 0,
         "assumption": "No liability in June",
-        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for June (monthly schedule depositor)"
+        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for June (monthly schedule depositor); for a semiweekly schedule depositor, the Form 945-A line F total (the daily liabilities added)"
       },
       "ct1_month7": {
         "type": "money",
         "default": 0,
         "assumption": "No liability in July",
-        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for July (monthly schedule depositor)"
+        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for July (monthly schedule depositor); for a semiweekly schedule depositor, the Form 945-A line G total (the daily liabilities added)"
       },
       "ct1_month8": {
         "type": "money",
         "default": 0,
         "assumption": "No liability in August",
-        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for August (monthly schedule depositor)"
+        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for August (monthly schedule depositor); for a semiweekly schedule depositor, the Form 945-A line H total (the daily liabilities added)"
       },
       "ct1_month9": {
         "type": "money",
         "default": 0,
         "assumption": "No liability in September",
-        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for September (monthly schedule depositor)"
+        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for September (monthly schedule depositor); for a semiweekly schedule depositor, the Form 945-A line I total (the daily liabilities added)"
       },
       "ct1_month10": {
         "type": "money",
         "default": 0,
         "assumption": "No liability in October",
-        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for October (monthly schedule depositor)"
+        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for October (monthly schedule depositor); for a semiweekly schedule depositor, the Form 945-A line J total (the daily liabilities added)"
       },
       "ct1_month11": {
         "type": "money",
         "default": 0,
         "assumption": "No liability in November",
-        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for November (monthly schedule depositor)"
+        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for November (monthly schedule depositor); for a semiweekly schedule depositor, the Form 945-A line K total (the daily liabilities added)"
       },
       "ct1_month12": {
         "type": "money",
         "default": 0,
         "assumption": "No liability in December",
-        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for December (monthly schedule depositor)"
+        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for December (monthly schedule depositor); for a semiweekly schedule depositor, the Form 945-A line L total (the daily liabilities added)"
       }
     },
     "steps": [
@@ -242,6 +245,16 @@
           "ict1-2025",
           "ict1-2026"
         ]
+      },
+      {
+        "name": "ct1_form_945a_line_m",
+        "expr": "0 if ct1_part2 != 'semiweekly' or ct1_line15 < 2500 else (unsupported('Form 945-A: the month totals must add up to the return (give ct1_month1 to ct1_month12)') if (ct1_month1 + ct1_month2 + ct1_month3 + ct1_month4 + ct1_month5 + ct1_month6 + ct1_month7 + ct1_month8 + ct1_month9 + ct1_month10 + ct1_month11 + ct1_month12) != ct1_line15 else (ct1_month1 + ct1_month2 + ct1_month3 + ct1_month4 + ct1_month5 + ct1_month6 + ct1_month7 + ct1_month8 + ct1_month9 + ct1_month10 + ct1_month11 + ct1_month12))",
+        "line": "Form 945-A line M: total tax liability for the year (lines A through L; must equal Form CT-1 line 15)",
+        "authority": [
+          "f945a-2024",
+          "f945a-2025",
+          "f945a-2026"
+        ]
       }
     ],
     "outputs": [
@@ -249,47 +262,8 @@
       "ct1_line15",
       "ct1_line17",
       "ct1_line18a",
-      "ct1_line_v"
-    ]
-  },
-  {
-    "id": "fed.ct1.guard.form_945a",
-    "version": "1.0.0",
-    "status": "validated",
-    "kind": "guard",
-    "jurisdiction": "US",
-    "years": [
-      2024,
-      2026
-    ],
-    "title": "Form 945-A for a semiweekly railroad retirement tax depositor",
-    "authorities": [
-      "fct1-2024",
-      "fct1-2025",
-      "fct1-2026",
-      "ict1-2024",
-      "ict1-2025",
-      "ict1-2026"
-    ],
-    "inputs": {
-      "ct1_part2": {
-        "type": "enum",
-        "values": [
-          "preparer",
-          "monthly",
-          "semiweekly"
-        ],
-        "default": "preparer",
-        "assumption": "Form CT-1 Part II is filled in by the preparer from the payroll records",
-        "description": "Form CT-1 Part II: 'monthly' to give the monthly schedule depositor's Tier 1 and Tier 2 liability by month (ct1_month1 to ct1_month12), checked against line 15; 'semiweekly' for Form 945-A; 'preparer' to leave it to the preparer"
-      }
-    },
-    "condition": "ct1_part2 == 'semiweekly'",
-    "provision": "Form 945-A (Form CT-1 filers)",
-    "message": "Form 945-A, the semiweekly schedule depositor's daily liability record, is not figured.",
-    "todo": "13.22",
-    "affects": [
-      "ct1_line_v"
+      "ct1_line_v",
+      "ct1_form_945a_line_m"
     ]
   }
 ]

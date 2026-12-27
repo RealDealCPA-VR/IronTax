@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.f945.return",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Annual return of withheld federal income tax (Form 945)",
@@ -16,12 +16,15 @@
       "f945-2026",
       "i945-2024",
       "i945-2025",
-      "i945-2026"
+      "i945-2026",
+      "f945a-2024",
+      "f945a-2025",
+      "f945a-2026"
     ],
     "forms": [
       "Form 945"
     ],
-    "notes": "Form 945 reports federal income tax withheld from nonpayroll payments (pensions, annuities, IRAs, gambling winnings) and backup withholding. Line 3 is lines 1 + 2; line 5 is the balance due and line 6a the overpayment. A monthly schedule depositor with $2,500 or more on line 3 gives the month-by-month liability on lines 7a-7l, whose total (line 7m) must equal line 3; a semiweekly schedule depositor's Form 945-A is reported by guard fed.f945.guard.form_945a.",
+    "notes": "Form 945 reports federal income tax withheld from nonpayroll payments (pensions, annuities, IRAs, gambling winnings) and backup withholding. Line 3 is lines 1 + 2; line 5 is the balance due and line 6a the overpayment. A monthly schedule depositor with $2,500 or more on line 3 gives the month-by-month liability on lines 7a-7l, whose total (line 7m) must equal line 3; a semiweekly schedule depositor's Form 945-A is reported by guard fed.f945.guard.form_945a. A semiweekly schedule depositor's Form 945-A is figured from its month totals (each the month's daily liabilities, entered on the numbered day the wages were paid), whose total must equal the return.",
     "inputs": {
       "f945_line1": {
         "type": "money",
@@ -45,79 +48,79 @@
         ],
         "default": "monthly",
         "assumption": "A monthly schedule depositor (or total taxes under $2,500)",
-        "description": "Form 945 page 2: monthly or semiweekly schedule depositor for nonpayroll withholding (Pub. 15, section 11)"
+        "description": "Form 945 page 2: monthly or semiweekly schedule depositor for nonpayroll withholding (Pub. 15, section 11); 'semiweekly' for a semiweekly schedule depositor: the Form 945-A month totals (each month's daily liabilities added) in f945_line7a to f945_line7l, checked against line 3"
       },
       "f945_line7a": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in Jan",
-        "description": "Form 945 line 7a (2024: entry A): tax liability for January (monthly schedule depositors whose line 3 is $2,500 or more)"
+        "description": "Form 945 line 7a (2024: entry A): tax liability for January (monthly schedule depositors whose line 3 is $2,500 or more); for a semiweekly schedule depositor, the Form 945-A line A total (the daily liabilities added)"
       },
       "f945_line7b": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in Feb",
-        "description": "Form 945 line 7b (2024: entry B): tax liability for February (monthly schedule depositors whose line 3 is $2,500 or more)"
+        "description": "Form 945 line 7b (2024: entry B): tax liability for February (monthly schedule depositors whose line 3 is $2,500 or more); for a semiweekly schedule depositor, the Form 945-A line B total (the daily liabilities added)"
       },
       "f945_line7c": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in Mar",
-        "description": "Form 945 line 7c (2024: entry C): tax liability for March (monthly schedule depositors whose line 3 is $2,500 or more)"
+        "description": "Form 945 line 7c (2024: entry C): tax liability for March (monthly schedule depositors whose line 3 is $2,500 or more); for a semiweekly schedule depositor, the Form 945-A line C total (the daily liabilities added)"
       },
       "f945_line7d": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in Apr",
-        "description": "Form 945 line 7d (2024: entry D): tax liability for April (monthly schedule depositors whose line 3 is $2,500 or more)"
+        "description": "Form 945 line 7d (2024: entry D): tax liability for April (monthly schedule depositors whose line 3 is $2,500 or more); for a semiweekly schedule depositor, the Form 945-A line D total (the daily liabilities added)"
       },
       "f945_line7e": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in May",
-        "description": "Form 945 line 7e (2024: entry E): tax liability for May (monthly schedule depositors whose line 3 is $2,500 or more)"
+        "description": "Form 945 line 7e (2024: entry E): tax liability for May (monthly schedule depositors whose line 3 is $2,500 or more); for a semiweekly schedule depositor, the Form 945-A line E total (the daily liabilities added)"
       },
       "f945_line7f": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in Jun",
-        "description": "Form 945 line 7f (2024: entry F): tax liability for June (monthly schedule depositors whose line 3 is $2,500 or more)"
+        "description": "Form 945 line 7f (2024: entry F): tax liability for June (monthly schedule depositors whose line 3 is $2,500 or more); for a semiweekly schedule depositor, the Form 945-A line F total (the daily liabilities added)"
       },
       "f945_line7g": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in Jul",
-        "description": "Form 945 line 7g (2024: entry G): tax liability for July (monthly schedule depositors whose line 3 is $2,500 or more)"
+        "description": "Form 945 line 7g (2024: entry G): tax liability for July (monthly schedule depositors whose line 3 is $2,500 or more); for a semiweekly schedule depositor, the Form 945-A line G total (the daily liabilities added)"
       },
       "f945_line7h": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in Aug",
-        "description": "Form 945 line 7h (2024: entry H): tax liability for August (monthly schedule depositors whose line 3 is $2,500 or more)"
+        "description": "Form 945 line 7h (2024: entry H): tax liability for August (monthly schedule depositors whose line 3 is $2,500 or more); for a semiweekly schedule depositor, the Form 945-A line H total (the daily liabilities added)"
       },
       "f945_line7i": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in Sep",
-        "description": "Form 945 line 7i (2024: entry I): tax liability for September (monthly schedule depositors whose line 3 is $2,500 or more)"
+        "description": "Form 945 line 7i (2024: entry I): tax liability for September (monthly schedule depositors whose line 3 is $2,500 or more); for a semiweekly schedule depositor, the Form 945-A line I total (the daily liabilities added)"
       },
       "f945_line7j": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in Oct",
-        "description": "Form 945 line 7j (2024: entry J): tax liability for October (monthly schedule depositors whose line 3 is $2,500 or more)"
+        "description": "Form 945 line 7j (2024: entry J): tax liability for October (monthly schedule depositors whose line 3 is $2,500 or more); for a semiweekly schedule depositor, the Form 945-A line J total (the daily liabilities added)"
       },
       "f945_line7k": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in Nov",
-        "description": "Form 945 line 7k (2024: entry K): tax liability for November (monthly schedule depositors whose line 3 is $2,500 or more)"
+        "description": "Form 945 line 7k (2024: entry K): tax liability for November (monthly schedule depositors whose line 3 is $2,500 or more); for a semiweekly schedule depositor, the Form 945-A line K total (the daily liabilities added)"
       },
       "f945_line7l": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in Dec",
-        "description": "Form 945 line 7l (2024: entry L): tax liability for December (monthly schedule depositors whose line 3 is $2,500 or more)"
+        "description": "Form 945 line 7l (2024: entry L): tax liability for December (monthly schedule depositors whose line 3 is $2,500 or more); for a semiweekly schedule depositor, the Form 945-A line L total (the daily liabilities added)"
       }
     },
     "steps": [
@@ -172,49 +175,24 @@
           "i945-2025",
           "i945-2026"
         ]
+      },
+      {
+        "name": "f945_form_945a_line_m",
+        "expr": "0 if f945_depositor != 'semiweekly' or f945_line3 < 2500 else (unsupported('Form 945-A: the month totals must add up to the return (give f945_line7a to f945_line7l)') if (f945_line7a + f945_line7b + f945_line7c + f945_line7d + f945_line7e + f945_line7f + f945_line7g + f945_line7h + f945_line7i + f945_line7j + f945_line7k + f945_line7l) != f945_line3 else (f945_line7a + f945_line7b + f945_line7c + f945_line7d + f945_line7e + f945_line7f + f945_line7g + f945_line7h + f945_line7i + f945_line7j + f945_line7k + f945_line7l))",
+        "line": "Form 945-A line M: total tax liability for the year (lines A through L; must equal Form 945 line 3)",
+        "authority": [
+          "f945a-2024",
+          "f945a-2025",
+          "f945a-2026"
+        ]
       }
     ],
     "outputs": [
       "f945_line3",
       "f945_line5",
       "f945_line6a",
-      "f945_line7m"
-    ]
-  },
-  {
-    "id": "fed.f945.guard.form_945a",
-    "version": "1.0.0",
-    "status": "validated",
-    "kind": "guard",
-    "jurisdiction": "US",
-    "years": [
-      2024,
-      2026
-    ],
-    "title": "Form 945-A (semiweekly schedule depositor's liability record)",
-    "authorities": [
-      "f945-2024",
-      "f945-2025",
-      "f945-2026"
-    ],
-    "inputs": {
-      "f945_depositor": {
-        "type": "enum",
-        "values": [
-          "monthly",
-          "semiweekly"
-        ],
-        "default": "monthly",
-        "assumption": "A monthly schedule depositor (or total taxes under $2,500)",
-        "description": "Form 945 page 2: monthly or semiweekly schedule depositor for nonpayroll withholding (Pub. 15, section 11)"
-      }
-    },
-    "condition": "f945_depositor == 'semiweekly'",
-    "provision": "Form 945-A",
-    "message": "Form 945-A (the semiweekly schedule depositor's daily liability record) is not figured.",
-    "todo": "13.22",
-    "affects": [
-      "f945_line7m"
+      "f945_line7m",
+      "f945_form_945a_line_m"
     ]
   }
 ]

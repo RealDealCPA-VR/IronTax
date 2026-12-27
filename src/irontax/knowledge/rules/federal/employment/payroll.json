@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.f941.return",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Employer's quarterly federal tax return (Form 941, Part 1)",
@@ -16,12 +16,15 @@
       "f941-2026",
       "i941-2024",
       "i941-2025",
-      "i941-2026"
+      "i941-2026",
+      "f941sb-2024",
+      "f941sb-2025",
+      "f941sb-2026"
     ],
     "forms": [
       "Form 941 Part 1"
     ],
-    "notes": "Lines 5a-5d column 1 are the quarter's taxable amounts: `irontax payroll` figures them from the employees' pay (the social security wage base and the $200,000 Additional Medicare Tax withholding threshold apply per employee for the year), or a preparer states them. Part 2: a monthly schedule depositor's liability by month (f941_part2 'monthly') must total line 12 when line 12 is $2,500 or more; a semiweekly schedule depositor's Schedule B is reported by guard fed.f941.guard.schedule_b.",
+    "notes": "Lines 5a-5d column 1 are the quarter's taxable amounts: `irontax payroll` figures them from the employees' pay (the social security wage base and the $200,000 Additional Medicare Tax withholding threshold apply per employee for the year), or a preparer states them. Part 2: a monthly schedule depositor's liability by month (f941_part2 'monthly') must total line 12 when line 12 is $2,500 or more; a semiweekly schedule depositor's Schedule B is reported by guard fed.f941.guard.schedule_b. A semiweekly schedule depositor's Schedule B (Form 941) is figured from its month totals (each the month's daily liabilities, entered on the numbered day the wages were paid), whose total must equal the return.",
     "inputs": {
       "f941_line2": {
         "type": "money",
@@ -94,25 +97,25 @@
         ],
         "default": "preparer",
         "assumption": "Form 941 Part 2 (the deposit schedule) is filled in by the preparer from the payroll records",
-        "description": "Form 941 Part 2: 'monthly' to give the monthly schedule depositor's tax liability by month (f941_month1 to f941_month3), checked against line 12; 'semiweekly' for a semiweekly schedule depositor (Schedule B (Form 941))); 'preparer' to leave Part 2 to the preparer"
+        "description": "Form 941 Part 2: 'monthly' to give the monthly schedule depositor's tax liability by month (f941_month1 to f941_month3), checked against line 12; 'semiweekly' for a semiweekly schedule depositor: the Schedule B (Form 941) month totals (each month's daily liabilities added) in f941_month1 to f941_month3, checked against line 12; 'preparer' to leave it to the preparer"
       },
       "f941_month1": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in month 1 of the quarter",
-        "description": "Form 941 line 16: tax liability for month 1 of the quarter (monthly schedule depositor)"
+        "description": "Form 941 line 16: tax liability for month 1 of the quarter (monthly schedule depositor); for a semiweekly schedule depositor, the Schedule B (Form 941) Month 1 total (the daily liabilities added)"
       },
       "f941_month2": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in month 2 of the quarter",
-        "description": "Form 941 line 16: tax liability for month 2 of the quarter (monthly schedule depositor)"
+        "description": "Form 941 line 16: tax liability for month 2 of the quarter (monthly schedule depositor); for a semiweekly schedule depositor, the Schedule B (Form 941) Month 2 total (the daily liabilities added)"
       },
       "f941_month3": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in month 3 of the quarter",
-        "description": "Form 941 line 16: tax liability for month 3 of the quarter (monthly schedule depositor)"
+        "description": "Form 941 line 16: tax liability for month 3 of the quarter (monthly schedule depositor); for a semiweekly schedule depositor, the Schedule B (Form 941) Month 3 total (the daily liabilities added)"
       }
     },
     "steps": [
@@ -241,6 +244,16 @@
           "f941-2025",
           "f941-2026"
         ]
+      },
+      {
+        "name": "f941_schedule_b_total",
+        "expr": "0 if f941_part2 != 'semiweekly' or f941_line12 < 2500 else (unsupported('Schedule B (Form 941): the month totals must add up to the return (give f941_month1 to f941_month3)') if (f941_month1 + f941_month2 + f941_month3) != f941_line12 else (f941_month1 + f941_month2 + f941_month3))",
+        "line": "Schedule B (Form 941) Total liability for the quarter (Month 1 + Month 2 + Month 3; must equal Form 941 line 12)",
+        "authority": [
+          "f941sb-2024",
+          "f941sb-2025",
+          "f941sb-2026"
+        ]
       }
     ],
     "outputs": [
@@ -251,12 +264,13 @@
       "f941_line12",
       "f941_line14",
       "f941_line15",
-      "f941_line16_total"
+      "f941_line16_total",
+      "f941_schedule_b_total"
     ]
   },
   {
     "id": "fed.f944.return",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Employer's annual federal tax return (Form 944, Part 1)",
@@ -271,12 +285,15 @@
       "f944-2026",
       "i941-2024",
       "i941-2025",
-      "i941-2026"
+      "i941-2026",
+      "f945a-2024",
+      "f945a-2025",
+      "f945a-2026"
     ],
     "forms": [
       "Form 944 Part 1"
     ],
-    "notes": "Form 944 is the annual form for employers the IRS notified to file it; its lines 4a-4d are figured like Form 941 lines 5a-5d for the whole year. Part 2: a monthly schedule depositor's liability by month (f944_part2 'monthly') must total line 9 when line 9 is $2,500 or more; a semiweekly schedule depositor's Form 945-A is reported by guard fed.f944.guard.form_945a.",
+    "notes": "Form 944 is the annual form for employers the IRS notified to file it; its lines 4a-4d are figured like Form 941 lines 5a-5d for the whole year. Part 2: a monthly schedule depositor's liability by month (f944_part2 'monthly') must total line 9 when line 9 is $2,500 or more; a semiweekly schedule depositor's Form 945-A is reported by guard fed.f944.guard.form_945a. A semiweekly schedule depositor's Form 945-A is figured from its month totals (each the month's daily liabilities, entered on the numbered day the wages were paid), whose total must equal the return.",
     "inputs": {
       "f944_line1": {
         "type": "money",
@@ -331,79 +348,79 @@
         ],
         "default": "preparer",
         "assumption": "Form 944 Part 2 (the deposit schedule) is filled in by the preparer from the payroll records",
-        "description": "Form 944 Part 2: 'monthly' to give the monthly schedule depositor's tax liability by month (f944_line13a to f944_line13l), checked against line 9; 'semiweekly' for a semiweekly schedule depositor (Form 945-A)); 'preparer' to leave Part 2 to the preparer"
+        "description": "Form 944 Part 2: 'monthly' to give the monthly schedule depositor's tax liability by month (f944_line13a to f944_line13l), checked against line 9; 'semiweekly' for a semiweekly schedule depositor: the Form 945-A month totals (each month's daily liabilities added) in f944_line13a to f944_line13l, checked against line 9; 'preparer' to leave it to the preparer"
       },
       "f944_line13a": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in Jan",
-        "description": "Form 944 line 13a: tax liability for Jan (monthly schedule depositor)"
+        "description": "Form 944 line 13a: tax liability for Jan (monthly schedule depositor); for a semiweekly schedule depositor, the Form 945-A line A total (the daily liabilities added)"
       },
       "f944_line13b": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in Feb",
-        "description": "Form 944 line 13b: tax liability for Feb (monthly schedule depositor)"
+        "description": "Form 944 line 13b: tax liability for Feb (monthly schedule depositor); for a semiweekly schedule depositor, the Form 945-A line B total (the daily liabilities added)"
       },
       "f944_line13c": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in Mar",
-        "description": "Form 944 line 13c: tax liability for Mar (monthly schedule depositor)"
+        "description": "Form 944 line 13c: tax liability for Mar (monthly schedule depositor); for a semiweekly schedule depositor, the Form 945-A line C total (the daily liabilities added)"
       },
       "f944_line13d": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in Apr",
-        "description": "Form 944 line 13d: tax liability for Apr (monthly schedule depositor)"
+        "description": "Form 944 line 13d: tax liability for Apr (monthly schedule depositor); for a semiweekly schedule depositor, the Form 945-A line D total (the daily liabilities added)"
       },
       "f944_line13e": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in May",
-        "description": "Form 944 line 13e: tax liability for May (monthly schedule depositor)"
+        "description": "Form 944 line 13e: tax liability for May (monthly schedule depositor); for a semiweekly schedule depositor, the Form 945-A line E total (the daily liabilities added)"
       },
       "f944_line13f": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in June",
-        "description": "Form 944 line 13f: tax liability for June (monthly schedule depositor)"
+        "description": "Form 944 line 13f: tax liability for June (monthly schedule depositor); for a semiweekly schedule depositor, the Form 945-A line F total (the daily liabilities added)"
       },
       "f944_line13g": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in July",
-        "description": "Form 944 line 13g: tax liability for July (monthly schedule depositor)"
+        "description": "Form 944 line 13g: tax liability for July (monthly schedule depositor); for a semiweekly schedule depositor, the Form 945-A line G total (the daily liabilities added)"
       },
       "f944_line13h": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in Aug",
-        "description": "Form 944 line 13h: tax liability for Aug (monthly schedule depositor)"
+        "description": "Form 944 line 13h: tax liability for Aug (monthly schedule depositor); for a semiweekly schedule depositor, the Form 945-A line H total (the daily liabilities added)"
       },
       "f944_line13i": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in Sept",
-        "description": "Form 944 line 13i: tax liability for Sept (monthly schedule depositor)"
+        "description": "Form 944 line 13i: tax liability for Sept (monthly schedule depositor); for a semiweekly schedule depositor, the Form 945-A line I total (the daily liabilities added)"
       },
       "f944_line13j": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in Oct",
-        "description": "Form 944 line 13j: tax liability for Oct (monthly schedule depositor)"
+        "description": "Form 944 line 13j: tax liability for Oct (monthly schedule depositor); for a semiweekly schedule depositor, the Form 945-A line J total (the daily liabilities added)"
       },
       "f944_line13k": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in Nov",
-        "description": "Form 944 line 13k: tax liability for Nov (monthly schedule depositor)"
+        "description": "Form 944 line 13k: tax liability for Nov (monthly schedule depositor); for a semiweekly schedule depositor, the Form 945-A line K total (the daily liabilities added)"
       },
       "f944_line13l": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in Dec",
-        "description": "Form 944 line 13l: tax liability for Dec (monthly schedule depositor)"
+        "description": "Form 944 line 13l: tax liability for Dec (monthly schedule depositor); for a semiweekly schedule depositor, the Form 945-A line L total (the daily liabilities added)"
       }
     },
     "steps": [
@@ -489,6 +506,16 @@
           "f944-2025",
           "f944-2026"
         ]
+      },
+      {
+        "name": "f944_form_945a_line_m",
+        "expr": "0 if f944_part2 != 'semiweekly' or f944_line9 < 2500 else (unsupported('Form 945-A: the month totals must add up to the return (give f944_line13a to f944_line13l)') if (f944_line13a + f944_line13b + f944_line13c + f944_line13d + f944_line13e + f944_line13f + f944_line13g + f944_line13h + f944_line13i + f944_line13j + f944_line13k + f944_line13l) != f944_line9 else (f944_line13a + f944_line13b + f944_line13c + f944_line13d + f944_line13e + f944_line13f + f944_line13g + f944_line13h + f944_line13i + f944_line13j + f944_line13k + f944_line13l))",
+        "line": "Form 945-A line M: total tax liability for the year (lines A through L; must equal Form 944 line 9)",
+        "authority": [
+          "f945a-2024",
+          "f945a-2025",
+          "f945a-2026"
+        ]
       }
     ],
     "outputs": [
@@ -499,7 +526,8 @@
       "f944_line9",
       "f944_line11",
       "f944_line12a",
-      "f944_line13m"
+      "f944_line13m",
+      "f944_form_945a_line_m"
     ]
   },
   {
@@ -868,43 +896,6 @@
     "todo": "13.22",
     "affects": [
       "f941_line12"
-    ]
-  },
-  {
-    "id": "fed.f941.guard.schedule_b",
-    "version": "1.0.0",
-    "status": "validated",
-    "kind": "guard",
-    "jurisdiction": "US",
-    "years": [
-      2024,
-      2026
-    ],
-    "title": "Schedule B (Form 941) for a semiweekly schedule depositor",
-    "authorities": [
-      "f941-2024",
-      "f941-2025",
-      "f941-2026"
-    ],
-    "inputs": {
-      "f941_part2": {
-        "type": "enum",
-        "values": [
-          "preparer",
-          "monthly",
-          "semiweekly"
-        ],
-        "default": "preparer",
-        "assumption": "Form 941 Part 2 (the deposit schedule) is filled in by the preparer from the payroll records",
-        "description": "Form 941 Part 2: 'monthly' to give the monthly schedule depositor's tax liability by month (f941_month1 to f941_month3), checked against line 12; 'semiweekly' for a semiweekly schedule depositor (Schedule B (Form 941))); 'preparer' to leave Part 2 to the preparer"
-      }
-    },
-    "condition": "f941_part2 == 'semiweekly'",
-    "provision": "Schedule B (Form 941)",
-    "message": "Schedule B (Form 941), the semiweekly schedule depositor's daily liability record, is not figured.",
-    "todo": "13.22",
-    "affects": [
-      "f941_line16_total"
     ]
   },
   {
@@ -1389,43 +1380,6 @@
     "todo": "13.22",
     "affects": [
       "f944_line9"
-    ]
-  },
-  {
-    "id": "fed.f944.guard.form_945a",
-    "version": "1.0.0",
-    "status": "validated",
-    "kind": "guard",
-    "jurisdiction": "US",
-    "years": [
-      2024,
-      2026
-    ],
-    "title": "Form 945-A for a semiweekly schedule depositor filing Form 944",
-    "authorities": [
-      "f944-2024",
-      "f944-2025",
-      "f944-2026"
-    ],
-    "inputs": {
-      "f944_part2": {
-        "type": "enum",
-        "values": [
-          "preparer",
-          "monthly",
-          "semiweekly"
-        ],
-        "default": "preparer",
-        "assumption": "Form 944 Part 2 (the deposit schedule) is filled in by the preparer from the payroll records",
-        "description": "Form 944 Part 2: 'monthly' to give the monthly schedule depositor's tax liability by month (f944_line13a to f944_line13l), checked against line 9; 'semiweekly' for a semiweekly schedule depositor (Form 945-A)); 'preparer' to leave Part 2 to the preparer"
-      }
-    },
-    "condition": "f944_part2 == 'semiweekly'",
-    "provision": "Form 945-A (Form 944 filers)",
-    "message": "Form 945-A, the semiweekly schedule depositor's daily liability record, is not figured.",
-    "todo": "13.22",
-    "affects": [
-      "f944_line13m"
     ]
   }
 ]

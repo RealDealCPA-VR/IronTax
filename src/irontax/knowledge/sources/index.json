@@ -5392,5 +5392,41 @@
   "text_sha256": "d589c82bfdb8d6b855d3af605892fa4f2a901e36ed6f031fcf9844fb070d2a52",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f941sb-2024-03",
+  "title": "Schedule B (Form 941), Report of Tax Liability for Semiweekly Schedule Depositors (Rev. March 2024)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f941sb.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "95a62159c8367fc50e6b5445f7d80f9a00ac7cdf56d224240fc2776cb545ab63",
+  "original_bytes": 97028,
+  "file": "irs-f941sb-2024-03.txt",
+  "text_sha256": "3c60328f31ecbe74dd33ed03a3f0f16ed7362c9112de108557cc016c8f703ff0",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f945a-2024-12",
+  "title": "Form 945-A, Annual Record of Federal Tax Liability (Rev. December 2024)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f945a.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "69931ebaa6a1395c3115a855fff0bf631b20aaba06bac17c919183bc57dca660",
+  "original_bytes": 204545,
+  "file": "irs-f945a-2024-12.txt",
+  "text_sha256": "2f44931cd7a04d349b7cf7624c4e612a03807900eb5c67c83280999b14a845be",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f943a-2024-12",
+  "title": "Form 943-A, Agricultural Employer's Record of Federal Tax Liability (Rev. December 2024)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f943a.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "513441b5ec6ccfbb9a7734ea7b085402d7adcdd36af70b3f5dad89d445a1438f",
+  "original_bytes": 151953,
+  "file": "irs-f943a-2024-12.txt",
+  "text_sha256": "c14b9ad037e2b94fb05018c3f76fd508b09566eaf78c9680e04fdbd80474cf74",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

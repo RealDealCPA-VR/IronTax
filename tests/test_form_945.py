@@ -34,7 +34,7 @@ def test_monthly_total_must_equal_line_3():
     assert "must total line 3" in str(wp.calculation["abstained"].get("f945_line7m"))
 
 
-def test_semiweekly_depositor_is_guarded():
-    wp = case(f945_line1=3000, f945_line4=3000, f945_depositor="semiweekly")
-    assert any(g["rule"] == "fed.f945.guard.form_945a" for g in wp.unsupported)
+def test_semiweekly_depositor_form_945a():
+    wp = case(f945_line1=3000, f945_line4=3000, f945_depositor="semiweekly", f945_line7b=1000, f945_line7k=2000)
+    assert val(wp, "f945_form_945a_line_m") == 3000 and val(wp, "f945_line7m") == 0
     assert val(wp, "f945_line3") == 3000

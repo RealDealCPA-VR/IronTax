@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.f943.return",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Employer's annual federal tax return for agricultural employees (Form 943)",
@@ -16,12 +16,15 @@
       "f943-2026",
       "i943-2024",
       "i943-2025",
-      "i943-2026"
+      "i943-2026",
+      "f943a-2024",
+      "f943a-2025",
+      "f943a-2026"
     ],
     "forms": [
       "Form 943"
     ],
-    "notes": "Form 943 from stated lines: the preparer applies the $150 and $2,500 tests and the social security wage base per employee to state lines 2, 4 and 6. Line 13 can't be less than zero; line 15 is the balance due and line 16a (line 16 on the 2024 form) the overpayment. A monthly schedule depositor with line 13 of $2,500 or more gives the liability by month (line 17), whose total must equal line 13; Form 943-A is reported by guard fed.f943.guard.form_943a.",
+    "notes": "Form 943 from stated lines: the preparer applies the $150 and $2,500 tests and the social security wage base per employee to state lines 2, 4 and 6. Line 13 can't be less than zero; line 15 is the balance due and line 16a (line 16 on the 2024 form) the overpayment. A monthly schedule depositor with line 13 of $2,500 or more gives the liability by month (line 17), whose total must equal line 13; Form 943-A is reported by guard fed.f943.guard.form_943a. A semiweekly schedule depositor's Form 943-A is figured from its month totals (each the month's daily liabilities, entered on the numbered day the wages were paid), whose total must equal the return.",
     "inputs": {
       "f943_line2": {
         "type": "money",
@@ -66,79 +69,79 @@
         ],
         "default": "preparer",
         "assumption": "Form 943 line 17 (the deposit record) is filled in by the preparer from the payroll records",
-        "description": "Form 943 page 2: 'monthly' to give the monthly schedule depositor's tax liability by month (f943_line17a to f943_line17l), checked against line 13; 'semiweekly' for a semiweekly schedule depositor (Form 943-A); 'preparer' to leave it to the preparer"
+        "description": "Form 943 page 2: 'monthly' to give the monthly schedule depositor's tax liability by month (f943_line17a to f943_line17l), checked against line 13; 'semiweekly' for a semiweekly schedule depositor: the Form 943-A month totals (each month's daily liabilities added) in f943_line17a to f943_line17l, checked against line 13; 'preparer' to leave it to the preparer"
       },
       "f943_line17a": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in January",
-        "description": "Form 943 line 17a (2024: entry A): tax liability for January (monthly schedule depositor)"
+        "description": "Form 943 line 17a (2024: entry A): tax liability for January (monthly schedule depositor); for a semiweekly schedule depositor, the Form 943-A line A total (the daily liabilities added)"
       },
       "f943_line17b": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in February",
-        "description": "Form 943 line 17b (2024: entry B): tax liability for February (monthly schedule depositor)"
+        "description": "Form 943 line 17b (2024: entry B): tax liability for February (monthly schedule depositor); for a semiweekly schedule depositor, the Form 943-A line B total (the daily liabilities added)"
       },
       "f943_line17c": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in March",
-        "description": "Form 943 line 17c (2024: entry C): tax liability for March (monthly schedule depositor)"
+        "description": "Form 943 line 17c (2024: entry C): tax liability for March (monthly schedule depositor); for a semiweekly schedule depositor, the Form 943-A line C total (the daily liabilities added)"
       },
       "f943_line17d": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in April",
-        "description": "Form 943 line 17d (2024: entry D): tax liability for April (monthly schedule depositor)"
+        "description": "Form 943 line 17d (2024: entry D): tax liability for April (monthly schedule depositor); for a semiweekly schedule depositor, the Form 943-A line D total (the daily liabilities added)"
       },
       "f943_line17e": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in May",
-        "description": "Form 943 line 17e (2024: entry E): tax liability for May (monthly schedule depositor)"
+        "description": "Form 943 line 17e (2024: entry E): tax liability for May (monthly schedule depositor); for a semiweekly schedule depositor, the Form 943-A line E total (the daily liabilities added)"
       },
       "f943_line17f": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in June",
-        "description": "Form 943 line 17f (2024: entry F): tax liability for June (monthly schedule depositor)"
+        "description": "Form 943 line 17f (2024: entry F): tax liability for June (monthly schedule depositor); for a semiweekly schedule depositor, the Form 943-A line F total (the daily liabilities added)"
       },
       "f943_line17g": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in July",
-        "description": "Form 943 line 17g (2024: entry G): tax liability for July (monthly schedule depositor)"
+        "description": "Form 943 line 17g (2024: entry G): tax liability for July (monthly schedule depositor); for a semiweekly schedule depositor, the Form 943-A line G total (the daily liabilities added)"
       },
       "f943_line17h": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in August",
-        "description": "Form 943 line 17h (2024: entry H): tax liability for August (monthly schedule depositor)"
+        "description": "Form 943 line 17h (2024: entry H): tax liability for August (monthly schedule depositor); for a semiweekly schedule depositor, the Form 943-A line H total (the daily liabilities added)"
       },
       "f943_line17i": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in September",
-        "description": "Form 943 line 17i (2024: entry I): tax liability for September (monthly schedule depositor)"
+        "description": "Form 943 line 17i (2024: entry I): tax liability for September (monthly schedule depositor); for a semiweekly schedule depositor, the Form 943-A line I total (the daily liabilities added)"
       },
       "f943_line17j": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in October",
-        "description": "Form 943 line 17j (2024: entry J): tax liability for October (monthly schedule depositor)"
+        "description": "Form 943 line 17j (2024: entry J): tax liability for October (monthly schedule depositor); for a semiweekly schedule depositor, the Form 943-A line J total (the daily liabilities added)"
       },
       "f943_line17k": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in November",
-        "description": "Form 943 line 17k (2024: entry K): tax liability for November (monthly schedule depositor)"
+        "description": "Form 943 line 17k (2024: entry K): tax liability for November (monthly schedule depositor); for a semiweekly schedule depositor, the Form 943-A line K total (the daily liabilities added)"
       },
       "f943_line17l": {
         "type": "money",
         "default": 0,
         "assumption": "No tax liability in December",
-        "description": "Form 943 line 17l (2024: entry L): tax liability for December (monthly schedule depositor)"
+        "description": "Form 943 line 17l (2024: entry L): tax liability for December (monthly schedule depositor); for a semiweekly schedule depositor, the Form 943-A line L total (the daily liabilities added)"
       }
     },
     "steps": [
@@ -246,6 +249,16 @@
           "i943-2025",
           "i943-2026"
         ]
+      },
+      {
+        "name": "f943_form_943a_line_m",
+        "expr": "0 if f943_part2 != 'semiweekly' or f943_line13 < 2500 else (unsupported('Form 943-A: the month totals must add up to the return (give f943_line17a to f943_line17l)') if (f943_line17a + f943_line17b + f943_line17c + f943_line17d + f943_line17e + f943_line17f + f943_line17g + f943_line17h + f943_line17i + f943_line17j + f943_line17k + f943_line17l) != f943_line13 else (f943_line17a + f943_line17b + f943_line17c + f943_line17d + f943_line17e + f943_line17f + f943_line17g + f943_line17h + f943_line17i + f943_line17j + f943_line17k + f943_line17l))",
+        "line": "Form 943-A line M: total tax liability for the year (lines A through L; must equal Form 943 line 13)",
+        "authority": [
+          "f943a-2024",
+          "f943a-2025",
+          "f943a-2026"
+        ]
       }
     ],
     "outputs": [
@@ -257,44 +270,8 @@
       "f943_line13",
       "f943_line15",
       "f943_line16a",
-      "f943_line17m"
-    ]
-  },
-  {
-    "id": "fed.f943.guard.form_943a",
-    "version": "1.0.0",
-    "status": "validated",
-    "kind": "guard",
-    "jurisdiction": "US",
-    "years": [
-      2024,
-      2026
-    ],
-    "title": "Form 943-A for a semiweekly schedule depositor",
-    "authorities": [
-      "f943-2024",
-      "f943-2025",
-      "f943-2026"
-    ],
-    "inputs": {
-      "f943_part2": {
-        "type": "enum",
-        "values": [
-          "preparer",
-          "monthly",
-          "semiweekly"
-        ],
-        "default": "preparer",
-        "assumption": "Form 943 line 17 (the deposit record) is filled in by the preparer from the payroll records",
-        "description": "Form 943 page 2: 'monthly' to give the monthly schedule depositor's tax liability by month (f943_line17a to f943_line17l), checked against line 13; 'semiweekly' for a semiweekly schedule depositor (Form 943-A); 'preparer' to leave it to the preparer"
-      }
-    },
-    "condition": "f943_part2 == 'semiweekly'",
-    "provision": "Form 943-A",
-    "message": "Form 943-A, the semiweekly schedule depositor's daily liability record, is not figured.",
-    "todo": "13.22",
-    "affects": [
-      "f943_line17m"
+      "f943_line17m",
+      "f943_form_943a_line_m"
     ]
   },
   {

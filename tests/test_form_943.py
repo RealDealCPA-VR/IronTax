@@ -37,6 +37,10 @@ def test_small_return_overpayment_and_additional_medicare():
     assert val(wp, "f943_line9") == 7700 and val(wp, "f943_line13") == 0
 
 
-def test_semiweekly_depositor_is_guarded():
-    wp = f943(2026, f943_line2=10000, f943_line4=10000, f943_line8=500, f943_line14=0, f943_part2="semiweekly")
-    assert any(g["rule"] == "fed.f943.guard.form_943a" for g in wp.unsupported)
+def test_semiweekly_depositor_form_943a():
+    # Line 13 = 100,000 x 0.153 = 15,300: Form 943-A lines A-L add up to it on line M.
+    months = {f"f943_line17{c}": 1275 for c in "abcdefghijkl"}
+    wp = f943(2026, f943_line2=100000, f943_line4=100000, f943_line8=0, f943_line14=15300, f943_part2="semiweekly", **months)
+    assert val(wp, "f943_line13") == 15300 and val(wp, "f943_form_943a_line_m") == 15300
+    wp = f943(2026, f943_line2=100000, f943_line4=100000, f943_line8=0, f943_line14=15300, f943_part2="semiweekly")
+    assert "must add up to the return" in str(wp.calculation["abstained"].get("f943_form_943a_line_m"))

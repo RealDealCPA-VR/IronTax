@@ -33,8 +33,8 @@ can't do something, it says so. It does not guess.
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
 | Benchmark cases (expected values from outside the engine) | **397 / 397**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **743 / 743**, 0 unverified |
-| Official source snapshots, hash-checked | **442** |
+| Authority excerpts verified against stored sources | **752 / 752**, 0 unverified |
+| Official source snapshots, hash-checked | **445** |
 | Tests | **1,267** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
@@ -168,7 +168,8 @@ All three years include:
   monthly liability summary checked against line 3. Found a mistake on a filed Form 941? Form 941-X (`"return": "941X"`, or 944-X)
   turns each line's difference into the tax correction and the amount you owe or your credit. Monthly schedule
   depositors can give the Form 941 line 16 and
-  Form 944 line 13 liability by month, and IronTax checks it against the return's total tax.
+  Form 944 line 13 liability by month, and IronTax checks it against the return's total tax; semiweekly depositors
+  get the same check for Schedule B (Form 941), Form 945-A (Forms 944, 945 and CT-1) and Form 943-A.
 * **Multiyear simulation:** `irontax multiyear years.json` runs consecutive returns as one story. Each year's carryovers, K-1 basis and suspended losses, depreciating assets and installment sales flow into the next year's case automatically, and a later year that tries to restate or drop carried state is refused by name.
 * **Net operating losses and year-to-year carryovers (2024-2026):** Form 172 figures an individual's NOL in a loss year; the next year takes the NOL deduction on Schedule 1 line 8a (losses from before 2018 in full, with their 20-year clock; later losses held to 80%); in a year with a capital loss, what carries on comes from Form 172 Part II modified taxable income and adds it back for the AMT. `irontax rollforward case.json --out next.json` carries every carryover IronTax figures (capital losses, charitable, QBI losses, individual and corporate NOLs) and each K-1's ending basis and suspended losses into next year's case, and lists anything it could not figure.
 * **Partnerships and S corporations, entity to owner in one run (2024-2026):** `irontax simulate case.json` takes a Form 1065 or Form 1120-S case with its `owners`, computes the entity's ordinary business income, splits every Schedule K line into each owner's K-1 (guaranteed payments and self-employment earnings for partners, pro rata shares for shareholders), and resolves each owner's Form 1040 with that K-1, basis and passive limits included. One file in, the entity's return and every owner's return out.

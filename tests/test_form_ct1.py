@@ -32,8 +32,9 @@ def test_sick_pay_adjustments_and_overpayment():
     assert val(wp, "ct1_line15") == Decimal("34829.98") and val(wp, "ct1_line18a") == Decimal("170.02")
 
 
-def test_monthly_total_and_semiweekly_guard():
+def test_monthly_total_and_semiweekly_form_945a():
     wp = ct1(2025, ct1_line16=33300, ct1_part2="monthly", ct1_month1=33000)
     assert "must total line 15" in str(wp.calculation["abstained"].get("ct1_line_v"))
-    wp = ct1(2026, ct1_line16=33300, ct1_part2="semiweekly")
-    assert any(g["rule"] == "fed.ct1.guard.form_945a" for g in wp.unsupported)
+    months = {f"ct1_month{i}": 2775 for i in range(1, 13)}
+    wp = ct1(2026, ct1_line16=33300, ct1_part2="semiweekly", **months)
+    assert val(wp, "ct1_form_945a_line_m") == 33300 and val(wp, "ct1_line_v") == 0
