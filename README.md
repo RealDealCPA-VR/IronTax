@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-338%2F338-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-339%2F339-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -32,10 +32,10 @@ can't do something, it says so. It does not guess.
 |---|---|
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
-| Benchmark cases (expected values from outside the engine) | **338 / 338**, false certification **0.0** |
+| Benchmark cases (expected values from outside the engine) | **339 / 339**, false certification **0.0** |
 | Authority excerpts verified against stored sources | **578 / 578**, 0 unverified |
 | Official source snapshots, hash-checked | **379** |
-| Tests | **1,021** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **1,023** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -140,7 +140,7 @@ All three years include:
 * **Estates and trusts (Form 1041), 2024-2026:** give the case `"return": "1041"` and the entity type. IronTax figures distributable net income and the income distribution deduction on Schedule B (with the tax-exempt interest adjustment), the exemption for an estate, a simple or complex trust or a qualified disability trust, the tax on the compressed trust brackets with Schedule D Part V for qualified dividends and capital gains, and the 3.8% net investment income tax on undistributed income above the top bracket. The 2026 tables come from Rev. Proc. 2025-32, not the stale draft instructions.
 * **Selling a business car:** the year-of-sale depreciation is cut by the convention and then capped by the luxury-auto limit, as Pub. 463 directs. Listed property on the alternative system is sold the same way.
 * **Section 1250 recapture for any recovery period:** when you sell a farm building or land improvement, IronTax compares the depreciation taken with straight line, under either the half-year or the mid-quarter convention, and figures straight line the way Pub. 946 chapter 4 describes. The excess is ordinary income on Form 4797.
-* **Selling goodwill and other intangibles, and related-party follow-ups:** a section 197 intangible you sell has its amortization recaptured as ordinary income, and the rest of the gain is section 1231. A loss the law disallows is refused, never guessed. If a related party sells exchanged property within two years, the gain you deferred is reported as a sale in the year they sell it.
+* **Selling goodwill and other intangibles, and related-party follow-ups:** a section 197 intangible you sell has its amortization recaptured as ordinary income, and the rest of the gain is section 1231. A loss the law disallows is refused, never guessed. If a related party sells exchanged property within two years, the gain you deferred is reported as a sale in the year they sell it, with the depreciation recapture that sale would have carried.
 * **Mixed-use sales and boot given up:** an asset you used partly for personal purposes is sold in two parts, as Pub. 544 directs. The business share goes to Form 4797 with its recapture. The personal share's gain goes to Schedule D, and its loss is not deductible. In a like-kind exchange, other property you give up (Form 8824 lines 12-14) is reported as a sale, and its value counts on lines 15 and 18.
 * **Large installment sales: the pledge rule and section 453A interest:** two rules apply to sales over $150,000. If the obligation secures a loan, the loan proceeds count as a payment. If this year's obligations total more than $5 million, IronTax figures the interest on the deferred tax as Pub. 537 lays it out: the unrecognized gain at the top rate, times the applicable percentage, times the December underpayment rate. That interest goes on Schedule 2 (2024 and 2025; 2026 waits on the IRS's December rate).
 * **Related-party sales and exchanges (Form 6252 Part III, Form 8824 Part II), 2024-2026:** an installment sale to a related party (`"related_party": true`) is handled as follows. If the buyer resells within two years and no line 29 exception applies, the resale accelerates the gain on lines 30-37. The deemed payment counts as received next year. A sale of depreciable property to a related person is refused with the direction to report it as a sale, as section 453(g) requires. A like-kind exchange with a related party records its Part II answers; a disposition within two years with no exception is refused with the same direction.

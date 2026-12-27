@@ -208,6 +208,40 @@
         "kind": "worked",
         "derivation": "Depreciation before 2025 as stated: the 2022-2024 limits for a car placed in service in 2022 (Pub. 946), 11,200 + 18,000 + 10,800 = 40,000. 2025 (year 4 of 5-year property, half-year): Table A-1 11.52% of 200,000 = 23,040, divided by 2 for the year of disposition = 11,520, reduced to the limit for later years, 6,460 (Pub. 463, Depreciation deduction for the year of disposition). Depreciation to date 46,460; adjusted basis 153,540; gain 160,000 - 153,540 = 6,460, all section 1245 recapture (ordinary). No Schedule C is given, so 2025 depreciation is not deducted here. AGI = 50,000 + 6,460 = 56,460."
       }
+    },
+    {
+      "id": "related-party-depreciated-later-disposition-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 50000
+      },
+      "like_kind_exchanges": [
+        {
+          "description": "Building exchanged with a sibling in 2024, sold by the sibling in 2025",
+          "related_party_disposition": true,
+          "property_use": "business",
+          "net_investment_income": false,
+          "date_acquired": "2010-01-01",
+          "date_transferred": "2024-06-01",
+          "deferred_gain": 170000,
+          "depreciation": 60000,
+          "section_1245_depreciation": 20000,
+          "realized_gain": 200000,
+          "ordinary_reported": 5000,
+          "unrecaptured_1250_reported": 25000
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 220000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Instructions for Form 8824 (line 7): with the related party's disposition within 2 years and no exception, the 170,000 deferred in 2024 is reported in 2025 as if the exchange had been a sale. As a sale, the 200,000 realized gain would have had 20,000 of section 1245 recapture (the smaller of the section 1245 depreciation or the gain); 5,000 was reported on the 2024 line 21, so 15,000 is ordinary income now. The other 155,000 is section 1231 gain (long-term capital gain), of which 35,000 is unrecaptured section 1250 gain (60,000 less the 25,000 reported in 2024). AGI = 50,000 + 15,000 + 155,000 = 220,000."
+      }
     }
   ]
 }

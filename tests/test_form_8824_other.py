@@ -75,7 +75,7 @@ def test_an_exception_reports_nothing():
 @pytest.mark.parametrize("bad, message", [
     ({"date_transferred": "2022-06-01"}, "2 years after"),
     ({"date_transferred": "2025-06-01"}, "2 years after"),
-    ({"property_use": "business", "net_investment_income": True, "depreciation": 10}, "depreciated"),
+    ({"property_use": "business", "net_investment_income": True, "depreciation": 10}, "realized_gain"),
     ({"property_use": "business"}, "net_investment_income"),
     ({"adjusted_basis": 5}, "related party disposition takes"),
     ({"exception": "z"}, "line 11 box"),
@@ -83,3 +83,28 @@ def test_an_exception_reports_nothing():
 def test_later_year_dispositions_are_checked(bad, message):
     with pytest.raises(ValueError, match=message):
         form8824.prepare([{**FOLLOW, **bad}], 2025)
+
+
+# ---- the deferred gain of depreciated property in the later year (TODO 13.15 part 10)
+BUILDING = {**FOLLOW, "description": "Building exchanged with a sibling in 2024", "property_use": "business",
+            "net_investment_income": False, "deferred_gain": 170000, "depreciation": 60000,
+            "section_1245_depreciation": 20000, "realized_gain": 200000, "ordinary_reported": 5000,
+            "unrecaptured_1250_reported": 25000}
+
+
+def test_depreciated_deferred_gain_takes_the_recapture_a_sale_would_have_had():
+    r = form8824.prepare([BUILDING], 2025)
+    f = r["facts"]
+    # As a sale: 20,000 section 1245 recapture (5,000 reported) and 60,000 unrecaptured section 1250 gain (25,000
+    # reported): 15,000 ordinary now, 155,000 section 1231 gain of which 35,000 is unrecaptured section 1250 gain.
+    assert (f["f4797_ordinary"], f["f4797_section_1231"], f["f8824_unrecaptured_1250"]) == (15000, 155000, 35000)
+    assert f["f8960_line5b"] == -170000
+
+
+def test_depreciated_deferred_gain_needs_the_exchange_year_figures():
+    with pytest.raises(ValueError, match="realized_gain"):
+        form8824.prepare([{k: v for k, v in BUILDING.items() if k != "realized_gain"}], 2025)
+    with pytest.raises(ValueError, match="more than the realized gain"):
+        form8824.prepare([{**BUILDING, "deferred_gain": 250000}], 2025)
+    with pytest.raises(ValueError, match="business property"):
+        form8824.prepare([{**BUILDING, "property_use": "investment"}], 2025)

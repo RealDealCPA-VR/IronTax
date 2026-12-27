@@ -453,9 +453,10 @@ Global acceptance rules (apply to every task):
   a full year is the basis over the recovery period; the first year and the year of disposition take the convention).
   Part 9 done 2026-12-27: passenger automobiles sold (the year-of-disposition amount reduced by the convention, then
   capped by the limit, Pub. 463; the depreciation before this year as stated) and listed property on ADS sold (it
-  raised a KeyError after part 6: the half-year now applies and the prior depreciation is figured). Still open:
-  multi-asset exchanges (Regulations section 1.1031(j)-1) and the deferred gain of depreciated property in a later
-  related-party year)
+  raised a KeyError after part 6: the half-year now applies and the prior depreciation is figured). Part 10 done
+  2026-12-27: the deferred gain of depreciated property in the later related-party year takes the recapture a sale
+  would have had (section 1245 and unrecaptured section 1250 gain), less what the exchange year reported. Still open:
+  multi-asset exchanges (Regulations section 1.1031(j)-1))
 - [ ] 13.16 What 13.3 and 13.4 refuse by name: Schedule E Part I rentals held directly, real estate professionals,
   Form 8582 Part IX (a passive section 1231 amount alongside passive losses), commercial revitalization deductions,
   Form 6198 for amounts other than partnership box 1, Part III, and for S corporation shareholders, partnership
@@ -702,6 +703,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (depreciated property in a later related-party year, 13.15 part 10):** recapture as if the exchange
+  had been a sale, net of the exchange year's line 21 and unrecaptured section 1250 gain. One hand-worked case.
+  Gate: 1,023 tests, bench 339/339 (77 source-proven, 262 hand-worked), 135 rules, 578 authorities, 379 snapshots.
 - **2026-12-27 (car and ADS listed-property sales, 13.15 part 9):** Pub. 463 2024 and 2025 stored; a regression
   from part 6 (listed property on ADS sold) fixed with a test. One hand-worked case.
   Gate: 1,021 tests, bench 338/338 (77 source-proven, 261 hand-worked), 135 rules, 578 authorities, 379 snapshots.

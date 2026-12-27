@@ -35,7 +35,10 @@ An exchange is a dict (Form 8824 line numbers in brackets):
     related_party_disposition   true for a later year in which the related party or you disposed of the property
                                 within 2 years of a related-party exchange with no line 11 exception: give
                                 property_use, date_acquired, date_transferred (the exchange), deferred_gain (its line
-                                24), net_investment_income (business) and any exception; the gain is reported as a sale
+                                24), net_investment_income (business) and any exception; the gain is reported as a sale.
+                                Depreciated property also gives depreciation and section_1245_depreciation, and from the
+                                exchange year realized_gain (line 19), ordinary_reported (line 21) and
+                                unrecaptured_1250_reported: the recapture a sale would have had, less what was reported
     other_property_given        other (non-like-kind) property you gave up [12-14]: {"description", "property_type":
                                 "capital", "nondepreciable", "1245" or "1250" (with the Form 4797 sale keys:
                                 macrs_real_property or additional_depreciation, net_investment_income), "date_acquired",
@@ -179,7 +182,8 @@ def prepare(exchanges: list[dict], year: int) -> dict:
 
 
 FOLLOWUP_KEYS = {"description", "related_party_disposition", "property_use", "date_acquired", "date_transferred",
-                 "deferred_gain", "depreciation", "net_investment_income", "exception"}
+                 "deferred_gain", "depreciation", "net_investment_income", "exception", "section_1245_depreciation",
+                 "realized_gain", "ordinary_reported", "unrecaptured_1250_reported"}
 
 
 def _deferred_gain_recognized(x: dict, what: str, year: int, totals: dict) -> dict:
@@ -201,12 +205,27 @@ def _deferred_gain_recognized(x: dict, what: str, year: int, totals: dict) -> di
                 "exception": x["exception"], "lines": {}, "unrecaptured_1250": ZERO}
     gain = _d(x.get("deferred_gain"), f"{what} deferred_gain")
     dep = _d(x.get("depreciation", 0), f"{what} depreciation")
-    if dep:
-        raise ValueError(f"{what}: the deferred gain of depreciated property (its recapture and unrecaptured section "
-                         "1250 gain) is not figured (TODO 13.15)")
+    dep_1245 = _d(x.get("section_1245_depreciation", 0), f"{what} section_1245_depreciation")
+    if use == "investment" and (dep or dep_1245):
+        raise ValueError(f"{what}: depreciated property is business property; give property_use business")
     term = holding_term(str(x.get("date_acquired")), transferred)
     row = {"description": x.get("description", ""), "property_use": use, "term": term, "related_party_disposition": True,
            "lines": {24: gain}, "unrecaptured_1250": ZERO}
+    if (dep or dep_1245) and term == "long" and gain > 0:
+        # As if the exchange had been a sale: the recapture a sale would have had, less what the exchange year reported
+        # (its lines 19 and 21 and the unrecaptured section 1250 gain in line 22)
+        known = {k: _d(x.get(k), f"{what} {k} (from the exchange year's Form 8824)")
+                 for k in ("realized_gain", "ordinary_reported", "unrecaptured_1250_reported")}
+        if gain > known["realized_gain"]:
+            raise ValueError(f"{what}: deferred_gain is more than the realized gain (line 19)")
+        as_sale_1245 = min(dep_1245, known["realized_gain"])
+        ordinary = min(gain, max(ZERO, as_sale_1245 - known["ordinary_reported"]))
+        as_sale_1250 = min(dep, known["realized_gain"] - as_sale_1245)
+        row["unrecaptured_1250"] = min(gain - ordinary, max(ZERO, as_sale_1250 - known["unrecaptured_1250_reported"]))
+        row["ordinary"] = ordinary
+        totals["f4797_ordinary"] += ordinary
+        totals["f8824_unrecaptured_1250"] += row["unrecaptured_1250"]
+        gain -= ordinary
     if use == "investment":
         row["to"] = "Schedule D line 4" if term == "short" else "Schedule D line 11"
         totals["f8824_schedule_d_short" if term == "short" else "f8824_schedule_d_long"] += gain
@@ -216,7 +235,7 @@ def _deferred_gain_recognized(x: dict, what: str, year: int, totals: dict) -> di
         row["to"] = ("Form 4797 line 16" if year < 2026 else "Form 4797 line 17") if term == "short" else "Form 4797 line 5"
         totals["f4797_ordinary" if term == "short" else "f4797_section_1231"] += gain
         if not x["net_investment_income"]:
-            totals["f8960_line5b"] -= gain
+            totals["f8960_line5b"] -= gain + row.get("ordinary", ZERO)
     return row
 
 
