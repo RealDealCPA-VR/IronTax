@@ -3062,6 +3062,40 @@
         "kind": "worked",
         "derivation": "Form 7203 (Instructions, Rev. 12-2022): income 30,000 less distributions 20,000 is a net increase of 10,000, which first restores the reduced debt basis (line 23): 5,000 + 10,000 = 15,000 of a 20,000 loan. The 10,000 repayment recovers basis in proportion: 10,000 x 15,000 / 20,000 = 7,500, so 2,500 is gain (line 34). Line 34 instructions: open account debt gives ordinary gain on Form 4797. AGI = 50,000 wages + 30,000 box 1 + 2,500 = 82,500."
       }
+    },
+    {
+      "id": "s-corporation-nondeductibles-beyond-basis-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 60000
+      },
+      "s_corporation_k1s": [
+        {
+          "corporation": "Epsilon Inc.",
+          "beginning_stock_basis": 1000,
+          "material_participation": true,
+          "trading_business": false,
+          "all_at_risk": true,
+          "box1": -500,
+          "box16c": 4000,
+          "section_1367_1g_election": false,
+          "loan": {
+            "balance_begin": 2000,
+            "formal_note": true
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 60000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 7203 (Instructions, Rev. 12-2022): line 7 = 1,000 stock basis; line 9 (box 16 code C) 4,000 leaves line 10 = 0, with 3,000 of nondeductible expenses over stock basis. Debt basis line 27 = 2,000; line 28 = smaller of 3,000 or 2,000 = 2,000; line 29 = 0. With no stock or debt basis left, the 500 ordinary loss is suspended (Part III column (e)), and the other 1,000 of nondeductibles does not carry forward (no Regulations section 1.1367-1(g) election). AGI = 60,000 wages."
+      }
     }
   ]
 }

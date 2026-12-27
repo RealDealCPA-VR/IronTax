@@ -4274,5 +4274,21 @@
       "the excess is treated as gain from the sale or exchange of your partnership interest. Generally, this gain is treated as gain from the sale of a capital asset and should be reported on Form 8949 and the Schedule D for your return. However, if you receive cash or property in exchange for any part of a partnership interest, the amount of the distribution attributable to your share of the partnership’s unrealized receivables or inventory items results in ordinary income"
     ],
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i7203-2026-line28",
+    "citation": "Instructions for Form 7203 (Rev. December 2022)",
+    "title": "Nondeductible expenses beyond stock and debt basis do not carry forward without the 1.1367-1(g) election (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i7203-current",
+    "locator": "Item E; Line 28",
+    "verification": "verified",
+    "excerpts": [
+      "Line 28. Enter the smaller of the nondeductible expenses and oil and gas depletion deductions in excess of stock basis (line 9 minus line 7) or line 27.",
+      "Nondeductible expenses in excess of stock and debt basis don’t carry forward (unless an election is made under Regulations section 1.1367-1(g)).",
+      "Item E Check the box to indicate if you have a Regulations section 1.1367-1(g) election in effect during the tax year for this S corporation."
+    ]
   }
 ]

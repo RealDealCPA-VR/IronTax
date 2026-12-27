@@ -61,7 +61,8 @@ def test_debt_basis_is_restored_before_stock_basis_and_a_repayment_is_partly_gai
     ({"box10": 5}, "box10 is not supported"),
     ({"beginning_stock_basis": 100, "box1": -5, "all_at_risk": False}, "Form 6198"),
     ({"loan": [{"balance_begin": 1}]}, "more than one is not supported"),
-    ({"box16c": 5000}, "nondeductible expenses exceed"),
+    ({"box16c": 5000}, "section_1367_1g_election"),
+    ({"box16c": 5000, "section_1367_1g_election": True}, "1.1367-1\\(g\\) election"),
     ({"box1": 100, "box16d": 500}, "stock_held_over_one_year"),
     ({"loan": {"balance_begin": 100, "debt_basis_begin": 200}}, "at most balance_begin"),
     ({"box2": 100}, "active_participation"),
@@ -129,3 +130,14 @@ def test_an_open_account_repayment_gain_is_ordinary_on_form_4797(kb):
                   "s_corporation_k1s": [k1(box1=30000, box16d=20000, officer_services=False, loan=loan)]}, kb)
     v = values(wp)
     assert v["agi"] == 82500
+
+
+def test_nondeductible_expenses_beyond_stock_and_debt_basis_are_not_carried():
+    # Line 7 1,000 against box 16 code C 4,000: 3,000 over stock basis. Debt basis (line 27) is 2,000, so line 28 is
+    # 2,000 and the other 1,000 does not carry forward (Instructions for Form 7203, line 28). Line 29 is 0, so the
+    # 500 ordinary loss is suspended.
+    w = schedule_k1s.form_7203(k1(beginning_stock_basis=1000, box1=-500, box16c=4000, section_1367_1g_election=False,
+                                  loan={"balance_begin": 2000, "formal_note": True}))
+    assert (w["line10"], w["line27"], w["line28"], w["line29"], w["nondeductible_not_carried"]) == \
+        (0, 2000, 2000, 0, 1000)
+    assert w["column_e"]["ordinary"] == 500 and w["line31"] == 0

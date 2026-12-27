@@ -40,8 +40,11 @@ K-1s (irontax.schedule_k1.place). S corporation income is not self-employment in
 Reasonable compensation: when an officer receives distributions and less in wages, the work product flags it for
 review (Instructions for Form 1120-S, lines 7 and 8): it is not computed, because what is reasonable is a judgment.
 
-Not computed and refused by name: Form 6198 for S corporation shareholders, more than one loan, nondeductible
-expenses beyond stock and debt basis, the
+Nondeductible expenses beyond stock and debt basis reduce debt basis to zero (line 28) and the rest is not carried
+forward (Instructions for Form 7203, line 28); asked then: section_1367_1g_election (Item E; true is refused by name,
+since the election changes the order and carries the excess forward).
+
+Not computed and refused by name: Form 6198 for S corporation shareholders, more than one loan, the
 Regulations section 1.1367-1(g) election, and boxes 10-15, 17 (other than code V) and 16 codes E and F.
 """
 from __future__ import annotations
@@ -54,7 +57,7 @@ TODO = "TODO 13.16"
 MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8a", "box8b", "box8c", "box9",
          "box16a", "box16b", "box16c", "box16d", "beginning_stock_basis", "contributions", "wages_from_corporation")
 BOOLS = ("material_participation", "trading_business", "active_participation", "all_at_risk", "officer_services",
-         "stock_held_over_one_year", "note_held_over_one_year")
+         "stock_held_over_one_year", "note_held_over_one_year", "section_1367_1g_election")
 OTHER = ("corporation", "loan", "prior_suspended", "prior_passive", "qbi")
 LOAN_KEYS = ("balance_begin", "debt_basis_begin", "advances", "repayment", "formal_note")
 # Form 7203 Part III lines for the loss classes (the boxes that feed them use Schedule K-1 (Form 1120-S) numbers).
@@ -126,9 +129,11 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
     line24 = line21 + line17 + line23
     line26 = min(line24, _cents(line24 / line18 * line19)) if line18 else Decimal(0)
     line27 = line24 - line26
-    if nondeductible_excess > line27:
-        raise ValueError(f"{what}: nondeductible expenses exceed stock and debt basis; this is not supported ({TODO})")
-    line28 = nondeductible_excess
+    if nondeductible_excess > line27 and _flag(k1, "section_1367_1g_election", what):
+        raise ValueError(f"{what}: the Regulations section 1.1367-1(g) election (losses before nondeductible "
+                         f"expenses, the excess carried forward) is not supported ({TODO})")
+    # Line 28: the smaller of the nondeductible expenses over stock basis or line 27; the rest does not carry forward.
+    line28 = min(nondeductible_excess, line27)
     line29 = max(Decimal(0), line27 - line28)
     # Part III columns (c), (d) and (e).
     col_c = _pro_rata(wanted, line10) if line10 else {c: Decimal(0) for c in BOXES}
@@ -145,6 +150,7 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
             "line9": line9, "line10": line10, "line11": line11, "line12": line23, "line15": line15,
             "line16": line16, "line17": line17, "line18": line18, "line19": line19, "line21": line21,
             "line23": line23, "line24": line24, "line26": line26, "line27": line27, "line28": line28,
+            "nondeductible_not_carried": nondeductible_excess - line28,
             "line29": line29, "line30": line30, "line31": line31, "line34": line34,
             "column_a": col_a, "column_b": col_b, "column_c": col_c, "column_d": col_d, "column_e": col_e,
             "allowed": {c: col_c[c] + col_d[c] for c in BOXES}, "wanted": wanted}

@@ -508,7 +508,9 @@ Global acceptance rules (apply to every task):
   (box C or F by the interest's holding period); section 751 property and a partner who materially participates (the
   Form 8960 line 5c adjustment) are refused by name. The S corporation side (Form 7203 line 6) takes the whole gain
   as net investment income without the line 5c adjustment: open. Part 8 done 2026-12-27: the gain on repaying an
-  S corporation open-account loan with reduced basis (Form 7203 line 34) is ordinary gain on Form 4797.)
+  S corporation open-account loan with reduced basis (Form 7203 line 34) is ordinary gain on Form 4797. Part 9 done
+  2026-12-27: nondeductible expenses beyond stock basis reduce debt basis (Form 7203 line 28) and the rest does not
+  carry forward; the Regulations section 1.1367-1(g) election is asked and, when made, refused by name.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -748,6 +750,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (S corporation nondeductibles beyond basis, 13.16 part 9):** Form 7203 line 28 figured in
+  irontax.schedule_k1s; Item E and line 28 of the Form 7203 instructions quoted. One hand-worked case.
+  Gate: 1,157 tests, bench 361/361 (77 source-proven, 284 hand-worked), 136 rules, 647 authorities, 386 snapshots.
 - **2026-12-27 (S corporation open-account repayment gains, 13.16 part 8):** irontax.schedule_k1s sends the
   line 34 gain to Form 4797 (f4797_ordinary); the existing Form 7203 line 34 quotes cover it. One hand-worked case.
   Gate: 1,155 tests, bench 360/360 (77 source-proven, 283 hand-worked), 136 rules, 644 authorities, 386 snapshots.

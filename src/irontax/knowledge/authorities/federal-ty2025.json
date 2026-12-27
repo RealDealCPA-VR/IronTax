@@ -4464,5 +4464,21 @@
     "excerpts": [
       "A partner generally recognizes gain on a partnership distribution only to the extent any money (and marketable securities treated as money) included in the distribution exceeds the adjusted basis of the partner’s interest in the partnership. Any gain recognized is generally treated as capital gain from the sale of the partnership interest on the date of the distribution."
     ]
+  },
+  {
+    "id": "i7203-2025-line28",
+    "citation": "Instructions for Form 7203 (Rev. December 2022)",
+    "title": "Nondeductible expenses beyond stock and debt basis do not carry forward without the 1.1367-1(g) election (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i7203-current",
+    "locator": "Item E; Line 28",
+    "verification": "verified",
+    "excerpts": [
+      "Line 28. Enter the smaller of the nondeductible expenses and oil and gas depletion deductions in excess of stock basis (line 9 minus line 7) or line 27.",
+      "Nondeductible expenses in excess of stock and debt basis don’t carry forward (unless an election is made under Regulations section 1.1367-1(g)).",
+      "Item E Check the box to indicate if you have a Regulations section 1.1367-1(g) election in effect during the tax year for this S corporation."
+    ]
   }
 ]
