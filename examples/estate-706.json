@@ -1,0 +1,12 @@
+{
+  "tax_year": 2025,
+  "return": "706",
+  "facts": {
+    "estate_sch_b": 3000000,
+    "estate_sch_e": 2000000,
+    "estate_marital": 2000000,
+    "estate_adjusted_taxable_gifts": 1000000,
+    "estate_gift_tax_payable": 0,
+    "estate_surviving_spouse": true
+  }
+}

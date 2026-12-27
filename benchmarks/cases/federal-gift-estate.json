@@ -1,0 +1,140 @@
+{
+  "description": "Gift tax (Form 709) and estate tax (Form 706): the annual exclusion, gift splitting, the gift tax with prior gifts and the applicable credit, the estate tax with DSUE received, and the DSUE amount portable to a surviving spouse. Expected values are worked by hand from the forms and the rate tables and exclusion amounts in their instructions; each case names its derivation.",
+  "cases": [
+    {
+      "id": "gift-709-split-gifts-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "return": "709",
+      "split_gifts": true,
+      "gifts": [
+        {
+          "donee": "Daughter",
+          "value": 50000
+        },
+        {
+          "donee": "Trust for grandson",
+          "value": 30000,
+          "future_interest": true
+        },
+        {
+          "donee": "Food bank",
+          "value": 10000,
+          "kind": "charity"
+        },
+        {
+          "donee": "Spouse",
+          "value": 100000,
+          "kind": "spouse"
+        }
+      ],
+      "spouse_gifts": [
+        {
+          "donee": "Son",
+          "value": 40000
+        }
+      ],
+      "expect": {
+        "values": {
+          "gift_line1": 22000,
+          "gift_line4": 4240,
+          "gift_line7": 5541800,
+          "gift_line12": 4240,
+          "gift_line17": 0,
+          "gift_credit_remaining": 5537560
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Instructions for Form 709 (2025): with gift splitting each spouse reports half of every gift to a third party, and the annual exclusion is $19,000 per donee for present interests only. Donor's half: daughter 25,000 (exclusion 19,000), trust for grandson 15,000 (a future interest, no exclusion), food bank 5,000 (exclusion 5,000, so no charitable deduction is left), son (the spouse's gift) 20,000 (exclusion 19,000); the 100,000 outright to the U.S. citizen spouse is not entered on Schedule A. Schedule A Part 4: line 1 65,000, line 2 43,000, line 3 22,000, taxable gifts 22,000. Table for Computing Gift Tax: 3,800 + 22% x 2,000 = 4,240 (lines 4 and 6). Line 7: tax on the 13,990,000 basic exclusion = 345,800 + 40% x 12,990,000 = 5,541,800, the instructions' basic credit amount for 2025. Line 12 = smaller of 4,240 and 5,541,800 = 4,240; line 15 0; credit left 5,541,800 - 4,240 = 5,537,560."
+      }
+    },
+    {
+      "id": "gift-709-prior-gifts-and-tax-2024",
+      "category": "complex",
+      "tax_year": 2024,
+      "return": "709",
+      "facts": {
+        "gift_sch_a_line1": 2018000,
+        "gift_sch_a_line2": 18000,
+        "gift_prior_taxable_gifts": 13000000,
+        "gift_prior_credit": 5145800
+      },
+      "expect": {
+        "values": {
+          "gift_line1": 2000000,
+          "gift_line3": 15000000,
+          "gift_line4": 5945800,
+          "gift_line6": 800000,
+          "gift_line7": 5389800,
+          "gift_line12": 244000,
+          "gift_line15": 556000,
+          "gift_line19": 556000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 709 (2024): Schedule A Part 4 line 3 = 2,018,000 - 18,000 = 2,000,000 taxable gifts (line 1). Line 2 prior taxable gifts 13,000,000; line 3 15,000,000. Table for Computing Gift Tax: line 4 = 345,800 + 40% x 14,000,000 = 5,945,800; line 5 = 345,800 + 40% x 12,000,000 = 5,145,800; line 6 = 800,000. Line 7: tax on the 2024 basic exclusion 13,610,000 = 345,800 + 40% x 12,610,000 = 5,389,800 (the instructions' 2024 credit amount). Line 8: prior credit allowable stated 5,145,800 (all of the tax on the prior gifts); line 9 = 244,000; line 12 = smaller of 800,000 and 244,000 = 244,000; line 15 = 800,000 - 244,000 = 556,000 = line 17 = tax due."
+      }
+    },
+    {
+      "id": "estate-706-dsue-received-2026",
+      "category": "complex",
+      "tax_year": 2026,
+      "return": "706",
+      "facts": {
+        "estate_sch_a": 8000000,
+        "estate_sch_b": 12000000,
+        "estate_sch_j": 100000,
+        "estate_debts": 200000,
+        "estate_charitable": 1000000,
+        "estate_adjusted_taxable_gifts": 500000,
+        "estate_gift_tax_payable": 0,
+        "estate_dsue_received": 3000000
+      },
+      "expect": {
+        "values": {
+          "estate_item11": 20000000,
+          "estate_line3c": 18700000,
+          "estate_line5": 19200000,
+          "estate_line6": 7625800,
+          "estate_line9e": 7145800,
+          "estate_net_tax": 480000,
+          "estate_dsue_portable": 0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 706 (Rev. August 2025), decedent dying in 2026: gross estate 8,000,000 + 12,000,000 = 20,000,000; deductions 100,000 + 200,000 (item 18 = item 17, the property subject to claims covering them) + 1,000,000 charitable = 1,300,000; taxable estate 18,700,000; plus adjusted taxable gifts 500,000 = 19,200,000. Table A: 345,800 + 40% x 18,200,000 = 7,625,800; no gift tax payable. Applicable exclusion 15,000,000 (2026 basic exclusion) + 3,000,000 DSUE = 18,000,000; credit 345,800 + 40% x 17,000,000 = 7,145,800. Line 12 = 7,625,800 - 7,145,800 = 480,000 with no other credits. No surviving spouse, no DSUE to port."
+      }
+    },
+    {
+      "id": "estate-706-portability-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "return": "706",
+      "facts": {
+        "estate_sch_b": 3000000,
+        "estate_sch_e": 2000000,
+        "estate_marital": 2000000,
+        "estate_adjusted_taxable_gifts": 1000000,
+        "estate_gift_tax_payable": 0,
+        "estate_surviving_spouse": true
+      },
+      "expect": {
+        "values": {
+          "estate_line3c": 3000000,
+          "estate_line5": 4000000,
+          "estate_line6": 1545800,
+          "estate_line9e": 5541800,
+          "estate_net_tax": 0,
+          "estate_dsue_portable": 9990000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 706 (Rev. August 2025), decedent dying in 2025 with a surviving spouse: gross estate 3,000,000 + 2,000,000 = 5,000,000; marital deduction 2,000,000; taxable estate 3,000,000; plus adjusted taxable gifts 1,000,000 = 4,000,000; tentative tax 345,800 + 40% x 3,000,000 = 1,545,800; applicable exclusion 13,990,000, credit 5,541,800; no tax. Part VI Section C: line 1 13,990,000, line 2 0, line 3 13,990,000, lines 4-5 0, line 6 13,990,000, line 7 (Part II line 5) 4,000,000, line 8 9,990,000, line 9 13,990,000; DSUE portable = smaller = 9,990,000."
+      }
+    }
+  ]
+}

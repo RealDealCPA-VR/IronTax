@@ -58,6 +58,7 @@ class WorkProduct:
     schedule_k1: dict = field(default_factory=dict)
     form_5452: dict = field(default_factory=dict)
     owner_k1s: list = field(default_factory=list)
+    gift_schedule: dict = field(default_factory=dict)
 
     @property
     def releasable(self) -> bool:
@@ -81,6 +82,7 @@ class WorkProduct:
             **({"schedule_k1": to_jsonable(self.schedule_k1)} if self.schedule_k1 else {}),
             **({"form_5452": to_jsonable(self.form_5452)} if self.form_5452 else {}),
             **({"owner_k1s": to_jsonable(self.owner_k1s)} if self.owner_k1s else {}),
+            **({"gift_schedule": to_jsonable(self.gift_schedule)} if self.gift_schedule else {}),
         }
 
     def to_markdown(self) -> str:
@@ -90,7 +92,7 @@ class WorkProduct:
 # The returns IronTax prepares (a case's "return", default "1040") and the prefix of their rules' ids: an issue
 # catalog file names its return, and the guards of the other returns do not run.
 RETURNS = {"1040": "fed.ind.", "1120": "fed.corp.", "1041": "fed.fid.", "1065": "fed.pship.", "1120S": "fed.scorp.",
-           "941": "fed.f941.", "944": "fed.f944.", "940": "fed.f940."}
+           "941": "fed.f941.", "944": "fed.f944.", "940": "fed.f940.", "709": "fed.gift.", "706": "fed.estate."}
 
 
 def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) -> WorkProduct:
@@ -111,6 +113,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                          "(irontax.flowthrough.simulate)")
     if return_type != "1120" and case.get("distributions"):
         raise ValueError('distributions are for a corporation return: give the case "return": "1120"')
+    if return_type != "709" and (case.get("gifts") or case.get("spouse_gifts") or case.get("split_gifts")):
+        raise ValueError('gifts are for a gift tax return: give the case "return": "709"')
 
     # 1 ── facts
     facts = {k: Fact.of(v) for k, v in (case.get("facts") or {}).items()}
@@ -153,6 +157,12 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     if partners.get("passive"):
         _form_8582(partners, year, kb, facts)
     distributions = _form_5452(case, year, kb, facts) if case.get("distributions") else {}
+    gift_schedule = {}
+    if case.get("gifts") or case.get("spouse_gifts"):
+        from . import gifts
+        gift_schedule = gifts.prepare(case, year, reg)
+        for name, value in gift_schedule["facts"].items():
+            facts[name] = Fact(value, "computed", f"Form 709 Schedule A from {len(gift_schedule['rows'])} donees")
     _nol_first_pass(year, kb, facts)
     stages.append({"stage": "facts", "detail": f"{len(facts)} facts ({len(model_facts)} model-proposed)"
                    + (f"; Form 8949 from {len(prepared['rows'])} sales" if prepared else "")
@@ -166,7 +176,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                    + (f"; Schedule K-1 (Form 1065) from {len(partners['rows'])} partnerships" if partners.get("rows") else "")
                    + (f"; Schedule K-1 (Form 1120-S) from {len(partners['s_corporations'])} S corporations"
                       if partners.get("s_corporations") else "")
-                   + (f"; Form 5452 from {len(distributions['rows'])} distributions" if distributions else "")})
+                   + (f"; Form 5452 from {len(distributions['rows'])} distributions" if distributions else "")
+                   + (f"; Form 709 Schedule A for {len(gift_schedule['rows'])} donees" if gift_schedule else "")})
 
     # 2 ── issues
     issues = spot_issues(kb.issues, reg, facts, year, return_type)
@@ -194,7 +205,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     guards = result.guards_fired + result.guards_undetermined
     auth_ids = _unique(result.authorities + [a for g in guards for a in g["authorities"]]
                        + [a for e in result.exceptions_applied for a in e["authority"]]
-                       + prepared.get("authorities", []))
+                       + prepared.get("authorities", []) + gift_schedule.get("authorities", []))
     authorities = [kb.store.get(a).to_dict() for a in auth_ids if a in kb.store.authorities]
     stages.append({"stage": "authority", "detail": f"{len(authorities)} authorities, "
                    f"{sum(1 for a in authorities if a['verification'] == 'verified')} verified"})
@@ -259,7 +270,9 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
              "1041": ("fid_overpayment", "fid_amount_owed", "fid_line24"),
              "941": ("f941_line15", "f941_line14", "f941_line12"),
              "944": ("f944_line12a", "f944_line11", "f944_line9"),
-             "940": ("f940_line15a", "f940_line14", "f940_line12")}.get(return_type, ())
+             "940": ("f940_line15a", "f940_line14", "f940_line12"),
+             "709": ("gift_line20a", "gift_line19", "gift_line17"),
+             "706": ("estate_overpayment", "estate_balance_due", "estate_total_transfer_taxes")}.get(return_type, ())
     for k, name in zip(("refund", "amount_owed", "total_tax"), names):
         if name in result.values:
             summary[k] = result.values[name]
@@ -287,7 +300,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         form_8949={"boxes": prepared["boxes"], "rows": prepared["rows"]} if prepared else {},
         form_8863=students.get("rows", []),
         schedule_k1=_k1_carryforwards(partners),
-        form_5452=distributions)
+        form_5452=distributions,
+        gift_schedule=gift_schedule)
 
 
 # ---------------------------------------------------------------------------- stages
@@ -704,6 +718,16 @@ def render_markdown(wp: WorkProduct) -> str:
         for o in wp.owner_k1s:
             boxes = ", ".join(f"{k} {_fmt(v)}" for k, v in o["k1"].items() if k.startswith("box"))
             lines.append(f"| {o['name']} | {o['share']}% | {boxes} |")
+    if wp.gift_schedule:
+        g = wp.gift_schedule
+        lines += ["", "## Form 709 Schedule A: gifts by donee" + (" (gift splitting: the donor's half)" if g["split"] else ""), "",
+                  "| Donee | Kind | Gifts | Present interests | Annual exclusion | Charitable deduction | Taxable |",
+                  "|---|---|---|---|---|---|---|"]
+        for r in g["rows"]:
+            lines.append(f"| {r['donee']} | {r['kind']} | {_fmt(r['total'])} | {_fmt(r['present'])} | "
+                         f"{_fmt(r['exclusion'])} | {_fmt(r['charitable'])} | {_fmt(r['taxable'])} |")
+        for r in g["not_reported"]:
+            lines.append(f"| {r['donee']} | U.S. citizen spouse (not on Schedule A: marital deduction) | {_fmt(r['value'])} | | | | 0 |")
     if wp.form_5452:
         lines += ["", "## Form 5452: distributions and earnings and profits", "",
                   "| Date | Amount | From current E&P | From accumulated E&P | Dividend | Nondividend |",

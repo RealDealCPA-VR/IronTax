@@ -389,8 +389,13 @@ Global acceptance rules (apply to every task):
   withholding threshold and the $7,000 FUTA wage base, the Schedule A (Form 940) credit reduction, the quarterly
   FUTA liability, Forms W-2 and W-3 and the W-3 reconciliation; a household employer gets Schedule H, carried into
   Schedule 2 and the 2026 Schedule 3-A; what is not figured is guarded, TODO 13.22)
-- [ ] 13.11 Estate and gift taxes: Form 709 (annual exclusion, lifetime exemption, gift splitting) and Form 706
-  (gross estate, deductions, unified credit, portability/DSUE)
+- [x] 13.11 Estate and gift taxes: Form 709 (annual exclusion, lifetime exemption, gift splitting) and Form 706
+  (gross estate, deductions, unified credit, portability/DSUE) (done 2026-12-26: `"return": "709"` with a `gifts` list
+  figures Schedule A by donee, with the annual exclusion for present interests, gift splitting, a spouse who is not a
+  U.S. citizen and charity, then Part II with prior gifts, the applicable credit and DSUE; `"return": "706"` figures
+  the Recapitulation, the tax on Table A, the credit with DSUE received, the filing requirement and the DSUE amount
+  portable to a surviving spouse, for 2024 (Rev. August 2019) and 2025-2026 (Rev. August 2025); what is not figured is
+  guarded, TODO 13.23)
 - [ ] 13.12 Exempt organizations: Form 990-T unrelated business income tax and the Form 990-series filing threshold
 - [ ] 13.13 International: foreign tax credit (Form 1116), FBAR/Form 8938 thresholds, and the Forms 5471/8865 and PFIC
   (8621) guards turned into computations
@@ -425,6 +430,10 @@ Global acceptance rules (apply to every task):
   Part 2 and Form 945-A, corrections (Forms 941-X and 944-X), Forms 943, 945 and CT-1, the Form 940 line 10
   worksheet, successor employers and multi-state wage splits, Schedule H Section B, household employees who are
   family members, and employers in U.S. territories
+- [ ] 13.23 What 13.11 guards or takes as stated: generation-skipping transfer tax (Form 709 Schedule D, Form 706
+  Schedule R), QTIP and QDOT elections and terminable interests, the section 529 5-year election, sections 2701-2702
+  and 2032A valuations, nonresident donors and decedents (Form 706-NA), the Worksheet for Schedule B column (c) and
+  the Form 706 Line 7 Worksheet from the donor's prior returns, and the Form 706 schedules behind each total
 - [ ] 13.19 What 13.7 guards: partnership special allocations and section 704(c), changes in partners' or
   shareholders' interests during the year (section 706(d); the S corporation per-day allocation), Schedule K items
   other than Form 1065 lines 1-10, 14a and 18-19 and Form 1120-S lines 1-9 and 16a-16d, worksheet line 1b rentals,
@@ -623,6 +632,11 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (gift and estate taxes, 13.11 done):** Form 709 from a list of gifts (annual exclusion by donee,
+  gift splitting, spouses and charities, prior gifts and the applicable credit) and Form 706 (Recapitulation, Table A,
+  the applicable credit with DSUE, the filing requirement and the DSUE amount portable to a surviving spouse). Four
+  hand-worked cases; leftovers are TODO 13.23. Gate: 828 tests, bench 301/301 (77 source-proven, 224 hand-worked), 117 rules, 487
+  authorities, 318 snapshots.
 - **2026-12-26 (employment taxes, 13.10 done):** Forms 941, 944 and 940 (with Schedule A) as returns of their own,
   and `irontax payroll`, which takes each employee's pay by quarter and figures the four Forms 941 (or Form 944),
   Form 940 with the credit reduction and quarterly liability, every W-2 and the W-3, and reconciles the W-3 with the

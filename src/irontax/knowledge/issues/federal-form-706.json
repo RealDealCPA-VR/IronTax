@@ -1,0 +1,32 @@
+{
+  "return": "706",
+  "issues": [
+    {
+      "id": "fed.estate.form_706",
+      "title": "United States estate tax return (Form 706)",
+      "trigger": "true",
+      "targets": [
+        "estate_item11",
+        "estate_line3c",
+        "estate_line5",
+        "estate_line6",
+        "estate_line8",
+        "estate_line9e",
+        "estate_line12",
+        "estate_net_tax",
+        "estate_total_transfer_taxes",
+        "estate_balance_due",
+        "estate_overpayment",
+        "estate_filing_required",
+        "estate_dsue_portable"
+      ],
+      "keywords": [
+        "706",
+        "estate tax",
+        "portability",
+        "dsue"
+      ]
+    }
+  ],
+  "conflicts": []
+}

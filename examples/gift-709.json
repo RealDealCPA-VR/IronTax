@@ -1,0 +1,32 @@
+{
+  "tax_year": 2025,
+  "return": "709",
+  "split_gifts": true,
+  "gifts": [
+    {
+      "donee": "Daughter",
+      "value": 50000
+    },
+    {
+      "donee": "Trust for grandson",
+      "value": 30000,
+      "future_interest": true
+    },
+    {
+      "donee": "Food bank",
+      "value": 10000,
+      "kind": "charity"
+    },
+    {
+      "donee": "Spouse",
+      "value": 100000,
+      "kind": "spouse"
+    }
+  ],
+  "spouse_gifts": [
+    {
+      "donee": "Son",
+      "value": 40000
+    }
+  ]
+}

@@ -1,0 +1,677 @@
+[
+  {
+    "id": "fed.estate.form_706",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "United States estate tax (Form 706 Part II, Recapitulation and the DSUE amount)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f706-2024",
+      "f706-2025",
+      "f706-2026",
+      "i706-2024",
+      "i706-2025",
+      "i706-2026"
+    ],
+    "forms": [
+      "Form 706 Part II",
+      "Form 706 Part V Recapitulation",
+      "Form 706 Part VI Section C"
+    ],
+    "notes": "Each schedule's total is stated (the Recapitulation items). Decedents dying in 2024 file the August 2019 revision of Form 706, those dying in 2025 or 2026 the August 2025 revision: the computation is the same, but after line 12 the line numbers differ (2019: lines 13-20; 2025: lines 13-23), so the steps after line 12 are named, not numbered. Line 7 (gift tax payable on post-1976 gifts at the rates at death) and the DSUE computation's lifetime gifts come from the Line 7 Worksheet and are stated. The tax is figured on Table A—Unified Rate Schedule.",
+    "params": {
+      "estate_rate_schedule": {
+        "authority": [
+          "i706-2024",
+          "i706-2025",
+          "i706-2026"
+        ],
+        "by_year": {
+          "2024": [
+            {
+              "over": 0,
+              "rate": 0.18
+            },
+            {
+              "over": 10000,
+              "rate": 0.2
+            },
+            {
+              "over": 20000,
+              "rate": 0.22
+            },
+            {
+              "over": 40000,
+              "rate": 0.24
+            },
+            {
+              "over": 60000,
+              "rate": 0.26
+            },
+            {
+              "over": 80000,
+              "rate": 0.28
+            },
+            {
+              "over": 100000,
+              "rate": 0.3
+            },
+            {
+              "over": 150000,
+              "rate": 0.32
+            },
+            {
+              "over": 250000,
+              "rate": 0.34
+            },
+            {
+              "over": 500000,
+              "rate": 0.37
+            },
+            {
+              "over": 750000,
+              "rate": 0.39
+            },
+            {
+              "over": 1000000,
+              "rate": 0.4
+            }
+          ],
+          "2025": [
+            {
+              "over": 0,
+              "rate": 0.18
+            },
+            {
+              "over": 10000,
+              "rate": 0.2
+            },
+            {
+              "over": 20000,
+              "rate": 0.22
+            },
+            {
+              "over": 40000,
+              "rate": 0.24
+            },
+            {
+              "over": 60000,
+              "rate": 0.26
+            },
+            {
+              "over": 80000,
+              "rate": 0.28
+            },
+            {
+              "over": 100000,
+              "rate": 0.3
+            },
+            {
+              "over": 150000,
+              "rate": 0.32
+            },
+            {
+              "over": 250000,
+              "rate": 0.34
+            },
+            {
+              "over": 500000,
+              "rate": 0.37
+            },
+            {
+              "over": 750000,
+              "rate": 0.39
+            },
+            {
+              "over": 1000000,
+              "rate": 0.4
+            }
+          ],
+          "2026": [
+            {
+              "over": 0,
+              "rate": 0.18
+            },
+            {
+              "over": 10000,
+              "rate": 0.2
+            },
+            {
+              "over": 20000,
+              "rate": 0.22
+            },
+            {
+              "over": 40000,
+              "rate": 0.24
+            },
+            {
+              "over": 60000,
+              "rate": 0.26
+            },
+            {
+              "over": 80000,
+              "rate": 0.28
+            },
+            {
+              "over": 100000,
+              "rate": 0.3
+            },
+            {
+              "over": 150000,
+              "rate": 0.32
+            },
+            {
+              "over": 250000,
+              "rate": 0.34
+            },
+            {
+              "over": 500000,
+              "rate": 0.37
+            },
+            {
+              "over": 750000,
+              "rate": 0.39
+            },
+            {
+              "over": 1000000,
+              "rate": 0.4
+            }
+          ]
+        }
+      },
+      "estate_basic_exclusion": {
+        "authority": [
+          "i706-2024",
+          "i706-2025",
+          "i706-2026"
+        ],
+        "by_year": {
+          "2024": 13610000,
+          "2025": 13990000,
+          "2026": 15000000
+        }
+      }
+    },
+    "inputs": {
+      "estate_sch_a": {
+        "type": "money",
+        "description": "Recapitulation item 1: total of Schedule A (real estate)",
+        "default": 0,
+        "assumption": "Nothing on Schedule A"
+      },
+      "estate_sch_b": {
+        "type": "money",
+        "description": "Recapitulation item 2: total of Schedule B (stocks and bonds)",
+        "default": 0,
+        "assumption": "Nothing on Schedule B"
+      },
+      "estate_sch_c": {
+        "type": "money",
+        "description": "Recapitulation item 3: total of Schedule C (mortgages, notes and cash)",
+        "default": 0,
+        "assumption": "Nothing on Schedule C"
+      },
+      "estate_sch_d": {
+        "type": "money",
+        "description": "Recapitulation item 4: total of Schedule D (insurance on the decedent's life)",
+        "default": 0,
+        "assumption": "Nothing on Schedule D"
+      },
+      "estate_sch_e": {
+        "type": "money",
+        "description": "Recapitulation item 5: total of Schedule E (jointly owned property)",
+        "default": 0,
+        "assumption": "Nothing on Schedule E"
+      },
+      "estate_sch_f": {
+        "type": "money",
+        "description": "Recapitulation item 6: total of Schedule F (other miscellaneous property)",
+        "default": 0,
+        "assumption": "Nothing on Schedule F"
+      },
+      "estate_sch_g": {
+        "type": "money",
+        "description": "Recapitulation item 7: total of Schedule G (transfers during the decedent's lifetime)",
+        "default": 0,
+        "assumption": "Nothing on Schedule G"
+      },
+      "estate_sch_h": {
+        "type": "money",
+        "description": "Recapitulation item 8: total of Schedule H (powers of appointment)",
+        "default": 0,
+        "assumption": "Nothing on Schedule H"
+      },
+      "estate_sch_i": {
+        "type": "money",
+        "description": "Recapitulation item 9: total of Schedule I (annuities)",
+        "default": 0,
+        "assumption": "Nothing on Schedule I"
+      },
+      "estate_item10": {
+        "type": "money",
+        "description": "Recapitulation item 10: estimated value of assets under the special rule of Reg. section 20.2010-2(a)(7)(ii)",
+        "default": 0,
+        "assumption": "No assets estimated under the special rule"
+      },
+      "estate_easement_exclusion": {
+        "type": "money",
+        "description": "Recapitulation item 12: qualified conservation easement exclusion (Schedule U)",
+        "default": 0,
+        "assumption": "No conservation easement exclusion"
+      },
+      "estate_sch_j": {
+        "type": "money",
+        "description": "Recapitulation item 14: funeral expenses and expenses of administering property subject to claims (Schedule J)",
+        "default": 0,
+        "assumption": "No funeral or administration expenses claimed"
+      },
+      "estate_debts": {
+        "type": "money",
+        "description": "Recapitulation item 15: debts of the decedent (Schedule K)",
+        "default": 0,
+        "assumption": "No debts of the decedent claimed"
+      },
+      "estate_mortgages": {
+        "type": "money",
+        "description": "Recapitulation item 16: mortgages and liens (Schedule K)",
+        "default": 0,
+        "assumption": "No mortgages or liens claimed"
+      },
+      "estate_claims_covered": {
+        "type": "bool",
+        "default": true,
+        "assumption": "The property subject to claims is worth at least the expenses, debts and mortgages",
+        "description": "Item 18: the property subject to claims is worth at least item 17 (expenses, debts and mortgages)"
+      },
+      "estate_property_subject_to_claims": {
+        "type": "money",
+        "description": "The value at death of the property subject to claims"
+      },
+      "estate_claims_paid": {
+        "type": "money",
+        "description": "The part of item 17 actually paid when the return is filed"
+      },
+      "estate_losses": {
+        "type": "money",
+        "description": "Recapitulation item 19: net losses during administration (Schedule L)",
+        "default": 0,
+        "assumption": "No losses during administration"
+      },
+      "estate_other_expenses": {
+        "type": "money",
+        "description": "Recapitulation item 20: expenses of administering property not subject to claims (Schedule L)",
+        "default": 0,
+        "assumption": "No expenses of administering property not subject to claims"
+      },
+      "estate_marital": {
+        "type": "money",
+        "description": "Recapitulation item 21: marital deduction (Schedule M)",
+        "default": 0,
+        "assumption": "No marital deduction"
+      },
+      "estate_charitable": {
+        "type": "money",
+        "description": "Recapitulation item 22: charitable deduction (Schedule O)",
+        "default": 0,
+        "assumption": "No charitable deduction"
+      },
+      "estate_item23": {
+        "type": "money",
+        "description": "Recapitulation item 23: estimated value of deductible assets under the special rule",
+        "default": 0,
+        "assumption": "No deductible assets estimated under the special rule"
+      },
+      "estate_state_death_tax": {
+        "type": "money",
+        "description": "Part II line 3b: state death tax deduction",
+        "default": 0,
+        "assumption": "No state death tax deduction"
+      },
+      "estate_adjusted_taxable_gifts": {
+        "type": "money",
+        "description": "Part II line 4: adjusted taxable gifts (taxable gifts made after 1976 not included in the gross estate)",
+        "default": 0,
+        "assumption": "No taxable gifts made after 1976"
+      },
+      "estate_gift_tax_payable": {
+        "type": "money",
+        "description": "Part II line 7: total gift tax paid or payable on gifts after 1976, from the Line 7 Worksheet"
+      },
+      "estate_specific_exemption": {
+        "type": "money",
+        "description": "The specific exemption the decedent used for gifts before 1977 (for the filing requirement)",
+        "default": 0,
+        "assumption": "No specific exemption used before 1977"
+      },
+      "estate_dsue_received": {
+        "type": "money",
+        "description": "Part II line 9b: DSUE amount from predeceased spouses (Part VI Section D line 4)",
+        "default": 0,
+        "assumption": "No DSUE amount from a predeceased spouse"
+      },
+      "estate_restored_exclusion": {
+        "type": "money",
+        "description": "Part II line 9c: restored exclusion amount",
+        "default": 0,
+        "assumption": "No restored exclusion amount"
+      },
+      "estate_credit_adjustment": {
+        "type": "money",
+        "description": "Part II line 10: adjustment to the applicable credit amount (20% of the specific exemption used after September 8, 1976, and before 1977; at most $6,000)",
+        "default": 0,
+        "assumption": "No adjustment to the applicable credit"
+      },
+      "estate_foreign_death_tax_credit": {
+        "type": "money",
+        "description": "Credit for foreign death taxes (Schedule P)",
+        "default": 0,
+        "assumption": "No foreign death taxes"
+      },
+      "estate_prior_transfer_credit": {
+        "type": "money",
+        "description": "Credit for tax on prior transfers (Schedule Q)",
+        "default": 0,
+        "assumption": "No credit for tax on prior transfers"
+      },
+      "estate_pre1977_gift_tax_credit": {
+        "type": "money",
+        "description": "Credit for pre-1977 federal gift taxes under section 2012",
+        "default": 0,
+        "assumption": "No pre-1977 gift tax credit"
+      },
+      "estate_canadian_marital_credit": {
+        "type": "money",
+        "description": "Marital credit under the 1995 Canadian Protocol",
+        "default": 0,
+        "assumption": "No Canadian Protocol marital credit"
+      },
+      "estate_gst_tax": {
+        "type": "money",
+        "description": "GST taxes payable from Schedule R",
+        "default": 0,
+        "assumption": "No generation-skipping transfers"
+      },
+      "estate_prior_payments": {
+        "type": "money",
+        "description": "Prior payments of estate tax",
+        "default": 0,
+        "assumption": "No estate tax paid before the return"
+      },
+      "estate_surviving_spouse": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No surviving spouse, or portability not elected",
+        "description": "The decedent has a surviving spouse and the executor elects portability of the DSUE amount (Part VI)"
+      },
+      "estate_gifts_tax_paid_value": {
+        "type": "money",
+        "description": "Part VI Section C line 2 (2019 revision: line 3): value of cumulative lifetime gifts on which gift tax was paid or payable (Line 7 Worksheet Part B line 6)",
+        "default": 0,
+        "assumption": "No lifetime gifts on which gift tax was paid or payable"
+      }
+    },
+    "steps": [
+      {
+        "name": "estate_item11",
+        "expr": "estate_sch_a + estate_sch_b + estate_sch_c + estate_sch_d + estate_sch_e + estate_sch_f + estate_sch_g + estate_sch_h + estate_sch_i + estate_item10",
+        "line": "Recapitulation item 11 (total gross estate)",
+        "authority": [
+          "f706-2024",
+          "f706-2025",
+          "f706-2026"
+        ]
+      },
+      {
+        "name": "estate_line1",
+        "expr": "estate_item11 - estate_easement_exclusion",
+        "line": "Recapitulation items 12-13; Part II line 1",
+        "authority": [
+          "f706-2024",
+          "f706-2025",
+          "f706-2026"
+        ]
+      },
+      {
+        "name": "estate_item17",
+        "expr": "estate_sch_j + estate_debts + estate_mortgages",
+        "line": "Recapitulation items 14-17",
+        "authority": [
+          "f706-2024",
+          "f706-2025",
+          "f706-2026"
+        ]
+      },
+      {
+        "name": "estate_item18",
+        "expr": "estate_item17 if estate_claims_covered or estate_item17 <= 0 else (estate_item17 if estate_item17 <= estate_property_subject_to_claims else min(estate_item17, max(estate_property_subject_to_claims, estate_claims_paid)))",
+        "line": "Recapitulation item 18",
+        "authority": [
+          "f706-2024",
+          "f706-2025",
+          "f706-2026",
+          "i706-2024",
+          "i706-2025",
+          "i706-2026"
+        ]
+      },
+      {
+        "name": "estate_line2",
+        "expr": "estate_item18 + estate_losses + estate_other_expenses + estate_marital + estate_charitable + estate_item23",
+        "line": "Recapitulation items 19-24; Part II line 2",
+        "authority": [
+          "f706-2024",
+          "f706-2025",
+          "f706-2026"
+        ]
+      },
+      {
+        "name": "estate_line3c",
+        "expr": "estate_line1 - estate_line2 - estate_state_death_tax",
+        "line": "Part II lines 3a-3c (taxable estate)",
+        "authority": [
+          "f706-2024",
+          "f706-2025",
+          "f706-2026"
+        ]
+      },
+      {
+        "name": "estate_line5",
+        "expr": "estate_line3c + estate_adjusted_taxable_gifts",
+        "line": "Part II lines 4-5",
+        "authority": [
+          "f706-2024",
+          "f706-2025",
+          "f706-2026"
+        ]
+      },
+      {
+        "name": "estate_line6",
+        "expr": "round_cents(bracket_tax(estate_line5, estate_rate_schedule))",
+        "line": "Part II line 6 (Table A)",
+        "authority": [
+          "f706-2024",
+          "f706-2025",
+          "f706-2026",
+          "i706-2024",
+          "i706-2025",
+          "i706-2026"
+        ]
+      },
+      {
+        "name": "estate_line8",
+        "expr": "estate_line6 - (estate_gift_tax_payable if estate_adjusted_taxable_gifts > 0 else 0)",
+        "line": "Part II lines 7-8 (gross estate tax)",
+        "authority": [
+          "f706-2024",
+          "f706-2025",
+          "f706-2026"
+        ]
+      },
+      {
+        "name": "estate_line9d",
+        "expr": "estate_basic_exclusion + estate_dsue_received + estate_restored_exclusion",
+        "line": "Part II lines 9a-9d (applicable exclusion amount)",
+        "authority": [
+          "f706-2024",
+          "f706-2025",
+          "f706-2026",
+          "i706-2024",
+          "i706-2025",
+          "i706-2026"
+        ]
+      },
+      {
+        "name": "estate_line9e",
+        "expr": "round_cents(bracket_tax(estate_line9d, estate_rate_schedule))",
+        "line": "Part II line 9e (applicable credit amount)",
+        "authority": [
+          "f706-2024",
+          "f706-2025",
+          "f706-2026",
+          "i706-2024",
+          "i706-2025",
+          "i706-2026"
+        ]
+      },
+      {
+        "name": "estate_line11",
+        "expr": "unsupported('Form 706 line 10 may not be more than $6,000') if estate_credit_adjustment > 6000 else estate_line9e - estate_credit_adjustment",
+        "line": "Part II lines 10-11",
+        "authority": [
+          "f706-2024",
+          "f706-2025",
+          "f706-2026"
+        ]
+      },
+      {
+        "name": "estate_line12",
+        "expr": "max(0, estate_line8 - estate_line11)",
+        "line": "Part II line 12",
+        "authority": [
+          "f706-2024",
+          "f706-2025",
+          "f706-2026"
+        ]
+      },
+      {
+        "name": "estate_net_tax",
+        "expr": "max(0, estate_line12 - (estate_foreign_death_tax_credit + estate_prior_transfer_credit + estate_pre1977_gift_tax_credit + estate_canadian_marital_credit))",
+        "line": "Part II net estate tax (2019 revision lines 13-16; 2025 revision lines 13-18)",
+        "authority": [
+          "f706-2024",
+          "f706-2025",
+          "f706-2026"
+        ]
+      },
+      {
+        "name": "estate_total_transfer_taxes",
+        "expr": "estate_net_tax + estate_gst_tax",
+        "line": "Part II total transfer taxes (2019 revision line 18; 2025 revision line 20)",
+        "authority": [
+          "f706-2024",
+          "f706-2025",
+          "f706-2026"
+        ]
+      },
+      {
+        "name": "estate_balance_due",
+        "expr": "max(0, estate_total_transfer_taxes - estate_prior_payments)",
+        "line": "Part II balance due (2019 revision line 20; 2025 revision line 22)",
+        "authority": [
+          "f706-2024",
+          "f706-2025",
+          "f706-2026"
+        ]
+      },
+      {
+        "name": "estate_overpayment",
+        "expr": "max(0, estate_prior_payments - estate_total_transfer_taxes)",
+        "line": "Part II overpayment (2019 revision line 20; 2025 revision line 23a)",
+        "authority": [
+          "f706-2024",
+          "f706-2025",
+          "f706-2026"
+        ]
+      },
+      {
+        "name": "estate_filing_required",
+        "expr": "estate_item11 + estate_adjusted_taxable_gifts + estate_specific_exemption > estate_basic_exclusion or estate_surviving_spouse",
+        "line": "Which Estates Must File (or a portability election)",
+        "authority": [
+          "i706-2024",
+          "i706-2025",
+          "i706-2026"
+        ]
+      },
+      {
+        "name": "estate_dsue_portable",
+        "expr": "0 if not estate_surviving_spouse else min(max(0, estate_line9d + estate_gifts_tax_paid_value - max(0, estate_credit_adjustment / 0.40) - estate_line5), estate_basic_exclusion)",
+        "line": "Part VI Section C (DSUE amount portable to the surviving spouse)",
+        "authority": [
+          "f706-2024",
+          "f706-2025",
+          "f706-2026",
+          "i706-2024",
+          "i706-2025",
+          "i706-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "estate_item11",
+      "estate_line1",
+      "estate_line2",
+      "estate_line3c",
+      "estate_line5",
+      "estate_line6",
+      "estate_line8",
+      "estate_line9d",
+      "estate_line9e",
+      "estate_line12",
+      "estate_net_tax",
+      "estate_total_transfer_taxes",
+      "estate_balance_due",
+      "estate_overpayment",
+      "estate_filing_required",
+      "estate_dsue_portable"
+    ]
+  },
+  {
+    "id": "fed.estate.guard.other",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Form 706 items IronTax does not figure",
+    "authorities": [
+      "i706-2024",
+      "i706-2025",
+      "i706-2026"
+    ],
+    "inputs": {
+      "estate_other_situation": {
+        "type": "bool",
+        "default": false,
+        "assumption": "A U.S. citizen or resident decedent with no generation-skipping transfers, special-use valuation, QTIP election or qualified domestic trust",
+        "description": "Any of: generation-skipping transfers (Schedule R), special-use valuation (section 2032A), a QTIP election or a qualified domestic trust, a decedent who was neither a U.S. citizen nor a resident (Form 706-NA), or the computation of a schedule's total (each total is stated)"
+      }
+    },
+    "condition": "estate_other_situation",
+    "provision": "Form 706 Schedule R (GST), section 2032A, QTIP and QDOT elections, Form 706-NA",
+    "message": "Generation-skipping transfers, special-use valuation, QTIP and QDOT elections and nonresident decedents are not figured.",
+    "todo": "13.23",
+    "affects": [
+      "estate_total_transfer_taxes",
+      "estate_dsue_portable"
+    ]
+  }
+]

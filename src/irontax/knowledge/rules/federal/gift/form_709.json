@@ -1,0 +1,589 @@
+[
+  {
+    "id": "fed.gift.donee",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Annual exclusion and charitable deduction for one donee (Form 709 Schedule A)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "i709-2024",
+      "i709-2025",
+      "i709-2026"
+    ],
+    "forms": [
+      "Form 709 Schedule A Part 4 lines 2 and 7"
+    ],
+    "notes": "A case's `gifts` list is totaled by donee (irontax.gifts) and this rule runs once per donee on the donor's share (half of each gift when gift splitting is elected). Gifts of present interests to a donee are excluded up to the annual exclusion; a spouse who is not a U.S. citizen has the larger exclusion. A gift to charity is deducted after its exclusion.",
+    "params": {
+      "annual_exclusion": {
+        "authority": [
+          "i709-2024",
+          "i709-2025",
+          "i709-2026"
+        ],
+        "by_year": {
+          "2024": 18000,
+          "2025": 19000,
+          "2026": 19000
+        }
+      },
+      "noncitizen_spouse_exclusion": {
+        "authority": [
+          "i709-2024",
+          "i709-2025",
+          "i709-2026"
+        ],
+        "by_year": {
+          "2024": 185000,
+          "2025": 190000,
+          "2026": 194000
+        }
+      }
+    },
+    "inputs": {
+      "gd_present": {
+        "type": "money",
+        "description": "The donor's gifts of present interests to the donee in the year (the donor's half of split gifts)"
+      },
+      "gd_total": {
+        "type": "money",
+        "description": "All of the donor's gifts to the donee in the year (the donor's half of split gifts)"
+      },
+      "gd_kind": {
+        "type": "enum",
+        "values": [
+          "individual",
+          "charity",
+          "noncitizen_spouse"
+        ],
+        "description": "The donee: an individual (or trust), a charity, or the donor's spouse who is not a U.S. citizen"
+      }
+    },
+    "steps": [
+      {
+        "name": "gd_exclusion",
+        "expr": "min(gd_present, noncitizen_spouse_exclusion if gd_kind == 'noncitizen_spouse' else annual_exclusion)",
+        "line": "Schedule A Part 4 line 2 (the donee's annual exclusion)",
+        "authority": [
+          "i709-2024",
+          "i709-2025",
+          "i709-2026"
+        ]
+      },
+      {
+        "name": "gd_charitable",
+        "expr": "gd_total - gd_exclusion if gd_kind == 'charity' else 0",
+        "line": "Schedule A Part 4 line 7 (charitable deduction, less exclusions)",
+        "authority": [
+          "i709-2024",
+          "i709-2025",
+          "i709-2026",
+          "f709-2024",
+          "f709-2025",
+          "f709-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "gd_exclusion",
+      "gd_charitable"
+    ]
+  },
+  {
+    "id": "fed.gift.form_709",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "United States gift tax (Form 709 Schedule A Part 4 and Part II)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f709-2024",
+      "f709-2025",
+      "f709-2026",
+      "i709-2024",
+      "i709-2025",
+      "i709-2026"
+    ],
+    "forms": [
+      "Form 709 Part II",
+      "Form 709 Schedule A Part 4",
+      "Form 709 Schedule C lines 1-5"
+    ],
+    "notes": "Schedule A Part 4 lines 1, 2 and 7 come from the case's `gifts` (irontax.gifts) or are stated. Gifts outright to a U.S. citizen spouse are not entered on Schedule A. The tax and the applicable credit use the Table for Computing Gift Tax. Schedule B (prior periods) is stated: line 3 and line 1 column (c), the prior credit as recalculated by the instructions' worksheet. Generation-skipping transfers (Schedule D) are guarded by fed.gift.guard.other.",
+    "params": {
+      "gift_rate_schedule": {
+        "authority": [
+          "i709-2024",
+          "i709-2025",
+          "i709-2026"
+        ],
+        "by_year": {
+          "2024": [
+            {
+              "over": 0,
+              "rate": 0.18
+            },
+            {
+              "over": 10000,
+              "rate": 0.2
+            },
+            {
+              "over": 20000,
+              "rate": 0.22
+            },
+            {
+              "over": 40000,
+              "rate": 0.24
+            },
+            {
+              "over": 60000,
+              "rate": 0.26
+            },
+            {
+              "over": 80000,
+              "rate": 0.28
+            },
+            {
+              "over": 100000,
+              "rate": 0.3
+            },
+            {
+              "over": 150000,
+              "rate": 0.32
+            },
+            {
+              "over": 250000,
+              "rate": 0.34
+            },
+            {
+              "over": 500000,
+              "rate": 0.37
+            },
+            {
+              "over": 750000,
+              "rate": 0.39
+            },
+            {
+              "over": 1000000,
+              "rate": 0.4
+            }
+          ],
+          "2025": [
+            {
+              "over": 0,
+              "rate": 0.18
+            },
+            {
+              "over": 10000,
+              "rate": 0.2
+            },
+            {
+              "over": 20000,
+              "rate": 0.22
+            },
+            {
+              "over": 40000,
+              "rate": 0.24
+            },
+            {
+              "over": 60000,
+              "rate": 0.26
+            },
+            {
+              "over": 80000,
+              "rate": 0.28
+            },
+            {
+              "over": 100000,
+              "rate": 0.3
+            },
+            {
+              "over": 150000,
+              "rate": 0.32
+            },
+            {
+              "over": 250000,
+              "rate": 0.34
+            },
+            {
+              "over": 500000,
+              "rate": 0.37
+            },
+            {
+              "over": 750000,
+              "rate": 0.39
+            },
+            {
+              "over": 1000000,
+              "rate": 0.4
+            }
+          ],
+          "2026": [
+            {
+              "over": 0,
+              "rate": 0.18
+            },
+            {
+              "over": 10000,
+              "rate": 0.2
+            },
+            {
+              "over": 20000,
+              "rate": 0.22
+            },
+            {
+              "over": 40000,
+              "rate": 0.24
+            },
+            {
+              "over": 60000,
+              "rate": 0.26
+            },
+            {
+              "over": 80000,
+              "rate": 0.28
+            },
+            {
+              "over": 100000,
+              "rate": 0.3
+            },
+            {
+              "over": 150000,
+              "rate": 0.32
+            },
+            {
+              "over": 250000,
+              "rate": 0.34
+            },
+            {
+              "over": 500000,
+              "rate": 0.37
+            },
+            {
+              "over": 750000,
+              "rate": 0.39
+            },
+            {
+              "over": 1000000,
+              "rate": 0.4
+            }
+          ]
+        }
+      },
+      "gift_basic_exclusion": {
+        "authority": [
+          "i709-2024",
+          "i709-2025",
+          "i709-2026"
+        ],
+        "by_year": {
+          "2024": 13610000,
+          "2025": 13990000,
+          "2026": 15000000
+        }
+      }
+    },
+    "inputs": {
+      "gift_sch_a_line1": {
+        "type": "money",
+        "description": "Schedule A Part 4 line 1: total value of the donor's gifts (the donor's half of split gifts)"
+      },
+      "gift_sch_a_line2": {
+        "type": "money",
+        "description": "Schedule A Part 4 line 2: total annual exclusions"
+      },
+      "gift_marital_gifts": {
+        "type": "money",
+        "description": "Schedule A Part 4 line 4: gifts to a U.S. citizen spouse listed on Schedule A for which a marital deduction is claimed",
+        "default": 0,
+        "assumption": "No gifts to a U.S. citizen spouse are listed on Schedule A"
+      },
+      "gift_marital_exclusions": {
+        "type": "money",
+        "description": "Schedule A Part 4 line 5: exclusions attributable to the line 4 gifts",
+        "default": 0,
+        "assumption": "No gifts to a U.S. citizen spouse are listed on Schedule A"
+      },
+      "gift_charitable": {
+        "type": "money",
+        "description": "Schedule A Part 4 line 7: charitable deduction, less exclusions",
+        "default": 0,
+        "assumption": "No gifts to charity"
+      },
+      "gift_gst_tax": {
+        "type": "money",
+        "description": "Generation-skipping transfer tax from Schedule D Part 3 (Schedule A line 10 and Part II line 16)",
+        "default": 0,
+        "assumption": "No generation-skipping transfers"
+      },
+      "gift_prior_taxable_gifts": {
+        "type": "money",
+        "description": "Schedule B line 3: taxable gifts for prior periods",
+        "default": 0,
+        "assumption": "No taxable gifts in earlier periods"
+      },
+      "gift_prior_credit": {
+        "type": "money",
+        "description": "Schedule B line 1 column (c): the applicable credit allowable for prior periods, as recalculated by the Worksheet for Schedule B, Column (c)"
+      },
+      "gift_dsue": {
+        "type": "money",
+        "description": "Schedule C line 2: DSUE amount applied from deceased spouses",
+        "default": 0,
+        "assumption": "No DSUE amount from a predeceased spouse"
+      },
+      "gift_restored_exclusion": {
+        "type": "money",
+        "description": "Schedule C line 3: Restored Exclusion Amount",
+        "default": 0,
+        "assumption": "No Restored Exclusion Amount"
+      },
+      "gift_specific_exemption": {
+        "type": "money",
+        "description": "The specific exemption allowed for gifts made after September 8, 1976, and before January 1, 1977",
+        "default": 0,
+        "assumption": "No specific exemption used for gifts made after September 8, 1976, and before January 1, 1977"
+      },
+      "gift_foreign_credit": {
+        "type": "money",
+        "description": "Part II line 13: credit for foreign gift taxes",
+        "default": 0,
+        "assumption": "No foreign gift taxes"
+      },
+      "gift_prepaid": {
+        "type": "money",
+        "description": "Part II line 18: gift and GST taxes prepaid with an extension of time to file",
+        "default": 0,
+        "assumption": "No gift tax prepaid with an extension"
+      }
+    },
+    "steps": [
+      {
+        "name": "gift_a_line3",
+        "expr": "gift_sch_a_line1 - gift_sch_a_line2",
+        "line": "Schedule A Part 4 line 3",
+        "authority": [
+          "f709-2024",
+          "f709-2025",
+          "f709-2026"
+        ]
+      },
+      {
+        "name": "gift_a_line9",
+        "expr": "gift_a_line3 - ((gift_marital_gifts - gift_marital_exclusions) + gift_charitable)",
+        "line": "Schedule A Part 4 lines 4-9",
+        "authority": [
+          "f709-2024",
+          "f709-2025",
+          "f709-2026"
+        ]
+      },
+      {
+        "name": "gift_line1",
+        "expr": "gift_a_line9 + gift_gst_tax",
+        "line": "Schedule A Part 4 line 11; Part II line 1",
+        "authority": [
+          "f709-2024",
+          "f709-2025",
+          "f709-2026"
+        ]
+      },
+      {
+        "name": "gift_line3",
+        "expr": "gift_line1 + gift_prior_taxable_gifts",
+        "line": "Part II lines 2-3",
+        "authority": [
+          "f709-2024",
+          "f709-2025",
+          "f709-2026"
+        ]
+      },
+      {
+        "name": "gift_line4",
+        "expr": "round_cents(bracket_tax(gift_line3, gift_rate_schedule))",
+        "line": "Part II line 4",
+        "authority": [
+          "f709-2024",
+          "f709-2025",
+          "f709-2026",
+          "i709-2024",
+          "i709-2025",
+          "i709-2026"
+        ]
+      },
+      {
+        "name": "gift_line5",
+        "expr": "round_cents(bracket_tax(gift_prior_taxable_gifts, gift_rate_schedule))",
+        "line": "Part II line 5",
+        "authority": [
+          "f709-2024",
+          "f709-2025",
+          "f709-2026",
+          "i709-2024",
+          "i709-2025",
+          "i709-2026"
+        ]
+      },
+      {
+        "name": "gift_line6",
+        "expr": "gift_line4 - gift_line5",
+        "line": "Part II line 6",
+        "authority": [
+          "f709-2024",
+          "f709-2025",
+          "f709-2026"
+        ]
+      },
+      {
+        "name": "gift_line7",
+        "expr": "round_cents(bracket_tax(gift_basic_exclusion + gift_dsue + gift_restored_exclusion, gift_rate_schedule))",
+        "line": "Part II line 7 (Schedule C lines 1-5)",
+        "authority": [
+          "f709-2024",
+          "f709-2025",
+          "f709-2026",
+          "i709-2024",
+          "i709-2025",
+          "i709-2026"
+        ]
+      },
+      {
+        "name": "gift_line9",
+        "expr": "max(0, gift_line7 - (gift_prior_credit if gift_prior_taxable_gifts > 0 else 0))",
+        "line": "Part II lines 8-9",
+        "authority": [
+          "f709-2024",
+          "f709-2025",
+          "f709-2026"
+        ]
+      },
+      {
+        "name": "gift_line11",
+        "expr": "max(0, gift_line9 - round_cents(gift_specific_exemption * 0.20))",
+        "line": "Part II lines 10-11",
+        "authority": [
+          "f709-2024",
+          "f709-2025",
+          "f709-2026",
+          "i709-2024",
+          "i709-2025",
+          "i709-2026"
+        ]
+      },
+      {
+        "name": "gift_line12",
+        "expr": "min(gift_line6, gift_line11)",
+        "line": "Part II line 12 (applicable credit)",
+        "authority": [
+          "f709-2024",
+          "f709-2025",
+          "f709-2026"
+        ]
+      },
+      {
+        "name": "gift_credit_remaining",
+        "expr": "gift_line11 - gift_line12",
+        "line": "Applicable credit left for later gifts or the estate (Part II line 11 less line 12)",
+        "authority": [
+          "f709-2024",
+          "f709-2025",
+          "f709-2026"
+        ]
+      },
+      {
+        "name": "gift_line15",
+        "expr": "max(0, gift_line6 - (gift_line12 + gift_foreign_credit))",
+        "line": "Part II lines 13-15",
+        "authority": [
+          "f709-2024",
+          "f709-2025",
+          "f709-2026"
+        ]
+      },
+      {
+        "name": "gift_line17",
+        "expr": "gift_line15 + gift_gst_tax",
+        "line": "Part II lines 16-17",
+        "authority": [
+          "f709-2024",
+          "f709-2025",
+          "f709-2026"
+        ]
+      },
+      {
+        "name": "gift_line19",
+        "expr": "max(0, gift_line17 - gift_prepaid)",
+        "line": "Part II line 19 (tax due)",
+        "authority": [
+          "f709-2024",
+          "f709-2025",
+          "f709-2026"
+        ]
+      },
+      {
+        "name": "gift_line20a",
+        "expr": "max(0, gift_prepaid - gift_line17)",
+        "line": "Part II line 20a (overpayment)",
+        "authority": [
+          "f709-2024",
+          "f709-2025",
+          "f709-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "gift_line1",
+      "gift_line3",
+      "gift_line4",
+      "gift_line6",
+      "gift_line7",
+      "gift_line12",
+      "gift_credit_remaining",
+      "gift_line15",
+      "gift_line17",
+      "gift_line19",
+      "gift_line20a"
+    ]
+  },
+  {
+    "id": "fed.gift.guard.other",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Form 709 items IronTax does not figure",
+    "authorities": [
+      "i709-2024",
+      "i709-2025",
+      "i709-2026"
+    ],
+    "inputs": {
+      "gift_other_situation": {
+        "type": "bool",
+        "default": false,
+        "assumption": "A U.S. citizen or resident donor with no generation-skipping transfers, QTIP elections, section 529 5-year elections or sections 2701-2702 valuations",
+        "description": "Any of: generation-skipping transfers (Schedule A Part 2 or 3, Schedule D), a nonresident donor who is not a U.S. citizen, terminable interests given to a spouse (QTIP elections), the 5-year election for contributions to a qualified tuition program, or valuation under sections 2701 or 2702"
+      }
+    },
+    "condition": "gift_other_situation",
+    "provision": "Form 709 Schedule D (GST), Schedule A Parts 2-3, QTIP and section 529(c)(2)(B) elections, nonresident donors",
+    "message": "Generation-skipping transfers, QTIP and section 529 elections, nonresident donors and sections 2701-2702 valuations are not figured.",
+    "todo": "13.23",
+    "affects": [
+      "gift_line17"
+    ]
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "return": "709",
+  "issues": [
+    {
+      "id": "fed.gift.form_709",
+      "title": "United States gift tax return (Form 709)",
+      "trigger": "true",
+      "targets": [
+        "gift_line1",
+        "gift_line3",
+        "gift_line4",
+        "gift_line6",
+        "gift_line7",
+        "gift_line12",
+        "gift_credit_remaining",
+        "gift_line15",
+        "gift_line17",
+        "gift_line19",
+        "gift_line20a"
+      ],
+      "keywords": [
+        "709",
+        "gift tax",
+        "annual exclusion",
+        "gift splitting"
+      ]
+    }
+  ],
+  "conflicts": []
+}
