@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.excise.form_720",
-    "version": "1.7.0",
+    "version": "1.8.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Form 720 quarterly federal excise tax return: common abstracts and Part III",
@@ -29,7 +29,7 @@
       "Form 720 Part II (IRS Nos. 41, 42, 114, 133, 140)",
       "Form 720 Part III lines 3-11"
     ],
-    "notes": "A tax year's Form 720 is the revision in use for that year's returns (2024: Rev. September 2024; 2025: Rev. December 2025; 2026: Rev. June 2026). The abstracts figured are the common ones whose tax is a stated rate times a base, the air transportation taxes (IRS No. 26: 7.5% plus the calendar year's domestic segment tax; No. 27: the calendar year's international and Alaska or Hawaii rates; No. 28: 6.25%) fishing rods and poles (No. 110: 10%, at most $10 an article), the other fuels printed with a rate (Nos. 104, 105, 107, 119, 35, 69, 77, 111, 13, 14, 112, 118 and 120-124, with LPG and CNG in gasoline gallon equivalents and LNG in diesel gallon equivalents; No. 79, other fuels, is stated), obligations not in registered form (No. 31), foreign insurance premiums (No. 30), coal (Nos. 36-39), taxable tires by the pounds of load capacity over 3,500 (Nos. 108, 109, 113), vaccines (No. 97), remittance transfers (No. 155, after 2025), bows (No. 44), arrow shafts (No. 106) and inland waterways fuel (Nos. 64 and 125); every other abstract is entered as its tax on ex_other_part1 or ex_other_part2. IRS Nos. 53, 18, 16 and 21 are Form 6627 lines 5-8 (fed.excise.form_6627_petroleum) and IRS Nos. 54, 98, 19 and 20 are Form 6627 Parts II and IV-VI, figured from the case's chemicals, odcs, odc_products and odc_floor_stocks (irontax.form6627) or stated. IRS No. 40 is Form 6197 line 13, figured from the case's automobiles (fed.excise.gas_guzzler) or stated. Schedule A (the semimonthly liability), Schedule C claims, Schedule T and Form 6627 Part III (imported chemical substances) are not figured: their amounts are stated (TODO 13.29). IRS No. 150 is Form 7208 line 11 (fed.excise.form_7208).",
+    "notes": "A tax year's Form 720 is the revision in use for that year's returns (2024: Rev. September 2024; 2025: Rev. December 2025; 2026: Rev. June 2026). The abstracts figured are the common ones whose tax is a stated rate times a base, the air transportation taxes (IRS No. 26: 7.5% plus the calendar year's domestic segment tax; No. 27: the calendar year's international and Alaska or Hawaii rates; No. 28: 6.25%) fishing rods and poles (No. 110: 10%, at most $10 an article), the other fuels printed with a rate (Nos. 104, 105, 107, 119, 35, 69, 77, 111, 13, 14, 112, 118 and 120-124, with LPG and CNG in gasoline gallon equivalents and LNG in diesel gallon equivalents; No. 79, other fuels, at the rate in its table for each fuel), obligations not in registered form (No. 31), foreign insurance premiums (No. 30), coal (Nos. 36-39), taxable tires by the pounds of load capacity over 3,500 (Nos. 108, 109, 113), vaccines (No. 97), remittance transfers (No. 155, after 2025), bows (No. 44), arrow shafts (No. 106) and inland waterways fuel (Nos. 64 and 125); every other abstract is entered as its tax on ex_other_part1 or ex_other_part2. IRS Nos. 53, 18, 16 and 21 are Form 6627 lines 5-8 (fed.excise.form_6627_petroleum) and IRS Nos. 54, 98, 19 and 20 are Form 6627 Parts II and IV-VI, figured from the case's chemicals, odcs, odc_products and odc_floor_stocks (irontax.form6627) or stated. IRS No. 40 is Form 6197 line 13, figured from the case's automobiles (fed.excise.gas_guzzler) or stated. Schedule A (the semimonthly liability), Schedule C claims, Schedule T and Form 6627 Part III (imported chemical substances) are not figured: their amounts are stated (TODO 13.29). IRS No. 150 is Form 7208 line 11 (fed.excise.form_7208). IRS No. 51 is second generation biofuel at $1.01 a gallon and IRS No. 117 biodiesel, agri-biodiesel and renewable diesel at $1.00 a gallon plus $.10 for agri-biodiesel that had the small agri-biodiesel producer credit (2024-2025; for 2026 the instructions give only the rate used to figure the credit, so it is refused).",
     "params": {
       "ex_rates": {
         "authority": [
@@ -88,7 +88,19 @@
               "122": 0.244,
               "123": 0.244,
               "124": 0.243
-            }
+            },
+            "fuel79": {
+              "ethanol_coal": 0.184,
+              "methanol_coal": 0.184,
+              "ethanol_gas": 0.114,
+              "methanol_gas": 0.0925,
+              "b100": 0.244,
+              "biomass_gas": 0.184,
+              "other": 0.184
+            },
+            "biofuel_recapture": 1.01,
+            "biodiesel_recapture": 1.0,
+            "agri_small_producer_recapture": 0.1
           },
           "2025": {
             "communications": 0.03,
@@ -140,7 +152,19 @@
               "122": 0.244,
               "123": 0.244,
               "124": 0.243
-            }
+            },
+            "fuel79": {
+              "ethanol_coal": 0.184,
+              "methanol_coal": 0.184,
+              "ethanol_gas": 0.114,
+              "methanol_gas": 0.0925,
+              "b100": 0.244,
+              "biomass_gas": 0.184,
+              "other": 0.184
+            },
+            "biofuel_recapture": 1.01,
+            "biodiesel_recapture": 1.0,
+            "agri_small_producer_recapture": 0.1
           },
           "2026": {
             "communications": 0.03,
@@ -192,7 +216,19 @@
               "122": 0.244,
               "123": 0.244,
               "124": 0.243
-            }
+            },
+            "fuel79": {
+              "ethanol_coal": 0.184,
+              "methanol_coal": 0.184,
+              "ethanol_gas": 0.114,
+              "methanol_gas": 0.0925,
+              "b100": 0.244,
+              "biomass_gas": 0.184,
+              "other": 0.184
+            },
+            "biofuel_recapture": 1.01,
+            "biodiesel_recapture": 0,
+            "agri_small_producer_recapture": 0
           }
         }
       },
@@ -483,6 +519,48 @@
         "assumption": "No gas guzzler tax",
         "description": "IRS No. 40: gas guzzler tax (Form 6197 line 13; irontax.form6197 figures it from the case's automobiles)"
       },
+      "ex_fuel79_ethanol_coal": {
+        "type": "number",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 79: gallons of ethanol produced from coal (qualified) delivered into the fuel supply tank of a motor vehicle or motorboat"
+      },
+      "ex_fuel79_methanol_coal": {
+        "type": "number",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 79: gallons of methanol produced from coal (qualified) delivered into the fuel supply tank of a motor vehicle or motorboat"
+      },
+      "ex_fuel79_ethanol_gas": {
+        "type": "number",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 79: gallons of ethanol produced from natural gas (partially exempt) delivered into the fuel supply tank of a motor vehicle or motorboat"
+      },
+      "ex_fuel79_methanol_gas": {
+        "type": "number",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 79: gallons of methanol produced from natural gas (partially exempt) delivered into the fuel supply tank of a motor vehicle or motorboat"
+      },
+      "ex_fuel79_b100": {
+        "type": "number",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 79: gallons of B-100 (100% biodiesel) delivered into the fuel supply tank of a motor vehicle or motorboat"
+      },
+      "ex_fuel79_biomass_gas": {
+        "type": "number",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 79: gallons of liquefied gas derived from biomass delivered into the fuel supply tank of a motor vehicle or motorboat"
+      },
+      "ex_fuel79_other": {
+        "type": "number",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 79: gallons of other fuels not shown in the IRS No. 79 table delivered into the fuel supply tank of a motor vehicle or motorboat"
+      },
       "ex_other_part1": {
         "type": "money",
         "default": 0,
@@ -566,6 +644,24 @@
         "default": 0,
         "assumption": "No PCOR fee for the later period",
         "description": "IRS No. 133 lines (b) and (d): average number of lives covered whose policy or plan year ends in the later period on the form"
+      },
+      "ex_biofuel_recapture_gallons": {
+        "type": "number",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 51: gallons of second generation biofuel on which the credit was claimed and not used for a qualified purpose"
+      },
+      "ex_biodiesel_recapture_gallons": {
+        "type": "number",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 117: gallons of biodiesel, agri-biodiesel or renewable diesel sold as, but not used as, fuel (recapture of the credit)"
+      },
+      "ex_agri_small_producer_gallons": {
+        "type": "number",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 117: of those gallons, agri-biodiesel that benefited from the small agri-biodiesel producer credit (the additional $.10)"
       },
       "ex_other_part2": {
         "type": "money",
@@ -762,8 +858,21 @@
         ]
       },
       {
+        "name": "ex_tax_79",
+        "expr": "round_cents(ex_fuel79_ethanol_coal * ex_rates['fuel79']['ethanol_coal']) + round_cents(ex_fuel79_methanol_coal * ex_rates['fuel79']['methanol_coal']) + round_cents(ex_fuel79_ethanol_gas * ex_rates['fuel79']['ethanol_gas']) + round_cents(ex_fuel79_methanol_gas * ex_rates['fuel79']['methanol_gas']) + round_cents(ex_fuel79_b100 * ex_rates['fuel79']['b100']) + round_cents(ex_fuel79_biomass_gas * ex_rates['fuel79']['biomass_gas']) + round_cents(ex_fuel79_other * ex_rates['fuel79']['other'])",
+        "line": "IRS No. 79: other fuels at the table rate for each fuel",
+        "authority": [
+          "f720-2024",
+          "f720-2025",
+          "f720-2026",
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
         "name": "ex_line1",
-        "expr": "env_line5 + env_line6 + env_line7 + env_line8 + ex_chemical_tax + ex_odc_tax + ex_odc_products_tax + ex_tax_22 + ex_tax_26 + ex_tax_28 + ex_tax_27 + ex_tax_29 + ex_tax_33 + ex_tax_60 + ex_tax_62 + ex_gas_guzzler_tax + ex_tax_fuels + ex_tax_31 + ex_tax_30 + ex_tax_coal + ex_tax_tires + ex_tax_97 + ex_tax_155 + ex_other_part1",
+        "expr": "env_line5 + env_line6 + env_line7 + env_line8 + ex_chemical_tax + ex_odc_tax + ex_odc_products_tax + ex_tax_22 + ex_tax_26 + ex_tax_28 + ex_tax_27 + ex_tax_29 + ex_tax_33 + ex_tax_60 + ex_tax_62 + ex_gas_guzzler_tax + ex_tax_fuels + ex_tax_31 + ex_tax_30 + ex_tax_coal + ex_tax_tires + ex_tax_97 + ex_tax_155 + ex_tax_79 + ex_other_part1",
         "line": "Part I line 1: total",
         "authority": [
           "f6197-2024",
@@ -881,8 +990,34 @@
         ]
       },
       {
+        "name": "ex_tax_51",
+        "expr": "round_cents(ex_biofuel_recapture_gallons * ex_rates['biofuel_recapture'])",
+        "line": "IRS No. 51: $1.01 a gallon of second generation biofuel",
+        "authority": [
+          "f720-2024",
+          "f720-2025",
+          "f720-2026",
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
+        "name": "ex_tax_117",
+        "expr": "unsupported('the IRS No. 117 rate for 2026 is the rate used to figure the credit, which the 2026 instructions do not state: enter the tax on ex_other_part2 (TODO 13.29)') if ex_biodiesel_recapture_gallons > 0 and ex_rates['biodiesel_recapture'] == 0 else unsupported('agri-biodiesel gallons are part of the IRS No. 117 gallons') if ex_agri_small_producer_gallons > ex_biodiesel_recapture_gallons else round_cents(ex_biodiesel_recapture_gallons * ex_rates['biodiesel_recapture']) + round_cents(ex_agri_small_producer_gallons * ex_rates['agri_small_producer_recapture'])",
+        "line": "IRS No. 117: $1.00 a gallon of biodiesel, agri-biodiesel and renewable diesel, plus $.10 for small agri-biodiesel producer gallons (2024-2025)",
+        "authority": [
+          "f720-2024",
+          "f720-2025",
+          "f720-2026",
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
         "name": "ex_line2",
-        "expr": "ex_tax_41 + ex_tax_110 + ex_tax_42 + ex_tax_114 + ex_tax_140 + ex_tax_133 + ex_tax_44 + ex_tax_106 + ex_tax_64 + ex_odc_floor_tax + ex_tax_150 + ex_other_part2",
+        "expr": "ex_tax_41 + ex_tax_110 + ex_tax_42 + ex_tax_114 + ex_tax_140 + ex_tax_133 + ex_tax_44 + ex_tax_106 + ex_tax_64 + ex_odc_floor_tax + ex_tax_51 + ex_tax_117 + ex_tax_150 + ex_other_part2",
         "line": "Part II line 2: total",
         "authority": [
           "f720-2024",
@@ -957,6 +1092,7 @@
       "ex_tax_tires",
       "ex_tax_97",
       "ex_tax_155",
+      "ex_tax_79",
       "ex_line1",
       "ex_tax_41",
       "ex_tax_110",
@@ -968,6 +1104,8 @@
       "ex_tax_106",
       "ex_tax_64",
       "ex_tax_150",
+      "ex_tax_51",
+      "ex_tax_117",
       "ex_line2",
       "ex_line3",
       "ex_line8",

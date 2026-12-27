@@ -4010,7 +4010,7 @@
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
     "source_id": "irs-i720-2026-06",
-    "locator": "IRS Nos. 22, 26-31, 33, 36-42, 44, 60, 62, 64, 97, 106, 108-110, 113, 114, 125, 133, 140, 155",
+    "locator": "IRS Nos. 22, 26-31, 33, 36-42, 44, 60, 62, 64, 97, 106, 108-110, 113, 114, 125, 133, 140, 155, 51, 79, 117",
     "verification": "verified",
     "excerpts": [
       "Communications Services (IRS No. 22) The tax is 3% of amounts paid for local telephone service and teletypewriter exchange service.",
@@ -4058,7 +4058,14 @@
       "LNG, taxed at $.243 per DGE, has a DGE of 6.06 pounds or 1.71 gallons of LNG.",
       "CNG, taxed at $.183 per GGE, has a GGE of 5.66 pounds or 123.57 cubic feet of CNG.",
       "Example. 10,000 gallons of LNG ÷ 1.71 = 5,848 DGE x $.243 = $1,421.06 tax.",
-      "Also, a surtax of $.141 per gallon applies on fuel used in an aircraft which is part of a fractional ownership program."
+      "Also, a surtax of $.141 per gallon applies on fuel used in an aircraft which is part of a fractional ownership program.",
+      "Fuel Tax rate per gallon Qualified— Ethanol produced from coal",
+      "Methanol produced from coal . . . . . . . . . . . . . . . . Partially exempt— Ethanol produced from natural gas",
+      "Methanol produced from natural gas . . . . . . . . . . . . B-100 (100% biodiesel)",
+      "Liquefied gas derived from biomass . . . . . . . . . . . . . . Other fuels not shown",
+      "$.184 .184 .114 .0925 .244 .184 .184",
+      "The tax rate for second generation biofuel is $1.01 per gallon.",
+      "The rate of tax depends on the applicable rate used to figure the credit."
     ]
   },
   {

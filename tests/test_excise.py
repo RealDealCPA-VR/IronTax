@@ -225,3 +225,24 @@ def test_form_7208_line_10_is_not_below_zero():
 def test_form_7208_special_rules_are_refused(fact):
     wp = excise(sr_line3=5000000, **{fact: True})
     assert "TODO 13.29" in str(wp.calculation["abstained"].get("sr_line10"))
+
+
+def test_form_720_other_fuels_and_credit_recaptures():
+    # IRS No. 79: 10,000 x $.114 + 2,000 x $.0925 + 5,000 x $.244 = 1,140 + 185 + 1,220 = 2,545.
+    # IRS No. 51: 1,000 x $1.01 = 1,010. IRS No. 117: 3,000 x $1.00 + 500 x $.10 = 3,050.
+    wp = excise(year=2025, ex_fuel79_ethanol_gas=10000, ex_fuel79_methanol_gas=2000, ex_fuel79_b100=5000,
+                ex_biofuel_recapture_gallons=1000, ex_biodiesel_recapture_gallons=3000, ex_agri_small_producer_gallons=500)
+    assert (value(wp, "ex_tax_79"), value(wp, "ex_tax_51"), value(wp, "ex_tax_117")) == (2545, 1010, 3050)
+    assert (value(wp, "ex_line1"), value(wp, "ex_line2")) == (2545, 4060)
+
+
+@pytest.mark.parametrize("fuel, rate", [("ethanol_coal", "0.184"), ("methanol_coal", "0.184"), ("biomass_gas", "0.184"),
+                                        ("other", "0.184")])
+def test_form_720_no_79_rates(fuel, rate):
+    assert value(excise(year=2024, **{f"ex_fuel79_{fuel}": 1000}), "ex_tax_79") == Decimal(rate) * 1000
+
+
+def test_form_720_no_117_for_2026_is_refused():
+    wp = excise(year=2026, ex_biodiesel_recapture_gallons=100)
+    assert "TODO 13.29" in str(wp.calculation["abstained"].get("ex_tax_117"))
+    assert value(excise(year=2026, ex_biofuel_recapture_gallons=100), "ex_tax_51") == 101

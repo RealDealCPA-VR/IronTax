@@ -394,6 +394,35 @@
         "kind": "worked",
         "derivation": "Form 7208 (Rev. June 2024) with its December 2025 instructions: line 3 12,000,000 is more than $1 million, so Parts II-IV apply; line 10 = line 3 - line 5e - line 8 - line 9d = 12,000,000 - 1,000,000 - 500,000 - 2,500,000 = 8,000,000; line 11 = 8,000,000 x 1% = 80,000, entered on Form 720 for IRS No. 150. Form 720: Part II line 2 = 80,000; line 3 = 80,000; deposits (line 9) 50,000; balance due line 10 = 30,000."
       }
+    },
+    {
+      "id": "excise-720-other-fuels-and-recaptures-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "return": "720",
+      "facts": {
+        "ex_fuel79_ethanol_gas": 10000,
+        "ex_fuel79_methanol_gas": 2000,
+        "ex_fuel79_b100": 5000,
+        "ex_biofuel_recapture_gallons": 1000,
+        "ex_biodiesel_recapture_gallons": 3000,
+        "ex_agri_small_producer_gallons": 500
+      },
+      "expect": {
+        "values": {
+          "ex_tax_79": 2545,
+          "ex_line1": 2545,
+          "ex_tax_51": 1010,
+          "ex_tax_117": 3050,
+          "ex_line2": 4060,
+          "ex_line3": 6605,
+          "ex_line10": 6605
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Instructions for Form 720 (Rev. December 2025). IRS No. 79 table: ethanol produced from natural gas $.114 x 10,000 = 1,140; methanol produced from natural gas $.0925 x 2,000 = 185; B-100 $.244 x 5,000 = 1,220; Part I line 1 = 2,545. IRS No. 51: second generation biofuel $1.01 x 1,000 = 1,010. IRS No. 117: $1.00 x 3,000 = 3,000 plus the additional $.10 x 500 agri-biodiesel gallons = 50, total 3,050. Part II line 2 = 4,060. Line 3 = 2,545 + 4,060 = 6,605; no deposits, so line 10 balance due 6,605."
+      }
     }
   ]
 }

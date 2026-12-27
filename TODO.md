@@ -791,6 +791,11 @@ Global acceptance rules (apply to every task):
   lines 5e, 8 and 9d, no tax when line 3 is $1 million or less; line 11 at 1% under IRC 4501(a)). An applicable
   specified affiliate and repurchases of stock of an applicable foreign corporation or covered surrogate foreign
   corporation are refused. The rest of this item is open.
+  Part 2 done 2026-12-27: IRS No. 79 (other fuels) at the table rate for each of its seven fuels, No. 51 (second
+  generation biofuel, $1.01 a gallon) and No. 117 (biodiesel, agri-biodiesel and renewable diesel, $1.00 a gallon
+  plus $.10 for small agri-biodiesel producer gallons). No. 117 for 2026 is refused: the June 2026 instructions say
+  only that the rate is the one used to figure the credit. Still open: No. 142, No. 117 for 2026, Schedules A, C and
+  T, Form 6627 Part III, the mixed floor stocks case, Form 7208's special rules and Form 8849.
 - [ ] 13.30 What 13.15 still refuses by name: section 453A interest on section 1250 property (the 25% rate on
   unrecaptured gain) and for 2026 (waits on the December 2026 underpayment rate, 12.19); several section 197
   intangibles disposed of in one transaction and a loss on one while others from the same transaction are kept
@@ -992,6 +997,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form 720 other fuels and credit recaptures, 13.29 part 2):** IRS Nos. 79, 51 and 117 are figured.
+  Gate: 1,455 tests pass; bench 422/422 (90 source-proven, 332 hand-worked); 167 rules, 795 authorities, 479 snapshots.
 - **2026-12-27 (stock repurchase excise, Form 7208, 13.29 part 1):** Form 720 IRS No. 150 is figured, not stated.
   Gate: 1,449 tests pass; bench 421/421 (90 source-proven, 331 hand-worked); 167 rules, 795 authorities, 479 snapshots.
 - **2026-12-27 (2026 section 453A interest, 13.30 part 1):** Rev. Rul. 2026-15 gives the December 2026 rate (7%).
