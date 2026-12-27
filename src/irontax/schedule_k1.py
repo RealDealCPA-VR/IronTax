@@ -17,12 +17,23 @@ section_1231 and nondeductible. qbi (box 20 code Z) may give amount, w2_wages, u
 
 Asked only when they matter: material_participation (box 1 or box 10 not zero), trading_business (a nonpassive box
 1 or box 10: a trade or business of trading financial instruments or commodities, whose income is net investment
-income), box4b_net_investment_income (box 4b not zero) and all_at_risk (a loss or deduction is allowed: every
-amount in the activity is at risk, so Form 6198 is not needed).
+income), box4b_net_investment_income (box 4b not zero), all_at_risk (a loss or deduction is allowed after the basis
+limit) and active_participation (a box 2 rental real estate amount).
 
-Not computed and refused by name: losses from passive activities (Form 8582), amounts not at risk (Form 6198),
-any other box or code, distributions in excess of basis (line 11b), and the QBI or self-employment loss of a K-1
-whose losses basis limits.
+At risk (Form 6198): when all_at_risk is false, at_risk gives nonrecourse_begin and nonrecourse_end, the partner's
+share of nonrecourse liabilities other than qualified nonrecourse financing (item K1), and prior_at_risk any box 1
+loss the at-risk rules disallowed in earlier years. Box 1 is limited to the amount at risk from the simplified
+computation (Part II, lines 6-10b); the rest is carried forward.
+
+Passive activities (Form 8582): box 1 without material participation, box 2 and box 3 are passive activities (one
+activity per box per K-1); prior_passive gives their unallowed losses from earlier years under ordinary,
+rental_real_estate and other_rental. This module sorts them into Form 8582 Part IV (rental real estate with active
+participation) and Part V (all other) and gives lines 1a-2c; rule fed.ind.form_8582 figures the special allowance
+and the loss allowed, and allocate_8582 the unallowed loss carried forward by activity.
+
+Not computed and refused by name: real estate professionals, a passive box 10 amount alongside passive losses
+(Form 8582 Part IX), Form 6198 for amounts other than box 1 or with Part III, any other box or code, distributions
+in excess of basis (line 11b), and the QBI or self-employment loss of a K-1 whose losses are limited.
 """
 from __future__ import annotations
 
@@ -31,13 +42,14 @@ from decimal import ROUND_HALF_UP, Decimal
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
          "box9c", "box10", "box14a", "box18a", "box18b", "box18c", "box19a", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
-BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk")
-OTHER = ("partnership", "prior_suspended", "qbi")
+BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
+         "active_participation")
+OTHER = ("partnership", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive")
 # Worksheet Part II line 15 loss classes this module carries, with the box that feeds each.
 CLASSES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3", "short_term": "box8",
            "long_term": "box9a", "section_1231": "box10"}
 QBI_KEYS = ("amount", "w2_wages", "ubia", "sstb")
-TODO = "TODO 13.3"
+TODO = "TODO 13.16"
 
 
 def _d(v) -> Decimal:
@@ -106,14 +118,65 @@ def basis(k1: dict, what: str = "K-1") -> dict:
             "suspended": {**{c: col_c[c] - allowed[c] for c in CLASSES}, "nondeductible": line12c - line12d}}
 
 
+def form_6198(k1: dict, a: dict, ordinary: Decimal, what: str) -> dict:
+    """Form 6198 Parts I, II and IV for a K-1 that has amounts not at risk: box 1 (after the basis limit, plus the
+    ordinary loss the at-risk rules disallowed before) against the simplified amount at risk (lines 6-10b)."""
+    at = k1.get("at_risk")
+    if not isinstance(at, dict) or set(at) - {"nonrecourse_begin", "nonrecourse_end"}:
+        raise ValueError(f"{what}: at_risk must give nonrecourse_begin and nonrecourse_end, the partner's share of "
+                         "nonrecourse liabilities other than qualified nonrecourse financing (item K1)")
+    for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box2", "box3"):
+        if a[key]:
+            raise ValueError(f"{what}: Form 6198 with amounts other than box 1 ({key}) is not supported ({TODO})")
+    nr_begin, nr_end = _d(at.get("nonrecourse_begin", 0)), _d(at.get("nonrecourse_end", 0))
+    if not (0 <= nr_begin <= a["liabilities_begin"] and 0 <= nr_end <= a["liabilities_end"]):
+        raise ValueError(f"{what}: the nonrecourse share must be between zero and the share of liabilities")
+    prior = _d(k1.get("prior_at_risk", 0))
+    line1 = ordinary - prior
+    change = (a["liabilities_end"] - nr_end) - (a["liabilities_begin"] - nr_begin)   # recourse and QNF
+    line6 = a["beginning_basis"]
+    line7 = a["contributions"] + max(Decimal(0), change)
+    line9 = nr_begin + a["box19a"] + max(Decimal(0), -change)
+    line10b = max(Decimal(0), line6 + line7 - line9)
+    line21 = max(line1, -line10b) if line1 < 0 else line1
+    return {"line1": line1, "line5": line1, "line6": line6, "line7": line7, "line9": line9, "line10b": line10b,
+            "line21": line21, "carryforward": line21 - line1}
+
+
+def allocate_8582(activities: list, line3: Decimal, line9: Decimal) -> list:
+    """Form 8582 Parts VI-VIII: the special allowance (line 9) goes to the rental real estate activities with
+    active participation in proportion to their losses, and the unallowed loss (the loss on line 3 less line 9) to
+    every activity with an overall loss in proportion to what is left of its loss."""
+    rows = [dict(x, overall=x["income"] - x["loss"] - x["prior"]) for x in activities]
+    if line3 >= 0:
+        return [dict(r, allowed=r["loss"] + r["prior"], unallowed=Decimal(0)) for r in rows]
+    losers = [r for r in rows if r["overall"] < 0]
+    part4 = [r for r in losers if r["part"] == "IV"]
+    total4 = sum((-r["overall"] for r in part4), Decimal(0))
+    for r in rows:
+        r["special"] = _cents(-r["overall"] * line9 / total4) if r in part4 and total4 else Decimal(0)
+    if part4 and line9:
+        part4[-1]["special"] += line9 - sum(r["special"] for r in part4)
+    left = {id(r): -r["overall"] - r["special"] for r in losers}
+    total_left = sum(left.values(), Decimal(0))
+    unallowed_total = -line3 - line9
+    for r in rows:
+        share = left.get(id(r), Decimal(0))
+        r["unallowed"] = _cents(share * unallowed_total / total_left) if total_left else Decimal(0)
+    if losers and total_left:
+        losers[-1]["unallowed"] += unallowed_total - sum(r["unallowed"] for r in losers)
+    return [dict(r, allowed=r["loss"] + r["prior"] - r["unallowed"]) for r in rows]
+
+
 def prepare(k1s: list, year: int) -> dict:
-    """Partner K-1s -> per-K-1 rows and the facts they give the return."""
+    """Partner K-1s -> per-K-1 rows, the passive activities for Form 8582, and the facts they give the return."""
     f = {k: Decimal(0) for k in (
-        "k1_nonpassive_income", "k1_passive_income", "k1_royalties", "k1_business_losses", "k1_se_earnings",
-        "k1_qbi", "f8960_line4_k1", "taxable_interest", "tax_exempt_interest", "ordinary_dividends", "qualified_dividends",
-        "schedule_d_line5", "schedule_d_line12", "collectibles_gain_reported", "unrecaptured_1250_k1",
-        "f4797_section_1231", "f8960_line5b", "eic_ws1_royalty_rental_income", "eic_ws1_passive_income")}
-    rows, qbi_rows = [], []
+        "k1_nonpassive_income", "k1_royalties", "k1_business_losses", "k1_se_earnings", "k1_qbi", "f8960_line4_k1",
+        "taxable_interest", "tax_exempt_interest", "ordinary_dividends", "qualified_dividends", "schedule_d_line5",
+        "schedule_d_line12", "collectibles_gain_reported", "unrecaptured_1250_k1", "f4797_section_1231",
+        "f8960_line5b", "eic_ws1_royalty_rental_income", "f8582_line1a", "f8582_line1b", "f8582_line1c",
+        "f8582_line2a", "f8582_line2b", "f8582_line2c")}
+    rows, qbi_rows, activities, passive_box10 = [], [], [], []
     for i, k1 in enumerate(k1s, 1):
         what = f"K-1 {i} ({k1.get('partnership', 'partnership')})"
         for key in k1:
@@ -125,32 +188,55 @@ def prepare(k1s: list, year: int) -> dict:
         a = {k: _d(k1.get(k, 0)) for k in MONEY}
         if a["box6b"] > a["box6a"]:
             raise ValueError(f"{what}: box6b (qualified dividends) can't exceed box6a")
+        prior_passive = {k: _d(v) for k, v in (k1.get("prior_passive") or {}).items()}
+        for k, v in prior_passive.items():
+            if k not in ("ordinary", "rental_real_estate", "other_rental") or v < 0:
+                raise ValueError(f"{what}: prior_passive {k} must be ordinary, rental_real_estate or other_rental, "
+                                 "as a positive amount")
         w = basis(k1, what)
         allowed, limited = w["line15d"], w["line16"] < sum(w["line15c"].values(), Decimal(0))
         net = {c: max(Decimal(0), a[box]) - allowed[c] for c, box in CLASSES.items()}
         mp = _flag(k1, "material_participation", what) if (a["box1"] or a["box10"] or allowed["ordinary"]
-                                                            or allowed["section_1231"]) else None
-        # Passive activity losses (section 469) and amounts not at risk (section 465) are not computed yet.
-        passive_losses = [c for c in ("rental_real_estate", "other_rental") if net[c] < 0]
-        passive_losses += [c for c in ("ordinary", "section_1231") if net[c] < 0 and mp is False]
-        if passive_losses:
-            raise ValueError(f"{what}: a loss from a passive activity ({', '.join(passive_losses)}) needs Form 8582, "
-                             f"which is not supported ({TODO})")
-        if w["line16"] and not _flag(k1, "all_at_risk", what):
-            raise ValueError(f"{what}: amounts not at risk need Form 6198, which is not supported ({TODO})")
+                                                            or allowed["section_1231"]
+                                                            or prior_passive.get("ordinary")) else None
+        # At risk (section 465, Form 6198): applies to the losses the basis limit allows.
+        at_risk = None
+        if w["line16"] or _d(k1.get("prior_at_risk", 0)):
+            if not _flag(k1, "all_at_risk", what):
+                at_risk = form_6198(k1, a, net["ordinary"], what)
+                net["ordinary"] = at_risk["line21"]
+            elif "at_risk" in k1 or k1.get("prior_at_risk"):
+                raise ValueError(f"{what}: all_at_risk is true, so at_risk and prior_at_risk can't be given")
+        # Passive activities (section 469, Form 8582): box 1 without material participation, and boxes 2 and 3.
+        passive = []
+        if mp is False and (net["ordinary"] or prior_passive.get("ordinary")):
+            passive.append(("ordinary", "V", net["ordinary"]))
+        if net["rental_real_estate"] or prior_passive.get("rental_real_estate"):
+            active = _flag(k1, "active_participation", what)
+            passive.append(("rental_real_estate", "IV" if active else "V", net["rental_real_estate"]))
+        if net["other_rental"] or prior_passive.get("other_rental"):
+            passive.append(("other_rental", "V", net["other_rental"]))
+        for cls, part, amount in passive:
+            act = {"partnership": k1.get("partnership"), "class": cls, "part": part,
+                   "income": max(Decimal(0), amount), "loss": max(Decimal(0), -amount),
+                   "prior": prior_passive.get(cls, Decimal(0))}
+            activities.append(act)
+            line = "1" if part == "IV" else "2"
+            f[f"f8582_line{line}a"] += act["income"]
+            f[f"f8582_line{line}b"] += act["loss"]
+            f[f"f8582_line{line}c"] += act["prior"]
+        if mp is False and net["section_1231"]:
+            passive_box10.append(what)
         trading = _flag(k1, "trading_business", what) if mp and (net["ordinary"] or net["section_1231"]) else False
-        if a["box14a"] < 0 and limited:
-            raise ValueError(f"{what}: a self-employment loss (box 14 code A) from a K-1 whose losses basis limits "
-                             f"is not supported ({TODO})")
+        if a["box14a"] < 0 and (limited or (at_risk and at_risk["carryforward"])):
+            raise ValueError(f"{what}: a self-employment loss (box 14 code A) from a K-1 whose losses basis or the "
+                             f"at-risk rules limit is not supported ({TODO})")
         if (a["box9b"] or a["box9c"]) and allowed["long_term"] < w["line15c"]["long_term"]:
             raise ValueError(f"{what}: box 9b or 9c with a long-term loss that basis limits is not supported ({TODO})")
         gp = a["box4a"] + a["box4b"]
         if mp:
             f["k1_nonpassive_income"] += net["ordinary"]
-        else:
-            f["k1_passive_income"] += net["ordinary"]
         f["k1_nonpassive_income"] += gp
-        f["k1_passive_income"] += net["rental_real_estate"] + net["other_rental"]
         f["k1_royalties"] += a["box7"]
         f["k1_business_losses"] += allowed["ordinary"] + allowed["rental_real_estate"] + allowed["other_rental"] \
             + allowed["section_1231"]
@@ -165,28 +251,31 @@ def prepare(k1s: list, year: int) -> dict:
         f["unrecaptured_1250_k1"] += a["box9c"]
         f["f4797_section_1231"] += net["section_1231"]
         # Form 8960: Schedule 1 line 5 is line 4a; nonpassive, non-trading business income comes out on line 4b,
-        # and a nonpassive box 10 amount comes out of line 5a on line 5b.
-        nii = net["rental_real_estate"] + net["other_rental"] + a["box7"]
-        if not mp or trading:
-            nii += net["ordinary"]
+        # and a nonpassive box 10 amount comes out of line 5a on line 5b. The passive amounts Form 8582 allows are
+        # added by rule fed.ind.form_8960 (k1_passive_reported).
+        nii = a["box7"] + (net["ordinary"] if trading else 0)
         if a["box4b"] and _flag(k1, "box4b_net_investment_income", what):
             nii += a["box4b"]
         f["f8960_line4_k1"] += nii
         if mp and not trading:
             f["f8960_line5b"] -= net["section_1231"]
         f["eic_ws1_royalty_rental_income"] += a["box7"]
-        passive_income = net["rental_real_estate"] + net["other_rental"] + (net["ordinary"] if mp is False else 0)
-        f["eic_ws1_passive_income"] += passive_income
         q = k1.get("qbi")
         if q is not None:
             for key in q:
                 if key not in QBI_KEYS:
                     raise ValueError(f"{what}: qbi {key} is not supported ({TODO})")
-            if limited or any(_d(v) for c, v in (k1.get("prior_suspended") or {}).items()):
-                raise ValueError(f"{what}: QBI from a K-1 whose losses basis limits, or with losses suspended in "
-                                 f"earlier years, is not supported ({TODO})")
+            if limited or any(_d(v) for v in (k1.get("prior_suspended") or {}).values()) or at_risk \
+                    or any(amount < 0 or prior_passive.get(cls) for cls, _, amount in passive):
+                raise ValueError(f"{what}: QBI from a K-1 whose losses basis, the at-risk rules or the passive "
+                                 f"activity rules may limit, or with losses suspended in earlier years, is not "
+                                 f"supported ({TODO})")
             f["k1_qbi"] += _d(q.get("amount", 0))
             qbi_rows.append(q)
         rows.append({"partnership": k1.get("partnership"), "worksheet": w, "material_participation": mp,
-                     "net": net, "ending_basis": w["line18"], "suspended": w["suspended"]})
-    return {"rows": rows, "facts": f, "qbi": qbi_rows}
+                     "net": net, "ending_basis": w["line18"], "suspended": w["suspended"], "form_6198": at_risk,
+                     "at_risk_carryforward": at_risk["carryforward"] if at_risk else Decimal(0)})
+    if passive_box10 and any(x["loss"] or x["prior"] for x in activities):
+        raise ValueError(f"{', '.join(passive_box10)}: a passive box 10 amount with passive losses needs Form 8582 "
+                         f"Part IX (losses on more than one form), which is not supported ({TODO})")
+    return {"rows": rows, "facts": f, "qbi": qbi_rows, "passive": activities}

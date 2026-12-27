@@ -1007,6 +1007,26 @@
    "partnership_k1s": [{"partnership": "Juan and Teresa (Pub. 541 example)", "material_participation": true, "trading_business": false, "all_at_risk": true, "beginning_basis": 0, "contributions": 20000, "liabilities_begin": 0, "liabilities_end": 60000, "box1": -90000}],
    "expect": {"values": {"k1_business_losses": 80000, "schedule_e_line41": -80000, "total_income": 120000}},
    "evidence": {"kind": "source", "source_id": "irs-p541-2025", "quote": ["Her basis in the partnership would be $80,000 ($20,000 + $60,000), while Juan’s basis would be $20,000.", "the rule that limits a partner’s distributive share of partnership loss to the adjusted basis of the partner’s partnership interest."]}
+  },
+  {
+   "id": "passive-loss-special-allowance-offsets-wages-pub-925-2025",
+   "category": "routine",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 70000},
+   "notes": "The rental real estate activity is entered as a partnership K-1 box 2 loss with active participation; basis is stated large enough that only the passive activity rules limit it.",
+   "partnership_k1s": [{"partnership": "limited partnership (Pub. 925 example)", "material_participation": false, "beginning_basis": 0, "contributions": 0, "liabilities_begin": 0, "liabilities_end": 0, "box1": 15000}, {"partnership": "rental real estate (Pub. 925 example)", "active_participation": true, "all_at_risk": true, "beginning_basis": 100000, "box2": -26000}],
+   "expect": {"values": {"f8582_line11": 26000, "f8582_line9": 11000, "schedule_e_line41": -11000, "total_income": 59000}},
+   "evidence": {"kind": "source", "source_id": "irs-p925-2025", "quote": ["You can use $15,000 of your $26,000 loss to offset your $15,000 passive income from the partnership.", "so you can use the remaining $11,000 rental real estate loss to offset $11,000 of your nonpassive income (wages)."]}
+  },
+  {
+   "id": "passive-loss-disallowed-pub-925-2025",
+   "category": "routine",
+   "tax_year": 2025,
+   "facts": {"filing_status": "single", "wages": 50000},
+   "notes": "Terry's activities A, B and C are entered as partnership K-1 box 1 amounts without material participation (their net income or loss); the wages are stated for the test.",
+   "partnership_k1s": [{"partnership": "activity A (Pub. 925 example)", "material_participation": false, "all_at_risk": true, "beginning_basis": 50000, "box1": -9000}, {"partnership": "activity B (Pub. 925 example)", "material_participation": false, "all_at_risk": true, "beginning_basis": 50000, "box1": -16000}, {"partnership": "activity C (Pub. 925 example)", "material_participation": false, "all_at_risk": true, "beginning_basis": 50000, "box1": 4000}],
+   "expect": {"values": {"f8582_line3": -21000, "f8582_line11": 4000, "schedule_e_line41": 0, "total_income": 50000}},
+   "evidence": {"kind": "source", "source_id": "irs-p925-2025", "quote": ["Terry’s $21,000 passive activity loss for the tax year is disallowed."]}
   }
  ]
 }

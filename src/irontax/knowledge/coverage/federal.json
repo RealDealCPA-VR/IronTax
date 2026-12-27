@@ -115,9 +115,11 @@
           ]
         },
         {
-          "form": "Partnership K-1s (Form 1065): the partner's basis worksheet and the section 704(d) limit, Schedule E Part II, royalties, Schedule SE line 2, box 20 code Z QBI, and the Form 461 screen",
+          "form": "Partnership K-1s (Form 1065): the partner's basis worksheet and the section 704(d) limit, the at-risk limit (Form 6198 Part II), passive activity losses (Form 8582), Schedule E Part II, royalties, Schedule SE line 2, box 20 code Z QBI, and the Form 461 screen",
           "rules": [
-            "fed.ind.schedule_e_partnerships"
+            "fed.ind.schedule_e_partnerships",
+            "fed.ind.form_8582",
+            "fed.ind.income_with_passive"
           ]
         }
       ],
@@ -170,8 +172,8 @@
       ],
       "out_of_scope": [
         {
-          "form": "Passive activity losses (Form 8582), at-risk limits (Form 6198), Schedule E Part I rentals, and partnership K-1 items other than boxes 1-10, 14A, 18A-C, 19A and 20Z",
-          "todo": "13.3"
+          "form": "Schedule E Part I rentals, real estate professionals, Form 6198 Part III, and partnership K-1 items other than boxes 1-10, 14A, 18A-C, 19A and 20Z",
+          "todo": "13.16"
         },
         {
           "form": "related-party installment sales (Form 6252 Part III) and exchanges (Form 8824 Part II); the pledge rule and section 453A interest; multi-asset exchanges; dispositions of listed property and section 197 intangibles",
@@ -224,8 +226,8 @@
       ],
       "out_of_scope": [
         {
-          "form": "Partnerships (Form 1065)",
-          "todo": "13.3"
+          "form": "Partnership returns (Form 1065) at the entity level (the partner's K-1 is computed)",
+          "todo": "13.7"
         },
         {
           "form": "S corporations (Form 1120-S)",

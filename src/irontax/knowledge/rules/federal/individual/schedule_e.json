@@ -1,32 +1,391 @@
 [
   {
     "id": "fed.ind.schedule_e_partnerships",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Partnership income on Schedule E (Parts I and II) and Schedule 1 line 5, with the Form 461 excess business loss screen",
     "jurisdiction": "US",
-    "years": [2024, 2026],
-    "authorities": ["i1065sk1-2024", "i1065sk1-2025", "i1065sk1-2026", "f1040se-2024", "f1040se-2025", "f1040se-2026",
-                    "f1040s1-2024-5", "f1040s1-2025-5", "f1040s1-2026-5", "f461-2024", "f461-2025", "f461-2026"],
-    "forms": ["Schedule E (Form 1040) lines 4, 23b-26, 28-32 and 41", "Schedule 1 (Form 1040) line 5", "Form 461 line 15"],
-    "notes": "The per-K-1 amounts come from the case's partnership_k1s, prepared by irontax.schedule_k1: the Worksheet for Adjusting the Basis of a Partner's Interest limits each K-1's losses (section 704(d), pro rata by class) and the rest of the K-1 goes to Form 1040 lines 2a-3b, Schedule D lines 5 and 12, Form 4797 line 2 and Schedule SE line 2. Royalties are reported without Schedule E expenses. Losses from passive activities (Form 8582) and amounts not at risk (Form 6198) are refused, not computed. Form 461 is not computed: when the business losses that could reach it (a Schedule C loss, the K-1 business losses basis allows, a Form 4797 ordinary loss and up to $3,000 of capital loss) exceed the line 15 threshold, the return is refused, because the excess business loss could then be limited.",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "i1065sk1-2024",
+      "i1065sk1-2025",
+      "i1065sk1-2026",
+      "f1040se-2024",
+      "f1040se-2025",
+      "f1040se-2026",
+      "f1040s1-2024-5",
+      "f1040s1-2025-5",
+      "f1040s1-2026-5",
+      "f461-2024",
+      "f461-2025",
+      "f461-2026"
+    ],
+    "forms": [
+      "Schedule E (Form 1040) lines 4, 23b-26, 28-32 and 41",
+      "Schedule 1 (Form 1040) line 5",
+      "Form 461 line 15"
+    ],
+    "notes": "The per-K-1 amounts come from the case's partnership_k1s, prepared by irontax.schedule_k1: the Worksheet for Adjusting the Basis of a Partner's Interest limits each K-1's losses (section 704(d), pro rata by class), Form 6198 limits box 1 to the amount at risk, and the rest of the K-1 goes to Form 1040 lines 2a-3b, Schedule D lines 5 and 12, Form 4797 line 2 and Schedule SE line 2. Passive amounts reach Schedule E through rule fed.ind.form_8582 (k1_passive_reported). Royalties are reported without Schedule E expenses. Form 461 is not computed: when the business losses that could reach it (a Schedule C loss, the K-1 business losses basis allows, a Form 4797 ordinary loss and up to $3,000 of capital loss) exceed the line 15 threshold, the return is refused, because the excess business loss could then be limited. Schedule E lines 32 and 41 are figured in rule fed.ind.income_with_passive, after Form 8582.",
     "inputs": {
-      "k1_nonpassive_income": {"type": "money", "default": 0, "assumption": "No nonpassive partnership income or loss (Schedule E line 28, columns (i) and (k))", "description": "Schedule E line 28 columns (i) and (k): nonpassive box 1 income or loss after the basis limitation, and guaranteed payments (boxes 4a and 4b), from the case's partnership K-1s"},
-      "k1_passive_income": {"type": "money", "default": 0, "assumption": "No passive partnership income (Schedule E line 28, column (h))", "description": "Schedule E line 28 column (h): passive income from partnership K-1 boxes 1-3"},
-      "k1_royalties": {"type": "money", "default": 0, "assumption": "No partnership royalties (Schedule E line 4)", "description": "Schedule E line 4: royalties from partnership K-1 box 7"},
-      "k1_business_losses": {"type": "money", "default": 0, "assumption": "No partnership business losses allowed this year", "description": "Partnership K-1 losses from boxes 1-3 and 10 allowed after the basis limitation, as a positive amount (for the Form 461 screen)"}
+      "k1_nonpassive_income": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No nonpassive partnership income or loss (Schedule E line 28, columns (i) and (k))",
+        "description": "Schedule E line 28 columns (i) and (k): nonpassive box 1 income or loss after the basis limitation, and guaranteed payments (boxes 4a and 4b), from the case's partnership K-1s"
+      },
+      "k1_royalties": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No partnership royalties (Schedule E line 4)",
+        "description": "Schedule E line 4: royalties from partnership K-1 box 7"
+      },
+      "k1_business_losses": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No partnership business losses allowed this year",
+        "description": "Partnership K-1 losses from boxes 1-3 and 10 allowed after the basis limitation, as a positive amount (for the Form 461 screen)"
+      }
     },
     "params": {
-      "f461_threshold": {"authority": ["f461-2024", "f461-2025", "f461-2026"], "by_year": {"2024": {"mfj": 610000, "other": 305000}, "2025": {"mfj": 626000, "other": 313000}, "2026": {"mfj": 512000, "other": 256000}}}
+      "f461_threshold": {
+        "authority": [
+          "f461-2024",
+          "f461-2025",
+          "f461-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "mfj": 610000,
+            "other": 305000
+          },
+          "2025": {
+            "mfj": 626000,
+            "other": 313000
+          },
+          "2026": {
+            "mfj": 512000,
+            "other": 256000
+          }
+        }
+      }
     },
     "steps": [
-      {"name": "schedule_e_line26", "expr": "k1_royalties", "line": "Schedule E lines 4, 23b and 26 (royalties from Schedule K-1 box 7, without expenses)", "authority": ["i1065sk1-2024", "i1065sk1-2025", "i1065sk1-2026", "f1040se-2024", "f1040se-2025", "f1040se-2026"]},
-      {"name": "schedule_e_line32", "expr": "k1_nonpassive_income + k1_passive_income", "line": "Schedule E lines 28-32 (partnerships)", "authority": ["i1065sk1-2024", "i1065sk1-2025", "i1065sk1-2026", "f1040se-2024", "f1040se-2025", "f1040se-2026"]},
-      {"name": "f461_line15", "expr": "f461_threshold['mfj' if filing_status == 'mfj' else 'other']", "line": "Form 461, line 15", "authority": ["f461-2024", "f461-2025", "f461-2026"]},
-      {"name": "f461_business_losses", "expr": "max(0, -schedule_c_net_profit) + k1_business_losses + max(0, -form_4797_other_gains) + 3000", "line": "Form 461 lines 2-8: the most the business losses could be (Schedule 1 lines 3-5 and up to $3,000 on Form 1040 line 7)"},
-      {"name": "schedule_e_line41", "expr": "schedule_e_line26 + schedule_e_line32 if f461_business_losses <= f461_line15 else unsupported('Form 461 (the excess business loss limitation, section 461(l)) is not implemented, and the business losses could exceed the Form 461 line 15 threshold')", "line": "Schedule E line 41; Schedule 1 line 5", "authority": ["f1040se-2024", "f1040se-2025", "f1040se-2026", "f1040s1-2024-5", "f1040s1-2025-5", "f1040s1-2026-5", "f461-2024", "f461-2025", "f461-2026"]}
+      {
+        "name": "schedule_e_line26",
+        "expr": "k1_royalties",
+        "line": "Schedule E lines 4, 23b and 26 (royalties from Schedule K-1 box 7, without expenses)",
+        "authority": [
+          "i1065sk1-2024",
+          "i1065sk1-2025",
+          "i1065sk1-2026",
+          "f1040se-2024",
+          "f1040se-2025",
+          "f1040se-2026"
+        ]
+      },
+      {
+        "name": "f461_line15",
+        "expr": "f461_threshold['mfj' if filing_status == 'mfj' else 'other']",
+        "line": "Form 461, line 15",
+        "authority": [
+          "f461-2024",
+          "f461-2025",
+          "f461-2026"
+        ]
+      },
+      {
+        "name": "f461_business_losses",
+        "expr": "max(0, -schedule_c_net_profit) + k1_business_losses + max(0, -form_4797_other_gains) + 3000",
+        "line": "Form 461 lines 2-8: the most the business losses could be (Schedule 1 lines 3-5 and up to $3,000 on Form 1040 line 7)"
+      },
+      {
+        "name": "schedule_e_nonpassive",
+        "expr": "schedule_e_line26 + k1_nonpassive_income if f461_business_losses <= f461_line15 else unsupported('Form 461 (the excess business loss limitation, section 461(l)) is not implemented, and the business losses could exceed the Form 461 line 15 threshold')",
+        "line": "Schedule E lines 26 and 28 columns (i) and (k): the amounts that are not passive",
+        "authority": [
+          "i1065sk1-2024",
+          "i1065sk1-2025",
+          "i1065sk1-2026",
+          "f461-2024",
+          "f461-2025",
+          "f461-2026"
+        ]
+      }
     ],
-    "outputs": ["schedule_e_line41", "schedule_e_line32", "schedule_e_line26"]
+    "outputs": [
+      "schedule_e_nonpassive",
+      "schedule_e_line26"
+    ]
+  },
+  {
+    "id": "fed.ind.form_8582",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Passive activity loss limitations (Form 8582 Parts I-III): the special allowance for rental real estate with active participation and the passive losses allowed",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f8582-2024",
+      "f8582-2025",
+      "f8582-2026",
+      "i8582-2024",
+      "i8582-2025",
+      "i8582-2026",
+      "i1065sk1-2024",
+      "i1065sk1-2025",
+      "i1065sk1-2026"
+    ],
+    "forms": [
+      "Form 8582 Parts I-III",
+      "Schedule E line 28 columns (g) and (h)"
+    ],
+    "notes": "Lines 1a-2c come from the passive activities in the case's partnership K-1s (irontax.schedule_k1: box 1 without material participation, boxes 2 and 3), sorted into Part IV (rental real estate with active participation) and Part V. The partnership's passive amount reported on Schedule E is line 3 when it is zero or more (everything is allowed), otherwise the line 9 special allowance as a loss (the income on line 10 offsets the same amount of losses). Parts VI-VIII (the allowed and unallowed loss by activity) are figured by irontax.schedule_k1.allocate_8582. Commercial revitalization deductions, real estate professionals and dispositions of an entire interest are not computed. MAGI starts from Form 1040 income without taxable social security and the passive amounts, less the adjustments the instructions keep (Schedule 1 Part II other than the deductible part of self-employment tax, the IRA deduction and the student loan interest deduction).",
+    "inputs": {
+      "f8582_line1a": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing on Form 8582 line 1a",
+        "description": "Form 8582 line 1a: net income of the rental real estate activities with active participation (Part IV column (a))"
+      },
+      "f8582_line1b": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing on Form 8582 line 1b",
+        "description": "Form 8582 line 1b as a positive amount: their net losses (Part IV column (b))"
+      },
+      "f8582_line1c": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing on Form 8582 line 1c",
+        "description": "Form 8582 line 1c as a positive amount: their prior years' unallowed losses (Part IV column (c))"
+      },
+      "f8582_line2a": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing on Form 8582 line 2a",
+        "description": "Form 8582 line 2a: net income of all other passive activities (Part V column (a))"
+      },
+      "f8582_line2b": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing on Form 8582 line 2b",
+        "description": "Form 8582 line 2b as a positive amount: their net losses (Part V column (b))"
+      },
+      "f8582_line2c": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing on Form 8582 line 2c",
+        "description": "Form 8582 line 2c as a positive amount: their prior years' unallowed losses (Part V column (c))"
+      },
+      "f8582_magi_exclusions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No series EE or I savings bond interest excluded on Form 8815 and no employer-provided adoption benefits excluded",
+        "description": "Form 8582 line 6: interest excluded on Form 8815 and employer-provided adoption benefits excluded on Form 8839, which modified adjusted gross income adds back"
+      }
+    },
+    "params": {
+      "f8582_line5_amount": {
+        "authority": [
+          "f8582-2024",
+          "f8582-2025",
+          "f8582-2026",
+          "i8582-2024",
+          "i8582-2025",
+          "i8582-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "mfs": 75000,
+            "other": 150000
+          },
+          "2025": {
+            "mfs": 75000,
+            "other": 150000
+          },
+          "2026": {
+            "mfs": 75000,
+            "other": 150000
+          }
+        }
+      },
+      "f8582_allowance_limit": {
+        "authority": [
+          "f8582-2024",
+          "f8582-2025",
+          "f8582-2026",
+          "i8582-2024",
+          "i8582-2025",
+          "i8582-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "mfs": 12500,
+            "other": 25000
+          },
+          "2025": {
+            "mfs": 12500,
+            "other": 25000
+          },
+          "2026": {
+            "mfs": 12500,
+            "other": 25000
+          }
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "f8582_line1d",
+        "expr": "f8582_line1a - f8582_line1b - f8582_line1c",
+        "line": "Form 8582, line 1d",
+        "authority": [
+          "f8582-2024",
+          "f8582-2025",
+          "f8582-2026"
+        ]
+      },
+      {
+        "name": "f8582_line2d",
+        "expr": "f8582_line2a - f8582_line2b - f8582_line2c",
+        "line": "Form 8582, line 2d",
+        "authority": [
+          "f8582-2024",
+          "f8582-2025",
+          "f8582-2026"
+        ]
+      },
+      {
+        "name": "f8582_line3",
+        "expr": "f8582_line1d + f8582_line2d",
+        "line": "Form 8582, line 3",
+        "authority": [
+          "f8582-2024",
+          "f8582-2025",
+          "f8582-2026"
+        ]
+      },
+      {
+        "name": "f8582_line4",
+        "expr": "min(-f8582_line1d, -f8582_line3) if f8582_line3 < 0 and f8582_line1d < 0 else 0",
+        "line": "Form 8582, line 4 (Part II only when lines 1d and 3 are losses)",
+        "authority": [
+          "f8582-2024",
+          "f8582-2025",
+          "f8582-2026"
+        ]
+      },
+      {
+        "name": "f8582_magi",
+        "expr": "income_before_passive - self_employed_plan_deduction - other_adjustments - (form_2555_line50 if files_form_2555 else 0) + f8582_magi_exclusions",
+        "line": "Form 8582, line 6 (modified adjusted gross income)",
+        "authority": [
+          "i8582-2024",
+          "i8582-2025",
+          "i8582-2026"
+        ]
+      },
+      {
+        "name": "f8582_line5",
+        "expr": "f8582_line5_amount['mfs' if filing_status == 'mfs' else 'other']",
+        "line": "Form 8582, line 5",
+        "authority": [
+          "f8582-2024",
+          "f8582-2025",
+          "f8582-2026",
+          "i8582-2024",
+          "i8582-2025",
+          "i8582-2026"
+        ]
+      },
+      {
+        "name": "f8582_line7",
+        "expr": "max(0, f8582_line5 - max(0, f8582_magi))",
+        "line": "Form 8582, lines 6-7",
+        "authority": [
+          "f8582-2024",
+          "f8582-2025",
+          "f8582-2026"
+        ]
+      },
+      {
+        "name": "f8582_line8",
+        "expr": "min(f8582_line7 * 0.50, f8582_allowance_limit['mfs' if filing_status == 'mfs' else 'other'])",
+        "line": "Form 8582, line 8",
+        "authority": [
+          "f8582-2024",
+          "f8582-2025",
+          "f8582-2026",
+          "i8582-2024",
+          "i8582-2025",
+          "i8582-2026"
+        ]
+      },
+      {
+        "name": "f8582_line9",
+        "expr": "0 if f8582_line4 == 0 or (filing_status == 'mfs' and not mfs_lived_apart_all_year) else min(f8582_line4, f8582_line8)",
+        "line": "Form 8582, line 9 (no special allowance for a married person filing separately who lived with the spouse)",
+        "authority": [
+          "f8582-2024",
+          "f8582-2025",
+          "f8582-2026",
+          "i8582-2024",
+          "i8582-2025",
+          "i8582-2026"
+        ]
+      },
+      {
+        "name": "f8582_line10",
+        "expr": "f8582_line1a + f8582_line2a",
+        "line": "Form 8582, line 10",
+        "authority": [
+          "f8582-2024",
+          "f8582-2025",
+          "f8582-2026"
+        ]
+      },
+      {
+        "name": "f8582_line11",
+        "expr": "f8582_line9 + f8582_line10 if f8582_line3 < 0 else f8582_line1b + f8582_line1c + f8582_line2b + f8582_line2c",
+        "line": "Form 8582, line 11 (all losses are allowed when line 3 is zero or more)",
+        "authority": [
+          "f8582-2024",
+          "f8582-2025",
+          "f8582-2026",
+          "i8582-2024",
+          "i8582-2025",
+          "i8582-2026"
+        ]
+      },
+      {
+        "name": "k1_passive_reported",
+        "expr": "f8582_line10 - f8582_line11",
+        "line": "Schedule E line 28 columns (g) and (h): passive income less the passive losses Form 8582 allows",
+        "authority": [
+          "f8582-2024",
+          "f8582-2025",
+          "f8582-2026",
+          "i1065sk1-2024",
+          "i1065sk1-2025",
+          "i1065sk1-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "k1_passive_reported",
+      "f8582_line3",
+      "f8582_line9",
+      "f8582_line10",
+      "f8582_line11",
+      "f8582_magi"
+    ]
   }
 ]

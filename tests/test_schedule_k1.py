@@ -56,10 +56,13 @@ def test_a_decrease_in_liabilities_is_a_distribution():
 
 
 @pytest.mark.parametrize("kw, message", [
-    ({"material_participation": False, "box1": -100}, "Form 8582"),
-    ({"box2": -100}, "Form 8582"),
-    ({"box3": -100}, "Form 8582"),
-    ({"box1": -100, "all_at_risk": False}, "Form 6198"),
+    ({"box2": -100}, "active_participation"),
+    ({"box1": -100, "all_at_risk": False}, "at_risk must give"),
+    ({"box1": -100, "box5": 10, "all_at_risk": False, "at_risk": {"nonrecourse_begin": 0, "nonrecourse_end": 0}},
+     "Form 6198 with amounts other than box 1"),
+    ({"box1": -100, "at_risk": {"nonrecourse_begin": 0, "nonrecourse_end": 0}}, "all_at_risk is true"),
+    ({"material_participation": False, "box1": -100, "box10": 50}, "Part IX"),
+    ({"box2": 100, "active_participation": True, "real_estate_professional": True}, "not supported"),
     ({"box19a": 20000}, "line 11b"),
     ({"box13": 50}, "box13 is not supported"),
     ({"prior_suspended": {"charitable": 5}}, "charitable is not supported"),
@@ -87,12 +90,14 @@ def test_required_answers():
 
 
 def test_passive_and_portfolio_items_reach_form_8960_and_the_eic_worksheet():
-    f = schedule_k1.prepare([k1(material_participation=False, box1=4000, box2=3000, box7=500, box10=700),
+    f = schedule_k1.prepare([k1(material_participation=False, box1=4000, box2=3000, box7=500, box10=700,
+                                active_participation=False),
                              k1(box1=9000, box10=-200)], 2025)["facts"]
-    assert f["k1_passive_income"] == 7000 and f["k1_nonpassive_income"] == 9000 and f["k1_royalties"] == 500
-    assert f["f8960_line4_k1"] == 7500                      # passive boxes 1-2 and royalties; not the nonpassive box 1
+    # The passive boxes 1-2 go to Form 8582 (lines 1a and 2a: box 2 needs active_participation; here it is given)
+    assert f["f8582_line2a"] == 4000 + 3000 and f["k1_nonpassive_income"] == 9000 and f["k1_royalties"] == 500
+    assert f["f8960_line4_k1"] == 500                       # royalties; the passive amounts come through Form 8582
     assert f["f4797_section_1231"] == 500 and f["f8960_line5b"] == 200   # the nonpassive box 10 loss comes out
-    assert f["eic_ws1_passive_income"] == 7000 and f["eic_ws1_royalty_rental_income"] == 500
+    assert f["eic_ws1_royalty_rental_income"] == 500
 
 
 def test_a_trading_partnership_is_net_investment_income():
@@ -128,3 +133,97 @@ def test_form_461_screen_refuses_business_losses_over_the_threshold(kb, year, li
     assert r.values["schedule_e_line41"] == -(limit - 3000)
     r = evaluate(kb.registry, year, {**facts, "k1_business_losses": limit - 2999}, ["schedule_e_line41"])
     assert "schedule_e_line41" not in r.values
+
+
+def test_form_6198_limits_box_1_to_the_amount_at_risk():
+    # Line 6 30,000 (basis, with a 20,000 nonrecourse share); line 9 20,000 (the nonrecourse share on line 6);
+    # line 10b 10,000; the basis limit allows all 25,000 of the loss, the at-risk limit 10,000; 15,000 carries over.
+    a = k1(beginning_basis=30000, liabilities_begin=20000, liabilities_end=20000, box1=-25000, all_at_risk=False,
+           at_risk={"nonrecourse_begin": 20000, "nonrecourse_end": 20000})
+    r = schedule_k1.prepare([a], 2025)
+    f6198 = r["rows"][0]["form_6198"]
+    assert (f6198["line6"], f6198["line7"], f6198["line9"], f6198["line10b"]) == (30000, 0, 20000, 10000)
+    assert f6198["line21"] == -10000 and r["rows"][0]["at_risk_carryforward"] == 15000
+    assert r["facts"]["k1_nonpassive_income"] == -10000
+    # Next year: 8,000 of profit lets the 15,000 carried over in, up to the new amount at risk.
+    b = k1(beginning_basis=5000, liabilities_begin=20000, liabilities_end=20000, box1=8000, all_at_risk=False,
+           prior_at_risk=15000, at_risk={"nonrecourse_begin": 20000, "nonrecourse_end": 20000}, contributions=20000)
+    f6198 = schedule_k1.prepare([b], 2025)["rows"][0]["form_6198"]
+    assert f6198["line1"] == -7000 and f6198["line10b"] == 5000 and f6198["line21"] == -5000
+
+
+def test_allocate_8582_parts_vi_and_vii():
+    acts = [{"partnership": "A", "class": "rental_real_estate", "part": "IV", "income": Decimal(0),
+             "loss": Decimal(20000), "prior": Decimal(0)},
+            {"partnership": "B", "class": "rental_real_estate", "part": "IV", "income": Decimal(0),
+             "loss": Decimal(10000), "prior": Decimal(0)}]
+    rows = schedule_k1.allocate_8582(acts, Decimal(-30000), Decimal(15000))
+    # Part VI: 15,000 x 2/3 and 1/3; Part VII: the other 15,000 unallowed in proportion to 10,000 and 5,000 left.
+    assert [r["special"] for r in rows] == [10000, 5000]
+    assert [r["unallowed"] for r in rows] == [10000, 5000] and [r["allowed"] for r in rows] == [10000, 5000]
+
+
+def rental(**kw):
+    return k1(beginning_basis=50000, box2=-30000, active_participation=True, **kw)
+
+
+@pytest.mark.parametrize("wages, allowed", [(80000, 25000), (120000, 15000), (160000, 0)])
+def test_form_8582_special_allowance_and_phase_out(kb, wages, allowed):
+    # Line 4 30,000; line 7 = 150,000 - MAGI; line 8 = half of it, at most 25,000; line 9 the smaller.
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": wages},
+                  "partnership_k1s": [rental()]}, kb)
+    v = values(wp)
+    assert v["f8582_line9"] == allowed and v["schedule_e_line41"] == -allowed
+    assert v["total_income"] == wages - allowed
+    act = wp.schedule_k1["form_8582"]["activities"][0]
+    assert act["allowed"] == allowed and act["unallowed"] == 30000 - allowed
+
+
+def test_married_filing_separately(kb):
+    base = {"tax_year": 2025, "partnership_k1s": [rental()]}
+    v = values(resolve({**base, "facts": {"filing_status": "mfs", "wages": 40000, "mfs_lived_apart_all_year": False}},
+                       kb))
+    assert v["f8582_line9"] == 0                                # lived with the spouse: no special allowance
+    v = values(resolve({**base, "facts": {"filing_status": "mfs", "wages": 40000, "mfs_lived_apart_all_year": True}},
+                       kb))
+    assert v["f8582_line9"] == 12500                            # 75,000 - 40,000 = 35,000; half 17,500; at most 12,500
+
+
+def test_passive_income_absorbs_passive_losses_and_the_rest_carries_forward(kb):
+    # Part V only: line 3 = 4,000 - 10,000 = -6,000 and line 1d is zero, so no special allowance (line 9 = 0);
+    # line 11 = 4,000 of losses allowed against the income; 6,000 is unallowed.
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+            "partnership_k1s": [k1(partnership="loss", material_participation=False, box1=-10000),
+                                k1(partnership="income", material_participation=False, box1=4000)]}
+    wp = resolve(case, kb)
+    v = values(wp)
+    assert (v["f8582_line3"], v["f8582_line9"], v["f8582_line11"]) == (-6000, 0, 4000)
+    assert v["schedule_e_line41"] == 0 and v["total_income"] == 60000
+    acts = {a["partnership"]: a for a in wp.schedule_k1["form_8582"]["activities"]}
+    assert acts["loss"]["unallowed"] == 6000 and acts["loss"]["allowed"] == 4000
+    assert wp.facts["provided"]["eic_ws1_passive_losses"]["value"] in (4000, "4000", 4000.0)
+
+
+def test_prior_unallowed_losses_are_allowed_against_passive_income(kb):
+    case = {"tax_year": 2024, "facts": {"filing_status": "single", "wages": 60000},
+            "partnership_k1s": [k1(material_participation=False, box1=9000, prior_passive={"ordinary": 6000})]}
+    v = values(resolve(case, kb))
+    assert v["f8582_line3"] == 3000 and v["schedule_e_line41"] == 3000
+
+
+def test_allocate_8582_unallowed_loss_matches_pub_925_terry():
+    # Pub. 925 (2025), Terry: A (9,000) and B (16,000) losses, C 4,000 income; the 21,000 disallowed is
+    # 7,560 to A and 13,440 to B.
+    acts = [{"partnership": n, "class": "ordinary", "part": "V", "income": Decimal(i), "loss": Decimal(l),
+             "prior": Decimal(0)} for n, i, l in (("A", 0, 9000), ("B", 0, 16000), ("C", 4000, 0))]
+    rows = schedule_k1.allocate_8582(acts, Decimal(-21000), Decimal(0))
+    assert [r["unallowed"] for r in rows] == [7560, 13440, 0]
+
+
+def test_the_report_shows_the_carryforwards(kb):
+    from irontax.pipeline import render_markdown
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 120000},
+                  "partnership_k1s": [rental()]}, kb)
+    text = render_markdown(wp)
+    assert "## Partnership K-1s (carried to next year)" in text and "Form 8582: line 3" in text
+    assert wp.to_dict()["schedule_k1"]["form_8582"]["activities"][0]["unallowed"] == 15000

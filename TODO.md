@@ -299,13 +299,19 @@ Global acceptance rules (apply to every task):
   entry takes the year-of-disposition depreciation (half-year, mid-quarter by quarter, mid-month) and its
   depreciation allowed or allowable to date from the tables, and its sale goes to Form 4797; 15-year section 1250
   property recaptures its depreciation over straight line (Table A-8) on line 26a-26b. What is left is TODO 13.15)
-- [ ] 13.3 Partnerships (Form 1065): K-1 items, outside basis, at-risk and passive limits (§465, §469), §704(d)
+- [x] 13.3 Partnerships (Form 1065): K-1 items, outside basis, at-risk and passive limits (§465, §469), §704(d)
   (part 1 done for 2024-2026: a case's `partnership_k1s` are run through the Partner's Instructions' Worksheet for
   Adjusting the Basis of a Partner's Interest, losses are limited to basis pro rata by class with the rest carried
   forward (section 704(d)), and boxes 1-10, 14A, 18A-C, 19A and 20Z go to Schedule E Part II, Form 1040 lines
   2a-3b, Schedule D lines 5 and 12, the 28% and 1250 worksheets, Form 4797 line 2, Schedule SE line 2, Form 8995,
-  Form 8960 and Pub. 596 Worksheet 1; a Form 461 screen refuses business losses over the threshold. Left: Form 8582
-  passive activity losses and Form 6198 at-risk limits, refused by name until then)
+  Form 8960 and Pub. 596 Worksheet 1; a Form 461 screen refuses business losses over the threshold. Part 2 done for
+  2024-2026: Form 6198 Parts I, II and IV limit box 1 to the simplified amount at risk (lines 6-10b, from the
+  partner's nonrecourse share in item K1) with the rest carried forward; box 1 without material participation and
+  boxes 2 and 3 are passive activities on Form 8582 (Part IV with active participation, Part V otherwise), whose
+  rule figures modified adjusted gross income, the $25,000 special allowance and its phase-out (MFS: $12,500 and
+  $75,000, none if the spouses lived together) and the losses allowed (line 11); Parts VI-VII allocate the allowed
+  and unallowed losses by activity, and the report shows each partner's ending basis and every carryforward. The
+  three Pub. 925 examples are source-proven cases. What is left is TODO 13.16)
 - [ ] 13.4 S corporations (Form 1120-S): shareholder basis and debt basis, distributions, reasonable compensation flag
 - [ ] 13.5 C corporations (Form 1120): 21% rate, dividends-received deduction, NOLs (80% limit), E&P
 - [ ] 13.6 Estates and trusts (Form 1041): DNI, distribution deduction, compressed brackets (Table 5 already snapshotted)
@@ -327,6 +333,10 @@ Global acceptance rules (apply to every task):
   sales (Form 6252 Part III) and exchanges (Form 8824 Part II), the pledge rule and section 453A interest, multi-asset
   exchanges and other property given up, dispositions of listed property, section 197 intangibles and partly personal
   assets, and the straight-line comparison for mid-quarter or 20-year section 1250 property
+- [ ] 13.16 What 13.3 refuses by name: Schedule E Part I rentals held directly, real estate professionals, Form 8582
+  Part IX (a passive box 10 amount alongside passive losses), commercial revitalization deductions, Form 6198 for
+  amounts other than box 1 and Part III, distributions in excess of basis (worksheet line 11b), the QBI or
+  self-employment loss of a K-1 whose losses are limited, and K-1 boxes other than 1-10, 14A, 18A-C, 19A and 20Z
 
 ## Phase 14 — State and local
 
@@ -520,6 +530,11 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (at-risk and passive limits, 13.3 done):** Form 6198 holds a K-1's box 1 to the simplified amount
+  at risk and carries the rest forward; passive K-1 activities go through Form 8582 (modified AGI, the $25,000
+  special allowance and its phase-out, the MFS rules, the losses allowed), with the allowed and unallowed loss
+  allocated by activity and a carryforward table in the report. The three Pub. 925 examples are source-proven
+  cases; what 13.3 still refuses by name is TODO 13.16. 273/273 benchmark cases; 676 tests pass.
 - **2026-12-26 (partnership K-1s, 13.3 part 1):** `partnership_k1s` computes the partner's basis worksheet and the
   section 704(d) limit (pro rata by class, suspended losses carried forward) and places every supported box on the
   return, with self-employment, QBI, NIIT and EIC follow-through and a Form 461 screen. The K-1 guard now covers

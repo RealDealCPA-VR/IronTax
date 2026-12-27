@@ -55,6 +55,7 @@ class WorkProduct:
     inference: dict = field(default_factory=dict)
     form_8949: dict = field(default_factory=dict)
     form_8863: list = field(default_factory=list)
+    schedule_k1: dict = field(default_factory=dict)
 
     @property
     def releasable(self) -> bool:
@@ -75,6 +76,7 @@ class WorkProduct:
             "stages": self.stages, "inference": self.inference,
             **({"form_8949": to_jsonable(self.form_8949)} if self.form_8949 else {}),
             **({"form_8863": to_jsonable(self.form_8863)} if self.form_8863 else {}),
+            **({"schedule_k1": to_jsonable(self.schedule_k1)} if self.schedule_k1 else {}),
         }
 
     def to_markdown(self) -> str:
@@ -121,6 +123,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     business_sales = _prepare_form_4797(case, year, kb, facts, sale_conflicts,
                                         disposed=(depreciation or {}).get("sales", []),
                                         k1=(partners or {}).get("facts"))
+    if partners.get("passive"):
+        _form_8582(partners, year, kb, facts)
     stages.append({"stage": "facts", "detail": f"{len(facts)} facts ({len(model_facts)} model-proposed)"
                    + (f"; Form 8949 from {len(prepared['rows'])} sales" if prepared else "")
                    + (f"; Form 8863 Part III for {len(students['rows'])} students" if students else "")
@@ -240,7 +244,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         reviewer_questions=reviewer_questions, stages=stages,
         inference=assistant.stats() if assistant is not None else {"calls": 0, "cached": 0, "model": None},
         form_8949={"boxes": prepared["boxes"], "rows": prepared["rows"]} if prepared else {},
-        form_8863=students.get("rows", []))
+        form_8863=students.get("rows", []),
+        schedule_k1=_k1_carryforwards(partners))
 
 
 # ---------------------------------------------------------------------------- stages
@@ -412,9 +417,10 @@ def _computed(facts: dict, conflicts: list, name: str, value, ref: str, cid: str
 # K-1 amounts that are added to a stated line (which must leave them out), and those that conflict with one.
 _K1_ADDED = ("taxable_interest", "tax_exempt_interest", "ordinary_dividends", "qualified_dividends", "schedule_d_line5",
              "schedule_d_line12", "collectibles_gain_reported", "unrecaptured_1250_k1",
-             "eic_ws1_royalty_rental_income", "eic_ws1_passive_income")
-_K1_COMPUTED = ("k1_nonpassive_income", "k1_passive_income", "k1_royalties", "k1_business_losses", "k1_se_earnings",
-                "k1_qbi", "f8960_line4_k1")
+             "eic_ws1_royalty_rental_income")
+_K1_COMPUTED = ("k1_nonpassive_income", "k1_royalties", "k1_business_losses", "k1_se_earnings", "k1_qbi",
+                "f8960_line4_k1", "f8582_line1a", "f8582_line1b", "f8582_line1c", "f8582_line2a", "f8582_line2b",
+                "f8582_line2c")
 
 
 def _prepare_k1s(case: dict, year: int, facts: dict, conflicts: list) -> dict:
@@ -437,9 +443,9 @@ def _prepare_k1s(case: dict, year: int, facts: dict, conflicts: list) -> dict:
     for name in _K1_COMPUTED:
         if found[name]:
             _computed(facts, conflicts, name, found[name], ref, "partnership-k1s-and-return-lines")
-    if found["eic_ws1_royalty_rental_income"] or found["eic_ws1_passive_income"]:
+    if found["eic_ws1_royalty_rental_income"] or prepared["passive"]:
         if "eic_worksheet1_items" not in facts:
-            facts["eic_worksheet1_items"] = Fact(True, "computed", f"{ref}: royalties or passive income")
+            facts["eic_worksheet1_items"] = Fact(True, "computed", f"{ref}: royalties or passive activities")
     qbi = prepared["qbi"]
     if qbi:
         businesses = len(qbi) + (1 if "schedule_c_net_profit" in facts and facts["schedule_c_net_profit"].value else 0)
@@ -452,6 +458,43 @@ def _prepare_k1s(case: dict, year: int, facts: dict, conflicts: list) -> dict:
                     value = qbi[0][key] if key == "sstb" else Decimal(str(qbi[0][key]))
                     _computed(facts, conflicts, name, value, f"{ref}: box 20 code Z", "partnership-k1s-and-return-lines")
     return prepared
+
+
+def _k1_carryforwards(partners: dict) -> dict:
+    """What next year's return needs from the K-1s: each partner's ending basis and the losses carried forward
+    (basis, at risk, passive), with Form 8582's lines."""
+    if not partners:
+        return {}
+    out = {"partnerships": [{"partnership": r["partnership"], "ending_basis": r["ending_basis"],
+                             "suspended_by_basis": {k: v for k, v in r["suspended"].items() if v},
+                             "at_risk_carryforward": r["at_risk_carryforward"]} for r in partners["rows"]]}
+    if partners.get("form_8582"):
+        f = partners["form_8582"]
+        out["form_8582"] = {**{k: f[k] for k in ("line3", "line9", "line10", "line11")},
+                            "activities": [{k: a[k] for k in ("partnership", "class", "part", "income", "loss", "prior",
+                                                              "allowed", "unallowed")} for a in f["activities"]]}
+    return out
+
+
+def _form_8582(partners: dict, year: int, kb: KnowledgeBase, facts: dict) -> None:
+    """Form 8582 for the K-1s' passive activities: rule fed.ind.form_8582 gives lines 3 and 9-11 (line 6 needs the
+    return's other income, so this runs after Form 4797); the allowed and unallowed loss by activity follow, and
+    the passive income and allowed losses go to Pub. 596 Worksheet 1 lines 11-12."""
+    names = ["f8582_line3", "f8582_line9", "f8582_line10", "f8582_line11"]
+    v = Evaluation(kb.registry, year, facts).run(names, guards=False).values
+    if not all(n in v for n in names):
+        return  # a fact Form 8582 needs is missing: the main evaluation asks for it
+    partners["form_8582"] = {"line3": v["f8582_line3"], "line9": v["f8582_line9"], "line10": v["f8582_line10"],
+                             "line11": v["f8582_line11"],
+                             "activities": schedule_k1.allocate_8582(partners["passive"], v["f8582_line3"],
+                                                                     v["f8582_line9"])}
+    ref = "Form 8582 for the partnership K-1s' passive activities"
+    for name, value in (("eic_ws1_passive_income", v["f8582_line10"]), ("eic_ws1_passive_losses", v["f8582_line11"])):
+        if name in facts:
+            stated = facts[name].value
+            facts[name] = Fact(Decimal(str(stated)) + value, "computed", f"stated {stated} plus {value} from the {ref}")
+        else:
+            facts[name] = Fact(value, "computed", f"{ref}: line {'10' if name.endswith('income') else '11'}")
 
 
 def _prepare_form_4797(case: dict, year: int, kb: KnowledgeBase, facts: dict, conflicts: list,
@@ -565,6 +608,21 @@ def render_markdown(wp: WorkProduct) -> str:
         for r in wp.form_8863:
             lines.append(f"| {r['name']} | {r['credit'] or '-'} | {_fmt(r['expenses'])} | {_fmt(r['line30'])} | "
                          f"{_fmt(r['line31'])} | {r['note']} |")
+    if wp.schedule_k1:
+        lines += ["", "## Partnership K-1s (carried to next year)", "",
+                  "| Partnership | Ending basis | Suspended by basis | At-risk carryforward |", "|---|---|---|---|"]
+        for r in wp.schedule_k1["partnerships"]:
+            held = ", ".join(f"{k} {_fmt(v)}" for k, v in r["suspended_by_basis"].items()) or "-"
+            lines.append(f"| {r['partnership']} | {_fmt(r['ending_basis'])} | {held} | {_fmt(r['at_risk_carryforward'])} |")
+        f = wp.schedule_k1.get("form_8582")
+        if f:
+            lines += ["", f"Form 8582: line 3 {_fmt(f['line3'])}, line 9 {_fmt(f['line9'])}, line 10 {_fmt(f['line10'])}, "
+                          f"line 11 {_fmt(f['line11'])}.", "",
+                      "| Activity | Part | Income | Loss | Prior unallowed | Allowed | Unallowed (carried forward) |",
+                      "|---|---|---|---|---|---|---|"]
+            for x in f["activities"]:
+                lines.append(f"| {x['partnership']} ({x['class']}) | {x['part']} | {_fmt(x['income'])} | {_fmt(x['loss'])} | "
+                             f"{_fmt(x['prior'])} | {_fmt(x['allowed'])} | {_fmt(x['unallowed'])} |")
     lines += ["", "## Independent challenge", ""]
     lines += [f"- {'PASS' if c['ok'] else 'FAIL'} {c['id']}: {c['detail']}" for c in wp.challenges] or ["- none applicable"]
     lines += ["", "## Calculation trace", "", "| Rule | Line | Step | Expression | Result |", "|---|---|---|---|---|"]

@@ -1883,6 +1883,42 @@
         "kind": "worked",
         "derivation": "Partner's Instructions for Schedule K-1 (Form 1065) (2024), Worksheet for Adjusting the Basis of a Partner's Interest: line 1 10,000; line 2 2,000; line 3c 8,000 - 5,000 = 3,000 (line 3e); line 4d 500 and 4l 200 (box 18 code A), line 4o 700; line 7 15,700; line 8a 4,000; line 10 4,000; line 11a 11,700; line 12 (box 18 code C) 300, line 14 11,400. Lines 15a and 15f column C: 20,000 and 1,000 = 21,000 > 11,400, so column D is pro rata: 20,000 x 11,400 / 21,000 = 10,857.14 (Schedule E line 28) and 1,000 x 11,400 / 21,000 = 542.86 (Schedule D line 12); column E carries 9,142.86 and 457.14 forward. Total income: wages 90,000 + interest 500 - 10,857.14 - 542.86 (Form 1040 line 7) = 79,100.00."
       }
+    },
+    {
+      "id": "passive-loss-special-allowance-phase-out-pub-925-2024",
+      "category": "routine",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "single",
+        "wages": 120000
+      },
+      "notes": "The rental real estate activities are entered as one partnership K-1 box 2 loss with active participation; basis is stated large enough that only the passive activity rules limit it.",
+      "partnership_k1s": [
+        {
+          "partnership": "rental real estate (Pub. 925 example)",
+          "active_participation": true,
+          "all_at_risk": true,
+          "beginning_basis": 100000,
+          "box2": -31000
+        }
+      ],
+      "expect": {
+        "values": {
+          "f8582_magi": 120000,
+          "f8582_line9": 15000,
+          "schedule_e_line41": -15000,
+          "total_income": 105000
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-p925-2024",
+        "quote": [
+          "Your modified adjusted gross income is $120,000.",
+          "you can deduct only $15,000 of your passive activity loss.",
+          "You must carry over the remaining $16,000 passive activity loss to 2025."
+        ]
+      }
     }
   ]
 }

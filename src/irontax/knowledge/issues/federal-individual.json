@@ -754,14 +754,24 @@
       "title": "Partnership K-1s (Form 1065): the partner's basis limit, Schedule E Part II, royalties and the Form 461 screen",
       "trigger": [
         "k1_nonpassive_income != 0",
-        "k1_passive_income != 0",
+        "f8582_line1a != 0",
+        "f8582_line1b != 0",
+        "f8582_line1c != 0",
+        "f8582_line2a != 0",
+        "f8582_line2b != 0",
+        "f8582_line2c != 0",
         "k1_royalties != 0",
         "k1_business_losses != 0"
       ],
       "targets": [
         "schedule_e_line41",
         "schedule_e_line32",
-        "schedule_e_line26"
+        "schedule_e_line26",
+        "k1_passive_reported",
+        "f8582_line3",
+        "f8582_line9",
+        "f8582_line11",
+        "f8582_magi"
       ],
       "keywords": [
         "schedule k-1",

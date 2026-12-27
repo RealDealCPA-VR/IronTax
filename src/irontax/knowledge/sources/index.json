@@ -2818,5 +2818,29 @@
   "text_sha256": "6b9dc25ca506db0a5e5f007028e3c5c045aea355d1f51623be33fbef126cb38f",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p925-2024",
+  "title": "Publication 925, Passive Activity and At-Risk Rules (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/p925--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "b0f1920e944b91672b2b6fcc902a469fa798945aaeaeb57bb69c001b1736f972",
+  "original_bytes": 1379809,
+  "file": "irs-p925-2024.txt",
+  "text_sha256": "a34944bdc0c2ffdf28283474a0c49436e7eb848fcb54d5d602741b4156c659d5",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p925-2025",
+  "title": "Publication 925, Passive Activity and At-Risk Rules (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/p925--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "dda751f07a7059488659c18d3e81afaa1463528b0951b0f8351fa16137cda5d3",
+  "original_bytes": 1376377,
+  "file": "irs-p925-2025.txt",
+  "text_sha256": "f12016f0d59adb7ba81ba2f5d168ccf1875bcc6380f994926801d805145d0d56",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]
