@@ -47,7 +47,7 @@
   },
   {
     "id": "fed.ind.deduction",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Standard or itemized deduction (Form 1040 line 12)",
@@ -64,10 +64,10 @@
       "form_has_line_12f": {"authority": ["f1040-2024", "f1040-2025", "f1040-2026", "pl-119-21-70424"], "by_year": {"2024": false, "2025": false, "2026": true}}
     },
     "steps": [
-      {"name": "standard_side", "expr": "standard_deduction + (nonitemizer_charitable_deduction if form_has_line_12f else 0)", "line": "Form 1040, line 12 (2026: lines 12e and 12f)", "authority": ["f1040-2024", "f1040-2025", "f1040-2026", "i1040gi-2026-12f"]},
+      {"name": "standard_side", "expr": "standard_deduction + (nonitemizer_charitable_deduction if form_has_line_12f else 0) + f4684_line15", "line": "Form 1040, line 12 (2026: lines 12e and 12f)", "authority": ["f1040-2024", "f1040-2025", "f1040-2026", "i1040gi-2026-12f"]},
       {"name": "itemized", "expr": "schedule_a_total if schedule_a_from_lines else itemized_deductions", "line": "Schedule A, line 17 (2026: line 18)", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026"]},
       {"name": "uses_itemized", "expr": "itemized > standard_side if deduction_method == 'auto' else deduction_method == 'itemize'"},
-      {"name": "deduction", "expr": "itemized if uses_itemized else standard_deduction", "line": "Form 1040, line 12 (line 12e from 2025)"},
+      {"name": "deduction", "expr": "itemized if uses_itemized else standard_deduction + f4684_line15", "line": "Form 1040, line 12 (line 12e from 2025): a filer who does not itemize adds the net qualified disaster loss (Form 4684 line 15) to the standard deduction (2026: a separate deduction, also on line 12e)", "authority": ["i4684-2024-qualified", "i4684-2025-qualified", "i4684-2026-qualified", "i1040gi-2024-ndl", "i1040gi-2025-ndl", "i1040gi-2026-ndl"]},
       {"name": "charitable_deduction_12f", "expr": "0 if uses_itemized else (nonitemizer_charitable_deduction if form_has_line_12f else 0)", "line": "Form 1040, line 12f (from 2026)", "authority": ["f1040-2024", "f1040-2025", "f1040-2026", "pl-119-21-70424", "i1040gi-2026-12f"], "note": "Only a filer who does not itemize; the 2024 and 2025 Forms 1040 have no such line"}
     ],
     "outputs": ["deduction", "uses_itemized", "charitable_deduction_12f"]
@@ -104,7 +104,7 @@
   },
   {
     "id": "fed.ind.deduction_before_overall_limit",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Standard or itemized deduction before the 2026 overall limitation, for the QBI deduction's taxable income (Form 8995 line 11)",
@@ -118,7 +118,7 @@
     },
     "steps": [
       {"name": "itemized_before_overall_limit", "expr": "schedule_a_before_overall_limit if schedule_a_from_lines else itemized_deductions", "line": "Schedule A, lines 4-17z (before line 18)"},
-      {"name": "standard_side_before_overall_limit", "expr": "standard_deduction + (nonitemizer_charitable_deduction if form_has_line_12f else 0)", "line": "Form 1040, line 12e (2026: lines 12e and 12f)"},
+      {"name": "standard_side_before_overall_limit", "expr": "standard_deduction + (nonitemizer_charitable_deduction if form_has_line_12f else 0) + f4684_line15", "line": "Form 1040, line 12e (2026: lines 12e and 12f)"},
       {"name": "itemizes_before_overall_limit", "expr": "itemized_before_overall_limit > standard_side_before_overall_limit if deduction_method == 'auto' else deduction_method == 'itemize'"},
       {"name": "deduction_before_overall_limit", "expr": "itemized_before_overall_limit if itemizes_before_overall_limit else standard_side_before_overall_limit", "line": "Form 8995, line 11: the amounts subtracted from Form 1040 line 11"}
     ],
@@ -278,7 +278,7 @@
   },
   {
     "id": "fed.ind.schedule_a",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule A itemized deductions computed from its lines (before the 2026 overall limitation)",
@@ -329,7 +329,7 @@
       {"name": "charity_by_category", "expr": "(charitable_ws2_deduction if charitable_limits_computed else charity_qcc_farmer_100pct + charity_qcc_other + charity_cg_property_for_use_of + charity_other_for_use_of + charity_cg_property_non_50pct_org + charity_other_non_50pct_org + charity_cg_property_50pct_org_fmv + charity_noncash_50pct_org + charity_cash_50pct_org) if supplied(charity_qcc_farmer_100pct, charity_qcc_other, charity_cg_property_for_use_of, charity_other_for_use_of, charity_cg_property_non_50pct_org, charity_other_non_50pct_org, charity_cg_property_50pct_org_fmv, charity_noncash_50pct_org, charity_cash_50pct_org) else 0", "line": "Schedule A, lines 11-12 (Pub. 526 Worksheet 2, line 52)", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "p526-2024-ws2", "p526-2025-ws2"], "note": "For 2026 the categories are added without the percentage limits, and the guard flags them"},
       {"name": "gifts_total", "expr": "gifts_by_cash_or_check + gifts_other_than_cash + charity_by_category + charitable_carryover", "line": "Schedule A, line 14 (2026: Charitable Contribution Limitation Worksheet, line 4)"},
       {"name": "gifts_deduction", "expr": "max(0, gifts_total - agi * charitable_floor_rate)", "line": "Schedule A, line 14 (2026: line 15)", "authority": ["f1040sa-2024", "f1040sa-2025", "f1040sa-2026", "i1040sca-2026-gifts", "pl-119-21-70425"], "note": "From 2026 only the contributions above 0.5% of AGI"},
-      {"name": "schedule_a_before_overall_limit", "expr": "medical_deduction + taxes_paid + interest_paid + gifts_deduction + casualty_theft_losses + f4684_line18 + other_itemized_deductions", "line": "Schedule A, line 17 (2026: Itemized Deduction Worksheet, line 1)"}
+      {"name": "schedule_a_before_overall_limit", "expr": "medical_deduction + taxes_paid + interest_paid + gifts_deduction + casualty_theft_losses + f4684_line15 + f4684_line18 + other_itemized_deductions", "line": "Schedule A, line 17 (2026: Itemized Deduction Worksheet, line 1)"}
     ],
     "outputs": ["schedule_a_before_overall_limit", "mortgage_limit_computed", "charitable_limits_computed", "schedule_a_line7"]
   },

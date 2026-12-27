@@ -459,7 +459,11 @@ Global acceptance rules (apply to every task):
   2026-12-27: multi-asset exchanges (Regulations section 1.1031(j)-1, stored from govinfo): since 2018 only real
   property is like kind, so the real property received is one exchange group and money and other property received
   are the residual group; each property received gets its basis (line 25 allocated by FMV; other property its FMV).
-  Item 13.15's open pieces are now the casualty ones listed for parts 1-2 above.)
+  Part 12 done 2026-12-27: qualified disaster losses for 2024-2026 (an event's qualified_disaster: $500 on line 11
+  when its line 10 is more than the gains on line 4 of all events, line 15 the net qualified disaster loss with no
+  10% of AGI reduction, on Schedule A line 16 or added to the standard deduction, and not added back for AMT); the
+  guard now reports only a loss stated without a casualties list or the preceding-year election. Still open: casualty
+  gains on depreciated property, employee property, Section C, condemnations and collectibles gains.)
 - [ ] 13.16 What 13.3 and 13.4 refuse by name: Schedule E Part I rentals held directly, real estate professionals,
   Form 8582 Part IX (a passive section 1231 amount alongside passive losses), commercial revitalization deductions,
   Form 6198 for amounts other than partnership box 1, Part III, and for S corporation shareholders, partnership
@@ -706,6 +710,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (qualified disaster losses, 13.15 part 12):** Form 4684 lines 11 and 15, the deduction rules and Form
+  6251 line 2a, quoted from the 2024, 2025 and 2026-draft Instructions for Form 4684. One hand-worked case.
+  Gate: 1,035 tests, bench 341/341 (77 source-proven, 264 hand-worked), 135 rules, 582 authorities, 380 snapshots.
 - **2026-12-27 (multi-asset exchanges, 13.15 part 11):** Regulations section 1.1031(j)-1 stored (the first
   regulation in the corpus, type regulation_final). One hand-worked case.
   Gate: 1,028 tests (the full run of 1,023 and the 5 part 11 tests run on their own after the full run, a missed

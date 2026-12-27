@@ -11,7 +11,11 @@ declared_disaster says whether the loss is attributable to a federally declared 
 declared or state-declared disaster). Each property gives basis (line 2), insurance (line 3) and, unless insurance is
 more than basis, fmv_before and fmv_after (lines 5-6). long_term (more than one year held) is needed when the gains on
 line 13 are more than the losses on line 14: the net gain then goes to Schedule D, short-term on line 4 and long-term
-on line 11. Otherwise fed.ind.form_4684 figures lines 16-18 for Schedule A. A qualified disaster loss is refused.
+on line 11. Otherwise fed.ind.form_4684 figures lines 15-18 for Schedule A. An event with "qualified_disaster": true
+(a declared disaster the law makes a qualified disaster; the filer states it) takes the $500 reduction on line 11 when
+its line 10 is more than the gains on line 4 of all events, and its line 12 counts toward line 15, the net qualified
+disaster loss: no 10% of AGI reduction, on Schedule A line 16, and added to the standard deduction for a filer who
+does not itemize (Instructions for Form 4684).
 
 A property used in a trade or business, rental or royalty activity ("use": "business") or held for the production of
 income ("use": "income_producing") goes on Section B instead: give its own long_term, destroyed (totally destroyed or
@@ -31,7 +35,7 @@ EVENT_KEYS = {"event", "declared_disaster", "long_term", "qualified_disaster", "
 PROPERTY_KEYS = {"description", "basis", "insurance", "fmv_before", "fmv_after"}
 BUSINESS_KEYS = PROPERTY_KEYS | {"use", "long_term", "destroyed", "depreciation", "net_investment_income"}
 USES = ("personal", "business", "income_producing")
-FIGURED = {"f4684_line13", "f4684_line14"}
+FIGURED = {"f4684_line13", "f4684_line14", "f4684_qualified_line12"}
 
 
 def _d(value: Any, what: str) -> Decimal:
@@ -70,9 +74,11 @@ def prepare(case: dict, year: int, registry) -> dict:
         unknown = set(e) - EVENT_KEYS
         if unknown:
             raise ValueError(f"{where}: unknown keys {sorted(unknown)}")
-        if e.get("qualified_disaster"):
-            raise ValueError(f"{where}: a qualified disaster loss ($500 reduction, no 10% of AGI limit, with the standard "
-                             "deduction) is not figured; set has_net_qualified_disaster_loss (TODO 13.15)")
+        if not isinstance(e.get("qualified_disaster", False), bool):
+            raise ValueError(f"{where}: qualified_disaster is true or false")
+        if e.get("qualified_disaster") and e.get("declared_disaster") is not True:
+            raise ValueError(f"{where}: a qualified disaster loss is attributable to a federally declared disaster; "
+                             "give declared_disaster true")
         if not isinstance(e.get("declared_disaster"), bool):
             raise ValueError(f"{where}: declared_disaster is true or false (attributable to a federally declared"
                              f"{' or state-declared' if year >= 2026 else ''} disaster)")
@@ -102,9 +108,15 @@ def prepare(case: dict, year: int, registry) -> dict:
         if not lines:
             continue
         line10 = sum((x["line9"] for x in lines), Decimal(0))
-        line12 = _run(registry, year, {"cl_line10": line10}, ["cl_line12"], where)["cl_line12"]
         rows.append({"event": str(e["event"]), "declared_disaster": e["declared_disaster"], "long_term": e.get("long_term"),
-                     "properties": lines, "line4": sum((x["line4"] for x in lines), Decimal(0)), "line10": line10, "line12": line12})
+                     "qualified_disaster": bool(e.get("qualified_disaster")), "where": where,
+                     "properties": lines, "line4": sum((x["line4"] for x in lines), Decimal(0)), "line10": line10})
+    gains_all = sum((r["line4"] for r in rows), Decimal(0))
+    for r in rows:   # line 11 compares line 10 with the gains on line 4 of all Forms 4684
+        v = _run(registry, year, {"cl_line10": r["line10"], "cl_qualified_disaster": r["qualified_disaster"],
+                                  "cl_gains_all": gains_all}, ["cl_line11", "cl_line12"], r.pop("where"))
+        r["line11"], r["line12"] = v["cl_line11"], v["cl_line12"]
+        r["qualified_disaster"] = r["qualified_disaster"] and r["line10"] > gains_all
     if not rows:
         return _with_section_b(registry, year, {"facts": {}, "schedule_d": {}, "rows": [], "summary": {},
                                                 "authorities": []}, business, given)
@@ -113,7 +125,8 @@ def prepare(case: dict, year: int, registry) -> dict:
     ws2 = sum((r["line12"] for r in rows if r["declared_disaster"]), Decimal(0))
     line14 = _run(registry, year, {"cl_ws_line1": ws1, "cl_ws_line2": ws2, "cl_line13": line13}, ["cl_line14"],
                   "Form 4684 Worksheet 1-1")["cl_line14"]
-    facts = {"f4684_line13": line13, "f4684_line14": line14}
+    facts = {"f4684_line13": line13, "f4684_line14": line14,
+             "f4684_qualified_line12": sum((r["line12"] for r in rows if r["qualified_disaster"]), Decimal(0))}
     by_term = {}
     if line13 > line14:
         for r in rows:
@@ -129,7 +142,8 @@ def prepare(case: dict, year: int, registry) -> dict:
     return _with_section_b(registry, year, {
         "facts": facts, "schedule_d": by_term, "rows": rows,
         "summary": {"line13": line13, "line14": line14, "worksheet_1_1": {"line1": ws1, "line2": ws2}},
-        "authorities": [f"f4684-{year}", f"i4684-{year}"]}, business, given)
+        "authorities": [f"f4684-{year}", f"i4684-{year}"] +
+                       ([f"i4684-{year}-qualified"] if facts["f4684_qualified_line12"] else [])}, business, given)
 
 
 def _section_b(registry, year, e, p, pw, j) -> dict:

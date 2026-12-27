@@ -268,6 +268,42 @@
         "kind": "worked",
         "derivation": "2024 Form 4684 Section B: line 22 gain 6,000 - 4,000 = 2,000 on property held 1 year or less, line 29 column (c); line 31 = 2,000 to Form 4797 line 14, ordinary gain on Schedule 1 line 4. AGI = 50,000 + 2,000 = 52,000."
       }
+    },
+    {
+      "id": "qualified-disaster-loss-standard-deduction-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 60000
+      },
+      "casualties": [
+        {
+          "event": "Flood (qualified disaster)",
+          "declared_disaster": true,
+          "qualified_disaster": true,
+          "properties": [
+            {
+              "description": "Home",
+              "basis": 200000,
+              "insurance": 0,
+              "fmv_before": 300000,
+              "fmv_after": 270000
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 60000,
+          "f4684_line15": 29500,
+          "taxable_income": 14750
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 Instructions for Form 4684: the home's loss is the smaller of the 200,000 basis or the 30,000 drop in FMV, less 0 insurance = 30,000 (line 10). A qualified disaster loss whose line 10 is more than the gains on line 4 of all Forms 4684 (none) takes $500 on line 11: line 12 = 29,500, line 14 = 29,500. Line 15, the net qualified disaster loss, is the smaller of line 14 less line 13 (29,500) or line 12 (29,500) = 29,500, with no 10% of AGI reduction. A filer who does not itemize adds it to the standard deduction ($15,750 single for 2025, 2025 Instructions for Form 1040). Taxable income = 60,000 - 15,750 - 29,500 = 14,750."
+      }
     }
   ]
 }

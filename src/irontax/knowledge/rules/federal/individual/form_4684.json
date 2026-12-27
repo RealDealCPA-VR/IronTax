@@ -74,7 +74,7 @@
       2024,
       2026
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "id": "fed.ind.form_4684_event",
     "title": "Form 4684 Section A, one event: lines 10-12 and Worksheet 1-1",
     "authorities": [
@@ -102,9 +102,33 @@
           "2025": 100,
           "2026": 100
         }
+      },
+      "qualified_disaster_reduction": {
+        "authority": [
+            "i4684-2024-qualified",
+            "i4684-2025-qualified",
+            "i4684-2026-qualified"
+        ],
+        "by_year": {
+          "2024": 500,
+          "2025": 500,
+          "2026": 500
+        }
       }
     },
     "inputs": {
+      "cl_qualified_disaster": {
+        "type": "bool",
+        "description": "The event's losses are qualified disaster losses (the filer states it: a major disaster in the period the law sets)",
+        "default": false,
+        "assumption": "Not a qualified disaster loss"
+      },
+      "cl_gains_all": {
+        "type": "money",
+        "description": "Line 4 of all Forms 4684 (the casualty gains), compared with line 10 for the $500 reduction",
+        "default": 0,
+        "assumption": "No casualty gains"
+      },
       "cl_line10": {
         "type": "money",
         "description": "Line 10: the event's casualty or theft loss, line 9 of its properties added",
@@ -132,9 +156,19 @@
     },
     "steps": [
       {
+        "name": "cl_line11",
+        "expr": "qualified_disaster_reduction if cl_qualified_disaster and cl_line10 > cl_gains_all else per_event_reduction",
+        "line": "Line 11: $100, or $500 for a qualified disaster loss when line 10 is more than the gains on line 4 of all Forms 4684",
+        "authority": [
+          "i4684-2024-qualified",
+          "i4684-2025-qualified",
+          "i4684-2026-qualified"
+        ]
+      },
+      {
         "name": "cl_line12",
-        "expr": "max(0, cl_line10 - per_event_reduction)",
-        "line": "Lines 11-12: the $100 reduction per event",
+        "expr": "max(0, cl_line10 - cl_line11)",
+        "line": "Line 12: line 10 less line 11",
         "authority": [
           "f4684-2024",
           "f4684-2025",
@@ -153,6 +187,7 @@
       }
     ],
     "outputs": [
+      "cl_line11",
       "cl_line12",
       "cl_line14"
     ]
@@ -165,7 +200,7 @@
       2024,
       2026
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "id": "fed.ind.form_4684",
     "title": "Form 4684 Section A lines 16-18: the casualty and theft loss deduction on Schedule A",
     "authorities": [
@@ -207,13 +242,29 @@
         "description": "Form 4684 line 14: casualty losses after Worksheet 1-1",
         "default": 0,
         "assumption": "No Form 4684 Section A casualty or theft"
+      },
+      "f4684_qualified_line12": {
+        "type": "money",
+        "description": "Line 12 of the Forms 4684 with qualified disaster losses reduced by $500",
+        "default": 0,
+        "assumption": "No qualified disaster loss"
       }
     },
     "steps": [
       {
+        "name": "f4684_line15",
+        "expr": "min(f4684_line14 - f4684_line13, f4684_qualified_line12) if f4684_line14 > f4684_line13 else 0",
+        "line": "Line 15: the net qualified disaster loss, the smaller of line 14 less line 13 or line 12 of the qualified disaster losses (zero without them); Schedule A line 16",
+        "authority": [
+          "i4684-2024-qualified",
+          "i4684-2025-qualified",
+          "i4684-2026-qualified"
+        ]
+      },
+      {
         "name": "f4684_line16",
-        "expr": "f4684_line14 - f4684_line13 if f4684_line14 > f4684_line13 else 0",
-        "line": "Lines 15-16: line 14 less lines 13 and 15 (line 15 is zero with a net loss)",
+        "expr": "f4684_line14 - (f4684_line13 + f4684_line15) if f4684_line14 > f4684_line13 else 0",
+        "line": "Line 16: line 14 less lines 13 and 15",
         "authority": [
           "f4684-2024",
           "f4684-2025",
@@ -242,6 +293,7 @@
       }
     ],
     "outputs": [
+      "f4684_line15",
       "f4684_line16",
       "f4684_line17",
       "f4684_line18"

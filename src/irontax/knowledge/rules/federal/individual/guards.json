@@ -91,7 +91,7 @@
   },
   {
     "id": "fed.ind.guard.net_qualified_disaster_loss",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -109,13 +109,13 @@
       "has_net_qualified_disaster_loss": {
         "type": "bool",
         "default": false,
-        "assumption": "No net qualified disaster loss (Form 4684)",
-        "description": "The filer has a net qualified disaster loss (Form 4684) to claim with the standard deduction or on Schedule A"
+        "assumption": "No net qualified disaster loss other than one figured from a casualties list",
+        "description": "The filer has a net qualified disaster loss (Form 4684) that the case does not list as casualties with qualified_disaster, or elects to deduct a disaster loss in the preceding year"
       }
     },
     "condition": "has_net_qualified_disaster_loss",
     "provision": "Net qualified disaster loss claimed with the standard deduction (Form 4684, Schedule A)",
-    "message": "A net qualified disaster loss can be added to the standard deduction (for 2026, as a separate deduction figured on Schedule A and entered on line 12e). IronTax does not compute it: the standard deduction excludes it, which can also change whether itemizing is better.",
+    "message": "A net qualified disaster loss can be added to the standard deduction (for 2026, as a separate deduction figured on Schedule A and entered on line 12e). IronTax figures it only from a casualties list whose events give qualified_disaster: a loss stated otherwise is not added to the deduction, which can also change whether itemizing is better. List the events as casualties instead.",
     "todo": "12.3",
     "affects": [
       "standard_deduction",

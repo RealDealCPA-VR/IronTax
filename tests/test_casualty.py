@@ -71,7 +71,7 @@ def test_net_gain_adds_to_a_stated_schedule_d_line():
 
 
 @pytest.mark.parametrize("bad, msg", [
-    ({**HURRICANE, "qualified_disaster": True}, "qualified disaster"),
+    ({**HURRICANE, "qualified_disaster": 1}, "qualified_disaster is true or false"),
     ({k: x for k, x in HURRICANE.items() if k != "declared_disaster"}, "declared_disaster"),
     ({**HURRICANE, "properties": [{"basis": 1000, "insurance": 0}]}, "fmv_before and fmv_after"),
     ({**HURRICANE, "properties": [{"insurance": 0, "fmv_before": 1, "fmv_after": 0}]}, "basis"),

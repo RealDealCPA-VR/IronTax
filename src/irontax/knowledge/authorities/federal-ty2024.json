@@ -4350,5 +4350,23 @@
       "The resulting aggregate basis of each exchange group is allocated proportionately to each property received in the exchange group in accordance with its fair market value.",
       "The basis of each property received within the residual group (other than money) is equal to its fair market value."
     ]
+  },
+  {
+    "id": "i4684-2024-qualified",
+    "citation": "2024 Instructions for Form 4684",
+    "title": "Qualified disaster losses: the $500 reduction, line 15, the increased standard deduction and Form 6251 (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i4684-2024",
+    "locator": "Qualified disaster losses; Line 11; Line 15; Taxpayers who also file Form 6251",
+    "verification": "verified",
+    "excerpts": [
+      "Personal casualty and theft losses attributable to a qualified disaster loss are not subject to the 10% of the AGI reduction and the $100 reduction is increased to $500.",
+      "add the amounts on line 4 of all Forms 4684. Compare the sum with the amount on line 10. If the amount on line 10 is larger, enter $500 on line 11 of the Form 4684 reporting the qualified disaster losses.",
+      "Subtract line 13 from line 14. Enter the smaller of this difference or the amount on line 12 of the Form 4684 listing those qualified disaster losses. The amount is your net qualified disaster loss.",
+      "If you have a net qualified disaster loss and aren’t itemizing your deductions, you can claim an increased standard deduction using Schedule A (Form 1040) or Schedule A (Form 1040-NR), by doing the following.",
+      "enter zero on Form 6251, line 2a. Next, include the amount of your standard deduction (before it is increased by any net qualified disaster loss) in the total on line 3."
+    ]
   }
 ]
