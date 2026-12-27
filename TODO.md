@@ -549,6 +549,9 @@ Global acceptance rules (apply to every task):
 - [ ] 13.21 Credits that carry forward, with their carryforwards: general business credit (Form 3800), residential
   clean energy credit (Form 5695), prior-year minimum tax credit (Form 8801), adoption credit (Form 8839), mortgage
   interest credit (Form 8396) and the foreign tax credit carryover (Form 1116, with 13.13)
+  (Part 1 done 2026-12-27: Form 5695 Part I, the residential clean energy credit, with its carryforward and the
+  Residential Clean Energy Credit Limit Worksheet, and Schedule 8812 Credit Limit Worksheet B; 2026 takes only the
+  carryforward. Fuel cell property is refused by name.)
 - [ ] 13.22 What 13.10 guards: Form 941 Part 2 and Schedule B (the deposit schedule and liability record), Form 944
   Part 2 and Form 945-A, corrections (Forms 941-X and 944-X), Forms 943, 945 and CT-1, the Form 940 line 10
   worksheet, successor employers and multi-state wage splits, Schedule H Section B, household employees who are
@@ -773,6 +776,11 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (residential clean energy credit, 13.21 part 1):** six new snapshots (Forms 5695 and their
+  instructions, 2024-2026) and nine authority records; rule fed.ind.form_5695, and Schedule 8812 lines 13-17 and 27
+  move to rule fed.ind.child_tax_credit_limit so the credit sits between them. `irontax rollforward` carries the
+  credit forward. Five tests and two hand-worked cases.
+  Gate: 1,187 tests, bench 369/369 (77 source-proven, 292 hand-worked), 139 rules, 671 authorities, 393 snapshots.
 - **2026-12-27 (Form 172 Part II modified taxable income, 13.20 part 2):** rule fed.ind.nol_carryover 1.2.0
   adds nol_modified_taxable_income; the first pass keeps taxable income below zero. Two tests replace the refusal;
   one hand-worked case.

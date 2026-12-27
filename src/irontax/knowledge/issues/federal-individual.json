@@ -872,6 +872,27 @@
       ]
     },
     {
+      "id": "fed.ind.residential_energy_credit",
+      "title": "Residential clean energy credit and its carryforward (Form 5695 Part I, Schedule 3 line 5a)",
+      "trigger": [
+        "rce_property_costs > 0",
+        "rce_fuel_cell_costs > 0",
+        "residential_energy_carryforward > 0"
+      ],
+      "targets": [
+        "residential_energy_credit",
+        "residential_energy_carryforward_next_year"
+      ],
+      "keywords": [
+        "form 5695",
+        "residential clean energy",
+        "solar",
+        "energy credit",
+        "battery storage",
+        "geothermal"
+      ]
+    },
+    {
       "id": "fed.ind.household_employment",
       "title": "Household employment taxes (Schedule H): social security, Medicare and FUTA taxes on a household employee's cash wages",
       "trigger": [

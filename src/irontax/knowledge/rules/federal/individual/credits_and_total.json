@@ -1,10 +1,10 @@
 [
   {
     "id": "fed.ind.child_tax_credit",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "status": "validated",
     "kind": "calculation",
-    "title": "Child tax credit, credit for other dependents, additional child tax credit (Schedule 8812 Parts I, II-A and II-B)",
+    "title": "Child tax credit and credit for other dependents before the tax limit (Schedule 8812 lines 1-12, 16b and 18-26)",
     "jurisdiction": "US",
     "years": [
       2024,
@@ -27,7 +27,10 @@
       "f1040s8-2026-part2b",
       "i1040s8-2024-amt-rrta",
       "i1040s8-2025-amt-rrta",
-      "i1040s8-2026-amt-rrta"
+      "i1040s8-2026-amt-rrta",
+      "i1040s8-2024-clwb",
+      "i1040s8-2025-clwb",
+      "i1040s8-2026-clwb"
     ],
     "forms": [
       "Schedule 8812 (Form 1040)",
@@ -39,7 +42,7 @@
       "For each other dependent: identification and dependency support",
       "From 2025: a valid social security number for you, or for at least one spouse on a joint return (Schedule 8812 instructions)"
     ],
-    "notes": "Line 13 uses Form 1040 line 16 minus Schedule 3 nonrefundable credits as Credit Limit Worksheet A; Credit Limit Worksheet B is not implemented. Part II-B (three or more children) is computed; tier 1 RRTA taxes in it make the engine abstain, and bona fide residents of Puerto Rico are not modeled. From 2025 the CTC and ACTC also require a valid SSN for the filer (one spouse on a joint return); when that test fails (2025 and later) the engine abstains, because whether those children then count for the credit for other dependents is not modeled.",
+    "notes": "Lines 13-17 and 27 are rule fed.ind.child_tax_credit_limit. Credit Limit Worksheet B lines 1-14 are figured here for Form 5695 Part I (rule fed.ind.form_5695); its line 6 Puerto Rico branch is not modeled. Part II-B (three or more children) is computed; tier 1 RRTA taxes in it make the engine abstain, and bona fide residents of Puerto Rico are not modeled. From 2025 the CTC and ACTC also require a valid SSN for the filer (one spouse on a joint return); when that test fails (2025 and later) the engine abstains, because whether those children then count for the credit for other dependents is not modeled.",
     "inputs": {
       "qualifying_children_under_17": {
         "type": "count",
@@ -58,18 +61,6 @@
         "default": 0,
         "assumption": "No excluded Puerto Rico income or Form 4563 amounts",
         "description": "Excluded Puerto Rico income and Form 4563 line 15 (Schedule 8812 line 2d; Schedule 1-A line 2e from 2025). The Form 2555 lines 45 and 50 are added from form_2555_line45 and form_2555_line50"
-      },
-      "schedule3_nonrefundable_credits": {
-        "type": "money",
-        "default": 0,
-        "assumption": "No Schedule 3 nonrefundable credits other than those IronTax computes (dependent care, education, saver's credit)",
-        "description": "Schedule 3 nonrefundable credits that IronTax does not compute: Schedule 3 line 8 less the dependent care (line 2), education (line 3) and saver's (line 4) credits, e.g. the foreign tax credit or energy credits"
-      },
-      "decline_actc": {
-        "type": "bool",
-        "default": false,
-        "election": true,
-        "description": "Elect not to claim the additional child tax credit (Schedule 8812 line 15 for 2024; the Form 1040 line 28 check box for 2025). For 2026 the choice moves to Schedule 3-A line 7 ('Do you want to receive your federal public benefit?' No): the ACTC is still figured, and the refunded part of the EIC, ACTC, refundable AOTC and refundable adoption credit goes on line 32b"
       },
       "taxpayer_valid_ssn": {
         "type": "bool",
@@ -173,19 +164,6 @@
           "2025": true,
           "2026": true
         }
-      },
-      "actc_decline_on_8812": {
-        "authority": [
-          "f1040s8-2024-15",
-          "f1040-2025-28",
-          "f1040-2026-32",
-          "f1040s3a-2026"
-        ],
-        "by_year": {
-          "2024": true,
-          "2025": true,
-          "2026": false
-        }
       }
     },
     "steps": [
@@ -252,29 +230,9 @@
         "line": "Schedule 8812, line 12"
       },
       {
-        "name": "line13",
-        "expr": "max(0, tax_line18 - schedule3_nonrefundable_credits - schedule3_computed_credits)",
-        "line": "Schedule 8812, line 13 (Credit Limit Worksheet A)"
-      },
-      {
-        "name": "ctc_odc_nonrefundable",
-        "expr": "0 if line12 <= 0 else min(line12, line13)",
-        "line": "Schedule 8812, line 14"
-      },
-      {
-        "name": "line16a",
-        "expr": "line12 - ctc_odc_nonrefundable",
-        "line": "Schedule 8812, line 16a"
-      },
-      {
         "name": "line16b",
         "expr": "ctc_children * actc_per_child",
         "line": "Schedule 8812, line 16b"
-      },
-      {
-        "name": "line17",
-        "expr": "min(line16a, line16b)",
-        "line": "Schedule 8812, line 17"
       },
       {
         "name": "line19",
@@ -331,14 +289,332 @@
         ]
       },
       {
+        "name": "s8812_line12",
+        "expr": "line12",
+        "line": "Schedule 8812, line 12 (for rules fed.ind.child_tax_credit_limit and fed.ind.form_5695)",
+        "authority": [
+          "f1040s8-2024",
+          "f1040s8-2025",
+          "f1040s8-2026",
+          "i1040s8-2024",
+          "i1040s8-2025",
+          "i1040s8-2026"
+        ]
+      },
+      {
+        "name": "s8812_line16b",
+        "expr": "line16b",
+        "line": "Schedule 8812, line 16b (for rules fed.ind.child_tax_credit_limit and fed.ind.form_5695)",
+        "authority": [
+          "f1040s8-2024",
+          "f1040s8-2025",
+          "f1040s8-2026",
+          "i1040s8-2024",
+          "i1040s8-2025",
+          "i1040s8-2026"
+        ]
+      },
+      {
+        "name": "s8812_line20",
+        "expr": "line20",
+        "line": "Schedule 8812, line 20 (for rules fed.ind.child_tax_credit_limit and fed.ind.form_5695)",
+        "authority": [
+          "f1040s8-2024",
+          "f1040s8-2025",
+          "f1040s8-2026",
+          "i1040s8-2024",
+          "i1040s8-2025",
+          "i1040s8-2026"
+        ]
+      },
+      {
+        "name": "s8812_line26",
+        "expr": "p2b_line26",
+        "line": "Schedule 8812, line 26 (for rules fed.ind.child_tax_credit_limit and fed.ind.form_5695)",
+        "authority": [
+          "f1040s8-2024",
+          "f1040s8-2025",
+          "f1040s8-2026",
+          "i1040s8-2024",
+          "i1040s8-2025",
+          "i1040s8-2026"
+        ]
+      },
+      {
+        "name": "ctc_clwb_line14",
+        "expr": "max(0, line12 - min(line16b, line20 if ctc_children < 3 or line20 >= line12 else p2b_line26))",
+        "line": "Schedule 8812 Credit Limit Worksheet B, lines 1-14 (the part of the credit that could not be refunded)",
+        "authority": [
+          "i1040s8-2024-clwb",
+          "i1040s8-2025-clwb",
+          "i1040s8-2026-clwb"
+        ]
+      }
+    ],
+    "outputs": [
+      "ctc_children",
+      "s8812_line12",
+      "s8812_line16b",
+      "s8812_line20",
+      "s8812_line26",
+      "ctc_clwb_line14"
+    ]
+  },
+  {
+    "id": "fed.ind.child_tax_credit_limit",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Child tax credit limited by tax, and the additional child tax credit (Schedule 8812 lines 13-17 and 27)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1040s8-2024",
+      "f1040s8-2025",
+      "f1040s8-2026",
+      "i1040s8-2024",
+      "i1040s8-2025",
+      "i1040s8-2026",
+      "i1040s8-2024-clwb",
+      "i1040s8-2025-clwb",
+      "i1040s8-2026-clwb",
+      "f1040s8-2024-part2b",
+      "f1040s8-2025-part2b",
+      "f1040s8-2026-part2b"
+    ],
+    "forms": [
+      "Schedule 8812 (Form 1040)",
+      "Form 1040, line 19",
+      "Form 1040, line 28"
+    ],
+    "notes": "Credit Limit Worksheet A: Form 1040 line 18 less the Schedule 3 credits and, when Credit Limit Worksheet B applies (Form 5695 Part I claimed, a qualifying child, no Form 2555), the residential clean energy credit.",
+    "inputs": {
+      "schedule3_nonrefundable_credits": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Schedule 3 nonrefundable credits other than those IronTax computes (dependent care, education, saver's credit)",
+        "description": "Schedule 3 nonrefundable credits that IronTax does not compute: Schedule 3 line 8 less the dependent care (line 2), education (line 3), saver's (line 4) and residential clean energy (line 5a, from Form 5695 Part I) credits, e.g. the foreign tax credit or the energy efficient home improvement credit"
+      },
+      "decline_actc": {
+        "type": "bool",
+        "default": false,
+        "election": true,
+        "description": "Elect not to claim the additional child tax credit (Schedule 8812 line 15 for 2024; the Form 1040 line 28 check box for 2025). For 2026 the choice moves to Schedule 3-A line 7 ('Do you want to receive your federal public benefit?' No): the ACTC is still figured, and the refunded part of the EIC, ACTC, refundable AOTC and refundable adoption credit goes on line 32b"
+      }
+    },
+    "params": {
+      "actc_decline_on_8812": {
+        "authority": [
+          "f1040s8-2024-15",
+          "f1040-2025-28",
+          "f1040-2026-32",
+          "f1040s3a-2026"
+        ],
+        "by_year": {
+          "2024": true,
+          "2025": true,
+          "2026": false
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "line13",
+        "expr": "max(0, tax_line18 - schedule3_nonrefundable_credits - schedule3_computed_credits - (residential_energy_credit if rce_clwb_applies else 0))",
+        "line": "Schedule 8812, line 13 (Credit Limit Worksheet A, line 4 from Credit Limit Worksheet B)",
+        "authority": [
+          "f1040s8-2024",
+          "f1040s8-2025",
+          "f1040s8-2026",
+          "i1040s8-2024",
+          "i1040s8-2025",
+          "i1040s8-2026",
+          "i1040s8-2024-clwb",
+          "i1040s8-2025-clwb",
+          "i1040s8-2026-clwb"
+        ]
+      },
+      {
+        "name": "ctc_odc_nonrefundable",
+        "expr": "0 if s8812_line12 <= 0 else min(s8812_line12, line13)",
+        "line": "Schedule 8812, line 14"
+      },
+      {
+        "name": "line16a",
+        "expr": "s8812_line12 - ctc_odc_nonrefundable",
+        "line": "Schedule 8812, line 16a"
+      },
+      {
+        "name": "line17",
+        "expr": "min(line16a, s8812_line16b)",
+        "line": "Schedule 8812, line 17"
+      },
+      {
         "name": "additional_child_tax_credit",
-        "expr": "0 if (line16b <= 0 or line16a <= 0 or (decline_actc and actc_decline_on_8812)) else (min(line17, line20) if ctc_children < 3 else (line17 if line20 >= line17 else min(line17, p2b_line26)))",
+        "expr": "0 if (s8812_line16b <= 0 or line16a <= 0 or (decline_actc and actc_decline_on_8812)) else (min(line17, s8812_line20) if ctc_children < 3 else (line17 if s8812_line20 >= line17 else min(line17, s8812_line26)))",
         "line": "Schedule 8812, line 27"
       }
     ],
     "outputs": [
       "ctc_odc_nonrefundable",
       "additional_child_tax_credit"
+    ]
+  },
+  {
+    "id": "fed.ind.form_5695",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Residential clean energy credit and its carryforward (Form 5695 Part I; 2026: the carryforward only)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f5695-2024-part1",
+      "f5695-2025-part1",
+      "f5695-2026-carryforward",
+      "i5695-2024-limit",
+      "i5695-2025-limit",
+      "i5695-2026-limit",
+      "i1040s8-2024-clwb",
+      "i1040s8-2025-clwb",
+      "i1040s8-2026-clwb"
+    ],
+    "forms": [
+      "Form 5695, Part I",
+      "Schedule 3 (Form 1040), line 5a"
+    ],
+    "documentation": [
+      "Receipts for the qualified property and its installation, with the home's address (Form 5695 Part I)"
+    ],
+    "notes": "30% of the qualified property costs (lines 1-5b) plus the carryforward, limited by the Residential Clean Energy Credit Limit Worksheet: Form 1040 line 18 less the Schedule 3 credits ahead of it and the child tax credit (Schedule 8812 Credit Limit Worksheet B line 14 when that worksheet applies). Schedule 3 credits given as one amount are all taken first (the credit-order guard reports it when that limits this credit). Fuel cell property (lines 7a-11) is refused by name; 2026 has only the carryforward.",
+    "inputs": {
+      "rce_property_costs": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No residential clean energy property",
+        "description": "Form 5695 lines 1-4 and 5b: qualified solar electric, solar water heating, small wind energy and geothermal heat pump property costs and qualified battery storage technology (3 kilowatt hours or more) costs, in total (2024 and 2025)"
+      },
+      "rce_fuel_cell_costs": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified fuel cell property",
+        "description": "Form 5695 line 8: qualified fuel cell property costs (2024 and 2025)"
+      },
+      "residential_energy_carryforward": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No residential clean energy credit carried from last year",
+        "description": "Residential clean energy credit carried from last year (last year's Form 5695 line 16; Form 5695 line 12, or line 1 for 2026)"
+      }
+    },
+    "params": {
+      "rce_new_property": {
+        "authority": [
+          "f5695-2024-part1",
+          "f5695-2025-part1",
+          "f5695-2026-carryforward",
+          "i5695-2024-limit",
+          "i5695-2025-limit",
+          "i5695-2026-limit"
+        ],
+        "by_year": {
+          "2024": true,
+          "2025": true,
+          "2026": false
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "rce_line6b",
+        "expr": "(unsupported('Form 5695 fuel cell property (lines 7a-11: the kilowatt limit and joint occupants) is not implemented (TODO 13.21)') if rce_fuel_cell_costs > 0 else (round_cents(0.30 * rce_property_costs) if rce_new_property else (unsupported('Residential clean energy property bought after 2025 does not qualify: the 2026 Form 5695 takes only the carryforward from 2025 (give residential_energy_carryforward)') if rce_property_costs > 0 else 0)))",
+        "line": "Form 5695 line 6b (30% of lines 1-5b)",
+        "authority": [
+          "f5695-2024-part1",
+          "f5695-2025-part1",
+          "f5695-2026-carryforward",
+          "i5695-2024-limit",
+          "i5695-2025-limit",
+          "i5695-2026-limit"
+        ]
+      },
+      {
+        "name": "rce_line13",
+        "expr": "rce_line6b + residential_energy_carryforward",
+        "line": "Form 5695 line 13 (2026: line 1)",
+        "authority": [
+          "f5695-2024-part1",
+          "f5695-2025-part1",
+          "f5695-2026-carryforward",
+          "i5695-2024-limit",
+          "i5695-2025-limit",
+          "i5695-2026-limit"
+        ]
+      },
+      {
+        "name": "rce_clwb_applies",
+        "expr": "rce_line13 > 0 and ctc_children > 0 and not files_form_2555",
+        "line": "Schedule 8812 Credit Limit Worksheet A line 3: Credit Limit Worksheet B applies",
+        "authority": [
+          "i1040s8-2024-clwb",
+          "i1040s8-2025-clwb",
+          "i1040s8-2026-clwb"
+        ]
+      },
+      {
+        "name": "rce_line14",
+        "expr": "0 if rce_line13 <= 0 else max(0, tax_line18 - schedule3_nonrefundable_credits - schedule3_computed_credits - (ctc_clwb_line14 if rce_clwb_applies else (0 if s8812_line12 <= 0 else min(s8812_line12, max(0, tax_line18 - schedule3_nonrefundable_credits - schedule3_computed_credits)))))",
+        "line": "Form 5695 line 14 (2026: line 2): Residential Clean Energy Credit Limit Worksheet",
+        "authority": [
+          "f5695-2024-part1",
+          "f5695-2025-part1",
+          "f5695-2026-carryforward",
+          "i5695-2024-limit",
+          "i5695-2025-limit",
+          "i5695-2026-limit",
+          "i1040s8-2024-clwb",
+          "i1040s8-2025-clwb",
+          "i1040s8-2026-clwb"
+        ]
+      },
+      {
+        "name": "residential_energy_credit",
+        "expr": "0 if rce_line13 <= 0 else min(rce_line13, rce_line14)",
+        "line": "Form 5695 line 15 (2026: line 3); Schedule 3 line 5a",
+        "authority": [
+          "f5695-2024-part1",
+          "f5695-2025-part1",
+          "f5695-2026-carryforward",
+          "i5695-2024-limit",
+          "i5695-2025-limit",
+          "i5695-2026-limit"
+        ]
+      },
+      {
+        "name": "residential_energy_carryforward_next_year",
+        "expr": "rce_line13 - residential_energy_credit",
+        "line": "Form 5695 line 16 (2026: line 4): credit carryforward to next year",
+        "authority": [
+          "f5695-2024-part1",
+          "f5695-2025-part1",
+          "f5695-2026-carryforward",
+          "i5695-2024-limit",
+          "i5695-2025-limit",
+          "i5695-2026-limit"
+        ]
+      }
+    ],
+    "outputs": [
+      "rce_line13",
+      "rce_clwb_applies",
+      "residential_energy_credit",
+      "residential_energy_carryforward_next_year"
     ]
   },
   {
@@ -894,7 +1170,7 @@
   },
   {
     "id": "fed.ind.total_tax",
-    "version": "1.7.0",
+    "version": "1.8.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total tax, payments, refund or amount owed (Form 1040 lines 18-37)",
@@ -912,7 +1188,10 @@
       "f1040s2-2026",
       "i1040gi-2024-file",
       "i1040gi-2025-file",
-      "i1040gi-2026-file"
+      "i1040gi-2026-file",
+      "f5695-2024-part1",
+      "f5695-2025-part1",
+      "f5695-2026-carryforward"
     ],
     "forms": [
       "Form 1040"
@@ -937,7 +1216,7 @@
       },
       {
         "name": "nonrefundable_credits",
-        "expr": "ctc_odc_nonrefundable + schedule3_nonrefundable_credits + schedule3_computed_credits",
+        "expr": "ctc_odc_nonrefundable + schedule3_nonrefundable_credits + schedule3_computed_credits + residential_energy_credit",
         "line": "Form 1040, line 21"
       },
       {

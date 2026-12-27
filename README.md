@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-367%2F367-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-369%2F369-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -32,10 +32,10 @@ can't do something, it says so. It does not guess.
 |---|---|
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
-| Benchmark cases (expected values from outside the engine) | **367 / 367**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **662 / 662**, 0 unverified |
-| Official source snapshots, hash-checked | **387** |
-| Tests | **1,182** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Benchmark cases (expected values from outside the engine) | **369 / 369**, false certification **0.0** |
+| Authority excerpts verified against stored sources | **671 / 671**, 0 unverified |
+| Official source snapshots, hash-checked | **393** |
+| Tests | **1,187** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -174,6 +174,10 @@ All three years include:
 * **Saver's credit:** Form 8880 with each year's rate table and the credit limit worksheet (Schedule 3 line 4).
 * **Child credits:** child tax credit, credit for other dependents and ACTC (Schedule 8812 Parts I, II-A and II-B, the three-or-more-children
   computation from withheld social security and Medicare taxes).
+* **Residential clean energy credit (Form 5695 Part I, 2024-2026):** 30% of solar, wind, geothermal and battery costs,
+  held to the tax left after the credits ahead of it, with the unused part carried to next year (2026 takes only the
+  carryforward). With a qualifying child, Schedule 8812 Credit Limit Worksheet B takes the energy credit ahead of the
+  refundable child tax credit, so the family keeps both.
 * **Earned income credit:** eligibility steps, Worksheets A and B, the EIC Table method, and the Pub. 596 investment income worksheets (royalties, rentals, passive activities, Form 4797, Form 8814).
 * **Bottom line:** total tax, refund or balance due.
 

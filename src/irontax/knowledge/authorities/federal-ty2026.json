@@ -4344,5 +4344,62 @@
       "If you have prior-year unallowed CRDs limited by the passive loss rules, you may continue to include them in the calculations as shown in the Specific Instructions, beginning with Part I",
       "Enter the smallest of the amount of the prior unallowed CRDs (as a positive amount), the amount on line A, or the amount on line C"
     ]
+  },
+  {
+    "id": "f5695-2026-carryforward",
+    "citation": "Form 5695 (2026)",
+    "title": "Carryforward of the residential clean energy credit (2026)",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f5695-2026",
+    "locator": "Lines 1-4",
+    "url": "https://www.irs.gov/pub/irs-pdf/f5695.pdf",
+    "excerpts": [
+      "1 Credit carryforward from 2025. Enter the amount, if any, from your 2025 Form 5695, line 16",
+      "3 Residential clean energy credit. Enter the smaller of line 1 or line 2.",
+      "4 Credit carryforward to 2027. If line 3 is less than line 1, subtract line 3 from line 1"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i5695-2026-limit",
+    "citation": "Instructions for Form 5695 (2026)",
+    "title": "Termination of the residential clean energy credit and its limit worksheet (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i5695-2026",
+    "locator": "What's New; Line 2, Residential Clean Energy Credit Limit Worksheet",
+    "url": "https://www.irs.gov/pub/irs-pdf/i5695.pdf",
+    "excerpts": [
+      "You can’t claim residential clean energy credits for expenditures made after December 31, 2025.",
+      "1. Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 18",
+      "Child tax credit or credit for other dependents, Form 1040, 1040-SR, or 1040-NR, line 19*",
+      "Include the amount in the instructions for Schedule 8812 (Form 1040), Credit Limit Worksheet B, line 14, instead of the amount from Form 1040, 1040-SR, or 1040-NR, line 19, if the instructions for Schedule 8812 (Form 1040) direct you to complete Credit Limit Worksheet B."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1040s8-2026-clwb",
+    "citation": "2026 Instructions for Schedule 8812 (draft), Credit Limit Worksheets A and B",
+    "title": "Credit Limit Worksheet B: the residential clean energy credit before the refundable child tax credit (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040s8-2026-draft",
+    "locator": "Line 13, Credit Limit Worksheets A and B",
+    "url": "https://www.irs.gov/pub/irs-dft/i1040s8--dft.pdf",
+    "excerpts": [
+      "c. Residential clean energy credit, Form 5695. d. District of Columbia first-time homebuyer credit, Form 8859. 2. You are not filing Form 2555. 3. Line 4 of Schedule 8812 is more than zero.",
+      "Subtract line 4 from line 3. Enter here and on Schedule 8812, line 13",
+      "1. Enter the amount from Schedule 8812, line 12",
+      "12. Enter the larger of line 5 or line 11",
+      "13. Enter the smaller of line 2 or line 12",
+      "14. Is the amount on line 13 of this worksheet more than the amount on",
+      "Enter this amount on line 4 of Credit Limit Worksheet A."
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

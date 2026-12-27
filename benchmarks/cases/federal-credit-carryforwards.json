@@ -1,0 +1,53 @@
+{
+  "description": "Credits that carry forward (TODO 13.21): Form 5695 Part I, the residential clean energy credit, limited by tax with Schedule 8812 Credit Limit Worksheet B. Expected values are worked by hand from the forms and instructions; each case names its derivation.",
+  "cases": [
+    {
+      "id": "residential-energy-credit-carryforward-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 60000,
+        "rce_property_costs": 20000
+      },
+      "expect": {
+        "values": {
+          "taxable_income": 44250,
+          "residential_energy_credit": 5075,
+          "residential_energy_carryforward_next_year": 925,
+          "total_tax": 0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Taxable income 60,000 - 15,750 (2025 single standard deduction) = 44,250. 2025 Tax Table, single, 44,250-44,300: tax on the 44,275 midpoint = 10% x 11,925 + 12% x (44,275 - 11,925) = 1,192.50 + 3,882 = 5,074.50, shown as 5,075. Form 5695 (2025) line 6b: 30% x 20,000 = 6,000 = line 13. Residential Clean Energy Credit Limit Worksheet: 5,075 less no other credits = 5,075 (line 14). Line 15: 5,075; line 16, carried to 2026: 6,000 - 5,075 = 925. Total tax 0."
+      }
+    },
+    {
+      "id": "residential-energy-credit-worksheet-b-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 40000,
+        "qualifying_children_under_17": 1,
+        "taxpayer_valid_ssn": true,
+        "eic_qualifying_children": 0,
+        "rce_property_costs": 3000
+      },
+      "expect": {
+        "values": {
+          "residential_energy_credit": 353,
+          "residential_energy_carryforward_next_year": 547,
+          "ctc_odc_nonrefundable": 500,
+          "additional_child_tax_credit": 1700,
+          "total_tax": 0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Taxable income 40,000 - 31,500 (2025 MFJ standard deduction) = 8,500; 2025 Tax Table, MFJ, 8,500-8,550: 10% x 8,525 = 852.50, shown as 853. Schedule 8812 line 12: one child x 2,200 = 2,200 (AGI under the threshold). Form 5695 line 6b: 30% x 3,000 = 900 = line 13. Credit Limit Worksheet B applies (Form 5695 Part I claimed, line 4 of Schedule 8812 is 1, no Form 2555): line 1 = 2,200; line 2 = 1 x 1,700 = 1,700; line 3 earned income 40,000; line 5 = 15% x (40,000 - 2,500) = 5,625; line 2 is under 5,100, so line 11 = 0 and line 12 = 5,625; line 13 = smaller of 1,700 or 5,625 = 1,700; line 14 = 2,200 - 1,700 = 500. Residential Clean Energy Credit Limit Worksheet: 853 - 500 (Worksheet B line 14 in place of Form 1040 line 19) = 353, so line 15 = 353 and line 16 = 900 - 353 = 547. Credit Limit Worksheet A: line 3 = 853, line 4 = 353 (Worksheet B line 15, Schedule 3 line 5a), line 5 = 500 = Schedule 8812 line 13; line 14 = smaller of 2,200 or 500 = 500. Line 16a = 1,700; line 16b = 1,700; line 17 = 1,700; line 20 = 5,625; line 27 = 1,700. Total tax 853 - 500 - 353 = 0."
+      }
+    }
+  ]
+}

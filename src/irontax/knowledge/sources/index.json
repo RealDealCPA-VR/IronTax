@@ -4732,5 +4732,77 @@
   "text_sha256": "b828a76a53539fccfff45245674e8097a5e41ba8ebfa12841a59fcb27ae7a895",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Office of the Federal Register (govinfo)"
+ },
+ {
+  "id": "irs-f5695-2024",
+  "title": "Form 5695, Residential Energy Credits (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/f5695--2024.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "3715e1666369c0c59d8054b40b7f140a117d6da9bfa88810a8280424b3e87b02",
+  "original_bytes": 129322,
+  "file": "irs-f5695-2024.txt",
+  "text_sha256": "a4254edb9ba6293cd129c6a0c2095fe7473ed2ad43bde17647dc633e10c1e267",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f5695-2025",
+  "title": "Form 5695, Residential Energy Credits (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/f5695--2025.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "e2ac6a5c4b39e9032d3716827992fc0de46289a951e8b1ffaa3d5a969278baf2",
+  "original_bytes": 174928,
+  "file": "irs-f5695-2025.txt",
+  "text_sha256": "60fa481aaa3ff49b5c9e96581dee60d5e673a81275ac05c44caa5d36a0b4c510",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f5695-2026",
+  "title": "Form 5695, Carryforward of Residential Energy Credit (2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f5695.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "d3a88424317c94e0a3939779236c101b955910ff406fb2fe93f914c83600be5a",
+  "original_bytes": 48046,
+  "file": "irs-f5695-2026.txt",
+  "text_sha256": "4859a74d4d133f2a316d9e9e606be63d8a3abf335832061e191c5e07b3a96a78",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i5695-2024",
+  "title": "Instructions for Form 5695 (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i5695--2024.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "03733c24503b8b4065d99352e1109e73902a021f8581568392522c45bfa3505a",
+  "original_bytes": 202089,
+  "file": "irs-i5695-2024.txt",
+  "text_sha256": "549ab54918de3a2fdb309d8fcc7055bf3d7f4988a27c72dd4137e25fb42828d1",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i5695-2025",
+  "title": "Instructions for Form 5695 (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/i5695--2025.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "55113467f9689346adc0faf8add25d7fa50a0c5a91765c67f5ff24682a68cb66",
+  "original_bytes": 192614,
+  "file": "irs-i5695-2025.txt",
+  "text_sha256": "42ad5c606e62dff3460029504b793bd493e305e5d76e980aab65b9a837228ae8",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i5695-2026",
+  "title": "Instructions for Form 5695 (2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i5695.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "b84c2eb8801fff29f84b3db0130a603a597dc1048b9c9e3a70909bdb7447bb87",
+  "original_bytes": 127199,
+  "file": "irs-i5695-2026.txt",
+  "text_sha256": "1982be3f85b573455a3c8d6f6ea05fe51f41d89304304761194940b7b575947b",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

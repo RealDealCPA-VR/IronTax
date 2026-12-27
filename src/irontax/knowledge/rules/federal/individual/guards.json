@@ -292,7 +292,7 @@
   },
   {
     "id": "fed.ind.guard.schedule_3_credit_order",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -304,12 +304,16 @@
     "authorities": [
       "f8880-2024",
       "f8880-2025",
-      "f8880-2026"
+      "f8880-2026",
+      "i5695-2024-limit",
+      "i5695-2025-limit",
+      "i5695-2026-limit"
     ],
-    "condition": "schedule3_nonrefundable_credits > 0 and saver_line10 > savers_credit",
+    "condition": "schedule3_nonrefundable_credits > 0 and (saver_line10 > savers_credit or residential_energy_credit < rce_line13)",
     "provision": "Order of Schedule 3 nonrefundable credits under the tax liability limits",
-    "message": "The saver's credit is limited by tax, and other Schedule 3 credits were given as one amount, which IronTax takes first. Credits that come after line 4 on Schedule 3 (for example, energy credits on line 5) would leave more tax for the saver's credit. Give the other credits by line, or confirm the order.",
+    "message": "A computed credit is limited by tax (the saver's credit or the residential clean energy credit), and other Schedule 3 credits were given as one amount, which IronTax takes first. Credits that come after it on Schedule 3 (for example, energy credits on line 5 for the saver's credit, or the general business credit on line 6a for the residential clean energy credit) would leave it more tax. Give the other credits by line, or confirm the order.",
     "affects": [
+      "residential_energy_credit",
       "savers_credit",
       "total_tax"
     ]
