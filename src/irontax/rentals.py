@@ -67,7 +67,10 @@ its personal-use days are more than the greater of 14 and 10% of its fair rental
 rental like any other. Used as a home and rented fewer than 15 days, it is left off Schedule E (``not_reported``;
 its interest, taxes and casualty losses go on Schedule A as the case states them). Used as a home and rented 15 days
 or more, it is not a passive activity: with net income (or none) every rental expense is deducted and line 21 is
-nonpassive net investment income. A prior unallowed loss on such a unit is refused by name (TODO 13.16).
+nonpassive net investment income. A short-term rental (type 3) used as a home is figured the same way: the rental
+of a dwelling unit used as a home is not a passive activity whatever the average stay (Instructions for Form 8582,
+Activities That Are Not Passive Activities, item 4), so it takes trade_or_business false. A prior unallowed loss
+on such a unit is refused by name (TODO 13.16).
 
 Expenses that belong only to the rental (rental agency fees, advertising, office supplies; Pub. 527 chapter 4 and
 Worksheet 5-1 line 2d) go in ``direct_expenses`` and are not divided by days.
@@ -283,10 +286,11 @@ def prepare(rentals: list, year: int) -> dict:
                              f"deduction (the QBI Loss Tracking Worksheet) is not supported ({TODO})")
         row["trade_or_business"] = business
         if home:
-            # Pub. 527: renting a dwelling unit used as a home is not a passive activity
-            if short:
-                raise ValueError(f"{what}: a short-term rental (average stay of 7 days or less) that is also used as "
-                                 f"a home is not supported ({TODO})")
+            # Pub. 527; Instructions for Form 8582, Activities That Are Not Passive Activities (item 4): renting a
+            # dwelling unit used as a home is not a passive activity, whatever the average period of customer use
+            if short and business:
+                raise ValueError(f"{what}: a short-term rental that is also used as a home is not a passive activity "
+                                 f"and is figured like any unit used as a home: give trade_or_business false")
             if professional or business:
                 raise ValueError(f"{what}: {'real_estate_professional' if professional else 'trade_or_business'} "
                                  f"true is for a rental not used as a home")

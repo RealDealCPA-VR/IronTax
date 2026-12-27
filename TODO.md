@@ -527,7 +527,9 @@ Global acceptance rules (apply to every task):
   distributions over stock basis with material participation is escalated for review when the return owes the NIIT
   (the Form 8960 line 5c adjustment is not figured). Part 16 done 2026-12-27: a short-term rental averaging 30 days
   or less with significant personal services is not a rental activity (Instructions for Form 8582, Exceptions 1b),
-  like one averaging 7 days or less.)
+  like one averaging 7 days or less. Part 17 done 2026-12-27: a short-term rental used as a home is figured like any
+  unit used as a home (not a passive activity whatever the average stay, Instructions for Form 8582, item 4 of the
+  activities that are not passive), instead of being refused.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -797,6 +799,10 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (short-term rental used as a home, 13.16 part 17):** rentals.py takes a type 3 unit used as a home
+  through the used-as-home path (Worksheet 5-1 for a loss); trade_or_business true is still refused for it, as for
+  types 1, 2 and 8. Two tests and one hand-worked case.
+  Gate: 1,228 tests, bench 381/381 (77 source-proven, 304 hand-worked), 150 rules, 706 authorities, 420 snapshots.
 - **2026-12-27 (general business credit, 13.21 part 6; 13.21 done):** six Form 3800 snapshots (2024-2026) and the
   U.S. Code sections 38 and 39 (2023 edition, flow text); eight authority records; rules fed.ind.form_3800_part1,
   fed.ind.form_3800 and fed.ind.form_3800_carryforward. Form 8801 line 22 now subtracts the general business credit,

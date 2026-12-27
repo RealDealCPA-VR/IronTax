@@ -377,11 +377,22 @@ def test_short_term_rental_income_with_material_participation_and_qbi(kb):
     ({"average_stay_7_days_or_less": None}, "average_stay_7_days_or_less true or false"),
     ({"type": 1, "average_stay_7_days_or_less": None}, "material_participation is for type 3"),
     ({"personal_use_days": 30, "fair_rental_days": 100}, "also used as a home"),
+    ({"personal_use_days": 30, "fair_rental_days": 100, "trade_or_business": False, "rents": 1000}, "itemizes_deductions true or false"),
     ({"material_participation": True, "net_investment_income": True, "prior_unallowed": 100}, "QBI Loss Tracking Worksheet"),
 ])
 def test_short_term_rental_answers_are_checked(kw, message):
     with pytest.raises(ValueError, match=message):
         rentals.prepare([{k: v for k, v in airbnb(**kw).items() if v is not None}], 2025)
+
+
+def test_short_term_rental_used_as_a_home_is_not_passive(kb):
+    # Instructions for Form 8582 (not passive activities, item 4): 30 personal days are more than the greater of 14 and
+    # 10% of 100. 100/130 of 2,600 = 2,000; 10,000 - 2,000 = 8,000 of nonpassive net investment income.
+    wp, v = run(kb, [airbnb(fair_rental_days=100, personal_use_days=30, rents=10000, trade_or_business=False,
+                            expenses={"utilities": 2600})], wages=250000)
+    row = wp.schedule_e["rows"][0]
+    assert row["used_as_home"] and row["line21"] == 8000 and row["line22"] == 0 and "form_8582" not in wp.schedule_e
+    assert v["agi"] == 258000 and niit_steps(wp) == {"f8960_line8": 8000, "niit": Decimal("304")}
 
 
 def test_former_passive_activity_prior_loss_up_to_the_years_income(kb):
