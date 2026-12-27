@@ -149,7 +149,9 @@ class Evaluation:
         self.result = Result(tax_year=self.tax_year)
 
     # ------------------------------------------------------------------ public
-    def run(self, targets: list[str], guards: bool = True) -> Result:
+    def run(self, targets: list[str], guards: bool = True, skip_guards: tuple[str, ...] = ()) -> Result:
+        """Evaluate ``targets``, running the guard rules unless ``guards`` is False; a guard whose id starts with one
+        of ``skip_guards`` (the rule id prefix of another kind of return, such as "fed.corp.") does not run."""
         res = self.result
         for t in targets:
             if t not in self.registry.producers and t not in self.registry.inputs:
@@ -161,7 +163,7 @@ class Evaluation:
             except Abstain as a:
                 res.abstained[t] = a.reason
         if guards:
-            self._run_guards()
+            self._run_guards(skip_guards)
         res.missing = sorted({n for names in res.unresolved.values() for n in names})
         res.unknown_facts = sorted(n for n in self.facts if n not in self.registry.inputs
                                    and n not in self.registry.producers)
@@ -312,9 +314,9 @@ class Evaluation:
         return not any(self._exception_applies(u, resolve) for u in exc.unless)
 
     # ------------------------------------------------------------------ guards
-    def _run_guards(self) -> None:
+    def _run_guards(self, skip: tuple[str, ...] = ()) -> None:
         for rule in self.registry.guards():
-            if not rule.covers(self.tax_year):
+            if not rule.covers(self.tax_year) or rule.id.startswith(skip):
                 continue
             entry = {"rule": rule.id, "provision": rule.provision, "message": rule.message,
                      "todo": rule.todo, "authorities": self._auth(rule.authorities), "affects": rule.affects}

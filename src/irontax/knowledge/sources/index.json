@@ -3010,5 +3010,110 @@
   "text_sha256": "9ba45b6b80baa293da701111d2e7cb0f3b8af12aa4fb723520c61c30d88695e2",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1120-2024",
+  "title": "Form 1120, U.S. Corporation Income Tax Return (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/f1120--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "abf0266bdbea750c05e53fc9f771f428d32d18e4508d1c0dd4827486aba2d7fc",
+  "original_bytes": 330971,
+  "file": "irs-f1120-2024.txt",
+  "text_sha256": "51f20145809e90249f97d7d7e0d30ab81a92e53ee5453765e4ef5086bc81f3e1",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1120-2025",
+  "title": "Form 1120, U.S. Corporation Income Tax Return (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/f1120--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "016c7fb4042a565c23a98014b17019af7ddc89e3260dd3f926b84d6688b7be6e",
+  "original_bytes": 340034,
+  "file": "irs-f1120-2025.txt",
+  "text_sha256": "e42b8ec70947f93baa648a59ae943482dbce180044c857905817938b5e075854",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i1120-2024",
+  "title": "Instructions for Form 1120 (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i1120--2024.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "adb05b78d6dc3d2e7ec3856f235fcd55d9adcb6b0a7d04ced58601d99341af16",
+  "original_bytes": 517474,
+  "file": "irs-i1120-2024.txt",
+  "text_sha256": "9d61d7adc2e406b9193aaf91f4f59ea06eea5d838d6985f534ce21398e657d34",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i1120-2025",
+  "title": "Instructions for Form 1120 (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/i1120--2025.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "49476a6f69a38a0fdb96fea1d66ddc936404e9b2eebb249da8e20830b0743358",
+  "original_bytes": 513320,
+  "file": "irs-i1120-2025.txt",
+  "text_sha256": "d795c538a4243db00fdec7eedf92534d526f2ebd5b4e3333defb9be17114ea99",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p542-current",
+  "title": "Publication 542, Corporations (current)",
+  "url": "https://www.irs.gov/pub/irs-pdf/p542.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "9bae90126317b0de17313cdae8245209fd9de403a455d52f418f4a5b85c13b30",
+  "original_bytes": 1281298,
+  "file": "irs-p542-current.txt",
+  "text_sha256": "ba595ff2bd68db2c7edbcd9997e75e8cd65e610a33cdce725f72152ab0d4378d",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1120-2026-draft",
+  "title": "Form 1120 (2026 draft)",
+  "url": "https://www.irs.gov/pub/irs-dft/f1120--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "835e76ffea26549a4ba69c8250ceeb608e86f6fba9e0e003b9fa85d20e54443d",
+  "original_bytes": 410918,
+  "file": "irs-f1120-2026-draft.txt",
+  "text_sha256": "c66deaf335309692d40bbf0e9f7062d3591c5f99870b9e291166f4bb4be79162",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i1120-2026-draft",
+  "title": "Instructions for Form 1120 (2026 draft)",
+  "url": "https://www.irs.gov/pub/irs-dft/i1120--dft.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "8ad131a2ff144fb029281782c7f1fba3ef1278c9c0a0bc25564be62c4e1a57d7",
+  "original_bytes": 1062685,
+  "file": "irs-i1120-2026-draft.txt",
+  "text_sha256": "9da7d397eac77b988bf831abc3531e1593b1ef4b2b067de52110f7c0d20955fc",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f5452-current",
+  "title": "Form 5452, Corporate Report of Nondividend Distributions (Rev. October 2018)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f5452.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "838e8731984d215ec20a05b12c56e8c9714b95a17536f58350d8c1a13282347e",
+  "original_bytes": 185530,
+  "file": "irs-f5452-current.txt",
+  "text_sha256": "935a49a707b76679de72b8bef3143ef9f3ccbdd15823940fb95c6646504148d5",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service",
+  "history": [
+   {
+    "retrieved": "2026-12-26",
+    "original_sha256": "838e8731984d215ec20a05b12c56e8c9714b95a17536f58350d8c1a13282347e",
+    "text_sha256": "cdb1b356154343160d1653d3175854ffba311f30ccbd515821d35ce8b84511f2",
+    "url": "https://www.irs.gov/pub/irs-pdf/f5452.pdf",
+    "file": "history/irs-f5452-current-cdb1b3561543.txt"
+   }
+  ]
  }
 ]

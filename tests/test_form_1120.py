@@ -1,0 +1,154 @@
+"""Form 1120: total income, the charitable limit, the dividends-received deduction, the NOL deduction and Schedule J."""
+import pytest
+
+from irontax.engine import evaluate
+from irontax.knowledge import load_knowledge
+from irontax.pipeline import render_markdown, resolve
+
+
+@pytest.fixture(scope="module")
+def kb():
+    return load_knowledge()
+
+
+def calc(kb, year, facts, targets):
+    return evaluate(kb.registry, year, facts, targets)
+
+
+def corp(kb, year, facts):
+    wp = resolve({"tax_year": year, "return": "1120", "facts": facts}, kb)
+    return wp, {**wp.calculation["values"], **{c.name: c.value for c in wp.conclusions}}
+
+
+@pytest.mark.parametrize("facts, drd, line30", [
+    # 65% dividends 100,000 against line 28 of 80,000: the limit is 65% of 80,000 = 52,000 (worksheet lines 4-12).
+    ({"corp_div_20_or_more": 100000, "corp_deductions": 20000}, 52000, 28000),
+    # Line 28 of 60,000 less the full 65,000 is a loss: the limit does not apply in an NOL year.
+    ({"corp_div_20_or_more": 100000, "corp_deductions": 40000}, 65000, -5000),
+    # 50% dividends 100,000 against line 28 of 90,000: the limit is 50% of 90,000 = 45,000 (lines 16-25).
+    ({"corp_div_less_than_20": 100000, "corp_deductions": 10000}, 45000, 45000),
+    # Affiliated dividends get 100% outside the limit.
+    ({"corp_div_affiliated": 50000, "corp_gross_receipts": 10000}, 50000, 10000),
+])
+def test_dividends_received_deduction_and_its_limit(kb, facts, drd, line30):
+    r = calc(kb, 2025, facts, ["corp_line29b", "corp_line30"])
+    assert r.values["corp_line29b"] == drd and r.values["corp_line30"] == line30
+
+
+def test_the_80_percent_limit_applies_to_post_2017_nols_after_pre_2018_nols(kb):
+    facts = {"corp_gross_receipts": 400000, "corp_deductions": 250000, "corp_nol_carryover_pre2018": 50000,
+             "corp_nol_carryover_post2017": 200000}
+    r = calc(kb, 2024, facts, ["corp_line29a", "corp_line30", "corp_nol_carryover_out", "corp_sch_j_line1a"])
+    # Taxable income 150,000: pre-2018 50,000 in full; post-2017 limited to 80% of (150,000 - 50,000) = 80,000.
+    assert (r.values["corp_line29a"], r.values["corp_line30"]) == (130000, 20000)
+    assert r.values["corp_nol_carryover_out"] == 120000 and r.values["corp_sch_j_line1a"] == 4200
+
+
+def test_a_loss_year_creates_an_nol_carryover(kb):
+    r = calc(kb, 2025, {"corp_gross_receipts": 100000, "corp_deductions": 130000, "corp_nol_carryover_post2017": 5000},
+             ["corp_line29a", "corp_line30", "corp_nol_generated", "corp_nol_carryover_out", "corp_sch_j_line1a"])
+    assert r.values["corp_line29a"] == 0 and r.values["corp_line30"] == -30000
+    assert r.values["corp_nol_generated"] == 30000 and r.values["corp_nol_carryover_out"] == 35000
+    assert r.values["corp_sch_j_line1a"] == 0
+
+
+@pytest.mark.parametrize("year, contributions, deduction, carryover", [
+    (2025, 40000, 37000, 3000),        # 10% of 370,000
+    (2025, 10000, 10000, 0),
+    (2026, 40000, 33300, 6700),        # over the ceiling: 37,000 - 3,700 (1%); the 1% part carries over
+    (2026, 10000, 6300, 0),            # under the ceiling: 10,000 - 3,700; the 1% part is lost
+    (2026, 2000, 0, 0),
+])
+def test_charitable_contribution_limit(kb, year, contributions, deduction, carryover):
+    facts = {"corp_gross_receipts": 700000, "corp_deductions": 330000, "corp_charitable_contributions": contributions}
+    r = calc(kb, year, facts, ["corp_line19", "corp_charitable_carryover_out"])
+    assert (r.values["corp_line19"], r.values["corp_charitable_carryover_out"]) == (deduction, carryover)
+
+
+@pytest.mark.parametrize("year, facts, target, message", [
+    (2025, {"corp_charitable_contributions": 100, "corp_nol_carryover_post2017": 100}, "corp_line19", "NOL carryover"),
+    (2025, {"corp_capital_gain_net_income": -100}, "corp_line11", "never a loss"),
+    (2024, {"corp_section_1062_first_installment": 100}, "corp_amount_owed", "before 2025"),
+])
+def test_what_is_refused_by_name(kb, year, facts, target, message):
+    r = calc(kb, year, facts, [target])
+    assert target in r.abstained and message in r.abstained[target]
+
+
+def test_schedule_j_and_payments(kb):
+    facts = {"corp_gross_receipts": 300000, "corp_deductions": 100000, "corp_credits": 2000, "corp_other_taxes": 500,
+             "corp_payments": 30000, "corp_section_1062_first_installment": 1000, "corp_estimated_tax_penalty": 100}
+    r = calc(kb, 2025, facts, ["corp_sch_j_line1a", "corp_line31", "corp_amount_owed", "corp_overpayment"])
+    assert r.values["corp_sch_j_line1a"] == 42000 and r.values["corp_line31"] == 40500
+    assert r.values["corp_amount_owed"] == 40500 + 1000 + 100 - 30000 and r.values["corp_overpayment"] == 0
+
+
+def test_a_corporation_case_runs_only_its_own_issues_and_guards(kb):
+    wp, v = corp(kb, 2026, {"corp_gross_receipts": 50000, "corp_has_other_dividends": True})
+    assert v["corp_line31"] == 10500 and "total_income" not in v
+    assert [g["rule"] for g in wp.calculation["guards_fired"]] == ["fed.corp.guard.other_dividends"]
+    assert not wp.calculation.get("guards_undetermined")
+    assert "(Form 1120)" in render_markdown(wp).splitlines()[0]
+
+
+def test_an_individual_case_does_not_run_corporation_guards(kb):
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 1000, "corp_has_other_dividends": True}}, kb)
+    assert not [g for g in wp.calculation["guards_fired"] if g["rule"].startswith("fed.corp.")]
+
+
+def test_policies_read_the_corporation_balance_due(kb):
+    wp, _ = corp(kb, 2025, {"corp_gross_receipts": 500000})
+    assert [p for p in wp.policy_actions if p["policy"] == "review-large-balance-due"]
+
+
+@pytest.mark.parametrize("case, message", [
+    ({"return": "990"}, "not supported"),
+    ({"return": "1120", "partnership_k1s": [{"partnership": "P"}]}, "individual return"),
+])
+def test_return_type_checks(kb, case, message):
+    with pytest.raises(ValueError, match=message):
+        resolve({"tax_year": 2025, "facts": {}, **case}, kb)
+
+
+QUARTERS = ["2025-03-31", "2025-06-30", "2025-09-30", "2025-12-31"]
+
+
+def test_distributions_split_by_current_and_accumulated_earnings_and_profits(kb):
+    wp = resolve({"tax_year": 2025, "return": "1120", "facts": {"corp_current_ep": 131050, "corp_accumulated_ep_begin": 20900},
+                  "distributions": [{"date": "2025-09-30", "amount": 90000}, {"date": "2025-03-31", "amount": 90000}]}, kb)
+    v = wp.calculation["values"]
+    # The Form 5452 example's common stock: current E&P pro rata, accumulated E&P to the first distribution.
+    assert [(r["from_current"], r["from_accumulated"], r["nondividend"]) for r in wp.form_5452["rows"]] == \
+        [(65525, 20900, 3575), (65525, 0, 24475)]
+    assert (v["corp_dividends_paid"], v["corp_nondividend_distributions"], v["corp_accumulated_ep_end"]) == (151950, 28050, 0)
+    assert "## Form 5452" in render_markdown(wp) and wp.to_dict()["form_5452"]["total"] == 180000
+
+
+def test_current_earnings_and_profits_from_the_worksheet(kb):
+    _, v = corp(kb, 2024, {"corp_gross_receipts": 214700, "corp_ep_federal_income_tax": 60000,
+                           "corp_ep_other_subtractions": 18650, "corp_ep_additions": 35000})
+    assert v["corp_current_ep"] == 171050
+
+
+def test_earnings_and_profits_needs_the_federal_income_tax(kb):
+    wp = resolve({"tax_year": 2025, "return": "1120", "facts": {"corp_gross_receipts": 1000},
+                  "distributions": [{"date": "2025-06-30", "amount": 100}]}, kb)
+    assert "corp_ep_federal_income_tax" in wp.calculation["missing_facts"] and not wp.form_5452
+
+
+@pytest.mark.parametrize("facts, distributions, message", [
+    ({"corp_current_ep": -100}, [{"date": "2025-06-30", "amount": 100}], "current_ep_to_date"),
+    ({"corp_current_ep": -100}, [{"date": "2025-06-30", "amount": 100, "current_ep_to_date": -200}], "between"),
+    ({"corp_current_ep": 100}, [{"date": "2024-06-30", "amount": 100}], "outside tax year"),
+    ({"corp_current_ep": 100}, [{"date": "2025-06-30", "amount": 100, "class": "preferred"}], "more than one class"),
+    ({"corp_current_ep": 100}, [{"date": "2025-06-30", "amount": 0}], "more than zero"),
+    ({"corp_current_ep": 100, "corp_distributions_total": 5}, [{"date": "2025-06-30", "amount": 5}], "not both"),
+])
+def test_distributions_refused_by_name(kb, facts, distributions, message):
+    with pytest.raises(ValueError, match=message):
+        resolve({"tax_year": 2025, "return": "1120", "facts": facts, "distributions": distributions}, kb)
+
+
+def test_an_individual_case_refuses_distributions(kb):
+    with pytest.raises(ValueError, match="1120"):
+        resolve({"tax_year": 2025, "facts": {}, "distributions": [{"date": "2025-06-30", "amount": 5}]}, kb)

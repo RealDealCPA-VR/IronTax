@@ -1,0 +1,94 @@
+{
+  "return": "1120",
+  "issues": [
+    {
+      "id": "fed.corp.tax_liability",
+      "title": "C corporation income tax, amount owed or overpayment (Form 1120)",
+      "trigger": "true",
+      "targets": [
+        "corp_line11",
+        "corp_line28",
+        "corp_line29b",
+        "corp_line29a",
+        "corp_line30",
+        "corp_sch_j_line1a",
+        "corp_line31",
+        "corp_line33",
+        "corp_amount_owed",
+        "corp_overpayment"
+      ],
+      "keywords": [
+        "corporation",
+        "1120",
+        "C corporation",
+        "corporate tax"
+      ]
+    },
+    {
+      "id": "fed.corp.carryovers",
+      "title": "NOL and charitable contribution carryovers to the next year (Form 1120)",
+      "trigger": [
+        "corp_nol_carryover_pre2018 > 0",
+        "corp_nol_carryover_post2017 > 0",
+        "corp_charitable_contributions > 0",
+        "corp_charitable_carryover > 0",
+        "corp_deductions > 0"
+      ],
+      "targets": [
+        "corp_nol_carryover_out",
+        "corp_nol_generated",
+        "corp_line19",
+        "corp_charitable_carryover_out"
+      ],
+      "keywords": [
+        "net operating loss",
+        "NOL",
+        "carryover",
+        "charitable"
+      ]
+    },
+    {
+      "id": "fed.corp.dividends_received",
+      "title": "Dividends-received deduction (Form 1120 Schedule C)",
+      "trigger": [
+        "corp_div_less_than_20 > 0",
+        "corp_div_20_or_more > 0",
+        "corp_div_affiliated > 0",
+        "corp_div_other > 0"
+      ],
+      "targets": [
+        "corp_sch_c_line9c"
+      ],
+      "keywords": [
+        "dividends-received deduction",
+        "DRD",
+        "Schedule C"
+      ]
+    },
+    {
+      "id": "fed.corp.distributions",
+      "title": "Earnings and profits and the dividend part of distributions (Form 5452, Form 1099-DIV)",
+      "trigger": [
+        "corp_distributions_total > 0",
+        "corp_ep_federal_income_tax > 0",
+        "corp_accumulated_ep_begin != 0"
+      ],
+      "targets": [
+        "corp_current_ep",
+        "corp_dividends_from_current",
+        "corp_dividends_paid",
+        "corp_nondividend_distributions",
+        "corp_accumulated_ep_end"
+      ],
+      "keywords": [
+        "earnings and profits",
+        "E&P",
+        "distribution",
+        "dividend",
+        "Form 5452",
+        "return of capital"
+      ]
+    }
+  ],
+  "conflicts": []
+}

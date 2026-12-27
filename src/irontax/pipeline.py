@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from typing import Any
 
-from . import __version__, form4562, form4797, form6252, form8824, form8863, form8949, schedule_k1, schedule_k1s
+from . import __version__, form4562, form5452, form4797, form6252, form8824, form8863, form8949, schedule_k1, schedule_k1s
 from .compliance import (LABELS, Conclusion, apply_policies, classify, record_client_decisions, worst)
 from .engine import Evaluation, Fact, Result
 from .issues import alternatives_for, find_conflicts, spot_issues
@@ -56,6 +56,7 @@ class WorkProduct:
     form_8949: dict = field(default_factory=dict)
     form_8863: list = field(default_factory=list)
     schedule_k1: dict = field(default_factory=dict)
+    form_5452: dict = field(default_factory=dict)
 
     @property
     def releasable(self) -> bool:
@@ -77,10 +78,16 @@ class WorkProduct:
             **({"form_8949": to_jsonable(self.form_8949)} if self.form_8949 else {}),
             **({"form_8863": to_jsonable(self.form_8863)} if self.form_8863 else {}),
             **({"schedule_k1": to_jsonable(self.schedule_k1)} if self.schedule_k1 else {}),
+            **({"form_5452": to_jsonable(self.form_5452)} if self.form_5452 else {}),
         }
 
     def to_markdown(self) -> str:
         return render_markdown(self)
+
+
+# The returns IronTax prepares (a case's "return", default "1040") and the prefix of their rules' ids: an issue
+# catalog file names its return, and the guards of the other returns do not run.
+RETURNS = {"1040": "fed.ind.", "1120": "fed.corp."}
 
 
 def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) -> WorkProduct:
@@ -88,6 +95,16 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     reg = kb.registry
     year = int(case["tax_year"])
     stages: list[dict] = []
+    return_type = str(case.get("return", "1040"))
+    if return_type not in RETURNS:
+        raise ValueError(f"return {return_type!r} is not supported: give one of {', '.join(RETURNS)}")
+    if return_type != "1040":
+        for key in ("transactions", "students", "assets", "property_sales", "installment_sales", "like_kind_exchanges",
+                    "partnership_k1s", "s_corporation_k1s"):
+            if case.get(key):
+                raise ValueError(f"{key} is for an individual return (Form 1040), not Form {return_type}")
+    elif case.get("distributions"):
+        raise ValueError('distributions are for a corporation return: give the case "return": "1120"')
 
     # 1 ── facts
     facts = {k: Fact.of(v) for k, v in (case.get("facts") or {}).items()}
@@ -129,6 +146,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                                         k1=(partners or {}).get("facts"))
     if partners.get("passive"):
         _form_8582(partners, year, kb, facts)
+    distributions = _form_5452(case, year, kb, facts) if case.get("distributions") else {}
     stages.append({"stage": "facts", "detail": f"{len(facts)} facts ({len(model_facts)} model-proposed)"
                    + (f"; Form 8949 from {len(prepared['rows'])} sales" if prepared else "")
                    + (f"; Form 8863 Part III for {len(students['rows'])} students" if students else "")
@@ -140,23 +158,25 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                       if business_sales.get("exchanges") else "")
                    + (f"; Schedule K-1 (Form 1065) from {len(partners['rows'])} partnerships" if partners.get("rows") else "")
                    + (f"; Schedule K-1 (Form 1120-S) from {len(partners['s_corporations'])} S corporations"
-                      if partners.get("s_corporations") else "")})
+                      if partners.get("s_corporations") else "")
+                   + (f"; Form 5452 from {len(distributions['rows'])} distributions" if distributions else "")})
 
     # 2 ── issues
-    issues = spot_issues(kb.issues, reg, facts, year)
+    issues = spot_issues(kb.issues, reg, facts, year, return_type)
     if assistant is not None and (case.get("question") or case.get("text")):
         known = {i.id: i for i in kb.issues.issues}
         for iid in assistant.discover_issues(case.get("question", "") + "\n" + case.get("text", ""),
                                              [(i.id, i.title) for i in kb.issues.issues]):
-            if iid in known and known[iid] not in issues and known[iid].covers(year):
+            if iid in known and known[iid] not in issues and known[iid].covers(year) \
+                    and known[iid].return_type == return_type:
                 issues.append(known[iid])
     targets = _unique(t for i in issues for t in i.targets)
     stages.append({"stage": "issues", "detail": f"{len(issues)} issues, {len(targets)} conclusions to reach"})
 
     # 5 ── conflicts (needed by classification), 6 ── calculate
-    conflicts = find_conflicts(kb.issues, reg, facts) + sale_conflicts
+    conflicts = find_conflicts(kb.issues, reg, facts, return_type) + sale_conflicts
     full = Evaluation(reg, year, facts)
-    result = full.run(targets)
+    result = full.run(targets, skip_guards=tuple(p for r, p in RETURNS.items() if r != return_type))
     stages.append({"stage": "calculate", "detail": f"{len(result.trace)} traced steps, "
                    f"{len(result.missing)} missing facts, {len(result.abstained)} abstentions"})
 
@@ -226,9 +246,12 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     counts = {c: sum(1 for x in conclusions if x.classification == c) for c in LABELS}
     summary = {f"{c}_count": n for c, n in counts.items()}
     summary.update({"model_facts": len(model_facts)})
-    for k in ("refund", "amount_owed", "total_tax"):
-        if k in result.values:
-            summary[k] = result.values[k]
+    # The firm policies name the Form 1040 amounts; a Form 1120 gives its own lines under those names.
+    names = {"1040": ("refund", "amount_owed", "total_tax"),
+             "1120": ("corp_overpayment", "corp_amount_owed", "corp_line31")}[return_type]
+    for k, name in zip(("refund", "amount_owed", "total_tax"), names):
+        if name in result.values:
+            summary[k] = result.values[name]
     policy_actions = apply_policies(kb.policies, summary)
     escalations = _escalations(missing, result, failed, conflicts, conclusions, authorities, policy_actions)
     escalations += (partners or {}).get("flags", [])
@@ -236,7 +259,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     return WorkProduct(
         meta={"irontax_version": __version__, "tax_year": year, "jurisdiction": case.get("jurisdiction", "US"),
               "question": case.get("question", ""), "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-              "case_id": case.get("id", "")},
+              "case_id": case.get("id", ""), "return": return_type},
         facts={"provided": {k: v.to_dict() for k, v in facts.items() if k not in model_facts},
                "model_proposed": to_jsonable(model_facts), "unknown": result.unknown_facts,
                "assumed": to_jsonable(result.assumptions)},
@@ -252,7 +275,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         inference=assistant.stats() if assistant is not None else {"calls": 0, "cached": 0, "model": None},
         form_8949={"boxes": prepared["boxes"], "rows": prepared["rows"]} if prepared else {},
         form_8863=students.get("rows", []),
-        schedule_k1=_k1_carryforwards(partners))
+        schedule_k1=_k1_carryforwards(partners),
+        form_5452=distributions)
 
 
 # ---------------------------------------------------------------------------- stages
@@ -515,6 +539,25 @@ def _form_8582(partners: dict, year: int, kb: KnowledgeBase, facts: dict) -> Non
             facts[name] = Fact(value, "computed", f"{ref}: line {'10' if name.endswith('income') else '11'}")
 
 
+def _form_5452(case: dict, year: int, kb: KnowledgeBase, facts: dict) -> dict:
+    """A Form 1120 case's distributions list, split by Pub. 542 into current and accumulated earnings and profits;
+    the year's total and the part from accumulated earnings and profits become facts of rule fed.corp.distributions.
+    Current year earnings and profits come from rule fed.corp.earnings_and_profits (or a stated corp_current_ep)."""
+    for name in ("corp_distributions_total", "corp_dividends_from_accumulated"):
+        if name in facts:
+            raise ValueError(f"state the distributions list or {name}, not both")
+    v = Evaluation(kb.registry, year, facts).run(["corp_current_ep", "corp_accumulated_ep_begin"], guards=False).values
+    known = v.get("corp_current_ep", 0)   # checked below; the list is validated either way
+    out = form5452.allocate(case["distributions"], known, v.get("corp_accumulated_ep_begin", 0), year)
+    ref = f"Form 5452 from {len(out['rows'])} distributions (Pub. 542)"
+    facts["corp_distributions_total"] = Fact(out["total"], "computed", f"{ref}: total distributions")
+    if "corp_current_ep" not in v:
+        return {}  # a fact the worksheet needs is missing: the main evaluation asks for it
+    facts["corp_dividends_from_accumulated"] = Fact(out["from_accumulated"], "computed",
+                                                    f"{ref}: from accumulated earnings and profits, in date order")
+    return out
+
+
 def _prepare_form_4797(case: dict, year: int, kb: KnowledgeBase, facts: dict, conflicts: list,
                        disposed: list | None = None, k1: dict | None = None) -> dict:
     """Forms 4797, 6252 and 8824 from case["property_sales"], ["installment_sales"] and ["like_kind_exchanges"]: the
@@ -584,7 +627,8 @@ def _fmt(v: Any) -> str:
 
 def render_markdown(wp: WorkProduct) -> str:
     m = wp.meta
-    lines = [f"# IronTax work product — tax year {m['tax_year']}", ""]
+    form = f" (Form {m['return']})" if m.get("return", "1040") != "1040" else ""
+    lines = [f"# IronTax work product — tax year {m['tax_year']}{form}", ""]
     if m.get("question"):
         lines += [f"**Question:** {m['question']}", ""]
     lines += [f"**Overall:** {LABELS[wp.classification]}  ",
@@ -626,6 +670,13 @@ def render_markdown(wp: WorkProduct) -> str:
         for r in wp.form_8863:
             lines.append(f"| {r['name']} | {r['credit'] or '-'} | {_fmt(r['expenses'])} | {_fmt(r['line30'])} | "
                          f"{_fmt(r['line31'])} | {r['note']} |")
+    if wp.form_5452:
+        lines += ["", "## Form 5452: distributions and earnings and profits", "",
+                  "| Date | Amount | From current E&P | From accumulated E&P | Dividend | Nondividend |",
+                  "|---|---|---|---|---|---|"]
+        for r in wp.form_5452["rows"]:
+            lines.append(f"| {r['date']} | {_fmt(r['amount'])} | {_fmt(r['from_current'])} | "
+                         f"{_fmt(r['from_accumulated'])} | {_fmt(r['dividend'])} | {_fmt(r['nondividend'])} |")
     if wp.schedule_k1:
         lines += ["", "## Schedule K-1s (carried to next year)"]
         if wp.schedule_k1["partnerships"]:

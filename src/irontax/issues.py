@@ -27,6 +27,7 @@ class Issue:
     alternatives: list[dict] = field(default_factory=list)
     keywords: list[str] = field(default_factory=list)
     years: tuple[int, int] | None = None
+    return_type: str = "1040"
 
     def covers(self, tax_year: int | None) -> bool:
         return self.years is None or tax_year is None or self.years[0] <= int(tax_year) <= self.years[1]
@@ -37,6 +38,7 @@ class Conflict:
     id: str
     when: Compiled
     message: str
+    return_type: str = "1040"
 
 
 @dataclass
@@ -49,15 +51,16 @@ class IssueCatalog:
         issues, conflicts = [], []
         for path in sorted(issues_dir.glob("*.json")):
             data = json.loads(path.read_text(encoding="utf-8"))
+            return_type = data.get("return", "1040")   # the return the file's issues and conflicts belong to
             for i in data.get("issues", []):
                 alts = [{**a, "when": compile_expr(a["when"]) if a.get("when") else None}
                         for a in i.get("alternatives", [])]
                 raw = i["trigger"] if isinstance(i["trigger"], list) else [i["trigger"]]
                 years = tuple(i["years"]) if i.get("years") else None
                 issues.append(Issue(i["id"], i["title"], [compile_expr(t) for t in raw], list(i["targets"]),
-                                    alts, list(i.get("keywords", [])), years))
+                                    alts, list(i.get("keywords", [])), years, return_type))
             for c in data.get("conflicts", []):
-                conflicts.append(Conflict(c["id"], compile_expr(c["when"]), c["message"]))
+                conflicts.append(Conflict(c["id"], compile_expr(c["when"]), c["message"], return_type))
         return cls(issues, conflicts)
 
     def validate(self, registry: Registry) -> list[str]:
@@ -103,18 +106,20 @@ def _true(expr: Compiled, resolve) -> bool:
 
 
 def spot_issues(catalog: IssueCatalog, registry: Registry, facts: dict[str, Fact],
-                tax_year: int | None = None) -> list[Issue]:
+                tax_year: int | None = None, return_type: str = "1040") -> list[Issue]:
     resolve = _fact_resolver(registry, facts, use_defaults=False)
-    return [i for i in catalog.issues if i.covers(tax_year) and any(_true(t, resolve) for t in i.triggers)]
+    return [i for i in catalog.issues if i.return_type == return_type and i.covers(tax_year)
+            and any(_true(t, resolve) for t in i.triggers)]
 
 
-def find_conflicts(catalog: IssueCatalog, registry: Registry, facts: dict[str, Fact]) -> list[dict]:
+def find_conflicts(catalog: IssueCatalog, registry: Registry, facts: dict[str, Fact],
+                   return_type: str = "1040") -> list[dict]:
     # Defaults are allowed here so a check like "spouse_itemizes and deduction_method == 'standard'"
     # can run when only one of the two was stated; it fires only if the stated facts make it true.
     resolve = _fact_resolver(registry, facts, use_defaults=True)
     out = []
     for c in catalog.conflicts:
-        if c.when.names & set(facts) and _true(c.when, resolve):
+        if c.return_type == return_type and c.when.names & set(facts) and _true(c.when, resolve):
             out.append({"id": c.id, "message": c.message, "facts": sorted(c.when.names & set(facts))})
     return out
 

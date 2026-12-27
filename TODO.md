@@ -321,7 +321,22 @@ Global acceptance rules (apply to every task):
   line placement as partnership K-1s, without self-employment tax. An officer who takes distributions and less in
   wages is flagged for review (Instructions for Form 1120-S, lines 7 and 8). The K-1 guard now covers estate and
   trust K-1s only (TODO 13.6), and what 13.4 refuses by name is in TODO 13.16)
-- [ ] 13.5 C corporations (Form 1120): 21% rate, dividends-received deduction, NOLs (80% limit), E&P
+- [x] 13.5 C corporations (Form 1120): 21% rate, dividends-received deduction, NOLs (80% limit), E&P
+  (done 2026-12-26: a case with `"return": "1120"` runs the `fed.corp.*` rules, the corporation issue catalog
+  and only the corporation guards. Form 1120 lines 1a-36 for 2024-2026: total income (line 8 never a loss), the
+  charitable contribution limit at 10% of taxable income before contributions and special deductions with the
+  5-year carryover, and for 2026 the 1% floor (the part under it carried only when contributions pass the 10%
+  ceiling); Schedule C lines 1, 2, 11 and 20 with the Worksheet for Schedule C, Lines 9 and 22 (the section 246(b)
+  limit, lifted in a year with an NOL); the NOL deduction with pre-2018 NOLs first and post-2017 NOLs limited to 80%;
+  the 21% tax and Schedule J; payments, section 1062 lines from 2025, and the amount owed or overpaid. Guards report
+  other Schedule C dividends and inclusions, sections 382 and 384, and consolidated returns and special computations;
+  the firm policies read the corporation's balance due and overpayment. Current year earnings and profits come from
+  the Form 5452 worksheet (line 28, less federal income taxes and other debits, plus credits), and a `distributions`
+  list is split by Pub. 542: current E&P pro rata, accumulated E&P in date order, and with a deficit the part
+  prorated to each date (stated by the preparer) reducing the balance available then; the dividend, nondividend and
+  year-end accumulated E&P follow, with a Form 5452 table. The three Pub. 542 examples and the Form 5452 worksheet
+  example are source-proven cases. The guarded items, distributions on more than one class of stock and the
+  charitable limit with an NOL carryover are TODO 13.17)
 - [ ] 13.6 Estates and trusts (Form 1041): DNI, distribution deduction, compressed brackets (Table 5 already snapshotted)
 - [ ] 13.7 Entity-level ↔ owner-level flow-through in one simulation
 - [ ] 13.8 Carryforwards/carrybacks across years (NOL, capital loss, charitable, credit carryforwards)
@@ -348,6 +363,11 @@ Global acceptance rules (apply to every task):
   limited, more than one shareholder loan, open-account repayment gains (Form 4797), nondeductible expenses beyond
   stock and debt basis, the Regulations section 1.1367-1(g) election, and K-1 boxes other than partnership 1-10, 14A,
   18A-C, 19A and 20Z and S corporation 1-9, 16A-D and 17V
+- [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
+  utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
+  charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
+  limits, consolidated returns, insurance companies, RICs, REITs and the tonnage tax, and distributions on more than
+  one class of stock (preferred stock first, as in the Form 5452 example)
 
 ## Phase 14 — State and local
 
@@ -541,6 +561,12 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (C corporations, 13.5 done):** a case with `"return": "1120"` runs the new `fed.corp.*` rules, a
+  corporation issue catalog and only its own guards. Form 1120 for 2024-2026 from the stored forms and instructions
+  (2026 drafts): total income, the charitable limit with the 2026 1% floor, the dividends-received deduction with the
+  section 246(b) worksheet, the NOL deduction with the 80% limit, Schedule J at 21%, and the amount owed or overpaid.
+  Current E&P from the Form 5452 worksheet and a `distributions` list split by Pub. 542, with a Form 5452 table.
+  The three Pub. 542 examples and the Form 5452 worksheet example are source-proven; the rest is TODO 13.17.
 - **2026-12-26 (S corporation K-1s, 13.4 done):** `s_corporation_k1s` run through Form 7203: stock basis,
   distributions over basis to Form 8949, losses against debt basis, debt basis restoration and the gain on repaying
   a reduced-basis note, and Part III's pro rata allocation and carryforward. The boxes share the partnership path

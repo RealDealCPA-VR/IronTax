@@ -1,0 +1,246 @@
+{
+  "description": "Form 1120 (C corporation) cases. Expected values come from IRS examples (Pub. 542, the Form 5452 instructions) or are worked by hand from the form lines and the Instructions for Form 1120; each case names its source or derivation.",
+  "cases": [
+    {
+      "id": "c-corporation-dividends-received-deduction-limit-2024",
+      "category": "routine",
+      "tax_year": 2024,
+      "return": "1120",
+      "facts": {
+        "corp_gross_receipts": 50000,
+        "corp_div_20_or_more": 100000,
+        "corp_deductions": 70000,
+        "corp_payments": 1000
+      },
+      "expect": {
+        "values": {
+          "corp_line11": 150000,
+          "corp_line28": 80000,
+          "corp_line29b": 52000,
+          "corp_line30": 28000,
+          "corp_line31": 5880,
+          "corp_amount_owed": 4880
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 1120 (2024): line 3 50,000; line 4 (Schedule C line 23) 100,000; line 11 150,000; line 27 70,000; line 28 80,000. Schedule C line 2: 100,000 x 65% = 65,000. Instructions, Worksheet for Schedule C, Lines 9 and 22: line 1 80,000, line 3 80,000, line 4 80,000 x 65% = 52,000; lines 5 and 7 65,000; line 8 52,000 - 65,000 < 0, so lines 9-12: 1.000, 13,000, 13,000, 65,000 - 13,000 = 52,000; line 18 (80,000 - 100,000) x 50% < 0 with no 50% dividends; line 29 52,000. Line 28 less the full 65,000 is 15,000, not a loss, so the limit applies. Line 30 80,000 - 52,000 = 28,000; Schedule J line 1a 28,000 x 21% = 5,880; line 35 5,880 - 1,000 = 4,880."
+      }
+    },
+    {
+      "id": "c-corporation-nol-80-percent-limit-and-charitable-limit-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "return": "1120",
+      "facts": {
+        "corp_gross_receipts": 900000,
+        "corp_cost_of_goods_sold": 300000,
+        "corp_deductions": 250000,
+        "corp_charitable_contributions": 50000,
+        "corp_payments": 20000
+      },
+      "expect": {
+        "values": {
+          "corp_line11": 600000,
+          "corp_line19": 35000,
+          "corp_charitable_carryover_out": 15000,
+          "corp_line28": 315000,
+          "corp_line30": 315000,
+          "corp_line31": 66150,
+          "corp_amount_owed": 46150
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 1120 (2025): line 1c 900,000; line 3 600,000; line 11 600,000. Line 19: taxable income without contributions 600,000 - 250,000 = 350,000; 10% is 35,000, so 35,000 of the 50,000 is deducted and 15,000 carries over (Instructions, line 19). Line 27 285,000; line 28 315,000; no NOL or special deductions; line 30 315,000; Schedule J line 1a 315,000 x 21% = 66,150; line 35 66,150 - 20,000 = 46,150."
+      }
+    },
+    {
+      "id": "c-corporation-pre-and-post-2017-nols-2026",
+      "category": "routine",
+      "tax_year": 2026,
+      "return": "1120",
+      "facts": {
+        "corp_gross_receipts": 400000,
+        "corp_deductions": 250000,
+        "corp_nol_carryover_pre2018": 50000,
+        "corp_nol_carryover_post2017": 200000,
+        "corp_payments": 5000
+      },
+      "expect": {
+        "values": {
+          "corp_line28": 150000,
+          "corp_line29a": 130000,
+          "corp_line30": 20000,
+          "corp_nol_carryover_out": 120000,
+          "corp_line31": 4200,
+          "corp_overpayment": 800
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 1120 (2026 draft): line 28 400,000 - 250,000 = 150,000; no special deductions. Instructions, line 29a: the pre-2018 NOL 50,000 in full, plus the lesser of the post-2017 NOLs 200,000 or 80% of (150,000 - 50,000) = 80,000; line 29a 130,000; line 30 20,000; 120,000 of post-2017 NOL carries over. Schedule J line 1a 20,000 x 21% = 4,200; payments 5,000; line 36 overpayment 800."
+      }
+    },
+    {
+      "id": "c-corporation-distributions-within-current-ep-pub542",
+      "category": "routine",
+      "tax_year": 2025,
+      "return": "1120",
+      "facts": {
+        "corp_current_ep": 10000
+      },
+      "distributions": [
+        {
+          "date": "2025-03-31",
+          "amount": 1000
+        },
+        {
+          "date": "2025-06-30",
+          "amount": 1000
+        },
+        {
+          "date": "2025-09-30",
+          "amount": 1000
+        },
+        {
+          "date": "2025-12-31",
+          "amount": 1000
+        }
+      ],
+      "expect": {
+        "values": {
+          "corp_dividends_paid": 4000,
+          "corp_nondividend_distributions": 0
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-p542-current",
+        "quote": [
+          "Since the corporation's current year earnings and profits ($10,000) were more than the amount of the distributions it made during the year ($4,000), all of the distributions are treated as distributions of current year earnings and profits.",
+          "The corporation must issue a Form 1099-DIV to you to report the $4,000 distributed to you during the previous year as dividends."
+        ]
+      }
+    },
+    {
+      "id": "c-corporation-distributions-from-current-and-accumulated-ep-pub542",
+      "category": "routine",
+      "tax_year": 2025,
+      "return": "1120",
+      "facts": {
+        "corp_current_ep": 10000,
+        "corp_accumulated_ep_begin": 20000
+      },
+      "distributions": [
+        {
+          "date": "2025-03-31",
+          "amount": 4000
+        },
+        {
+          "date": "2025-06-30",
+          "amount": 4000
+        },
+        {
+          "date": "2025-09-30",
+          "amount": 4000
+        },
+        {
+          "date": "2025-12-31",
+          "amount": 4000
+        }
+      ],
+      "expect": {
+        "values": {
+          "corp_dividends_from_current": 10000,
+          "corp_dividends_paid": 16000,
+          "corp_nondividend_distributions": 0,
+          "corp_accumulated_ep_end": 14000
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-p542-current",
+        "quote": [
+          "3. The remaining $1,500 of each distribution is treated as a distribution from accumulated earnings and profits. The corporation distributed $6,000 ($1,500 × 4) of accumulated earnings and profits. The remaining $14,000 ($20,000 − $6,000) of accumulated earnings and profits is available for use in the following year.",
+          "The corporation must issue a Form 1099-DIV to you to report the $16,000 distributed to you during the previous year as dividends."
+        ]
+      }
+    },
+    {
+      "id": "c-corporation-distributions-with-current-ep-deficit-pub542",
+      "category": "edge",
+      "tax_year": 2025,
+      "return": "1120",
+      "facts": {
+        "corp_current_ep": -10000,
+        "corp_accumulated_ep_begin": 20000
+      },
+      "distributions": [
+        {
+          "date": "2025-03-31",
+          "amount": 4000,
+          "current_ep_to_date": -2500
+        },
+        {
+          "date": "2025-06-30",
+          "amount": 4000,
+          "current_ep_to_date": -5000
+        },
+        {
+          "date": "2025-09-30",
+          "amount": 4000,
+          "current_ep_to_date": -7500
+        },
+        {
+          "date": "2025-12-31",
+          "amount": 4000,
+          "current_ep_to_date": -10000
+        }
+      ],
+      "expect": {
+        "values": {
+          "corp_dividends_paid": 12000,
+          "corp_nondividend_distributions": 4000,
+          "corp_accumulated_ep_end": -2000
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-p542-current",
+        "quote": [
+          "The negative $10,000 can be spread evenly by prorating a negative $2,500 to each distribution.",
+          "$20,000 ($2,500) $17,500 ($4,000) $13,500 ($2,500) $11,000 ($4,000) $7,000 ($2,500) $4,500 ($4,000) $500 ($2,500) ($2,000) $0 $4,000 ($2,000)",
+          "The corporation must issue a Form 1099-DIV to you to report $12,000 of the $16,000 distributed to you during the previous year as dividends."
+        ]
+      }
+    },
+    {
+      "id": "c-corporation-current-earnings-and-profits-form5452-example",
+      "category": "routine",
+      "tax_year": 2024,
+      "return": "1120",
+      "facts": {
+        "corp_gross_receipts": 214700,
+        "corp_ep_federal_income_tax": 60000,
+        "corp_ep_other_subtractions": 18650,
+        "corp_ep_additions": 35000
+      },
+      "expect": {
+        "values": {
+          "corp_line28": 214700,
+          "corp_current_ep": 171050
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-f5452-current",
+        "note": "The XYZ Corporation example (2018) on the current Form 5452 worksheet: line 1 taxable income 214,700; line 2 federal income taxes 60,000; other debits 3,600 + 4,000 + 200 + 9,500 + 850 + 500 = 18,650; credits 24,000 + 6,000 + 5,000 = 35,000.",
+        "quote": [
+          "1 Taxable income* from Form 1120, line 28 (or 214,700 $214,700 comparable line of other income tax return) . . $60,000 $60,000",
+          "11 Totals . . . . . . . . . . . . . . 78,650 249,700 171,050"
+        ]
+      }
+    }
+  ]
+}

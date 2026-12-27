@@ -1,0 +1,1030 @@
+[
+  {
+    "id": "fed.corp.dividends",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Dividends and the special deductions before the taxable income limit (Form 1120 Schedule C lines 1, 2, 11, 20 and 23)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1120-2024",
+      "f1120-2025",
+      "f1120-2026"
+    ],
+    "forms": [
+      "Form 1120 Schedule C lines 1, 2, 9, 11, 20 and 23"
+    ],
+    "notes": "Schedule C lines 3-8, 10, 12-19, 21 and 22 (debt-financed stock, public utility preferred stock, foreign corporations, small business investment companies, FSCs, subpart F and GILTI inclusions, the section 250 deduction) are reported by guard fed.corp.guard.other_dividends.",
+    "inputs": {
+      "corp_div_less_than_20": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No dividends from less-than-20%-owned domestic corporations",
+        "description": "Form 1120 Schedule C line 1, column (a): dividends from less-than-20%-owned domestic corporations (other than debt-financed stock)"
+      },
+      "corp_div_20_or_more": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No dividends from 20%-or-more-owned domestic corporations",
+        "description": "Form 1120 Schedule C line 2, column (a): dividends from 20%-or-more-owned domestic corporations (other than debt-financed stock)"
+      },
+      "corp_div_affiliated": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No dividends from affiliated group members",
+        "description": "Form 1120 Schedule C line 11, column (a): dividends from affiliated group members that qualify for the 100% deduction"
+      },
+      "corp_div_other": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other dividends",
+        "description": "Form 1120 Schedule C line 20, column (a): other dividends, which get no special deduction"
+      }
+    },
+    "steps": [
+      {
+        "name": "corp_sch_c_line1c",
+        "expr": "corp_div_less_than_20 * 0.50",
+        "line": "Schedule C line 1, column (c) (50%)",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026"
+        ]
+      },
+      {
+        "name": "corp_sch_c_line2c",
+        "expr": "corp_div_20_or_more * 0.65",
+        "line": "Schedule C line 2, column (c) (65%)",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026"
+        ]
+      },
+      {
+        "name": "corp_sch_c_line11c",
+        "expr": "corp_div_affiliated",
+        "line": "Schedule C line 11, column (c) (100%)",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026"
+        ]
+      },
+      {
+        "name": "corp_sch_c_line23",
+        "expr": "corp_div_less_than_20 + corp_div_20_or_more + corp_div_affiliated + corp_div_other",
+        "line": "Schedule C line 23; Form 1120 line 4",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "corp_sch_c_line23",
+      "corp_sch_c_line1c",
+      "corp_sch_c_line2c",
+      "corp_sch_c_line11c"
+    ]
+  },
+  {
+    "id": "fed.corp.income",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Total income, deductions and the charitable contribution limit (Form 1120 lines 1a-28)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1120-2024",
+      "f1120-2025",
+      "f1120-2026",
+      "i1120-2024",
+      "i1120-2025",
+      "i1120-2026"
+    ],
+    "forms": [
+      "Form 1120 lines 1a-28"
+    ],
+    "notes": "Line 19 is limited to 10% of taxable income figured without the contributions, the special deductions and carrybacks (for 2026, the deduction is also allowed only above 1% of that income). With an NOL carryover the 10% limit uses taxable income after the NOL deduction, which in turn depends on line 19: that case is refused. The carryover out is the contributions not deducted (each carried up to 5 years; the case's carryover input must leave out expired amounts).",
+    "inputs": {
+      "corp_gross_receipts": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No gross receipts",
+        "description": "Form 1120 line 1a: gross receipts or sales"
+      },
+      "corp_returns_allowances": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No returns and allowances",
+        "description": "Form 1120 line 1b: returns and allowances"
+      },
+      "corp_cost_of_goods_sold": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No cost of goods sold",
+        "description": "Form 1120 line 2: cost of goods sold (Form 1125-A)"
+      },
+      "corp_interest_income": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No interest income",
+        "description": "Form 1120 line 5: interest"
+      },
+      "corp_gross_rents": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No gross rents",
+        "description": "Form 1120 line 6: gross rents"
+      },
+      "corp_gross_royalties": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No gross royalties",
+        "description": "Form 1120 line 7: gross royalties"
+      },
+      "corp_capital_gain_net_income": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No capital gain net income",
+        "description": "Form 1120 line 8: capital gain net income from Schedule D (Form 1120), zero or more (a corporation's net capital loss is not deductible)"
+      },
+      "corp_form_4797_gain": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Form 4797 gain or loss",
+        "description": "Form 1120 line 9: net gain or (loss) from Form 4797, Part II, line 17"
+      },
+      "corp_other_income": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other income",
+        "description": "Form 1120 line 10: other income"
+      },
+      "corp_deductions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No deductions other than charitable contributions",
+        "description": "Form 1120 lines 12-18 and 20-26: every deduction except charitable contributions, already determined by the preparer"
+      },
+      "corp_charitable_contributions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No charitable contributions",
+        "description": "Form 1120 line 19: contributions paid in the year (before the limit)"
+      },
+      "corp_charitable_carryover": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No charitable contribution carryover",
+        "description": "Contributions carried over from the 5 prior tax years and not yet deducted"
+      }
+    },
+    "params": {
+      "charitable_floor": {
+        "authority": [
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ],
+        "by_year": {
+          "2024": 0,
+          "2025": 0,
+          "2026": 0.01
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "corp_line1c",
+        "expr": "corp_gross_receipts - corp_returns_allowances",
+        "line": "Form 1120 line 1c",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026"
+        ]
+      },
+      {
+        "name": "corp_line3",
+        "expr": "corp_line1c - corp_cost_of_goods_sold",
+        "line": "Form 1120 line 3",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026"
+        ]
+      },
+      {
+        "name": "corp_line11",
+        "expr": "unsupported('Form 1120 line 8 is capital gain net income, never a loss: a corporation deducts capital losses only against capital gains') if corp_capital_gain_net_income < 0 else corp_line3 + corp_sch_c_line23 + corp_interest_income + corp_gross_rents + corp_gross_royalties + corp_capital_gain_net_income + corp_form_4797_gain + corp_other_income",
+        "line": "Form 1120 lines 4-11",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026"
+        ]
+      },
+      {
+        "name": "corp_charitable_base",
+        "expr": "max(0, corp_line11 - corp_deductions)",
+        "line": "Line 19: taxable income without contributions, special deductions and carrybacks",
+        "authority": [
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_charitable_total",
+        "expr": "corp_charitable_contributions + corp_charitable_carryover",
+        "line": "Line 19: contributions paid and carried over",
+        "authority": [
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_line19",
+        "expr": "unsupported('the 10% limit on charitable contributions with an NOL carryover (the limit uses taxable income after the NOL deduction) is not implemented') if corp_charitable_total > 0 and corp_nol_carryover_pre2018 + corp_nol_carryover_post2017 > 0 else max(0, min(corp_charitable_total, corp_charitable_base * 0.10) - corp_charitable_base * charitable_floor)",
+        "line": "Form 1120 line 19 (the 10% ceiling; from 2026 the 1% floor)",
+        "authority": [
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_charitable_carryover_out",
+        "expr": "corp_charitable_total - corp_line19 if corp_charitable_total > corp_charitable_base * 0.10 or charitable_floor == 0 else 0",
+        "line": "Line 19: contributions carried to the next 5 tax years (from 2026, the part under the 1% floor is lost unless the contributions exceed the 10% ceiling)",
+        "authority": [
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_line27",
+        "expr": "corp_deductions + corp_line19",
+        "line": "Form 1120 line 27",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026"
+        ]
+      },
+      {
+        "name": "corp_line28",
+        "expr": "corp_line11 - corp_line27",
+        "line": "Form 1120 line 28",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "corp_line11",
+      "corp_line19",
+      "corp_line27",
+      "corp_line28",
+      "corp_charitable_carryover_out"
+    ]
+  },
+  {
+    "id": "fed.corp.special_deductions",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "The dividends-received deduction after the section 246(b) limit (Worksheet for Schedule C, Lines 9 and 22) and Form 1120 line 29b",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1120-2024",
+      "f1120-2025",
+      "f1120-2026",
+      "i1120-2024",
+      "i1120-2025",
+      "i1120-2026"
+    ],
+    "forms": [
+      "Form 1120 Schedule C lines 9, 11 and 24",
+      "Worksheet for Schedule C, Lines 9 and 22",
+      "Form 1120 line 29b"
+    ],
+    "notes": "Without Schedule C lines 3-8, 10, 12, 13 and the section 250 deduction (Form 8993 lines 28-29 are zero), the worksheet's lines 5 and 7 are Schedule C line 2 column (c), line 6 is zero, and lines 19 and 20 are line 1 column (c). Line 1 is page 1 line 28 (no section 1059 adjustment or capital loss carryback). A worksheet result below zero is entered as zero: a deduction is not negative. In a year with an NOL figured with the full deduction, the limit does not apply.",
+    "inputs": {},
+    "steps": [
+      {
+        "name": "corp_drd_ws1",
+        "expr": "corp_line28",
+        "line": "Worksheet line 1",
+        "authority": [
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_drd_ws3",
+        "expr": "corp_drd_ws1 - corp_sch_c_line11c",
+        "line": "Worksheet lines 2-3",
+        "authority": [
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_drd_ws4",
+        "expr": "corp_drd_ws3 * 0.65",
+        "line": "Worksheet line 4",
+        "authority": [
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_drd_ws5",
+        "expr": "corp_sch_c_line2c",
+        "line": "Worksheet lines 5 and 7",
+        "authority": [
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_drd_ws8",
+        "expr": "corp_drd_ws4 - corp_drd_ws5",
+        "line": "Worksheet line 8",
+        "authority": [
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_drd_ws12",
+        "expr": "corp_drd_ws5 if corp_drd_ws8 >= 0 or corp_drd_ws5 == 0 else corp_drd_ws5 - (corp_drd_ws5 - corp_drd_ws4)",
+        "line": "Worksheet lines 9-12 (line 9 is 1 when line 6 is zero)",
+        "authority": [
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_drd_ws18",
+        "expr": "(corp_drd_ws3 - corp_div_20_or_more) * 0.50",
+        "line": "Worksheet lines 16-18",
+        "authority": [
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_drd_ws19",
+        "expr": "corp_sch_c_line1c",
+        "line": "Worksheet lines 19-20",
+        "authority": [
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_drd_ws25",
+        "expr": "corp_drd_ws19 if corp_drd_ws18 - corp_drd_ws19 >= 0 or corp_drd_ws19 == 0 else corp_drd_ws19 - (corp_drd_ws19 - corp_drd_ws18)",
+        "line": "Worksheet lines 21-25 (line 22 is 1 when line 15 is blank)",
+        "authority": [
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_drd_ws29",
+        "expr": "max(0, corp_drd_ws12) + max(0, corp_drd_ws25)",
+        "line": "Worksheet line 29",
+        "authority": [
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_sch_c_line9c",
+        "expr": "corp_sch_c_line1c + corp_sch_c_line2c if corp_line28 - (corp_sch_c_line1c + corp_sch_c_line2c + corp_sch_c_line11c) < 0 else min(corp_sch_c_line1c + corp_sch_c_line2c, corp_drd_ws29)",
+        "line": "Schedule C line 9, column (c) (no limit in a year with an NOL)",
+        "authority": [
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_line29b",
+        "expr": "corp_sch_c_line9c + corp_sch_c_line11c",
+        "line": "Schedule C line 24; Form 1120 line 29b",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "corp_line29b",
+      "corp_sch_c_line9c"
+    ]
+  },
+  {
+    "id": "fed.corp.taxable_income",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "The NOL deduction (80% limit for post-2017 NOLs) and taxable income (Form 1120 lines 29a-30)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1120-2024",
+      "f1120-2025",
+      "f1120-2026",
+      "i1120-2024",
+      "i1120-2025",
+      "i1120-2026"
+    ],
+    "forms": [
+      "Form 1120 lines 29a, 29c and 30"
+    ],
+    "notes": "NOLs arising in tax years beginning before 2018 are used first and in full against taxable income after special deductions; post-2017 NOLs are limited to 80% of the excess of that income over the pre-2018 carryover. A negative line 30 is the year's NOL, carried forward with the unused post-2017 carryover. Pre-2018 NOLs expire after 20 years: the input must leave out expired amounts. Section 382 and 384 limits are reported by guard fed.corp.guard.ownership_change.",
+    "inputs": {
+      "corp_nol_carryover_pre2018": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No NOL carryover from tax years beginning before 2018",
+        "description": "NOL carryovers to the year from tax years beginning before January 1, 2018 (not expired)"
+      },
+      "corp_nol_carryover_post2017": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No NOL carryover from tax years beginning after 2017",
+        "description": "NOL carryovers to the year from tax years beginning after December 31, 2017"
+      }
+    },
+    "steps": [
+      {
+        "name": "corp_ti_after_special",
+        "expr": "corp_line28 - corp_line29b",
+        "line": "Taxable income after special deductions",
+        "authority": [
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_nol_pre2018_used",
+        "expr": "min(corp_nol_carryover_pre2018, max(0, corp_ti_after_special))",
+        "line": "Line 29a: pre-2018 NOLs",
+        "authority": [
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_nol_post2017_used",
+        "expr": "min(corp_nol_carryover_post2017, max(0, corp_ti_after_special - corp_nol_carryover_pre2018) * 0.80)",
+        "line": "Line 29a: post-2017 NOLs (80% limit)",
+        "authority": [
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_line29a",
+        "expr": "corp_nol_pre2018_used + corp_nol_post2017_used",
+        "line": "Form 1120 line 29a",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026",
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_line30",
+        "expr": "corp_ti_after_special - corp_line29a",
+        "line": "Form 1120 lines 29c-30",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026"
+        ]
+      },
+      {
+        "name": "corp_nol_generated",
+        "expr": "max(0, -corp_ti_after_special)",
+        "line": "The year's NOL (line 30 below zero)",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026"
+        ]
+      },
+      {
+        "name": "corp_nol_carryover_out",
+        "expr": "corp_nol_carryover_pre2018 - corp_nol_pre2018_used + corp_nol_carryover_post2017 - corp_nol_post2017_used + corp_nol_generated",
+        "line": "NOL carried to the next year",
+        "authority": [
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "corp_line29a",
+      "corp_line30",
+      "corp_nol_generated",
+      "corp_nol_carryover_out"
+    ]
+  },
+  {
+    "id": "fed.corp.tax",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Schedule J: the 21% income tax, total tax, payments, and the amount owed or overpaid (Form 1120 lines 31-36)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1120-2024",
+      "f1120-2025",
+      "f1120-2026",
+      "i1120-2024",
+      "i1120-2025",
+      "i1120-2026"
+    ],
+    "forms": [
+      "Form 1120 Schedule J lines 1a-23",
+      "Form 1120 lines 31-36"
+    ],
+    "notes": "The other Schedule J amounts (other chapter 1 taxes, the corporate alternative minimum tax, credits, the personal holding company tax, other taxes and deferred taxes) and the payments are stated by the preparer. Lines 32 and 22b (section 1062) begin with 2025.",
+    "inputs": {
+      "corp_other_chapter1_tax": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other chapter 1 tax",
+        "description": "Schedule J lines 1b-1z"
+      },
+      "corp_camt": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No corporate alternative minimum tax",
+        "description": "Schedule J line 3: corporate alternative minimum tax from Form 4626"
+      },
+      "corp_credits": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No credits",
+        "description": "Schedule J line 6: total credits (lines 5a-5f)"
+      },
+      "corp_phc_tax": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No personal holding company tax",
+        "description": "Schedule J line 8: personal holding company tax (Schedule PH)"
+      },
+      "corp_other_taxes": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other taxes",
+        "description": "Schedule J line 10: other taxes (lines 9a-9z)"
+      },
+      "corp_deferred_tax": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No deferred taxes",
+        "description": "Schedule J lines 11b and 11c: deferred taxes"
+      },
+      "corp_payments": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No payments",
+        "description": "Schedule J line 19: total payments (lines 13-18)"
+      },
+      "corp_refundable_credits": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No refundable credits",
+        "description": "Schedule J line 21: refundable credits (lines 20a-20z)"
+      },
+      "corp_elective_payment": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No elective payment election amount",
+        "description": "Schedule J line 22a: elective payment election amount from Form 3800"
+      },
+      "corp_section_1062_first_installment": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No section 1062 installment",
+        "description": "Form 1120 line 32 (2025 on): first installment of section 1062 applicable net tax liability (Form 1062 line 15)"
+      },
+      "corp_section_1062_net_tax_liability": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No section 1062 net tax liability",
+        "description": "Schedule J line 22b (2025 on): section 1062 applicable net tax liability (Form 1062 line 14)"
+      },
+      "corp_estimated_tax_penalty": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No estimated tax penalty",
+        "description": "Form 1120 line 34: estimated tax penalty (Form 2220)"
+      }
+    },
+    "params": {
+      "has_1062": {
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026"
+        ],
+        "by_year": {
+          "2024": false,
+          "2025": true,
+          "2026": true
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "corp_sch_j_line1a",
+        "expr": "max(0, corp_line30) * 0.21",
+        "line": "Schedule J line 1a",
+        "authority": [
+          "i1120-2024",
+          "i1120-2025",
+          "i1120-2026"
+        ]
+      },
+      {
+        "name": "corp_sch_j_line2",
+        "expr": "corp_sch_j_line1a + corp_other_chapter1_tax",
+        "line": "Schedule J line 2",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026"
+        ]
+      },
+      {
+        "name": "corp_sch_j_line7",
+        "expr": "max(0, corp_sch_j_line2 + corp_camt - corp_credits)",
+        "line": "Schedule J lines 3-7",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026"
+        ]
+      },
+      {
+        "name": "corp_line31",
+        "expr": "corp_sch_j_line7 + corp_phc_tax + corp_other_taxes - corp_deferred_tax",
+        "line": "Schedule J lines 8-12; Form 1120 line 31",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026"
+        ]
+      },
+      {
+        "name": "corp_line32",
+        "expr": "unsupported('Form 1120 has no section 1062 lines before 2025') if not has_1062 and corp_section_1062_first_installment + corp_section_1062_net_tax_liability != 0 else corp_section_1062_first_installment",
+        "line": "Form 1120 line 32",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026"
+        ]
+      },
+      {
+        "name": "corp_line33",
+        "expr": "corp_payments + corp_refundable_credits + corp_elective_payment + corp_section_1062_net_tax_liability",
+        "line": "Schedule J line 23; Form 1120 line 33",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026"
+        ]
+      },
+      {
+        "name": "corp_amount_owed",
+        "expr": "max(0, corp_line31 + corp_line32 + corp_estimated_tax_penalty - corp_line33)",
+        "line": "Form 1120 line 35",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026"
+        ]
+      },
+      {
+        "name": "corp_overpayment",
+        "expr": "max(0, corp_line33 - (corp_line31 + corp_line32 + corp_estimated_tax_penalty))",
+        "line": "Form 1120 line 36",
+        "authority": [
+          "f1120-2024",
+          "f1120-2025",
+          "f1120-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "corp_sch_j_line1a",
+      "corp_line31",
+      "corp_line33",
+      "corp_amount_owed",
+      "corp_overpayment"
+    ]
+  },
+  {
+    "id": "fed.corp.guard.other_dividends",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Dividends or inclusions on Form 1120 Schedule C other than lines 1, 2, 11 and 20",
+    "authorities": [
+      "f1120-2024",
+      "f1120-2025",
+      "f1120-2026"
+    ],
+    "inputs": {
+      "corp_has_other_dividends": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No Schedule C dividends or inclusions other than lines 1, 2, 11 and 20",
+        "description": "Any amount on Schedule C lines 3-8, 10, 12-19, 21 or 22: debt-financed stock, public utility preferred stock, foreign corporations, small business investment companies, FSCs, subpart F and GILTI inclusions, the foreign tax gross-up, IC-DISC dividends, or the section 250 deduction"
+      }
+    },
+    "condition": "corp_has_other_dividends",
+    "provision": "Schedule C lines 3-8, 10, 12-19, 21 and 22 and the section 250 deduction (Form 8993)",
+    "message": "Dividends and inclusions other than Schedule C lines 1, 2, 11 and 20 are not computed.",
+    "todo": "13.17",
+    "affects": [
+      "corp_line30",
+      "corp_line31"
+    ]
+  },
+  {
+    "id": "fed.corp.guard.ownership_change",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "An ownership change or acquisition limiting the use of NOL carryovers (sections 382 and 384)",
+    "authorities": [
+      "i1120-2024",
+      "i1120-2025",
+      "i1120-2026"
+    ],
+    "inputs": {
+      "corp_nol_limited_by_ownership_change": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No section 382 or 384 limit on NOL carryovers",
+        "description": "The corporation had an ownership change under section 382(g), or acquired control of another corporation or its assets (section 384), with NOL carryovers"
+      }
+    },
+    "condition": "corp_nol_limited_by_ownership_change",
+    "provision": "Section 382 and 384 limits on NOL carryovers",
+    "message": "The section 382 and 384 limits on the NOL deduction are not computed.",
+    "todo": "13.17",
+    "affects": [
+      "corp_line30",
+      "corp_line31"
+    ]
+  },
+  {
+    "id": "fed.corp.guard.consolidated_return",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "A consolidated return or a member of a controlled group with a special computation",
+    "authorities": [
+      "f1120-2024",
+      "f1120-2025",
+      "f1120-2026",
+      "i1120-2024",
+      "i1120-2025",
+      "i1120-2026"
+    ],
+    "inputs": {
+      "corp_consolidated_or_special": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Not a consolidated return or a corporation with a special tax computation",
+        "description": "The corporation files a consolidated return (Form 851), is an insurance company, a regulated investment company or REIT, or makes the qualifying shipping election (section 1354)"
+      }
+    },
+    "condition": "corp_consolidated_or_special",
+    "provision": "Consolidated returns and corporations with special tax computations",
+    "message": "Consolidated returns, insurance companies, RICs, REITs and the alternative tax on qualifying shipping activities are not computed.",
+    "todo": "13.17",
+    "affects": [
+      "corp_line30",
+      "corp_line31"
+    ]
+  },
+  {
+    "id": "fed.corp.earnings_and_profits",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Current year earnings and profits (Form 5452, Worksheet for Figuring Current Year Earnings and Profits)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f5452-2024",
+      "f5452-2025",
+      "f5452-2026"
+    ],
+    "forms": [
+      "Form 5452 worksheet"
+    ],
+    "notes": "The worksheet starts from Form 1120 line 28 (taxable income before the NOL deduction and special deductions), takes off federal income taxes and the other debits, and adds the credits. The preparer gives the adjustments; a case may instead state corp_current_ep, figured elsewhere.",
+    "inputs": {
+      "corp_ep_federal_income_tax": {
+        "type": "money",
+        "description": "Form 5452 worksheet line 2: federal income taxes per books and tax return"
+      },
+      "corp_ep_other_subtractions": {
+        "type": "money",
+        "description": "Form 5452 worksheet lines 3-6 and 10, debit column: excess capital losses, depreciation adjustments, nondeductible expenses and other subtractions",
+        "default": 0,
+        "assumption": "No other subtractions in figuring earnings and profits"
+      },
+      "corp_ep_additions": {
+        "type": "money",
+        "description": "Form 5452 worksheet lines 3-10, credit column: depreciation adjustments, tax-exempt income, life insurance proceeds over cash surrender value, refunds of prior year federal income taxes and other additions",
+        "default": 0,
+        "assumption": "No additions in figuring earnings and profits"
+      }
+    },
+    "steps": [
+      {
+        "name": "corp_current_ep",
+        "expr": "corp_line28 - corp_ep_federal_income_tax - corp_ep_other_subtractions + corp_ep_additions",
+        "line": "Form 5452 worksheet line 11: current year earnings and profits",
+        "authority": [
+          "f5452-2024",
+          "f5452-2025",
+          "f5452-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "corp_current_ep"
+    ]
+  },
+  {
+    "id": "fed.corp.distributions",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "The dividend and nondividend parts of distributions, and accumulated earnings and profits at year end (Pub. 542; Form 5452)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "p542-2024",
+      "p542-2025",
+      "p542-2026",
+      "f5452-2024",
+      "f5452-2025",
+      "f5452-2026"
+    ],
+    "forms": [
+      "Form 5452 Part F",
+      "Form 1099-DIV"
+    ],
+    "notes": "Distributions are taken from the case's distributions list: current year earnings and profits go to each distribution pro rata and accumulated earnings and profits to the distributions in date order; with a current year deficit, the deficit prorated to each distribution's date reduces the accumulated balance available on that date. What is not a dividend reduces the shareholders' stock basis and is reported on Form 5452. Distributions on more than one class of stock are refused (TODO 13.17).",
+    "inputs": {
+      "corp_accumulated_ep_begin": {
+        "type": "money",
+        "description": "Accumulated earnings and profits at the beginning of the tax year (negative for a deficit)",
+        "default": 0,
+        "assumption": "No accumulated earnings and profits at the beginning of the year"
+      },
+      "corp_distributions_total": {
+        "type": "money",
+        "description": "Total money and property distributed to shareholders during the year with respect to their stock (from the case's distributions list)"
+      },
+      "corp_dividends_from_accumulated": {
+        "type": "money",
+        "description": "The part of the year's distributions from accumulated earnings and profits (from the case's distributions list)"
+      }
+    },
+    "steps": [
+      {
+        "name": "corp_dividends_from_current",
+        "expr": "min(corp_distributions_total, max(0, corp_current_ep))",
+        "line": "Distributions from current year earnings and profits",
+        "authority": [
+          "p542-2024",
+          "p542-2025",
+          "p542-2026"
+        ]
+      },
+      {
+        "name": "corp_dividends_paid",
+        "expr": "corp_dividends_from_current + corp_dividends_from_accumulated",
+        "line": "Dividends (Form 1099-DIV)",
+        "authority": [
+          "p542-2024",
+          "p542-2025",
+          "p542-2026"
+        ]
+      },
+      {
+        "name": "corp_nondividend_distributions",
+        "expr": "corp_distributions_total - corp_dividends_paid",
+        "line": "Nondividend distributions (Form 5452)",
+        "authority": [
+          "p542-2024",
+          "p542-2025",
+          "p542-2026",
+          "f5452-2024",
+          "f5452-2025",
+          "f5452-2026"
+        ]
+      },
+      {
+        "name": "corp_accumulated_ep_end",
+        "expr": "corp_accumulated_ep_begin + corp_current_ep - corp_dividends_paid",
+        "line": "Accumulated earnings and profits at year end",
+        "authority": [
+          "p542-2024",
+          "p542-2025",
+          "p542-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "corp_dividends_from_current",
+      "corp_dividends_paid",
+      "corp_nondividend_distributions",
+      "corp_accumulated_ep_end"
+    ]
+  }
+]
