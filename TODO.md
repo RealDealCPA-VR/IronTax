@@ -161,7 +161,15 @@ Global acceptance rules (apply to every task):
 - [x] 11.1 Knowledge asset: fact pattern, issue, authorities, executable rule ids, conclusion, counterexamples, regression test, applicability window
 - [x] 11.2 An asset is saved as verified only with a named human verifier (the engine cannot certify its own output)
 - [x] 11.3 `irontax knowledge regress` re-runs every asset and reports drift
-- [ ] 11.4 Pattern mining: recurring LLM-resolved questions proposed as new draft rules
+- [x] 11.4 Pattern mining: recurring LLM-resolved questions proposed as new draft rules
+  (Done 2026-12-27: `irontax research --model` logs each answer synthesized with verified quotes to
+  `IRONTAX_HOME/research.jsonl`.
+  - Grouping: `irontax knowledge mine [--min-count N] [--write]` groups the logged questions that share most of their
+    words (Jaccard at least 0.5) or quote the same passage.
+  - Proposals: each group asked at least N times (default 3) gets a draft-rule skeleton with status draft. It carries
+    the stored authorities the answers quoted, the questions, the answers, the verified quotes and a todo.
+  - Proposals are written under `IRONTAX_HOME/proposals/`, outside `knowledge/`, so the registry never loads one. A
+    person writes the rule from stored sources and validates it.)
 - [x] 11.5 Revalidation trigger when a cited authority is amended (ties to 1.8)
 - [x] 11.6 Starter watchdog: `irontax watch` re-fetches every stored source URL and the IRS early-release, prior-year and
   current-form indexes on a schedule. It reports a changed hash (feeding 1.8), a new revision or year of a form,
@@ -939,6 +947,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (`irontax knowledge mine`, 11.4):** recurring research questions proposed as draft-rule skeletons.
+  Gate: 1,412 tests, bench 416/416 (90 source-proven, 326 hand-worked), 166 rules, 770 authorities, 458 snapshots.
 - **2026-12-27 (`irontax research`, 10.6):** passage search over the stored sources; optional synthesis with every quote verified.
   Gate: 1,408 tests, bench 416/416 (90 source-proven, 326 hand-worked), 166 rules, 770 authorities, 458 snapshots.
 - **2026-12-27 (`irontax newlaw`, 11.7):** bulletin highlights and title 26 public laws mapped to rules and TODO items.

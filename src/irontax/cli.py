@@ -265,6 +265,17 @@ def cmd_knowledge(args) -> int:
                                  counterexamples=_load_json_arg(args.counterexamples) if args.counterexamples else [])
         print(f"saved {path}")
         return 0
+    if args.action == "mine":
+        from .knowledge import KnowledgeBase
+        from . import mining
+        props = mining.mine(KnowledgeBase.load(), min_count=args.min_count)
+        paths = mining.write(props) if args.write else []
+        _out(props, args.json, "\n".join(f"{p['id']}: asked {p['asked']} times; authorities "
+                                         f"{', '.join(p['authorities']) or '-'}" for p in props)
+             or "no recurring research questions to propose")
+        for path in paths:
+            print(f"wrote {path}", file=sys.stderr)
+        return 2 if props else 0
     if args.action == "regress":
         report = assets.regress()
         drift = [r for r in report if not r["ok"]]
@@ -352,8 +363,12 @@ def cmd_newlaw(args) -> int:
 def cmd_research(args) -> int:
     from .knowledge import KnowledgeBase
     from . import research
-    rep = research.research(KnowledgeBase.load(), args.question, _assistant(args), top=args.top)
+    assistant = _assistant(args)
+    rep = research.research(KnowledgeBase.load(), args.question, assistant, top=args.top)
     _out(rep, args.json, research.render(rep))
+    if assistant is not None:
+        from .mining import log
+        log(rep, assistant.home)          # a synthesized answer is logged for pattern mining (TODO 11.4)
     return 0
 
 
@@ -500,8 +515,10 @@ def build_parser() -> argparse.ArgumentParser:
     sp = add("capabilities", cmd_capabilities, "capability matrix generated from the registry")
     sp.add_argument("--write", nargs="?", const=True, help="write docs/CAPABILITIES.md (or the given path)")
 
-    sp = add("knowledge", cmd_knowledge, "knowledge assets: list, save (human-verified), regress")
-    sp.add_argument("action", choices=["list", "save", "regress"], nargs="?", default="list")
+    sp = add("knowledge", cmd_knowledge, "knowledge assets: list, save (human-verified), regress, mine")
+    sp.add_argument("action", choices=["list", "save", "regress", "mine"], nargs="?", default="list")
+    sp.add_argument("--min-count", type=int, default=3, help="mine: how often a question must recur (default 3)")
+    sp.add_argument("--write", action="store_true", help="mine: write the proposals under IRONTAX_HOME/proposals/")
     sp.add_argument("case", nargs="?")
     sp.add_argument("--verified-by")
     sp.add_argument("--issue")

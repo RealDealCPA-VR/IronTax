@@ -35,7 +35,7 @@ can't do something, it says so. It does not guess.
 | Benchmark cases (expected values from outside the engine) | **416 / 416**, false certification **0.0** |
 | Authority excerpts verified against stored sources | **770 / 770**, 0 unverified |
 | Official source snapshots, hash-checked | **458** |
-| Tests | **1,408** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **1,412** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -294,6 +294,7 @@ irontax sources add <file|url> --id <id> --title "<title>" --url <official url> 
 irontax watch [--only <id>...] [--no-probe] [--report [DIR]] [--json]  # re-fetch every source; new finals and years
 irontax newlaw [--bulletins N] [--year Y] [--report [DIR]]  # new IRB items and title 26 laws, mapped to rules
 irontax research "<question>" [--top N] [--model M]  # stored-source passages; optional synthesis, quotes verified
+irontax knowledge mine [--min-count N] [--write]   # recurring research questions proposed as draft rules
 irontax authorities list | show <id> | verify | conflict <id> <id> --year 2024
 irontax bench                                     # benchmark metrics (full IRS Tax Table included)
 irontax capabilities --write                      # regenerate docs/CAPABILITIES.md
