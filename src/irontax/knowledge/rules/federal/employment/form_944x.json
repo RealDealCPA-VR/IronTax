@@ -1,0 +1,235 @@
+[
+  {
+    "id": "fed.f944x.return",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Adjusted employer's annual federal tax return (Form 944-X Part 3, lines 7-27)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f944x-2024",
+      "f944x-2025",
+      "f944x-2026",
+      "i944x-2024",
+      "i944x-2025",
+      "i944x-2026"
+    ],
+    "forms": [
+      "Form 944-X"
+    ],
+    "notes": "The case's tax year is the year corrected; the current revisions (form April 2025, instructions February 2026) are used for every open year. Each line takes column 3 (the corrected amount less the amount originally reported). Column 4 is column 3 times the tax rate on lines 8 and 11 (0.124), 12 (0.029) and 13 (0.009), the employer-share-only rates 0.062 and 0.0145 on a decrease, column 3 itself on lines 7 and 14 and column 3 reversed on line 15. Line 27 is line 22 when no refundable credit is corrected. The COVID-era credit lines and section 3509 rates are reported by guard fed.f944x.guard.other.",
+    "inputs": {
+      "f944x_line7": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 7 not corrected",
+        "description": "Form 944-X line 7 column 3: federal income tax withheld from wages, tips and other compensation (Form 944 line 2) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "f944x_line8": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 8 not corrected",
+        "description": "Form 944-X line 8 column 3: taxable social security wages (Form 944 line 4a column 1) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "f944x_line11": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 11 not corrected",
+        "description": "Form 944-X line 11 column 3: taxable social security tips (Form 944 line 4b column 1) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "f944x_line12": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 12 not corrected",
+        "description": "Form 944-X line 12 column 3: taxable Medicare wages and tips (Form 944 line 4c column 1) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "f944x_line13": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 13 not corrected",
+        "description": "Form 944-X line 13 column 3: taxable wages and tips subject to Additional Medicare Tax withholding (Form 944 line 4d column 1) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "f944x_line14": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 14 not corrected",
+        "description": "Form 944-X line 14 column 3: tax adjustments (Form 944 line 6) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "f944x_line15": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 15 not corrected",
+        "description": "Form 944-X line 15 column 3: qualified small business payroll tax credit for increasing research activities (attach a corrected Form 8974) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "f944x_employer_share_only": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Both the employer and employee shares are corrected",
+        "description": "Form 944-X line 4b or 5c: correcting only the employer share of tax on a decrease to social security or Medicare wages or tips (lines 8, 11 and 12 use 0.062 and 0.0145)"
+      },
+      "f944x_line13_prior_year_nonadministrative": {
+        "type": "bool",
+        "default": false,
+        "assumption": "A line 13 correction is of an error discovered in the same calendar year or a prior-year administrative error",
+        "description": "Form 944-X line 13: the correction is of a prior-year nonadministrative error (only the wages, not the tax, may be corrected)"
+      }
+    },
+    "steps": [
+      {
+        "name": "f944x_line8_tax",
+        "expr": "(unsupported('Form 944-X line 8: the employer-share-only rate applies to a decrease') if f944x_employer_share_only and f944x_line8 > 0 else round_cents(f944x_line8 * (0.062 if f944x_employer_share_only else 0.124)))",
+        "line": "Form 944-X line 8 column 4 (column 3 x 0.124; 0.062 for the employer share only)",
+        "authority": [
+          "f944x-2024",
+          "f944x-2025",
+          "f944x-2026",
+          "i944x-2024",
+          "i944x-2025",
+          "i944x-2026"
+        ]
+      },
+      {
+        "name": "f944x_line11_tax",
+        "expr": "(unsupported('Form 944-X line 11: the employer-share-only rate applies to a decrease') if f944x_employer_share_only and f944x_line11 > 0 else round_cents(f944x_line11 * (0.062 if f944x_employer_share_only else 0.124)))",
+        "line": "Form 944-X line 11 column 4 (column 3 x 0.124; 0.062 for the employer share only)",
+        "authority": [
+          "f944x-2024",
+          "f944x-2025",
+          "f944x-2026"
+        ]
+      },
+      {
+        "name": "f944x_line12_tax",
+        "expr": "(unsupported('Form 944-X line 12: the employer-share-only rate applies to a decrease') if f944x_employer_share_only and f944x_line12 > 0 else round_cents(f944x_line12 * (0.0145 if f944x_employer_share_only else 0.029)))",
+        "line": "Form 944-X line 12 column 4 (column 3 x 0.029; 0.0145 for the employer share only)",
+        "authority": [
+          "f944x-2024",
+          "f944x-2025",
+          "f944x-2026",
+          "i944x-2024",
+          "i944x-2025",
+          "i944x-2026"
+        ]
+      },
+      {
+        "name": "f944x_line13_tax",
+        "expr": "0 if f944x_line13 == 0 else (unsupported('Form 944-X line 13: a prior-year nonadministrative error corrects only the wages, not the tax (TODO 13.22)') if f944x_line13_prior_year_nonadministrative else round_cents(f944x_line13 * 0.009))",
+        "line": "Form 944-X line 13 column 4 (column 3 x 0.009)",
+        "authority": [
+          "f944x-2024",
+          "f944x-2025",
+          "f944x-2026",
+          "i944x-2024",
+          "i944x-2025",
+          "i944x-2026"
+        ]
+      },
+      {
+        "name": "f944x_line15_tax",
+        "expr": "0 - f944x_line15",
+        "line": "Form 944-X line 15 column 4 (column 3 with its sign reversed)",
+        "authority": [
+          "i944x-2024",
+          "i944x-2025",
+          "i944x-2026"
+        ]
+      },
+      {
+        "name": "f944x_line22",
+        "expr": "f944x_line7 + f944x_line8_tax + f944x_line11_tax + f944x_line12_tax + f944x_line13_tax + f944x_line14 + f944x_line15_tax",
+        "line": "Form 944-X line 22: column 4 of lines 7 through 21 combined (lines 7 and 14 copy column 3)",
+        "authority": [
+          "f944x-2024",
+          "f944x-2025",
+          "f944x-2026",
+          "i944x-2024",
+          "i944x-2025",
+          "i944x-2026"
+        ]
+      },
+      {
+        "name": "f944x_line27",
+        "expr": "f944x_line22",
+        "line": "Form 944-X line 27: lines 22 through 26c (more than zero: the amount you owe; less than zero: your credit)",
+        "authority": [
+          "f944x-2024",
+          "f944x-2025",
+          "f944x-2026",
+          "i944x-2024",
+          "i944x-2025",
+          "i944x-2026"
+        ]
+      },
+      {
+        "name": "f944x_amount_owed",
+        "expr": "max(0, f944x_line27)",
+        "line": "Form 944-X line 27 more than zero: the amount you owe",
+        "authority": [
+          "f944x-2024",
+          "f944x-2025",
+          "f944x-2026"
+        ]
+      },
+      {
+        "name": "f944x_credit",
+        "expr": "max(0, 0 - f944x_line27)",
+        "line": "Form 944-X line 27 less than zero: the credit",
+        "authority": [
+          "f944x-2024",
+          "f944x-2025",
+          "f944x-2026",
+          "i944x-2024",
+          "i944x-2025",
+          "i944x-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "f944x_line8_tax",
+      "f944x_line11_tax",
+      "f944x_line12_tax",
+      "f944x_line13_tax",
+      "f944x_line22",
+      "f944x_line27",
+      "f944x_amount_owed",
+      "f944x_credit"
+    ]
+  },
+  {
+    "id": "fed.f944x.guard.other",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Form 944-X lines not figured",
+    "authorities": [
+      "f944x-2024",
+      "f944x-2025",
+      "f944x-2026"
+    ],
+    "inputs": {
+      "f944x_other_lines": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Only lines 6-8 and 11-15 are corrected",
+        "description": "Any of: qualified sick or family leave wages and credits (lines 9, 10, 16, 17b, 25, 26b, 28-40), the COBRA premium assistance credit (lines 17c, 17d, 18, 26c), section 3509 rates (lines 19-21), or a mix of employer-share-only and both-share corrections on one line"
+      }
+    },
+    "condition": "f944x_other_lines",
+    "provision": "Form 944-X lines 9-10, 16-21, 25-40",
+    "message": "Form 944-X COVID-era credit lines, section 3509 rates and mixed employer-share corrections are not figured.",
+    "todo": "13.22",
+    "affects": [
+      "f944x_line22",
+      "f944x_line27"
+    ]
+  }
+]

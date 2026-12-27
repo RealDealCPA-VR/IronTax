@@ -5134,5 +5134,96 @@
       "The amount entered on line 17m must equal the amount reported on line 13.",
       "Stop paying social security tax on and entering an employee’s wages on line 2 when the employee’s taxable wages reach $176,100 for the year."
     ]
+  },
+  {
+    "id": "f941x-2025",
+    "citation": "Form 941-X (Rev. April 2026)",
+    "title": "Corrections of 2025 Forms 941 (Form 941-X Part 3 lines 7-27)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f941x-2026-04",
+    "locator": "Part 3, lines 7, 8, 11-16, 23 and 27",
+    "verification": "verified",
+    "excerpts": [
+      "23. Combine the amounts on lines 7 through 22 of Column 4",
+      "27. Total. Combine the amounts on lines 23 through 26c of Column 4",
+      "If line 27 is more than zero, this is the amount you owe.",
+      "* If you’re correcting your employer share only, use 0.062. See instructions.",
+      "* If you’re correcting your employer share only, use 0.0145. See instructions.",
+      "* Certain wages and tips reported in Column 3 shouldn’t be multiplied by 0.009. See instructions."
+    ],
+    "notes": "The current revision of Form 941-X corrects quarters of any open year, 2025 included."
+  },
+  {
+    "id": "i941x-2025",
+    "citation": "Instructions for Form 941-X (Rev. April 2026)",
+    "title": "Corrections of 2025 Forms 941 (Form 941-X Part 3 lines 7-27)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i941x-2026-04",
+    "locator": "Specific Instructions, lines 7, 8, 11-16, 23 and 27",
+    "verification": "verified",
+    "excerpts": [
+      "Multiply the amount in column 3 by 0.124 and enter that result in column 4.",
+      "If you checked the box on Form 941-X, line 4b or line 5c, because you’re correcting only the employer share of tax on a decrease to social security wages, use 0.062 (6.2%) when multiplying the amount shown in column 3.",
+      "Multiply the amount in column 3 by 0.009 (0.9% tax rate) and enter that result in column 4.",
+      "If a prior-year error was a nonadministrative error, you may correct only the wages and tips subject to Additional Medicare Tax withholding that were originally reported on Form 941, line 5d, column 1, or previously corrected on Form 941-X. You can’t correct the tax reported on Form 941, line 5d, column 2.",
+      "Copy the amount in column 3 to column 4. However, to properly show the amount as a credit or balance due item, enter a positive number in column 3 as a negative number in column 4 or a negative number in column 3 as a positive number in column 4.",
+      "Combine the amounts from column 4 on lines 7–22 and enter the result on line 23.",
+      "Combine the amounts from column 4 on lines 23–26c and enter the result on line 27.",
+      "-2,000.00 x 0.124 -248.00",
+      "-2,000.00 x 0.029 -58.00",
+      "Multiply the amount in column 3 by 0.029 (2.9% tax rate) and enter that result in column 4.",
+      "because you’re correcting only the employer share of tax on a decrease to Medicare wages and tips, use 0.0145 (1.45%) when multiplying the amount in column 3."
+    ],
+    "notes": "The current revision of Form 941-X corrects quarters of any open year, 2025 included."
+  },
+  {
+    "id": "f944x-2025",
+    "citation": "Form 944-X (Rev. April 2025)",
+    "title": "Corrections of 2025 Forms 944 (Form 944-X Part 3 lines 7-27)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f944x-2025-04",
+    "locator": "Part 3, lines 7, 8, 11-15, 22 and 27",
+    "verification": "verified",
+    "excerpts": [
+      "22. Subtotal. Combine the amounts on lines 7 through 21 of Column 4",
+      "27. Total. Combine the amounts on lines 22 through 26c of Column 4",
+      "If line 27 is more than zero, this is the amount you owe.",
+      "* If you’re correcting your employer share only, use 0.062. See instructions.",
+      "* If you’re correcting your employer share only, use 0.0145. See instructions.",
+      "* Certain wages & tips reported in Column 3 shouldn’t be multiplied by 0.009. See instructions."
+    ],
+    "notes": "The current revision of Form 944-X corrects any open year, 2025 included."
+  },
+  {
+    "id": "i944x-2025",
+    "citation": "Instructions for Form 944-X (Rev. February 2026)",
+    "title": "Corrections of 2025 Forms 944 (Form 944-X Part 3 lines 7-27)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i944x-2026-02",
+    "locator": "Specific Instructions, lines 8, 12, 13, 15, 22 and 27",
+    "verification": "verified",
+    "excerpts": [
+      "Multiply the amount in column 3 by 0.124 (12.4% tax rate) and enter the result in column 4.",
+      "because you’re correcting only the employer share of tax on a decrease to social security wages, use 0.062 (6.2%) when multiplying the amount shown in column 3.",
+      "Multiply the amount in column 3 by 0.029 (2.9% tax rate) and enter the result in column 4.",
+      "because you’re correcting only the employer share of tax on a decrease to Medicare wages and tips, use 0.0145 (1.45%) when multiplying the amount in column 3.",
+      "Multiply the amount in column 3 by 0.009 (0.9% tax rate) and enter that result in column 4.",
+      "You can’t correct the tax reported on Form 944, line 4d, column 2.",
+      "enter a positive number in column 3 as a negative number in column 4 or a negative number in column 3 as a positive number in column 4",
+      "Combine the amounts on lines 7–21 of column 4 and enter the total on line 22.",
+      "Combine the amounts from column 4 on lines 22–26c and enter the result on line 27.",
+      "You reported $900 as wages, tips, and other compensation on line 1 of your 2025 Form 944.",
+      "-200.00 x 0.124 -24.80",
+      "-200.00 x 0.029 -5.80"
+    ],
+    "notes": "The current revision of Form 944-X corrects any open year, 2025 included."
   }
 ]

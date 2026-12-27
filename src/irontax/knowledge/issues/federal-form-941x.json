@@ -1,0 +1,27 @@
+{
+  "return": "941X",
+  "issues": [
+    {
+      "id": "fed.f941x.return",
+      "title": "Adjusted employer's quarterly federal tax return or claim for refund (Form 941-X)",
+      "trigger": "true",
+      "targets": [
+        "f941x_line8_tax",
+        "f941x_line11_tax",
+        "f941x_line12_tax",
+        "f941x_line13_tax",
+        "f941x_line23",
+        "f941x_line27",
+        "f941x_amount_owed",
+        "f941x_credit"
+      ],
+      "keywords": [
+        "941-X",
+        "941x",
+        "correction",
+        "amended payroll"
+      ]
+    }
+  ],
+  "conflicts": []
+}

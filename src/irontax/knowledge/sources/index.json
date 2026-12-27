@@ -5272,5 +5272,53 @@
   "text_sha256": "0a62e75239eef7e0f500c13c2cfd8224d5dc5e63f2c739ddaf4dcabd6de4a794",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f941x-2026-04",
+  "title": "Form 941-X (Rev. April 2026), Adjusted Employer's QUARTERLY Federal Tax Return or Claim for Refund",
+  "url": "https://www.irs.gov/pub/irs-pdf/f941x.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "ef258081fb39a56ea0046f9afb2f03cb4b362eec406cd1be5ca882908baba924",
+  "original_bytes": 218936,
+  "file": "irs-f941x-2026-04.txt",
+  "text_sha256": "ec8ab54a64d4da2136ab65674df35b47ec9a127fc0c58ad5f900abf5888c6c98",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i941x-2026-04",
+  "title": "Instructions for Form 941-X (Rev. April 2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i941x.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "3a3844b6efc05e3fc22fac639700c9d7bc88eb53a6450eefed4ac76253395dd7",
+  "original_bytes": 384868,
+  "file": "irs-i941x-2026-04.txt",
+  "text_sha256": "b94efa9d7b052a422aa136994c89d7b61e923227afd173e9c3364eca62702cbd",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f944x-2025-04",
+  "title": "Form 944-X (Rev. April 2025), Adjusted Employer's ANNUAL Federal Tax Return or Claim for Refund",
+  "url": "https://www.irs.gov/pub/irs-pdf/f944x.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "3905d2ca9b35436e6a5be59c5418cadcba744b6aec289654baf4bbff41553fae",
+  "original_bytes": 201145,
+  "file": "irs-f944x-2025-04.txt",
+  "text_sha256": "0ba4c7d6229a5a7a6ae0e4f6b3f122a06feaa6b8f16fbd81ef10977f509ff708",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i944x-2026-02",
+  "title": "Instructions for Form 944-X (Rev. February 2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i944x.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "2ed37b5168fcbf38cd5d37b5f7539a0292e6bc0e98d85b9b7745a2a91dcda19e",
+  "original_bytes": 359900,
+  "file": "irs-i944x-2026-02.txt",
+  "text_sha256": "86d9b061879b5185a38c6c4c8c9ffc94c8c0531e2b74d0a0a1d44a88b9716d9e",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

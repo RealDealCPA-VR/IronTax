@@ -1,0 +1,452 @@
+Form 941-X:        Adjusted Employer’s QUARTERLY Federal Tax Return or Claim for Refund
+
+(Rev. April 2026)               Department of the Treasury — Internal Revenue Service                                     OMB No. 1545-0029
+
+Employer identification number          —                                                               Return You’re Correcting...
+
+(EIN)                                                                                                   Check the type of return you’re correcting.
+
+Name (not your trade name)                                                                                   941
+Trade name (if any)                                                                                          941-SS
+
+                                                                                                        Check the ONE quarter you’re correcting.
+
+Address                                                                                                      1: January, February, March
+                                                                                                             2: April, May, June
+         Number                 Street            Suite or room number                                       3: July, August, September
+                                                                                                             4: October, November, December
+         City                              State                                     ZIP code
+                                                                                                        Enter the calendar year of the
+         Foreign country name              Foreign province/county Foreign postal code                  quarter you’re correcting.
+
+Read the separate instructions before completing this form. Use this form to correct errors you                                 (YYYY)
+made on Form 941 or 941-SS. Use a separate Form 941-X for each quarter that needs
+correction. Type or print within the boxes. You MUST complete all five pages. Don’t attach this         Enter the date you discovered errors.
+form to Form 941 unless you’re reclassifying workers; see the instructions for line 42.
+
+Part 1: Select ONLY one process. See page 6 for additional guidance, including                          /  /
+            information on how to treat employment tax credits.
+                                                                                                        (MM / DD / YYYY)
+
+       1. Adjusted employment tax return. Check this box if you underreported tax amounts.               Aggregate Return Filers Only
+            Also check this box if you overreported tax amounts and you would like to use the           Type of filer (check one):
+            adjustment process to correct the errors. You must check this box if you’re correcting
+            both underreported and overreported tax amounts on this form. The amount shown on                Section 3504 Agent
+            line 27, if less than zero, may only be applied as a credit to your Form 941 for the tax
+            period in which you’re filing this form.                                                         Certified Professional Employer
+                                                                                                             Organization (CPEO)
+       2. Claim. Check this box if you overreported tax amounts only and you would like to use
+            the claim process to ask for a refund or abatement of the amount shown on line 27.               Other Third Party
+            Don’t check this box if you’re correcting ANY underreported tax amounts on this form.
+
+Part 2: Complete the certifications.
+
+         3. I certify that I’ve filed or will file Forms W-2, Wage and Tax Statement, or Forms W-2c, Corrected Wage and Tax Statement,
+              as required.
+              Note: If you’re correcting underreported tax amounts only, go to Part 3 on page 2 and skip lines 4 and 5. If you’re correcting
+              overreported tax amounts, for purposes of the certifications on lines 4 and 5, Medicare tax doesn’t include Additional Medicare Tax.
+              Form 941-X can’t be used to correct overreported amounts of Additional Medicare Tax unless the amounts weren’t withheld from
+              employee wages or an adjustment is being made for the current year.
+
+         4. If you checked line 1 because you’re adjusting overreported federal income tax, social security tax, Medicare tax, or Additional
+              Medicare Tax, check all that apply. You must check at least one box.
+              I certify that:
+
+         a. I repaid or reimbursed each affected employee for the overcollected federal income tax or Additional Medicare Tax for the current
+                 year and the overcollected social security tax and Medicare tax for current and prior years. For adjustments of employee social
+                 security tax and Medicare tax overcollected in prior years, I have a written statement from each affected employee stating that they
+                 haven’t claimed (or the claim was rejected) and won’t claim a refund or credit for the overcollection.
+
+         b. The adjustments of social security tax and Medicare tax are for the employer’s share only. I couldn’t find the affected employees or
+                 each affected employee didn’t give me a written statement that they haven’t claimed (or the claim was rejected) and won’t claim a
+                 refund or credit for the overcollection.
+
+         c. The adjustment is for federal income tax, social security tax, Medicare tax, or Additional Medicare Tax that I didn’t withhold from employee wages.
+
+       5. If you checked line 2 because you’re claiming a refund or abatement of overreported federal income tax, social security tax,
+            Medicare tax, or Additional Medicare Tax, check all that apply. You must check at least one box.
+            I certify that:
+
+            a. I repaid or reimbursed each affected employee for the overcollected social security tax and Medicare tax. For claims of employee
+                    social security tax and Medicare tax overcollected in prior years, I have a written statement from each affected employee stating
+                    that they haven’t claimed (or the claim was rejected) and won’t claim a refund or credit for the overcollection.
+
+            b. I have a written consent from each affected employee stating that I may file this claim for the employee’s share of social security
+                    tax and Medicare tax. For refunds of employee social security tax and Medicare tax overcollected in prior years, I also have a
+                    written statement from each affected employee stating that they haven’t claimed (or the claim was rejected) and won’t claim a
+                    refund or credit for the overcollection.
+
+         c. The claim for social security tax and Medicare tax is for the employer’s share only. I couldn’t find the affected employees, or each
+                 affected employee didn’t give me a written consent to file a claim for the employee’s share of social security tax and Medicare tax,
+                 or each affected employee didn’t give me a written statement that they haven’t claimed (or the claim was rejected) and won’t claim
+                 a refund or credit for the overcollection.
+
+         d. The claim is for federal income tax, social security tax, Medicare tax, or Additional Medicare Tax that I didn’t withhold from employee wages.
+
+For Paperwork Reduction Act Notice, see separate instructions. www.irs.gov/Form941X    Cat. No. 17025J  Form 941-X (Rev. 4-2026) Created 1/21/26
+Name (not your trade name)                                       Employer identification number (EIN)                       Correcting quarter                     (1, 2, 3, 4)
+
+                                                                                                                            Correcting calendar year (YYYY)
+
+                                                                                                                      –
+Part 3: Enter the corrections for this quarter. If any line doesn’t apply, leave it blank.
+
+                                                Column 1         Column 2                     Column 3                                           Column 4
+
+                                             Total corrected     Amount originally             Difference                                          Tax correction
+                                             amount (for ALL                              (If this amount is a
+                                                              —      reported or as    =  negative number,                  Use the amount in Column 1 when you
+                                                employees)       previously corrected     use a minus sign.)                prepare your Forms W-2 or Forms W-2c.
+
+                                                                 (for ALL employees)
+
+6. Wages, tips, and other                    .                —  .                     =                                 .
+       compensation (Form 941, line 2)
+
+7. Federal income tax withheld               .                —  .                     =                                 .  Copy Column                            .
+       from wages, tips, and other
+       compensation (Form 941, line 3)                                                                                      3 here . .
+
+8. Taxable social security wages             .                —  .                     =                                 .  × 0.124* =                             .
+       (Form 941 or 941-SS, line 5a,
+       Column 1)                                                                          * If you’re correcting your employer share only, use 0.062. See instructions.
+
+9. Qualified sick leave wages*                                                         =                                    × 0.062 =
+
+        (Form 941 or 941-SS, line 5a(i),     .                —  .                                                       .                                         .
+
+        Column 1)                            * Use line 9 only for qualified sick leave wages paid after March 31, 2020, for leave taken before April 1, 2021.
+
+10. Qualified family leave wages*                                                      =                                    × 0.062 =
+
+        (Form 941 or 941-SS, line 5a(ii),    .                —  .                                                       .                                         .
+
+        Column 1)                            * Use line 10 only for qualified family leave wages paid after March 31, 2020, for leave taken before April 1, 2021.
+
+11. Taxable social security tips (Form       .                —  .                     =                                 .  × 0.124* =                             .
+         941 or 941-SS, line 5b, Column 1)
+                                                                                          * If you’re correcting your employer share only, use 0.062. See instructions.
+12. Taxable Medicare wages & tips (Form
+         941 or 941-SS, line 5c, Column 1)   .                —  .                     =                                 .  × 0.029* =                             .
+
+13. Taxable wages & tips subject to                                                    * If you’re correcting your employer share only, use 0.0145. See instructions.
+         Additional Medicare Tax
+         withholding (Form 941 or            .                —  .                     =                                 .  × 0.009* =                             .
+         941-SS, line 5d)
+                                                                 * Certain wages and tips reported in Column 3 shouldn’t be multiplied by 0.009. See instructions.
+14. Section 3121(q) Notice and
+         Demand—Tax due on                   .                —  .                     =                                 .  Copy Column                            .
+         unreported tips (Form 941 or
+         941-SS, line 5f)                                                                                                   3 here . .
+
+15. Tax adjustments (Form 941 or             .                —  .                     =                                 .  Copy Column                            .
+         941-SS, lines 7 through 9)
+                                                                                                                            3 here . .
+
+16. Qualified small business payroll         .                —  .                     =                                 .  See                                    .
+         tax credit for increasing research
+                                                                                                                            instructions
+
+        activities (See instructions; you
+
+        must attach Form 8974.)
+
+17. Nonrefundable portion of credit          .                —  .                     =                                 .  See                                    .
+         for qualified sick and family
+                                                                                                                            instructions
+
+        leave wages for leave taken
+
+        before April 1, 2021 (Form 941
+
+        or 941-SS, line 11b)
+
+18a. Reserved for future use                 .                —  .                     =                                 .                                         .
+
+18b. Nonrefundable portion of credit for     .                —  .                     =                                 .  See                                    .
+          qualified sick and family leave
+                                                                                                                            instructions
+
+        wages for leave taken after March
+
+        31, 2021, and before October 1,
+
+        2021 (Form 941 or 941-SS, line 11d)
+
+18c. Nonrefundable portion of COBRA          .                —  .                     =                                 .  See                                    .
+          premium assistance credit
+                                                                                                                            instructions
+        (Form 941 or 941-SS, line 11e)
+
+18d. Number of individuals provided                           —                        =
+          COBRA premium assistance
+          (Form 941 or 941-SS, line 11f)
+
+19. Special addition to wages for            .                —  .                     =                                 .  See                                    .
+         federal income tax
+                                                                                                                            instructions
+
+20. Special addition to wages for            .                —  .                     =                                 .  See                                    .
+         social security taxes
+                                                                                                                            instructions
+
+21. Special addition to wages for            .                —  .                     =                                 .  See                                    .
+         Medicare taxes
+                                                                                                                            instructions
+
+Page 2                                                                                                                           Form 941-X (Rev. 4-2026)
+Name (not your trade name)                                       Employer identification number (EIN)                    Correcting quarter       (1, 2, 3, 4)
+
+                                                                                                                         Correcting calendar year (YYYY)
+
+                                                                                                                      –
+Part 3: Enter the corrections for this quarter. If any line doesn’t apply, leave it blank. (continued)
+
+                                                Column 1         Column 2                     Column 3                                   Column 4
+
+                                             Total corrected     Amount originally             Difference                              Tax correction
+                                             amount (for ALL                              (If this amount is a
+                                                              —      reported or as    =  negative number,                                            .
+                                                employees)       previously corrected     use a minus sign.)
+
+                                                                 (for ALL employees)
+
+22. Special addition to wages for            .                —                   .    =  .                              See
+         Additional Medicare Tax                                                                                         instructions
+
+23. Combine the amounts on lines 7 through 22 of Column 4 . . . . . . . . . . . . . . . . . . .                                                   .
+
+24. Reserved for future use                  .                —                   .    =  .                                                       .
+
+25. Refundable portion of credit for         .                —                   .    =  .                              See                      .
+         qualified sick and family leave
+                                                                                                                         instructions
+
+        wages for leave taken before
+
+        April 1, 2021 (Form 941 or 941-
+
+        SS, line 13c)
+
+26a. Reserved for future use                 .                —                   .    =  .                                                       .
+
+26b. Refundable portion of credit for        .                —                   .    =  .                              See                      .
+          qualified sick and family leave
+                                                                                                                         instructions
+        wages for leave taken after March
+
+        31, 2021, and before October 1,
+
+        2021 (Form 941 or 941-SS, line 13e)
+
+26c. Refundable portion of COBRA             .                —                   .    =  .                              See                      .
+          premium assistance credit
+          (Form 941 or 941-SS, line 13f)                                                                                 instructions
+
+27. Total. Combine the amounts on lines 23 through 26c of Column 4 . . . . . . . . . . . . . . . .                                                .
+
+        If line 27 is less than zero:
+
+        • If you checked line 1, this is the amount you want applied as a credit to your Form 941 for the tax period in which you’re filing this
+          form.
+
+        • If you checked line 2, this is the amount you want refunded or abated.
+
+        If line 27 is more than zero, this is the amount you owe. Pay this amount by the time you file this return. For information on how to
+        pay, see Amount you owe in the instructions.
+
+28. Qualified health plan expenses           .                —                   .    =  .
+         allocable to qualified sick leave
+         wages for leave taken before
+         April 1, 2021 (Form 941 or 941-
+         SS, line 19)
+
+29. Qualified health plan expenses           .                —                   .    =  .
+         allocable to qualified family
+
+        leave wages for leave taken
+
+        before April 1, 2021 (Form 941 or
+
+        941-SS, line 20)
+
+30. Reserved for future use                  .                —                   .    =  .
+
+31a. Reserved for future use                 .                —                   .    =  .
+
+31b. Reserved for future use . . . . . . . . . . . . . . . . . . . . . . .
+
+32. Reserved for future use                  .                —                   .    =  .
+
+Page 3                                                                                                                        Form 941-X (Rev. 4-2026)
+Name (not your trade name)                                                   Employer identification number (EIN)       Correcting quarter  (1, 2, 3, 4)
+
+                                                                                                                        Correcting calendar year (YYYY)
+
+Part 3:                                                                                                           –
+         Enter the corrections for this quarter. If any line doesn’t apply, leave it blank. (continued)
+
+                                                 Column 1                    Column 2                 Column 3
+
+                                                                             Amount originally             Difference
+                                                                                                      (If this amount is a
+                                                 Total corrected  —              reported or as    =  negative number,
+                                                 amount (for ALL             previously corrected     use a minus sign.)
+
+                                                    employees)               (for ALL employees)
+
+33a. Reserved for future use                     .                —          .                     =                 .
+
+33b. Reserved for future use                     .                —          .                     =                 .
+
+34. Reserved for future use                      .                —          .                     =                 .
+
+Caution: Lines 35–40 apply only to quarters beginning after March 31, 2021.
+
+35. Qualified sick leave wages for leave         .                —          .                     =                 .
+         taken after March 31, 2021, and
+         before October 1, 2021 (Form 941 or
+         941-SS, line 23)
+
+ 36. Qualified health plan expenses              .                —          .                     =                 .
+          allocable to qualified sick leave                                                                          .
+          wages for leave taken after            .                —          .                     =                 .
+          March 31, 2021, and before                                                                                 .
+          October 1, 2021 (Form 941 or 941-SS,   .                —          .                     =                 .
+          line 24)
+                                                 .                —          .                     =                          Form 941-X (Rev. 4-2026)
+ 37. Amounts under certain collectively
+          bargained agreements allocable to      .                —          .                     =
+          qualified sick leave wages for leave
+          taken after March 31, 2021, and
+          before October 1, 2021 (Form 941 or
+          941-SS, line 25)
+
+ 38. Qualified family leave wages for
+          leave taken after March 31, 2021,
+          and before October 1, 2021 (Form
+          941 or 941-SS, line 26)
+
+ 39. Qualified health plan expenses
+          allocable to qualified family leave
+          wages for leave taken after
+          March 31, 2021, and before
+          October 1, 2021 (Form 941 or 941-SS,
+          line 27)
+
+ 40. Amounts under certain collectively
+          bargained agreements allocable to
+          qualified family leave wages
+          for leave taken after March 31, 2021,
+          and before October 1, 2021 (Form
+          941 or 941-SS, line 28)
+
+Page 4
+Name (not your trade name)                           Employer identification number (EIN)  Correcting quarter              (1, 2, 3, 4)
+
+ Part 4: Explain your corrections for this quarter.              –                         Correcting calendar year (YYYY)
+
+41. Check here if any corrections you entered on a line include both underreported and overreported amounts. Explain both
+       your underreported and overreported amounts on line 43.
+
+42. Check here if any corrections involve reclassified workers. Explain on line 43.
+
+43. You must give us a detailed explanation of how you determined your corrections. See the instructions.
+
+Part 5: Sign here. You must complete all five pages of this form and sign it.
+
+ Under penalties of perjury, I declare that I have filed an original Form 941 or Form 941-SS and that I have examined this adjusted return or claim, including
+ accompanying schedules and statements, and to the best of my knowledge and belief, it is true, correct, and complete. Declaration of preparer (other than
+ taxpayer) is based on all information of which preparer has any knowledge.
+
+Sign your                                            Print your
+name here                                            name here
+
+                                                     Print your
+                                                     title here
+
+         Date          //                                        Best daytime phone
+                                                                           Check if you’re self-employed . . .
+Paid Preparer Use Only
+
+Preparer’s name                                                  PTIN
+                                                                 Date
+Preparer’s signature                                                                       //
+
+Firm’s name (or yours                                            EIN
+if self-employed)
+
+Address                                                          Phone
+
+City                                                 State       ZIP code
+
+Page 5                                                                                         Form 941-X (Rev. 4-2026)
+Type of errors        Form 941-X: Which process should you use?
+you’re correcting
+                   Unless otherwise specified in the separate instructions, an underreported employment tax credit should be
+                   treated like an overreported tax amount. An overreported employment tax credit should be treated like an
+                   underreported tax amount. For more information, including which process to select on lines 1 and 2, see
+                   Correcting an employment tax credit in the separate instructions.
+
+Underreported      Use the adjustment process to correct underreported tax amounts.
+tax amounts        • Check the box on line 1.
+ONLY               • Pay the amount you owe from line 27 by the time you file Form 941-X.
+
+ Overreported      The process you  If you’re filing Form 941-X    Choose either the adjustment process or the claim
+ tax amounts       use depends on   MORE THAN 90 days before       process to correct the overreported tax amounts.
+ ONLY              when you file    the period of limitations on   Choose the adjustment process if you want the
+                   Form 941-X.      credit or refund for Form 941  amount shown on line 27 credited to your Form 941
+ BOTH                               or Form 941-SS expires...      for the period in which you file Form 941-X. Check
+ underreported     The process you                                 the box on line 1.
+ and               use depends on   If you’re filing Form 941-X
+ overreported      when you file    WITHIN 90 days of the          OR
+ tax amounts       Form 941-X.      expiration of the period of    Choose the claim process if you want the amount
+                                    limitations on credit or       shown on line 27 refunded to you or abated. Check
+Page 6                              refund for Form 941 or Form    the box on line 2.
+                                    941-SS...
+                                    If you’re filing Form 941-X    You must use the claim process to correct the
+                                    MORE THAN 90 days before       overreported tax amounts. Check the box on line 2.
+                                    the period of limitations on
+                                    credit or refund for Form 941  Choose either the adjustment process or both the
+                                    or Form 941-SS expires...      adjustment process and the claim process when you
+                                                                   correct both underreported and overreported tax
+                                    If you’re filing Form 941-X    amounts.
+                                    WITHIN 90 days of the          Choose the adjustment process if combining your
+                                    expiration of the period of    underreported tax amounts and overreported tax
+                                    limitations on credit or       amounts results in a balance due or creates a credit
+                                    refund for Form 941 or         that you want applied to Form 941.
+                                    Form 941-SS...                 • File one Form 941-X, and
+                                                                   • Check the box on line 1 and follow the instructions
+
+                                                                     on line 27.
+                                                                   OR
+                                                                   Choose both the adjustment process and the
+                                                                   claim process if you want the overreported tax
+                                                                   amount refunded to you or abated.
+
+                                                                   File two separate forms.
+                                                                   1. For the adjustment process, file one Form 941-X
+
+                                                                      to correct the underreported tax amounts. Check
+                                                                      the box on line 1. Pay the amount you owe from
+                                                                      line 27 by the time you file Form 941-X.
+
+                                                                   2. For the claim process, file a second Form 941-X
+                                                                      to correct the overreported tax amounts. Check
+                                                                      the box on line 2.
+
+                                                                   You must use both the adjustment process and
+                                                                   the claim process.
+                                                                   File two separate forms.
+                                                                   1. For the adjustment process, file one Form 941-X
+
+                                                                      to correct the underreported tax amounts. Check
+                                                                      the box on line 1. Pay the amount you owe from
+                                                                      line 27 by the time you file Form 941-X.
+
+                                                                   2. For the claim process, file a second Form 941-X
+                                                                      to correct the overreported tax amounts. Check
+                                                                      the box on line 2.
+
+                                                                                                           Form 941-X (Rev. 4-2026)
+

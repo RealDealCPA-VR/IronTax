@@ -1,0 +1,27 @@
+{
+  "return": "944X",
+  "issues": [
+    {
+      "id": "fed.f944x.return",
+      "title": "Adjusted employer's annual federal tax return or claim for refund (Form 944-X)",
+      "trigger": "true",
+      "targets": [
+        "f944x_line8_tax",
+        "f944x_line11_tax",
+        "f944x_line12_tax",
+        "f944x_line13_tax",
+        "f944x_line22",
+        "f944x_line27",
+        "f944x_amount_owed",
+        "f944x_credit"
+      ],
+      "keywords": [
+        "944-X",
+        "944x",
+        "correction",
+        "amended payroll"
+      ]
+    }
+  ],
+  "conflicts": []
+}

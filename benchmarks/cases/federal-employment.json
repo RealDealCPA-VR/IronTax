@@ -548,6 +548,86 @@
         "kind": "worked",
         "derivation": "Form 943 (2026): line 3 = 84,000 x 12.4% = 10,416; line 5 = 84,000 x 2.9% = 2,436; line 7 = 0; line 8 = 6,100; line 9 = 10,416 + 2,436 + 6,100 = 18,952; no adjustments or Form 8974 credit, so lines 11 and 13 = 18,952. Deposits 18,000 (line 14); line 13 is more than line 14, so line 15 = 952 and line 16a is blank."
       }
+    },
+    {
+      "id": "form-941x-wages-counted-twice-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "return": "941X",
+      "facts": {
+        "f941x_line8": -2000,
+        "f941x_line12": -2000
+      },
+      "expect": {
+        "values": {
+          "f941x_line8_tax": -248,
+          "f941x_line12_tax": -58,
+          "f941x_line27": -306
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-i941x-2026-04",
+        "quote": [
+          "You reported $9,000 as wages, tips, and other compensation on line 2 of your 2026 first quarter Form 941.",
+          "-2,000.00 x 0.124 -248.00",
+          "-2,000.00 x 0.029 -58.00",
+          "Combine the amounts from column 4 on lines 23–26c and enter the result on line 27."
+        ],
+        "derivation": "Line 23 = -248 + -58 = -306 = line 27."
+      }
+    },
+    {
+      "id": "form-941x-additional-medicare-administrative-error-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "return": "941X",
+      "facts": {
+        "f941x_line13": 27000
+      },
+      "expect": {
+        "values": {
+          "f941x_line13_tax": 243,
+          "f941x_line27": 243
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-i941x-2026-04",
+        "quote": [
+          "However, on your fourth quarter 2025 Form 941, you mistakenly reported $3,000 on line 5d, column 1, and Additional Medicare Tax withheld of $27 on line 5d, column 2.",
+          "Multiply the amount in column 3 by 0.009 (0.9% tax rate) and enter that result in column 4."
+        ],
+        "derivation": "Column 3 = 30,000 - 3,000 = 27,000; column 4 = 27,000 x 0.009 = 243 = line 23 = line 27."
+      }
+    },
+    {
+      "id": "form-944x-wages-counted-twice-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "return": "944X",
+      "facts": {
+        "f944x_line8": -200,
+        "f944x_line12": -200
+      },
+      "expect": {
+        "values": {
+          "f944x_line8_tax": -24.8,
+          "f944x_line12_tax": -5.8,
+          "f944x_line27": -30.6
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-i944x-2026-02",
+        "quote": [
+          "You reported $900 as wages, tips, and other compensation on line 1 of your 2025 Form 944.",
+          "-200.00 x 0.124 -24.80",
+          "-200.00 x 0.029 -5.80",
+          "Combine the amounts from column 4 on lines 22–26c and enter the result on line 27."
+        ],
+        "derivation": "Line 22 = -24.80 + -5.80 = -30.60 = line 27."
+      }
     }
   ]
 }

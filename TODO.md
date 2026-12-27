@@ -588,7 +588,10 @@ Global acceptance rules (apply to every task):
   which must equal line 3; a semiweekly depositor's Form 945-A is guarded. Part 7 done 2026-12-27: Form 941 Part 2
   line 16 and Form 944 Part 2 line 13 for a monthly schedule depositor (the months must total line 12 or line 9);
   Schedule B (Form 941) and Form 945-A for a semiweekly depositor are guarded. Part 8 done 2026-12-27: Form 943
-  (return "943", 2024-2026) from stated lines, with the line 17 monthly summary; Forms 943-A and 943-X are guarded.)
+  (return "943", 2024-2026) from stated lines, with the line 17 monthly summary; Forms 943-A and 943-X are guarded.
+  Part 9 done 2026-12-27: Form 941-X (return "941X", Rev. April 2026) Part 3 lines 7, 8, 11-16, 23 and 27 from
+  column 3, with the employer-share-only rates; the COVID-era credit lines and section 3509 rates are guarded.
+  Part 10 done 2026-12-27: Form 944-X (return "944X") the same way: lines 7, 8, 11-15, 22 and 27.)
 - [ ] 13.23 What 13.11 guards or takes as stated: generation-skipping transfer tax (Form 709 Schedule D, Form 706
   Schedule R), QTIP and QDOT elections and terminable interests, the section 529 5-year election, sections 2701-2702
   and 2032A valuations, nonresident donors and decedents (Form 706-NA), the Worksheet for Schedule B column (c) and
@@ -829,6 +832,12 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form 944-X, 13.22 part 10):** fed.f944x.return with Form 944-X (Rev. April 2025) and its
+  instructions (Rev. February 2026) stored and quoted for 2024-2026; two tests and one source-proven case.
+  Gate: 1,260 tests, bench 396/396 (82 source-proven, 314 hand-worked), 161 rules, 737 authorities, 436 snapshots.
+- **2026-12-27 (Form 941-X, 13.22 part 9):** fed.f941x.return with Form 941-X and its instructions (Rev. April
+  2026) stored and quoted for 2024-2026; three tests and two source-proven cases from the instructions' examples.
+  Gate: 1,260 tests, bench 396/396 (82 source-proven, 314 hand-worked), 161 rules, 737 authorities, 436 snapshots.
 - **2026-12-27 (Form 943, 13.22 part 8):** fed.f943.return with the 2024-2026 Form 943 and instructions stored and
   quoted; three tests and one hand-worked case.
   Gate: 1,255 tests, bench 393/393 (79 source-proven, 314 hand-worked), 157 rules, 725 authorities, 432 snapshots.
