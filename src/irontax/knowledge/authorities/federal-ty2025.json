@@ -4152,5 +4152,50 @@
     "excerpts": [
       "business casualty and theft losses of property used in performing services as an employee cannot be deducted or applied in the netting process to offset gains."
     ]
+  },
+  {
+    "id": "f4684c-2025",
+    "citation": "2025 Form 4684",
+    "title": "Form 4684 Section C: Ponzi-type scheme theft loss, lines 40-51 (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f4684-2025",
+    "locator": "Section C, Part I, lines 40-51",
+    "verification": "verified",
+    "excerpts": [
+      "45 Subtract line 44 from line 43. This is your total qualified investment",
+      "46 Enter 0.95 (95%) if you have no potential third-party recovery. Enter 0.75 (75%) if you have potential third-party recovery",
+      "51 Subtract line 50 from line 47. This is your deductible theft loss. Include this amount on line 28 of Section B, Part I."
+    ]
+  },
+  {
+    "id": "i4684-2025-ponzi",
+    "citation": "2025 Instructions for Form 4684",
+    "title": "Form 4684 line 28 and Section C: the Ponzi-type scheme theft loss (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i4684-2025",
+    "locator": "Line 28; Section C",
+    "verification": "verified",
+    "excerpts": [
+      "If you are claiming a theft loss from a Ponzi-type investment scheme and are following the procedures in Revenue Procedure 2009-20, 2009-14 I.R.B. 749, enter on line 28 the amount from Section C, line 51.",
+      "Enter on line 34 all gains and losses on property held more than 1 year, except as provided in the instructions for line 33."
+    ]
+  },
+  {
+    "id": "i1040sd-2025-28-4684",
+    "citation": "2025 Instructions for Schedule D (Form 1040)",
+    "title": "28% Rate Gain Worksheet line 3: collectibles gain from Form 4684 (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1040sd-2025",
+    "locator": "28% Rate Gain Worksheet, line 3",
+    "verification": "verified",
+    "excerpts": [
+      "Enter the total of all collectibles gain or (loss) from Form 4684, line 4 (but only if Form 4684, line 15, is more than zero); Form 6252; Form 6781, Part II; and Form 8824"
+    ]
   }
 ]

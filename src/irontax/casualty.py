@@ -11,7 +11,9 @@ declared_disaster says whether the loss is attributable to a federally declared 
 declared or state-declared disaster). Each property gives basis (line 2), insurance (line 3) and, unless insurance is
 more than basis, fmv_before and fmv_after (lines 5-6). long_term (more than one year held) is needed when the gains on
 line 13 are more than the losses on line 14: the net gain then goes to Schedule D, short-term on line 4 and long-term
-on line 11. Otherwise fed.ind.form_4684 figures lines 15-18 for Schedule A. An event with "qualified_disaster": true
+on line 11; a personal-use property marked "collectible": true (held more than one year) adds its line 4 gain to
+the 28% Rate Gain Worksheet line 3 then (collectibles_gain_other_forms; Instructions for Schedule D). Otherwise
+fed.ind.form_4684 figures lines 15-18 for Schedule A. An event with "qualified_disaster": true
 (a declared disaster the law makes a qualified disaster; the filer states it) takes the $500 reduction on line 11 when
 its line 10 is more than the gains on line 4 of all events, and its line 12 counts toward line 15, the net qualified
 disaster loss: no 10% of AGI reduction, on Schedule A line 16, and added to the standard deduction for a filer who
@@ -22,7 +24,10 @@ income ("use": "income_producing") goes on Section B instead: give its own long_
 stolen: line 26 is the basis), and for business property net_investment_income (false when held in a nonpassive trade
 or business: Form 8960 line 5b). Property used in performing services as an employee ("use": "employee") is shown
 but its loss is not deducted or netted (no miscellaneous itemized deductions; Instructions for Form 4684, Section B);
-a gain on it is refused. Part II nets them: line 31 and 38a go to Form 4797 line 14 (2026: 15), line 39 to
+a gain on it is refused. An event with "ponzi_scheme" (and long_term, no properties) figures Section C for a qualified
+investor following Revenue Procedure 2009-20: {"qualified_investor": true, "initial_investment",
+"subsequent_investments", "income_reported", "withdrawals", "third_party_recovery" (true or false), "actual_recovery",
+"potential_recovery"}; line 51 is an income-producing loss on Section B line 28. Part II nets them: line 31 and 38a go to Form 4797 line 14 (2026: 15), line 39 to
 Form 4797 line 3 and lines 32 and 38b to Schedule A as other itemized deductions. A gain on property with
 depreciation held more than 1 year goes through Form 4797 Part III: give property_type ("1245" or "1250") and, for
 section 1250 property, additional_depreciation (0 for straight-line MACRS real property); the recapture is ordinary
@@ -35,7 +40,9 @@ from typing import Any
 
 from .engine import Evaluation, Fact
 
-EVENT_KEYS = {"event", "declared_disaster", "long_term", "qualified_disaster", "properties"}
+EVENT_KEYS = {"event", "declared_disaster", "long_term", "qualified_disaster", "properties", "ponzi_scheme"}
+PONZI_KEYS = {"qualified_investor", "initial_investment", "subsequent_investments", "income_reported", "withdrawals",
+              "third_party_recovery", "actual_recovery", "potential_recovery"}
 PROPERTY_KEYS = {"description", "basis", "insurance", "fmv_before", "fmv_after"}
 BUSINESS_KEYS = PROPERTY_KEYS | {"use", "long_term", "destroyed", "depreciation", "net_investment_income",
                                  "property_type", "additional_depreciation"}
@@ -79,6 +86,9 @@ def prepare(case: dict, year: int, registry) -> dict:
         unknown = set(e) - EVENT_KEYS
         if unknown:
             raise ValueError(f"{where}: unknown keys {sorted(unknown)}")
+        if "ponzi_scheme" in e:
+            business.append(_section_c(registry, year, e, where))
+            continue
         if not isinstance(e.get("qualified_disaster", False), bool):
             raise ValueError(f"{where}: qualified_disaster is true or false")
         if e.get("qualified_disaster") and e.get("declared_disaster") is not True:
@@ -98,8 +108,14 @@ def prepare(case: dict, year: int, registry) -> dict:
             if isinstance(p, dict) and p.get("use", "personal") != "personal":
                 business.append(_section_b(registry, year, e, p, pw, j))
                 continue
-            if not isinstance(p, dict) or set(p) - PROPERTY_KEYS - {"use"}:
-                raise ValueError(f"{pw}: keys are {sorted(PROPERTY_KEYS | {'use'})} (business keys only with a business use)")
+            if not isinstance(p, dict) or set(p) - PROPERTY_KEYS - {"use", "collectible"}:
+                raise ValueError(f"{pw}: keys are {sorted(PROPERTY_KEYS | {'use', 'collectible'})} (business keys only "
+                                 "with a business use)")
+            if not isinstance(p.get("collectible", False), bool):
+                raise ValueError(f"{pw}: collectible is true or false")
+            if p.get("collectible") and e.get("long_term") is not True:
+                raise ValueError(f"{pw}: a collectible held one year or less has no collectibles (28% rate) gain; "
+                                 "leave collectible out")
             if "basis" not in p:
                 raise ValueError(f"{pw} needs its basis (line 2)")
             facts = {f"cl_{k}": _d(p[k], f"{pw} {k}") for k in ("basis", "insurance", "fmv_before", "fmv_after") if k in p}
@@ -109,7 +125,7 @@ def prepare(case: dict, year: int, registry) -> dict:
             facts.setdefault("cl_fmv_after", Decimal(0))
             v = _run(registry, year, facts, ["cl_line4", "cl_line9"], pw)
             lines.append({"description": str(p.get("description", f"Property {chr(65 + j)}")), **{k[3:]: x for k, x in facts.items()},
-                          "line4": v["cl_line4"], "line9": v["cl_line9"]})
+                          "line4": v["cl_line4"], "line9": v["cl_line9"], "collectible": bool(p.get("collectible"))})
         if not lines:
             continue
         line10 = sum((x["line9"] for x in lines), Decimal(0))
@@ -142,13 +158,42 @@ def prepare(case: dict, year: int, registry) -> dict:
             net = sum((r["line4"] - r["line12"] for r in rows if r["long_term"] is term), Decimal(0))
             if net:
                 by_term[line] = net
+        collectibles = sum((x["line4"] for r in rows if r["long_term"] is True for x in r["properties"]
+                            if x["collectible"]), Decimal(0))
+        if collectibles:   # 28% Rate Gain Worksheet line 3: Form 4684 line 4, only with a net gain
+            by_term["collectibles_gain_other_forms"] = collectibles
         if by_term and given.keys() & {"capital_gain_or_loss", "net_long_term_capital_gain"}:
             raise ValueError("a net casualty gain goes on Schedule D: give the Schedule D lines instead of capital_gain_or_loss")
     return _with_section_b(registry, year, {
         "facts": facts, "schedule_d": by_term, "rows": rows,
         "summary": {"line13": line13, "line14": line14, "worksheet_1_1": {"line1": ws1, "line2": ws2}},
         "authorities": [f"f4684-{year}", f"i4684-{year}"] +
-                       ([f"i4684-{year}-qualified"] if facts["f4684_qualified_line12"] else [])}, business, given)
+                       ([f"i4684-{year}-qualified"] if facts["f4684_qualified_line12"] else []) +
+                       ([f"i1040sd-{year}-28-4684"] if by_term.get("collectibles_gain_other_forms") else [])},
+        business, given)
+
+
+def _section_c(registry, year, e, where) -> dict:
+    """Section C lines 40-51; line 51 joins Section B as an income-producing theft loss (line 28)."""
+    z = e["ponzi_scheme"]
+    if set(e) - {"event", "long_term", "ponzi_scheme"}:
+        raise ValueError(f"{where}: a Ponzi-type scheme event takes only event, long_term and ponzi_scheme")
+    if not isinstance(z, dict) or set(z) - PONZI_KEYS:
+        raise ValueError(f"{where}: ponzi_scheme keys are {sorted(PONZI_KEYS)}")
+    if z.get("qualified_investor") is not True:
+        raise ValueError(f"{where}: Section C is for a qualified investor following Revenue Procedure 2009-20; "
+                         "otherwise list the theft as a property under Section B")
+    if not isinstance(z.get("third_party_recovery"), bool):
+        raise ValueError(f"{where}: give third_party_recovery true or false (line 46: 75% or 95%)")
+    if not isinstance(e.get("long_term"), bool):
+        raise ValueError(f"{where}: give long_term (held more than one year) true or false: Section B lines 29 and 34")
+    facts = {f"pz_{k}": _d(z.get(k, 0), f"{where} {k}") for k in PONZI_KEYS - {"qualified_investor", "third_party_recovery"}}
+    facts["pz_third_party_recovery"] = z["third_party_recovery"]
+    names = ["f4684_line43", "f4684_line45", "f4684_line47", "f4684_line50", "f4684_line51"]
+    v = _run(registry, year, facts, names, f"{where} Section C")
+    return {"event": str(e["event"]), "description": "Ponzi-type investment scheme (Section C)", "use": "income_producing",
+            "long_term": e["long_term"], "net_investment_income": True, "line22": Decimal(0),
+            "line27": v["f4684_line51"], "section_c": {n[6:]: v[n] for n in names}}
 
 
 def _section_b(registry, year, e, p, pw, j) -> dict:
@@ -229,7 +274,8 @@ def _with_section_b(registry, year, out: dict, business: list, given: dict) -> d
     other = v["f4684_line32"] + v["f4684_line38b"]
     if other:
         out["other_itemized_deductions"] = other
-    out["authorities"] = _unique_list(out["authorities"] + [f"f4684b-{year}"])
+    out["authorities"] = _unique_list(out["authorities"] + [f"f4684b-{year}"] +
+                                      ([f"f4684c-{year}", f"i4684-{year}-ponzi"] if any("section_c" in b for b in business) else []))
     return out
 
 

@@ -517,5 +517,159 @@
       "f4684_line38b",
       "f4684_line39"
     ]
+  },
+  {
+    "status": "validated",
+    "kind": "calculation",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "version": "1.0.0",
+    "id": "fed.ind.form_4684_c",
+    "title": "Form 4684 Section C: theft loss from a Ponzi-type investment scheme under Revenue Procedure 2009-20 (lines 40-51)",
+    "authorities": [
+      "f4684c-2024",
+      "f4684c-2025",
+      "f4684c-2026",
+      "i4684-2024-ponzi",
+      "i4684-2025-ponzi",
+      "i4684-2026-ponzi"
+    ],
+    "forms": [
+      "Form 4684 lines 40-51",
+      "Form 4684 line 28"
+    ],
+    "notes": "Line 51 goes on Section B line 28 as an income-producing loss and from there on line 29 or 34 by holding period. A recovery larger than line 47 leaves no deduction (line 51 is not negative).",
+    "params": {
+      "no_third_party_rate": {
+        "authority": [
+          "f4684c-2024",
+          "f4684c-2025",
+          "f4684c-2026"
+        ],
+        "by_year": {
+          "2024": 0.95,
+          "2025": 0.95,
+          "2026": 0.95
+        }
+      },
+      "third_party_rate": {
+        "authority": [
+          "f4684c-2024",
+          "f4684c-2025",
+          "f4684c-2026"
+        ],
+        "by_year": {
+          "2024": 0.75,
+          "2025": 0.75,
+          "2026": 0.75
+        }
+      }
+    },
+    "inputs": {
+      "pz_initial_investment": {
+        "type": "money",
+        "description": "Line 40: initial investment",
+        "default": 0,
+        "assumption": "None"
+      },
+      "pz_subsequent_investments": {
+        "type": "money",
+        "description": "Line 41: subsequent investments",
+        "default": 0,
+        "assumption": "None"
+      },
+      "pz_income_reported": {
+        "type": "money",
+        "description": "Line 42: income reported on returns before the discovery year",
+        "default": 0,
+        "assumption": "None"
+      },
+      "pz_withdrawals": {
+        "type": "money",
+        "description": "Line 44: withdrawals for all years",
+        "default": 0,
+        "assumption": "None"
+      },
+      "pz_third_party_recovery": {
+        "type": "bool",
+        "description": "Line 46: the investor has potential third-party recovery",
+        "default": false,
+        "assumption": "No potential third-party recovery"
+      },
+      "pz_actual_recovery": {
+        "type": "money",
+        "description": "Line 48: actual recovery",
+        "default": 0,
+        "assumption": "None"
+      },
+      "pz_potential_recovery": {
+        "type": "money",
+        "description": "Line 49: potential insurance or SIPC recovery",
+        "default": 0,
+        "assumption": "None"
+      }
+    },
+    "steps": [
+      {
+        "name": "f4684_line43",
+        "expr": "pz_initial_investment + pz_subsequent_investments + pz_income_reported",
+        "line": "Line 43: lines 40-42",
+        "authority": [
+          "f4684c-2024",
+          "f4684c-2025",
+          "f4684c-2026"
+        ]
+      },
+      {
+        "name": "f4684_line45",
+        "expr": "f4684_line43 - pz_withdrawals",
+        "line": "Line 45: total qualified investment",
+        "authority": [
+          "f4684c-2024",
+          "f4684c-2025",
+          "f4684c-2026"
+        ]
+      },
+      {
+        "name": "f4684_line47",
+        "expr": "round_cents(f4684_line45 * (third_party_rate if pz_third_party_recovery else no_third_party_rate))",
+        "line": "Lines 46-47: 95%, or 75% with potential third-party recovery",
+        "authority": [
+          "f4684c-2024",
+          "f4684c-2025",
+          "f4684c-2026"
+        ]
+      },
+      {
+        "name": "f4684_line50",
+        "expr": "pz_actual_recovery + pz_potential_recovery",
+        "line": "Line 50: total recovery",
+        "authority": [
+          "f4684c-2024",
+          "f4684c-2025",
+          "f4684c-2026"
+        ]
+      },
+      {
+        "name": "f4684_line51",
+        "expr": "max(0, f4684_line47 - f4684_line50)",
+        "line": "Line 51: deductible theft loss, to Section B line 28",
+        "authority": [
+          "f4684c-2024",
+          "f4684c-2025",
+          "f4684c-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "f4684_line43",
+      "f4684_line45",
+      "f4684_line47",
+      "f4684_line50",
+      "f4684_line51"
+    ]
   }
 ]

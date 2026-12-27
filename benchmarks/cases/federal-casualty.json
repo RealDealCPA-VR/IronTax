@@ -392,6 +392,40 @@
         "kind": "worked",
         "derivation": "2025 Instructions for Form 4684, Section B caution: business casualty losses of property used in performing services as an employee cannot be deducted or applied in the netting process. The art's gain is 25,000 - 10,000 = 15,000 (line 22, long-term); the laptop's 2,000 loss is left out of Part II, so line 39 = 15,000 to Form 4797 line 3 (section 1231 gain). AGI = 50,000 + 15,000 = 65,000."
       }
+    },
+    {
+      "id": "ponzi-scheme-section-c-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 200000
+      },
+      "casualties": [
+        {
+          "event": "Ponzi scheme discovered",
+          "long_term": true,
+          "ponzi_scheme": {
+            "qualified_investor": true,
+            "initial_investment": 100000,
+            "subsequent_investments": 50000,
+            "income_reported": 20000,
+            "withdrawals": 30000,
+            "third_party_recovery": false,
+            "actual_recovery": 10000,
+            "potential_recovery": 5000
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "taxable_income": 82000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 Form 4684 Section C: line 43 = 100,000 + 50,000 + 20,000 = 170,000; line 45 = 170,000 - 30,000 withdrawals = 140,000; line 46 0.95 (no potential third-party recovery); line 47 = 133,000; line 50 = 10,000 + 5,000 = 15,000; line 51 = 118,000, entered on Section B line 28 and line 34 (held more than 1 year) as an income-producing loss: line 38b to Schedule A line 16, with no $100 or 10% of AGI reduction (Instructions for Form 4684, line 28). Itemized 118,000 is more than the 15,750 standard deduction. Taxable income = 200,000 - 118,000 = 82,000."
+      }
     }
   ]
 }

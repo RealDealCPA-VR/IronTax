@@ -347,7 +347,7 @@
   },
   {
     "id": "fed.ind.guard.business_casualty",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -366,12 +366,12 @@
         "type": "bool",
         "default": false,
         "assumption": "No casualty or theft of business or income-producing property that a casualties list cannot figure (Form 4684 Section B)",
-        "description": "The filer had a casualty, theft or involuntary conversion of business or income-producing property that a casualties list does not figure: a gain on property used as an employee, a Ponzi-type scheme loss (Section C) or a condemnation"
+        "description": "The filer had a casualty, theft or involuntary conversion of business or income-producing property that a casualties list does not figure: a gain on property used as an employee, a Ponzi-type scheme loss outside Revenue Procedure 2009-20 or a condemnation"
       }
     },
     "condition": "has_business_casualty_or_theft",
-    "provision": "Casualty gains on depreciated property, employee property, Ponzi-type losses and condemnations (Form 4684 line 33 and Section C, Form 4797 Part III)",
-    "message": "List business and income-producing casualties in the case's casualties (use business or income_producing) and IronTax figures Form 4684 Section B. It does not figure a casualty gain on depreciated property (Form 4684 line 33 and the Form 4797 Part III recapture), property used as an employee, a Ponzi-type scheme loss (Section C) or a condemnation: the Form 4797 netting and total income leave them out.",
+    "provision": "Casualty gains on employee property, Ponzi-type losses outside Revenue Procedure 2009-20 and condemnations (Form 4684, Form 4797)",
+    "message": "List business and income-producing casualties in the case's casualties (use business or income_producing) and IronTax figures Form 4684 Section B. It also figures a gain on depreciated property (line 33 and the Form 4797 Part III recapture), employee property losses (not deducted) and a Ponzi-type scheme loss under Revenue Procedure 2009-20 (Section C). It does not figure a gain on property used as an employee, a Ponzi-type loss outside that procedure or a condemnation: the Form 4797 netting and total income leave them out.",
     "todo": "13.15",
     "affects": [
       "total_income"

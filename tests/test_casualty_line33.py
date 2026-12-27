@@ -80,3 +80,27 @@ def test_employee_property_gain_is_refused(kb):
     with pytest.raises(ValueError, match="used as an employee"):
         casualty.prepare({"casualties": [{"event": "Theft", "declared_disaster": False, "long_term": True,
                                           "properties": [laptop]}]}, 2025, kb.registry)
+
+
+# ---- collectibles (TODO 13.15 part 16)
+PAINTING = {"event": "Theft of a painting", "declared_disaster": False, "long_term": True,
+            "properties": [{"description": "Painting", "basis": 10000, "insurance": 50000, "collectible": True}]}
+
+
+def test_collectible_gain_goes_to_the_28_percent_worksheet(kb):
+    r = casualty.prepare({"casualties": [PAINTING]}, 2025, kb.registry)
+    assert r["schedule_d"] == {"schedule_d_line11": 40000, "collectibles_gain_other_forms": 40000}
+
+
+def test_collectible_gain_is_taxed_at_28_percent_not_15(kb):
+    def tax(event):
+        wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000}, "casualties": [event]}, kb)
+        return Decimal(str(wp.calculation["values"]["total_tax"]))
+    plain = {**PAINTING, "properties": [{**PAINTING["properties"][0], "collectible": False}]}
+    # the same 40,000 long-term gain: at 15% as an ordinary capital gain, at up to 28% as collectibles gain
+    assert tax(PAINTING) > tax(plain)
+
+
+def test_short_term_collectible_is_refused(kb):
+    with pytest.raises(ValueError, match="one year or less"):
+        casualty.prepare({"casualties": [{**PAINTING, "long_term": False}]}, 2025, kb.registry)
