@@ -32,6 +32,10 @@ An exchange is a dict (Form 8824 line numbers in brackets):
                                 straight line), allowed or allowable (required; 0 for land)
     received_section_1250_fmv   FMV of the section 1250 property received; required when depreciation and line 20
                                 are more than zero
+    related_party_disposition   true for a later year in which the related party or you disposed of the property
+                                within 2 years of a related-party exchange with no line 11 exception: give
+                                property_use, date_acquired, date_transferred (the exchange), deferred_gain (its line
+                                24), net_investment_income (business) and any exception; the gain is reported as a sale
     other_property_given        other (non-like-kind) property you gave up [12-14]: {"description", "property_type":
                                 "capital", "nondepreciable", "1245" or "1250" (with the Form 4797 sale keys:
                                 macrs_real_property or additional_depreciation, net_investment_income), "date_acquired",
@@ -80,6 +84,9 @@ def prepare(exchanges: list[dict], year: int) -> dict:
     rows = []
     for n, x in enumerate(exchanges, 1):
         what = f"exchange {n} ({x.get('description', '')})"
+        if x.get("related_party_disposition"):
+            rows.append(_deferred_gain_recognized(x, what, year, totals))
+            continue
         if x.get("real_property") is not True:
             raise ValueError(f"{what}: section 1031 applies only to real property; give real_property true")
         use = x.get("property_use")
@@ -169,6 +176,48 @@ def prepare(exchanges: list[dict], year: int) -> dict:
             totals["f8960_line5b"] -= line[21] + line[22]
         rows.append(row)
     return {"rows": rows, "facts": totals}
+
+
+FOLLOWUP_KEYS = {"description", "related_party_disposition", "property_use", "date_acquired", "date_transferred",
+                 "deferred_gain", "depreciation", "net_investment_income", "exception"}
+
+
+def _deferred_gain_recognized(x: dict, what: str, year: int, totals: dict) -> dict:
+    """A year after a related-party exchange in which you or the related party disposed of the property within 2 years
+    (lines 9-10) with no line 11 exception: the deferred gain or (loss) from the exchange's line 24 is reported as if
+    the exchange had been a sale (Instructions for Form 8824, line 7)."""
+    if set(x) - FOLLOWUP_KEYS:
+        raise ValueError(f"{what}: a related party disposition takes {sorted(FOLLOWUP_KEYS)}")
+    transferred = _date(x.get("date_transferred"), f"{what} date_transferred")
+    if not transferred.year < year <= transferred.year + 2:
+        raise ValueError(f"{what}: a related party disposition is reported in one of the 2 years after the exchange")
+    use = x.get("property_use")
+    if use not in USES:
+        raise ValueError(f"{what}: property_use must be business or investment")
+    if x.get("exception") is not None:
+        if x["exception"] not in ("a", "b", "c"):
+            raise ValueError(f"{what}: exception is a line 11 box, a, b or c")
+        return {"description": x.get("description", ""), "property_use": use, "related_party_disposition": True,
+                "exception": x["exception"], "lines": {}, "unrecaptured_1250": ZERO}
+    gain = _d(x.get("deferred_gain"), f"{what} deferred_gain")
+    dep = _d(x.get("depreciation", 0), f"{what} depreciation")
+    if dep:
+        raise ValueError(f"{what}: the deferred gain of depreciated property (its recapture and unrecaptured section "
+                         "1250 gain) is not figured (TODO 13.15)")
+    term = holding_term(str(x.get("date_acquired")), transferred)
+    row = {"description": x.get("description", ""), "property_use": use, "term": term, "related_party_disposition": True,
+           "lines": {24: gain}, "unrecaptured_1250": ZERO}
+    if use == "investment":
+        row["to"] = "Schedule D line 4" if term == "short" else "Schedule D line 11"
+        totals["f8824_schedule_d_short" if term == "short" else "f8824_schedule_d_long"] += gain
+    else:
+        if not isinstance(x.get("net_investment_income"), bool):
+            raise ValueError(f"{what}: give net_investment_income true or false (Form 8960 line 5b)")
+        row["to"] = ("Form 4797 line 16" if year < 2026 else "Form 4797 line 17") if term == "short" else "Form 4797 line 5"
+        totals["f4797_ordinary" if term == "short" else "f4797_section_1231"] += gain
+        if not x["net_investment_income"]:
+            totals["f8960_line5b"] -= gain
+    return row
 
 
 OTHER_KEYS = {"description", "property_type", "date_acquired", "fmv", "cost", "depreciation", "macrs_real_property",

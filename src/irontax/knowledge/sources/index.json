@@ -4555,5 +4555,17 @@
   "text_sha256": "4302c7bf2d731d81b1f9f66c5c98e6468856acc9fd599969d652bab7822164d2",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "IRS"
+ },
+ {
+  "id": "usc-26-197-2023",
+  "title": "26 U.S.C. 197, Amortization of goodwill and certain other intangibles (2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/197?link-type=pdf&year=2023",
+  "retrieved": "2026-12-27",
+  "original_sha256": "957909320d2c9be647a5eb5d78d98e5168220a41b63b1628f82ccd7634ebe837",
+  "original_bytes": 148476,
+  "file": "usc-26-197-2023.txt",
+  "text_sha256": "9657b1b0e6197be0f9c36ade071c4ef296e2b3b8f1d7d59cd0a315ac65ef8dba",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

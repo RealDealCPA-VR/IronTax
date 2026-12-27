@@ -445,9 +445,12 @@ Global acceptance rules (apply to every task):
   (Form 8824 lines 12-14, with its FMV netted on lines 15 and 18 and line 14 reported as a sale) and the sale of an
   asset used partly for personal purposes, listed property included (Pub. 544: price, expense and basis split by
   business use, the business part to Form 4797, a personal gain to Schedule D, a personal loss not deductible).
-  Still open: a later-year related-party disposition after an exchange (the deferred gain reported as a sale),
-  multi-asset exchanges (Regulations section 1.1031(j)-1), dispositions of passenger automobiles and section 197
-  intangibles, and the straight-line comparison for mid-quarter or 20-year section 1250 property)
+  Part 7 done 2026-12-27: a section 197 intangible sold (section 1245 recapture of the allowable amortization; a loss
+  while other intangibles from the same transaction are kept, and several sold together, are refused) and the year
+  after a related-party exchange in which the property is disposed of within 2 years (the deferred gain reported as a
+  sale; depreciated property refused). Still open: multi-asset exchanges (Regulations section 1.1031(j)-1), passenger
+  automobile dispositions, the deferred gain of depreciated property, and the straight-line comparison for
+  mid-quarter or 20-year section 1250 property)
 - [ ] 13.16 What 13.3 and 13.4 refuse by name: Schedule E Part I rentals held directly, real estate professionals,
   Form 8582 Part IX (a passive section 1231 amount alongside passive losses), commercial revitalization deductions,
   Form 6198 for amounts other than partnership box 1, Part III, and for S corporation shareholders, partnership
@@ -694,6 +697,10 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (section 197 sales and later related-party dispositions, 13.15 part 7):** IRC section 197 stored
+  from govinfo; amortization recapture per the Form 4562 instructions; a Form 8824 follow-up year for the deferred
+  gain. Two hand-worked cases.
+  Gate: 1,015 tests, bench 336/336 (77 source-proven, 259 hand-worked), 135 rules, 574 authorities, 377 snapshots.
 - **2026-12-27 (other property given up and partly personal sales, 13.15 parts 5-6):** Form 8824 lines 12-14
   and the Pub. 544 split of an asset used partly for personal purposes (listed property included, which also fixes
   listed property skipping its sale). Two hand-worked cases.

@@ -114,9 +114,15 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
             if placed.year == year:
                 raise ValueError(f"{what}: property placed in service and disposed of in the same year cannot be "
                                  "depreciated (Pub. 946); leave it out of assets and give the sale in property_sales")
-            if cls == "197" or auto:
-                raise ValueError(f"{what}: the disposition of a section 197 intangible or a passenger automobile is "
-                                 "not supported (TODO 13.15)")
+            if auto:
+                raise ValueError(f"{what}: the disposition of a passenger automobile is not supported (TODO 13.15)")
+            if cls == "197":
+                if "amortization" not in disposed:
+                    raise ValueError(f"{what}: give disposed.amortization, this year's amortization of the intangible "
+                                     "up to its disposition")
+                if not isinstance(disposed.get("retained_same_transaction"), bool):
+                    raise ValueError(f"{what}: give disposed.retained_same_transaction true when you keep other section "
+                                     "197 intangibles acquired in the same transaction (section 197(f)(1))")
             if not isinstance(disposed.get("net_investment_income"), bool):
                 raise ValueError(f"{what}: give disposed.net_investment_income true or false (Form 8960 line 5b)")
             if cls in ("15", "20") and not isinstance(disposed.get("section_1245"), bool):
@@ -154,6 +160,9 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
     q4 = sum(b for m, b in bases if m >= 10)
     mid_quarter = total > 0 and q4 > total * Decimal("0.4")
     lines = {k: Decimal(0) for k in ("2", "8", "14", "17", "19", "21", "42", "43")}
+    if sum(1 for i in items if i["cls"] == "197" and i["disposed"]) > 1:
+        raise ValueError("more than one section 197 intangible disposed of this year: the recapture of intangibles sold "
+                         "in one transaction is figured as for a single asset, which is not supported (TODO 13.15)")
     rows, sales, personal = [], [], []
     for i in items:
         a, cls, basis = i["a"], i["cls"], i["basis"]
@@ -161,15 +170,21 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
                "business_use_basis": basis, "section_179": i["s179"], "special_allowance": Decimal(0),
                "depreciation": Decimal(0), "amortization": Decimal(0)}
         r = year - i["placed"].year + 1
+        sold = i["disposed"]
         if cls == "197":
             months_before = (year - i["placed"].year) * 12 - (i["placed"].month - 1)
             months = max(0, min(12 if months_before > 0 else 13 - i["placed"].month, 180 - max(0, months_before)))
             row["amortization"] = _cents(basis * months / 180)
+            if sold:   # the stated amortization up to the disposition, no more than a full year's
+                stated = _d(sold["amortization"], f"{i['what']} disposed.amortization")
+                if not 0 <= stated <= row["amortization"]:
+                    raise ValueError(f"{i['what']}: disposed.amortization must be from 0 to {row['amortization']}")
+                row["amortization"] = stated
+                sales.append(_sale_197(i, a, sold, basis, row["amortization"], year))
             row["form_line"] = "42" if i["current"] else "43"
             lines[row["form_line"]] += row["amortization"]
             rows.append(row)
             continue
-        sold = i["disposed"]
         if cls in REAL:
             row["convention"] = "MM"
             table = tables[REAL[cls]][str(i["placed"].month)]
@@ -295,6 +310,27 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
     facts = {"f4562_line2": lines["2"], "f4562_line8": lines["8"], "f4562_other_depreciation": other}
     return {"rows": rows, "lines": {**lines, "44": amortization}, "mid_quarter": mid_quarter,
             "amortization": amortization, "facts": facts, "sales": sales, "personal": personal}
+
+
+def _sale_197(i: dict, a: dict, sold: dict, basis: Decimal, this_year: Decimal, year: int) -> dict:
+    """A section 197 intangible sold this year: section 1245 property for Form 4797 (Instructions for Form 4562: gain up
+    to the allowable amortization is ordinary income). A loss while other intangibles from the same transaction are kept
+    is not recognized (section 197(f)(1)) and is refused, since their bases must be increased."""
+    placed = i["placed"]
+    months_before = (year - placed.year) * 12 - (placed.month - 1)
+    prior = _d(sold["prior_amortization"], f"{i['what']} prior_amortization") if "prior_amortization" in sold else \
+        _cents(basis * min(180, max(0, months_before)) / 180)
+    price = _d(sold.get("gross_sales_price"), f"{i['what']} gross_sales_price")
+    cost = basis + _d(sold.get("expense_of_sale", 0), f"{i['what']} expense_of_sale")
+    total = prior + this_year
+    if sold["retained_same_transaction"] and price < cost - total:
+        raise ValueError(f"{i['what']}: a loss on a section 197 intangible is not recognized while you keep other "
+                         "intangibles from the same transaction; their bases increase instead (section 197(f)(1)). "
+                         "This is not figured (TODO 13.15)")
+    return {"description": a.get("description", ""), "property_type": "1245",
+            "date_acquired": str(a.get("acquired", a["placed_in_service"])), "date_sold": str(sold["when"]),
+            "gross_sales_price": price, "cost": cost, "depreciation": total,
+            "net_investment_income": sold["net_investment_income"]}
 
 
 def next_year(assets: list[dict], prepared: dict, year: int, registry) -> tuple[list[dict], list[dict]]:

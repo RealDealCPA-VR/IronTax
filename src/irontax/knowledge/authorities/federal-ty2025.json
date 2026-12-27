@@ -4058,5 +4058,20 @@
       "You must allocate the selling price, the selling expenses, and the basis of the property between the business or rental part and the per- sonal part.",
       "You can’t deduct a loss on the personal part."
     ]
+  },
+  {
+    "id": "i4562-2025-197-recapture",
+    "citation": "2025 Instructions for Form 4562",
+    "title": "Recapture on the disposition of a section 197 intangible (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i4562-2025",
+    "locator": "Part VI, Amortization",
+    "verification": "verified",
+    "excerpts": [
+      "When you dispose of a section 197 intangible, any gain on the disposition, up to the amount of allowable amortization, is recaptured as ordinary income.",
+      "If multiple section 197 intangibles are disposed of in a single transaction or a series of related transactions, calculate the recapture as if all of the section 197 intangibles were a single asset."
+    ]
   }
 ]

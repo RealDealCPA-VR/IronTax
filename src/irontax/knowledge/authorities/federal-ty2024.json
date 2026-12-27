@@ -4272,5 +4272,35 @@
       "You must allocate the selling price, the selling expenses, and the basis of the property between the business or rental part and the per- sonal part.",
       "You can’t deduct a loss on the personal part."
     ]
+  },
+  {
+    "id": "irc-197-f-1",
+    "citation": "26 U.S.C. 197(a), (f)(1)",
+    "title": "Section 197 intangibles: ratable amortization and dispositions while others are retained",
+    "type": "statute",
+    "source_id": "usc-26-197-2023",
+    "locator": "Section 197(a); 197(f)(1)(A)",
+    "verification": "verified",
+    "excerpts": [
+      "The amount of such deduction shall be determined by amortizing the adjusted basis (for purposes of determining gain) of such intangible ratably over the 15-year period beginning with the month in which such intangible was acquired.",
+      "(i) no loss shall be recognized by reason of such disposition (or such worthlessness), and (ii) appropriate adjustments to the adjusted bases of such retained intangibles shall be made for any loss not recognized under clause (i)."
+    ],
+    "url": "https://www.govinfo.gov/link/uscode/26/197?link-type=pdf&year=2023",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo). Used for the disposition of a section 197 intangible: a loss while other intangibles from the same transaction are kept is refused."
+  },
+  {
+    "id": "i4562-2024-197-recapture",
+    "citation": "2024 Instructions for Form 4562",
+    "title": "Recapture on the disposition of a section 197 intangible (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i4562-2024",
+    "locator": "Part VI, Amortization",
+    "verification": "verified",
+    "excerpts": [
+      "When you dispose of a section 197 intangible, any gain on the disposition, up to the amount of allowable amortization, is recaptured as ordinary income.",
+      "If multiple section 197 intangibles are disposed of in a single transaction or a series of related transactions, calculate the recapture as if all of the section 197 intangibles were a single asset."
+    ]
   }
 ]

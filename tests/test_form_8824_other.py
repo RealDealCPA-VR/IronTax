@@ -49,3 +49,37 @@ def test_capital_asset_given_up_goes_to_schedule_d():
 def test_other_property_answers_are_checked(bad, message):
     with pytest.raises(ValueError, match=message):
         form8824.prepare([ex(other_property_given=bad)], 2025)
+
+
+# ---- a later-year disposition after a related-party exchange (TODO 13.15 part 7)
+FOLLOW = {"description": "Land exchanged with my sister in 2024", "related_party_disposition": True,
+          "property_use": "investment", "date_acquired": "2015-01-01", "date_transferred": "2024-06-01",
+          "deferred_gain": 75000}
+
+
+def test_deferred_gain_is_reported_as_a_sale_when_the_related_party_disposes():
+    r = form8824.prepare([FOLLOW], 2025)
+    assert r["facts"]["f8824_schedule_d_long"] == 75000 and r["rows"][0]["to"] == "Schedule D line 11"
+
+
+def test_business_property_deferred_gain_is_section_1231():
+    r = form8824.prepare([{**FOLLOW, "property_use": "business", "net_investment_income": False}], 2025)
+    assert r["facts"]["f4797_section_1231"] == 75000 and r["facts"]["f8960_line5b"] == -75000
+
+
+def test_an_exception_reports_nothing():
+    r = form8824.prepare([{**FOLLOW, "exception": "a"}], 2025)
+    assert r["facts"]["f8824_schedule_d_long"] == 0
+
+
+@pytest.mark.parametrize("bad, message", [
+    ({"date_transferred": "2022-06-01"}, "2 years after"),
+    ({"date_transferred": "2025-06-01"}, "2 years after"),
+    ({"property_use": "business", "net_investment_income": True, "depreciation": 10}, "depreciated"),
+    ({"property_use": "business"}, "net_investment_income"),
+    ({"adjusted_basis": 5}, "related party disposition takes"),
+    ({"exception": "z"}, "line 11 box"),
+])
+def test_later_year_dispositions_are_checked(bad, message):
+    with pytest.raises(ValueError, match=message):
+        form8824.prepare([{**FOLLOW, **bad}], 2025)

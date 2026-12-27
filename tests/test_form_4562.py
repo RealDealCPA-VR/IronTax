@@ -88,7 +88,7 @@ def test_section_197_amortization(kb):
     ({"placed_in_service": "2023-01-01", "convention": "HY", "special_allowance_percent": 0,
       "disposed": {"date": "2025-05-01", "gross_sales_price": 1}}, "net_investment_income"),
     ({"placed_in_service": "2023-01-01", "property_class": "197",
-      "disposed": {"date": "2025-05-01", "gross_sales_price": 1, "net_investment_income": False}}, "section 197"),
+      "disposed": {"date": "2025-05-01", "gross_sales_price": 1, "net_investment_income": False}}, "disposed.amortization"),
     ({"placed_in_service": "2023-01-01", "convention": "HY", "special_allowance_percent": 0,
       "disposed": {"date": "2024-05-01", "gross_sales_price": 1, "net_investment_income": False}}, "not 2025"),
     ({"property_class": "27.5", "section_179": 10}, "section 179 applies only"),

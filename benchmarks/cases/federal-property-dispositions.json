@@ -78,6 +78,67 @@
         "kind": "worked",
         "derivation": "2025 Form 8824. Lines 12-14: stock given up, FMV 20,000, adjusted basis 12,000, gain 8,000 reported as if sold (long-term capital gain). Line 15: cash 40,000 plus net liabilities assumed by the other party, the excess of 80,000 over 150,000 + 20,000 (none) = 40,000. Line 16 250,000; line 17 290,000; line 18 = 100,000 + the net amount paid (150,000 + 20,000 - 80,000 = 90,000) = 190,000; line 19 100,000; line 20 smaller of line 15 or 19 = 40,000; line 21 0; line 22 40,000 to Form 4797 line 5 (section 1231, long-term capital gain). AGI = 60,000 + 40,000 + 8,000 = 108,000."
       }
+    },
+    {
+      "id": "section-197-intangible-sale-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 50000
+      },
+      "assets": [
+        {
+          "description": "Customer list",
+          "property_class": "197",
+          "cost": 18000,
+          "placed_in_service": "2023-07-01",
+          "disposed": {
+            "date": "2025-04-15",
+            "gross_sales_price": 20000,
+            "net_investment_income": false,
+            "amortization": 400,
+            "retained_same_transaction": false
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 54200
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Section 197(a): 18,000 amortized ratably over 180 months from July 2023 = 100 a month. Before 2025: July 2023-December 2024, 18 months = 1,800; 2025 to the sale (as stated) 400; total 2,200; adjusted basis 15,800. Gain 20,000 - 15,800 = 4,200. Instructions for Form 4562: gain up to the allowable amortization (2,200) is recaptured as ordinary income (Form 4797 Part III); the rest, 2,000, is section 1231 gain (long-term capital gain). No Schedule C is given, so the amortization is not deducted on this return. AGI = 50,000 + 2,200 + 2,000 = 54,200."
+      }
+    },
+    {
+      "id": "related-party-exchange-later-disposition-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 50000
+      },
+      "like_kind_exchanges": [
+        {
+          "description": "Land exchanged with a sibling in 2024, sold by the sibling in 2025",
+          "related_party_disposition": true,
+          "property_use": "investment",
+          "date_acquired": "2015-01-01",
+          "date_transferred": "2024-06-01",
+          "deferred_gain": 75000
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 125000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Instructions for Form 8824 (line 7 and lines 9-11): when the related party disposes of the property within 2 years of the 2024 exchange and no line 11 exception applies, the gain deferred in 2024 (line 24: 75,000) is reported in 2025 as if the exchange had been a sale. The land was held since 2015 as investment property, so it is a long-term capital gain on Schedule D. AGI = 50,000 + 75,000 = 125,000."
+      }
     }
   ]
 }
