@@ -276,3 +276,19 @@ class Assistant:
                         f"{MAX_QUESTIONS}.\n\n{summary}", schema) or {}
         qs = out.get("questions", []) if isinstance(out.get("questions"), list) else []
         return [str(q)[:MAX_QUESTION_CHARS] for q in qs if str(q).strip()][:MAX_QUESTIONS]
+
+    def research(self, question: str, passages: list[dict]) -> dict | None:
+        """A short answer from the numbered ``passages`` only, each point cited with an exact quote.
+
+        The caller (``irontax.research``) checks every quote against the stored text and drops what it cannot find."""
+        schema = {"type": "object", "additionalProperties": False, "required": ["answer", "citations"], "properties": {
+            "answer": {"type": "string"},
+            "citations": {"type": "array", "items": {
+                "type": "object", "additionalProperties": False, "required": ["passage", "quote"],
+                "properties": {"passage": {"type": "integer"}, "quote": {"type": "string"}}}}}}
+        listing = "\n\n".join(f"[{p['n']}] {p['title']} ({p['source']})\n{p['text']}" for p in passages)
+        prompt = (f"Question: {question}\n\nPassages from stored official documents:\n<<<\n{listing}\n>>>\n\n"
+                  "Answer the question from these passages only, in a few sentences, citing passages as [n]. For "
+                  "each point give a citation: the passage number and the exact words of that passage it rests on. "
+                  "If the passages do not answer the question, say so and give no citations.")
+        return self._ask("research", prompt, schema)

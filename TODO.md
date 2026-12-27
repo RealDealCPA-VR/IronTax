@@ -147,7 +147,14 @@ Global acceptance rules (apply to every task):
 - [x] 10.3 Confidentiality: remote providers require explicit opt-in; identifiers (SSN, EIN, ITIN, account numbers, emails, phones) are redacted before any remote call
 - [x] 10.4 Response cache keyed by content hash, so a resolved question never consumes inference twice; inference counter
 - [x] 10.5 LLM uses: fact extraction from free text, issue discovery, and adversarial challenge; every LLM output is validated against known fact names / issue ids and can only add questions, never certify
-- [ ] 10.6 Research synthesis over stored source snapshots for questions no rule covers (cites only stored authorities, verified by substring match)
+- [x] 10.6 Research synthesis over stored source snapshots for questions no rule covers (cites only stored authorities, verified by substring match)
+  (Done 2026-12-27: `irontax research "<question>" [--top N] [--model M]`, module `irontax.research`.
+  - Retrieval: passages of the stored sources ranked by a BM25 word score plus a phrase bonus, each with the authority
+    records that quote its source.
+  - Synthesis, with a model: `Assistant.research` writes a short answer citing passages by number with exact quotes.
+    Each quote is checked by substring match against the stored passage it cites; failures are dropped and listed.
+  - An answer with no verified quote is dropped, leaving the passages. The result is marked research, never
+    certified, and feeds no computation.)
 
 ## Phase 11 — Continuous knowledge accumulation
 
@@ -932,6 +939,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (`irontax research`, 10.6):** passage search over the stored sources; optional synthesis with every quote verified.
+  Gate: 1,408 tests, bench 416/416 (90 source-proven, 326 hand-worked), 166 rules, 770 authorities, 458 snapshots.
 - **2026-12-27 (`irontax newlaw`, 11.7):** bulletin highlights and title 26 public laws mapped to rules and TODO items.
   Gate: 1,402 tests, bench 416/416 (90 source-proven, 326 hand-worked), 166 rules, 770 authorities, 458 snapshots.
 - **2026-12-27 (watch report and weekly CI run, 11.8):** `irontax watch --report`, `.github/workflows/watch.yml`.

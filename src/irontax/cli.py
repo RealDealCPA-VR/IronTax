@@ -349,6 +349,14 @@ def cmd_newlaw(args) -> int:
     return 2 if rep["entries"] or rep["errors"] else 0
 
 
+def cmd_research(args) -> int:
+    from .knowledge import KnowledgeBase
+    from . import research
+    rep = research.research(KnowledgeBase.load(), args.question, _assistant(args), top=args.top)
+    _out(rep, args.json, research.render(rep))
+    return 0
+
+
 def _load_wp(args) -> tuple[dict, Any]:
     """A work product dict from a JSON file, or from a client workspace; plus a save function."""
     if args.client:
@@ -544,6 +552,11 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--todo", default="TODO.md", help="the TODO file whose open items are matched")
     sp.add_argument("--report", nargs="?", const="", metavar="DIR",
                     help="also write new-law-<date>.json and .md (default directory: knowledge/watch/)")
+
+    sp = add("research", cmd_research, "passages of the stored official sources for a question no rule covers")
+    sp.add_argument("question")
+    sp.add_argument("--top", type=int, default=8, help="passages to return (default 8)")
+    sp.add_argument("--model", help="optional LLM to synthesize an answer; every quote it gives is verified")
 
     sp = add("client", cmd_client, "client workspaces under clients/ (git-ignored; IRONTAX_KEY encrypts)")
     sp.add_argument("action", choices=["list", "init", "show", "keygen"], nargs="?", default="list")
