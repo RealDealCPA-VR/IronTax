@@ -26,9 +26,9 @@ A property is a dict:
                         professional's rental, false when its income or loss is derived in the ordinary course of a
                         trade or business that is not a passive activity (Form 8960 line 4b)
     average_stay_7_days_or_less  type 3: whether the average period of customer use is 7 days or less
-    significant_personal_services  type 3 with longer stays: whether you provided significant personal services with
-                        rentals averaging 30 days or less; true is refused by name (TODO 13.16)
-    material_participation  type 3 with stays of 7 days or less: whether you materially participated
+    significant_personal_services  type 3 with longer stays: whether the average stay is 30 days or less and you
+                        provided significant personal services (then, as with 7 days or less, not a rental activity)
+    material_participation  type 3 that is not a rental activity: whether you materially participated
     real_estate_professional  rental real estate (type 1, 2, 4 or 8): true when you qualified as a real estate
                         professional for the year (more than half of your personal services, and more than 750 hours,
                         in real property trades or businesses in which you materially participated) and materially
@@ -51,8 +51,8 @@ activity (Pub. 925; Instructions for Form 8582, Former Passive Activities): the 
 year's net income up to that loss (none in a loss year), in Part IV or V by active_participation; the rest of the
 year's income, or the year's loss, stays nonpassive. Line 22 is the year's loss and the prior loss Form 8582 allows.
 
-A vacation or short-term rental (type 3) whose average period of customer use is 7 days or less is not a rental
-activity (Instructions for Form 8582, Exceptions): it must be a trade or business (trade_or_business true; one that is
+A vacation or short-term rental (type 3) whose average period of customer use is 7 days or less, or 30 days or less
+with significant personal services, is not a rental activity (Instructions for Form 8582, Exceptions): it must be a trade or business (trade_or_business true; one that is
 not is refused by name), passive in Form 8582 Part V without the special allowance when you did not materially
 participate, and nonpassive (like a real estate professional's rental, Form 461 screen and net investment income
 asked) when you did. With longer stays it is a rental like type 1.
@@ -127,7 +127,8 @@ def _professional(p: dict, kind, what: str) -> bool:
 
 
 def _short_term(p: dict, kind, what: str) -> bool:
-    """Type 3: True when the average stay is 7 days or less (not a rental activity)."""
+    """Type 3: True when it is not a rental activity: an average stay of 7 days or less, or of 30 days or less with
+    significant personal services (Instructions for Form 8582, Exceptions, 1a and 1b)."""
     for key in ("average_stay_7_days_or_less", "significant_personal_services", "material_participation"):
         if key in p and kind != 3:
             raise ValueError(f"{what}: {key} is for type 3 (vacation or short-term rental)")
@@ -137,11 +138,11 @@ def _short_term(p: dict, kind, what: str) -> bool:
         if "significant_personal_services" in p:
             raise ValueError(f"{what}: significant_personal_services is for average stays over 7 days")
         return True
-    if "material_participation" in p:
-        raise ValueError(f"{what}: material_participation is for average stays of 7 days or less")
     if _flag(p, "significant_personal_services", what):
-        raise ValueError(f"{what}: a rental averaging 30 days or less with significant personal services is not "
-                         f"supported ({TODO})")
+        return True
+    if "material_participation" in p:
+        raise ValueError(f"{what}: material_participation is for a short-term rental that is not a rental activity "
+                         f"(an average stay of 7 days or less, or 30 days or less with significant personal services)")
     return False
 
 

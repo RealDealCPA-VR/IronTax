@@ -439,6 +439,43 @@
         "kind": "worked",
         "derivation": "Instructions for Form 8582 (2025), Former Passive Activities; Pub. 925 (2025). Line 21 = 33,000 - 23,000 = 10,000 of nonpassive income (real estate professional, material participation). The 15,000 prior-year unallowed loss is more than the 10,000 of income, so the loss and 10,000 of income go on Form 8582 Part IV (active participation): line 3 = (5,000). Line 6 (modified AGI) 80,000 + 10,000 = 90,000 is under 100,000, so the special allowance (line 9, up to 25,000) allows the 5,000. All 15,000 of the prior loss is allowed; Schedule E line 22 (15,000). AGI = 80,000 + 10,000 - 15,000 = 75,000."
       }
+    },
+    {
+      "id": "short-term-rental-significant-services-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 80000
+      },
+      "rentals": [
+        {
+          "description": "Guest suites",
+          "type": 3,
+          "fair_rental_days": 300,
+          "personal_use_days": 0,
+          "rents": 40000,
+          "expenses": {
+            "cleaning_maintenance": 12000,
+            "utilities": 4000,
+            "depreciation": 30000
+          },
+          "all_at_risk": true,
+          "trade_or_business": true,
+          "average_stay_7_days_or_less": false,
+          "significant_personal_services": true,
+          "material_participation": false
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 80000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Instructions for Form 8582 (2025), Exceptions 1b: an average period of customer use of 30 days or less with significant personal services is not a rental activity. A trade or business activity without material participation goes in Part V, with no special allowance. Line 21 = 40,000 - 46,000 = (6,000); with no other passive income, Form 8582 line 3 is (6,000) and none of it is allowed (carried forward). AGI = 80,000 wages."
+      }
     }
   ]
 }

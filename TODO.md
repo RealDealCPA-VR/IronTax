@@ -525,7 +525,9 @@ Global acceptance rules (apply to every task):
   Part 14 done 2026-12-27: prior-year unallowed commercial revitalization deductions, which had no input, are now a
   guard (fed.ind.guard.crd) that reports them as not figured. Part 15 done 2026-12-27: an S corporation gain on
   distributions over stock basis with material participation is escalated for review when the return owes the NIIT
-  (the Form 8960 line 5c adjustment is not figured).)
+  (the Form 8960 line 5c adjustment is not figured). Part 16 done 2026-12-27: a short-term rental averaging 30 days
+  or less with significant personal services is not a rental activity (Instructions for Form 8582, Exceptions 1b),
+  like one averaging 7 days or less.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -765,6 +767,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (short-term rentals with significant services, 13.16 part 16):** irontax.rentals applies
+  exception 1b; the existing i8582 short-term quotes cover it. One hand-worked case.
+  Gate: 1,178 tests, bench 365/365 (77 source-proven, 288 hand-worked), 137 rules, 661 authorities, 387 snapshots.
 - **2026-12-27 (CRD guard and the S corporation line 5c review, 13.16 parts 14-15):** a guard rule and a
   review escalation make two silent gaps visible; the Form 8582 instructions on CRDs quoted.
   Gate: 1,177 tests, bench 364/364 (77 source-proven, 287 hand-worked), 137 rules, 661 authorities, 387 snapshots.

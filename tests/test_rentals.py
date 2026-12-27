@@ -372,8 +372,7 @@ def test_short_term_rental_income_with_material_participation_and_qbi(kb):
 
 @pytest.mark.parametrize("kw, message", [
     ({"trade_or_business": False}, "not a trade or business activity"),
-    ({"average_stay_7_days_or_less": False, "material_participation": None, "significant_personal_services": True,
-      "active_participation": True}, "significant personal services"),
+    ({"average_stay_7_days_or_less": False, "significant_personal_services": False}, "not a rental activity"),
     ({"material_participation": None}, "material_participation true or false"),
     ({"average_stay_7_days_or_less": None}, "average_stay_7_days_or_less true or false"),
     ({"type": 1, "average_stay_7_days_or_less": None}, "material_participation is for type 3"),
@@ -413,3 +412,11 @@ def test_former_passive_activity_in_a_loss_year_keeps_the_prior_loss_passive(kb)
 def test_a_prior_year_commercial_revitalization_deduction_is_reported_not_figured(kb):
     wp, _ = run(kb, [house()], has_prior_unallowed_crd=True)
     assert any(i["id"] == "fed.ind.guard.crd" for i in wp.issues)
+
+
+def test_stays_of_30_days_or_less_with_significant_services_are_not_a_rental_activity(kb):
+    # Instructions for Form 8582, Exceptions 1b: like a stay of 7 days or less, a passive trade or business activity in
+    # Part V without the special allowance (none of the 5,000 loss allowed).
+    wp, v = run(kb, [airbnb(average_stay_7_days_or_less=False, significant_personal_services=True)])
+    row = wp.schedule_e["rows"][0]
+    assert v["agi"] == 80000 and row["form_8582_part"] == "V" and row["unallowed"] == 5000
