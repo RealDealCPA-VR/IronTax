@@ -5945,5 +5945,71 @@
     "excerpts": [
       "there shall be allowed as a deduction an amount equal to the percent (specified in section 243 for the taxable year) of the U.S.-source portion of such dividends."
     ]
+  },
+  {
+    "id": "circ230-10-34",
+    "citation": "31 CFR §10.34 (Treasury Department Circular No. 230)",
+    "title": "Standards with respect to tax returns; advising clients on potential penalties",
+    "type": "regulation_final",
+    "source_id": "irs-pcir230",
+    "locator": "31 CFR §10.34(a)(1), (c)",
+    "url": "https://www.irs.gov/pub/irs-pdf/pcir230.pdf",
+    "excerpts": [
+      "A practitioner may not willfully, recklessly, or through gross incompetence",
+      "Sign a tax return or claim for refund that the practitioner knows or reasonably should know contains a position that",
+      "Lacks a reasonable basis;",
+      "Is an unreasonable position as described in section 6694(a)(2) of the Internal Revenue Code",
+      "A practitioner must inform a client of any penalties that are reasonably likely to apply to the client with respect to",
+      "The practitioner also must inform the client of any opportunity to avoid any such penalties by disclosure, if relevant, and of the requirements for adequate disclosure."
+    ],
+    "notes": "Circular 230 (Rev. 6-2014), the IRS publication of 31 CFR Part 10.",
+    "verification": "verified"
+  },
+  {
+    "id": "irc-6694-a-2",
+    "citation": "IRC §6694(a)(2)",
+    "title": "Understatement due to unreasonable positions: unreasonable position",
+    "type": "statute",
+    "source_id": "usc-26-6694-2023",
+    "locator": "26 U.S.C. §6694(a)(2)",
+    "url": "https://www.govinfo.gov/link/uscode/26/6694?link-type=pdf&year=2023",
+    "excerpts": [
+      "unless there is or was substantial authority for the position.",
+      "If the position was disclosed as provided in section 6662(d)(2)(B)(ii)(I) and is not a position to which subparagraph (C) applies, the position is described in this paragraph unless there is a reasonable basis for the position.",
+      "If the position is with respect to a tax shelter (as defined in section 6662(d)(2)(C)(ii)) or a reportable transaction to which section 6662A applies, the position is described in this paragraph unless it is reasonable to believe that the position would more likely than not be sustained on its merits."
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo).",
+    "verification": "verified"
+  },
+  {
+    "id": "irc-6662-d-2-b",
+    "citation": "IRC §6662(d)(2)(B)-(C)",
+    "title": "Substantial understatement: reduction for substantial authority or adequate disclosure; tax shelters",
+    "type": "statute",
+    "source_id": "usc-26-6662-2023",
+    "locator": "26 U.S.C. §6662(d)(2)(B), (C)(i)",
+    "url": "https://www.govinfo.gov/link/uscode/26/6662?link-type=pdf&year=2023",
+    "excerpts": [
+      "the tax treatment of any item by the taxpayer if there is or was substantial authority for such treatment, or",
+      "the relevant facts affecting the item",
+      "there is a reasonable basis for the tax treatment of such item by the taxpayer.",
+      "Subparagraph (B) shall not apply to any item attributable to a tax shelter."
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo).",
+    "verification": "verified"
+  },
+  {
+    "id": "i8275",
+    "citation": "Instructions for Form 8275 (Rev. October 2024)",
+    "title": "Disclosure Statement: purpose of form and Form 8275-R",
+    "type": "form_instructions",
+    "source_id": "irs-i8275",
+    "locator": "Purpose of Form; Who Should File",
+    "url": "https://www.irs.gov/pub/irs-pdf/i8275.pdf",
+    "excerpts": [
+      "Form 8275 is used by taxpayers and tax return preparers to disclose items or positions, except those taken contrary to a regulation, that are not otherwise adequately disclosed on a tax return to avoid certain penalties.",
+      "If you are disclosing a position taken contrary to a regulation, use Form 8275-R, Regulation Disclosure Statement, instead of Form 8275."
+    ],
+    "verification": "verified"
   }
 ]

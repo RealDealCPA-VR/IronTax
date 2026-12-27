@@ -99,6 +99,7 @@ class Policy:
     when: Compiled
     action: str  # "require_review" | "block"
     reason: str
+    authorities: list[str] = field(default_factory=list)
 
 
 def load_policies(policy_dir: Path) -> list[Policy]:
@@ -107,7 +108,7 @@ def load_policies(policy_dir: Path) -> list[Policy]:
         for p in json.loads(path.read_text(encoding="utf-8")).get("policies", []):
             if p["action"] not in ("require_review", "block"):
                 raise ValueError(f"policy {p['id']}: action must be require_review or block")
-            out.append(Policy(p["id"], compile_expr(p["when"]), p["action"], p["reason"]))
+            out.append(Policy(p["id"], compile_expr(p["when"]), p["action"], p["reason"], list(p.get("authorities", []))))
     return out
 
 
@@ -122,7 +123,8 @@ def apply_policies(policies: list[Policy], summary: dict[str, Any]) -> list[dict
             return summary[n]
         try:
             if p.when.evaluate(resolve):
-                out.append({"policy": p.id, "action": p.action, "reason": p.reason})
+                out.append({"policy": p.id, "action": p.action, "reason": p.reason,
+                            **({"authorities": p.authorities} if p.authorities else {})})
         except (Missing, ExprError) as exc:
             out.append({"policy": p.id, "action": "require_review",
                         "reason": f"policy could not be evaluated ({exc}); review required"})

@@ -5584,5 +5584,53 @@
   "text_sha256": "9c0b04c3f9460e4c967b8aebc69186654e0664aaa8ea161efd0b73e4ad82efe9",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "irs-pcir230",
+  "title": "Treasury Department Circular No. 230 (Rev. 6-2014)",
+  "url": "https://www.irs.gov/pub/irs-pdf/pcir230.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "474f23e28bbbef0bd9ed8b18412f45daba16c5a8f8ca0911c6c67590e76a0215",
+  "original_bytes": 479501,
+  "file": "irs-pcir230.txt",
+  "text_sha256": "da1b314a8c4060dfe354bbae8a7f07d7f24624b71ca54ba2279f2f9f0df90d83",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8275",
+  "title": "Instructions for Form 8275 (Rev. October 2024)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i8275.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "a7b4d8b93922ad83f3fb9c65f05637b0a8e1eeb4dcbe36149aeb549694a0f785",
+  "original_bytes": 150903,
+  "file": "irs-i8275.txt",
+  "text_sha256": "9067486098537436440426aae5f5dd1c370f4f2b5fc3ad8615b95f338bb06847",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "usc-26-6694-2023",
+  "title": "26 U.S.C. 6694 (2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/6694?link-type=pdf&year=2023",
+  "retrieved": "2026-12-27",
+  "original_sha256": "d10f7e3afa1ac0012474d340f8fd6f0e517655a307a10f68ecc35467658ff933",
+  "original_bytes": 141628,
+  "file": "usc-26-6694-2023.txt",
+  "text_sha256": "065f9dc0cbed662b231ee3cff90b2c1aa2a0cae73421c9acb80170960dcf9d18",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "usc-26-6662-2023",
+  "title": "26 U.S.C. 6662 (2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/6662?link-type=pdf&year=2023",
+  "retrieved": "2026-12-27",
+  "original_sha256": "8f46c46b059c26270b418d080c58461be911785c7f48bec68484311fd4adbf7e",
+  "original_bytes": 157552,
+  "file": "usc-26-6662-2023.txt",
+  "text_sha256": "3e0e1ba1898e407e55b8adae43d0598c5e71d4d90a7b68cd93ff888ede8ef59f",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

@@ -33,9 +33,9 @@ can't do something, it says so. It does not guess.
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
 | Benchmark cases (expected values from outside the engine) | **416 / 416**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **770 / 770**, 0 unverified |
-| Official source snapshots, hash-checked | **458** |
-| Tests | **1,412** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Authority excerpts verified against stored sources | **774 / 774**, 0 unverified |
+| Official source snapshots, hash-checked | **462** |
+| Tests | **1,423** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -248,6 +248,11 @@ behind the design choices is in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 The most serious problem decides the class. Firm policies (`knowledge/policies/`) decide what blocks
 release and what needs review. A client's acknowledgment is recorded, but it never upgrades a class.
+
+List the return's `positions` with the level of authority you found for each, and the default policies apply
+Circular 230 section 10.34 and section 6694(a)(2). A position without a reasonable basis, or an unreasonable one,
+blocks release. A disclosed position sends the Form 8275 or 8275-R attachment to review, and so does missing
+penalty advice to the client.
 
 ## The chain of trust
 

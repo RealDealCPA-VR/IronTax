@@ -100,6 +100,14 @@ Global acceptance rules (apply to every task):
 - [x] 6.3 Firm policies as data (`knowledge/policies/`): conditions that require reviewer approval or block release
 - [x] 6.4 Client decision log: informed decisions recorded with what was disclosed; never changes a classification
 - [ ] 6.5 Circular 230 / AICPA SSTS checklist encoded as policies (reasonable basis, substantial authority, disclosure on Form 8275)
+  (Part 1 done 2026-12-27: the Circular 230 checklist. A case lists its `positions`, each with the preparer's level of
+  authority (none, reasonable basis, substantial authority, more likely than not), whether it is disclosed, contrary to a
+  regulation, a tax shelter or reportable transaction, and whether the client was informed of penalties.
+  `irontax.positions` applies Circular 230 section 10.34(a) and (c), section 6694(a)(2), section 6662(d)(2)(B)-(C) and
+  the Form 8275 instructions. Four firm policies with their authorities: block a position without a reasonable basis,
+  block an unreasonable position, review the Form 8275 or 8275-R attachment, and review the penalty advice. Open: the
+  AICPA SSTS (sections 1.1 and 2.1 since 1/1/2024) is not stored; its text is behind AICPA's download pages, and no
+  figure or quote can come from memory (CLAUDE.md rule 1).)
 - [x] 6.6 Reviewer sign-off workflow (who approved what, when) stored with the work product
 
 ## Phase 7 — Interfaces
@@ -947,6 +955,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Circular 230 position checklist, 6.5 part 1):** positions, four policies, four authority records.
+  Gate: 1,423 tests, bench 416/416 (90 source-proven, 326 hand-worked), 166 rules, 774 authorities, 462 snapshots.
 - **2026-12-27 (`irontax knowledge mine`, 11.4):** recurring research questions proposed as draft-rule skeletons.
   Gate: 1,412 tests, bench 416/416 (90 source-proven, 326 hand-worked), 166 rules, 770 authorities, 458 snapshots.
 - **2026-12-27 (`irontax research`, 10.6):** passage search over the stored sources; optional synthesis with every quote verified.

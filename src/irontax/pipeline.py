@@ -23,6 +23,7 @@ from typing import Any
 
 from . import __version__, form4562, form5452, form4797, form6252, form8824, form8863, form8949, schedule_k1, schedule_k1s
 from .compliance import (LABELS, Conclusion, apply_policies, classify, record_client_decisions, worst)
+from .positions import assess as assess_positions
 from .engine import Evaluation, Fact, Result
 from .issues import alternatives_for, find_conflicts, spot_issues
 from .knowledge import KnowledgeBase, load_knowledge
@@ -58,6 +59,7 @@ class WorkProduct:
     schedule_k1: dict = field(default_factory=dict)
     schedule_e: dict = field(default_factory=dict)
     form_5452: dict = field(default_factory=dict)
+    positions: list = field(default_factory=list)
     schedule_c_line3: list = field(default_factory=list)
     owner_k1s: list = field(default_factory=list)
     gift_schedule: dict = field(default_factory=dict)
@@ -84,6 +86,7 @@ class WorkProduct:
             "facts": self.facts, "client_decisions": self.client_decisions,
             "reviewer_questions": self.reviewer_questions, "calculation": self.calculation,
             "stages": self.stages, "inference": self.inference,
+            **({"positions": self.positions} if self.positions else {}),
             **({"form_8949": to_jsonable(self.form_8949)} if self.form_8949 else {}),
             **({"form_8863": to_jsonable(self.form_8863)} if self.form_8863 else {}),
             **({"schedule_k1": to_jsonable(self.schedule_k1)} if self.schedule_k1 else {}),
@@ -367,6 +370,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     counts = {c: sum(1 for x in conclusions if x.classification == c) for c in LABELS}
     summary = {f"{c}_count": n for c, n in counts.items()}
     summary.update({"model_facts": len(model_facts)})
+    position_rows, position_counts = assess_positions(case.get("positions"))
+    summary.update(position_counts)
     # The firm policies name the Form 1040 amounts; another return gives its own lines under those names.
     names = {"1040": ("refund", "amount_owed", "total_tax"),
              "1120": ("corp_overpayment", "corp_amount_owed", "corp_line31"),
@@ -423,6 +428,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         calculation=result.to_dict(), alternatives=alternatives, challenges=challenges, validation=validation,
         conclusions=conclusions, classification=overall, escalations=escalations, policy_actions=policy_actions,
         client_decisions=record_client_decisions(case.get("client_decisions")), unsupported=unsupported,
+        positions=position_rows,
         reviewer_questions=reviewer_questions, stages=stages,
         inference=assistant.stats() if assistant is not None else {"calls": 0, "cached": 0, "model": None},
         form_8949={"boxes": prepared["boxes"], "rows": prepared["rows"]} if prepared else {},
@@ -1051,6 +1057,11 @@ def render_markdown(wp: WorkProduct) -> str:
     for a in wp.authorities:
         lines.append(f"- {a['citation']} — {a['title']} ({a['type']}, "
                      f"{'binding' if a['binding'] else 'interpretive'}, {a['verification']})")
+    if wp.positions:
+        lines += ["", "## Tax return positions (Circular 230 section 10.34, section 6694(a)(2), Form 8275)", "",
+                  "| Position | Authority | Disclosed | Findings |", "|---|---|---|---|"]
+        lines += [f"| {p['description']} | {p['authority'].replace('_', ' ')} | {p['form'] or 'no'} | "
+                  f"{'; '.join(p['findings']) or 'meets the standards'} |" for p in wp.positions]
     if wp.client_decisions:
         lines += ["", "## Client decisions (documentation only)", ""]
         lines += [f"- {d['decision']} — disclosed: {', '.join(d['disclosed']) or 'nothing recorded'}" for d in wp.client_decisions]

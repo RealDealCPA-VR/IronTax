@@ -5,6 +5,10 @@
     {"id": "review-conditional", "when": "conditional_count > 0", "action": "require_review", "reason": "Conditional conclusions require a preparer to confirm the stated conditions with the client."},
     {"id": "review-large-refund", "when": "refund > 10000", "action": "require_review", "reason": "Refunds over $10,000 require reviewer approval."},
     {"id": "review-large-balance-due", "when": "amount_owed > 25000", "action": "require_review", "reason": "Balances due over $25,000 require reviewer approval and an estimated-tax discussion."},
-    {"id": "review-model-derived-facts", "when": "model_facts > 0", "action": "require_review", "reason": "Facts extracted by a language model must be confirmed against source documents."}
+    {"id": "review-model-derived-facts", "when": "model_facts > 0", "action": "require_review", "reason": "Facts extracted by a language model must be confirmed against source documents."},
+    {"id": "circ230-no-reasonable-basis", "when": "positions_without_reasonable_basis > 0", "action": "block", "reason": "Circular 230 section 10.34(a): a practitioner may not sign a return containing a position that lacks a reasonable basis.", "authorities": ["circ230-10-34"]},
+    {"id": "circ230-unreasonable-position", "when": "positions_unreasonable > 0", "action": "block", "reason": "Circular 230 section 10.34(a) and section 6694(a)(2): a position is unreasonable without substantial authority, or, if disclosed, without a reasonable basis; a tax shelter or reportable transaction position needs more-likely-than-not support.", "authorities": ["circ230-10-34", "irc-6694-a-2", "irc-6662-d-2-b"]},
+    {"id": "disclose-on-form-8275", "when": "positions_to_disclose > 0", "action": "require_review", "reason": "A disclosed position must be attached on Form 8275, or Form 8275-R for a position contrary to a regulation: confirm the statement is complete and attached.", "authorities": ["i8275", "irc-6662-d-2-b"]},
+    {"id": "circ230-penalty-advice", "when": "positions_penalty_advice_missing > 0", "action": "require_review", "reason": "Circular 230 section 10.34(c): inform the client of any penalty reasonably likely to apply to a position and of any opportunity to avoid it by disclosure.", "authorities": ["circ230-10-34"]}
   ]
 }

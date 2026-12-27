@@ -118,7 +118,9 @@ def test_classify_order():
 
 def test_policies(kb):
     acts = apply_policies(kb.policies, {"unsupported_count": 0, "uncertain_count": 0, "conditional_count": 0,
-                                        "established_count": 3, "model_facts": 0, "refund": 20000, "amount_owed": 0})
+                                        "established_count": 3, "model_facts": 0, "refund": 20000, "amount_owed": 0,
+                                        "positions_without_reasonable_basis": 0, "positions_unreasonable": 0,
+                                        "positions_to_disclose": 0, "positions_penalty_advice_missing": 0})
     assert [a["policy"] for a in acts] == ["review-large-refund"]
     # a policy that cannot be evaluated becomes a review requirement, never a silent pass
     acts = apply_policies(kb.policies, {"unsupported_count": 0, "uncertain_count": 0, "conditional_count": 0,
