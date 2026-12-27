@@ -1,0 +1,378 @@
+[
+  {
+    "id": "fed.ind.form_172",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Net operating loss for the year (Form 172, Part I)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f172-2024",
+      "f172-2025",
+      "f172-2026",
+      "i172-2024",
+      "i172-2025",
+      "i172-2026"
+    ],
+    "forms": [
+      "Form 172 Part I"
+    ],
+    "notes": "Figured only when Form 172 line 1 (AGI less the standard or itemized deduction) is below zero; only then are the business and nonbusiness amounts asked for. Line 16 is the Schedule D line 16 loss, so Schedule D must be figured from its lines (or Form 8949 sales) when Form 1040 line 7 is a loss. Carrybacks (farming losses) and NOLs from years before 2018 are reported by guard fed.ind.guard.nol_other.",
+    "inputs": {
+      "f172_nonbusiness_capital_losses": {
+        "type": "money",
+        "description": "Form 172 line 2: nonbusiness capital losses before limitation, as a positive number"
+      },
+      "f172_nonbusiness_capital_gains": {
+        "type": "money",
+        "description": "Form 172 line 3: nonbusiness capital gains (without regard to any section 1202 exclusion)"
+      },
+      "f172_nonbusiness_deductions": {
+        "type": "money",
+        "description": "Form 172 line 6: nonbusiness deductions (the standard deduction or most itemized deductions, IRA, HSA and self-employed retirement plan deductions, alimony paid), as a positive number"
+      },
+      "f172_nonbusiness_income": {
+        "type": "money",
+        "description": "Form 172 line 7: nonbusiness income other than capital gains (interest, dividends, pensions, IRA distributions, annuities, taxable social security)"
+      },
+      "f172_business_capital_losses": {
+        "type": "money",
+        "description": "Form 172 line 11: business capital losses before limitation, as a positive number"
+      },
+      "f172_business_capital_gains": {
+        "type": "money",
+        "description": "Form 172 line 12: business capital gains (without regard to any section 1202 exclusion)"
+      },
+      "f172_section_1202_exclusion": {
+        "type": "money",
+        "description": "Form 172 line 17: gain excluded under section 1202 on qualified small business stock",
+        "default": 0,
+        "assumption": "No section 1202 exclusion"
+      }
+    },
+    "params": {
+      "f172_loss_limit": {
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "mfs": 1500,
+            "other": 3000
+          },
+          "2025": {
+            "mfs": 1500,
+            "other": 3000
+          },
+          "2026": {
+            "mfs": 1500,
+            "other": 3000
+          }
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "f172_line1",
+        "expr": "agi - deduction",
+        "line": "Form 172 line 1",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "f172_line4",
+        "expr": "max(0, f172_nonbusiness_capital_losses - f172_nonbusiness_capital_gains)",
+        "line": "Form 172 lines 2-4",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "f172_line5",
+        "expr": "max(0, f172_nonbusiness_capital_gains - f172_nonbusiness_capital_losses)",
+        "line": "Form 172 line 5",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "f172_line8",
+        "expr": "f172_line5 + f172_nonbusiness_income",
+        "line": "Form 172 lines 7-8",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "f172_line9",
+        "expr": "max(0, f172_nonbusiness_deductions - f172_line8)",
+        "line": "Form 172 lines 6 and 9",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026",
+          "i172-2024",
+          "i172-2025",
+          "i172-2026"
+        ]
+      },
+      {
+        "name": "f172_line10",
+        "expr": "min(max(0, f172_line8 - f172_nonbusiness_deductions), f172_line5)",
+        "line": "Form 172 line 10",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "f172_line14",
+        "expr": "max(0, f172_business_capital_losses - (f172_line10 + f172_business_capital_gains))",
+        "line": "Form 172 lines 11-14",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "f172_line15",
+        "expr": "f172_line4 + f172_line14",
+        "line": "Form 172 line 15",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "f172_line16",
+        "expr": "max(0, -schedule_d_line16) if schedule_d_from_lines else (unsupported('Form 172 line 16 needs the Schedule D line 16 loss: state the Schedule D lines (or the Form 8949 sales), not only Form 1040 line 7') if capital_gain_line7 < 0 else 0)",
+        "line": "Form 172 line 16",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "f172_line18",
+        "expr": "max(0, f172_line16 - f172_section_1202_exclusion)",
+        "line": "Form 172 lines 17-18",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "f172_line19",
+        "expr": "min(f172_line16, f172_loss_limit['mfs'] if filing_status == 'mfs' else f172_loss_limit['other'])",
+        "line": "Form 172 line 19",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "f172_line20",
+        "expr": "max(0, f172_line18 - f172_line19)",
+        "line": "Form 172 line 20",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "f172_line21",
+        "expr": "max(0, f172_line19 - f172_line18)",
+        "line": "Form 172 line 21",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "f172_line22",
+        "expr": "max(0, f172_line15 - f172_line20)",
+        "line": "Form 172 line 22",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "f172_line24",
+        "expr": "f172_line1 + f172_line9 + f172_section_1202_exclusion + f172_line21 + f172_line22 + nol_deduction",
+        "line": "Form 172 lines 23-24",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "nol_generated",
+        "expr": "0 if f172_line1 >= 0 else max(0, -f172_line24)",
+        "line": "Form 172 line 24: the NOL, as a positive amount (zero when there is none)",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "f172_line1",
+      "nol_generated"
+    ]
+  },
+  {
+    "id": "fed.ind.nol_deduction",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Net operating loss deduction and the NOL carried to the next year (Schedule 1 line 8a)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "irc-172-a",
+      "irc-172-b-2",
+      "i172-2024",
+      "i172-2025",
+      "i172-2026",
+      "f1040s1-2024-8a",
+      "f1040s1-2025-8a",
+      "f1040s1-2026-8a"
+    ],
+    "forms": [
+      "Schedule 1 line 8a",
+      "Form 172"
+    ],
+    "notes": "The deduction is the NOL carried to the year from tax years after 2017, at most 80% of taxable income figured without the NOL and QBI deductions; IronTax figures that taxable income in a first pass.",
+    "inputs": {
+      "nol_carryover": {
+        "type": "money",
+        "description": "NOL carried to this year from tax years beginning after 2017 (the total of the Form 172 carryovers, not yet used)",
+        "default": 0,
+        "assumption": "No net operating loss carryover"
+      },
+      "nol_taxable_income_without_nol": {
+        "type": "money",
+        "description": "Taxable income figured without the NOL and QBI deductions (Form 1040 line 15 before the zero floor, plus the QBI deduction), figured by IronTax in a first pass"
+      }
+    },
+    "steps": [
+      {
+        "name": "nol_deduction",
+        "expr": "0 if nol_carryover <= 0 else min(nol_carryover, round_cents(0.80 * max(0, nol_taxable_income_without_nol)))",
+        "line": "Schedule 1 line 8a (entered as a negative amount)",
+        "authority": [
+          "irc-172-a",
+          "i172-2024",
+          "i172-2025",
+          "i172-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "nol_deduction"
+    ]
+  },
+  {
+    "id": "fed.ind.nol_carryover",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "NOL carried to the next year",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "irc-172-b-2",
+      "i172-2024",
+      "i172-2025",
+      "i172-2026"
+    ],
+    "forms": [
+      "Form 172"
+    ],
+    "notes": "The carryover less the deduction, plus this year's NOL. §172(b)(2) absorbs a carryover by modified taxable income less 20% of the 80% limit base, which equals the deduction when the year has no capital loss deduction and no section 1202 exclusion; otherwise the carryover out is refused by name (TODO 13.20).",
+    "steps": [
+      {
+        "name": "nol_carryover_next_year",
+        "expr": "(0 if nol_carryover <= nol_deduction else (unsupported('The NOL carried to the next year with a capital loss deduction or a section 1202 exclusion this year needs Form 172 Part II modified taxable income, which is not implemented (TODO 13.20)') if capital_gain_line7 < 0 or f172_section_1202_exclusion > 0 else nol_carryover - nol_deduction)) + nol_generated",
+        "line": "NOL carried to the next year",
+        "authority": [
+          "irc-172-b-2",
+          "i172-2024",
+          "i172-2025",
+          "i172-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "nol_carryover_next_year"
+    ]
+  },
+  {
+    "id": "fed.ind.guard.nol_other",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Net operating losses IronTax does not figure",
+    "authorities": [
+      "irc-172-a",
+      "irc-172-b-2",
+      "i172-2024",
+      "i172-2025",
+      "i172-2026"
+    ],
+    "inputs": {
+      "nol_other_situation": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No NOL from a year before 2018, no carryback, and no farming loss carried back",
+        "description": "An NOL arising in a tax year before 2018 carried to this year, a farming loss carried back two years, or an NOL of this year carried back"
+      }
+    },
+    "condition": "nol_other_situation",
+    "provision": "Pre-2018 NOLs (20-year carryforward, modified taxable income) and NOL carrybacks (Form 172 Part II, Form 1045)",
+    "message": "NOLs from tax years before 2018 and NOL carrybacks are not figured.",
+    "todo": "13.20",
+    "affects": [
+      "nol_deduction",
+      "nol_carryover_next_year"
+    ]
+  }
+]

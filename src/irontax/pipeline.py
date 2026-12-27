@@ -152,6 +152,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     if partners.get("passive"):
         _form_8582(partners, year, kb, facts)
     distributions = _form_5452(case, year, kb, facts) if case.get("distributions") else {}
+    _nol_first_pass(year, kb, facts)
     stages.append({"stage": "facts", "detail": f"{len(facts)} facts ({len(model_facts)} model-proposed)"
                    + (f"; Form 8949 from {len(prepared['rows'])} sales" if prepared else "")
                    + (f"; Form 8863 Part III for {len(students['rows'])} students" if students else "")
@@ -514,7 +515,9 @@ def _k1_carryforwards(partners: dict) -> dict:
                              "at_risk_carryforward": r["at_risk_carryforward"]} for r in partners["rows"]]}
     if partners.get("s_corporations"):
         out["s_corporations"] = [{"corporation": r["corporation"], "ending_stock_basis": r["ending_stock_basis"],
-                                  "ending_debt_basis": r["ending_debt_basis"], "suspended_by_basis": r["suspended"]}
+                                  "ending_debt_basis": r["ending_debt_basis"],
+                                  "ending_loan_balance": r["form_7203"]["line18"] - r["form_7203"]["line19"],
+                                  "suspended_by_basis": r["suspended"]}
                                  for r in partners["s_corporations"]]
     if partners.get("form_8582"):
         f = partners["form_8582"]
@@ -543,6 +546,22 @@ def _form_8582(partners: dict, year: int, kb: KnowledgeBase, facts: dict) -> Non
             facts[name] = Fact(Decimal(str(stated)) + value, "computed", f"stated {stated} plus {value} from the {ref}")
         else:
             facts[name] = Fact(value, "computed", f"{ref}: line {'10' if name.endswith('income') else '11'}")
+
+
+def _nol_first_pass(year: int, kb: KnowledgeBase, facts: dict) -> None:
+    """With an NOL carryover, figure taxable income without the NOL and QBI deductions (§172(a)(2)(B)(ii)(I)) in a
+    first pass, so rule fed.ind.nol_deduction can apply the 80% limit. Runs after every other fact-building pass."""
+    if "nol_carryover" not in facts or "nol_taxable_income_without_nol" in facts:
+        return
+    if Decimal(str(facts["nol_carryover"].value)) <= 0:
+        return
+    trial = {**facts, "nol_deduction": Fact(Decimal(0), "computed", "first pass without the NOL deduction")}
+    v = Evaluation(kb.registry, year, trial).run(["taxable_income_before_floor", "qbi_deduction_line"], guards=False).values
+    if "taxable_income_before_floor" not in v or "qbi_deduction_line" not in v:
+        return   # the work product names what is missing
+    value = max(Decimal(0), Decimal(str(v["taxable_income_before_floor"])) + Decimal(str(v["qbi_deduction_line"])))
+    facts["nol_taxable_income_without_nol"] = Fact(value, "computed", "IRC §172(a)(2)(B)(ii)(I): taxable income "
+                                                   "figured without the NOL and QBI deductions (first pass)")
 
 
 def _form_5452(case: dict, year: int, kb: KnowledgeBase, facts: dict) -> dict:

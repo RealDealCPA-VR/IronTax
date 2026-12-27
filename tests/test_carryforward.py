@@ -1,0 +1,153 @@
+"""Net operating losses (Form 172, Schedule 1 line 8a) and carrying one year's results into the next."""
+import json
+from decimal import Decimal as D
+
+import pytest
+
+from irontax import carryforward
+from irontax.cli import main
+from irontax.knowledge import load_knowledge
+from irontax.pipeline import resolve
+
+
+@pytest.fixture(scope="module")
+def kb():
+    return load_knowledge()
+
+
+F172 = {"f172_nonbusiness_capital_losses": 0, "f172_nonbusiness_capital_gains": 0, "f172_nonbusiness_deductions": 15750,
+        "f172_nonbusiness_income": 2000, "f172_business_capital_losses": 0, "f172_business_capital_gains": 0}
+
+
+def loss_year(**extra):
+    return {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 10000, "taxable_interest": 2000,
+                                        "schedule_c_net_profit": -80000, **F172, **extra}}
+
+
+def values(wp, *names):
+    v = wp.calculation["values"]
+    return tuple(v.get(n) for n in names)
+
+
+def test_the_years_nol(kb):
+    wp = resolve(loss_year(), kb)
+    # Line 1: -68,000 - 15,750 = -83,750; line 9: 15,750 - 2,000 = 13,750; NOL 70,000 (the business loss less wages).
+    assert values(wp, "nol_generated", "nol_carryover_next_year", "taxable_income") == (70000, 70000, 0)
+    assert "fed.ind.net_operating_loss" in [i["id"] for i in wp.issues]
+
+
+def test_a_loss_year_asks_for_the_business_and_nonbusiness_amounts(kb):
+    case = loss_year()
+    for k in F172:
+        case["facts"].pop(k)
+    wp = resolve(case, kb)
+    assert set(wp.calculation["missing_facts"]) == set(F172)
+
+
+def test_no_loss_asks_for_nothing(kb):
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 50000}}, kb)
+    assert not any(m.startswith("f172_") for m in wp.calculation["missing_facts"])
+    assert "fed.ind.net_operating_loss" not in [i["id"] for i in wp.issues]
+
+
+def test_capital_losses_in_the_nol(kb):
+    case = loss_year(schedule_d_short_term_transactions=-9000, schedule_d_long_term_transactions=-1000,
+                     f172_nonbusiness_capital_losses=10000)
+    wp = resolve(case, kb)
+    # Line 22 = 10,000 - 7,000 adds back the $3,000 capital loss deduction: the NOL is still 70,000.
+    assert values(wp, "capital_gain_line7", "nol_generated") == (-3000, 70000)
+
+
+def test_nol_deduction_with_the_80_percent_limit(kb):
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000, "nol_carryover": 70000,
+                                              "amt_atnold": 67400}}, kb)
+    # 100,000 - 15,750 = 84,250; 80% = 67,400.
+    assert values(wp, "nol_deduction", "nol_carryover_next_year", "agi", "taxable_income") == (67400, 2600, 32600, 16850)
+
+
+def test_nol_fully_used_and_no_atnold_needed_below_the_exemption(kb):
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 30000, "nol_carryover": 5000}}, kb)
+    assert values(wp, "nol_deduction", "nol_carryover_next_year", "agi") == (5000, 0, 25000)
+    assert wp.calculation["missing_facts"] == []
+
+
+def test_atnold_asked_when_the_amt_could_apply(kb):
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000, "nol_carryover": 70000}}, kb)
+    assert wp.calculation["missing_facts"] == ["amt_atnold"]
+
+
+def test_carryover_out_refused_with_a_capital_loss_deduction(kb):
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000, "nol_carryover": 90000,
+                                              "amt_atnold": 0, "schedule_d_short_term_transactions": -5000}}, kb)
+    assert "nol_carryover_next_year" in wp.calculation["abstained"]
+    assert "TODO 13.20" in str(wp.calculation["abstained"]["nol_carryover_next_year"])
+
+
+def test_pre2018_nols_and_carrybacks_are_guarded(kb):
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 50000,
+                                              "nol_other_situation": True}}, kb)
+    assert "fed.ind.guard.nol_other" in [g["rule"] for g in wp.calculation["guards_fired"]]
+
+
+def test_roll_forward_an_individual(kb):
+    case = loss_year(schedule_d_short_term_transactions=-9000, schedule_d_long_term_transactions=-1000,
+                     f172_nonbusiness_capital_losses=10000)
+    case["partnership_k1s"] = [{"partnership": "Alpha LP", "box1": -30000, "beginning_basis": 10000,
+                                "material_participation": False, "trading_business": False, "all_at_risk": True}]
+    r = carryforward.roll_forward(case, kb)
+    ny = r["next_year"]
+    # Taxable income is below zero, so the Capital Loss Carryover Worksheet carries the whole loss.
+    assert ny["tax_year"] == 2026
+    assert ny["facts"] == {"schedule_d_line6": D("9000.00"), "schedule_d_line14": D("1000.00"),
+                           "qbi_loss_carryforward": D("80000.00"), "nol_carryover": D("70000.00")}
+    assert ny["partnership_k1s"] == [{"partnership": "Alpha LP", "beginning_basis": 0,
+                                      "prior_suspended": {"ordinary": 20000}, "prior_passive": {"ordinary": 10000}}]
+    assert r["not_figured"] == [] and any("TODO 13.21" in x for x in r["review"])
+
+
+def test_the_rolled_case_runs_next_year(kb):
+    r = carryforward.roll_forward(loss_year(), kb)
+    nxt = r["next_year"]
+    nxt["facts"].update(filing_status="single", wages=100000, amt_atnold=0)
+    wp = resolve(nxt, kb)
+    # 2026: 100,000 - the 16,100 standard deduction = 83,900; 80% = 67,120.
+    assert values(wp, "nol_deduction", "nol_carryover_next_year") == (67120, 2880)
+
+
+def test_roll_forward_a_corporation(kb):
+    case = {"tax_year": 2025, "return": "1120", "facts": {"corp_gross_receipts": 100000, "corp_deductions": 50000,
+                                                          "corp_nol_carryover_pre2018": 10000,
+                                                          "corp_nol_carryover_post2017": 60000,
+                                                          "corp_ep_federal_income_tax": 0}}
+    r = carryforward.roll_forward(case, kb)
+    # 50,000: pre-2018 10,000 first, then 80% of 40,000 = 32,000 of the post-2017 NOL.
+    assert r["next_year"] == {"tax_year": 2026, "return": "1120", "facts": {"corp_nol_carryover_post2017": D("28000.00")}}
+    case["facts"]["corp_gross_receipts"] = 40000
+    r = carryforward.roll_forward(case, kb)
+    assert r["next_year"]["facts"] == {"corp_nol_carryover_pre2018": D("10000.00"),
+                                       "corp_nol_carryover_post2017": D("70000.00")}
+
+
+def test_unfigured_carryover_is_listed(kb):
+    r = carryforward.roll_forward({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000,
+                                                               "nol_carryover": 90000, "amt_atnold": 0,
+                                                               "schedule_d_short_term_transactions": -5000}}, kb)
+    assert [n["carryover"] for n in r["not_figured"]] == ["nol_carryover_next_year"]
+    assert "TODO 13.20" in r["not_figured"][0]["reason"]
+    assert r["next_year"]["facts"]["schedule_d_line6"] == D("2000.00")
+
+
+def test_cli_rollforward(tmp_path, capsys):
+    path, out = tmp_path / "case.json", tmp_path / "next.json"
+    path.write_text(json.dumps(loss_year()), encoding="utf-8")
+    code = main(["rollforward", str(path), "--out", str(out)])
+    assert code == 0 and "nol_carryover" in capsys.readouterr().out
+    assert json.loads(out.read_text(encoding="utf-8"))["facts"]["nol_carryover"] == 70000
+
+
+def test_roll_forward_disallowed_section_179(kb):
+    # Line 10 carryover 5,000 against 1,000 of business income and 2,000 of wages: 3,000 allowed, 2,000 carried.
+    r = carryforward.roll_forward({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 2000,
+                                                               "f4562_line10": 5000, "f4562_business_income": 1000,
+                                                               "schedule_c_net_profit": 1000}}, kb)
+    assert r["next_year"]["facts"].get("f4562_line10") == D("2000.00")

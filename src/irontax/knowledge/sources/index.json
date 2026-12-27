@@ -3331,5 +3331,41 @@
   "text_sha256": "5ddae12ede991e1937f4208e182dbbf990a4b05d250c4207261e06c0c4e4af85",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f172-current",
+  "title": "Form 172 (Rev. December 2024), Net Operating Losses (NOLs) for Individuals, Estates, and Trusts",
+  "url": "https://www.irs.gov/pub/irs-pdf/f172.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "5e11c7acd788ce5681cd921a4bc75b5368b4e2385f79eaf62f7be278db13e749",
+  "original_bytes": 116608,
+  "file": "irs-f172-current.txt",
+  "text_sha256": "e2f5752dca95ad77054d764b12964c793b28bd6bdcb455d3a9b25441f2c3e7a7",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i172-current",
+  "title": "Instructions for Form 172 (Rev. December 2024), Net Operating Losses (NOLs) for Individuals, Estates, and Trusts",
+  "url": "https://www.irs.gov/pub/irs-pdf/i172.pdf",
+  "retrieved": "2026-12-26",
+  "original_sha256": "15977bb641b55d9ca8acb81b1da10e04371f10acf15ec9fb09bce829bd1a5c77",
+  "original_bytes": 205786,
+  "file": "irs-i172-current.txt",
+  "text_sha256": "956f5c85d098997445258b2cd40f3c15a9617f3c6409df1926c087892ae10404",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "usc-26-172-2023",
+  "title": "26 U.S.C. § 172 (U.S. Code, 2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/172?link-type=pdf&year=2023",
+  "retrieved": "2026-12-26",
+  "original_sha256": "fa33077333f6e4f312deb34b01b502be29ee50ca82eb3ecb08d5d962bca8e07b",
+  "original_bytes": 199531,
+  "file": "usc-26-172-2023.txt",
+  "text_sha256": "8c74a9944dc5e010f5ad1c0ccf59b0657be769e4ae6469f8ab81d401f8893a9c",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

@@ -1,0 +1,163 @@
+"""Carry one year's results into the next year's facts.
+
+``roll_forward(case)`` resolves a return and lists what next year's return needs from it: each carryover the rules
+figured (capital losses, charitable contributions, the QBI and REIT/PTP losses, net operating losses, disallowed
+section 179) under the input
+name next year's rule reads, and each K-1's ending basis and suspended losses (basis, at risk, passive) under the keys
+next year's K-1 takes. A carryover the rules could not figure is listed with what it needs, never dropped.
+"""
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import Any
+
+from .engine import Evaluation, Fact
+from .knowledge import KnowledgeBase, load_knowledge
+from .money import to_jsonable
+
+CENT = Decimal("0.01")
+
+# (this year's output, next year's input) by return.
+CARRY = {
+    "1040": [("short_term_loss_carryover_next_year", "schedule_d_line6"),
+             ("long_term_loss_carryover_next_year", "schedule_d_line14"),
+             ("charitable_ws2_carryover", "charitable_carryover"),
+             ("qbi_loss_carryforward_next_year", "qbi_loss_carryforward"),
+             ("reit_ptp_loss_carryforward_next_year", "reit_ptp_loss_carryforward"),
+             ("nol_carryover_next_year", "nol_carryover"),
+             ("form_4562_line13", "f4562_line10")],
+    "1120": [("corp_nol_pre2018_left", "corp_nol_carryover_pre2018"),
+             ("corp_nol_post2017_left", "corp_nol_carryover_post2017"),
+             ("corp_charitable_carryover_out", "corp_charitable_carryover")],
+    "1041": [], "1065": [], "1120S": [],
+}
+REVIEW = {
+    "1040": ["A charitable contribution carryover is carried as one total: IronTax does not track the year each amount "
+             "arose or its percentage-limit category, so check each amount's carryover period (Pub. 526). Next year "
+             "the Schedule A charitable guard reports the carryover where the percentage limits apply.",
+             "The alternative tax NOL (ATNOL) carried to next year is not figured: with an NOL deduction next year, "
+             "state amt_atnold (Form 6251 line 2f).",
+             "Credit carryforwards are not figured: no credit that carries forward (Forms 3800, 5695, 8801, 8839, "
+             "8396, 1116) is computed (TODO 13.21)."],
+    "1120": ["NOLs from tax years before 2018 are carried as one total: check each year's carryover period.",
+             "A charitable contribution carryover is carried as one total: check each year's carryover period."],
+    "1041": ["Form 1041 carryovers (capital loss, NOL) are not figured: the rules refuse them by name (TODO 13.18)."],
+    "1065": ["A partnership's carryovers belong to its partners: run `irontax simulate` and roll each owner's return "
+             "forward."],
+    "1120S": ["An S corporation's carryovers belong to its shareholders: run `irontax simulate` and roll each "
+              "owner's return forward."],
+}
+
+
+def _carry_names(return_type: str) -> list[str]:
+    if return_type == "1120":
+        return ["corp_nol_carryover_pre2018", "corp_nol_pre2018_used", "corp_nol_carryover_post2017",
+                "corp_nol_post2017_used", "corp_nol_generated", "corp_charitable_carryover_out"]
+    return [out for out, _ in CARRY.get(return_type, [])]
+
+
+def _corporate(values: dict) -> dict:
+    """Form 1120: split the NOL carried on into pre-2018 (used first) and post-2017 (plus this year's NOL)."""
+    out = {}
+    if all(n in values for n in ("corp_nol_carryover_pre2018", "corp_nol_pre2018_used")):
+        out["corp_nol_pre2018_left"] = values["corp_nol_carryover_pre2018"] - values["corp_nol_pre2018_used"]
+    if all(n in values for n in ("corp_nol_carryover_post2017", "corp_nol_post2017_used", "corp_nol_generated")):
+        out["corp_nol_post2017_left"] = (values["corp_nol_carryover_post2017"] - values["corp_nol_post2017_used"]
+                                         + values["corp_nol_generated"])
+    if "corp_charitable_carryover_out" in values:
+        out["corp_charitable_carryover_out"] = values["corp_charitable_carryover_out"]
+    return out
+
+
+def _k1s(summary: dict) -> tuple[list[dict], list[dict]]:
+    """Next year's K-1 carry keys from this year's K-1 carryforward summary (WorkProduct.schedule_k1)."""
+    passive: dict[str, dict] = {}
+    for act in (summary.get("form_8582") or {}).get("activities", []):
+        if act["unallowed"]:
+            cls = passive.setdefault(act["partnership"], {})
+            cls[act["class"]] = cls.get(act["class"], Decimal(0)) + act["unallowed"]
+    names = [r["partnership"] for r in summary.get("partnerships", [])] + \
+            [r["corporation"] for r in summary.get("s_corporations", [])]
+    if passive and len(set(names)) != len(names):
+        raise ValueError("two K-1s share a name, so the passive losses carried forward cannot be matched to them: "
+                         "give each partnership or corporation its own name")
+    partnerships = []
+    for r in summary.get("partnerships", []):
+        k1 = {"partnership": r["partnership"], "beginning_basis": r["ending_basis"]}
+        if r["suspended_by_basis"]:
+            k1["prior_suspended"] = dict(r["suspended_by_basis"])
+        if r.get("at_risk_carryforward"):
+            k1["prior_at_risk"] = r["at_risk_carryforward"]
+        if r["partnership"] in passive:
+            k1["prior_passive"] = passive[r["partnership"]]
+        partnerships.append(k1)
+    s_corps = []
+    for r in summary.get("s_corporations", []):
+        k1 = {"corporation": r["corporation"], "beginning_stock_basis": r["ending_stock_basis"]}
+        if r.get("ending_loan_balance"):
+            k1["loan"] = {"balance_begin": r["ending_loan_balance"], "debt_basis_begin": r["ending_debt_basis"]}
+        if r["suspended_by_basis"]:
+            k1["prior_suspended"] = dict(r["suspended_by_basis"])
+        if r["corporation"] in passive:
+            k1["prior_passive"] = passive[r["corporation"]]
+        s_corps.append(k1)
+    return partnerships, s_corps
+
+
+def roll_forward(case: dict, kb: KnowledgeBase | None = None) -> dict[str, Any]:
+    """Resolve ``case`` and return {"work_product", "next_year": {tax_year, return, facts, partnership_k1s,
+    s_corporation_k1s}, "carried": [...], "not_figured": [...], "review": [...]}."""
+    from .pipeline import RETURNS, resolve
+
+    kb = kb or load_knowledge()
+    wp = resolve(case, kb)
+    return_type = str(case.get("return", "1040"))
+    year = int(case["tax_year"])
+    facts = {k: Fact.of(v) for k, v in wp.facts["provided"].items()}
+    names = _carry_names(return_type)
+    result = Evaluation(kb.registry, year, facts).run(
+        names, guards=False, skip_guards=tuple(p for r, p in RETURNS.items() if r != return_type)) if names else None
+    values = {n: Decimal(str(v)).quantize(CENT) for n, v in (result.values if result else {}).items() if n in names}
+    if return_type == "1120":
+        values = _corporate(values)
+    next_facts, carried, not_figured = {}, [], []
+    for out, into in CARRY.get(return_type, []):
+        if out not in values:
+            src = out if return_type != "1120" else {"corp_nol_pre2018_left": "corp_nol_pre2018_used",
+                                                     "corp_nol_post2017_left": "corp_nol_post2017_used"}.get(out, out)
+            needs = sorted(set(result.unresolved.get(src, []))) if result else []
+            reason = result.abstained.get(src) if result else None
+            not_figured.append({"carryover": out, "into": into, "needs": needs,
+                                **({"reason": str(reason)} if reason else {})})
+            continue
+        if values[out]:
+            next_facts[into] = values[out]
+            carried.append({"from": out, "into": into, "value": values[out]})
+    partnerships, s_corps = _k1s(wp.schedule_k1 or {})
+    next_year = {"tax_year": year + 1, **({"return": return_type} if return_type != "1040" else {}), "facts": next_facts,
+                 **({"partnership_k1s": partnerships} if partnerships else {}),
+                 **({"s_corporation_k1s": s_corps} if s_corps else {})}
+    return {"work_product": wp, "next_year": next_year, "carried": carried, "not_figured": not_figured,
+            "review": REVIEW.get(return_type, [])}
+
+
+def to_dict(result: dict) -> dict:
+    return to_jsonable({k: v for k, v in result.items() if k != "work_product"})
+
+
+def render_markdown(result: dict) -> str:
+    ny = result["next_year"]
+    lines = [f"# Carried to {ny['tax_year']}", "", "| From this year | Into next year | Amount |", "|---|---|---|"]
+    lines += [f"| {c['from']} | {c['into']} | {c['value']} |" for c in result["carried"]] or ["| (nothing) | | |"]
+    for key, label in (("partnership_k1s", "Partnership K-1 carry keys"), ("s_corporation_k1s", "S corporation K-1 carry keys")):
+        for k1 in ny.get(key, []):
+            name = k1.get("partnership") or k1.get("corporation")
+            rest = ", ".join(f"{k} {v}" for k, v in to_jsonable(k1).items() if k not in ("partnership", "corporation"))
+            lines.append(f"\n**{label}, {name}:** {rest}")
+    if result["not_figured"]:
+        lines += ["", "## Not figured", ""]
+        lines += [f"- {n['carryover']} (into {n['into']})" + (f": needs {', '.join(n['needs'])}" if n["needs"] else "")
+                  + (f": {n['reason']}" if n.get("reason") else "") for n in result["not_figured"]]
+    if result["review"]:
+        lines += ["", "## Review", ""] + [f"- {r}" for r in result["review"]]
+    return "\n".join(lines) + "\n"

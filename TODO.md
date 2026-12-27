@@ -358,7 +358,18 @@ Global acceptance rules (apply to every task):
   guaranteed payments; limited partners: guaranteed payments for services). Each K-1 joins the owner's Form 1040 case,
   which is resolved through the existing K-1 paths. Guards report the Schedule K items not carried, special allocations,
   changes in ownership and entity-level taxes; the rest is TODO 13.19)
-- [ ] 13.8 Carryforwards/carrybacks across years (NOL, capital loss, charitable, credit carryforwards)
+- [x] 13.8 Carryforwards/carrybacks across years (NOL, capital loss, charitable, credit carryforwards)
+  (done 2026-12-26: individual NOLs from the stored Form 172 (Rev. December 2024) and its instructions and IRC §172:
+  Part I figures the year's NOL (rule fed.ind.form_172, asking for the business and nonbusiness amounts only in a loss
+  year); rule fed.ind.nol_deduction takes the NOL carried from years after 2017 on Schedule 1 line 8a, at most 80% of
+  taxable income figured without the NOL and QBI deductions (a pipeline first pass); fed.ind.nol_carryover carries
+  the rest plus the year's NOL (§172(b)(2), refused by name when a capital loss deduction or section 1202 exclusion
+  needs Part II modified taxable income); Form 6251 adds the NOL back on line 2e and asks for the ATNOLD (line 2f)
+  only when the AMT could apply. `irontax rollforward` (irontax.carryforward) carries every carryover the rules figure
+  into next year's input names (capital loss, charitable, QBI and REIT/PTP losses, individual and corporate NOLs split
+  pre-2018/post-2017, corporate charitable) and each K-1's ending basis, basis-suspended, at-risk and passive losses
+  into next year's K-1 keys; a carryover it cannot figure is listed with what it needs. Credits with carryforwards are
+  not computed at all, so their carryforwards move with them to 13.21; pre-2018 NOLs, carrybacks and Part II to 13.20)
 - [x] 13.9 Coverage map of every federal tax type, with what is computed, guarded or out of scope: individual income,
   business and entity income, employment taxes, estate and gift, excise, exempt organizations, international
   information returns. Kept current by `irontax capabilities`
@@ -391,6 +402,12 @@ Global acceptance rules (apply to every task):
   the beneficiary side, now guarded by fed.ind.guard.k1), the Schedule D Tax Worksheet, Schedule I alternative
   minimum tax (stated today), the net operating loss of an estate or trust, grantor trusts, ESBTs and other special
   filers, the separate share rule, Schedule J accumulation distributions, and tax-exempt income other than interest
+- [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
+  carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
+  capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
+- [ ] 13.21 Credits that carry forward, with their carryforwards: general business credit (Form 3800), residential
+  clean energy credit (Form 5695), prior-year minimum tax credit (Form 8801), adoption credit (Form 8839), mortgage
+  interest credit (Form 8396) and the foreign tax credit carryover (Form 1116, with 13.13)
 - [ ] 13.19 What 13.7 guards: partnership special allocations and section 704(c), changes in partners' or
   shareholders' interests during the year (section 706(d); the S corporation per-day allocation), Schedule K items
   other than Form 1065 lines 1-10, 14a and 18-19 and Form 1120-S lines 1-9 and 16a-16d, worksheet line 1b rentals,
@@ -589,6 +606,10 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (carryforwards, 13.8 done):** individual NOLs (Form 172 Part I, the 80% NOL deduction on Schedule 1
+  line 8a with a first pass, the carryover under §172(b)(2), Form 6251 lines 2e-2f) and `irontax rollforward`, which
+  carries every figured carryover and each K-1's basis and suspended losses into next year's case. Two hand-worked
+  NOL cases; leftovers are TODO 13.20 and 13.21.
 - **2026-12-26 (flow-through, 13.7 done):** `irontax simulate` runs a Form 1065 or Form 1120-S case with its owners:
   entity page 1 and Schedule K, each owner's K-1 (shares, guaranteed payments, box 14 code A, distributions), and each
   owner's Form 1040 through the existing K-1 paths, in one result. Two hand-worked cases check the entity lines, the

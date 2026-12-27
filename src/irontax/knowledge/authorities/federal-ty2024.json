@@ -3323,5 +3323,107 @@
       "Items of income, gain, loss, deduction, or credit are allocated to a shareholder on a daily basis, according to the number of shares of stock held by the shareholder on each day of the corporation's tax year."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f172-2024",
+    "citation": "Form 172 (Rev. December 2024)",
+    "title": "Net operating losses for individuals, estates and trusts: Part I, figuring the NOL",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f172-current",
+    "locator": "Part I lines 1-24",
+    "excerpts": [
+      "1 For individuals, subtract your standard deduction or itemized deductions from your adjusted gross income (AGI) and enter it here.",
+      "2 Nonbusiness capital losses before limitation. Enter as a positive number",
+      "6 Nonbusiness deductions (see instructions). Enter as a positive number",
+      "9 If line 6 is more than line 8, enter the difference. Otherwise, enter -0-",
+      "14 Subtract line 13 from line 11. If zero or less, enter -0-",
+      "$3,000 (If filing Form 1040, $1,500 when married filing separately)",
+      "23 NOL deduction for losses from other years. Enter as a positive number",
+      "24 NOL. Combine lines 1, 9, 17, and 21 through 23. If the result is less than zero, enter it here. If the result is zero or more, you don’t have an NOL"
+    ],
+    "verification": "verified",
+    "notes": "A continuous-use form: the December 2024 revision is used for 2024 and later years until revised."
+  },
+  {
+    "id": "i172-2024",
+    "citation": "Instructions for Form 172 (Rev. December 2024)",
+    "title": "NOL deduction limitation, nonbusiness deductions and income, and the NOL carryover",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i172-current",
+    "locator": "Reminders; Line 6; Line 7; How To Figure an NOL Carryover; Modified taxable income",
+    "excerpts": [
+      "In general, your NOL deduction for tax years beginning after December 31, 2020, cannot exceed the sum of: (1) the NOLs carried to the year from tax years beginning before January 1, 2018; plus, (2) the lesser of: (a) the NOLs carried to the year from tax years beginning after December 31, 2017, or (b) 80% of the excess (if any) of taxable income computed without regard to deductions for NOLs, or Qualified Business Income (QBI), or section 250 deductions, over the NOLs carried to the year from tax years beginning before January 1, 2018.",
+      "Line 6—Nonbusiness Deductions Enter as a positive number deductions that aren't connected with a trade or business.",
+      "Line 7—Nonbusiness Income Other Than Capital Gains Enter income that isn't from a trade or business.",
+      "Your carryover is the excess of your NOL deduction over your modified taxable income for the carryback or carryforward year.",
+      "2. You cannot claim a deduction for capital losses in excess of your capital gains. Also, you must increase your taxable income by the amount of any section 1202 exclusion.",
+      "Generally, you can only carry NOLs arising in tax years after 2020 to a later year."
+    ],
+    "verification": "verified",
+    "notes": "A continuous-use form: the December 2024 revision is used for 2024 and later years until revised."
+  },
+  {
+    "id": "f1040s1-2024-8a",
+    "citation": "2024 Schedule 1 (Form 1040)",
+    "title": "Schedule 1 line 8a: net operating loss",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f1040s1-2024",
+    "locator": "Part I line 8a",
+    "excerpts": [
+      "a Net operating loss",
+      "9 Total other income. Add lines 8a through 8z"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f6251-2024-nol",
+    "citation": "2024 Form 6251",
+    "title": "Form 6251 lines 2e and 2f: the NOL deduction added back and the alternative tax NOL deduction",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f6251-2024",
+    "locator": "Part I lines 2e-2f",
+    "excerpts": [
+      "e Net operating loss deduction from Schedule 1 (Form 1040), line 8a. Enter as a positive amount",
+      "f Alternative tax net operating loss deduction"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "irc-172-a",
+    "citation": "IRC §172(a)(2)",
+    "title": "The net operating loss deduction and its 80% limitation",
+    "type": "statute",
+    "source_id": "usc-26-172-2023",
+    "locator": "26 U.S.C. §172(a)(2)",
+    "url": "https://www.govinfo.gov/link/uscode/26/172?link-type=pdf&year=2023",
+    "excerpts": [
+      "(B) the lesser of— (i) the aggregate amount of net oper- ating losses arising in taxable years beginning after December 31, 2017, carried to such taxable year, or (ii) 80 percent of the excess (if any) of—",
+      "(I) taxable income computed without regard to the deductions under this section and sections 199A and 250, over (II) the amount determined under subparagraph (A)."
+    ],
+    "verification": "verified",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo)."
+  },
+  {
+    "id": "irc-172-b-2",
+    "citation": "IRC §172(b)(2)",
+    "title": "Amount of net operating loss carryovers",
+    "type": "statute",
+    "source_id": "usc-26-172-2023",
+    "locator": "26 U.S.C. §172(b)(2)",
+    "url": "https://www.govinfo.gov/link/uscode/26/172?link-type=pdf&year=2023",
+    "excerpts": [
+      "The portion of such loss which shall be carried to each of the other taxable years shall be the excess, if any, of the amount of such loss over the sum of the taxable income for each of the prior taxable years to which such loss may be carried.",
+      "(C) for taxable years beginning after December 31, 2020, be reduced by 20 percent of the excess (if any) described in subsection (a)(2)(B)(ii) for such taxable year."
+    ],
+    "verification": "verified",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo)."
   }
 ]

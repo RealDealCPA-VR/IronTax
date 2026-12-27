@@ -59,6 +59,18 @@ def cmd_calc(args) -> int:
     return 0
 
 
+def cmd_rollforward(args) -> int:
+    from . import carryforward
+    case = _load_json_arg(args.case)
+    result = carryforward.roll_forward(case)
+    data = carryforward.to_dict(result)
+    if args.out:
+        Path(args.out).write_text(json.dumps(data["next_year"], indent=2) + "\n", encoding="utf-8")
+        print(f"wrote {args.out}: {len(data['carried'])} carryovers into {data['next_year']['tax_year']}")
+    _out(data, args.json, carryforward.render_markdown(result))
+    return 0 if not result["not_figured"] else 3
+
+
 def cmd_simulate(args) -> int:
     from . import flowthrough
     case = _load_json_arg(args.case)
@@ -376,6 +388,10 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--out")
     sp.add_argument("--client", help="also save the case and work product in this client workspace")
     sp.add_argument("--model", help="optional LLM: anthropic[:model] (default claude-opus-5-6; needs IRONTAX_ALLOW_REMOTE=1), ollama:<model>, local:<model>")
+
+    sp = add("rollforward", cmd_rollforward, "carry a return's carryovers and K-1 basis into next year's facts")
+    sp.add_argument("case", help="case JSON file for this year")
+    sp.add_argument("--out", help="write next year's case skeleton (facts and K-1 carry keys) to this file")
 
     sp = add("simulate", cmd_simulate, "partnership or S corporation return with its owners' K-1s and Forms 1040")
     sp.add_argument("case", help='case JSON file: {tax_year, "return": "1065" or "1120S", facts, owners: [...]}')

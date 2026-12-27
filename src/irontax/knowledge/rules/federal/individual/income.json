@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.income",
-    "version": "1.8.0",
+    "version": "1.9.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total income (Form 1040 line 9) for the supported income types",
@@ -147,9 +147,12 @@
       },
       {
         "name": "additional_income_before_passive",
-        "expr": "schedule_c_net_profit + form_4797_other_gains + schedule_e_nonpassive + other_income + form_8814_line12 - (form_2555_line45 if files_form_2555 else 0)",
-        "line": "Schedule 1, line 10 (line 8d: the Form 2555 exclusions, as a negative amount)",
+        "expr": "schedule_c_net_profit + form_4797_other_gains + schedule_e_nonpassive + other_income + form_8814_line12 - (form_2555_line45 if files_form_2555 else 0) - nol_deduction",
+        "line": "Schedule 1, line 10 (line 8a: the NOL deduction, and line 8d: the Form 2555 exclusions, as negative amounts)",
         "authority": [
+          "f1040s1-2024-8a",
+          "f1040s1-2025-8a",
+          "f1040s1-2026-8a",
           "f1040s1-2024",
           "f1040s1-2024-2555",
           "f1040s1-2025",
