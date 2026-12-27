@@ -4115,5 +4115,20 @@
       "The involuntary conversion (from other than casualty or theft) of property used in your trade or business and capital assets held for more than 1 year in connection with a trade or business or a transaction entered into for profit"
     ],
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i4684-2026-postpone",
+    "citation": "2026 Instructions for Form 4684 (early-release draft)",
+    "title": "Postponing a casualty or theft gain with replacement property (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i4684-2026-draft",
+    "locator": "Gain on Reimbursement",
+    "verification": "verified",
+    "excerpts": [
+      "To postpone all of the gain, the cost of the replacement property must be equal to or more than the reimbursement you received for your property. If the cost of the replacement property is less than the reimbursement received, you must recognize the gain to the extent the reimbursement exceeds the cost of the replacement property."
+    ],
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

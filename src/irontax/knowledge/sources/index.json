@@ -4627,5 +4627,47 @@
   "text_sha256": "ccc1a37448e093cefdd2d813eae9f6ae9729325f993da5fa5cbf723fcbaa73e3",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "irs-p547-2025",
+  "title": "Publication 547 (2025), Casualties, Disasters, and Thefts",
+  "url": "https://www.irs.gov/pub/irs-pdf/p547.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "1389cd83618e75eb8294190fef200af688d876e6bcd850409e274dba00bd73d8",
+  "original_bytes": 1483922,
+  "file": "irs-p547-2025.txt",
+  "text_sha256": "5cdc94d1f940ad414ffef481ae6346633e3d925b1dc9a79671510801c0ae8393",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service",
+  "history": [
+   {
+    "retrieved": "2026-12-27",
+    "original_sha256": "1389cd83618e75eb8294190fef200af688d876e6bcd850409e274dba00bd73d8",
+    "text_sha256": "3133824c03f4c79daa3ff5ba7161fe4030d8cb76a7e71bc53abafdb9288e16e8",
+    "url": "https://www.irs.gov/pub/irs-pdf/p547.pdf",
+    "file": "history/irs-p547-2025-3133824c03f4.txt"
+   }
+  ]
+ },
+ {
+  "id": "irs-p547-2024",
+  "title": "Publication 547 (2024), Casualties, Disasters, and Thefts",
+  "url": "https://www.irs.gov/pub/irs-prior/p547--2024.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "2f2bcc1a45a1f0ff063490b3c19bc8b1c8392d1bf3c31f951670f2c7739259f9",
+  "original_bytes": 1429976,
+  "file": "irs-p547-2024.txt",
+  "text_sha256": "4c09daa146b43ae0dac3dded2d8c6ed035efdfebf33ee9194c23677d89f32b97",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service",
+  "history": [
+   {
+    "retrieved": "2026-12-27",
+    "original_sha256": "2f2bcc1a45a1f0ff063490b3c19bc8b1c8392d1bf3c31f951670f2c7739259f9",
+    "text_sha256": "073992e71aca0b35688b08aded957fdf98f95f2672074ee0dadd62ccb4ada65c",
+    "url": "https://www.irs.gov/pub/irs-prior/p547--2024.pdf",
+    "file": "history/irs-p547-2024-073992e71aca.txt"
+   }
+  ]
  }
 ]

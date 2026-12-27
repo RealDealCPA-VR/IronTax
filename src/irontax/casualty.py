@@ -32,6 +32,14 @@ Form 4797 line 3 and lines 32 and 38b to Schedule A as other itemized deductions
 depreciation held more than 1 year goes through Form 4797 Part III: give property_type ("1245" or "1250") and, for
 section 1250 property, additional_depreciation (0 for straight-line MACRS real property); the recapture is ordinary
 income and the rest of the gain is Form 4684 line 33 (Instructions for Form 4684, Line 33).
+
+A property with a gain may give replacement_cost to postpone the gain (section 1033; Pub. 547): the cost of property
+similar or related in service or use bought within the replacement period. Only the gain up to the unspent part of
+the reimbursement is reported (a postponed gain is not reported on Form 4684 or Schedule D), and the replacement
+property's basis is its cost less the postponed gain. On Section B, section 1245 property reports at least its
+recapture, limited to that gain plus replacement_other_fmv (the FMV of replacement property that is not section 1245
+property). Replacement property bought from a related person, and a postponed gain on depreciated section 1250
+property, are refused (not figured).
 """
 from __future__ import annotations
 
@@ -43,9 +51,10 @@ from .engine import Evaluation, Fact
 EVENT_KEYS = {"event", "declared_disaster", "long_term", "qualified_disaster", "properties", "ponzi_scheme"}
 PONZI_KEYS = {"qualified_investor", "initial_investment", "subsequent_investments", "income_reported", "withdrawals",
               "third_party_recovery", "actual_recovery", "potential_recovery"}
-PROPERTY_KEYS = {"description", "basis", "insurance", "fmv_before", "fmv_after"}
+PROPERTY_KEYS = {"description", "basis", "insurance", "fmv_before", "fmv_after", "replacement_cost",
+                 "replacement_from_related_person"}
 BUSINESS_KEYS = PROPERTY_KEYS | {"use", "long_term", "destroyed", "depreciation", "net_investment_income",
-                                 "property_type", "additional_depreciation"}
+                                 "property_type", "additional_depreciation", "replacement_other_fmv"}
 USES = ("personal", "business", "income_producing", "employee")
 FIGURED = {"f4684_line13", "f4684_line14", "f4684_qualified_line12"}
 
@@ -124,8 +133,9 @@ def prepare(case: dict, year: int, registry) -> dict:
             facts.setdefault("cl_fmv_before", Decimal(0))
             facts.setdefault("cl_fmv_after", Decimal(0))
             v = _run(registry, year, facts, ["cl_line4", "cl_line9"], pw)
+            line4, postponed = _postpone(p, pw, v["cl_line4"], facts.get("cl_insurance", Decimal(0)))
             lines.append({"description": str(p.get("description", f"Property {chr(65 + j)}")), **{k[3:]: x for k, x in facts.items()},
-                          "line4": v["cl_line4"], "line9": v["cl_line9"], "collectible": bool(p.get("collectible"))})
+                          "line4": line4, "line9": v["cl_line9"], "collectible": bool(p.get("collectible")), **postponed})
         if not lines:
             continue
         line10 = sum((x["line9"] for x in lines), Decimal(0))
@@ -196,6 +206,31 @@ def _section_c(registry, year, e, where) -> dict:
             "line27": v["f4684_line51"], "section_c": {n[6:]: v[n] for n in names}}
 
 
+def _postpone(p: dict, pw: str, gain: Decimal, realized: Decimal, kind: str = "nondepreciable",
+              dep: Decimal = Decimal(0)) -> tuple:
+    """(the gain to report, the postponement facts) for a property; without replacement_cost the whole gain, {}."""
+    if "replacement_cost" not in p:
+        extra = {"replacement_other_fmv", "replacement_from_related_person"} & set(p)
+        if extra:
+            raise ValueError(f"{pw}: {', '.join(sorted(extra))} go with replacement_cost")
+        return gain, {}
+    if gain <= 0:
+        raise ValueError(f"{pw}: only a gain can be postponed; leave replacement_cost out")
+    if p.get("replacement_from_related_person"):
+        raise ValueError(f"{pw}: replacement property bought from a related person (Pub. 547) is not figured (TODO 13.15)")
+    from .form4797 import section_1033
+    cost = _d(p["replacement_cost"], f"{pw} replacement_cost")
+    other = _d(p.get("replacement_other_fmv", 0), f"{pw} replacement_other_fmv")
+    if cost < 0 or not 0 <= other <= cost:
+        raise ValueError(f"{pw}: replacement_cost must be 0 or more and replacement_other_fmv from 0 to it")
+    reported = section_1033(gain, realized, cost, kind, dep, other)
+    if kind == "1250" and dep and reported < gain:
+        raise ValueError(f"{pw}: a postponed gain on depreciated section 1250 property (the section 1250(d)(4) limit) "
+                         "is not figured (TODO 13.15)")
+    return reported, {"realized_gain": gain, "replacement_cost": cost, "postponed_gain": gain - reported,
+                      "replacement_basis": cost - (gain - reported)}
+
+
 def _section_b(registry, year, e, p, pw, j) -> dict:
     """Section B Part I lines 20-27 for one business or income-producing property."""
     if set(p) - BUSINESS_KEYS:
@@ -219,17 +254,20 @@ def _section_b(registry, year, e, p, pw, j) -> dict:
     dep = _d(p.get("depreciation", 0), f"{pw} depreciation")
     facts["cb_destroyed"] = destroyed
     v = _run(registry, year, facts, ["cb_line22", "cb_line27"], pw)
+    kind = p.get("property_type")
+    if "replacement_cost" in p and dep > 0 and kind not in ("1245", "1250"):
+        raise ValueError(f"{pw}: to postpone a gain on depreciated property give property_type 1245 or 1250")
+    line22, postponed = _postpone(p, pw, v["cb_line22"], facts.get("cb_insurance", Decimal(0)), kind or "", dep)
     row = {"event": str(e["event"]), "description": str(p.get("description", f"Property {chr(65 + j)}")),
            "use": p["use"], "long_term": term, "net_investment_income": nii,
-           **{k[3:]: x for k, x in facts.items()}, "line22": v["cb_line22"], "line27": v["cb_line27"]}
+           **{k[3:]: x for k, x in facts.items()}, "line22": line22, "line27": v["cb_line27"], **postponed}
     if p["use"] == "employee":
         if v["cb_line22"] > 0:
             raise ValueError(f"{pw}: a casualty gain on property used as an employee is not figured (TODO 13.15)")
         row["deductible"] = False   # not deducted or applied in the netting process to offset gains
         return row
-    if v["cb_line22"] > 0 and dep > 0 and term:   # Form 4797 Part III, then line 33 instead of line 34
+    if line22 > 0 and dep > 0 and term:   # Form 4797 Part III, then line 33 instead of line 34
         from . import form4797
-        kind = p.get("property_type")
         if kind not in ("1245", "1250"):
             raise ValueError(f"{pw}: a gain on depreciated property goes through Form 4797 Part III: give "
                              "property_type 1245 or 1250")
@@ -241,15 +279,19 @@ def _section_b(registry, year, e, p, pw, j) -> dict:
             additional = _d(p["additional_depreciation"], f"{pw} additional_depreciation")
             if additional > dep:
                 raise ValueError(f"{pw}: additional_depreciation is more than the depreciation")
-        recapture, unrecaptured = form4797.part3_split(kind, v["cb_line22"], dep, additional)
+        recapture, unrecaptured = form4797.part3_split(kind, line22, dep, additional)
         row.update(depreciation=dep, property_type=kind, recapture=recapture, unrecaptured_1250=unrecaptured,
-                   line33=v["cb_line22"] - recapture)
+                   line33=line22 - recapture)
     return row
 
 
 def _with_section_b(registry, year, out: dict, business: list, given: dict) -> dict:
     """Section B Part II, and the Form 4797, Schedule A and Form 8960 amounts it feeds."""
     out["form_4797"], out["section_b"] = {}, {}
+    if any("postponed_gain" in x for r in out["rows"] for x in r["properties"]) or \
+            any("postponed_gain" in b for b in business):
+        out["authorities"] = _unique_list(out["authorities"] + [f"i4684-{year}-postpone"] +
+                                          ([f"p547-{year}-postpone"] if year <= 2025 else []))
     out["employee_property"] = [b for b in business if b["use"] == "employee"]
     business = [b for b in business if b["use"] != "employee"]
     if out["employee_property"]:

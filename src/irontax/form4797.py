@@ -67,9 +67,21 @@ def part3_split(kind: str, gain: Decimal, dep: Decimal, additional: Decimal = De
     return recapture, min(gain, dep) - recapture
 
 
-def _condemnation(s: dict, what: str, kind: str, price: Decimal, gain: Decimal, dep: Decimal, row: dict):
-    """None unless the sale is a condemnation; then the gain postponed under section 1033 (0 when none is), with the
-    reported gain, the replacement cost and its basis on the row."""
+def section_1033(gain: Decimal, realized: Decimal, replacement_cost: Decimal, kind: str = "nondepreciable",
+                 dep: Decimal = Decimal(0), other_fmv: Decimal = Decimal(0)) -> Decimal:
+    """The gain still reported when the gain on an involuntary conversion is postponed (section 1033; Pub. 544,
+    Pub. 547): the gain up to the unspent part of the amount realized. Section 1245 property reports at least its
+    recapture, limited to that gain plus the FMV of replacement property that is not section 1245 property
+    (section 1245(b)(4))."""
+    reported = min(gain, max(Decimal(0), realized - replacement_cost))
+    if kind == "1245" and dep:
+        reported = max(reported, min(dep, gain, reported + other_fmv))
+    return reported
+
+
+def _condemnation(s: dict, what: str, kind: str, price: Decimal, gain: Decimal, dep: Decimal, row: dict) -> None:
+    """For a condemnation, mark the row and, with replacement_cost, put the gain reported and postponed under
+    section 1033 and the replacement property's basis on it."""
     condemned = s.get("condemnation", False)
     if not isinstance(condemned, bool):
         raise ValueError(f"{what}: condemnation is true or false")
@@ -77,12 +89,12 @@ def _condemnation(s: dict, what: str, kind: str, price: Decimal, gain: Decimal, 
     if not condemned:
         if extra:
             raise ValueError(f"{what}: {', '.join(sorted(extra))} go with condemnation: true")
-        return None
+        return
     row["condemnation"] = True
     if "replacement_cost" not in s:
         if extra:
             raise ValueError(f"{what}: give replacement_cost to postpone the gain")
-        return Decimal(0)
+        return
     if gain <= 0:
         raise ValueError(f"{what}: only a gain can be postponed; leave replacement_cost out (a condemnation loss is "
                          "reported in the year it happened)")
@@ -93,15 +105,12 @@ def _condemnation(s: dict, what: str, kind: str, price: Decimal, gain: Decimal, 
     other = _d(s.get("replacement_other_fmv", 0), f"{what} replacement_other_fmv")
     if cost < 0 or not 0 <= other <= cost:
         raise ValueError(f"{what}: replacement_cost must be 0 or more and replacement_other_fmv from 0 to it")
-    reported = min(gain, max(Decimal(0), price - cost))   # the gain up to the unspent part of the amount realized
+    reported = section_1033(gain, price, cost, kind, dep, other)
     if kind == "1250" and dep and reported < gain:
         raise ValueError(f"{what}: a postponed gain on depreciated section 1250 property (the section 1250(d)(4) limit) "
                          "is not figured (TODO 13.15)")
-    row.update(reported_gain=reported, replacement_cost=cost, replacement_other_fmv=other)
-    if reported == gain:
-        row.update(postponed_gain=Decimal(0), replacement_basis=cost)
-        return Decimal(0)
-    return gain - reported
+    row.update(reported_gain=reported, replacement_cost=cost, replacement_other_fmv=other,
+               postponed_gain=gain - reported, replacement_basis=cost - (gain - reported))
 
 
 def prepare(sales: list[dict], year: int) -> dict:
@@ -149,39 +158,21 @@ def prepare(sales: list[dict], year: int) -> dict:
         row = {"description": s.get("description", ""), "property_type": kind, "term": term, "gain": gain,
                "recapture": Decimal(0), "section_1231": Decimal(0), "ordinary": Decimal(0),
                "unrecaptured_1250": Decimal(0)}
-        postponed = _condemnation(s, what, kind, price, gain, dep, row)
-        if postponed:   # section 1033: only the gain up to the unspent award is reported (Pub. 544)
-            reported = row["reported_gain"]
-            if term == "short":
-                row.update(part="II, line 11" if part3 else "II, line 10", ordinary=reported)
-            else:
-                recapture = Decimal(0)
-                if kind == "1245":   # limited to the reported gain plus the FMV of other replacement property
-                    recapture = min(dep, gain, reported + row["replacement_other_fmv"])
-                    reported = max(reported, recapture)
-                row.update(part="I, line 2" if kind == "nondepreciable" else "III", recapture=recapture,
-                           ordinary=recapture, section_1231=reported - recapture)
-            row.update(reported_gain=reported, postponed_gain=gain - reported,
-                       replacement_basis=row["replacement_cost"] - (gain - reported))
-            totals["f4797_section_1231"] += row["section_1231"]
-            totals["f4797_ordinary"] += row["ordinary"]
-            if not nii:
-                totals["f8960_line5b"] -= reported
-            rows.append(row)
-            continue
+        _condemnation(s, what, kind, price, gain, dep, row)
+        taxable = row.get("reported_gain", gain)   # less any gain postponed under section 1033
         if term == "short":
-            row["part"], row["ordinary"] = ("II, line 11" if part3 else "II, line 10"), gain
-        elif kind != "nondepreciable" and gain > 0:
+            row["part"], row["ordinary"] = ("II, line 11" if part3 else "II, line 10"), taxable
+        elif kind != "nondepreciable" and taxable > 0:
             row["part"] = "III"
-            row["recapture"], row["unrecaptured_1250"] = part3_split(kind, gain, dep, additional)
+            row["recapture"], row["unrecaptured_1250"] = part3_split(kind, taxable, dep, additional)
             row["ordinary"] = row["recapture"]
-            row["section_1231"] = gain - row["recapture"]
+            row["section_1231"] = taxable - row["recapture"]
         else:
-            row["part"], row["section_1231"] = "I, line 2", gain
+            row["part"], row["section_1231"] = "I, line 2", taxable
         totals["f4797_section_1231"] += row["section_1231"]
         totals["f4797_ordinary"] += row["ordinary"]
         totals["f4797_unrecaptured_1250_property"] += row["unrecaptured_1250"]
         if not nii:
-            totals["f8960_line5b"] -= gain
+            totals["f8960_line5b"] -= taxable
         rows.append(row)
     return {"rows": rows, "facts": totals}

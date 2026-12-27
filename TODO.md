@@ -473,8 +473,11 @@ Global acceptance rules (apply to every task):
   award as the price) is an involuntary conversion on Form 4797, and replacement_cost elects to postpone the gain
   (section 1033: the gain reported up to the unspent award, the replacement basis its cost less the postponed gain,
   section 1245 recapture limited to that gain plus the FMV of other replacement property; Pub. 544 Examples 1 and 2).
-  Still open: postponing a casualty gain (Form 4684 with replacement property), the section 1250(d)(4) limit for
-  depreciated real property, and replacement property bought from a related person (refused and guarded).)
+  Part 18 done 2026-12-27: a casualty property (Section A or B) with replacement_cost postpones its gain the same way
+  (Pub. 547: only the gain up to the unspent reimbursement is on Form 4684 and Schedule D; the section 1245 limit as
+  for condemnations), through one shared function (form4797.section_1033). Still open: the section 1250(d)(4) limit
+  for a postponed gain on depreciated real property, replacement property bought from a related person, and a gain
+  on property used as an employee (refused and guarded).)
 - [ ] 13.16 What 13.3 and 13.4 refuse by name: Schedule E Part I rentals held directly, real estate professionals,
   Form 8582 Part IX (a passive section 1231 amount alongside passive losses), commercial revitalization deductions,
   Form 6198 for amounts other than partnership box 1, Part III, and for S corporation shareholders, partnership
@@ -721,6 +724,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (postponed casualty gains, 13.15 part 18):** Pub. 547 (2024, 2025) stored. Two hand-worked cases.
+  Gate: 1,075 tests, bench 348/348 (77 source-proven, 271 hand-worked), 136 rules, 609 authorities, 384 snapshots.
 - **2026-12-27 (condemnations, 13.15 part 17):** 26 U.S.C. 1033 and 1245 stored from govinfo for the 2026
   citations (Pub. 544 for 2026 is not out). Two hand-worked cases.
   Gate: 1,064 tests, bench 346/346 (77 source-proven, 269 hand-worked), 136 rules, 604 authorities, 382 snapshots.
