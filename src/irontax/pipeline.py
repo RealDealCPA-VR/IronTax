@@ -104,7 +104,7 @@ class WorkProduct:
 # The returns IronTax prepares (a case's "return", default "1040") and the prefix of their rules' ids: an issue
 # catalog file names its return, and the guards of the other returns do not run.
 RETURNS = {"1040": "fed.ind.", "1120": "fed.corp.", "1041": "fed.fid.", "1065": "fed.pship.", "1120S": "fed.scorp.",
-           "941": "fed.f941.", "944": "fed.f944.", "940": "fed.f940.", "945": "fed.f945.", "943": "fed.f943.", "941X": "fed.f941x.", "944X": "fed.f944x.", "709": "fed.gift.", "706": "fed.estate.",
+           "941": "fed.f941.", "944": "fed.f944.", "940": "fed.f940.", "945": "fed.f945.", "943": "fed.f943.", "941X": "fed.f941x.", "944X": "fed.f944x.", "CT1": "fed.ct1.", "709": "fed.gift.", "706": "fed.estate.",
            "990T": "fed.eo.", "2290": "fed.hvut.", "720": "fed.excise."}
 
 
@@ -352,6 +352,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
              "943": ("f943_line16a", "f943_line15", "f943_line13"),
              "941X": ("f941x_credit", "f941x_amount_owed", "f941x_line27"),
              "944X": ("f944x_credit", "f944x_amount_owed", "f944x_line27"),
+             "CT1": ("ct1_line18a", "ct1_line17", "ct1_line15"),
              "709": ("gift_line20a", "gift_line19", "gift_line17"),
              "706": ("estate_overpayment", "estate_balance_due", "estate_total_transfer_taxes"),
              "990T": ("eo_p3_line10", "eo_p3_line9", "eo_p3_line4"),

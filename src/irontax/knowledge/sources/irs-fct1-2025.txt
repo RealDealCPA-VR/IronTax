@@ -1,0 +1,206 @@
+CT-1 Form                                    Employer’s Annual Railroad Retirement Tax Return                                                                     OMB No. 1545-0029
+
+Department of the Treasury                   Go to www.irs.gov/CT1 for instructions and the latest information.                                                    2025
+Internal Revenue Service                                                                                              Employer identification number (EIN)
+                                                                                                                                                                  If final return,
+                                       Name                                                                                                                       check here
+
+        Type       Address (number and street)                                               RRB number
+         or
+                   City or town, state or province, country, and ZIP or foreign postal code
+        Print
+
+Part I Railroad Retirement Taxes. On lines 1 through 12 below, enter the amount of compensation paid in 2025
+             for each tax. Then, multiply it by the rate shown and enter the tax.
+
+                                                                                             Compensation           Rate                                              Tax
+
+1 Tier 1 Employer Tax—Compensation (other than tips and sick pay) $                                                 × 6.2% = 1
+
+2 Tier 1 Employer Medicare Tax—Compensation (other than tips and
+
+        sick pay) . . . . . . . . . . . . . . . . . . . $                                                           × 1.45% = 2
+
+3 Tier 2 Employer Tax—Compensation (other than tips) . . . . $                                                      × 13.1% = 3
+
+4 Tier 1 Employee Tax—Compensation (other than sick pay) . . $                                                      × 6.2% = 4
+
+5 Tier 1 Employee Medicare Tax—Compensation (other than sick
+
+        pay) (for tips, see instructions) . . . . . . . . . . . . $                                                 × 1.45% = 5
+
+6 Tier 1 Employee Additional Medicare Tax—Compensation (other
+
+        than sick pay) (for tips, see instructions) . . . . . . . . . $                                             × 0.9% = 6
+
+7 Tier 2 Employee Tax—Compensation (for tips, see instructions) . $                                                 × 4.9% = 7
+
+8 Tier 1 Employer Tax—Sick pay . . . . . . . . . . . . $                                                            × 6.2% = 8
+
+9 Tier 1 Employer Medicare Tax—Sick pay . . . . . . . . $                                                           × 1.45% = 9
+
+10 Tier 1 Employee Tax—Sick pay . . . . . . . . . . . $                                                             × 6.2% = 10
+
+11 Tier 1 Employee Medicare Tax—Sick pay . . . . . . . . $                                                          × 1.45% = 11
+
+12 Tier 1 Employee Additional Medicare Tax—Sick pay . . . . . $                                                     × 0.9% = 12
+
+13 Total tax based on compensation (add lines 1 through 12) . . . . . . . . . . . . . . 13
+
+14 Adjustments to employer and employee railroad retirement taxes based on compensation. See the
+
+        instructions for line 14 and attach required statements.
+
+        Fractions of Cents $                                      ± Other $                                                                                 = 14
+
+15 Total railroad retirement taxes based on compensation (line 13 as adjusted by line 14) . . . 15
+
+16 Total railroad retirement tax deposits for the year, including overpayment applied from a prior year
+
+        and overpayment applied from Form CT-1 X . . . . . . . . . . . . . . . . . . 16
+
+17 Balance due. If line 15 is more than line 16, enter the difference and see the instructions . . . 17
+
+18a Overpayment. If line 16 is more than line 15, enter the difference . . . . $
+
+b Check one:               Apply to next return.  Send a refund.
+
+c Routing number                                                  d Type:                    Checking               Savings
+
+e Account number
+
+• All filers: If line 15 is less than $2,500, don’t complete Part II or Form 945-A.
+• Semiweekly schedule depositors: Complete Form 945-A and see the Part II instructions on page 2.
+• Monthly schedule depositors: Complete Part II on page 2.
+
+Third-         Do you want to allow another person to discuss this return with the IRS? See separate instructions.  Yes. Complete the following.                            No.
+
+Party          Designee’s                                         Phone                                             Personal identification
+Designee       name                                               no.                                               number (PIN)
+
+Sign    Under penalties of perjury, I declare that I have examined this return, including accompanying schedules and statements, and to the best of my knowledge and
+        belief, it is true, correct, and complete. Declaration of preparer (other than taxpayer) is based on all information of which preparer has any knowledge.
+
+Here                                              Print Your
+                                                  Name and Title
+        Signature                                                                                                                                           Date
+
+Paid      Print/Type preparer’s name              Preparer’s signature                                   Date       Check                                         if  PTIN
+Preparer
+Use Only  Firm’s name                                                                                               self-employed
+          Firm’s address
+                                                                                                                    Firm’s EIN
+                                                                                                                    Phone no.
+
+For Privacy Act and Paperwork Reduction Act Notice, see separate instructions.               Cat. No. 16006S                                                Form CT-1 (2025) Created 4/1/25
+Form CT-1 (2025)                                                                                                                               Page 2
+
+ Part II Record of Railroad Retirement Tax Liability                      On Form 945-A for each payday, enter the sum of your
+                                                                        employee and employer Tier 1 and Tier 2 taxes on the
+Complete the Monthly Summary of Railroad Retirement Tax                 appropriate line.
+Liability below only if you were a monthly schedule depositor
+for the entire year. Enter your Tier 1 and Tier 2 tax liability on the    Your total tax liability for the year (line V below or line M on
+lines provided for each month.                                          Form 945-A) must equal your total taxes for the year (Form
+                                                                        CT-1, line 15).
+  If you were a semiweekly schedule depositor during any part
+of the year or you accumulated $100,000 or more on any day              Note: Federal tax deposits must be made by electronic funds
+during a deposit period, you must complete Form 945-A,                  transfer (EFT). An EFT can be made using the Electronic Federal
+Annual Record of Federal Tax Liability. Don’t complete the              Tax Payment System (EFTPS) or your IRS business tax account.
+monthly summary below.                                                  For more information about EFTPS or to enroll in EFTPS, go to
+                                                                        www.eftps.gov. For more information about making an EFT
+                                                                        through your IRS business tax account, go to www.irs.gov/
+                                                                        BusinessAccount. See Depositing Taxes in the separate
+                                                                        instructions for all of the deposit rules.
+
+                                              Monthly Summary of Railroad Retirement Tax Liability
+
+                                  Complete if Part I, line 15, is $2,500 or more and you were a monthly schedule depositor.
+
+Date compensation paid:           First Quarter  Second Quarter                Third Quarter             Fourth Quarter
+  First month of quarter:
+       Tier 1 and Tier 2 taxes    January                               April  July                      October
+       I First month liability
+                                  February                              May    August                    November
+  Second month of quarter:
+       Tier 1 and Tier 2 taxes    March                                 June   September                 December
+       II Second month liability
+
+  Third month of quarter:
+       Tier 1 and Tier 2 taxes
+       III Third month liability
+
+       IV Total for quarter, add
+           lines I, II, and III.
+
+V Total railroad retirement tax liability for the year. This must equal Part I, line 15 . . . . . . . .
+
+                                                                                                         Form CT-1 (2025)
+Form CT-1 (2025)                                                                                                      Page 3
+
+Form CT-1(V),
+Payment Voucher
+
+Purpose of Form                                              Specific Instructions
+
+Complete Form CT-1(V) if paying your balance due on Form     Box 1—Employer identification number (EIN). If you
+CT-1 by check or money order. We will use the completed      don’t have an EIN, you may apply for one online by going
+Form CT-1(V) to credit your payment more promptly and        to www.irs.gov/EIN. You may also apply for an EIN by
+accurately, and to improve our service to you.               faxing or mailing Form SS-4 to the IRS. If you haven’t
+                                                             received your EIN by the due date of Form CT-1, write
+Making Payments With Form CT-1                               “Applied For” and the date you applied in this entry
+                                                             space.
+To avoid a penalty, make a payment with Form CT-1 only
+if one of the following applies.                             Box 2—Amount paid. Enter the amount paid with
+                                                             Form CT-1.
+• Your total railroad retirement taxes for the year (Form
+CT-1, line 15) are less than $2,500 and you’re paying in     Box 3—Name and address. Enter your business name
+full with a timely filed return.                             and address as shown on Form CT-1.
+
+• You’re a monthly schedule depositor making a payment       • Enclose your check or money order made payable to
+in accordance with the accuracy of deposits rule. See the    “United States Treasury.” Be sure to enter your EIN,
+separate instructions for details. This amount may be        “Form CT-1,” and “2025” on your check or money order.
+$2,500 or more.                                              Don’t send cash. Don’t staple Form CT-1(V) or your
+                                                             payment to Form CT-1 or to each other.
+   Otherwise, you must make deposits by EFT. An EFT
+can be made using EFTPS or your IRS business tax             • Detach Form CT-1(V) and send it with your payment
+account. Don't use Form CT-1(V) to make federal tax          and Form CT-1 to the address in the Instructions for
+deposits. You can also pay your balance due by EFT           Form CT-1.
+instead of sending Form CT-1(V). If you pay your balance
+due by EFT, file your return using the address under
+Where To File in the Instructions for Form CT-1; don't file
+Form CT-1(V). For more information about EFTPS or to
+enroll in EFTPS, go to www.eftps.gov. For more
+information about making an EFT through your IRS
+business tax account, go to www.irs.gov/
+BusinessAccount. Don’t use Form CT-1(V) to make
+federal tax deposits. See Electronic Deposit Requirement
+in the separate instructions for more information on
+making deposits.
+
+▲! Use Form CT-1(V) if paying your balance due on
+            Form CT-1 by check or money order. However,
+            if you pay an amount with Form CT-1 that
+CAUTION should’ve been deposited, you may be subject
+
+            to a penalty. See Penalties and Interest in the
+            separate instructions.
+
+                            Detach Here and Mail With Your Payment and Form CT-1.
+
+Form CT-1(V)                Payment Voucher                                                                  OMB No. 1545-0029
+
+Department of the Treasury  Use this voucher when making a payment with Form CT-1.                           2025
+Internal Revenue Service
+
+1 Enter your employer identification number (EIN). 2                                                         Dollars  Cents
+
+                                                      Enter the amount of your payment.
+
+                            Make your check or money order payable to “United States Treasury.”
+
+                            3 Enter your business name.
+
+                            Enter your address.
+
+                            Enter city or town, state or province, country, and ZIP or foreign postal code.
+

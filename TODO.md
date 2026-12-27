@@ -591,7 +591,9 @@ Global acceptance rules (apply to every task):
   (return "943", 2024-2026) from stated lines, with the line 17 monthly summary; Forms 943-A and 943-X are guarded.
   Part 9 done 2026-12-27: Form 941-X (return "941X", Rev. April 2026) Part 3 lines 7, 8, 11-16, 23 and 27 from
   column 3, with the employer-share-only rates; the COVID-era credit lines and section 3509 rates are guarded.
-  Part 10 done 2026-12-27: Form 944-X (return "944X") the same way: lines 7, 8, 11-15, 22 and 27.)
+  Part 10 done 2026-12-27: Form 944-X (return "944X") the same way: lines 7, 8, 11-15, 22 and 27. Part 11 done
+  2026-12-27: Form CT-1 (return "CT1", 2024-2026, the 2026 form from the IRS draft) from stated compensation at the
+  printed Tier 1 and Tier 2 rates, with the Part II monthly summary.)
 - [ ] 13.23 What 13.11 guards or takes as stated: generation-skipping transfer tax (Form 709 Schedule D, Form 706
   Schedule R), QTIP and QDOT elections and terminable interests, the section 529 5-year election, sections 2701-2702
   and 2032A valuations, nonresident donors and decedents (Form 706-NA), the Worksheet for Schedule B column (c) and
@@ -832,6 +834,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form CT-1, 13.22 part 11):** fed.ct1.return with Form CT-1 for 2024-2025 and the 2026 draft stored
+  and quoted; five tests and one hand-worked case.
+  Gate: 1,265 tests, bench 397/397 (82 source-proven, 315 hand-worked), 163 rules, 743 authorities, 442 snapshots.
 - **2026-12-27 (Form 944-X, 13.22 part 10):** fed.f944x.return with Form 944-X (Rev. April 2025) and its
   instructions (Rev. February 2026) stored and quoted for 2024-2026; two tests and one source-proven case.
   Gate: 1,260 tests, bench 396/396 (82 source-proven, 314 hand-worked), 161 rules, 737 authorities, 436 snapshots.

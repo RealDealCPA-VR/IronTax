@@ -5320,5 +5320,77 @@
   "text_sha256": "86d9b061879b5185a38c6c4c8c9ffc94c8c0531e2b74d0a0a1d44a88b9716d9e",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-fct1-2024",
+  "title": "Form CT-1 (2024), Employer's Annual Railroad Retirement Tax Return",
+  "url": "https://www.irs.gov/pub/irs-prior/fct1--2024.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "340837c8fa9d8503f33726b11490da459a75776b02d31aaa52b79fb8695ce3b7",
+  "original_bytes": 111393,
+  "file": "irs-fct1-2024.txt",
+  "text_sha256": "d58babc5d3b64ddc0b59800ea9fc88948897202ab99c879c7f0d873ef6d40273",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-ict1-2024",
+  "title": "Instructions for Form CT-1 (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/ict1--2024.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "6f2f26d4d90a98e0777744ca4529c43e7496f25bf19cce84f9d8296909490d79",
+  "original_bytes": 210718,
+  "file": "irs-ict1-2024.txt",
+  "text_sha256": "5fb7727f161547fddd02a73ad74f0c01bd2cbacdd20f9a8fcec59c65a428deb6",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-fct1-2025",
+  "title": "Form CT-1 (2025), Employer's Annual Railroad Retirement Tax Return",
+  "url": "https://www.irs.gov/pub/irs-prior/fct1--2025.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "72f63723e95b1ece07c6a4cbb3fbaca0ddc67d083b670671a063126c91d2bf9b",
+  "original_bytes": 118134,
+  "file": "irs-fct1-2025.txt",
+  "text_sha256": "9e7740ea7c274ab3249a441806b387b5b155046e34937eb2bfe92efc73b5cdd6",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-ict1-2025",
+  "title": "Instructions for Form CT-1 (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/ict1--2025.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "4af05d073108f120c8a2a1a0dd057ce664d63e5c794987a99d1177a5129a04b5",
+  "original_bytes": 210032,
+  "file": "irs-ict1-2025.txt",
+  "text_sha256": "a6f2f4473dba39e0bddbd12c931fff5280a7d4764ec9b25aab1e2761fcfb5266",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-fct1-2026-draft",
+  "title": "2026 Form CT-1, Employer's Annual Railroad Retirement Tax Return (IRS early-release DRAFT, not for filing)",
+  "url": "https://www.irs.gov/pub/irs-dft/fct1--dft.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "a9c841aa28f9ae10e4098e192b15498ae96b20dcd29865e33c6485e65f2312e1",
+  "original_bytes": 222929,
+  "file": "irs-fct1-2026-draft.txt",
+  "text_sha256": "b26ad51ac907ee463dcb0dfc838ae2f47152ccfe46c576923fead409e20da9e9",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-ict1-2026-draft",
+  "title": "2026 Instructions for Form CT-1 (IRS early-release DRAFT, not for filing)",
+  "url": "https://www.irs.gov/pub/irs-dft/ict1--dft.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "e095f66ace21acab2ec19dca6ffac46de8c8214a9f1a56041c7e4ffdf168e20b",
+  "original_bytes": 405281,
+  "file": "irs-ict1-2026-draft.txt",
+  "text_sha256": "d589c82bfdb8d6b855d3af605892fa4f2a901e36ed6f031fcf9844fb070d2a52",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

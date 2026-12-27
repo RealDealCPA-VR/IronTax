@@ -1,0 +1,23 @@
+{
+  "return": "CT1",
+  "issues": [
+    {
+      "id": "fed.ct1.return",
+      "title": "Employer's annual railroad retirement tax return (Form CT-1)",
+      "trigger": "true",
+      "targets": [
+        "ct1_line13",
+        "ct1_line15",
+        "ct1_line17",
+        "ct1_line18a",
+        "ct1_line_v"
+      ],
+      "keywords": [
+        "CT-1",
+        "railroad",
+        "tier 2"
+      ]
+    }
+  ],
+  "conflicts": []
+}

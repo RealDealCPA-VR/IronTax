@@ -1,0 +1,295 @@
+[
+  {
+    "id": "fed.ct1.return",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Employer's annual railroad retirement tax return (Form CT-1)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "fct1-2024",
+      "fct1-2025",
+      "fct1-2026",
+      "ict1-2024",
+      "ict1-2025",
+      "ict1-2026"
+    ],
+    "forms": [
+      "Form CT-1"
+    ],
+    "notes": "Form CT-1 from stated compensation: the preparer applies each employee's tier 1 and tier 2 compensation bases and the $200,000 Additional Medicare Tax threshold. Each line's tax is its compensation times the rate printed on the form (Tier 1 6.2% and 1.45% each for employer and employee, Additional Medicare Tax 0.9%, Tier 2 13.1% employer and 4.9% employee, the same for 2024-2026; the 2026 form is the IRS early-release draft). Line 15 is line 13 as adjusted by line 14; line 17 is the balance due and line 18a (line 18 in 2024) the overpayment. A monthly schedule depositor with line 15 of $2,500 or more gives Part II by month, whose total (line V) must equal line 15; Form 945-A is reported by guard fed.ct1.guard.form_945a.",
+    "inputs": {
+      "ct1_comp1": {
+        "type": "money",
+        "description": "Form CT-1 line 1 compensation: Tier 1 employer tax: compensation other than tips and sick pay (each employee's compensation only up to the year's tier 1 or tier 2 compensation base)"
+      },
+      "ct1_comp2": {
+        "type": "money",
+        "description": "Form CT-1 line 2 compensation: Tier 1 employer Medicare tax: compensation other than tips and sick pay (each employee's compensation only up to the year's tier 1 or tier 2 compensation base)"
+      },
+      "ct1_comp3": {
+        "type": "money",
+        "description": "Form CT-1 line 3 compensation: Tier 2 employer tax: compensation other than tips (each employee's compensation only up to the year's tier 1 or tier 2 compensation base)"
+      },
+      "ct1_comp4": {
+        "type": "money",
+        "description": "Form CT-1 line 4 compensation: Tier 1 employee tax: compensation other than sick pay (each employee's compensation only up to the year's tier 1 or tier 2 compensation base)"
+      },
+      "ct1_comp5": {
+        "type": "money",
+        "description": "Form CT-1 line 5 compensation: Tier 1 employee Medicare tax: compensation other than sick pay (each employee's compensation only up to the year's tier 1 or tier 2 compensation base)"
+      },
+      "ct1_comp6": {
+        "type": "money",
+        "description": "Form CT-1 line 6 compensation: Tier 1 employee Additional Medicare Tax: compensation other than sick pay over $200,000 per employee (each employee's compensation only up to the year's tier 1 or tier 2 compensation base)",
+        "default": 0,
+        "assumption": "No line 6 compensation"
+      },
+      "ct1_comp7": {
+        "type": "money",
+        "description": "Form CT-1 line 7 compensation: Tier 2 employee tax: compensation (each employee's compensation only up to the year's tier 1 or tier 2 compensation base)"
+      },
+      "ct1_comp8": {
+        "type": "money",
+        "description": "Form CT-1 line 8 compensation: Tier 1 employer tax: sick pay (each employee's compensation only up to the year's tier 1 or tier 2 compensation base)",
+        "default": 0,
+        "assumption": "No line 8 compensation"
+      },
+      "ct1_comp9": {
+        "type": "money",
+        "description": "Form CT-1 line 9 compensation: Tier 1 employer Medicare tax: sick pay (each employee's compensation only up to the year's tier 1 or tier 2 compensation base)",
+        "default": 0,
+        "assumption": "No line 9 compensation"
+      },
+      "ct1_comp10": {
+        "type": "money",
+        "description": "Form CT-1 line 10 compensation: Tier 1 employee tax: sick pay (each employee's compensation only up to the year's tier 1 or tier 2 compensation base)",
+        "default": 0,
+        "assumption": "No line 10 compensation"
+      },
+      "ct1_comp11": {
+        "type": "money",
+        "description": "Form CT-1 line 11 compensation: Tier 1 employee Medicare tax: sick pay (each employee's compensation only up to the year's tier 1 or tier 2 compensation base)",
+        "default": 0,
+        "assumption": "No line 11 compensation"
+      },
+      "ct1_comp12": {
+        "type": "money",
+        "description": "Form CT-1 line 12 compensation: Tier 1 employee Additional Medicare Tax: sick pay (each employee's compensation only up to the year's tier 1 or tier 2 compensation base)",
+        "default": 0,
+        "assumption": "No line 12 compensation"
+      },
+      "ct1_line14": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No adjustments",
+        "description": "Form CT-1 line 14: adjustments to employer and employee railroad retirement taxes (fractions of cents and other), negative to decrease"
+      },
+      "ct1_line16": {
+        "type": "money",
+        "description": "Form CT-1 line 16: total railroad retirement tax deposits for the year, including overpayment applied from a prior year and from Form CT-1 X"
+      },
+      "ct1_part2": {
+        "type": "enum",
+        "values": [
+          "preparer",
+          "monthly",
+          "semiweekly"
+        ],
+        "default": "preparer",
+        "assumption": "Form CT-1 Part II is filled in by the preparer from the payroll records",
+        "description": "Form CT-1 Part II: 'monthly' to give the monthly schedule depositor's Tier 1 and Tier 2 liability by month (ct1_month1 to ct1_month12), checked against line 15; 'semiweekly' for Form 945-A; 'preparer' to leave it to the preparer"
+      },
+      "ct1_month1": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No liability in January",
+        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for January (monthly schedule depositor)"
+      },
+      "ct1_month2": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No liability in February",
+        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for February (monthly schedule depositor)"
+      },
+      "ct1_month3": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No liability in March",
+        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for March (monthly schedule depositor)"
+      },
+      "ct1_month4": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No liability in April",
+        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for April (monthly schedule depositor)"
+      },
+      "ct1_month5": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No liability in May",
+        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for May (monthly schedule depositor)"
+      },
+      "ct1_month6": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No liability in June",
+        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for June (monthly schedule depositor)"
+      },
+      "ct1_month7": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No liability in July",
+        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for July (monthly schedule depositor)"
+      },
+      "ct1_month8": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No liability in August",
+        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for August (monthly schedule depositor)"
+      },
+      "ct1_month9": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No liability in September",
+        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for September (monthly schedule depositor)"
+      },
+      "ct1_month10": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No liability in October",
+        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for October (monthly schedule depositor)"
+      },
+      "ct1_month11": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No liability in November",
+        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for November (monthly schedule depositor)"
+      },
+      "ct1_month12": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No liability in December",
+        "description": "Form CT-1 Part II: Tier 1 and Tier 2 tax liability for December (monthly schedule depositor)"
+      }
+    },
+    "steps": [
+      {
+        "name": "ct1_line13",
+        "expr": "round_cents(ct1_comp1 * 0.062) + round_cents(ct1_comp2 * 0.0145) + round_cents(ct1_comp3 * 0.131) + round_cents(ct1_comp4 * 0.062) + round_cents(ct1_comp5 * 0.0145) + round_cents(ct1_comp6 * 0.009) + round_cents(ct1_comp7 * 0.049) + round_cents(ct1_comp8 * 0.062) + round_cents(ct1_comp9 * 0.0145) + round_cents(ct1_comp10 * 0.062) + round_cents(ct1_comp11 * 0.0145) + round_cents(ct1_comp12 * 0.009)",
+        "line": "Form CT-1 lines 1-13: each line's compensation times its rate, added",
+        "authority": [
+          "fct1-2024",
+          "fct1-2025",
+          "fct1-2026",
+          "ict1-2024",
+          "ict1-2025",
+          "ict1-2026"
+        ]
+      },
+      {
+        "name": "ct1_line15",
+        "expr": "ct1_line13 + ct1_line14",
+        "line": "Form CT-1 line 15",
+        "authority": [
+          "fct1-2024",
+          "fct1-2025",
+          "fct1-2026",
+          "ict1-2024",
+          "ict1-2025",
+          "ict1-2026"
+        ]
+      },
+      {
+        "name": "ct1_line17",
+        "expr": "max(0, ct1_line15 - ct1_line16)",
+        "line": "Form CT-1 line 17 (balance due)",
+        "authority": [
+          "fct1-2024",
+          "fct1-2025",
+          "fct1-2026",
+          "ict1-2024",
+          "ict1-2025",
+          "ict1-2026"
+        ]
+      },
+      {
+        "name": "ct1_line18a",
+        "expr": "max(0, ct1_line16 - ct1_line15)",
+        "line": "Form CT-1 line 18a (overpayment)",
+        "authority": [
+          "fct1-2024",
+          "fct1-2025",
+          "fct1-2026",
+          "ict1-2024",
+          "ict1-2025",
+          "ict1-2026"
+        ]
+      },
+      {
+        "name": "ct1_line_v",
+        "expr": "0 if ct1_part2 != 'monthly' or ct1_line15 < 2500 else (unsupported('Form CT-1 Part II line V: the monthly liability must total line 15') if (ct1_month1 + ct1_month2 + ct1_month3 + ct1_month4 + ct1_month5 + ct1_month6 + ct1_month7 + ct1_month8 + ct1_month9 + ct1_month10 + ct1_month11 + ct1_month12) != ct1_line15 else (ct1_month1 + ct1_month2 + ct1_month3 + ct1_month4 + ct1_month5 + ct1_month6 + ct1_month7 + ct1_month8 + ct1_month9 + ct1_month10 + ct1_month11 + ct1_month12))",
+        "line": "Form CT-1 Part II line V: total railroad retirement tax liability for the year (must equal line 15)",
+        "authority": [
+          "fct1-2024",
+          "fct1-2025",
+          "fct1-2026",
+          "ict1-2024",
+          "ict1-2025",
+          "ict1-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "ct1_line13",
+      "ct1_line15",
+      "ct1_line17",
+      "ct1_line18a",
+      "ct1_line_v"
+    ]
+  },
+  {
+    "id": "fed.ct1.guard.form_945a",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Form 945-A for a semiweekly railroad retirement tax depositor",
+    "authorities": [
+      "fct1-2024",
+      "fct1-2025",
+      "fct1-2026",
+      "ict1-2024",
+      "ict1-2025",
+      "ict1-2026"
+    ],
+    "inputs": {
+      "ct1_part2": {
+        "type": "enum",
+        "values": [
+          "preparer",
+          "monthly",
+          "semiweekly"
+        ],
+        "default": "preparer",
+        "assumption": "Form CT-1 Part II is filled in by the preparer from the payroll records",
+        "description": "Form CT-1 Part II: 'monthly' to give the monthly schedule depositor's Tier 1 and Tier 2 liability by month (ct1_month1 to ct1_month12), checked against line 15; 'semiweekly' for Form 945-A; 'preparer' to leave it to the preparer"
+      }
+    },
+    "condition": "ct1_part2 == 'semiweekly'",
+    "provision": "Form 945-A (Form CT-1 filers)",
+    "message": "Form 945-A, the semiweekly schedule depositor's daily liability record, is not figured.",
+    "todo": "13.22",
+    "affects": [
+      "ct1_line_v"
+    ]
+  }
+]

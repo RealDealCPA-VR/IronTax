@@ -348,7 +348,7 @@
     },
     {
       "tax_type": "Employment taxes",
-      "returns": "Schedule SE, Form 8959, Forms 941, 941-X, 940, 943, 944, 944-X, 945, Schedule H, W-2/W-3",
+      "returns": "Schedule SE, Form 8959, Forms 941, 941-X, 940, 943, 944, 944-X, 945, CT-1, Schedule H, W-2/W-3",
       "computed": [
         {
           "form": "Self-employment tax (Schedule SE Part I)",
@@ -409,6 +409,12 @@
           ]
         },
         {
+          "form": "Form CT-1 (Part I lines 1-18 and Part II line V): Tier 1 and Tier 2 railroad retirement taxes from stated compensation",
+          "rules": [
+            "fed.ct1.return"
+          ]
+        },
+        {
           "form": "Form 945 (lines 1-7m): nonpayroll withholding and backup withholding, the balance due or overpayment and the monthly liability summary",
           "rules": [
             "fed.f945.return"
@@ -446,9 +452,10 @@
           ]
         },
         {
-          "form": "Form 945-A (a semiweekly schedule depositor's liability record)",
+          "form": "Form 945-A (a semiweekly schedule depositor's liability record, for Form 945 and Form CT-1)",
           "guards": [
-            "fed.f945.guard.form_945a"
+            "fed.f945.guard.form_945a",
+            "fed.ct1.guard.form_945a"
           ]
         },
         {
@@ -466,7 +473,7 @@
       ],
       "out_of_scope": [
         {
-          "form": "Schedule B (Form 941) and Form 945-A deposit records, Form 941-X lines 9-10 and 17-40, Form 944-X lines 9-10 and 16-40, Form 943-X, Form 943-A, Form CT-1, multi-state wage splits and employers in U.S. territories",
+          "form": "Schedule B (Form 941) and Form 945-A deposit records, Form 941-X lines 9-10 and 17-40, Form 944-X lines 9-10 and 16-40, Form 943-X, Form 943-A, Form CT-1 X, multi-state wage splits and employers in U.S. territories",
           "todo": "13.22"
         }
       ]

@@ -5225,5 +5225,53 @@
       "-200.00 x 0.029 -5.80"
     ],
     "notes": "The current revision of Form 944-X corrects any open year, 2025 included."
+  },
+  {
+    "id": "fct1-2025",
+    "citation": "Form CT-1 (2025)",
+    "title": "Employer's annual railroad retirement tax return (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-fct1-2025",
+    "locator": "Part I lines 1-18 and Part II line V",
+    "verification": "verified",
+    "excerpts": [
+      "1 Tier 1 Employer Tax—Compensation (other than tips and sick pay) $ × 6.2%",
+      "2 Tier 1 Employer Medicare Tax—Compensation (other than tips and sick pay) . . . . . . . . . . . . . . . . . . . $ × 1.45%",
+      "3 Tier 2 Employer Tax—Compensation (other than tips) . . . . $ × 13.1%",
+      "4 Tier 1 Employee Tax—Compensation (other than sick pay) . . $ × 6.2%",
+      "5 Tier 1 Employee Medicare Tax—Compensation (other than sick pay) (for tips, see instructions) . . . . . . . . . . . . $ × 1.45%",
+      "6 Tier 1 Employee Additional Medicare Tax—Compensation (other than sick pay) (for tips, see instructions) . . . . . . . . . $ × 0.9%",
+      "7 Tier 2 Employee Tax—Compensation (for tips, see instructions) . $ × 4.9%",
+      "8 Tier 1 Employer Tax—Sick pay . . . . . . . . . . . . $ × 6.2%",
+      "9 Tier 1 Employer Medicare Tax—Sick pay . . . . . . . . $ × 1.45%",
+      "10 Tier 1 Employee Tax—Sick pay . . . . . . . . . . . $ × 6.2%",
+      "11 Tier 1 Employee Medicare Tax—Sick pay . . . . . . . . $ × 1.45%",
+      "12 Tier 1 Employee Additional Medicare Tax—Sick pay . . . . . $ × 0.9%",
+      "13 Total tax based on compensation (add lines 1 through 12)",
+      "15 Total railroad retirement taxes based on compensation (line 13 as adjusted by line 14)",
+      "17 Balance due. If line 15 is more than line 16, enter the difference",
+      "18a Overpayment. If line 16 is more than line 15, enter the difference",
+      "V Total railroad retirement tax liability for the year. This must equal Part I, line 15",
+      "All filers: If line 15 is less than $2,500, don’t complete Part II or Form 945-A."
+    ]
+  },
+  {
+    "id": "ict1-2025",
+    "citation": "Instructions for Form CT-1 (2025)",
+    "title": "Railroad retirement taxes and Form CT-1 lines 17-18 (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-ict1-2025",
+    "locator": "Employer and Employee Taxes; Line 17—Balance Due; Line 18a—Overpayment",
+    "verification": "verified",
+    "excerpts": [
+      "Employers must pay both Tier 1 and Tier 2 taxes, except for Tier 1 Employee Additional Medicare Tax.",
+      "The amount of compensation subject to each tax is different.",
+      "If line 15 is more than line 16, enter the difference on line 17.",
+      "If line 16 is more than line 15, enter the difference on line 18a."
+    ]
   }
 ]

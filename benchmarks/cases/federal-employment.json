@@ -628,6 +628,34 @@
         ],
         "derivation": "Line 22 = -24.80 + -5.80 = -30.60 = line 27."
       }
+    },
+    {
+      "id": "form-ct1-short-line-railroad-2025",
+      "category": "standard",
+      "tax_year": 2025,
+      "return": "CT1",
+      "facts": {
+        "ct1_comp1": 640000,
+        "ct1_comp2": 700000,
+        "ct1_comp3": 520000,
+        "ct1_comp4": 640000,
+        "ct1_comp5": 700000,
+        "ct1_comp6": 20000,
+        "ct1_comp7": 520000,
+        "ct1_line16": 190000
+      },
+      "expect": {
+        "values": {
+          "ct1_line13": 193440,
+          "ct1_line15": 193440,
+          "ct1_line17": 3440,
+          "ct1_line18a": 0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form CT-1 (2025) Part I at the printed rates: line 1 640,000 x 6.2% = 39,680; line 2 700,000 x 1.45% = 10,150; line 3 520,000 x 13.1% = 68,120; line 4 640,000 x 6.2% = 39,680; line 5 700,000 x 1.45% = 10,150; line 6 20,000 x 0.9% = 180; line 7 520,000 x 4.9% = 25,480; lines 8-12 none. Line 13 = 39,680 + 10,150 + 68,120 + 39,680 + 10,150 + 180 + 25,480 = 193,440; no adjustments, so line 15 = 193,440. Deposits 190,000 (line 16): line 15 is more than line 16, so line 17 = 3,440 and line 18a is blank."
+      }
     }
   ]
 }
