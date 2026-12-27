@@ -35,9 +35,15 @@ rental_real_estate and other_rental. This module sorts them into Form 8582 Part 
 participation) and Part V (all other) and gives lines 1a-2c; rule fed.ind.form_8582 figures the special allowance
 and the loss allowed, and allocate_8582 the unallowed loss carried forward by activity.
 
+Distributions in excess of basis (worksheet line 11b) are gain from the sale or exchange of the partnership interest
+(Partner's Instructions, box 19 code A): a capital gain on Form 8949 (box C or F), long-term when
+interest_held_over_one_year. Asked then: unrealized_receivables_or_inventory (true, ordinary income under section 751,
+is refused by name) and material_participation (true is refused by name: the Form 8960 line 5c adjustment for the
+disposition of an interest in a nonpassive trade or business is not figured).
+
 Not computed and refused by name: real estate professionals, a passive box 10 amount alongside passive losses
-(Form 8582 Part IX), Form 6198 for amounts other than box 1 or with Part III, any other box or code, distributions
-in excess of basis (line 11b), and the QBI or self-employment loss of a K-1 whose losses are limited.
+(Form 8582 Part IX), Form 6198 for amounts other than box 1 or with Part III, any other box or code, and the QBI or
+self-employment loss of a K-1 whose losses are limited.
 """
 from __future__ import annotations
 
@@ -47,7 +53,7 @@ MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "bo
          "box9c", "box10", "box14a", "box18a", "box18b", "box18c", "box19a", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
-         "active_participation")
+         "active_participation", "interest_held_over_one_year", "unrealized_receivables_or_inventory")
 OTHER = ("partnership", "form", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive")
 # Worksheet Part II line 15 loss classes this module carries, with the box that feeds each.
 CLASSES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3", "short_term": "box8",
@@ -96,9 +102,6 @@ def basis(k1: dict, what: str = "K-1") -> dict:
     line10 = line8d + line9c
     line11a = max(Decimal(0), line7 - line10)
     line11b = max(Decimal(0), line10 - line7)
-    if line11b:
-        raise ValueError(f"{what}: distributions and decreases in liabilities exceed basis by {line11b} (worksheet "
-                         f"line 11b, a gain under section 731); this is not supported ({TODO})")
     # Part II line 12: nondeductible expenses (box 18 code C), then line 14.
     line12c = a["box18c"] + prior.get("nondeductible", Decimal(0))
     line12d = min(line12c, line11a)
@@ -117,9 +120,42 @@ def basis(k1: dict, what: str = "K-1") -> dict:
     line16 = sum(allowed.values(), Decimal(0))
     return {"line1": a["beginning_basis"], "line2": a["contributions"], "line3e": line3e, "line4o": line4o,
             "line7": line7, "line8d": line8d, "line9c": line9c, "line10": line10, "line11a": line11a,
+            "line11b": line11b,
             "line12d": line12d, "line14": line14, "line15c": col_c, "line15d": allowed, "line16": line16,
             "line18": line14 - line16,
             "suspended": {**{c: col_c[c] - allowed[c] for c in CLASSES}, "nondeductible": line12c - line12d}}
+
+
+def excess_distribution_sale(k1: dict, w: dict, year: int, what: str) -> dict | None:
+    """The Form 8949 row (box C or F) for worksheet line 11b, distributions in excess of basis, or None."""
+    gain = w["line11b"]
+    if not gain:
+        return None
+    for key in ("unrealized_receivables_or_inventory", "material_participation", "interest_held_over_one_year"):
+        if not isinstance(k1.get(key), bool):
+            raise ValueError(f"{what}: distributions exceed basis by {gain} (worksheet line 11b): give {key} true or "
+                             f"false")
+    if k1["unrealized_receivables_or_inventory"]:
+        raise ValueError(f"{what}: a distribution over basis from a partnership with unrealized receivables or "
+                         f"inventory items (ordinary income, section 751) is not supported ({TODO})")
+    if k1["material_participation"]:
+        raise ValueError(f"{what}: a distribution over basis from a partnership in which you materially participate "
+                         f"(the Form 8960 line 5c adjustment) is not supported ({TODO})")
+    name = k1.get("partnership") or "partnership"
+    return {"description": f"{name}: distributions in excess of basis (worksheet line 11b)", "date_acquired": "VARIOUS",
+            "term": "long" if k1["interest_held_over_one_year"] else "short", "date_sold": f"{year}-12-31",
+            "proceeds": str(gain), "cost": "0", "reported_on": "none", "digital_asset": False}
+
+
+def excess_distribution_sales(k1s: list, year: int) -> list:
+    """Form 8949 rows for every partnership K-1 whose distributions exceed basis (line 11b)."""
+    rows = []
+    for i, k1 in enumerate(k1s, 1):
+        what = f"K-1 {i} ({k1.get('partnership', 'partnership')})"
+        sale = excess_distribution_sale(k1, basis(k1, what), year, what)
+        if sale:
+            rows.append(sale)
+    return rows
 
 
 def form_6198(k1: dict, a: dict, ordinary: Decimal, what: str) -> dict:
@@ -283,7 +319,7 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
     """Partner K-1s -> per-K-1 rows, the passive activities for Form 8582, and the facts they give the return.
     ``totals`` (from new_totals) lets S corporation K-1s already placed share the facts and Form 8582."""
     t = totals or new_totals()
-    rows = []
+    rows, sales = [], []
     for i, k1 in enumerate(k1s, 1):
         what = f"K-1 {i} ({k1.get('partnership', 'partnership')})"
         for key in k1:
@@ -300,6 +336,9 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
         if a["box6b"] > a["box6a"]:
             raise ValueError(f"{what}: box6b (qualified dividends) can't exceed box6a")
         w = basis(k1, what)
+        sale = excess_distribution_sale(k1, w, year, what)
+        if sale:
+            sales.append(sale)
 
         def at_risk_rule(net, loss_allowed, k1=k1, a=a, what=what):
             # At risk (section 465, Form 6198): applies to the losses the basis limit allows.
@@ -312,4 +351,4 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
         placed = place(t, k1, what, a, w["line15d"], w["line15c"], at_risk_rule)
         rows.append({"partnership": k1.get("partnership"), "form": form, "worksheet": w, **placed,
                      "ending_basis": w["line18"], "suspended": w["suspended"]})
-    return finish(t, rows)
+    return {**finish(t, rows), "sales": sales}

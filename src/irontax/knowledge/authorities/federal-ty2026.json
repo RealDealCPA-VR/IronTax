@@ -4258,5 +4258,21 @@
       "Exceptions An activity is not a rental activity if any of the following apply. 1. The average period of customer use is: a. 7 days or less, or b. 30 days or less and significant personal services were provided in making the rental property available for customer use.",
       "If an activity meets any of the five exceptions listed above, it’s not a rental activity. You must then determine: 1. Whether your rental of the property is a trade or business activity (see Trade or Business Activities, earlier); and, if so, 2. Whether you materially participated in the activity for the tax year (see Material Participation, later). If the activity is a trade or business activity in which you didn’t materially participate, enter the income and losses from the activity in Form 8582, Part V. If the activity is a trade or business activity in which you did materially participate, report any income or loss from the activity on the forms or schedules normally used."
     ]
+  },
+  {
+    "id": "i1065sk1-2026-line11b",
+    "citation": "2026 Partner's Instructions for Schedule K-1 (Form 1065)",
+    "title": "Distributions in excess of basis: gain from the sale of a partnership interest (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1065sk1-2026-draft",
+    "locator": "Worksheet for Adjusting the Basis of a Partner's Interest, line 11b; Box 19, code A",
+    "verification": "verified",
+    "excerpts": [
+      "Line 11b. See the instructions for line 11a. The amount reported on this line represents a taxable gain on distributions in excess of basis. Report the gain on your tax return.",
+      "the excess is treated as gain from the sale or exchange of your partnership interest. Generally, this gain is treated as gain from the sale of a capital asset and should be reported on Form 8949 and the Schedule D for your return. However, if you receive cash or property in exchange for any part of a partnership interest, the amount of the distribution attributable to your share of the partnership’s unrealized receivables or inventory items results in ordinary income"
+    ],
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

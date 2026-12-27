@@ -503,7 +503,11 @@ Global acceptance rules (apply to every task):
   activity (passive in Part V without the special allowance, or nonpassive with material participation); longer
   stays are rentals. Still open: a net loss on a unit used as a home (Pub. 527 Worksheet 5-1), a former passive
   activity's prior loss, a QBI rental's prior unallowed loss (QBI Loss Tracking Worksheet), short-term rentals with
-  significant personal services or used as a home, Form 6198 and the rest of this item (all refused by name).)
+  significant personal services or used as a home, Form 6198 and the rest of this item (all refused by name). Part 7
+  done 2026-12-27: partnership distributions in excess of basis (worksheet line 11b) are a capital gain on Form 8949
+  (box C or F by the interest's holding period); section 751 property and a partner who materially participates (the
+  Form 8960 line 5c adjustment) are refused by name. The S corporation side (Form 7203 line 6) takes the whole gain
+  as net investment income without the line 5c adjustment: open.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -743,6 +747,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (partnership distributions over basis, 13.16 part 7):** irontax.schedule_k1 sends line 11b to
+  Form 8949; the Partner's Instructions (box 19 code A, line 11b) and Pub. 541 quoted. One hand-worked case.
+  Gate: 1,155 tests, bench 359/359 (77 source-proven, 282 hand-worked), 136 rules, 644 authorities, 386 snapshots.
 - **2026-12-27 (short-term rentals, 13.16 part 6):** the Form 8582 instructions' rental-activity exceptions
   quoted for 2024-2026. One hand-worked case.
   Gate: 1,144 tests, bench 358/358 (77 source-proven, 281 hand-worked), 136 rules, 639 authorities, 386 snapshots.

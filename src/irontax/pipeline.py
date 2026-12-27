@@ -146,7 +146,9 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     # S corporation K-1s first: Form 7203 sends distributions over stock basis and gains on loan repayments to
     # Form 8949.
     s_corps = schedule_k1s.prepare(case["s_corporation_k1s"], year) if case.get("s_corporation_k1s") else {}
-    sales = list(case.get("transactions") or []) + (s_corps.get("sales") or [])
+    # Partnership distributions in excess of basis (worksheet line 11b) are gains on Form 8949 too.
+    sales = list(case.get("transactions") or []) + (s_corps.get("sales") or []) + \
+        (schedule_k1.excess_distribution_sales(case["partnership_k1s"], year) if case.get("partnership_k1s") else [])
     if sales:
         prepared = form8949.prepare(sales, year)
         for name, value in prepared["facts"].items():
