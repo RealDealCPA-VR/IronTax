@@ -5476,5 +5476,53 @@
   "text_sha256": "a761b42b662fe7eaaa2f3ec8a0afe052684d79922c307329e9b701c210dc63f0",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f6627-2024-01",
+  "title": "Form 6627, Environmental Taxes (Rev. January 2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/f6627--2024.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "9032d2636f5c8485a37748f78281023aca45db5e94a2e7e4ef041efbefdef27b",
+  "original_bytes": 164528,
+  "file": "irs-f6627-2024-01.txt",
+  "text_sha256": "1d5e6ea0b48daf3ee9194a7a1cc446a8d9921fd03282259b2e0c6ed3fa913e84",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i6627-2024-12",
+  "title": "Instructions for Form 6627 (Rev. December 2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i6627--2024.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "c2db84df7161dfa445d595d516c313456b52ed878a849cdb5ddc00888b58362e",
+  "original_bytes": 201100,
+  "file": "irs-i6627-2024-12.txt",
+  "text_sha256": "5b3f77a52566b792104ea9c65454cf199d72c61d083dc3f72280aa2d1d4c6a0a",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f6627-2026-01",
+  "title": "Form 6627, Environmental Taxes (Rev. January 2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f6627.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "2130d90cc5023d500061ab04e32371bb5c6f528ef9628d791652b4669538b2c5",
+  "original_bytes": 164372,
+  "file": "irs-f6627-2026-01.txt",
+  "text_sha256": "0ad3c300d67fa72f5228979289589aa9a5ef6bdb7a3571a6449f615d929a4b7f",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i6627-2026-01",
+  "title": "Instructions for Form 6627 (Rev. January 2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i6627.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "350b432ecbcdae4c23262d9889a3c8a1e2386989d3c6c5f08dec1063ebe287b2",
+  "original_bytes": 209570,
+  "file": "irs-i6627-2026-01.txt",
+  "text_sha256": "4cf0fcca27fd805f9a94468eb0223dd00c670cde11b1cc969eae96487fe33665",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

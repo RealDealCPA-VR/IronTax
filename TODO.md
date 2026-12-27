@@ -634,6 +634,9 @@ Global acceptance rules (apply to every task):
   with the $10 an article cap).)
   (Part 3 done 2026-12-27: Form 6197, the gas guzzler tax by fuel economy rating from a Form 720 case's
   automobiles, Form 720 IRS No. 40.)
+  (Part 4 done 2026-12-27: Form 6627 Parts I and II: the petroleum superfund tax (2024-2025 $0.17, 2026 $0.18 a
+  barrel) and oil spill tax ($0.09, expired after 2025) and the 42 chemicals other than ODCs by the ton, Form 720
+  IRS Nos. 16, 18, 21, 53 and 54. Form 6627 Parts III-VI (imported chemical substances and ODCs) stay stated.)
 - [ ] 13.27 What 13.21 refuses by name: Form 5695 fuel cell property; Form 8396 with a refinanced mortgage and a
   reissued certificate or the $2,000 limit shared with another owner; Form 8839 Part III (employer-provided adoption
   benefits), more than three children and a per-child limit divided with another person; Form 8801 after a Form 2555
@@ -860,6 +863,10 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form 6627 petroleum and chemicals, 13.26 part 4):** fed.excise.form_6627_petroleum,
+  fed.excise.chemical and irontax.form6627; Form 6627 and instruction snapshots for 2024-2025 and 2026; tests and a
+  worked case.
+  Gate: 1,306 tests, bench 403/403 (87 source-proven, 316 hand-worked), 162 rules, 764 authorities, 453 snapshots.
 - **2026-12-27 (Form 6197 gas guzzler tax, 13.26 part 3):** fed.excise.gas_guzzler and irontax.form6197; Form
   6197 (Rev. October 2023) snapshot; tests and one source-proven case (the form's two-model example, $23,800).
   Gate: 1,295 tests, bench 402/402 (87 source-proven, 315 hand-worked), 160 rules, 758 authorities, 449 snapshots.

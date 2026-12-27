@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.excise.form_720",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Form 720 quarterly federal excise tax return: common abstracts and Part III",
@@ -19,14 +19,17 @@
       "i720-2026",
       "f6197-2024",
       "f6197-2025",
-      "f6197-2026"
+      "f6197-2026",
+      "f6627-2024",
+      "f6627-2025",
+      "f6627-2026"
     ],
     "forms": [
       "Form 720 Part I (IRS Nos. 22, 29, 33, 60, 62)",
       "Form 720 Part II (IRS Nos. 41, 42, 114, 133, 140)",
       "Form 720 Part III lines 3-11"
     ],
-    "notes": "A tax year's Form 720 is the revision in use for that year's returns (2024: Rev. September 2024; 2025: Rev. December 2025; 2026: Rev. June 2026). The abstracts figured are the common ones whose tax is a stated rate times a base, the air transportation taxes (IRS No. 26: 7.5% plus the calendar year's domestic segment tax; No. 27: the calendar year's international and Alaska or Hawaii rates; No. 28: 6.25%) and fishing rods and poles (No. 110: 10%, at most $10 an article); every other abstract is entered as its tax on ex_other_part1 or ex_other_part2. IRS No. 40 is Form 6197 line 13, figured from the case's automobiles (fed.excise.gas_guzzler) or stated. Schedule A (the semimonthly liability), Schedule C claims, Schedule T and Form 6627 are not figured: their amounts are stated (TODO 13.26).",
+    "notes": "A tax year's Form 720 is the revision in use for that year's returns (2024: Rev. September 2024; 2025: Rev. December 2025; 2026: Rev. June 2026). The abstracts figured are the common ones whose tax is a stated rate times a base, the air transportation taxes (IRS No. 26: 7.5% plus the calendar year's domestic segment tax; No. 27: the calendar year's international and Alaska or Hawaii rates; No. 28: 6.25%) and fishing rods and poles (No. 110: 10%, at most $10 an article); every other abstract is entered as its tax on ex_other_part1 or ex_other_part2. IRS Nos. 53, 18, 16 and 21 are Form 6627 lines 5-8 (fed.excise.form_6627_petroleum) and IRS No. 54 is Form 6627 line 43, figured from the case's chemicals (fed.excise.chemical) or stated. IRS No. 40 is Form 6197 line 13, figured from the case's automobiles (fed.excise.gas_guzzler) or stated. Schedule A (the semimonthly liability), Schedule C claims, Schedule T and Form 6627 Parts III-VI (imported chemical substances and ozone-depleting chemicals) are not figured: their amounts are stated (TODO 13.26).",
     "params": {
       "ex_rates": {
         "authority": [
@@ -114,6 +117,12 @@
       }
     },
     "inputs": {
+      "ex_chemical_tax": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No tax on chemicals",
+        "description": "IRS No. 54: tax on chemicals other than ODCs (Form 6627 line 43; irontax.form6627 figures it from the case's chemicals)"
+      },
       "ex_communications_paid": {
         "type": "money",
         "default": 0,
@@ -348,7 +357,7 @@
       },
       {
         "name": "ex_line1",
-        "expr": "ex_tax_22 + ex_tax_26 + ex_tax_28 + ex_tax_27 + ex_tax_29 + ex_tax_33 + ex_tax_60 + ex_tax_62 + ex_gas_guzzler_tax + ex_other_part1",
+        "expr": "env_line5 + env_line6 + env_line7 + env_line8 + ex_chemical_tax + ex_tax_22 + ex_tax_26 + ex_tax_28 + ex_tax_27 + ex_tax_29 + ex_tax_33 + ex_tax_60 + ex_tax_62 + ex_gas_guzzler_tax + ex_other_part1",
         "line": "Part I line 1: total",
         "authority": [
           "f6197-2024",

@@ -1,0 +1,762 @@
+[
+  {
+    "id": "fed.excise.form_6627_petroleum",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Form 6627 Part I: tax on petroleum (Form 720 IRS Nos. 53, 18, 16 and 21)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f6627-2024",
+      "f6627-2025",
+      "f6627-2026",
+      "i6627-2024",
+      "i6627-2025",
+      "i6627-2026"
+    ],
+    "forms": [
+      "Form 6627",
+      "Form 720"
+    ],
+    "notes": "Barrels times the Hazardous Substance Superfund financing rate (2024 and 2025: $0.17; 2026: $0.18) and, through 2025, the $0.09 Oil Spill Liability Trust Fund financing rate, which expired December 31, 2025 (zero for 2026). Fractional barrels are taxed proportionately, so barrels may be fractional. A tax year's Form 6627 is the revision in use for its returns (2024 and 2025: Rev. January 2024 with the December 2024 instructions; 2026: Rev. January 2026).",
+    "inputs": {
+      "env_crude_received": {
+        "type": "number",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "Form 6627 line 1: barrels of crude oil received at a U.S. refinery"
+      },
+      "env_crude_taxed_before": {
+        "type": "number",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "Form 6627 line 2: barrels of crude oil taxed before receipt at the refinery"
+      },
+      "env_crude_used_before": {
+        "type": "number",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "Form 6627 line 4: barrels of crude oil used in the United States before the tax was imposed"
+      },
+      "env_imported_barrels": {
+        "type": "number",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "Form 6627 lines 7 and 8: barrels of petroleum products imported (entered for use, consumption or warehousing)"
+      }
+    },
+    "params": {
+      "env_rates": {
+        "authority": [
+          "f6627-2024",
+          "f6627-2025",
+          "f6627-2026",
+          "i6627-2024",
+          "i6627-2025",
+          "i6627-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "superfund": 0.17,
+            "oil_spill": 0.09
+          },
+          "2025": {
+            "superfund": 0.17,
+            "oil_spill": 0.09
+          },
+          "2026": {
+            "superfund": 0.18,
+            "oil_spill": 0
+          }
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "env_line3",
+        "expr": "unsupported('line 2 (crude oil taxed before receipt) is more than line 1 (crude oil received)') if env_crude_taxed_before > env_crude_received else env_crude_received - env_crude_taxed_before",
+        "line": "Line 3: taxable crude oil (line 1 less line 2)",
+        "authority": [
+          "f6627-2024",
+          "f6627-2025",
+          "f6627-2026"
+        ]
+      },
+      {
+        "name": "env_line5",
+        "expr": "round_cents(env_line3 * env_rates['superfund']) + round_cents(env_crude_used_before * env_rates['superfund'])",
+        "line": "Line 5: lines 3(a) and 4(a), column (c): domestic petroleum superfund tax (IRS No. 53)",
+        "authority": [
+          "f6627-2024",
+          "f6627-2025",
+          "f6627-2026",
+          "i6627-2024",
+          "i6627-2025",
+          "i6627-2026"
+        ]
+      },
+      {
+        "name": "env_line6",
+        "expr": "round_cents(env_line3 * env_rates['oil_spill']) + round_cents(env_crude_used_before * env_rates['oil_spill'])",
+        "line": "Line 6: lines 3(b) and 4(b), column (c): domestic petroleum oil spill tax (IRS No. 18; expired after 2025)",
+        "authority": [
+          "f6627-2024",
+          "f6627-2025",
+          "f6627-2026",
+          "i6627-2024",
+          "i6627-2025",
+          "i6627-2026"
+        ]
+      },
+      {
+        "name": "env_line7",
+        "expr": "round_cents(env_imported_barrels * env_rates['superfund'])",
+        "line": "Line 7: imported petroleum products superfund tax (IRS No. 16)",
+        "authority": [
+          "f6627-2024",
+          "f6627-2025",
+          "f6627-2026",
+          "i6627-2024",
+          "i6627-2025",
+          "i6627-2026"
+        ]
+      },
+      {
+        "name": "env_line8",
+        "expr": "round_cents(env_imported_barrels * env_rates['oil_spill'])",
+        "line": "Line 8: imported petroleum products oil spill tax (IRS No. 21; expired after 2025)",
+        "authority": [
+          "f6627-2024",
+          "f6627-2025",
+          "f6627-2026",
+          "i6627-2024",
+          "i6627-2025",
+          "i6627-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "env_line3",
+      "env_line5",
+      "env_line6",
+      "env_line7",
+      "env_line8"
+    ]
+  },
+  {
+    "id": "fed.excise.chemical",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Form 6627 Part II: tax on one chemical other than an ozone-depleting chemical",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f6627-2024",
+      "f6627-2025",
+      "f6627-2026"
+    ],
+    "forms": [
+      "Form 6627",
+      "Form 720"
+    ],
+    "notes": "irontax.form6627 runs this rule once per entry in a Form 720 case's chemicals list; their total is Form 6627 line 43 and Form 720 IRS No. 54. Each line's tax is the tons times the rate printed on the form (the same in the January 2024 and January 2026 revisions).",
+    "inputs": {
+      "chem_line": {
+        "type": "enum",
+        "values": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30",
+          "31",
+          "32",
+          "33",
+          "34",
+          "35",
+          "36",
+          "37",
+          "38",
+          "39",
+          "40",
+          "41",
+          "42"
+        ],
+        "description": "Form 6627 Part II line of the chemical (1-42)"
+      },
+      "chem_tons": {
+        "type": "number",
+        "description": "Column (a): tons of the chemical sold or used"
+      }
+    },
+    "params": {
+      "chem_table": {
+        "authority": [
+          "f6627-2024",
+          "f6627-2025",
+          "f6627-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "1": {
+              "chemical": "Acetylene (C2H2)",
+              "rate": 9.74
+            },
+            "2": {
+              "chemical": "Ammonia (NH3)",
+              "rate": 5.28
+            },
+            "3": {
+              "chemical": "Antimony (Sb)",
+              "rate": 8.9
+            },
+            "4": {
+              "chemical": "Antimony trioxide (Sb2O3)",
+              "rate": 7.5
+            },
+            "5": {
+              "chemical": "Arsenic (As)",
+              "rate": 8.9
+            },
+            "6": {
+              "chemical": "Arsenic trioxide (As2O3)",
+              "rate": 6.82
+            },
+            "7": {
+              "chemical": "Barium sulfide (BaS)",
+              "rate": 4.6
+            },
+            "8": {
+              "chemical": "Benzene (C6H6)",
+              "rate": 9.74
+            },
+            "9": {
+              "chemical": "Bromine (Br)",
+              "rate": 8.9
+            },
+            "10": {
+              "chemical": "Butadiene (C4H6)",
+              "rate": 9.74
+            },
+            "11": {
+              "chemical": "Butane (C4H10)",
+              "rate": 9.74
+            },
+            "12": {
+              "chemical": "Butylene (C4H8)",
+              "rate": 9.74
+            },
+            "13": {
+              "chemical": "Cadmium (Cd)",
+              "rate": 8.9
+            },
+            "14": {
+              "chemical": "Chlorine (Cl)",
+              "rate": 5.4
+            },
+            "15": {
+              "chemical": "Chromite (FeCr2O4)",
+              "rate": 3.04
+            },
+            "16": {
+              "chemical": "Chromium (Cr)",
+              "rate": 8.9
+            },
+            "17": {
+              "chemical": "Cobalt (Co)",
+              "rate": 8.9
+            },
+            "18": {
+              "chemical": "Cupric oxide (CuO)",
+              "rate": 7.18
+            },
+            "19": {
+              "chemical": "Cupric sulfate (CuSO4)",
+              "rate": 3.74
+            },
+            "20": {
+              "chemical": "Cuprous oxide (Cu2O)",
+              "rate": 7.94
+            },
+            "21": {
+              "chemical": "Ethylene (C2H4)",
+              "rate": 9.74
+            },
+            "22": {
+              "chemical": "Hydrochloric acid (HCI)",
+              "rate": 0.58
+            },
+            "23": {
+              "chemical": "Hydrogen fluoride (HF)",
+              "rate": 8.46
+            },
+            "24": {
+              "chemical": "Lead oxide (PbO)",
+              "rate": 8.28
+            },
+            "25": {
+              "chemical": "Mercury (Hg)",
+              "rate": 8.9
+            },
+            "26": {
+              "chemical": "Methane (CH4)",
+              "rate": 6.88
+            },
+            "27": {
+              "chemical": "Naphthalene (C10H8)",
+              "rate": 9.74
+            },
+            "28": {
+              "chemical": "Nickel (Ni)",
+              "rate": 8.9
+            },
+            "29": {
+              "chemical": "Nitric acid (HNO3)",
+              "rate": 0.48
+            },
+            "30": {
+              "chemical": "Phosphorus (P)",
+              "rate": 8.9
+            },
+            "31": {
+              "chemical": "Potassium dichromate (K2Cr2O7)",
+              "rate": 3.38
+            },
+            "32": {
+              "chemical": "Potassium hydroxide (KOH)",
+              "rate": 0.44
+            },
+            "33": {
+              "chemical": "Propylene (C3H6)",
+              "rate": 9.74
+            },
+            "34": {
+              "chemical": "Sodium dichromate (NaCr2O7)",
+              "rate": 3.74
+            },
+            "35": {
+              "chemical": "Sodium hydroxide (NaOH)",
+              "rate": 0.56
+            },
+            "36": {
+              "chemical": "Stannic chloride (SnCl4)",
+              "rate": 4.24
+            },
+            "37": {
+              "chemical": "Stannous chloride (SnCl2)",
+              "rate": 5.7
+            },
+            "38": {
+              "chemical": "Sulfuric acid (H2SO4)",
+              "rate": 0.52
+            },
+            "39": {
+              "chemical": "Toluene (C7H8)",
+              "rate": 9.74
+            },
+            "40": {
+              "chemical": "Xylene (C8H10)",
+              "rate": 9.74
+            },
+            "41": {
+              "chemical": "Zinc chloride (ZnCl2)",
+              "rate": 4.44
+            },
+            "42": {
+              "chemical": "Zinc sulfate (ZnSO4)",
+              "rate": 3.8
+            }
+          },
+          "2025": {
+            "1": {
+              "chemical": "Acetylene (C2H2)",
+              "rate": 9.74
+            },
+            "2": {
+              "chemical": "Ammonia (NH3)",
+              "rate": 5.28
+            },
+            "3": {
+              "chemical": "Antimony (Sb)",
+              "rate": 8.9
+            },
+            "4": {
+              "chemical": "Antimony trioxide (Sb2O3)",
+              "rate": 7.5
+            },
+            "5": {
+              "chemical": "Arsenic (As)",
+              "rate": 8.9
+            },
+            "6": {
+              "chemical": "Arsenic trioxide (As2O3)",
+              "rate": 6.82
+            },
+            "7": {
+              "chemical": "Barium sulfide (BaS)",
+              "rate": 4.6
+            },
+            "8": {
+              "chemical": "Benzene (C6H6)",
+              "rate": 9.74
+            },
+            "9": {
+              "chemical": "Bromine (Br)",
+              "rate": 8.9
+            },
+            "10": {
+              "chemical": "Butadiene (C4H6)",
+              "rate": 9.74
+            },
+            "11": {
+              "chemical": "Butane (C4H10)",
+              "rate": 9.74
+            },
+            "12": {
+              "chemical": "Butylene (C4H8)",
+              "rate": 9.74
+            },
+            "13": {
+              "chemical": "Cadmium (Cd)",
+              "rate": 8.9
+            },
+            "14": {
+              "chemical": "Chlorine (Cl)",
+              "rate": 5.4
+            },
+            "15": {
+              "chemical": "Chromite (FeCr2O4)",
+              "rate": 3.04
+            },
+            "16": {
+              "chemical": "Chromium (Cr)",
+              "rate": 8.9
+            },
+            "17": {
+              "chemical": "Cobalt (Co)",
+              "rate": 8.9
+            },
+            "18": {
+              "chemical": "Cupric oxide (CuO)",
+              "rate": 7.18
+            },
+            "19": {
+              "chemical": "Cupric sulfate (CuSO4)",
+              "rate": 3.74
+            },
+            "20": {
+              "chemical": "Cuprous oxide (Cu2O)",
+              "rate": 7.94
+            },
+            "21": {
+              "chemical": "Ethylene (C2H4)",
+              "rate": 9.74
+            },
+            "22": {
+              "chemical": "Hydrochloric acid (HCI)",
+              "rate": 0.58
+            },
+            "23": {
+              "chemical": "Hydrogen fluoride (HF)",
+              "rate": 8.46
+            },
+            "24": {
+              "chemical": "Lead oxide (PbO)",
+              "rate": 8.28
+            },
+            "25": {
+              "chemical": "Mercury (Hg)",
+              "rate": 8.9
+            },
+            "26": {
+              "chemical": "Methane (CH4)",
+              "rate": 6.88
+            },
+            "27": {
+              "chemical": "Naphthalene (C10H8)",
+              "rate": 9.74
+            },
+            "28": {
+              "chemical": "Nickel (Ni)",
+              "rate": 8.9
+            },
+            "29": {
+              "chemical": "Nitric acid (HNO3)",
+              "rate": 0.48
+            },
+            "30": {
+              "chemical": "Phosphorus (P)",
+              "rate": 8.9
+            },
+            "31": {
+              "chemical": "Potassium dichromate (K2Cr2O7)",
+              "rate": 3.38
+            },
+            "32": {
+              "chemical": "Potassium hydroxide (KOH)",
+              "rate": 0.44
+            },
+            "33": {
+              "chemical": "Propylene (C3H6)",
+              "rate": 9.74
+            },
+            "34": {
+              "chemical": "Sodium dichromate (NaCr2O7)",
+              "rate": 3.74
+            },
+            "35": {
+              "chemical": "Sodium hydroxide (NaOH)",
+              "rate": 0.56
+            },
+            "36": {
+              "chemical": "Stannic chloride (SnCl4)",
+              "rate": 4.24
+            },
+            "37": {
+              "chemical": "Stannous chloride (SnCl2)",
+              "rate": 5.7
+            },
+            "38": {
+              "chemical": "Sulfuric acid (H2SO4)",
+              "rate": 0.52
+            },
+            "39": {
+              "chemical": "Toluene (C7H8)",
+              "rate": 9.74
+            },
+            "40": {
+              "chemical": "Xylene (C8H10)",
+              "rate": 9.74
+            },
+            "41": {
+              "chemical": "Zinc chloride (ZnCl2)",
+              "rate": 4.44
+            },
+            "42": {
+              "chemical": "Zinc sulfate (ZnSO4)",
+              "rate": 3.8
+            }
+          },
+          "2026": {
+            "1": {
+              "chemical": "Acetylene (C2H2)",
+              "rate": 9.74
+            },
+            "2": {
+              "chemical": "Ammonia (NH3)",
+              "rate": 5.28
+            },
+            "3": {
+              "chemical": "Antimony (Sb)",
+              "rate": 8.9
+            },
+            "4": {
+              "chemical": "Antimony trioxide (Sb2O3)",
+              "rate": 7.5
+            },
+            "5": {
+              "chemical": "Arsenic (As)",
+              "rate": 8.9
+            },
+            "6": {
+              "chemical": "Arsenic trioxide (As2O3)",
+              "rate": 6.82
+            },
+            "7": {
+              "chemical": "Barium sulfide (BaS)",
+              "rate": 4.6
+            },
+            "8": {
+              "chemical": "Benzene (C6H6)",
+              "rate": 9.74
+            },
+            "9": {
+              "chemical": "Bromine (Br)",
+              "rate": 8.9
+            },
+            "10": {
+              "chemical": "Butadiene (C4H6)",
+              "rate": 9.74
+            },
+            "11": {
+              "chemical": "Butane (C4H10)",
+              "rate": 9.74
+            },
+            "12": {
+              "chemical": "Butylene (C4H8)",
+              "rate": 9.74
+            },
+            "13": {
+              "chemical": "Cadmium (Cd)",
+              "rate": 8.9
+            },
+            "14": {
+              "chemical": "Chlorine (Cl)",
+              "rate": 5.4
+            },
+            "15": {
+              "chemical": "Chromite (FeCr2O4)",
+              "rate": 3.04
+            },
+            "16": {
+              "chemical": "Chromium (Cr)",
+              "rate": 8.9
+            },
+            "17": {
+              "chemical": "Cobalt (Co)",
+              "rate": 8.9
+            },
+            "18": {
+              "chemical": "Cupric oxide (CuO)",
+              "rate": 7.18
+            },
+            "19": {
+              "chemical": "Cupric sulfate (CuSO4)",
+              "rate": 3.74
+            },
+            "20": {
+              "chemical": "Cuprous oxide (Cu2O)",
+              "rate": 7.94
+            },
+            "21": {
+              "chemical": "Ethylene (C2H4)",
+              "rate": 9.74
+            },
+            "22": {
+              "chemical": "Hydrochloric acid (HCI)",
+              "rate": 0.58
+            },
+            "23": {
+              "chemical": "Hydrogen fluoride (HF)",
+              "rate": 8.46
+            },
+            "24": {
+              "chemical": "Lead oxide (PbO)",
+              "rate": 8.28
+            },
+            "25": {
+              "chemical": "Mercury (Hg)",
+              "rate": 8.9
+            },
+            "26": {
+              "chemical": "Methane (CH4)",
+              "rate": 6.88
+            },
+            "27": {
+              "chemical": "Naphthalene (C10H8)",
+              "rate": 9.74
+            },
+            "28": {
+              "chemical": "Nickel (Ni)",
+              "rate": 8.9
+            },
+            "29": {
+              "chemical": "Nitric acid (HNO3)",
+              "rate": 0.48
+            },
+            "30": {
+              "chemical": "Phosphorus (P)",
+              "rate": 8.9
+            },
+            "31": {
+              "chemical": "Potassium dichromate (K2Cr2O7)",
+              "rate": 3.38
+            },
+            "32": {
+              "chemical": "Potassium hydroxide (KOH)",
+              "rate": 0.44
+            },
+            "33": {
+              "chemical": "Propylene (C3H6)",
+              "rate": 9.74
+            },
+            "34": {
+              "chemical": "Sodium dichromate (NaCr2O7)",
+              "rate": 3.74
+            },
+            "35": {
+              "chemical": "Sodium hydroxide (NaOH)",
+              "rate": 0.56
+            },
+            "36": {
+              "chemical": "Stannic chloride (SnCl4)",
+              "rate": 4.24
+            },
+            "37": {
+              "chemical": "Stannous chloride (SnCl2)",
+              "rate": 5.7
+            },
+            "38": {
+              "chemical": "Sulfuric acid (H2SO4)",
+              "rate": 0.52
+            },
+            "39": {
+              "chemical": "Toluene (C7H8)",
+              "rate": 9.74
+            },
+            "40": {
+              "chemical": "Xylene (C8H10)",
+              "rate": 9.74
+            },
+            "41": {
+              "chemical": "Zinc chloride (ZnCl2)",
+              "rate": 4.44
+            },
+            "42": {
+              "chemical": "Zinc sulfate (ZnSO4)",
+              "rate": 3.8
+            }
+          }
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "chem_tax",
+        "expr": "round_cents(chem_tons * chem_table[chem_line]['rate'])",
+        "line": "Part II column (c): column (a) times column (b)",
+        "authority": [
+          "f6627-2024",
+          "f6627-2025",
+          "f6627-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "chem_tax"
+    ]
+  }
+]

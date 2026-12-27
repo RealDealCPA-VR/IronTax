@@ -517,7 +517,7 @@
       "returns": "Forms 720 and 2290",
       "out_of_scope": [
         {
-          "form": "Form 2290 line 5 credits (stated); Form 720 abstracts other than the common ones (their tax is stated), Schedules A, C and T, Form 6627, and Form 8849 claims",
+          "form": "Form 2290 line 5 credits (stated); Form 720 abstracts other than the common ones (their tax is stated), Schedules A, C and T, Form 6627 Parts III-VI (imported chemical substances, ozone-depleting chemicals and their floor stocks), and Form 8849 claims",
           "todo": "13.26"
         }
       ],
@@ -528,6 +528,13 @@
             "fed.hvut.vehicle",
             "fed.hvut.weight_increase",
             "fed.hvut.form_2290"
+          ]
+        },
+        {
+          "form": "Form 6627 Parts I and II: the petroleum superfund and oil spill taxes by the barrel and the tax on chemicals other than ODCs by the ton (Form 720 IRS Nos. 16, 18, 21, 53 and 54)",
+          "rules": [
+            "fed.excise.form_6627_petroleum",
+            "fed.excise.chemical"
           ]
         },
         {

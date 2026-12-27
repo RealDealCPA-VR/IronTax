@@ -3925,7 +3925,8 @@
       "11 Overpayment. If line 9 is greater than line 3, enter the difference",
       ".184",
       "$.244",
-      "40 Gas guzzler tax. Attach Form 6197."
+      "40 Gas guzzler tax. Attach Form 6197.",
+      "Part I IRS No. Environmental Taxes (attach Form 6627; ODCs are ozone-depleting chemicals)"
     ]
   },
   {
@@ -5128,6 +5129,41 @@
       "Fuel economy means the average number of miles an automobile travels on a gallon of gasoline (or an equivalent amount of other fuel) as determined by the Environmental Protection Agency (EPA).",
       "Both models fall in the category for line 4 (19.5–20.5).",
       "Enter $23,800 ($1,700 × 14) in column (e), line 4."
+    ]
+  },
+  {
+    "id": "f6627-2026",
+    "citation": "Form 6627 (Rev. January 2026), for 2026",
+    "title": "Environmental taxes (2026)",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f6627-2026-01",
+    "locator": "Part I lines 1-8 (petroleum); Part II lines 1-43 (chemicals other than ODCs)",
+    "verification": "verified",
+    "notes": "The revision in use for 2026 returns.",
+    "excerpts": [
+      "3 Taxable crude oil. Subtract line 2 from line 1. Enter the result on both lines 3(a) and 3(b), column (a). Enter in column (c) the amount of tax by multiplying column (a) by column (b) for both lines. (a) $ .18 bbl $ (b)",
+      "5 Total domestic petroleum superfund tax (add lines 3(a) and 4(a), column (c)). Enter here and on Form 720 on the line for IRS No. 53",
+      "7 Imported petroleum products superfund tax. Enter the number of barrels imported in column (a). (Must agree with line 8, column (a).) Enter in column (c) the amount of tax by multiplying column (a) by column (b), and also enter it on Form 720 on the line for IRS No. 16 . . . . . . . $ .18 bbl",
+      "1 Acetylene (C2 H2 ) $9.74 2 Ammonia (NH3 ) . 5.28 3 Antimony (Sb) . 8.90 4 Antimony trioxide (Sb2 O3 ) . . . 7.50 5 Arsenic (As) . . 8.90 6 Arsenic trioxide (As2 O3 ) . . . . 6.82 7 Barium sulfide (BaS) 4.60 8 Benzene (C6 H6 ) . 9.74 9 Bromine (Br) . . 8.90 10 Butadiene (C4 H6 ) 9.74 11 Butane (C4 H10 ) . 9.74 12 Butylene (C4 H8 ) . 9.74 13 Cadmium (Cd) . 8.90 14 Chlorine (Cl) . . 5.40 15 Chromite (FeCr2 O4 ) 3.04 16 Chromium (Cr) . 8.90 17 Cobalt (Co) . . 8.90 18 Cupric oxide (CuO) 7.18 19 Cupric sulfate (CuSO4 ) 3.74 20 Cuprous oxide (Cu2 O) 7.94 21 Ethylene (C2 H4 ) . 9.74 22 Hydrochloric acid (HCI) 0.58 23 Hydrogen fluoride (HF) 8.46 Chemical (general formula or symbol) (a) Tons (b) Rate (c) Tax (multiply column (a) by column (b)) 24 Lead oxide (PbO) $8.28 25 Mercury (Hg) . . 8.90 26 Methane (CH4 ) . 6.88 27 Naphthalene (C10 H8 ) 9.74 28 Nickel (Ni) . . . 8.90 29 Nitric acid (HNO3 ) 0.48 30 Phosphorus (P) . 8.90 31 Potassium dichromate (K2 Cr2 O7 ) 3.38 32 Potassium hydroxide (KOH) . 0.44 33 Propylene (C3 H6 ) . 9.74 34 Sodium dichromate (NaCr2 O7 ) . . . 3.74 35 Sodium hydroxide (NaOH) . . . . 0.56 36 Stannic chloride (SnCl4 ) . . . . 4.24 37 Stannous chloride (SnCl2 ) . . . . 5.70 38 Sulfuric acid (H2 SO4 ) 0.52 39 Toluene (C7 H8 ) . 9.74 40 Xylene (C8 H10 ) . 9.74 41 Zinc chloride (ZnCl2 ) 4.44 42 Zinc sulfate (ZnSO4 ) 3.80",
+      "43 Total Chemical Tax (add lines 1–42, column (c)). Enter here and on Form 720 on the line for IRS No. 54"
+    ]
+  },
+  {
+    "id": "i6627-2026",
+    "citation": "Instructions for Form 6627 (Rev. January 2026), for 2026",
+    "title": "Instructions for Form 6627 (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i6627-2026-01",
+    "locator": "Specific Instructions, Part I. Tax on Petroleum",
+    "verification": "verified",
+    "notes": "The revision in use for 2026 returns.",
+    "excerpts": [
+      "The petroleum oil spill tax rate expired December 31, 2025. For 2026, the petroleum Superfund tax rate is $0.18 per barrel.",
+      "Fractional barrels are taxed at a proportionate rate using the fraction produced by the number of gallons in the barrel over 42 gallons."
     ]
   }
 ]

@@ -215,6 +215,34 @@
         ],
         "derivation": "Form 6197 instructions example: models A (20 mpg, 6 sold) and B (19.7 mpg, 8 sold) are both line 4 ($1,700); 14 x $1,700 = $23,800 on line 13 and Form 720 IRS No. 40 (Part I line 1; no deposits, so line 10 is $23,800)."
       }
+    },
+    {
+      "id": "form-6627-refinery-and-benzene-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "return": "720",
+      "facts": {
+        "env_crude_received": 100000,
+        "env_crude_taxed_before": 20000,
+        "env_imported_barrels": 5000
+      },
+      "chemicals": [
+        {
+          "line": 8,
+          "chemical": "Benzene",
+          "tons": 250
+        }
+      ],
+      "expect": {
+        "values": {
+          "ex_line1": 24535,
+          "ex_line10": 24535
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 6627 (Rev. January 2024) and its instructions (Rev. December 2024), used for 2025: 'The petroleum oil spill tax rate is $0.09 per barrel. For 2024 and 2025, the petroleum Superfund tax rate is $0.17 per barrel.' Line 3: 100,000 - 20,000 = 80,000 barrels. Line 5 (IRS No. 53): 80,000 x $0.17 = $13,600. Line 6 (IRS No. 18): 80,000 x $0.09 = $7,200. Line 7 (IRS No. 16): 5,000 x $0.17 = $850. Line 8 (IRS No. 21): 5,000 x $0.09 = $450. Part II line 8, benzene (C6H6) at $9.74 a ton: 250 x $9.74 = $2,435 (line 43, IRS No. 54). Form 720 Part I line 1: 13,600 + 7,200 + 850 + 450 + 2,435 = $24,535; no deposits, so line 10 is $24,535."
+      }
     }
   ]
 }

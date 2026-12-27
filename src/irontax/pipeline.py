@@ -134,6 +134,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         raise ValueError('vehicles are for a heavy highway vehicle use tax return: give the case "return": "2290"')
     if return_type != "720" and case.get("automobiles"):
         raise ValueError('automobiles are for the gas guzzler tax on a quarterly excise tax return: give the case "return": "720"')
+    if return_type != "720" and case.get("chemicals"):
+        raise ValueError('chemicals are for the environmental taxes on a quarterly excise tax return: give the case "return": "720"')
 
     # 1 ── facts
     facts = {k: Fact.of(v) for k, v in (case.get("facts") or {}).items()}
@@ -238,6 +240,12 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         autos = form6197.prepare(case, year, reg)
         for name, value in autos["facts"].items():
             facts[name] = Fact(value, "computed", f"Form 6197 line 13 from {len(autos['rows'])} model types")
+    chemicals = {}
+    if case.get("chemicals"):
+        from . import form6627
+        chemicals = form6627.prepare(case, year, reg)
+        for name, value in chemicals["facts"].items():
+            facts[name] = Fact(value, "computed", f"Form 6627 line 43 from {len(chemicals['rows'])} chemicals")
     cfcs = {}
     if case.get("cfcs"):
         from . import cfc
@@ -291,7 +299,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                        + [a for e in result.exceptions_applied for a in e["authority"]]
                        + prepared.get("authorities", []) + gift_schedule.get("authorities", [])
                        + trades.get("authorities", []) + pfics.get("authorities", []) + cfcs.get("authorities", [])
-                       + vehicles.get("authorities", []) + autos.get("authorities", []) + casualties.get("authorities", [])
+                       + vehicles.get("authorities", []) + autos.get("authorities", []) + chemicals.get("authorities", []) + casualties.get("authorities", [])
                        + ([f"i8865-{year}"] if any(r.get("form") == "8865" for r in (partners or {}).get("rows", [])) else []))
     authorities = [kb.store.get(a).to_dict() for a in auth_ids if a in kb.store.authorities]
     stages.append({"stage": "authority", "detail": f"{len(authorities)} authorities, "

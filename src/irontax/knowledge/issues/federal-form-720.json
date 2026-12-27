@@ -5,6 +5,11 @@
       "id": "fed.excise.form_720",
       "title": "Quarterly federal excise tax return (Form 720)",
       "trigger": [
+        "env_crude_received >= 0",
+        "env_crude_taxed_before >= 0",
+        "env_crude_used_before >= 0",
+        "env_imported_barrels >= 0",
+        "ex_chemical_tax >= 0",
         "ex_communications_paid >= 0",
         "ex_air_persons_paid >= 0",
         "ex_air_domestic_segments >= 0",
@@ -45,7 +50,10 @@
         "air transportation",
         "fishing rods",
         "gas guzzler",
-        "Form 6197"
+        "Form 6197",
+        "Form 6627",
+        "petroleum superfund tax",
+        "chemicals"
       ]
     }
   ],
