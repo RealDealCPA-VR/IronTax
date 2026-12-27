@@ -4147,7 +4147,10 @@
       ".184",
       "$.244",
       "40 Gas guzzler tax. Attach Form 6197.",
-      "Part I IRS No. Environmental Taxes (attach Form 6627; ODCs are ozone-depleting chemicals)"
+      "Part I IRS No. Environmental Taxes (attach Form 6627; ODCs are ozone-depleting chemicals)",
+      "31 Obligations not in registered form $.01",
+      "Casualty insurance and indemnity bonds 30 Life insurance, sickness and accident policies, and annuity contracts }$.04 .01 Reinsurance .01",
+      "64 Inland waterways fuel use tax $.29 125 LUST tax on inland waterways fuel use (see instructions) .001"
     ]
   },
   {
@@ -4158,7 +4161,7 @@
     "effective_from": "2024-01-01",
     "effective_to": "2024-12-31",
     "source_id": "irs-i720-2024-09",
-    "locator": "IRS Nos. 22, 26, 27, 28, 29, 33, 41, 42, 60, 62, 110, 114, 133, 140",
+    "locator": "IRS Nos. 22, 26-31, 33, 36-42, 44, 60, 62, 64, 97, 106, 108-110, 113, 114, 125, 133, 140",
     "verification": "verified",
     "excerpts": [
       "Communications Services (IRS No. 22) The tax is 3% of amounts paid for local telephone service and teletypewriter exchange service.",
@@ -4180,7 +4183,21 @@
       "However, a lower rate of tax applies to a domestic segment beginning or ending in Alaska or Hawaii, and the tax applies only to departures. For calendar year 2024, the rate of tax is $11.10.",
       "The tax on fishing rods and fishing poles (and component parts) taxed at a rate of 10% will have a maximum tax of $10 per article.",
       "Add the tax on each sale during the quarter and enter the total on the line for IRS No. 110.",
-      "The price includes the $240 fare and $28.00 excise tax [($240 × 7.5%) + (2 × $5.00)] for which Frank is liable."
+      "The price includes the $240 fare and $28.00 excise tax [($240 × 7.5%) + (2 × $5.00)] for which Frank is liable.",
+      "Bows, quivers, broadheads, and points (IRS No. 44). The tax on bows is 11% of the sales price.",
+      "The tax is also imposed on the sale of any part or accessory suitable for inclusion in or attachment to a taxable bow and any quiver, broadhead, or point suitable for use with arrows described below.",
+      "Arrow shafts (IRS No. 106). The tax on arrow shafts is increased to $0.62 per arrow shaft.",
+      "Obligations not in registered form (IRS No. 31). For obligations issued during the quarter, enter the principal amount of the obligation multiplied by the number of calendar years (or portion thereof) during the period beginning on the issue date and ending on the maturity date on the line for IRS No. 31.",
+      "Multiply the premiums paid by the rates listed on Form 720 and enter the total for the three types of insurance on the line for IRS No. 30.",
+      "The tax on underground mined coal is the lower of $1.10 per ton or 4.4% of the sales price. Enter on the line for IRS No. 36 the number of tons of underground mined coal sold at $25 or more per ton. Enter on the line for IRS No. 37 the total sales price for all sales of underground mined coal sold at a selling price of less than $25 per ton.",
+      "The tax on surface mined coal is the lower of $.55 per ton or 4.4% of the sales price. Enter on the line for IRS No. 38 the number of tons of surface mined coal sold at $12.50 or more per ton. Enter on the line for IRS No. 39 the total sales price for all sales of surface mined coal sold at a selling price of less than $12.50 per ton.",
+      "A tax is imposed on taxable tires sold by the manufacturer, producer, or importer at the rate of $.0945 ($.04725 in the case of a bias ply tire or super single tire) for each 10 pounds of the maximum rated load capacity over 3,500 pounds.",
+      "Rate (for each 10 pounds of the maximum rated load capacity over 3,500 pounds) $.0945 .04725 .0945",
+      "Vaccine taxes (IRS No. 97). A tax is imposed on the sale or use of a vaccine manufactured, produced, or entered into the United States at $.75 per dose",
+      "If any taxable vaccine is combined with one or more additional taxable vaccines, then the tax is imposed on each vaccine included in the combination.",
+      "Example. MMR contains three taxable vaccines: measles, mumps, and rubella. The tax per dose on MMR is $2.25 (3 x $.75).",
+      "Inland waterways fuel use tax (IRS No. 64). If you are liable for the inland waterways fuel use tax, report the number of gallons subject to tax on the line for IRS No. 64.",
+      "The LUST tax must be paid on any liquid fuel used on inland waterways that isn't subject to LUST tax under section 4041(d) or 4081."
     ]
   },
   {

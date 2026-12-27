@@ -640,6 +640,8 @@ Global acceptance rules (apply to every task):
   (Part 5 done 2026-12-27: Form 6627 Parts IV-VI: ozone-depleting chemicals by the year's tax per pound (IRS No.
   98), the ODC tax on imported products by ODC weight or the 1% value method (IRS No. 19) and the floor stocks tax
   with its 400/50/1,000-pound amounts (IRS No. 20). Part III (imported chemical substances) stays stated.)
+  (Part 6 done 2026-12-27: Form 720 IRS Nos. 30, 31, 36-39, 44, 64, 97, 106, 108, 109, 113, 125 and 155 from their
+  bases at the rates printed on the form or stated in the instructions.)
 - [ ] 13.27 What 13.21 refuses by name: Form 5695 fuel cell property; Form 8396 with a refinanced mortgage and a
   reissued certificate or the $2,000 limit shared with another owner; Form 8839 Part III (employer-provided adoption
   benefits), more than three children and a per-child limit divided with another person; Form 8801 after a Form 2555
@@ -866,6 +868,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form 720 coal, tires, vaccines and other per-unit taxes, 13.26 part 6):** fed.excise.form_720
+  1.5.0; tests and one source-proven case (the instructions' MMR dose, $2.25).
+  Gate: 1,327 tests, bench 405/405 (88 source-proven, 317 hand-worked), 166 rules, 764 authorities, 453 snapshots.
 - **2026-12-27 (Form 6627 ozone-depleting chemicals, 13.26 part 5):** fed.excise.odc, odc_product,
   odc_floor_stock and odc_floor_stocks; tests and a worked case.
   Gate: 1,322 tests, bench 404/404 (87 source-proven, 317 hand-worked), 166 rules, 764 authorities, 453 snapshots.

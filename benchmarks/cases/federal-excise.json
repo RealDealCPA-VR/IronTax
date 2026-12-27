@@ -286,6 +286,30 @@
         "kind": "worked",
         "derivation": "Instructions for Form 6627 (Rev. January 2026): CFC-12 is $19.3 a pound in 2026 (Part IV chart); the floor stocks tax on CFC-11 is $0.45 a pound and applies to a holder of at least 400 pounds of ODCs other than halons or methyl chloroform; the value method is 1% of entry value. Part IV: 100 x $19.3 = $1,930 (IRS No. 98). Part V: 40 products x 2.5 pounds x $19.3 = $1,930, plus 1% x $20,000 = $200, $2,130 (IRS No. 19). Form 720 Part I line 1: 1,930 + 2,130 = $4,060. Part VI: 500 pounds of CFC-11 (at least 400) x $0.45 = $225 (IRS No. 20, Part II line 2). Line 3: $4,285."
       }
+    },
+    {
+      "id": "form-720-vaccine-mmr-dose-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "return": "720",
+      "facts": {
+        "ex_vaccine_doses": 3
+      },
+      "expect": {
+        "values": {
+          "ex_line1": 2.25,
+          "ex_line10": 2.25
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-i720-2025-12",
+        "quote": [
+          "MMR contains three taxable vaccines: measles, mumps, and rubella.",
+          "The tax per dose on MMR is $2.25 (3 x $.75)."
+        ],
+        "derivation": "One MMR dose counts three taxable vaccines (ex_vaccine_doses 3): 3 x $.75 = $2.25 on IRS No. 97 (Part I line 1; no deposits, so line 10 is $2.25)."
+      }
     }
   ]
 }

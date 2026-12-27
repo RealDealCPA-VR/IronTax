@@ -151,3 +151,26 @@ def test_air_property_international_and_fishing_rods():
                 ex_fishing_rod_sales=800, ex_fishing_rod_capped=3)
     assert value(wp, "ex_line1") == Decimal("62.50") + Decimal("229.00") + Decimal("45.60")
     assert value(wp, "ex_line2") == 80 + 30
+
+
+def test_other_part_i_and_ii_abstracts():
+    wp = excise(year=2025, ex_obligations_amount=100000, ex_foreign_casualty_premiums=1000, ex_foreign_life_premiums=2000,
+                ex_foreign_reinsurance_premiums=3000, ex_coal_underground_tons=100, ex_coal_underground_sales=1000,
+                ex_coal_surface_tons=200, ex_coal_surface_sales=500, ex_tire_108_pounds=1500, ex_tire_109_pounds=1000,
+                ex_tire_113_pounds=0, ex_vaccine_doses=10)
+    # 1,000 + (40 + 20 + 30) + (110 + 44 + 110 + 22) + (14.18 + 4.73) + 7.50
+    assert value(wp, "ex_line1") == Decimal("1000") + 90 + 286 + Decimal("18.91") + Decimal("7.50")
+    wp = excise(year=2026, ex_bow_sales=1000, ex_arrow_shafts=100, ex_inland_gallons=1000, ex_inland_lust_gallons=1000,
+                ex_remittance_transfers=5000)
+    assert value(wp, "ex_line2") == 110 + 65 + 290 + 1
+    assert value(wp, "ex_line1") == 50
+
+
+@pytest.mark.parametrize("year, tax", [(2024, "62.00"), (2025, "63.00"), (2026, "65.00")])
+def test_arrow_shaft_rate_by_year(year, tax):
+    assert value(excise(year=year, ex_arrow_shafts=100), "ex_line2") == Decimal(tax)
+
+
+def test_remittance_transfers_before_2026_and_odd_tire_pounds_are_refused():
+    assert "ex_line1" not in excise(year=2025, ex_remittance_transfers=100).calculation["values"]
+    assert "ex_line1" not in excise(year=2025, ex_tire_108_pounds=1505).calculation["values"]

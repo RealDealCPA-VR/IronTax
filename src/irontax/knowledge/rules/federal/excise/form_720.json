@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.excise.form_720",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Form 720 quarterly federal excise tax return: common abstracts and Part III",
@@ -29,7 +29,7 @@
       "Form 720 Part II (IRS Nos. 41, 42, 114, 133, 140)",
       "Form 720 Part III lines 3-11"
     ],
-    "notes": "A tax year's Form 720 is the revision in use for that year's returns (2024: Rev. September 2024; 2025: Rev. December 2025; 2026: Rev. June 2026). The abstracts figured are the common ones whose tax is a stated rate times a base, the air transportation taxes (IRS No. 26: 7.5% plus the calendar year's domestic segment tax; No. 27: the calendar year's international and Alaska or Hawaii rates; No. 28: 6.25%) and fishing rods and poles (No. 110: 10%, at most $10 an article); every other abstract is entered as its tax on ex_other_part1 or ex_other_part2. IRS Nos. 53, 18, 16 and 21 are Form 6627 lines 5-8 (fed.excise.form_6627_petroleum) and IRS Nos. 54, 98, 19 and 20 are Form 6627 Parts II and IV-VI, figured from the case's chemicals, odcs, odc_products and odc_floor_stocks (irontax.form6627) or stated. IRS No. 40 is Form 6197 line 13, figured from the case's automobiles (fed.excise.gas_guzzler) or stated. Schedule A (the semimonthly liability), Schedule C claims, Schedule T and Form 6627 Part III (imported chemical substances) are not figured: their amounts are stated (TODO 13.26).",
+    "notes": "A tax year's Form 720 is the revision in use for that year's returns (2024: Rev. September 2024; 2025: Rev. December 2025; 2026: Rev. June 2026). The abstracts figured are the common ones whose tax is a stated rate times a base, the air transportation taxes (IRS No. 26: 7.5% plus the calendar year's domestic segment tax; No. 27: the calendar year's international and Alaska or Hawaii rates; No. 28: 6.25%) fishing rods and poles (No. 110: 10%, at most $10 an article), obligations not in registered form (No. 31), foreign insurance premiums (No. 30), coal (Nos. 36-39), taxable tires by the pounds of load capacity over 3,500 (Nos. 108, 109, 113), vaccines (No. 97), remittance transfers (No. 155, after 2025), bows (No. 44), arrow shafts (No. 106) and inland waterways fuel (Nos. 64 and 125); every other abstract is entered as its tax on ex_other_part1 or ex_other_part2. IRS Nos. 53, 18, 16 and 21 are Form 6627 lines 5-8 (fed.excise.form_6627_petroleum) and IRS Nos. 54, 98, 19 and 20 are Form 6627 Parts II and IV-VI, figured from the case's chemicals, odcs, odc_products and odc_floor_stocks (irontax.form6627) or stated. IRS No. 40 is Form 6197 line 13, figured from the case's automobiles (fed.excise.gas_guzzler) or stated. Schedule A (the semimonthly liability), Schedule C claims, Schedule T and Form 6627 Part III (imported chemical substances) are not figured: their amounts are stated (TODO 13.26).",
     "params": {
       "ex_rates": {
         "authority": [
@@ -54,7 +54,22 @@
             "air_alaska_hawaii": 11.1,
             "air_property": 0.0625,
             "fishing_rods": 0.1,
-            "fishing_rod_cap": 10
+            "fishing_rod_cap": 10,
+            "obligations": 0.01,
+            "foreign_casualty": 0.04,
+            "foreign_life": 0.01,
+            "foreign_reinsurance": 0.01,
+            "coal_underground_ton": 1.1,
+            "coal_surface_ton": 0.55,
+            "coal_percent": 0.044,
+            "tire": 0.0945,
+            "tire_bias": 0.04725,
+            "vaccine": 0.75,
+            "remittance": 0,
+            "bows": 0.11,
+            "arrow_shaft": 0.62,
+            "inland_waterways": 0.29,
+            "inland_lust": 0.001
           },
           "2025": {
             "communications": 0.03,
@@ -72,7 +87,22 @@
             "air_alaska_hawaii": 11.4,
             "air_property": 0.0625,
             "fishing_rods": 0.1,
-            "fishing_rod_cap": 10
+            "fishing_rod_cap": 10,
+            "obligations": 0.01,
+            "foreign_casualty": 0.04,
+            "foreign_life": 0.01,
+            "foreign_reinsurance": 0.01,
+            "coal_underground_ton": 1.1,
+            "coal_surface_ton": 0.55,
+            "coal_percent": 0.044,
+            "tire": 0.0945,
+            "tire_bias": 0.04725,
+            "vaccine": 0.75,
+            "remittance": 0,
+            "bows": 0.11,
+            "arrow_shaft": 0.63,
+            "inland_waterways": 0.29,
+            "inland_lust": 0.001
           },
           "2026": {
             "communications": 0.03,
@@ -90,7 +120,22 @@
             "air_alaska_hawaii": 11.7,
             "air_property": 0.0625,
             "fishing_rods": 0.1,
-            "fishing_rod_cap": 10
+            "fishing_rod_cap": 10,
+            "obligations": 0.01,
+            "foreign_casualty": 0.04,
+            "foreign_life": 0.01,
+            "foreign_reinsurance": 0.01,
+            "coal_underground_ton": 1.1,
+            "coal_surface_ton": 0.55,
+            "coal_percent": 0.044,
+            "tire": 0.0945,
+            "tire_bias": 0.04725,
+            "vaccine": 0.75,
+            "remittance": 0.01,
+            "bows": 0.11,
+            "arrow_shaft": 0.65,
+            "inland_waterways": 0.29,
+            "inland_lust": 0.001
           }
         }
       },
@@ -183,6 +228,84 @@
         "assumption": "No such tax this quarter",
         "description": "IRS No. 33: sales price of the first retail sale of taxable truck, trailer and semitrailer chassis and bodies, and tractors"
       },
+      "ex_obligations_amount": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 31: principal of obligations not in registered form issued in the quarter times the calendar years (or portions) from issue to maturity"
+      },
+      "ex_foreign_casualty_premiums": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 30: premiums paid on casualty insurance and indemnity bonds issued by foreign insurers"
+      },
+      "ex_foreign_life_premiums": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 30: premiums paid on life insurance, sickness and accident policies and annuity contracts issued by foreign insurers"
+      },
+      "ex_foreign_reinsurance_premiums": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 30: premiums paid on reinsurance issued by foreign insurers (not one foreign reinsurer to another, Rev. Rul. 2008-15)"
+      },
+      "ex_coal_underground_tons": {
+        "type": "number",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 36: tons of underground mined coal sold at $25 or more per ton"
+      },
+      "ex_coal_underground_sales": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 37: sales price of underground mined coal sold at less than $25 per ton (without the tax)"
+      },
+      "ex_coal_surface_tons": {
+        "type": "number",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 38: tons of surface mined coal sold at $12.50 or more per ton"
+      },
+      "ex_coal_surface_sales": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 39: sales price of surface mined coal sold at less than $12.50 per ton (without the tax)"
+      },
+      "ex_tire_108_pounds": {
+        "type": "number",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 108: pounds of maximum rated load capacity over 3,500 pounds, added up over the taxable tires sold (other than bias ply or super single tires)"
+      },
+      "ex_tire_109_pounds": {
+        "type": "number",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 109: the same for bias ply or super single tires (other than super single tires designed for steering)"
+      },
+      "ex_tire_113_pounds": {
+        "type": "number",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 113: the same for super single tires designed for steering"
+      },
+      "ex_vaccine_doses": {
+        "type": "number",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 97: taxable vaccines sold or used, counting each taxable vaccine in a combination (one MMR dose is three)"
+      },
+      "ex_remittance_transfers": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 155: amount of remittance transfers subject to the 1% tax (transfers after 2025)"
+      },
       "ex_diesel_gallons": {
         "type": "number",
         "default": 0,
@@ -242,6 +365,30 @@
         "default": 0,
         "assumption": "No such tax this quarter",
         "description": "IRS No. 140: amounts paid for indoor tanning services"
+      },
+      "ex_bow_sales": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 44: sales price of bows (peak draw weight 30 pounds or more), their parts and accessories, quivers, broadheads and points"
+      },
+      "ex_arrow_shafts": {
+        "type": "number",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 106: number of taxable arrow shafts sold"
+      },
+      "ex_inland_gallons": {
+        "type": "number",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 64: gallons subject to the inland waterways fuel use tax"
+      },
+      "ex_inland_lust_gallons": {
+        "type": "number",
+        "default": 0,
+        "assumption": "None this quarter",
+        "description": "IRS No. 125: gallons of inland waterways fuel subject to the LUST tax (not taxed under section 4041(d) or 4081)"
       },
       "ex_odc_floor_tax": {
         "type": "money",
@@ -374,8 +521,77 @@
         ]
       },
       {
+        "name": "ex_tax_31",
+        "expr": "round_cents(ex_obligations_amount * ex_rates['obligations'])",
+        "line": "IRS No. 31: $.01 times principal times years",
+        "authority": [
+          "f720-2024",
+          "f720-2025",
+          "f720-2026",
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
+        "name": "ex_tax_30",
+        "expr": "round_cents(ex_foreign_casualty_premiums * ex_rates['foreign_casualty']) + round_cents(ex_foreign_life_premiums * ex_rates['foreign_life']) + round_cents(ex_foreign_reinsurance_premiums * ex_rates['foreign_reinsurance'])",
+        "line": "IRS No. 30: $.04, $.01 and $.01 per dollar of premiums",
+        "authority": [
+          "f720-2024",
+          "f720-2025",
+          "f720-2026",
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
+        "name": "ex_tax_coal",
+        "expr": "round_cents(ex_coal_underground_tons * ex_rates['coal_underground_ton']) + round_cents(ex_coal_underground_sales * ex_rates['coal_percent']) + round_cents(ex_coal_surface_tons * ex_rates['coal_surface_ton']) + round_cents(ex_coal_surface_sales * ex_rates['coal_percent'])",
+        "line": "IRS Nos. 36-39: coal at $1.10 or $.55 a ton, or 4.4% of the sales price",
+        "authority": [
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
+        "name": "ex_tax_tires",
+        "expr": "unsupported('tire load capacity over 3,500 pounds is taxed for each 10 pounds: give whole 10-pound amounts') if floor_to(ex_tire_108_pounds, 10) != ex_tire_108_pounds or floor_to(ex_tire_109_pounds, 10) != ex_tire_109_pounds or floor_to(ex_tire_113_pounds, 10) != ex_tire_113_pounds else round_cents(ex_tire_108_pounds / 10 * ex_rates['tire']) + round_cents(ex_tire_109_pounds / 10 * ex_rates['tire_bias']) + round_cents(ex_tire_113_pounds / 10 * ex_rates['tire'])",
+        "line": "IRS Nos. 108, 109 and 113: $.0945 ($.04725 bias ply or super single) per 10 pounds over 3,500",
+        "authority": [
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
+        "name": "ex_tax_97",
+        "expr": "round_cents(ex_vaccine_doses * ex_rates['vaccine'])",
+        "line": "IRS No. 97: $.75 per taxable vaccine dose",
+        "authority": [
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
+        "name": "ex_tax_155",
+        "expr": "unsupported('the remittance transfer tax (IRS No. 155) applies to transfers after 2025') if ex_remittance_transfers > 0 and ex_rates['remittance'] == 0 else round_cents(ex_remittance_transfers * ex_rates['remittance'])",
+        "line": "IRS No. 155: 1% of remittance transfers (2026)",
+        "authority": [
+          "f720-2024",
+          "f720-2025",
+          "f720-2026",
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
         "name": "ex_line1",
-        "expr": "env_line5 + env_line6 + env_line7 + env_line8 + ex_chemical_tax + ex_odc_tax + ex_odc_products_tax + ex_tax_22 + ex_tax_26 + ex_tax_28 + ex_tax_27 + ex_tax_29 + ex_tax_33 + ex_tax_60 + ex_tax_62 + ex_gas_guzzler_tax + ex_other_part1",
+        "expr": "env_line5 + env_line6 + env_line7 + env_line8 + ex_chemical_tax + ex_odc_tax + ex_odc_products_tax + ex_tax_22 + ex_tax_26 + ex_tax_28 + ex_tax_27 + ex_tax_29 + ex_tax_33 + ex_tax_60 + ex_tax_62 + ex_gas_guzzler_tax + ex_tax_31 + ex_tax_30 + ex_tax_coal + ex_tax_tires + ex_tax_97 + ex_tax_155 + ex_other_part1",
         "line": "Part I line 1: total",
         "authority": [
           "f6197-2024",
@@ -447,8 +663,41 @@
         ]
       },
       {
+        "name": "ex_tax_44",
+        "expr": "round_cents(ex_bow_sales * ex_rates['bows'])",
+        "line": "IRS No. 44: 11% of sales price",
+        "authority": [
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
+        "name": "ex_tax_106",
+        "expr": "round_cents(ex_arrow_shafts * ex_rates['arrow_shaft'])",
+        "line": "IRS No. 106: tax per arrow shaft",
+        "authority": [
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
+        "name": "ex_tax_64",
+        "expr": "round_cents(ex_inland_gallons * ex_rates['inland_waterways']) + round_cents(ex_inland_lust_gallons * ex_rates['inland_lust'])",
+        "line": "IRS Nos. 64 and 125: $.29 and $.001 a gallon",
+        "authority": [
+          "f720-2024",
+          "f720-2025",
+          "f720-2026",
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
         "name": "ex_line2",
-        "expr": "ex_tax_41 + ex_tax_110 + ex_tax_42 + ex_tax_114 + ex_tax_140 + ex_tax_133 + ex_odc_floor_tax + ex_other_part2",
+        "expr": "ex_tax_41 + ex_tax_110 + ex_tax_42 + ex_tax_114 + ex_tax_140 + ex_tax_133 + ex_tax_44 + ex_tax_106 + ex_tax_64 + ex_odc_floor_tax + ex_other_part2",
         "line": "Part II line 2: total",
         "authority": [
           "f720-2024",
@@ -516,6 +765,12 @@
       "ex_tax_33",
       "ex_tax_60",
       "ex_tax_62",
+      "ex_tax_31",
+      "ex_tax_30",
+      "ex_tax_coal",
+      "ex_tax_tires",
+      "ex_tax_97",
+      "ex_tax_155",
       "ex_line1",
       "ex_tax_41",
       "ex_tax_110",
@@ -523,6 +778,9 @@
       "ex_tax_114",
       "ex_tax_140",
       "ex_tax_133",
+      "ex_tax_44",
+      "ex_tax_106",
+      "ex_tax_64",
       "ex_line2",
       "ex_line3",
       "ex_line8",
