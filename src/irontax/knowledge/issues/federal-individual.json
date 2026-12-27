@@ -948,6 +948,26 @@
       ]
     },
     {
+      "id": "fed.ind.minimum_tax_credit",
+      "title": "Credit for prior year minimum tax (Form 8801, Schedule 3 line 6b) and its carryforward",
+      "trigger": [
+        "mtc_prior_amt > 0",
+        "mtc_prior_carryforward > 0",
+        "mtc_prior_ev_credit > 0"
+      ],
+      "targets": [
+        "minimum_tax_credit",
+        "mtc_carryforward_next_year"
+      ],
+      "keywords": [
+        "form 8801",
+        "minimum tax credit",
+        "prior year minimum tax",
+        "amt credit",
+        "amt credit carryforward"
+      ]
+    },
+    {
       "id": "fed.ind.household_employment",
       "title": "Household employment taxes (Schedule H): social security, Medicare and FUTA taxes on a household employee's cash wages",
       "trigger": [

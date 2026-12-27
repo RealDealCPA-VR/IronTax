@@ -38,6 +38,8 @@ CARRY = {
              ("adoption_credit_carryforward_3yr_next_year", "adoption_credit_carryforward_3yr"),
              ("adoption_credit_carryforward_2yr_next_year", "adoption_credit_carryforward_2yr"),
              ("adoption_credit_carryforward_1yr_next_year", "adoption_credit_carryforward_1yr"),
+             ("mtc_carryforward_next_year", "mtc_prior_carryforward"),
+             ("amt", "mtc_prior_amt"),
              ("form_4562_line13", "f4562_line10")],
     "1120": [("corp_nol_pre2018_left", "corp_nol_carryover_pre2018"),
              ("corp_nol_post2017_left", "corp_nol_carryover_post2017"),
@@ -51,8 +53,10 @@ REVIEW = {
              "The alternative tax NOL (ATNOL) carried to next year is not figured: with an NOL deduction next year, "
              "state amt_atnold (Form 6251 line 2f).",
              "Credit carryforwards other than the residential clean energy (Form 5695), mortgage interest (Form "
-             "8396) and adoption (Form 8839) credits are not figured: Forms 3800, 8801 and 1116 are not computed "
-             "(TODO 13.21)."],
+             "8396), adoption (Form 8839) and prior year minimum tax (Form 8801) credits are not figured: Forms 3800 "
+             "and 1116 are not computed (TODO 13.21).",
+             "Form 8801 next year also needs this year's Form 6251 lines 1b and 2e, the exclusion items (lines 2a-2d, "
+             "2g, 2h), line 10, and the tax worksheet lines for Part III: they are asked for, not carried."],
     "1120": ["NOLs from tax years before 2018 are carried as one total: check each year's carryover period.",
              "A charitable contribution carryover is carried as one total: check each year's carryover period."],
     "1041": ["Form 1041 carryovers (capital loss, NOL) are not figured: the rules refuse them by name (TODO 13.18)."],

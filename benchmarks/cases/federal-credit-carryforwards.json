@@ -1,5 +1,5 @@
 {
-  "description": "Credits that carry forward (TODO 13.21): Form 5695 Part I (the residential clean energy credit) Form 8396 (the mortgage interest credit) and Form 8839 (the adoption credit), limited by tax with Schedule 8812 Credit Limit Worksheet B. Expected values are worked by hand from the forms and instructions; each case names its derivation.",
+  "description": "Credits that carry forward (TODO 13.21): Form 5695 Part I (the residential clean energy credit) Form 8396 (the mortgage interest credit), Form 8839 (the adoption credit) and Form 8801 (the credit for prior year minimum tax), limited by tax with Schedule 8812 Credit Limit Worksheet B. Expected values are worked by hand from the forms and instructions; each case names its derivation.",
   "cases": [
     {
       "id": "residential-energy-credit-carryforward-2025",
@@ -169,6 +169,60 @@
       "evidence": {
         "kind": "worked",
         "derivation": "Taxable income 30,000 - 15,750 = 14,250; 2025 Tax Table, single, 14,250-14,300: 1,192.50 + 12% x (14,275 - 11,925) = 1,474.50, shown as 1,475. Form 8839: no new expenses, line 14 = 0; line 15 = 2,000 (2020 credit) + 1,000 (2024 credit) = 3,000 = line 16; line 18 = smaller of 3,000 or 1,475 = 1,475. Adoption Credit Carryforward Worksheet: line 1 = 0, line 2 = 2,000, line 6 = 1,000, line 7 = 3,000, line 8 = 1,475, line 9 = 1,525; line 10 = 2,000 - 1,475 = 525; line 11 = 0; lines 12, 14, 16 = 0; line 18 (2024 credit to 2026) = 1,000 - 0 = 1,000; line 19 = 1,525; line 20 = 1,525 - 1,525 = 0; line 23 = 1,525 - 525 = 1,000 carried (the 525 left of the 2020 credit expires)."
+      }
+    },
+    {
+      "id": "prior-year-minimum-tax-credit-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 200000,
+        "mtc_prior_amt": 31813,
+        "mtc_prior_6251_line10": 37539,
+        "mtc_prior_tax_worksheet": "none",
+        "mtc_prior_filing_status": "single",
+        "mtc_prior_6251_income": 185400,
+        "mtc_prior_exclusion_items": 14600
+      },
+      "expect": {
+        "values": {
+          "minimum_tax_credit": 7973,
+          "mtc_carryforward_next_year": 23840,
+          "total_tax": 29094
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8801 (2025) Part I: line 1 = 185,400; line 2 = 14,600; line 3 = 0; line 4 = 200,000; line 5 = 85,700 (single for 2024); line 6 = 609,350; line 7 = 0; line 9 = 85,700; line 10 = 114,300; line 11 = 114,300 x 26% = 29,718 (not over 232,600; no 2024 capital gain worksheet); line 13 = 29,718; line 14 = 37,539; line 15 = 0. Part II: line 16 = 31,813; line 18 = 31,813; line 21 = 31,813. 2025: taxable income 200,000 - 15,750 = 184,250; 2025 Tax Rate Schedule X (single, 24% bracket over 103,350): 1,192.50 + 4,386 + 12,072.50 + 24% x 80,900 (19,416) = 37,067 = line 22 (no credits). Form 6251: line 1b 184,250 + line 2a 15,750 = 200,000; exemption 88,100 (phaseout from 626,350 not reached); line 6 = 111,900 x 26% = 29,094 = line 9 = Form 8801 line 23; line 24 = 37,067 - 29,094 = 7,973. Line 25 = smaller of 31,813 or 7,973 = 7,973 (Schedule 3 line 6b); line 26 = 31,813 - 7,973 = 23,840. Total tax 37,067 - 7,973 = 29,094."
+      }
+    },
+    {
+      "id": "prior-year-minimum-tax-credit-part-iii-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 200000,
+        "mtc_prior_amt": 20000,
+        "mtc_prior_carryforward": 5000,
+        "mtc_prior_6251_line10": 25000,
+        "mtc_prior_tax_worksheet": "qdcg",
+        "mtc_prior_ws_line4": 20000,
+        "mtc_prior_ws_line5": 165400,
+        "mtc_prior_filing_status": "single",
+        "mtc_prior_6251_income": 185400,
+        "mtc_prior_exclusion_items": 14600
+      },
+      "expect": {
+        "values": {
+          "minimum_tax_credit": 7973,
+          "mtc_carryforward_next_year": 14509
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8801 (2025): line 10 = 114,300 as lines 1-10 with 2024 single amounts (200,000 - 85,700). Part III (2024 Qualified Dividends and Capital Gain Tax Worksheet): line 27 = 114,300; line 28 = 20,000; line 30 = 20,000 (line 29 skipped); line 31 = 20,000; line 32 = 94,300; line 33 = 94,300 x 26% = 24,518; line 34 = 47,025; line 35 = 165,400; line 36 = 0; line 37 = 20,000; line 38 = 0; line 39 = 20,000; line 40 = 518,900; line 41 = 0; line 42 = 165,400; line 43 = 165,400; line 44 = 353,500; line 45 = 20,000; line 46 = 3,000; line 47 = 20,000; line 48 = 0; line 49 = 0; line 29 blank, so lines 50-52 skipped; line 53 = 27,518; line 54 = 29,718; line 55 = 27,518 = line 11. Line 15 = 27,518 - 25,000 = 2,518. Line 18 = 20,000 - 2,518 = 17,482; line 19 = 5,000; line 21 = 22,482. 2025: taxable income 200,000 - 15,750 = 184,250; 2025 Tax Rate Schedule X (single, 24% bracket over 103,350): 1,192.50 + 4,386 + 12,072.50 + 24% x 80,900 (19,416) = 37,067 = line 22 (no credits). Form 6251: line 1b 184,250 + line 2a 15,750 = 200,000; exemption 88,100 (phaseout from 626,350 not reached); line 6 = 111,900 x 26% = 29,094 = line 9 = Form 8801 line 23; line 24 = 37,067 - 29,094 = 7,973. Line 25 = 7,973; line 26 = 22,482 - 7,973 = 14,509."
       }
     }
   ]

@@ -373,7 +373,7 @@
   },
   {
     "id": "fed.ind.child_tax_credit_limit",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Child tax credit limited by tax, and the additional child tax credit (Schedule 8812 lines 13-17 and 27)",
@@ -416,7 +416,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No Schedule 3 nonrefundable credits other than those IronTax computes (dependent care, education, saver's credit)",
-        "description": "Schedule 3 nonrefundable credits that IronTax does not compute: Schedule 3 line 8 less the dependent care (line 2), education (line 3), saver's (line 4) residential clean energy (line 5a, from Form 5695 Part I) mortgage interest (line 6g, from Form 8396) and adoption (line 6c, from Form 8839) credits, e.g. the foreign tax credit or the energy efficient home improvement credit"
+        "description": "Schedule 3 nonrefundable credits that IronTax does not compute: Schedule 3 line 8 less the dependent care (line 2), education (line 3), saver's (line 4) residential clean energy (line 5a, from Form 5695 Part I) mortgage interest (line 6g, from Form 8396), adoption (line 6c, from Form 8839) and prior year minimum tax (line 6b, from Form 8801) credits, e.g. the foreign tax credit or the energy efficient home improvement credit"
       },
       "decline_actc": {
         "type": "bool",
@@ -1937,8 +1937,656 @@
     ]
   },
   {
+    "id": "fed.ind.form_8801_part1",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Credit for prior year minimum tax available this year (Form 8801 Parts I and III, lines 1-21)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f8801-2024",
+      "f8801-2025",
+      "f8801-2026",
+      "i8801-2024",
+      "i8801-2025",
+      "i8801-2026"
+    ],
+    "forms": [
+      "Form 8801, Parts I-III"
+    ],
+    "documentation": [
+      "Last year's Form 6251, Form 8801 and tax worksheet (Qualified Dividends and Capital Gain Tax Worksheet or Schedule D Tax Worksheet)"
+    ],
+    "notes": "From last year's return only: the net minimum tax on exclusion items (Part I, with Part III when last year's tax used a capital gain worksheet, at last year's exemption amounts and rate brackets), subtracted from last year's AMT, plus last year's carryforward and unallowed electric vehicle credit. A Form 2555 exclusion last year is refused by name.",
+    "inputs": {
+      "mtc_prior_amt": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No alternative minimum tax last year",
+        "description": "Last year's alternative minimum tax: last year's Form 6251 line 11 (Form 8801 line 16)"
+      },
+      "mtc_prior_carryforward": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No minimum tax credit carryforward from last year",
+        "description": "Minimum tax credit carried forward from last year: last year's Form 8801 line 26 (Form 8801 line 19)"
+      },
+      "mtc_prior_ev_credit": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No unallowed qualified electric vehicle credit from last year",
+        "description": "Last year's qualified electric vehicle credit not allowed solely because of the former section 30(b)(3)(B) limit (Form 8801 line 20)"
+      },
+      "mtc_prior_filing_status": {
+        "type": "enum",
+        "values": [
+          "single",
+          "mfj",
+          "mfs",
+          "hoh",
+          "qss"
+        ],
+        "description": "Your filing status last year (Form 8801 lines 4-6 and Part III use last year's amounts for it). Asked only when there is a minimum tax credit to figure"
+      },
+      "mtc_prior_6251_income": {
+        "type": "money",
+        "description": "Last year's Form 6251 line 1 (line 1b from 2025) plus line 2e (Form 8801 line 1). Asked only when there is a minimum tax credit to figure"
+      },
+      "mtc_prior_exclusion_items": {
+        "type": "money",
+        "description": "Last year's AMT adjustments and preferences that are exclusion items (Form 8801 line 2): Form 6251 lines 2a, 2b, 2c, 2d, 2g and 2h, the exclusion items on Schedule K-1 (Form 1041) box 12 code J, and any line 3 adjustments related to exclusion items. Asked only when there is a minimum tax credit to figure"
+      },
+      "mtc_prior_mtcnold": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No minimum tax credit net operating loss deduction",
+        "description": "Minimum tax credit net operating loss deduction for last year, as a positive amount (Form 8801 line 3)"
+      },
+      "mtc_prior_form_2555": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No Form 2555 last year",
+        "description": "You claimed the foreign earned income or housing exclusion or the housing deduction on Form 2555 last year"
+      },
+      "mtc_prior_tax_worksheet": {
+        "type": "enum",
+        "values": [
+          "none",
+          "qdcg",
+          "sdtw"
+        ],
+        "description": "Which worksheet figured last year's tax: 'qdcg' (Qualified Dividends and Capital Gain Tax Worksheet), 'sdtw' (Schedule D Tax Worksheet) or 'none'. With either worksheet, Form 8801 Part III figures line 11. Asked only when Form 8801 line 10 is more than zero"
+      },
+      "mtc_prior_ws_line4": {
+        "type": "money",
+        "description": "Form 8801 line 28: line 4 of last year's Qualified Dividends and Capital Gain Tax Worksheet or line 13 of last year's Schedule D Tax Worksheet (as refigured for the AMT, if necessary)"
+      },
+      "mtc_prior_schedule_d_line19": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No unrecaptured section 1250 gain last year",
+        "description": "Form 8801 line 29: line 19 of last year's Schedule D (with the Schedule D Tax Worksheet only)"
+      },
+      "mtc_prior_sdtw_line10": {
+        "type": "money",
+        "description": "Form 8801 line 30: line 10 of last year's Schedule D Tax Worksheet"
+      },
+      "mtc_prior_ws_line5": {
+        "type": "money",
+        "description": "Form 8801 line 35: line 5 of last year's Qualified Dividends and Capital Gain Tax Worksheet or line 14 of last year's Schedule D Tax Worksheet (zero if last year's taxable income was zero or less)"
+      },
+      "mtc_prior_sdtw_line21": {
+        "type": "money",
+        "description": "Form 8801 line 42: line 21 of last year's Schedule D Tax Worksheet"
+      },
+      "mtc_prior_mtftce": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No minimum tax foreign tax credit on exclusion items",
+        "description": "Minimum tax foreign tax credit on exclusion items (Form 8801 line 12): last year's Schedule 3 line 1 if you elected to claim the credit without Form 1116, otherwise last year's AMT foreign tax credit refigured with only exclusion items"
+      },
+      "mtc_prior_6251_line10": {
+        "type": "money",
+        "description": "Last year's Form 6251 line 10 (Form 8801 line 14). Asked only when Form 8801 line 10 is more than zero"
+      }
+    },
+    "params": {
+      "mtc_exemption": {
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "mfj": 126500,
+            "single": 81300,
+            "mfs": 63250
+          },
+          "2025": {
+            "mfj": 133300,
+            "single": 85700,
+            "mfs": 66650
+          },
+          "2026": {
+            "mfj": 137000,
+            "single": 88100,
+            "mfs": 68500
+          }
+        }
+      },
+      "mtc_phaseout_start": {
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "mfj": 1156300,
+            "single": 578150,
+            "mfs": 578150
+          },
+          "2025": {
+            "mfj": 1218700,
+            "single": 609350,
+            "mfs": 609350
+          },
+          "2026": {
+            "mfj": 1252700,
+            "single": 626350,
+            "mfs": 626350
+          }
+        }
+      },
+      "mtc_mfs_addback_start": {
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ],
+        "by_year": {
+          "2024": 831150,
+          "2025": 875950,
+          "2026": 900350
+        }
+      },
+      "mtc_rate_break": {
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "mfs": 110350,
+            "other": 220700
+          },
+          "2025": {
+            "mfs": 116300,
+            "other": 232600
+          },
+          "2026": {
+            "mfs": 119550,
+            "other": 239100
+          }
+        }
+      },
+      "mtc_rate_subtract": {
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "mfs": 2207,
+            "other": 4414
+          },
+          "2025": {
+            "mfs": 2326,
+            "other": 4652
+          },
+          "2026": {
+            "mfs": 2391,
+            "other": 4782
+          }
+        }
+      },
+      "mtc_zero_rate_max": {
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "mfj": 89250,
+            "single": 44625,
+            "mfs": 44625,
+            "hoh": 59750
+          },
+          "2025": {
+            "mfj": 94050,
+            "single": 47025,
+            "mfs": 47025,
+            "hoh": 63000
+          },
+          "2026": {
+            "mfj": 96700,
+            "single": 48350,
+            "mfs": 48350,
+            "hoh": 64750
+          }
+        }
+      },
+      "mtc_fifteen_rate_max": {
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "mfj": 553850,
+            "single": 492300,
+            "mfs": 276900,
+            "hoh": 523050
+          },
+          "2025": {
+            "mfj": 583750,
+            "single": 518900,
+            "mfs": 291850,
+            "hoh": 551350
+          },
+          "2026": {
+            "mfj": 600050,
+            "single": 533400,
+            "mfs": 300000,
+            "hoh": 566700
+          }
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "mtc_needed",
+        "expr": "mtc_prior_amt > 0 or mtc_prior_carryforward > 0 or mtc_prior_ev_credit > 0",
+        "line": "Who must file (lines 16, 19 and 20)",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
+        "name": "mtc_bucket",
+        "expr": "'mfj' if mtc_prior_filing_status == 'mfj' or mtc_prior_filing_status == 'qss' else ('mfs' if mtc_prior_filing_status == 'mfs' else 'single')",
+        "line": "Lines 5-6"
+      },
+      {
+        "name": "mtc_mfs_key",
+        "expr": "'mfs' if mtc_prior_filing_status == 'mfs' else 'other'",
+        "line": "Lines 11, 33 and 54"
+      },
+      {
+        "name": "mtc_rate_key",
+        "expr": "'mfj' if mtc_prior_filing_status == 'qss' else mtc_prior_filing_status",
+        "line": "Lines 34 and 40"
+      },
+      {
+        "name": "mtc_line4_base",
+        "expr": "max(0, mtc_prior_6251_income + mtc_prior_exclusion_items - mtc_prior_mtcnold)",
+        "line": "Lines 1-4",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
+        "name": "mtc_line4",
+        "expr": "mtc_line4_base + (min(mtc_exemption['mfs'], round_cents(0.25 * (mtc_line4_base - mtc_mfs_addback_start))) if mtc_prior_filing_status == 'mfs' and mtc_line4_base > mtc_mfs_addback_start else 0)",
+        "line": "Line 4 (married filing separately last year: plus 25% of the excess over the threshold, at most the exemption)",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
+        "name": "mtc_line10",
+        "expr": "0 if mtc_line4 <= 0 else max(0, mtc_line4 - max(0, mtc_exemption[mtc_bucket] - round_cents(0.25 * max(0, mtc_line4 - mtc_phaseout_start[mtc_bucket]))))",
+        "line": "Lines 5-10",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
+        "name": "mtc_qdcg",
+        "expr": "mtc_prior_tax_worksheet == 'qdcg'",
+        "line": "Part III"
+      },
+      {
+        "name": "mtc_l28",
+        "expr": "mtc_prior_ws_line4",
+        "line": "Line 28",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
+        "name": "mtc_l29",
+        "expr": "0 if mtc_qdcg else mtc_prior_schedule_d_line19",
+        "line": "Line 29",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
+        "name": "mtc_l31",
+        "expr": "min(mtc_line10, mtc_l28 if mtc_qdcg else min(mtc_l28 + mtc_l29, mtc_prior_sdtw_line10))",
+        "line": "Lines 30-31",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
+        "name": "mtc_l32",
+        "expr": "mtc_line10 - mtc_l31",
+        "line": "Line 32",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
+        "name": "mtc_l36",
+        "expr": "max(0, mtc_zero_rate_max[mtc_rate_key] - mtc_prior_ws_line5)",
+        "line": "Lines 34-36",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
+        "name": "mtc_l37",
+        "expr": "min(mtc_line10, mtc_l28)",
+        "line": "Line 37",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
+        "name": "mtc_l38",
+        "expr": "min(mtc_l36, mtc_l37)",
+        "line": "Line 38",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
+        "name": "mtc_l45",
+        "expr": "min(mtc_l37 - mtc_l38, max(0, mtc_fifteen_rate_max[mtc_rate_key] - (mtc_l36 + (mtc_prior_ws_line5 if mtc_qdcg else mtc_prior_sdtw_line21))))",
+        "line": "Lines 39-45",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
+        "name": "mtc_l47",
+        "expr": "mtc_l38 + mtc_l45",
+        "line": "Line 47",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
+        "name": "mtc_l48",
+        "expr": "0 if mtc_l47 == mtc_line10 else mtc_l37 - mtc_l47",
+        "line": "Line 48",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
+        "name": "mtc_l51",
+        "expr": "0 if mtc_l47 == mtc_line10 or mtc_l29 <= 0 else mtc_line10 - (mtc_l32 + mtc_l47 + mtc_l48)",
+        "line": "Lines 50-51",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
+        "name": "mtc_line55",
+        "expr": "min((round_cents(mtc_l32 * 0.26) if mtc_l32 <= mtc_rate_break[mtc_mfs_key] else round_cents(mtc_l32 * 0.28 - mtc_rate_subtract[mtc_mfs_key])) + round_cents(mtc_l45 * 0.15) + round_cents(mtc_l48 * 0.20) + round_cents(mtc_l51 * 0.25), (round_cents(mtc_line10 * 0.26) if mtc_line10 <= mtc_rate_break[mtc_mfs_key] else round_cents(mtc_line10 * 0.28 - mtc_rate_subtract[mtc_mfs_key])))",
+        "line": "Lines 33, 46, 49 and 52-55",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
+        "name": "mtc_line11",
+        "expr": "0 if mtc_line10 <= 0 else (unsupported('Form 8801 line 11 after a Form 2555 exclusion last year (the Foreign Earned Income Tax Worksheet) is not implemented (TODO 13.21)') if mtc_prior_form_2555 else ((round_cents(mtc_line10 * 0.26) if mtc_line10 <= mtc_rate_break[mtc_mfs_key] else round_cents(mtc_line10 * 0.28 - mtc_rate_subtract[mtc_mfs_key])) if mtc_prior_tax_worksheet == 'none' else mtc_line55))",
+        "line": "Line 11",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
+        "name": "mtc_line15",
+        "expr": "0 if mtc_line10 <= 0 else max(0, mtc_line11 - mtc_prior_mtftce - mtc_prior_6251_line10)",
+        "line": "Lines 12-15",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
+        "name": "mtc_line21",
+        "expr": "0 if not mtc_needed else max(0, mtc_prior_amt - mtc_line15 + mtc_prior_carryforward + mtc_prior_ev_credit)",
+        "line": "Lines 16-21",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "mtc_line21"
+    ]
+  },
+  {
+    "id": "fed.ind.form_8801",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Credit for prior year minimum tax and its carryforward (Form 8801 lines 22-26)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f8801-2024",
+      "f8801-2025",
+      "f8801-2026",
+      "i8801-2024",
+      "i8801-2025",
+      "i8801-2026"
+    ],
+    "forms": [
+      "Form 8801, Part II",
+      "Schedule 3 (Form 1040), line 6b"
+    ],
+    "notes": "Line 22 is this year's regular tax (Form 1040 line 16 plus Schedule 2 line 1z) less every other nonrefundable credit except Form 8912 (Schedule 3 line 6k); line 23 is this year's tentative minimum tax (Form 6251 line 9). The credit is the smaller of line 21 or the excess; the rest carries forward.",
+    "inputs": {
+      "mtc_schedule3_line6k": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No credit to holders of tax credit bonds (Form 8912)",
+        "description": "The part of schedule3_nonrefundable_credits that is the credit to holders of tax credit bonds (Form 8912, Schedule 3 line 6k), which Form 8801 line 22 does not subtract"
+      }
+    },
+    "steps": [
+      {
+        "name": "mtc_line22",
+        "expr": "max(0, tax_line16 + excess_aptc_repayment - (ctc_odc_nonrefundable + schedule3_nonrefundable_credits - mtc_schedule3_line6k + schedule3_computed_credits + residential_energy_credit + mortgage_interest_credit + adoption_credit))",
+        "line": "Line 22: Form 1040 line 16 plus Schedule 2 line 1z, less Form 1040 line 19 and Schedule 3 lines 1-6z other than 6b and 6k",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
+        "name": "minimum_tax_credit",
+        "expr": "0 if mtc_line21 <= 0 else min(mtc_line21, max(0, mtc_line22 - amt_line9))",
+        "line": "Lines 23-25: Schedule 3 line 6b",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
+        "name": "mtc_carryforward_next_year",
+        "expr": "0 if mtc_line21 <= 0 else mtc_line21 - minimum_tax_credit",
+        "line": "Line 26",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "minimum_tax_credit",
+      "mtc_carryforward_next_year"
+    ]
+  },
+  {
     "id": "fed.ind.total_tax",
-    "version": "1.10.0",
+    "version": "1.11.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total tax, payments, refund or amount owed (Form 1040 lines 18-37)",
@@ -1968,7 +2616,13 @@
       "f8839-2026",
       "i8839-2024",
       "i8839-2025",
-      "i8839-2026"
+      "i8839-2026",
+      "f8801-2024",
+      "f8801-2025",
+      "f8801-2026",
+      "i8801-2024",
+      "i8801-2025",
+      "i8801-2026"
     ],
     "forms": [
       "Form 1040"
@@ -1993,7 +2647,7 @@
       },
       {
         "name": "nonrefundable_credits",
-        "expr": "ctc_odc_nonrefundable + schedule3_nonrefundable_credits + schedule3_computed_credits + residential_energy_credit + mortgage_interest_credit + adoption_credit",
+        "expr": "ctc_odc_nonrefundable + schedule3_nonrefundable_credits + schedule3_computed_credits + residential_energy_credit + mortgage_interest_credit + adoption_credit + minimum_tax_credit",
         "line": "Form 1040, line 21"
       },
       {

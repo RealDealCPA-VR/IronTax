@@ -4912,5 +4912,77 @@
   "text_sha256": "9c0eea6b50c22703a229afdef951d90d109adc64285443d8f9ba5c858749476d",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8801-2024",
+  "title": "Form 8801, Credit for Prior Year Minimum Tax (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/f8801--2024.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "5d7070309ec37548f0cea05164f5111ed7fb0b38248aa13d82112e97d8c08fca",
+  "original_bytes": 105587,
+  "file": "irs-f8801-2024.txt",
+  "text_sha256": "a8b50d673b64974f6d11c2f5729adfb8e4107a86a21ec3e2bc215d38fb3fe0c7",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8801-2025",
+  "title": "Form 8801, Credit for Prior Year Minimum Tax (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/f8801--2025.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "b82dff67ecf37406bab02f177c706295bd6084853a9ba8be5c87a35c74668a78",
+  "original_bytes": 104996,
+  "file": "irs-f8801-2025.txt",
+  "text_sha256": "fe745f18ce3def238d1bab74205a02161bc69392dd2a6633baffa36ac4163751",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8801-2026",
+  "title": "Form 8801, Credit for Prior Year Minimum Tax (2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f8801.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "782d879f1d6e3ca636c129a61092f957f86e028e056e5261e5feb3895410d8f1",
+  "original_bytes": 99515,
+  "file": "irs-f8801-2026.txt",
+  "text_sha256": "5ab603279a41a616a44f80a15b27aa6647f3feaac807fef62897b5bd9a35d99b",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8801-2024",
+  "title": "Instructions for Form 8801 (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i8801--2024.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "6c43d968ca47f7d86172a0b18a03dab395075a9fc55d9e1d0b71072857c94bd2",
+  "original_bytes": 174604,
+  "file": "irs-i8801-2024.txt",
+  "text_sha256": "1532f7ccd477870b27a850b65ed604d404c701af9c5582df6ab0b382a2756027",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8801-2025",
+  "title": "Instructions for Form 8801 (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/i8801--2025.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "cf99d034d0332110613c8b61b5d3be046fefb638c85ade7e8046b3d79a8ab2ff",
+  "original_bytes": 173527,
+  "file": "irs-i8801-2025.txt",
+  "text_sha256": "7f788283f431f7bdce5e3ef653b5095dfe8782fe0254fa7d90a1af34165b4ce8",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8801-2026",
+  "title": "Instructions for Form 8801 (2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i8801.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "c696800b2b19823b4d51e6e659e59697094295676c98c2b938bb0aafe69ca9b5",
+  "original_bytes": 203920,
+  "file": "irs-i8801-2026.txt",
+  "text_sha256": "3128c3fe5292f411917fae544e60cff834ce614fbd5c207b25ea0fa0bbb4a068",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]
