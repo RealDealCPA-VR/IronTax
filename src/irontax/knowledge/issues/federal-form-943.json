@@ -1,0 +1,23 @@
+{
+  "return": "943",
+  "issues": [
+    {
+      "id": "fed.f943.return",
+      "title": "Employer's annual federal tax return for agricultural employees (Form 943)",
+      "trigger": "true",
+      "targets": [
+        "f943_line9",
+        "f943_line13",
+        "f943_line15",
+        "f943_line16a",
+        "f943_line17m"
+      ],
+      "keywords": [
+        "943",
+        "agricultural",
+        "farmworkers"
+      ]
+    }
+  ],
+  "conflicts": []
+}

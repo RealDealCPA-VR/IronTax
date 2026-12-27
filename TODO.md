@@ -587,7 +587,8 @@ Global acceptance rules (apply to every task):
   matter. Part 6 done 2026-12-27: Form 945 (return "945", 2024-2026): lines 1-6a and the line 7 monthly summary,
   which must equal line 3; a semiweekly depositor's Form 945-A is guarded. Part 7 done 2026-12-27: Form 941 Part 2
   line 16 and Form 944 Part 2 line 13 for a monthly schedule depositor (the months must total line 12 or line 9);
-  Schedule B (Form 941) and Form 945-A for a semiweekly depositor are guarded.)
+  Schedule B (Form 941) and Form 945-A for a semiweekly depositor are guarded. Part 8 done 2026-12-27: Form 943
+  (return "943", 2024-2026) from stated lines, with the line 17 monthly summary; Forms 943-A and 943-X are guarded.)
 - [ ] 13.23 What 13.11 guards or takes as stated: generation-skipping transfer tax (Form 709 Schedule D, Form 706
   Schedule R), QTIP and QDOT elections and terminable interests, the section 529 5-year election, sections 2701-2702
   and 2032A valuations, nonresident donors and decedents (Form 706-NA), the Worksheet for Schedule B column (c) and
@@ -828,6 +829,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form 943, 13.22 part 8):** fed.f943.return with the 2024-2026 Form 943 and instructions stored and
+  quoted; three tests and one hand-worked case.
+  Gate: 1,255 tests, bench 393/393 (79 source-proven, 314 hand-worked), 157 rules, 725 authorities, 432 snapshots.
 - **2026-12-27 (Forms 941 and 944 Part 2, 13.22 part 7):** f941_part2 / f944_part2 with the monthly
   liability checked against line 12 or line 9; two guards for the semiweekly records; two tests and one hand-worked
   case.

@@ -5200,5 +5200,77 @@
   "text_sha256": "facf3ac4695b0b55a5567771b827d3d85a39657015e763fbeec446e94a4c4d5a",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f943-2024",
+  "title": "Form 943 (2024), Employer's Annual Federal Tax Return for Agricultural Employees",
+  "url": "https://www.irs.gov/pub/irs-prior/f943--2024.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "920dfc247b6fa08e2e2ece8f8e7b47af4cda83b40abbe535d886f52b97a98381",
+  "original_bytes": 112817,
+  "file": "irs-f943-2024.txt",
+  "text_sha256": "ccd3a2787a91153052a419b62e6ddd3a9ba5c93bc4cb4329e025ead88868c988",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i943-2024",
+  "title": "Instructions for Form 943 (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i943--2024.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "e78b4b393323e038da00b5063dcaa749279b8b75988951661fc22d29fe5281bb",
+  "original_bytes": 246798,
+  "file": "irs-i943-2024.txt",
+  "text_sha256": "0df33589bf28ed0e8c65f0f1fed8acaf2e4146bf129536aba5dc434a249d91bd",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f943-2025",
+  "title": "Form 943 (2025), Employer's Annual Federal Tax Return for Agricultural Employees",
+  "url": "https://www.irs.gov/pub/irs-prior/f943--2025.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "35c151cd011611fc9688b9c58a527b625eef9c2b88ffd7be2287b4574c9e7c8e",
+  "original_bytes": 125083,
+  "file": "irs-f943-2025.txt",
+  "text_sha256": "b1b657caf865af99c716608e0ca61b79e7ed9b076be050ccba6b530505bd0e1f",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i943-2025",
+  "title": "Instructions for Form 943 (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/i943--2025.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "8dd140d5b29bad7bad970f463737208660374aee6a24a62b88f2f4343c42b1cd",
+  "original_bytes": 246386,
+  "file": "irs-i943-2025.txt",
+  "text_sha256": "ac6dad40687f2c1725c937dc26f363e1189f484751272cd82496fbd5fc010bb3",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f943-2026",
+  "title": "Form 943 (2026), Employer's Annual Federal Tax Return for Agricultural Employees",
+  "url": "https://www.irs.gov/pub/irs-pdf/f943.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "4bbdab86863b9d1ac87b27fd8aeb088976f3430df0438a9026dbdf5954cd9f0c",
+  "original_bytes": 116365,
+  "file": "irs-f943-2026.txt",
+  "text_sha256": "197a733de8d48ad71079c5e59a398ea5d1fe89f04466fb5fd7f6160332aa798d",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i943-2026",
+  "title": "Instructions for Form 943 (2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i943.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "fa67fdd12780c54562f346ceda0e7469b8e448626e7549a95e433519fa7467c1",
+  "original_bytes": 272557,
+  "file": "irs-i943-2026.txt",
+  "text_sha256": "0a62e75239eef7e0f500c13c2cfd8224d5dc5e63f2c739ddaf4dcabd6de4a794",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

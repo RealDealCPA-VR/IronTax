@@ -4821,5 +4821,49 @@
       "Never make an entry on both lines 5 and 6a.",
       "Enter the federal income tax that you withheld (or were required to withhold) from pensions"
     ]
+  },
+  {
+    "id": "f943-2026",
+    "citation": "Form 943 for 2026",
+    "title": "Employer's annual federal tax return for agricultural employees (2026)",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f943-2026",
+    "locator": "Lines 2-17",
+    "verification": "verified",
+    "excerpts": [
+      "3 Social security tax (multiply line 2 by 12.4% (0.124))",
+      "5 Medicare tax (multiply line 4 by 2.9% (0.029))",
+      "7 Additional Medicare Tax withholding (multiply line 6 by 0.9% (0.009))",
+      "9 Total taxes before adjustments. Add lines 3, 5, 7, and 8",
+      "11 Total taxes after adjustments (line 9 as adjusted by line 10)",
+      "13 Total taxes after adjustments and nonrefundable credits. Subtract line 12 from line 11",
+      "15 Balance due. If line 13 is more than line 14, enter the difference and see the instructions",
+      "16a Overpayment. If line 14 is more than line 13, enter the difference",
+      "All filers: If line 13 is less than $2,500, don’t complete line 17 or Form 943-A.",
+      "Semiweekly schedule depositors: Complete Form 943-A and check here",
+      "Total liability for year. Add lines 17a through 17l. Total must equal line 13."
+    ]
+  },
+  {
+    "id": "i943-2026",
+    "citation": "Instructions for Form 943 (2026)",
+    "title": "Form 943 lines 2-17 (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i943-2026",
+    "locator": "Specific Instructions, Lines 2-17",
+    "verification": "verified",
+    "excerpts": [
+      "Multiply line 2 by 12.4% (0.124) and enter the result on line 3.",
+      "The amount entered on line 13 can’t be less than zero.",
+      "If line 13 is more than line 14, enter the difference on line 15.",
+      "If line 14 is more than line 13, enter the difference on line 16a.",
+      "Complete line 17 only if you were a monthly schedule depositor for the entire year and line 13 is $2,500 or more.",
+      "The amount entered on line 17m must equal the amount reported on line 13.",
+      "Stop paying social security tax on and entering an employee’s wages on line 2 when the employee’s taxable wages reach $184,500 for the year."
+    ]
   }
 ]

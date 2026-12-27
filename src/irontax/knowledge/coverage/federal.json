@@ -348,7 +348,7 @@
     },
     {
       "tax_type": "Employment taxes",
-      "returns": "Schedule SE, Form 8959, Forms 941, 940, 944, 945, Schedule H, W-2/W-3",
+      "returns": "Schedule SE, Form 8959, Forms 941, 940, 943, 944, 945, Schedule H, W-2/W-3",
       "computed": [
         {
           "form": "Self-employment tax (Schedule SE Part I)",
@@ -391,6 +391,12 @@
           ]
         },
         {
+          "form": "Form 943 (lines 2-17m) for agricultural employees, from stated lines, with the monthly liability summary",
+          "rules": [
+            "fed.f943.return"
+          ]
+        },
+        {
           "form": "Form 945 (lines 1-7m): nonpayroll withholding and backup withholding, the balance due or overpayment and the monthly liability summary",
           "rules": [
             "fed.f945.return"
@@ -414,6 +420,13 @@
           ]
         },
         {
+          "form": "Form 943-A and Form 943-X (a semiweekly agricultural depositor's liability record and corrections)",
+          "guards": [
+            "fed.f943.guard.form_943a",
+            "fed.f943.guard.other"
+          ]
+        },
+        {
           "form": "Form 945-A (a semiweekly schedule depositor's liability record)",
           "guards": [
             "fed.f945.guard.form_945a"
@@ -434,7 +447,7 @@
       ],
       "out_of_scope": [
         {
-          "form": "Schedule B (Form 941) and Form 945-A deposit records, Forms 941-X and 944-X, Form 943, Form CT-1, multi-state wage splits and employers in U.S. territories",
+          "form": "Schedule B (Form 941) and Form 945-A deposit records, Forms 941-X, 943-X and 944-X, Form 943-A, Form CT-1, multi-state wage splits and employers in U.S. territories",
           "todo": "13.22"
         }
       ]

@@ -524,6 +524,30 @@
         "kind": "worked",
         "derivation": "Form 944 (2024): line 4a 50,000 x 0.124 = 6,200; line 4c 50,000 x 0.029 = 1,450; line 4e 7,650; line 5 = 12,000 + 7,650 = 19,650; line 7 = 19,650; line 9 = 19,650; deposits 19,650 so line 11 = 0. Line 9 is $2,500 or more: lines 13a-13k 1,500 each (16,500) + 13l 3,150 = 19,650 = line 13m, which must equal line 9."
       }
+    },
+    {
+      "id": "form-943-farm-payroll-2026",
+      "category": "standard",
+      "tax_year": 2026,
+      "return": "943",
+      "facts": {
+        "f943_line2": 84000,
+        "f943_line4": 84000,
+        "f943_line8": 6100,
+        "f943_line14": 18000
+      },
+      "expect": {
+        "values": {
+          "f943_line9": 18952,
+          "f943_line13": 18952,
+          "f943_line15": 952,
+          "f943_line16a": 0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 943 (2026): line 3 = 84,000 x 12.4% = 10,416; line 5 = 84,000 x 2.9% = 2,436; line 7 = 0; line 8 = 6,100; line 9 = 10,416 + 2,436 + 6,100 = 18,952; no adjustments or Form 8974 credit, so lines 11 and 13 = 18,952. Deposits 18,000 (line 14); line 13 is more than line 14, so line 15 = 952 and line 16a is blank."
+      }
     }
   ]
 }
