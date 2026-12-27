@@ -1,0 +1,41 @@
+{
+  "return": "720",
+  "issues": [
+    {
+      "id": "fed.excise.form_720",
+      "title": "Quarterly federal excise tax return (Form 720)",
+      "trigger": [
+        "ex_communications_paid >= 0",
+        "ex_ship_passengers >= 0",
+        "ex_retail_truck_sales >= 0",
+        "ex_diesel_gallons >= 0",
+        "ex_gasoline_gallons >= 0",
+        "ex_other_part1 >= 0",
+        "ex_sport_fishing_sales >= 0",
+        "ex_electric_outboard_sales >= 0",
+        "ex_tackle_box_sales >= 0",
+        "ex_indoor_tanning_paid >= 0",
+        "ex_pcori_lives_earlier >= 0",
+        "ex_pcori_lives_later >= 0",
+        "ex_other_part2 >= 0"
+      ],
+      "targets": [
+        "ex_line1",
+        "ex_line2",
+        "ex_line3",
+        "ex_line10",
+        "ex_line11a"
+      ],
+      "keywords": [
+        "720",
+        "excise",
+        "PCORI",
+        "PCOR fee",
+        "fuel tax",
+        "indoor tanning",
+        "Form 720"
+      ]
+    }
+  ],
+  "conflicts": []
+}

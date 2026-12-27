@@ -1,0 +1,1666 @@
+[
+  {
+    "id": "fed.hvut.vehicle",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Heavy highway vehicle use tax for one vehicle: Form 2290 Tax Computation and Partial-Period Table I",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f2290-2024",
+      "f2290-2025",
+      "f2290-2026",
+      "i2290-2024",
+      "i2290-2025",
+      "i2290-2026"
+    ],
+    "forms": [
+      "Form 2290 page 2, Tax Computation, columns (1)-(4)",
+      "Instructions for Form 2290, Partial-Period Tax Tables, Table I"
+    ],
+    "notes": "irontax.hvut runs this rule once per vehicle in a Form 2290 case's `vehicles` list. A tax year's Form 2290 is the one for the period beginning July 1 of that year (2024: July 2024-June 2025). The category comes from the taxable gross weight; a vehicle first used in July pays the annual tax (column (1)(a), or (1)(b) for a logging vehicle) and one first used later in the period the Table I amount for its month. A suspended vehicle (category W) pays no tax. Logging vehicles first used after July (Table II) are refused (TODO 13.26).",
+    "params": {
+      "annual_tax": {
+        "authority": [
+          "f2290-2024",
+          "f2290-2025",
+          "f2290-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "A": {
+              "regular": 100.0,
+              "logging": 75.0
+            },
+            "B": {
+              "regular": 122.0,
+              "logging": 91.5
+            },
+            "C": {
+              "regular": 144.0,
+              "logging": 108.0
+            },
+            "D": {
+              "regular": 166.0,
+              "logging": 124.5
+            },
+            "E": {
+              "regular": 188.0,
+              "logging": 141.0
+            },
+            "F": {
+              "regular": 210.0,
+              "logging": 157.5
+            },
+            "G": {
+              "regular": 232.0,
+              "logging": 174.0
+            },
+            "H": {
+              "regular": 254.0,
+              "logging": 190.5
+            },
+            "I": {
+              "regular": 276.0,
+              "logging": 207.0
+            },
+            "J": {
+              "regular": 298.0,
+              "logging": 223.5
+            },
+            "K": {
+              "regular": 320.0,
+              "logging": 240.0
+            },
+            "L": {
+              "regular": 342.0,
+              "logging": 256.5
+            },
+            "M": {
+              "regular": 364.0,
+              "logging": 273.0
+            },
+            "N": {
+              "regular": 386.0,
+              "logging": 289.5
+            },
+            "O": {
+              "regular": 408.0,
+              "logging": 306.0
+            },
+            "P": {
+              "regular": 430.0,
+              "logging": 322.5
+            },
+            "Q": {
+              "regular": 452.0,
+              "logging": 339.0
+            },
+            "R": {
+              "regular": 474.0,
+              "logging": 355.5
+            },
+            "S": {
+              "regular": 496.0,
+              "logging": 372.0
+            },
+            "T": {
+              "regular": 518.0,
+              "logging": 388.5
+            },
+            "U": {
+              "regular": 540.0,
+              "logging": 405.0
+            },
+            "V": {
+              "regular": 550.0,
+              "logging": 412.5
+            }
+          },
+          "2025": {
+            "A": {
+              "regular": 100.0,
+              "logging": 75.0
+            },
+            "B": {
+              "regular": 122.0,
+              "logging": 91.5
+            },
+            "C": {
+              "regular": 144.0,
+              "logging": 108.0
+            },
+            "D": {
+              "regular": 166.0,
+              "logging": 124.5
+            },
+            "E": {
+              "regular": 188.0,
+              "logging": 141.0
+            },
+            "F": {
+              "regular": 210.0,
+              "logging": 157.5
+            },
+            "G": {
+              "regular": 232.0,
+              "logging": 174.0
+            },
+            "H": {
+              "regular": 254.0,
+              "logging": 190.5
+            },
+            "I": {
+              "regular": 276.0,
+              "logging": 207.0
+            },
+            "J": {
+              "regular": 298.0,
+              "logging": 223.5
+            },
+            "K": {
+              "regular": 320.0,
+              "logging": 240.0
+            },
+            "L": {
+              "regular": 342.0,
+              "logging": 256.5
+            },
+            "M": {
+              "regular": 364.0,
+              "logging": 273.0
+            },
+            "N": {
+              "regular": 386.0,
+              "logging": 289.5
+            },
+            "O": {
+              "regular": 408.0,
+              "logging": 306.0
+            },
+            "P": {
+              "regular": 430.0,
+              "logging": 322.5
+            },
+            "Q": {
+              "regular": 452.0,
+              "logging": 339.0
+            },
+            "R": {
+              "regular": 474.0,
+              "logging": 355.5
+            },
+            "S": {
+              "regular": 496.0,
+              "logging": 372.0
+            },
+            "T": {
+              "regular": 518.0,
+              "logging": 388.5
+            },
+            "U": {
+              "regular": 540.0,
+              "logging": 405.0
+            },
+            "V": {
+              "regular": 550.0,
+              "logging": 412.5
+            }
+          },
+          "2026": {
+            "A": {
+              "regular": 100.0,
+              "logging": 75.0
+            },
+            "B": {
+              "regular": 122.0,
+              "logging": 91.5
+            },
+            "C": {
+              "regular": 144.0,
+              "logging": 108.0
+            },
+            "D": {
+              "regular": 166.0,
+              "logging": 124.5
+            },
+            "E": {
+              "regular": 188.0,
+              "logging": 141.0
+            },
+            "F": {
+              "regular": 210.0,
+              "logging": 157.5
+            },
+            "G": {
+              "regular": 232.0,
+              "logging": 174.0
+            },
+            "H": {
+              "regular": 254.0,
+              "logging": 190.5
+            },
+            "I": {
+              "regular": 276.0,
+              "logging": 207.0
+            },
+            "J": {
+              "regular": 298.0,
+              "logging": 223.5
+            },
+            "K": {
+              "regular": 320.0,
+              "logging": 240.0
+            },
+            "L": {
+              "regular": 342.0,
+              "logging": 256.5
+            },
+            "M": {
+              "regular": 364.0,
+              "logging": 273.0
+            },
+            "N": {
+              "regular": 386.0,
+              "logging": 289.5
+            },
+            "O": {
+              "regular": 408.0,
+              "logging": 306.0
+            },
+            "P": {
+              "regular": 430.0,
+              "logging": 322.5
+            },
+            "Q": {
+              "regular": 452.0,
+              "logging": 339.0
+            },
+            "R": {
+              "regular": 474.0,
+              "logging": 355.5
+            },
+            "S": {
+              "regular": 496.0,
+              "logging": 372.0
+            },
+            "T": {
+              "regular": 518.0,
+              "logging": 388.5
+            },
+            "U": {
+              "regular": 540.0,
+              "logging": 405.0
+            },
+            "V": {
+              "regular": 550.0,
+              "logging": 412.5
+            }
+          }
+        }
+      },
+      "partial_period_tax": {
+        "authority": [
+          "i2290-2024",
+          "i2290-2025",
+          "i2290-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "A": {
+              "August": 91.67,
+              "September": 83.33,
+              "October": 75.0,
+              "November": 66.67,
+              "December": 58.33,
+              "January": 50.0,
+              "February": 41.67,
+              "March": 33.33,
+              "April": 25.0,
+              "May": 16.67,
+              "June": 8.33
+            },
+            "B": {
+              "August": 111.83,
+              "September": 101.67,
+              "October": 91.5,
+              "November": 81.33,
+              "December": 71.17,
+              "January": 61.0,
+              "February": 50.83,
+              "March": 40.67,
+              "April": 30.5,
+              "May": 20.33,
+              "June": 10.17
+            },
+            "C": {
+              "August": 132.0,
+              "September": 120.0,
+              "October": 108.0,
+              "November": 96.0,
+              "December": 84.0,
+              "January": 72.0,
+              "February": 60.0,
+              "March": 48.0,
+              "April": 36.0,
+              "May": 24.0,
+              "June": 12.0
+            },
+            "D": {
+              "August": 152.17,
+              "September": 138.33,
+              "October": 124.5,
+              "November": 110.67,
+              "December": 96.83,
+              "January": 83.0,
+              "February": 69.17,
+              "March": 55.33,
+              "April": 41.5,
+              "May": 27.67,
+              "June": 13.83
+            },
+            "E": {
+              "August": 172.33,
+              "September": 156.67,
+              "October": 141.0,
+              "November": 125.33,
+              "December": 109.67,
+              "January": 94.0,
+              "February": 78.33,
+              "March": 62.67,
+              "April": 47.0,
+              "May": 31.33,
+              "June": 15.67
+            },
+            "F": {
+              "August": 192.5,
+              "September": 175.0,
+              "October": 157.5,
+              "November": 140.0,
+              "December": 122.5,
+              "January": 105.0,
+              "February": 87.5,
+              "March": 70.0,
+              "April": 52.5,
+              "May": 35.0,
+              "June": 17.5
+            },
+            "G": {
+              "August": 212.67,
+              "September": 193.33,
+              "October": 174.0,
+              "November": 154.67,
+              "December": 135.33,
+              "January": 116.0,
+              "February": 96.67,
+              "March": 77.33,
+              "April": 58.0,
+              "May": 38.67,
+              "June": 19.33
+            },
+            "H": {
+              "August": 232.83,
+              "September": 211.67,
+              "October": 190.5,
+              "November": 169.33,
+              "December": 148.17,
+              "January": 127.0,
+              "February": 105.83,
+              "March": 84.67,
+              "April": 63.5,
+              "May": 42.33,
+              "June": 21.17
+            },
+            "I": {
+              "August": 253.0,
+              "September": 230.0,
+              "October": 207.0,
+              "November": 184.0,
+              "December": 161.0,
+              "January": 138.0,
+              "February": 115.0,
+              "March": 92.0,
+              "April": 69.0,
+              "May": 46.0,
+              "June": 23.0
+            },
+            "J": {
+              "August": 273.17,
+              "September": 248.33,
+              "October": 223.5,
+              "November": 198.67,
+              "December": 173.83,
+              "January": 149.0,
+              "February": 124.17,
+              "March": 99.33,
+              "April": 74.5,
+              "May": 49.67,
+              "June": 24.83
+            },
+            "K": {
+              "August": 293.33,
+              "September": 266.67,
+              "October": 240.0,
+              "November": 213.33,
+              "December": 186.67,
+              "January": 160.0,
+              "February": 133.33,
+              "March": 106.67,
+              "April": 80.0,
+              "May": 53.33,
+              "June": 26.67
+            },
+            "L": {
+              "August": 313.5,
+              "September": 285.0,
+              "October": 256.5,
+              "November": 228.0,
+              "December": 199.5,
+              "January": 171.0,
+              "February": 142.5,
+              "March": 114.0,
+              "April": 85.5,
+              "May": 57.0,
+              "June": 28.5
+            },
+            "M": {
+              "August": 333.67,
+              "September": 303.33,
+              "October": 273.0,
+              "November": 242.67,
+              "December": 212.33,
+              "January": 182.0,
+              "February": 151.67,
+              "March": 121.33,
+              "April": 91.0,
+              "May": 60.67,
+              "June": 30.33
+            },
+            "N": {
+              "August": 353.83,
+              "September": 321.67,
+              "October": 289.5,
+              "November": 257.33,
+              "December": 225.17,
+              "January": 193.0,
+              "February": 160.83,
+              "March": 128.67,
+              "April": 96.5,
+              "May": 64.33,
+              "June": 32.17
+            },
+            "O": {
+              "August": 374.0,
+              "September": 340.0,
+              "October": 306.0,
+              "November": 272.0,
+              "December": 238.0,
+              "January": 204.0,
+              "February": 170.0,
+              "March": 136.0,
+              "April": 102.0,
+              "May": 68.0,
+              "June": 34.0
+            },
+            "P": {
+              "August": 394.17,
+              "September": 358.33,
+              "October": 322.5,
+              "November": 286.67,
+              "December": 250.83,
+              "January": 215.0,
+              "February": 179.17,
+              "March": 143.33,
+              "April": 107.5,
+              "May": 71.67,
+              "June": 35.83
+            },
+            "Q": {
+              "August": 414.33,
+              "September": 376.67,
+              "October": 339.0,
+              "November": 301.33,
+              "December": 263.67,
+              "January": 226.0,
+              "February": 188.33,
+              "March": 150.67,
+              "April": 113.0,
+              "May": 75.33,
+              "June": 37.67
+            },
+            "R": {
+              "August": 434.5,
+              "September": 395.0,
+              "October": 355.5,
+              "November": 316.0,
+              "December": 276.5,
+              "January": 237.0,
+              "February": 197.5,
+              "March": 158.0,
+              "April": 118.5,
+              "May": 79.0,
+              "June": 39.5
+            },
+            "S": {
+              "August": 454.67,
+              "September": 413.33,
+              "October": 372.0,
+              "November": 330.67,
+              "December": 289.33,
+              "January": 248.0,
+              "February": 206.67,
+              "March": 165.33,
+              "April": 124.0,
+              "May": 82.67,
+              "June": 41.33
+            },
+            "T": {
+              "August": 474.83,
+              "September": 431.67,
+              "October": 388.5,
+              "November": 345.33,
+              "December": 302.17,
+              "January": 259.0,
+              "February": 215.83,
+              "March": 172.67,
+              "April": 129.5,
+              "May": 86.33,
+              "June": 43.17
+            },
+            "U": {
+              "August": 495.0,
+              "September": 450.0,
+              "October": 405.0,
+              "November": 360.0,
+              "December": 315.0,
+              "January": 270.0,
+              "February": 225.0,
+              "March": 180.0,
+              "April": 135.0,
+              "May": 90.0,
+              "June": 45.0
+            },
+            "V": {
+              "August": 504.17,
+              "September": 458.33,
+              "October": 412.5,
+              "November": 366.67,
+              "December": 320.83,
+              "January": 275.0,
+              "February": 229.17,
+              "March": 183.33,
+              "April": 137.5,
+              "May": 91.67,
+              "June": 45.83
+            }
+          },
+          "2025": {
+            "A": {
+              "August": 91.67,
+              "September": 83.33,
+              "October": 75.0,
+              "November": 66.67,
+              "December": 58.33,
+              "January": 50.0,
+              "February": 41.67,
+              "March": 33.33,
+              "April": 25.0,
+              "May": 16.67,
+              "June": 8.33
+            },
+            "B": {
+              "August": 111.83,
+              "September": 101.67,
+              "October": 91.5,
+              "November": 81.33,
+              "December": 71.17,
+              "January": 61.0,
+              "February": 50.83,
+              "March": 40.67,
+              "April": 30.5,
+              "May": 20.33,
+              "June": 10.17
+            },
+            "C": {
+              "August": 132.0,
+              "September": 120.0,
+              "October": 108.0,
+              "November": 96.0,
+              "December": 84.0,
+              "January": 72.0,
+              "February": 60.0,
+              "March": 48.0,
+              "April": 36.0,
+              "May": 24.0,
+              "June": 12.0
+            },
+            "D": {
+              "August": 152.17,
+              "September": 138.33,
+              "October": 124.5,
+              "November": 110.67,
+              "December": 96.83,
+              "January": 83.0,
+              "February": 69.17,
+              "March": 55.33,
+              "April": 41.5,
+              "May": 27.67,
+              "June": 13.83
+            },
+            "E": {
+              "August": 172.33,
+              "September": 156.67,
+              "October": 141.0,
+              "November": 125.33,
+              "December": 109.67,
+              "January": 94.0,
+              "February": 78.33,
+              "March": 62.67,
+              "April": 47.0,
+              "May": 31.33,
+              "June": 15.67
+            },
+            "F": {
+              "August": 192.5,
+              "September": 175.0,
+              "October": 157.5,
+              "November": 140.0,
+              "December": 122.5,
+              "January": 105.0,
+              "February": 87.5,
+              "March": 70.0,
+              "April": 52.5,
+              "May": 35.0,
+              "June": 17.5
+            },
+            "G": {
+              "August": 212.67,
+              "September": 193.33,
+              "October": 174.0,
+              "November": 154.67,
+              "December": 135.33,
+              "January": 116.0,
+              "February": 96.67,
+              "March": 77.33,
+              "April": 58.0,
+              "May": 38.67,
+              "June": 19.33
+            },
+            "H": {
+              "August": 232.83,
+              "September": 211.67,
+              "October": 190.5,
+              "November": 169.33,
+              "December": 148.17,
+              "January": 127.0,
+              "February": 105.83,
+              "March": 84.67,
+              "April": 63.5,
+              "May": 42.33,
+              "June": 21.17
+            },
+            "I": {
+              "August": 253.0,
+              "September": 230.0,
+              "October": 207.0,
+              "November": 184.0,
+              "December": 161.0,
+              "January": 138.0,
+              "February": 115.0,
+              "March": 92.0,
+              "April": 69.0,
+              "May": 46.0,
+              "June": 23.0
+            },
+            "J": {
+              "August": 273.17,
+              "September": 248.33,
+              "October": 223.5,
+              "November": 198.67,
+              "December": 173.83,
+              "January": 149.0,
+              "February": 124.17,
+              "March": 99.33,
+              "April": 74.5,
+              "May": 49.67,
+              "June": 24.83
+            },
+            "K": {
+              "August": 293.33,
+              "September": 266.67,
+              "October": 240.0,
+              "November": 213.33,
+              "December": 186.67,
+              "January": 160.0,
+              "February": 133.33,
+              "March": 106.67,
+              "April": 80.0,
+              "May": 53.33,
+              "June": 26.67
+            },
+            "L": {
+              "August": 313.5,
+              "September": 285.0,
+              "October": 256.5,
+              "November": 228.0,
+              "December": 199.5,
+              "January": 171.0,
+              "February": 142.5,
+              "March": 114.0,
+              "April": 85.5,
+              "May": 57.0,
+              "June": 28.5
+            },
+            "M": {
+              "August": 333.67,
+              "September": 303.33,
+              "October": 273.0,
+              "November": 242.67,
+              "December": 212.33,
+              "January": 182.0,
+              "February": 151.67,
+              "March": 121.33,
+              "April": 91.0,
+              "May": 60.67,
+              "June": 30.33
+            },
+            "N": {
+              "August": 353.83,
+              "September": 321.67,
+              "October": 289.5,
+              "November": 257.33,
+              "December": 225.17,
+              "January": 193.0,
+              "February": 160.83,
+              "March": 128.67,
+              "April": 96.5,
+              "May": 64.33,
+              "June": 32.17
+            },
+            "O": {
+              "August": 374.0,
+              "September": 340.0,
+              "October": 306.0,
+              "November": 272.0,
+              "December": 238.0,
+              "January": 204.0,
+              "February": 170.0,
+              "March": 136.0,
+              "April": 102.0,
+              "May": 68.0,
+              "June": 34.0
+            },
+            "P": {
+              "August": 394.17,
+              "September": 358.33,
+              "October": 322.5,
+              "November": 286.67,
+              "December": 250.83,
+              "January": 215.0,
+              "February": 179.17,
+              "March": 143.33,
+              "April": 107.5,
+              "May": 71.67,
+              "June": 35.83
+            },
+            "Q": {
+              "August": 414.33,
+              "September": 376.67,
+              "October": 339.0,
+              "November": 301.33,
+              "December": 263.67,
+              "January": 226.0,
+              "February": 188.33,
+              "March": 150.67,
+              "April": 113.0,
+              "May": 75.33,
+              "June": 37.67
+            },
+            "R": {
+              "August": 434.5,
+              "September": 395.0,
+              "October": 355.5,
+              "November": 316.0,
+              "December": 276.5,
+              "January": 237.0,
+              "February": 197.5,
+              "March": 158.0,
+              "April": 118.5,
+              "May": 79.0,
+              "June": 39.5
+            },
+            "S": {
+              "August": 454.67,
+              "September": 413.33,
+              "October": 372.0,
+              "November": 330.67,
+              "December": 289.33,
+              "January": 248.0,
+              "February": 206.67,
+              "March": 165.33,
+              "April": 124.0,
+              "May": 82.67,
+              "June": 41.33
+            },
+            "T": {
+              "August": 474.83,
+              "September": 431.67,
+              "October": 388.5,
+              "November": 345.33,
+              "December": 302.17,
+              "January": 259.0,
+              "February": 215.83,
+              "March": 172.67,
+              "April": 129.5,
+              "May": 86.33,
+              "June": 43.17
+            },
+            "U": {
+              "August": 495.0,
+              "September": 450.0,
+              "October": 405.0,
+              "November": 360.0,
+              "December": 315.0,
+              "January": 270.0,
+              "February": 225.0,
+              "March": 180.0,
+              "April": 135.0,
+              "May": 90.0,
+              "June": 45.0
+            },
+            "V": {
+              "August": 504.17,
+              "September": 458.33,
+              "October": 412.5,
+              "November": 366.67,
+              "December": 320.83,
+              "January": 275.0,
+              "February": 229.17,
+              "March": 183.33,
+              "April": 137.5,
+              "May": 91.67,
+              "June": 45.83
+            }
+          },
+          "2026": {
+            "A": {
+              "August": 91.67,
+              "September": 83.33,
+              "October": 75.0,
+              "November": 66.67,
+              "December": 58.33,
+              "January": 50.0,
+              "February": 41.67,
+              "March": 33.33,
+              "April": 25.0,
+              "May": 16.67,
+              "June": 8.33
+            },
+            "B": {
+              "August": 111.83,
+              "September": 101.67,
+              "October": 91.5,
+              "November": 81.33,
+              "December": 71.17,
+              "January": 61.0,
+              "February": 50.83,
+              "March": 40.67,
+              "April": 30.5,
+              "May": 20.33,
+              "June": 10.17
+            },
+            "C": {
+              "August": 132.0,
+              "September": 120.0,
+              "October": 108.0,
+              "November": 96.0,
+              "December": 84.0,
+              "January": 72.0,
+              "February": 60.0,
+              "March": 48.0,
+              "April": 36.0,
+              "May": 24.0,
+              "June": 12.0
+            },
+            "D": {
+              "August": 152.17,
+              "September": 138.33,
+              "October": 124.5,
+              "November": 110.67,
+              "December": 96.83,
+              "January": 83.0,
+              "February": 69.17,
+              "March": 55.33,
+              "April": 41.5,
+              "May": 27.67,
+              "June": 13.83
+            },
+            "E": {
+              "August": 172.33,
+              "September": 156.67,
+              "October": 141.0,
+              "November": 125.33,
+              "December": 109.67,
+              "January": 94.0,
+              "February": 78.33,
+              "March": 62.67,
+              "April": 47.0,
+              "May": 31.33,
+              "June": 15.67
+            },
+            "F": {
+              "August": 192.5,
+              "September": 175.0,
+              "October": 157.5,
+              "November": 140.0,
+              "December": 122.5,
+              "January": 105.0,
+              "February": 87.5,
+              "March": 70.0,
+              "April": 52.5,
+              "May": 35.0,
+              "June": 17.5
+            },
+            "G": {
+              "August": 212.67,
+              "September": 193.33,
+              "October": 174.0,
+              "November": 154.67,
+              "December": 135.33,
+              "January": 116.0,
+              "February": 96.67,
+              "March": 77.33,
+              "April": 58.0,
+              "May": 38.67,
+              "June": 19.33
+            },
+            "H": {
+              "August": 232.83,
+              "September": 211.67,
+              "October": 190.5,
+              "November": 169.33,
+              "December": 148.17,
+              "January": 127.0,
+              "February": 105.83,
+              "March": 84.67,
+              "April": 63.5,
+              "May": 42.33,
+              "June": 21.17
+            },
+            "I": {
+              "August": 253.0,
+              "September": 230.0,
+              "October": 207.0,
+              "November": 184.0,
+              "December": 161.0,
+              "January": 138.0,
+              "February": 115.0,
+              "March": 92.0,
+              "April": 69.0,
+              "May": 46.0,
+              "June": 23.0
+            },
+            "J": {
+              "August": 273.17,
+              "September": 248.33,
+              "October": 223.5,
+              "November": 198.67,
+              "December": 173.83,
+              "January": 149.0,
+              "February": 124.17,
+              "March": 99.33,
+              "April": 74.5,
+              "May": 49.67,
+              "June": 24.83
+            },
+            "K": {
+              "August": 293.33,
+              "September": 266.67,
+              "October": 240.0,
+              "November": 213.33,
+              "December": 186.67,
+              "January": 160.0,
+              "February": 133.33,
+              "March": 106.67,
+              "April": 80.0,
+              "May": 53.33,
+              "June": 26.67
+            },
+            "L": {
+              "August": 313.5,
+              "September": 285.0,
+              "October": 256.5,
+              "November": 228.0,
+              "December": 199.5,
+              "January": 171.0,
+              "February": 142.5,
+              "March": 114.0,
+              "April": 85.5,
+              "May": 57.0,
+              "June": 28.5
+            },
+            "M": {
+              "August": 333.67,
+              "September": 303.33,
+              "October": 273.0,
+              "November": 242.67,
+              "December": 212.33,
+              "January": 182.0,
+              "February": 151.67,
+              "March": 121.33,
+              "April": 91.0,
+              "May": 60.67,
+              "June": 30.33
+            },
+            "N": {
+              "August": 353.83,
+              "September": 321.67,
+              "October": 289.5,
+              "November": 257.33,
+              "December": 225.17,
+              "January": 193.0,
+              "February": 160.83,
+              "March": 128.67,
+              "April": 96.5,
+              "May": 64.33,
+              "June": 32.17
+            },
+            "O": {
+              "August": 374.0,
+              "September": 340.0,
+              "October": 306.0,
+              "November": 272.0,
+              "December": 238.0,
+              "January": 204.0,
+              "February": 170.0,
+              "March": 136.0,
+              "April": 102.0,
+              "May": 68.0,
+              "June": 34.0
+            },
+            "P": {
+              "August": 394.17,
+              "September": 358.33,
+              "October": 322.5,
+              "November": 286.67,
+              "December": 250.83,
+              "January": 215.0,
+              "February": 179.17,
+              "March": 143.33,
+              "April": 107.5,
+              "May": 71.67,
+              "June": 35.83
+            },
+            "Q": {
+              "August": 414.33,
+              "September": 376.67,
+              "October": 339.0,
+              "November": 301.33,
+              "December": 263.67,
+              "January": 226.0,
+              "February": 188.33,
+              "March": 150.67,
+              "April": 113.0,
+              "May": 75.33,
+              "June": 37.67
+            },
+            "R": {
+              "August": 434.5,
+              "September": 395.0,
+              "October": 355.5,
+              "November": 316.0,
+              "December": 276.5,
+              "January": 237.0,
+              "February": 197.5,
+              "March": 158.0,
+              "April": 118.5,
+              "May": 79.0,
+              "June": 39.5
+            },
+            "S": {
+              "August": 454.67,
+              "September": 413.33,
+              "October": 372.0,
+              "November": 330.67,
+              "December": 289.33,
+              "January": 248.0,
+              "February": 206.67,
+              "March": 165.33,
+              "April": 124.0,
+              "May": 82.67,
+              "June": 41.33
+            },
+            "T": {
+              "August": 474.83,
+              "September": 431.67,
+              "October": 388.5,
+              "November": 345.33,
+              "December": 302.17,
+              "January": 259.0,
+              "February": 215.83,
+              "March": 172.67,
+              "April": 129.5,
+              "May": 86.33,
+              "June": 43.17
+            },
+            "U": {
+              "August": 495.0,
+              "September": 450.0,
+              "October": 405.0,
+              "November": 360.0,
+              "December": 315.0,
+              "January": 270.0,
+              "February": 225.0,
+              "March": 180.0,
+              "April": 135.0,
+              "May": 90.0,
+              "June": 45.0
+            },
+            "V": {
+              "August": 504.17,
+              "September": 458.33,
+              "October": 412.5,
+              "November": 366.67,
+              "December": 320.83,
+              "January": 275.0,
+              "February": 229.17,
+              "March": 183.33,
+              "April": 137.5,
+              "May": 91.67,
+              "June": 45.83
+            }
+          }
+        }
+      },
+      "category_weights": {
+        "authority": [
+          "f2290-2024",
+          "f2290-2025",
+          "f2290-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "A": {
+              "from": 55000,
+              "to": 55000
+            },
+            "B": {
+              "from": 55001,
+              "to": 56000
+            },
+            "C": {
+              "from": 56001,
+              "to": 57000
+            },
+            "D": {
+              "from": 57001,
+              "to": 58000
+            },
+            "E": {
+              "from": 58001,
+              "to": 59000
+            },
+            "F": {
+              "from": 59001,
+              "to": 60000
+            },
+            "G": {
+              "from": 60001,
+              "to": 61000
+            },
+            "H": {
+              "from": 61001,
+              "to": 62000
+            },
+            "I": {
+              "from": 62001,
+              "to": 63000
+            },
+            "J": {
+              "from": 63001,
+              "to": 64000
+            },
+            "K": {
+              "from": 64001,
+              "to": 65000
+            },
+            "L": {
+              "from": 65001,
+              "to": 66000
+            },
+            "M": {
+              "from": 66001,
+              "to": 67000
+            },
+            "N": {
+              "from": 67001,
+              "to": 68000
+            },
+            "O": {
+              "from": 68001,
+              "to": 69000
+            },
+            "P": {
+              "from": 69001,
+              "to": 70000
+            },
+            "Q": {
+              "from": 70001,
+              "to": 71000
+            },
+            "R": {
+              "from": 71001,
+              "to": 72000
+            },
+            "S": {
+              "from": 72001,
+              "to": 73000
+            },
+            "T": {
+              "from": 73001,
+              "to": 74000
+            },
+            "U": {
+              "from": 74001,
+              "to": 75000
+            },
+            "V": {
+              "from": 75001,
+              "to": 0
+            }
+          },
+          "2025": {
+            "A": {
+              "from": 55000,
+              "to": 55000
+            },
+            "B": {
+              "from": 55001,
+              "to": 56000
+            },
+            "C": {
+              "from": 56001,
+              "to": 57000
+            },
+            "D": {
+              "from": 57001,
+              "to": 58000
+            },
+            "E": {
+              "from": 58001,
+              "to": 59000
+            },
+            "F": {
+              "from": 59001,
+              "to": 60000
+            },
+            "G": {
+              "from": 60001,
+              "to": 61000
+            },
+            "H": {
+              "from": 61001,
+              "to": 62000
+            },
+            "I": {
+              "from": 62001,
+              "to": 63000
+            },
+            "J": {
+              "from": 63001,
+              "to": 64000
+            },
+            "K": {
+              "from": 64001,
+              "to": 65000
+            },
+            "L": {
+              "from": 65001,
+              "to": 66000
+            },
+            "M": {
+              "from": 66001,
+              "to": 67000
+            },
+            "N": {
+              "from": 67001,
+              "to": 68000
+            },
+            "O": {
+              "from": 68001,
+              "to": 69000
+            },
+            "P": {
+              "from": 69001,
+              "to": 70000
+            },
+            "Q": {
+              "from": 70001,
+              "to": 71000
+            },
+            "R": {
+              "from": 71001,
+              "to": 72000
+            },
+            "S": {
+              "from": 72001,
+              "to": 73000
+            },
+            "T": {
+              "from": 73001,
+              "to": 74000
+            },
+            "U": {
+              "from": 74001,
+              "to": 75000
+            },
+            "V": {
+              "from": 75001,
+              "to": 0
+            }
+          },
+          "2026": {
+            "A": {
+              "from": 55000,
+              "to": 55000
+            },
+            "B": {
+              "from": 55001,
+              "to": 56000
+            },
+            "C": {
+              "from": 56001,
+              "to": 57000
+            },
+            "D": {
+              "from": 57001,
+              "to": 58000
+            },
+            "E": {
+              "from": 58001,
+              "to": 59000
+            },
+            "F": {
+              "from": 59001,
+              "to": 60000
+            },
+            "G": {
+              "from": 60001,
+              "to": 61000
+            },
+            "H": {
+              "from": 61001,
+              "to": 62000
+            },
+            "I": {
+              "from": 62001,
+              "to": 63000
+            },
+            "J": {
+              "from": 63001,
+              "to": 64000
+            },
+            "K": {
+              "from": 64001,
+              "to": 65000
+            },
+            "L": {
+              "from": 65001,
+              "to": 66000
+            },
+            "M": {
+              "from": 66001,
+              "to": 67000
+            },
+            "N": {
+              "from": 67001,
+              "to": 68000
+            },
+            "O": {
+              "from": 68001,
+              "to": 69000
+            },
+            "P": {
+              "from": 69001,
+              "to": 70000
+            },
+            "Q": {
+              "from": 70001,
+              "to": 71000
+            },
+            "R": {
+              "from": 71001,
+              "to": 72000
+            },
+            "S": {
+              "from": 72001,
+              "to": 73000
+            },
+            "T": {
+              "from": 73001,
+              "to": 74000
+            },
+            "U": {
+              "from": 74001,
+              "to": 75000
+            },
+            "V": {
+              "from": 75001,
+              "to": 0
+            }
+          }
+        }
+      },
+      "suspension_miles": {
+        "authority": [
+          "f2290-2024",
+          "f2290-2025",
+          "f2290-2026",
+          "i2290-2024",
+          "i2290-2025",
+          "i2290-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "regular": 5000,
+            "agricultural": 7500
+          },
+          "2025": {
+            "regular": 5000,
+            "agricultural": 7500
+          },
+          "2026": {
+            "regular": 5000,
+            "agricultural": 7500
+          }
+        }
+      }
+    },
+    "inputs": {
+      "hv_weight": {
+        "type": "number",
+        "description": "Taxable gross weight of the vehicle, in pounds (instructions, Taxable gross weight)"
+      },
+      "hv_category": {
+        "type": "enum",
+        "values": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U",
+          "V",
+          "W"
+        ],
+        "description": "Tax Computation category: A-V by taxable gross weight, W for a suspended vehicle"
+      },
+      "hv_first_used": {
+        "type": "enum",
+        "values": [
+          "July",
+          "August",
+          "September",
+          "October",
+          "November",
+          "December",
+          "January",
+          "February",
+          "March",
+          "April",
+          "May",
+          "June"
+        ],
+        "description": "The month of the period in which the vehicle was first used on public highways"
+      },
+      "hv_logging": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Not a logging vehicle",
+        "description": "A logging vehicle as the instructions define it (column (1)(b) and Table II)"
+      },
+      "hv_suspended": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Not suspended",
+        "description": "Reported as suspended (category W): expected to be used on public highways for no more than the mileage limit"
+      },
+      "hv_agricultural": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Not an agricultural vehicle",
+        "description": "An agricultural vehicle (7,500-mile suspension limit)"
+      },
+      "hv_expected_miles": {
+        "type": "number",
+        "description": "Miles the suspended vehicle is expected to be used on public highways during the period"
+      }
+    },
+    "steps": [
+      {
+        "name": "hv_category_ok",
+        "expr": "True if hv_suspended else (True if hv_weight >= category_weights[hv_category]['from'] and (category_weights[hv_category]['to'] == 0 or hv_weight <= category_weights[hv_category]['to']) else unsupported('the category does not match the taxable gross weight'))",
+        "line": "Tax Computation: category A-V by taxable gross weight in pounds",
+        "authority": [
+          "f2290-2024",
+          "f2290-2025",
+          "f2290-2026"
+        ]
+      },
+      {
+        "name": "hv_suspension_ok",
+        "expr": "True if not hv_suspended else (True if hv_expected_miles <= suspension_miles['agricultural' if hv_agricultural else 'regular'] else unsupported('a vehicle expected to go over the mileage use limit is not suspended: report it in its weight category'))",
+        "line": "Part I line 7: suspended vehicles expected to be used 5,000 miles or less (7,500 for agricultural vehicles)",
+        "authority": [
+          "f2290-2024",
+          "f2290-2025",
+          "f2290-2026",
+          "i2290-2024",
+          "i2290-2025",
+          "i2290-2026"
+        ]
+      },
+      {
+        "name": "hv_tax",
+        "expr": "0 if hv_suspended and hv_suspension_ok else ((annual_tax[hv_category]['logging' if hv_logging else 'regular'] if hv_first_used == 'July' else (unsupported('Partial-period tax for a logging vehicle (Table II) is not figured (TODO 13.26)') if hv_logging else partial_period_tax[hv_category][hv_first_used])) if hv_category_ok else 0)",
+        "line": "Column (1) annual tax (first used in July) or column (2) partial-period tax from Table I; column (4)",
+        "authority": [
+          "f2290-2024",
+          "f2290-2025",
+          "f2290-2026",
+          "i2290-2024",
+          "i2290-2025",
+          "i2290-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "hv_category_ok",
+      "hv_tax"
+    ]
+  },
+  {
+    "id": "fed.hvut.form_2290",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Form 2290 Part I: total tax and balance due",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f2290-2024",
+      "f2290-2025",
+      "f2290-2026"
+    ],
+    "forms": [
+      "Form 2290 Part I lines 2-6"
+    ],
+    "notes": "Line 2 is the total of column (4) from the case's vehicles (irontax.hvut) or a stated amount. Line 3 (the additional tax when a vehicle's taxable gross weight increases) and line 5 (credits, with supporting documentation) are stated.",
+    "inputs": {
+      "hvut_line2": {
+        "type": "money",
+        "description": "Line 2: total tax from page 2, column (4)"
+      },
+      "hvut_line3": {
+        "type": "money",
+        "description": "Line 3: additional tax from an increase in taxable gross weight",
+        "default": 0,
+        "assumption": "No increase in taxable gross weight during the period"
+      },
+      "hvut_line5": {
+        "type": "money",
+        "description": "Line 5: credits for tax paid on vehicles destroyed, stolen, sold or used 5,000 miles or less (7,500 agricultural)",
+        "default": 0,
+        "assumption": "No credits"
+      }
+    },
+    "steps": [
+      {
+        "name": "hvut_line4",
+        "expr": "hvut_line2 + hvut_line3",
+        "line": "Line 4: total tax",
+        "authority": [
+          "f2290-2024",
+          "f2290-2025",
+          "f2290-2026"
+        ]
+      },
+      {
+        "name": "hvut_line6",
+        "expr": "max(0, hvut_line4 - hvut_line5)",
+        "line": "Line 6: balance due",
+        "authority": [
+          "f2290-2024",
+          "f2290-2025",
+          "f2290-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "hvut_line4",
+      "hvut_line6"
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "tax_year": 2026,
+  "return": "720",
+  "facts": {
+    "ex_gasoline_gallons": 100000,
+    "ex_diesel_gallons": 50000,
+    "ex_indoor_tanning_paid": 12000,
+    "ex_pcori_lives_earlier": 100,
+    "ex_pcori_lives_later": 250,
+    "ex_deposits": 40000
+  }
+}

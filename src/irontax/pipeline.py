@@ -62,6 +62,7 @@ class WorkProduct:
     unrelated_trades: list = field(default_factory=list)
     form_8621: list = field(default_factory=list)
     form_8992: dict = field(default_factory=dict)
+    form_2290: list = field(default_factory=list)
 
     @property
     def releasable(self) -> bool:
@@ -89,6 +90,7 @@ class WorkProduct:
             **({"unrelated_trades": to_jsonable(self.unrelated_trades)} if self.unrelated_trades else {}),
             **({"form_8621": to_jsonable(self.form_8621)} if self.form_8621 else {}),
             **({"form_8992": to_jsonable(self.form_8992)} if self.form_8992 else {}),
+            **({"form_2290": to_jsonable(self.form_2290)} if self.form_2290 else {}),
         }
 
     def to_markdown(self) -> str:
@@ -99,7 +101,7 @@ class WorkProduct:
 # catalog file names its return, and the guards of the other returns do not run.
 RETURNS = {"1040": "fed.ind.", "1120": "fed.corp.", "1041": "fed.fid.", "1065": "fed.pship.", "1120S": "fed.scorp.",
            "941": "fed.f941.", "944": "fed.f944.", "940": "fed.f940.", "709": "fed.gift.", "706": "fed.estate.",
-           "990T": "fed.eo."}
+           "990T": "fed.eo.", "2290": "fed.hvut.", "720": "fed.excise."}
 
 
 def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) -> WorkProduct:
@@ -124,6 +126,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         raise ValueError('gifts are for a gift tax return: give the case "return": "709"')
     if return_type != "990T" and case.get("unrelated_trades"):
         raise ValueError('unrelated_trades are for an exempt organization business income tax return: give the case "return": "990T"')
+    if return_type != "2290" and case.get("vehicles"):
+        raise ValueError('vehicles are for a heavy highway vehicle use tax return: give the case "return": "2290"')
 
     # 1 ── facts
     facts = {k: Fact.of(v) for k, v in (case.get("facts") or {}).items()}
@@ -184,6 +188,12 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         pfics = pfic.prepare(case, year, reg)
         for name, value in pfics["facts"].items():
             facts[name] = Fact(value, "computed", f"Form 8621 for {len(pfics['rows'])} PFICs")
+    vehicles = {}
+    if case.get("vehicles"):
+        from . import hvut
+        vehicles = hvut.prepare(case, year, reg)
+        for name, value in vehicles["facts"].items():
+            facts[name] = Fact(value, "computed", f"Form 2290 page 2 from {len(vehicles['rows'])} vehicles")
     cfcs = {}
     if case.get("cfcs"):
         from . import cfc
@@ -237,6 +247,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                        + [a for e in result.exceptions_applied for a in e["authority"]]
                        + prepared.get("authorities", []) + gift_schedule.get("authorities", [])
                        + trades.get("authorities", []) + pfics.get("authorities", []) + cfcs.get("authorities", [])
+                       + vehicles.get("authorities", [])
                        + ([f"i8865-{year}"] if any(r.get("form") == "8865" for r in (partners or {}).get("rows", [])) else []))
     authorities = [kb.store.get(a).to_dict() for a in auth_ids if a in kb.store.authorities]
     stages.append({"stage": "authority", "detail": f"{len(authorities)} authorities, "
@@ -305,7 +316,9 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
              "940": ("f940_line15a", "f940_line14", "f940_line12"),
              "709": ("gift_line20a", "gift_line19", "gift_line17"),
              "706": ("estate_overpayment", "estate_balance_due", "estate_total_transfer_taxes"),
-             "990T": ("eo_p3_line10", "eo_p3_line9", "eo_p3_line4")}.get(return_type, ())
+             "990T": ("eo_p3_line10", "eo_p3_line9", "eo_p3_line4"),
+             "2290": ("", "hvut_line6", "hvut_line4"),
+             "720": ("ex_line11a", "ex_line10", "ex_line3")}.get(return_type, ())
     for k, name in zip(("refund", "amount_owed", "total_tax"), names):
         if name in result.values:
             summary[k] = result.values[name]
@@ -337,7 +350,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         gift_schedule=gift_schedule,
         unrelated_trades=trades.get("rows", []),
         form_8621=pfics.get("rows", []),
-        form_8992={"cfcs": cfcs["rows"], **cfcs["form_8992"]} if cfcs else {})
+        form_8992={"cfcs": cfcs["rows"], **cfcs["form_8992"]} if cfcs else {},
+        form_2290=vehicles.get("rows", []))
 
 
 # ---------------------------------------------------------------------------- stages
@@ -767,6 +781,10 @@ def render_markdown(wp: WorkProduct) -> str:
         for r in wp.form_8621:
             kind = "QEF (A)" if r["kind"] == "qef" else "Mark-to-market (C)" + (", disposed" if r["disposed"] else "")
             lines.append(f"| {r['name']} | {kind} | {_fmt(r['pf_ordinary'])} | {_fmt(r['pf_line7c'])} |")
+    if wp.form_2290:
+        lines += ["", "## Form 2290 Schedule 1: vehicles", "", "| VIN | Taxable gross weight | Category | First used | Tax |", "|---|---|---|---|---|"]
+        for r in wp.form_2290:
+            lines.append(f"| {r['vin']} | {r['weight']:,} | {r['category']}{' (logging)' if r['logging'] else ''} | {r['first_used']} | {_fmt(r['tax'])} |")
     if wp.form_8992:
         f = wp.form_8992
         lines += ["", "## Forms 5471 and 8992: controlled foreign corporations", "",

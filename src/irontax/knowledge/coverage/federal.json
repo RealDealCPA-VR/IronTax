@@ -425,8 +425,23 @@
       "returns": "Forms 720 and 2290",
       "out_of_scope": [
         {
-          "form": "Form 720 (common abstracts) and Form 2290",
-          "todo": "13.14"
+          "form": "Form 2290 Table II (logging vehicles first used after July), used vehicles bought from a private seller, and the line 3 and line 5 amounts (stated); Form 720 abstracts other than the common ones (their tax is stated), Schedules A, C and T, Forms 6197 and 6627, and Form 8849 claims",
+          "todo": "13.26"
+        }
+      ],
+      "computed": [
+        {
+          "form": "Form 2290: the tax for each vehicle by weight category, from the annual tax or Partial-Period Table I, suspended vehicles, and Part I lines 2-6",
+          "rules": [
+            "fed.hvut.vehicle",
+            "fed.hvut.form_2290"
+          ]
+        },
+        {
+          "form": "Form 720: IRS Nos. 22, 29, 33, 41, 42, 60, 62, 114, 133 (PCOR fee) and 140, the Part I and Part II totals and Part III",
+          "rules": [
+            "fed.excise.form_720"
+          ]
         }
       ]
     },

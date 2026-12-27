@@ -1,0 +1,116 @@
+"""Excise taxes (TODO 13.14): Form 2290 by vehicle and Form 720's common abstracts."""
+import re
+from decimal import Decimal
+from pathlib import Path
+
+import pytest
+
+from irontax.expr import ExprError
+from irontax.knowledge import load_knowledge
+from irontax.pipeline import resolve
+
+ROOT = Path(__file__).resolve().parents[1]
+KB = load_knowledge()
+
+
+def hvut(vehicles, year=2025, **facts):
+    return resolve({"tax_year": year, "return": "2290", "facts": facts, "vehicles": vehicles}, KB)
+
+
+def excise(year=2026, **facts):
+    return resolve({"tax_year": year, "return": "720", "facts": facts}, KB)
+
+
+def value(wp, name):
+    return Decimal(str(wp.calculation["values"][name]))
+
+
+def taxes(wp):
+    return {r["vin"]: (r["category"], r["tax"]) for r in wp.form_2290}
+
+
+def test_annual_tax_by_weight_category():
+    wp = hvut([{"vin": "A", "weight": 55000}, {"vin": "B", "weight": 55001}, {"vin": "U", "weight": 75000},
+               {"vin": "V", "weight": 80000}])
+    assert taxes(wp) == {"A": ("A", 100), "B": ("B", 122), "U": ("U", 540), "V": ("V", 550)}
+    assert value(wp, "hvut_line6") == 100 + 122 + 540 + 550
+
+
+def test_partial_period_table_i_and_logging_in_july():
+    wp = hvut([{"vin": "I", "weight": 62500, "first_used": "October"}, {"vin": "J", "weight": 55000, "first_used": "June"},
+               {"vin": "L", "weight": 70000, "logging": True}])
+    assert taxes(wp) == {"I": ("I", Decimal("207.00")), "J": ("A", Decimal("8.33")), "L": ("P", Decimal("322.50"))}
+
+
+def test_suspended_vehicle_pays_nothing():
+    wp = hvut([{"vin": "S", "weight": 66000, "suspended": True, "expected_miles": 4000},
+               {"vin": "G", "weight": 66000, "suspended": True, "agricultural": True, "expected_miles": 7000}])
+    assert value(wp, "hvut_line4") == 0
+
+
+def test_lines_3_and_5():
+    wp = hvut([{"vin": "V", "weight": 80000}], hvut_line3=44, hvut_line5=600)
+    assert (value(wp, "hvut_line4"), value(wp, "hvut_line6")) == (594, 0)
+
+
+@pytest.mark.parametrize("bad, msg", [
+    ({"vin": "X", "weight": 70000, "logging": True, "first_used": "September"}, "Table II"),
+    ({"vin": "X", "weight": 66000, "suspended": True, "expected_miles": 6000}, "mileage use limit"),
+    ({"vin": "X", "weight": 66000, "suspended": True}, "expected_miles"),
+    ({"vin": "X", "weight": 50000}, "under 55,000"),
+    ({"vin": "X"}, "taxable gross weight"),
+    ({"weight": 60000}, "vin"),
+    ({"vin": "X", "weight": 60000, "first_used": "Smarch"}, "expected one of"),
+    ({"vin": "X", "weight": 60000, "owner": "me"}, "unknown keys"),
+])
+def test_bad_vehicles_are_refused(bad, msg):
+    with pytest.raises((ValueError, ExprError), match=msg):
+        hvut([bad])
+
+
+def test_vehicles_only_on_form_2290():
+    with pytest.raises(ValueError, match="2290"):
+        resolve({"tax_year": 2025, "facts": {}, "vehicles": [{"vin": "V", "weight": 80000}]}, KB)
+
+
+@pytest.mark.parametrize("year", ["2024", "2025", "2026"])
+def test_table_i_is_the_annual_tax_prorated_by_month(year):
+    """A cross-check, not the computation: each Table I amount is the annual tax x months left / 12, to the cent."""
+    import json
+    rules = json.loads((ROOT / "src/irontax/knowledge/rules/federal/excise/form_2290.json").read_text(encoding="utf-8"))
+    params = next(r for r in rules if r["id"] == "fed.hvut.vehicle")["params"]
+    annual, table = params["annual_tax"]["by_year"][year], params["partial_period_tax"]["by_year"][year]
+    assert len(table) == 22
+    for cat, months in table.items():
+        for k, tax in enumerate(months.values()):
+            expected = (Decimal(str(annual[cat]["regular"])) * (11 - k) / 12).quantize(Decimal("0.01"))
+            assert Decimal(str(tax)) == expected, (cat, k)
+
+
+def test_form_720_common_abstracts_and_part_iii():
+    wp = excise(ex_gasoline_gallons=100000, ex_diesel_gallons=50000, ex_retail_truck_sales=150000, ex_ship_passengers=400,
+                ex_indoor_tanning_paid=12000, ex_pcori_lives_earlier=100, ex_pcori_lives_later=250, ex_deposits=40000)
+    assert value(wp, "ex_line1") == 18400 + 12200 + 18000 + 1200
+    assert value(wp, "ex_line2") == 1200 + 347 + 960
+    assert (value(wp, "ex_line3"), value(wp, "ex_line10"), value(wp, "ex_line11a")) == (52307, 12307, 0)
+
+
+def test_form_720_overpayment_and_other_abstracts():
+    wp = excise(year=2024, ex_communications_paid=10000, ex_sport_fishing_sales=5000, ex_electric_outboard_sales=2000,
+                ex_tackle_box_sales=1000, ex_other_part1=75, ex_other_part2=25, ex_claims=100, ex_deposits=1000,
+                ex_prior_overpayment=200)
+    assert value(wp, "ex_line3") == 300 + 75 + 500 + 60 + 30 + 25
+    assert value(wp, "ex_line11a") == 100 + 1000 + 200 - 990
+
+
+@pytest.mark.parametrize("year, earlier, later", [(2024, "3.00", "3.22"), (2025, "3.22", "3.47"), (2026, "3.47", "3.84")])
+def test_pcor_fee_rates_by_year(year, earlier, later):
+    wp = excise(year=year, ex_pcori_lives_earlier=1, ex_pcori_lives_later=1)
+    assert value(wp, "ex_line2") == Decimal(earlier) + Decimal(later)
+
+
+def test_examples_resolve():
+    import json
+    for name in ("excise-2290.json", "excise-720.json"):
+        wp = resolve(json.loads((ROOT / "examples" / name).read_text()), KB)
+        assert not wp.calculation["abstained"] and not wp.missing_facts

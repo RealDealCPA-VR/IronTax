@@ -1,0 +1,388 @@
+[
+  {
+    "id": "fed.excise.form_720",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Form 720 quarterly federal excise tax return: common abstracts and Part III",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f720-2024",
+      "f720-2025",
+      "f720-2026",
+      "i720-2024",
+      "i720-2025",
+      "i720-2026"
+    ],
+    "forms": [
+      "Form 720 Part I (IRS Nos. 22, 29, 33, 60, 62)",
+      "Form 720 Part II (IRS Nos. 41, 42, 114, 133, 140)",
+      "Form 720 Part III lines 3-11"
+    ],
+    "notes": "A tax year's Form 720 is the revision in use for that year's returns (2024: Rev. September 2024; 2025: Rev. December 2025; 2026: Rev. June 2026). The abstracts figured are the common ones whose tax is a stated rate times a base; every other abstract is entered as its tax on ex_other_part1 or ex_other_part2. Schedule A (the semimonthly liability), Schedule C claims, Schedule T and Forms 6197 and 6627 are not figured: their amounts are stated (TODO 13.26).",
+    "params": {
+      "ex_rates": {
+        "authority": [
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "communications": 0.03,
+            "ship_passenger": 3,
+            "retail_truck": 0.12,
+            "gasoline": 0.184,
+            "diesel": 0.244,
+            "sport_fishing": 0.1,
+            "electric_outboard": 0.03,
+            "tackle_boxes": 0.03,
+            "indoor_tanning": 0.1
+          },
+          "2025": {
+            "communications": 0.03,
+            "ship_passenger": 3,
+            "retail_truck": 0.12,
+            "gasoline": 0.184,
+            "diesel": 0.244,
+            "sport_fishing": 0.1,
+            "electric_outboard": 0.03,
+            "tackle_boxes": 0.03,
+            "indoor_tanning": 0.1
+          },
+          "2026": {
+            "communications": 0.03,
+            "ship_passenger": 3,
+            "retail_truck": 0.12,
+            "gasoline": 0.184,
+            "diesel": 0.244,
+            "sport_fishing": 0.1,
+            "electric_outboard": 0.03,
+            "tackle_boxes": 0.03,
+            "indoor_tanning": 0.1
+          }
+        }
+      },
+      "pcori_rate": {
+        "authority": [
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "earlier": 3.0,
+            "later": 3.22
+          },
+          "2025": {
+            "earlier": 3.22,
+            "later": 3.47
+          },
+          "2026": {
+            "earlier": 3.47,
+            "later": 3.84
+          }
+        }
+      }
+    },
+    "inputs": {
+      "ex_communications_paid": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No such tax this quarter",
+        "description": "IRS No. 22: amounts paid for local telephone service and teletypewriter exchange service"
+      },
+      "ex_ship_passengers": {
+        "type": "number",
+        "default": 0,
+        "assumption": "No ship passenger tax",
+        "description": "IRS No. 29: passengers on covered voyages of a commercial passenger ship"
+      },
+      "ex_retail_truck_sales": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No such tax this quarter",
+        "description": "IRS No. 33: sales price of the first retail sale of taxable truck, trailer and semitrailer chassis and bodies, and tractors"
+      },
+      "ex_diesel_gallons": {
+        "type": "number",
+        "default": 0,
+        "assumption": "No diesel fuel tax",
+        "description": "IRS No. 60(a)-(c): gallons of diesel subject to tax on lines 60(a), 60(b) and 60(c)"
+      },
+      "ex_gasoline_gallons": {
+        "type": "number",
+        "default": 0,
+        "assumption": "No gasoline tax",
+        "description": "IRS No. 62(a)-(b): gallons of gasoline subject to tax on lines 62(a) and 62(b)"
+      },
+      "ex_other_part1": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other Part I taxes",
+        "description": "Part I: the tax on every other Part I abstract, as figured on the form (including Forms 6197 and 6627)"
+      },
+      "ex_sport_fishing_sales": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No such tax this quarter",
+        "description": "IRS No. 41: sales price of sport fishing equipment (other than fishing rods and fishing poles)"
+      },
+      "ex_electric_outboard_sales": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No such tax this quarter",
+        "description": "IRS No. 42: sales price of electric outboard motors"
+      },
+      "ex_tackle_box_sales": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No such tax this quarter",
+        "description": "IRS No. 114: sales price of fishing tackle boxes"
+      },
+      "ex_indoor_tanning_paid": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No such tax this quarter",
+        "description": "IRS No. 140: amounts paid for indoor tanning services"
+      },
+      "ex_pcori_lives_earlier": {
+        "type": "number",
+        "default": 0,
+        "assumption": "No PCOR fee for the earlier period",
+        "description": "IRS No. 133 lines (a) and (c): average number of lives covered under specified health insurance policies and applicable self-insured health plans whose policy or plan year ends in the earlier period on the form"
+      },
+      "ex_pcori_lives_later": {
+        "type": "number",
+        "default": 0,
+        "assumption": "No PCOR fee for the later period",
+        "description": "IRS No. 133 lines (b) and (d): average number of lives covered whose policy or plan year ends in the later period on the form"
+      },
+      "ex_other_part2": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other Part II taxes",
+        "description": "Part II: the tax on every other Part II abstract, as figured on the form"
+      },
+      "ex_claims": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No claims",
+        "description": "Part III line 4: claims (Schedule C, line 15)"
+      },
+      "ex_deposits": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No deposits",
+        "description": "Part III line 5: deposits made for the quarter"
+      },
+      "ex_prior_overpayment": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No overpayment from previous quarters",
+        "description": "Part III line 6: overpayment from previous quarters"
+      }
+    },
+    "steps": [
+      {
+        "name": "ex_tax_22",
+        "expr": "round_cents(ex_communications_paid * ex_rates['communications'])",
+        "line": "IRS No. 22: 3% of amounts paid",
+        "authority": [
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
+        "name": "ex_tax_29",
+        "expr": "round_cents(ex_ship_passengers * ex_rates['ship_passenger'])",
+        "line": "IRS No. 29: $3 per passenger",
+        "authority": [
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
+        "name": "ex_tax_33",
+        "expr": "round_cents(ex_retail_truck_sales * ex_rates['retail_truck'])",
+        "line": "IRS No. 33: 12% of the sales price",
+        "authority": [
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
+        "name": "ex_tax_60",
+        "expr": "round_cents(ex_diesel_gallons * ex_rates['diesel'])",
+        "line": "IRS No. 60: $.244 per gallon",
+        "authority": [
+          "f720-2024",
+          "f720-2025",
+          "f720-2026",
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
+        "name": "ex_tax_62",
+        "expr": "round_cents(ex_gasoline_gallons * ex_rates['gasoline'])",
+        "line": "IRS No. 62: $.184 per gallon",
+        "authority": [
+          "f720-2024",
+          "f720-2025",
+          "f720-2026",
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
+        "name": "ex_line1",
+        "expr": "ex_tax_22 + ex_tax_29 + ex_tax_33 + ex_tax_60 + ex_tax_62 + ex_other_part1",
+        "line": "Part I line 1: total",
+        "authority": [
+          "f720-2024",
+          "f720-2025",
+          "f720-2026"
+        ]
+      },
+      {
+        "name": "ex_tax_41",
+        "expr": "round_cents(ex_sport_fishing_sales * ex_rates['sport_fishing'])",
+        "line": "IRS No. 41: 10% of the sales price",
+        "authority": [
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
+        "name": "ex_tax_42",
+        "expr": "round_cents(ex_electric_outboard_sales * ex_rates['electric_outboard'])",
+        "line": "IRS No. 42: 3% of the sales price",
+        "authority": [
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
+        "name": "ex_tax_114",
+        "expr": "round_cents(ex_tackle_box_sales * ex_rates['tackle_boxes'])",
+        "line": "IRS No. 114: 3% of the sales price",
+        "authority": [
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
+        "name": "ex_tax_140",
+        "expr": "round_cents(ex_indoor_tanning_paid * ex_rates['indoor_tanning'])",
+        "line": "IRS No. 140: 10% of the amount paid",
+        "authority": [
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
+        "name": "ex_tax_133",
+        "expr": "round_cents(ex_pcori_lives_earlier * pcori_rate['earlier'] + ex_pcori_lives_later * pcori_rate['later'])",
+        "line": "IRS No. 133: average lives covered times the rate for the policy or plan year",
+        "authority": [
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
+        "name": "ex_line2",
+        "expr": "ex_tax_41 + ex_tax_42 + ex_tax_114 + ex_tax_140 + ex_tax_133 + ex_other_part2",
+        "line": "Part II line 2: total",
+        "authority": [
+          "f720-2024",
+          "f720-2025",
+          "f720-2026"
+        ]
+      },
+      {
+        "name": "ex_line3",
+        "expr": "ex_line1 + ex_line2",
+        "line": "Part III line 3: total tax",
+        "authority": [
+          "f720-2024",
+          "f720-2025",
+          "f720-2026"
+        ]
+      },
+      {
+        "name": "ex_line8",
+        "expr": "ex_deposits + ex_prior_overpayment",
+        "line": "Part III line 8: lines 5 and 6",
+        "authority": [
+          "f720-2024",
+          "f720-2025",
+          "f720-2026"
+        ]
+      },
+      {
+        "name": "ex_line9",
+        "expr": "ex_claims + ex_line8",
+        "line": "Part III line 9: lines 4 and 8",
+        "authority": [
+          "f720-2024",
+          "f720-2025",
+          "f720-2026"
+        ]
+      },
+      {
+        "name": "ex_line10",
+        "expr": "max(0, ex_line3 - ex_line9)",
+        "line": "Part III line 10: balance due",
+        "authority": [
+          "f720-2024",
+          "f720-2025",
+          "f720-2026"
+        ]
+      },
+      {
+        "name": "ex_line11a",
+        "expr": "max(0, ex_line9 - ex_line3)",
+        "line": "Part III line 11a: overpayment",
+        "authority": [
+          "f720-2024",
+          "f720-2025",
+          "f720-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "ex_tax_22",
+      "ex_tax_29",
+      "ex_tax_33",
+      "ex_tax_60",
+      "ex_tax_62",
+      "ex_line1",
+      "ex_tax_41",
+      "ex_tax_42",
+      "ex_tax_114",
+      "ex_tax_140",
+      "ex_tax_133",
+      "ex_line2",
+      "ex_line3",
+      "ex_line8",
+      "ex_line9",
+      "ex_line10",
+      "ex_line11a"
+    ]
+  }
+]

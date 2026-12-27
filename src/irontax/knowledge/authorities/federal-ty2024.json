@@ -3999,5 +3999,88 @@
     "excerpts": [
       "List of Codes Used for Schedule K-1 (Form 8865) Box Number / Item 1. Ordinary business income (loss). Determine whether the income (loss) is passive or nonpassive and enter on your return as follows."
     ]
+  },
+  {
+    "id": "f2290-2024",
+    "citation": "Form 2290 (Rev. July 2024), for the period July 1, 2024, through June 30, 2025",
+    "title": "Heavy highway vehicle use tax return (2024-2025 period)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f2290-2024-07",
+    "locator": "Part I lines 2-7; page 2 Tax Computation, categories A-W, columns (1)(a)-(1)(b)",
+    "verification": "verified",
+    "notes": "IronTax maps tax year 2024 to the period beginning July 1, 2024.",
+    "excerpts": [
+      "2 Tax. Enter the Total from Form 2290, page 2, column (4)",
+      "3 Additional tax from increase in taxable gross weight (see instructions)",
+      "4 Total tax. Add lines 2 and 3",
+      "6 Balance due. Subtract line 5 from line 4.",
+      "5,000 miles or less 7,500 miles or less for agricultural vehicles",
+      "A 55,000 $100.00 $75.00",
+      "B 55,001 – 56,000 122.00 91.50",
+      "U 74,001 – 75,000 540.00 405.00",
+      "V over 75,000 550.00 412.50"
+    ]
+  },
+  {
+    "id": "i2290-2024",
+    "citation": "Instructions for Form 2290 (Rev. July 2024)",
+    "title": "Form 2290: partial-period tax (Table I), logging and suspended vehicles (2024-2025 period)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i2290-2024-07",
+    "locator": "Specific Instructions, Tax Computation; Partial-Period Tax Tables, Table I",
+    "verification": "verified",
+    "excerpts": [
+      "Column (2)—Partial-period tax. For used vehicles purchased from a private seller during the period, see Used vehicles, later. For all other vehicles, if the vehicle is first used after July, the tax is based on the number of months remaining in the period.",
+      "Logging vehicles. Use the tax amounts listed in column (1)(b) for logging vehicles used in July.",
+      "Table I Vehicles Except Logging (enter in column (2)(a)) CATEGORY AUG (11) SEP (10) OCT (9) NOV (8) DEC (7) JAN (6) FEB (5) MAR (4) APR (3) MAY (2) JUNE (1) A $ 91.67 $ 83.33 $ 75.00 $ 66.67 $ 58.33 $ 50.00 $ 41.67 $ 33.33 $ 25.00 $ 16.67 $ 8.33 B 111.83 101.67 91.50 81.33 71.17 61.00 50.83 40.67 30.50 20.33 10.17 C 132.00 120.00 108.00 96.00 84.00 72.00 60.00 48.00 36.00 24.00 12.00 D 152.17 138.33 124.50 110.67 96.83 83.00 69.17 55.33 41.50 27.67 13.83 E 172.33 156.67 141.00 125.33 109.67 94.00 78.33 62.67 47.00 31.33 15.67 F 192.50 175.00 157.50 140.00 122.50 105.00 87.50 70.00 52.50 35.00 17.50 G 212.67 193.33 174.00 154.67 135.33 116.00 96.67 77.33 58.00 38.67 19.33 H 232.83 211.67 190.50 169.33 148.17 127.00 105.83 84.67 63.50 42.33 21.17 I 253.00 230.00 207.00 184.00 161.00 138.00 115.00 92.00 69.00 46.00 23.00 J 273.17 248.33 223.50 198.67 173.83 149.00 124.17 99.33 74.50 49.67 24.83 K 293.33 266.67 240.00 213.33 186.67 160.00 133.33 106.67 80.00 53.33 26.67 L 313.50 285.00 256.50 228.00 199.50 171.00 142.50 114.00 85.50 57.00 28.50 M 333.67 303.33 273.00 242.67 212.33 182.00 151.67 121.33 91.00 60.67 30.33 N 353.83 321.67 289.50 257.33 225.17 193.00 160.83 128.67 96.50 64.33 32.17 O 374.00 340.00 306.00 272.00 238.00 204.00 170.00 136.00 102.00 68.00 34.00 P 394.17 358.33 322.50 286.67 250.83 215.00 179.17 143.33 107.50 71.67 35.83 Q 414.33 376.67 339.00 301.33 263.67 226.00 188.33 150.67 113.00 75.33 37.67 R 434.50 395.00 355.50 316.00 276.50 237.00 197.50 158.00 118.50 79.00 39.50 S 454.67 413.33 372.00 330.67 289.33 248.00 206.67 165.33 124.00 82.67 41.33 T 474.83 431.67 388.50 345.33 302.17 259.00 215.83 172.67 129.50 86.33 43.17 U 495.00 450.00 405.00 360.00 315.00 270.00 225.00 180.00 135.00 90.00 45.00 V 504.17 458.33 412.50 366.67 320.83 275.00 229.17 183.33 137.50 91.67 45.83"
+    ]
+  },
+  {
+    "id": "f720-2024",
+    "citation": "Form 720 (Rev. September 2024), for 2024",
+    "title": "Quarterly federal excise tax return (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f720-2024-09",
+    "locator": "Part I line 1; Part II line 2; Part III lines 3-11",
+    "verification": "verified",
+    "notes": "The revision in use for 2024 returns.",
+    "excerpts": [
+      "3 Total tax. Add Part I, line 1, and Part II, line 2",
+      "8 Add lines 5 and 6",
+      "9 Add lines 4 and 8",
+      "10 Balance Due. If line 3 is greater than line 9, enter the difference.",
+      "11 Overpayment. If line 9 is greater than line 3, enter the difference",
+      ".184",
+      "$.244"
+    ]
+  },
+  {
+    "id": "i720-2024",
+    "citation": "Instructions for Form 720 (Rev. September 2024), for 2024",
+    "title": "Form 720: rates for the common abstracts and the PCOR fee (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i720-2024-09",
+    "locator": "IRS Nos. 22, 29, 33, 41, 42, 60, 62, 114, 133, 140",
+    "verification": "verified",
+    "excerpts": [
+      "Communications Services (IRS No. 22) The tax is 3% of amounts paid for local telephone service and teletypewriter exchange service.",
+      "Transportation by water (IRS No. 29). A tax is imposed on the operator of commercial ships. The tax is $3 for each passenger",
+      "(IRS No. 33) The tax is 12% of the sales price on the first retail sale of each unit.",
+      "Sport fishing equipment (other than fishing rods and fishing poles) (IRS No. 41). The tax on sport fishing equipment is 10% of the sales price.",
+      "Electric outboard motors (IRS No. 42). The tax on an electric outboard motor is 3% of the sales price.",
+      "Fishing tackle boxes (IRS No. 114). The tax on fishing tackle boxes is 3% of the sales price.",
+      "Indoor tanning services (IRS No. 140). The tax on indoor tanning service is 10% of the amount paid for that service.",
+      "Multiply the total number of gallons subject to tax on lines 62(a) and 62(b) by $.184.",
+      "Multiply the total number of gallons subject to tax on lines 60(a), 60(b), and 60(c) by $.244",
+      "the fee for a policy year ending on or after October 1, 2023, but before October 1, 2024, is $3.22 (line 133(b)) ($3.00 for a policy year ending on or after October 1, 2022, but before October 1, 2023 (line 133(a))"
+    ]
   }
 ]

@@ -1,0 +1,24 @@
+{
+  "return": "2290",
+  "issues": [
+    {
+      "id": "fed.hvut.form_2290",
+      "title": "Heavy highway vehicle use tax return (Form 2290)",
+      "trigger": [
+        "hvut_line2 >= 0"
+      ],
+      "targets": [
+        "hvut_line4",
+        "hvut_line6"
+      ],
+      "keywords": [
+        "2290",
+        "HVUT",
+        "heavy highway vehicle",
+        "truck",
+        "Schedule 1 (Form 2290)"
+      ]
+    }
+  ],
+  "conflicts": []
+}

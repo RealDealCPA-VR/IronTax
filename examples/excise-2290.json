@@ -1,0 +1,27 @@
+{
+  "tax_year": 2025,
+  "return": "2290",
+  "facts": {},
+  "vehicles": [
+    {
+      "vin": "1XKAD49X0AJ000001",
+      "weight": 80000
+    },
+    {
+      "vin": "1XKAD49X0AJ000002",
+      "weight": 62500,
+      "first_used": "October"
+    },
+    {
+      "vin": "1XKAD49X0AJ000003",
+      "weight": 70000,
+      "logging": true
+    },
+    {
+      "vin": "1XKAD49X0AJ000004",
+      "weight": 66000,
+      "suspended": true,
+      "expected_miles": 4000
+    }
+  ]
+}

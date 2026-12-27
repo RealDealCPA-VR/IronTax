@@ -414,7 +414,13 @@ Global acceptance rules (apply to every task):
   2024-2025, net CFC tested income for 2026) on Schedule 1 line 8o and the Form 5471 Schedule I inclusions on line 8n;
   a foreign partnership's Schedule K-1 (Form 8865) runs through the K-1 engine with "form": "8865". What is refused
   or guarded is TODO 13.25)
-- [ ] 13.14 Excise taxes: Form 720 (common abstracts) and Form 2290
+- [x] 13.14 Excise taxes: Form 720 (common abstracts) and Form 2290
+  (done 2026-12-26: `"return": "2290"` with a `vehicles` list figures each vehicle's tax from its weight category,
+  the annual tax (column (1)(a), or (1)(b) for a logging vehicle used in July) or Partial-Period Table I for its first
+  month, suspended vehicles under the 5,000/7,500-mile limits, and Part I lines 2-6, for the periods beginning July
+  2024, 2025 and 2026; `"return": "720"` figures IRS Nos. 22, 29, 33, 41, 42, 60, 62, 114, 133 (the PCOR fee at the
+  year's two rates) and 140 from their bases, the Part I and II totals with the other abstracts stated, and Part III;
+  what is refused or stated is TODO 13.26)
 - [ ] 13.15 The property transactions 13.2 refuses by name: Form 4684 casualties and thefts, related-party installment
   sales (Form 6252 Part III) and exchanges (Form 8824 Part II), the pledge rule and section 453A interest, multi-asset
   exchanges and other property given up, dispositions of listed property, section 197 intangibles and partly personal
@@ -463,6 +469,10 @@ Global acceptance rules (apply to every task):
   mark-to-market disposition loss beyond the unreversed inclusions (line 14c); Form 5471 Worksheets A and B (Schedule I
   is stated), the section 962 election, Schedule B (Form 8992) for consolidated groups, Schedules K-2 and K-3 (Form
   8865) and the Form 5471 and 8865 filer categories
+- [ ] 13.26 What 13.14 refuses or takes as stated: Form 2290 Table II (logging vehicles first used after July), used
+  vehicles bought from a private seller (prorated tax), the line 3 additional tax and line 5 credits (stated); Form
+  720 abstracts other than the common ones (their tax is stated), the fishing rod $10 cap (IRS No. 110), air
+  transportation (IRS Nos. 26-28), Schedules A, C and T, Forms 6197 and 6627, and Form 8849 claims
 - [ ] 13.19 What 13.7 guards: partnership special allocations and section 704(c), changes in partners' or
   shareholders' interests during the year (section 706(d); the S corporation per-day allocation), Schedule K items
   other than Form 1065 lines 1-10, 14a and 18-19 and Form 1120-S lines 1-9 and 16a-16d, worksheet line 1b rentals,
@@ -661,6 +671,11 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-26 (excise taxes, 13.14 done):** Form 2290 by vehicle (weight category, annual tax or Partial-Period
+  Table I, logging in July, suspended vehicles) and Form 720's common abstracts (communications, ship passengers,
+  retail trucks, diesel, gasoline, sport fishing, electric outboard motors, tackle boxes, indoor tanning and the PCOR
+  fee) with Part III. Four hand-worked cases. Gate: 923 tests, bench 320/320 (77 source-proven, 243
+  hand-worked), 129 rules, 544 authorities, 370 snapshots.
 - **2026-12-26 (CFCs and foreign partnerships, 13.13 done):** Form 8992 from a case's `cfcs` list: net CFC tested
   income, the deemed tangible income return (10% of QBAI) less specified interest expense for 2024-2025, and the
   December 2026 revision's net CFC tested income with no DTIR, on Schedule 1 line 8o; Form 5471 Schedule I lines 1-4
