@@ -1,0 +1,103 @@
+"""California Form 540 (TODO 14.2 part 1, 3.8): the state return starts from federal AGI."""
+from decimal import Decimal
+
+import pytest
+
+from irontax.bench import ca_tax_table_benchmark
+from irontax.pipeline import resolve
+
+BASE = {"filing_status": "mfj", "ca_resident": True, "ca_line14_subtractions": 0, "ca_line16_additions": 0,
+        "ca_amt": 0}
+
+
+def _run(year, **facts):
+    wp = resolve({"tax_year": year, "facts": {**BASE, **facts}})
+    values = {k: Decimal(str(v)) for k, v in wp.calculation["values"].items() if isinstance(v, (int, float)) and not isinstance(v, bool)}
+    return wp, values, wp.calculation.get("abstained", {})
+
+
+@pytest.mark.parametrize("year", [2024, 2025])
+def test_every_published_tax_table_row(kb, year):
+    out = ca_tax_table_benchmark(kb, year)
+    assert out["rows"] == 1001 and out["matched"] == out["points"] == 3003, out["mismatches"]
+
+
+def test_line_13_is_federal_agi_and_line_17_adds_the_schedule_ca_adjustments():
+    _, v, _ = _run(2025, wages=80000, taxable_interest=500, ca_line14_subtractions=300, ca_line16_additions=200)
+    assert v["ca_line13"] == v["agi"] == 80500
+    assert v["ca_line17"] == 80400
+
+
+@pytest.mark.parametrize("year, wages, line31", [(2025, 136412, Decimal("4768.10")), (2024, 136080, Decimal("4920.48"))])
+def test_booklet_rate_schedule_example(year, wages, line31):
+    _, v, _ = _run(year, wages=wages)
+    assert v["ca_line19"] == 125000 and v["ca_line31"] == line31
+
+
+def test_exemption_credits_phase_out_above_the_agi_threshold():
+    # 2025 single: AGI 262,204 is 10,001 over $252,203; 5 steps of $2,500 cost $30 per credit
+    _, v, _ = _run(2025, filing_status="single", wages=262204, ca_dependents=1, other_dependents=1)
+    assert v["ca_line11"] == 153 + 475
+    assert v["ca_line32"] == (153 - 30) + (475 - 30)
+    # married filing separately: $1,250 steps
+    _, v, _ = _run(2025, filing_status="mfs", wages=252203 + 1251)
+    assert v["ca_line32"] == 153 - 2 * 6
+
+
+def test_blind_and_senior_credits_count_the_spouse_on_a_joint_return():
+    _, v, _ = _run(2025, wages=50000, taxpayer_65_or_older=True, spouse_65_or_older=True, spouse_blind=True)
+    assert v["ca_line11"] == (2 + 1 + 2) * 153
+
+
+def test_married_filing_separately_follows_the_spouse_choice():
+    _, v, _ = _run(2025, filing_status="mfs", wages=60000, ca_itemized_deductions=3000, ca_spouse_itemizes=True)
+    assert v["ca_line18"] == 3000
+    _, v, _ = _run(2025, filing_status="mfs", wages=60000, ca_itemized_deductions=9000)
+    assert v["ca_line18"] == 5706
+    _, v, _ = _run(2025, filing_status="single", wages=60000, ca_itemized_deductions=9000)
+    assert v["ca_line18"] == 9000
+
+
+def test_behavioral_health_services_tax_and_total():
+    _, v, _ = _run(2025, wages=1600000, ca_amt=250, ca_other_taxes=40)
+    assert v["ca_line62"] == Decimal("5885.88")      # (1,588,588 - 1,000,000) x 1%
+    assert v["ca_line32"] == 0
+    assert v["ca_line64"] == v["ca_line48"] + 250 + Decimal("5885.88") + 40
+
+
+def test_schedule_ca_amounts_and_schedule_p_must_be_stated():
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 50000, "ca_resident": True}})
+    missing = set(wp.calculation["missing_facts"])
+    assert {"ca_line14_subtractions", "ca_line16_additions", "ca_amt"} <= missing
+
+
+@pytest.mark.parametrize("facts, words", [
+    ({"ca_rdp": True}, "registered domestic partner"),
+    ({"ca_filing_status_differs": True}, "filing status different"),
+    ({"can_be_claimed_as_dependent": True}, "Worksheet for Dependents"),
+    ({"files_form_8615": True}, "FTB 3800"),
+])
+def test_refused_cases_report_no_california_figures(facts, words):
+    _, v, abstained = _run(2025, wages=70000, **facts)
+    assert "ca_line64" not in v and "ca_line13" not in v
+    assert words in abstained["ca_line64"]
+
+
+def test_2026_and_form_540nr_are_guarded():
+    wp, v, _ = _run(2026, wages=70000)
+    assert "ca.ind.form_540_2026" in [g["rule"] for g in wp.calculation["guards_fired"]]
+    assert not any(k.startswith("ca_") for k in v)
+    wp, _, _ = _run(2025, wages=70000, ca_resident=False, ca_part_year_or_nonresident=True)
+    assert "ca.ind.form_540nr" in [g["rule"] for g in wp.calculation["guards_fired"]]
+
+
+def test_fewer_dependents_than_the_federal_return_is_a_conflict():
+    wp, _, _ = _run(2025, wages=70000, qualifying_children_under_17=2, ca_dependents=1)
+    assert "ca-dependents-fewer-than-federal" in [c["id"] for c in wp.to_dict()["conflicts"]]
+
+
+def test_no_california_figures_without_a_california_resident():
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 50000}})
+    assert not any(k.startswith("ca_") for k in wp.calculation["values"])
+    assert not [g for g in wp.calculation["guards_fired"] + wp.calculation["guards_undetermined"]
+                if g["rule"].startswith("ca.")]

@@ -1,5 +1,5 @@
 {
-  "note": "Every federal tax type and the returns or forms in it, with IronTax's status: computed (by the rules named), guarded (detected and reported, not computed) or out of scope (with the TODO item that would add it). `irontax capabilities` checks this map against the rule registry: every rule and guard must appear in it, and every name in it must exist.",
+  "note": "Every federal tax type (and each state slice) and the returns or forms in it, with IronTax's status: computed (by the rules named), guarded (detected and reported, not computed) or out of scope (with the TODO item that would add it). `irontax capabilities` checks this map against the rule registry: every rule and guard must appear in it, and every name in it must exist.",
   "tax_types": [
     {
       "tax_type": "Individual income tax",
@@ -651,6 +651,42 @@
           "guards": [
             "fed.ind.guard.foreign_tax_other"
           ]
+        }
+      ]
+    },
+    {
+      "tax_type": "California individual income tax",
+      "returns": "Form 540 (full-year residents), from federal AGI",
+      "computed": [
+        {
+          "form": "Form 540 lines 7-64: exemption credits with the AGI limitation, California AGI from federal AGI and the stated Schedule CA (540) adjustments, standard or itemized deduction, Tax Table and Tax Rate Schedules, Behavioral (Mental) Health Services Tax, total tax",
+          "rules": [
+            "ca.ind.form_540"
+          ]
+        }
+      ],
+      "guarded": [
+        {
+          "form": "Form 540NR (part-year residents and nonresidents)",
+          "guards": [
+            "ca.ind.form_540nr"
+          ]
+        },
+        {
+          "form": "Form 540 for 2026 (figures not yet published)",
+          "guards": [
+            "ca.ind.form_540_2026"
+          ]
+        }
+      ],
+      "out_of_scope": [
+        {
+          "form": "Schedule CA (540) adjustments and itemized deductions, Schedule P (540) AMT, credits (lines 40-46 and the refundable credits), payments and refund (lines 71-115), registered domestic partners, dependent filers, forms FTB 3800 and 3803",
+          "todo": "14.2"
+        },
+        {
+          "form": "Form 540NR, other-state tax credits",
+          "todo": "14.3"
         }
       ]
     }

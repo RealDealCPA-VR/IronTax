@@ -1,0 +1,122 @@
+{
+  "description": "California Form 540 (full-year residents) cases. Expected values come from the FTB's Form 540 booklets (kind=source, quote verified against the stored snapshot) or are worked by hand from the booklet's lines, rate schedules and AGI Limitation Worksheet; each case names its source or derivation. Every row of the 2024 and 2025 Tax Tables is also checked by the bench (ca_tax_table_YEAR).",
+  "cases": [
+    {
+      "id": "ca-540-rate-schedule-example-mfj-125000-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "mfj",
+        "ca_resident": true,
+        "ca_line14_subtractions": 0,
+        "ca_line16_additions": 0,
+        "ca_amt": 0,
+        "wages": 136412
+      },
+      "expect": {
+        "values": {
+          "ca_line19": 125000,
+          "ca_line31": 4768.1
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "ftb-540-booklet-2025-raw",
+        "quote": [
+          "Their taxable income on Form 540, line 19 is $125,000.",
+          "$3,974.82 + 793.28 $4,768.10"
+        ]
+      },
+      "notes": "Wages of $136,412 less the $11,412 joint standard deduction (same booklet) give the example's taxable income. The booklet rounds line 31 to $4,768 for entry; IronTax keeps cents above $100,000, as it does for Form 1040."
+    },
+    {
+      "id": "ca-540-rate-schedule-example-mfj-125000-2024",
+      "category": "routine",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "mfj",
+        "ca_resident": true,
+        "ca_line14_subtractions": 0,
+        "ca_line16_additions": 0,
+        "ca_amt": 0,
+        "wages": 136080
+      },
+      "expect": {
+        "values": {
+          "ca_line19": 125000,
+          "ca_line31": 4920.48
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "ftb-540-booklet-2024-raw",
+        "quote": [
+          "Their taxable income on Form 540, line 19 is $125,000.",
+          "$3,859.04 + 1,061.44 $4,920.48"
+        ]
+      },
+      "notes": "Wages of $136,080 less the $11,080 joint standard deduction (same booklet) give the example's taxable income. The booklet rounds line 31 to $4,920 for entry; IronTax keeps cents above $100,000."
+    },
+    {
+      "id": "ca-540-exemption-limit-single-with-dependent-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "ca_resident": true,
+        "ca_line14_subtractions": 1200,
+        "ca_line16_additions": 500,
+        "ca_amt": 0,
+        "wages": 262204,
+        "ca_dependents": 1,
+        "other_dependents": 1,
+        "ca_nonrefundable_credits": 100
+      },
+      "expect": {
+        "values": {
+          "ca_line11": 628,
+          "ca_line13": 262204,
+          "ca_line17": 261504,
+          "ca_line19": 255798,
+          "ca_line31": 20227.85,
+          "ca_line32": 568,
+          "ca_line48": 19559.85,
+          "ca_line64": 19559.85
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 Form 540 booklet (FTB): line 7 1 x $153, line 10 1 x $475, line 11 628. Line 13 federal AGI 262,204 (wages only); line 15 262,204 - 1,200 = 261,004; line 17 261,004 + 500 = 261,504; line 18 standard deduction $5,706; line 19 255,798. Line 31, Schedule X over 72,724: 255,798 - 72,724 = 183,074 x 9.30% = 17,025.882, rounded 17,025.88, plus 3,201.97 = 20,227.85. AGI Limitation Worksheet: a 262,204; b 252,203; c 10,001; d 10,001 / 2,500 = 4.0004, rounded up 5; e 5 x $6 = 30; f 1; g 30; h 153; i 123; j 1; k 30; l 475; m 445; n 568 (line 32). Line 33 20,227.85 - 568 = 19,659.85; line 35 the same; line 47 100; line 48 19,559.85; lines 61-63 0; line 64 19,559.85."
+      }
+    },
+    {
+      "id": "ca-540-hoh-over-1-million-mental-health-tax-2024",
+      "category": "routine",
+      "tax_year": 2024,
+      "facts": {
+        "filing_status": "hoh",
+        "ca_resident": true,
+        "ca_line14_subtractions": 0,
+        "ca_line16_additions": 0,
+        "ca_amt": 500,
+        "wages": 1250000,
+        "ca_dependents": 2,
+        "qualifying_children_under_17": 2
+      },
+      "expect": {
+        "values": {
+          "ca_line11": 1071,
+          "ca_line19": 1238920,
+          "ca_line31": 126359.61,
+          "ca_line32": 0,
+          "ca_line62": 2389.2,
+          "ca_line64": 129248.81
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2024 Form 540 booklet (FTB): line 7 1 x $149, line 10 2 x $461, line 11 1,071. Line 18 head of household standard deduction $11,080; line 19 1,250,000 - 11,080 = 1,238,920. Line 31, Schedule Z over 980,987: 1,238,920 - 980,987 = 257,933 x 12.30% = 31,725.759, rounded 31,725.76, plus 94,633.85 = 126,359.61. AGI Limitation Worksheet: c 1,250,000 - 367,291 = 882,709; d 882,709 / 2,500 = 353.08, rounded up 354; e 2,124, more than each credit, so i and m are 0 and line 32 is 0. Line 62 Mental Health Services Tax: 1,238,920 - 1,000,000 = 238,920 x 1% = 2,389.20. Line 64 126,359.61 + 500 (Schedule P, stated) + 2,389.20 = 129,248.81."
+      }
+    }
+  ]
+}

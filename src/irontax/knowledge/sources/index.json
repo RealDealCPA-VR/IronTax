@@ -5908,5 +5908,41 @@
   "text_sha256": "7310b763078849fe53021ab5ed5e6c93b13c623d14b1db7dde5cfcb26092aeb8",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "California Office of Tax Appeals"
+ },
+ {
+  "id": "ftb-540-booklet-2024-raw",
+  "title": "2024 California Resident Income Tax Return (Form 540) Personal Income Tax Booklet",
+  "url": "https://www.ftb.ca.gov/forms/2024/2024-540-booklet.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "446372719f6e1ce90132d550c268d7804fc44cefcf13514e09bf9ac9907ee374",
+  "original_bytes": 1253692,
+  "file": "ftb-540-booklet-2024-raw.txt",
+  "text_sha256": "4a798f4cedf05b7c60fbb3680c5c0eae1c2992861dede803989ac6508ef81067",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-540-booklet-2025-raw",
+  "title": "2025 California Resident Income Tax Return (Form 540) Personal Income Tax Booklet",
+  "url": "https://www.ftb.ca.gov/forms/2025/2025-540-booklet.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "b48ee24bd2f9b9e74fe9a5bbc548d15bae0bd1ce53306bef1ff33fc76f8078c1",
+  "original_bytes": 1214841,
+  "file": "ftb-540-booklet-2025-raw.txt",
+  "text_sha256": "1fb3cc9441832354d6a4239daf3e937823436427650a3b961f107d1179ef28a9",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-540-es-instructions-2026",
+  "title": "2026 Instructions for Form 540-ES, Estimated Tax for Individuals",
+  "url": "https://www.ftb.ca.gov/forms/2026/2026-540-es-instructions.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "3e67bc8f3dc6773cee6dab6e3d1b8d70ee03b8f91fbd581b5ad0e44ec49970bc",
+  "original_bytes": 74430,
+  "file": "ftb-540-es-instructions-2026.txt",
+  "text_sha256": "e0356d6f60e01654258b66ea6d99043909b8fba221f591b94a79ae45ff7542a4",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Franchise Tax Board (California)"
  }
 ]

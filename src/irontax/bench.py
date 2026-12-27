@@ -74,6 +74,49 @@ def tax_table_benchmark(kb: KnowledgeBase, year: int = 2024) -> dict:
             "matched": total - len(mismatches), "mismatches": mismatches[:20], "source": source}
 
 
+# California Form 540 Tax Tables (FTB booklets, stored as text): columns "1 or 3", "2 or 5" and "4".
+CA_TAX_TABLES = {2024: "ftb-540-booklet-2024-raw", 2025: "ftb-540-booklet-2025-raw"}
+CA_TABLE_STATUSES = ("single", "mfj", "hoh")
+# California standard deductions, used only to turn a taxable income into wages (ftb-540-2024, ftb-540-2025).
+CA_STANDARD_DEDUCTION = {2024: {"single": 5540, "mfj": 11080, "hoh": 11080},
+                         2025: {"single": 5706, "mfj": 11412, "hoh": 11412}}
+
+
+def parse_ca_tax_table(text: str, year: int) -> dict[int, tuple[int, list[int]]]:
+    """Rows of the FTB's published Tax Table: {lower: (upper, [1 or 3, 2 or 5, 4])}."""
+    begin = text.index("To Find Your Tax", text.index(f"{year} California Tax Table", 5000))
+    text = text[begin:text.index("Use only if your taxable income on Form 540", begin)]
+    n = r"\$?(\d{1,3}(?:,\d{3})*)"
+    pat = re.compile(r"^" + r" ".join([n] * 5) + r"$")
+    rows = {}
+    for line in text.splitlines():
+        m = pat.match(line.strip())
+        if m:
+            lo, hi, *taxes = [int(x.replace(",", "")) for x in m.groups()]
+            if hi - lo in (49, 99) and lo < 100000:
+                rows[lo] = (hi, taxes)
+    return rows
+
+
+def ca_tax_table_benchmark(kb: KnowledgeBase, year: int) -> dict:
+    """Every row of the year's California Tax Table, each column, through the engine (Form 540 line 31)."""
+    source = CA_TAX_TABLES[year]
+    rows = parse_ca_tax_table(kb.store.source_text(source), year)
+    std = CA_STANDARD_DEDUCTION[year]
+    mismatches = []
+    for lo, (hi, taxes) in sorted(rows.items()):
+        ti = Decimal(lo) + Decimal(hi - lo) / 2
+        for status, expected in zip(CA_TABLE_STATUSES, taxes):
+            facts = {"filing_status": status, "wages": ti + std[status], "ca_line14_subtractions": 0,
+                     "ca_line16_additions": 0}
+            got = evaluate(kb.registry, year, facts, ["ca_line31"]).values.get("ca_line31")
+            if got != expected:
+                mismatches.append({"row": f"{lo}-{hi}", "status": status, "expected": expected, "got": to_jsonable(got)})
+    total = len(rows) * len(CA_TABLE_STATUSES)
+    return {"id": f"ftb-{year}-tax-table", "rows": len(rows), "points": total,
+            "matched": total - len(mismatches), "mismatches": mismatches[:20], "source": source}
+
+
 EIC_COLUMNS = [("single", 0), ("single", 1), ("single", 2), ("single", 3), ("mfj", 0), ("mfj", 1), ("mfj", 2), ("mfj", 3)]
 EIC_ELIGIBLE = {"eic_valid_ssn": True, "eic_qualifying_child_of_another": False,
                 "eic_age_25_to_64": True, "eic_main_home_us": True}
@@ -399,5 +442,9 @@ def run(cases_dir: Path, kb: KnowledgeBase | None = None, include_tax_table: boo
                 key = f"{name}_{year}"
                 out[key] = bench(kb, year)
                 metrics[f"{key}_accuracy"] = rate(out[key]["matched"], out[key]["points"])
+        for year in CA_TAX_TABLES:
+            key = f"ca_tax_table_{year}"
+            out[key] = ca_tax_table_benchmark(kb, year)
+            metrics[f"{key}_accuracy"] = rate(out[key]["matched"], out[key]["points"])
     metrics["seconds"] = round(time.perf_counter() - t0, 2)
     return out

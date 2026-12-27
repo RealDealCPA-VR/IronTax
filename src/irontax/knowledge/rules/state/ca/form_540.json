@@ -1,0 +1,694 @@
+[
+  {
+    "id": "ca.ind.form_540",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "California resident income tax (Form 540 lines 7-64)",
+    "jurisdiction": "US-CA",
+    "years": [
+      2024,
+      2025
+    ],
+    "authorities": [
+      "ftb-540-2024",
+      "ftb-540-2025"
+    ],
+    "forms": [
+      "California Form 540, lines 7-64"
+    ],
+    "notes": "Starts from federal AGI (Form 1040 line 11, rule fed.ind.agi) on line 13. Schedule CA (540) is not prepared: its Part I line 27 subtractions and additions (lines 14 and 16), Part II itemized deductions (line 18), the line 40-46 credits, Schedule P (540) alternative minimum tax (line 61) and line 63 other taxes are taken as stated. Line 31 uses the Tax Table at $100,000 or less (each $100 row valued at its centre, as the bench checks against every published row) and the Tax Rate Schedules above it. Line 32 applies the AGI Limitation Worksheet. Refused: registered domestic partners (a pro forma federal AGI), a California filing status different from the federal one, a filer someone else can claim as a dependent (line 6), and forms FTB 3800 and FTB 3803.",
+    "inputs": {
+      "ca_resident": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Not a full-year California resident",
+        "description": "Full-year California resident filing Form 540"
+      },
+      "ca_rdp": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Not a registered domestic partner",
+        "description": "The filer is a registered domestic partner (RDP), who figures California from a pro forma federal return"
+      },
+      "ca_filing_status_differs": {
+        "type": "bool",
+        "default": false,
+        "assumption": "California filing status is the federal one",
+        "description": "The California filing status differs from the federal filing status"
+      },
+      "ca_line14_subtractions": {
+        "type": "money",
+        "description": "Form 540 line 14: Schedule CA (540) Part I line 27 column B subtractions, as figured (enter 0 if none); IronTax does not prepare Schedule CA"
+      },
+      "ca_line16_additions": {
+        "type": "money",
+        "description": "Form 540 line 16: Schedule CA (540) Part I line 27 column C additions, as figured (enter 0 if none); IronTax does not prepare Schedule CA"
+      },
+      "ca_itemized_deductions": {
+        "type": "money",
+        "description": "Schedule CA (540) Part II line 30: California itemized deductions, as figured",
+        "default": 0,
+        "assumption": "No California itemized deductions"
+      },
+      "ca_spouse_itemizes": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The spouse/RDP takes the standard deduction",
+        "description": "Married/RDP filing separately: the spouse/RDP itemizes on a separate California return"
+      },
+      "ca_dependents": {
+        "type": "count",
+        "default": 0,
+        "assumption": "No dependents on Form 540 line 10",
+        "description": "Form 540 line 10: number of dependents claimed"
+      },
+      "ca_line34_tax": {
+        "type": "money",
+        "description": "Form 540 line 34: tax from Schedule G-1 and form FTB 5870A",
+        "default": 0,
+        "assumption": "No Schedule G-1 or FTB 5870A tax"
+      },
+      "ca_nonrefundable_credits": {
+        "type": "money",
+        "description": "Form 540 line 47: total of the credits on lines 40-46, as figured",
+        "default": 0,
+        "assumption": "No California nonrefundable credits"
+      },
+      "ca_amt": {
+        "type": "money",
+        "description": "Form 540 line 61: alternative minimum tax from Schedule P (540), as figured (enter 0 if none); IronTax does not figure Schedule P"
+      },
+      "ca_other_taxes": {
+        "type": "money",
+        "description": "Form 540 line 63: other taxes and credit recapture (FTB 3805P, NQDC, section 453A interest and others), as figured",
+        "default": 0,
+        "assumption": "No other California taxes"
+      }
+    },
+    "params": {
+      "ca_personal_credit": {
+        "authority": [
+          "ftb-540-2024",
+          "ftb-540-2025"
+        ],
+        "by_year": {
+          "2024": 149,
+          "2025": 153
+        }
+      },
+      "ca_dependent_credit": {
+        "authority": [
+          "ftb-540-2024",
+          "ftb-540-2025"
+        ],
+        "by_year": {
+          "2024": 461,
+          "2025": 475
+        }
+      },
+      "ca_standard": {
+        "authority": [
+          "ftb-540-2024",
+          "ftb-540-2025"
+        ],
+        "by_year": {
+          "2024": {
+            "single": 5540,
+            "joint": 11080
+          },
+          "2025": {
+            "single": 5706,
+            "joint": 11412
+          }
+        }
+      },
+      "ca_limit_agi": {
+        "authority": [
+          "ftb-540-2024",
+          "ftb-540-2025"
+        ],
+        "by_year": {
+          "2024": {
+            "single": 244857,
+            "joint": 489719,
+            "hoh": 367291
+          },
+          "2025": {
+            "single": 252203,
+            "joint": 504411,
+            "hoh": 378310
+          }
+        }
+      },
+      "ca_limit_step": {
+        "authority": [
+          "ftb-540-2024",
+          "ftb-540-2025"
+        ],
+        "by_year": {
+          "2024": {
+            "mfs": 1250,
+            "other": 2500
+          },
+          "2025": {
+            "mfs": 1250,
+            "other": 2500
+          }
+        }
+      },
+      "ca_limit_reduction": {
+        "authority": [
+          "ftb-540-2024",
+          "ftb-540-2025"
+        ],
+        "by_year": {
+          "2024": 6,
+          "2025": 6
+        }
+      },
+      "ca_rates": {
+        "authority": [
+          "ftb-540-2024",
+          "ftb-540-2025"
+        ],
+        "by_year": {
+          "2024": {
+            "x": [
+              {
+                "over": 0,
+                "rate": 0.01,
+                "base": 0
+              },
+              {
+                "over": 10756,
+                "rate": 0.02,
+                "base": 107.56
+              },
+              {
+                "over": 25499,
+                "rate": 0.04,
+                "base": 402.42
+              },
+              {
+                "over": 40245,
+                "rate": 0.06,
+                "base": 992.26
+              },
+              {
+                "over": 55866,
+                "rate": 0.08,
+                "base": 1929.52
+              },
+              {
+                "over": 70606,
+                "rate": 0.093,
+                "base": 3108.72
+              },
+              {
+                "over": 360659,
+                "rate": 0.103,
+                "base": 30083.65
+              },
+              {
+                "over": 432787,
+                "rate": 0.113,
+                "base": 37512.83
+              },
+              {
+                "over": 721314,
+                "rate": 0.123,
+                "base": 70116.38
+              }
+            ],
+            "y": [
+              {
+                "over": 0,
+                "rate": 0.01,
+                "base": 0
+              },
+              {
+                "over": 21512,
+                "rate": 0.02,
+                "base": 215.12
+              },
+              {
+                "over": 50998,
+                "rate": 0.04,
+                "base": 804.84
+              },
+              {
+                "over": 80490,
+                "rate": 0.06,
+                "base": 1984.52
+              },
+              {
+                "over": 111732,
+                "rate": 0.08,
+                "base": 3859.04
+              },
+              {
+                "over": 141212,
+                "rate": 0.093,
+                "base": 6217.44
+              },
+              {
+                "over": 721318,
+                "rate": 0.103,
+                "base": 60167.3
+              },
+              {
+                "over": 865574,
+                "rate": 0.113,
+                "base": 75025.67
+              },
+              {
+                "over": 1442628,
+                "rate": 0.123,
+                "base": 140232.77
+              }
+            ],
+            "z": [
+              {
+                "over": 0,
+                "rate": 0.01,
+                "base": 0
+              },
+              {
+                "over": 21527,
+                "rate": 0.02,
+                "base": 215.27
+              },
+              {
+                "over": 51000,
+                "rate": 0.04,
+                "base": 804.73
+              },
+              {
+                "over": 65744,
+                "rate": 0.06,
+                "base": 1394.49
+              },
+              {
+                "over": 81364,
+                "rate": 0.08,
+                "base": 2331.69
+              },
+              {
+                "over": 96107,
+                "rate": 0.093,
+                "base": 3511.13
+              },
+              {
+                "over": 490493,
+                "rate": 0.103,
+                "base": 40189.03
+              },
+              {
+                "over": 588593,
+                "rate": 0.113,
+                "base": 50293.33
+              },
+              {
+                "over": 980987,
+                "rate": 0.123,
+                "base": 94633.85
+              }
+            ]
+          },
+          "2025": {
+            "x": [
+              {
+                "over": 0,
+                "rate": 0.01,
+                "base": 0
+              },
+              {
+                "over": 11079,
+                "rate": 0.02,
+                "base": 110.79
+              },
+              {
+                "over": 26264,
+                "rate": 0.04,
+                "base": 414.49
+              },
+              {
+                "over": 41452,
+                "rate": 0.06,
+                "base": 1022.01
+              },
+              {
+                "over": 57542,
+                "rate": 0.08,
+                "base": 1987.41
+              },
+              {
+                "over": 72724,
+                "rate": 0.093,
+                "base": 3201.97
+              },
+              {
+                "over": 371479,
+                "rate": 0.103,
+                "base": 30986.19
+              },
+              {
+                "over": 445771,
+                "rate": 0.113,
+                "base": 38638.27
+              },
+              {
+                "over": 742953,
+                "rate": 0.123,
+                "base": 72219.84
+              }
+            ],
+            "y": [
+              {
+                "over": 0,
+                "rate": 0.01,
+                "base": 0
+              },
+              {
+                "over": 22158,
+                "rate": 0.02,
+                "base": 221.58
+              },
+              {
+                "over": 52528,
+                "rate": 0.04,
+                "base": 828.98
+              },
+              {
+                "over": 82904,
+                "rate": 0.06,
+                "base": 2044.02
+              },
+              {
+                "over": 115084,
+                "rate": 0.08,
+                "base": 3974.82
+              },
+              {
+                "over": 145448,
+                "rate": 0.093,
+                "base": 6403.94
+              },
+              {
+                "over": 742958,
+                "rate": 0.103,
+                "base": 61972.37
+              },
+              {
+                "over": 891542,
+                "rate": 0.113,
+                "base": 77276.52
+              },
+              {
+                "over": 1485906,
+                "rate": 0.123,
+                "base": 144439.65
+              }
+            ],
+            "z": [
+              {
+                "over": 0,
+                "rate": 0.01,
+                "base": 0
+              },
+              {
+                "over": 22173,
+                "rate": 0.02,
+                "base": 221.73
+              },
+              {
+                "over": 52530,
+                "rate": 0.04,
+                "base": 828.87
+              },
+              {
+                "over": 67716,
+                "rate": 0.06,
+                "base": 1436.31
+              },
+              {
+                "over": 83805,
+                "rate": 0.08,
+                "base": 2401.65
+              },
+              {
+                "over": 98990,
+                "rate": 0.093,
+                "base": 3616.45
+              },
+              {
+                "over": 505208,
+                "rate": 0.103,
+                "base": 41394.72
+              },
+              {
+                "over": 606251,
+                "rate": 0.113,
+                "base": 51802.15
+              },
+              {
+                "over": 1010417,
+                "rate": 0.123,
+                "base": 97472.91
+              }
+            ]
+          }
+        }
+      },
+      "ca_table_limit": {
+        "authority": [
+          "ftb-540-2024",
+          "ftb-540-2025"
+        ],
+        "by_year": {
+          "2024": 100000,
+          "2025": 100000
+        }
+      },
+      "ca_hst_threshold": {
+        "authority": [
+          "ftb-540-2024",
+          "ftb-540-2025"
+        ],
+        "by_year": {
+          "2024": 1000000,
+          "2025": 1000000
+        }
+      },
+      "ca_hst_rate": {
+        "authority": [
+          "ftb-540-2024",
+          "ftb-540-2025"
+        ],
+        "by_year": {
+          "2024": 0.01,
+          "2025": 0.01
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "ca_supported",
+        "expr": "unsupported('a registered domestic partner figures California from a pro forma federal return, which is not prepared (TODO 14.2)') if ca_rdp else (unsupported('a California filing status different from the federal one is not figured (TODO 14.2)') if ca_filing_status_differs else (unsupported('someone can claim the filer as a dependent (Form 540 line 6): the line 7 instructions and the California Standard Deduction Worksheet for Dependents are not figured (TODO 14.2)') if can_be_claimed_as_dependent else (unsupported('form FTB 3800 (tax on a child with unearned income) and form FTB 3803 (a parent reporting a child interest and dividends) are not figured (TODO 14.2)') if files_form_8615 or files_form_8814 else True)))"
+      },
+      {
+        "name": "ca_joint",
+        "expr": "filing_status in ('mfj', 'qss')"
+      },
+      {
+        "name": "ca_line7_count",
+        "line": "Form 540 line 7",
+        "expr": "(2 if ca_joint else 1) if ca_supported else 0"
+      },
+      {
+        "name": "ca_line8_count",
+        "line": "Form 540 line 8",
+        "expr": "(1 if taxpayer_blind else 0) + ((1 if spouse_blind else 0) if filing_status == 'mfj' else 0)"
+      },
+      {
+        "name": "ca_line9_count",
+        "line": "Form 540 line 9",
+        "expr": "(1 if taxpayer_65_or_older else 0) + ((1 if spouse_65_or_older else 0) if filing_status == 'mfj' else 0)"
+      },
+      {
+        "name": "ca_line11",
+        "line": "Form 540 line 11",
+        "expr": "(ca_line7_count + ca_line8_count + ca_line9_count) * ca_personal_credit + ca_dependents * ca_dependent_credit"
+      },
+      {
+        "name": "ca_line13",
+        "line": "Form 540 line 13",
+        "expr": "agi if ca_supported else 0"
+      },
+      {
+        "name": "ca_line15",
+        "line": "Form 540 line 15",
+        "expr": "ca_line13 - ca_line14_subtractions"
+      },
+      {
+        "name": "ca_line17",
+        "line": "Form 540 line 17",
+        "expr": "ca_line15 + ca_line16_additions"
+      },
+      {
+        "name": "ca_standard_deduction",
+        "line": "Form 540 line 18 (standard deduction)",
+        "expr": "ca_standard['joint' if ca_joint or filing_status == 'hoh' else 'single']"
+      },
+      {
+        "name": "ca_line18",
+        "line": "Form 540 line 18",
+        "expr": "(ca_itemized_deductions if ca_spouse_itemizes else ca_standard_deduction) if filing_status == 'mfs' else max(ca_itemized_deductions, ca_standard_deduction)",
+        "note": "Married/RDP filing separately: both spouses itemize or both take the standard deduction."
+      },
+      {
+        "name": "ca_line19",
+        "line": "Form 540 line 19",
+        "expr": "max(0, ca_line17 - ca_line18)"
+      },
+      {
+        "name": "ca_schedule",
+        "expr": "'y' if ca_joint else ('z' if filing_status == 'hoh' else 'x')"
+      },
+      {
+        "name": "ca_line31",
+        "line": "Form 540 line 31",
+        "expr": "0 if ca_line19 <= 50 else (round_dollar(round_cents(base_tax(99975 if ca_line19 > 99950 else ceil_to(ca_line19 - 50, 100), ca_rates[ca_schedule]))) if ca_line19 <= ca_table_limit else round_cents(base_tax(ca_line19, ca_rates[ca_schedule])))",
+        "note": "Tax Table rows are $100 wide (the last is $99,951-$100,000) and each is valued at its centre; above $100,000 the Tax Rate Schedule, rounded to cents."
+      },
+      {
+        "name": "ca_limit_threshold",
+        "expr": "ca_limit_agi['joint' if ca_joint else ('hoh' if filing_status == 'hoh' else 'single')]"
+      },
+      {
+        "name": "ca_limit_c",
+        "line": "AGI Limitation Worksheet line c",
+        "expr": "max(0, ca_line13 - ca_limit_threshold)"
+      },
+      {
+        "name": "ca_limit_d",
+        "line": "AGI Limitation Worksheet line d",
+        "expr": "ceil_to(ca_limit_c, ca_limit_step['mfs' if filing_status == 'mfs' else 'other']) / ca_limit_step['mfs' if filing_status == 'mfs' else 'other']"
+      },
+      {
+        "name": "ca_limit_e",
+        "line": "AGI Limitation Worksheet line e",
+        "expr": "ca_limit_d * ca_limit_reduction"
+      },
+      {
+        "name": "ca_limit_i",
+        "line": "AGI Limitation Worksheet line i",
+        "expr": "max(0, (ca_line7_count + ca_line8_count + ca_line9_count) * ca_personal_credit - ca_limit_e * (ca_line7_count + ca_line8_count + ca_line9_count))"
+      },
+      {
+        "name": "ca_limit_m",
+        "line": "AGI Limitation Worksheet line m",
+        "expr": "max(0, ca_dependents * ca_dependent_credit - ca_limit_e * ca_dependents)"
+      },
+      {
+        "name": "ca_line32",
+        "line": "Form 540 line 32",
+        "expr": "ca_limit_i + ca_limit_m",
+        "note": "Equal to line 11 when federal AGI is not over the threshold."
+      },
+      {
+        "name": "ca_line33",
+        "line": "Form 540 line 33",
+        "expr": "max(0, ca_line31 - ca_line32)"
+      },
+      {
+        "name": "ca_line35",
+        "line": "Form 540 line 35",
+        "expr": "ca_line33 + ca_line34_tax"
+      },
+      {
+        "name": "ca_line48",
+        "line": "Form 540 line 48",
+        "expr": "max(0, ca_line35 - ca_nonrefundable_credits)"
+      },
+      {
+        "name": "ca_line62",
+        "line": "Form 540 line 62",
+        "expr": "round_cents(max(0, ca_line19 - ca_hst_threshold) * ca_hst_rate)"
+      },
+      {
+        "name": "ca_line64",
+        "line": "Form 540 line 64",
+        "expr": "ca_line48 + ca_amt + ca_line62 + ca_other_taxes"
+      }
+    ],
+    "outputs": [
+      "ca_line11",
+      "ca_line13",
+      "ca_line17",
+      "ca_line18",
+      "ca_line19",
+      "ca_line31",
+      "ca_line32",
+      "ca_line35",
+      "ca_line48",
+      "ca_line62",
+      "ca_line64"
+    ]
+  },
+  {
+    "id": "ca.ind.form_540nr",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "title": "California part-year resident or nonresident (Form 540NR)",
+    "jurisdiction": "US-CA",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "ftb-540-2024",
+      "ftb-540-2025",
+      "ftb-540-es-2026"
+    ],
+    "inputs": {
+      "ca_part_year_or_nonresident": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No California part-year residence or California-source income as a nonresident",
+        "description": "The filer was a California part-year resident or a nonresident with California-source income (Form 540NR)"
+      }
+    },
+    "condition": "ca_part_year_or_nonresident",
+    "provision": "California Form 540NR (part-year residents and nonresidents)",
+    "message": "California Form 540NR is not figured: the California-source share of income and the prorated tax are not computed.",
+    "todo": "14.3",
+    "affects": [
+      "ca_line64"
+    ]
+  },
+  {
+    "id": "ca.ind.form_540_2026",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "title": "California Form 540 for 2026",
+    "jurisdiction": "US-CA",
+    "years": [
+      2026,
+      2026
+    ],
+    "authorities": [
+      "ftb-540-es-2026"
+    ],
+    "condition": "ca_resident",
+    "provision": "California Form 540 (2026)",
+    "message": "California Form 540 for 2026 is not figured: the FTB had not published the 2026 tax table, rate schedules, standard deduction and exemption credits (its 2026 Form 540-ES worksheet uses the 2025 ones).",
+    "todo": "14.2",
+    "affects": [
+      "ca_line64"
+    ]
+  }
+]

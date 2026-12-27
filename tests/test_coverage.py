@@ -21,7 +21,8 @@ def test_every_rule_and_guard_is_mapped(kb):
 def test_every_federal_tax_type_is_listed(kb):
     types = {t["tax_type"] for t in capabilities(kb)["coverage"]}
     assert types == {"Individual income tax", "Business and entity income tax", "Employment taxes",
-                     "Estate and gift taxes", "Excise taxes", "Exempt organizations", "International"}
+                     "Estate and gift taxes", "Excise taxes", "Exempt organizations", "International",
+                     "California individual income tax"}
     md = capabilities_markdown(kb)
     assert "## Coverage map of federal tax types" in md and "| Estate and gift taxes | Form 709" in md
 

@@ -87,7 +87,12 @@ Global acceptance rules (apply to every task):
   key, leaving out a carried K-1 or installment sale, or relisting a carried asset other than to give its disposition
   is refused by name, and a carryover the year before could not figure must be stated. The bench runs multiyear cases
   with per-year expectations)
-- [ ] 3.8 Federal/state interaction (state starts from federal AGI with modifications)
+- [x] 3.8 Federal/state interaction (state starts from federal AGI with modifications)
+  Done 2026-12-27: state rules sit in the same registry as federal ones (knowledge/rules/state/ca), so a state line
+  reads a federal output directly. California Form 540 line 13 is fed.ind.agi, and the same run resolves both
+  returns. A state issue catalog (knowledge/issues/state-ca-individual.json) is spotted from a state fact
+  (ca_resident) on the 1040 return. The modifications (Schedule CA (540) lines 14 and 16) are stated; figuring
+  them is 14.1 and 14.2. tests/test_ca_540.py.
 
 ## Phase 4 — Vertical slice 1: TY2024 Form 1040 core (individual)
 
@@ -826,6 +831,17 @@ Global acceptance rules (apply to every task):
 - [ ] 14.1 State framework (conformity to federal by date, additions/subtractions); California Revenue and Taxation
   Code snapshots (1.11 could not store them: leginfo.legislature.ca.gov answers with a bot challenge)
 - [ ] 14.2 California resident individual (Form 540) as first state slice
+  Part 1 done 2026-12-27: rule ca.ind.form_540, 2024-2025, Form 540 lines 7-64. It covers exemption credits with
+  the AGI Limitation Worksheet, line 13 federal AGI, stated Schedule CA (540) subtractions and additions, the
+  California standard deduction or stated itemized deductions (married filing separately follows the spouse), and
+  line 31 from the Tax Table, each $100 row valued at its centre (the bench checks all 6,006 published values for
+  2024 and 2025) or from the Tax Rate Schedules. Also line 62, the 1% tax over $1,000,000, and line 64. Sources are
+  the FTB's 2024 and 2025 Form 540 booklets (records ftb-540-2024 and ftb-540-2025). Still open: Schedule CA (540)
+  figured from the federal return; Schedule P (540) AMT (stated); credits on lines 40-46 (stated), with the renter's
+  credit and the child and dependent care credit; payments, CalEITC, YCTC and FYTC, use tax, the ISR penalty and
+  the refund or amount due (lines 71-115); registered domestic partners, dependent filers, forms FTB 3800 and 3803,
+  and a California filing status that differs from the federal one (all refused). 2026 is guarded
+  (ca.ind.form_540_2026) until the FTB publishes the 2026 booklet. Form 540NR is guarded (14.3).
 - [ ] 14.3 Multistate apportionment / credits for taxes paid to other states
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
@@ -1014,6 +1030,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (California Form 540 from federal AGI, 3.8 and 14.2 part 1):** ca.ind.form_540; every 2024 and 2025 FTB Tax Table row reproduced.
+  Gate: 1,497 tests pass; bench 429/429 (92 source-proven, 337 hand-worked), every 2024 and 2025 California Tax Table value matched; 170 rules, 805 authorities, 488 snapshots.
 - **2026-12-27 (California authority hierarchy, 1.11):** state-ca.json and STATE_TYPES.
   Gate: 1,468 tests pass; bench 425/425 (90 source-proven, 335 hand-worked); 167 rules, 802 authorities, 485 snapshots.
 - **2026-12-27 (section 3509 rates on Forms 941-X and 944-X, 13.28 part 2):** lines 19-22 and 18-21 are figured.
