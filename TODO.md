@@ -632,6 +632,8 @@ Global acceptance rules (apply to every task):
   (Part 2 done 2026-12-27: Form 720 IRS Nos. 26-28 (air transportation: 7.5% plus the calendar year's domestic
   segment tax, the international and Alaska or Hawaii rates, 6.25% on property) and IRS No. 110 (fishing rods, 10%
   with the $10 an article cap).)
+  (Part 3 done 2026-12-27: Form 6197, the gas guzzler tax by fuel economy rating from a Form 720 case's
+  automobiles, Form 720 IRS No. 40.)
 - [ ] 13.27 What 13.21 refuses by name: Form 5695 fuel cell property; Form 8396 with a refinanced mortgage and a
   reissued certificate or the $2,000 limit shared with another owner; Form 8839 Part III (employer-provided adoption
   benefits), more than three children and a per-child limit divided with another person; Form 8801 after a Form 2555
@@ -858,6 +860,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form 6197 gas guzzler tax, 13.26 part 3):** fed.excise.gas_guzzler and irontax.form6197; Form
+  6197 (Rev. October 2023) snapshot; tests and one source-proven case (the form's two-model example, $23,800).
+  Gate: 1,295 tests, bench 402/402 (87 source-proven, 315 hand-worked), 160 rules, 758 authorities, 449 snapshots.
 - **2026-12-27 (Form 720 air transportation and fishing rods, 13.26 part 2):** fed.excise.form_720 1.1.0; four
   tests and one source-proven case (the instructions' $240 fare with two segments).
   Gate: 1,277 tests, bench 401/401 (86 source-proven, 315 hand-worked), 159 rules, 755 authorities, 448 snapshots.

@@ -17,6 +17,7 @@
         "ex_retail_truck_sales >= 0",
         "ex_diesel_gallons >= 0",
         "ex_gasoline_gallons >= 0",
+        "ex_gas_guzzler_tax >= 0",
         "ex_other_part1 >= 0",
         "ex_sport_fishing_sales >= 0",
         "ex_electric_outboard_sales >= 0",
@@ -42,7 +43,9 @@
         "indoor tanning",
         "Form 720",
         "air transportation",
-        "fishing rods"
+        "fishing rods",
+        "gas guzzler",
+        "Form 6197"
       ]
     }
   ],

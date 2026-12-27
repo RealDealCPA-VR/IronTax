@@ -517,7 +517,7 @@
       "returns": "Forms 720 and 2290",
       "out_of_scope": [
         {
-          "form": "Form 2290 line 5 credits (stated); Form 720 abstracts other than the common ones (their tax is stated), Schedules A, C and T, Forms 6197 and 6627, and Form 8849 claims",
+          "form": "Form 2290 line 5 credits (stated); Form 720 abstracts other than the common ones (their tax is stated), Schedules A, C and T, Form 6627, and Form 8849 claims",
           "todo": "13.26"
         }
       ],
@@ -528,6 +528,12 @@
             "fed.hvut.vehicle",
             "fed.hvut.weight_increase",
             "fed.hvut.form_2290"
+          ]
+        },
+        {
+          "form": "Form 6197: the gas guzzler tax for each automobile model type by fuel economy rating (Form 720 IRS No. 40)",
+          "rules": [
+            "fed.excise.gas_guzzler"
           ]
         },
         {

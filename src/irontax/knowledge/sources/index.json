@@ -5464,5 +5464,17 @@
   "text_sha256": "fa6fea59d2e39a3daffe112a98ecc96dc763ea12f29c4d8d45c6d5609981049d",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f6197-2023-10",
+  "title": "Form 6197, Gas Guzzler Tax (Rev. October 2023)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f6197.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "578a7747c148a43fb2f91258a2b0c8c564ed1a5eef8a369fce07bd8e5dc63f5a",
+  "original_bytes": 95166,
+  "file": "irs-f6197-2023-10.txt",
+  "text_sha256": "a761b42b662fe7eaaa2f3ec8a0afe052684d79922c307329e9b701c210dc63f0",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

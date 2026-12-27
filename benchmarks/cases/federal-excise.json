@@ -180,6 +180,41 @@
         ],
         "derivation": "IRS No. 26: $240 x 7.5% = $18.00 plus 2 domestic segments x $5.20 = $10.40, $28.40 (Part I line 1 and Part II total; no deposits, so line 10 is $28.40)."
       }
+    },
+    {
+      "id": "form-6197-two-models-one-category-2024",
+      "category": "edge",
+      "tax_year": 2024,
+      "return": "720",
+      "automobiles": [
+        {
+          "model": "A",
+          "mpg": 20,
+          "sold": 6
+        },
+        {
+          "model": "B",
+          "mpg": 19.7,
+          "sold": 8
+        }
+      ],
+      "facts": {},
+      "expect": {
+        "values": {
+          "ex_line1": 23800,
+          "ex_line3": 23800,
+          "ex_line10": 23800
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-f6197-2023-10",
+        "quote": [
+          "Both models fall in the category for line 4 (19.5–20.5).",
+          "Enter $23,800 ($1,700 × 14) in column (e), line 4."
+        ],
+        "derivation": "Form 6197 instructions example: models A (20 mpg, 6 sold) and B (19.7 mpg, 8 sold) are both line 4 ($1,700); 14 x $1,700 = $23,800 on line 13 and Form 720 IRS No. 40 (Part I line 1; no deposits, so line 10 is $23,800)."
+      }
     }
   ]
 }

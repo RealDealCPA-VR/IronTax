@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.excise.form_720",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Form 720 quarterly federal excise tax return: common abstracts and Part III",
@@ -16,14 +16,17 @@
       "f720-2026",
       "i720-2024",
       "i720-2025",
-      "i720-2026"
+      "i720-2026",
+      "f6197-2024",
+      "f6197-2025",
+      "f6197-2026"
     ],
     "forms": [
       "Form 720 Part I (IRS Nos. 22, 29, 33, 60, 62)",
       "Form 720 Part II (IRS Nos. 41, 42, 114, 133, 140)",
       "Form 720 Part III lines 3-11"
     ],
-    "notes": "A tax year's Form 720 is the revision in use for that year's returns (2024: Rev. September 2024; 2025: Rev. December 2025; 2026: Rev. June 2026). The abstracts figured are the common ones whose tax is a stated rate times a base, the air transportation taxes (IRS No. 26: 7.5% plus the calendar year's domestic segment tax; No. 27: the calendar year's international and Alaska or Hawaii rates; No. 28: 6.25%) and fishing rods and poles (No. 110: 10%, at most $10 an article); every other abstract is entered as its tax on ex_other_part1 or ex_other_part2. Schedule A (the semimonthly liability), Schedule C claims, Schedule T and Forms 6197 and 6627 are not figured: their amounts are stated (TODO 13.26).",
+    "notes": "A tax year's Form 720 is the revision in use for that year's returns (2024: Rev. September 2024; 2025: Rev. December 2025; 2026: Rev. June 2026). The abstracts figured are the common ones whose tax is a stated rate times a base, the air transportation taxes (IRS No. 26: 7.5% plus the calendar year's domestic segment tax; No. 27: the calendar year's international and Alaska or Hawaii rates; No. 28: 6.25%) and fishing rods and poles (No. 110: 10%, at most $10 an article); every other abstract is entered as its tax on ex_other_part1 or ex_other_part2. IRS No. 40 is Form 6197 line 13, figured from the case's automobiles (fed.excise.gas_guzzler) or stated. Schedule A (the semimonthly liability), Schedule C claims, Schedule T and Form 6627 are not figured: their amounts are stated (TODO 13.26).",
     "params": {
       "ex_rates": {
         "authority": [
@@ -170,6 +173,12 @@
         "default": 0,
         "assumption": "No gasoline tax",
         "description": "IRS No. 62(a)-(b): gallons of gasoline subject to tax on lines 62(a) and 62(b)"
+      },
+      "ex_gas_guzzler_tax": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No gas guzzler tax",
+        "description": "IRS No. 40: gas guzzler tax (Form 6197 line 13; irontax.form6197 figures it from the case's automobiles)"
       },
       "ex_other_part1": {
         "type": "money",
@@ -339,9 +348,12 @@
       },
       {
         "name": "ex_line1",
-        "expr": "ex_tax_22 + ex_tax_26 + ex_tax_28 + ex_tax_27 + ex_tax_29 + ex_tax_33 + ex_tax_60 + ex_tax_62 + ex_other_part1",
+        "expr": "ex_tax_22 + ex_tax_26 + ex_tax_28 + ex_tax_27 + ex_tax_29 + ex_tax_33 + ex_tax_60 + ex_tax_62 + ex_gas_guzzler_tax + ex_other_part1",
         "line": "Part I line 1: total",
         "authority": [
+          "f6197-2024",
+          "f6197-2025",
+          "f6197-2026",
           "f720-2024",
           "f720-2025",
           "f720-2026"
@@ -490,6 +502,278 @@
       "ex_line9",
       "ex_line10",
       "ex_line11a"
+    ]
+  },
+  {
+    "id": "fed.excise.gas_guzzler",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Form 6197: gas guzzler tax for one automobile model type",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f6197-2024",
+      "f6197-2025",
+      "f6197-2026"
+    ],
+    "forms": [
+      "Form 6197",
+      "Form 720"
+    ],
+    "notes": "irontax.form6197 runs this rule once per model type in a Form 720 case's automobiles list; their total is Form 6197 line 13 and Form 720 IRS No. 40. The line is the fuel economy rating's range in Part I (at least column (a), less than column (b)); the tax is the line's rate times the number of automobiles. Form 6197 (Rev. October 2023) is the current revision for 2024-2026.",
+    "inputs": {
+      "gg_mpg": {
+        "type": "number",
+        "description": "The model type's fuel economy rating (mpg)"
+      },
+      "gg_line": {
+        "type": "enum",
+        "values": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12"
+        ],
+        "description": "Form 6197 Part I line for the rating category"
+      },
+      "gg_cars": {
+        "type": "number",
+        "description": "Column (d): automobiles of the model type sold, used or leased in the quarter"
+      }
+    },
+    "params": {
+      "gg_table": {
+        "authority": [
+          "f6197-2024",
+          "f6197-2025",
+          "f6197-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "1": {
+              "at_least": 22.5,
+              "less_than": 0,
+              "rate": 0
+            },
+            "2": {
+              "at_least": 21.5,
+              "less_than": 22.5,
+              "rate": 1000
+            },
+            "3": {
+              "at_least": 20.5,
+              "less_than": 21.5,
+              "rate": 1300
+            },
+            "4": {
+              "at_least": 19.5,
+              "less_than": 20.5,
+              "rate": 1700
+            },
+            "5": {
+              "at_least": 18.5,
+              "less_than": 19.5,
+              "rate": 2100
+            },
+            "6": {
+              "at_least": 17.5,
+              "less_than": 18.5,
+              "rate": 2600
+            },
+            "7": {
+              "at_least": 16.5,
+              "less_than": 17.5,
+              "rate": 3000
+            },
+            "8": {
+              "at_least": 15.5,
+              "less_than": 16.5,
+              "rate": 3700
+            },
+            "9": {
+              "at_least": 14.5,
+              "less_than": 15.5,
+              "rate": 4500
+            },
+            "10": {
+              "at_least": 13.5,
+              "less_than": 14.5,
+              "rate": 5400
+            },
+            "11": {
+              "at_least": 12.5,
+              "less_than": 13.5,
+              "rate": 6400
+            },
+            "12": {
+              "at_least": 0,
+              "less_than": 12.5,
+              "rate": 7700
+            }
+          },
+          "2025": {
+            "1": {
+              "at_least": 22.5,
+              "less_than": 0,
+              "rate": 0
+            },
+            "2": {
+              "at_least": 21.5,
+              "less_than": 22.5,
+              "rate": 1000
+            },
+            "3": {
+              "at_least": 20.5,
+              "less_than": 21.5,
+              "rate": 1300
+            },
+            "4": {
+              "at_least": 19.5,
+              "less_than": 20.5,
+              "rate": 1700
+            },
+            "5": {
+              "at_least": 18.5,
+              "less_than": 19.5,
+              "rate": 2100
+            },
+            "6": {
+              "at_least": 17.5,
+              "less_than": 18.5,
+              "rate": 2600
+            },
+            "7": {
+              "at_least": 16.5,
+              "less_than": 17.5,
+              "rate": 3000
+            },
+            "8": {
+              "at_least": 15.5,
+              "less_than": 16.5,
+              "rate": 3700
+            },
+            "9": {
+              "at_least": 14.5,
+              "less_than": 15.5,
+              "rate": 4500
+            },
+            "10": {
+              "at_least": 13.5,
+              "less_than": 14.5,
+              "rate": 5400
+            },
+            "11": {
+              "at_least": 12.5,
+              "less_than": 13.5,
+              "rate": 6400
+            },
+            "12": {
+              "at_least": 0,
+              "less_than": 12.5,
+              "rate": 7700
+            }
+          },
+          "2026": {
+            "1": {
+              "at_least": 22.5,
+              "less_than": 0,
+              "rate": 0
+            },
+            "2": {
+              "at_least": 21.5,
+              "less_than": 22.5,
+              "rate": 1000
+            },
+            "3": {
+              "at_least": 20.5,
+              "less_than": 21.5,
+              "rate": 1300
+            },
+            "4": {
+              "at_least": 19.5,
+              "less_than": 20.5,
+              "rate": 1700
+            },
+            "5": {
+              "at_least": 18.5,
+              "less_than": 19.5,
+              "rate": 2100
+            },
+            "6": {
+              "at_least": 17.5,
+              "less_than": 18.5,
+              "rate": 2600
+            },
+            "7": {
+              "at_least": 16.5,
+              "less_than": 17.5,
+              "rate": 3000
+            },
+            "8": {
+              "at_least": 15.5,
+              "less_than": 16.5,
+              "rate": 3700
+            },
+            "9": {
+              "at_least": 14.5,
+              "less_than": 15.5,
+              "rate": 4500
+            },
+            "10": {
+              "at_least": 13.5,
+              "less_than": 14.5,
+              "rate": 5400
+            },
+            "11": {
+              "at_least": 12.5,
+              "less_than": 13.5,
+              "rate": 6400
+            },
+            "12": {
+              "at_least": 0,
+              "less_than": 12.5,
+              "rate": 7700
+            }
+          }
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "gg_line_ok",
+        "expr": "True if gg_mpg >= gg_table[gg_line]['at_least'] and (gg_table[gg_line]['less_than'] == 0 or gg_mpg < gg_table[gg_line]['less_than']) else unsupported('the line does not match the fuel economy rating')",
+        "line": "Part I columns (a) and (b): the rating category",
+        "authority": [
+          "f6197-2024",
+          "f6197-2025",
+          "f6197-2026"
+        ]
+      },
+      {
+        "name": "gg_tax",
+        "expr": "gg_table[gg_line]['rate'] * gg_cars if gg_line_ok else 0",
+        "line": "Part I column (e): column (c) times column (d)",
+        "authority": [
+          "f6197-2024",
+          "f6197-2025",
+          "f6197-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "gg_tax"
     ]
   }
 ]
