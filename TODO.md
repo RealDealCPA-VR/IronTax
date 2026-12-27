@@ -421,7 +421,7 @@ Global acceptance rules (apply to every task):
   2024, 2025 and 2026; `"return": "720"` figures IRS Nos. 22, 29, 33, 41, 42, 60, 62, 114, 133 (the PCOR fee at the
   year's two rates) and 140 from their bases, the Part I and II totals with the other abstracts stated, and Part III;
   what is refused or stated is TODO 13.26)
-- [ ] 13.15 The property transactions 13.2 refuses by name: Form 4684 casualties and thefts, related-party installment
+- [x] 13.15 The property transactions 13.2 refuses by name: Form 4684 casualties and thefts, related-party installment
   sales (Form 6252 Part III) and exchanges (Form 8824 Part II), the pledge rule and section 453A interest, multi-asset
   exchanges and other property given up, dispositions of listed property, section 197 intangibles and partly personal
   assets, and the straight-line comparison for mid-quarter or 20-year section 1250 property
@@ -483,7 +483,8 @@ Global acceptance rules (apply to every task):
   (the recapture limited to the greater of the gain recognized plus stock bought or the recapture less the cost of
   section 1250 property bought, recapture over the gain recognized recognized too, the section 1(h)(6) figure the
   same way with all depreciation, and the additional depreciation carried over), for condemnations and casualties.
-  Still open: a gain on property used as an employee (refused and guarded).)
+  Part 21 done 2026-12-27: a casualty gain on property used as an employee is a column (c) gain like any other
+  (only a loss is kept out of the netting). 13.15 is ticked; what it still refuses moves to 13.30.)
 - [ ] 13.16 What 13.3 and 13.4 refuse by name: Schedule E Part I rentals held directly, real estate professionals,
   Form 8582 Part IX (a passive section 1231 amount alongside passive losses), commercial revitalization deductions,
   Form 6198 for amounts other than partnership box 1, Part III, and for S corporation shareholders, partnership
@@ -691,6 +692,11 @@ Global acceptance rules (apply to every task):
   Schedule A (the semimonthly liability record), Schedule C claims and Schedule T (two-party exchange gallons); Form
   6627 Part III (imported chemical substances); the floor stocks tax when one kind of ODC is held below its amount
   beside one that meets it; and Form 8849 claims (Schedules 1-8)
+- [ ] 13.30 What 13.15 still refuses by name: section 453A interest on section 1250 property (the 25% rate on
+  unrecaptured gain) and for 2026 (waits on the December 2026 underpayment rate, 12.19); several section 197
+  intangibles disposed of in one transaction and a loss on one while others from the same transaction are kept
+  (section 197(f)(1)); Form 6252 reduced selling prices, contingent payments and line 25 recapture; and Form 8824
+  exchanges with a section 121 exclusion, an installment note or additional depreciation
 
 ## Phase 14 — State and local
 
@@ -884,6 +890,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Employee property casualty gains, 13.15 part 21; 13.15 closed):** casualty.py; leftovers to 13.30.
+  Gate: 1,342 tests, bench 409/409 (89 source-proven, 320 hand-worked), 167 rules, 766 authorities, 454 snapshots.
 - **2026-12-27 (Section 1250(d)(4) limit, 13.15 part 20):** form4797.section_1250_d4; source usc-26-1250-2023;
   tests and a worked case.
   Gate: 1,342 tests, bench 409/409 (89 source-proven, 320 hand-worked), 167 rules, 766 authorities, 454 snapshots.

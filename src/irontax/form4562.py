@@ -166,7 +166,7 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
     lines = {k: Decimal(0) for k in ("2", "8", "14", "17", "19", "21", "42", "43")}
     if sum(1 for i in items if i["cls"] == "197" and i["disposed"]) > 1:
         raise ValueError("more than one section 197 intangible disposed of this year: the recapture of intangibles sold "
-                         "in one transaction is figured as for a single asset, which is not supported (TODO 13.15)")
+                         "in one transaction is figured as for a single asset, which is not supported (TODO 13.30)")
     rows, sales, personal = [], [], []
     for i in items:
         a, cls, basis = i["a"], i["cls"], i["basis"]
@@ -353,7 +353,7 @@ def _sale_197(i: dict, a: dict, sold: dict, basis: Decimal, this_year: Decimal, 
     if sold["retained_same_transaction"] and price < cost - total:
         raise ValueError(f"{i['what']}: a loss on a section 197 intangible is not recognized while you keep other "
                          "intangibles from the same transaction; their bases increase instead (section 197(f)(1)). "
-                         "This is not figured (TODO 13.15)")
+                         "This is not figured (TODO 13.30)")
     return {"description": a.get("description", ""), "property_type": "1245",
             "date_acquired": str(a.get("acquired", a["placed_in_service"])), "date_sold": str(sold["when"]),
             "gross_sales_price": price, "cost": cost, "depreciation": total,

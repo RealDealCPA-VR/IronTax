@@ -197,7 +197,9 @@ def prepare(sales: list[dict], year: int, other_involuntary_gain: Decimal = Deci
                              "not property_sales")
         for key in ("installment", "like_kind_exchange"):
             if s.get(key):
-                raise ValueError(f"{what}: a {key.replace('_', ' ')} is not supported yet (TODO 13.15)")
+                raise ValueError(f"{what}: a {key.replace('_', ' ')} goes in the case's "
+                                 f"{'installment_sales' if key == 'installment' else 'like_kind_exchanges'} list, "
+                                 "not property_sales")
         try:
             sold = date.fromisoformat(str(s.get("date_sold")))
         except ValueError:

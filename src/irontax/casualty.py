@@ -24,7 +24,7 @@ income ("use": "income_producing") goes on Section B instead: give its own long_
 stolen: line 26 is the basis), and for business property net_investment_income (false when held in a nonpassive trade
 or business: Form 8960 line 5b). Property used in performing services as an employee ("use": "employee") is shown
 but its loss is not deducted or netted (no miscellaneous itemized deductions; Instructions for Form 4684, Section B);
-a gain on it is refused. An event with "ponzi_scheme" (and long_term, no properties) figures Section C for a qualified
+a gain on it is a gain like any other (line 22 to line 29 or 34, column (c), gains includible in income). An event with "ponzi_scheme" (and long_term, no properties) figures Section C for a qualified
 investor following Revenue Procedure 2009-20: {"qualified_investor": true, "initial_investment",
 "subsequent_investments", "income_reported", "withdrawals", "third_party_recovery" (true or false), "actual_recovery",
 "potential_recovery"}; line 51 is an income-producing loss on Section B line 28. Part II nets them: line 31 and 38a go to Form 4797 line 14 (2026: 15), line 39 to
@@ -303,10 +303,8 @@ def _section_b(registry, year, e, p, pw, j, involuntary=Decimal(0)) -> dict:
     row = {"event": str(e["event"]), "description": str(p.get("description", f"Property {chr(65 + j)}")),
            "use": p["use"], "long_term": term, "net_investment_income": nii,
            **{k[3:]: x for k, x in facts.items()}, "line22": line22, "line27": v["cb_line27"], **postponed}
-    if p["use"] == "employee":
-        if v["cb_line22"] > 0:
-            raise ValueError(f"{pw}: a casualty gain on property used as an employee is not figured (TODO 13.15)")
-        row["deductible"] = False   # not deducted or applied in the netting process to offset gains
+    if p["use"] == "employee" and v["cb_line22"] <= 0:
+        row["deductible"] = False   # a loss is not deducted or applied in the netting process to offset gains
         return row
     from . import form4797
     d4 = None
@@ -354,8 +352,8 @@ def _with_section_b(registry, year, out: dict, business: list, given: dict) -> d
         out["authorities"] = _unique_list(out["authorities"] + ["irc-1033-i"])
     if any(x.get("section_1250_d4") for x in business):
         out["authorities"] = _unique_list(out["authorities"] + ["irc-1250-d-4"])
-    out["employee_property"] = [b for b in business if b["use"] == "employee"]
-    business = [b for b in business if b["use"] != "employee"]
+    out["employee_property"] = [b for b in business if b.get("deductible") is False]
+    business = [b for b in business if b.get("deductible") is not False]   # a gain on employee property is netted
     if out["employee_property"]:
         out["authorities"] = _unique_list(out["authorities"] + [f"i4684-{year}-employee"])
     if not business:

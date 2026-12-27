@@ -101,7 +101,7 @@ def prepare(sales: list[dict], year: int) -> dict:
                                  "Report it as a sale (property_sales or transactions), or give no_tax_avoidance true")
         for key in ("reduced_selling_price", "contingent_payments", "line_25_recapture"):
             if s.get(key):
-                raise ValueError(f"{what}: {key.replace('_', ' ')} is not supported (TODO 13.15)")
+                raise ValueError(f"{what}: {key.replace('_', ' ')} is not supported (TODO 13.30)")
         try:
             sold = date.fromisoformat(str(s.get("date_sold")))
         except ValueError:
@@ -133,7 +133,7 @@ def prepare(sales: list[dict], year: int) -> dict:
                 raise ValueError(f"{what}: the interest rules don't apply to {exception.replace('_', '-')} property")
             if s["section_453a_interest"] and kind == "1250":
                 raise ValueError(f"{what}: section 453A interest on section 1250 property (the 25% rate on unrecaptured "
-                                 "gain) is not supported (TODO 13.15)")
+                                 "gain) is not supported (TODO 13.30)")
             if s["section_453a_interest"] and year > 2025:
                 raise ValueError(f"{what}: section 453A interest for {year} needs the December {year} underpayment rate, "
                                  "not yet in the stored Instructions for Form 2210 (TODO 12.19)")

@@ -116,7 +116,7 @@ def prepare(exchanges: list[dict], year: int) -> dict:
                                  "the exchange had been a sale (property_sales or transactions)")
         for key in ("multi_asset", "section_121_exclusion", "installment_note", "additional_depreciation"):
             if x.get(key):
-                raise ValueError(f"{what}: {key.replace('_', ' ')} is not supported (TODO 13.15)")
+                raise ValueError(f"{what}: {key.replace('_', ' ')} is not supported (TODO 13.30)")
         transferred = _date(x.get("date_transferred"), f"{what} date_transferred")
         if transferred.year != year:
             raise ValueError(f"{what}: transferred in {transferred.year}, not {year}")

@@ -75,11 +75,17 @@ def test_employee_property_loss_is_not_deducted_or_netted(kb):
     assert agi(kb, events)[0] == 65000
 
 
-def test_employee_property_gain_is_refused(kb):
+def test_employee_property_gain_is_a_gain(kb):
+    # Form 4684 line 22: a gain goes on line 29 or 34, column (c) (gains includible in income), whatever the use; only
+    # an employee property loss is kept out of the netting. 1,000 gain on the laptop, 400 loss on a rental's fence.
     laptop = {"description": "Laptop", "use": "employee", "basis": 2000, "insurance": 3000}
-    with pytest.raises(ValueError, match="used as an employee"):
-        casualty.prepare({"casualties": [{"event": "Theft", "declared_disaster": False, "long_term": True,
-                                          "properties": [laptop]}]}, 2025, kb.registry)
+    fence = {"description": "Rental fence", "use": "business", "basis": 400, "destroyed": True,
+             "net_investment_income": True}
+    events = [{"event": "Storm", "declared_disaster": False, "long_term": True, "properties": [laptop, fence]}]
+    r = casualty.prepare({"casualties": events}, 2025, kb.registry)
+    assert r["employee_property"] == [] and r["section_b"]["line39"] == 600
+    assert r["form_4797"]["f4797_section_1231"] == 600 and r["form_4797"]["f8960_line5b"] == 0
+    assert agi(kb, events)[0] == 50600
 
 
 # ---- collectibles (TODO 13.15 part 16)
