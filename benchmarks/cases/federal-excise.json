@@ -538,6 +538,32 @@
         "kind": "worked",
         "derivation": "Form 6627 (Rev. January 2024) Part III and its instructions (Rev. December 2024), used for 2025: 'Multiply the number of tons in column (b) by the conversion factor in column (d) by the rate in column (e) for each taxable chemical listed' and, with no conversion factor or IRS-provided rate, 'multiply the appraised entry value in column (d) by the rate (10%) in column (e).' Cumene: 100 tons x conversion factor 0.65 for benzene x $9.74 a ton (Part II line 8, benzene (C6H6)) = $633.10. The second substance: $25,000 entry value x 10% = $2,500. Part III line 4 (IRS No. 17): 633.10 + 2,500 = $3,133.10. Form 720 Part I line 1: $3,133.10; no deposits, so line 10 is $3,133.10."
       }
+    },
+    {
+      "id": "form-6627-floor-stocks-halon-below-its-amount-2026",
+      "category": "complex",
+      "tax_year": 2026,
+      "return": "720",
+      "odc_floor_stocks": [
+        {
+          "odc": "CFC-11",
+          "pounds": 500
+        },
+        {
+          "odc": "Halon-1301",
+          "pounds": 10
+        }
+      ],
+      "expect": {
+        "values": {
+          "ex_line2": 270.0,
+          "ex_line10": 270.0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Instructions for Form 6627 (Rev. January 2026), Part VI: liable for the floor stocks tax with 'At least 400 pounds of ODCs, other than halons or methyl chloroform' (here 500 pounds of CFC-11) or 'At least 50 pounds of halons' (here only 10). 26 CFR 52.4682-4(e)(6) Example 5: a holder liable because one kind meets its amount, with another kind below its own, owes tax on both ('Nevertheless, tax is imposed on both'). 2026 floor stocks tax per pound: CFC-11 $0.45, Halon-1301 $4.50. 500 x $0.45 = $225.00; 10 x $4.50 = $45.00. Part VI line 4 (IRS No. 20): $270.00, the only Part II tax, so Form 720 Part II line 2 is $270.00 and, with no deposits, line 10 is $270.00."
+      }
     }
   ]
 }

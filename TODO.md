@@ -964,6 +964,11 @@ Global acceptance rules (apply to every task):
   substance. Form 720 Part I line 1 now adds IRS No. 17 (ex_imported_substances_tax), which before was stated in
   ex_other_part1. Still open: Schedules A and T, the mixed floor stocks case, Form 7208's special rules, No. 117 for
   2026 and Form 8849 Schedules 3, 5 and 6.
+  Part 8 done 2026-12-28: the mixed floor stocks case. Under 26 CFR 52.4682-4(e)(5) (stored from the April 1, 2024
+  CFR), holding one kind of ODC at its amount makes the holder liable. Example 5 then taxes every ODC held, including
+  a kind below its own amount: "Nevertheless, tax is imposed on both". Part VI line 4 is now figured in that case
+  instead of refused (rule fed.excise.odc_floor_stocks 1.1.0, authority reg-52.4682-4-e). Still open: Schedules A
+  and T, Form 7208's special rules, No. 117 for 2026 and Form 8849 Schedules 3, 5 and 6.
 - [ ] 13.30 What 13.15 still refuses by name: section 453A interest on section 1250 property (the 25% rate on
   unrecaptured gain) and for 2026 (waits on the December 2026 underpayment rate, 12.19); several section 197
   intangibles disposed of in one transaction and a loss on one while others from the same transaction are kept
@@ -1351,6 +1356,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (mixed ODC floor stocks, 13.29 part 8):** every ODC is taxed once one kind meets its amount.
+  Gate: 1,681 tests pass; bench 467/467 (97 source-proven, 370 hand-worked); 183 rules, 954 authorities, 546 snapshots.
 - **2026-12-28 (Form 6627 Part III, 13.29 part 7):** imported chemical substances (IRS No. 17).
   Gate: 1,679 tests pass; bench 466/466 (97 source-proven, 369 hand-worked); 183 rules, 953 authorities, 545 snapshots.
 - **2026-12-28 (Form 8849 Schedules 2 and 8, 13.29 part 6):** registered ultimate vendors and credit card issuers.

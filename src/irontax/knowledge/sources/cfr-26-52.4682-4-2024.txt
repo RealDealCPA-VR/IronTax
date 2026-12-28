@@ -1,0 +1,440 @@
+Internal Revenue Service, Treasury                    § 52.4682–4
+
+the Secretary modify the Table in any                 (b)(1) provides rules for identifying
+of the following respects:                            ODCs held for sale or for use in further
+                                                      manufacture.
+   (i) Adding a product to the Table and
+specifying its Table ODC weight.                         (ii) Held for sale—(A) In general. For
+                                                      purposes of determining whether an
+   (ii) Removing a product from the                   ODC is held for sale, the term sale shall
+Table.                                                have the meaning set forth in § 52.4681–
+                                                      1(c)(6). ODCs held for sale include ODCs
+   (iii) Changing or specifying the Table             that will be sold in connection with the
+ODC weight of a product.                              provision of services or in connection
+                                                      with the sale of a manufactured article
+   (2) Form of request. The Secretary will            and, in such cases, include ODCs that
+consider a request for modification                   will be sold without the statement of a
+that includes the following:                          separate charge for those ODCs.
+
+   (i) The name, address, taxpayer iden-                 (B) ODCs held by a government. An
+tifying number, and principal place of                ODC that is held by a government for
+business of the requester.                            its own use is not held for sale even if
+                                                      the ODC will be transferred between
+   (ii) For each product with respect to              agencies or other subdivisions that
+which a modification is requested:                    have or are required to have different
+                                                      employer identification numbers.
+   (A) The name of the product;
+   (B) The HTS heading or subheading;                    (iii) Held for use in further manufac-
+   (C) The type of modification re-                   ture. Except as otherwise provided in
+quested;                                              paragraph (b)(2)(v) of this section, an
+   (D) The Table ODC weight that                      ODC is held for use in further manufac-
+should be specified for the product if                ture if—
+the request relates to adding a product
+or changing or specifying its Table                      (A) The ODC will be used as a mate-
+ODC weight; and                                       rial (within the meaning of paragraph
+   (E) The data supporting the request.               (b)(1)(iv) of this section) in the manu-
+   (3) Address. The address for submis-               facture of an article; and
+sion of requests under this paragraph
+(g) is: Internal Revenue Service, P.O.                   (B) Such article will be held for sale.
+Box 7604, Ben Franklin Station, Attn:
+CC:CORP:T:R (Imported Products                           (iv) Use as material—(A) In general.
+Table), room 5228, Washington, DC                     Except as provided in paragraph
+20044.                                                (b)(1)(iv)(B) of this section, an ODC will
+   (4) Public inspection and copying. Re-             be used as a material in the manufac-
+quests submitted under this paragraph                 ture of an article if the ODC will be—
+(g) will be available in the Internal
+Revenue Service Freedom of Informa-                      (1) Incorporated into the article; or
+tion Reading Room for public inspec-
+tion and copying.                                        (2) Released into the atmosphere in
+                                                      the process of manufacturing the arti-
+[T.D. 8370, 56 FR 56311, Nov. 4, 1991, as amend-      cle.
+ed by T.D. 8370, 58 FR 14518, Mar. 18, 1993]
+                                                         (B) ODCs used in equipment. For pur-
+§ 52.4682–4 Floor stocks tax.                         poses of the floor stocks tax, an ODC is
+                                                      not used as a material in the manufac-
+   (a) Overview. This section provides                ture of an article if the ODC is (or will
+rules for identifying ozone-depleting                 be) contained in equipment used in
+chemicals (ODCs) that are subject to                  such manufacture and the ODC will be
+the floor stocks tax imposed by section               used for its intended purpose without
+4682(h)(1), determining the person that               being released from such equipment.
+is liable for the tax, and computing the              Thus, ODCs that are (or will be) used as
+amount of the tax. See § 52.4681–1(a)(3)              coolants in a factory’s air-conditioning
+and (c) for general rules and definitions             system are not used as materials in the
+relating to the floor stocks tax.                     manufacture of articles produced in the
+                                                      factory.
+   (b) Identifying rules—(1) ODCs subject
+to floor stocks tax; ODCs held for sale or               (v) Storage containers. The floor
+for use in further manufacture—(i) In                 stocks tax is imposed on an ODC with-
+general. The floor stocks tax is imposed              out regard to the type or size of the
+only on an ODC that is held for sale or               storage container in which the ODC is
+for use in further manufacture on the                 held. Thus, the tax may apply to an
+date the tax is imposed. This paragraph
+
+                                                  41
+§ 52.4682–4                                           26 CFR Ch. I (4–1–24 Edition)
+
+ODC whether it is in a 14-ounce can or                ever, if it contains only an ODC and an
+a 30-pound tank.                                      inert ingredient that does not con-
+                                                      tribute to the accomplishment of the
+   (vi) Examples. The provisions of this              purpose for which the mixture will be
+paragraph (b)(1) may be illustrated by                used.
+the following examples:
+                                                         (2) Exception. In the case of a floor
+   Example 1. A, a manufacturer of air condi-         stocks tax imposed on or after January
+tioners, holds an ODC for use in air condi-           1, 1992, a mixture is not exempt from
+tioners that it will manufacture and sell. A          floor stocks tax under this paragraph
+holds the ODC for use in further manufac-             (b)(2)(i)(B) if it contains only ODCs and
+ture.                                                 one or more stabilizers. For this pur-
+                                                      pose, the term stabilizer means an in-
+   Example 2. B, a manufacturer of electronic         gredient needed to maintain the chem-
+components, holds an ODC for use as a sol-            ical integrity of the ODC.
+vent to clean printed circuits that it will sell
+to computer manufacturers. B holds the ODC               (C) Examples. The provisions of this
+for use in further manufacture.                       paragraph (b)(2)(i) may be illustrated
+                                                      by the following examples:
+   Example 3. C, an automobile dealer, holds
+an ODC for use in charging air conditioners              Example 1. The floor stocks tax is not im-
+installed in automobiles that it sells to re-         posed on the ODCs contained in refrigerants
+tail customers. C does not hold the ODC for           such as R–500 and R–502 because such prod-
+use in further manufacture. C does, however,          ucts are mixtures of ODCs and other chemi-
+hold the ODC for sale, even if the customers          cals that contribute to the accomplishment
+are not separately charged for ODCs used in           of the purpose for which the mixture will be
+the automobile air conditioners.                      used.
+
+   Example 4. D operates an air-conditioning             Example 2. The floor stocks tax is not im-
+repair service and holds an ODC for use in re-        posed on the ODCs contained in automotive
+pairing air conditioners for its customers. D         products used for checking for leaks because
+holds the ODC for sale even if the customers          such products are a mixture of ODCs and
+are not separately charged for ODCs used in           small amounts of dyes and oils that con-
+the repairs.                                          tribute to the accomplishment of the pur-
+                                                      pose for which the mixture will be used.
+   Example 5. E, a grocery-store chain, holds
+an ODC for use in its refrigeration units. E             Example 3. The floor stocks tax is not im-
+does not hold the ODC for sale or for use in          posed on Halon 1301 pressurized with nitro-
+further manufacture.                                  gen. Although nitrogen is an inert ingre-
+                                                      dient, it contributes to the accomplishment
+   Example 6. F, a bank, holds an ODC for use         of the purpose for which the mixture will be
+in its fire extinguishers to protect the com-         used.
+puter system. F does not hold the ODC for
+sale or for use in further manufacture.                  Example 4. On January 1, 1993, the floor
+                                                      stocks tax is imposed on methyl chloroform
+   Example 7. G, a government agency, holds           that is stabilized to prevent hydrolization or
+an ODC for use in the refrigeration equip-            chemical reaction during transportation or
+ment of its various units. The units have             use, unless the stabilized methyl chloroform
+separate employer identification numbers.             has also been mixed with other ingredients
+The ODC is stored in a central warehouse              that contribute to the accomplishment of
+until needed by a unit and then transferred           the purpose for which the mixture will be
+to the unit upon request. G does not hold the         used.
+ODC for sale or for use in further manufac-
+ture.                                                    (ii) Manufactured articles. The floor
+                                                      stocks tax is not imposed on an ODC
+   (2)(i) Mixtures—(A) Tax imposed on                 that is contained in a manufactured ar-
+January 1, 1990. In the case of the floor             ticle in which the ODC will be used for
+stocks tax imposed on January l, 1990,                its intended purpose without being re-
+the tax is not imposed on an ODC that                 leased from such article. For example,
+has been mixed with any other ingredi-                the tax is not imposed on the ODCs
+ents.                                                 contained in the cooling coils of a re-
+                                                      frigerator even if the refrigerator is
+   (B) Taxes imposed after 1990—(1) In                held for sale. However, the tax is im-
+general. In the case of the floor stocks              posed on a can of ODC used to recharge
+tax imposed on January 1 of a calendar                an air conditioning unit because the
+year after 1990, the tax is not imposed               ODC must be expelled from the can in
+on an ODC that has been mixed with                    order to be used. Similarly, beginning
+any other ingredients, but only if it is              in 1991, the tax is imposed on Halons
+established that such ingredients con-
+tribute to the accomplishment of the
+purpose for which the mixture will be
+used. A mixture is not exempt from tax
+under this paragraph (b)(2)(i)(B), how-
+
+                                                  42
+Internal Revenue Service, Treasury             § 52.4682–4
+
+contained in a fire extinguisher held          was sold in a qualifying sale for pur-
+for sale because such ODCs must be ex-         poses of § 52.4682–1(h) if the ODC will be
+pelled from the fire extinguisher in           used as a propellant in a metered-dose
+order to be used.                              inhaler (within the meaning of
+                                               § 52.4682–1(h)).
+   (iii) Recycled ODCs. The floor stocks
+tax is not imposed on ODCs that have              (viii) ODCs used as medical sterilants;
+been reclaimed or recycled. For exam-          1993. The floor stocks tax is not im-
+ple, the tax is not imposed on an ODC          posed in 1993 on any ODC held for use
+that is held for use in further manufac-       as a medical sterilant (as defined in
+ture after being used as a solvent and         § 52.4682–1(g)).
+recycled.
+                                                  (c) Person liable for tax—(1) In general.
+   (iv) ODCs held by the manufacturer or       The person liable for the floor stocks
+importer. The floor stocks tax is not im-      tax on an ODC is the person that holds
+posed on ODCs held by their manufac-           the ODC on a date on which the tax is
+turer or importer.                             imposed. The person who holds the
+                                               ODC is the person who has title to the
+   (v) ODCs used as a feedstock—(A) In         ODC (whether or not delivery to such
+general. The floor stocks tax is not im-       person has been made) as of the first
+posed on any ODC that was sold in a            moment of such date. The person who
+qualifying sale for use as a feedstock         has title at such time is determined
+(as defined in § 52.4682–1(c)).                under applicable local law.
+
+   (B) Post-1989 ODCs sold before January         (2) Special rule. Each business unit
+1, 1990; post-1990 ODCs sold before Janu-      that has, or is required to have, its own
+ary 1, 1991. A post-1989 ODC that was          employer identification number is
+sold by its manufacturer or importer           treated as a separate person for pur-
+before January 1, 1990, or a post-1990         poses of the floor stocks tax. For exam-
+ODC that was sold by its manufacturer          ple, a chain of automotive parts stores
+or importer before January 1, 1991,            that has one employer identification
+shall be treated, for purposes of this         number is one person for purposes of
+paragraph (b)(2)(v), as an ODC that was        the floor stocks tax, and a parent cor-
+sold in a qualifying sale for purposes of      poration and subsidiary corporation
+§ 52.4682–1(c) if the ODC will be used as      that each have a different employer
+a feedstock (within the meaning of             identification number are two persons
+§ 52.4682–2(c)(3)).                            for purposes of the floor stocks tax.
+
+   (vi) ODCs to be exported—(A) In gen-           (d) Computation of tax; tentative tax
+eral. The floor stocks tax is not im-          amount—(1) In general—(i) Generally ap-
+posed on any ODC that was sold in a            plicable rules. This paragraph (d) pro-
+qualifying sale for export (as defined in      vides rules for determining the ten-
+§ 52.4682–5(d)(1)).                            tative tax amount and the amount of
+                                               the floor stocks tax. Section 52.4681–
+   (B) ODCs sold before January 1, 1993.       1(a)(3) provides that the amount of the
+An ODC that was sold by its manufac-           floor stocks tax on an ODC is deter-
+turer or importer before January 1,            mined by reference to a tentative tax
+1993, is treated, for purposes of this         amount. The tentative tax amount is
+paragraph (b)(2)(vi), as an ODC that           the amount of tax that would be im-
+was sold in a qualifying sale for export       posed on the ODC under section
+for purposes of § 52.4682–5(d)(1) if the       4681(a)(1) if a sale of the ODC by the
+ODC will be exported.                          manufacturer or importer had occurred
+                                               on the date the floor stocks tax is im-
+   (vii) ODCs used as propellants in me-       posed. The amount of the floor stocks
+tered-dose inhalers; years after 1992—(A)      tax imposed on the ODCs contained in
+In general. The floor stocks tax is not        a nonexempt mixture is computed on
+imposed on January 1 of calendar years         the basis of the weight of the ODCs in
+after 1992 on any ODC that was sold in         that mixture.
+a qualifying sale for use as a propellant
+in a metered-dose inhaler (as defined in          (ii) Floor stocks tax imposed on post-
+§ 52.4682–1(h)).                               1989 ODCs on January 1, 1990. The floor
+                                               stocks tax imposed on post-1989 ODCs
+   (B) ODCs sold before January 1, 1993.       (as defined in § 52.4681–1(c)(9)) on Janu-
+An ODC that was sold by its manufac-           ary 1, 1990, is equal to the tentative tax
+turer or importer before January 1,
+1993, is treated, for purposes of this
+paragraph (b)(2)(vii), as an ODC that
+
+                                           43
+§ 52.4682–4                                         26 CFR Ch. I (4–1–24 Edition)
+
+amount. See paragraph (d)(2) of this                before January 1, 1990, or a post-1990
+section for rules relating to the floor             ODC that was sold by its manufacturer
+stocks tax imposed on ODCs used in                  or importer before January 1, 1991,
+the manufacture of rigid foam insula-               shall be treated, for purposes of para-
+tion. See paragraph (d)(3) of this sec-             graphs (d)(2) and (e) of this section, as
+tion for rules relating to the floor                an ODC that was sold in a qualifying
+stocks tax imposed on Halons.                       sale for purposes of § 52.4682–1(d) if the
+                                                    ODC wi11 be used in the manufacture of
+   (iii) Floor stocks tax imposed on post-          rigid foam insulation (within the
+1990 ODCs on January 1, 1991. The floor             meaning of §§ 52.4682–1(d) (3) and (4)).
+stocks tax imposed on post-1990 ODCs
+(as defined in § 52.4681–1(c)(9)) on Janu-             (3) Halons; 1990, 1991, 1992, and 1993. In
+ary 1, 1991, is equal to the tentative tax          the case of Halon-1211, Halon-1301, or
+amount.                                             Halon-2402 (Halons), the tentative tax
+                                                    amount is determined under section
+   (iv) Other floor stocks taxes—(A) In             4682(g) for purposes of computing the
+general. The following rules apply for              floor stocks tax imposed on Halons on
+floor stocks taxes imposed on post-1989             January 1, 1990, 1991, 1992, or 1993. For
+ODCs after January 1, 1990, and on                  purposes of computing the floor stocks
+post-1990 ODCs after January 1, 1991:               tax imposed on Halons on January 1,
+                                                    1990, the tentative tax amount is zero.
+   (1) The tentative tax amount is de-              The floor stocks tax is not imposed on
+termined, except as provided in para-               Halons in 1992 and 1993.
+graph (d)(2), (3), or (4) of this section,
+by reference to the rate of tax pre-                   (4) Methyl chloroform; 1993. In the case
+scribed in section 4681(b)(1)(B) and the            of methyl chloroform, the tentative
+ozone-depletion factors prescribed in               tax amount is determined under sec-
+section 4682(b).                                    tion 4682(g)(5) for purposes of com-
+                                                    puting the floor stocks tax imposed on
+   (2) The amount of the floor stocks               January 1, 1993.
+tax on an ODC is equal to the amount
+by which the tentative tax amount ex-                  (e) De minimis exception—(1) 1990 and
+ceeds the amount of taxes previously                1992. In the case of the floor stocks tax
+imposed on the ODC.                                 imposed on January 1, 1990 or 1992, a
+                                                    person is liable for the tax only if, on
+   (B) Example. The application of this             the date the tax is imposed, the person
+paragraph (d)(1)(iv) may be illustrated             holds at least 400 pounds of post-1989
+by the following example:                           ODCs that are not described in para-
+                                                    graph (d) (2) or (3) of this section and
+   Example. The floor stocks tax imposed on         are otherwise subject to tax.
+one pound of CFC–12 held for sale on January
+1, 1992, is $0.30 (the amount by which $1.67,          (2) 1991. In the case of the floor
+the tentative tax, exceeds $1.37, the tax pre-      stocks tax imposed on January 1, 1991,
+viously imposed on CFC–12).                         a person is liable for the tax only if, on
+                                                    such date, the person holds at least 400
+   (2) ODCs used in the manufacture of              pounds of ODCs subject to the 1991
+rigid foam insulation; 1990, 1991, 1992, and        floor stocks tax. For this purpose,
+1993—(i) In general. In the case of an              ODCs subject to the 1991 floor stocks
+ODC that was sold in a qualifying sale              tax are—
+for purposes of § 52.4682–1(d) (relating to
+use in the manufacture of rigid foam                   (i) Post-1990 ODCs that are subject to
+insulation) the tentative tax amount is             tax; and
+determined under section 4682(g) for
+purposes of computing the floor stocks                 (ii) Post-1989 ODCs that are described
+tax imposed on the ODC on January 1,                in paragraph (d) (2) or (3) of this sec-
+1990, 1991, 1992 or 1993. For purposes of           tion and are otherwise subject to tax.
+computing the floor stocks tax imposed
+on the ODC on January 1, 1990, the ten-                (3) 1993. In the case of the floor
+tative tax amount is zero. The floor                stocks tax imposed on January 1, 1993,
+stocks tax is not imposed on ODCs for               a person is liable for the tax only if, on
+use in the manufacture of rigid foam                such date, the person holds at least 400
+insulation in 1992 and 1993.                        pounds of ODCs that are not described
+                                                    in paragraph (d) (2) or (3) of this sec-
+   (ii) Post-1989 ODCs sold before January          tion and are otherwise subject to tax.
+1, 1990; post-1990 ODCs sold before Janu-
+ary 1, 1991. A post-1989 ODC that was                  (4) 1994. In the case of the floor
+sold by its manufacturer or importer                stocks tax imposed on January 1, 1994,
+
+                                                44
+Internal Revenue Service, Treasury                      § 52.4682–4
+
+a person is liable for the tax only if, on              in paragraph (d) (2) or (3) of this section.
+such date, the person holds—                            Under paragraph (e)(1) of this section, post-
+                                                        1990 ODCs and ODCs that will be used in the
+   (i) At least 400 pounds of ODCs that                 manufacture of rigid foam insulation are dis-
+are not described in paragraph (d)(2) or                regarded in determining whether the de mini-
+(d)(3) of this section and are otherwise                mis exception is applicable in 1990. Thus, C
+subject to tax;                                         holds only 200 pounds of ODCs that are taken
+                                                        into account under paragraph (e)(1) of this
+   (ii) At least 200 pounds of ODCs that                section and is not liable for the floor stocks
+are described in paragraph (d)(2) of this               tax imposed on January 1, 1990.
+section and are otherwise subject to
+tax; or                                                    Example 4. (a) The facts are the same as in
+                                                        Example 3, except that the ODCs are held on
+   (iii) At least 20 pounds of ODCs that                January 1, 1991. Under paragraph (e)(2) of
+are described in paragraph (d)(3) of this               this section, the 200 pounds of post-1990 ODCs
+section and are otherwise subject to                    and the 300 pounds of post-1989 ODCs that
+tax.                                                    will be used in the manufacture of rigid foam
+                                                        insulation are taken into account in deter-
+   (5) Calendar years after 1994. In the                mining whether the de minimis exception is
+case of the floor stocks tax imposed on                 applicable in 1991. Under paragraph (b)(2) of
+January 1 of 1995 and each following                    this section, the remaining 200 pounds of
+calendar year, a person is liable for the               post-1989 ODCs are not taken into account
+tax only if, on such date, the person                   because the base tax amount applicable to
+holds—                                                  post-1989 ODCs does not increase in 1991.
+                                                        Thus, C holds 500 pounds of ODCs that are
+   (i) At least 400 pounds of ODCs that                 taken into account under paragraph (e)(2) of
+are not described in paragraph (d)(3) or                this section and is liable for the floor stocks
+(d)(4) of this section and are otherwise                tax imposed on January 1, 1991.
+subject to tax;
+                                                           (b) The amount of the floor stocks tax im-
+   (ii) At least 50 pounds of ODCs that                 posed on the 200 pounds of post-1990 ODCs
+are described in paragraph (d)(3) of this               and the 300 pounds of post-1989 ODCs that
+section and are otherwise subject to                    will be used in the manufacture of rigid foam
+tax; or                                                 insulation is equal to the tentative tax
+                                                        amount because those ODCs were not pre-
+   (iii) At least 1000 pounds of ODCs                   viously subject to tax.
+that are described in paragraph (d)(4) of
+this section and are otherwise subject                     Example 5. (a) On January 1, 1994, D holds
+to tax.                                                 for sale 300 pounds of CFC–113 (an ODC not
+                                                        described in paragraph (d)(2) or (d)(3) of this
+   (6) Examples. The rules of this para-                section) and 25 pounds of Halon-1301 (an ODC
+graph (e) may be illustrated by the fol-                described in paragraph (d)(3) of this section).
+lowing examples:                                        D is liable for the floor stocks tax imposed
+                                                        on January 1, 1994, because 25 pounds of
+   Example 1. On January 1, 1990, A holds for           Halon-1301 exceeds the de minimis amount
+sale 300 pounds of CFC–12 (a post-1989 ODC              specified in paragraph (e)(4)(iii) of this sec-
+not described in paragraph (d)(2) or (d)(3) of          tion. The 300 pounds of CFC–113 is less than
+this section)) and 500 pounds of R–500 (a mix-          the amount specified in paragraph (e)(4)(i) of
+ture). A does not hold at least 400 pounds of           this section. Nevertheless, tax is imposed on
+ODCs that are taken into account under                  both the 25 pounds of Halon-1301 and the 300
+paragraph (e)(1) of this section and, under             pounds of CFC–113.
+paragraph (b)(2)(i) of this section, mixtures
+are not subject to the floor stocks tax. Thus,             (b) The amount of the floor stocks tax is
+A is not liable for the floor stocks tax im-            determined separately for the 300 pounds of
+posed on January 1, 1990.                               CFC–113 and the 25 pounds of Halon-1301 and
+                                                        is equal to the difference between the ten-
+   Example 2. On January 1, 1990, B holds for           tative tax amount and the amount of tax
+sale 250 pounds of CFC–12 and 250 pounds of             previously imposed on those ODCs. For
+CFC–113 (post-1989 ODCs not described in                Halon-1301, for example, the tax is deter-
+paragraph (d) (2) or (3) of this section). B            mined as follows. The tentative tax amount
+holds 500 pounds of ODCs that are taken into            is $1,087.50 ($4.35 (the base tax amount in
+account under paragraph (e)(1) of this sec-             1994) × 10 (the ozone-depletion factor for
+tion. Thus, B is liable for the floor stocks tax        Halon-1301) × 25 (the number of pounds held)).
+imposed on January 1, 1990, because B holds             The tax previously imposed on the Halon-
+at least 400 pounds of ODCs for sale.                   1301 is $6.28 ($3.35 (the base tax amount in
+                                                        1993) × 10 (the ozone-depletion factor for
+   Example 3. On January 1, 1990, C holds 200           Halon-1301) × 0.75 percent (the applicable per-
+pounds of post-1990 ODCs and 500 pounds of              centage determined under section
+post-1989 ODCs for use in further manufac-              4682(g)(2)(A)) × 25 (the number of pounds
+ture. C will use 300 pounds of the post-1989            held)). Thus, the floor stocks tax imposed on
+ODCs in the manufacture of rigid foam insu-             the 25 pounds of Halon-1301 in 1994 is
+lation (as defined in § 52.4682–1(d) (3) and (4)).
+The remainder of the ODCs are not described
+
+                                                    45
+§ 52.4682–5                                           26 CFR Ch. I (4–1–24 Edition)
+
+$1,081.22, the difference between $1,087.50 (the      ture). As required by paragraph (f)(1) of this
+tentative tax amount) and $6.28 (the tax pre-         section, A must prepare an inventory of the
+viously imposed).                                     CFC–12 A holds for sale on that date even
+                                                      though, under paragraph (e)(1) of this sec-
+   (f) Inventory—(1) In general. If, on the           tion, the 300 pounds of CFC–12 is not taken
+date on which the floor stocks tax is                 into account because it is de minimis. How-
+imposed, a person holds ODCs for sale                 ever, as provided in paragraph (f)(2) of this
+or for use in further manufacture and                 section, A is not required to inventory the
+the ODCs were not manufactured or                     R–500 because, under paragraph (b)(2) of this
+imported by such person, the following                section, mixtures are not subject to the floor
+rules apply:                                          stocks tax.
+
+   (i) The person shall prepare an inven-                Example 2. On January 1, 1991, B holds for
+tory of all such ODCs that the person                 sale 1,000 pounds of CFC–12 (a post-1989 ODC
+holds on the date on which the tax is                 not described in paragraph (d)(2) or (d)(3) of
+imposed.                                              this section). As provided under paragraph
+                                                      (f)(2) of this section, B is not required to pre-
+   (ii) The inventory shall be taken as               pare an inventory because CFC–12 is not sub-
+of the first moment of the date on                    ject to the floor stocks tax in 1991.
+which the tax is imposed, but work-
+back or work-forward inventories will                    (g) Time for paying tax. The floor
+be acceptable if supported by adequate                stocks tax imposed under section
+commercial records of receipt, use, and               4682(h) shall be paid without assess-
+disposition of ODCs held for sale or for              ment or notice. In the case of the floor
+use in further manufacture.                           stocks tax imposed on January 1, 1990,
+                                                      the tax shall be paid by April 1, 1990. In
+   (iii) The person must maintain                     the case of floor stocks taxes imposed
+records of the inventory and make such                after January 1, 1990, the tax shall be
+records available for inspection and                  paid by June 30 of the year in which
+copying by internal revenue agents and                the tax is imposed.
+officers. Records of the inventory are
+not to be filed with the Internal Rev-                [T.D. 8370, 56 FR 56317, Nov. 4, 1991, as amend-
+enue Service.                                         ed by T.D. 8622, 60 FR 52852, Oct. 11, 1995]
+
+   (2) Circumstances in which an inven-               § 52.4682–5 Exports.
+tory is not required. The inventory re-
+quirement of paragraph (f)(1) of this                    (a) Overview. This section provides
+section does not apply to any person                  rules relating to the tax imposed under
+holding, on a date on which floor                     section 4681 on ozone-depleting chemi-
+stocks tax is imposed, only ODCs that                 cals (ODCs) that are exported. In gen-
+are not subject to tax by reason of a                 eral, tax is not imposed on ODCs that a
+statutory exemption (e.g., use as a                   manufacturer or importer sells for ex-
+feedstock) or regulatory exclusion                    port, or for resale by the purchaser to
+other than the de minimis exception                   a second purchaser for export, if the
+provided by paragraph (e) of this sec-                procedural requirements set forth in
+tion (e.g., mixtures). In addition, any               paragraph (d) of this section are met.
+person that holds ODCs subject to the                 The tax benefit of this exemption is
+floor stocks tax and also holds ODCs                  limited, however, to the manufactur-
+that are nontaxable under the provi-                  er’s or importer’s exemption amount.
+sions of paragraph (b)(2) of this section,            Thus, if the tax that would otherwise
+is not required to inventory the non-                 be imposed under section 4681 on ODCs
+taxable ODCs. However, any person                     that a manufacturer or importer sells
+that holds any ODCs that either are                   for export exceeds this exemption
+subject to the floor stocks tax or would              amount, a tax equal to the excess is
+be subject to the floor stocks tax but                imposed on the ODCs. The exemption
+for the de minimis exception must in-                 amount, which is determined sepa-
+ventory those ODCs.                                   rately for post-1989 ODCs and post–1990
+                                                      ODCs, is calculated for each calendar
+   (3) Examples. The rules of this para-              year in accordance with the rules of
+graph (f) may be illustrated by the fol-              paragraph (c) of this section. This sec-
+lowing examples:                                      tion also provides rules under which a
+                                                      tax imposed under section 4681 on ex-
+   Example 1. On January 1, 1990, A holds for         ported ODCs may be credited or re-
+sale 300 pounds of CFC–12 (a post-1989 ODC            funded, subject to the same limit on
+not described in paragraph (d)(2) or (d)(3) of
+this section) and 500 pounds of R–500 (a mix-
+
+                                                  46
+

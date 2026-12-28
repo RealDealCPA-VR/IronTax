@@ -81,9 +81,15 @@ def test_floor_stocks_amounts(stocks, tax):
     assert value(wp, "ex_line2") == Decimal(tax)
 
 
-def test_floor_stocks_with_one_kind_below_its_amount_is_refused():
-    with pytest.raises(ValueError, match="below its floor stocks amount"):
-        excise(year=2026, lists={"odc_floor_stocks": [{"odc": "CFC-11", "pounds": 500}, {"odc": "Halon-1301", "pounds": 10}]})
+@pytest.mark.parametrize("stocks, tax", [
+    # 26 CFR 52.4682-4(e)(5) and Example 5: one kind meeting its amount makes every kind held taxable.
+    # 2026: CFC-11 $0.45, CFC-113 $0.36, Halon-1301 $4.50 a pound.
+    ([{"odc": "CFC-11", "pounds": 500}, {"odc": "Halon-1301", "pounds": 10}], "270.00"),     # 225 + 45
+    ([{"odc": "CFC-113", "pounds": 300}, {"odc": "Halon-1301", "pounds": 60}], "378.00"),    # 108 + 270
+    ([{"odc": "CFC-113", "pounds": 300}, {"odc": "Halon-1301", "pounds": 40}], "0"),         # neither amount met
+])
+def test_floor_stocks_with_one_kind_below_its_amount(stocks, tax):
+    assert value(excise(year=2026, lists={"odc_floor_stocks": stocks}), "ex_line2") == Decimal(tax)
 
 
 @pytest.mark.parametrize("kind, bad, msg", [

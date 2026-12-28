@@ -6628,5 +6628,17 @@
   "text_sha256": "45773c735ac4af15fc1c476d291b3785446763fc25091f66b83654a95c482187",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "IRS"
+ },
+ {
+  "id": "cfr-26-52.4682-4-2024",
+  "title": "26 CFR 52.4682-4, Floor stocks tax (April 1, 2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol19/pdf/CFR-2024-title26-vol19-sec52-4682-4.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "1e489443b6475a8de4ac09ac358e181447ac40e76f88286a2a6266f0cdcff836",
+  "original_bytes": 168631,
+  "file": "cfr-26-52.4682-4-2024.txt",
+  "text_sha256": "6a6e22bbf45331562a0fef6830bcb02a5b8fa642f0f8040bcccdf218f2a7b5c9",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

@@ -537,7 +537,7 @@
       "returns": "Forms 720, 2290 and 8849",
       "out_of_scope": [
         {
-          "form": "Form 720 IRS No. 117 for 2026 (the rate used to figure the credit), Form 7208 for an applicable specified affiliate or stock of an applicable foreign corporation or covered surrogate foreign corporation, Schedule A (the semimonthly liability record), Schedule C claims on the lines whose printed rate is marked to see the instructions and on lines 12-14 (stated), Schedule T (two-party exchange gallons), floor stocks of more than one kind of ODC when one is held below its amount, and Form 8849 Schedules 3, 5 and 6",
+          "form": "Form 720 IRS No. 117 for 2026 (the rate used to figure the credit), Form 7208 for an applicable specified affiliate or stock of an applicable foreign corporation or covered surrogate foreign corporation, Schedule A (the semimonthly liability record), Schedule C claims on the lines whose printed rate is marked to see the instructions and on lines 12-14 (stated), Schedule T (two-party exchange gallons), and Form 8849 Schedules 3, 5 and 6",
           "todo": "13.29"
         }
       ],
