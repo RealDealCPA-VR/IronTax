@@ -488,10 +488,11 @@
       "returns": "Forms 706 and 709",
       "computed": [
         {
-          "form": "Form 709 gift tax: the annual exclusion by donee (including a spouse who is not a U.S. citizen), gift splitting, gifts to a spouse and to charity, the section 529(c)(2)(B) 5-year election for qualified tuition program contributions (Schedule A line B), the tax and applicable credit with prior gifts and DSUE",
+          "form": "Form 709 gift tax: the annual exclusion by donee (including a spouse who is not a U.S. citizen), gift splitting, gifts to a spouse and to charity, the section 529(c)(2)(B) 5-year election for qualified tuition program contributions (Schedule A line B), the tax and applicable credit with prior gifts and DSUE, and the GST tax on outright direct skips (Schedule D with the annual exclusion allocated gift by gift and the GST exemption allocated as stated, by election out or automatically under section 2632(b))",
           "rules": [
             "fed.gift.donee",
-            "fed.gift.form_709"
+            "fed.gift.form_709",
+            "fed.gift.gst_direct_skip"
           ]
         },
         {
@@ -503,7 +504,7 @@
       ],
       "guarded": [
         {
-          "form": "Generation-skipping transfers, QTIP and QDOT elections, section 529 5-year elections, special-use valuation and nonresident donors and decedents",
+          "form": "Generation-skipping transfers other than outright direct skips on Form 709 (indirect skips, direct skips to trusts, ETIP transfers, Form 706 Schedule R), QTIP and QDOT elections, special-use valuation and nonresident donors and decedents",
           "guards": [
             "fed.gift.guard.other",
             "fed.estate.guard.other"
@@ -512,7 +513,7 @@
       ],
       "out_of_scope": [
         {
-          "form": "Form 709 Schedule D and Form 706 Schedule R (GST tax), QTIP and QDOT elections, sections 2701-2702 and 2032A valuations, Form 706-NA, the Schedule B column (c) and Form 706 line 7 worksheets (stated), and the schedules behind each Form 706 total",
+          "form": "Form 709 Schedule D beyond outright direct skips and Form 706 Schedule R (GST tax), QTIP and QDOT elections, sections 2701-2702 and 2032A valuations, Form 706-NA, the Schedule B column (c) and Form 706 line 7 worksheets (stated), and the schedules behind each Form 706 total",
           "todo": "13.23"
         }
       ]

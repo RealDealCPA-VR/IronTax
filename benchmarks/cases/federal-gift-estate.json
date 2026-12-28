@@ -162,6 +162,33 @@
         "kind": "worked",
         "derivation": "Form 706 (Rev. August 2025), decedent dying in 2025 with a surviving spouse: gross estate 3,000,000 + 2,000,000 = 5,000,000; marital deduction 2,000,000; taxable estate 3,000,000; plus adjusted taxable gifts 1,000,000 = 4,000,000; tentative tax 345,800 + 40% x 3,000,000 = 1,545,800; applicable exclusion 13,990,000, credit 5,541,800; no tax. Part VI Section C: line 1 13,990,000, line 2 0, line 3 13,990,000, lines 4-5 0, line 6 13,990,000, line 7 (Part II line 5) 4,000,000, line 8 9,990,000, line 9 13,990,000; DSUE portable = smaller = 9,990,000."
       }
+    },
+    {
+      "id": "gift-709-direct-skip-gst-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "return": "709",
+      "gifts": [
+        {
+          "donee": "Grandchild",
+          "value": 20000000,
+          "direct_skip": true,
+          "date": "2025-06-02"
+        }
+      ],
+      "gst_exemption_used": 0,
+      "expect": {
+        "values": {
+          "gift_line1": 22378720,
+          "gift_line4": 8897288,
+          "gift_line7": 5541800,
+          "gift_line17": 5753208
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 709 (2025) Schedule D and its instructions; IRC 2632(b)(1). A 20,000,000 gift outright to a grandchild (a direct skip), no GST exemption used before. Part 1: nontaxable portion 19,000 (the annual exclusion), net transfer 19,981,000. Part 2 line 1: the 2025 GST exemption 13,990,000, all allocated automatically (the direct skip is more). Part 3: column (d) 13,990,000 / 19,981,000 = 0.700 (three places); inclusion ratio 0.300; applicable rate 0.300 x 40% = 0.12; GST tax 19,981,000 x 0.12 = 2,397,720. Schedule A Part 4 line 10 adds it: line 11 (Part II line 1) 22,378,720. Table for Computing Gift Tax: 345,800 + 40% x 21,378,720 = 8,897,288 (line 4). Line 7: 5,541,800. Gift tax 8,897,288 - 5,541,800 = 3,355,488, plus the GST tax on line 16: line 17 5,753,208."
+      }
     }
   ]
 }

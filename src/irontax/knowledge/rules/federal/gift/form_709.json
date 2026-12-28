@@ -556,7 +556,7 @@
   },
   {
     "id": "fed.gift.guard.other",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -574,16 +574,142 @@
       "gift_other_situation": {
         "type": "bool",
         "default": false,
-        "assumption": "A U.S. citizen or resident donor with no generation-skipping transfers, QTIP elections or sections 2701-2702 valuations (a section 529 5-year election is figured from the gifts list)",
-        "description": "Any of: generation-skipping transfers (Schedule A Part 2 or 3, Schedule D), a nonresident donor who is not a U.S. citizen, terminable interests given to a spouse (QTIP elections), the 5-year election for contributions to a qualified tuition program, or valuation under sections 2701 or 2702"
+        "assumption": "A U.S. citizen or resident donor with no generation-skipping transfers other than outright direct skips listed in the gifts (figured on Schedule D), no QTIP elections and no sections 2701-2702 valuations",
+        "description": "Any of: generation-skipping transfers other than outright direct skips given in the case's gifts (Schedule A Part 3 indirect skips and other transfers in trust, direct skips to trusts, transfers subject to an ETIP, Schedule D Part 2 line 5 or 6 allocations), a nonresident donor who is not a U.S. citizen, terminable interests given to a spouse (QTIP elections), or valuation under sections 2701 or 2702"
       }
     },
     "condition": "gift_other_situation",
-    "provision": "Form 709 Schedule D (GST), Schedule A Parts 2-3, QTIP elections, nonresident donors",
-    "message": "Generation-skipping transfers, QTIP elections, nonresident donors and sections 2701-2702 valuations are not figured.",
+    "provision": "Form 709 Schedule D (GST) beyond outright direct skips, Schedule A Part 3, QTIP elections, nonresident donors",
+    "message": "Generation-skipping transfers other than outright direct skips, QTIP elections, nonresident donors and sections 2701-2702 valuations are not figured.",
     "todo": "13.23",
     "affects": [
       "gift_line17"
+    ]
+  },
+  {
+    "id": "fed.gift.gst_direct_skip",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Generation-skipping transfer tax on one direct skip (Form 709 Schedule D Part 3)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f709-2024-schd",
+      "f709-2025-schd",
+      "f709-2026-schd",
+      "i709-2024-gst",
+      "i709-2025-gst",
+      "i709-2026-gst"
+    ],
+    "forms": [
+      "Form 709 Schedule D Parts 1-3"
+    ],
+    "notes": "A case's gifts marked direct_skip are listed on Schedule D Part 1 (irontax.gifts), each with its nontaxable portion (the donee's annual exclusion, allocated gift by gift in date order) and net transfer, and the GST exemption allocated in Part 3: as stated, none with the section 2632(b)(3) election out, otherwise the unused exemption allocated automatically to make the inclusion ratio zero (IRC 2632(b)(1)), in date order. This rule runs once per gift.",
+    "params": {
+      "gst_exemption": {
+        "authority": [
+          "f709-2024-schd",
+          "f709-2025-schd",
+          "f709-2026-schd",
+          "i709-2024-gst",
+          "i709-2025-gst",
+          "i709-2026-gst"
+        ],
+        "by_year": {
+          "2024": 13610000,
+          "2025": 13990000,
+          "2026": 15000000
+        }
+      },
+      "gst_max_rate": {
+        "authority": [
+          "f709-2024-schd",
+          "f709-2025-schd",
+          "f709-2026-schd",
+          "i709-2024-gst",
+          "i709-2025-gst",
+          "i709-2026-gst"
+        ],
+        "by_year": {
+          "2024": 0.40,
+          "2025": 0.40,
+          "2026": 0.40
+        }
+      }
+    },
+    "inputs": {
+      "gst_net_transfer": {
+        "type": "money",
+        "description": "Schedule D Part 3 column (b): the net transfer (Part 1 column (e))"
+      },
+      "gst_exemption_allocated": {
+        "type": "money",
+        "description": "Schedule D Part 3 column (c): the GST exemption allocated to the transfer"
+      }
+    },
+    "steps": [
+      {
+        "name": "gst_col_d",
+        "expr": "0 if gst_net_transfer <= 0 else round_to(gst_exemption_allocated / gst_net_transfer, 3)",
+        "line": "Schedule D Part 3 column (d): column (c) divided by column (b), to three decimal places",
+        "authority": [
+          "f709-2024-schd",
+          "f709-2025-schd",
+          "f709-2026-schd",
+          "i709-2024-gst",
+          "i709-2025-gst",
+          "i709-2026-gst"
+        ]
+      },
+      {
+        "name": "gst_inclusion_ratio",
+        "expr": "1 - gst_col_d",
+        "line": "Schedule D Part 3 column (e): the inclusion ratio (1.000 less column (d))",
+        "authority": [
+          "f709-2024-schd",
+          "f709-2025-schd",
+          "f709-2026-schd",
+          "i709-2024-gst",
+          "i709-2025-gst",
+          "i709-2026-gst"
+        ]
+      },
+      {
+        "name": "gst_applicable_rate",
+        "expr": "gst_inclusion_ratio * gst_max_rate",
+        "line": "Schedule D Part 3 column (f): the inclusion ratio times 40%",
+        "authority": [
+          "f709-2024-schd",
+          "f709-2025-schd",
+          "f709-2026-schd",
+          "i709-2024-gst",
+          "i709-2025-gst",
+          "i709-2026-gst"
+        ]
+      },
+      {
+        "name": "gst_tax",
+        "expr": "round_cents(gst_net_transfer * gst_applicable_rate)",
+        "line": "Schedule D Part 3 column (g): the net transfer times the applicable rate",
+        "authority": [
+          "f709-2024-schd",
+          "f709-2025-schd",
+          "f709-2026-schd",
+          "i709-2024-gst",
+          "i709-2025-gst",
+          "i709-2026-gst"
+        ]
+      }
+    ],
+    "outputs": [
+      "gst_col_d",
+      "gst_inclusion_ratio",
+      "gst_applicable_rate",
+      "gst_tax"
     ]
   }
 ]

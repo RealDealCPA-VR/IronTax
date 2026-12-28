@@ -162,3 +162,54 @@ def test_gift_tax_needs_the_line_7_worksheet_only_with_gifts():
     wp = estate(2025, estate_sch_b=1000000, estate_adjusted_taxable_gifts=100000)
     assert "estate_gift_tax_payable" in wp.calculation["missing_facts"]
     assert not re.search("estate_gift_tax_payable", " ".join(estate(2025, estate_sch_b=1).calculation["missing_facts"]))
+
+
+# TODO 13.23 part 2: the GST tax on outright direct skips (Form 709 Schedule D), hand-worked for 2025.
+def test_direct_skip_with_the_exemption_allocated_automatically():
+    # 2,000,000 to a grandchild; 13,000,000 of the 13,990,000 exemption used before, so 990,000 is available.
+    # Net transfer 2,000,000 - 19,000 = 1,981,000; 990,000 allocated automatically (IRC 2632(b)(1)); column (d)
+    # 990,000 / 1,981,000 = 0.500 (three places); inclusion ratio 0.500; rate 0.200; GST tax 396,200.
+    wp = gift(gifts=[{"donee": "Grandchild", "value": 2000000, "direct_skip": True, "date": "2025-03-01"}],
+              gst_exemption_used=13000000)
+    d = wp.gift_schedule["schedule_d"]
+    item = d["items"][0]
+    assert (item["net_transfer"], item["exemption"], item["col_d"], item["tax"]) == (1981000, 990000, Decimal("0.5"), 396200)
+    assert d["part2"]["line8"] == 0 and d["automatic"]
+    # Schedule A line 11 = 1,981,000 + 396,200; Part II line 16-17: the GST tax (the gift tax is under the credit).
+    assert value(wp, "gift_line1") == 2377200 and value(wp, "gift_line17") == 396200
+    assert "irc-2632-b-1" in wp.gift_schedule["authorities"] and "Schedule D" in wp.to_markdown()
+
+
+def test_split_direct_skips_in_date_order_with_an_election_out():
+    # The spouse's February gift (the donor's half: 30,000) comes first and takes the 19,000 exclusion: net 11,000,
+    # with the 5,000 of exemption left: 5,000 / 11,000 = 0.455, inclusion 0.545, rate 0.218, tax 2,398. The donor's
+    # May gift (half of 100,000) has no exclusion left and elects out: inclusion 1, tax 50,000 x 40% = 20,000.
+    wp = gift(split_gifts=True, gst_exemption_used=13985000,
+              gifts=[{"donee": "GC", "value": 100000, "direct_skip": True, "date": "2025-05-01", "gst_election_out": True}],
+              spouse_gifts=[{"donee": "GC", "value": 60000, "direct_skip": True, "date": "2025-02-01"}])
+    first, second = wp.gift_schedule["schedule_d"]["items"]
+    assert (first["made_by"], first["nontaxable"], first["net_transfer"], first["exemption"]) == ("spouse", 19000, 11000, 5000)
+    assert (first["inclusion_ratio"], first["tax"]) == (Decimal("0.545"), Decimal("2398"))
+    assert (second["nontaxable"], second["exemption"], second["tax"]) == (0, 0, 20000)
+    assert wp.gift_schedule["facts"]["gift_gst_tax"] == 22398 and value(wp, "gift_line17") >= 22398
+
+
+@pytest.mark.parametrize("case, message", [
+    ({"gifts": [{"donee": "GC", "value": 50000, "direct_skip": True, "date": "2025-01-05", "future_interest": True}],
+      "gst_exemption_used": 0}, "direct skip to a trust"),
+    ({"gifts": [{"donee": "GC", "value": 50000, "direct_skip": True}], "gst_exemption_used": 0}, "needs its date"),
+    ({"gifts": [{"donee": "GC", "value": 50000, "direct_skip": True, "date": "2025-01-05"}]}, "gst_exemption_used"),
+    ({"gifts": [{"donee": "GC", "value": 50000, "direct_skip": True, "date": "2025-01-05"},
+                {"donee": "GC", "value": 5000}], "gst_exemption_used": 0}, "direct skips and gifts that are not"),
+    ({"gifts": [{"donee": "GC", "value": 50000, "direct_skip": True, "date": "2025-01-05", "gst_exemption": 40000}],
+      "gst_exemption_used": 0}, "more than the net transfer"),
+    ({"gifts": [{"donee": "GC", "value": 50000, "direct_skip": True, "date": "2025-01-05", "gst_exemption": 20000}],
+      "gst_exemption_used": 13980000}, "more than the exemption available"),
+    ({"gifts": [{"donee": "GC", "value": 50000, "gst_election_out": True}]}, "for a direct skip"),
+    ({"gifts": [{"donee": "Child", "value": 50000}], "gst_exemption_used": 0}, "for a return with direct skips"),
+    ({"gifts": [{"donee": "GC", "value": 50000, "direct_skip": True, "date": "2025-01-05"}], "gst_exemption_used": 0,
+      "facts": {"gift_gst_tax": 100}}, "figured from the direct skips"),
+])
+def test_direct_skip_refusals(case, message):
+    with pytest.raises(ValueError, match=message):
+        gift(**case)

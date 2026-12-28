@@ -1,0 +1,726 @@
+                                    § 26.2613–1                                       26 CFR Ch. I (4–1–24 Edition)
+
+skersey on DSK4WB1RN3PROD with CFR  grandchildren. The balance of the trust prin-     § 26.2613–1 Skip person.
+                                    cipal is to be paid to T’s grandchildren on
+                                    the death of the survivor of A and B. If A           For the definition of skip person see
+                                    predeceases B, the distribution occurring on      § 26.2612–1(d).
+                                    the termination of A’s interest in the trust is
+                                    a taxable termination and not a taxable dis-      § 26.2632–1 Allocation of GST exemp-
+                                    tribution. It is a taxable termination be-              tion.
+                                    cause the distribution is a distribution of a
+                                    portion of the trust that occurs as a result of      (a) General rule. Except as otherwise
+                                    the death of A, a lineal descendant of T. It is   provided in this section, an individual
+                                    immaterial that a portion of the trust con-       or the individual’s executor may allo-
+                                    tinues and that B, a person other than a skip     cate the individual’s $1 million GST ex-
+                                    person, thereafter holds an interest in the       emption at any time from the date of
+                                    trust.                                            the transfer through the date for filing
+                                                                                      the individual’s Federal estate tax re-
+                                       Example 10. Taxable distribution, T estab-     turn (including any extensions for fil-
+                                    lishes an irrevocable trust under which the       ing that have been actually granted). If
+                                    trust income is payable to T’s child, C, for      no estate tax return is required to be
+                                    life. When T’s grandchild, GC, attains 35         filed, the GST exemption may be allo-
+                                    years of age, GC is to receive one-half of the    cated at any time through the date a
+                                    principal. The remaining one-half of the          Federal estate tax return would be due
+                                    principal is to be distributed to GC on C’s       if a return were required to be filed (in-
+                                    death. Assume that C survives until GC at-        cluding any extensions actually grant-
+                                    tains age 35. When the trustee distributes        ed). If property is held in trust, the al-
+                                    one-half of the principal to GC on GC’s 35th      location of GST exemption is made to
+                                    birthday, the distribution is a taxable dis-      the entire trust rather than to specific
+                                    tribution because it is a distribution to a       trust assets. If a transfer is a direct
+                                    skip person and is neither a taxable termi-       skip to a trust, the allocation of GST
+                                    nation nor a direct skip.                         exemption to the transferred property
+                                                                                      is also treated as an allocation of GST
+                                       Example 11. Exercise of withdrawal right as    exemption to the trust for purposes of
+                                    taxable distribution, The facts are the same as   future GSTs with respect to the trust
+                                    in Example 10, except GC holds a continuing       by the same transferor.
+                                    right to withdraw trust principal and after
+                                    one year GC withdraws $10,000. The with-             (b) Lifetime allocations—(1) Automatic
+                                    drawal by GC is not a taxable termination         allocation to direct skips—(i) In general.
+                                    because the withdrawal does not terminate         If a direct skip occurs during the trans-
+                                    C’s interest in the trust. The withdrawal by      feror’s lifetime, the transferor’s GST
+                                    GC is a taxable distribution to GC.               exemption not previously allocated
+                                                                                      (unused GST exemption) is automati-
+                                       Example 12. Interest in trust, T establishes   cally allocated to the transferred prop-
+                                    an irrevocable trust under which the income       erty (but not in excess of the fair mar-
+                                    is to be paid to T’s child, C, for life. On the   ket value of the property on the date of
+                                    death of C, the trust principal is to be paid     the transfer). The transferor may pre-
+                                    to T’s grandchild, GC. Because C has a            vent the automatic allocation of GST
+                                    present right to receive income from the          exemption by describing on a timely-
+                                    trust, C has an interest in the trust. Because    filed United States Gift (and Genera-
+                                    GC cannot currently receive distributions         tion-Skipping Transfer) Tax Return
+                                    from the trust, GC does not have an interest      (Form 709) the transfer and the extent
+                                    in the trust.                                     to which the automatic allocation is
+                                                                                      not to apply. In addition, a timely-filed
+                                       Example 13. Support obligation, T establishes  Form 709 accompanied by payment of
+                                    an irrevocable trust for the benefit of T’s       the GST tax (as shown on the return
+                                    grandchild, GC. The trustee has discretion to     with respect to the direct skip) is suffi-
+                                    distribute property for GC’s support without      cient to prevent an automatic alloca-
+                                    regard to the duty or ability of GC’s parent,     tion of GST exemption with respect to
+                                    C, to support GC. Because GC is a permis-         the transferred property. See para-
+                                    sible current recipient of trust property, GC     graph (c)(4) of this section for special
+                                    has an interest in the trust. C does not have     rules in the case of direct skips treated
+                                    an interest in the trust because the potential    as occurring at the termination of an
+                                    use of the trust property to satisfy C’s sup-     estate tax inclusion period.
+                                    port obligation is within the discretion of a
+                                    fiduciary. C would be treated as having an
+                                    interest in the trust if the trustee was re-
+                                    quired to distribute trust property for GC’s
+                                    support.
+
+                                    [T.D. 8644, 60 FR 66903, Dec. 27, 1995; 61 FR
+                                    29653, June 12, 1996, as amended by T.D. 9214,
+                                    70 FR 41141, July 18, 2005]
+
+                                                 732
+
+                                    VerDate Sep<11>2014 14:10 Sep 30, 2024 Jkt 262105 PO 00000 Frm 00742 Fmt 8010 Sfmt 8010 Y:\SGML\262105.XXX 262105
+                                    Internal Revenue Service, Treasury            § 26.2632–1
+
+skersey on DSK4WB1RN3PROD with CFR     (ii) Time for filing Form 709. A Form         (ii) Prevention of automatic allocation.
+                                    709 is timely filed if it is filed on or be-  Except as otherwise provided in forms
+                                    fore the date required for reporting the      or other guidance published by the
+                                    transfer if it were a taxable gift (i.e.,     Service, the transferor may prevent
+                                    the date prescribed by section 6075(b),       the automatic allocation of GST ex-
+                                    including any extensions to file actu-        emption with regard to an indirect skip
+                                    ally granted (the due date)). Except as       (including indirect skips to which sec-
+                                    provided in paragraph (b)(1)(iii) of this     tion 2642(f) may apply) by making an
+                                    section, the automatic allocation of          election, as provided in paragraph
+                                    GST exemption (or the election to pre-        (b)(2)(iii) of this section. Notwith-
+                                    vent the allocation, if made) is irrev-       standing paragraph (b)(2)(iii)(B) of this
+                                    ocable after the due date. An auto-           section, the transferor may also pre-
+                                    matic allocation of GST exemption is          vent the automatic allocation of GST
+                                    effective as of the date of the transfer      exemption with regard to an indirect
+                                    to which it relates. Except as provided       skip by making an affirmative alloca-
+                                    above, a Form 709 need not be filed to        tion of GST exemption on a Form 709
+                                    report an automatic allocation.               filed at any time on or before the due
+                                                                                  date for timely filing (within the
+                                       (iii) Transitional rule. An election to    meaning of paragraph (b)(1)(ii) of this
+                                    prevent an automatic allocation of            section) of an amount that is less than
+                                    GST exemption filed on or before Janu-        (but not equal to) the value of the
+                                    ary 26, 1996, becomes irrevocable on          property transferred as reported on
+                                    July 24, 1996.                                that return, in accordance with the
+                                                                                  provisions of paragraph (b)(4) of this
+                                       (2) Automatic allocation to indirect       section. See paragraph (b)(4)(iii) Exam-
+                                    skips made after December 31, 2000—(i) In     ple 6 of this section. Any election out
+                                    general. An indirect skip is a transfer of    of the automatic allocation rules under
+                                    property to a GST trust as defined in         this section has no effect on the appli-
+                                    section 2632(c)(3)(B) provided that the       cation of the automatic allocation
+                                    transfer is subject to gift tax and does      rules applicable after the transferor’s
+                                    not qualify as a direct skip. In the case     death under section 2632(e) and para-
+                                    of an indirect skip made after Decem-         graph (d) of this section.
+                                    ber 31, 2000, to which section 2642(f) (re-
+                                    lating to transfers subject to an estate         (iii) Election to have automatic alloca-
+                                    tax inclusion period (ETIP)) does not         tion rules not apply—(A) In general. A
+                                    apply, the transferor’s unused GST ex-        transferor may prevent the automatic
+                                    emption is automatically allocated to         allocation of GST exemption (elect
+                                    the property transferred (but not in ex-      out) with respect to any transfer or
+                                    cess of the fair market value of the          transfers constituting an indirect skip
+                                    property on the date of the transfer).        made to a trust or to one or more sepa-
+                                    The automatic allocation pursuant to          rate shares that are treated as separate
+                                    this paragraph is effective whether or        trusts under § 26.2654–1(a)(1) (collec-
+                                    not a Form 709 is filed reporting the         tively referred to hereinafter as a
+                                    transfer, and is effective as of the date     trust). In the case of a transfer treated
+                                    of the transfer to which it relates. An       under section 2513 as made one-half by
+                                    automatic allocation is irrevocable           the transferor and one-half by the
+                                    after the due date of the Form 709 for        transferor’s spouse, each spouse shall
+                                    the calendar year in which the transfer       be treated as a separate transferor who
+                                    is made. In the case of an indirect skip      must satisfy separately the require-
+                                    to which section 2642(f) does apply, the      ments of paragraph (b)(2)(iii)(B) to
+                                    indirect skip is deemed to be made at         elect out with respect to the transfer.
+                                    the close of the ETIP and the GST ex-         A transferor may elect out with re-
+                                    emption is deemed to be allocated at          spect to—
+                                    that time. In either case, except as oth-
+                                    erwise provided in paragraph (b)(2)(ii)          (1) One or more prior-year transfers
+                                    of this section, the automatic alloca-        subject to section 2642(f) (regarding
+                                    tion of exemption applies even if an al-      ETIPs) made by the transferor to a
+                                    location of exemption is made to the          specified trust or trusts;
+                                    indirect skip in accordance with sec-
+                                    tion 2632(a).                                    (2) One or more (or all) current-year
+                                                                                  transfers made by the transferor to a
+                                                                                  specified trust or trusts;
+
+                                                                        733
+
+                                    VerDate Sep<11>2014 14:10 Sep 30, 2024 Jkt 262105 PO 00000 Frm 00743 Fmt 8010 Sfmt 8010 Y:\SGML\262105.XXX 262105
+                                    § 26.2632–1                                 26 CFR Ch. I (4–1–24 Edition)
+
+skersey on DSK4WB1RN3PROD with CFR     (3) One or more (or all) future trans-      (2) For all other elections out, the
+                                    fers made by the transferor to a speci-     first transfer to be covered by the elec-
+                                    fied trust or trusts;                       tion out was made.
+
+                                       (4) All future transfers made by the        (D) Effect of election out. An election
+                                    transferor to all trusts (whether or not    out does not affect the automatic allo-
+                                    in existence at the time of the election    cation of GST exemption to any trans-
+                                    out); or                                    fer not covered by the election out
+                                                                                statement. Except for elections out for
+                                       (5) Any combination of paragraphs        transfers described in paragraph
+                                    (b)(2)(iii)(A)(1) through (4) of this sec-  (b)(2)(iii)(A)(1) of this section that are
+                                    tion.                                       specifically described in an election
+                                                                                out statement, an election out does not
+                                       (B) Manner of making an election out.    apply to any prior-year transfer to a
+                                    Except as otherwise provided in forms       trust, including any transfer subject to
+                                    or other guidance published by the          an ETIP (even if the ETIP closes after
+                                    IRS, an election out is made as de-         the election is made). An election out
+                                    scribed in this paragraph (b)(2)(iii)(B).   does not prevent the transferor from
+                                    To elect out, the transferor must at-       allocating the transferor’s available
+                                    tach a statement (election out state-       GST exemption to any transfer covered
+                                    ment) to a Form 709 filed within the        by the election out, either on a timely
+                                    time period provided in paragraph           filed Form 709 reporting the transfer or
+                                    (b)(2)(iii)(C) of this section (whether or  at a later date in accordance with the
+                                    not any transfer was made in the cal-       provisions of paragraph (b)(4) of this
+                                    endar year for which the Form 709 was       section. An election out with respect to
+                                    filed, and whether or not a Form 709        future transfers remains in effect un-
+                                    otherwise would be required to be filed     less and until terminated. Once an
+                                    for that year). See paragraph (b)(4)(iv)    election out with respect to future
+                                    Example 7 of this section. The election     transfers is made, a transferor need not
+                                    out statement must identify the trust       file a Form 709 in future years solely to
+                                    (except for an election out under para-     prevent the automatic allocation of the
+                                    graph (b)(2)(iii)(A)(4) of this section),   GST exemption to any future transfer
+                                    and specifically must provide that the      covered by the election out.
+                                    transferor is electing out of the auto-
+                                    matic allocation of GST exemption              (E) Termination of election out. Except
+                                    with respect to the described transfer      as otherwise provided in forms or other
+                                    or transfers. Prior-year transfers that     guidance published by the IRS, an elec-
+                                    are subject to section 2642(f), and to      tion out may be terminated as de-
+                                    which the election out is to apply,         scribed in this paragraph (b)(2)(iii)(E).
+                                    must be specifically described or other-    Pursuant to this section, a transferor
+                                    wise identified in the election out         may terminate an election out made on
+                                    statement. Further, unless the election     a Form 709 for a prior year, to the ex-
+                                    out is made for all transfers made to       tent that election out applied to future
+                                    the trust in the current year and/or in     transfers or to a transfer subject to
+                                    all future years, the current-year          section 2642(f). To terminate an elec-
+                                    transfers and/or future transfers to        tion out, the transferor must attach a
+                                    which the election out is to apply must     statement (termination statement) to
+                                    be specifically described or otherwise      a Form 709 filed on or before the due
+                                    identified in the election out state-       date of the Form 709 for the calendar
+                                    ment.                                       year in which is made the first transfer
+                                                                                to which the election out is not to
+                                       (C) Time for making an election out. To  apply (whether or not any transfer was
+                                    elect out, the Form 709 with the at-        made in the calendar year for which
+                                    tached election out statement must be       the Form 709 was filed, and whether or
+                                    filed on or before the due date for time-   not a Form 709 otherwise would be re-
+                                    ly filing (within the meaning of para-      quired to be filed for that year). The
+                                    graph (b)(1)(ii) of this section) of the    termination statement must identify
+                                    Form 709 for the calendar year in           the trust (if applicable), describe the
+                                    which—                                      prior election out that is being termi-
+                                                                                nated, specifically provide that the
+                                       (1) For a transfer subject to section    prior election out is being terminated,
+                                    2642(f), the ETIP closes; or
+
+                                                 734
+
+                                    VerDate Sep<11>2014 14:10 Sep 30, 2024 Jkt 262105 PO 00000 Frm 00744 Fmt 8010 Sfmt 8010 Y:\SGML\262105.XXX 262105
+                                    Internal Revenue Service, Treasury         § 26.2632–1
+
+skersey on DSK4WB1RN3PROD with CFR  and either describe the extent to which    in the calendar year for which the
+                                    the prior election out is being termi-     Form 709 was filed, and whether or not
+                                    nated or describe any current-year         a Form 709 otherwise would be required
+                                    transfers to which the election out is     to be filed for that year). The GST
+                                    not to apply. Consequently, the auto-      trust election statement must identify
+                                    matic allocation rules contained in        the trust, specifically describe or oth-
+                                    section 2632(c)(1) will apply to any cur-  erwise clearly identify the transfers to
+                                    rent-year transfer described on the ter-   be covered by the election, and specifi-
+                                    mination statement and, except as oth-     cally provide that the transferor is
+                                    erwise provided in this paragraph, to      electing to have the trust treated as a
+                                    all future transfers that otherwise        GST trust with respect to the covered
+                                    would have been covered by the elec-       transfers.
+                                    tion out. The termination of an elec-
+                                    tion out does not affect any transfer,        (iii) Effect of GST trust election. Ex-
+                                    or any election out, that is not de-       cept as otherwise provided in this para-
+                                    scribed in the termination statement.      graph, a GST trust election will cause
+                                    The termination of an election out will    all transfers made by the electing
+                                    not revoke the election out for any        transferor to the trust that are subject
+                                    prior-year transfer, except for a prior-   to the election to be deemed to be
+                                    year transfer subject to section 2642(f)   made to a GST trust as defined in sec-
+                                    for which the election out is revoked      tion 2632(c)(3)(B). Thus, the electing
+                                    on a timely filed Form 709 for the cal-    transferor’s unused GST exemption
+                                    endar year in which the ETIP closes or     may be allocated automatically to
+                                    for any prior calendar year. The termi-    such transfers in accordance with para-
+                                    nation of an election out does not pre-    graph (b)(2) of this section. A trans-
+                                    clude the transferor from making an-       feror may prevent the automatic allo-
+                                    other election out in the same or any      cation of GST exemption to future
+                                    subsequent year.                           transfers to the trust either by termi-
+                                                                               nating the GST trust election in ac-
+                                       (3) Election to treat trust as a GST    cordance with paragraph (b)(3)(iv) of
+                                    trust—(i) In general. A transferor may     this section (in the case of trusts that
+                                    elect to treat any trust as a GST trust    would not otherwise be treated as GST
+                                    (GST trust election), without regard to    trusts) or by electing out of the auto-
+                                    whether the trust is subject to section    matic allocation of GST exemption in
+                                    2642(f), with respect to—                  accordance with paragraph (b)(2) of
+                                                                               this section.
+                                       (A) Any current-year transfer (or any
+                                    or all current-year transfers) by the         (iv) Termination of GST trust election.
+                                    electing transferor to the trust;          Except as otherwise provided in forms
+                                                                               or other guidance published by the
+                                       (B) Any selected future transfers by    Service, a GST trust election may be
+                                    the electing transferor to the trust;      terminated as described in this para-
+                                                                               graph (b)(3)(iv). A transferor may ter-
+                                       (C) All future transfers by the elect-  minate a GST trust election made on a
+                                    ing transferor to the trust; or            Form 709 for a prior year, to the extent
+                                                                               that election applied to future trans-
+                                       (D) Any combination of paragraphs       fers or to a transfer subject to section
+                                    (b)(3)(i)(A) through (C) of this section.  2642(f). To terminate a GST trust elec-
+                                                                               tion, the transferor must attach a
+                                       (ii) Time and manner of making GST      statement (termination statement) to
+                                    trust election. Except as otherwise pro-   a Form 709 filed on or before the due
+                                    vided in forms or other guidance pub-      date for timely filing (within the
+                                    lished by the Internal Revenue Service,    meaning of paragraph (b)(1)(ii) of this
+                                    a GST trust election is made as de-        section) a Form 709 for the calendar
+                                    scribed in this paragraph (b)(3)(ii). To   year: in which is made the electing
+                                    make a GST trust election, the trans-      transferor’s first transfer to which the
+                                    feror must attach a statement (GST         GST trust election is not to apply; or
+                                    trust election statement) to a Form 709    that is the first calendar year for
+                                    filed on or before the due date for time-  which the GST trust election is not to
+                                    ly filing (within the meaning of para-     apply, even if no transfer is made to
+                                    graph (b)(1)(ii) of this section) of the
+                                    Form 709 for the calendar year in
+                                    which the first transfer to be covered
+                                    by the GST trust election is made
+                                    (whether or not any transfer was made
+
+                                                                        735
+
+                                    VerDate Sep<11>2014 14:10 Sep 30, 2024 Jkt 262105 PO 00000 Frm 00745 Fmt 8010 Sfmt 8010 Y:\SGML\262105.XXX 262105
+                                    § 26.2632–1                                  26 CFR Ch. I (4–1–24 Edition)
+
+skersey on DSK4WB1RN3PROD with CFR  the trust during that year. The termi-       potential even if the possibility of a
+                                    nation statement must identify the           GST is so remote as to be negligible.
+                                    trust, describe the current-year trans-
+                                    fer (if any), and provide that the prior        (ii) Effective date of allocation—(A) In
+                                    GST trust election is terminated. Ac-        general. (1) Except as otherwise pro-
+                                    cordingly, if the trust otherwise does       vided, an allocation of GST exemption
+                                    not satisfy the definition of a GST          is effective as of the date of any trans-
+                                    trust, the automatic allocation rules        fer as to which the Form 709 on which
+                                    contained in section 2632(c)(1) will not     it is made is a timely filed return (a
+                                    apply to the described current-year          timely allocation). If more than one
+                                    transfer or to any future transfers          timely allocation is made, the earlier
+                                    made by the transferor to the trust,         allocation is modified only if the later
+                                    unless and until another election under      allocation clearly identifies the trans-
+                                    this paragraph (b)(3) is made.               fer and the nature and extent of the
+                                                                                 modification. Except as provided in
+                                       (4) Allocation to other transfers—(i) In  paragraph (d)(1) of this section, an allo-
+                                    general. An allocation of GST exemp-         cation to a trust made on a Form 709
+                                    tion to property transferred during the      filed after the due date for reporting a
+                                    transferor’s lifetime, other than in a       transfer to the trust (a late allocation)
+                                    direct skip, is made on Form 709. The        is effective on the date the Form 709 is
+                                    allocation must clearly identify the         filed and is deemed to precede in point
+                                    trust to which the allocation is being       of time any taxable event occurring on
+                                    made, the amount of GST exemption            such date. For purposes of this para-
+                                    allocated to it, and if the allocation is    graph (b)(4)(ii), the Form 709 is deemed
+                                    late or if an inclusion ratio greater        filed on the date it is postmarked to
+                                    than zero is claimed, the value of the       the Internal Revenue Service address
+                                    trust assets at the effective date of the    as directed in forms or other guidance
+                                    allocation. See paragraph (b)(4)(ii) of      published by the Service. See § 26.2642–
+                                    this section. The allocation should also     2 regarding the effect of a late alloca-
+                                    state the inclusion ratio of the trust       tion in determining the inclusion ratio,
+                                    after the allocation. Except as other-       etc. See paragraph (c)(1) of this section
+                                    wise provided in this paragraph, an al-      regarding allocation of GST exemption
+                                    location of GST exemption may be             to property subject to an estate tax in-
+                                    made by a formula; e.g., the allocation      clusion period. If it is unclear whether
+                                    may be expressed in terms of the             an allocation of GST exemption on a
+                                    amount necessary to produce an inclu-        Form 709 is a late or a timely alloca-
+                                    sion ratio of zero. However, formula al-     tion to a trust, the allocation is effec-
+                                    locations made with respect to chari-        tive in the following order—
+                                    table lead annuity trusts are not valid
+                                    except to the extent they are depend-           (i) To any transfer to the trust dis-
+                                    ent on values as finally determined for      closed on the return as to which the re-
+                                    Federal estate or gift tax purposes.         turn is a timely return;
+                                    With respect to a timely allocation, an
+                                    allocation of GST exemption becomes             (ii) As a late allocation; and
+                                    irrevocable after the due date of the re-       (iii) To any transfer to the trust not
+                                    turn. Except as provided in § 26.2642–3      disclosed on the return as to which the
+                                    (relating to charitable lead annuity         return would be a timely return.
+                                    trusts), an allocation of GST exemp-            (2) A late allocation to a trust may
+                                    tion to a trust is void to the extent the    be made on a Form 709 that is timely
+                                    amount allocated exceeds the amount          filed with respect to another transfer.
+                                    necessary to obtain an inclusion ratio       A late allocation is irrevocable when
+                                    of zero with respect to the trust. See       made.
+                                    § 26.2642–1 for the definition of inclusion     (B) Amount of allocation. If other
+                                    ratio. An allocation is also void if the     transfers exist with respect to which
+                                    allocation is made with respect to a         GST exemption could be allocated
+                                    trust that has no GST potential with         under paragraphs (b)(4)(ii)(A)(1) (ii) and
+                                    respect to the transferor making the         (iii), any GST exemption allocated
+                                    allocation, at the time of the alloca-       under paragraph (b)(4)(ii)(A)(1)(i) of
+                                    tion. For this purpose, a trust has GST      this section is allocated in an amount
+                                                                                 equal to the value of the transferred
+                                                                                 property as reported on the Form 709.
+                                                                                 Thus, if the GST exemption allocated
+
+                                                 736
+
+                                    VerDate Sep<11>2014 14:10 Sep 30, 2024 Jkt 262105 PO 00000 Frm 00746 Fmt 8010 Sfmt 8010 Y:\SGML\262105.XXX 262105
+                                    Internal Revenue Service, Treasury                  § 26.2632–1
+
+skersey on DSK4WB1RN3PROD with CFR  on the Form 709 exceeds the value of                prescribed for filing the gift tax return re-
+                                    the transfers reported on that return               porting the taxable gift is April 15, 2004. On
+                                    that have generation-skipping poten-                February 10, 2004, T files a Form 709 on which
+                                    tial, the initial allocation under para-            T properly elects out of the automatic allo-
+                                    graph (b)(4)(ii)(A)(1)(i) of this section is        cation rules contained in section 2632(c)(1) in
+                                    in the amount of the value of those                 accordance with paragraph (b)(2)(iii) of this
+                                    transfers as reported on that return.               section with respect to that transfer. On De-
+                                    Any remaining amount of GST exemp-                  cember 1, 2004, T files a Form 709 and allo-
+                                    tion allocated on that return is then               cates $50,000 to the trust. The allocation is
+                                    allocated pursuant to paragraphs                    effective as of December 1, 2004.
+                                    (b)(4)(ii)(A)(1) (ii) and (iii) of this sec-
+                                    tion, notwithstanding any subsequent                   Example 4. Effective date of late allocation of
+                                    upward adjustment in value of the                   GST exemption, T transfers $100,000 to an ir-
+                                    transfers reported on the return.                   revocable GST trust on December 1, 2003, in
+                                                                                        a transfer that is not a direct skip. On April
+                                       (iii) Examples. The following exam-              15, 2004, T files a Form 709 on which T prop-
+                                    ples illustrate the provisions of this              erly elects out of the automatic allocation
+                                    paragraph (b):                                      rules contained in section 2632(c)(1) with re-
+                                                                                        spect to the entire transfer in accordance
+                                       Example 1. Modification of allocation of GST     with paragraph (b)(2)(iii) of this section and
+                                    exemption, On December 1, 2003, T transfers         T does not make an allocation of any GST
+                                    $100,000 to an irrevocable GST trust de-            exemption on the Form 709. On September 1,
+                                    scribed in section 2632(c)(3)(B). The transfer      2004, the trustee makes a taxable distribu-
+                                    to the trust is not a direct skip. The date         tion from the trust to T’s grandchild in the
+                                    prescribed for filing the gift tax return re-       amount of $30,000. Immediately prior to the
+                                    porting the taxable gift is April 15, 2004. On      distribution, the value of the trust assets
+                                    February 10, 2004, T files a Form 709 on which      was $150,000. On the same date, T allocates
+                                    T properly elects out of the automatic allo-        GST exemption to the trust in the amount of
+                                    cation rules contained in section 2632(c)(1)        $50,000. The allocation of GST exemption on
+                                    with respect to the transfer in accordance          the date of the transfer is treated as pre-
+                                    with paragraph (b)(2)(iii) of this section, and     ceding in point of time the taxable distribu-
+                                    allocates $50,000 of GST exemption to the           tion. At the time of the GST, the trust has
+                                    trust. On April 13th of the same year, T files      an inclusion ratio of .6667 (1—(50,000/150,000)).
+                                    an additional Form 709 on which T confirms
+                                    the election out of the automatic allocation           Example 5. Automatic allocation to split-gift,
+                                    rules contained in section 2632(c)(1) and allo-     On December 1, 2003, T transfers $50,000 to an
+                                    cates $100,000 of GST exemption to the trust        irrevocable GST Trust described in section
+                                    in a manner that clearly indicates the inten-       2632(c)(3)(B). The transfer to the trust is not
+                                    tion to modify and supersede the prior allo-        a direct skip. On April 30, 2004, T and T’s
+                                    cation with respect to the 2003 transfer. The       spouse, S, each files an initial gift tax return
+                                    allocation made on the April 13 return super-       for 2003, on which they consent, pursuant to
+                                    sedes the prior allocation because it is made       section 2513, to have the gift treated as if
+                                    on a timely-filed Form 709 that clearly iden-       one-half had been made by each. In spite of
+                                    tifies the trust and the nature and extent of       being made on a late-filed gift tax return for
+                                    the modification of GST exemption alloca-           2003, the election under section 2513 is valid
+                                    tion. The allocation of $100,000 of GST ex-         because neither spouse had filed a timely
+                                    emption to the trust is effective as of Decem-      gift tax return for that year. Previously, nei-
+                                    ber 1, 2003. The result would be the same if        ther T nor S filed a timely gift tax return
+                                    the amended Form 709 decreased the amount           electing out of the automatic allocation
+                                    of the GST exemption allocated to the trust.        rules contained in section 2632(c)(1). As a re-
+                                                                                        sult of the election under section 2513, which
+                                       Example 2. Modification of allocation of GST     is retroactive to the date of T’s transfer, T
+                                    exemption, The facts are the same as in Exam-       and S are each treated as the transferor of
+                                    ple 1 except, on July 8, 2004, T files a Form       one-half of the property transferred in the
+                                    709 attempting to reduce the earlier alloca-        indirect skip. Thus, $25,000 of T’s unused GST
+                                    tion. The return filed on July 8, 2004, is not      exemption and $25,000 of S’s unused GST ex-
+                                    a timely filed return. The $100,000 GST ex-         emption is automatically allocated to the
+                                    emption allocated to the trust, as amended          trust. Both allocations are effective on and
+                                    on April 13, 2004, remains in effect because an     after the date that T made the transfer. The
+                                    allocation, once made, is irrevocable and           result would be the same if T’s transfer con-
+                                    may not be modified after the last date on          stituted a direct skip subject to the auto-
+                                    which a timely filed Form 709 may be filed.         matic allocation rules contained in section
+                                                                                        2632(b).
+                                       Example 3. Effective date of late allocation of
+                                    GST exemption, On November 15, 2003, T                 Example 6. Partial allocation of GST exemp-
+                                    transfers $100,000 to an irrevocable GST trust      tion, On December 1, 2003, T transfers $100,000
+                                    described in section 2632(c)(3)(B). The trans-      to an irrevocable GST trust described in sec-
+                                    fer to the trust is not a direct skip. The date     tion 2632(c)(3)(B). The transfer to the trust is
+                                                                                        not a direct skip. The date prescribed for fil-
+                                                                                        ing the gift tax return reporting the taxable
+
+                                                                        737
+
+                                    VerDate Sep<11>2014 14:10 Sep 30, 2024 Jkt 262105 PO 00000 Frm 00747 Fmt 8010 Sfmt 8010 Y:\SGML\262105.XXX 262105
+                                    § 26.2632–1                                       26 CFR Ch. I (4–1–24 Edition)
+
+skersey on DSK4WB1RN3PROD with CFR  gift is April 15, 2004. On February 10, 2004, T   the transfers made in 2006 only on a later but
+                                    files a Form 709 on which T allocates $40,000     still timely filed Form 709 for calendar year
+                                    of GST exemption to the trust. By filing a        2006.
+                                    timely Form 709 on which a partial alloca-
+                                    tion is made of $40,000, T effectively elected       (v) ‘‘T hereby elects that the automatic al-
+                                    out of the automatic allocation rules for the     location rules will not apply to any current
+                                    remaining value of the transfer for which T       or future transfer that T may make to any
+                                    did not allocate GST exemption.                   trust.’’ The election out of the automatic al-
+                                                                                      location rules will be effective for all of T’s
+                                       (iv) Example. The following example            transfers (current-year and future) to Trust
+                                    illustrates language that may be used             B and to any and all other trusts (whether
+                                    in the statement required under para-             such trusts exist in 2006 or are created in a
+                                    graph (b)(2)(iii) of this section to elect        later year), unless and until T terminates
+                                    out of the automatic allocation rules             the election out of the automatic allocation
+                                    under various scenarios:                          rules. T may terminate the election out with
+                                                                                      regard to one or more (or all) of the transfers
+                                       Example 1. On March 1, 2006, T transfers       covered by the election out in accordance
+                                    $100,000 to Trust B, a GST trust described in     with the termination rules of paragraph
+                                    section 2632(c)(3)(B). Subsequently, on Sep-      (b)(2)(iii)(E) of this section.
+                                    tember 15, 2006, T transfers an additional
+                                    $75,000 to Trust B. No other transfers are           (c) Special rules during an estate tax in-
+                                    made to Trust B in 2006. T attaches an elec-      clusion period—(1) In general—(i) Auto-
+                                    tion out statement to a timely filed Form         matic allocations with respect to direct
+                                    709 for calendar year 2006. Except with regard    skips and indirect skips. A direct skip or
+                                    to paragraph (v) of this Example 1, the elec-     an indirect skip that is subject to an
+                                    tion out statement identifies Trust B as re-      estate tax inclusion period (ETIP) is
+                                    quired under paragraph (b)(2)(iii)(B) of this     deemed to have been made only at the
+                                    section, and contains the following alter-        close of the ETIP. The transferor may
+                                    native election statements:                       prevent the automatic allocation of
+                                                                                      GST exemption to a direct skip or an
+                                       (i) ‘‘T hereby elects that the automatic al-   indirect skip by electing out of the
+                                    location rules will not apply to the $100,000     automatic allocation rules at any time
+                                    transferred to Trust B on March 1, 2006.’’ The    prior to the due date of the Form 709
+                                    election out of the automatic allocation          for the calendar year in which the close
+                                    rules will be effective only for T’s March 1,     of the ETIP occurs (whether or not any
+                                    2006, transfer and will not apply to T’s $75,000  transfer was made in the calendar year
+                                    transfer made on September 15, 2006.              for which the Form 709 was filed, and
+                                                                                      whether or not a Form 709 otherwise
+                                       (ii) ‘‘Thereby elects that the automatic al-   would be required to be filed for that
+                                    location rules will not apply to any transfers    year). See paragraph (b)(2)(i) of this
+                                    to Trust B in 2006.’’ The election out of the     section regarding the automatic allo-
+                                    automatic allocation rules will be effective      cation of GST exemption to an indirect
+                                    for T’s transfers to Trust B made on March        skip subject to an ETIP.
+                                    1, 2006, and September 15, 2006.
+                                                                                         (ii) Other allocations. An affirmative
+                                       (iii) ‘‘T hereby elects that the automatic     allocation of GST exemption cannot be
+                                    allocation rules will not apply to any trans-     revoked, but becomes effective as of
+                                    fers to Trust B made by T in 2006 or to any       (and no earlier than) the date of the
+                                    additional transfers T may make to Trust B        close of the ETIP with respect to the
+                                    in subsequent years.’’ The election out of the    trust. If an allocation has not been
+                                    automatic allocation rules will be effective      made prior to the close of the ETIP, an
+                                    for T’s transfers to Trust B in 2006 and for all  allocation of exemption is effective as
+                                    future transfers to be made by T to Trust B,      of the close of the ETIP during the
+                                    unless and until T terminates the election        transferor’s lifetime if made by the due
+                                    out of the automatic allocation rules.            date for filing the Form 709 for the cal-
+                                                                                      endar year in which the close of the
+                                       (iv) ‘‘T hereby elects that the automatic      ETIP occurs (timely ETIP return). An
+                                    allocation rules will not apply to any trans-     allocation of exemption is effective in
+                                    fers T has made or will make to Trust B in        the case of the close of the ETIP by
+                                    the years 2006 through 2008.’’ The election       reason of the death of the transferor as
+                                    out of the automatic allocation rules will be     provided in paragraph (d) of this sec-
+                                    effective for T’s transfers to Trust B in 2006    tion.
+                                    through 2008. T’s transfers to Trust B after
+                                    2008 will be subject to the automatic alloca-        (iii) Portion of trust subject to ETIP. If
+                                    tion rules, unless T elects out of those rules    any part of a trust is subject to an
+                                    for one or more years after 2008. T may ter-
+                                    minate the election out of the automatic al-
+                                    location rules for 2007, 2008, or both in ac-
+                                    cordance with the termination rules of para-
+                                    graph (b)(2)(iii)(E) of this section. T may ter-
+                                    minate the election out for one or more of
+
+                                                 738
+
+                                    VerDate Sep<11>2014 14:10 Sep 30, 2024 Jkt 262105 PO 00000 Frm 00748 Fmt 8010 Sfmt 8010 Y:\SGML\262105.XXX 262105
+                                    Internal Revenue Service, Treasury           § 26.2632–1
+
+skersey on DSK4WB1RN3PROD with CFR  ETIP, the entire trust is subject to the        (iv) In the case of an ETIP arising by
+                                    ETIP. See § 26.2642–1(b)(2) for rules de-    reason of an interest or power held by
+                                    termining the inclusion ratio applica-       the transferor’s spouse under sub-
+                                    ble in the case of GSTs during an ETIP.      section (c)(2)(i)(B) of this section, at
+                                                                                 the first to occur of—
+                                       (2) Estate tax inclusion period defined—
+                                    (i) In general. An ETIP is the period           (A) The death of the spouse; or
+                                    during which, should death occur, the           (B) The time at which no portion of
+                                    value of transferred property would be       the property would be includible in the
+                                    includible (other than by reason of sec-     spouse’s gross estate (other than by
+                                    tion 2035) in the gross estate of—           reason of section 2035).
+                                                                                    (4) Treatment of direct skips. If prop-
+                                       (A) The transferor; or                    erty transferred to a skip person is sub-
+                                                                                 ject to an ETIP, the direct skip is
+                                       (B) The spouse of the transferor.         treated as occurring on the termi-
+                                                                                 nation of the ETIP.
+                                       (ii) Exceptions. (A) For purposes of         (5) Examples. The following examples
+                                    paragraph (c)(2) of this section, the        illustrate the rules of this section as
+                                    value of transferred property is not         they apply to the termination of an
+                                    considered as being subject to inclusion     ETIP during the lifetime of the trans-
+                                    in the gross estate of the transferor or     feror. In each example assume that T
+                                    the spouse of the transferor if the pos-     transfers $100,000 to an irrevocable
+                                    sibility that the property will be in-       trust:
+                                    cluded is so remote as to be negligible.
+                                    A possibility is so remote as to be neg-        Example 1. Allocation of GST exemption dur-
+                                    ligible if it can be ascertained by actu-    ing ETIP, The trust instrument provides that
+                                    arial standards that there is less than a    trust income is to be paid to T for 9 years or
+                                    5 percent probability that the property      until T’s prior death. The trust principal is
+                                    will be included in the gross estate.        to be paid to T’s grandchild on the termi-
+                                                                                 nation of T’s income interest. If T dies with-
+                                       (B) For purposes of paragraph (c)(2)      in the 9-year period, the value of the trust
+                                    of this section, the value of transferred    principal is includible in T’s gross estate
+                                    property is not considered as being sub-     under section 2036(a). Thus, the trust is sub-
+                                    ject to inclusion in the gross estate of     ject to an ETIP. T files a timely Form 709 re-
+                                    the spouse of the transferor, if the         porting the transfer and allocating $100,000 of
+                                    spouse possesses with respect to any         GST exemption to the trust. The allocation
+                                    transfer to the trust, a right to with-      of GST exemption to the trust is not effec-
+                                    draw no more than the greater of $5,000      tive until the termination of the ETIP.
+                                    or 5 percent of the trust corpus, and
+                                    such withdrawal right terminates no             Example 2. Effect of prior allocation on termi-
+                                    later than 60 days after the transfer to     nation of ETIP, The facts are the same as in
+                                    the trust.                                   Example 1, except the trustee has the power
+                                                                                 to invade trust principal on behalf of T’s
+                                       (C) The rules of this paragraph (c)(2)    grandchild, GC, during the term of T’s in-
+                                    do not apply to qualified terminable in-     come interest. In year 4, when the value of
+                                    terest property with respect to which        the trust is $200,000, the trustee distributes
+                                    the special election under § 26.2652–2       $15,000 to GC. The distribution is a taxable
+                                    has been made.                               distribution. The ETIP with respect to the
+                                                                                 property distributed to GC terminates at the
+                                       (3) Termination of an ETIP. An ETIP       time of the taxable distribution. See para-
+                                    terminates on the first to occur of—         graph (c)(3)(iii) of this section. Solely for
+                                                                                 purposes of determining the trust’s inclusion
+                                       (i) The death of the transferor;          ratio with respect to the taxable distribu-
+                                                                                 tion, the prior $100,000 allocation of GST ex-
+                                       (ii) The time at which no portion of      emption (as well as any additional allocation
+                                    the property is includible in the trans-     made on a timely ETIP return) is effective
+                                    feror’s gross estate (other than by rea-     immediately prior to the taxable distribu-
+                                    son of section 2035) or, in the case of an   tion. See § 26.2642–1(b)(2). The trust’s inclu-
+                                    individual who is a transferor solely by     sion ratio with respect to the taxable dis-
+                                    reason of an election under section          tribution is therefore .50 (1¥(100,000/200,000)).
+                                    2513, the time at which no portion
+                                    would be includible in the gross estate         Example 3. Split-gift transfers subject to
+                                    of the individual’s spouse (other than       ETIP, The trust instrument provides that
+                                    by reason of section 2035);                  trust income is to be paid to T for 9 years or
+                                                                                 until T’s prior death. The trust principal is
+                                       (iii) The time of a GST, but only with
+                                    respect to the property involved in the
+                                    GST; or
+
+                                                                        739
+
+                                    VerDate Sep<11>2014 14:10 Sep 30, 2024 Jkt 262105 PO 00000 Frm 00749 Fmt 8010 Sfmt 8010 Y:\SGML\262105.XXX 262105
+                                    § 26.2632–1                                      26 CFR Ch. I (4–1–24 Edition)
+
+skersey on DSK4WB1RN3PROD with CFR  to be paid to T’s grandchild on the termi-       any extensions actually granted (the
+                                    nation of T’s income interest. T files a time-   due date)). An allocation of GST ex-
+                                    ly Form 709 reporting the transfer. T’s          emption with respect to property in-
+                                    spouse, S, consents to have the gift treated     cluded in the gross estate of a decedent
+                                    as made one-half by S under section 2513. Be-    is effective as of the date of death. A
+                                    cause S is treated as transferring one-half of   timely allocation of GST exemption by
+                                    the property to T’s grandchild, S becomes        an executor with respect to a lifetime
+                                    the transferor of one-half of the trust for      transfer of property that is not in-
+                                    purposes of chapter 13. Because the value of     cluded in the transferor’s gross estate
+                                    the trust would be includible in T’s gross es-   is made on a Form 709. A late alloca-
+                                    tate if T died immediately after the transfer,   tion of GST exemption by an executor,
+                                    S’s transfer is subject to an ETIP. If S         other than an allocation that is
+                                    should die prior to the termination of the       deemed to be made under section
+                                    trust, S’s executor may allocate S’s GST ex-     2632(b)(1) or (c)(1), with respect to a
+                                    emption to the trust, but only to the portion    lifetime transfer of property is made
+                                    of the trust for which S is treated as the       on Form 706, Form 706NA, or Form 709
+                                    transferor. However, the allocation does not     (filed on or before the due date of the
+                                    become effective until the earlier of the expi-  transferor’s estate tax return) and ap-
+                                    ration of T’s income interest or T’s death.      plies as of the date the allocation is
+                                                                                     filed. An allocation of GST exemption
+                                       Example 4. Transfer of retained interest as   to a trust (whether or not funded at the
+                                    ETIP termination, The trust instrument pro-      time the Form 706 or Form 706NA is
+                                    vides that trust income is to be paid to T for   filed) is effective if the notice of alloca-
+                                    9 years or until T’s prior death. The trust      tion clearly identifies the trust and the
+                                    principal is to be paid to T’s grandchild on     amount of the decedent’s GST exemp-
+                                    the termination of T’s income interest. Four     tion allocated to the trust. An executor
+                                    years after the initial transfer, T transfers    may allocate the decedent’s GST ex-
+                                    the income interest to T’s sibling. The ETIP     emption by use of a formula. For pur-
+                                    with respect to the trust terminates on T’s      poses of this section, an allocation is
+                                    transfer of the income interest because, after   void if the allocation is made for a
+                                    the transfer, the trust property would not be    trust that has no GST potential with
+                                    includible in T’s gross estate (other than by    respect to the transferor for whom the
+                                    reason of section 2035) if T died at that time.  allocation is being made, as of the date
+                                                                                     of the transferor’s death. For this pur-
+                                       Example 5. Election out of automatic alloca-  pose, a trust has GST potential even if
+                                    tion of GST exemption for trust subject to an    the possibility of a GST is so remote as
+                                    ETIP, On December 1, 2003, T transfers           to be negligible.
+                                    $100,000 to Trust A, an irrevocable GST trust
+                                    described in section 2632(c)(3) that is subject     (2) Automatic allocation after death. A
+                                    to an estate tax inclusion period (ETIP). T      decedent’s unused GST exemption is
+                                    made no other gifts in 2003. The ETIP termi-     automatically allocated on the due
+                                    nates on December 31, 2008. T timely files a     date for filing Form 706 or Form 706NA
+                                    gift tax return (Form 709) reporting the gift    to the extent not otherwise allocated
+                                    on April 15, 2004. On May 15, 2006, T files a    by the decedent’s executor on or before
+                                    Form 709 on which T properly elects out of       that date. The automatic allocation oc-
+                                    the automatic allocation rules contained in      curs whether or not a return is actu-
+                                    section 2632(c)(1) with respect to the Decem-    ally required to be filed. Unused GST
+                                    ber 1, 2003, transfer to Trust A in accordance   exemption is allocated pro rata (sub-
+                                    with paragraph (b)(2)(iii) of this section. Be-  ject to the rules of § 26.2642–2(b)), on the
+                                    cause the indirect skip is not deemed to         basis of the value of the property as fi-
+                                    occur until December 31, 2008, T’s election      nally determined for purposes of chap-
+                                    out of automatic GST allocation filed on         ter 11 (chapter 11 value), first to direct
+                                    May 15, 2006, is timely, and will be effective   skips treated as occurring at the trans-
+                                    as of December 31, 2008 (unless revoked on a     feror’s death. The balance, if any, of
+                                    Form 709 filed on or before the due date of a    unused GST exemption is allocated pro
+                                    Form 709 for calendar year 2008).                rata (subject to the rules of § 26.2642–
+                                                                                     2(b)) on the basis of the chapter 11
+                                       (d) Allocations after the transferor’s        value of the nonexempt portion of the
+                                    death—(1) Allocation by executor. Except         trust property (or in the case of trusts
+                                    as otherwise provided in this paragraph
+                                    (d), an allocation of a decedent’s un-
+                                    used GST exemption by the executor of
+                                    the decedent’s estate is made on the
+                                    appropriate United States Estate (and
+                                    Generation-Skipping Transfer) Tax Re-
+                                    turn (Form 706 or Form 706NA) filed on
+                                    or before the date prescribed for filing
+                                    the return by section 6075(a) (including
+
+                                                 740
+
+                                    VerDate Sep<11>2014 14:10 Sep 30, 2024 Jkt 262105 PO 00000 Frm 00750 Fmt 8010 Sfmt 8010 Y:\SGML\262105.XXX 262105
+                                    Internal Revenue Service, Treasury              § 26.2642–1
+
+skersey on DSK4WB1RN3PROD with CFR  that are not included in the gross es-          ratio is determined by subtracting the
+                                    tate, on the basis of the date of death         applicable fraction (rounded to the
+                                    value of the trust) to trusts with re-          nearest one-thousandth (.001)) from 1.
+                                    spect to which a taxable termination            In rounding the applicable fraction to
+                                    may occur or from which a taxable dis-          the nearest one-thousandth, any
+                                    tribution may be made. The automatic            amount that is midway between one
+                                    allocation of GST exemption is irrev-           one-thousandth and another one-thou-
+                                    ocable, and an allocation made by the           sandth is rounded up to the higher of
+                                    executor after the automatic alloca-            those two amounts. For generation-
+                                    tion is made is ineffective. No auto-           skipping transfer tax rules related to
+                                    matic allocation of GST exemption is            an ABLE account established under
+                                    made to a trust that will have a new            section 529A, see § 1.529A–4 of this chap-
+                                    transferor with respect to the entire           ter.
+                                    trust prior to the occurrence of any
+                                    GST with respect to the trust. In addi-            (b) Numerator of applicable fraction—
+                                    tion, no automatic allocation of GST            (1) In general. Except as otherwise pro-
+                                    exemption is made to a trust if, during         vided in this paragraph (b), and in
+                                    the nine month period ending imme-              §§ 26.2642–3 (providing a special rule for
+                                    diately after the death of the trans-           charitable lead annuity trusts) and
+                                    feror—                                          26.2642–4 (providing rules for the rede-
+                                                                                    termination of the applicable fraction),
+                                       (i) No GST has occurred with respect         the numerator of the applicable frac-
+                                    to the trust; and                               tion is the amount of GST exemption
+                                                                                    allocated to the trust (or to the trans-
+                                       (ii) At the end of such period no fu-        ferred property in the case of a direct
+                                    ture GST can occur with respect to the          skip not in trust).
+                                    trust.
+                                                                                       (2) GSTs occurring during an ETIP—(i)
+                                       (e) Effective dates. This section is ap-     In general. For purposes of determining
+                                    plicable as provided in § 26.2601–1(c),         the inclusion ratio with respect to a
+                                    with the following exceptions:                  taxable termination or a taxable dis-
+                                                                                    tribution that occurs during an ETIP,
+                                       (1) Paragraphs (b)(2) and (b)(3), the        the numerator of the applicable frac-
+                                    third sentence of paragraph (b)(4)(i),          tion is the sum of—
+                                    the fourth sentence of paragraph
+                                    (b)(4)(ii)(A)(1), paragraphs (b)(4)(iii) and       (A) The GST exemption previously
+                                    (b)(4)(iv), and the fourth sentence of          allocated to the trust (including any
+                                    paragraph (d)(1) of this section, which         allocation made to the trust prior to
+                                    will apply to elections made on or after        any taxable termination or distribu-
+                                    July 13, 2004; and                              tion) reduced (but not below zero) by
+                                                                                    the nontax amount of any prior GSTs
+                                       (2) Paragraph (c)(1), and Example 5 of       with respect to the trust; and
+                                    paragraph (c)(5), which will apply to
+                                    elections made on or after June 29,                (B) Any GST exemption allocated to
+                                    2005.                                           the trust on a timely ETIP return filed
+                                                                                    after the termination of the ETIP. See
+                                    [T.D. 8644, 60 FR 66903, Dec. 27, 1995; 61 FR   § 26.2632–1(c)(5) Example 2.
+                                    29654, June 12, 1996, as amended by T.D. 9208,
+                                    70 FR 37260, June 29, 2005]                        (ii) Nontax amount of a prior GST. (1)
+                                                                                    The nontax amount of a prior GST
+                                    § 26.2641–1 Applicable rate of tax.             with respect to the trust is the amount
+                                                                                    of the GST multiplied by the applica-
+                                       The rate of tax applicable to any            ble fraction attributable to the trust at
+                                    GST (applicable rate) is determined by          the time of the prior GST.
+                                    multiplying the maximum Federal es-
+                                    tate tax rate in effect at the time of             (2) For rules regarding the allocation
+                                    the GST by the inclusion ratio (as de-          of GST exemption to property during
+                                    fined in § 26.2642–1). For this purpose,        an ETIP, see § 26.2632–1(c).
+                                    the maximum Federal estate tax rate
+                                    is the maximum rate set forth under                (c) Denominator of applicable fraction—
+                                    section 2001(c) (without regard to sec-         (1) In general. Except as otherwise pro-
+                                    tion 2001(c)(2)).                               vided in this paragraph (c) and in
+                                                                                    §§ 26.2642–3 and 26.2642–4, the denomi-
+                                    § 26.2642–1 Inclusion ratio.                    nator of the applicable fraction is the
+                                                                                    value of the property transferred to the
+                                       (a) In general. Except as otherwise          trust (or transferred in a direct skip
+                                    provided in this section, the inclusion
+
+                                                                        741
+
+                                    VerDate Sep<11>2014 14:10 Sep 30, 2024 Jkt 262105 PO 00000 Frm 00751 Fmt 8010 Sfmt 8010 Y:\SGML\262105.XXX 262105
+

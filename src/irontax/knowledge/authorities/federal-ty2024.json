@@ -6505,5 +6505,92 @@
       "12. Subtract line 11 from line 1. Enter the result here and on Form 1116, line 18",
       "line 18 of the Schedule D Tax Worksheet in the Schedule D (Form 1040) instructions is less than or equal to:"
     ]
+  },
+  {
+    "id": "f709-2024-schd",
+    "citation": "Form 709 (2024), Schedule D",
+    "title": "Schedule D: generation-skipping transfer tax on direct skips (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f709-2024",
+    "locator": "Schedule D, Parts 1-3; Schedule A Part 4 line 10",
+    "verification": "verified",
+    "excerpts": [
+      "Nontaxable portion of transfer",
+      "Net transfer (subtract",
+      "Maximum allowable exemption (see instructions)",
+      "Total exemption used for periods before filing this return",
+      "Exemption available for this return. Subtract line 2 from line 1",
+      "Exemption claimed on this return from Part 3, column (c), total below",
+      "Exemption available for future transfers. Subtract line 7 from line 3",
+      "Inclusion ratio",
+      "by 40% (0.40))",
+      "Total generation-skipping transfer tax.",
+      "Generation-skipping transfer taxes payable with this Form 709"
+    ],
+    "notes": "Short phrases from the Schedule D column and line captions, whose text the PDF prints in table cells."
+  },
+  {
+    "id": "i709-2024-gst",
+    "citation": "Instructions for Form 709 (2024), Schedule D",
+    "title": "Schedule D: GST exemption, the nontaxable portion and the tax computation (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i709-2024",
+    "locator": "Schedule A Part 2 column (j); Schedule D Part 1, Part 2 line 1 and Part 3",
+    "verification": "verified",
+    "excerpts": [
+      "Enter in Part 1 all of the gifts you listed in Part 2 of Schedule A, in the same order and showing the same values.",
+      "You must allocate the exclusion to each gift, to the extent desired but not exceeding the maximum allowable amount, in chronological order, beginning with the earliest gift that qualifies for the exclusion.",
+      "You must enter in Part 3 every gift you listed in Part 1 of Schedule D.",
+      "However, the total exemption claimed in column (c) may not exceed the amount you entered on line 3 of Part 2 of Schedule D.",
+      "Carry your computation to three decimal places",
+      "If you elect under section 2632(b)(3) to not have the automatic allocation rules of section 2632(b) apply to a transfer, enter a",
+      "check in column (j) next to the transfer.",
+      "Reporting a direct skip on a timely filed Form 709 and paying the GST tax on the transfer will prevent an automatic allocation.",
+      "The top rate for gifts and generation-skipping transfers remains at 40%.",
+      "The amount of the exemption for 2024 is $13,610,000."
+    ]
+  },
+  {
+    "id": "irc-2632-b-1",
+    "citation": "IRC §2632(b)(1)",
+    "title": "Deemed allocation of the unused GST exemption to lifetime direct skips",
+    "type": "statute",
+    "source_id": "usc-26-2632-2023",
+    "url": "https://www.govinfo.gov/link/uscode/26/2632?link-type=pdf&year=2023",
+    "locator": "26 U.S.C. §2632(b)(1)",
+    "verification": "verified",
+    "excerpts": [
+      "If any individual makes a direct skip during",
+      "his lifetime, any unused portion of such indi-",
+      "vidual’s GST exemption shall be allocated to",
+      "the property transferred to the extent nec- essary to make the inclusion ratio for such",
+      "property zero. If the amount of the direct skip",
+      "exceeds such unused portion, the entire unused",
+      "portion shall be allocated to the property"
+    ],
+    "notes": "The U.S. Code PDF prints two columns whose lines pdftotext interleaves, so paragraph (b)(1) is quoted as its consecutive line fragments; read in order they give: if an individual makes a direct skip during life, any unused GST exemption is allocated to the property transferred to the extent necessary to make its inclusion ratio zero, or all of it if the direct skip is more."
+  },
+  {
+    "id": "reg-26.2632-1-b-1",
+    "citation": "Treas. Reg. §26.2632-1(b)(1)(i)",
+    "title": "Automatic allocation of the unused GST exemption to direct skips",
+    "type": "regulation_final",
+    "source_id": "cfr-26-26.2632-1-2024",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol16/pdf/CFR-2024-title26-vol16-sec26-2632-1.pdf",
+    "locator": "26 CFR 26.2632-1(b)(1)(i)",
+    "verification": "verified",
+    "excerpts": [
+      "allocation to direct skips—(i) In general.",
+      "If a direct skip occurs during the trans-",
+      "feror’s lifetime, the transferor’s GST",
+      "exemption not previously allocated (unused GST exemption) is automati-",
+      "cally allocated to the transferred prop-",
+      "erty (but not in excess of the fair mar-"
+    ],
+    "notes": "Two-column PDF: quoted as consecutive line fragments of paragraph (b)(1)(i)."
   }
 ]

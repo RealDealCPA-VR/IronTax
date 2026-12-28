@@ -1000,6 +1000,19 @@ def render_markdown(wp: WorkProduct) -> str:
             for q in g["qtp_elections"]:
                 lines.append(f"| {q['donee']} | {_fmt(q['share'])} | {_fmt(q['elected'])} | {_fmt(q['this_year'])} | "
                              f"{_fmt(q['qtp_later_years'])} |")
+        if g.get("schedule_d"):
+            d, p2 = g["schedule_d"], g["schedule_d"]["part2"]
+            lines += ["", "## Form 709 Schedule D: generation-skipping transfer tax on direct skips", "",
+                      "| Item | Donee | Date | Made by | Value | Nontaxable portion | Net transfer | GST exemption "
+                      "allocated | Column (d) | Inclusion ratio | Applicable rate | GST tax |",
+                      "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+            for i in d["items"]:
+                lines.append(f"| {i['item']} | {i['donee']} | {i['date']} | {i['made_by']} | {_fmt(i['value'])} | "
+                             f"{_fmt(i['nontaxable'])} | {_fmt(i['net_transfer'])} | {_fmt(i['exemption'])}"
+                             f"{' (election out)' if i['election_out'] else ''} | {i['col_d']} | "
+                             f"{i['inclusion_ratio']} | {i['applicable_rate']} | {_fmt(i['tax'])} |")
+            lines += ["", "Part 2: " + "; ".join(f"line {n} {_fmt(p2[f'line{n}'])}" for n in range(1, 9))
+                      + f". Total GST tax {_fmt(d['tax'])} (Schedule A Part 4 line 10 and Part II line 16)."]
     if wp.schedule_c_line3:
         lines += ["", "## Schedule C line 3: debt-financed stock (sections 245(a) and 246A)", "",
                   "| Stock | Ownership | Dividends | Base (U.S.-source for foreign) | Rate | Average indebtedness | "

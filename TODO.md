@@ -732,6 +732,14 @@ Global acceptance rules (apply to every task):
   work paper lists the fifth to report on each of the next four years' Forms 709 and the explanation to attach. An
   election over five times the annual exclusion, on a share not over the exclusion, or on a gift that is not a
   present interest to an individual is refused by name.
+  Part 2 done 2026-12-28: the GST tax on outright direct skips (Form 709 Schedule D) from gifts marked "direct_skip"
+  with their dates and the case's "gst_exemption_used" (Part 2 line 2). Part 1 lists each direct skip in date order
+  with its nontaxable portion (the donee's annual exclusion allocated gift by gift) and net transfer; Part 3 takes the
+  GST exemption as stated, none with the section 2632(b)(3) election out, or the unused exemption allocated
+  automatically under IRC 2632(b)(1) and Reg. 26.2632-1(b)(1); column (d) to three decimals, the inclusion ratio,
+  40% rate and tax (rule fed.gift.gst_direct_skip), totaled on Schedule A line 10 and Part II line 16. Direct skips
+  to trusts, a 5-year election on a direct skip and mixed gifts to one skip person are refused by name; indirect
+  skips, ETIPs, Part 2 lines 5-6 and Form 706 Schedule R stay with guard fed.gift.guard.other.
 - [ ] 13.24 What 13.12 refuses or takes as stated: charitable contributions with an NOL carryover, a 2024 trust's
   contribution limit (the 2024 Instructions for Form 990-T have no readable text layer), the 2026 corporate limit until
   the final instructions settle the 1% floor, pre-2018 NOLs alongside post-2017 carryovers, Schedule D (Form 1041)
@@ -1267,6 +1275,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (GST tax on direct skips, 13.23 part 2):** Form 709 Schedule D Parts 1-3 for outright direct skips.
+  Gate: 1,626 tests pass; bench 461/461 (93 source-proven, 368 hand-worked); 172 rules, 914 authorities, 534 snapshots.
 - **2026-12-28 (Form 1116 foreign qualified dividends and the Worksheet for Line 18, 13.25 part 1):** factors and worksheet.
   Gate: 1,615 tests pass; bench 460/460 (93 source-proven, 367 hand-worked); 171 rules, 906 authorities, 532 snapshots.
 - **2026-12-28 (Wages exempt from social security and Medicare tax, 13.28 part 4):** Pub. 15 section 15 in payroll.

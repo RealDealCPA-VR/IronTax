@@ -5518,5 +5518,52 @@
       "line 18 of the Schedule D Tax Worksheet in the Schedule D (Form 1040) instructions is less than or equal to:"
     ],
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "f709-2026-schd",
+    "citation": "Form 709 (2026), Schedule D",
+    "title": "Schedule D: generation-skipping transfer tax on direct skips (2026)",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f709-2026",
+    "locator": "Schedule D, Parts 1-3; Schedule A Part 4 line 10",
+    "verification": "verified",
+    "excerpts": [
+      "Nontaxable portion of transfer",
+      "Net transfer (subtract",
+      "Maximum allowable exemption (see instructions)",
+      "Total exemption used for periods before filing this return",
+      "Exemption available for this return. Subtract line 2 from line 1",
+      "Exemption claimed on this return from Part 3, column (c), total below",
+      "Exemption available for future transfers. Subtract line 7 from line 3",
+      "Inclusion ratio",
+      "by 40% (0.40))",
+      "Total generation-skipping transfer tax.",
+      "Generation-skipping transfer taxes payable with this Form 709"
+    ],
+    "notes": "Short phrases from the Schedule D column and line captions, whose text the PDF prints in table cells."
+  },
+  {
+    "id": "i709-2026-gst",
+    "citation": "Instructions for Form 709 (2026), Schedule D",
+    "title": "Schedule D: GST exemption, the nontaxable portion and the tax computation (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i709-2026",
+    "locator": "Schedule A Part 2 column (j); Schedule D Part 1, Part 2 line 1 and Part 3",
+    "verification": "verified",
+    "excerpts": [
+      "Enter in Part 1 all of the gifts you listed in Part 2 of Schedule A, in the same order and showing the same values.",
+      "You must allocate the exclusion to each gift, to the extent desired but not exceeding the maximum allowable amount, in chronological order, beginning with the earliest gift that qualifies for the exclusion.",
+      "You must enter in Part 3 every gift you listed in Part 1 of Schedule D.",
+      "However, the total exemption claimed in column (c) may not exceed the amount you entered on line 3 of Part 2 of Schedule D.",
+      "Carry your computation to three decimal places",
+      "If you elect under section 2632(b)(3) to not have the automatic allocation rules of section 2632(b) apply to a transfer, enter a check in column (j) next to the transfer.",
+      "Reporting a direct skip on a timely filed Form 709 and paying the GST tax on the transfer will prevent an automatic allocation.",
+      "The top rate for gifts and generation-skipping transfers remains at 40%.",
+      "The amount of the exemption for 2026 is $15,000,000."
+    ]
   }
 ]

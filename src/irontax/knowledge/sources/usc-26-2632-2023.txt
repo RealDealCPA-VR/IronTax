@@ -1,0 +1,362 @@
+Page 2657  TITLE 26—INTERNAL REVENUE CODE                    § 2632
+
+(b) Alternate valuation and special use valuation                                            Editorial Notes
+      elections apply to certain direct skips
+                                                                                               AMENDMENTS
+   In the case of any direct skip of property
+which is included in the transferor’s gross es-                 2010—Subsec. (c). Pub. L. 111–312 substituted ‘‘the
+tate, the value of such property for purposes of             basic exclusion amount’’ for ‘‘the applicable exclusion
+this chapter shall be the same as its value for              amount’’.
+purposes of chapter 11 (determined with regard
+to sections 2032 and 2032A).                                    2001—Subsec. (a). Pub. L. 107–16, § 521(c)(1), sub-
+                                                             stituted ‘‘amount’’ for ‘‘of $1,000,000’’.
+(c) Alternate valuation election permitted in the
+      case of taxable terminations occurring at                 Subsec. (c). Pub. L. 107–16, § 521(c)(2), amended head-
+      death                                                  ing and text of subsec. (c) generally, substituting provi-
+                                                             sions relating to the GST exemption amount for any
+   If 1 or more taxable terminations with respect            calendar year for provisions which related to inflation
+to the same trust occur at the same time as and              adjustment of the $1,000,000 amount contained in sub-
+as a result of the death of an individual, an elec-          sec. (a) in the case of any calendar year after 1998 and
+tion may be made to value all of the property                applicability of any increase for any such calendar
+included in such terminations in accordance                  year.
+with section 2032.
+                                                                1998—Subsec. (c). Pub. L. 105–206 reenacted heading
+(d) Reduction for consideration provided by                  without change and amended text generally. Prior to
+      transferee                                             amendment, text read as follows: ‘‘In the case of an in-
+                                                             dividual who dies in any calendar year after 1998, the
+   For purposes of this chapter, the value of the            $1,000,000 amount contained in subsection (a) shall be
+property transferred shall be reduced by the                 increased by an amount equal to—
+amount of any consideration provided by the
+transferee.                                                        ‘‘(1) $1,000,000, multiplied by
+                                                                   ‘‘(2) the cost-of-living adjustment determined under
+(Added Pub. L. 99–514, title XIV, § 1431(a), Oct. 22,           section 1(f)(3) for such calendar year by substituting
+1986, 100 Stat. 2721.)                                          ‘calendar year 1997’ for ‘calendar year 1992’ in sub-
+                                                                paragraph (B) thereof.
+                                                             If any amount as adjusted under the preceding sentence
+                                                             is not a multiple of $10,000, such amount shall be round-
+                                                             ed to the next lowest multiple of $10,000.’’
+                                                                1997—Subsec. (c). Pub. L. 105–34 added subsec. (c).
+
+       Statutory Notes and Related Subsidiaries                        Statutory Notes and Related Subsidiaries
+
+                               EFFECTIVE DATE                              EFFECTIVE DATE OF 2010 AMENDMENT
+
+   Section applicable to generation-skipping transfers          Amendment by Pub. L. 111–312 applicable to genera-
+(within the meaning of section 2611 of this title) made      tion-skipping transfers after Dec. 31, 2010, see section
+after Oct. 22, 1986, except as otherwise provided, see sec-  303(c)(2) of Pub. L. 111–312, set out as a note under sec-
+tion 1433 of Pub. L. 99–514, set out as a note under sec-    tion 2010 of this title.
+tion 2601 of this title.
+                                                                           EFFECTIVE DATE OF 2001 AMENDMENT
+Sec.   Subchapter D—GST Exemption
+                                                                Amendment by Pub. L. 107–16 applicable to estates of
+2631.  GST exemption.                                        decedents dying, and generation-skipping transfers,
+2632.  Special rules for allocation of GST exemp-            after Dec. 31, 2003, see section 521(e)(3) of Pub. L. 107–16,
+                                                             set out as a note under section 2010 of this title.
+          tion.
+                                                                           EFFECTIVE DATE OF 1998 AMENDMENT
+§ 2631. GST exemption
+                                                                Amendment by Pub. L. 105–206 effective, except as
+(a) General rule                                             otherwise provided, as if included in the provisions of
+                                                             the Taxpayer Relief Act of 1997, Pub. L. 105–34, to which
+   For purposes of determining the inclusion                 such amendment relates, see section 6024 of Pub. L.
+ratio, every individual shall be allowed a GST               105–206, set out as a note under section 1 of this title.
+exemption amount which may be allocated by
+such individual (or his executor) to any property                                           EFFECTIVE DATE
+with respect to which such individual is the
+transferor.                                                     Section applicable to generation-skipping transfers
+                                                             (within the meaning of section 2611 of this title) made
+(b) Allocations irrevocable                                  after Oct. 22, 1986, except as otherwise provided, see sec-
+                                                             tion 1433 of Pub. L. 99–514, set out as a note under sec-
+   Any allocation under subsection (a), once                 tion 2601 of this title.
+made, shall be irrevocable.
+                                                             § 2632. Special rules for allocation of GST exemp-
+(c) GST exemption amount                                           tion
+
+   For purposes of subsection (a), the GST ex-               (a) Time and manner of allocation
+emption amount for any calendar year shall be                   (1) Time
+equal to the basic exclusion amount under sec-
+tion 2010(c) for such calendar year.                               Any allocation by an individual of his GST
+                                                                exemption under section 2631(a) may be made
+(Added Pub. L. 99–514, title XIV, § 1431(a), Oct. 22,           at any time on or before the date prescribed
+1986, 100 Stat. 2721; amended Pub. L. 105–34, title             for filing the estate tax return for such indi-
+V, § 501(d), Aug. 5, 1997, 111 Stat. 846; Pub. L.               vidual’s estate (determined with regard to ex-
+105–206, title VI, § 6007(a)(1), July 22, 1998, 112             tensions), regardless of whether such a return
+Stat. 806; Pub. L. 107–16, title V, § 521(c), June 7,           is required to be filed.
+2001, 115 Stat. 72; Pub. L. 111–312, title III,                 (2) Manner
+§ 303(b)(2), Dec. 17, 2010, 124 Stat. 3303.)
+                                                                   The Secretary shall prescribe by forms or
+                                                                regulations the manner in which any alloca-
+                                                                tion referred to in paragraph (1) is to be made.
+§ 2632  TITLE 26—INTERNAL REVENUE CODE                  Page 2658
+
+(b) Deemed allocation to certain lifetime direct                 will occur before the date that such indi-
+      skips                                                      vidual attains age 46, or
+
+   (1) In general                                                   (III) upon the occurrence of an event
+                                                                 that, in accordance with regulations pre-
+      If any individual makes a direct skip during               scribed by the Secretary, may reason-
+   his lifetime, any unused portion of such indi-                ably be expected to occur before the date
+   vidual’s GST exemption shall be allocated to                  that such individual attains age 46,
+   the property transferred to the extent nec-
+   essary to make the inclusion ratio for such                   (ii) the trust instrument provides that
+   property zero. If the amount of the direct skip            more than 25 percent of the trust corpus
+   exceeds such unused portion, the entire unused             must be distributed to or may be with-
+   portion shall be allocated to the property                 drawn by one or more individuals who are
+   transferred.                                               non-skip persons and who are living on the
+                                                              date of death of another person identified
+   (2) Unused portion                                         in the instrument (by name or by class)
+                                                              who is more than 10 years older than such
+      For purposes of paragraph (1), the unused               individuals,
+   portion of an individual’s GST exemption is
+   that portion of such exemption which has not                  (iii) the trust instrument provides that,
+   previously been allocated by such individual               if one or more individuals who are non-
+   (or treated as allocated under paragraph (1) or            skip persons die on or before a date or
+   subsection (c)(1)).                                        event described in clause (i) or (ii), more
+                                                              than 25 percent of the trust corpus either
+   (3) Subsection not to apply in certain cases               must be distributed to the estate or es-
+                                                              tates of one or more of such individuals or
+      An individual may elect to have this sub-               is subject to a general power of appoint-
+   section not apply to a transfer.                           ment exercisable by one or more of such
+                                                              individuals,
+(c) Deemed allocation to certain lifetime trans-
+      fers to GST trusts                                         (iv) the trust is a trust any portion of
+                                                              which would be included in the gross es-
+   (1) In general                                             tate of a non-skip person (other than the
+                                                              transferor) if such person died imme-
+      If any individual makes an indirect skip dur-           diately after the transfer,
+   ing such individual’s lifetime, any unused por-
+   tion of such individual’s GST exemption shall                 (v) the trust is a charitable lead annuity
+   be allocated to the property transferred to the            trust (within the meaning of section
+   extent necessary to make the inclusion ratio               2642(e)(3)(A)) or a charitable remainder an-
+   for such property zero. If the amount of the in-           nuity trust or a charitable remainder
+   direct skip exceeds such unused portion, the               unitrust (within the meaning of section
+   entire unused portion shall be allocated to the            664(d)), or
+   property transferred.
+                                                                 (vi) the trust is a trust with respect to
+   (2) Unused portion                                         which a deduction was allowed under sec-
+                                                              tion 2522 for the amount of an interest in
+      For purposes of paragraph (1), the unused               the form of the right to receive annual
+   portion of an individual’s GST exemption is                payments of a fixed percentage of the net
+   that portion of such exemption which has not               fair market value of the trust property
+   previously been—                                           (determined yearly) and which is required
+                                                              to pay principal to a non-skip person if
+         (A) allocated by such individual,                    such person is alive when the yearly pay-
+         (B) treated as allocated under subsection            ments for which the deduction was allowed
+      (b) with respect to a direct skip occurring             terminate.
+      during or before the calendar year in which
+      the indirect skip is made, or                        For purposes of this subparagraph, the value
+         (C) treated as allocated under paragraph          of transferred property shall not be consid-
+      (1) with respect to a prior indirect skip.           ered to be includible in the gross estate of a
+                                                           non-skip person or subject to a right of with-
+   (3) Definitions                                         drawal by reason of such person holding a
+                                                           right to withdraw so much of such property
+      (A) Indirect skip                                    as does not exceed the amount referred to in
+                                                           section 2503(b) with respect to any trans-
+         For purposes of this subsection, the term         feror, and it shall be assumed that powers of
+      ‘‘indirect skip’’ means any transfer of prop-        appointment held by non-skip persons will
+      erty (other than a direct skip) subject to the       not be exercised.
+      tax imposed by chapter 12 made to a GST
+      trust.                                            (4) Automatic allocations to certain GST trusts
+
+      (B) GST trust                                        For purposes of this subsection, an indirect
+                                                        skip to which section 2642(f) applies shall be
+         The term ‘‘GST trust’’ means a trust that      deemed to have been made only at the close of
+      could have a generation-skipping transfer         the estate tax inclusion period. The fair mar-
+      with respect to the transferor unless—            ket value of such transfer shall be the fair
+                                                        market value of the trust property at the close
+            (i) the trust instrument provides that      of the estate tax inclusion period.
+         more than 25 percent of the trust corpus
+         must be distributed to or may be with-         (5) Applicability and effect
+         drawn by one or more individuals who are
+         non-skip persons—                                 (A) In general
+
+               (I) before the date that the individual        An individual—
+            attains age 46,
+
+               (II) on or before one or more dates
+            specified in the trust instrument that
+Page 2659  TITLE 26—INTERNAL REVENUE CODE                § 2632
+
+            (i) may elect to have this subsection not    (e) Allocation of unused GST exemption
+         apply to—                                          (1) In general
+
+               (I) an indirect skip, or                        Any portion of an individual’s GST exemp-
+               (II) any or all transfers made by such       tion which has not been allocated within the
+            individual to a particular trust, and           time prescribed by subsection (a) shall be
+                                                            deemed to be allocated as follows—
+            (ii) may elect to treat any trust as a
+         GST trust for purposes of this subsection                (A) first, to property which is the subject
+         with respect to any or all transfers made             of a direct skip occurring at such individ-
+         by such individual to such trust.                     ual’s death, and
+
+      (B) Elections                                               (B) second, to trusts with respect to which
+                                                               such individual is the transferor and from
+         (i) Elections with respect to indirect skips          which a taxable distribution or a taxable
+                                                               termination might occur at or after such in-
+            An election under subparagraph (A)(i)(I)           dividual’s death.
+         shall be deemed to be timely if filed on a         (2) Allocation within categories
+         timely filed gift tax return for the cal-             (A) In general
+         endar year in which the transfer was made
+         or deemed to have been made pursuant to                  The allocation under paragraph (1) shall be
+         paragraph (4) or on such later date or dates          made among the properties described in sub-
+         as may be prescribed by the Secretary.                paragraph (A) thereof and the trusts de-
+                                                               scribed in subparagraph (B) thereof, as the
+         (ii) Other elections                                  case may be, in proportion to the respective
+                                                               amounts (at the time of allocation) of the
+            An election under clause (i)(II) or (ii) of        nonexempt portions of such properties or
+         subparagraph (A) may be made on a timely              trusts.
+         filed gift tax return for the calendar year           (B) Nonexempt portion
+         for which the election is to become effec-
+         tive.                                                    For purposes of subparagraph (A), the term
+                                                               ‘‘nonexempt portion’’ means the value (at
+(d) Retroactive allocations                                    the time of allocation) of the property or
+                                                               trust, multiplied by the inclusion ratio with
+   (1) In general                                              respect to such property or trust.
+
+      If—                                                (Added Pub. L. 99–514, title XIV, § 1431(a), Oct. 22,
+         (A) a non-skip person has an interest or a      1986, 100 Stat. 2721; amended Pub. L. 100–647, title
+                                                         I, § 1014(g)(16), Nov. 10, 1988, 102 Stat. 3566; Pub.
+      future interest in a trust to which any trans-     L. 107–16, title V, § 561(a), (b), June 7, 2001, 115
+      fer has been made,                                 Stat. 86, 89.)
+
+         (B) such person—                                                                Editorial Notes
+            (i) is a lineal descendant of a grand-
+                                                                                           AMENDMENTS
+         parent of the transferor or of a grand-
+         parent of the transferor’s spouse or former        2001—Subsec. (b)(2). Pub. L. 107–16, § 561(b), sub-
+         spouse, and                                     stituted ‘‘or subsection (c)(1)’’ for ‘‘with respect to a
+                                                         prior direct skip’’.
+            (ii) is assigned to a generation below the
+         generation assignment of the transferor,           Subsecs. (c) to (e). Pub. L. 107–16, § 561(a), added sub-
+         and                                             secs. (c) and (d) and redesignated former subsec. (c) as
+                                                         (e).
+         (C) such person predeceases the transferor,
+                                                            1988—Subsec. (b)(2). Pub. L. 100–647 substituted ‘‘para-
+   then the transferor may make an allocation of         graph (1) with respect to a prior direct skip)’’ for ‘‘para-
+   any of such transferor’s unused GST exemp-            graph (1)) with respect to a prior direct skip’’.
+   tion to any previous transfer or transfers to
+   the trust on a chronological basis.                             Statutory Notes and Related Subsidiaries
+
+   (2) Special rules                                                   EFFECTIVE DATE OF 2001 AMENDMENT
+
+      If the allocation under paragraph (1) by the          Pub. L. 107–16, title V, § 561(c), June 7, 2001, 115 Stat.
+   transferor is made on a gift tax return filed on      89, provided that:
+   or before the date prescribed by section 6075(b)
+   for gifts made within the calendar year within           ‘‘(1) DEEMED ALLOCATION.—Section 2632(c) of the In-
+   which the non-skip person’s death occurred—           ternal Revenue Code of 1986 (as added by subsection
+                                                         (a)), and the amendment made by subsection (b)
+         (A) the value of such transfer or transfers     [amending this section], shall apply to transfers subject
+      for purposes of section 2642(a) shall be deter-    to chapter 11 or 12 made after December 31, 2000, and to
+      mined as if such allocation had been made          estate tax inclusion periods ending after December 31,
+      on a timely filed gift tax return for each cal-    2000.
+      endar year within which each transfer was
+      made,                                                 ‘‘(2) RETROACTIVE ALLOCATIONS.—Section 2632(d) of
+                                                         the Internal Revenue Code of 1986 (as added by sub-
+         (B) such allocation shall be effective im-      section (a)) shall apply to deaths of non-skip persons
+      mediately before such death, and                   occurring after December 31, 2000.’’
+
+         (C) the amount of the transferor’s unused                     EFFECTIVE DATE OF 1988 AMENDMENT
+      GST exemption available to be allocated
+      shall be determined immediately before such           Amendment by Pub. L. 100–647 effective, except as
+      death.                                             otherwise provided, as if included in the provision of
+                                                         the Tax Reform Act of 1986, Pub. L. 99–514, to which
+   (3) Future interest                                   such amendment relates, see section 1019(a) of Pub. L.
+                                                         100–647, set out as a note under section 1 of this title.
+      For purposes of this subsection, a person has
+   a future interest in a trust if the trust may
+   permit income or corpus to be paid to such
+   person on a date or dates in the future.
+§ 2641                    TITLE 26—INTERNAL REVENUE CODE     Page 2660
+
+                               EFFECTIVE DATE                            (i) the value of the property transferred
+                                                                      to the trust (or involved in the direct
+   Section applicable to generation-skipping transfers                skip), reduced by
+(within the meaning of section 2611 of this title) made
+after Oct. 22, 1986, except as otherwise provided, see sec-              (ii) the sum of—
+tion 1433 of Pub. L. 99–514, set out as a note under sec-                   (I) any Federal estate tax or State
+tion 2601 of this title.
+                                                                         death tax actually recovered from the
+Subchapter E—Applicable Rate; Inclusion Ratio                            trust attributable to such property, and
+
+Sec.    Applicable rate.                                                    (II) any charitable deduction allowed
+        Inclusion ratio.                                                 under section 2055 or 2522 with respect to
+2641.                                                                    such property.
+2642.
+                                                                (3) Severing of trusts
+§ 2641. Applicable rate
+                                                                   (A) In general
+(a) General rule
+                                                                      If a trust is severed in a qualified sever-
+   For purposes of this chapter, the term ‘‘appli-                 ance, the trusts resulting from such sever-
+cable rate’’ means, with respect to any genera-                    ance shall be treated as separate trusts
+tion-skipping transfer, the product of—                            thereafter for purposes of this chapter.
+
+      (1) the maximum Federal estate tax rate,                     (B) Qualified severance
+   and
+                                                                      For purposes of subparagraph (A)—
+      (2) the inclusion ratio with respect to the
+   transfer.                                                          (i) In general
+
+(b) Maximum Federal estate tax rate                                      The term ‘‘qualified severance’’ means
+                                                                      the division of a single trust and the cre-
+   For purposes of subsection (a), the term ‘‘max-                    ation (by any means available under the
+imum Federal estate tax rate’’ means the max-                         governing instrument or under local law)
+imum rate imposed by section 2001 on the es-                          of two or more trusts if—
+tates of decedents dying at the time of the tax-
+able distribution, taxable termination, or direct                           (I) the single trust was divided on a
+skip, as the case may be.                                                fractional basis, and
+
+(Added Pub. L. 99–514, title XIV, § 1431(a), Oct. 22,                       (II) the terms of the new trusts, in the
+1986, 100 Stat. 2722.)                                                   aggregate, provide for the same succes-
+                                                                         sion of interests of beneficiaries as are
+          Statutory Notes and Related Subsidiaries                       provided in the original trust.
+
+                               EFFECTIVE DATE                         (ii) Trusts with inclusion ratio greater than
+                                                                            zero
+   Section applicable to generation-skipping transfers
+(within the meaning of section 2611 of this title) made                  If a trust has an inclusion ratio of great-
+after Oct. 22, 1986, except as otherwise provided, see sec-           er than zero and less than 1, a severance is
+tion 1433 of Pub. L. 99–514, set out as a note under sec-             a qualified severance only if the single
+tion 2601 of this title.                                              trust is divided into two trusts, one of
+                                                                      which receives a fractional share of the
+MODIFICATION OF GENERATION-SKIPPING TRANSFER TAX                      total value of all trust assets equal to the
+                                                                      applicable fraction of the single trust im-
+   Pub. L. 111–312, title III, § 302(c), Dec. 17, 2010, 124           mediately before the severance. In such
+Stat. 3302, provided that: ‘‘In the case of any genera-               case, the trust receiving such fractional
+tion-skipping transfer made after December 31, 2009,                  share shall have an inclusion ratio of zero
+and before January 1, 2011, the applicable rate deter-                and the other trust shall have an inclusion
+mined under section 2641(a) of the Internal Revenue                   ratio of 1.
+Code of 1986 shall be zero.’’
+                                                                      (iii) Regulations
+§ 2642. Inclusion ratio
+                                                                         The term ‘‘qualified severance’’ includes
+(a) Inclusion ratio defined                                           any other severance permitted under regu-
+                                                                      lations prescribed by the Secretary.
+   For purposes of this chapter—
+                                                                   (C) Timing and manner of severances
+   (1) In general
+                                                                      A severance pursuant to this paragraph
+      Except as otherwise provided in this section,                may be made at any time. The Secretary
+   the inclusion ratio with respect to any prop-                   shall prescribe by forms or regulations the
+   erty transferred in a generation-skipping                       manner in which the qualified severance
+   transfer shall be the excess (if any) of 1 over—                shall be reported to the Secretary.
+
+         (A) except as provided in subparagraph (B),         (b) Valuation rules, etc.
+      the applicable fraction determined for the
+      trust from which such transfer is made, or                Except as provided in subsection (f)—
+
+         (B) in the case of a direct skip, the applica-         (1) Gifts for which gift tax return filed or
+      ble fraction determined for such skip.                          deemed allocation made
+
+   (2) Applicable fraction                                         If the allocation of the GST exemption to
+                                                                any transfers of property is made on a gift tax
+      For purposes of paragraph (1), the applicable             return filed on or before the date prescribed by
+   fraction is a fraction—                                      section 6075(b) for such transfer or is deemed
+                                                                to be made under section 2632(b)(1) or (c)(1)—
+         (A) the numerator of which is the amount
+      of the GST exemption allocated to the trust                     (A) the value of such property for purposes
+      (or in the case of a direct skip, allocated to               of subsection (a) shall be its value as finally
+      the property transferred in such skip), and
+
+         (B) the denominator of which is—
+
