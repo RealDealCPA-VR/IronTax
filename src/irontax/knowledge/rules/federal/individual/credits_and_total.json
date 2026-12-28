@@ -2302,7 +2302,7 @@
   },
   {
     "id": "fed.ind.form_3800_part1",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "General business credits available this year (Form 3800 Part I line 6 and Part II line 36)",
@@ -2328,7 +2328,7 @@
     "documentation": [
       "Each credit's source form (Part III), last year's Form 3800 Part IV carryforwards by credit and year, and Form 8582-CR for passive credits"
     ],
-    "notes": "The credits other than specified credits (Part I line 6) and the specified credits (Part II line 36): this year's credits not subject to the passive activity limit, the passive credits allowed, and the carryforwards by year. Carrybacks from a later year (lines 5 and 35) belong on an amended return and are not taken. The empowerment zone employment credit (Form 8844: 20% of qualified zone wages, plus pass-through credits) with its carryforward and the passive amount allowed makes Part II line 25; Form 8844 wages are refused for 2026 (the designations ran through December 31, 2025). Credits sold under a section 6418 transfer election (Part III column (f), negative) leave column (g); a noncorporate transferee figures credits bought on Form 8582-CR, so they come in as passive credits allowed. Elective payment elections (section 6417) are refused by name.",
+    "notes": "The credits other than specified credits (Part I line 6) and the specified credits (Part II line 36): this year's credits not subject to the passive activity limit, the passive credits allowed, and the carryforwards by year. Carrybacks from a later year (lines 5 and 35) belong on an amended return and are not taken. The empowerment zone employment credit (Form 8844: 20% of qualified zone wages, plus pass-through credits) with its carryforward and the passive amount allowed makes Part II line 25; Form 8844 wages are refused for 2026 (the designations ran through December 31, 2025). Credits sold under a section 6418 transfer election (Part III column (f), negative) leave column (g); a noncorporate transferee figures credits bought on Form 8582-CR, so they come in as passive credits allowed. The elective payment election (section 6417) is figured with Form 3800 Part II.",
     "inputs": {
       "gbc_current_nonpassive": {
         "type": "money",
@@ -2630,11 +2630,11 @@
         "assumption": "No specified credits sold under section 6418",
         "description": "Form 3800 Part III line 5, column (f), as a positive amount: specified credits from column (e) that you transferred to another taxpayer for cash under section 6418"
       },
-      "gbc_elective_payment": {
-        "type": "bool",
-        "default": false,
+      "gbc_epe_credit": {
+        "type": "money",
+        "default": 0,
         "assumption": "No elective payment election (section 6417)",
-        "description": "A credit on Form 3800 is subject to an elective payment election (section 6417; Part III columns (h)-(j), Schedule 3 line 13c)"
+        "description": "Form 3800 Part III line 1, column (h): the gross elective payment election amount, the credits on Form 8933 Part III, Form 7210 Part IV, Form 7207 Part II or Form 3468 Part IV for which you elect payment (registered before filing); they are also in gbc_current_nonpassive. The net amount is paid on Schedule 3 line 13c"
       }
     },
     "steps": [
@@ -2732,8 +2732,8 @@
       },
       {
         "name": "gbc_supported",
-        "expr": "unsupported('Elective payment elections (section 6417, Form 3800 Part III columns (h)-(j) and Schedule 3 line 13c) are not implemented (TODO 13.27)') if gbc_elective_payment else True",
-        "line": "Part II Section B; Part III columns (f)-(j)",
+        "expr": "unsupported('gbc_epe_credit is more than the credits in column (g) (gbc_current_nonpassive less gbc_transfer_out)') if gbc_epe_credit > gbc_current_net else True",
+        "line": "Part III line 1: column (h) is part of column (g)",
         "authority": [
           "f3800-2024",
           "f3800-2025",
@@ -2770,7 +2770,7 @@
   },
   {
     "id": "fed.ind.form_3800",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "General business credit allowed (Form 3800 Part II, Schedule 3 line 6a)",
@@ -2794,7 +2794,7 @@
       "Form 3800, Part II (Sections A-C)",
       "Schedule 3 (Form 1040), line 6a"
     ],
-    "notes": "Net income tax (regular tax plus AMT, less the foreign tax credit and the other nonrefundable credits but not the prior year minimum tax credit or Form 8912) less the greater of the tentative minimum tax or 25% of net regular tax over $25,000 ($12,500 married filing separately when the spouse has business credits); specified credits use the same limit with the tentative minimum tax treated as zero, less the other credits allowed. The empowerment zone employment credit (Section B) is limited to net income tax less the greater of line 13 or 75% of the tentative minimum tax, less line 17; Section C subtracts it too.",
+    "notes": "Net income tax (regular tax plus AMT, less the foreign tax credit and the other nonrefundable credits but not the prior year minimum tax credit or Form 8912) less the greater of the tentative minimum tax or 25% of net regular tax over $25,000 ($12,500 married filing separately when the spouse has business credits); specified credits use the same limit with the tentative minimum tax treated as zero, less the other credits allowed. The empowerment zone employment credit (Section B) is limited to net income tax less the greater of line 13 or 75% of the tentative minimum tax, less line 17; Section C subtracts it too. An elective payment election (section 6417) for all of this year's credits other than specified credits: column (i) is line 17 less the carryforwards (applied first), and the net amount (column (j)) is paid on Schedule 3 line 13c; with other current credits or passive credits it is refused by name.",
     "inputs": {
       "gbc_mfs_spouse_has_credit": {
         "type": "bool",
@@ -2805,6 +2805,18 @@
         "default": 0,
         "assumption": "No credit to holders of tax credit bonds (Form 8912)",
         "description": "The part of schedule3_nonrefundable_credits that is the credit to holders of tax credit bonds (Form 8912, Schedule 3 line 6k), which Form 8801 line 22 does not subtract"
+      },
+      "gbc_epe_credit": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No elective payment election (section 6417)",
+        "description": "Form 3800 Part III line 1, column (h): the gross elective payment election amount, the credits on Form 8933 Part III, Form 7210 Part IV, Form 7207 Part II or Form 3468 Part IV for which you elect payment (registered before filing); they are also in gbc_current_nonpassive. The net amount is paid on Schedule 3 line 13c"
+      },
+      "gbc_passive_allowed": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No passive activity general business credits allowed",
+        "description": "Form 3800 Part I line 3: the part of this year's passive activity credits (other than specified credits) allowed after the passive activity limit (Form 8582-CR), after any credits sold and including credits bought under section 6418 (a noncorporate transferee figures them on Form 8582-CR); the rest stays suspended under Form 8582-CR, not here"
       }
     },
     "params": {
@@ -2979,6 +2991,19 @@
           "i3800-2025",
           "i3800-2026"
         ]
+      },
+      {
+        "name": "gbc_epe_net",
+        "expr": "0 if gbc_epe_credit <= 0 else (unsupported('An elective payment election alongside other current-year credits (other than specified credits) or passive credits allowed is not figured: column (i) would follow the order in which credits are used (TODO 13.27)') if gbc_epe_credit != gbc_current_net or gbc_passive_allowed > 0 else min(gbc_epe_credit, gbc_epe_credit - max(0, gbc_line17 - (gbc_line6 - gbc_current_net))))",
+        "line": "Part III line 6, column (j): the net elective payment, the smaller of column (h) or column (g) less column (i) (line 17 less the carryforwards applied first)",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026"
+        ]
       }
     ],
     "outputs": [
@@ -2986,12 +3011,13 @@
       "gbc_line17",
       "gbc_line37",
       "gbc_line26",
-      "gbc_ez_unused"
+      "gbc_ez_unused",
+      "gbc_epe_net"
     ]
   },
   {
     "id": "fed.ind.form_3800_carryforward",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "General business credit carryforward by year (Form 3800 Part IV, 20 years)",
@@ -3856,7 +3882,7 @@
       },
       {
         "name": "gbc_carryforward_1yr_next_year",
-        "expr": "0 if gbc_current_left <= 0 else (unsupported('gbc_carryback is more than this year\\u2019s unused credit') if gbc_carryback > gbc_current_left else gbc_current_left - gbc_carryback)",
+        "expr": "0 if gbc_current_left - gbc_epe_net <= 0 else (unsupported('gbc_carryback is more than this year\\u2019s unused credit') if gbc_carryback > gbc_current_left - gbc_epe_net else gbc_current_left - gbc_epe_net - gbc_carryback)",
         "line": "This year's unused credit less any carryback, to the first following year",
         "authority": [
           "f3800-2024",
@@ -5365,7 +5391,7 @@
   },
   {
     "id": "fed.ind.payments",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total payments, refund and amount owed (Form 1040 lines 24b-24c and 33-37)",
@@ -5390,7 +5416,12 @@
       "f1040s3-2026-13e",
       "f1062-2026",
       "f8839-2025",
-      "f8839-2026"
+      "f8839-2026",
+      "f1040s3-2024-13c",
+      "f1040s3-2026-13c",
+      "i3800-2024",
+      "i3800-2025",
+      "i3800-2026"
     ],
     "forms": [
       "Form 1040"
@@ -5413,7 +5444,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No other refundable credits (Form 1040 lines 30 and 31)",
-        "description": "Form 1040 lines 30 (from 2025) and 31 (Schedule 3 line 15), already determined by the preparer, less the net premium tax credit (Schedule 3 line 9), which IronTax computes from Form 8962. The refundable American opportunity credit (line 29) is computed from Form 8863 and the refundable adoption credit (line 30) from Form 8839 when its inputs are given; do not include them"
+        "description": "Form 1040 lines 30 (from 2025) and 31 (Schedule 3 line 15), already determined by the preparer, less the net premium tax credit (Schedule 3 line 9), which IronTax computes from Form 8962. The refundable American opportunity credit (line 29) is computed from Form 8863 and the refundable adoption credit (line 30) from Form 8839 when its inputs are given; do not include them. Leave out Schedule 3 line 13c (the net elective payment election amount), which IronTax figures from Form 3800"
       },
       "federal_public_benefit_eligible": {
         "type": "bool",
@@ -5445,13 +5476,18 @@
       },
       {
         "name": "total_payments",
-        "expr": "federal_withholding + additional_medicare_withholding + estimated_payments + earned_income_credit + additional_child_tax_credit + refundable_aotc + adoption_refundable_credit + net_ptc + other_refundable_credits - line_32b + schedule3_line13e",
-        "line": "Form 1040, line 33 (lines 25d, 26, 27/27a, 28, 29, 30, 31; 2026: line 32c, line 32a less the Schedule 3-A amount on line 32b)",
+        "expr": "federal_withholding + additional_medicare_withholding + estimated_payments + earned_income_credit + additional_child_tax_credit + refundable_aotc + adoption_refundable_credit + net_ptc + other_refundable_credits - line_32b + schedule3_line13e + gbc_epe_net",
+        "line": "Form 1040, line 33 (lines 25d, 26, 27/27a, 28, 29, 30, 31; 2026: line 32c, line 32a less the Schedule 3-A amount on line 32b); Schedule 3 line 13c, the net elective payment election amount (Form 3800)",
         "authority": [
           "f1040-2024",
           "f1040-2025",
           "f1040-2026-32",
-          "f1040s3-2026-13e"
+          "f1040s3-2026-13e",
+          "f1040s3-2024-13c",
+          "f1040s3-2026-13c",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026"
         ]
       },
       {

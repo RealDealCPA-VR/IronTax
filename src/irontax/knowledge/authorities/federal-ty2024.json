@@ -5480,7 +5480,13 @@
       "Line 24 Enter the applicable passive activity credit amount for the empowerment zone and renewal community employment credit allowed from Form 8582-CR or Form 8810.",
       "Column (f), Credit transfer election amount. Indicate the transfer election by entering the amount transferred by you to another entity as a negative number. If you are a transferee, enter the amount transferred to you as a positive number.",
       "Column (g) combines non-passive credits from column (e) with amounts transferred in or out, shown in column (f).",
-      "Column (f)(1), Transfer election credits sold. Enter credit amounts that you transferred under section 6418."
+      "Column (f)(1), Transfer election credits sold. Enter credit amounts that you transferred under section 6418.",
+      "Taxpayers that are not applicable entities, including partnerships and S corporations, may elect to be treated as applicable entities but only with respect to the following applicable credits reported in Part III, column (h).",
+      "Form 1040, U.S. Individual Income Tax Return, Schedule 3, line 13c.",
+      "Because applicable credits must first be applied to tax (if any) before being treated as a payment, amounts treated as a payment (net payment election amounts) are limited to the total of unused credits (without application of any EPE).",
+      "Column (j) is the net elective payment election (EPE) amount, which is the smaller of column (h) or column (g) minus column (i).",
+      "Credits carried forward (Part II, line 34) are applied to your tax liability before current year credits on Part III.",
+      "Column (j), Net EPE amount. The net EPE amount is the smaller of column (h) or column (g) minus column (i). If you have no tax liability figured in Part II, enter the amount from column (h) as the net EPE amount"
     ],
     "verification": "verified"
   },
@@ -7497,5 +7503,33 @@
       "wages and certain educational and training costs by",
       "the line 2 credit amount."
     ]
+  },
+  {
+    "id": "f1040s3-2024-13c",
+    "citation": "Schedule 3 (Form 1040) (2024), line 13c",
+    "title": "The net elective payment election amount among other payments (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f1040s3-2024",
+    "locator": "Part II, line 13c",
+    "excerpts": [
+      "Net elective payment election amount from Form 3800, Part III, line 6, column (j)"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i2210-2024-epe",
+    "citation": "Instructions for Form 2210 (2024)",
+    "title": "An elective payment election does not reduce the required annual payment (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i2210-2024",
+    "locator": "What's New / Reminders: elective payment election",
+    "excerpts": [
+      "Under the election, the unused current year credit is treated as a payment made on the later of the due date of the return (without extension) or the date on which the return is filed. It does not reduce the required annual payment amount and is not counted as an estimated tax payment for the year."
+    ],
+    "verification": "verified"
   }
 ]

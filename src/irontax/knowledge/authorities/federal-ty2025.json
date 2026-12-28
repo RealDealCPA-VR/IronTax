@@ -5185,7 +5185,13 @@
       "Column (f), Credit transfer election amount. Indicate the transfer election by entering the amount transferred by you to another entity as a negative amount. If you are a transferee, enter the amount transferred to you as a positive amount.",
       "Column (g) combines non-passive credits from column (e) with amounts transferred in or out, shown in column (f).",
       "You are a noncorporate taxpayer, personal service corporation or closely held corporation to which was transferred an IRA 2022 credit from a transferor for cash",
-      "Then you must apply the rules under sections 38 and 469. File Form 8582-CR or Form 8810 (as applicable) to figure your total general business credit allowed from passive activities for the current year."
+      "Then you must apply the rules under sections 38 and 469. File Form 8582-CR or Form 8810 (as applicable) to figure your total general business credit allowed from passive activities for the current year.",
+      "Taxpayers that are not applicable entities, including partnerships and S corporations, may elect to be treated as applicable entities but only with respect to the following applicable credits reported in Part III, column (h).",
+      "Form 1040, U.S. Individual Income Tax Return, Schedule 3, line 13c.",
+      "Because applicable credits must first be applied to tax (if any) before being treated as a payment, amounts treated as a payment (net payment election amounts) are limited to the total of unused credits (without application of any EPE).",
+      "Column (j) is the net elective payment election (EPE) amount, which is the smaller of column (h) or column (g) minus column (i).",
+      "Credits carried forward (Part II, line 34) are applied to your tax liability before current-year credits in Part III.",
+      "If you have no tax liability figured in Part II, enter the amount from column (h) as the net EPE amount in column (j)."
     ],
     "verification": "verified"
   },

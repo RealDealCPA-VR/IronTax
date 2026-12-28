@@ -909,6 +909,14 @@ Global acceptance rules (apply to every task):
   Form 8582-CR (sections 38 and 469), so they come in through the passive credits allowed. Rules
   fed.ind.form_3800_part1 1.2.0 and fed.ind.form_3800_carryforward 1.1.0. The elective payment election (section
   6417) is still refused by name.
+  Part 11 done 2026-12-28: the section 6417 elective payment election on Form 3800 for an individual: Form 8933
+  Part III, Form 7210 Part IV, Form 7207 Part II or Form 3468 Part IV (gbc_epe_credit, column (h)). Column (i) is
+  line 17 less the carryforwards, which are applied first. Column (j) is the smaller of column (h) or column (g)
+  less column (i); it is paid on Schedule 3 line 13c (in total_payments, but not Form 2210 line 4, per the
+  Instructions for Form 2210) and does not carry forward. Supported when the elected credits are all of this year's
+  Part III line 1 credits; with other current credits or passive credits it is refused by name (the order in which
+  credits are used). Rules fed.ind.form_3800_part1 1.3.0, fed.ind.form_3800 1.2.0,
+  fed.ind.form_3800_carryforward 1.2.0, fed.ind.payments 1.3.0.
 - [ ] 13.19 What 13.7 guards: partnership special allocations and section 704(c), changes in partners' or
   shareholders' interests during the year (section 706(d); the S corporation per-day allocation), Schedule K items
   other than Form 1065 lines 1-10, 14a and 18-19 and Form 1120-S lines 1-9 and 16a-16d, worksheet line 1b rentals,
@@ -1454,6 +1462,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (elective payment election, 13.27 part 11):** Form 3800 Part III columns (h)-(j) and Schedule 3 line 13c.
+  Gate: 1,734 tests pass; bench 481/481 (99 source-proven, 382 hand-worked); 186 rules, 979 authorities, 555 snapshots.
 - **2026-12-28 (credit transfer elections, 13.27 part 10):** Form 3800 Part III column (f) for credits sold.
   Gate: 1,732 tests pass; bench 480/480 (99 source-proven, 381 hand-worked); 186 rules, 976 authorities, 555 snapshots.
 - **2026-12-28 (Form 8801 after Form 2555, 13.27 part 9):** Part III with the AMT capital gain excess.

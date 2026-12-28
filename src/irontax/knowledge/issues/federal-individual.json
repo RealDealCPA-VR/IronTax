@@ -1008,12 +1008,13 @@
         "gbc_ez_passive_allowed > 0",
         "gbc_transfer_out > 0",
         "gbc_specified_transfer_out > 0",
-        "gbc_elective_payment"
+        "gbc_epe_credit > 0"
       ],
       "targets": [
         "general_business_credit",
         "gbc_line26",
         "gbc_ez_unused",
+        "gbc_epe_net",
         "gbc_carryforward_next_year",
         "gbc_specified_carryforward_next_year",
         "gbc_carryforward_expired",

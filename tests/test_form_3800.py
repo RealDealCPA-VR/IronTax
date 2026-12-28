@@ -63,7 +63,7 @@ def test_carryback_reduces_the_carryforward(kb):
 
 
 @pytest.mark.parametrize("facts, message", [
-    ({"gbc_current_nonpassive": 1000, "gbc_elective_payment": True}, "Elective payment"),
+    ({"gbc_current_nonpassive": 1000, "gbc_epe_credit": 2000}, "gbc_epe_credit"),
     ({"gbc_current_nonpassive": 1000, "gbc_transfer_out": 2000}, "gbc_transfer_out"),
 ])
 def test_cases_not_figured_are_refused_by_name(kb, facts, message):
@@ -102,3 +102,19 @@ def test_credits_sold_under_section_6418_leave_column_g(kb):
     # 30,000 specified credits, 10,000 sold: line 30 = 20,000 against line 29 = 37,067 - 3,016.75 = 34,050.25.
     c = case(gbc_specified_current=30000, gbc_specified_transfer_out=10000)
     assert values(resolve(c, kb), "general_business_credit", "gbc_specified_carryforward_next_year") == (20000, 0)
+
+
+def test_elective_payment_election_pays_the_credit_left_after_tax(kb):
+    # 20,000 of Form 7207 credit elected for payment and a 3,000 carryforward: line 6 = 23,000, line 17 = 7,973. The
+    # carryforward goes first, so column (i) = 4,973 and the net elective payment (column (j)) = 15,027 (Schedule 3
+    # line 13c). Total tax 37,067 - 7,973 = 29,094; amount owed 29,094 - 15,027 = 14,067; nothing carries.
+    c = case(gbc_current_nonpassive=20000, gbc_epe_credit=20000, gbc_carryforward_2yr=3000, federal_withholding=0)
+    wp = resolve(c, kb)
+    assert values(wp, "general_business_credit", "gbc_epe_net", "gbc_carryforward_next_year", "total_tax", "amount_owed") == (
+        7973, 15027, 0, 29094, 14067)
+
+
+def test_elective_payment_with_other_current_credits_is_refused(kb):
+    wp = resolve(case(gbc_current_nonpassive=25000, gbc_epe_credit=20000, federal_withholding=0), kb)
+    assert "order in which credits are used" in str(wp.calculation["abstained"].get("gbc_epe_net"))
+    assert values(wp, "general_business_credit") == (7973,)

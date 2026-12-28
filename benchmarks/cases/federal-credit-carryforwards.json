@@ -505,6 +505,32 @@
         "kind": "worked",
         "derivation": "2025 single, wages 200,000: regular tax 37,067 = Form 3800 line 11; tentative minimum tax (200,000 - 88,100) x 26% = 29,094; line 13 = 3,016.75; line 16 = 7,973. Part III line 2: column (e) 10,000, column (f) -4,000 (credit sold under section 6418; Instructions for Form 3800, Column (f), Credit transfer election amount), column (g) 6,000 = Part I line 1. Line 6 = 6,000 + 3,000 carryforward (2023) = 9,000; line 17 = 7,973. Carryforward used first: 3,000, then 4,973 of the 6,000; 1,027 carried to 2026."
       }
+    },
+    {
+      "id": "elective-payment-election-net-amount-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 200000,
+        "federal_withholding": 0,
+        "gbc_current_nonpassive": 20000,
+        "gbc_epe_credit": 20000,
+        "gbc_carryforward_2yr": 3000
+      },
+      "expect": {
+        "values": {
+          "general_business_credit": 7973,
+          "gbc_epe_net": 15027,
+          "gbc_carryforward_next_year": 0,
+          "total_tax": 29094,
+          "amount_owed": 14067
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 single, wages 200,000: regular tax 37,067; tentative minimum tax 29,094; Form 3800 line 16 = 7,973. Part III line 1b (Form 7207) column (g) = 20,000, column (h) = 20,000 (elective payment election). Line 6 = 20,000 + 3,000 carryforward = 23,000; line 17 = 7,973 (Schedule 3 line 6a). Carryforwards are applied before current-year credits (Instructions for Form 3800, Column (i)), so column (i) = 7,973 - 3,000 = 4,973; column (j) = smaller of 20,000 or 20,000 - 4,973 = 15,027 (Schedule 3 line 13c). Nothing carries forward. Total tax 37,067 - 7,973 = 29,094; payments 15,027; amount owed 14,067."
+      }
     }
   ]
 }
