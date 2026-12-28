@@ -774,6 +774,12 @@ Global acceptance rules (apply to every task):
   text), with the section 170(b)(1)(G) cash limit for 2024 too (fed.eo.form_990t 1.6.0). Still open: the 2026
   corporate limit, the 2026 section 170(b)(1)(G) limit, the 2026 worksheet, a trust's section 199A deduction,
   Schedule A Parts III-X and the guarded organizations.
+  Part 7 done 2026-12-28: a trust's section 199A deduction (Part I line 9) for 2025 and 2026 from eo_trust_qbi
+  (Form 8995: 20% of QBI less the loss carryforward, limited to 20% of line 7 less line 8 less net capital gain, per
+  the Instructions for Form 990-T, Line 9), with the loss carried to next year (fed.eo.form_990t 1.7.0). Refused by
+  name: over the Form 8995 threshold (Form 8995-A), 2024 (no readable instructions: stated), and a 2026 result under
+  the $400 minimum deduction. Still open: the 2026 corporate limit, the 2026 section 170(b)(1)(G) limit, the 2026
+  worksheet, Form 8995-A for a trust, Schedule A Parts III-X and the guarded organizations.
 - [ ] 13.25 What 13.13 refuses or guards: foreign source losses on Form 1116 (separate limitation loss allocation and
   the overall foreign loss recapture), foreign qualified dividends and capital gains that need adjusting (the Worksheet
   for Line 18), the categories other than passive and general (section 951A, foreign branch, section 901(j), treaty
@@ -1467,6 +1473,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (a trust's section 199A deduction on Form 990-T, 13.24 part 7):** Form 8995 for Part I line 9.
+  Gate: 1,738 tests pass; bench 483/483 (99 source-proven, 384 hand-worked); 186 rules, 979 authorities, 555 snapshots.
 - **2026-12-28 (general business credit carrybacks, 13.27 part 12):** Form 3800 lines 5 and 35 on an amended return.
   Gate: 1,735 tests pass; bench 482/482 (99 source-proven, 383 hand-worked); 186 rules, 979 authorities, 555 snapshots.
 - **2026-12-28 (elective payment election, 13.27 part 11):** Form 3800 Part III columns (h)-(j) and Schedule 3 line 13c.

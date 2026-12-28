@@ -236,3 +236,27 @@ def test_proxy_tax():
     assert value(wp, "eo_p2_line3") == 500
     wp = run(eo_org_type="corporation", eo_ubti_trades=0, eo_gross_income=0, eo_proxy_tax=500, eo_proxy_not_noticed=100)
     assert refused(wp, "eo_p2_line3")
+
+
+@pytest.mark.parametrize("year", [2025, 2026])
+def test_trust_section_199a_deduction_on_line_9(year):
+    # Line 7 = 50,000, line 8 = 1,000: taxable income before the QBI deduction 49,000. Form 8995: 20% x 50,000 =
+    # 10,000, limited to 20% x 49,000 = 9,800 (line 15) = line 9; line 11 = 50,000 - 10,800 = 39,200.
+    wp = run(year=year, eo_org_type="trust", eo_ubti_trades=50000, eo_gross_income=60000, eo_trust_qbi=50000)
+    assert value(wp, "eo_trust_199a_figured") == Decimal("9800") and value(wp, "eo_line11") == Decimal("39200")
+    # With 9,000 of net capital gain in line 7: 20% x 40,000 = 8,000.
+    wp = run(year=year, eo_org_type="trust", eo_ubti_trades=50000, eo_gross_income=60000, eo_trust_qbi=50000,
+             eo_trust_net_capital_gain=9000)
+    assert value(wp, "eo_trust_199a_figured") == Decimal("8000")
+
+
+def test_trust_qbi_loss_carryforward_and_refusals():
+    # 5,000 of QBI against an 8,000 carryforward: no deduction, 3,000 carried.
+    wp = run(year=2025, eo_org_type="trust", eo_ubti_trades=50000, eo_gross_income=60000, eo_trust_qbi=5000,
+             eo_trust_qbi_loss_carryforward=8000)
+    assert value(wp, "eo_trust_199a_figured") == 0 and value(wp, "eo_trust_qbi_loss_carryforward_next_year") == 3000
+    for year, facts in [(2024, {"eo_trust_qbi": 5000}), (2025, {"eo_ubti_trades": 300000, "eo_gross_income": 300000}),
+                        (2026, {"eo_trust_qbi": 1500, "eo_ubti_trades": 1500, "eo_gross_income": 1500})]:
+        wp = run(year=year, **{"eo_org_type": "trust", "eo_ubti_trades": 50000, "eo_gross_income": 60000,
+                               "eo_trust_qbi": 50000, **facts})
+        assert refused(wp, "eo_trust_199a_figured"), (year, facts)

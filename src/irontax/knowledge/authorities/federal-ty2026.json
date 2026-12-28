@@ -3705,7 +3705,9 @@
       "If the trust is eligible for the rates on net capital gains and qualified dividends, complete Schedule D (Form 1041) and enter on Part II, line 2, the tax from Schedule D (Form 1041).",
       "may need to adjust the amount entered on Schedule D (Form 1041), Part V, line 22, to include only the net gain from Schedule D (Form 1041), line 18a (column 2), or line 19 (column 2), that is included in income on Part I of Form 990-T.",
       "Figure the proxy tax by multiplying the aggregate amount not included in the notices described earlier by 21%. No deductions are allowed.",
-      "This tax isn’t applicable to section 501(c)(3) organizations."
+      "This tax isn’t applicable to section 501(c)(3) organizations.",
+      "For trust filers only. If you are a trust filing Form 990-T and have unrelated business income, you may have qualified business income (QBI) and may be allowed a QBI deduction under section 199A.",
+      "Line 9. For purposes of calculating the QBI deduction, the taxable income before the QBI deduction is the amount reported on Part I, line 7, minus the amount reported on Part I, line 8."
     ]
   },
   {
