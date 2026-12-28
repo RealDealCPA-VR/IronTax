@@ -42,7 +42,13 @@ An exchange is a dict (Form 8824 line numbers in brackets):
     depreciation                for "business": all other depreciation of the property given up (section 1250,
                                 straight line), allowed or allowable (required; 0 for land)
     received_section_1250_fmv   FMV of the section 1250 property received; required when depreciation and line 20
-                                are more than zero
+                                are more than zero, or with additional_depreciation
+    additional_depreciation     for "business" section 1250 property held more than 1 year: the depreciation over
+                                straight line (Form 4797 line 26a; 2026: 28a). Line 21 is then the section 1250 rule:
+                                the smaller of the recapture a sale would have had (the gain up to the additional
+                                depreciation) or the larger of line 20 or that recapture less the FMV of the section
+                                1250 property received (section 1250(d)(4)); the rest carries to the property received
+                                ("additional_depreciation_carried")
     related_party_disposition   true for a later year in which the related party or you disposed of the property
                                 within 2 years of a related-party exchange with no line 11 exception: give
                                 property_use, date_acquired, date_transferred (the exchange), deferred_gain (its line
@@ -64,13 +70,14 @@ gain) or the line 20 gain plus the FMV of the non-section 1245 property received
 (business, held more than 1 year), Form 4797 line 16 (2026: 17; held 1 year or less) or Schedule D. The Schedule D
 worksheet has no Form 8824 line, so the unrecaptured section 1250 gain in line 22 is figured from section
 1(h)(6)(A): the gain that would be ordinary under the line 21 section 1250 rule if all depreciation counted.
-Multi-asset exchanges, a property used partly as a home, installment notes, accelerated
-section 1250 depreciation and the 45- and 180-day limits being missed are refused by name.
+Multi-asset exchanges, a property used partly as a home, installment notes, additional
+depreciation with section 1245 depreciation, a section 121 exclusion or a holding of 1 year or less, the 45- and 180-day limits being missed are refused by name.
 """
 from __future__ import annotations
 from datetime import date, timedelta
 from decimal import Decimal
 
+from .form4797 import section_1250_d4
 from .form8949 import holding_term
 
 ZERO = Decimal(0)
@@ -120,7 +127,7 @@ def prepare(exchanges: list[dict], year: int) -> dict:
                 raise ValueError(f"{what}: with a disposition within 2 years (or replacement property a related party "
                                  "sold into the exchange) and no line 11 exception, report the property given up as if "
                                  "the exchange had been a sale (property_sales or transactions)")
-        for key in ("multi_asset", "partly_home", "installment_note", "additional_depreciation"):
+        for key in ("multi_asset", "partly_home", "installment_note"):
             if x.get(key):
                 raise ValueError(f"{what}: {key.replace('_', ' ')} is not supported (TODO 13.30)")
         transferred = _date(x.get("date_transferred"), f"{what} date_transferred")
@@ -177,6 +184,21 @@ def prepare(exchanges: list[dict], year: int) -> dict:
         line[21] = ZERO
         if a["section_1245_depreciation"] and line[19] > 0:
             line[21] = min(min(a["section_1245_depreciation"], line[19]), line[20] + received_non_1245)
+        additional, d4 = _d(x.get("additional_depreciation", 0), f"{what} additional_depreciation"), None
+        if additional:
+            if use != "business" or not ZERO < additional <= dep:
+                raise ValueError(f"{what}: additional_depreciation is for business property, from 0 to the depreciation")
+            if a["section_1245_depreciation"] or excluded or term == "short":
+                raise ValueError(f"{what}: additional depreciation with section 1245 depreciation, a section 121 "
+                                 "exclusion or a holding of 1 year or less is not supported (TODO 13.30)")
+            if "received_section_1250_fmv" not in x:
+                raise ValueError(f"{what}: give received_section_1250_fmv (the FMV of the section 1250 property "
+                                 "received) for the section 1250 recapture on line 21")
+            if line[19] > 0:   # Instructions for Form 8824, line 21, section 1250 property; section 1250(d)(4)
+                _, line[21], unrecaptured, carried = section_1250_d4(
+                    line[19], line[20], dep, additional,
+                    _d(x["received_section_1250_fmv"], f"{what} received_section_1250_fmv"), ZERO)
+                d4 = (unrecaptured, carried)
         line[22] = max(ZERO, line[20] - line[21])
         line[23] = line[21] + line[22]
         line[24] = line[19] if line[19] < 0 else line[19] - line[23]
@@ -197,7 +219,10 @@ def prepare(exchanges: list[dict], year: int) -> dict:
         else:
             row["to"] = "Form 4797 line 5"
             totals["f4797_section_1231"] += line[22]
-            if dep and line[22] > 0:
+            if d4:
+                row["unrecaptured_1250"], row["additional_depreciation_carried"] = d4
+                totals["f8824_unrecaptured_1250"] += row["unrecaptured_1250"]
+            elif dep and line[22] > 0:
                 if "received_section_1250_fmv" not in x:
                     raise ValueError(f"{what}: give received_section_1250_fmv (the FMV of the section 1250 property "
                                      "received) to figure the unrecaptured section 1250 gain")

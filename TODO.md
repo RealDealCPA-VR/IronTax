@@ -841,6 +841,13 @@ Global acceptance rules (apply to every task):
   the exclusion or line 19 and adds the exclusion back on line 25. Refused by name: a property used partly as a home
   (two worksheets), and an exclusion with a related party, other property given, section 1245 depreciation, or
   depreciation when line 20 is more than zero. Installment notes and additional depreciation stay refused.
+  Part 5 done 2026-12-27: Form 8824 with additional depreciation on section 1250 property (2024-2026): line 21 is the
+  instructions' section 1250 rule (the smaller of the recapture a sale would have had or the larger of line 20 or that
+  recapture less the FMV of the section 1250 property received), figured by form4797.section_1250_d4, which also
+  gives the unrecaptured section 1250 gain (section 1(h)(6)) and the additional depreciation carried to the property
+  received. Refused with section 1245 depreciation, a section 121 exclusion or a holding of 1 year or less. Still open
+  here: section 453A interest on section 1250 property, section 197(f)(1), Form 6252 contingent payments, and Form
+  8824 installment notes and a property used partly as a home.
 
 ## Phase 14 — State and local
 
@@ -1165,6 +1172,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form 8824 additional depreciation, 13.30 part 5):** the section 1250 line 21 rule.
+  Gate: 1,563 tests pass; bench 454/454 (93 source-proven, 361 hand-worked); 170 rules, 867 authorities, 530 snapshots.
 - **2026-12-27 (Form 8824 with a section 121 exclusion, 13.30 part 4):** a former home exchanged.
   Gate: 1,560 tests pass; bench 453/453 (93 source-proven, 360 hand-worked); 170 rules, 867 authorities, 530 snapshots.
 - **2026-12-27 (Form 6252 line 25 recapture, 13.30 part 3):** sections 1252, 1254 and 1255.

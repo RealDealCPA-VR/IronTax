@@ -3267,6 +3267,44 @@
         "kind": "worked",
         "derivation": "Instructions for Form 8824 (2025), Property Used as Home: the house was the main home for at least 2 of the 5 years before the exchange, so section 121 excludes up to $250,000 (single, Pub. 523). Line 15 300,000 cash; line 16 400,000; line 17 700,000; line 18 200,000; step 1: line 19 = 700,000 - 200,000 = 500,000, with the 250,000 exclusion written in; step 2: line 20 is the smaller of line 15 less the exclusion (50,000) or line 19: 50,000; line 21 0; line 22 50,000, a long-term capital gain on Schedule D line 11; line 23 50,000; line 24 450,000; step 3: line 25 = 200,000 + 50,000 - 300,000 + 250,000 = 200,000."
       }
+    },
+    {
+      "id": "form-8824-section-1250-additional-depreciation-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single"
+      },
+      "like_kind_exchanges": [
+        {
+          "real_property": true,
+          "property_use": "business",
+          "related_party": false,
+          "net_investment_income": false,
+          "date_acquired": "2015-01-01",
+          "date_transferred": "2025-03-01",
+          "date_identified": "2025-03-20",
+          "date_received": "2025-05-01",
+          "description": "a business building with 30,000 of depreciation over straight line, for another building and its land",
+          "adjusted_basis": 100000,
+          "depreciation": 100000,
+          "additional_depreciation": 30000,
+          "like_kind_received_fmv": 250000,
+          "received_section_1250_fmv": 150000,
+          "cash_received": 50000
+        }
+      ],
+      "expect": {
+        "values": {
+          "form_4797_ordinary_gain": 30000,
+          "forms_schedule_d_line11": 20000,
+          "form_4797_unrecaptured_1250": 20000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8824 (2025): line 15 50,000 cash; line 16 250,000; line 17 300,000; line 18 100,000; line 19 200,000; line 20 50,000 (the smaller of line 15 or line 19). Line 21, section 1250 property (Instructions for Form 8824): the smaller of (1) the ordinary income a sale would have had because of additional depreciation, the smaller of the 200,000 gain or the 30,000 additional depreciation (Form 4797 line 26), 30,000, or (2) the larger of line 20 (50,000) or 30,000 less the 150,000 FMV of the section 1250 property received (0): 30,000, to Form 4797 line 16. Line 22 50,000 - 30,000 = 20,000, a section 1231 gain (Form 4797 line 5) that goes to Schedule D line 11; it is all unrecaptured section 1250 gain. Line 25 100,000 + 50,000 - 50,000 = 100,000."
+      }
     }
   ]
 }

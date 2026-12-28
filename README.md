@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-453%2F453-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-454%2F454-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -33,10 +33,10 @@ can't do something, it says so. It does not guess.
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
 | California Tax Table values reproduced exactly | **6,006 / 6,006** (1,001 rows × 3 columns × 2024, 2025) |
-| Benchmark cases (expected values from outside the engine) | **453 / 453**, false certification **0.0** |
+| Benchmark cases (expected values from outside the engine) | **454 / 454**, false certification **0.0** |
 | Authority excerpts verified against stored sources | **867 / 867**, 0 unverified |
 | Official source snapshots, hash-checked | **530** |
-| Tests | **1,560** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **1,563** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -177,7 +177,7 @@ All three years include:
 * **Multiyear simulation:** `irontax multiyear years.json` runs consecutive returns as one story. Each year's carryovers, K-1 basis and suspended losses, depreciating assets and installment sales flow into the next year's case automatically, and a later year that tries to restate or drop carried state is refused by name.
 * **Net operating losses and year-to-year carryovers (2024-2026):** Form 172 figures an individual's NOL in a loss year; the next year takes the NOL deduction on Schedule 1 line 8a (losses from before 2018 in full, with their 20-year clock; later losses held to 80%); in a year with a capital loss, what carries on comes from Form 172 Part II modified taxable income and adds it back for the AMT. `irontax rollforward case.json --out next.json` carries every carryover IronTax figures (capital losses, charitable, QBI losses, individual and corporate NOLs) and each K-1's ending basis and suspended losses into next year's case, and lists anything it could not figure.
 * **Partnerships and S corporations, entity to owner in one run (2024-2026):** `irontax simulate case.json` takes a Form 1065 or Form 1120-S case with its `owners`, computes the entity's ordinary business income, splits every Schedule K line into each owner's K-1 (guaranteed payments and self-employment earnings for partners, pro rata shares for shareholders), and resolves each owner's Form 1040 with that K-1, basis and passive limits included. One file in, the entity's return and every owner's return out.
-* **Like-kind exchanges (Form 8824), 2024-2026:** give the case a `like_kind_exchanges` list of real property exchanges: liabilities and cash netted as the instructions require, section 1245 real property recapture, the 45- and 180-day limits checked, the recognized gain sent to Form 4797 or Schedule D, the deferred gain and the basis of the property received, and the unrecaptured section 1250 gain in the boot from IRC section 1(h)(6). The instructions' Taylor and Finley example is reproduced line for line. A former main home exchanged as investment or business property takes its section 121 exclusion (`section_121_exclusion`) the way the instructions' Property Used as Home steps say: the boot is reduced by the exclusion, and the exclusion is added back to the new basis.
+* **Like-kind exchanges (Form 8824), 2024-2026:** give the case a `like_kind_exchanges` list of real property exchanges: liabilities and cash netted as the instructions require, section 1245 real property recapture, the 45- and 180-day limits checked, the recognized gain sent to Form 4797 or Schedule D, the deferred gain and the basis of the property received, and the unrecaptured section 1250 gain in the boot from IRC section 1(h)(6). The instructions' Taylor and Finley example is reproduced line for line. A former main home exchanged as investment or business property takes its section 121 exclusion (`section_121_exclusion`) the way the instructions' Property Used as Home steps say: the boot is reduced by the exclusion, and the exclusion is added back to the new basis. Section 1250 property with depreciation over straight line (`additional_depreciation`) gets the instructions' section 1250 rule on line 21, and any additional depreciation left over carries to the property received.
 * **Installment sales (Form 6252), 2024-2026:** give the case an `installment_sales` list, for the year of sale or any later year: the gross profit percentage, the debt over basis treated as a payment, depreciation recapture taxed in the year of sale, unrecaptured section 1250 gain reported first, and line 26 sent to Form 4797 or Schedule D. Four Pub. 537 examples are benchmark cases. Related-party sales (with a second disposition in Part III), the pledge rule and section 453A interest are figured too, and so is a price the buyer and seller reduce in a later year (Pub. 537 Worksheet B, `reduced_selling_price`, 2024-2025). Section 1252, 1254 and 1255 recapture goes on line 25 (`line_25_recapture`), never more than line 24, with the excess carried to next year.
 * **Education credits:** Form 8863 with a per-student Part III (give the case a `students` list): American opportunity credit, its refundable 40% and the under-24 bar, lifetime learning credit, the MAGI phase-out and the 2026 SSN requirement.
 * **IRA deduction:** the IRA Deduction Worksheet with each year's limits and phase-outs, both columns on a joint return, married-filing-separately coverage through the spouse, the $10 rounding and $200 minimum.

@@ -84,7 +84,9 @@ def test_unrecaptured_1250_gain_follows_section_1_h_6():
     ({"section_121_exclusion": 500000}, "not more than the realized gain"),
     ({"section_121_exclusion": 1000, "related_party": True, "related_disposition": False}, "section 121 exclusion with"),
     ({"other_property_given": True}, "other_property_given keys"),
-    ({"additional_depreciation": True}, "additional depreciation"),
+    ({"additional_depreciation": 5}, "from 0 to the depreciation"),
+    ({"depreciation": 20000, "additional_depreciation": 5000}, "received_section_1250_fmv"),
+    ({"depreciation": 20000, "additional_depreciation": 5000, "section_1245_depreciation": 100}, "additional depreciation with"),
     ({"net_investment_income": "yes"}, "net_investment_income"),
     ({"property_use": "investment", "depreciation": 5}, "business property"),
     ({"depreciation": 20000}, "received_section_1250_fmv"),
@@ -119,3 +121,16 @@ def test_former_home_exchanged_with_a_section_121_exclusion():
     assert lines(**dict(home, cash_received=50000, like_kind_received_fmv=650000))[20] == 0   # boot under the exclusion
     with pytest.raises(ValueError, match="depreciation and recognized gain"):
         lines(**dict(home, property_use="business", depreciation=10000, net_investment_income=False))
+
+
+def test_additional_depreciation_follows_the_section_1250_rule_on_line_21():
+    bldg = dict(net_investment_income=False, adjusted_basis=100000, depreciation=100000, additional_depreciation=30000,
+                like_kind_received_fmv=250000, received_section_1250_fmv=150000, cash_received=50000,
+                liabilities_relieved=0, liabilities_assumed=0)
+    row = form8824.prepare([ex(**bldg)], 2025)["rows"][0]
+    line = row["lines"]
+    assert (line[19], line[20], line[21], line[22], line[25]) == (200000, 50000, 30000, 20000, 100000)
+    assert row["unrecaptured_1250"] == 20000 and row["additional_depreciation_carried"] == 0
+    small = form8824.prepare([ex(**dict(bldg, cash_received=10000, like_kind_received_fmv=290000))], 2025)["rows"][0]
+    assert small["lines"][21] == 10000 and small["lines"][22] == 0          # limited by line 20 (the boot)
+    assert small["additional_depreciation_carried"] == 20000
