@@ -89,8 +89,8 @@ def test_2026_and_form_540nr_are_guarded():
     wp, v, _ = _run(2026, wages=70000)
     assert "ca.ind.form_540_2026" in [g["rule"] for g in wp.calculation["guards_fired"]]
     assert not any(k.startswith("ca_") for k in v)
-    wp, _, _ = _run(2025, wages=70000, ca_resident=False, ca_part_year_or_nonresident=True)
-    assert "ca.ind.form_540nr" in [g["rule"] for g in wp.calculation["guards_fired"]]
+    wp = resolve({"tax_year": 2026, "facts": {"filing_status": "single", "wages": 70000, "ca_part_year_or_nonresident": True}})
+    assert "ca.ind.form_540_2026" in [g["rule"] for g in wp.calculation["guards_fired"]]
 
 
 def test_fewer_dependents_than_the_federal_return_is_a_conflict():
@@ -421,3 +421,64 @@ def test_schedule_s_none_asks_nothing():
 def test_schedule_s_refusals(extra, words):
     _, _, abstained = _run(2025, **{**SCHS, **extra})
     assert words in abstained["ca_s_line12"]
+
+
+NR = {"filing_status": "single", "ca_part_year_or_nonresident": True, "ca_other_subtractions": 0, "ca_line16_additions": 0,
+      "wages": 100000, "ca_nr_ca_agi": 40000, "ca_nr_amt": 0, "ca_withholding": 1500}
+
+
+def _nr(year, **facts):
+    wp = resolve({"tax_year": year, "facts": {**NR, **facts}})
+    values = {k: Decimal(str(v)) for k, v in wp.calculation["values"].items() if isinstance(v, (int, float)) and not isinstance(v, bool)}
+    return wp, values, wp.calculation.get("abstained", {})
+
+
+def test_form_540nr_prorates_tax_and_exemption_credits():
+    _, v, _ = _nr(2025)
+    assert v["ca_nr_line35"] == Decimal("37717.6")       # 40,000 - 5,706 x .4000
+    assert v["ca_nr_line36"] == Decimal("0.0552") and v["ca_nr_line38"] == Decimal("0.4")
+    assert v["ca_nr_line40"] == Decimal("2020.81") and v["ca_nr_line121"] == Decimal("520.81")
+
+
+def test_form_540nr_part_year_renter_credit_by_months_matches_the_chart(kb):
+    import re
+    for year in (2024, 2025):
+        text = re.sub(r"\s+", " ", kb.store.source_text(f"ftb-540nr-booklet-{year}"))
+        m = re.search(r"Filing status 6 Single or married/RDP filing separately \$(\d+) Married/RDP filing jointly, head of household or qualifying surviving \$(\d+) spouse/RDP Number of months 7 8 9 10 11 12 ((?:\$\d+ ){5})\$60 File ((?:\$\d+ ?){5})", text)
+        single = [int(m.group(1))] + [int(x) for x in re.findall(r"\d+", m.group(3))]
+        joint = [int(m.group(2))] + [int(x) for x in re.findall(r"\d+", m.group(4))]
+        for months, (s_amt, j_amt) in zip(range(6, 12), zip(single, joint)):
+            for status, want in (("single", s_amt), ("mfj", j_amt)):
+                _, v, _ = _nr(year, filing_status=status, wages=40000, ca_nr_ca_agi=20000, ca_renter_qualifies=True,
+                              ca_nr_rental_months=months)
+                assert v["ca_nr_line61"] == want, (year, status, months)
+
+
+def test_form_540nr_renter_credit_under_six_months_and_full_year():
+    _, v, _ = _nr(2025, wages=40000, ca_nr_ca_agi=10000, ca_renter_qualifies=True, ca_nr_rental_months=5)
+    assert v["ca_nr_line61"] == 0
+    _, _, abstained = _nr(2025, wages=40000, ca_nr_ca_agi=10000, ca_renter_qualifies=True, ca_nr_rental_months=12)
+    assert "files Form 540" in abstained["ca_nr_line61"]
+
+
+def test_form_540nr_behavioral_health_tax_on_california_taxable_income():
+    _, v, _ = _nr(2025, wages=3000000, ca_nr_ca_agi=1500000)
+    assert v["ca_nr_line72"] == ((v["ca_nr_line35"] - 1000000) * Decimal("0.01")).quantize(Decimal("0.01"))
+
+
+def test_form_540nr_dependent_care_credit_needs_california_earned_income():
+    care = {"filing_status": "mfj", "wages": 47000, "ca_nr_ca_agi": 30000, "dependent_care_expenses": 5000,
+            "dependent_care_qualifying_persons": 1, "dependent_care_spouse_earned_income": 9000}
+    _, v1, a1 = _nr(2025, **care, ca_nr_ca_source_earned_income=True)
+    _, v0, _ = _nr(2025, **care, ca_nr_ca_source_earned_income=False)
+    assert v1["ca_nr_line50"] == Decimal("258.00") and v0["ca_nr_line50"] == 0, a1    # as Form 540 line 40, not prorated
+
+
+@pytest.mark.parametrize("extra, words", [
+    ({"ca_resident": True}, "not both"),
+    ({"ca_nr_credits_limited_by_tmt": True}, "Schedule P (540NR)"),
+    ({"ca_5805_short_method": True}, "FTB 5805"),
+])
+def test_form_540nr_refusals(extra, words):
+    _, _, abstained = _nr(2025, **extra)
+    assert any(words in m for m in abstained.values()), abstained

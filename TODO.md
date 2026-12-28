@@ -917,6 +917,17 @@ Global acceptance rules (apply to every task):
   (and group nonresident returns), DC, NH, TN and VA (limited to certain taxes or dual residents), more than one
   state, and stated special credits alongside it. Still open: Form 540NR (part-year and nonresidents) and business
   apportionment.
+  Part 2 done 2026-12-27: new rule ca.ind.form_540nr (replaces the 540NR guard) and issue, 2024-2025. Lines 7-31
+  reuse the Form 540 computation on income from all sources; California AGI (Schedule CA (540NR) Part II line 27
+  column E) is stated. Part IV line 3 (four places, 0 to 1.0000) prorates the deduction into line 35; line 36 rounds
+  the tax rate to four digits as the FTB does; lines 38-39 prorate Form 540 line 32 (line 11 after the AGI
+  Limitation Worksheet). Line 50 is the FTB 3506 credit (a nonresident needs California-source earned income), line
+  61 the renter's credit by full months (6-11, checked cell by cell against the chart; 12 months refused: file Form
+  540), line 72 the 1% tax on line 35, and lines 81-125 the payments, refund or amount owed. Stated: line 41,
+  special credits (lines 55, 58-60), Schedule P (540NR) AMT (line 71) and lines 84-87. Refused: Schedule P (540NR)
+  Part III credit limits, form FTB 5805 on Form 540NR, and a filer marked both resident and 540NR. 2026 stays guarded.
+  Still open here: Schedule P (540NR), the 540NR special-credit proration and part-year CalEITC/YCTC, and business
+  apportionment.
 - [ ] 14.4 California Form 540 remainders (from 14.2): registered domestic partners (pro forma federal return) and a
   California filing status that differs from the federal one (both refused); the special credits on lines 43-45 and
   the rest of Schedule P (540) Part III (stated, refused when the TMT limits them); the other Schedule CA (540)
@@ -1110,6 +1121,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form 540NR, 14.3 part 2):** California part-year residents and nonresidents.
+  Gate: 1,544 tests pass; bench 444/444 (92 source-proven, 352 hand-worked); 170 rules, 843 authorities, 526 snapshots.
 - **2026-12-27 (Schedule S, 14.3 part 1):** the California other state tax credit for a resident.
   Gate: 1,536 tests pass; bench 443/443 (92 source-proven, 351 hand-worked); 170 rules, 837 authorities, 520 snapshots.
 - **2026-12-27 (Form FTB 5805, 14.2 part 12; 14.2 ticked):** the short-method underpayment penalty on line 113; leftovers to 14.4.

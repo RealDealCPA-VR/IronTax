@@ -988,5 +988,143 @@
       "For residents of California, the income that is taxed by the other state must also have a source in the other state."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "ftb-540nr-booklet-2024",
+    "citation": "FTB, 2024 Form 540NR Tax Booklet",
+    "title": "Form 540NR lines 36-39, 50, 61, 72 and 121, tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-540nr-booklet-2024",
+    "locator": "Instructions: Form 540NR; Nonrefundable Renter's Credit Qualification Record",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-540nr-booklet.pdf",
+    "excerpts": [
+      "In this computation, the FTB rounds the tax rate to four digits after the decimal.",
+      "Divide the California Taxable Income (line 35) by Total Taxable Income (line 19).",
+      "If more than 1, enter 1.0000.",
+      "No Multiply line 11 by line 38.",
+      "Multiply the amount on line n by the CA Exemption Credit Percentage on Form 540NR, line 38. Enter the result here and on Form 540NR, line 39",
+      "Line 72 – Mental Health Services Tax If your taxable income or nonresident California source taxable income is more than $1,000,000, compute the Mental Health Services tax using whole dollars only: 1. CA Taxable income from Form 540NR, line 35",
+      "Tax rate – 1%",
+      "Use the following chart to find the amount of your credit based on the number of full months you were a resident of and rented property in California in 2024.",
+      "Filing status 6 Single or married/RDP filing separately $30 Married/RDP filing jointly, head of household or qualifying surviving $60 spouse/RDP Number of months 7 8 9 10 11 12 $35 $40 $45 $50 $55 $60 File $70 $80 $90 $100 $110 Form 540",
+      "Is your adjusted gross income from all sources on your Form 540NR, line 17: • $52,421 or less if single or married/RDP filing separately; or • $104,842 or less if married/RDP filing jointly, head of household, or qualifying surviving spouse/RDP?",
+      "The care must have been provided in California. You must have California-sourced income (wages earned working in California or self-employment income from California business activities).",
+      "If you have an amount on line 103 and line 120, subtract line 120 from line 103. If line 120 is more than line 103, enter the difference on line 121."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540nr-2024",
+    "citation": "FTB, 2024 Form 540NR, California Nonresident or Part-Year Resident Income Tax Return",
+    "title": "Form 540NR lines 36-88, tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-540nr-2024",
+    "locator": "Form 540NR, Sides 1-3",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-540nr.pdf",
+    "excerpts": [
+      "CA Tax Rate. Divide line 31 by line 19",
+      "CA Tax Before Exemption Credits. Multiply line 35 by line 36",
+      "CA Prorated Exemption Credits. Multiply line 11 by line 38.",
+      "CA Regular Tax Before Credits. Subtract line 39 from line 37. If less than zero, enter -0-.",
+      "Add line 50 and line 55 through line 61. These are your total credits",
+      "Subtract line 62 from line 42. If less than zero, enter -0-",
+      "Add line 63, line 71, line 72, and line 73. This is your total tax.",
+      "Add line 81 through line 87. These are your total payments."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540nr-ca-2024",
+    "citation": "FTB, 2024 Schedule CA (540NR), California Adjustments - Nonresidents or Part-Year Residents",
+    "title": "Schedule CA (540NR) Part IV, California taxable income, tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-540nr-ca-2024",
+    "locator": "Part IV, lines 1-5",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-540nr-ca.pdf",
+    "excerpts": [
+      "California AGI. Enter your California AGI from Part II, line 27, column E",
+      "Deduction Percentage. Divide Part II, line 27, column E by Part II, line 27, column D . Carry the decimal to four places . If the result is greater than 1 .0000, enter 1 .0000 . If less than zero, enter -0-",
+      "California Itemized/Standard Deductions. Multiply line 2 by the percentage on line 3",
+      "California Taxable Income. Subtract line 4 from line 1 . Transfer this amount to Form 540NR, line 35 . If less than zero, enter -0-"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540nr-booklet-2025",
+    "citation": "FTB, 2025 Form 540NR Tax Booklet",
+    "title": "Form 540NR lines 36-39, 50, 61, 72 and 121, tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-540nr-booklet-2025",
+    "locator": "Instructions: Form 540NR; Nonrefundable Renter's Credit Qualification Record",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-540nr-booklet.pdf",
+    "excerpts": [
+      "In this computation, the FTB rounds the tax rate to four digits after the decimal.",
+      "Divide the California Taxable Income (line 35) by Total Taxable Income (line 19).",
+      "If more than 1, enter 1.0000.",
+      "No Multiply line 11 by line 38.",
+      "Multiply the amount on line n by the CA Exemption Credit Percentage on Form 540NR, line 38. Enter the result here and on Form 540NR, line 39",
+      "Line 72 – Behavioral Health Services Tax If your taxable income or nonresident California source taxable income is more than $1,000,000, compute the Behavioral Health Services tax using whole dollars only: 1. CA Taxable income from Form 540NR, line 35",
+      "Tax rate – 1%",
+      "Use the following chart to find the amount of your credit based on the number of full months you were a resident of and rented property in California in 2025.",
+      "Filing status 6 Single or married/RDP filing separately $30 Married/RDP filing jointly, head of household or qualifying surviving $60 spouse/RDP Number of months 7 8 9 10 11 12 $35 $40 $45 $50 $55 $60 File $70 $80 $90 $100 $110 Form 540",
+      "Is your adjusted gross income from all sources on your Form 540NR, line 17: • $53,994 or less if single or married/RDP filing separately; or • $107,988 or less if married/RDP filing jointly, head of household, or qualifying surviving spouse/RDP?",
+      "The care must have been provided in California. You must have California-sourced income (wages earned working in California or self-employment income from California business activities).",
+      "If you have an amount on line 103 and line 120, subtract line 120 from line 103. If line 120 is more than line 103, enter the difference on line 121."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540nr-2025",
+    "citation": "FTB, 2025 Form 540NR, California Nonresident or Part-Year Resident Income Tax Return",
+    "title": "Form 540NR lines 36-88, tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-540nr-2025",
+    "locator": "Form 540NR, Sides 1-3",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-540nr.pdf",
+    "excerpts": [
+      "CA Tax Rate. Divide line 31 by line 19",
+      "CA Tax Before Exemption Credits. Multiply line 35 by line 36",
+      "CA Prorated Exemption Credits. Multiply line 11 by line 38.",
+      "CA Regular Tax Before Credits. Subtract line 39 from line 37. If less than zero, enter -0-.",
+      "Add line 50 and line 55 through line 61. These are your total credits",
+      "Subtract line 62 from line 42. If less than zero, enter -0-",
+      "Add line 63, line 71, line 72, and line 73. This is your total tax.",
+      "Add line 81 through line 87. These are your total payments."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540nr-ca-2025",
+    "citation": "FTB, 2025 Schedule CA (540NR), California Adjustments - Nonresidents or Part-Year Residents",
+    "title": "Schedule CA (540NR) Part IV, California taxable income, tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-540nr-ca-2025",
+    "locator": "Part IV, lines 1-5",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-540nr-ca.pdf",
+    "excerpts": [
+      "California AGI . Enter your California AGI from Part II, line 27, column E",
+      "Deduction Percentage . Divide Part II, line 27, column E by Part II, line 27, column D. Carry the decimal to four places. If the result is greater than 1.0000, enter 1.0000. If less than zero, enter -0-",
+      "California Itemized/Standard Deductions . Multiply line 2 by the percentage on line 3",
+      "California Taxable Income . Subtract line 4 from line 1. Transfer this amount to Form 540NR, line 35. If less than zero, enter -0-"
+    ],
+    "verification": "verified"
   }
 ]

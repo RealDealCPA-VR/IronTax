@@ -575,6 +575,41 @@
         "kind": "worked",
         "derivation": "California residents filing jointly with wages of 150,000, of which 30,000 was earned working in New York; New York taxed that 30,000 and its tax after credits was 1,500. Form 540 (2025): line 17 150,000; line 18 $11,412; line 19 138,588; line 31, Schedule Y over 115,084: 3,974.82 + 8.00% of 23,504 (1,880.32) = 5,855.14; line 32 2 x $153 = 306; line 35 5,549.14. Schedule S (2025), New York (listed in General Information C): line 2 5,549.14; line 3 30,000; line 4 150,000; line 5 .2000; line 6 1,109.83; line 7 1,500; lines 8 and 9 30,000; line 10 1.0000; line 11 1,500; line 12 the smaller, 1,109.83. Line 47 1,109.83; line 48 4,439.31. Schedule P (540): AMTI 150,000 less the $123,667 exemption is 26,333, 7% = 1,843.31, under line 31, so line 61 is 0. Line 64 4,439.31."
       }
+    },
+    {
+      "id": "ca-540nr-nonresident-single-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "ca_part_year_or_nonresident": true,
+        "ca_other_subtractions": 0,
+        "ca_line16_additions": 0,
+        "wages": 100000,
+        "ca_nr_ca_agi": 40000,
+        "ca_nr_amt": 0,
+        "ca_withholding": 1500
+      },
+      "expect": {
+        "values": {
+          "ca_line19": 94294,
+          "ca_line31": 5209,
+          "ca_nr_line35": 37717.6,
+          "ca_nr_line36": 0.0552,
+          "ca_nr_line37": 2082.01,
+          "ca_nr_line38": 0.4,
+          "ca_nr_line39": 61.2,
+          "ca_nr_line40": 2020.81,
+          "ca_nr_line74": 2020.81,
+          "ca_nr_line104": 520.81,
+          "ca_nr_line121": 520.81,
+          "ca_nr_line124": 520.81
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "A single nonresident with wages of 100,000, of which 40,000 was earned working in California (Schedule CA (540NR) Part II line 27 column E 40,000), and 1,500 of California withholding. Form 540NR (2025): line 17 100,000; line 18 standard deduction $5,706; line 19 94,294; line 31 from the 2025 Tax Table row 94,251-94,350, single: 5,209; line 11 $153. Schedule CA (540NR) Part IV: line 1 40,000; line 3 40,000 / 100,000 = .4000; line 4 5,706 x .4000 = 2,282.40; line 5 37,717.60 (Form 540NR line 35). Line 36 5,209 / 94,294 = .055242, rounded to four digits .0552; line 37 37,717.60 x .0552 = 2,082.01; line 38 37,717.60 / 94,294 = .4000; line 39 153 x .4000 = 61.20; line 40 2,020.81; line 42 2,020.81; no credits, so line 63 2,020.81; line 71 0 (stated); line 72 0; line 74 2,020.81. Line 81 1,500; line 88 1,500; line 92 1,500; line 104 520.81; line 121 520.81; line 124 520.81."
+      }
     }
   ]
 }

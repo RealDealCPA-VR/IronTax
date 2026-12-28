@@ -7097,44 +7097,13 @@
       "ca_line111",
       "ca_line113",
       "ca_line114",
-      "ca_line115"
-    ]
-  },
-  {
-    "id": "ca.ind.form_540nr",
-    "version": "1.0.0",
-    "status": "validated",
-    "kind": "guard",
-    "title": "California part-year resident or nonresident (Form 540NR)",
-    "jurisdiction": "US-CA",
-    "years": [
-      2024,
-      2026
-    ],
-    "authorities": [
-      "ftb-540-2024",
-      "ftb-540-2025",
-      "ftb-540-es-2026"
-    ],
-    "inputs": {
-      "ca_part_year_or_nonresident": {
-        "type": "bool",
-        "default": false,
-        "assumption": "No California part-year residence or California-source income as a nonresident",
-        "description": "The filer was a California part-year resident or a nonresident with California-source income (Form 540NR)"
-      }
-    },
-    "condition": "ca_part_year_or_nonresident",
-    "provision": "California Form 540NR (part-year residents and nonresidents)",
-    "message": "California Form 540NR is not figured: the California-source share of income and the prorated tax are not computed.",
-    "todo": "14.3",
-    "affects": [
-      "ca_line64"
+      "ca_line115",
+      "ca_3506_line12"
     ]
   },
   {
     "id": "ca.ind.form_540_2026",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "guard",
     "title": "California Form 540 for 2026",
@@ -7146,12 +7115,21 @@
     "authorities": [
       "ftb-540-es-2026"
     ],
-    "condition": "ca_resident",
-    "provision": "California Form 540 (2026)",
-    "message": "California Form 540 for 2026 is not figured: the FTB had not published the 2026 tax table, rate schedules, standard deduction and exemption credits (its 2026 Form 540-ES worksheet uses the 2025 ones).",
+    "condition": "ca_resident or ca_part_year_or_nonresident",
+    "provision": "California Form 540 and Form 540NR (2026)",
+    "message": "California Forms 540 and 540NR for 2026 are not figured: the FTB had not published the 2026 tax table, rate schedules, standard deduction and exemption credits (its 2026 Form 540-ES worksheet uses the 2025 ones).",
     "todo": "14.2",
     "affects": [
-      "ca_line64"
-    ]
+      "ca_line64",
+      "ca_nr_line74"
+    ],
+    "inputs": {
+      "ca_part_year_or_nonresident": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No California part-year residence or California-source income as a nonresident",
+        "description": "The filer was a California part-year resident or a nonresident with California-source income (Form 540NR)"
+      }
+    }
   }
 ]

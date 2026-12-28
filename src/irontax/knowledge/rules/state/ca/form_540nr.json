@@ -1,0 +1,328 @@
+[
+  {
+    "id": "ca.ind.form_540nr",
+    "version": "2.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "California nonresident or part-year resident income tax return (Form 540NR)",
+    "jurisdiction": "US-CA",
+    "years": [
+      2024,
+      2025
+    ],
+    "authorities": [
+      "ftb-540nr-booklet-2024",
+      "ftb-540nr-2024",
+      "ftb-540nr-ca-2024",
+      "ftb-540nr-booklet-2025",
+      "ftb-540nr-2025",
+      "ftb-540nr-ca-2025",
+      "ftb-540-2024",
+      "ftb-540-2025"
+    ],
+    "forms": [
+      "Form 540NR (California Nonresident or Part-Year Resident Income Tax Return)",
+      "Schedule CA (540NR) Part IV (California taxable income)"
+    ],
+    "notes": "Lines 7-31 are the Form 540 computation on income from all sources (ca.ind.form_540: Schedule CA columns B and C, the deduction, line 19 and the line 31 tax). California AGI (Schedule CA (540NR) Part II line 27 column E) is stated. Part IV prorates the deduction by California AGI over AGI from all sources; line 36 is the tax rate on all income, rounded to four places as the FTB does, and lines 38-39 prorate the exemption credits (after the AGI Limitation Worksheet). Line 50 is the FTB 3506 credit (not prorated; a nonresident needs California-source earned income) and line 61 the renter's credit by full months of residence (6-11). The special credits (lines 55, 58-60), Schedule P (540NR) AMT and the refundable credits are stated; Schedule P (540NR) Part III and form FTB 5805 are refused.",
+    "inputs": {
+      "ca_withholding": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No California withholding",
+        "description": "Form 540 line 71: California income tax withheld"
+      },
+      "ca_estimated_payments": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No California estimated payments",
+        "description": "Form 540 line 72: estimated tax and other payments (including an extension payment and an overpayment applied from the prior year)"
+      },
+      "ca_withholding_592b_593": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Form 592-B or 593 withholding",
+        "description": "Form 540 line 73: withholding from Form 592-B and Form 593"
+      },
+      "ca_isr_penalty": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Full-year health care coverage (no ISR penalty)",
+        "description": "Form 540 line 92: individual shared responsibility penalty from form FTB 3853"
+      },
+      "ca_applied_to_estimate": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No overpayment applied to next year",
+        "description": "Form 540 line 98: amount of line 97 applied to next year's estimated tax"
+      },
+      "ca_contributions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No voluntary contributions",
+        "description": "Form 540 line 110: voluntary contributions (codes 400-449)"
+      },
+      "ca_interest_penalties": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No interest or late penalties",
+        "description": "Form 540 line 112: interest, late return penalties and late payment penalties"
+      },
+      "ca_estimated_tax_penalty": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No estimated tax penalty shown on the return (in most cases the FTB figures the penalty and bills it)",
+        "description": "Form 540 line 113: underpayment of estimated tax (form FTB 5805 or 5805F), as figured, when the form FTB 5805 short method is not chosen"
+      },
+      "ca_other_taxes": {
+        "type": "money",
+        "description": "Form 540 line 63: other taxes and credit recapture (FTB 3805P, NQDC, section 453A interest and others), as figured",
+        "default": 0,
+        "assumption": "No other California taxes"
+      },
+      "ca_5805_short_method": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Form FTB 5805 is not completed; line 113 is the stated penalty",
+        "description": "Figure line 113 on form FTB 5805 Part II with the short method"
+      },
+      "ca_renter_mfs_full_credit": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Each spouse claims half ($60)",
+        "description": "Married/RDP filing separately, both spouses in the same rental and both qualify: this spouse claims the full $120"
+      },
+      "ca_resident": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Not a full-year California resident",
+        "description": "Full-year California resident filing Form 540"
+      },
+      "ca_part_year_or_nonresident": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No California part-year residence or California-source income as a nonresident",
+        "description": "The filer was a California part-year resident or a nonresident with California-source income (Form 540NR)"
+      },
+      "ca_nr_ca_agi": {
+        "type": "money",
+        "description": "Schedule CA (540NR) Part II line 27 column E: California AGI (all income while a California resident and California-source income while a nonresident, under California law)"
+      },
+      "ca_nr_line41": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Schedule G-1 or FTB 5870A tax",
+        "description": "Form 540NR line 41: tax from Schedule G-1 (lump-sum distributions) and form FTB 5870A, as figured"
+      },
+      "ca_nr_ca_source_earned_income": {
+        "type": "bool",
+        "description": "You had California-source earned income (wages for work in California, or self-employment income from California business), as form FTB 3506 requires of nonresidents"
+      },
+      "ca_nr_special_credits": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No special credits on Form 540NR lines 51-60",
+        "description": "Form 540NR lines 55 and 58-60: the special credits, prorated as figured (line 50 and line 61 are figured)"
+      },
+      "ca_nr_credits_limited_by_tmt": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Credits are not limited by the tentative minimum tax",
+        "description": "Schedule P (540NR) Part III limits the credits on Form 540NR lines 50-61 (the tentative minimum tax is more than line 42 less the credits)"
+      },
+      "ca_nr_rental_months": {
+        "type": "count",
+        "description": "Nonrefundable Renter's Credit Qualification Record question 11 (Form 540NR): full months you were a California resident and rented your principal residence in California"
+      },
+      "ca_nr_amt": {
+        "type": "money",
+        "description": "Form 540NR line 71: alternative minimum tax from Schedule P (540NR), as figured (enter 0 if none); IronTax does not figure Schedule P (540NR)"
+      },
+      "ca_nr_refundable_credits": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No refundable credits on Form 540NR lines 84-87",
+        "description": "Form 540NR lines 84-87: the motion picture credit, CalEITC, YCTC and FYTC, as figured"
+      }
+    },
+    "params": {
+      "ca_nr": {
+        "authority": [
+          "ftb-540nr-booklet-2024",
+          "ftb-540nr-2024",
+          "ftb-540nr-ca-2024",
+          "ftb-540nr-booklet-2025",
+          "ftb-540nr-2025",
+          "ftb-540nr-ca-2025"
+        ],
+        "by_year": {
+          "2024": {
+            "hst_threshold": 1000000,
+            "hst_rate": 0.01,
+            "renter_min_months": 6,
+            "renter_months_per_year": 12
+          },
+          "2025": {
+            "hst_threshold": 1000000,
+            "hst_rate": 0.01,
+            "renter_min_months": 6,
+            "renter_months_per_year": 12
+          }
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "ca_nr_line32",
+        "line": "Form 540NR line 32 (Schedule CA (540NR) Part IV line 1)",
+        "expr": "unsupported('a filer marked both a California resident and a part-year resident or nonresident: file Form 540 or Form 540NR, not both') if ca_resident else ca_nr_ca_agi"
+      },
+      {
+        "name": "ca_nr_deduction_pct",
+        "line": "Schedule CA (540NR) Part IV line 3",
+        "expr": "(unsupported('Schedule CA (540NR) Part IV line 3 divides by an adjusted gross income from all sources of zero') if ca_nr_line32 != 0 else 0) if ca_line17 == 0 else min(1, max(0, round_to(ca_nr_line32 / ca_line17, 4)))"
+      },
+      {
+        "name": "ca_nr_line35",
+        "line": "Form 540NR line 35 (Schedule CA (540NR) Part IV line 5)",
+        "expr": "max(0, ca_nr_line32 - round_cents(ca_line18 * ca_nr_deduction_pct))"
+      },
+      {
+        "name": "ca_nr_line36",
+        "line": "Form 540NR line 36",
+        "expr": "round_to(ca_line31 / ca_line19, 4) if ca_line19 > 0 else 0",
+        "note": "The FTB rounds the tax rate to four digits after the decimal."
+      },
+      {
+        "name": "ca_nr_line37",
+        "line": "Form 540NR line 37",
+        "expr": "round_cents(ca_nr_line35 * ca_nr_line36)"
+      },
+      {
+        "name": "ca_nr_line38",
+        "line": "Form 540NR line 38",
+        "expr": "min(1, round_to(ca_nr_line35 / ca_line19, 4)) if ca_line19 > 0 else 0"
+      },
+      {
+        "name": "ca_nr_line39",
+        "line": "Form 540NR line 39",
+        "expr": "round_cents(ca_line32 * ca_nr_line38)",
+        "note": "Line 11, or line n of the AGI Limitation Worksheet (Form 540 line 32), times line 38."
+      },
+      {
+        "name": "ca_nr_line40",
+        "line": "Form 540NR line 40",
+        "expr": "max(0, ca_nr_line37 - ca_nr_line39)"
+      },
+      {
+        "name": "ca_nr_line42",
+        "line": "Form 540NR line 42",
+        "expr": "ca_nr_line40 + ca_nr_line41"
+      },
+      {
+        "name": "ca_nr_line50",
+        "line": "Form 540NR line 50 (form FTB 3506)",
+        "expr": "0 if ca_3506_line12 <= 0 else (ca_3506_line12 if ca_nr_ca_source_earned_income else 0)",
+        "note": "The credit is not prorated; a nonresident needs California-source earned income."
+      },
+      {
+        "name": "ca_nr_line61",
+        "line": "Form 540NR line 61 (Nonrefundable Renter's Credit Qualification Record, question 11)",
+        "expr": "0 if ca_line46 <= 0 else (unsupported('the Form 540NR renter credit chart has no full credit for one spouse filing separately') if filing_status == 'mfs' and ca_renter_mfs_full_credit else (unsupported('a California resident and renter for all 12 months files Form 540') if ca_nr_rental_months >= ca_nr['renter_months_per_year'] else (0 if ca_nr_rental_months < ca_nr['renter_min_months'] else round_cents(ca_line46 * ca_nr_rental_months / ca_nr['renter_months_per_year']))))",
+        "note": "The Form 540 amount ($60 or $120, or half for the joint homeowner exception) by full months: the chart's $30-$55 and $60-$110 for 6-11 months."
+      },
+      {
+        "name": "ca_nr_line62",
+        "line": "Form 540NR line 62",
+        "expr": "unsupported('the Schedule P (540NR) Part III credit limitation is not figured (TODO 14.3)') if ca_nr_credits_limited_by_tmt else ca_nr_line50 + ca_nr_special_credits + ca_nr_line61"
+      },
+      {
+        "name": "ca_nr_line63",
+        "line": "Form 540NR line 63",
+        "expr": "max(0, ca_nr_line42 - ca_nr_line62)"
+      },
+      {
+        "name": "ca_nr_line72",
+        "line": "Form 540NR line 72",
+        "expr": "round_cents(max(0, ca_nr_line35 - ca_nr['hst_threshold']) * ca_nr['hst_rate'])"
+      },
+      {
+        "name": "ca_nr_line74",
+        "line": "Form 540NR line 74",
+        "expr": "ca_nr_line63 + ca_nr_amt + ca_nr_line72 + ca_other_taxes"
+      },
+      {
+        "name": "ca_nr_line88",
+        "line": "Form 540NR line 88",
+        "expr": "ca_withholding + ca_estimated_payments + ca_withholding_592b_593 + ca_nr_refundable_credits"
+      },
+      {
+        "name": "ca_nr_line92",
+        "line": "Form 540NR line 92",
+        "expr": "max(0, ca_nr_line88 - ca_isr_penalty)"
+      },
+      {
+        "name": "ca_nr_line93",
+        "line": "Form 540NR line 93",
+        "expr": "max(0, ca_isr_penalty - ca_nr_line88)"
+      },
+      {
+        "name": "ca_nr_line101",
+        "line": "Form 540NR line 101",
+        "expr": "max(0, ca_nr_line92 - ca_nr_line74)"
+      },
+      {
+        "name": "ca_nr_line103",
+        "line": "Form 540NR line 103",
+        "expr": "unsupported('line 102 (applied to next year estimated tax) is more than the overpayment on line 101') if ca_applied_to_estimate > ca_nr_line101 else ca_nr_line101 - ca_applied_to_estimate"
+      },
+      {
+        "name": "ca_nr_line104",
+        "line": "Form 540NR line 104",
+        "expr": "max(0, ca_nr_line74 - ca_nr_line92)"
+      },
+      {
+        "name": "ca_nr_line123",
+        "line": "Form 540NR line 123",
+        "expr": "unsupported('form FTB 5805 is not figured for Form 540NR (TODO 14.3)') if ca_5805_short_method else ca_estimated_tax_penalty"
+      },
+      {
+        "name": "ca_nr_line121",
+        "line": "Form 540NR line 121",
+        "expr": "ca_nr_line93 + ca_nr_line104 + ca_contributions if ca_nr_line103 <= 0 else max(0, ca_contributions - ca_nr_line103)"
+      },
+      {
+        "name": "ca_nr_line124",
+        "line": "Form 540NR line 124",
+        "expr": "ca_nr_line121 + ca_interest_penalties + ca_nr_line123 if ca_nr_line121 > 0 else max(0, ca_contributions + ca_interest_penalties + ca_nr_line123 - ca_nr_line103)"
+      },
+      {
+        "name": "ca_nr_line125",
+        "line": "Form 540NR line 125",
+        "expr": "max(0, ca_nr_line103 - ca_contributions - ca_interest_penalties - ca_nr_line123)"
+      }
+    ],
+    "outputs": [
+      "ca_nr_line32",
+      "ca_nr_line35",
+      "ca_nr_line36",
+      "ca_nr_line37",
+      "ca_nr_line38",
+      "ca_nr_line39",
+      "ca_nr_line40",
+      "ca_nr_line42",
+      "ca_nr_line50",
+      "ca_nr_line61",
+      "ca_nr_line62",
+      "ca_nr_line63",
+      "ca_nr_line72",
+      "ca_nr_line74",
+      "ca_nr_line88",
+      "ca_nr_line101",
+      "ca_nr_line104",
+      "ca_nr_line121",
+      "ca_nr_line124",
+      "ca_nr_line125"
+    ]
+  }
+]

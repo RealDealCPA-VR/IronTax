@@ -47,6 +47,50 @@
         "ftb",
         "state"
       ]
+    },
+    {
+      "id": "ca.ind.form_540nr",
+      "title": "California nonresident or part-year resident income tax return (Form 540NR)",
+      "trigger": "ca_part_year_or_nonresident",
+      "years": [
+        2024,
+        2025
+      ],
+      "keywords": [
+        "california",
+        "540nr",
+        "nonresident",
+        "part-year",
+        "ftb",
+        "state"
+      ],
+      "targets": [
+        "ca_line17",
+        "ca_line18",
+        "ca_line19",
+        "ca_line31",
+        "ca_line32",
+        "ca_nr_line32",
+        "ca_nr_line35",
+        "ca_nr_line36",
+        "ca_nr_line37",
+        "ca_nr_line38",
+        "ca_nr_line39",
+        "ca_nr_line40",
+        "ca_nr_line42",
+        "ca_nr_line50",
+        "ca_nr_line61",
+        "ca_nr_line62",
+        "ca_nr_line63",
+        "ca_nr_line72",
+        "ca_nr_line74",
+        "ca_nr_line88",
+        "ca_nr_line101",
+        "ca_nr_line104",
+        "ca_nr_line121",
+        "ca_nr_line124",
+        "ca_nr_line125"
+      ]
     }
   ],
   "conflicts": [

@@ -656,7 +656,7 @@
     },
     {
       "tax_type": "California individual income tax",
-      "returns": "Form 540 (full-year residents), from federal AGI",
+      "returns": "Form 540 (full-year residents) and Form 540NR (part-year residents and nonresidents), from federal AGI",
       "computed": [
         {
           "form": "Form 540 lines 7-115: exemption credits with the AGI limitation, California AGI from federal AGI, with taxable social security subtracted on Schedule CA (540) and its other adjustments stated, standard or itemized deduction, Tax Table and Tax Rate Schedules, nonrefundable renter's credit, Behavioral (Mental) Health Services Tax, total tax, payments, overpayment and refund or amount due",
@@ -717,15 +717,15 @@
           "rules": [
             "ca.ind.form_540"
           ]
+        },
+        {
+          "form": "Form 540NR with Schedule CA (540NR) Part IV (stated California AGI; prorated deduction, tax rate and exemption credits; FTB 3506 and renter's credits by months)",
+          "rules": [
+            "ca.ind.form_540nr"
+          ]
         }
       ],
       "guarded": [
-        {
-          "form": "Form 540NR (part-year residents and nonresidents)",
-          "guards": [
-            "ca.ind.form_540nr"
-          ]
-        },
         {
           "form": "Form 540 for 2026 (figures not yet published)",
           "guards": [
