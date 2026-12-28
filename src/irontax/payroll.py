@@ -20,7 +20,10 @@ withholding threshold and the $7,000 FUTA wage base), then figures:
 
 A quarter's keys: wages (subject to social security and Medicare tax, before payroll deductions, not including tips),
 tips, withholding (federal income tax withheld), box1_wages (wages, tips and other compensation for income tax;
-default wages + tips), futa_exempt (the part of wages and tips exempt from FUTA tax) and ss_withheld /
+default wages + tips), futa_exempt (the part of wages and tips exempt from FUTA tax), fica_exempt (the part of the
+wages exempt from social security and Medicare tax under Pub. 15, section 15: left out of Form 941 lines 5a-5d and
+W-2 boxes 3-6, still on line 2; Form 941 line 4, or Form 944 line 3, is checked when none of a return's wages, tips
+and other compensation are subject to those taxes) and ss_withheld /
 medicare_withheld (employee tax actually withheld; default the tax at the statutory rates). Line 7 of Form 941 (the
 fractions-of-cents part of Form 944 line 6) is what was withheld less the employee share figured on lines 5a-5d.
 
@@ -68,8 +71,8 @@ from .money import round_half_up, to_jsonable
 
 TODO = "TODO 13.28"
 NO_FORM_940 = {"AS", "GU", "MP"}   # American Samoa, Guam, Northern Mariana Islands: guard fed.f940.guard.territory
-QUARTER_KEYS = {"wages", "tips", "withholding", "box1_wages", "futa_exempt", "ss_withheld", "medicare_withheld",
-                "state", "suta_excluded"}
+QUARTER_KEYS = {"wages", "tips", "withholding", "box1_wages", "futa_exempt", "fica_exempt", "ss_withheld",
+                "medicare_withheld", "state", "suta_excluded"}
 HOUSEHOLD_KEYS = {"wages", "withholding"}
 W3_BOXES = ("box1", "box2", "box3", "box4", "box5", "box6", "box7")
 FIGURED_941 = {"f941_line2", "f941_line3", "f941_line5a", "f941_line5b", "f941_line5c", "f941_line5d", "f941_line7"}
@@ -187,7 +190,8 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
     if reductions is None:
         raise ValueError(f"no Schedule A (Form 940) credit reduction rates for {year}")
 
-    quarters = [dict.fromkeys(("line2", "line3", "line5a", "line5b", "line5c", "line5d", "withheld", "futa"), ZERO)
+    quarters = [dict.fromkeys(("line2", "line3", "line5a", "line5b", "line5c", "line5d", "withheld", "futa", "subject"),
+                              ZERO)
                 for _ in range(4)]
     w2s, futa_by_state = [], {}
     line3_940 = line4_940 = ZERO
@@ -216,8 +220,15 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
                         raise ValueError(f"employee {e['name']} quarter {q}: futa_exempt is figured for a family "
                                          "employee (all of the pay is exempt from FUTA tax); leave it out")
                     exempt = wages + tips
+                fica = _d(row.get("fica_exempt", 0), "fica_exempt")
+                if fica > wages:
+                    raise ValueError(f"employee {e['name']} quarter {q}: fica_exempt is more than the wages")
+                if ss_exempt and "fica_exempt" in row:
+                    raise ValueError(f"employee {e['name']} quarter {q}: fica_exempt is figured for a child under 18 "
+                                     "in a parent's business (none of the pay is taxed); leave it out")
                 # A child under 18 is also exempt from social security and Medicare tax: none of the pay is taxed.
-                taxed_wages, taxed_tips = (ZERO, ZERO) if ss_exempt else (wages, tips)
+                # Pub. 15 section 15: the exempt part of the wages is left out of social security and Medicare wages.
+                taxed_wages, taxed_tips = (ZERO, ZERO) if ss_exempt else (wages - fica, tips)
                 v = _calc(kb, year, {"emp_wages": taxed_wages, "emp_tips": taxed_tips, "emp_ss_ytd": ytd["ss"],
                                      "emp_medicare_ytd": ytd["medicare"], "emp_futa_ytd": ytd["futa"],
                                      "emp_futa_exempt": ZERO if ss_exempt else exempt},
@@ -233,6 +244,7 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
                 withholding = _d(row.get("withholding", 0), "withholding")
                 t = quarters[q - 1]
                 t["line2"] += box1
+                t["subject"] += taxed_wages + taxed_tips
                 t["line3"] += withholding
                 t["line5a"] += v["emp_ss_wages"]
                 t["line5b"] += v["emp_ss_tips"]
@@ -278,7 +290,8 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
             returns.append({"form": f"Form 941, quarter {q}", "case": {"tax_year": year, "return": "941",
                                                                         "id": f"{case.get('id', 'payroll')}:941-Q{q}",
                                                                         "facts": facts},
-                            "employee_share": share, "adjustments": facts["f941_line7"] + line9})
+                            "employee_share": share, "adjustments": facts["f941_line7"] + line9,
+                            "no_wages_subject": t["line2"] > 0 and t["subject"] == 0})
     else:
         facts = dict(case.get("annual_facts") or {})
         tot = {k: sum((t[k] for t in quarters), ZERO) for k in quarters[0]}
@@ -288,7 +301,8 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
         facts["f944_line6"] = round_half_up(tot["withheld"] - share, 2)
         returns.append({"form": "Form 944", "case": {"tax_year": year, "return": "944",
                                                      "id": f"{case.get('id', 'payroll')}:944", "facts": facts},
-                        "employee_share": share, "adjustments": facts["f944_line6"]})
+                        "employee_share": share, "adjustments": facts["f944_line6"],
+                        "no_wages_subject": tot["line2"] > 0 and tot["subject"] == 0})
     for r in returns:
         r["work_product"] = resolve(r["case"], kb)
 
@@ -337,7 +351,11 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
                                                      "recon_taxes")},
             "authorities": [f"iw2w3-{year}", f"f940sa-{year}"]
             + ([f"p15-{year}-successor"] if any("predecessor_medicare_wages" in e for e in employees) else [])
-            + ([f"p15-{year}-family"] if any(e.get("family") for e in employees) else [])}
+            + ([f"p15-{year}-family"] if any(e.get("family") for e in employees) else [])
+            + ([f"p15-{year}-exempt"] if any("fica_exempt" in r for e in employees for q in range(1, 5)
+                                             for r in _payments(e, q)) else [])
+            + ([f"i941-{year}-line4" if form == "941" else f"i944-{year}-line3"]
+               if any(r["no_wages_subject"] for r in returns) else [])}
 
 
 FAMILY = ("spouse", "child_under_21", "parent", "under_18")
@@ -530,7 +548,11 @@ def render_markdown(result: dict) -> str:
             lines.append(f"| {s['state']} | {_money(s['futa_wages'])} | {s['rate']} | {_money(s['credit_reduction'])} |")
     parts = ["\n".join(lines)]
     for r in result["returns"] + [result["form_940"]]:
-        parts.append(f"\n\n---\n\n# {r['form']}\n\n" + r["work_product"].to_markdown())
+        box = ("\n\n**Line 4 is checked:** no wages, tips and other compensation on line 2 are subject to social "
+               "security or Medicare tax." if r.get("no_wages_subject") and r["form"].startswith("Form 941") else
+               "\n\n**Line 3 is checked:** no wages, tips and other compensation on line 1 are subject to social "
+               "security or Medicare tax." if r.get("no_wages_subject") else "")
+        parts.append(f"\n\n---\n\n# {r['form']}{box}\n\n" + r["work_product"].to_markdown())
     return "".join(parts)
 
 
@@ -541,6 +563,7 @@ def to_dict(result: dict) -> dict[str, Any]:
     return to_jsonable({**{k: v for k, v in result.items() if k not in ("returns", "form_940")},
                         "reconciled": reconciled(result),
                         "returns": [{"form": r["form"], "facts": r["case"]["facts"],
+                                     "no_wages_subject": r["no_wages_subject"],
                                      "work_product": r["work_product"].to_dict()} for r in result["returns"]],
                         "form_940": {"facts": result["form_940"]["case"]["facts"],
                                      "schedule_a": result["form_940"]["schedule_a"],

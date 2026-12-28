@@ -368,7 +368,7 @@
           ]
         },
         {
-          "form": "Form 941 Part 1 (lines 2-15) and the line 16 monthly liability record, from stated lines or from each employee's pay with the social security wage base and the Additional Medicare Tax withholding threshold, and an employer's family members (Pub. 15 section 3)",
+          "form": "Form 941 Part 1 (lines 2-15) and the line 16 monthly liability record, from stated lines or from each employee's pay with the social security wage base and the Additional Medicare Tax withholding threshold, an employer's family members (Pub. 15 section 3) and wages exempt from social security and Medicare tax (Pub. 15 section 15; line 4 checked when none are subject)",
           "rules": [
             "fed.f941.return",
             "fed.f941.employee_quarter"
@@ -444,7 +444,7 @@
       ],
       "guarded": [
         {
-          "form": "Forms 941 and 944: wages exempt from social security and Medicare tax",
+          "form": "Forms 941 and 944 stated line by line (not figured by irontax payroll) with wages exempt from social security and Medicare tax",
           "guards": [
             "fed.f941.guard.other",
             "fed.f944.guard.other"

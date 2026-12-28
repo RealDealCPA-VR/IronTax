@@ -5436,5 +5436,49 @@
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "p15-2026-exempt",
+    "citation": "Publication 15 (2026), sections 5 and 15",
+    "title": "Wages exempt from social security and Medicare tax (2026)",
+    "type": "publication",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-p15-2026",
+    "locator": "Section 5, Wages and Other Compensation; section 15, Special Rules for Various Types of Services and Payments",
+    "verification": "verified",
+    "excerpts": [
+      "In addition, wages, with certain exceptions, are subject to social security and Medicare taxes. See section 15 for more information on the exceptions."
+    ],
+    "notes": "Section 15's table gives social security and Medicare tax as one column, so a payment is exempt from both or from neither; which class of employment applies is the employer's answer (fica_exempt)."
+  },
+  {
+    "id": "i941-2026-line4",
+    "citation": "Instructions for Form 941 (2026), line 4",
+    "title": "Form 941 line 4: no wages subject to social security or Medicare tax (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i941-2026",
+    "locator": "Specific Instructions, Part 1, line 4",
+    "verification": "verified",
+    "excerpts": [
+      "If no wages, tips, and other compensation on line 2 are subject to social security or Medicare tax, check the box on line 4.",
+      "For more information about exempt wages, see section 15 of Pub. 15."
+    ]
+  },
+  {
+    "id": "i944-2026-line3",
+    "citation": "Instructions for Form 944 (2026), line 3",
+    "title": "Form 944 line 3: no wages subject to social security or Medicare tax (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i944-2026",
+    "locator": "Specific Instructions, Part 1, line 3",
+    "verification": "verified",
+    "excerpts": [
+      "If no wages, tips, and other compensation on line 1 are subject to social security or Medicare tax, check the box on line 3 and go to line 5."
+    ]
   }
 ]

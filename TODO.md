@@ -849,6 +849,12 @@ Global acceptance rules (apply to every task):
   is covered employment; a birthday in the year that changes the exemption is refused by name. Still open: other
   wages exempt from social security and Medicare tax (Form 941 line 4), the COVID-era Form 941-X lines, mixed
   corrections, Forms 943-X and CT-1 X, and Form 940 for AS, GU and MP.
+  Part 4 done 2026-12-28: wages exempt from social security and Medicare tax in irontax payroll: a payment's
+  fica_exempt (the class of employment in Pub. 15 section 15, whose table treats the two taxes together) stays on
+  Form 941 line 2 and W-2 box 1 and is left out of lines 5a-5d and boxes 3-6; Form 941 line 4 (Form 944 line 3) is
+  checked when none of a return's pay is subject to the taxes. Guard fed.f941.guard.other still reports exempt wages
+  on a return stated line by line. Still open: the COVID-era Form 941-X lines, mixed corrections, Forms 943-X and
+  CT-1 X, and Form 940 for AS, GU and MP.
 - [ ] 13.29 What 13.26 leaves stated or refuses by name: Form 720 IRS No. 79 (other fuels), Nos. 51 and 117 (credit
   recaptures at the rate used for the credit), No. 142 (designated drugs) and No. 150 (stock repurchases, Form 7208);
   Schedule A (the semimonthly liability record), Schedule C claims and Schedule T (two-party exchange gallons); Form
@@ -1252,6 +1258,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Wages exempt from social security and Medicare tax, 13.28 part 4):** Pub. 15 section 15 in payroll.
+  Gate: 1,609 tests pass; bench 460/460 (93 source-proven, 367 hand-worked); 171 rules, 903 authorities, 532 snapshots.
 - **2026-12-28 (A 2024 trust's Form 990-T contribution limit, 13.24 part 6):** from Pub. 598 and IRC 170(b)(1).
   Gate: 1,606 tests pass; bench 460/460 (93 source-proven, 367 hand-worked); 171 rules, 894 authorities, 532 snapshots.
 - **2026-12-28 (Section 453A on section 1250 property, 13.30 part 6):** the 25% rate on deferred unrecaptured gain.

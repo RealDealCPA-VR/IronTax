@@ -337,3 +337,37 @@ def test_family_employee_refusals(change, match):
             son[k] = v
     with pytest.raises(ValueError, match=match):
         payroll.figure(case, KB)
+
+
+def test_wages_exempt_from_social_security_and_medicare_under_pub_15_section_15():
+    # A student working for the school (Pub. 15 section 15) in quarter 1 and a covered employee in quarter 2. The
+    # exempt wages stay on line 2 and W-2 box 1 but are left out of lines 5a-5d and boxes 3-6; quarter 1 has no
+    # wages subject to the taxes, so line 4 is checked.
+    case = {"tax_year": 2025, "employees": [
+        {"name": "Student", "quarters": [{"wages": 4000, "fica_exempt": 4000, "withholding": 100}]},
+        {"name": "Clerk", "quarters": [{}, {"wages": 5000, "withholding": 400}]}]}
+    r = payroll.figure(case, KB)
+    q1, q2 = (x["case"]["facts"] for x in r["returns"][:2])
+    assert (q1["f941_line2"], q1["f941_line5a"], q1["f941_line5c"]) == (4000, 0, 0)
+    assert (q2["f941_line5a"], q2["f941_line5c"]) == (5000, 5000)
+    assert [x["no_wages_subject"] for x in r["returns"]] == [True, False, False, False]
+    student = r["w2s"][0]
+    assert (student["box1"], student["box3"], student["box5"], student["box4"], student["box6"]) == (4000, 0, 0, 0, 0)
+    assert payroll.reconciled(r) and "p15-2025-exempt" in r["authorities"] and "i941-2025-line4" in r["authorities"]
+    assert "Line 4 is checked" in payroll.render_markdown(r)
+    part = payroll.figure({**case, "employees": [{"name": "Student", "quarters": [{"wages": 4000, "fica_exempt": 1000}]}]}, KB)
+    assert part["returns"][0]["case"]["facts"]["f941_line5a"] == 3000 and not part["returns"][0]["no_wages_subject"]
+    annual = payroll.figure({**case, "employer_return": "944"}, KB)
+    assert not annual["returns"][0]["no_wages_subject"]
+    alone = payroll.figure({**case, "employer_return": "944", "employees": case["employees"][:1]}, KB)
+    assert alone["returns"][0]["no_wages_subject"] and "i944-2025-line3" in alone["authorities"]
+
+
+@pytest.mark.parametrize("employee, message", [
+    ({"name": "A", "quarters": [{"wages": 100, "fica_exempt": 200}]}, "fica_exempt is more than the wages"),
+    ({"name": "Son", "family": "child_under_18", "family_business": True, "turned_18_or_21_in_year": False,
+      "quarters": [{"wages": 100, "fica_exempt": 100}]}, "leave it out"),
+])
+def test_fica_exempt_is_checked(employee, message):
+    with pytest.raises(ValueError, match=message):
+        payroll.figure({"tax_year": 2025, "employees": [employee]}, KB)

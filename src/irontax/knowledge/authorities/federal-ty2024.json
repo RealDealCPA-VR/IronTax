@@ -6426,5 +6426,49 @@
       "(ii) the excess of 50 percent of the taxpayer’s contribution base for the taxable year over the amount of charitable contributions allowable under subparagraph (A) (determined without regard to subparagraph (C))."
     ],
     "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), which applies to taxable years before 2026. Publication 598 (Rev. March 2021, still the current revision in 2024) gives an exempt trust the individual limits, measured against UBTI figured without the deduction."
+  },
+  {
+    "id": "p15-2024-exempt",
+    "citation": "Publication 15 (2024), sections 5 and 15",
+    "title": "Wages exempt from social security and Medicare tax (2024)",
+    "type": "publication",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-p15-2024",
+    "locator": "Section 5, Wages and Other Compensation; section 15, Special Rules for Various Types of Services and Payments",
+    "verification": "verified",
+    "excerpts": [
+      "In addition, wages, with certain exceptions, are subject to social security and Medicare taxes. See section 15 for more information on the exceptions."
+    ],
+    "notes": "Section 15's table gives social security and Medicare tax as one column, so a payment is exempt from both or from neither; which class of employment applies is the employer's answer (fica_exempt)."
+  },
+  {
+    "id": "i941-2024-line4",
+    "citation": "Instructions for Form 941 (2024), line 4",
+    "title": "Form 941 line 4: no wages subject to social security or Medicare tax (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i941-2024",
+    "locator": "Specific Instructions, Part 1, line 4",
+    "verification": "verified",
+    "excerpts": [
+      "If no wages, tips, and other compensation on line 2 are subject to social security or Medicare tax, check the box on line 4.",
+      "For more information about exempt wages, see section 15 of Pub. 15."
+    ]
+  },
+  {
+    "id": "i944-2024-line3",
+    "citation": "Instructions for Form 944 (2024), line 3",
+    "title": "Form 944 line 3: no wages subject to social security or Medicare tax (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i944-2024",
+    "locator": "Specific Instructions, Part 1, line 3",
+    "verification": "verified",
+    "excerpts": [
+      "If no wages, tips, and other compensation on line 1 are subject to social security or Medicare tax, check the box on line 3 and go to line 5."
+    ]
   }
 ]

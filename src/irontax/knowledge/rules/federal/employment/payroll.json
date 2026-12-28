@@ -865,7 +865,7 @@
   },
   {
     "id": "fed.f941.guard.other",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -886,13 +886,13 @@
       "f941_other_situation": {
         "type": "bool",
         "default": false,
-        "assumption": "No wages exempt from social security or Medicare tax",
-        "description": "Wages not subject to social security or Medicare tax (line 4). Corrections of earlier quarters are Form 941-X (return \"941X\"); an employer in a U.S. territory files Form 941 itself, with federal income tax withheld (lines 2-3) only for employees subject to U.S. income tax withholding"
+        "assumption": "No wages exempt from social security or Medicare tax, or they are figured by irontax payroll",
+        "description": "Wages not subject to social security or Medicare tax (line 4) on a return whose lines are stated here rather than figured by irontax payroll (a payment's fica_exempt, Pub. 15 section 15, figures them there). Corrections of earlier quarters are Form 941-X (return \"941X\"); an employer in a U.S. territory files Form 941 itself, with federal income tax withheld (lines 2-3) only for employees subject to U.S. income tax withholding"
       }
     },
     "condition": "f941_other_situation",
     "provision": "Form 941 line 4 (wages not subject to social security or Medicare tax)",
-    "message": "Form 941 line 4 wages exempt from social security and Medicare tax are not figured.",
+    "message": "Form 941 line 4 wages exempt from social security and Medicare tax are figured only by irontax payroll (give each payment's fica_exempt); on a stated return, lines 5a-5d are taken as given.",
     "todo": "13.28",
     "affects": [
       "f941_line12"
