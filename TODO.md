@@ -992,6 +992,12 @@ Global acceptance rules (apply to every task):
   retired. Refused by name: Schedule 3 line 2d (no rate printed) and a Schedule 6 beside another schedule (the CRN
   310 minimum met with a Schedule 1 claim). Still open: Schedules A and T, Form 7208's special rules and No. 117 for
   2026.
+  Part 12 done 2026-12-28: Form 7208's special rules (rule fed.excise.form_7208 1.1.0), from the June 2024
+  instructions (stored from the IRS prior-revision archive, for 2024) and the December 2025 instructions. For an
+  applicable specified affiliate, the $1 million threshold is measured on all such affiliates' repurchases together
+  (sr_other_affiliates_line3, the attachment). An applicable specified affiliate or an expatriated entity enters -0-
+  on lines 9b and 9c, so a nonzero sr_line9b_9c is refused. Line 4 Yes needs the filer to be one of the two. Line 10
+  and line 11 are then figured as for a covered corporation. Still open: Schedules A and T and No. 117 for 2026.
 - [ ] 13.30 What 13.15 still refuses by name: section 453A interest on section 1250 property (the 25% rate on
   unrecaptured gain) and for 2026 (waits on the December 2026 underpayment rate, 12.19); several section 197
   intangibles disposed of in one transaction and a loss on one while others from the same transaction are kept
@@ -1379,6 +1385,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Form 7208 special rules, 13.29 part 12):** applicable specified affiliates and expatriated entities.
+  Gate: 1,693 tests pass; bench 472/472 (99 source-proven, 373 hand-worked); 185 rules, 971 authorities, 552 snapshots.
 - **2026-12-28 (Form 8849 Schedule 6, 13.29 part 11):** other claims by CRN; CRN 310 at $.046 a gallon.
   Gate: 1,687 tests pass; bench 471/471 (99 source-proven, 372 hand-worked); 185 rules, 970 authorities, 551 snapshots.
 - **2026-12-28 (Form 8849 Schedule 5, 13.29 part 10):** section 4081(e) and 6435 claims at the Form 720 rates.

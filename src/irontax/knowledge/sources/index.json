@@ -6700,5 +6700,17 @@
   "text_sha256": "a417d26c8b555a6554cd7a2d9e60c9379f317a8d94fd69c1b3964b0f51ebf2ab",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "IRS"
+ },
+ {
+  "id": "irs-i7208-2024-06",
+  "title": "Instructions for Form 7208 (June 2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i7208--2024.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "3c1ceb1824160d32000edef9ef97d11b20613f44ecaf25aed5559c331d94585a",
+  "original_bytes": 161333,
+  "file": "irs-i7208-2024-06.txt",
+  "text_sha256": "6a55c488e5fef87bb5bee206ec8a0e261e86a8c0431f2f6d7063583314db9eaf",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
  }
 ]

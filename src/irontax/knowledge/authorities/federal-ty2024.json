@@ -7273,5 +7273,37 @@
       "for Form 2290, line 5, for reference)."
     ],
     "notes": "The current revision, used for claims of any open year, 2024 included (CRN 475 only for remittance transfers after December 31, 2025); quoted as consecutive fragments where the text extraction interleaves the columns."
+  },
+  {
+    "id": "i7208-2024",
+    "citation": "Instructions for Form 7208 (June 2024)",
+    "title": "Instructions for Form 7208: lines 3, 4, 9b, 9c, 10 and 11 and the special rules for applicable specified affiliates and expatriated entities (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i7208-2024-06",
+    "locator": "Definitions; Specific Instructions: lines 3, 4, 9b, 9c, 10, 11",
+    "verification": "verified",
+    "excerpts": [
+      "Line 10. Subtract lines 5e, 8, and 9d from line 3. If the resulting amount is zero or less, enter -0- and attach the Form",
+      "7208 to Form 720.",
+      "Line 11. Multiply line 10 by 1% (0.01). Enter the resulting",
+      "amount on line 11 and on Form 720 on the line for IRS No.",
+      "If the amount on line 3 is $1 million or less, complete Part I",
+      "and then attach the form to Form 720. If the amount on line 3 is more than $1 million, continue to Part II.",
+      "If any of the stock repurchases reported on lines 1 or",
+      "2 were with respect to stock of an applicable foreign corporation or a covered surrogate foreign corporation, check",
+      "For an applicable specified",
+      "affiliate, the $1 million threshold must be calculated by aggregating all repurchases by all applicable specified",
+      "affiliates with respect to an applicable foreign corporation.",
+      "(The amounts with respect to other applicable specified affiliates in this separate",
+      "attachment are not included in the amount on line 3.)",
+      "Enter -0- on line 9b in the case of a Form 7208 filed by an",
+      "applicable specified affiliate or an expatriated entity.",
+      "Enter -0- on line 9c in the case of a Form 7208 filed by an applicable specified affiliate or an expatriated entity.",
+      "Expatriated entity. An expatriated entity is an entity defined",
+      "in section 7874(a)(2)(A)."
+    ],
+    "notes": "The June 2024 instructions, the revision in use for 2024 Forms 7208 (they cite the April 2024 proposed regulations); stored from the IRS prior-revision archive."
   }
 ]

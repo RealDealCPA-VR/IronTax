@@ -537,7 +537,7 @@
       "returns": "Forms 720, 2290 and 8849",
       "out_of_scope": [
         {
-          "form": "Form 720 IRS No. 117 for 2026 (the rate used to figure the credit), Form 7208 for an applicable specified affiliate or stock of an applicable foreign corporation or covered surrogate foreign corporation, Schedule A (the semimonthly liability record), Schedule C claims on the lines whose printed rate is marked to see the instructions and on lines 12-14 (stated), Schedule T (two-party exchange gallons), and Form 8849 Schedule 3 line 2d (sustainable aviation fuel mixtures: no rate printed) and a Schedule 6 claim beside another schedule",
+          "form": "Form 720 IRS No. 117 for 2026 (the rate used to figure the credit), Schedule A (the semimonthly liability record), Schedule C claims on the lines whose printed rate is marked to see the instructions and on lines 12-14 (stated), Schedule T (two-party exchange gallons), and Form 8849 Schedule 3 line 2d (sustainable aviation fuel mixtures: no rate printed) and a Schedule 6 claim beside another schedule",
           "todo": "13.29"
         }
       ],
@@ -577,7 +577,7 @@
           ]
         },
         {
-          "form": "Form 7208: the excise tax on repurchase of corporate stock (lines 10-11, Form 720 IRS No. 150), with no tax when line 3 is $1 million or less",
+          "form": "Form 7208: the excise tax on repurchase of corporate stock (lines 10-11, Form 720 IRS No. 150), with no tax when line 3 is $1 million or less (for an applicable specified affiliate, with all such affiliates' repurchases together; lines 9b and 9c -0- for it or an expatriated entity)",
           "rules": [
             "fed.excise.form_7208"
           ]

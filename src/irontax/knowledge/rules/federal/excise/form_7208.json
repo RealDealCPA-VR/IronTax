@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.excise.form_7208",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Excise tax on repurchase of corporate stock (Form 7208, Form 720 IRS No. 150)",
@@ -14,6 +14,7 @@
       "f7208-2024",
       "f7208-2025",
       "f7208-2026",
+      "i7208-2024",
       "i7208-2025",
       "i7208-2026",
       "irc-4501-a"
@@ -22,7 +23,7 @@
       "Form 7208 lines 3-11",
       "Form 720 Part II IRS No. 150"
     ],
-    "notes": "Line 3 is the fair market value of the stock repurchased during the tax year (Part I); line 5e the excepted repurchases (Part II: reorganizations, repurchases treated as dividends, a dealer's ordinary-course repurchases); line 8 the stock contributed to employer-sponsored retirement plans (Part III); line 9d the stock issued or provided (Part IV). A filer that is not an applicable specified affiliate and reports $1 million or less on line 3 stops after Part I and owes no tax. Applicable specified affiliates and repurchases of stock of an applicable foreign corporation or a covered surrogate foreign corporation (line 4) follow special rules and are refused. Form 7208 (Rev. June 2024) is the current revision; 2024 uses the form's own text, 2025 and 2026 also the December 2025 instructions.",
+    "notes": "Line 3 is the fair market value of the stock repurchased during the tax year (Part I); line 5e the excepted repurchases (Part II: reorganizations, repurchases treated as dividends, a dealer's ordinary-course repurchases); line 8 the stock contributed to employer-sponsored retirement plans (Part III); line 9d the stock issued or provided (Part IV). A filer reporting $1 million or less on line 3 stops after Part I and owes no tax; for an applicable specified affiliate the $1 million is measured on the repurchases of all applicable specified affiliates of the applicable foreign corporation together (the others' are reported on an attachment, not on line 3). An applicable specified affiliate or an expatriated entity enters -0- on lines 9b and 9c. Line 4 (stock of an applicable foreign corporation or covered surrogate foreign corporation) is Yes for those filers. Form 7208 (Rev. June 2024) is the current revision; 2024 uses the June 2024 instructions, 2025 and 2026 the December 2025 instructions.",
     "inputs": {
       "sr_line3": {
         "type": "money",
@@ -57,8 +58,26 @@
       "sr_foreign_stock": {
         "type": "bool",
         "default": false,
-        "assumption": "No repurchase of stock of an applicable foreign corporation or covered surrogate foreign corporation",
+        "assumption": "Line 4 is No",
         "description": "Form 7208 line 4 is Yes"
+      },
+      "sr_expatriated_entity": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The filer is not an expatriated entity",
+        "description": "The filer is an expatriated entity (section 7874(a)(2)(A)) reporting stock of a covered surrogate foreign corporation"
+      },
+      "sr_other_affiliates_line3": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other applicable specified affiliates' repurchases",
+        "description": "An applicable specified affiliate only: the repurchases of all other applicable specified affiliates of the same applicable foreign corporation (the separate attachment; not on line 3)"
+      },
+      "sr_line9b_9c": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Lines 9b and 9c are zero or included in line 9d by a covered corporation",
+        "description": "Form 7208 lines 9b and 9c (stock provided to employees of a specified affiliate; other issuances), included in line 9d"
       }
     },
     "params": {
@@ -67,6 +86,7 @@
           "f7208-2024",
           "f7208-2025",
           "f7208-2026",
+          "i7208-2024",
           "i7208-2025",
           "i7208-2026"
         ],
@@ -81,6 +101,7 @@
           "f7208-2024",
           "f7208-2025",
           "f7208-2026",
+          "i7208-2024",
           "i7208-2025",
           "i7208-2026",
           "irc-4501-a"
@@ -95,12 +116,13 @@
     "steps": [
       {
         "name": "sr_line10",
-        "expr": "unsupported('an applicable specified affiliate, or a repurchase of stock of an applicable foreign corporation or a covered surrogate foreign corporation, follows special rules that are not figured (TODO 13.29)') if sr_specified_affiliate or sr_foreign_stock else (0 if sr_line3 <= sr_threshold else max(0, sr_line3 - sr_line5e - sr_line8 - sr_line9d))",
-        "line": "Form 7208 line 10 (no tax when line 3 is $1 million or less)",
+        "expr": "unsupported('Form 7208: a filer is an applicable specified affiliate or an expatriated entity, not both') if sr_specified_affiliate and sr_expatriated_entity else unsupported('Form 7208 line 4 is Yes for stock of an applicable foreign corporation or a covered surrogate foreign corporation: say whether the filer is an applicable specified affiliate or an expatriated entity') if sr_foreign_stock and not (sr_specified_affiliate or sr_expatriated_entity) else unsupported('Form 7208: the other applicable specified affiliates repurchases count only for an applicable specified affiliate') if sr_other_affiliates_line3 > 0 and not sr_specified_affiliate else unsupported('Form 7208: an applicable specified affiliate or an expatriated entity enters -0- on lines 9b and 9c') if sr_line9b_9c > 0 and (sr_specified_affiliate or sr_expatriated_entity) else (0 if sr_line3 + (sr_other_affiliates_line3 if sr_specified_affiliate else 0) <= sr_threshold else max(0, sr_line3 - sr_line5e - sr_line8 - sr_line9d))",
+        "line": "Form 7208 line 10 (no tax when line 3, with the other applicable specified affiliates' repurchases for such a filer, is $1 million or less)",
         "authority": [
           "f7208-2024",
           "f7208-2025",
           "f7208-2026",
+          "i7208-2024",
           "i7208-2025",
           "i7208-2026"
         ]
@@ -113,6 +135,7 @@
           "f7208-2024",
           "f7208-2025",
           "f7208-2026",
+          "i7208-2024",
           "i7208-2025",
           "i7208-2026",
           "irc-4501-a"

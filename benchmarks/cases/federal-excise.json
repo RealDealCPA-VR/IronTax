@@ -673,6 +673,31 @@
         "kind": "worked",
         "derivation": "Instructions for Schedule 6 (Form 8849) (Rev. June 2026), Diesel-water fuel emulsion blending (CRN 310): 'The claim rate for undyed diesel fuel taxed at $.244 (CRN 310) and used to produce a diesel-water fuel emulsion is $.046 per gallon of diesel fuel' and 'The amount claimed must be at least $750.' 18,000 gallons x $.046 = $828.00, at least $750. It is the only claim, so the Schedule 6 total refund and Form 8849 line 1a are $828.00."
       }
+    },
+    {
+      "id": "form-7208-applicable-specified-affiliate-aggregate-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "return": "720",
+      "facts": {
+        "sr_line3": 900000,
+        "sr_line5e": 50000,
+        "sr_line9d": 150000,
+        "sr_specified_affiliate": true,
+        "sr_foreign_stock": true,
+        "sr_other_affiliates_line3": 600000
+      },
+      "expect": {
+        "values": {
+          "sr_line10": 700000,
+          "sr_line11": 7000,
+          "ex_tax_150": 7000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Instructions for Form 7208 (December 2025), lines 4 and 10-11: 'For an applicable specified affiliate, the $1 million threshold must be calculated by aggregating all repurchases by all applicable specified affiliates with respect to an applicable foreign corporation', the other affiliates' amounts being reported on an attachment and 'not included in the amount on line 3'. This affiliate's line 3 is $900,000 and the other applicable specified affiliates repurchased $600,000: $1,500,000 together, more than $1 million, so Parts II-V apply. Line 10 = line 3 $900,000 - line 5e $50,000 - line 9d $150,000 (line 9a only; lines 9b and 9c are -0- for an applicable specified affiliate) = $700,000. Line 11 = $700,000 x 1% = $7,000, entered on Form 720 for IRS No. 150."
+      }
     }
   ]
 }

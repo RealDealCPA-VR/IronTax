@@ -5595,12 +5595,18 @@
     "effective_from": "2025-01-01",
     "effective_to": "2025-12-31",
     "source_id": "irs-i7208-2025-12",
-    "locator": "Specific Instructions: lines 3, 10, 11",
+    "locator": "Definitions; Specific Instructions: lines 3, 4, 9b, 9c, 10, 11",
     "url": "https://www.irs.gov/pub/irs-pdf/i7208.pdf",
     "excerpts": [
       "Line 10. Subtract lines 5e, 8, and 9d from line 3. If the resulting amount is zero or less, enter -0- and attach the Form 7208 to Form 720.",
       "Line 11. Multiply line 10 by 1% (0.01). Enter the resulting amount on line 11 and on Form 720 on the line for IRS No. 150.",
-      "If the amount on line 3 is $1 million or less, complete Part I and then attach the form to Form 720. If the amount on line 3 is more than $1 million, continue to Part II."
+      "If the amount on line 3 is $1 million or less, complete Part I and then attach the form to Form 720. If the amount on line 3 is more than $1 million, continue to Part II.",
+      "If any of the stock repurchases reported on lines 1 or 2 were with respect to stock of an applicable foreign corporation or a covered surrogate foreign corporation, check",
+      "For an applicable specified affiliate, the $1 million threshold must be calculated by aggregating all repurchases by all applicable specified affiliates with respect to an applicable foreign corporation.",
+      "(The amounts with respect to other applicable specified affiliates in this separate attachment are not included in the amount on line 3.)",
+      "Enter -0- on line 9b in the case of a Form 7208 filed by an applicable specified affiliate or an expatriated entity.",
+      "Enter -0- on line 9c in the case of a Form 7208 filed by an applicable specified affiliate or an expatriated entity.",
+      "Expatriated entity. An expatriated entity is an entity defined in section 7874(a)(2)(A)."
     ],
     "verification": "verified"
   },

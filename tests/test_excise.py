@@ -221,10 +221,29 @@ def test_form_7208_line_10_is_not_below_zero():
     assert value(excise(sr_line3=2000000, sr_line9d=3000000), "sr_line10") == 0
 
 
-@pytest.mark.parametrize("fact", ["sr_specified_affiliate", "sr_foreign_stock"])
-def test_form_7208_special_rules_are_refused(fact):
-    wp = excise(sr_line3=5000000, **{fact: True})
-    assert "TODO 13.29" in str(wp.calculation["abstained"].get("sr_line10"))
+@pytest.mark.parametrize("year", [2024, 2025, 2026])
+def test_form_7208_applicable_specified_affiliate_threshold_is_aggregated(year):
+    # Line 3 800,000 alone is under $1 million, but with the other applicable specified affiliates' 400,000 the
+    # aggregate is 1,200,000: line 10 = 800,000 - 9d 100,000 = 700,000; x 1% = 7,000.
+    facts = dict(sr_line3=800000, sr_line9d=100000, sr_specified_affiliate=True, sr_foreign_stock=True)
+    assert value(excise(year=year, **facts, sr_other_affiliates_line3=400000), "sr_line11") == 7000
+    assert value(excise(year=year, **facts, sr_other_affiliates_line3=200000), "sr_line11") == 0   # 1,000,000
+
+
+def test_form_7208_expatriated_entity():
+    wp = excise(sr_line3=3000000, sr_line9d=500000, sr_expatriated_entity=True, sr_foreign_stock=True)
+    assert value(wp, "sr_line11") == 25000
+
+
+@pytest.mark.parametrize("facts, words", [
+    (dict(sr_specified_affiliate=True, sr_expatriated_entity=True), "not both"),
+    (dict(sr_foreign_stock=True), "say whether the filer"),
+    (dict(sr_other_affiliates_line3=5), "count only for an applicable specified affiliate"),
+    (dict(sr_expatriated_entity=True, sr_line9b_9c=10), "lines 9b and 9c"),
+])
+def test_form_7208_special_rules_refusals(facts, words):
+    wp = excise(sr_line3=5000000, **facts)
+    assert words in str(wp.calculation["abstained"].get("sr_line10"))
 
 
 def test_form_720_other_fuels_and_credit_recaptures():
