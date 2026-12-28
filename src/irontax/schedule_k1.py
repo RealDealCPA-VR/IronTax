@@ -21,6 +21,10 @@ equal to the amount deducted). Refused by name: property whose adjusted basis di
 follows the property's adjusted basis, which is not figured), and a basis limit that reduces contributions under
 more than one code (worksheet line 15j is one line; how its allowed part divides among the codes is not given).
 
+Box 13 code H (box13h), investment interest expense, is a deduction on worksheet line 15k, limited by basis like the
+others (suspended as investment_interest); what basis allows goes to Form 4952 line 1 (fed.ind.form_4952, which then
+asks line 4a). With amounts not at risk it is refused by name (Form 6198 line 4).
+
 A foreign partnership's Schedule K-1 (Form 8865) is given the same way with "form": "8865": the Instructions for
 Form 8865 place its boxes and codes as on Schedule K-1 (Form 1065) (international items on Schedules K-2 and K-3
 are not figured).
@@ -63,7 +67,7 @@ from __future__ import annotations
 from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
-         "box9c", "box10", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box14a",
+         "box9c", "box10", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box14a",
          "box18a", "box18b", "box18c", "box19a", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
@@ -78,6 +82,9 @@ CONTRIBUTIONS = {f"contributions_{c}": f"box13{c}" for c in "abcdefg"}
 CHARITY = {"box13a": "charity_cash_50pct_org", "box13b": "charity_other_non_50pct_org",
            "box13c": "charity_noncash_50pct_org", "box13d": "charity_other_non_50pct_org",
            "box13e": "charity_cg_property_50pct_org_fmv", "box13f": "charity_cg_property_non_50pct_org"}
+# Worksheet line 15k: investment interest expense (box 13 code H), to Form 4952 line 1.
+INVESTMENT_INTEREST = {"investment_interest": "box13h"}
+DEDUCTIONS = {**CONTRIBUTIONS, **INVESTMENT_INTEREST}
 QBI_KEYS = ("amount", "w2_wages", "ubia", "sstb")
 TODO = "TODO 13.16"
 
@@ -101,12 +108,12 @@ def basis(k1: dict, what: str = "K-1") -> dict:
     a = {k: _d(k1.get(k, 0)) for k in MONEY}
     prior = {k: _d(v) for k, v in (k1.get("prior_suspended") or {}).items()}
     for k, v in prior.items():
-        if k not in CLASSES and k not in CONTRIBUTIONS and k != "nondeductible":
+        if k not in CLASSES and k not in DEDUCTIONS and k != "nondeductible":
             raise ValueError(f"{what}: prior_suspended {k} is not supported ({TODO})")
         if v < 0:
             raise ValueError(f"{what}: prior_suspended {k} must be a positive amount")
     for k in ("beginning_basis", "contributions", "liabilities_begin", "liabilities_end", "box5", "box6a",
-              "box6b", "box7", "box18a", "box18b", "box18c", "box19a", "box4a", "box4b", *CONTRIBUTIONS.values()):
+              "box6b", "box7", "box18a", "box18b", "box18c", "box19a", "box4a", "box4b", *DEDUCTIONS.values()):
         if a[k] < 0:
             raise ValueError(f"{what}: {k} can't be negative")
     line3c = a["liabilities_end"] - a["liabilities_begin"]
@@ -128,7 +135,7 @@ def basis(k1: dict, what: str = "K-1") -> dict:
     line14 = line11a - line12d
     # Lines 15a-15t: each loss class, current year (column A) plus suspended (column B), allowed pro rata (column D).
     col_c = {c: max(Decimal(0), -a[box]) + prior.get(c, Decimal(0)) for c, box in CLASSES.items()}
-    col_c.update({c: a[box] + prior.get(c, Decimal(0)) for c, box in CONTRIBUTIONS.items()})
+    col_c.update({c: a[box] + prior.get(c, Decimal(0)) for c, box in DEDUCTIONS.items()})
     if any(a[f"box13{c}"] for c in "cdefg") and not _flag(k1, "property_basis_equals_amount", what):
         raise ValueError(f"{what}: a contribution of property (box 13 codes C-G) whose adjusted basis differs from the "
                          f"amount deducted reduces basis by the adjusted basis, which is not supported ({TODO})")
@@ -147,8 +154,8 @@ def basis(k1: dict, what: str = "K-1") -> dict:
             "line11b": line11b,
             "line12d": line12d, "line14": line14, "line15c": col_c, "line15d": allowed, "line16": line16,
             "line18": line14 - line16,
-            "line15j": sum((allowed[c] for c in CONTRIBUTIONS), Decimal(0)),
-            "suspended": {**{c: col_c[c] - allowed[c] for c in (*CLASSES, *CONTRIBUTIONS)},
+            "line15j": sum((allowed[c] for c in CONTRIBUTIONS), Decimal(0)), "line15k": allowed["investment_interest"],
+            "suspended": {**{c: col_c[c] - allowed[c] for c in (*CLASSES, *DEDUCTIONS)},
                           "nondeductible": line12c - line12d}}
 
 
@@ -213,7 +220,7 @@ def form_6198(k1: dict, a: dict, ordinary: Decimal, what: str) -> dict:
     if not isinstance(at, dict) or set(at) - {"nonrecourse_begin", "nonrecourse_end", "part_iii"}:
         raise ValueError(f"{what}: at_risk must give nonrecourse_begin and nonrecourse_end, the partner's share of "
                          "nonrecourse liabilities other than qualified nonrecourse financing (item K1)")
-    for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box2", "box3", *CONTRIBUTIONS.values()):
+    for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box2", "box3", *DEDUCTIONS.values()):
         if a[key]:
             raise ValueError(f"{what}: Form 6198 with amounts other than box 1 ({key}) is not supported ({TODO})")
     nr_begin, nr_end = _d(at.get("nonrecourse_begin", 0)), _d(at.get("nonrecourse_end", 0))
@@ -263,7 +270,7 @@ FACTS = ("k1_nonpassive_income", "k1_royalties", "k1_business_losses", "k1_se_ea
          "f4797_ordinary", "f8960_line5b", "eic_ws1_royalty_rental_income", "f8582_line1a", "f8582_line1b", "f8582_line1c",
          "f8582_line2a", "f8582_line2b", "f8582_line2c", "charity_cash_50pct_org", "charity_other_non_50pct_org",
          "charity_noncash_50pct_org", "charity_cg_property_50pct_org_fmv", "charity_cg_property_non_50pct_org",
-         "charity_qcc_farmer_100pct", "charity_qcc_other")
+         "charity_qcc_farmer_100pct", "charity_qcc_other", "f4952_line1")
 
 
 def new_totals() -> dict:
@@ -343,6 +350,7 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
         name = CHARITY.get(box) or ("charity_qcc_farmer_100pct" if _flag(k1, "qualified_farmer", what)
                                     else "charity_qcc_other")
         f[name] += allowed[c]
+    f["f4952_line1"] += allowed.get("investment_interest", Decimal(0))
     # Form 8960: Schedule 1 line 5 is line 4a; nonpassive, non-trading business income comes out on line 4b,
     # and a nonpassive section 1231 amount comes out of line 5a on line 5b. The passive amounts Form 8582 allows
     # are added by rule fed.ind.form_8960 (k1_passive_reported).

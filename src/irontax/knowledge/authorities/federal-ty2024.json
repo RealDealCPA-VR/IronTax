@@ -2767,7 +2767,9 @@
       "Code F. Capital gain property (20%). Report this amount, subject to the 20% AGI limitation, on Schedule A (Form 1040), line 12.",
       "Code G. Contributions (100%).",
       "or rancher, you qualify for a 100% AGI limitation for this contribution. Otherwise, your deduction for this contribution is subject to a 50% AGI limitation.",
-      "15j. Charitable contributions"
+      "15j. Charitable contributions",
+      "Code H. Investment interest expense. Include this amount on Form 4952, line 1.",
+      "15k. Investment interest expense"
     ],
     "verification": "verified"
   },
@@ -2968,7 +2970,8 @@
       "Code F. Capital gain property (20%).",
       "Code G. Contributions (100%).",
       "you qualify for a 100% AGI limitation for this contribution.",
-      "If the corporation made a property contribution, it will report on an attached statement your share of both the fair market value (FMV) and adjusted basis of the property. Use these amounts to adjust your stock basis."
+      "If the corporation made a property contribution, it will report on an attached statement your share of both the fair market value (FMV) and adjusted basis of the property. Use these amounts to adjust your stock basis.",
+      "Code H. Investment interest expense. Report this amount on Form 4952, line 1."
     ],
     "verification": "verified"
   },

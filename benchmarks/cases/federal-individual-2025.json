@@ -3407,6 +3407,40 @@
         "kind": "worked",
         "derivation": "Form 4952 (2025): line 3 = 3,000 + 2,500 = 5,500; line 4c = 3,000 - 1,000 = 2,000; line 4f = 6,000 - 4,000 = 2,000; line 4g = 1,500 (not more than lines 4b + 4e = 5,000); line 4h = 2,000 + 2,000 + 1,500 = 5,500; line 6 = 5,500 - 500 = 5,000; line 7 = 5,500 - 5,000 = 500 carried forward; line 8 = smaller of 5,500 and 5,000 = 5,000, entered on Schedule A line 9. Schedule A: taxes 10,000 + mortgage interest 9,000 + investment interest 5,000 = 24,000."
       }
+    },
+    {
+      "id": "partnership-k1-investment-interest-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 100000,
+        "salt_income_or_sales_taxes": 10000,
+        "mortgage_interest_form_1098": 9000,
+        "f4952_line4a": 4000
+      },
+      "partnership_k1s": [
+        {
+          "partnership": "P",
+          "material_participation": true,
+          "trading_business": false,
+          "all_at_risk": true,
+          "beginning_basis": 50000,
+          "box1": 20000,
+          "box13h": 6000
+        }
+      ],
+      "expect": {
+        "values": {
+          "form_4952_line8": 4000,
+          "form_4952_line7": 2000,
+          "schedule_a_total": 23000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Partner's Instructions for Schedule K-1 (Form 1065) (2025), box 13 code H: include investment interest expense on Form 4952 line 1; basis worksheet line 15k (basis 50,000 + 20,000 covers it). Form 4952 (2025): line 1 = 6,000; line 3 = 6,000; line 4a (stated) 4,000 = line 4c = line 4h = line 6; line 7 = 6,000 - 4,000 = 2,000 carried forward; line 8 = 4,000 on Schedule A line 9. Schedule A: taxes 10,000 + mortgage interest 9,000 + investment interest 4,000 = 23,000."
+      }
     }
   ]
 }

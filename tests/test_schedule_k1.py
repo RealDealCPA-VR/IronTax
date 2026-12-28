@@ -291,3 +291,26 @@ def test_box_13_contributions_on_the_return(kb):
     v = values(resolve(case, kb))
     assert (v["agi"], v["charitable_ws2_deduction"], v["charitable_ws2_carryover"]) == (120000, 42000, 4000)
     assert v["schedule_a_total"] == 61000 and v["uses_itemized"] is True
+
+
+def test_box_13_code_h_investment_interest_goes_to_form_4952():
+    # Worksheet line 15k: 2,000 allowed (basis 10,000 + 5,000); Form 4952 line 1 = 2,000; ending basis 13,000.
+    r = schedule_k1.prepare([k1(box1=5000, box13h=2000)], 2025)
+    w, f = r["rows"][0]["worksheet"], r["facts"]
+    assert (w["line15k"], w["line18"], f["f4952_line1"]) == (2000, 13000, 2000)
+    # Limited by basis: line 14 3,000 for 6,000 + 3,000: 2,000 ordinary and 1,000 interest; 1,000 suspended.
+    r = schedule_k1.prepare([k1(beginning_basis=3000, box1=-6000, box13h=3000)], 2025)
+    assert r["facts"]["f4952_line1"] == 1000 and r["rows"][0]["worksheet"]["suspended"]["investment_interest"] == 2000
+    with pytest.raises(ValueError, match="Form 6198"):
+        schedule_k1.prepare([k1(box1=-100, box13h=10, all_at_risk=False,
+                                at_risk={"nonrecourse_begin": 0, "nonrecourse_end": 0})], 2025)
+
+
+def test_box_13_code_h_on_the_return(kb):
+    # Form 4952: line 1 = 6,000 from the K-1; line 4a 4,000 (stated); line 8 = 4,000 on Schedule A line 9, line 7
+    # 2,000. Schedule A = 10,000 + 9,000 + 4,000 = 23,000.
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000, "salt_income_or_sales_taxes": 10000,
+                                        "mortgage_interest_form_1098": 9000, "f4952_line4a": 4000},
+            "partnership_k1s": [k1(beginning_basis=50000, box1=20000, box13h=6000)]}
+    v = values(resolve(case, kb))
+    assert (v["form_4952_line8"], v["form_4952_line7"], v["schedule_a_total"]) == (4000, 2000, 23000)

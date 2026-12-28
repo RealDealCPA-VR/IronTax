@@ -638,7 +638,12 @@ Global acceptance rules (apply to every task):
   lines 1-8 from the stated lines (line 4a asked; lines 4b, 4e and 4g checked against their limits), line 8 on
   Schedule A line 9 (fed.ind.schedule_a 1.6.0) and line 7 carried forward; Schedule A line 9 as stated is refused
   alongside the Form 4952 lines. Still open: the K-1 boxes themselves (partnership box 13 code H, S corporation box 12
-  code H) and the other K-1 boxes.)
+  code H) and the other K-1 boxes.
+  Part 24 done 2026-12-28: investment interest from K-1s: partnership box 13 code H (basis worksheet line 15k) and S
+  corporation box 12 code H (Form 7203 line 43), limited by basis with the other deductions (suspended as
+  investment_interest), then Form 4952 line 1 (Instructions, code H: include on Form 4952 line 1); refused by name
+  with amounts not at risk. Still open: the other K-1 boxes (partnership 11, 12, 13 codes I-ZZ, 15-17, 20 other than
+  Z; S corporation 10, 11, 12 codes I-ZZ, 13-15, 16E-F, 17 other than V).)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -1570,6 +1575,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (K-1 investment interest, 13.16 part 24):** box 13 / box 12 code H to Form 4952 line 1.
+  Gate: 1,822 tests pass; bench 498/498 (99 source-proven, 399 hand-worked); 189 rules, 1,000 authorities, 564 snapshots.
 - **2026-12-28 (Form 4952, 13.16 part 23):** investment interest limited to net investment income.
   Gate: 1,819 tests pass; bench 497/497 (99 source-proven, 398 hand-worked); 189 rules, 1,000 authorities, 564 snapshots.
 - **2026-12-28 (Schedule K charitable contributions, 13.19 part 11):** entity contributions to each owner's K-1.

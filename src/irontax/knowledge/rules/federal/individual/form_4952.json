@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_4952",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "status": "validated",
     "kind": "calculation",
     "title": "Investment interest expense deduction (Form 4952) for Schedule A line 9",
@@ -25,7 +25,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No investment interest expense",
-        "description": "Form 4952 line 1: investment interest expense paid or accrued this year (a Schedule K-1 amount, partnership box 13 code H or S corporation box 12 code C, is added)"
+        "description": "Form 4952 line 1: investment interest expense paid or accrued this year (a Schedule K-1 amount, partnership box 13 code H or S corporation box 12 code H, is added)"
       },
       "f4952_line2": {
         "type": "money",

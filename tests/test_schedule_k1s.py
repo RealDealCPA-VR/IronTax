@@ -267,3 +267,10 @@ def test_box_12_contributions_on_the_return(kb):
             "s_corporation_k1s": [k1(beginning_stock_basis=30000, box1=20000, box12a=10000)]}
     v = values(resolve(case, kb))
     assert (v["agi"], v["charitable_ws2_deduction"], v["schedule_a_total"]) == (120000, 10000, 29000)
+
+
+def test_box_12_code_h_investment_interest_on_form_7203_line_43():
+    # Line 10 = 1,000 + 4,000 = 5,000 covers line 43's 3,000; Form 4952 line 1 = 3,000; ending stock basis 2,000.
+    r = schedule_k1s.prepare([k1(beginning_stock_basis=1000, box1=4000, box12h=3000)], 2025)
+    w, f = r["rows"][0]["form_7203"], r["totals"]["facts"]
+    assert (w["line43"]["a"], w["line43"]["c"], w["line15"], f["f4952_line1"]) == (3000, 3000, 2000, 3000)
