@@ -345,3 +345,14 @@ def test_box_21_foreign_taxes_reduce_basis_and_the_credit_comes_from_k3():
     with pytest.raises(ValueError, match="basis limit reduces"):
         schedule_k1.prepare([k1(box1=5000, prior_suspended={"foreign_taxes": 100}, foreign_taxes_from_k3_given=True)],
                             2025)
+
+
+def test_box_13_code_i_royalty_deductions_on_schedule_e_line_19():
+    # Worksheet line 15l: 1,200 allowed (basis 10,000 + 5,000); Schedule E royalties 5,000 - 1,200 = 3,800, also in
+    # net investment income; ending basis 13,800.
+    r = schedule_k1.prepare([k1(box7=5000, box13i=1200)], 2025)
+    w, f = r["rows"][0]["worksheet"], r["facts"]
+    assert (w["line15l"], w["line18"], f["k1_royalties"], f["f8960_line4_k1"]) == (1200, 13800, 3800, 3800)
+    # Basis 1,000 for a 3,000 loss and 1,000 of royalty deductions: 250 allowed, 750 suspended.
+    r = schedule_k1.prepare([k1(beginning_basis=1000, box1=-3000, box13i=1000)], 2025)
+    assert r["facts"]["k1_royalties"] == -250 and r["rows"][0]["worksheet"]["suspended"]["royalty_deductions"] == 750

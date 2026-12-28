@@ -27,6 +27,11 @@ asks line 4a). With amounts not at risk it is refused by name (Form 6198 line 4)
 box20b), investment income and investment expenses, go to Form 4952 lines 4a and 5 as the Partner's Instructions say
 (f4952_k1_line4a, f4952_k1_line5); they do not change basis.
 
+Box 13 code I (box13i), deductions allocable to royalty income, is a deduction on worksheet line 15l, limited by basis
+(suspended as royalty_deductions); what basis allows goes on Schedule E line 19 against the box 7 royalties, outside
+Form 8582 (Partner's Instructions, code I), and reduces the royalties in net investment income (Form 8960). With
+amounts not at risk it is refused by name (Form 6198).
+
 Box 21 (box21), foreign taxes paid or accrued, reduces basis and is limited to it (worksheet line 15d, suspended as
 foreign_taxes). The credit is figured from Schedule K-3, not from box 21 (Partner's Instructions, box 21), so
 when box 21 is allowed the return asks foreign_taxes_from_k3_given: the K-3 amounts are in the Form 1116 lines (or
@@ -76,7 +81,7 @@ from __future__ import annotations
 from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
-         "box9c", "box10", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box14a",
+         "box9c", "box10", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box14a",
          "box18a", "box18b", "box18c", "box19a", "box20a", "box20b", "box21", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
@@ -93,8 +98,9 @@ CHARITY = {"box13a": "charity_cash_50pct_org", "box13b": "charity_other_non_50pc
            "box13e": "charity_cg_property_50pct_org_fmv", "box13f": "charity_cg_property_non_50pct_org"}
 # Worksheet line 15k: investment interest expense (box 13 code H), to Form 4952 line 1.
 INVESTMENT_INTEREST = {"investment_interest": "box13h"}
-# Worksheet line 15d: foreign taxes paid or accrued (box 21), which reduce basis and are limited to it.
-DEDUCTIONS = {**CONTRIBUTIONS, **INVESTMENT_INTEREST, "foreign_taxes": "box21"}
+# Worksheet line 15d: foreign taxes paid or accrued (box 21), which reduce basis and are limited to it; line 15l:
+# deductions allocable to royalty income (box 13 code I), to Schedule E line 19.
+DEDUCTIONS = {**CONTRIBUTIONS, **INVESTMENT_INTEREST, "foreign_taxes": "box21", "royalty_deductions": "box13i"}
 QBI_KEYS = ("amount", "w2_wages", "ubia", "sstb")
 TODO = "TODO 13.16"
 
@@ -165,7 +171,7 @@ def basis(k1: dict, what: str = "K-1") -> dict:
             "line12d": line12d, "line14": line14, "line15c": col_c, "line15d": allowed, "line16": line16,
             "line18": line14 - line16,
             "line15j": sum((allowed[c] for c in CONTRIBUTIONS), Decimal(0)), "line15k": allowed["investment_interest"],
-            "foreign_taxes_allowed": allowed["foreign_taxes"],
+            "foreign_taxes_allowed": allowed["foreign_taxes"], "line15l": allowed["royalty_deductions"],
             "suspended": {**{c: col_c[c] - allowed[c] for c in (*CLASSES, *DEDUCTIONS)},
                           "nondeductible": line12c - line12d}}
 
@@ -339,7 +345,9 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
     if mp:
         f["k1_nonpassive_income"] += net["ordinary"]
     f["k1_nonpassive_income"] += a["box4a"] + a["box4b"]
-    f["k1_royalties"] += a["box7"]
+    # Box 7 royalties less the royalty deductions (box 13 code I) basis allows: Schedule E lines 4 and 19.
+    royalty_deductions = allowed.get("royalty_deductions", Decimal(0))
+    f["k1_royalties"] += a["box7"] - royalty_deductions
     f["k1_business_losses"] += allowed["ordinary"] + allowed["rental_real_estate"] + allowed["other_rental"] \
         + allowed["section_1231"]
     f["k1_se_earnings"] += a["box14a"]
@@ -379,7 +387,7 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
     # Form 8960: Schedule 1 line 5 is line 4a; nonpassive, non-trading business income comes out on line 4b,
     # and a nonpassive section 1231 amount comes out of line 5a on line 5b. The passive amounts Form 8582 allows
     # are added by rule fed.ind.form_8960 (k1_passive_reported).
-    nii = a["box7"] + (net["ordinary"] if trading else 0)
+    nii = a["box7"] - royalty_deductions + (net["ordinary"] if trading else 0)
     if a["box4b"] and _flag(k1, "box4b_net_investment_income", what):
         nii += a["box4b"]
     f["f8960_line4_k1"] += nii

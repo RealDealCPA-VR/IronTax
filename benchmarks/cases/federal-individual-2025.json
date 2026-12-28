@@ -3507,6 +3507,33 @@
         "kind": "worked",
         "derivation": "Partner's Instructions for Schedule K-1 (Form 1065) (2025): box 5 interest 2,000 on Form 1040 line 2b; box 21 foreign taxes 250 reduce basis (worksheet line 15d; basis 10,000 + 2,000 covers them) and are not used for Form 1116: the Schedule K-3 passive category taxes, 250, are given. Instructions for Form 1116: Schedule K-3 is a qualified payee statement, and taxes of not more than 300 (single) may be claimed without Form 1116. 2025 single: AGI 120,000 + 2,000 = 122,000; taxable income 122,000 - 15,750 = 106,250; tax by the rate schedule 1,192.50 + 4,386 + 12,072.50 + 24% x 2,900 = 18,347; credit 250 (Schedule 3 line 1); total tax 18,097."
       }
+    },
+    {
+      "id": "partnership-k1-royalty-deductions-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 120000
+      },
+      "partnership_k1s": [
+        {
+          "partnership": "P",
+          "beginning_basis": 10000,
+          "box7": 6000,
+          "box13i": 1000
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 125000,
+          "total_tax": 19067
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Partner's Instructions for Schedule K-1 (Form 1065) (2025): box 7 royalties 6,000 on Schedule E line 4; box 13 code I, deductions allocable to royalties, 1,000 on Schedule E line 19, not on Form 8582 (basis 10,000 + 6,000 covers them, worksheet line 15l). Schedule E royalty income 5,000 to Schedule 1 line 5. 2025 single: AGI 120,000 + 5,000 = 125,000; taxable income 125,000 - 15,750 = 109,250; tax by the rate schedule 1,192.50 + 4,386 + 12,072.50 + 24% x 5,900 = 19,067 (no NIIT: modified AGI under 200,000)."
+      }
     }
   ]
 }

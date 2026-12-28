@@ -654,7 +654,13 @@ Global acceptance rules (apply to every task):
   instructions say not to use them for Form 1116 (Schedule K-3 gives the credit), so the return asks
   foreign_taxes_from_k3_given and refuses false by name; foreign taxes the basis limit reduces or that carry from an
   earlier year are refused by name. Still open: partnership 11, 12, 13 codes I-ZZ, 15-17, 20 other than A, B and Z;
-  S corporation 10, 11, 12 codes I-ZZ, 13-15, 16E, 17 other than A, B and V; figuring Form 1116 from Schedule K-3.)
+  S corporation 10, 11, 12 codes I-ZZ, 13-15, 16E, 17 other than A, B and V; figuring Form 1116 from Schedule K-3.
+  Part 27 done 2026-12-28: deductions allocable to royalty income, partnership box 13 code I (worksheet line 15l)
+  and S corporation box 12 code I (Form 7203 line 45), limited by basis (suspended as royalty_deductions), then
+  Schedule E line 19 against the box 7 / box 6 royalties, outside Form 8582 (K-1 instructions, code I), and out of
+  net investment income with them. Also fixed: an S corporation Form 6198 with box 16 code F was not refused; it is
+  now, with every Form 7203 deduction line. Still open: partnership 11, 12, 13 codes J-ZZ, 15-17, 20 other than A,
+  B and Z; S corporation 10, 11, 12 codes J-ZZ, 13-15, 16E, 17 other than A, B and V; Form 1116 from Schedule K-3.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -1598,6 +1604,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (K-1 royalty deductions, 13.16 part 27):** code I to Schedule E line 19; S corporation Form 6198 fix.
+  Gate: 1,832 tests pass; bench 504/504 (99 source-proven, 405 hand-worked); 189 rules, 1,000 authorities, 564 snapshots.
 - **2026-12-28 (Schedule K foreign taxes, 13.19 part 14):** entity foreign taxes to each owner's K-1.
   Gate: 1,829 tests pass; bench 503/503 (99 source-proven, 404 hand-worked); 189 rules, 1,000 authorities, 564 snapshots.
 - **2026-12-28 (K-1 foreign taxes, 13.16 part 26):** box 21 / box 16 code F through the basis limit; credit from K-3.

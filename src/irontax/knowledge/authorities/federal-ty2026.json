@@ -2556,7 +2556,9 @@
       "Code B. Investment expenses. Report this amount on Form 4952, Part II, line 5.",
       "15d. Foreign taxes paid or accrued",
       "Foreign taxes paid or accrued reduce a partner",
-      "See Schedule K-3 to complete your Form 1116 or 1118."
+      "See Schedule K-3 to complete your Form 1116 or 1118.",
+      "15l. Deductions (royalty income)",
+      "Include deductions allocable to royalties on Schedule E (Form 1040), line 19."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
@@ -2765,7 +2767,8 @@
       "Code A. Investment income. Report this amount on Form 4952, line 4a.",
       "Code B. Investment expenses. Report this amount on Form 4952, line 5.",
       "Code F. Foreign taxes paid or accrued. Report this amount",
-      "Do not use this amount to complete your Form 1116. See Schedule K-3 to complete your Form 1116."
+      "Do not use this amount to complete your Form 1116. See Schedule K-3 to complete your Form 1116.",
+      "Report deductions allocable to royalties on Schedule E (Form 1040), line 19."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
@@ -2791,7 +2794,8 @@
       "29 Debt basis before losses and deductions. Subtract line 28 from line 27.",
       "30 Allowable losses in excess of stock basis. Enter the amount from line 47, column (d)",
       "34 Reportable gain. Subtract line 33 from line 32",
-      "46 Foreign taxes paid or accrued"
+      "46 Foreign taxes paid or accrued",
+      "45 Other deductions"
     ],
     "verification": "verified",
     "notes": "The December 2022 revision is the current revision of Form 7203 and is used for 2024 through 2026."

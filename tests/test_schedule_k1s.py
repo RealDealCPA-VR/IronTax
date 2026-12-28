@@ -290,3 +290,17 @@ def test_box_16_code_f_foreign_taxes_on_form_7203_line_46():
     with pytest.raises(ValueError, match="credited from Schedule K-3"):
         schedule_k1s.prepare([k1(beginning_stock_basis=1000, box1=4000, box16f=200,
                                  foreign_taxes_from_k3_given=False)], 2025)
+
+
+def test_box_12_code_i_royalty_deductions_on_form_7203_line_45():
+    # Line 10 = 1,000 + 3,000 = 4,000 covers line 45's 500; Schedule E royalties 3,000 - 500 = 2,500.
+    r = schedule_k1s.prepare([k1(beginning_stock_basis=1000, box6=3000, box12i=500)], 2025)
+    w, f = r["rows"][0]["form_7203"], r["totals"]["facts"]
+    assert (w["line45"]["a"], w["line45"]["c"], w["line15"], f["k1_royalties"]) == (500, 500, 3500, 2500)
+
+
+def test_form_6198_with_box_16_code_f_or_box_12_code_i_is_refused():
+    for extra in ({"box16f": 10, "foreign_taxes_from_k3_given": True}, {"box12i": 10}):
+        with pytest.raises(ValueError, match="Form 6198 with amounts other than box 1"):
+            schedule_k1s.prepare([k1(beginning_stock_basis=1000, box1=-100, all_at_risk=False,
+                                     at_risk={"adjusted_basis_begin": 1000}, **extra)], 2025)

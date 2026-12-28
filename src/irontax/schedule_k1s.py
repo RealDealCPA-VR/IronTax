@@ -15,6 +15,8 @@ A case's ``s_corporation_k1s`` is a list, one entry per K-1:
                              adjusts stock basis by the property's adjusted basis: one that differs is refused)
     box12h                   box 12 code H, investment interest expense: Form 7203 line 43 (suspended as
                              investment_interest), then Form 4952 line 1
+    box12i                   box 12 code I, deductions allocable to royalty income: Form 7203 line 45 (suspended
+                             as royalty_deductions), then Schedule E line 19, as for partnership box 13 code I
     box17a, box17b           box 17 codes A and B, investment income and expenses: Form 4952 lines 4a and 5
     box16a ... box16d        box 16 codes A (tax-exempt interest), B (other tax-exempt income), C (nondeductible
                              expenses) and D (distributions)
@@ -69,7 +71,7 @@ at_risk may add part_iii (Form 6198 Part III, as for partnerships). As for partn
 is refused by name.
 
 Not computed and refused by name: the Regulations section 1.1367-1(g) election, a basis limit that reduces
-contributions under more than one box 12 code, and boxes 10, 11, 12 (other than codes A-H), 13-15, 17 (other than codes
+contributions under more than one box 12 code, and boxes 10, 11, 12 (other than codes A-I), 13-15, 17 (other than codes
 A, B and V) and 16 code E.
 """
 from __future__ import annotations
@@ -80,7 +82,7 @@ from .schedule_k1 import MONEY as K1065_MONEY, _cents, _d, _flag, new_totals, pa
 
 TODO = "TODO 13.16"
 MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8a", "box8b", "box8c", "box9",
-         "box12a", "box12b", "box12c", "box12d", "box12e", "box12f", "box12g", "box12h", "box17a", "box17b",
+         "box12a", "box12b", "box12c", "box12d", "box12e", "box12f", "box12g", "box12h", "box12i", "box17a", "box17b",
          "box16a", "box16b", "box16c", "box16d", "box16f", "beginning_stock_basis", "contributions",
          "wages_from_corporation")
 BOOLS = ("material_participation", "trading_business", "active_participation", "all_at_risk", "officer_services",
@@ -96,12 +98,13 @@ BOXES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3
 AS_1065 = {"box1": "box1", "box2": "box2", "box3": "box3", "box4": "box5", "box5a": "box6a", "box5b": "box6b",
            "box6": "box7", "box7": "box8", "box8a": "box9a", "box8b": "box9b", "box8c": "box9c", "box9": "box10",
            "box16a": "box18a", "box16f": "box21", "box17a": "box20a", "box17b": "box20b",
-           **{f"box12{c}": f"box13{c}" for c in "abcdefgh"}}
+           **{f"box12{c}": f"box13{c}" for c in "abcdefghi"}}
 # Form 7203 line 42, charitable contributions: one class per box 12 code (named as for partnership box 13).
 CONTRIBUTIONS = {f"contributions_{c}": f"box12{c}" for c in "abcdefg"}
 # Form 7203 line 43, investment interest expense (box 12 code H).
 # Form 7203 line 46, foreign taxes paid or accrued (box 16 code F).
-DEDUCTIONS = {**CONTRIBUTIONS, "investment_interest": "box12h", "foreign_taxes": "box16f"}
+# Form 7203 line 45, other deductions: deductions allocable to royalty income (box 12 code I).
+DEDUCTIONS = {**CONTRIBUTIONS, "investment_interest": "box12h", "foreign_taxes": "box16f", "royalty_deductions": "box12i"}
 
 
 def _pro_rata(wanted: dict, limit: Decimal) -> dict:
@@ -158,7 +161,8 @@ def form_6198(k1: dict, a: dict, ordinary: Decimal, what: str) -> dict:
     if not isinstance(at, dict) or set(at) - set(AT_RISK) or "adjusted_basis_begin" not in at:
         raise ValueError(f"{what}: some amounts are not at risk, so give at_risk {{\"adjusted_basis_begin\" (Form 6198 "
                          f"line 6), \"increases\" (line 7), \"decreases\" (line 9), and \"part_iii\" for Part III}}")
-    for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box2", "box3", *(f"box13{c}" for c in "abcdefgh")):
+    for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box2", "box3",
+                *(AS_1065[box] for box in DEDUCTIONS.values())):
         if a[key]:
             raise ValueError(f"{what}: Form 6198 with amounts other than box 1 ({key}) is not supported ({TODO})")
     v = {k: _d(at.get(k, 0)) for k in AT_RISK[:3]}
@@ -267,6 +271,8 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
                        "d": sum((col_d[c] for c in CONTRIBUTIONS), Decimal(0))},
             "line43": {"a": col_a["investment_interest"], "c": col_c["investment_interest"],
                        "d": col_d["investment_interest"]},
+            "line45": {"a": col_a["royalty_deductions"], "c": col_c["royalty_deductions"],
+                       "d": col_d["royalty_deductions"]},
             "line46": {"a": col_a["foreign_taxes"], "c": col_c["foreign_taxes"], "d": col_d["foreign_taxes"]},
             "allowed": {c: col_c[c] + col_d[c] for c in wanted}, "wanted": wanted}
 
