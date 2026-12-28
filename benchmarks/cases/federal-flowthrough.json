@@ -816,6 +816,94 @@
           "scorp_k_distributions": 10000
         }
       }
+    },
+    {
+      "id": "partnership-special-allocations-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "return": "1065",
+      "entity_name": "ABC LLC",
+      "facts": {
+        "pship_gross_receipts": 500000,
+        "pship_cost_of_goods_sold": 200000,
+        "pship_deductions": 100000,
+        "pship_k_interest": 3000,
+        "pship_k_long_term": 10000
+      },
+      "owners": [
+        {
+          "name": "Ann",
+          "share": 60,
+          "general_partner": true,
+          "guaranteed_payments_services": 40000,
+          "distributions": 50000,
+          "k1": {
+            "beginning_basis": 100000,
+            "material_participation": true,
+            "trading_business": false,
+            "all_at_risk": true
+          },
+          "case": {
+            "facts": {
+              "filing_status": "single",
+              "federal_withholding": 20000
+            }
+          },
+          "allocations": {
+            "box1": 70,
+            "box5": 0,
+            "box9a": 50
+          }
+        },
+        {
+          "name": "Bob",
+          "share": 40,
+          "general_partner": false,
+          "distributions": 20000,
+          "k1": {
+            "beginning_basis": 60000,
+            "material_participation": false,
+            "trading_business": false,
+            "all_at_risk": true
+          },
+          "case": {
+            "facts": {
+              "filing_status": "single",
+              "wages": 80000
+            }
+          },
+          "allocations": {
+            "box1": 30,
+            "box5": 100,
+            "box9a": 50
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "pship_line23": 160000
+        },
+        "owners": {
+          "Ann": {
+            "k1": {
+              "box1": 112000,
+              "box9a": 5000,
+              "box14a": 152000
+            }
+          },
+          "Bob": {
+            "k1": {
+              "box1": 48000,
+              "box5": 3000,
+              "box9a": 5000
+            }
+          }
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Same partnership as partnership-general-and-limited-partner-flowthrough-2025 (line 23 = 160,000; interest 3,000; long-term gain 10,000; Ann general partner with 40,000 guaranteed payments for services, Bob limited partner), but the partnership agreement allocates ordinary income 70% to Ann and 30% to Bob, all interest to Bob and long-term gain equally (Instructions for Form 1065, How Income Is Shared Among Partners: partners may agree to allocate specific items in a ratio different from the ratio for sharing income or loss). Ann: box 1 = 112,000; box 9a = 5,000; box 14 code A = 112,000 + 40,000 = 152,000 (worksheet lines 3b and 4b are allocated like line 23). Bob: box 1 = 48,000; box 5 = 3,000; box 9a = 5,000."
+      }
     }
   ]
 }

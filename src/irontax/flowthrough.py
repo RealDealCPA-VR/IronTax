@@ -20,6 +20,11 @@ years, the first ending at the close of the election's date (Form 1120-S instruc
 "closing_of_books": {"election": "section_1377a2" or "qualifying_disposition", "date", "first_part_facts"}, the
 first part's facts; the second part is the year less the first, and each part is shared by day among its holders.
 
+A partner's "allocations" give the partnership agreement's special allocations: percentages for any of boxes 1, 2,
+3, 5, 6a, 7, 8, 9a, 10 and 18a-18c, given by every partner for that box and adding up to 100% (Form 1065
+instructions, How Income Is Shared Among Partners). Qualified dividends follow box 6a, boxes 9b and 9c follow box
+9a, and the self-employment base follows box 1 (worksheet lines 3b and 4b are allocated like line 23).
+
 An owner that is not an individual ("owner_type" estate, trust, corporation, exempt_organization or ira) gets its
 Schedule K-1, without box 14 code A for a partner (Form 1065 instructions, line 14a: not for an estate, a trust, a
 corporation, an exempt organization or an IRA); its own return is not figured here, so it has no "case".
@@ -37,7 +42,9 @@ from .knowledge import KnowledgeBase, load_knowledge
 TODO = "TODO 13.19"
 CENT = Decimal("0.01")
 OWNER_TYPES = ("individual", "estate", "trust", "corporation", "exempt_organization", "ira")
-OWNER_KEYS = {"name", "share", "holdings", "owner_type", "general_partner", "guaranteed_payments_services", "guaranteed_payments_capital",
+ALLOCABLE = ("box1", "box2", "box3", "box5", "box6a", "box7", "box8", "box9a", "box10", "box18a", "box18b", "box18c")
+FOLLOWS = {"box6b": "box6a", "box9b": "box9a", "box9c": "box9a", "se_base": "box1"}
+OWNER_KEYS = {"name", "share", "holdings", "owner_type", "allocations", "general_partner", "guaranteed_payments_services", "guaranteed_payments_capital",
               "distributions", "k1", "case"}
 # Schedule K-1 box -> the entity's Schedule K amount it shares in.
 PARTNERSHIP_BOXES = {"box1": "pship_line23", "box2": "pship_k_rental_real_estate", "box3": "pship_k_other_rental",
@@ -126,6 +133,30 @@ def _holdings(case: dict, owners: list[dict]) -> list[dict]:
     return out
 
 
+def _allocations(case: dict, owners: list[dict]) -> None:
+    """Check the special allocations: partnerships only, known boxes, and each allocated box given by every partner
+    and adding up to 100%."""
+    if case["return"] != "1065":
+        raise ValueError("special allocations (allocations) are for partnerships")
+    if any("holdings" in o for o in owners):
+        raise ValueError(f"special allocations together with a change in a partner's interest are not figured ({TODO})")
+    boxes = set()
+    for o in owners:
+        a = o.get("allocations") or {}
+        if not isinstance(a, dict) or set(a) - set(ALLOCABLE):
+            raise ValueError(f"owner {o['name']}: allocations take percentages for {', '.join(ALLOCABLE)}")
+        for box, pct in a.items():
+            if not 0 <= _d(pct, f"owner {o['name']} allocations {box}") <= 100:
+                raise ValueError(f"owner {o['name']}: allocations {box} must be a percentage from 0 to 100")
+        boxes |= set(a)
+    for box in sorted(boxes):
+        if any(box not in (o.get("allocations") or {}) for o in owners):
+            raise ValueError(f"special allocation {box}: every partner needs a percentage for it")
+        total = sum(_d(o["allocations"][box], box) for o in owners)
+        if total != 100:
+            raise ValueError(f"special allocation {box}: the partners' percentages add up to {total}%, not 100%")
+
+
 def _owners(case: dict) -> list[dict]:
     owners = case.get("owners") or []
     if not owners:
@@ -155,6 +186,8 @@ def _owners(case: dict) -> list[dict]:
         if case["return"] == "1065" and "general_partner" not in o and o.get("owner_type", "individual") == "individual":
             raise ValueError(f"owner {o['name']}: say whether the partner is a general partner (general_partner), "
                              "which decides self-employment earnings (box 14, code A)")
+    if any("allocations" in o for o in owners):
+        _allocations(case, owners)
     if any("holdings" in o for o in owners):
         return _holdings(case, owners)
     total = sum(_d(o["share"], "share") for o in owners)
@@ -208,7 +241,13 @@ def simulate(case: dict, kb: KnowledgeBase | None = None) -> dict:
     if closing is not None:
         parts = _closed_parts(case, owners, facts, v, boxes, kb, year)
     else:
-        parts = {box: split(Decimal(v[name]), weights, total) for box, name in boxes.items()}
+        parts = {}
+        for box, name in boxes.items():
+            key = FOLLOWS.get(box, box)
+            if any(key in (o.get("allocations") or {}) for o in owners):
+                parts[box] = split(Decimal(v[name]), [_d(o["allocations"][key], key) for o in owners])
+            else:
+                parts[box] = split(Decimal(v[name]), weights, total)
     k1s = []
     for n, o in enumerate(owners):
         k1 = {box: parts[box][n] for box in boxes if box != "se_base"}

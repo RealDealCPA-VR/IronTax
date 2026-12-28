@@ -370,3 +370,50 @@ def test_closing_of_books_refused_by_name(kb, change, message):
     change(case)
     with pytest.raises(ValueError, match=message):
         flowthrough.simulate(case, kb)
+
+
+def test_special_allocations_follow_the_partnership_agreement(kb):
+    # Interest (3,000) all to Bob, long-term gain (10,000) 50/50; the rest 60/40. Ann's box 14 code A stays
+    # 96,000 + 40,000 = 136,000.
+    case = partnership()
+    case["owners"][0]["allocations"] = {"box5": 0, "box9a": 50}
+    case["owners"][1]["allocations"] = {"box5": 100, "box9a": 50}
+    ann, bob = flowthrough.simulate(case, kb)["owners"]
+    assert "box5" not in ann["k1"] and bob["k1"]["box5"] == D("3000.00")
+    assert ann["k1"]["box9a"] == bob["k1"]["box9a"] == D("5000.00")
+    assert (ann["k1"]["box1"], ann["k1"]["box14a"]) == (D("96000.00"), D("136000.00"))
+
+
+def test_self_employment_follows_a_special_allocation_of_ordinary_income(kb):
+    # Box 1 (160,000) 70/30: Ann 112,000, Bob 48,000; worksheet line 3c follows line 23: Ann 112,000 + 40,000 = 152,000.
+    case = partnership()
+    case["owners"][0]["allocations"] = {"box1": 70}
+    case["owners"][1]["allocations"] = {"box1": 30}
+    ann, bob = flowthrough.simulate(case, kb)["owners"]
+    assert (ann["k1"]["box1"], bob["k1"]["box1"], ann["k1"]["box14a"]) == (D("112000.00"), D("48000.00"), D("152000.00"))
+
+
+@pytest.mark.parametrize("change, message", [
+    (lambda o: o[0].update(allocations={"box5": 50}), "every partner"),
+    (lambda o: (o[0].update(allocations={"box5": 50}), o[1].update(allocations={"box5": 40})), "add up to 90"),
+    (lambda o: (o[0].update(allocations={"box4a": 50}), o[1].update(allocations={"box4a": 50})), "allocations take"),
+    (lambda o: (o[0].update(allocations={"box5": 150}), o[1].update(allocations={"box5": -50})), "from 0 to 100"),
+])
+def test_special_allocations_refused_by_name(kb, change, message):
+    case = partnership()
+    change(case["owners"])
+    with pytest.raises(ValueError, match=message):
+        flowthrough.simulate(case, kb)
+
+
+def test_special_allocations_are_for_partnerships(kb):
+    case = s_corporation()
+    case["owners"][0]["allocations"] = {"box1": 50}
+    with pytest.raises(ValueError, match="for partnerships"):
+        flowthrough.simulate(case, kb)
+    case = proration_case()
+    for o in case["owners"]:
+        o["allocations"] = {"box5": 0}
+    case["owners"][0]["allocations"] = {"box5": 100}
+    with pytest.raises(ValueError, match="change in a partner"):
+        flowthrough.simulate(case, kb)

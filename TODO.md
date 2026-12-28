@@ -982,6 +982,14 @@ Global acceptance rules (apply to every task):
   holdings end that day; with the excess net passive income tax it is refused by name. Guard
   fed.scorp.guard.other_items 1.3.0 now covers only the other Schedule K lines. Still open: special allocations and
   section 704(c), the interim closing method, the other Schedule K lines and the built-in gains tax pass-through.
+  Part 8 done 2026-12-28: special allocations in irontax simulate: a partner's "allocations" give the partnership
+  agreement's percentages for boxes 1, 2, 3, 5, 6a, 7, 8, 9a, 10 and 18a-18c (every partner, adding up to 100%;
+  Instructions for Form 1065, How Income Is Shared Among Partners); qualified dividends follow box 6a, boxes 9b-9c
+  follow box 9a, and the self-employment base follows box 1 (worksheet lines 3b and 4b are allocated like line 23).
+  Guard fed.pship.guard.other_items 1.4.0 now names what stays open: an allocation without substantial economic
+  effect (section 704(b)), section 704(c), and the section 706(d)(2) cash basis and 706(d)(3) tiered partnership
+  rules with a varying interest. Still open: those, the interim closing method, the other Schedule K lines and the
+  built-in gains tax pass-through.
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -1522,6 +1530,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (partnership special allocations, 13.19 part 8):** the partnership agreement's percentages by item.
+  Gate: 1,776 tests pass; bench 491/491 (99 source-proven, 392 hand-worked); 188 rules, 994 authorities, 558 snapshots.
 - **2026-12-28 (S corporation closing of the books, 13.19 part 7):** the year as two tax years on an election.
   Gate: 1,769 tests pass; bench 490/490 (99 source-proven, 391 hand-worked); 188 rules, 994 authorities, 558 snapshots.
 - **2026-12-28 (section 706(d) proration method, 13.19 part 6):** a partner's interest that varies, shared by day.
