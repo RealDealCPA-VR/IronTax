@@ -2959,7 +2959,16 @@
       "If the amount is either (a) a loss that isn't from a passive activity, or (b) a gain, report it in Form 4797, Sales of Business Property, line 2, column (g)",
       "Individual shareholders include this amount on Form 1040 or 1040-SR, line 2a.",
       "If these distributions exceed the basis of your stock, the excess is treated as capital gain from the sale or exchange of property and is reported on Form 8949 and Schedule D (Form 1040).",
-      "Code V. Section 199A information."
+      "Code V. Section 199A information.",
+      "Code A. Cash contributions (60%).",
+      "Code B. Cash contributions (30%).",
+      "Code C. Noncash contributions (50%).",
+      "Code D. Noncash contributions (30%).",
+      "Code E. Capital gain property to a 50%",
+      "Code F. Capital gain property (20%).",
+      "Code G. Contributions (100%).",
+      "you qualify for a 100% AGI limitation for this contribution.",
+      "If the corporation made a property contribution, it will report on an attached statement your share of both the fair market value (FMV) and adjusted basis of the property. Use these amounts to adjust your stock basis."
     ],
     "verification": "verified"
   },

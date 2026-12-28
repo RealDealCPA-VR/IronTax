@@ -336,8 +336,8 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
     # Charitable contributions (box 13 codes A-G) after the basis limit, to Pub. 526 Worksheet 2.
     given = [c for c in CONTRIBUTIONS if col_c.get(c)]
     if len(given) > 1 and any(allowed[c] < col_c[c] for c in given):
-        raise ValueError(f"{what}: the basis limit reduces charitable contributions under more than one box 13 code; "
-                         f"how worksheet line 15j divides among them is not supported ({TODO})")
+        raise ValueError(f"{what}: the basis limit reduces charitable contributions under more than one code "
+                         f"(partnership box 13, S corporation box 12); how they divide the allowed amount is not supported ({TODO})")
     for c in given:
         box = CONTRIBUTIONS[c]
         name = CHARITY.get(box) or ("charity_qcc_farmer_100pct" if _flag(k1, "qualified_farmer", what)

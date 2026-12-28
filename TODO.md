@@ -628,7 +628,12 @@ Global acceptance rules (apply to every task):
   Refused by name: property (codes C-G) whose adjusted basis differs from the amount deducted (asked:
   property_basis_equals_amount), a basis limit that reduces contributions under more than one code, and Form 6198
   with them.
-  Still open: the S corporation side (box 12 codes A-G) and the other K-1 boxes.)
+  Still open: the S corporation side (box 12 codes A-G) and the other K-1 boxes.
+  Part 22 done 2026-12-28: S corporation box 12 codes A-G (Shareholder's Instructions for Schedule K-1 (Form
+  1120-S), 2024-2026): Form 7203 line 42 in Part III (columns (a)-(e) per code, stock basis then debt basis, carried
+  forward as prior_suspended contributions_a ... contributions_g), then Pub. 526 Worksheet 2 as for partnership box
+  13. A property contribution adjusts stock basis by the property's adjusted basis, so codes C-G ask
+  property_basis_equals_amount and refuse one that differs. Still open: the other K-1 boxes.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -1554,6 +1559,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (S corporation K-1 charitable contributions, 13.16 part 22):** box 12 codes A-G through Form 7203 line 42.
+  Gate: 1,806 tests pass; bench 495/495 (99 source-proven, 396 hand-worked); 188 rules, 997 authorities, 561 snapshots.
 - **2026-12-28 (partnership K-1 charitable contributions, 13.16 part 21):** box 13 codes A-G to Pub. 526 Worksheet 2.
   Gate: 1,798 tests pass; bench 494/494 (99 source-proven, 395 hand-worked); 188 rules, 997 authorities, 561 snapshots.
 - **2026-12-28 (built-in gains tax pass-through, 13.19 part 10):** the tax as a deemed loss by character.

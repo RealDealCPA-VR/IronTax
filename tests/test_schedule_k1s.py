@@ -227,3 +227,43 @@ def test_form_6198_part_iii_for_a_shareholder(kb):
                                      at_risk={"adjusted_basis_begin": 30000, "decreases": 18000,
                                               "part_iii": {"line15": 15000}})]}
     assert Decimal(str(values(resolve(case, kb))["agi"])) == 65000
+
+
+def test_box_12_contributions_on_form_7203_line_42_and_worksheet_2():
+    # Line 5 = 5,000 + 12,000 = 17,000; line 10 17,000 covers the 3,000 + 2,000 of line 42; line 15 = 12,000.
+    r = schedule_k1s.prepare([k1(beginning_stock_basis=5000, box1=12000, box12a=3000, box12c=2000,
+                                 property_basis_equals_amount=True)], 2025)
+    w, f = r["rows"][0]["form_7203"], r["totals"]["facts"]
+    assert (w["line42"]["a"], w["line42"]["c"], w["line11"], w["line15"]) == (5000, 5000, 5000, 12000)
+    assert (f["charity_cash_50pct_org"], f["charity_noncash_50pct_org"]) == (3000, 2000)
+
+
+def test_box_12_contributions_limited_by_stock_basis_carry_forward():
+    # Line 10 4,000 for 6,000 + 2,000: column (c) 3,000 ordinary and 1,000 contributions; column (e) 3,000 and 1,000.
+    r = schedule_k1s.prepare([k1(beginning_stock_basis=4000, box1=-6000, box12b=2000)], 2025)
+    row, f = r["rows"][0], r["totals"]["facts"]
+    assert row["form_7203"]["line42"]["c"] == 1000 and row["suspended"] == {"ordinary": 3000, "contributions_b": 1000}
+    assert f["charity_other_non_50pct_org"] == 1000
+    f = schedule_k1s.prepare([k1(box1=5000, prior_suspended={"contributions_b": 1000})], 2026)["totals"]["facts"]
+    assert f["charity_other_non_50pct_org"] == 1000
+
+
+@pytest.mark.parametrize("kw, message", [
+    ({"box12d": 100}, "property_basis_equals_amount"),
+    ({"box12f": 100, "property_basis_equals_amount": False}, "adjusted basis"),
+    ({"box12g": 100, "property_basis_equals_amount": True}, "qualified_farmer"),
+    ({"beginning_stock_basis": 1000, "box12a": 1000, "box12b": 1000}, "more than one code"),
+    ({"box12a": -1}, "box12a can't be negative"),
+])
+def test_box_12_refusals(kw, message):
+    with pytest.raises(ValueError, match=message):
+        schedule_k1s.prepare([k1(**kw)], 2025)
+
+
+def test_box_12_contributions_on_the_return(kb):
+    # AGI = 100,000 + 20,000 = 120,000; Worksheet 2 line 13 (cash, 60%) 10,000; Schedule A 10,000 + 9,000 + 10,000.
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000, "salt_income_or_sales_taxes": 10000,
+                                        "mortgage_interest_form_1098": 9000},
+            "s_corporation_k1s": [k1(beginning_stock_basis=30000, box1=20000, box12a=10000)]}
+    v = values(resolve(case, kb))
+    assert (v["agi"], v["charitable_ws2_deduction"], v["schedule_a_total"]) == (120000, 10000, 29000)

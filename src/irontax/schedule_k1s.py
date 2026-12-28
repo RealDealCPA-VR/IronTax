@@ -9,6 +9,10 @@ A case's ``s_corporation_k1s`` is a list, one entry per K-1:
                              real estate), 3 (other net rental), 4 (interest), 5a and 5b (dividends), 6 (royalties),
                              7 (net short-term capital gain or loss), 8a (net long-term), 8b (collectibles 28%),
                              8c (unrecaptured section 1250 gain), 9 (net section 1231 gain or loss)
+    box12a ... box12g        box 12 codes A-G, charitable contributions (positive amounts): Form 7203 line 42, then
+                             Pub. 526 Worksheet 2 as for partnership box 13 codes A-G (qualified_farmer asked for
+                             code G; property_basis_equals_amount for codes C-G, since a property contribution
+                             adjusts stock basis by the property's adjusted basis: one that differs is refused)
     box16a ... box16d        box 16 codes A (tax-exempt interest), B (other tax-exempt income), C (nondeductible
                              expenses) and D (distributions)
     loan                     a loan from the shareholder to the corporation (Form 7203 Part II, one column), or
@@ -58,7 +62,8 @@ years. Box 1 (after the basis limit, plus that prior loss) is limited to the amo
 at_risk may add part_iii (Form 6198 Part III, as for partnerships). As for partnerships, Form 6198 with other boxes
 is refused by name.
 
-Not computed and refused by name: the Regulations section 1.1367-1(g) election, and boxes 10-15, 17 (other than code
+Not computed and refused by name: the Regulations section 1.1367-1(g) election, a basis limit that reduces
+contributions under more than one box 12 code, and boxes 10, 11, 12 (other than codes A-G), 13-15, 17 (other than code
 V) and 16 codes E and F.
 """
 from __future__ import annotations
@@ -69,8 +74,10 @@ from .schedule_k1 import MONEY as K1065_MONEY, _cents, _d, _flag, new_totals, pa
 
 TODO = "TODO 13.16"
 MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8a", "box8b", "box8c", "box9",
+         "box12a", "box12b", "box12c", "box12d", "box12e", "box12f", "box12g",
          "box16a", "box16b", "box16c", "box16d", "beginning_stock_basis", "contributions", "wages_from_corporation")
 BOOLS = ("material_participation", "trading_business", "active_participation", "all_at_risk", "officer_services",
+         "qualified_farmer", "property_basis_equals_amount",
          "stock_held_over_one_year", "note_held_over_one_year", "section_1367_1g_election")
 OTHER = ("corporation", "loan", "prior_suspended", "prior_passive", "qbi", "at_risk", "prior_at_risk")
 AT_RISK = ("adjusted_basis_begin", "increases", "decreases", "part_iii")
@@ -81,7 +88,9 @@ BOXES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3
 # Schedule K-1 (Form 1120-S) box -> the Schedule K-1 (Form 1065) box with the same line on the return.
 AS_1065 = {"box1": "box1", "box2": "box2", "box3": "box3", "box4": "box5", "box5a": "box6a", "box5b": "box6b",
            "box6": "box7", "box7": "box8", "box8a": "box9a", "box8b": "box9b", "box8c": "box9c", "box9": "box10",
-           "box16a": "box18a"}
+           "box16a": "box18a", **{f"box12{c}": f"box13{c}" for c in "abcdefg"}}
+# Form 7203 line 42, charitable contributions: one class per box 12 code (named as for partnership box 13).
+CONTRIBUTIONS = {f"contributions_{c}": f"box12{c}" for c in "abcdefg"}
 
 
 def _pro_rata(wanted: dict, limit: Decimal) -> dict:
@@ -138,7 +147,7 @@ def form_6198(k1: dict, a: dict, ordinary: Decimal, what: str) -> dict:
     if not isinstance(at, dict) or set(at) - set(AT_RISK) or "adjusted_basis_begin" not in at:
         raise ValueError(f"{what}: some amounts are not at risk, so give at_risk {{\"adjusted_basis_begin\" (Form 6198 "
                          f"line 6), \"increases\" (line 7), \"decreases\" (line 9), and \"part_iii\" for Part III}}")
-    for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box2", "box3"):
+    for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box2", "box3", *(f"box13{c}" for c in "abcdefg")):
         if a[key]:
             raise ValueError(f"{what}: Form 6198 with amounts other than box 1 ({key}) is not supported ({TODO})")
     v = {k: _d(at.get(k, 0)) for k in AT_RISK[:3]}
@@ -160,13 +169,17 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
     """Form 7203 Parts I-III for one S corporation K-1."""
     a = {k: _d(k1.get(k, 0)) for k in MONEY}
     for k in ("beginning_stock_basis", "contributions", "box4", "box5a", "box5b", "box6", "box16a", "box16b",
-              "box16c", "box16d", "wages_from_corporation"):
+              "box16c", "box16d", "wages_from_corporation", *CONTRIBUTIONS.values()):
         if a[k] < 0:
             raise ValueError(f"{what}: {k} can't be negative")
     prior = {k: _d(v) for k, v in (k1.get("prior_suspended") or {}).items()}
     for k, v in prior.items():
-        if k not in BOXES or v < 0:
-            raise ValueError(f"{what}: prior_suspended {k} must be one of {', '.join(BOXES)}, as a positive amount")
+        if (k not in BOXES and k not in CONTRIBUTIONS) or v < 0:
+            raise ValueError(f"{what}: prior_suspended {k} must be one of {', '.join((*BOXES, *CONTRIBUTIONS))}, "
+                             "as a positive amount")
+    if any(a[f"box12{c}"] for c in "cdefg") and not _flag(k1, "property_basis_equals_amount", what):
+        raise ValueError(f"{what}: a contribution of property (box 12 codes C-G) adjusts stock basis by the property's "
+                         f"adjusted basis; one that differs from the amount deducted is not supported ({TODO})")
     loans = loans_of(k1, what)
     # Part I, lines 1-10.
     line3 = {"3a": max(Decimal(0), a["box1"]), "3b": max(Decimal(0), a["box2"]), "3c": max(Decimal(0), a["box3"]),
@@ -183,8 +196,9 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
     nondeductible_excess = max(Decimal(0), line9 - line7)
     # Part III columns (a) and (b).
     col_a = {c: max(Decimal(0), -a[box]) for c, box in BOXES.items()}
-    col_b = {c: prior.get(c, Decimal(0)) for c in BOXES}
-    wanted = {c: col_a[c] + col_b[c] for c in BOXES}
+    col_a.update({c: a[box] for c, box in CONTRIBUTIONS.items()})
+    col_b = {c: prior.get(c, Decimal(0)) for c in col_a}
+    wanted = {c: col_a[c] + col_b[c] for c in col_a}
     # Part II, lines 16-27, one column per loan.
     cols = []
     for n, loan in enumerate(loans, 1):
@@ -213,10 +227,10 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
     line28 = min(nondeductible_excess, line27)
     line29 = max(Decimal(0), line27 - line28)
     # Part III columns (c), (d) and (e).
-    col_c = _pro_rata(wanted, line10) if line10 else {c: Decimal(0) for c in BOXES}
-    rest = {c: wanted[c] - col_c[c] for c in BOXES}
-    col_d = _pro_rata(rest, line29) if line29 else {c: Decimal(0) for c in BOXES}
-    col_e = {c: wanted[c] - col_c[c] - col_d[c] for c in BOXES}
+    col_c = _pro_rata(wanted, line10) if line10 else {c: Decimal(0) for c in wanted}
+    rest = {c: wanted[c] - col_c[c] for c in wanted}
+    col_d = _pro_rata(rest, line29) if line29 else {c: Decimal(0) for c in wanted}
+    col_e = {c: wanted[c] - col_c[c] - col_d[c] for c in wanted}
     line11 = sum(col_c.values(), Decimal(0))
     line30 = sum(col_d.values(), Decimal(0))
     line15 = max(Decimal(0), line10 - line11 - line23)
@@ -237,7 +251,10 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
             "nondeductible_not_carried": nondeductible_excess - line28,
             "line29": line29, "line30": line30, "line31": line31, "line34": line34, "loans": cols,
             "column_a": col_a, "column_b": col_b, "column_c": col_c, "column_d": col_d, "column_e": col_e,
-            "allowed": {c: col_c[c] + col_d[c] for c in BOXES}, "wanted": wanted}
+            "line42": {"a": sum((col_a[c] for c in CONTRIBUTIONS), Decimal(0)),
+                       "c": sum((col_c[c] for c in CONTRIBUTIONS), Decimal(0)),
+                       "d": sum((col_d[c] for c in CONTRIBUTIONS), Decimal(0))},
+            "allowed": {c: col_c[c] + col_d[c] for c in wanted}, "wanted": wanted}
 
 
 def _sale(description: str, gain: Decimal, long_term: bool, year: int) -> dict:

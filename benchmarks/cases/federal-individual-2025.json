@@ -3341,6 +3341,42 @@
         "kind": "worked",
         "derivation": "Partner's Instructions for Schedule K-1 (Form 1065) (2025), box 13: code A cash contributions (60%) and code D noncash contributions (30%), reported on Schedule A subject to those AGI limitations (Worksheet 2 in Pub. 526); worksheet line 15j: basis 50,000 + 20,000 = 70,000 covers the 46,000 of contributions (the noncash property's adjusted basis equals its deducted amount). AGI = 100,000 + 20,000 = 120,000. Pub. 526 Worksheet 2: line 10 (cash to 50% organizations) 6,000, line 13 = smaller of 6,000 and 60% of AGI (72,000) = 6,000; line 7 (other contributions, 30%) 40,000, line 24 = smallest of 50% of AGI less lines 8-10 (60,000 - 6,000 = 54,000), 30% of AGI (36,000) and 40,000 = 36,000. Deduction 42,000; carryover 4,000. Schedule A: taxes 10,000 + mortgage interest 9,000 + gifts 42,000 = 61,000."
       }
+    },
+    {
+      "id": "s-corporation-k1-charitable-contributions-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 100000,
+        "salt_income_or_sales_taxes": 10000,
+        "mortgage_interest_form_1098": 9000
+      },
+      "s_corporation_k1s": [
+        {
+          "corporation": "S",
+          "material_participation": true,
+          "trading_business": false,
+          "all_at_risk": true,
+          "beginning_stock_basis": 80000,
+          "box1": 20000,
+          "box12a": 10000,
+          "box12f": 50000,
+          "property_basis_equals_amount": true
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 120000,
+          "charitable_ws2_deduction": 34000,
+          "charitable_ws2_carryover": 26000,
+          "schedule_a_total": 53000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Shareholder's Instructions for Schedule K-1 (Form 1120-S) (2025), box 12: code A cash contributions (60%) and code F capital gain property (20%), reported on Schedule A subject to those AGI limitations (Worksheet 2 in Pub. 526); the property's adjusted basis equals the amount deducted. Form 7203: line 5 = 80,000 + 20,000 = 100,000 = line 10, which covers line 42 (60,000). AGI = 100,000 + 20,000 = 120,000. Pub. 526 Worksheet 2: cash to 50% limit organizations 10,000, allowed in full (60% of AGI is 72,000); capital gain property to organizations that are not 50% limit organizations 50,000, limited to the smallest of 50% of AGI less the other contributions (60,000 - 10,000 = 50,000), 30% of AGI (36,000) and 20% of AGI (24,000) = 24,000. Deduction 34,000; carryover 26,000. Schedule A: taxes 10,000 + mortgage interest 9,000 + gifts 34,000 = 53,000."
+      }
     }
   ]
 }

@@ -269,7 +269,7 @@ def test_each_box_13_code_has_its_worksheet_2_line(kw, name):
 
 
 @pytest.mark.parametrize("kw, message", [
-    ({"beginning_basis": 1000, "box13a": 1000, "box13b": 1000}, "more than one box 13 code"),
+    ({"beginning_basis": 1000, "box13a": 1000, "box13b": 1000}, "more than one code"),
     ({"box13g": 100, "property_basis_equals_amount": True}, "qualified_farmer"),
     ({"box13c": 100}, "property_basis_equals_amount"),
     ({"box13e": 100, "property_basis_equals_amount": False}, "adjusted basis differs"),
