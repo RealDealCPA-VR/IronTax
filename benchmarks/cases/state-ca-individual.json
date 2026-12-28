@@ -312,6 +312,41 @@
         "kind": "worked",
         "derivation": "Form 540 (2025): line 17 20,000 (interest only); line 18 from the Standard Deduction Worksheet for Dependents, the larger of $450 (no earned income) and $1,350; line 19 18,650. Form FTB 3800 (2025): line 1 20,000 (AGI less no earned income); line 2 $2,700; line 3 17,300; line 4 18,650; line 5 17,300; line 6 200,000 (parent's taxable income); line 8 217,300; line 9 Schedule Y: 6,403.94 + 9.30% of (217,300 - 145,448) = 13,086.18; line 10 6,403.94 + 9.30% of (200,000 - 145,448) = 11,477.28; line 11 and 13 1,608.90; line 14 1,350, taxed at 13 (Tax Table row 1,251-1,350, column 1); line 16 1,621.90; line 17 261 (row 18,551-18,650, column 1); line 18 1,621.90 on Form 540 line 31. Line 32 is 0 (no personal credit for a dependent), so line 64 is 1,621.90."
       }
+    },
+    {
+      "id": "ca-540-ftb-3506-care-credit-mfj-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 90000,
+        "dependent_care_spouse_earned_income": 9000,
+        "dependent_care_expenses": 5000,
+        "dependent_care_qualifying_persons": 1,
+        "ca_dependents": 1,
+        "other_dependents": 1,
+        "ca_resident": true,
+        "ca_other_subtractions": 0,
+        "ca_line16_additions": 0,
+        "ca_amt": 0
+      },
+      "expect": {
+        "values": {
+          "agi": 90000,
+          "ca_line11": 781,
+          "ca_line19": 78588,
+          "ca_line31": 1872,
+          "ca_line35": 1091,
+          "ca_line40": 204,
+          "ca_line47": 204,
+          "ca_line48": 887,
+          "ca_line64": 887
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "A couple with wages of 90,000 (9,000 the spouse's) pay $5,000 for in-home care in California of a parent who cannot care for herself and is their dependent. Form 540 (2025): line 7 2 x $153 = 306; line 10 1 x $475; line 11 781; line 13 90,000; line 18 $11,412; line 19 78,588; line 31 1,872 (Tax Table row 78,551-78,650, column 2); line 32 781 (AGI under the limit); line 33 and 35 1,091. Form FTB 3506 (2025): line 3 $3,000 (one qualifying person); line 4 81,000; line 5 9,000; line 6 3,000; line 7 .20 (federal AGI over 43,000); line 8 600; line 9 .34 (over $70,000, not over $100,000); line 10 and 12 204 on line 40. Line 47 204; line 48 887; line 64 887."
+      }
     }
   ]
 }

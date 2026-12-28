@@ -6040,5 +6040,53 @@
   "text_sha256": "66df04e3f43d8f759f79be9bf35afa4d21790d7e886c77ba0b5558621f11703c",
   "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
   "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-3506-2024",
+  "title": "2024 Form FTB 3506, Child and Dependent Care Expenses Credit",
+  "url": "https://www.ftb.ca.gov/forms/2024/2024-3506.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "2dce0c13914f05e4dc3da9f9cbc457dd98a89936713d8412a3803fac259d7570",
+  "original_bytes": 88953,
+  "file": "ftb-3506-2024.txt",
+  "text_sha256": "63d3b57b08edb93d90ccaecfff00460face731405b187d982bbbd2ac919dd285",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-3506-instructions-2024",
+  "title": "2024 Instructions for Form FTB 3506",
+  "url": "https://www.ftb.ca.gov/forms/2024/2024-3506-instructions.html",
+  "retrieved": "2026-12-27",
+  "original_sha256": "ebf2bb9c310fd7d786e7f9c32fc92ffb5c7f2656643f4c78bb5894b82d63481f",
+  "original_bytes": 57708,
+  "file": "ftb-3506-instructions-2024.txt",
+  "text_sha256": "6cfcbe439f4fb6b872fb8632ceb882c5b3ea04d19b443f30a29f8613197b353b",
+  "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-3506-2025",
+  "title": "2025 Form FTB 3506, Child and Dependent Care Expenses Credit",
+  "url": "https://www.ftb.ca.gov/forms/2025/2025-3506.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "7b1c6f970da6cf8f4204741d695754cce0fb91bbd2b1d72d0d4ee0a12651856c",
+  "original_bytes": 86343,
+  "file": "ftb-3506-2025.txt",
+  "text_sha256": "8f3488a270340cbe24bd38ea7bef017ebe30ff84f562edb7c0a4a1a200a61a4f",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-3506-instructions-2025",
+  "title": "2025 Instructions for Form FTB 3506",
+  "url": "https://www.ftb.ca.gov/forms/2025/2025-3506-instructions.html",
+  "retrieved": "2026-12-27",
+  "original_sha256": "6dd79ccbd854423ff1c440d8072710165c95c0ab8ad6ff9c0a8b744fc9ea43cd",
+  "original_bytes": 65155,
+  "file": "ftb-3506-instructions-2025.txt",
+  "text_sha256": "40556486ca020f98bb3b4ed412e9a26ee516a64224322ea71d56b95f47e00aad",
+  "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
+  "publisher": "Franchise Tax Board (California)"
  }
 ]

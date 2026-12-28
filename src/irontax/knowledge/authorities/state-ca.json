@@ -446,5 +446,89 @@
       "Line 10 – Enter the tax shown on the tax return of the parent identified at the top of form FTB 3800 from Form 540, line 31."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "ftb-3506-2024",
+    "citation": "FTB, 2024 Form FTB 3506, Child and Dependent Care Expenses Credit",
+    "title": "Form FTB 3506 Part III lines 3-12, tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-3506-2024",
+    "locator": "Form FTB 3506, Part III",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-3506.pdf",
+    "excerpts": [
+      "3 Add the amounts in column (e) of line 2. Do not enter more than $3,000 for one qualifying person or $6,000 for two or more qualifying persons.",
+      "6 Enter the smallest of line 3, line 4, or line 5",
+      "8 Multiply line 6 by the decimal amount on line 7.",
+      "10 Multiply line 8 by the decimal amount on line 9.",
+      "12 Add line 10 and line 11. Enter the amount here and on Form 540, line 40;"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-3506-instructions-2024",
+    "citation": "FTB, 2024 Instructions for Form FTB 3506",
+    "title": "Form FTB 3506: differences from federal law, qualifications, and the line 7 and line 9 charts, tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-3506-instructions-2024",
+    "locator": "General Information B, C and E; Specific Line Instructions, lines 7, 9 and 11",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-3506-instructions.html",
+    "excerpts": [
+      "California allows this credit only for care provided in California.",
+      "The California credit is a percentage of the federal credit.",
+      "Your federal adjusted gross income (AGI) is $100,000 or less.",
+      "Generally, if you are married or an RDP, you must file a joint tax return to claim the credit. However, you can take the credit on your separate tax return if: You meet all three requirements below: You lived apart from your spouse/RDP at all times during the last six months of 2024.",
+      "If your federal AGI is: The decimal amount to enter on line 7 is: Over But not over $0 $15,000 .35 15,000 17,000 .34 17,000 19,000 .33 19,000 21,000 .32 21,000 23,000 .31 23,000 25,000 .30 25,000 27,000 .29 27,000 29,000 .28 29,000 31,000 .27 31,000 33,000 .26 33,000 35,000 .25 35,000 37,000 .24 37,000 39,000 .23 39,000 41,000 .22 41,000 43,000 .21 43,000 No limit .20",
+      "If your federal AGI from Form 540, line 13 or Form 540NR, line 13 is: The decimal amount to enter on line 9 is: $40,000 or less .50 Over $40,000 but not over $70,000 .43 Over $70,000 but not over $100,000 .34 Over $100,000 Stop. You do not qualify for this credit.",
+      "Line 11 If you had qualified expenses for care that was provided in 2023 that you paid for in 2024, and you did not claim a credit on the maximum amount of qualified expenses for 2023, you may be able to increase your credit for 2024."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-3506-2025",
+    "citation": "FTB, 2025 Form FTB 3506, Child and Dependent Care Expenses Credit",
+    "title": "Form FTB 3506 Part III lines 3-12, tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-3506-2025",
+    "locator": "Form FTB 3506, Part III",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-3506.pdf",
+    "excerpts": [
+      "3 Add the amounts in column (e) of line 2. Do not enter more than $3,000 for one qualifying person or $6,000 for two or more qualifying persons.",
+      "6 Enter the smallest of line 3, line 4, or line 5",
+      "8 Multiply line 6 by the decimal amount on line 7.",
+      "10 Multiply line 8 by the decimal amount on line 9.",
+      "12 Add line 10 and line 11. Enter the amount here and on Form 540, line 40;"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-3506-instructions-2025",
+    "citation": "FTB, 2025 Instructions for Form FTB 3506",
+    "title": "Form FTB 3506: differences from federal law, qualifications, and the line 7 and line 9 charts, tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-3506-instructions-2025",
+    "locator": "General Information B, C and E; Specific Line Instructions, lines 7, 9 and 11",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-3506-instructions.html",
+    "excerpts": [
+      "California allows this credit only for care provided in California.",
+      "The California credit is a percentage of the federal credit.",
+      "Your federal adjusted gross income (AGI) is $100,000 or less.",
+      "Generally, if you are married or an RDP, you must file a joint tax return to claim the credit. However, you can take the credit on your separate tax return if: You meet all three requirements below: You lived apart from your spouse/RDP at all times during the last six months of 2025.",
+      "If your federal AGI is: The decimal amount to enter on line 7 is: Over But not over $0 $15,000 .35 15,000 17,000 .34 17,000 19,000 .33 19,000 21,000 .32 21,000 23,000 .31 23,000 25,000 .30 25,000 27,000 .29 27,000 29,000 .28 29,000 31,000 .27 31,000 33,000 .26 33,000 35,000 .25 35,000 37,000 .24 37,000 39,000 .23 39,000 41,000 .22 41,000 43,000 .21 43,000 No limit .20",
+      "If your federal AGI from Form 540, line 13 or Form 540NR, line 13 is: The decimal amount to enter on line 9 is: $40,000 or less .50 Over $40,000 but not over $70,000 .43 Over $70,000 but not over $100,000 .34 Over $100,000 Stop. You do not qualify for this credit.",
+      "Line 11 If you had qualified expenses for care that was provided in 2024 that you paid for in 2025, and you did not claim a credit on the maximum amount of qualified expenses for 2024, you may be able to increase your credit for 2025."
+    ],
+    "verification": "verified"
   }
 ]

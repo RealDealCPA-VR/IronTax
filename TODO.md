@@ -870,6 +870,10 @@ Global acceptance rules (apply to every task):
   parent's stated California taxable income and filing status; line 12b is rounded to four places; line 18
   replaces line 31. Line 31 tax now comes from a shared ca_tax function (Tax Table method, then Tax Rate
   Schedule). A parent who files Form 540NR stays refused.
+  Part 7 done 2026-12-27: ca.ind.form_540 1.6.0 figures line 40 from form FTB 3506: federal Form 2441 line 6 (now a
+  fed.ind.form_2441 output) times the line 7 decimal (.35 down to .20 by federal AGI) times the line 9 decimal (.50,
+  .43, .34; no credit over $100,000), plus a stated line 11. Married filing separately takes it only under the
+  Section E exception. Care outside California is refused. ca_nonrefundable_credits now means lines 43-45.
 - [ ] 14.3 Multistate apportionment / credits for taxes paid to other states
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
@@ -1058,6 +1062,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form FTB 3506, 14.2 part 7):** the California child and dependent care credit on Form 540 line 40.
+  Gate: 1,508 tests pass; bench 436/436 (92 source-proven, 344 hand-worked); 170 rules, 817 authorities, 500 snapshots.
 - **2026-12-27 (Form FTB 3800, 14.2 part 6):** a child's net unearned income at the parent's California rate.
   Gate: 1,506 tests pass; bench 435/435 (92 source-proven, 343 hand-worked); 170 rules, 813 authorities, 496 snapshots.
 - **2026-12-27 (Form FTB 3803, 14.2 part 5):** a parent's election for a child's interest and dividends on Form 540.

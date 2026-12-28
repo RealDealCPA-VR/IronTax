@@ -211,3 +211,28 @@ def test_form_ftb_3800_other_children_share_and_the_child_rate_floor():
     plain = {k: x for k, x in CHILD.items() if "8615" not in k}
     _, own, _ = _run(2025, **plain)
     assert v["ca_line31"] == own["ca_line31"] == 261               # the parent rate is lower: line 17 wins
+
+
+CARE = {"filing_status": "mfj", "wages": 47000, "dependent_care_spouse_earned_income": 9000,
+        "dependent_care_expenses": 5000, "dependent_care_qualifying_persons": 1}
+
+
+def test_form_ftb_3506_is_a_share_of_the_federal_credit():
+    _, v, _ = _run(2025, **CARE)
+    # line 6 = smallest of 3,000, 38,000 and 9,000; AGI 47,000 is in the .20 row; line 9 .43
+    assert v["ca_line40"] == Decimal("258.00")
+    _, v, _ = _run(2025, **{**CARE, "wages": 39000})          # AGI 39,000: .23 and .50
+    assert v["ca_line40"] == Decimal("345.00")
+
+
+def test_form_ftb_3506_limits():
+    _, v, _ = _run(2025, **{**CARE, "wages": 100000})         # AGI $100,000: .20 and .34
+    assert v["ca_line40"] == Decimal("204.00")
+    _, v, _ = _run(2025, **{**CARE, "wages": 100001})         # AGI over $100,000
+    assert v["ca_line40"] == 0
+    _, v, _ = _run(2025, **{**CARE, "filing_status": "mfs"})
+    assert v["ca_line40"] == 0
+    _, v, _ = _run(2025, **{**CARE, "ca_prior_year_care_credit_3506": 40})
+    assert v["ca_line40"] == Decimal("298.00")
+    _, v, wp = _run(2025, **{**CARE, "ca_care_outside_california_3506": True})
+    assert "ca_line40" not in v

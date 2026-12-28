@@ -675,6 +675,12 @@
           "rules": [
             "ca.ind.form_540"
           ]
+        },
+        {
+          "form": "Form FTB 3506 (child and dependent care expenses credit, Form 540 line 40), from federal Form 2441",
+          "rules": [
+            "ca.ind.form_540"
+          ]
         }
       ],
       "guarded": [

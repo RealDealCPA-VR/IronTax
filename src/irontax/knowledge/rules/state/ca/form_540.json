@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California resident income tax (Form 540 lines 7-115)",
@@ -22,16 +22,21 @@
       "ftb-3800-2024",
       "ftb-3800-2025",
       "ftb-3800-instructions-2024",
-      "ftb-3800-instructions-2025"
+      "ftb-3800-instructions-2025",
+      "ftb-3506-2024",
+      "ftb-3506-instructions-2024",
+      "ftb-3506-2025",
+      "ftb-3506-instructions-2025"
     ],
     "forms": [
       "California Form 540, lines 7-115",
       "Nonrefundable Renter's Credit Qualification Record",
       "Schedule CA (540) Part I, column B lines 1, 6 and 7",
       "Form FTB 3803 (Parents' Election to Report Child's Interest and Dividends)",
-      "Form FTB 3800 (Tax Computation for Certain Children with Unearned Income)"
+      "Form FTB 3800 (Tax Computation for Certain Children with Unearned Income)",
+      "Form FTB 3506 (Child and Dependent Care Expenses Credit)"
     ],
-    "notes": "Starts from federal AGI (Form 1040 line 11, rule fed.ind.agi) on line 13. Schedule CA (540) Part I column B takes taxable social security from the federal return (line 6, rule fed.ind.social_security) and the state income tax refund (line 1) and unemployment compensation (line 7) as stated; the rest of Schedule CA is not prepared: its other subtractions, its additions (line 16), Part II itemized deductions (line 18), the line 40-45 credits, the refundable credits on lines 74-77 (CalEITC, YCTC, FYTC, motion picture), use tax, the individual shared responsibility penalty, contributions, penalties and interest, Schedule P (540) alternative minimum tax (line 61) and line 63 other taxes are taken as stated. Line 31 uses the Tax Table at $100,000 or less (each $100 row valued at its centre, as the bench checks against every published row) and the Tax Rate Schedules above it. Line 32 applies the AGI Limitation Worksheet. Line 46 is the nonrefundable renter's credit when the filer answers the Qualification Record's other questions favorably: the California AGI test (question 2) and the amount by filing status (question 11) are figured. Lines 93-115 carry payments to the refund or the amount due. A filer someone else can claim as a dependent (line 6) gets no personal, blind or senior credit and the California Standard Deduction Worksheet for Dependents, whose line 1 is line 2 of the federal worksheet (earned income plus $450). A child who files federal Form 8615 files form FTB 3800: the child's unearned income is California AGI less earned income, the parent's tax comes from the parent's stated California taxable income, and line 18 replaces line 31. A parent who files federal Form 8814 makes the same election on form FTB 3803: its line 9 tax is added to line 31, and a line 6 that differs from the federal one (interest taxable by only one of the two) goes to Schedule CA (540) line 8z. Refused: registered domestic partners (a pro forma federal AGI), a California filing status different from the federal one, a joint return with a spouse someone else can claim,, FTB 3803 for more than one child, and form FTB 3800 for a child whose parent files Form 540NR.",
+    "notes": "Starts from federal AGI (Form 1040 line 11, rule fed.ind.agi) on line 13. Schedule CA (540) Part I column B takes taxable social security from the federal return (line 6, rule fed.ind.social_security) and the state income tax refund (line 1) and unemployment compensation (line 7) as stated; the rest of Schedule CA is not prepared: its other subtractions, its additions (line 16), Part II itemized deductions (line 18), the line 40-45 credits, the refundable credits on lines 74-77 (CalEITC, YCTC, FYTC, motion picture), use tax, the individual shared responsibility penalty, contributions, penalties and interest, Schedule P (540) alternative minimum tax (line 61) and line 63 other taxes are taken as stated. Line 31 uses the Tax Table at $100,000 or less (each $100 row valued at its centre, as the bench checks against every published row) and the Tax Rate Schedules above it. Line 32 applies the AGI Limitation Worksheet. Line 46 is the nonrefundable renter's credit when the filer answers the Qualification Record's other questions favorably: the California AGI test (question 2) and the amount by filing status (question 11) are figured. Lines 93-115 carry payments to the refund or the amount due. A filer someone else can claim as a dependent (line 6) gets no personal, blind or senior credit and the California Standard Deduction Worksheet for Dependents, whose line 1 is line 2 of the federal worksheet (earned income plus $450). Line 40 is form FTB 3506: federal Form 2441 line 6 times the line 7 decimal (by federal AGI) times the line 9 decimal (50%, 43% or 34%; none over $100,000), plus a stated line 11. A child who files federal Form 8615 files form FTB 3800: the child's unearned income is California AGI less earned income, the parent's tax comes from the parent's stated California taxable income, and line 18 replaces line 31. A parent who files federal Form 8814 makes the same election on form FTB 3803: its line 9 tax is added to line 31, and a line 6 that differs from the federal one (interest taxable by only one of the two) goes to Schedule CA (540) line 8z. Refused: registered domestic partners (a pro forma federal AGI), a California filing status different from the federal one, a joint return with a spouse someone else can claim,, FTB 3803 for more than one child, and form FTB 3800 for a child whose parent files Form 540NR.",
     "inputs": {
       "ca_resident": {
         "type": "bool",
@@ -81,9 +86,9 @@
       },
       "ca_nonrefundable_credits": {
         "type": "money",
-        "description": "Form 540 lines 40-45: the credits other than the renter's credit, as figured",
+        "description": "Form 540 lines 43-45: the special credits, as figured (line 40 is figured from form FTB 3506 and line 46 from the renter's credit record)",
         "default": 0,
-        "assumption": "No California credits on lines 40-45"
+        "assumption": "No California special credits on lines 43-45"
       },
       "ca_amt": {
         "type": "money",
@@ -216,6 +221,30 @@
         "default": false,
         "assumption": "The parent files Form 540",
         "description": "The parent named on form FTB 3800 files Form 540NR"
+      },
+      "dependent_care_expenses": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No child or dependent care expenses",
+        "description": "Qualified expenses for the care of qualifying persons incurred and paid in the year (federal Form 2441 line 2 column (d))"
+      },
+      "dependent_care_mfs_lived_apart": {
+        "type": "bool",
+        "default": false,
+        "assumption": "A married person filing separately does not meet the exception",
+        "description": "Married filing separately and you lived apart from your spouse during the last six months, kept up the home and the qualifying person lived there more than half the year (FTB 3506 Section E)"
+      },
+      "ca_care_outside_california_3506": {
+        "type": "bool",
+        "default": false,
+        "assumption": "All the care was provided in California",
+        "description": "Some of the child or dependent care expenses paid for care provided outside California"
+      },
+      "ca_prior_year_care_credit_3506": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No credit for prior-year expenses paid this year",
+        "description": "Form FTB 3506 line 11: credit for prior-year care expenses paid this year (the Side 2 worksheet)"
       }
     },
     "params": {
@@ -706,6 +735,40 @@
             "half": 1350
           }
         }
+      },
+      "ca_3506": {
+        "authority": [
+          "ftb-3506-2024",
+          "ftb-3506-instructions-2024",
+          "ftb-3506-2025",
+          "ftb-3506-instructions-2025"
+        ],
+        "by_year": {
+          "2024": {
+            "line7_top": 0.35,
+            "line7_start": 15000,
+            "line7_step": 2000,
+            "line7_floor": 0.2,
+            "line9_low": 40000,
+            "line9_mid": 70000,
+            "line9_high": 100000,
+            "line9_low_rate": 0.5,
+            "line9_mid_rate": 0.43,
+            "line9_high_rate": 0.34
+          },
+          "2025": {
+            "line7_top": 0.35,
+            "line7_start": 15000,
+            "line7_step": 2000,
+            "line7_floor": 0.2,
+            "line9_low": 40000,
+            "line9_mid": 70000,
+            "line9_high": 100000,
+            "line9_low_rate": 0.5,
+            "line9_mid_rate": 0.43,
+            "line9_high_rate": 0.34
+          }
+        }
       }
     },
     "steps": [
@@ -916,6 +979,22 @@
         "expr": "ca_line33 + ca_line34_tax"
       },
       {
+        "name": "ca_3506_line7",
+        "line": "Form FTB 3506 line 7",
+        "expr": "max(ca_3506['line7_floor'], ca_3506['line7_top'] - 0.01 * ceil_to(max(0, agi - ca_3506['line7_start']), ca_3506['line7_step']) / ca_3506['line7_step'])"
+      },
+      {
+        "name": "ca_3506_line9",
+        "line": "Form FTB 3506 line 9",
+        "expr": "ca_3506['line9_low_rate'] if agi <= ca_3506['line9_low'] else (ca_3506['line9_mid_rate'] if agi <= ca_3506['line9_mid'] else (ca_3506['line9_high_rate'] if agi <= ca_3506['line9_high'] else 0))"
+      },
+      {
+        "name": "ca_line40",
+        "line": "Form 540 line 40 (form FTB 3506 line 12)",
+        "expr": "0 if ca_3506_line9 == 0 or (filing_status == 'mfs' and not dependent_care_mfs_lived_apart) else ((0 if dependent_care_expenses == 0 else (unsupported('form FTB 3506 with care provided outside California is not figured (TODO 14.2)') if ca_care_outside_california_3506 else round_cents(round_cents(dc_line6 * ca_3506_line7) * ca_3506_line9))) + ca_prior_year_care_credit_3506)",
+        "note": "Line 6 is federal Form 2441 line 6 (the same expense limit, Part IV benefits and earned incomes); lines 8 and 10 are rounded to cents."
+      },
+      {
         "name": "ca_line46",
         "line": "Form 540 line 46",
         "expr": "0 if not ca_renter_qualifies or ca_line17 > ca_renter_agi['single' if filing_status in ('single', 'mfs') else 'joint'] else (ca_renter_credit['full'] if (filing_status in ('hoh', 'qss') or (filing_status == 'mfj' and not ca_renter_joint_homeowner_apart) or (filing_status == 'mfs' and ca_renter_mfs_full_credit)) else ca_renter_credit['half'])",
@@ -924,7 +1003,7 @@
       {
         "name": "ca_line47",
         "line": "Form 540 line 47",
-        "expr": "ca_nonrefundable_credits + ca_line46"
+        "expr": "ca_line40 + ca_nonrefundable_credits + ca_line46"
       },
       {
         "name": "ca_line48",
@@ -1011,6 +1090,7 @@
       "ca_line48",
       "ca_line62",
       "ca_line64",
+      "ca_line40",
       "ca_line46",
       "ca_line47",
       "ca_line78",

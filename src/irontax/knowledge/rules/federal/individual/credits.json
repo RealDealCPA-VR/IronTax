@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_2441",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Child and dependent care credit before the tax limit (Form 2441 Part II, lines 3-9c)",
@@ -31,7 +31,7 @@
       {"name": "dc_line8", "expr": "max(0.20, max(dc_phase1_floor, dc_base_rate - 0.01 * ceil_to(max(0, agi - 15000), 2000) / 2000) - 0.01 * ceil_to(max(0, agi - dc_phase2_start[dc_rate_bucket]), dc_phase2_width[dc_rate_bucket]) / dc_phase2_width[dc_rate_bucket])", "line": "Form 2441, lines 7-8", "authority": ["f2441-2024", "f2441-2025", "f2441-2026", "i2441-2024", "i2441-2025", "i2441-2026"]},
       {"name": "dc_line9c", "expr": "0 if dependent_care_expenses == 0 or (filing_status == 'mfs' and not dependent_care_mfs_lived_apart) else round_cents(dc_line6 * dc_line8) + dependent_care_line_9b", "line": "Form 2441, lines 9a-9c", "authority": ["f2441-2024", "f2441-2025", "f2441-2026", "i2441-2024", "i2441-2025", "i2441-2026"]}
     ],
-    "outputs": ["dc_line9c"]
+    "outputs": ["dc_line9c", "dc_line6"]
   },
   {
     "id": "fed.ind.form_2441_benefits",
