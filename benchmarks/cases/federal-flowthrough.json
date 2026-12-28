@@ -1115,6 +1115,84 @@
         "kind": "worked",
         "derivation": "S corporation (Carol 75%, Dan 25%) with a built-in gains tax of 21,000 (Schedule D (Form 1120-S) line 23) on net recognized built-in gains of 100,000: 20,000 ordinary income (Form 4797) and 80,000 long-term capital gain (all of Schedule K line 8a). Instructions for Schedule D (Form 1120-S), line 23: the tax is a loss of the corporation, its character found by allocating it proportionately among the net recognized built-in gains giving rise to it; the long-term part is a long-term capital loss and the ordinary part a deduction for taxes on Form 1120-S line 12. Long-term part 21,000 x 80,000 / 100,000 = 16,800; ordinary part 4,200. Line 6 = 400,000 - 100,000 + 20,000 = 320,000; line 21 = 80,000 + 50,000 + 70,000 + 4,200 = 204,200; line 22 = 115,800. Line 8a = 80,000 - 16,800 = 63,200. Carol: box 1 = 86,850, box 8a = 47,400. Dan: box 1 = 28,950, box 8a = 15,800."
       }
+    },
+    {
+      "id": "partnership-schedule-k-cash-contributions-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "return": "1065",
+      "entity_name": "ABC LLC",
+      "facts": {
+        "pship_gross_receipts": 500000,
+        "pship_cost_of_goods_sold": 200000,
+        "pship_deductions": 100000,
+        "pship_k_interest": 3000,
+        "pship_k_long_term": 10000,
+        "pship_k_contributions_a": 10000
+      },
+      "owners": [
+        {
+          "name": "Ann",
+          "share": 60,
+          "general_partner": true,
+          "guaranteed_payments_services": 40000,
+          "distributions": 50000,
+          "k1": {
+            "beginning_basis": 100000,
+            "material_participation": true,
+            "trading_business": false,
+            "all_at_risk": true
+          },
+          "case": {
+            "facts": {
+              "filing_status": "single",
+              "federal_withholding": 20000
+            }
+          }
+        },
+        {
+          "name": "Bob",
+          "share": 40,
+          "general_partner": false,
+          "distributions": 20000,
+          "k1": {
+            "beginning_basis": 60000,
+            "material_participation": false,
+            "trading_business": false,
+            "all_at_risk": true
+          },
+          "case": {
+            "facts": {
+              "filing_status": "single",
+              "wages": 80000
+            }
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "pship_line23": 160000
+        },
+        "owners": {
+          "Ann": {
+            "k1": {
+              "box1": 96000,
+              "box13a": 6000,
+              "box14a": 136000
+            }
+          },
+          "Bob": {
+            "k1": {
+              "box1": 64000,
+              "box13a": 4000
+            }
+          }
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Same partnership as partnership-general-and-limited-partner-flowthrough-2025 (line 23 = 160,000; Ann 60% with 40,000 guaranteed payments for services, Bob 40%), plus 10,000 of cash contributions on Schedule K line 13a reported as box 13 code A (cash contributions, 60%; Partner's Instructions for Schedule K-1 (Form 1065)). Contributions are separately stated, so line 23 and box 14 code A do not change. Ann: box 13 code A = 6,000; Bob: 4,000."
+      }
     }
   ]
 }

@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.pship.income",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Partnership ordinary business income, Schedule K and net earnings from self-employment (Form 1065)",
@@ -175,6 +175,48 @@
         "default": 0,
         "assumption": "No rental real estate income from dealer property or rentals with services to the occupants",
         "description": "Worksheet for Figuring Net Earnings (Loss) From Self-Employment line 1b: the part of Schedule K line 2 from rentals of real estate held for sale to customers as a real estate dealer, or rentals with services rendered to the occupants"
+      },
+      "pship_k_contributions_a": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No code A contributions",
+        "description": "Schedule K line 13a: the charitable contributions reported on the Schedule K-1 in box 13 code A (cash, 60%)"
+      },
+      "pship_k_contributions_b": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No code B contributions",
+        "description": "Schedule K line 13a: the charitable contributions reported on the Schedule K-1 in box 13 code B (cash, 30%)"
+      },
+      "pship_k_contributions_c": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No code C contributions",
+        "description": "Schedule K line 13b: the charitable contributions reported on the Schedule K-1 in box 13 code C (noncash, 50%)"
+      },
+      "pship_k_contributions_d": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No code D contributions",
+        "description": "Schedule K line 13b: the charitable contributions reported on the Schedule K-1 in box 13 code D (noncash, 30%)"
+      },
+      "pship_k_contributions_e": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No code E contributions",
+        "description": "Schedule K line 13b: the charitable contributions reported on the Schedule K-1 in box 13 code E (capital gain property to a 50% limit organization, 30%)"
+      },
+      "pship_k_contributions_f": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No code F contributions",
+        "description": "Schedule K line 13b: the charitable contributions reported on the Schedule K-1 in box 13 code F (capital gain property, 20%)"
+      },
+      "pship_k_contributions_g": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No code G contributions",
+        "description": "Schedule K line 13b: the charitable contributions reported on the Schedule K-1 in box 13 code G (qualified conservation contributions of property used in agriculture or livestock production, 100%)"
       }
     },
     "steps": [
@@ -354,7 +396,7 @@
   },
   {
     "id": "fed.scorp.income",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "S corporation ordinary business income and Schedule K (Form 1120-S)",
@@ -517,6 +559,48 @@
         "default": 0,
         "assumption": "No distributions",
         "description": "Schedule K line 16d: distributions"
+      },
+      "scorp_k_contributions_a": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No code A contributions",
+        "description": "Schedule K line 12a: the charitable contributions reported on the Schedule K-1 in box 12 code A (cash, 60%)"
+      },
+      "scorp_k_contributions_b": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No code B contributions",
+        "description": "Schedule K line 12a: the charitable contributions reported on the Schedule K-1 in box 12 code B (cash, 30%)"
+      },
+      "scorp_k_contributions_c": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No code C contributions",
+        "description": "Schedule K line 12b: the charitable contributions reported on the Schedule K-1 in box 12 code C (noncash, 50%)"
+      },
+      "scorp_k_contributions_d": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No code D contributions",
+        "description": "Schedule K line 12b: the charitable contributions reported on the Schedule K-1 in box 12 code D (noncash, 30%)"
+      },
+      "scorp_k_contributions_e": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No code E contributions",
+        "description": "Schedule K line 12b: the charitable contributions reported on the Schedule K-1 in box 12 code E (capital gain property to a 50% limit organization, 30%)"
+      },
+      "scorp_k_contributions_f": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No code F contributions",
+        "description": "Schedule K line 12b: the charitable contributions reported on the Schedule K-1 in box 12 code F (capital gain property, 20%)"
+      },
+      "scorp_k_contributions_g": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No code G contributions",
+        "description": "Schedule K line 12b: the charitable contributions reported on the Schedule K-1 in box 12 code G (qualified conservation contributions of property used in agriculture or livestock production, 100%)"
       }
     },
     "steps": [
@@ -966,7 +1050,7 @@
   },
   {
     "id": "fed.pship.guard.other_items",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -988,8 +1072,8 @@
       "pship_has_other_items": {
         "type": "bool",
         "default": false,
-        "assumption": "No Schedule K items other than lines 1-10, 14a and 18-19, no special allocations without substantial economic effect, no section 704(c) allocations, and no changes in interests other than under the proration method or one interim closing",
-        "description": "Any of: Schedule K lines 11-13e (other income, section 179, charitable contributions, investment interest, other deductions), 14b-14c, 15-17, 20c or 21; a special allocation without substantial economic effect (section 704(b); allocations stated in the partners' allocations are taken as the partnership agreement gives them) or a section 704(c) allocation for contributed property; or a change in a partner's interest during the year under the interim closing method with more than one variation or a semi-monthly or monthly convention, with extraordinary items, with allocable cash basis items (section 706(d)(2)) or in a tiered partnership (section 706(d)(3)) (Treas. Reg. 1.706-4; the proration method, and the interim closing method for one variation with the calendar day convention, are figured from the partners' holdings)"
+        "assumption": "No Schedule K items other than lines 1-10, 13a-13b, 14a and 18-19, no special allocations without substantial economic effect, no section 704(c) allocations, and no changes in interests other than under the proration method or one interim closing",
+        "description": "Any of: Schedule K lines 11, 12 and 13c-13e (other income, section 179, investment interest, section 59(e)(2) expenditures, other deductions), 14b-14c, 15-17, 20c or 21; a special allocation without substantial economic effect (section 704(b); allocations stated in the partners' allocations are taken as the partnership agreement gives them) or a section 704(c) allocation for contributed property; or a change in a partner's interest during the year under the interim closing method with more than one variation or a semi-monthly or monthly convention, with extraordinary items, with allocable cash basis items (section 706(d)(2)) or in a tiered partnership (section 706(d)(3)) (Treas. Reg. 1.706-4; the proration method, and the interim closing method for one variation with the calendar day convention, are figured from the partners' holdings)"
       }
     },
     "condition": "pship_has_other_items",
@@ -1003,7 +1087,7 @@
   },
   {
     "id": "fed.scorp.guard.other_items",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -1024,8 +1108,8 @@
       "scorp_has_other_items": {
         "type": "bool",
         "default": false,
-        "assumption": "No Schedule K items other than lines 1-9 and 16a-16d",
-        "description": "Any of: Schedule K lines 10-15, 16e, 16f or 17 (other income, section 179, charitable contributions, investment interest, other deductions, credits, international and AMT items, loan repayments, foreign taxes)"
+        "assumption": "No Schedule K items other than lines 1-9, 12a-12b and 16a-16d",
+        "description": "Any of: Schedule K lines 10, 11, 12c-12e, 13-15, 16e, 16f or 17 (other income, section 179, investment interest, section 59(e)(2) expenditures, other deductions, credits, international and AMT items, loan repayments, foreign taxes)"
       }
     },
     "condition": "scorp_has_other_items",

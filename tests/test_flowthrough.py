@@ -496,3 +496,27 @@ def test_built_in_gains_tax_with_a_closing_of_books_refused(kb):
     case["facts"].update(scorp_builtin_gains_tax=1000, scorp_big_ordinary=5000)
     with pytest.raises(ValueError, match="built-in gains tax"):
         flowthrough.simulate(case, kb)
+
+
+def test_schedule_k_contributions_reach_each_partners_schedule_a(kb):
+    # Line 13a, code A cash contributions 10,000: Ann (60%) 6,000 and Bob (40%) 4,000 in box 13 code A; neither
+    # changes line 23 or self-employment earnings.
+    case = partnership()
+    case["facts"]["pship_k_contributions_a"] = 10000
+    ann, bob = flowthrough.simulate(case, kb)["owners"]
+    assert (ann["k1"]["box13a"], bob["k1"]["box13a"]) == (D("6000.00"), D("4000.00"))
+    assert (ann["k1"]["box1"], ann["k1"]["box14a"]) == (D("96000.00"), D("136000.00"))
+    assert ann["work_product"].calculation["values"]["charitable_ws2_deduction"] == 6000
+
+
+def test_schedule_k_noncash_contributions_reach_each_shareholder(kb):
+    # Line 12b, code C noncash contributions 8,000: Carol (75%) 6,000, Dan 2,000.
+    case = s_corporation()
+    case["facts"]["scorp_k_contributions_c"] = 8000
+    for o in case["owners"]:
+        o["k1"]["property_basis_equals_amount"] = True
+    carol, dan = flowthrough.simulate(case, kb)["owners"]
+    assert (carol["k1"]["box12c"], dan["k1"]["box12c"]) == (D("6000.00"), D("2000.00"))
+    del case["owners"][0]["k1"]["property_basis_equals_amount"]
+    with pytest.raises(ValueError, match="property_basis_equals_amount"):
+        flowthrough.simulate(case, kb)

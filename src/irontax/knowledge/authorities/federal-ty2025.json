@@ -3150,7 +3150,9 @@
       "1 Ordinary business income (loss) (page 1, line 23)",
       "4 Guaranteed payments: a Services 4a b Capital 4b c Total. Add lines 4a and 4b",
       "14a Net earnings (loss) from self-employment",
-      "1 Net income (loss). Combine Schedule K, lines 1 through 11. From the result, subtract the sum of Schedule K, lines 12 through 13e, and 21"
+      "1 Net income (loss). Combine Schedule K, lines 1 through 11. From the result, subtract the sum of Schedule K, lines 12 through 13e, and 21",
+      "13a Cash contributions",
+      "Noncash contributions"
     ],
     "verification": "verified"
   },
@@ -3193,7 +3195,9 @@
       "7 Compensation of officers",
       "21 Total deductions. Add lines 7 through 20",
       "22 Ordinary business income (loss). Subtract line 21 from line 6",
-      "1 Ordinary business income (loss) (page 1, line 22)"
+      "1 Ordinary business income (loss) (page 1, line 22)",
+      "12a Cash charitable contributions",
+      "Noncash charitable contributions"
     ],
     "verification": "verified"
   },

@@ -1019,6 +1019,12 @@ Global acceptance rules (apply to every task):
   gain with a long-term part, abstain by name; with a closing of the books it is refused. Still open: special
   allocations without substantial economic effect (704(b)), section 704(c), the interim closing method beyond one
   variation, sections 706(d)(2)-(3) and the other Schedule K lines.
+  Part 11 done 2026-12-28: charitable contributions on Schedule K (Form 1065 lines 13a-13b, Form 1120-S lines
+  12a-12b), given by K-1 code (pship_k_contributions_a ... _g, scorp_k_contributions_a ... _g; fed.pship.income
+  1.3.0, fed.scorp.income 1.2.0) and split into each owner's box 13 or box 12 code, which the owner's return takes
+  through the basis limit to Pub. 526 Worksheet 2 (13.16 parts 21-22). Guards fed.pship.guard.other_items 1.6.0 and
+  fed.scorp.guard.other_items 1.4.0 no longer name them. Still open: the other Schedule K lines and the items listed
+  in part 10.
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -1559,6 +1565,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Schedule K charitable contributions, 13.19 part 11):** entity contributions to each owner's K-1.
+  Gate: 1,808 tests pass; bench 496/496 (99 source-proven, 397 hand-worked); 188 rules, 997 authorities, 561 snapshots.
 - **2026-12-28 (S corporation K-1 charitable contributions, 13.16 part 22):** box 12 codes A-G through Form 7203 line 42.
   Gate: 1,806 tests pass; bench 495/495 (99 source-proven, 396 hand-worked); 188 rules, 997 authorities, 561 snapshots.
 - **2026-12-28 (partnership K-1 charitable contributions, 13.16 part 21):** box 13 codes A-G to Pub. 526 Worksheet 2.
