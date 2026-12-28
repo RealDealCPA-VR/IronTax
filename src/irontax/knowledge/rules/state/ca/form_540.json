@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540",
-    "version": "2.2.0",
+    "version": "2.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California resident income tax (Form 540 lines 7-115)",
@@ -46,7 +46,9 @@
       "ftb-540-s-2024",
       "ftb-540-s-instructions-2024",
       "ftb-540-s-2025",
-      "ftb-540-s-instructions-2025"
+      "ftb-540-s-instructions-2025",
+      "ftb-540-special-credits-2024",
+      "ftb-540-special-credits-2025"
     ],
     "forms": [
       "California Form 540, lines 7-115",
@@ -61,7 +63,7 @@
       "Form FTB 5805 (Underpayment of Estimated Tax by Individuals and Fiduciaries), Part II short method",
       "Schedule S (Other State Tax Credit), one state, residents"
     ],
-    "notes": "Starts from federal AGI (Form 1040 line 11, rule fed.ind.agi) on line 13. Schedule CA (540) Part I column B takes taxable social security from the federal return (line 6, rule fed.ind.social_security) and the state income tax refund (line 1) and unemployment compensation (line 7) as stated; the rest of Schedule CA is not prepared: its other subtractions, its additions (line 16), Part II itemized deductions (line 18), the line 40-45 credits, the refundable credits on lines 74-77 (CalEITC, YCTC, FYTC, motion picture), use tax, the individual shared responsibility penalty, contributions, penalties and interest, Schedule P (540) alternative minimum tax (line 61) and line 63 other taxes are taken as stated. Line 31 uses the Tax Table at $100,000 or less (each $100 row valued at its centre, as the bench checks against every published row) and the Tax Rate Schedules above it. Line 32 applies the AGI Limitation Worksheet. Line 46 is the nonrefundable renter's credit when the filer answers the Qualification Record's other questions favorably: the California AGI test (question 2) and the amount by filing status (question 11) are figured. Lines 93-115 carry payments to the refund or the amount due. A filer someone else can claim as a dependent (line 6) gets no personal, blind or senior credit and the California Standard Deduction Worksheet for Dependents, whose line 1 is line 2 of the federal worksheet (earned income plus $450). Line 40 is form FTB 3506: federal Form 2441 line 6 times the line 7 decimal (by federal AGI) times the line 9 decimal (50%, 43% or 34%; none over $100,000), plus a stated line 11. Schedule CA (540) Part I also takes out interest on U.S. obligations, adds other states' municipal bond interest, employer HSA contributions and HSA earnings, and adds back the federal HSA and educator expense deductions. When the federal Schedule A is given line by line, Schedule CA (540) Part II is figured from it: state and local income or sales taxes come out, the federal SALT limit is undone, the 2% miscellaneous deductions come back, and the line 29 worksheet reduces the total over the AGI threshold. Line 61 is figured on Schedule P (540): AMTI adds back the standard deduction, or the medical (smaller of the deduction and 2.5% of federal AGI), tax and miscellaneous deductions and the line 29 limitation, plus stated other adjustments; the exemption phases out at 25%; the tentative minimum tax is 7%. The child and dependent care credit is limited to the excess of line 35 over the tentative minimum tax. Lines 75-77 come from form FTB 3514: the California EITC from the published EITC Table (California earned income, and federal AGI when it differs and is over the line 5 amount), the YCTC and the FYTC with their $100 reductions. A child who files federal Form 8615 files form FTB 3800: the child's unearned income is California AGI less earned income, the parent's tax comes from the parent's stated California taxable income, and line 18 replaces line 31. A parent who files federal Form 8814 makes the same election on form FTB 3803: its line 9 tax is added to line 31, and a line 6 that differs from the federal one (interest taxable by only one of the two) goes to Schedule CA (540) line 8z. Refused: registered domestic partners (a pro forma federal AGI), a California filing status different from the federal one, a joint return with a spouse someone else can claim,, FTB 3803 for more than one child, and form FTB 3800 for a child whose parent files Form 540NR. Line 113 is the stated penalty unless the short method of form FTB 5805 Part II is chosen: then the required annual payment is the smaller of 90% of this year's tax and 100% (110% above the AGI limit) of last year's, and the underpayment is multiplied by the form's factor less the daily rate for days paid before April 15. The annualized method, uneven withholding and late estimated payments (the regular method) are refused. The other state tax credit is figured on Schedule S for one state listed in General Information C: the smaller of the California tax (line 48 before the credit) times double-taxed income over California AGI and the other state's net tax times double-taxed income over its AGI, each ratio at most 1.0000 to four places.",
+    "notes": "Starts from federal AGI (Form 1040 line 11, rule fed.ind.agi) on line 13. Schedule CA (540) Part I column B takes taxable social security from the federal return (line 6, rule fed.ind.social_security) and the state income tax refund (line 1) and unemployment compensation (line 7) as stated; the rest of Schedule CA is not prepared: its other subtractions, its additions (line 16), Part II itemized deductions (line 18), the line 40-45 credits, the refundable credits on lines 74-77 (CalEITC, YCTC, FYTC, motion picture), use tax, the individual shared responsibility penalty, contributions, penalties and interest, Schedule P (540) alternative minimum tax (line 61) and line 63 other taxes are taken as stated. Line 31 uses the Tax Table at $100,000 or less (each $100 row valued at its centre, as the bench checks against every published row) and the Tax Rate Schedules above it. Line 32 applies the AGI Limitation Worksheet. Line 46 is the nonrefundable renter's credit when the filer answers the Qualification Record's other questions favorably: the California AGI test (question 2) and the amount by filing status (question 11) are figured. Lines 93-115 carry payments to the refund or the amount due. A filer someone else can claim as a dependent (line 6) gets no personal, blind or senior credit and the California Standard Deduction Worksheet for Dependents, whose line 1 is line 2 of the federal worksheet (earned income plus $450). Line 40 is form FTB 3506: federal Form 2441 line 6 times the line 7 decimal (by federal AGI) times the line 9 decimal (50%, 43% or 34%; none over $100,000), plus a stated line 11. Schedule CA (540) Part I also takes out interest on U.S. obligations, adds other states' municipal bond interest, employer HSA contributions and HSA earnings, and adds back the federal HSA and educator expense deductions. When the federal Schedule A is given line by line, Schedule CA (540) Part II is figured from it: state and local income or sales taxes come out, the federal SALT limit is undone, the 2% miscellaneous deductions come back, and the line 29 worksheet reduces the total over the AGI threshold. Line 61 is figured on Schedule P (540): AMTI adds back the standard deduction, or the medical (smaller of the deduction and 2.5% of federal AGI), tax and miscellaneous deductions and the line 29 limitation, plus stated other adjustments; the exemption phases out at 25%; the tentative minimum tax is 7%. The child and dependent care credit is limited to the excess of line 35 over the tentative minimum tax. Lines 75-77 come from form FTB 3514: the California EITC from the published EITC Table (California earned income, and federal AGI when it differs and is over the line 5 amount), the YCTC and the FYTC with their $100 reductions. A child who files federal Form 8615 files form FTB 3800: the child's unearned income is California AGI less earned income, the parent's tax comes from the parent's stated California taxable income, and line 18 replaces line 31. A parent who files federal Form 8814 makes the same election on form FTB 3803: its line 9 tax is added to line 31, and a line 6 that differs from the federal one (interest taxable by only one of the two) goes to Schedule CA (540) line 8z. Refused: registered domestic partners (a pro forma federal AGI), a California filing status different from the federal one, a joint return with a spouse someone else can claim,, FTB 3803 for more than one child, and form FTB 3800 for a child whose parent files Form 540NR. Line 113 is the stated penalty unless the short method of form FTB 5805 Part II is chosen: then the required annual payment is the smaller of 90% of this year's tax and 100% (110% above the AGI limit) of last year's, and the underpayment is multiplied by the form's factor less the daily rate for days paid before April 15. The annualized method, uneven withholding and late estimated payments (the regular method) are refused. The other state tax credit is figured on Schedule S for one state listed in General Information C: the smaller of the California tax (line 48 before the credit) times double-taxed income over California AGI and the other state's net tax times double-taxed income over its AGI, each ratio at most 1.0000 to four places. The credits for joint custody head of household and dependent parent (30% of line 35, capped) and senior head of household (2% of line 19, capped) are figured in whole dollars when their stated qualifications are met; the other special credits on lines 43-45 are stated.",
     "inputs": {
       "ca_resident": {
         "type": "bool",
@@ -111,7 +113,7 @@
       },
       "ca_nonrefundable_credits": {
         "type": "money",
-        "description": "Form 540 lines 43-45: the special credits, as figured (line 40 is figured from form FTB 3506 and line 46 from the renter's credit record)",
+        "description": "Form 540 lines 43-45: the other special credits, as figured (line 40 is figured from form FTB 3506, line 46 from the renter's credit record, Schedule S and the joint custody, dependent parent and senior head of household credits are figured)",
         "default": 0,
         "assumption": "No California special credits on lines 43-45"
       },
@@ -585,6 +587,24 @@
       "ca_s_line9": {
         "type": "money",
         "description": "Schedule S line 9: the items of adjusted gross income taxed by the other state"
+      },
+      "ca_joint_custody_hoh": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No credit for joint custody head of household",
+        "description": "Credit for joint custody head of household (code 170): unmarried (or living apart all year and filing separately), you paid over half the cost of a home that was the main home of your child, stepchild or grandchild for 146 to 219 days under a custody decree or written agreement"
+      },
+      "ca_dependent_parent": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No credit for dependent parent",
+        "description": "Credit for dependent parent (code 173): married filing separately, your spouse was not in your household for the last six months, and you paid over half the cost of your dependent mother's or father's home"
+      },
+      "ca_senior_hoh": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No credit for senior head of household",
+        "description": "Credit for senior head of household (code 163): 65 or older at year end, a head of household in either of the two prior years for a qualifying individual who died during those years, and AGI not over the booklet's limit"
       }
     },
     "params": {
@@ -6605,6 +6625,26 @@
             }
           }
         }
+      },
+      "ca_special": {
+        "authority": [
+          "ftb-540-special-credits-2024",
+          "ftb-540-special-credits-2025"
+        ],
+        "by_year": {
+          "2024": {
+            "custody_rate": 0.3,
+            "custody_cap": 592,
+            "senior_rate": 0.02,
+            "senior_cap": 1806
+          },
+          "2025": {
+            "custody_rate": 0.3,
+            "custody_cap": 610,
+            "senior_rate": 0.02,
+            "senior_cap": 1860
+          }
+        }
       }
     },
     "steps": [
@@ -6919,9 +6959,20 @@
         "note": "Nonrefundable Renter's Credit Qualification Record, questions 2 and 11."
       },
       {
+        "name": "ca_custody_parent_credit",
+        "line": "Form 540 lines 43-45 (codes 170 and 173)",
+        "expr": "0 if not (ca_joint_custody_hoh or ca_dependent_parent) else (unsupported('the credit for joint custody head of household is not allowed with the joint, head of household or qualifying surviving spouse filing status') if ca_joint_custody_hoh and filing_status not in ('single', 'mfs') else (unsupported('the credit for dependent parent needs the married/RDP filing separately status') if ca_dependent_parent and not ca_joint_custody_hoh and filing_status != 'mfs' else min(round_dollar(ca_line35 * ca_special['custody_rate']), ca_special['custody_cap'])))",
+        "note": "One worksheet for both credits (claim only one): 30% of line 35, whole dollars, at most the cap."
+      },
+      {
+        "name": "ca_senior_hoh_credit",
+        "line": "Form 540 lines 43-45 (code 163)",
+        "expr": "min(round_dollar(ca_line19 * ca_special['senior_rate']), ca_special['senior_cap']) if ca_senior_hoh else 0"
+      },
+      {
         "name": "ca_s_line2",
         "line": "Schedule S line 2",
-        "expr": "max(0, ca_line35 - ca_line40 - ca_line46)",
+        "expr": "max(0, ca_line35 - ca_line40 - ca_custody_parent_credit - ca_senior_hoh_credit - ca_line46)",
         "note": "Form 540 line 48 without the other state tax credit."
       },
       {
@@ -6933,7 +6984,7 @@
       {
         "name": "ca_line47",
         "line": "Form 540 line 47",
-        "expr": "ca_line40 + ca_nonrefundable_credits + ca_line46 + ca_s_line12"
+        "expr": "ca_line40 + ca_custody_parent_credit + ca_senior_hoh_credit + ca_nonrefundable_credits + ca_line46 + ca_s_line12"
       },
       {
         "name": "ca_line48",
@@ -7085,6 +7136,8 @@
       "ca_line62",
       "ca_line64",
       "ca_line40",
+      "ca_custody_parent_credit",
+      "ca_senior_hoh_credit",
       "ca_line46",
       "ca_s_line12",
       "ca_line47",

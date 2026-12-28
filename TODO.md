@@ -934,6 +934,11 @@ Global acceptance rules (apply to every task):
   column B and C differences (stated); a joint return with a spouse someone else can claim, FTB 3803 for more than
   one child and FTB 3800 with a Form 540NR parent (refused); form FTB 5805's regular and annualized methods
   (refused); 2026 (guarded until the FTB publishes its 2026 booklet).
+  Part 1 done 2026-12-27: ca.ind.form_540 2.3.0 figures three of the lines 43-45 special credits from the booklet
+  worksheets in whole dollars: joint custody head of household (code 170) and dependent parent (code 173), 30% of
+  line 35 at most $592/$610 (one credit, with the filing-status limits refused by name), and senior head of household
+  (code 163), 2% of line 19 at most $1,806/$1,860. Eligibility is one stated answer each. The other special credits
+  stay stated.
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
 
@@ -1121,6 +1126,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form 540 special credits, 14.4 part 1):** joint custody head of household, dependent parent and senior head of household.
+  Gate: 1,548 tests pass; bench 445/445 (92 source-proven, 353 hand-worked); 170 rules, 845 authorities, 526 snapshots.
 - **2026-12-27 (Form 540NR, 14.3 part 2):** California part-year residents and nonresidents.
   Gate: 1,544 tests pass; bench 444/444 (92 source-proven, 352 hand-worked); 170 rules, 843 authorities, 526 snapshots.
 - **2026-12-27 (Schedule S, 14.3 part 1):** the California other state tax credit for a resident.

@@ -723,6 +723,12 @@
           "rules": [
             "ca.ind.form_540nr"
           ]
+        },
+        {
+          "form": "Form 540 special credits for joint custody head of household, dependent parent and senior head of household",
+          "rules": [
+            "ca.ind.form_540"
+          ]
         }
       ],
       "guarded": [

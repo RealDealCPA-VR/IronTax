@@ -482,3 +482,26 @@ def test_form_540nr_dependent_care_credit_needs_california_earned_income():
 def test_form_540nr_refusals(extra, words):
     _, _, abstained = _nr(2025, **extra)
     assert any(words in m for m in abstained.values()), abstained
+
+
+def test_joint_custody_and_dependent_parent_credit():
+    _, v, _ = _run(2025, filing_status="single", wages=60000, ca_joint_custody_hoh=True)
+    assert v["ca_custody_parent_credit"] == 492 and v["ca_line48"] == 1148      # 30% of 1,640
+    _, v, _ = _run(2024, filing_status="mfs", wages=150000, ca_dependent_parent=True)
+    assert v["ca_custody_parent_credit"] == 592                                # the 2024 cap
+
+
+def test_senior_head_of_household_credit():
+    _, v, _ = _run(2024, filing_status="hoh", wages=60000, ca_senior_hoh=True)
+    assert v["ca_senior_hoh_credit"] == round(v["ca_line19"] * Decimal("0.02"))
+    _, v, _ = _run(2025, filing_status="single", wages=200000, ca_senior_hoh=True)
+    assert v["ca_senior_hoh_credit"] == 1860
+
+
+@pytest.mark.parametrize("facts, words", [
+    ({"filing_status": "mfj", "ca_joint_custody_hoh": True}, "joint custody"),
+    ({"filing_status": "single", "ca_dependent_parent": True}, "filing separately"),
+])
+def test_special_credit_filing_status_refusals(facts, words):
+    _, _, abstained = _run(2025, wages=60000, **facts)
+    assert words in abstained["ca_custody_parent_credit"]

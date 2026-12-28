@@ -1126,5 +1126,55 @@
       "California Taxable Income . Subtract line 4 from line 1. Transfer this amount to Form 540NR, line 35. If less than zero, enter -0-"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "ftb-540-special-credits-2024",
+    "citation": "FTB, 2024 Form 540 Personal Income Tax Booklet, Line 43 through Line 45 credits",
+    "title": "Credits for joint custody head of household (170), dependent parent (173) and senior head of household (163), tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-540-booklet-2024-raw",
+    "locator": "Instructions: Form 540, Special Credits and Nonrefundable Credits",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-540-booklet.pdf",
+    "excerpts": [
+      "Credit for Joint Custody Head of Household — Code 170 You may not claim this credit if you used the married/RDP filing jointly, head of household, or qualifying surviving spouse/RDP filing status.",
+      "Use the worksheet below to figure the Joint Custody Head of Household credit using whole dollars only. 1. Enter the amount from Form 540, line 35",
+      "Credit percentage — 30%",
+      "Multiply line 1 by line 2. Enter the result or $592, whichever is less",
+      "Credit for Dependent Parent — Code 173 You may not claim this credit if you used the single, head of household, qualifying surviving spouse/RDP, or married/RDP filing jointly filing status.",
+      "To figure the amount of this credit, use the worksheet for the Credit for Joint Custody Head of Household within this line instructions. If you qualify for the Credit for Joint Custody Head of Household and the Credit for Dependent Parent, claim only one.",
+      "Did not have AGI over $95,779 for 2024.",
+      "Use this worksheet to figure this credit using whole dollars only. 1. Enter the amount from Form 540, line 19",
+      "Credit percentage — 2%",
+      "Multiply line 1 by line 2. Enter the result or $1,806, whichever is less."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540-special-credits-2025",
+    "citation": "FTB, 2025 Form 540 Personal Income Tax Booklet, Line 43 through Line 45 credits",
+    "title": "Credits for joint custody head of household (170), dependent parent (173) and senior head of household (163), tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-540-booklet-2025-raw",
+    "locator": "Instructions: Form 540, Special Credits and Nonrefundable Credits",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-540-booklet.pdf",
+    "excerpts": [
+      "Credit for Joint Custody Head of Household — Code 170 You may not claim this credit if you used the married/RDP filing jointly, head of household, or qualifying surviving spouse/RDP filing status.",
+      "Use the worksheet below to figure the Joint Custody Head of Household credit using whole dollars only. 1. Enter the amount from Form 540, line 35",
+      "Credit percentage — 30%",
+      "Multiply line 1 by line 2. Enter the result or $610, whichever is less",
+      "Credit for Dependent Parent — Code 173 You may not claim this credit if you used the single, head of household, qualifying surviving spouse/RDP, or married/RDP filing jointly filing status.",
+      "To figure the amount of this credit, use the worksheet for the Credit for Joint Custody Head of Household within this line instructions. If you qualify for the Credit for Joint Custody Head of Household and the Credit for Dependent Parent, claim only one.",
+      "Did not have AGI over $98,652 for 2025.",
+      "Use this worksheet to figure this credit using whole dollars only. 1. Enter the amount from Form 540, line 19",
+      "Credit percentage — 2%",
+      "Multiply line 1 by line 2. Enter the result or $1,860, whichever is less."
+    ],
+    "verification": "verified"
   }
 ]

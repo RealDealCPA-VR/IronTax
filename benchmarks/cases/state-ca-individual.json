@@ -610,6 +610,36 @@
         "kind": "worked",
         "derivation": "A single nonresident with wages of 100,000, of which 40,000 was earned working in California (Schedule CA (540NR) Part II line 27 column E 40,000), and 1,500 of California withholding. Form 540NR (2025): line 17 100,000; line 18 standard deduction $5,706; line 19 94,294; line 31 from the 2025 Tax Table row 94,251-94,350, single: 5,209; line 11 $153. Schedule CA (540NR) Part IV: line 1 40,000; line 3 40,000 / 100,000 = .4000; line 4 5,706 x .4000 = 2,282.40; line 5 37,717.60 (Form 540NR line 35). Line 36 5,209 / 94,294 = .055242, rounded to four digits .0552; line 37 37,717.60 x .0552 = 2,082.01; line 38 37,717.60 / 94,294 = .4000; line 39 153 x .4000 = 61.20; line 40 2,020.81; line 42 2,020.81; no credits, so line 63 2,020.81; line 71 0 (stated); line 72 0; line 74 2,020.81. Line 81 1,500; line 88 1,500; line 92 1,500; line 104 520.81; line 121 520.81; line 124 520.81."
       }
+    },
+    {
+      "id": "ca-540-joint-custody-hoh-credit-single-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "ca_resident": true,
+        "ca_other_subtractions": 0,
+        "ca_line16_additions": 0,
+        "wages": 60000,
+        "ca_joint_custody_hoh": true
+      },
+      "expect": {
+        "values": {
+          "ca_line19": 54294,
+          "ca_line31": 1793,
+          "ca_line32": 153,
+          "ca_line35": 1640,
+          "ca_custody_parent_credit": 492,
+          "ca_line47": 492,
+          "ca_line48": 1148,
+          "ca_line61": 0,
+          "ca_line64": 1148
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "A single parent with wages of 60,000 whose child lived with them 180 days under a custody agreement (credit for joint custody head of household, code 170). Form 540 (2025): line 19 60,000 - 5,706 = 54,294; line 31 from the Tax Table row 54,251-54,350, single: 1,793; line 32 $153; line 35 1,640. Credit worksheet: 1,640 x 30% = 492, less than $610, so 492 (line 43). Line 47 492; line 48 1,148. Schedule P (540): AMTI 60,000 is under the $92,749 exemption, so no AMT. Line 64 1,148."
+      }
     }
   ]
 }
