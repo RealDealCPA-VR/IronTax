@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540nr",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California nonresident or part-year resident income tax return (Form 540NR)",
@@ -18,13 +18,15 @@
       "ftb-540nr-2025",
       "ftb-540nr-ca-2025",
       "ftb-540-2024",
-      "ftb-540-2025"
+      "ftb-540-2025",
+      "ftb-540nr-special-credits-2024",
+      "ftb-540nr-special-credits-2025"
     ],
     "forms": [
       "Form 540NR (California Nonresident or Part-Year Resident Income Tax Return)",
       "Schedule CA (540NR) Part IV (California taxable income)"
     ],
-    "notes": "Lines 7-31 are the Form 540 computation on income from all sources (ca.ind.form_540: Schedule CA columns B and C, the deduction, line 19 and the line 31 tax). California AGI (Schedule CA (540NR) Part II line 27 column E) is stated. Part IV prorates the deduction by California AGI over AGI from all sources; line 36 is the tax rate on all income, rounded to four places as the FTB does, and lines 38-39 prorate the exemption credits (after the AGI Limitation Worksheet). Line 50 is the FTB 3506 credit (not prorated; a nonresident needs California-source earned income) and line 61 the renter's credit by full months of residence (6-11). The special credits (lines 55, 58-60), Schedule P (540NR) AMT and the refundable credits are stated; Schedule P (540NR) Part III and form FTB 5805 are refused.",
+    "notes": "Lines 7-31 are the Form 540 computation on income from all sources (ca.ind.form_540: Schedule CA columns B and C, the deduction, line 19 and the line 31 tax). California AGI (Schedule CA (540NR) Part II line 27 column E) is stated. Part IV prorates the deduction by California AGI over AGI from all sources; line 36 is the tax rate on all income, rounded to four places as the FTB does, and lines 38-39 prorate the exemption credits (after the AGI Limitation Worksheet). Line 50 is the FTB 3506 credit (not prorated; a nonresident needs California-source earned income) and line 61 the renter's credit by full months of residence (6-11). Lines 51-55 figure the joint custody head of household or dependent parent credit (30% of line 31 less line 11, or line n, plus line 41) and the senior head of household credit (2% of line 19), each prorated by line 38 and capped. The other special credits (lines 58-60), Schedule P (540NR) AMT and the refundable credits are stated; Schedule P (540NR) Part III and form FTB 5805 are refused.",
     "inputs": {
       "ca_withholding": {
         "type": "money",
@@ -121,8 +123,8 @@
       "ca_nr_special_credits": {
         "type": "money",
         "default": 0,
-        "assumption": "No special credits on Form 540NR lines 51-60",
-        "description": "Form 540NR lines 55 and 58-60: the special credits, prorated as figured (line 50 and line 61 are figured)"
+        "assumption": "No special credits on Form 540NR lines 58-60",
+        "description": "Form 540NR lines 58-60: the other special credits, as figured (lines 50-55 and 61 are figured)"
       },
       "ca_nr_credits_limited_by_tmt": {
         "type": "bool",
@@ -143,6 +145,24 @@
         "default": 0,
         "assumption": "No refundable credits on Form 540NR lines 84-87",
         "description": "Form 540NR lines 84-87: the motion picture credit, CalEITC, YCTC and FYTC, as figured"
+      },
+      "ca_joint_custody_hoh": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No credit for joint custody head of household",
+        "description": "Credit for joint custody head of household (code 170): unmarried (or living apart all year and filing separately), you paid over half the cost of a home that was the main home of your child, stepchild or grandchild for 146 to 219 days under a custody decree or written agreement"
+      },
+      "ca_dependent_parent": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No credit for dependent parent",
+        "description": "Credit for dependent parent (code 173): married filing separately, your spouse was not in your household for the last six months, and you paid over half the cost of your dependent mother's or father's home"
+      },
+      "ca_senior_hoh": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No credit for senior head of household",
+        "description": "Credit for senior head of household (code 163): 65 or older at year end, a head of household in either of the two prior years for a qualifying individual who died during those years, and AGI not over the booklet's limit"
       }
     },
     "params": {
@@ -167,6 +187,26 @@
             "hst_rate": 0.01,
             "renter_min_months": 6,
             "renter_months_per_year": 12
+          }
+        }
+      },
+      "ca_nr_special": {
+        "authority": [
+          "ftb-540nr-special-credits-2024",
+          "ftb-540nr-special-credits-2025"
+        ],
+        "by_year": {
+          "2024": {
+            "custody_rate": 0.3,
+            "custody_cap": 592,
+            "senior_rate": 0.02,
+            "senior_cap": 1806
+          },
+          "2025": {
+            "custody_rate": 0.3,
+            "custody_cap": 610,
+            "senior_rate": 0.02,
+            "senior_cap": 1860
           }
         }
       }
@@ -226,6 +266,22 @@
         "note": "The credit is not prorated; a nonresident needs California-source earned income."
       },
       {
+        "name": "ca_nr_line51_52",
+        "line": "Form 540NR line 51 or 52",
+        "expr": "0 if not (ca_joint_custody_hoh or ca_dependent_parent) else (unsupported('the credit for joint custody head of household is not allowed with the joint, head of household or qualifying surviving spouse filing status') if ca_joint_custody_hoh and filing_status not in ('single', 'mfs') else (unsupported('the credit for dependent parent needs the married/RDP filing separately status') if ca_dependent_parent and not ca_joint_custody_hoh and filing_status != 'mfs' else min(round_dollar(max(0, ca_line31 - ca_line32 + ca_nr_line41) * ca_nr_special['custody_rate']), ca_nr_special['custody_cap'])))",
+        "note": "Worksheet line 1 is line 31 less line 11, or less line n of the AGI Limitation Worksheet (Form 540 line 32)."
+      },
+      {
+        "name": "ca_nr_line53",
+        "line": "Form 540NR line 53",
+        "expr": "min(round_dollar(ca_line19 * ca_nr_special['senior_rate']), ca_nr_special['senior_cap']) if ca_senior_hoh else 0"
+      },
+      {
+        "name": "ca_nr_line55",
+        "line": "Form 540NR line 55 (line 54 is line 38)",
+        "expr": "min(round_dollar(ca_nr_line51_52 * ca_nr_line38), ca_nr_special['custody_cap']) + min(round_dollar(ca_nr_line53 * ca_nr_line38), ca_nr_special['senior_cap'])"
+      },
+      {
         "name": "ca_nr_line61",
         "line": "Form 540NR line 61 (Nonrefundable Renter's Credit Qualification Record, question 11)",
         "expr": "0 if ca_line46 <= 0 else (unsupported('the Form 540NR renter credit chart has no full credit for one spouse filing separately') if filing_status == 'mfs' and ca_renter_mfs_full_credit else (unsupported('a California resident and renter for all 12 months files Form 540') if ca_nr_rental_months >= ca_nr['renter_months_per_year'] else (0 if ca_nr_rental_months < ca_nr['renter_min_months'] else round_cents(ca_line46 * ca_nr_rental_months / ca_nr['renter_months_per_year']))))",
@@ -234,7 +290,7 @@
       {
         "name": "ca_nr_line62",
         "line": "Form 540NR line 62",
-        "expr": "unsupported('the Schedule P (540NR) Part III credit limitation is not figured (TODO 14.3)') if ca_nr_credits_limited_by_tmt else ca_nr_line50 + ca_nr_special_credits + ca_nr_line61"
+        "expr": "unsupported('the Schedule P (540NR) Part III credit limitation is not figured (TODO 14.3)') if ca_nr_credits_limited_by_tmt else ca_nr_line50 + ca_nr_line55 + ca_nr_special_credits + ca_nr_line61"
       },
       {
         "name": "ca_nr_line63",
@@ -312,6 +368,9 @@
       "ca_nr_line40",
       "ca_nr_line42",
       "ca_nr_line50",
+      "ca_nr_line51_52",
+      "ca_nr_line53",
+      "ca_nr_line55",
       "ca_nr_line61",
       "ca_nr_line62",
       "ca_nr_line63",

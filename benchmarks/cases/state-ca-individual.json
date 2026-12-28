@@ -640,6 +640,37 @@
         "kind": "worked",
         "derivation": "A single parent with wages of 60,000 whose child lived with them 180 days under a custody agreement (credit for joint custody head of household, code 170). Form 540 (2025): line 19 60,000 - 5,706 = 54,294; line 31 from the Tax Table row 54,251-54,350, single: 1,793; line 32 $153; line 35 1,640. Credit worksheet: 1,640 x 30% = 492, less than $610, so 492 (line 43). Line 47 492; line 48 1,148. Schedule P (540): AMTI 60,000 is under the $92,749 exemption, so no AMT. Line 64 1,148."
       }
+    },
+    {
+      "id": "ca-540nr-joint-custody-credit-prorated-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "ca_part_year_or_nonresident": true,
+        "ca_other_subtractions": 0,
+        "ca_line16_additions": 0,
+        "wages": 100000,
+        "ca_nr_ca_agi": 40000,
+        "ca_nr_amt": 0,
+        "ca_withholding": 1500,
+        "ca_joint_custody_hoh": true
+      },
+      "expect": {
+        "values": {
+          "ca_nr_line38": 0.4,
+          "ca_nr_line51_52": 610,
+          "ca_nr_line55": 244,
+          "ca_nr_line62": 244,
+          "ca_nr_line63": 1776.81,
+          "ca_nr_line74": 1776.81,
+          "ca_nr_line104": 276.81
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "The nonresident of ca-540nr-nonresident-single-2025 (wages 100,000, 40,000 from California, 1,500 withheld) also qualifies for the credit for joint custody head of household (code 170). Form 540NR (2025): line 31 5,209; line 11 $153; line 38 .4000; line 42 2,020.81. Line 51 worksheet: line 1 5,209 - 153 = 5,056; line 2 (line 41) 0; line 3 5,056; 30% = 1,516.80, more than $610, so line 51 is 610. Lines 54-55 worksheet: line 54 .4000; 610 x .4000 = 244, less than $610, so line 55 is 244. Line 62 244; line 63 2,020.81 - 244 = 1,776.81; line 74 1,776.81; line 92 1,500; line 104 276.81."
+      }
     }
   ]
 }

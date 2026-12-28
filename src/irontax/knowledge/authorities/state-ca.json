@@ -1176,5 +1176,59 @@
       "Multiply line 1 by line 2. Enter the result or $1,860, whichever is less."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "ftb-540nr-special-credits-2024",
+    "citation": "FTB, 2024 Form 540NR Tax Booklet, lines 51-55",
+    "title": "Form 540NR credits for joint custody head of household, dependent parent and senior head of household, prorated on lines 54-55, tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-540nr-booklet-2024",
+    "locator": "Instructions: Form 540NR, lines 51-55",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-540nr-booklet.pdf",
+    "excerpts": [
+      "If your federal AGI is more than $244,857, subtract line n from the AGI Limitation Worksheet within line 39 instructions from line 31 of Form 540NR and enter this amount on line 1 of the worksheet below to calculate your credit.",
+      "1. Subtract line 11 from line 31 on Form 540NR and enter the result here",
+      "Enter the amount from Form 540NR, line 41.",
+      "Credit percentage — 30%",
+      "Credit amount. Multiply line 3 by line 4. Enter on this line the result or $592, whichever is less. Enter this amount on Form 540NR, line 51",
+      "1. Enter the amount from Form 540NR, line 19.",
+      "Credit percentage — 2%",
+      "Credit amount. Multiply line 1 by line 2. Enter on this line the result or $1,806, whichever is less. Enter this amount on Form 540NR, line 53",
+      "Enter the percentage amount from line 38 here and on Form 540NR, line 54. If more than 1, enter 1.0000",
+      "Enter the lesser of the amount from line 3 or $592",
+      "Enter the lesser of the amount on line 11 or $1,806",
+      "Add line 4, line 8, and line 12. Enter the result here and on Form 540NR, line 55."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540nr-special-credits-2025",
+    "citation": "FTB, 2025 Form 540NR Tax Booklet, lines 51-55",
+    "title": "Form 540NR credits for joint custody head of household, dependent parent and senior head of household, prorated on lines 54-55, tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-540nr-booklet-2025",
+    "locator": "Instructions: Form 540NR, lines 51-55",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-540nr-booklet.pdf",
+    "excerpts": [
+      "If your federal AGI is more than $252,203, subtract line n from the AGI Limitation Worksheet within line 39 instructions from line 31 of Form 540NR and enter this amount on line 1 of the worksheet below to calculate your credit.",
+      "1. Subtract line 11 from line 31 on Form 540NR and enter the result here",
+      "Enter the amount from Form 540NR, line 41.",
+      "Credit percentage — 30%",
+      "Credit amount. Multiply line 3 by line 4. Enter on this line the result or $610, whichever is less. Enter this amount on Form 540NR, line 51",
+      "1. Enter the amount from Form 540NR, line 19.",
+      "Credit percentage — 2%",
+      "Credit amount. Multiply line 1 by line 2. Enter on this line the result or $1,860, whichever is less. Enter this amount on Form 540NR, line 53",
+      "Enter the percentage amount from line 38 here and on Form 540NR, line 54. If more than 1, enter 1.0000",
+      "Enter the lesser of the amount from line 3 or $610",
+      "Enter the lesser of the amount on line 11 or $1,860",
+      "Add line 4, line 8, and line 12. Enter the result here and on Form 540NR, line 55."
+    ],
+    "verification": "verified"
   }
 ]

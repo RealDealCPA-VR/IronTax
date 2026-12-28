@@ -505,3 +505,11 @@ def test_senior_head_of_household_credit():
 def test_special_credit_filing_status_refusals(facts, words):
     _, _, abstained = _run(2025, wages=60000, **facts)
     assert words in abstained["ca_custody_parent_credit"]
+
+
+def test_form_540nr_special_credits_are_prorated():
+    _, v, _ = _nr(2025, ca_joint_custody_hoh=True)
+    assert v["ca_nr_line51_52"] == 610 and v["ca_nr_line55"] == 244          # 610 x .4000
+    _, v, _ = _nr(2024, ca_senior_hoh=True)
+    line53 = min(round(v["ca_line19"] * Decimal("0.02")), 1806)
+    assert v["ca_nr_line53"] == line53 and v["ca_nr_line55"] == round(line53 * v["ca_nr_line38"])

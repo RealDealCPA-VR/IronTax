@@ -939,6 +939,9 @@ Global acceptance rules (apply to every task):
   line 35 at most $592/$610 (one credit, with the filing-status limits refused by name), and senior head of household
   (code 163), 2% of line 19 at most $1,806/$1,860. Eligibility is one stated answer each. The other special credits
   stay stated.
+  Part 2 done 2026-12-27: ca.ind.form_540nr 2.1.0 figures the same three credits on Form 540NR lines 51-55: line 51/52
+  is 30% of line 31 less line 11 (or line n) plus line 41, line 53 2% of line 19, each capped, and line 55 prorates
+  them by line 54 (line 38) with the caps again. Lines 58-60 stay stated.
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
 
@@ -1126,6 +1129,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form 540NR special credits, 14.4 part 2):** lines 51-55 prorated.
+  Gate: 1,549 tests pass; bench 446/446 (92 source-proven, 354 hand-worked); 170 rules, 847 authorities, 526 snapshots.
 - **2026-12-27 (Form 540 special credits, 14.4 part 1):** joint custody head of household, dependent parent and senior head of household.
   Gate: 1,548 tests pass; bench 445/445 (92 source-proven, 353 hand-worked); 170 rules, 845 authorities, 526 snapshots.
 - **2026-12-27 (Form 540NR, 14.3 part 2):** California part-year residents and nonresidents.
