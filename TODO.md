@@ -658,6 +658,10 @@ Global acceptance rules (apply to every task):
   it). A stated amt_atnold is still taken as it is. An ATNOL from the losses the 90% limit does not apply to
   (pre-2005 disaster, GO Zone, recovery assistance, 2008-2009 extended carrybacks) is refused by name. Still open:
   carrybacks, a loss year's ATNOL, the ATNOL carried to the next year, and estate and trust NOLs.
+  Part 4 done 2026-12-28: the ATNOL carried to the next year (amt_atnol_carryover_next_year, rolled forward by
+  `irontax carryforward` and multiyear runs): the stated carryovers less the ATNOLD, absorbed whether or not the AMT
+  applies; a stated ATNOL carryover is now deducted on line 2f in a year with no regular NOL deduction too. Still
+  open: carrybacks, a loss year's ATNOL, and estate and trust NOLs.
 - [x] 13.21 Credits that carry forward, with their carryforwards: general business credit (Form 3800), residential
   clean energy credit (Form 5695), prior-year minimum tax credit (Form 8801), adoption credit (Form 8839), mortgage
   interest credit (Form 8396) and the foreign tax credit carryover (Form 1116, with 13.13)
@@ -1220,6 +1224,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (ATNOL carryover, 13.20 part 4):** the ATNOL carried to the next year.
+  Gate: 1,599 tests pass; bench 459/459 (93 source-proven, 366 hand-worked); 171 rules, 888 authorities, 530 snapshots.
 - **2026-12-28 (ATNOLD with the 90% limit, 13.20 part 3):** Form 6251 line 2f from the ATNOL carryovers.
   Gate: 1,598 tests pass; bench 459/459 (93 source-proven, 366 hand-worked); 171 rules, 888 authorities, 530 snapshots.
 - **2026-12-27 (Section 529 5-year election, 13.23 part 1):** Form 709 Schedule A line B from the gifts list.

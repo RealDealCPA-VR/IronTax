@@ -29,6 +29,7 @@ CARRY = {
              ("reit_ptp_loss_carryforward_next_year", "reit_ptp_loss_carryforward"),
              ("nol_carryover_next_year", "nol_carryover"),
              ("nol_pre2018_carryover_next_year", "nol_carryover_pre2018"),
+             ("amt_atnol_carryover_next_year", "amt_atnol_carryover"),
              ("residential_energy_carryforward_next_year", "residential_energy_carryforward"),
              ("mortgage_credit_carryforward_3yr_next_year", "mortgage_credit_carryforward_3yr"),
              ("mortgage_credit_carryforward_2yr_next_year", "mortgage_credit_carryforward_2yr"),

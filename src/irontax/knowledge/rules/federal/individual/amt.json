@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_6251",
-    "version": "1.10.0",
+    "version": "1.11.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Alternative minimum tax (Form 6251; Schedule 2 line 2)",
@@ -372,8 +372,18 @@
         ]
       },
       {
+        "name": "amt_atnol_carryover_next_year",
+        "expr": "0 if not supplied(amt_atnol_carryover) else amt_atnol_carryover - (amt_atnold if supplied(amt_atnold) else amt_atnold_figured)",
+        "line": "ATNOL carried to next year: the stated carryovers less the ATNOLD, which the ATNOL absorbs whether or not the AMT applies (0 when no ATNOL carryover is stated)",
+        "authority": [
+          "i6251-2024-atnold",
+          "i6251-2025-atnold",
+          "i6251-2026-atnold"
+        ]
+      },
+      {
         "name": "amt_line2f",
-        "expr": "0 if nol_deduction <= 0 or amt_rest_before_atnold + deduction <= amt_exemption[amt_bucket] else (amt_atnold if supplied(amt_atnold) else amt_atnold_figured)",
+        "expr": "0 if (nol_deduction <= 0 and not supplied(amt_atnol_carryover, amt_atnold)) or amt_rest_before_atnold + deduction <= amt_exemption[amt_bucket] else (amt_atnold if supplied(amt_atnold) else amt_atnold_figured)",
         "line": "Line 2f, the stated ATNOLD or the one figured from the ATNOL carryovers (asked only when the AMT could apply: line 2a is at most the Form 1040 line 12 deduction, and the ATNOLD only lowers AMTI)",
         "authority": [
           "f6251-2024-nol",
@@ -610,7 +620,8 @@
     ],
     "outputs": [
       "amt",
-      "amt_line9"
+      "amt_line9",
+      "amt_atnol_carryover_next_year"
     ]
   }
 ]

@@ -98,6 +98,21 @@ def test_atnold_is_the_atnol_carryover_at_most_90_percent_of_amti(kb):
     assert atnold_trace(wp)["amt_line2f"] == 67400 and wp.calculation["missing_facts"] == []
 
 
+def test_atnol_carried_to_next_year(kb):
+    # 95,000 of ATNOL less the 90,000 ATNOLD leaves 5,000 for 2026; 60,000 is absorbed in full.
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000, "nol_carryover": 70000,
+                                        "amt_atnol_carryover": 95000}}
+    r = carryforward.roll_forward(case, kb)
+    assert r["next_year"]["facts"]["amt_atnol_carryover"] == D("5000.00") and r["not_figured"] == []
+    case["facts"]["amt_atnol_carryover"] = 60000
+    assert "amt_atnol_carryover" not in carryforward.roll_forward(case, kb)["next_year"]["facts"]
+    # With no regular NOL left, a stated ATNOL carryover is still deducted on line 2f: AMTI without it is 84,250 +
+    # 15,750 = 100,000, so all 20,000 is absorbed.
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000,
+                                              "amt_atnol_carryover": 20000}}, kb)
+    assert atnold_trace(wp)["amt_line2f"] == 20000
+
+
 def test_atnol_from_losses_outside_the_90_percent_limit_is_refused(kb):
     wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000, "nol_carryover": 70000,
                                               "amt_atnol_carryover": 95000, "amt_atnol_special_losses": True}}, kb)
