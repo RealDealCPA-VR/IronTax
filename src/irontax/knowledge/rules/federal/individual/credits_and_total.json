@@ -2302,7 +2302,7 @@
   },
   {
     "id": "fed.ind.form_3800_part1",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "General business credits available this year (Form 3800 Part I line 6 and Part II line 36)",
@@ -2317,15 +2317,18 @@
       "f3800-2026",
       "i3800-2024",
       "i3800-2025",
-      "i3800-2026"
+      "i3800-2026",
+      "f8844",
+      "i8844"
     ],
     "forms": [
-      "Form 3800, Parts I-II"
+      "Form 3800, Parts I-II",
+      "Form 8844"
     ],
     "documentation": [
       "Each credit's source form (Part III), last year's Form 3800 Part IV carryforwards by credit and year, and Form 8582-CR for passive credits"
     ],
-    "notes": "The credits other than specified credits (Part I line 6) and the specified credits (Part II line 36): this year's credits not subject to the passive activity limit, the passive credits allowed, and the carryforwards by year. Carrybacks from a later year (lines 5 and 35) belong on an amended return and are not taken. The empowerment zone credit and elective payment or transfer elections are refused by name.",
+    "notes": "The credits other than specified credits (Part I line 6) and the specified credits (Part II line 36): this year's credits not subject to the passive activity limit, the passive credits allowed, and the carryforwards by year. Carrybacks from a later year (lines 5 and 35) belong on an amended return and are not taken. The empowerment zone employment credit (Form 8844: 20% of qualified zone wages, plus pass-through credits) with its carryforward and the passive amount allowed makes Part II line 25; Form 8844 wages are refused for 2026 (the designations ran through December 31, 2025). Elective payment or transfer elections are refused by name.",
     "inputs": {
       "gbc_current_nonpassive": {
         "type": "money",
@@ -2594,14 +2597,32 @@
       "gbc_empowerment_zone": {
         "type": "money",
         "default": 0,
-        "assumption": "No empowerment zone employment credit (Form 8844)",
-        "description": "Form 3800 Part II lines 22-24: the empowerment zone employment credit (Form 8844), current, carried forward or carried back"
+        "assumption": "No empowerment zone employment credit carried to this year",
+        "description": "Form 3800 Part II line 22 other than this year's Form 8844: the non-passive empowerment zone employment credit carried forward (or carried back) to this year"
       },
       "gbc_elective_payment_or_transfer": {
         "type": "bool",
         "default": false,
         "assumption": "No elective payment election or credit transfer (sections 6417 and 6418)",
         "description": "A credit on Form 3800 is subject to an elective payment election (section 6417) or a transfer election (section 6418), as transferor or transferee"
+      },
+      "ez_wages": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified empowerment zone wages (Form 8844 line 1)",
+        "description": "Form 8844 line 1: qualified zone wages paid or incurred in the calendar year that ended with or within the tax year, at most $15,000 for each employee (less that employee's wages used for the work opportunity credit). The wage deduction must be reduced by the line 2 credit."
+      },
+      "ez_passthrough": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No empowerment zone employment credit from partnerships, S corporations, cooperatives, estates or trusts",
+        "description": "Form 8844 line 3: the empowerment zone employment credit from partnerships, S corporations, cooperatives, estates and trusts (non-passive)"
+      },
+      "gbc_ez_passive_allowed": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No passive empowerment zone employment credit allowed",
+        "description": "Form 3800 Part II line 24: the passive empowerment zone employment credit allowed this year (Form 8582-CR)"
       }
     },
     "steps": [
@@ -2632,13 +2653,48 @@
         ]
       },
       {
+        "name": "ez_line4",
+        "expr": "unsupported('Form 8844 wages for 2026: the empowerment zone designations ran through December 31, 2025, and the 2026 Form 3800 instructions take only the Form 8844 carryforward; a 2026 credit is not figured') if ez_wages > 0 and ez_wages_year_open == 0 else round_cents(ez_wages * 0.20) + ez_passthrough",
+        "line": "Form 8844 lines 1-4: 20% of qualified zone wages plus the pass-through credit (Form 3800 Part III line 3)",
+        "authority": [
+          "f8844",
+          "i8844"
+        ]
+      },
+      {
+        "name": "gbc_line22",
+        "expr": "ez_line4 + gbc_empowerment_zone",
+        "line": "Line 22: the non-passive empowerment zone employment credit with its carryforward",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026"
+        ]
+      },
+      {
+        "name": "gbc_line25",
+        "expr": "gbc_line22 + gbc_ez_passive_allowed",
+        "line": "Lines 24-25: plus the passive credit allowed",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026"
+        ]
+      },
+      {
         "name": "gbc_needed",
-        "expr": "gbc_line6 + gbc_line36 + gbc_empowerment_zone > 0",
+        "expr": "gbc_line6 + gbc_line36 + gbc_empowerment_zone + ez_wages + ez_passthrough + gbc_ez_passive_allowed > 0",
         "line": "Form 3800 is filed"
       },
       {
         "name": "gbc_supported",
-        "expr": "unsupported('The empowerment zone employment credit (Form 8844, Form 3800 Part II Section B) is not implemented (TODO 13.21)') if gbc_empowerment_zone > 0 else (unsupported('Elective payment and transfer elections (sections 6417 and 6418, Form 3800 Part III columns (f)-(j)) are not implemented (TODO 13.21)') if gbc_elective_payment_or_transfer else True)",
+        "expr": "unsupported('Elective payment and transfer elections (sections 6417 and 6418, Form 3800 Part III columns (f)-(j)) are not implemented (TODO 13.21)') if gbc_elective_payment_or_transfer else True",
         "line": "Part II Section B; Part III columns (f)-(j)",
         "authority": [
           "f3800-2024",
@@ -2654,12 +2710,27 @@
       "gbc_line6",
       "gbc_line36",
       "gbc_needed",
-      "gbc_supported"
-    ]
+      "gbc_supported",
+      "gbc_line25",
+      "ez_line4"
+    ],
+    "params": {
+      "ez_wages_year_open": {
+        "authority": [
+          "i8844",
+          "i3800-2026"
+        ],
+        "by_year": {
+          "2024": 1,
+          "2025": 1,
+          "2026": 0
+        }
+      }
+    }
   },
   {
     "id": "fed.ind.form_3800",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "General business credit allowed (Form 3800 Part II, Schedule 3 line 6a)",
@@ -2675,13 +2746,15 @@
       "i3800-2024",
       "i3800-2025",
       "i3800-2026",
-      "irc-38-c"
+      "irc-38-c",
+      "f8844",
+      "i8844"
     ],
     "forms": [
-      "Form 3800, Part II",
+      "Form 3800, Part II (Sections A-C)",
       "Schedule 3 (Form 1040), line 6a"
     ],
-    "notes": "Net income tax (regular tax plus AMT, less the foreign tax credit and the other nonrefundable credits but not the prior year minimum tax credit or Form 8912) less the greater of the tentative minimum tax or 25% of net regular tax over $25,000 ($12,500 married filing separately when the spouse has business credits); specified credits use the same limit with the tentative minimum tax treated as zero, less the other credits allowed.",
+    "notes": "Net income tax (regular tax plus AMT, less the foreign tax credit and the other nonrefundable credits but not the prior year minimum tax credit or Form 8912) less the greater of the tentative minimum tax or 25% of net regular tax over $25,000 ($12,500 married filing separately when the spouse has business credits); specified credits use the same limit with the tentative minimum tax treated as zero, less the other credits allowed. The empowerment zone employment credit (Section B) is limited to net income tax less the greater of line 13 or 75% of the tentative minimum tax, less line 17; Section C subtracts it too.",
     "inputs": {
       "gbc_mfs_spouse_has_credit": {
         "type": "bool",
@@ -2802,9 +2875,35 @@
         ]
       },
       {
+        "name": "gbc_line21",
+        "expr": "max(0, max(0, gbc_line11 - max(gbc_line13, round_cents(amt_line9 * 0.75))) - gbc_line17)",
+        "line": "Lines 18-21: line 11 less the greater of line 13 or 75% of the tentative minimum tax (line 14), less line 17",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026"
+        ]
+      },
+      {
+        "name": "gbc_line26",
+        "expr": "0 if gbc_line25 <= 0 else min(gbc_line21, gbc_line25)",
+        "line": "Line 26: the empowerment zone employment credit allowed",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026"
+        ]
+      },
+      {
         "name": "gbc_line37",
-        "expr": "0 if gbc_line36 <= 0 else min(gbc_line36, max(0, max(0, gbc_line11 - gbc_line13) - gbc_line17))",
-        "line": "Lines 27-29 and 37 (no empowerment zone credit, line 26 = 0)",
+        "expr": "0 if gbc_line36 <= 0 else min(gbc_line36, max(0, max(0, gbc_line11 - gbc_line13) - (gbc_line17 + gbc_line26)))",
+        "line": "Lines 27-29 and 37: line 11 less line 13, less lines 17 and 26",
         "authority": [
           "f3800-2024",
           "f3800-2025",
@@ -2817,8 +2916,21 @@
       },
       {
         "name": "general_business_credit",
-        "expr": "0 if not gbc_needed else (gbc_line17 + gbc_line37 if gbc_supported else 0)",
+        "expr": "0 if not gbc_needed else (gbc_line17 + gbc_line26 + gbc_line37 if gbc_supported else 0)",
         "line": "Line 38: Schedule 3 line 6a",
+        "authority": [
+          "f3800-2024",
+          "f3800-2025",
+          "f3800-2026",
+          "i3800-2024",
+          "i3800-2025",
+          "i3800-2026"
+        ]
+      },
+      {
+        "name": "gbc_ez_unused",
+        "expr": "0 if not gbc_needed else max(0, gbc_line25 - gbc_line26)",
+        "line": "The empowerment zone employment credit not allowed (lines 25 less 26), carried back or forward under section 39",
         "authority": [
           "f3800-2024",
           "f3800-2025",
@@ -2832,7 +2944,9 @@
     "outputs": [
       "general_business_credit",
       "gbc_line17",
-      "gbc_line37"
+      "gbc_line37",
+      "gbc_line26",
+      "gbc_ez_unused"
     ]
   },
   {

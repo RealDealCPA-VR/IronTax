@@ -1,0 +1,257 @@
+Instructions for Form 8844                                       Department of the Treasury
+                                                                 Internal Revenue Service
+(Rev. December 2021)
+
+For use with Form 8844 (Rev. March 2020)
+
+Empowerment Zone Employment Credit
+
+Section references are to the Internal Revenue Code              • You are an estate or trust and the source credit can be
+unless otherwise noted.
+                                                                 allocated to beneficiaries. For more details, see the
+Future Developments                                              instructions for Form 1041, Schedule K-1, box 13, code K.
+
+For the latest information about developments related to         • You are a cooperative and the source credit can or
+Form 8844 and its instructions, such as legislation
+enacted after they were published, go to IRS.gov/                must be allocated to patrons. For more details, see the
+Form8844.                                                        instructions for Form 1120-C, Schedule J, line 5c.
+
+What's New                                                       Which Revision To Use
+
+Credit extension. The credit is extended to December             Use the March 2020 revision of Form 8844 for tax years
+31, 2025. The Taxpayer Certainty and Disaster Tax Relief         beginning in 2021 or later, until a later revision is issued.
+Act of 2020 permitted the empowerment zone                       Use this December 2021 revision of the instructions for
+designations to be extended through 2025. On May 26,             tax years beginning in 2021 or later, until a later revision is
+2021, all empowerment zone designations were extended            issued. Use prior revisions of the form and instructions for
+from December 31, 2020, to December 31, 2025, in                 earlier tax years. All revisions are available at IRS.gov/
+accordance with the automatic procedure in Rev. Proc.            Form8844.
+2021-18 for a state or local government in which an
+empowerment zone is located to extend the                        Empowerment Zones
+empowerment zone designation.
+                                                                 Urban areas. Parts of the following urban areas were
+Coronavirus-related employee retention credit. You               empowerment zones.
+may claim an employee retention credit on an
+employment tax return such as Form 941, Employer’s               • Pulaski County, AR
+QUARTERLY Federal Tax Return. Certain wages used to              • Tucson, AZ
+figure these employment credits can’t also be used to            • Fresno, CA
+figure a credit on Form 8844. For more information, see          • Los Angeles, CA (city and county)
+Wages, later.                                                    • Santa Ana, CA
+                                                                 • New Haven, CT
+Disaster-related employee retention credit. You may              • Jacksonville, FL
+claim a 2020 qualified disaster retention credit on a Form       • Miami/Dade County, FL
+5884-A, Employee Retention Credit for Employers                  • Chicago, IL
+Affected by Qualified Disasters. Certain wages used to           • Gary/Hammond/East Chicago, IN
+figure that disaster-related employee retention credit can’t     • Boston, MA
+also be used to figure a credit on Form 8844. See Wages,         • Baltimore, MD
+later.                                                           • Detroit, MI
+                                                                 • Minneapolis, MN
+General Instructions                                             • St. Louis, MO/East St. Louis, IL
+                                                                 • Cumberland County, NJ
+Purpose of Form                                                  • New York, NY
+                                                                 • Syracuse, NY
+Use Form 8844 (Rev. March 2020) to claim the                     • Yonkers, NY
+empowerment zone employment credit. For the tax year,            • Cincinnati, OH
+the credit is 20% of the employer's qualified zone wages         • Cleveland, OH
+(up to $15,000) paid or incurred during the calendar year        • Columbus, OH
+for services performed by an employee while the                  • Oklahoma City, OK
+employee is a qualified zone employee.                           • Philadelphia, PA/Camden, NJ
+                                                                 • Columbia/Sumter, SC
+   Partnerships and S corporations must file this form to        • Knoxville, TN
+claim the credit. All others are generally not required to       • El Paso, TX
+complete or file this form if their only source for this credit  • San Antonio, TX
+is a partnership, S corporation, estate, trust, or               • Norfolk/Portsmouth, VA
+cooperative. Instead, they can report this credit directly on    • Huntington, WV/Ironton, OH
+Form 3800, General Business Credit. The following
+exceptions apply.                                                Note. The treatment of parts of Washington, DC as an
+                                                                 empowerment zone ended at the end of 2011.
+
+                                                                 Rural areas. Part of the following rural areas were
+                                                                 empowerment zones.
+
+Dec 08, 2021  Cat. No. 66393K
+• Desert Communities, CA (part of Riverside County)                  individual who owns, directly or indirectly, more than 50
+• Southwest Georgia United, GA (part of Crisp County                 percent in value of the outstanding stock of the
+                                                                     corporation, or, if the taxpayer is an entity other than a
+and all of Dooly County)                                             corporation, to any individual who owns, directly or
+                                                                     indirectly, more than 50 percent of the capital and profits
+• Southernmost Illinois Delta, IL (parts of Alexander and            interests in the entity (determined with the application of
+                                                                     section 267(c))
+Johnson Counties and all of Pulaski County)
+                                                                     • If the taxpayer is an estate or trust, is a grantor,
+• Kentucky Highlands, KY (part of Wayne County and all
+                                                                     beneficiary, or fiduciary of the estate or trust, or is an
+of Clinton and Jackson Counties)                                     individual who bears any of the relationships described in
+                                                                     subparagraphs (A) through (G) of section 152(d)(2) to a
+• Aroostook County, ME (part of Aroostook County)                    grantor, beneficiary, or fiduciary of the estate or trust or
+• Mid-Delta, MS (parts of Bolivar, Holmes, Humphreys,
+                                                                     • Is a dependent (described in section 152(d)(2)(H)) of
+Leflore, Sunflower, and Washington Counties)
+                                                                     the taxpayer, or, if the taxpayer is a corporation, of an
+• Griggs-Steele, ND (part of Griggs County and all of                individual described in subparagraph (A), or, if the
+                                                                     taxpayer is an estate or trust, of a grantor, beneficiary, or
+Steele County)                                                       fiduciary of the estate or trust.
+
+• Oglala Sioux Tribe, SD (parts of Jackson and Bennett               Early termination of employee. Generally, an individual
+                                                                     is not a qualified zone employee unless employed for at
+Counties and all of Shannon County)                                  least 90 days. The 90-day requirement does not apply in
+                                                                     the following situations.
+• Middle Rio Grande FUTURO Communities, TX (parts of
+                                                                     • The employee is terminated because of misconduct as
+Dimmit, Maverick, Uvalde, and Zavala Counties)
+                                                                     determined under the applicable state unemployment
+• Rio Grande Valley, TX (parts of Cameron, Hidalgo,                  compensation law.
+
+Starr, and Willacy Counties)                                         • The employee becomes disabled before the 90th day.
+
+Qualified zone employee. A qualified zone employee is                However, if the disability ends before the 90th day, the
+any employee (full-time or part-time) of the employer who:           employer must offer to reemploy the former employee.
+
+• Performs substantially all of the services for that                   An employee is not treated as terminated if the
+                                                                     corporate employer is acquired by another corporation
+employer within an empowerment zone in the employer’s                under section 381(a) and the employee continues to be
+trade or business, and                                               employed by the acquiring corporation. Nor is a mere
+                                                                     change in the form of conducting the trade or business
+• Has his or her principal residence within that                     treated as a termination if the employee continues to be
+                                                                     employed in such trade or business and the taxpayer
+empowerment zone while performing those services.                    retains a substantial interest therein.
+
+   See Qualified Zone Employees below for a list of                  Wages
+persons who are not qualified employees.
+                                                                     Wages are defined in section 51(c) and are generally
+Qualified Zone Employees                                             wages (excluding tips) subject to the Federal
+                                                                     Unemployment Tax Act (FUTA), without regard to the
+Any person may be a qualified employee except the                    FUTA dollar limitation. The following are also treated as
+following.                                                           wages.
+
+• A 5 percent owner: If the employer is a corporation, any           • Amounts paid or incurred by the employer as
+
+person who owns (or is considered to own under section               educational assistance payments excludable from the
+318) more than 5% of the outstanding or voting stock of              employee’s gross income under section 127. However,
+the employer or, if not a corporate employer, more than              this does not apply if the employee has a relationship to
+5% of the capital or profits interest in the employer. See           the employer described in section 267(b) or 707(b)(1)
+section 416(i)(1)(B) for details.                                    (substituting “10%” for “50%” in those sections) or the
+                                                                     employer and employee are engaged in trades or
+• Any individual employed by the employer for less than              businesses under common control (within the meaning of
+                                                                     sections 52(a) and (b)).
+90 days. For exceptions, see Early termination of
+employee, later.                                                     • Amounts paid or incurred by the employer on behalf of
+
+• Any individual employed by the employer at any private             an employee under age 19 for a youth training program
+                                                                     operated by that employer in conjunction with local
+or commercial golf course, country club, massage parlor,             education officials.
+hot tub facility, suntan facility, racetrack or other facility
+used for gambling, or any store the principal business of               Qualified empowerment zone wages do not include:
+which is the sale of alcoholic beverages for consumption
+off premises.                                                        • Wages paid after June 30, 2021, and before January 1,
+
+• Any individual employed by the employer in a trade or              2022, and used to figure the credit for employer
+                                                                     differential wage payments can't also be used to figure a
+business of which the principal activity is farming (see             coronavirus-related employee retention credit.
+Note below), but only if at the close of the tax year the
+sum of the following amounts exceeds $500,000.                       • Wages paid to or incurred for any employee after
+
+   1. The larger of the unadjusted bases or fair market              December 31, 2020, and before July 1, 2021, if you use
+value of the farm assets owned by the employer.
+
+   2. The value of the farm assets leased by the
+employer.
+
+Note. Certain farming activities are described in section
+2032A(e)(5)(A) or (B).
+
+   No wages shall be taken into account with respect to
+an individual who
+
+• Bears any of the relationships described in
+
+subparagraphs (A) through (G) of section 152(d)(2) to the
+taxpayer, or, if the taxpayer is a corporation, to an
+
+                                                                -2-  Instructions for Form 8844 ( December 2021)
+the same wages to claim the employee retention credit on             • Schedule K-1 (Form 1065), Partner’s Share of Income,
+an employment tax return such as Form 941, Employer’s
+QUARTERLY Federal Tax Return; and                                    Deductions, Credits, etc., box 15 (code L);
+
+• Wages paid to or incurred for any employee generally               • Schedule K-1 (Form 1120-S), Shareholder’s Share of
+
+after December 27, 2019, and before April 17, 2021, if you           Income, Deductions, Credits, etc., box 13 (code L);
+use the same wages to claim the 2020 qualified disaster
+employee retention credit on Form 5884-A, Employee                   • Schedule K-1 (Form 1041), Beneficiary’s Share of
+Retention Credit for Employers Affected by Qualified
+Disasters.                                                           Income, Deductions, Credits, etc., box 13 (code K); and
+
+   Information about any future disaster credits that affect         • Form 1099-PATR, Taxable Distributions Received
+qualified wages may be posted under “Recent
+Developments” at IRS.gov/Form8844.                                   From Cooperatives, box 12, or other notice of credit
+                                                                     allocation.
+Specific Instructions
+                                                                        Partnerships and S corporations must report the above
+Line 1—Qualified Zone Wages                                          credits on line 3. Also, estates and trusts that can allocate
+                                                                     the above credits to beneficiaries and cooperatives that
+Enter the total qualified zone wages paid or incurred                can allocate the above credits to patrons must report
+during the calendar year. The credit must be figured using           these credits on line 3. All other filers figuring a separate
+only the wages that you paid or incurred in the calendar             credit on earlier lines must report the above credits on
+year that ended with or within your tax year. For example,           line 3. All others not using earlier lines to figure a separate
+if your tax year began on April 1, 2020, and ended on                credit can report the above credits directly on Form 3800,
+March 31, 2021, you must figure wages based on the                   Part III, line 3.
+calendar year that began on January 1, 2021, and ended
+on December 31, 2021. Wages paid after the end of the                Line 5
+calendar year may be used only to figure the credit
+claimed on the following year’s tax return.                          Cooperatives. A cooperative described in section
+                                                                     1381(a) must allocate to its patrons the credit in excess of
+   Qualified zone wages are qualified wages paid or                  its tax liability limit. Therefore, to figure the unused amount
+incurred by an employer for services performed by an                 of the credit allocated to patrons, the cooperative must
+employee while the employee is a qualified zone                      first figure its tax liability. While any excess is allocated to
+employee (defined earlier). The maximum wages that may               patrons, any credit recapture applies as if the cooperative
+be taken into account for each employee is limited to                had claimed the entire credit.
+$15,000. The $15,000 amount for any employee is
+reduced by the amount of wages paid or incurred during                  If the cooperative is subject to the passive activity rules,
+the calendar year on behalf of that employee that are used           include on line 3 any empowerment zone and renewal
+in figuring the work opportunity credit (Form 5884).                 community employment credits from passive activities
+                                                                     disallowed for prior years and carried forward to this year.
+Line 2
+                                                                        Complete Form 8810, Corporate Passive Activity Loss
+In general, you must reduce your deduction for salaries              and Credit Limitations, to determine the allowed credit that
+and wages and certain educational and training costs by              must be allocated between the cooperative and the
+the line 2 credit amount. You must make this reduction               patrons. For details, see the Instructions for Form 8810.
+even if you cannot take the full credit this year because of
+the tax liability limit. If you capitalized any costs on which       Estates and trusts. Allocate the empowerment zone
+you figured the credit, reduce the amount capitalized by             employment credit on line 4 between the estate or trust
+the amount of the credit attributable to these costs.                and the beneficiaries in the same proportion as income
+                                                                     was allocated and enter the beneficiaries' share on line 5.
+   Members of a controlled group of corporations and                 If the estate or trust is subject to the passive activity rules,
+businesses under common control are treated as a single              include on line 3 any empowerment zone and renewal
+employer in determining the credit. The members share                community employment credits from passive activities
+the credit in the same proportion that they paid or incurred         disallowed for prior years and carried forward to this year.
+qualifying zone wages.                                               Complete Form 8582-CR, Passive Activity Credit
+                                                                     Limitations, to determine the allowed credit that must be
+Line 3                                                               allocated between the estate or trust and the
+                                                                     beneficiaries. For details, see the Instructions for Form
+Enter total empowerment zone employment credits from:                8582-CR.
+
+Paperwork Reduction Act Notice. We ask for the information on this form to carry out the Internal Revenue laws of the
+United States. You are required to give us the information. We need it to ensure that you are complying with these laws
+and to allow us to figure and collect the right amount of tax.
+
+   You are not required to provide the information requested on a form that is subject to the Paperwork Reduction Act
+unless the form displays a valid OMB control number. Books or records relating to a form or its instructions must be
+retained as long as their contents may become material in the administration of any Internal Revenue law. Generally, tax
+returns and return information are confidential, as required by section 6103.
+
+Instructions for Form 8844 ( December 2021)                     -3-
+   The time needed to complete and file this form will vary depending on individual circumstances. The estimated burden
+for individual and business taxpayers filing this form is approved under OMB control number 1545-0074 and 1545-0123
+and is included in the estimates shown in the instructions for their individual and business income tax return. The
+estimated burden for all other taxpayers who file this form is shown below.
+
+h
+
+Recordkeeping . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   4 hr., 4 min.
+Learning about the law or the form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         2 hr., 22 min.
+Preparing and sending the form to the IRS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .            2 hr., 33 min.
+
+   If you have comments concerning the accuracy of these time estimates or suggestions for making this form simpler,
+we would be happy to hear from you. See the instructions for the tax return with which this form is filed.
+
+   -4-  Instructions for Form 8844 ( December 2021)
+

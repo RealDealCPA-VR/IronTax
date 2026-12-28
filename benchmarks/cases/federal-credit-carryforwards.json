@@ -428,6 +428,32 @@
         "kind": "worked",
         "derivation": "Form 8801 (2025) Part I from the 2024 return: line 4 = 185,400 + 14,600 = 200,000; line 10 = 200,000 - 85,700 (2024 single exemption, no phase-out) = 114,300. Instructions for Form 8801 (2025), Foreign Earned Income Tax Worksheet: line 2c = 150,000 (2024 Form 2555 lines 45 and 50); line 3 = 264,300, over 232,600, so line 4 = 264,300 x 28% - 4,652 = 69,352; line 5 = 150,000 x 26% = 39,000; line 6 = 30,352 = Form 8801 line 11. Line 15 = 30,352 - 0 - 30,000 (2024 Form 6251 line 10) = 352. Line 21 = 31,813 - 352 = 31,461. 2025: taxable income 200,000 - 15,750 = 184,250, regular tax by the 2025 single rate schedule: 10% x 11,925 = 1,192.50 + 12% x 36,550 = 4,386 + 22% x 54,875 = 12,072.50 + 24% x 80,900 = 19,416, total 37,067; tentative minimum tax (200,000 - 88,100) x 26% = 29,094; line 25 = 37,067 - 29,094 = 7,973; line 26 = 7,973 allowed; line 27 carryforward = 31,461 - 7,973 = 23,488."
       }
+    },
+    {
+      "id": "empowerment-zone-employment-credit-section-b-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 200000,
+        "gbc_current_nonpassive": 5000,
+        "ez_wages": 75000,
+        "gbc_empowerment_zone": 1000,
+        "gbc_ez_passive_allowed": 500,
+        "gbc_specified_current": 6000
+      },
+      "expect": {
+        "values": {
+          "gbc_line26": 10246.5,
+          "gbc_ez_unused": 6253.5,
+          "general_business_credit": 21246.5,
+          "total_tax": 15820.5
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 single, wages 200,000: Form 3800 line 11 = 12 = regular tax 37,067; line 13 = 25% x (37,067 - 25,000) = 3,016.75; line 14 = Form 6251 line 9 = (200,000 - 88,100) x 26% = 29,094; line 16 = 7,973, line 17 = 5,000 (line 6). Form 8844 (Rev. March 2020): line 2 = 20% x 75,000 = 15,000 = line 4. Form 3800 Section B: line 18 = 75% x 29,094 = 21,820.50; line 19 = 21,820.50 (more than 3,016.75); line 20 = 37,067 - 21,820.50 = 15,246.50; line 21 = 15,246.50 - 5,000 = 10,246.50; line 22 = 15,000 + 1,000 carryforward = 16,000; line 24 = 500; line 25 = 16,500; line 26 = 10,246.50 (6,253.50 not allowed). Section C: line 27 = 37,067 - 3,016.75 = 34,050.25; line 28 = 5,000 + 10,246.50 = 15,246.50; line 29 = 18,803.75; line 36 = 6,000, line 37 = 6,000. Line 38 = 5,000 + 10,246.50 + 6,000 = 21,246.50. Total tax = 37,067 - 21,246.50 = 15,820.50 (no AMT: 29,094 is less than the regular tax before credits)."
+      }
     }
   ]
 }

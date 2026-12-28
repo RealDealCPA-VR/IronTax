@@ -885,6 +885,16 @@ Global acceptance rules (apply to every task):
   This feeds line 9 (Forms 8801 and 3800). Rules fed.ind.form_6251 1.12.0 and fed.ind.form_1116 1.6.1. Still refused
   by name: the AMTFTC without the election (AMT Part I amounts), with a high-tax kickout group (tested at the AMT
   rate) or with a stated credit.
+  Part 8 done 2026-12-28: Form 3800 Section B and Form 8844 (Rev. March 2020, instructions Rev. December 2021).
+  Form 8844 is 20% of qualified zone wages plus pass-through credits, taken for 2024 and 2025. 2026 wages are refused
+  by name, because the designations ran through December 31, 2025; the 2026 Form 3800 instructions take only the
+  carryforward. The Form 3800 lines:
+  - line 22: the credit plus its carryforward;
+  - line 24: the passive credit allowed;
+  - lines 18-21: the limit, line 11 less the greater of line 13 or 75% of the tentative minimum tax, less line 17;
+  - line 26: the credit allowed, which Section C (lines 27-29) also subtracts;
+  - the unused amount is reported.
+  Rules fed.ind.form_3800_part1 and fed.ind.form_3800 1.1.0.
 - [ ] 13.19 What 13.7 guards: partnership special allocations and section 704(c), changes in partners' or
   shareholders' interests during the year (section 706(d); the S corporation per-day allocation), Schedule K items
   other than Form 1065 lines 1-10, 14a and 18-19 and Form 1120-S lines 1-9 and 16a-16d, worksheet line 1b rentals,
@@ -1430,6 +1440,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (empowerment zone employment credit, 13.27 part 8):** Form 8844 and Form 3800 Section B.
+  Gate: 1,729 tests pass; bench 478/478 (99 source-proven, 379 hand-worked); 186 rules, 976 authorities, 555 snapshots.
 - **2026-12-28 (AMT foreign tax credit, 13.27 part 7):** the AMT Form 1116 under the simplified limitation election.
   Gate: 1,727 tests pass; bench 477/477 (99 source-proven, 378 hand-worked); 186 rules, 974 authorities, 553 snapshots.
 - **2026-12-28 (Form 1116 loss account recapture, 13.25 part 5):** overall foreign, separate limitation and overall domestic loss accounts.

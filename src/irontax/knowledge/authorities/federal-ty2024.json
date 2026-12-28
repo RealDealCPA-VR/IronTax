@@ -5446,7 +5446,12 @@
       "29 Subtract line 28 from line 27. If zero or less, enter -0-",
       "36 Add lines 30, 33, 34, and 35",
       "37 Enter the smaller of line 29 or line 36. This is the amount allowed for specified credits",
-      "38 Credit allowed for the current year. Add lines 28 and 37."
+      "38 Credit allowed for the current year. Add lines 28 and 37.",
+      "18 Multiply line 14 by 75% (0.75). See instructions",
+      "19 Enter the greater of line 13 or line 18",
+      "20 Subtract line 19 from line 11. If zero or less, enter -0-",
+      "21 Subtract line 17 from line 20. If zero or less, enter -0-",
+      "26 Empowerment zone and renewal community employment credit allowed. Enter the smaller of line 21 or line 25"
     ],
     "verification": "verified"
   },
@@ -5464,7 +5469,9 @@
       "the order in which the credits are used in any tax year is: • Carryforwards to that year, the earliest ones first; • The general business credit earned in that year; and • The carryback to that year.",
       "In general, unused general business credits may be carried back 1 year and carried forward 20 years.",
       "Individuals. Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 19; and Schedule 3 (Form 1040), lines 2 through 4, 5a, 5b, and line 7. Don't include any general business credit claimed on Form 3800, any prior year minimum tax, or any credit claimed on Form 8912",
-      "See section 38(c)(6) for special rules that apply to married couples filing separate returns"
+      "See section 38(c)(6) for special rules that apply to married couples filing separate returns",
+      "Line 22 Combine the amounts from Part III, line 3, column (e), with the sum of the non-passive activity credit amounts in Part IV, line 3, column (f). The carryforward and carryback for Form 8844 will flow to this line.",
+      "Line 24 Enter the applicable passive activity credit amount for the empowerment zone and renewal community employment credit allowed from Form 8582-CR or Form 8810."
     ],
     "verification": "verified"
   },
@@ -7436,5 +7443,50 @@
       "$150,689.50, plus 37% of the excess over $500,000."
     ],
     "notes": "The top bracket of each section 1(j)(2) table is 37%; P.L. 119-21 section 70101 (record pl-119-21-70101) removes the 2025 end date from 2026."
+  },
+  {
+    "id": "f8844",
+    "citation": "Form 8844 (Rev. March 2020)",
+    "title": "Form 8844, Empowerment Zone Employment Credit: lines 1-4",
+    "type": "form",
+    "source_id": "irs-f8844-2020-03",
+    "locator": "Lines 1-4",
+    "verification": "verified",
+    "excerpts": [
+      "1 Enter the total qualified empowerment zone wages paid or incurred during the current year (see instructions)",
+      "2 Multiply line 1 by 20% (0.20). See instructions for the adjustment you must make to the deduction for salaries and wages",
+      "3 Empowerment zone employment credit from partnerships, S corporations, cooperatives, estates, and trusts",
+      "4 Add lines 2 and 3. Cooperatives, estates, and trusts, go to line 5. Partnerships and S corporations, stop here and report this amount on Schedule K. All others, stop here and report this amount on Form 3800, Part III, line 3"
+    ],
+    "notes": "The March 2020 revision is the current Form 8844 (tax years beginning in 2021 or later until a later revision is issued)."
+  },
+  {
+    "id": "i8844",
+    "citation": "Instructions for Form 8844 (Rev. December 2021)",
+    "title": "Instructions for Form 8844: the credit through December 31, 2025, the 20% rate and the $15,000 wage limit",
+    "type": "form_instructions",
+    "source_id": "irs-i8844-2021-12",
+    "locator": "What's New; Purpose of Form; Line 1; Line 2",
+    "verification": "verified",
+    "excerpts": [
+      "Credit extension. The credit is extended to December",
+      "31, 2025. The Taxpayer Certainty and Disaster Tax Relief",
+      "Act of 2020 permitted the empowerment zone",
+      "designations to be extended through 2025.",
+      "For the tax year,",
+      "the credit is 20% of the",
+      "qualified zone wages",
+      "(up to $15,000) paid or incurred during the calendar year",
+      "for services performed by an employee while the",
+      "employee is a qualified zone employee.",
+      "The maximum wages that may",
+      "be taken into account for each employee is limited to",
+      "$15,000. The $15,000 amount for any employee is reduced by the amount of wages paid or incurred during",
+      "the calendar year on behalf of that employee that are used in",
+      "figuring the work opportunity credit (Form 5884).",
+      "In general, you must reduce your deduction for salaries and",
+      "wages and certain educational and training costs by",
+      "the line 2 credit amount."
+    ]
   }
 ]

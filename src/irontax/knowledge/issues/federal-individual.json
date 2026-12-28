@@ -1003,10 +1003,15 @@
         "gbc_specified_carryforward_2yr > 0",
         "gbc_specified_carryforward_1yr > 0",
         "gbc_empowerment_zone > 0",
+        "ez_wages > 0",
+        "ez_passthrough > 0",
+        "gbc_ez_passive_allowed > 0",
         "gbc_elective_payment_or_transfer"
       ],
       "targets": [
         "general_business_credit",
+        "gbc_line26",
+        "gbc_ez_unused",
         "gbc_carryforward_next_year",
         "gbc_specified_carryforward_next_year",
         "gbc_carryforward_expired",

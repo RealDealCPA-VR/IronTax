@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-477%2F477-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-478%2F478-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -33,10 +33,10 @@ can't do something, it says so. It does not guess.
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
 | California Tax Table values reproduced exactly | **6,006 / 6,006** (1,001 rows × 3 columns × 2024, 2025) |
-| Benchmark cases (expected values from outside the engine) | **477 / 477**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **974 / 974**, 0 unverified |
-| Official source snapshots, hash-checked | **553** |
-| Tests | **1,727** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Benchmark cases (expected values from outside the engine) | **478 / 478**, false certification **0.0** |
+| Authority excerpts verified against stored sources | **976 / 976**, 0 unverified |
+| Official source snapshots, hash-checked | **555** |
+| Tests | **1,729** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -211,8 +211,9 @@ All three years include:
   is used oldest first, up to the excess limitation. The 10-year-old remainder expires, and this year's unused
   foreign tax (less any carryback) joins next year's columns, which rollforward fills in.
 * **General business credit (Form 3800, 2024-2026):** the credit allowed after the tax liability limit (tentative
-  minimum tax or 25% of net regular tax over $25,000), with specified credits against the tentative minimum tax, taken
-  before the prior year minimum tax credit; carryforwards are used earliest first over 20 years, and rollforward
+  minimum tax or 25% of net regular tax over $25,000), with specified credits against the tentative minimum tax and the
+  empowerment zone employment credit (Form 8844, Section B) against 75% of it, taken before the prior year minimum tax
+  credit; carryforwards are used earliest first over 20 years, and rollforward
   carries them by year.
 * **Earned income credit:** eligibility steps, Worksheets A and B, the EIC Table method, and the Pub. 596 investment income worksheets (royalties, rentals, passive activities, Form 4797, Form 8814).
 * **Bottom line:** total tax, refund or balance due.

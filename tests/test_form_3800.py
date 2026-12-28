@@ -63,9 +63,32 @@ def test_carryback_reduces_the_carryforward(kb):
 
 
 @pytest.mark.parametrize("facts, message", [
-    ({"gbc_empowerment_zone": 1000}, "empowerment zone"),
     ({"gbc_current_nonpassive": 1000, "gbc_elective_payment_or_transfer": True}, "Elective payment"),
 ])
 def test_cases_not_figured_are_refused_by_name(kb, facts, message):
     wp = resolve(case(**facts), kb)
     assert message in str(wp.calculation["abstained"].get("general_business_credit"))
+
+
+# Form 3800 Section B: line 18 = 75% x 29,094 = 21,820.50 (more than line 13), line 20 = 37,067 - 21,820.50 = 15,246.50.
+def test_empowerment_zone_credit_offsets_part_of_the_tentative_minimum_tax(kb):
+    # Form 8844: 20% x 30,000 = 6,000. Line 17 = 5,000; line 21 = 15,246.50 - 5,000 = 10,246.50, so all 6,000 is allowed.
+    wp = resolve(case(gbc_current_nonpassive=5000, ez_wages=30000), kb)
+    assert values(wp, "gbc_line26", "general_business_credit", "gbc_ez_unused", "total_tax") == (
+        6000, 11000, 0, 26067)
+
+
+def test_empowerment_zone_credit_limit_and_the_specified_credit_after_it(kb):
+    # 20% x 75,000 = 15,000 plus 1,000 carried forward and 500 passive allowed = 16,500 on line 25; line 26 = 10,246.50.
+    # Section C: line 29 = 37,067 - 3,016.75 - (5,000 + 10,246.50) = 18,803.75, so the 6,000 specified credit is allowed.
+    wp = resolve(case(gbc_current_nonpassive=5000, ez_wages=75000, gbc_empowerment_zone=1000, gbc_ez_passive_allowed=500,
+                      gbc_specified_current=6000), kb)
+    assert values(wp, "gbc_line26", "gbc_ez_unused", "general_business_credit") == (
+        10246.50, 6253.50, 21246.50)
+
+
+def test_empowerment_zone_wages_for_2026_are_refused_but_the_carryforward_is_taken(kb):
+    wp = resolve({"tax_year": 2026, "facts": {"filing_status": "single", "wages": 200000, "ez_wages": 10000}}, kb)
+    assert "December 31, 2025" in str(wp.calculation["abstained"].get("general_business_credit"))
+    wp = resolve({"tax_year": 2026, "facts": {"filing_status": "single", "wages": 200000, "gbc_empowerment_zone": 1000}}, kb)
+    assert values(wp, "gbc_line26", "general_business_credit") == (1000, 1000)

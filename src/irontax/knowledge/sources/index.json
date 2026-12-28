@@ -6724,5 +6724,29 @@
   "text_sha256": "ca7f93122efca2148d5d5088bb256e9a05192798d93a02feda3daa340ed9e868",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "irs-f8844-2020-03",
+  "title": "Form 8844, Empowerment Zone Employment Credit (Rev. March 2020)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f8844.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "f0752ca5976c40cd55306696d1faffc27cb5211154388ca8f38db5f1b10ddc91",
+  "original_bytes": 47855,
+  "file": "irs-f8844-2020-03.txt",
+  "text_sha256": "a093e75f4c59c8b62f47d21d7f85275f2a994185c54518293bfd59d3ce9c5a21",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i8844-2021-12",
+  "title": "Instructions for Form 8844 (Rev. December 2021)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i8844.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "49bbbaa4fda86f0baae0be1ddd93dca958b0c92e0c89feb5e07d73ee42a8d730",
+  "original_bytes": 128665,
+  "file": "irs-i8844-2021-12.txt",
+  "text_sha256": "7359d56ae4d3d2a7e106e21f3d68749305bc0386684045812afed840b45a2d31",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
  }
 ]
