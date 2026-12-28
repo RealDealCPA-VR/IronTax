@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.excise.form_720",
-    "version": "1.9.0",
+    "version": "1.10.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Form 720 quarterly federal excise tax return: common abstracts and Part III",
@@ -30,7 +30,7 @@
       "Form 720 Part II (IRS Nos. 41, 42, 114, 133, 140)",
       "Form 720 Part III lines 3-11"
     ],
-    "notes": "A tax year's Form 720 is the revision in use for that year's returns (2024: Rev. September 2024; 2025: Rev. December 2025; 2026: Rev. June 2026). The abstracts figured are the common ones whose tax is a stated rate times a base, the air transportation taxes (IRS No. 26: 7.5% plus the calendar year's domestic segment tax; No. 27: the calendar year's international and Alaska or Hawaii rates; No. 28: 6.25%) fishing rods and poles (No. 110: 10%, at most $10 an article), the other fuels printed with a rate (Nos. 104, 105, 107, 119, 35, 69, 77, 111, 13, 14, 112, 118 and 120-124, with LPG and CNG in gasoline gallon equivalents and LNG in diesel gallon equivalents; No. 79, other fuels, at the rate in its table for each fuel), obligations not in registered form (No. 31), foreign insurance premiums (No. 30), coal (Nos. 36-39), taxable tires by the pounds of load capacity over 3,500 (Nos. 108, 109, 113), vaccines (No. 97), remittance transfers (No. 155, after 2025), bows (No. 44), arrow shafts (No. 106) and inland waterways fuel (Nos. 64 and 125); every other abstract is entered as its tax on ex_other_part1 or ex_other_part2. IRS Nos. 53, 18, 16 and 21 are Form 6627 lines 5-8 (fed.excise.form_6627_petroleum) and IRS Nos. 54, 98, 19 and 20 are Form 6627 Parts II and IV-VI, figured from the case's chemicals, odcs, odc_products and odc_floor_stocks (irontax.form6627) or stated. IRS No. 40 is Form 6197 line 13, figured from the case's automobiles (fed.excise.gas_guzzler) or stated. Schedule A (the semimonthly liability), Schedule C claims, Schedule T and Form 6627 Part III (imported chemical substances) are not figured: their amounts are stated (TODO 13.29). IRS No. 150 is Form 7208 line 11 (fed.excise.form_7208). IRS No. 51 is second generation biofuel at $1.01 a gallon and IRS No. 117 biodiesel, agri-biodiesel and renewable diesel at $1.00 a gallon plus $.10 for agri-biodiesel that had the small agri-biodiesel producer credit (2024-2025; for 2026 the instructions give only the rate used to figure the credit, so it is refused). IRS No. 142 (section 5000D) is the tax T with T / (T + price) equal to the applicable percentage, so T = price x p / (1 - p), by the day of the noncompliance period on which the sale was made; which sales are subject to the tax is a fact the case gives.",
+    "notes": "A tax year's Form 720 is the revision in use for that year's returns (2024: Rev. September 2024; 2025: Rev. December 2025; 2026: Rev. June 2026). The abstracts figured are the common ones whose tax is a stated rate times a base, the air transportation taxes (IRS No. 26: 7.5% plus the calendar year's domestic segment tax; No. 27: the calendar year's international and Alaska or Hawaii rates; No. 28: 6.25%) fishing rods and poles (No. 110: 10%, at most $10 an article), the other fuels printed with a rate (Nos. 104, 105, 107, 119, 35, 69, 77, 111, 13, 14, 112, 118 and 120-124, with LPG and CNG in gasoline gallon equivalents and LNG in diesel gallon equivalents; No. 79, other fuels, at the rate in its table for each fuel), obligations not in registered form (No. 31), foreign insurance premiums (No. 30), coal (Nos. 36-39), taxable tires by the pounds of load capacity over 3,500 (Nos. 108, 109, 113), vaccines (No. 97), remittance transfers (No. 155, after 2025), bows (No. 44), arrow shafts (No. 106) and inland waterways fuel (Nos. 64 and 125); every other abstract is entered as its tax on ex_other_part1 or ex_other_part2. IRS Nos. 53, 18, 16 and 21 are Form 6627 lines 5-8 (fed.excise.form_6627_petroleum) and IRS Nos. 54, 98, 19 and 20 are Form 6627 Parts II and IV-VI, figured from the case's chemicals, odcs, odc_products and odc_floor_stocks (irontax.form6627) or stated. IRS No. 40 is Form 6197 line 13, figured from the case's automobiles (fed.excise.gas_guzzler) or stated. Part III line 4 (Schedule C claims) is figured from the case's fuel_claims (irontax.excise_claims, fed.excise.schedule_c_claim) or stated, and is refused when Part I and Part II report no liability. Schedule A (the semimonthly liability), Schedule T and Form 6627 Part III (imported chemical substances) are not figured: their amounts are stated (TODO 13.29). IRS No. 150 is Form 7208 line 11 (fed.excise.form_7208). IRS No. 51 is second generation biofuel at $1.01 a gallon and IRS No. 117 biodiesel, agri-biodiesel and renewable diesel at $1.00 a gallon plus $.10 for agri-biodiesel that had the small agri-biodiesel producer credit (2024-2025; for 2026 the instructions give only the rate used to figure the credit, so it is refused). IRS No. 142 (section 5000D) is the tax T with T / (T + price) equal to the applicable percentage, so T = price x p / (1 - p), by the day of the noncompliance period on which the sale was made; which sales are subject to the tax is a fact the case gives.",
     "params": {
       "ex_rates": {
         "authority": [
@@ -723,7 +723,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No claims",
-        "description": "Part III line 4: claims (Schedule C, line 15)"
+        "description": "Part III line 4: claims (Schedule C); figured from the case's fuel_claims list when one is given"
       },
       "ex_deposits": {
         "type": "money",
@@ -1111,7 +1111,7 @@
       },
       {
         "name": "ex_line9",
-        "expr": "ex_claims + ex_line8",
+        "expr": "unsupported('Schedule C claims are made only on a Form 720 that reports a liability in Part I or II') if ex_claims > 0 and ex_line3 <= 0 else ex_claims + ex_line8",
         "line": "Part III line 9: lines 4 and 8",
         "authority": [
           "f720-2024",
@@ -1449,6 +1449,240 @@
     ],
     "outputs": [
       "gg_tax"
+    ]
+  },
+  {
+    "id": "fed.excise.schedule_c_claim",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "One Form 720 Schedule C claim at the rate printed for its line",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f720-2024-schc",
+      "f720-2025-schc",
+      "f720-2026-schc",
+      "i720-2024-schc",
+      "i720-2025-schc",
+      "i720-2026-schc"
+    ],
+    "forms": [
+      "Form 720 Schedule C lines 1-10"
+    ],
+    "notes": "Runs once for each entry of a Form 720 case's fuel_claims list (irontax.excise_claims): the gallons (gasoline or diesel gallon equivalents for lines 6a, 6c and 6g) times the claim rate printed on the line, or for line 6 with type of use 5 (certain intercity and local buses) the rate the instructions list. Lines whose rate the form marks with an asterisk, and lines 12-14, take their amount as stated.",
+    "params": {
+      "sc_rates": {
+        "authority": [
+          "f720-2024-schc",
+          "f720-2025-schc",
+          "f720-2026-schc"
+        ],
+        "by_year": {
+          "2024": {
+            "1a": 0.183,
+            "1b": 0.184,
+            "2d": 0.001,
+            "3a": 0.243,
+            "3b": 0.243,
+            "3c": 0.17,
+            "3d": 0.243,
+            "3e": 0.244,
+            "4a": 0.243,
+            "4b": 0.17,
+            "4c": 0.243,
+            "4d": 0.244,
+            "4e": 0.043,
+            "5a": 0.2,
+            "5c": 0.243,
+            "5e": 0.001,
+            "6a": 0.183,
+            "6b": 0.183,
+            "6c": 0.183,
+            "6d": 0.183,
+            "6e": 0.243,
+            "6f": 0.243,
+            "6g": 0.243,
+            "6h": 0.183,
+            "7a": 0.243,
+            "7b": 0.17,
+            "8a": 0.243,
+            "8b": 0.243,
+            "8c": 0.17,
+            "9a": 0.175,
+            "9b": 0.2,
+            "9d": 0.243,
+            "9f": 0.001,
+            "10a": 0.183,
+            "10b": 0.183
+          },
+          "2025": {
+            "1a": 0.183,
+            "1b": 0.184,
+            "2d": 0.001,
+            "3a": 0.243,
+            "3b": 0.243,
+            "3c": 0.17,
+            "3d": 0.243,
+            "3e": 0.244,
+            "4a": 0.243,
+            "4b": 0.17,
+            "4c": 0.243,
+            "4d": 0.244,
+            "4e": 0.043,
+            "5a": 0.2,
+            "5c": 0.243,
+            "5e": 0.001,
+            "6a": 0.183,
+            "6b": 0.183,
+            "6c": 0.183,
+            "6d": 0.183,
+            "6e": 0.243,
+            "6f": 0.243,
+            "6g": 0.243,
+            "6h": 0.183,
+            "7a": 0.243,
+            "7b": 0.17,
+            "8a": 0.243,
+            "8b": 0.243,
+            "8c": 0.17,
+            "9a": 0.175,
+            "9b": 0.2,
+            "9d": 0.243,
+            "9f": 0.001,
+            "10a": 0.183,
+            "10b": 0.183
+          },
+          "2026": {
+            "1a": 0.183,
+            "1b": 0.184,
+            "2d": 0.001,
+            "3a": 0.243,
+            "3b": 0.243,
+            "3c": 0.17,
+            "3d": 0.243,
+            "3e": 0.244,
+            "4a": 0.243,
+            "4b": 0.17,
+            "4c": 0.243,
+            "4d": 0.244,
+            "4e": 0.043,
+            "5a": 0.2,
+            "5c": 0.243,
+            "5e": 0.001,
+            "6a": 0.183,
+            "6b": 0.183,
+            "6c": 0.183,
+            "6d": 0.183,
+            "6e": 0.243,
+            "6f": 0.243,
+            "6g": 0.243,
+            "6h": 0.183,
+            "7a": 0.243,
+            "7b": 0.17,
+            "8a": 0.243,
+            "8b": 0.243,
+            "8c": 0.17,
+            "9a": 0.175,
+            "9b": 0.2,
+            "9d": 0.243,
+            "9f": 0.001,
+            "10a": 0.183,
+            "10b": 0.183
+          }
+        }
+      },
+      "sc_bus_rates": {
+        "authority": [
+          "i720-2024-schc",
+          "i720-2025-schc",
+          "i720-2026-schc"
+        ],
+        "by_year": {
+          "2024": {
+            "6a": 0.109,
+            "6b": 0.11,
+            "6c": 0.109,
+            "6d": 0.11,
+            "6e": 0.17,
+            "6f": 0.17,
+            "6g": 0.169,
+            "6h": 0.11
+          },
+          "2025": {
+            "6a": 0.109,
+            "6b": 0.11,
+            "6c": 0.109,
+            "6d": 0.11,
+            "6e": 0.17,
+            "6f": 0.17,
+            "6g": 0.169,
+            "6h": 0.11
+          },
+          "2026": {
+            "6a": 0.109,
+            "6b": 0.11,
+            "6c": 0.109,
+            "6d": 0.11,
+            "6e": 0.17,
+            "6f": 0.17,
+            "6g": 0.169,
+            "6h": 0.11
+          }
+        }
+      }
+    },
+    "inputs": {
+      "sc_line": {
+        "type": "enum",
+        "values": ["1a", "1b", "2d", "3a", "3b", "3c", "3d", "3e", "4a", "4b", "4c", "4d", "4e", "5a", "5c", "5e", "6a", "6b", "6c", "6d", "6e", "6f", "6g", "6h", "7a", "7b", "8a", "8b", "8c", "9a", "9b", "9d", "9f", "10a", "10b"],
+        "description": "The Schedule C line of the claim (for example 3a)"
+      },
+      "sc_gallons": {
+        "type": "number",
+        "description": "Gallons claimed (gasoline gallon equivalents for lines 6a and 6c, diesel gallon equivalents for line 6g)"
+      },
+      "sc_bus": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Not type of use 5",
+        "description": "Line 6 only: the alternative fuel was used in certain intercity and local buses (type of use 5)"
+      }
+    },
+    "steps": [
+      {
+        "name": "sc_rate",
+        "expr": "sc_bus_rates[sc_line] if sc_bus else sc_rates[sc_line]",
+        "line": "Schedule C rate column: the rate printed on the line (line 6 with type of use 5: the instructions' type of use 5 rate)",
+        "authority": [
+          "f720-2024-schc",
+          "f720-2025-schc",
+          "f720-2026-schc",
+          "i720-2024-schc",
+          "i720-2025-schc",
+          "i720-2026-schc"
+        ]
+      },
+      {
+        "name": "sc_amount",
+        "expr": "round_cents(sc_gallons * sc_rate)",
+        "line": "Schedule C amount of claim: the gallons times the rate",
+        "authority": [
+          "f720-2024-schc",
+          "f720-2025-schc",
+          "f720-2026-schc",
+          "i720-2024-schc",
+          "i720-2025-schc",
+          "i720-2026-schc"
+        ]
+      }
+    ],
+    "outputs": [
+      "sc_rate",
+      "sc_amount"
     ]
   }
 ]

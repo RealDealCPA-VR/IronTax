@@ -259,3 +259,55 @@ def test_form_720_designated_drug_tax_rounds_to_cents():
     # 100 x 0.65 / 0.35 = 185.714... -> 185.71
     wp = excise(year=2026, ex_drug_price_first_90=100)
     assert value(wp, "ex_tax_142") == Decimal("185.71") and value(wp, "ex_line2") == Decimal("185.71")
+
+
+# TODO 13.29: Form 720 Schedule C claims (Part III line 4) from fuel_claims, at the rates printed on the form.
+def claims(fuel_claims, year=2025, **facts):
+    return resolve({"tax_year": year, "return": "720", "facts": {"ex_gasoline_gallons": 100000, **facts},
+                    "fuel_claims": fuel_claims}, KB)
+
+
+def test_schedule_c_claims_at_the_printed_rates():
+    # 3a: 4,000 gallons x $.243 = 972; 3c (buses): 1,000 x $.17 = 170; 5a: 500 x $.200 = 100; 14a stated 120.
+    # Lines 1-6: 1,242 (at least 750). Part I: 100,000 gallons of gasoline x $.184 = 18,400.
+    wp = claims([{"line": "3a", "gallons": 4000, "type_of_use": 2}, {"line": "3c", "gallons": 1000},
+                 {"line": "5a", "gallons": 500}, {"line": "14a", "amount": 120, "description": "section 6416(b)(2)"}])
+    assert [r["amount"] for r in wp.form_720_claims] == [972, 170, 100, 120]
+    assert value(wp, "ex_line10") == 18400 - 1362
+    assert "Form 720 Schedule C" in wp.to_markdown()
+
+
+def test_schedule_c_line_6_type_of_use_5_follows_the_instructions_example():
+    # Instructions for Form 720, line 6: 10,000 gallons of LPG / 1.353 = 7,391 GGE x $.109 = $805.62.
+    wp = claims([{"line": "6a", "gallons": 7391, "type_of_use": 5}])
+    assert wp.form_720_claims[0]["amount"] == Decimal("805.62")
+    other = claims([{"line": "6a", "gallons": 7391, "type_of_use": 2}])
+    assert other.form_720_claims[0]["amount"] == round(Decimal("7391") * Decimal("0.183"), 2)
+
+
+def test_schedule_c_ultimate_vendor_minimums():
+    # 7a: 700 x $.243 = 170.10, with 8b 450 x $.243 = 109.35: 279.45, over the $200 for lines 7-9 and the $100 for 8-9.
+    wp = claims([{"line": "7a", "gallons": 700}, {"line": "8b", "gallons": 450}])
+    assert value(wp, "ex_line10") == Decimal("18400") - Decimal("279.45")
+
+
+@pytest.mark.parametrize("fuel_claims, facts, message", [
+    ([{"line": "3a", "gallons": 1000, "type_of_use": 2}], {}, "less than the \\$750"),
+    ([{"line": "7a", "gallons": 700}], {}, "less than the \\$200"),
+    ([{"line": "8a", "gallons": 300}], {}, "less than the \\$100"),
+    ([{"line": "3a", "gallons": 5000, "type_of_use": 5}], {}, "type_of_use"),
+    ([{"line": "3c", "gallons": 5000, "type_of_use": 5}], {}, "names its use"),
+    ([{"line": "2a", "gallons": 5000}], {}, "give the amount"),
+    ([{"line": "3a", "amount": 900, "type_of_use": 2}], {}, "give gallons"),
+    ([{"line": "12a", "amount": 900}], {}, "reserved after 2024"),
+    ([{"line": "3e", "gallons": 4000}, {"line": "3e", "gallons": 1}], {}, "once"),
+    ([{"line": "3e", "gallons": 4000}], {"ex_claims": 5}, "leave it out"),
+])
+def test_schedule_c_refusals(fuel_claims, facts, message):
+    with pytest.raises(ValueError, match=message):
+        claims(fuel_claims, **facts)
+
+
+def test_claims_need_a_liability():
+    wp = resolve({"tax_year": 2025, "return": "720", "fuel_claims": [{"line": "3e", "gallons": 4000}]}, KB)
+    assert "ex_line9" in wp.calculation["abstained"] or "ex_line10" in wp.calculation["abstained"]

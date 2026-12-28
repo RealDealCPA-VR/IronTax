@@ -68,6 +68,7 @@
         "ex_pcori_lives_earlier >= 0",
         "ex_pcori_lives_later >= 0",
         "ex_other_part2 >= 0",
+        "ex_claims >= 0",
         "ex_drug_price_first_90 >= 0",
         "ex_drug_price_days_91_180 >= 0",
         "ex_drug_price_days_181_270 >= 0",

@@ -893,6 +893,16 @@ Global acceptance rules (apply to every task):
   T, Form 6627 Part III, the mixed floor stocks case, Form 7208's special rules and Form 8849.
   Part 3 done 2026-12-27: IRS No. 142 under IRC 5000D(a) and (d): the tax T with T / (T + price) equal to 65%, 75%,
   85% or 95% by the day of the noncompliance period (price x p / (1 - p)); which sales are taxable is given.
+  Part 4 done 2026-12-28: Schedule C claims from a fuel_claims list (irontax.excise_claims, rule
+  fed.excise.schedule_c_claim): lines 1-10 at the claim rate printed on each line of the year's revision, line 6 with
+  type of use 5 at the instructions' bus rates (the instructions' $805.62 LPG example is a source-proven benchmark
+  case), type of use checked on the lines whose allowable uses the instructions list, and the minimum claims ($750
+  for lines 1-6 with 14b-14d, $200 for lines 7-9, $100 for lines 8-9, $200 for lines 10-11) refused by name when
+  not met. The lines whose rate the form marks to see the instructions (2a-2c, 4f, 5b, 5d, 9c, 9e, 11a, 11b, which
+  the instructions do not give) and line 14 (and the 2024 lines 12-13) take their amount as stated. Claims on a
+  return with no Part I or II liability are refused, and claims alone now start the Form 720 work (before, a
+  stated ex_claims with nothing else figured nothing). Still open: Schedules A and T, Form 6627 Part III, the mixed
+  floor stocks case, Form 7208's special rules, No. 117 for 2026 and Form 8849.
 - [ ] 13.30 What 13.15 still refuses by name: section 453A interest on section 1250 property (the 25% rate on
   unrecaptured gain) and for 2026 (waits on the December 2026 underpayment rate, 12.19); several section 197
   intangibles disposed of in one transaction and a loss on one while others from the same transaction are kept
@@ -1280,6 +1290,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Form 720 Schedule C claims, 13.29 part 4):** lines 1-10 at the printed rates with the minimum claims.
+  Gate: 1,643 tests pass; bench 462/462 (94 source-proven, 368 hand-worked); 173 rules, 928 authorities, 536 snapshots.
 - **2026-12-28 (International boycott reduction, 13.25 part 2):** Form 1116 line 34 by the Schedule A (Form 5713) factor.
   Gate: 1,629 tests pass; bench 461/461 (93 source-proven, 368 hand-worked); 172 rules, 922 authorities, 536 snapshots.
 - **2026-12-28 (GST tax on direct skips, 13.23 part 2):** Form 709 Schedule D Parts 1-3 for outright direct skips.

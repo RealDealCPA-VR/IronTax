@@ -67,6 +67,7 @@ class WorkProduct:
     form_8621: list = field(default_factory=list)
     form_8992: dict = field(default_factory=dict)
     form_2290: list = field(default_factory=list)
+    form_720_claims: list = field(default_factory=list)
     form_4684: dict = field(default_factory=dict)
 
     @property
@@ -98,6 +99,7 @@ class WorkProduct:
             **({"unrelated_trades": to_jsonable(self.unrelated_trades)} if self.unrelated_trades else {}),
             **({"form_8621": to_jsonable(self.form_8621)} if self.form_8621 else {}),
             **({"form_8992": to_jsonable(self.form_8992)} if self.form_8992 else {}),
+            **({"form_720_claims": to_jsonable(self.form_720_claims)} if self.form_720_claims else {}),
             **({"form_2290": to_jsonable(self.form_2290)} if self.form_2290 else {}),
             **({"form_4684": to_jsonable(self.form_4684)} if self.form_4684 else {}),
         }
@@ -144,6 +146,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         raise ValueError('vehicles are for a heavy highway vehicle use tax return: give the case "return": "2290"')
     if return_type != "720" and case.get("automobiles"):
         raise ValueError('automobiles are for the gas guzzler tax on a quarterly excise tax return: give the case "return": "720"')
+    if return_type != "720" and case.get("fuel_claims"):
+        raise ValueError('fuel_claims are Schedule C claims on a quarterly excise tax return: give the case "return": "720"')
     if return_type != "720" and any(case.get(k) for k in ("chemicals", "odcs", "odc_products", "odc_floor_stocks")):
         raise ValueError('chemicals and ODCs are for the environmental taxes on a quarterly excise tax return: give the case "return": "720"')
 
@@ -260,6 +264,12 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         chemicals = form6627.prepare(case, year, reg)
         for name, value in chemicals["facts"].items():
             facts[name] = Fact(value, "computed", "Form 6627 from the case's " + ", ".join(chemicals["rows"]))
+    fuel_claims = {}
+    if case.get("fuel_claims") is not None:
+        from . import excise_claims
+        fuel_claims = excise_claims.prepare(case, year, reg)
+        facts["ex_claims"] = Fact(fuel_claims["facts"]["ex_claims"], "computed",
+                                  f"Form 720 Schedule C from {len(fuel_claims['rows'])} claims")
     cfcs = {}
     if case.get("cfcs"):
         from . import cfc
@@ -313,7 +323,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                        + [a for e in result.exceptions_applied for a in e["authority"]]
                        + prepared.get("authorities", []) + gift_schedule.get("authorities", [])
                        + trades.get("authorities", []) + pfics.get("authorities", []) + cfcs.get("authorities", [])
-                       + vehicles.get("authorities", []) + autos.get("authorities", []) + chemicals.get("authorities", []) + casualties.get("authorities", [])
+                       + vehicles.get("authorities", []) + autos.get("authorities", []) + chemicals.get("authorities", []) + casualties.get("authorities", []) + fuel_claims.get("authorities", [])
                        + ([f"i8865-{year}"] if any(r.get("form") == "8865" for r in (partners or {}).get("rows", [])) else []))
     authorities = [kb.store.get(a).to_dict() for a in auth_ids if a in kb.store.authorities]
     stages.append({"stage": "authority", "detail": f"{len(authorities)} authorities, "
@@ -445,6 +455,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         form_8621=pfics.get("rows", []),
         form_8992={"cfcs": cfcs["rows"], **cfcs["form_8992"]} if cfcs else {},
         form_2290=vehicles.get("rows", []),
+        form_720_claims=fuel_claims.get("rows", []),
         form_4684={"events": casualties["rows"], **casualties["summary"], "schedule_d": casualties["schedule_d"],
                    **({"section_b": casualties["section_b"]} if casualties.get("section_b") else {})} if casualties else {})
 
@@ -1013,6 +1024,14 @@ def render_markdown(wp: WorkProduct) -> str:
                              f"{i['inclusion_ratio']} | {i['applicable_rate']} | {_fmt(i['tax'])} |")
             lines += ["", "Part 2: " + "; ".join(f"line {n} {_fmt(p2[f'line{n}'])}" for n in range(1, 9))
                       + f". Total GST tax {_fmt(d['tax'])} (Schedule A Part 4 line 10 and Part II line 16)."]
+    if wp.form_720_claims:
+        lines += ["", "## Form 720 Schedule C: claims (Part III line 4)", "",
+                  "| Line | Type of use | Gallons | Rate | Amount of claim |", "|---|---|---|---|---|"]
+        for r in wp.form_720_claims:
+            lines.append(f"| {r['line']}{' ' + r['description'] if r['description'] else ''} | "
+                         f"{'Bus (5)' if r['type_of_use'] == 5 and r['line'].startswith('6') else r['type_of_use'] or ''} | "
+                         f"{'' if r['stated'] else f'{r["gallons"]:,}'} | {'stated' if r['stated'] else r['rate']} | "
+                         f"{_fmt(r['amount'])} |")
     if wp.schedule_c_line3:
         lines += ["", "## Schedule C line 3: debt-financed stock (sections 245(a) and 246A)", "",
                   "| Stock | Ownership | Dividends | Base (U.S.-source for foreign) | Rate | Average indebtedness | "

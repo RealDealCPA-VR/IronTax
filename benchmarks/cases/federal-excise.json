@@ -446,6 +446,38 @@
         "kind": "worked",
         "derivation": "IRC 5000D(a) and (d): the tax T is the amount for which T / (T + price) equals the applicable percentage p, so T = price x p / (1 - p). Days 1-90 (65%): 700,000 x 0.65 / 0.35 = 1,300,000. Days 91-180 (75%): 400,000 x 0.75 / 0.25 = 1,200,000. After day 270 (95%): 10,000 x 0.95 / 0.05 = 190,000. Check: 1,300,000 / (1,300,000 + 700,000) = 0.65. IRS No. 142 = 2,690,000 (Form 720 Part II); line 3 = 2,690,000; no deposits, balance due 2,690,000."
       }
+    },
+    {
+      "id": "form-720-schedule-c-bus-lpg-claim-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "return": "720",
+      "facts": {
+        "ex_air_persons_paid": 240,
+        "ex_air_domestic_segments": 2
+      },
+      "fuel_claims": [
+        {
+          "line": "6a",
+          "gallons": 7391,
+          "type_of_use": 5
+        }
+      ],
+      "expect": {
+        "values": {
+          "ex_line3": 28.4,
+          "ex_line11a": 777.22
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-i720-2025-12",
+        "quote": [
+          "Type of use 5 example. 10,000 gallons of LPG ÷ 1.353 = 7,391 GGE x $.109 = $805.62 claim amount.",
+          "The price includes the $240 fare and $28.40 excise tax"
+        ],
+        "derivation": "Part I: IRS No. 26 on the $240 fare is $28.40 (the instructions' air transportation example), line 3 $28.40. Schedule C line 6a, type of use 5: 7,391 GGE x $.109 = $805.62 (the instructions' type of use 5 example), at least the $750 minimum for lines 1-6. Part III line 4 $805.62; no deposits, so line 11a (overpayment) = 805.62 - 28.40 = $777.22."
+      }
     }
   ]
 }
