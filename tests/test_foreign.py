@@ -79,3 +79,56 @@ def test_guard():
 def test_foreign_reporting(year, facts, fbar, f8938):
     wp = run(year=year, wages=50000, **facts)
     assert value(wp, "fbar_required") is fbar and value(wp, "form_8938_required") is f8938
+
+
+# TODO 13.25: foreign qualified dividends (line 1a x 0.4054 at 15%, x 0.5405 at 20%, left out at 0%) and the
+# Worksheet for Line 18. Hand-worked, 2025 single (standard deduction 15,750; 35% bracket over 250,525: 57,231).
+FQD = {"wages": 300000, "ordinary_dividends": 50000, "qualified_dividends": 50000, "has_foreign_taxes": True,
+       "ftc_passive_income": 50000, "ftc_passive_gross_foreign": 50000, "ftc_passive_taxes": 7500,
+       "ftc_passive_qdcg": 50000, "ftc_gross_income_all": 350000}
+
+
+def test_foreign_qualified_dividends_are_adjusted_and_line_18_uses_the_worksheet():
+    # TI 334,250; QD/CG worksheet line 5 284,250 (more than 197,300: no exception), all 50,000 at 15%.
+    # Line 1a 50,000 x 0.4054 = 20,270; line 7 = 20,270 - 15,750 x 0.1429 (line 3f to four places: 2,250.68)
+    # = 18,019.32. Worksheet for Line 18: 334,250 - 50,000 x 0.5946 (29,730) = 304,520. Tax 69,034.75 + 7,500.
+    wp = run(**FQD)
+    assert (value(wp, "ftc_passive_line7"), value(wp, "ftc_line18")) == (Decimal("18019.32"), 304520)
+    assert value(wp, "ftc_line20") == Decimal("76534.75") and value(wp, "ftc_credit") == Decimal("4528.78")
+
+
+def test_line_18_worksheet_without_foreign_dividends():
+    # U.S. qualified dividends still call for the worksheet: TI 344,250, line 5 294,250, 15% on 50,000.
+    # Line 18 = 344,250 - 29,730 = 314,520; line 7 = 10,000 - 15,750 x 0.0278; tax 80,034.75; credit 2,433.25.
+    wp = run(wages=300000, taxable_interest=10000, ordinary_dividends=50000, qualified_dividends=50000,
+             has_foreign_taxes=True, ftc_passive_income=10000, ftc_passive_gross_foreign=10000, ftc_passive_taxes=3000,
+             ftc_gross_income_all=360000)
+    assert value(wp, "ftc_line18") == 314520 and value(wp, "ftc_credit") == Decimal("2433.25")
+
+
+def test_foreign_dividends_taxed_at_two_rates_are_asked_for():
+    # TI 549,250: line 5 499,250, so 34,150 at 15% and 15,850 at 20% (2025 single 15% limit 533,400).
+    facts = {**FQD, "wages": 515000, "ftc_gross_income_all": 565000}
+    assert "ftc_passive_qdcg_at_0" in {m["name"] for m in run(**facts).missing_facts}
+    wp = run(**facts, ftc_passive_qdcg_at_0=0, ftc_passive_qdcg_at_20=15850)
+    # Line 1a: 34,150 x 0.4054 + 15,850 x 0.5405 = 13,844.41 + 8,566.93 = 22,411.34; line 3f 50,000 / 565,000 =
+    # 0.0885 (15,750 x 0.0885 = 1,393.88); line 18 = 549,250 - 7,283.08 - 20,305.59.
+    assert value(wp, "ftc_passive_line7") == Decimal("21017.46") and value(wp, "ftc_line18") == Decimal("521661.33")
+    over = run(**facts, ftc_passive_qdcg_at_0=40000, ftc_passive_qdcg_at_20=20000)
+    assert {"ftc_credit", "ftc_line35"} & set(over.calculation["abstained"])
+
+
+def test_line_18_worksheet_with_the_schedule_d_tax_worksheet():
+    # 20,000 of collectibles gain (28%): Schedule D Tax Worksheet line 18 = 414,250 - 20,000 = 394,250, line 42
+    # 20,000. Line 18 = 414,250 - 20,000 x 0.2432 = 409,386; tax 107,534.75 + 5,600; line 7 = 10,000 - 15,750 x
+    # 0.0233 = 9,633.02.
+    wp = run(wages=400000, taxable_interest=10000, schedule_d_long_term_transactions=20000,
+             collectibles_gain_8949=20000, has_foreign_taxes=True, ftc_passive_income=10000,
+             ftc_passive_gross_foreign=10000, ftc_passive_taxes=3000, ftc_gross_income_all=430000)
+    assert value(wp, "ftc_line18") == 409386 and value(wp, "ftc_credit") == Decimal("2662.11")
+
+
+@pytest.mark.parametrize("extra", [{"ftc_qdcg_schedule_d_gains": True}, {"form_4952_line4g": 1000}])
+def test_foreign_dividend_adjustments_not_figured(extra):
+    wp = run(**{**FQD, **extra})
+    assert {"ftc_credit", "ftc_line35"} & set(wp.calculation["abstained"])

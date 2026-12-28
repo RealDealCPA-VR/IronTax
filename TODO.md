@@ -775,6 +775,15 @@ Global acceptance rules (apply to every task):
   mark-to-market disposition loss beyond the unreversed inclusions (line 14c); Form 5471 Worksheets A and B (Schedule I
   is stated), the section 962 election, Schedule B (Form 8992) for consolidated groups, Schedules K-2 and K-3 (Form
   8865) and the Form 5471 and 8865 filer categories
+  Part 1 done 2026-12-28: foreign qualified dividends on Form 1116 line 1a (x 0.4054 at 15%, x 0.5405 at 20%, left
+  out at 0%; capital gain distributions too when Schedule D is not filed) and the Worksheet for Line 18 (lines 2-12
+  from the QD/CG worksheet or the Schedule D Tax Worksheet), whenever QD/CG worksheet line 5 (Schedule D Tax
+  Worksheet line 18) is more than zero and its tax is less than the regular tax and the adjustment exception is not
+  met: also with no foreign dividends, where line 18 had been the taxable income. The foreign amounts' rate is
+  figured when the worldwide ones are at one rate, otherwise asked (ftc_*_qdcg_at_0 and _at_20); fed.ind.form_1116
+  1.2.0, fed.ind.regular_tax 1.8.0. Refused by name: a Schedule D filer's foreign capital gains (Worksheets A and B,
+  line 5), dividends with a Form 4952 line 4g election, and the Foreign Earned Income Tax Worksheet or Form 8615 with
+  foreign dividends. The rest of this item is open.
 - [x] 13.26 What 13.14 refuses or takes as stated: Form 2290 Table II (logging vehicles first used after July), used
   vehicles bought from a private seller (prorated tax), the line 3 additional tax and line 5 credits (stated); Form
   720 abstracts other than the common ones (their tax is stated), the fishing rod $10 cap (IRS No. 110), air
@@ -1258,6 +1267,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Form 1116 foreign qualified dividends and the Worksheet for Line 18, 13.25 part 1):** factors and worksheet.
+  Gate: 1,615 tests pass; bench 460/460 (93 source-proven, 367 hand-worked); 171 rules, 906 authorities, 532 snapshots.
 - **2026-12-28 (Wages exempt from social security and Medicare tax, 13.28 part 4):** Pub. 15 section 15 in payroll.
   Gate: 1,609 tests pass; bench 460/460 (93 source-proven, 367 hand-worked); 171 rules, 903 authorities, 532 snapshots.
 - **2026-12-28 (A 2024 trust's Form 990-T contribution limit, 13.24 part 6):** from Pub. 598 and IRC 170(b)(1).

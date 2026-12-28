@@ -612,7 +612,7 @@
           ]
         },
         {
-          "form": "Foreign tax credit (Form 1116) for passive and general category income, and the election to claim it without Form 1116 (Schedule 3 line 1)",
+          "form": "Foreign tax credit (Form 1116) for passive and general category income, with foreign qualified dividends (and capital gain distributions without Schedule D) adjusted on line 1a and the Worksheet for Line 18 (QD/CG or Schedule D Tax Worksheet), and the election to claim it without Form 1116 (Schedule 3 line 1)",
           "rules": [
             "fed.ind.form_1116",
             "fed.ind.form_1116_schedule_b"
@@ -639,7 +639,7 @@
       ],
       "out_of_scope": [
         {
-          "form": "What 13.13 refuses or guards: foreign source losses (separate limitation loss allocation and recapture), adjustments for foreign qualified dividends and capital gains, other categories and the AMT foreign tax credit",
+          "form": "What 13.13 refuses or guards: foreign source losses (separate limitation loss allocation and recapture), foreign capital gains of a Schedule D filer (Worksheets A and B) and foreign qualified dividends with a Form 4952 line 4g election, other categories and the AMT foreign tax credit",
           "todo": "13.25"
         },
         {

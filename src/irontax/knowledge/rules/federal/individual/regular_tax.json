@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.regular_tax",
-    "version": "1.7.0",
+    "version": "1.8.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Regular income tax on taxable income (Form 1040 line 16)",
@@ -1711,6 +1711,76 @@
         "line": "Exposed for Form 6251 Part III"
       },
       {
+        "name": "ftc_ws18_rate28",
+        "expr": "sd_l42 if tax_method == 'Schedule D Tax Worksheet' else 0",
+        "line": "Form 1116 Worksheet for Line 18 line 2: Schedule D Tax Worksheet line 42 (28% gains)",
+        "authority": [
+          "i1116-2024-line18",
+          "i1116-2025-line18",
+          "i1116-2026-line18"
+        ]
+      },
+      {
+        "name": "ftc_ws18_rate25",
+        "expr": "sd_l39 if tax_method == 'Schedule D Tax Worksheet' else 0",
+        "line": "Form 1116 Worksheet for Line 18 line 4: Schedule D Tax Worksheet line 39 (25% gains)",
+        "authority": [
+          "i1116-2024-line18",
+          "i1116-2025-line18",
+          "i1116-2026-line18"
+        ]
+      },
+      {
+        "name": "ftc_ws18_rate20",
+        "expr": "sd_l33 if tax_method == 'Schedule D Tax Worksheet' else (qd_line10 - (qd_line9 + qd_line17) if tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else 0)",
+        "line": "Form 1116 Worksheet for Line 18 line 6: Schedule D Tax Worksheet line 33, or QD/CG worksheet line 20 (20% gains and qualified dividends)",
+        "authority": [
+          "i1116-2024-line18",
+          "i1116-2025-line18",
+          "i1116-2026-line18"
+        ]
+      },
+      {
+        "name": "ftc_ws18_rate15",
+        "expr": "sd_l30 if tax_method == 'Schedule D Tax Worksheet' else (qd_line17 if tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else 0)",
+        "line": "Form 1116 Worksheet for Line 18 line 8: Schedule D Tax Worksheet line 30, or QD/CG worksheet line 17 (15%)",
+        "authority": [
+          "i1116-2024-line18",
+          "i1116-2025-line18",
+          "i1116-2026-line18"
+        ]
+      },
+      {
+        "name": "ftc_ws18_rate0",
+        "expr": "sd_l22 if tax_method == 'Schedule D Tax Worksheet' else (qd_line9 if tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else 0)",
+        "line": "Form 1116 Worksheet for Line 18 line 10: Schedule D Tax Worksheet line 22, or QD/CG worksheet line 9 (0%)",
+        "authority": [
+          "i1116-2024-line18",
+          "i1116-2025-line18",
+          "i1116-2026-line18"
+        ]
+      },
+      {
+        "name": "ftc_ws18_base",
+        "expr": "max(0, taxable_income - sd_l10) if tax_method == 'Schedule D Tax Worksheet' else (qd_line5 if tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else 0)",
+        "line": "Schedule D Tax Worksheet line 18, or QD/CG worksheet line 5 (the adjustment exception test)",
+        "authority": [
+          "i1116-2024-line18",
+          "i1116-2025-line18",
+          "i1116-2026-line18"
+        ]
+      },
+      {
+        "name": "ftc_ws18_required",
+        "expr": "(ftc_ws18_base > 0 and round_cents(sd_l30 * 0.15) + round_cents(sd_l33 * 0.20) + round_cents(sd_l39 * 0.25) + round_cents(sd_l42 * 0.28) + sd_l44 < tax_on_taxable_income) if tax_method == 'Schedule D Tax Worksheet' else ((ftc_ws18_base > 0 and qd_line18 + qd_line21 + qd_line22 < tax_on_taxable_income) if tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else False)",
+        "line": "Form 1116: the Worksheet for Line 18 is needed (QD/CG worksheet line 5 more than zero and line 23 less than line 24, or Schedule D Tax Worksheet line 18 more than zero and line 45 less than line 46)",
+        "authority": [
+          "i1116-2024-line18",
+          "i1116-2025-line18",
+          "i1116-2026-line18"
+        ]
+      },
+      {
         "name": "sdtw_line10",
         "expr": "sd_l10",
         "line": "Exposed for Form 6251 Part III"
@@ -1738,6 +1808,13 @@
       "uses_tax_table",
       "qdcgtw_line4",
       "qdcgtw_line5",
+      "ftc_ws18_rate28",
+      "ftc_ws18_rate25",
+      "ftc_ws18_rate20",
+      "ftc_ws18_rate15",
+      "ftc_ws18_rate0",
+      "ftc_ws18_base",
+      "ftc_ws18_required",
       "sdtw_line10",
       "sdtw_line13",
       "sdtw_line14",
