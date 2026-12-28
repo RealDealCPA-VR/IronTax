@@ -1,0 +1,207 @@
+[
+  {
+    "id": "fed.excise.form_720_schedules_a_t",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Form 720 Schedule A (excise tax liability by semimonthly period) and Schedule T (two-party exchange gallons)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f720-2024",
+      "f720-2025",
+      "f720-2026",
+      "i720-2024",
+      "i720-2025",
+      "i720-2026"
+    ],
+    "forms": [
+      "Form 720 Schedule A lines 1-2",
+      "Form 720 Schedule T"
+    ],
+    "notes": "Schedule A records the net liability for Part I taxes in each semimonthly period (boxes A-G for regular method taxes, M-S for the alternative method taxes, IRS Nos. 22, 26, 28 and 27); lines 1(b) and 2(b) add the boxes. Alternative method boxes on a return with none of those taxes are refused. Schedule T reports gallons received or delivered in a two-party exchange within a terminal; the gallons received must also be on the Form 720 line the schedule names, so more gallons received than that line's gallons are refused. Which semimonthly period a liability falls in (and the special September rule) is the filer's record.",
+    "inputs": {
+      "sa_box_a": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing in this box",
+        "description": "Schedule A line 1(a) box A: net tax liability for regular method taxes in the semimonthly period"
+      },
+      "sa_box_b": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing in this box",
+        "description": "Schedule A line 1(a) box B: net tax liability for regular method taxes in the semimonthly period"
+      },
+      "sa_box_c": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing in this box",
+        "description": "Schedule A line 1(a) box C: net tax liability for regular method taxes in the semimonthly period"
+      },
+      "sa_box_d": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing in this box",
+        "description": "Schedule A line 1(a) box D: net tax liability for regular method taxes in the semimonthly period"
+      },
+      "sa_box_e": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing in this box",
+        "description": "Schedule A line 1(a) box E: net tax liability for regular method taxes in the semimonthly period"
+      },
+      "sa_box_f": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing in this box",
+        "description": "Schedule A line 1(a) box F: net tax liability for regular method taxes in the semimonthly period"
+      },
+      "sa_box_g": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing in this box",
+        "description": "Schedule A line 1(a) box G: net tax liability for regular method taxes in the semimonthly period"
+      },
+      "sa_box_m": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing in this box",
+        "description": "Schedule A line 2(a) box M: alternative method taxes (IRS Nos. 22, 26, 28 and 27) considered collected in the semimonthly period"
+      },
+      "sa_box_n": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing in this box",
+        "description": "Schedule A line 2(a) box N: alternative method taxes (IRS Nos. 22, 26, 28 and 27) considered collected in the semimonthly period"
+      },
+      "sa_box_o": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing in this box",
+        "description": "Schedule A line 2(a) box O: alternative method taxes (IRS Nos. 22, 26, 28 and 27) considered collected in the semimonthly period"
+      },
+      "sa_box_p": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing in this box",
+        "description": "Schedule A line 2(a) box P: alternative method taxes (IRS Nos. 22, 26, 28 and 27) considered collected in the semimonthly period"
+      },
+      "sa_box_q": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing in this box",
+        "description": "Schedule A line 2(a) box Q: alternative method taxes (IRS Nos. 22, 26, 28 and 27) considered collected in the semimonthly period"
+      },
+      "sa_box_r": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing in this box",
+        "description": "Schedule A line 2(a) box R: alternative method taxes (IRS Nos. 22, 26, 28 and 27) considered collected in the semimonthly period"
+      },
+      "sa_box_s": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Nothing in this box",
+        "description": "Schedule A line 2(a) box S: alternative method taxes (IRS Nos. 22, 26, 28 and 27) considered collected in the semimonthly period"
+      },
+      "st_diesel_received": {
+        "type": "number",
+        "default": 0,
+        "assumption": "No gallons received in a two-party exchange",
+        "description": "Schedule T: diesel fuel, gallons received in a two-party exchange within a terminal (also included on Form 720)"
+      },
+      "st_diesel_delivered": {
+        "type": "number",
+        "default": 0,
+        "assumption": "No gallons delivered in a two-party exchange",
+        "description": "Schedule T: diesel fuel, gallons delivered in a two-party exchange within a terminal (reported only)"
+      },
+      "st_kerosene_received": {
+        "type": "number",
+        "default": 0,
+        "assumption": "No gallons received in a two-party exchange",
+        "description": "Schedule T: kerosene, gallons received in a two-party exchange within a terminal (also included on Form 720)"
+      },
+      "st_kerosene_delivered": {
+        "type": "number",
+        "default": 0,
+        "assumption": "No gallons delivered in a two-party exchange",
+        "description": "Schedule T: kerosene, gallons delivered in a two-party exchange within a terminal (reported only)"
+      },
+      "st_gasoline_received": {
+        "type": "number",
+        "default": 0,
+        "assumption": "No gallons received in a two-party exchange",
+        "description": "Schedule T: gasoline, gallons received in a two-party exchange within a terminal (also included on Form 720)"
+      },
+      "st_gasoline_delivered": {
+        "type": "number",
+        "default": 0,
+        "assumption": "No gallons delivered in a two-party exchange",
+        "description": "Schedule T: gasoline, gallons delivered in a two-party exchange within a terminal (reported only)"
+      },
+      "st_avgas_received": {
+        "type": "number",
+        "default": 0,
+        "assumption": "No gallons received in a two-party exchange",
+        "description": "Schedule T: aviation gasoline, gallons received in a two-party exchange within a terminal (also included on Form 720)"
+      },
+      "st_avgas_delivered": {
+        "type": "number",
+        "default": 0,
+        "assumption": "No gallons delivered in a two-party exchange",
+        "description": "Schedule T: aviation gasoline, gallons delivered in a two-party exchange within a terminal (reported only)"
+      }
+    },
+    "steps": [
+      {
+        "name": "sa_line1b",
+        "expr": "sa_box_a + sa_box_b + sa_box_c + sa_box_d + sa_box_e + sa_box_f + sa_box_g",
+        "line": "Schedule A line 1(b): net liability for regular method taxes",
+        "authority": [
+          "f720-2024",
+          "f720-2025",
+          "f720-2026",
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
+        "name": "sa_line2b",
+        "expr": "unsupported('Schedule A (Form 720) line 2 is for the alternative method taxes, IRS Nos. 22, 26, 28 and 27, and this return has none') if (sa_box_m + sa_box_n + sa_box_o + sa_box_p + sa_box_q + sa_box_r + sa_box_s) > 0 and ex_tax_22 + ex_tax_26 + ex_tax_28 + ex_tax_27 == 0 else sa_box_m + sa_box_n + sa_box_o + sa_box_p + sa_box_q + sa_box_r + sa_box_s",
+        "line": "Schedule A line 2(b): alternative method taxes",
+        "authority": [
+          "f720-2024",
+          "f720-2025",
+          "f720-2026",
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
+        "name": "st_gallons",
+        "expr": "unsupported('Schedule T (Form 720): diesel fuel gallons received are more than the IRS No. 60 gallons, which must include them') if st_diesel_received > ex_diesel_gallons else unsupported('Schedule T (Form 720): kerosene gallons received are more than the IRS Nos. 35, 69, 77 and 111 gallons, which must include them') if st_kerosene_received > ex_fuel_35 + ex_fuel_69 + ex_fuel_77 + ex_fuel_111 else unsupported('Schedule T (Form 720): gasoline gallons received are more than the IRS No. 62 gallons, which must include them') if st_gasoline_received > ex_gasoline_gallons else unsupported('Schedule T (Form 720): aviation gasoline gallons received are more than the IRS No. 14 gallons, which must include them') if st_avgas_received > ex_fuel_14 else st_diesel_received + st_kerosene_received + st_gasoline_received + st_avgas_received + st_diesel_delivered + st_kerosene_delivered + st_gasoline_delivered + st_avgas_delivered",
+        "line": "Schedule T: gallons received (checked against the Form 720 lines) and delivered in two-party exchanges",
+        "authority": [
+          "f720-2024",
+          "f720-2025",
+          "f720-2026",
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "sa_line1b",
+      "sa_line2b",
+      "st_gallons"
+    ]
+  }
+]

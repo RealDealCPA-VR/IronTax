@@ -330,3 +330,34 @@ def test_schedule_c_refusals(fuel_claims, facts, message):
 def test_claims_need_a_liability():
     wp = resolve({"tax_year": 2025, "return": "720", "fuel_claims": [{"line": "3e", "gallons": 4000}]}, KB)
     assert "ex_line9" in wp.calculation["abstained"] or "ex_line10" in wp.calculation["abstained"]
+
+
+def test_form_720_schedule_a_totals_each_method():
+    # Schedule A: regular method boxes A 1,000 + B 2,000 + F 500 = line 1(b) 3,500; alternative method boxes
+    # M 300 + N 200 = line 2(b) 500 (air transportation, IRS No. 26, is an alternative method tax).
+    wp = excise(year=2025, ex_diesel_gallons=10000, ex_air_persons_paid=10000,
+                sa_box_a=1000, sa_box_b=2000, sa_box_f=500, sa_box_m=300, sa_box_n=200)
+    assert (value(wp, "sa_line1b"), value(wp, "sa_line2b")) == (3500, 500)
+
+
+def test_form_720_schedule_a_alternative_method_needs_those_taxes():
+    wp = excise(year=2025, ex_diesel_gallons=10000, sa_box_m=300)
+    assert "IRS Nos. 22, 26, 28 and 27" in str(wp.calculation["abstained"].get("sa_line2b"))
+
+
+@pytest.mark.parametrize("year", [2024, 2025, 2026])
+def test_form_720_schedule_t_gallons(year):
+    wp = excise(year=year, ex_diesel_gallons=10000, ex_gasoline_gallons=5000, st_diesel_received=4000,
+                st_diesel_delivered=1500, st_gasoline_received=5000)
+    assert value(wp, "st_gallons") == 10500
+
+
+@pytest.mark.parametrize("facts, fuel", [
+    (dict(ex_diesel_gallons=1000, st_diesel_received=1001), "diesel fuel"),
+    (dict(ex_fuel_35=100, ex_fuel_69=100, st_kerosene_received=201), "kerosene"),
+    (dict(ex_gasoline_gallons=10, st_gasoline_received=11), "gasoline gallons"),
+    (dict(ex_fuel_14=0, st_avgas_received=1), "aviation gasoline"),
+])
+def test_form_720_schedule_t_gallons_received_must_be_on_form_720(facts, fuel):
+    wp = excise(year=2025, **facts)
+    assert fuel in str(wp.calculation["abstained"].get("st_gallons"))

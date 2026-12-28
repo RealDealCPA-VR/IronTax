@@ -1,0 +1,45 @@
+{
+  "return": "720",
+  "issues": [
+    {
+      "id": "fed.excise.form_720_schedules_a_t",
+      "title": "Form 720 Schedule A (semimonthly liability) and Schedule T (two-party exchanges)",
+      "trigger": [
+        "sa_box_a >= 0",
+        "sa_box_b >= 0",
+        "sa_box_c >= 0",
+        "sa_box_d >= 0",
+        "sa_box_e >= 0",
+        "sa_box_f >= 0",
+        "sa_box_g >= 0",
+        "sa_box_m >= 0",
+        "sa_box_n >= 0",
+        "sa_box_o >= 0",
+        "sa_box_p >= 0",
+        "sa_box_q >= 0",
+        "sa_box_r >= 0",
+        "sa_box_s >= 0",
+        "st_diesel_received >= 0",
+        "st_diesel_delivered >= 0",
+        "st_kerosene_received >= 0",
+        "st_kerosene_delivered >= 0",
+        "st_gasoline_received >= 0",
+        "st_gasoline_delivered >= 0",
+        "st_avgas_received >= 0",
+        "st_avgas_delivered >= 0"
+      ],
+      "targets": [
+        "sa_line1b",
+        "sa_line2b",
+        "st_gallons"
+      ],
+      "keywords": [
+        "Schedule A",
+        "semimonthly",
+        "Schedule T",
+        "two-party exchange"
+      ]
+    }
+  ],
+  "conflicts": []
+}

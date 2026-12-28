@@ -698,6 +698,33 @@
         "kind": "worked",
         "derivation": "Instructions for Form 7208 (December 2025), lines 4 and 10-11: 'For an applicable specified affiliate, the $1 million threshold must be calculated by aggregating all repurchases by all applicable specified affiliates with respect to an applicable foreign corporation', the other affiliates' amounts being reported on an attachment and 'not included in the amount on line 3'. This affiliate's line 3 is $900,000 and the other applicable specified affiliates repurchased $600,000: $1,500,000 together, more than $1 million, so Parts II-V apply. Line 10 = line 3 $900,000 - line 5e $50,000 - line 9d $150,000 (line 9a only; lines 9b and 9c are -0- for an applicable specified affiliate) = $700,000. Line 11 = $700,000 x 1% = $7,000, entered on Form 720 for IRS No. 150."
       }
+    },
+    {
+      "id": "form-720-schedules-a-and-t-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "return": "720",
+      "facts": {
+        "ex_diesel_gallons": 20000,
+        "ex_gasoline_gallons": 8000,
+        "sa_box_a": 1200,
+        "sa_box_c": 1800,
+        "sa_box_e": 900,
+        "st_diesel_received": 6000,
+        "st_diesel_delivered": 2500,
+        "st_gasoline_received": 3000
+      },
+      "expect": {
+        "values": {
+          "sa_line1b": 3900,
+          "sa_line2b": 0,
+          "st_gallons": 11500
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 720 (Rev. June 2026) Schedule A line 1(b), 'Net liability for regular method taxes. Add the amounts for each semimonthly period': boxes A $1,200 + C $1,800 + E $900 = $3,900; no alternative method taxes (IRS Nos. 22, 26, 28 and 27), so line 2(b) is 0. Schedule T reports two-party exchange gallons: diesel fuel received 6,000 (within the 20,000 gallons on IRS No. 60, which must include them) + diesel delivered 2,500 + gasoline received 3,000 (within the 8,000 gallons on IRS No. 62) = 11,500 gallons reported."
+      }
     }
   ]
 }

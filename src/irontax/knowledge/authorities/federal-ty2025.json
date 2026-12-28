@@ -4006,7 +4006,15 @@
       "$.29 64 .001 125",
       "104 Diesel-water fuel emulsion .198 104 105 Dyed diesel, LUST tax .001 105 107 Dyed kerosene, LUST tax .001 107 119 LUST tax, other exempt removals (see instructions) .001 119 35 (a) Kerosene, tax on removal at terminal rack (see instructions) (b) Kerosene, tax on taxable events other than removal at terminal rack } .244 .244 35 69 Kerosene for use in aviation (see instructions) .219 69 77 Kerosene for use in commercial aviation (other than foreign trade) .044 77 111 Kerosene for use in aviation, LUST tax on nontaxable uses .001 111 79 Other fuels (see instructions) 79 62 (a) Gasoline, tax on removal at terminal rack (b) Gasoline, tax on taxable events other than removal at terminal rack } .184 .184 62 13 Any liquid fuel used in a fractional ownership program aircraft (see instructions) .141 13 14 Aviation gasoline* .194 14 112 Liquefied petroleum gas (LPG) (see instructions) .183 112 118 “P Series” fuels .184 118 120 Compressed natural gas (CNG) (see instructions) .183 120 121 Liquefied hydrogen .184 121 122 Fischer-Tropsch process liquid fuel from coal (including peat) .244 122 123 Liquid fuel derived from biomass .244 123 124 Liquefied natural gas (LNG) (see instructions) .243",
       "150 Repurchase of corporate stock. Attach Form 7208.",
-      "142 Sales of designated drugs during statutory periods."
+      "142 Sales of designated drugs during statutory periods.",
+      "Note: You must complete Schedule A if you have a liability for any tax in Part I of Form 720.",
+      "(b) Net liability for regular method taxes. Add the amounts for each semimonthly period.",
+      "2 Alternative method taxes (IRS Nos. 22, 26, 28, and 27)",
+      "(b) Alternative method taxes. Add the amounts for each semimonthly period.",
+      "Diesel fuel, gallons received in a two-party exchange within a terminal, included on Form 720, IRS No. 60(a)",
+      "Kerosene, gallons received in a two-party exchange within a terminal, included on Form 720, IRS No. 35(a), 69, 77, or 111",
+      "Gasoline, gallons received in a two-party exchange within a terminal, included on Form 720, IRS No. 62(a)",
+      "Aviation gasoline, gallons received in a two-party exchange within a terminal, included on Form 720, IRS No. 14"
     ]
   },
   {
@@ -4072,7 +4080,9 @@
       "$.184 .184 .114 .0925 .244 .184 .184",
       "The tax rate for second generation biofuel is $1.01 per gallon.",
       "The tax is $1.00 per gallon of biodiesel, agri-biodiesel, and renewable diesel. An additional $.10 is added if the agri-biodiesel benefited from the small agri-biodiesel producer credit.",
-      "Section 5000D imposes an excise tax on the sale by the manufacturer, producer, or importer of any designated drug during a day that falls within a period described in section 5000D(b)."
+      "Section 5000D imposes an excise tax on the sale by the manufacturer, producer, or importer of any designated drug during a day that falls within a period described in section 5000D(b).",
+      "Complete Schedule A to record net tax liabilities for Form 720, Part I, taxes for each semimonthly period in a quarter even if your net liability is under $2,500.",
+      "Received in a two-party exchange within a terminal—these gallons must also be included on the appropriate line on Form 720, page 1; or"
     ]
   },
   {

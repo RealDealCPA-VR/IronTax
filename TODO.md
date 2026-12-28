@@ -998,6 +998,13 @@ Global acceptance rules (apply to every task):
   (sr_other_affiliates_line3, the attachment). An applicable specified affiliate or an expatriated entity enters -0-
   on lines 9b and 9c, so a nonzero sr_line9b_9c is refused. Line 4 Yes needs the filer to be one of the two. Line 10
   and line 11 are then figured as for a covered corporation. Still open: Schedules A and T and No. 117 for 2026.
+  Part 13 done 2026-12-28: Form 720 Schedules A and T (new rule fed.excise.form_720_schedules_a_t, 2024-2026, from
+  each year's Form 720 and instructions). Schedule A adds the semimonthly boxes into lines 1(b) (regular method, A-G)
+  and 2(b) (alternative method, M-S); alternative method boxes on a return with none of IRS Nos. 22, 26, 28 and 27
+  are refused. Schedule T reports gallons received or delivered in two-party exchanges; gallons received beyond the
+  Form 720 line that must include them (IRS Nos. 60, 35/69/77/111, 62, 14) are refused. Which semimonthly period a
+  liability falls in is the filer's record. Still open: No. 117 for 2026 (rate not published) and Schedule 3
+  (Form 8849) line 2d (no printed rate).
 - [ ] 13.30 What 13.15 still refuses by name: section 453A interest on section 1250 property (the 25% rate on
   unrecaptured gain) and for 2026 (waits on the December 2026 underpayment rate, 12.19); several section 197
   intangibles disposed of in one transaction and a loss on one while others from the same transaction are kept
@@ -1385,6 +1392,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Form 720 Schedules A and T, 13.29 part 13):** semimonthly liability totals and two-party exchange gallons.
+  Gate: 1,702 tests pass; bench 473/473 (99 source-proven, 374 hand-worked); 186 rules, 971 authorities, 552 snapshots.
 - **2026-12-28 (Form 7208 special rules, 13.29 part 12):** applicable specified affiliates and expatriated entities.
   Gate: 1,693 tests pass; bench 472/472 (99 source-proven, 373 hand-worked); 185 rules, 971 authorities, 552 snapshots.
 - **2026-12-28 (Form 8849 Schedule 6, 13.29 part 11):** other claims by CRN; CRN 310 at $.046 a gallon.
