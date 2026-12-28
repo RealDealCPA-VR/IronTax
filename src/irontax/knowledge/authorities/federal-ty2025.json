@@ -3150,7 +3150,8 @@
       "Enter in box 14 of Schedule K-1 each individual general partner’s share of the combined amounts shown on the worksheet, lines 3c and 4c; and each individual limited partner’s share of the amount shown on the worksheet, line 4c, using code A.",
       "Line 4c. Guaranteed payments to general partners and limited partners for services provided to the partnership are net earnings from self-employment and are reported on this line.",
       "3a Subtract line 2 from line 1e. If line 1e is a loss, increase the loss on line 1e by the amount on line 2",
-      "Generally, a limited partner’s share of partnership income (loss) isn’t included in net earnings (loss) from self-employment."
+      "Generally, a limited partner’s share of partnership income (loss) isn’t included in net earnings (loss) from self-employment.",
+      "Don’t complete this line for any partner that is an estate, a trust, a corporation, an exempt organization, or an IRA."
     ],
     "verification": "verified"
   },

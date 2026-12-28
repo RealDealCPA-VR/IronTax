@@ -264,13 +264,18 @@ def _run_flowthrough(case: dict, kb: KnowledgeBase) -> dict:
             checks.append({"type": "value", "name": f"{name}:", "expected": "an owner work product", "got": None,
                            "ok": False, "certified": False, "false_certification": False})
             continue
-        check(f"{name}:", owners[name]["work_product"], wanted.get("values", {}))
+        if owners[name]["work_product"] is None:
+            for value in wanted.get("values", {}):
+                checks.append({"type": "value", "name": f"{name}:{value}", "expected": wanted["values"][value],
+                               "got": None, "ok": False, "certified": False, "false_certification": False})
+        else:
+            check(f"{name}:", owners[name]["work_product"], wanted.get("values", {}))
         for box, want in wanted.get("k1", {}).items():
             got = owners[name]["k1"].get(box)
             checks.append({"type": "value", "name": f"{name}:k1.{box}", "expected": want, "got": to_jsonable(got),
                            "ok": got is not None and abs(D(got) - D(want)) <= tol, "certified": False,
                            "false_certification": False})
-    wps = [result["entity"]] + [o["work_product"] for o in result["owners"]]
+    wps = [result["entity"]] + [o["work_product"] for o in result["owners"] if o["work_product"]]
     return {"id": case["id"], "category": case.get("category", ""), "ok": all(c["ok"] for c in checks),
             "checks": checks, "unexpected_abstentions": [k for wp in wps for k in wp.calculation["abstained"]
                                                          if k in exp.get("values", {})],

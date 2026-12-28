@@ -95,7 +95,7 @@ def cmd_simulate(args) -> int:
         print(f"wrote {args.out} (entity and {len(result['owners'])} owners)")
     else:
         _out(data, args.json, text)
-    wps = [result["entity"]] + [o["work_product"] for o in result["owners"]]
+    wps = [result["entity"]] + [o["work_product"] for o in result["owners"] if o["work_product"]]
     return 0 if all(wp.releasable for wp in wps) and not result["missing"] else 3
 
 

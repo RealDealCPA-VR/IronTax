@@ -246,3 +246,40 @@ def test_partnership_tax_and_payment_lines(kb, facts, line28, owed, over):
     r = flowthrough.simulate(case, kb)
     values = r["entity"].calculation["values"]
     assert [D(str(values[n])) for n in ("pship_line28", "pship_line31", "pship_line32")] == [line28, owed, over]
+
+
+def test_a_partner_that_is_not_an_individual_gets_its_k1_only(kb):
+    # Bob is a corporation: his 40% K-1 (box 1 = 40% x 160,000 = 64,000; box 5 = 1,200; box 9a = 4,000) has no box 14
+    # code A (Form 1065 instructions, line 14a), and no Form 1040 is figured for him. Ann's K-1 is unchanged.
+    case = partnership()
+    bob = case["owners"][1]
+    for key in ("general_partner", "case", "k1"):
+        bob.pop(key)
+    bob["owner_type"] = "corporation"
+    r = flowthrough.simulate(case, kb)
+    ann, bob = r["owners"]
+    assert bob["work_product"] is None and bob["owner_type"] == "corporation"
+    assert bob["k1"]["box1"] == D("64000.00") and bob["k1"]["box5"] == D("1200.00") and "box14a" not in bob["k1"]
+    assert ann["k1"]["box14a"] == D("136000.00") and ann["work_product"] is not None
+    assert "corporation" in flowthrough.render_markdown(r)
+    assert flowthrough.to_dict(r)["owners"][1]["work_product"] is None
+
+
+def test_a_general_partner_that_is_a_trust_has_no_self_employment_earnings(kb):
+    case = partnership()
+    ann = case["owners"][0]
+    ann.pop("case"), ann.pop("k1")
+    ann["owner_type"] = "trust"
+    r = flowthrough.simulate(case, kb)
+    assert "box14a" not in r["owners"][0]["k1"] and r["owners"][0]["k1"]["box4a"] == D("40000")
+
+
+@pytest.mark.parametrize("change, message", [
+    (lambda o: o.update(owner_type="robot"), "owner_type must be one of"),
+    (lambda o: o.update(owner_type="estate"), "takes no case"),
+])
+def test_owner_type_refused_by_name(kb, change, message):
+    case = s_corporation()
+    change(case["owners"][1])
+    with pytest.raises(ValueError, match=message):
+        flowthrough.simulate(case, kb)

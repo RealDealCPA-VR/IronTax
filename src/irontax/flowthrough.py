@@ -11,6 +11,10 @@ calendar tax year, each {"from", "to", "share"} with both dates included. Items 
 (section 1377(a)(1)); item G is each shareholder's percentage weighted for the days it was held (Form 1120-S
 instructions, item G), and a shareholder who disposes of stock is a shareholder for the day of disposition, so the
 buyer's period starts the next day. Every day's shares must add up to 100%.
+
+An owner that is not an individual ("owner_type" estate, trust, corporation, exempt_organization or ira) gets its
+Schedule K-1, without box 14 code A for a partner (Form 1065 instructions, line 14a: not for an estate, a trust, a
+corporation, an exempt organization or an IRA); its own return is not figured here, so it has no "case".
 """
 from __future__ import annotations
 
@@ -24,7 +28,8 @@ from .knowledge import KnowledgeBase, load_knowledge
 
 TODO = "TODO 13.19"
 CENT = Decimal("0.01")
-OWNER_KEYS = {"name", "share", "holdings", "general_partner", "guaranteed_payments_services", "guaranteed_payments_capital",
+OWNER_TYPES = ("individual", "estate", "trust", "corporation", "exempt_organization", "ira")
+OWNER_KEYS = {"name", "share", "holdings", "owner_type", "general_partner", "guaranteed_payments_services", "guaranteed_payments_capital",
               "distributions", "k1", "case"}
 # Schedule K-1 box -> the entity's Schedule K amount it shares in.
 PARTNERSHIP_BOXES = {"box1": "pship_line23", "box2": "pship_k_rental_real_estate", "box3": "pship_k_other_rental",
@@ -122,6 +127,11 @@ def _owners(case: dict) -> list[dict]:
         if not o.get("name") or o["name"] in names:
             raise ValueError(f"owner {i} needs a name of its own")
         names.add(o["name"])
+        if o.get("owner_type", "individual") not in OWNER_TYPES:
+            raise ValueError(f"owner {o['name']}: owner_type must be one of {', '.join(OWNER_TYPES)}")
+        if o.get("owner_type", "individual") != "individual" and "case" in o:
+            raise ValueError(f"owner {o['name']}: the Schedule K-1 of an owner that is not an individual is figured, but "
+                             f"not its own return, so it takes no case ({TODO})")
         if "holdings" not in o:
             share = _d(o.get("share"), f"owner {o['name']} share")
             if not 0 < share <= 100:
@@ -131,7 +141,7 @@ def _owners(case: dict) -> list[dict]:
             raise ValueError(f"owner {o['name']}: general partners, guaranteed payments and per-owner distributions "
                              "are for partnerships; an S corporation's distributions are scorp_k_distributions, "
                              "shared pro rata")
-        if case["return"] == "1065" and "general_partner" not in o:
+        if case["return"] == "1065" and "general_partner" not in o and o.get("owner_type", "individual") == "individual":
             raise ValueError(f"owner {o['name']}: say whether the partner is a general partner (general_partner), "
                              "which decides self-employment earnings (box 14, code A)")
     if any("holdings" in o for o in owners):
@@ -193,7 +203,9 @@ def simulate(case: dict, kb: KnowledgeBase | None = None) -> dict:
             k1.update(box4a=services, box4b=capital, box19a=_d(o.get("distributions", 0), "distributions"))
             # Worksheet lines 3c and 4c: a general partner's share of line 3a and guaranteed payments; a limited
             # partner's guaranteed payments for services only.
-            k1["box14a"] = (parts["se_base"][n] + services + capital) if o["general_partner"] else services
+            # Not for a partner that is an estate, a trust, a corporation, an exempt organization or an IRA.
+            k1["box14a"] = (Decimal(0) if o.get("owner_type", "individual") != "individual"
+                            else (parts["se_base"][n] + services + capital) if o["general_partner"] else services)
         k1 = {key: value for key, value in k1.items() if value}
         extra = dict(o.get("k1") or {})
         clash = set(extra) & set(k1)
@@ -203,6 +215,10 @@ def simulate(case: dict, kb: KnowledgeBase | None = None) -> dict:
         k1s.append(k1)
     entity.owner_k1s = [{"name": o["name"], "share": _item_g(o), "k1": k} for o, k in zip(owners, k1s)]
     for o, k1 in zip(owners, k1s):
+        if o.get("owner_type", "individual") != "individual":
+            out["owners"].append({"name": o["name"], "share": _item_g(o), "k1": k1, "work_product": None,
+                                  "owner_type": o["owner_type"]})
+            continue
         owner_case = copy.deepcopy(o.get("case") or {})
         if owner_case.get("tax_year", year) != year:
             raise ValueError(f"owner {o['name']}: the owner's case is for {owner_case['tax_year']}, the entity's for {year}")
@@ -230,6 +246,11 @@ def _item_g(owner: dict) -> Decimal:
 def render_markdown(result: dict) -> str:
     parts = [result["entity"].to_markdown()]
     for o in result["owners"]:
+        if o["work_product"] is None:
+            boxes = ", ".join(f"{k} {v}" for k, v in o["k1"].items() if k.startswith("box"))
+            parts.append(f"\n\n---\n\n# Owner: {o['name']} ({o['share']}%, {o['owner_type'].replace('_', ' ')})\n\n"
+                         f"Schedule K-1: {boxes}. The owner's own return is not figured here.")
+            continue
         parts.append(f"\n\n---\n\n# Owner: {o['name']} ({o['share']}%)\n\n" + o["work_product"].to_markdown())
     return "".join(parts)
 
@@ -238,4 +259,5 @@ def to_dict(result: dict) -> dict[str, Any]:
     return {"entity": result["entity"].to_dict(), "missing": result["missing"],
             "owners": [{"name": o["name"], "share": str(o["share"]), "k1": {k: str(x) if isinstance(x, Decimal) else x
                                                                              for k, x in o["k1"].items()},
-                        "work_product": o["work_product"].to_dict()} for o in result["owners"]]}
+                        "work_product": o["work_product"].to_dict() if o["work_product"] else None,
+                        **({"owner_type": o["owner_type"]} if "owner_type" in o else {})} for o in result["owners"]]}
