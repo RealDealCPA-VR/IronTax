@@ -132,3 +132,23 @@ def test_line_18_worksheet_with_the_schedule_d_tax_worksheet():
 def test_foreign_dividend_adjustments_not_figured(extra):
     wp = run(**{**FQD, **extra})
     assert {"ftc_credit", "ftc_line35"} & set(wp.calculation["abstained"])
+
+
+# TODO 13.25: Form 1116 line 34, the reduction for international boycott operations (Instructions for Form 1116,
+# line 12; Schedule C (Form 5713) line 2a): line 33 times the boycott factor from Schedule A (Form 5713) line 3.
+def test_boycott_factor_reduces_the_credit_on_line_34():
+    # Same facts as the foreign qualified dividends case: line 33 4,528.78. Factor 0.25: line 34 = 1,132.195,
+    # rounded 1,132.20; line 35 = 3,396.58.
+    wp = run(**FQD, ftc_boycott_factor=Decimal("0.25"))
+    assert value(wp, "ftc_line33") == Decimal("4528.78") and value(wp, "ftc_line34") == Decimal("1132.20")
+    assert value(wp, "ftc_credit") == Decimal("3396.58")
+    assert value(run(**FQD), "ftc_line34") == 0
+
+
+@pytest.mark.parametrize("facts", [
+    {**WAGES, "ftc_boycott_factor": Decimal("1.2")},
+    {"wages": 60000, "has_foreign_taxes": True, "ftc_election": True, "ftc_passive_taxes": 250, "ftc_boycott_factor": Decimal("0.1")},
+])
+def test_boycott_factor_refusals(facts):
+    wp = run(**facts)
+    assert {"ftc_credit", "ftc_line34", "ftc_line35"} & set(wp.calculation["abstained"])

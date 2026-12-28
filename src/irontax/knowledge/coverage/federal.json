@@ -613,7 +613,7 @@
           ]
         },
         {
-          "form": "Foreign tax credit (Form 1116) for passive and general category income, with foreign qualified dividends (and capital gain distributions without Schedule D) adjusted on line 1a and the Worksheet for Line 18 (QD/CG or Schedule D Tax Worksheet), and the election to claim it without Form 1116 (Schedule 3 line 1)",
+          "form": "Foreign tax credit (Form 1116) for passive and general category income, with foreign qualified dividends (and capital gain distributions without Schedule D) adjusted on line 1a and the Worksheet for Line 18 (QD/CG or Schedule D Tax Worksheet), the line 34 reduction for international boycott operations by the Schedule A (Form 5713) factor, and the election to claim it without Form 1116 (Schedule 3 line 1)",
           "rules": [
             "fed.ind.form_1116",
             "fed.ind.form_1116_schedule_b"
@@ -654,7 +654,7 @@
       ],
       "guarded": [
         {
-          "form": "Form 1116 categories other than passive and general, the high-tax kickout, the section 960(c) increase and the boycott reduction",
+          "form": "Form 1116 categories other than passive and general, the high-tax kickout and the section 960(c) increase",
           "guards": [
             "fed.ind.guard.foreign_tax_other"
           ]

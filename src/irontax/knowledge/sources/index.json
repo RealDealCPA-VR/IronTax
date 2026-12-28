@@ -6496,5 +6496,29 @@
   "text_sha256": "bcab951537a7c6e126b040360241d994f455a7845cbcc6c8451a26debd583ab0",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "irs-f5713sc-2018-09",
+  "title": "Schedule C (Form 5713), Tax Effect of the International Boycott Provisions (Rev. September 2018)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f5713sc.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "b99ce2c0004a076c97faf1c721e79c7fb66054961cc46d67d175c86ca6f8503a",
+  "original_bytes": 79610,
+  "file": "irs-f5713sc-2018-09.txt",
+  "text_sha256": "7cea9e7613266c5984131e2d243855d2b893f34ac0d5a9e7e501e970ea16473d",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-f5713sa-2010-12",
+  "title": "Schedule A (Form 5713), International Boycott Factor (Rev. December 2010)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f5713sa.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "4f3c78da2202ad41ac93d3272f024f4cf4658420752171b45c0451c622727bf0",
+  "original_bytes": 84897,
+  "file": "irs-f5713sa-2010-12.txt",
+  "text_sha256": "5a10c93e93d44732e50c46f3378efa618b56e30fe7d4d7417ed757b5946ba03a",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
  }
 ]

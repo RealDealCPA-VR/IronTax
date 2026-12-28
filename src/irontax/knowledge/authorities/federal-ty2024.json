@@ -6592,5 +6592,69 @@
       "erty (but not in excess of the fair mar-"
     ],
     "notes": "Two-column PDF: quoted as consecutive line fragments of paragraph (b)(1)(i)."
+  },
+  {
+    "id": "i1116-2024-boycott",
+    "citation": "Instructions for Form 1116 (2024)",
+    "title": "Reduction of taxes or credit for international boycott operations: line 12 or line 34 (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1116-2024",
+    "locator": "Part III, Line 12, Reduction of taxes or credit due to international boycott operations",
+    "verification": "verified",
+    "excerpts": [
+      "you must reduce either the total taxes available for credit or the credit otherwise allowable by your foreign taxes resulting from boycott activities.",
+      "If you can figure the taxes specifically attributable to boycott operations, enter the amount on line 12.",
+      "If you can't figure the amount of taxes specifically attributable to boycott operations, multiply the credit otherwise allowable by the international boycott factor (figured on Schedule A (Form",
+      "5713), International Boycott Factor) and enter the result on Form 1116, line 34.",
+      "Attach a statement to Form 1116 showing in detail how you figured the reduction."
+    ]
+  },
+  {
+    "id": "f1116-2024-line34",
+    "citation": "Form 1116 (2024), lines 33-35",
+    "title": "Form 1116 lines 33-35 (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f1116-2024",
+    "locator": "Part IV, lines 33, 34 and 35",
+    "verification": "verified",
+    "excerpts": [
+      "Enter the smaller of line 20 or line 32",
+      "Reduction of credit for international boycott operations. See instructions for line 12",
+      "Subtract line 34 from line 33. This is your foreign tax credit."
+    ]
+  },
+  {
+    "id": "f5713sc-line2a",
+    "citation": "Schedule C (Form 5713) (Rev. September 2018), line 2a",
+    "title": "Reduction of the foreign tax credit by the international boycott factor",
+    "type": "form",
+    "source_id": "irs-f5713sc-2018-09",
+    "locator": "Line 2a(1)-(3)",
+    "verification": "verified",
+    "excerpts": [
+      "(1) Foreign tax credit before adjustment from Form 1116 or 1118 (see instructions)",
+      "(2) International boycott factor from Schedule A (Form 5713), line 3",
+      "(3) Reduction of foreign tax credit. Multiply line 2a(1) by line 2a(2)."
+    ],
+    "notes": "The current revision of Schedule C (Form 5713), still posted at irs.gov for 2024-2026. Its instructions name the Form 1116 lines of 2018 (line 30, line 32), now lines 33 and 34."
+  },
+  {
+    "id": "f5713sa-line3",
+    "citation": "Schedule A (Form 5713) (Rev. December 2010), lines 1-3",
+    "title": "The international boycott factor (section 999(c)(1))",
+    "type": "form",
+    "source_id": "irs-f5713sa-2010-12",
+    "locator": "Lines 1, 2d and 3",
+    "verification": "verified",
+    "excerpts": [
+      "Numerator of boycott factor (add totals of columns (2), (3), and (4))",
+      "Total of lines 2a, b, and c",
+      "International boycott factor (divide line 1 by line 2d)."
+    ],
+    "notes": "The current revision of Schedule A (Form 5713), still posted at irs.gov for 2024-2026."
   }
 ]

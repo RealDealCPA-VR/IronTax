@@ -792,6 +792,11 @@ Global acceptance rules (apply to every task):
   1.2.0, fed.ind.regular_tax 1.8.0. Refused by name: a Schedule D filer's foreign capital gains (Worksheets A and B,
   line 5), dividends with a Form 4952 line 4g election, and the Foreign Earned Income Tax Worksheet or Form 8615 with
   foreign dividends. The rest of this item is open.
+  Part 2 done 2026-12-28: the boycott reduction (Instructions for Form 1116, line 12; Schedule C (Form 5713) line
+  2a): taxes specifically attributable to boycott operations stay a line 12 reduction, and otherwise line 34 is line
+  33 times the international boycott factor from Schedule A (Form 5713) line 3 (ftc_boycott_factor), line 35 = 33 -
+  34 (fed.ind.form_1116 1.3.0). A factor outside 0 to 1, and a factor with the election to claim the credit without
+  Form 1116, are refused by name; guard fed.ind.guard.foreign_tax_other (1.1.0) no longer covers it.
 - [x] 13.26 What 13.14 refuses or takes as stated: Form 2290 Table II (logging vehicles first used after July), used
   vehicles bought from a private seller (prorated tax), the line 3 additional tax and line 5 credits (stated); Form
   720 abstracts other than the common ones (their tax is stated), the fishing rod $10 cap (IRS No. 110), air
@@ -1275,6 +1280,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (International boycott reduction, 13.25 part 2):** Form 1116 line 34 by the Schedule A (Form 5713) factor.
+  Gate: 1,629 tests pass; bench 461/461 (93 source-proven, 368 hand-worked); 172 rules, 922 authorities, 536 snapshots.
 - **2026-12-28 (GST tax on direct skips, 13.23 part 2):** Form 709 Schedule D Parts 1-3 for outright direct skips.
   Gate: 1,626 tests pass; bench 461/461 (93 source-proven, 368 hand-worked); 172 rules, 914 authorities, 534 snapshots.
 - **2026-12-28 (Form 1116 foreign qualified dividends and the Worksheet for Line 18, 13.25 part 1):** factors and worksheet.

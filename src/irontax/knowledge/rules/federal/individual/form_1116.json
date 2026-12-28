@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_1116",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Foreign tax credit (Form 1116, passive and general category income; Schedule 3 line 1)",
@@ -22,7 +22,7 @@
       "Form 1116 Parts I, III and IV (categories c and d)",
       "Schedule 3 (Form 1040) line 1"
     ],
-    "notes": "Runs only when has_foreign_taxes is true. Each of the passive and general categories gets its own Part I and Part III; the limitation is the regular tax (line 20: Form 1040 line 16 plus Schedule 2 line 1z, less Form 4972 tax) times the category's share of taxable income (line 18). Foreign qualified dividends and capital gains are used unadjusted only under the adjustment exception. Refused: foreign source losses (separate limitation loss allocation and recapture), adjustments for qualified dividends and capital gains, other line 16 taxes, a stated foreign_tax_credit alongside Form 1116 facts. Not figured and guarded: other categories (section 951A, foreign branch, section 901(j), treaty re-sourced, lump-sum), the high-tax kickout, the section 960(c) increase and the international boycott reduction (fed.ind.guard.foreign_tax_other).",
+    "notes": "Runs only when has_foreign_taxes is true. Each of the passive and general categories gets its own Part I and Part III; the limitation is the regular tax (line 20: Form 1040 line 16 plus Schedule 2 line 1z, less Form 4972 tax) times the category's share of taxable income (line 18). Foreign qualified dividends and capital gains are used unadjusted only under the adjustment exception. Refused: foreign source losses (separate limitation loss allocation and recapture), adjustments for qualified dividends and capital gains, other line 16 taxes, a stated foreign_tax_credit alongside Form 1116 facts. Not figured and guarded: other categories (section 951A, foreign branch, section 901(j), treaty re-sourced, lump-sum), the high-tax kickout, the section 960(c) increase (fed.ind.guard.foreign_tax_other). The international boycott reduction is line 12 when the taxes are specifically attributable, otherwise line 34: line 33 times the boycott factor (ftc_boycott_factor, Schedule A (Form 5713) line 3).",
     "params": {
       "ftc_line18_adds_senior": {
         "authority": [
@@ -154,6 +154,12 @@
         "description": "Form 1116 line 10, passive category: carryback or carryover of foreign taxes (Schedule B (Form 1116) line 3); for the carryover to next year also give it by year (ftc_passive_carryover_1yr to ftc_passive_carryover_10yr)",
         "default": 0,
         "assumption": "No foreign tax carryover"
+      },
+      "ftc_boycott_factor": {
+        "type": "number",
+        "description": "The international boycott factor from Schedule A (Form 5713) line 3 (line 1 divided by line 2d, a fraction from 0 to 1), when you participated in or cooperated with an international boycott and cannot figure the taxes specifically attributable to it (those go on line 12 as a reduction in foreign taxes)",
+        "default": 0,
+        "assumption": "No international boycott operations"
       },
       "ftc_passive_reduction": {
         "type": "money",
@@ -623,18 +629,46 @@
         ]
       },
       {
-        "name": "ftc_line35",
+        "name": "ftc_line33",
         "expr": "unsupported('foreign qualified dividends and capital gains with the tax figured on the Foreign Earned Income Tax Worksheet or Form 8615 are not figured (TODO 13.25)') if not ftc_qdcg_ok else min(ftc_line20, ftc_passive_line24 + ftc_general_line24)",
-        "line": "Form 1116 lines 32-35 (the smaller of line 20 or the total; no boycott reduction)",
+        "line": "Form 1116 lines 32-33 (the smaller of line 20 or the total of the categories' line 24)",
         "authority": [
           "f1116-2024",
           "f1116-2025",
-          "f1116-2026"
+          "f1116-2026",
+          "f1116-2024-line34",
+          "f1116-2025-line34",
+          "f1116-2026-line34"
+        ]
+      },
+      {
+        "name": "ftc_line34",
+        "expr": "unsupported('the international boycott factor is a fraction from 0 to 1 (Schedule A (Form 5713) line 3)') if ftc_boycott_factor < 0 or ftc_boycott_factor > 1 else round_cents(ftc_line33 * ftc_boycott_factor)",
+        "line": "Form 1116 line 34: reduction of credit for international boycott operations (line 33 times the international boycott factor; Schedule C (Form 5713) line 2a(3))",
+        "authority": [
+          "f1116-2024-line34",
+          "f1116-2025-line34",
+          "f1116-2026-line34",
+          "i1116-2024-boycott",
+          "i1116-2025-boycott",
+          "i1116-2026-boycott",
+          "f5713sc-line2a",
+          "f5713sa-line3"
+        ]
+      },
+      {
+        "name": "ftc_line35",
+        "expr": "ftc_line33 - ftc_line34",
+        "line": "Form 1116 line 35: line 33 less line 34, the foreign tax credit",
+        "authority": [
+          "f1116-2024-line34",
+          "f1116-2025-line34",
+          "f1116-2026-line34"
         ]
       },
       {
         "name": "ftc_credit",
-        "expr": "0 if not has_foreign_taxes else (unsupported('give the foreign tax credit either stated (foreign_tax_credit, inside the stated Schedule 3 credits) or from the Form 1116 facts, not both') if foreign_tax_credit > 0 else ((unsupported('the election to claim the credit without Form 1116 needs passive income only, no carryover and creditable foreign taxes of not more than $300 ($600 married filing jointly)') if ftc_general_income + ftc_general_taxes + ftc_passive_carryover + ftc_general_carryover > 0 or ftc_passive_taxes - ftc_passive_reduction > ftc_election_limit['mfj' if filing_status == 'mfj' else 'other'] else min(ftc_passive_taxes - ftc_passive_reduction, ftc_line20)) if ftc_election else ftc_line35))",
+        "expr": "0 if not has_foreign_taxes else (unsupported('give the foreign tax credit either stated (foreign_tax_credit, inside the stated Schedule 3 credits) or from the Form 1116 facts, not both') if foreign_tax_credit > 0 else ((unsupported('the election to claim the credit without Form 1116 is figured only with passive income, no carryover, no international boycott factor and creditable foreign taxes of not more than $300 ($600 married filing jointly)') if ftc_general_income + ftc_general_taxes + ftc_passive_carryover + ftc_general_carryover + ftc_boycott_factor > 0 or ftc_passive_taxes - ftc_passive_reduction > ftc_election_limit['mfj' if filing_status == 'mfj' else 'other'] else min(ftc_passive_taxes - ftc_passive_reduction, ftc_line20)) if ftc_election else ftc_line35))",
         "line": "Schedule 3 line 1: the foreign tax credit (Form 1116 line 35, or with the election the smaller of the foreign taxes or the regular tax)",
         "authority": [
           "f1116-2024",
@@ -649,6 +683,8 @@
     "outputs": [
       "ftc_line18",
       "ftc_line20",
+      "ftc_line33",
+      "ftc_line34",
       "ftc_passive_line7",
       "ftc_passive_line14",
       "ftc_passive_line17",
@@ -1884,7 +1920,7 @@
   },
   {
     "id": "fed.ind.guard.foreign_tax_other",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "guard",
     "title": "Foreign tax credit items IronTax does not figure",
@@ -1902,13 +1938,13 @@
       "ftc_other_situation": {
         "type": "bool",
         "default": false,
-        "assumption": "Only passive and general category income, with no high-tax kickout, section 960(c) increase or boycott reduction",
-        "description": "Foreign income in section 951A, foreign branch, section 901(j), treaty re-sourced or lump-sum categories; taxes reclassified under the high-tax kickout; a section 960(c) increase in limitation; or a reduction for international boycott operations"
+        "assumption": "Only passive and general category income, with no high-tax kickout or section 960(c) increase",
+        "description": "Foreign income in section 951A, foreign branch, section 901(j), treaty re-sourced or lump-sum categories; taxes reclassified under the high-tax kickout; or a section 960(c) increase in limitation (the international boycott reduction is figured: give ftc_boycott_factor or a line 12 reduction)"
       }
     },
     "condition": "ftc_other_situation",
-    "provision": "Form 1116 categories a, b, e, f and g; lines 13, 22 and 34",
-    "message": "Foreign tax credit categories other than passive and general, the high-tax kickout, the section 960(c) increase and the boycott reduction are not figured (TODO 13.25).",
+    "provision": "Form 1116 categories a, b, e, f and g; lines 13 and 22",
+    "message": "Foreign tax credit categories other than passive and general, the high-tax kickout and the section 960(c) increase are not figured (TODO 13.25).",
     "todo": "13.25",
     "affects": [
       "ftc_credit"

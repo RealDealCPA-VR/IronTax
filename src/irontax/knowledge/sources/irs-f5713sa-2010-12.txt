@@ -1,0 +1,146 @@
+SCHEDULE A                                                  International                                                    OMB No. 1545-0216
+(Form 5713)                                  Boycott Factor (Section 999(c)(1))                                   Identifying number
+
+(Rev. December 2010)        Complete only if you are not computing a loss of tax benefits using the specifically
+                                       attributable taxes and income method on Schedule B (Form 5713)
+Department of the Treasury
+Internal Revenue Service                     ▶ Attach to Form 5713.      ▶ See instructions on page 2.
+
+Name
+
+Name of country being boycotted (check one):  Israel                     Other (identify) ▶
+
+Important: If you are involved in more than one boycott, use a separate Schedule A for each boycott and attach to Form 5713.
+
+                                              Purchases, sales, and payroll attributable to boycotting operations, by operation
+
+                            Name of Country   Boycott purchases                              Boycott sales        Boycott payroll
+                                      (1)                (2)                                         (3)                   (4)
+
+a
+
+b
+
+c
+
+d
+
+e
+
+f
+
+g
+
+h
+
+i
+
+j
+
+k
+
+l
+
+m
+
+n
+
+o
+
+Total . . . . . . . . . . . . . . .
+
+   1 Numerator of boycott factor (add totals of columns (2), (3), and (4)) . . . . . . . . . . .
+   2 Denominator of boycott factor:
+
+    a Total purchases from countries other than United States . . . . .
+
+   b Total sales to or from countries other than United States . . . . .
+   c Total payroll paid or accrued for services performed in countries other
+
+       than United States . . . . . . . . . . . . . . . . . .
+
+    d Total of lines 2a, b, and c . . . . . . . . . . . . . . . . . . . . . . . .
+   3 International boycott factor (divide line 1 by line 2d). Enter here and on Schedule C (Form 5713)
+
+         (see instructions) . . . . . . . . . . . . . . . . . . . . . . . . . . ▶
+
+For Paperwork Reduction Act Notice, see the Instructions for Form 5713.  Cat. No. 12050W                    Schedule A (Form 5713) (Rev. 12-2010)
+Schedule A (Form 5713) (Rev. 12-2010)                                                                                        Page 2
+
+General Instructions                      international boycott factor, which        Column (2). Enter all purchases that
+                                          reflects all their purchases, sales, and   are made from boycotting countries
+References are to the Internal Revenue    payroll. However, if you belong to two     that are attributable to the operation
+Code.                                     or more controlled groups, your            reported on each line.
+                                          international boycott factor will reflect
+Who Must File                             the purchases, sales, and payroll of all   Column (3). Enter the sales that are
+                                          the controlled groups to which you         made to or from boycotting countries
+Complete Schedule A (Form 5713) if:       belong.                                    and that are attributable to the
+                                                                                     operation reported on each line.
+• You participated in or cooperated       Partnerships and trusts. You are
+with an international boycott and         deemed to have a prorated share of         Column (4). Enter the total payroll that
+                                          the purchases, sales, and payroll of       was paid or accrued for services
+• You are using the international         each partnership in which you are a        performed in boycotting countries and
+boycott factor to figure the loss of tax  partner and of each trust of which you     that are attributable to the operation
+benefits.                                 are treated as the owner under section     reported on each line.
+                                          671. As a result, your international
+   You must use the international         boycott factor may also reflect            Lines 1 Through 3
+boycott factor to figure the reduction    purchases, sales, and payroll of
+to foreign trade income qualifying for    partnerships or trusts.                    Line 1. Add the totals of columns (2),
+the extraterritorial income exclusion.                                               (3), and (4). This amount is the
+To figure the loss of all other           Specific Instructions                      numerator of your international
+applicable tax benefits, you may either                                              boycott factor.
+use the international boycott factor or   Compute a separate boycott factor
+you may specifically attribute taxes      and a separate schedule for each              Do not include amounts attributable
+and income by operation on Schedule       international boycott you participated     to operations for which you rebutted
+B (Form 5713).                            in or cooperated with. Include your        the presumption of participating in or
+                                          own operations and, if applicable, the     cooperating with the boycott.
+Boycott Operations                        operations of partnerships, trusts, and
+                                          members of your controlled group.          Line 2. The denominator of the
+All your operations in a boycotting                                                  international boycott factor reflects all
+country are considered to be boycott         See the instructions for lines 8        your purchases, sales, and payroll in
+operations, unless you rebut the          through 13, in the Instructions for        or related to all countries other than
+presumption of participating in or        Form 5713, to determine the years for      the United States. If applicable, the
+cooperating with the boycott (as          which you should report purchases,         denominator also reflects these items
+explained below). In addition, your       sales, and payroll for partnerships,       for your controlled groups,
+operations that are not in a boycotting   trusts, and controlled groups.             partnerships, and trusts. Include the
+country are boycott operations if they                                               amounts that are attributable to
+are connected to your participation in    Columns (1) Through (4)                    operations for which you rebutted the
+or cooperation with the boycott.                                                     presumption of participating in or
+                                          In completing columns (1) through (4),     cooperating with the boycott.
+Rebutting the presumption of              show all boycott purchases, boycott
+boycott participation or                  sales, and boycott payroll from one        Line 3. Enter the international boycott
+cooperation. One act of participation     operation on one line.                     factor from line 3 of this form on the
+or cooperation creates the                                                           appropriate line of Schedule C
+presumption that you participate in or    Partnerships. Complete only lines a        (Form 5713) as follows.
+cooperate with the boycott unless you     through o, the total of columns (2), (3),
+rebut the presumption. The                and (4), and line 2. Do not complete       IF you . . .               THEN enter the
+presumption applies to all your           line 3. Give this information to all                                  international
+operations and those of each member       partners so they can compute their                                    boycott factor
+of any controlled groups (defined in      own international boycott factor.                                     on . . .
+section 993(a)(3)) to which you belong,
+in each country that helps carry out      Column (1). Enter the name of the          Are required to reduce     Line 2a(2).
+the boycott.                              country that requires participation in or  your foreign tax credit,   Line 3a(4).
+                                          cooperation with an international
+   You can rebut the presumption of       boycott as a condition of doing            Are denied a tax deferral
+participation in or cooperation with a    business in that country. The country      on subpart F income,
+boycott for a particular operation by     named in column (1) is not necessarily
+demonstrating that the operation is       the country in which the operation         Are denied a tax deferral Line 4a(2).
+separate from any participation in or     takes place. For example, if you have      on IC-DISC income,
+cooperation with an international         an operation in Country Z that is not a
+boycott. The presumption applies only     boycotting country and the operation       Are denied an exemption Line 5a(2).
+to operations in countries that carry     relates to Country X that is a             of foreign trade income of
+out the boycott. Therefore, you do not    boycotting country, enter the name of      a FSC,
+need to rebut the presumption for         Country X in column (1). The Secretary
+operations that are related to those      maintains a list, under section            Are required to reduce     Line 6b.
+countries if the operations take place    999(a)(3), of countries that require       foreign trade income
+outside of those countries.               participation in or cooperation with an    qualifying for the
+                                          international boycott. See the             extraterritorial income
+International Boycott Factor              Instructions for Form 5713 for the         exclusion,
+                                          current list of boycotting countries.
+Your international boycott factor
+reflects boycott purchases, boycott
+sales, and boycott payroll.
+
+Controlled groups. All members of a
+controlled group generally share one
+

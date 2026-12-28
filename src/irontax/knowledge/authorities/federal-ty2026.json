@@ -5565,5 +5565,40 @@
       "The top rate for gifts and generation-skipping transfers remains at 40%.",
       "The amount of the exemption for 2026 is $15,000,000."
     ]
+  },
+  {
+    "id": "i1116-2026-boycott",
+    "citation": "Instructions for Form 1116 (2026) (draft)",
+    "title": "Reduction of taxes or credit for international boycott operations: line 12 or line 34 (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1116-2026-draft",
+    "locator": "Part III, Line 12, Reduction of taxes or credit due to international boycott operations",
+    "verification": "verified",
+    "excerpts": [
+      "you must reduce either the total taxes available for credit or the credit",
+      "otherwise allowable by your foreign taxes resulting from boycott activities.",
+      "If you can figure the taxes specifically attributable to boycott operations, enter the amount on line 12.",
+      "If you can’t figure the amount of taxes specifically attributable to boycott operations, multiply the credit otherwise allowable by the international boycott factor (figured on Schedule A (Form 5713), International Boycott Factor) and enter the result on Form 1116, line 34.",
+      "Attach a statement to Form 1116 showing in detail how you figured the reduction."
+    ],
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "f1116-2026-line34",
+    "citation": "Form 1116 (2026), lines 33-35",
+    "title": "Form 1116 lines 33-35 (2026)",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f1116-2026",
+    "locator": "Part IV, lines 33, 34 and 35",
+    "verification": "verified",
+    "excerpts": [
+      "Enter the smaller of line 20 or line 32",
+      "Reduction of credit for international boycott operations. See instructions for line 12",
+      "Subtract line 34 from line 33. This is your foreign tax credit."
+    ]
   }
 ]
