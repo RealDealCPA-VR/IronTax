@@ -490,7 +490,7 @@
   },
   {
     "id": "fed.scorp.guard.other_items",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -511,12 +511,12 @@
       "scorp_has_other_items": {
         "type": "bool",
         "default": false,
-        "assumption": "No Schedule K items other than lines 1-9 and 16a-16d, no change in stock ownership, and no entity-level tax",
-        "description": "Any of: Schedule K lines 10-15, 16e, 16f or 17 (other income, section 179, charitable contributions, investment interest, other deductions, credits, international and AMT items, loan repayments, foreign taxes); a change in stock ownership during the year (per-day allocation or the section 1377(a)(2) election); or page 1 line 23 (excess net passive income, LIFO recapture or built-in gains tax)"
+        "assumption": "No Schedule K items other than lines 1-9 and 16a-16d, no section 1377(a)(2) or qualifying disposition election, and no entity-level tax",
+        "description": "Any of: Schedule K lines 10-15, 16e, 16f or 17 (other income, section 179, charitable contributions, investment interest, other deductions, credits, international and AMT items, loan repayments, foreign taxes); a section 1377(a)(2) terminating election or a qualifying disposition election (a change in stock ownership without an election is figured on a daily basis from the owners' holdings); or page 1 line 23 (excess net passive income, LIFO recapture or built-in gains tax)"
       }
     },
     "condition": "scorp_has_other_items",
-    "provision": "S corporation items other than Schedule K lines 1-9 and 16a-16d, changes in ownership and entity-level taxes",
+    "provision": "S corporation items other than Schedule K lines 1-9 and 16a-16d, elections to close the year on a change in ownership, and entity-level taxes",
     "message": "These S corporation items are not computed or allocated.",
     "todo": "13.19",
     "affects": [

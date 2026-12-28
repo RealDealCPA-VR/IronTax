@@ -3183,7 +3183,9 @@
     "locator": "Shareholder's Pro Rata Share Items; Item G",
     "excerpts": [
       "Each shareholder’s pro rata share items (boxes 1 through 17 of Schedule K-1) are figured by multiplying the corresponding Schedule K amount by the percentage in item G.",
-      "Items of income, gain, loss, deduction, or credit are allocated to a shareholder on a daily basis, according to the number of shares of stock held by the shareholder on each day of the corporation’s tax year."
+      "Items of income, gain, loss, deduction, or credit are allocated to a shareholder on a daily basis, according to the number of shares of stock held by the shareholder on each day of the corporation’s tax year.",
+      "percentage of ownership is weighted for the number of days in the tax year that stock was owned.",
+      "Shareholders who dispose of stock are treated as shareholders for the day of their disposition."
     ],
     "verification": "verified"
   },

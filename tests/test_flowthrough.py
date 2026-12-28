@@ -133,3 +133,58 @@ def test_cli_simulate(tmp_path, capsys):
     out = json.loads(capsys.readouterr().out)
     assert [o["name"] for o in out["owners"]] == ["Ann", "Bob"] and out["owners"][0]["k1"]["box14a"] == "136000.00"
     assert code in (0, 3)
+
+
+def test_s_corporation_shares_held_for_part_of_the_year_are_weighted_by_day(kb):
+    # 2026 (365 days): Carol holds 100% through March 31, the day she sells 25% to Dan (a shareholder who disposes of
+    # stock is a shareholder for that day); Carol 75% and Dan 25% from April 1 (275 days). Item G: Dan 25 x 275 / 365
+    # = 18.8356%, Carol (100 x 90 + 75 x 275) / 365 = 81.1644%. Box 1 (ordinary income 100,000): Dan 18,835.62,
+    # Carol 81,164.38; box 4 (interest 2,000): 376.71 and 1,623.29; box 16d (40,000): 7,534.25 and 32,465.75.
+    case = s_corporation()
+    case["owners"][0].pop("share")
+    case["owners"][0]["holdings"] = [{"from": "2026-01-01", "to": "2026-03-31", "share": 100},
+                                     {"from": "2026-04-01", "to": "2026-12-31", "share": 75}]
+    case["owners"][1].pop("share")
+    case["owners"][1]["holdings"] = [{"from": "2026-04-01", "to": "2026-12-31", "share": 25}]
+    r = flowthrough.simulate(case, kb)
+    carol, dan = r["owners"]
+    assert (carol["share"], dan["share"]) == (D("81.1644"), D("18.8356"))
+    assert (dan["k1"]["box1"], dan["k1"]["box4"], dan["k1"]["box16d"]) == (D("18835.62"), D("376.71"), D("7534.25"))
+    assert (carol["k1"]["box1"], carol["k1"]["box4"], carol["k1"]["box16d"]) == (D("81164.38"), D("1623.29"), D("32465.75"))
+
+
+def test_a_full_year_holding_is_the_same_as_a_share(kb):
+    case = s_corporation()
+    case["owners"][1].pop("share")
+    case["owners"][1]["holdings"] = [{"from": "2026-01-01", "to": "2026-12-31", "share": 25}]
+    r = flowthrough.simulate(case, kb)
+    assert r["owners"][1]["share"] == 25 and r["owners"][1]["k1"]["box1"] == D("25000.00")
+    assert str(r["owners"][0]["share"]) == "75"
+
+
+@pytest.mark.parametrize("change, message", [
+    (lambda o: o[1].update(holdings=[{"from": "2026-04-02", "to": "2026-12-31", "share": 25}]), "on 2026-04-01, not 100%"),
+    (lambda o: o[1].update(holdings=[{"from": "2026-04-01", "to": "2027-01-31", "share": 25}]), "calendar tax year"),
+    (lambda o: o[1].update(holdings=[{"from": "2026-04-01", "to": "2026-12-31", "share": 25},
+                                     {"from": "2026-12-01", "to": "2026-12-31", "share": 1}]), "overlap"),
+    (lambda o: o[1].update(share=25, holdings=[{"from": "2026-04-01", "to": "2026-12-31", "share": 25}]), "not both"),
+    (lambda o: o[1].update(holdings=[{"from": "2026-04-01", "to": "2026-12-31", "share": 25, "x": 1}]), "unknown holdings"),
+    (lambda o: o[1].update(holdings=[{"from": "April", "to": "2026-12-31", "share": 25}]), "must be a date"),
+])
+def test_holdings_refused_by_name(kb, change, message):
+    case = s_corporation()
+    case["owners"][0].pop("share")
+    case["owners"][0]["holdings"] = [{"from": "2026-01-01", "to": "2026-03-31", "share": 100},
+                                     {"from": "2026-04-01", "to": "2026-12-31", "share": 75}]
+    case["owners"][1].pop("share")
+    change(case["owners"])
+    with pytest.raises(ValueError, match=message):
+        flowthrough.simulate(case, kb)
+
+
+def test_a_partner_interest_changing_during_the_year_is_refused(kb):
+    case = partnership()
+    case["owners"][1].pop("share")
+    case["owners"][1]["holdings"] = [{"from": "2025-01-01", "to": "2025-12-31", "share": 40}]
+    with pytest.raises(ValueError, match="section 706"):
+        flowthrough.simulate(case, kb)

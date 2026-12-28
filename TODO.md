@@ -933,6 +933,14 @@ Global acceptance rules (apply to every task):
   other than Form 1065 lines 1-10, 14a and 18-19 and Form 1120-S lines 1-9 and 16a-16d, worksheet line 1b rentals,
   owners that are not individuals, and the entity-level taxes and payments (Form 1065 lines 24-32, Form 1120-S lines
   23-27)
+  Part 1 done 2026-12-28: an S corporation shareholder whose stock changes during the year (section 1377(a)(1),
+  Instructions for Form 1120-S, item G). In irontax simulate an owner gives "holdings" periods ({"from", "to",
+  "share"}, both days included) instead of "share"; every item is split by share-days of the calendar year, item G is
+  the day-weighted percentage, and every day's shares must add up to 100% (the seller keeps the day of disposition).
+  Guard fed.scorp.guard.other_items (1.1.0) now covers only the section 1377(a)(2) and qualifying disposition
+  elections. A partner's interest that changes during the year (section 706(d)) is refused by name. Still open:
+  special allocations and section 704(c), section 706(d), the other Schedule K lines, worksheet line 1b, owners that
+  are not individuals, the elections, and the entity-level taxes and payments.
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -1473,6 +1481,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (S corporation stock held for part of the year, 13.19 part 1):** daily-basis allocation in irontax
+  simulate.
+  Gate: 1,747 tests pass; bench 484/484 (99 source-proven, 385 hand-worked); 186 rules, 979 authorities, 555 snapshots.
 - **2026-12-28 (a trust's section 199A deduction on Form 990-T, 13.24 part 7):** Form 8995 for Part I line 9.
   Gate: 1,738 tests pass; bench 483/483 (99 source-proven, 384 hand-worked); 186 rules, 979 authorities, 555 snapshots.
 - **2026-12-28 (general business credit carrybacks, 13.27 part 12):** Form 3800 lines 5 and 35 on an amended return.

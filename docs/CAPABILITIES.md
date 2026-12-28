@@ -201,7 +201,7 @@ Anything not listed here is **not supported**: IronTax abstains or flags it.
 | Home mortgage interest limits (Pub. 936, IRC §163(h)(3)(F)) | 2024–2026 | 12.3 (`fed.ind.guard.schedule_a_mortgage_limits`) |
 | Schedule H line 17 continuation statement | 2024–2026 | 13.28 (`fed.ind.guard.schedule_h_section_b`) |
 | Partnership items other than Schedule K lines 1-10, 14a and 18-19, special allocations and changes in interests | 2024–2026 | 13.19 (`fed.pship.guard.other_items`) |
-| S corporation items other than Schedule K lines 1-9 and 16a-16d, changes in ownership and entity-level taxes | 2024–2026 | 13.19 (`fed.scorp.guard.other_items`) |
+| S corporation items other than Schedule K lines 1-9 and 16a-16d, elections to close the year on a change in ownership, and entity-level taxes | 2024–2026 | 13.19 (`fed.scorp.guard.other_items`) |
 
 ## Coverage map of federal tax types
 

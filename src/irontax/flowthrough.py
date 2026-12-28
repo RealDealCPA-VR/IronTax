@@ -5,10 +5,17 @@ fed.scorp.income; each Schedule K line is split by the owner's share (Form 1065 
 Among Partners; Form 1120-S instructions, item G), the partnership's guaranteed payments go to the partner they were
 paid to, and box 14 code A follows the Worksheet for Figuring Net Earnings (Loss) From Self-Employment. Each owner's
 Schedule K-1 then joins that owner's Form 1040 case (partnership_k1s or s_corporation_k1s), which is resolved as usual.
+
+An S corporation shareholder whose stock changed during the year gives "holdings" instead of "share": periods of the
+calendar tax year, each {"from", "to", "share"} with both dates included. Items are allocated on a daily basis
+(section 1377(a)(1)); item G is each shareholder's percentage weighted for the days it was held (Form 1120-S
+instructions, item G), and a shareholder who disposes of stock is a shareholder for the day of disposition, so the
+buyer's period starts the next day. Every day's shares must add up to 100%.
 """
 from __future__ import annotations
 
 import copy
+import datetime
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
 
@@ -17,7 +24,7 @@ from .knowledge import KnowledgeBase, load_knowledge
 
 TODO = "TODO 13.19"
 CENT = Decimal("0.01")
-OWNER_KEYS = {"name", "share", "general_partner", "guaranteed_payments_services", "guaranteed_payments_capital",
+OWNER_KEYS = {"name", "share", "holdings", "general_partner", "guaranteed_payments_services", "guaranteed_payments_capital",
               "distributions", "k1", "case"}
 # Schedule K-1 box -> the entity's Schedule K amount it shares in.
 PARTNERSHIP_BOXES = {"box1": "pship_line23", "box2": "pship_k_rental_real_estate", "box3": "pship_k_other_rental",
@@ -42,12 +49,65 @@ def _d(value, what: str) -> Decimal:
         raise ValueError(f"{what} must be a number, not {value!r}") from None
 
 
-def split(amount: Decimal, shares: list[Decimal]) -> list[Decimal]:
-    """``amount`` times each share (percent), to the cent; the rounding goes to the largest share so the parts add up."""
-    parts = [(amount * s / 100).quantize(CENT, ROUND_HALF_UP) for s in shares]
+def split(amount: Decimal, shares: list[Decimal], total: Decimal = Decimal(100)) -> list[Decimal]:
+    """``amount`` times each share of ``total`` (percent by default), to the cent; the rounding goes to the largest share
+    so the parts add up."""
+    parts = [(amount * s / total).quantize(CENT, ROUND_HALF_UP) for s in shares]
     if parts:
         parts[shares.index(max(shares))] += amount - sum(parts)
     return parts
+
+
+def _date(value, what: str) -> datetime.date:
+    try:
+        return datetime.date.fromisoformat(str(value))
+    except ValueError:
+        raise ValueError(f"{what} must be a date (YYYY-MM-DD), not {value!r}") from None
+
+
+def _holdings(case: dict, owners: list[dict]) -> list[dict]:
+    """Daily-basis allocation (section 1377(a)(1)): each owner's share-days, checked to add up to 100% on every day.
+
+    Returns copies of the owners with "share" (item G, the day-weighted percentage) and "weight" (share-days)."""
+    if case["return"] != "1120S":
+        raise ValueError("a partner's interest that changes during the year (section 706(d): the interim closing or "
+                         f"proration method) is not figured; holdings are for S corporation shareholders ({TODO})")
+    year = int(case["tax_year"])
+    first, last = datetime.date(year, 1, 1), datetime.date(year, 12, 31)
+    days = (last - first).days + 1
+    per_day = [Decimal(0)] * days
+    out = []
+    for o in owners:
+        o = dict(o)
+        if "holdings" not in o:
+            o["holdings"] = [{"from": first.isoformat(), "to": last.isoformat(), "share": o.get("share")}]
+        elif "share" in o:
+            raise ValueError(f"owner {o['name']}: give share or holdings, not both")
+        weight, held = Decimal(0), set()
+        for h in o["holdings"]:
+            unknown = set(h) - {"from", "to", "share"}
+            if unknown:
+                raise ValueError(f"owner {o['name']}: unknown holdings keys {sorted(unknown)}")
+            start, end = _date(h.get("from"), f"owner {o['name']} holdings from"), _date(h.get("to"), f"owner {o['name']} holdings to")
+            if not first <= start <= end <= last:
+                raise ValueError(f"owner {o['name']}: each holding period must fall in the calendar tax year {year}, "
+                                 "from on or before to")
+            share = _d(h.get("share"), f"owner {o['name']} holdings share")
+            if not 0 < share <= 100:
+                raise ValueError(f"owner {o['name']}: a holding's share must be a percentage above 0 and at most 100")
+            for d in range((start - first).days, (end - first).days + 1):
+                if d in held:
+                    raise ValueError(f"owner {o['name']}: holding periods overlap on {first + datetime.timedelta(d)}")
+                held.add(d)
+                per_day[d] += share
+            weight += share * ((end - start).days + 1)
+        o["weight"] = weight
+        o["share"] = weight / days
+        out.append(o)
+    for d, total in enumerate(per_day):
+        if total != 100:
+            raise ValueError(f"the shareholders' stock adds up to {total}% on {first + datetime.timedelta(d)}, not 100%")
+    return out
 
 
 def _owners(case: dict) -> list[dict]:
@@ -62,9 +122,10 @@ def _owners(case: dict) -> list[dict]:
         if not o.get("name") or o["name"] in names:
             raise ValueError(f"owner {i} needs a name of its own")
         names.add(o["name"])
-        share = _d(o.get("share"), f"owner {o['name']} share")
-        if not 0 < share <= 100:
-            raise ValueError(f"owner {o['name']}: share must be a percentage above 0 and at most 100")
+        if "holdings" not in o:
+            share = _d(o.get("share"), f"owner {o['name']} share")
+            if not 0 < share <= 100:
+                raise ValueError(f"owner {o['name']}: share must be a percentage above 0 and at most 100")
         if case["return"] == "1120S" and {"general_partner", "guaranteed_payments_services",
                                           "guaranteed_payments_capital", "distributions"} & set(o):
             raise ValueError(f"owner {o['name']}: general partners, guaranteed payments and per-owner distributions "
@@ -73,6 +134,8 @@ def _owners(case: dict) -> list[dict]:
         if case["return"] == "1065" and "general_partner" not in o:
             raise ValueError(f"owner {o['name']}: say whether the partner is a general partner (general_partner), "
                              "which decides self-employment earnings (box 14, code A)")
+    if any("holdings" in o for o in owners):
+        return _holdings(case, owners)
     total = sum(_d(o["share"], "share") for o in owners)
     if total != 100:
         raise ValueError(f"the owners' shares add up to {total}%, not 100%")
@@ -112,8 +175,12 @@ def simulate(case: dict, kb: KnowledgeBase | None = None) -> dict:
     out = {"entity": entity, "owners": [], "missing": missing}
     if missing:   # the entity's work product says what it needs; no K-1 is built from a partial Schedule K
         return out
-    shares = [_d(o["share"], "share") for o in owners]
-    parts = {box: split(Decimal(v[name]), shares) for box, name in boxes.items()}
+    if "weight" in owners[0]:   # daily basis: share-days of the year's total
+        weights = [o["weight"] for o in owners]
+        total = Decimal(100 * ((datetime.date(year, 12, 31) - datetime.date(year, 1, 1)).days + 1))
+    else:
+        weights, total = [_d(o["share"], "share") for o in owners], Decimal(100)
+    parts = {box: split(Decimal(v[name]), weights, total) for box, name in boxes.items()}
     k1s = []
     for n, o in enumerate(owners):
         k1 = {box: parts[box][n] for box in boxes if box != "se_base"}
@@ -131,7 +198,7 @@ def simulate(case: dict, kb: KnowledgeBase | None = None) -> dict:
             raise ValueError(f"owner {o['name']}: {sorted(clash)} come from the entity's return, not the owner's k1")
         k1 = {("partnership" if rt == "1065" else "corporation"): entity_name, **k1, **extra}
         k1s.append(k1)
-    entity.owner_k1s = [{"name": o["name"], "share": _d(o["share"], "share"), "k1": k} for o, k in zip(owners, k1s)]
+    entity.owner_k1s = [{"name": o["name"], "share": _item_g(o), "k1": k} for o, k in zip(owners, k1s)]
     for o, k1 in zip(owners, k1s):
         owner_case = copy.deepcopy(o.get("case") or {})
         if owner_case.get("tax_year", year) != year:
@@ -144,8 +211,17 @@ def simulate(case: dict, kb: KnowledgeBase | None = None) -> dict:
             wp = resolve(owner_case, kb)
         except ValueError as exc:
             raise ValueError(f"owner {o['name']}: {exc}") from None
-        out["owners"].append({"name": o["name"], "share": _d(o["share"], "share"), "k1": k1, "work_product": wp})
+        out["owners"].append({"name": o["name"], "share": _item_g(o), "k1": k1, "work_product": wp})
     return out
+
+
+def _item_g(owner: dict) -> Decimal:
+    """Item G: the stated share, or the day-weighted percentage to four places."""
+    share = _d(owner["share"], "share")
+    if "weight" not in owner:
+        return share
+    g = share.quantize(Decimal("0.0001"), ROUND_HALF_UP)
+    return g.quantize(Decimal(1)) if g == g.to_integral_value() else g
 
 
 def render_markdown(result: dict) -> str:
