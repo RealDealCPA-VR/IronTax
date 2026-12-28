@@ -1,0 +1,205 @@
+2024 Instructions for Schedule S | FTB.ca.gov
+Skip to Main Content
+CA.gov
+Official website of the State of California
+About us
+Contact us
+MyFTB
+Translate
+State of California
+Franchise Tax Board
+Menu
+Custom Google Search
+Submit
+Close
+File
+Overview
+Personal
+Business
+Ways to file
+When to file
+After you file
+Didn’t file?
+Forms
+Overview
+Search
+What’s new
+Draft forms
+Changes
+en español
+Pay
+Overview
+Payment options
+Third-party payments
+Penalties and interest
+Collections
+Withholding
+If you cannot pay
+Refund
+Where’s my refund?
+For businesses
+Help
+Home
+Related content
+Request printable PDF of this document
+Download 2024 FTB Schedule S
+2024 Instructions for Schedule S Other State Tax Credit
+what’s New
+Net Income Tax – Effective January 1, 2024, the California Code of Regulations, title 18, section 18001-1, was amended to clarify the term “net income tax” for purposes of eligibility for the other state tax credit. The amendment clarifies that a tax will be considered a net income tax only where the tax is imposed on only net income. A tax imposed on items that include amounts other than net income is not a net income tax, even though in particular instances the items taxed include net income in whole or in part. If a tax base includes items other than net income, in whole or in part, as applied to all taxpayers, the tax is not a tax on net income, regardless of whether an individual taxpayer would only be taxed on net income. See Cal. Code Regs., tit.18 section 18001-1, for more information.
+General Information
+In general, for taxable years beginning on or after January 1, 2017, Indiana is no longer treated as a reverse credit state for California tax purposes. California residents that derived income from sources within Indiana and paid a net income tax to Indiana on income that is also taxed by California, may claim the other state tax credit. California nonresidents may not claim the other state tax credit for net income taxes paid to Indiana.
+For taxes paid to another state on or after January 1, 2009, a claim for credit or refund of an overpayment of income tax attributable to taxes paid to another state may be filed within one year from the date tax is paid to the other state or within the general statute of limitations, whichever period expires later.
+Taxpayers may qualify for a credit for income taxes paid to another state when the same income that is taxed by the other state is also taxed by California. Other state income taxes which are paid to the other state do not necessarily have to be in the same year, as long as the taxes relate to the same transaction.
+You must attach Schedule S, Other State Tax Credit, and a copy of your tax return(s) filed with the other state(s) to your California tax return. Retain a copy of other state tax returns, along with a copy of this form for your records.
+Shareholders of S corporations, partners of partnerships, and members of limited liability companies (LLCs) classified as partnerships for tax purposes, see General Information G, Pass-Through Entities, for more information.
+A. Purpose
+If you are an individual filing a California personal income tax return or an estate or trust filing a California fiduciary income tax return, use Schedule S to claim a credit against California tax for net income taxes imposed by and paid to another state or U.S. possession.
+Generally, residents of California may claim a credit only if the income taxed by the other state has a source within the other state under California law. (This does not apply for dual-resident estates and trusts. See General Information F, Dual-Resident Estates and Trusts, for additional information on determining dual-residency). No credit is allowed if the other state allows California residents a credit for net income taxes paid to California.
+Nonresidents of California may claim a credit only for net income taxes imposed by and paid to their states of residence and only if such states do not allow their residents a credit for net income taxes paid to California.
+Important: See General Information C, California Residents, and D, California Nonresidents, for a list of states and U.S. possessions for which the other state tax credit is allowed. See General Information H, Income from Sources Within the Other State, for a description of the source of various types of income.
+Beneficiaries of estates or trusts, partners of partnerships, members of LLCs classified as partnerships, and shareholders of S corporations that paid a net income tax (or gross income tax for shareholders of S corporations) to another state on income that must be reported to California may also claim the other state tax credit. See General Information F, Dual-Resident Estates and Trusts, and G, Pass‑Through Entities, for more information.
+B. Application of the Credit
+Credit is allowed for net income taxes paid to another state (not including any tax comparable to California’s alternative minimum tax) on income that is also subject to California tax. The credit is applied against California net tax, less other credits. The credit cannot be applied against California alternative minimum tax.
+When a joint tax return is filed in California, the entire amount of tax paid to the other state may be used in figuring the credit, regardless of which spouse/registered domestic partner (RDP) paid the other state tax or whether a joint or separate tax return is filed in the other state.
+When a joint tax return is filed in the other state and separate California tax returns are filed, the credit is allowed in proportion to the income reported on each California tax return.
+If, after paying tax to the other state, you get a refund or credit due to an amended tax return, computation error, audit, etc., you must report the refund or credit immediately to the Franchise Tax Board (FTB). Prepare a revised Schedule S and attach it to any of the following:
+Amended Form 540, California Resident Income Tax Return, or amended Form 540NR, California Nonresident or Part-Year Resident Income Tax Return. Check the “AMENDED return” box at the top of Side 1. Also, attach Schedule X, California Explanation of Amended Return Changes, to amended Form 540 or Form 540NR.
+Amended Form 541, California Fiduciary Income Tax Return. Check “Amended tax return” box below fiduciary address area on Side 1.
+C. California Residents
+California resident individuals, estates, or trusts that derived income from sources within any of the following states or U.S. possessions and paid a net income tax to that state or U.S. possession on income that is also taxed by California may claim the other state tax credit:
+Alabama (AL), American Samoa (AS), Arkansas (AR), Colorado (CO), Connecticut (CT), Delaware (DE), District of Columbia (DC) (unincorporated business tax and income tax, the latter for dual residents only), Georgia (GA), Hawaii (HI), Idaho (ID), Illinois (IL), Indiana (IN), Iowa (IA), Kansas (KS), Kentucky (KY), Louisiana (LA), Maine (ME), Maryland (MD), Massachusetts (MA), Michigan (MI), Minnesota (MN), Mississippi (MS), Missouri (MO), Montana (MT), Nebraska (NE), New Hampshire (NH) (business profits tax), New Jersey (NJ), New Mexico (NM), New York (NY), North Carolina (NC), North Dakota (ND), Ohio (OH), Oklahoma (OK), Pennsylvania (PA), Puerto Rico (PR), Rhode Island (RI), South Carolina (SC), Tennessee (TN) (excise tax only), Utah (UT), Vermont (VT), Virgin Islands (VI),Virginia (VA) (dual residents*), West Virginia (WV), and Wisconsin (WI).
+California residents who are included in a group nonresident tax return similar to the tax return described in California Revenue and Taxation Code (R&TC) Section 18535, filed with the states listed in this section, as well as Arizona (AZ), Oregon (OR), or Virginia (VA) may also claim a credit for their share of income taxes paid to these states, unless any of these states allow a credit for taxes paid to California on the group nonresident tax return.
+Attach a statement and schedule showing your share of the net income tax paid to the other state.
+*A dual resident is any taxpayer who is defined as a California resident under California law and a Virginia resident under Virginia law. If you are a dual resident, you are allowed to claim the other state tax credit for taxes paid to Virginia on Virginia source income. Dual residents who are elected or appointed officials and staff as defined in R&TC Section 17014(b) may claim the other state tax credit for taxes paid to Virginia on all income taxed by Virginia whether or not it has a source in Virginia. See General Information H, Income from Sources Within the Other State.
+D. California Nonresidents
+California nonresident individuals, estates, or trusts that are residents of one of the following states or U.S. possessions and paid a net income tax to that state or U.S. possession on income that is also taxed by California may claim the other state tax credit:
+Arizona (AZ), Guam (GU), Oregon (OR), and Virginia (VA).
+California nonresidents who are residents of any state or U.S. possession not listed may not claim this credit. This credit is not allowed on a California group nonresident tax return.
+E. California Part-Year Residents
+California part-year residents:
+Follow the instructions for residents for the part of the year that you were a California resident.
+Follow the instructions for nonresidents for the part of the year that you were a nonresident.
+F. Dual-Resident Estates and Trusts
+An estate or trust may claim a credit if it is treated as a “resident” of California and also as a “resident” of another state. For this purpose, an estate or trust is considered a resident of any state that taxes the trust or estate based on its net income. The credit is limited to:
+The proportion of the tax paid to the other state by the estate or trust that the double-taxed income bears to the total income taxed by the other state.
+The proportion of the estate’s or trust’s California tax that the double-taxed income bears to the total income taxed by California.
+Beneficiary of an Estate or Trust
+A beneficiary of an estate or trust who is a California resident and pays California tax on income that has been taxed to the estate or trust in another state may also claim the credit. The credit is limited to both of the following:
+The proportion of the tax paid to the other state by the estate or trust that the income taxed to the beneficiary in California and also to the estate or trust in the other state bears to the total income taxed by the other state.
+The proportion of the beneficiary’s California tax that the income taxed to the beneficiary in California and also to the estate or trust in the other state bears to the beneficiary’s total income taxed by California.
+Attach a copy of Schedule K-1 (541), Beneficiary’s Share of Income, Deductions, Credits, etc., and a schedule showing your share of the net income tax paid to the other state.
+G. Pass-Through Entities
+A shareholder of an S corporation is allowed a credit for the shareholder’s share of net and gross income taxes paid by the S corporation to another state that either does not allow S corporation elections or imposes tax on S corporations and the S corporation elected to be treated as an S corporation in the other state. A partner is allowed a credit for the partner’s share of net income taxes paid by the partnership to another state. A member of an LLC classified as a partnership is allowed a credit for the member’s distributive share of net income taxes paid by the LLC to another state.
+Attach a copy of Schedule K-1 (100S, 565, or 568), Share of Income, Deductions, Credits, etc., and a schedule showing your share of the net income tax paid to the other state.
+Pass-Through Entity (PTE) Elective Tax and Other State Tax Credit Calculation – For taxable years beginning on or after January 1, 2022, and before January 1, 2026, the calculation of the other state tax credit has changed. California law allows a qualified partner, member, or shareholder to increase the net tax payable by the amount of the allowed PTE tax credit for the taxable year. For more information, see Specific Line Instructions or R&TC Section 17052.10.
+PTE Elective Tax – Many states have implemented PTE elective taxes, whereby qualified entities may elect to pay an entity-level tax. Qualified partners, members, or shareholders of electing entities generally receive personal income tax credits. A partner, member, or shareholder may be eligible for the other state tax credit for their pro rata share of the PTE elective taxes paid, provided the statutory requirements of R&TC Sections 18001 and 18006 are met.
+H. Income from Sources Within the Other State
+Generally, residents of California (with the exception of dual-resident estates and trusts) may claim a credit for net income taxes imposed by and paid to another state only on income which has a source within the other state.
+For this purpose, California’s nonresident sourcing principles apply even though the results may be contrary to the other states’ principles. The following describes the sources of various types of income pursuant to California law:
+Compensation for services rendered by employees has a source where the services are performed.
+Compensation for services rendered by independent contractors has a source where the benefit of the services are received.
+Income from tangible personal property and real estate has a source where the property is located.
+Income from intangible personal property (such as interest and dividends) generally has a source where the owner resides.
+Business income has a source where the benefit of the services are received.
+Those persons subject to tax as California residents solely by reason of the R&TC Section 17014(b) (holders of federal elective offices, certain Presidential appointees, and Congressional staff members) may base their credit computation on income taxed by the other state, regardless of its source.
+Get FTB Pub. 1031, Guidelines for Determining Resident Status, for additional information concerning source income.
+I. Where To Get Income Tax Forms and Publications
+By Internet
+You can download, view, and print California tax forms and publications at: ftb.ca.gov/forms
+By phone
+800-338-0505
+Follow the recorded instructions. Enter the following codes when instructed to do so:
+Code 913 for Schedule S
+Code 941 for Pub. 1031
+Allow two weeks to receive your order. If you live outside California, allow three weeks to receive your order.
+By mail
+Tax Forms Request Unit MS D120
+Franchise Tax Board
+PO Box 307
+Rancho Cordova, CA 95741-0307
+Specific Line Instructions
+Credit from more than one state – If you have a credit from more than one state, figure the credit separately by completing a separate Schedule S for each state. Add the credits from each state’s Schedule S, line 12 and enter the total on your tax return. See instructions for line 12. You must attach the schedules to your tax return.
+Part I Double-Taxed Income
+Double-taxed income is income taxed by California and the other state. In Part I, provide a breakdown of your double-taxed income by income item and amount. In column (a), identify the income item, such as wages earned in another state while a California resident, gain on sale of real estate, ABC Partnership ordinary income, etc. In column (b), enter the amount of income from that item taxed by California. In column (c), enter the amount of income from that item taxed by the other state.
+For residents of California, the income that is taxed by the other state must also have a source in the other state. See General Information H, Income from Sources Within the Other State, for a description of the source of various types of income.
+Nonresidents of California should enter in column (b) only the amount of double-taxed income that is included in Schedule CA (540NR), California Adjustments – Nonresidents or Part–Year Residents, Part II, line 27, column E. In column (c), enter only the amount of double-taxed income that is included in adjusted gross income taxed by your state of residence.
+Line 1 – Combine the amounts in column (b) and column (c). Enter the totals on this line and in Part II, line 3, and line 8, respectively.
+Part II Figure Your Other State Tax Credit
+Line 2 – Enter your California tax liability from:
+Residents – Form 540, line 48 (without other state tax credit and PTE elective tax credit).
+Nonresidents – Form 540NR, line 63 (without other state tax credit and PTE elective tax credit).
+Estates and Trusts – Form 541, line 25 (without other state tax credit and PTE elective tax credit).
+Line 4 – Enter your California adjusted gross income from:
+Residents – Form 540, line 17, and any lump-sum distribution from Schedule G-1, Tax on Lump-Sum Distributions.
+Nonresidents – Form 540NR, line 32, and any California source lump-sum distribution from Schedule G-1.
+Estates and Trusts – Enter your adjusted gross income determined for purposes of the 2% limitation of your miscellaneous itemized deductions. See Form 541, line 15b instructions.
+Line 7 – Enter the income tax liability net of all credits paid to the other state. Do not include any of the following:
+Taxes paid to any local government, such as a city or county.
+Taxes paid to the federal government.
+Taxes paid to any foreign country.
+Any tax comparable to California’s alternative minimum tax paid to another state.
+Tax on net passive income, built in gains tax, gross income tax (except for S corporation shareholders claiming the credit for their pro rata share of the S corporation’s tax), and any special tax that is not on, according to, or measured by net income (or gross income for S corporation shareholders claiming the credit for their pro rata share of the S corporation’s tax) paid to another state.
+Line 9 – Adjusted gross income taxed by the other state:
+Residents – Enter only those items of total adjusted gross income taxed by the other state.
+Nonresidents – Enter total adjusted gross income taxed by the other state.
+Estates and Trusts – Enter only those items of total adjusted gross income taxed by the other state.
+Generally, adjusted gross income includes all items of income and loss but does not include itemized deductions, standard deduction, deductions for federal income taxes, or personal exemptions.
+Line 12 – Refer to the credit instructions in your California tax booklet for an explanation of how to:
+Claim this credit on your tax return.
+See if there are further limitations on the amount of credit you may claim.
+Use credit code 187 when you claim this credit.
+Franchise Tax Board Privacy Notice on Collection
+Our privacy notice can be found in annual tax booklets or online. Go to ftb.ca.gov/privacy to learn about our privacy policy statement, or go to ftb.ca.gov/forms and search for 1131 to locate FTB 1131 EN-SP, Franchise Tax Board Privacy Notice on Collection – Aviso de Privacidad del Franchise Tax Board sobre la Recaudación. To request this notice by mail, call 800-338-0505 and enter form code 948 when instructed.
+You are leaving ftb.ca.gov
+This link will take you to an external website that FTB does not own or control. We are not responsible for the privacy practices or content of the external site. If you proceed, you are subject to the privacy practices of the new site.
+Close
+Continue
+Translate our website
+×Close
+This Google™ translation feature, provided on the Franchise Tax Board (FTB) website, is for general information only. Consult with a translator for official business.
+The web pages currently in English on the FTB website are the official and accurate source for tax information and services we provide. Any differences created in the translation are not binding on the FTB and have no legal effect for compliance or enforcement purposes. If you have any questions related to the information contained in the translation, refer to the English version.
+We translate some pages on the FTB website into Spanish. These pages do not include the Google™ translation application. For a complete listing of the FTB’s official Spanish pages, visit La página principal en español (Spanish home page).
+We cannot guarantee the accuracy of this translation and shall not be liable for any inaccurate information or changes in the page layout resulting from the translation application tool.
+This tool will not translate FTB applications, such as MyFTB, or tax forms and other files that are not in HTML format. Some publications and tax form instructions are available in HTML format and can be translated. Visit our Forms and Publications search tool for a list of tax forms, instructions, and publications, and their available formats.
+Choose your language
+Close
+Other links
+Help
+Find your answer online
+Wait times
+Chat
+Contact us
+State managed programs
+About FTB
+About us
+Newsroom
+Meetings
+Careers
+Data, reports, and plans
+Resolve an issue
+Respond to a letter
+Taxpayer Advocate services
+Report fraud
+Report identity theft
+Website help
+Your rights
+Accessibility
+Disclaimer
+Conditions of use
+Privacy policy
+Public records act
+Acceso al idioma
+CA.gov
+Sitemap
+Español
+Accessibility certification
+COVID-19 updates
+Save our water
+Social media links
+Facebook
+X, formerly Twitter
+Instagram
+LinkedIn
+YouTube
+© State of California
+Back to top

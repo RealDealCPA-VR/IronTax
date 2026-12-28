@@ -390,3 +390,34 @@ def test_form_ftb_5805_under_500_owes_nothing_and_asks_nothing():
 def test_form_ftb_5805_refusals(extra, words):
     _, _, abstained = _run(2025, **{**FTB5805, **extra})
     assert words in abstained["ca_line113"]
+
+
+SCHS = {"wages": 150000, "ca_other_state": "NY", "ca_s_line3": 30000, "ca_s_line7": 1500, "ca_s_line8": 30000, "ca_s_line9": 30000}
+
+
+def test_schedule_s_other_state_tax_credit():
+    _, v, _ = _run(2025, **SCHS)
+    assert v["ca_s_line12"] == Decimal("1109.83")       # 5,549.14 x .2000, under New York's 1,500
+    assert v["ca_line48"] == v["ca_line35"] - Decimal("1109.83")
+
+
+def test_schedule_s_other_state_side_is_smaller_and_ratios_are_rounded():
+    _, v, _ = _run(2024, **{**SCHS, "ca_s_line7": 900, "ca_s_line8": 20000, "ca_s_line9": 30000})
+    assert v["ca_s_line12"] == Decimal("600.03")        # 900 x .6667 (20,000 / 30,000 to four places)
+
+
+def test_schedule_s_none_asks_nothing():
+    wp, v, _ = _run(2025, wages=150000)
+    assert v["ca_s_line12"] == 0
+    assert not {"ca_s_line3", "ca_s_line7"} & set(wp.calculation["missing_facts"])
+
+
+@pytest.mark.parametrize("extra, words", [
+    ({"ca_other_state": "other"}, "General Information C"),
+    ({"ca_other_state": "VA"}, "dual residents"),
+    ({"ca_s_more_than_one_state": True}, "more than one state"),
+    ({"ca_nonrefundable_credits": 50}, "order of the stated special credits"),
+])
+def test_schedule_s_refusals(extra, words):
+    _, _, abstained = _run(2025, **{**SCHS, **extra})
+    assert words in abstained["ca_s_line12"]

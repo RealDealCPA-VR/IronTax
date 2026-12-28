@@ -6280,5 +6280,53 @@
   "text_sha256": "64fe4d7ea49d366e3166c2a0ae89b4648335e146ef42ad515d9e4bf36a9487fd",
   "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
   "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-540-s-2024",
+  "title": "2024 Schedule S, Other State Tax Credit",
+  "url": "https://www.ftb.ca.gov/forms/2024/2024-540-s.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "00edb91a946e31ba8c50d662328ba445d3ccc161c7db7bfb12880cb999ef5115",
+  "original_bytes": 55819,
+  "file": "ftb-540-s-2024.txt",
+  "text_sha256": "34ddadadeee0681da85138fda5a44e4dc337efc36dac5e8a8d045aaf9f043244",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-540-s-instructions-2024",
+  "title": "2024 Instructions for Schedule S, Other State Tax Credit",
+  "url": "https://www.ftb.ca.gov/forms/2024/2024-540-s-instructions.html",
+  "retrieved": "2026-12-27",
+  "original_sha256": "6db6ac100b8e4633b5bf039abc73c813c983007165411543377af0a89ebd8e55",
+  "original_bytes": 47593,
+  "file": "ftb-540-s-instructions-2024.txt",
+  "text_sha256": "d7aad1cc3924a2ec138f642ee69b63aea105280ce51a994e145fe541ee7e0313",
+  "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-540-s-2025",
+  "title": "2025 Schedule S, Other State Tax Credit",
+  "url": "https://www.ftb.ca.gov/forms/2025/2025-540-s.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "a38fe9238cfb4d1724ad39d9bd9a76a05aee674d56c63753b725a25ecdea4fae",
+  "original_bytes": 53910,
+  "file": "ftb-540-s-2025.txt",
+  "text_sha256": "55d23b5523e3fda01e83eae15d4cdcd6e656bfac1e83649c2896753392f3a376",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-540-s-instructions-2025",
+  "title": "2025 Instructions for Schedule S, Other State Tax Credit",
+  "url": "https://www.ftb.ca.gov/forms/2025/2025-540-s-instructions.html",
+  "retrieved": "2026-12-27",
+  "original_sha256": "95a4ed6bd6bcbe15a62fcbdbee1c23849c75042a5f5bb093a81f5bed352b0bab",
+  "original_bytes": 50122,
+  "file": "ftb-540-s-instructions-2025.txt",
+  "text_sha256": "57dd62fba51326d0985e67a3d96b772669ace8776cc0dbf05a85fd81a6feb464",
+  "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
+  "publisher": "Franchise Tax Board (California)"
  }
 ]

@@ -910,6 +910,13 @@ Global acceptance rules (apply to every task):
   Ticked 2026-12-27: Form 540 runs from federal AGI to the refund or amount owed for 2024 and 2025, with every line
   figured or stated and every gap refused by name. What remains moves to 14.4.
 - [ ] 14.3 Multistate apportionment / credits for taxes paid to other states
+  Part 1 done 2026-12-27: ca.ind.form_540 2.2.0 figures Schedule S (Other State Tax Credit) for a California
+  resident and one state: line 2 is Form 540 line 48 before the credit, line 5 and line 10 are ratios rounded to
+  four places and at most 1.0000, and line 12 (the smaller of line 6 and line 11) is added to line 47. The 40
+  qualifying states and possessions come from General Information C. Refused by name: a state not on that list
+  (and group nonresident returns), DC, NH, TN and VA (limited to certain taxes or dual residents), more than one
+  state, and stated special credits alongside it. Still open: Form 540NR (part-year and nonresidents) and business
+  apportionment.
 - [ ] 14.4 California Form 540 remainders (from 14.2): registered domestic partners (pro forma federal return) and a
   California filing status that differs from the federal one (both refused); the special credits on lines 43-45 and
   the rest of Schedule P (540) Part III (stated, refused when the TMT limits them); the other Schedule CA (540)
@@ -1103,6 +1110,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Schedule S, 14.3 part 1):** the California other state tax credit for a resident.
+  Gate: 1,536 tests pass; bench 443/443 (92 source-proven, 351 hand-worked); 170 rules, 837 authorities, 520 snapshots.
 - **2026-12-27 (Form FTB 5805, 14.2 part 12; 14.2 ticked):** the short-method underpayment penalty on line 113; leftovers to 14.4.
   Gate: 1,529 tests pass; bench 442/442 (92 source-proven, 350 hand-worked); 170 rules, 833 authorities, 516 snapshots.
 - **2026-12-27 (Schedule CA (540) Part I and Schedule P (540), 14.2 parts 10-11):** named Part I differences and the California AMT.

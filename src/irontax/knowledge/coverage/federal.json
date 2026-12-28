@@ -711,6 +711,12 @@
           "rules": [
             "ca.ind.form_540"
           ]
+        },
+        {
+          "form": "Schedule S (Other State Tax Credit) for a California resident, one state",
+          "rules": [
+            "ca.ind.form_540"
+          ]
         }
       ],
       "guarded": [

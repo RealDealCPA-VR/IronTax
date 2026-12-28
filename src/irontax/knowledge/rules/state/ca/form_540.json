@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California resident income tax (Form 540 lines 7-115)",
@@ -42,7 +42,11 @@
       "ftb-5805-2024",
       "ftb-5805-instructions-2024",
       "ftb-5805-2025",
-      "ftb-5805-instructions-2025"
+      "ftb-5805-instructions-2025",
+      "ftb-540-s-2024",
+      "ftb-540-s-instructions-2024",
+      "ftb-540-s-2025",
+      "ftb-540-s-instructions-2025"
     ],
     "forms": [
       "California Form 540, lines 7-115",
@@ -54,9 +58,10 @@
       "Form FTB 3514 (California Earned Income Tax Credit, Young Child Tax Credit, Foster Youth Tax Credit)",
       "Schedule CA (540) Part II (Adjustments to Federal Itemized Deductions)",
       "Schedule P (540) (Alternative Minimum Tax and Credit Limitations - Residents)",
-      "Form FTB 5805 (Underpayment of Estimated Tax by Individuals and Fiduciaries), Part II short method"
+      "Form FTB 5805 (Underpayment of Estimated Tax by Individuals and Fiduciaries), Part II short method",
+      "Schedule S (Other State Tax Credit), one state, residents"
     ],
-    "notes": "Starts from federal AGI (Form 1040 line 11, rule fed.ind.agi) on line 13. Schedule CA (540) Part I column B takes taxable social security from the federal return (line 6, rule fed.ind.social_security) and the state income tax refund (line 1) and unemployment compensation (line 7) as stated; the rest of Schedule CA is not prepared: its other subtractions, its additions (line 16), Part II itemized deductions (line 18), the line 40-45 credits, the refundable credits on lines 74-77 (CalEITC, YCTC, FYTC, motion picture), use tax, the individual shared responsibility penalty, contributions, penalties and interest, Schedule P (540) alternative minimum tax (line 61) and line 63 other taxes are taken as stated. Line 31 uses the Tax Table at $100,000 or less (each $100 row valued at its centre, as the bench checks against every published row) and the Tax Rate Schedules above it. Line 32 applies the AGI Limitation Worksheet. Line 46 is the nonrefundable renter's credit when the filer answers the Qualification Record's other questions favorably: the California AGI test (question 2) and the amount by filing status (question 11) are figured. Lines 93-115 carry payments to the refund or the amount due. A filer someone else can claim as a dependent (line 6) gets no personal, blind or senior credit and the California Standard Deduction Worksheet for Dependents, whose line 1 is line 2 of the federal worksheet (earned income plus $450). Line 40 is form FTB 3506: federal Form 2441 line 6 times the line 7 decimal (by federal AGI) times the line 9 decimal (50%, 43% or 34%; none over $100,000), plus a stated line 11. Schedule CA (540) Part I also takes out interest on U.S. obligations, adds other states' municipal bond interest, employer HSA contributions and HSA earnings, and adds back the federal HSA and educator expense deductions. When the federal Schedule A is given line by line, Schedule CA (540) Part II is figured from it: state and local income or sales taxes come out, the federal SALT limit is undone, the 2% miscellaneous deductions come back, and the line 29 worksheet reduces the total over the AGI threshold. Line 61 is figured on Schedule P (540): AMTI adds back the standard deduction, or the medical (smaller of the deduction and 2.5% of federal AGI), tax and miscellaneous deductions and the line 29 limitation, plus stated other adjustments; the exemption phases out at 25%; the tentative minimum tax is 7%. The child and dependent care credit is limited to the excess of line 35 over the tentative minimum tax. Lines 75-77 come from form FTB 3514: the California EITC from the published EITC Table (California earned income, and federal AGI when it differs and is over the line 5 amount), the YCTC and the FYTC with their $100 reductions. A child who files federal Form 8615 files form FTB 3800: the child's unearned income is California AGI less earned income, the parent's tax comes from the parent's stated California taxable income, and line 18 replaces line 31. A parent who files federal Form 8814 makes the same election on form FTB 3803: its line 9 tax is added to line 31, and a line 6 that differs from the federal one (interest taxable by only one of the two) goes to Schedule CA (540) line 8z. Refused: registered domestic partners (a pro forma federal AGI), a California filing status different from the federal one, a joint return with a spouse someone else can claim,, FTB 3803 for more than one child, and form FTB 3800 for a child whose parent files Form 540NR. Line 113 is the stated penalty unless the short method of form FTB 5805 Part II is chosen: then the required annual payment is the smaller of 90% of this year's tax and 100% (110% above the AGI limit) of last year's, and the underpayment is multiplied by the form's factor less the daily rate for days paid before April 15. The annualized method, uneven withholding and late estimated payments (the regular method) are refused.",
+    "notes": "Starts from federal AGI (Form 1040 line 11, rule fed.ind.agi) on line 13. Schedule CA (540) Part I column B takes taxable social security from the federal return (line 6, rule fed.ind.social_security) and the state income tax refund (line 1) and unemployment compensation (line 7) as stated; the rest of Schedule CA is not prepared: its other subtractions, its additions (line 16), Part II itemized deductions (line 18), the line 40-45 credits, the refundable credits on lines 74-77 (CalEITC, YCTC, FYTC, motion picture), use tax, the individual shared responsibility penalty, contributions, penalties and interest, Schedule P (540) alternative minimum tax (line 61) and line 63 other taxes are taken as stated. Line 31 uses the Tax Table at $100,000 or less (each $100 row valued at its centre, as the bench checks against every published row) and the Tax Rate Schedules above it. Line 32 applies the AGI Limitation Worksheet. Line 46 is the nonrefundable renter's credit when the filer answers the Qualification Record's other questions favorably: the California AGI test (question 2) and the amount by filing status (question 11) are figured. Lines 93-115 carry payments to the refund or the amount due. A filer someone else can claim as a dependent (line 6) gets no personal, blind or senior credit and the California Standard Deduction Worksheet for Dependents, whose line 1 is line 2 of the federal worksheet (earned income plus $450). Line 40 is form FTB 3506: federal Form 2441 line 6 times the line 7 decimal (by federal AGI) times the line 9 decimal (50%, 43% or 34%; none over $100,000), plus a stated line 11. Schedule CA (540) Part I also takes out interest on U.S. obligations, adds other states' municipal bond interest, employer HSA contributions and HSA earnings, and adds back the federal HSA and educator expense deductions. When the federal Schedule A is given line by line, Schedule CA (540) Part II is figured from it: state and local income or sales taxes come out, the federal SALT limit is undone, the 2% miscellaneous deductions come back, and the line 29 worksheet reduces the total over the AGI threshold. Line 61 is figured on Schedule P (540): AMTI adds back the standard deduction, or the medical (smaller of the deduction and 2.5% of federal AGI), tax and miscellaneous deductions and the line 29 limitation, plus stated other adjustments; the exemption phases out at 25%; the tentative minimum tax is 7%. The child and dependent care credit is limited to the excess of line 35 over the tentative minimum tax. Lines 75-77 come from form FTB 3514: the California EITC from the published EITC Table (California earned income, and federal AGI when it differs and is over the line 5 amount), the YCTC and the FYTC with their $100 reductions. A child who files federal Form 8615 files form FTB 3800: the child's unearned income is California AGI less earned income, the parent's tax comes from the parent's stated California taxable income, and line 18 replaces line 31. A parent who files federal Form 8814 makes the same election on form FTB 3803: its line 9 tax is added to line 31, and a line 6 that differs from the federal one (interest taxable by only one of the two) goes to Schedule CA (540) line 8z. Refused: registered domestic partners (a pro forma federal AGI), a California filing status different from the federal one, a joint return with a spouse someone else can claim,, FTB 3803 for more than one child, and form FTB 3800 for a child whose parent files Form 540NR. Line 113 is the stated penalty unless the short method of form FTB 5805 Part II is chosen: then the required annual payment is the smaller of 90% of this year's tax and 100% (110% above the AGI limit) of last year's, and the underpayment is multiplied by the form's factor less the daily rate for days paid before April 15. The annualized method, uneven withholding and late estimated payments (the regular method) are refused. The other state tax credit is figured on Schedule S for one state listed in General Information C: the smaller of the California tax (line 48 before the credit) times double-taxed income over California AGI and the other state's net tax times double-taxed income over its AGI, each ratio at most 1.0000 to four places.",
     "inputs": {
       "ca_resident": {
         "type": "bool",
@@ -504,6 +509,82 @@
         "default": 0,
         "assumption": "The underpayment was paid on or after April 15 of the following year",
         "description": "Form FTB 5805 Part II line 12: the number of days before April 15 of the following year on which the line 10 underpayment was paid"
+      },
+      "ca_other_state": {
+        "type": "enum",
+        "values": [
+          "none",
+          "AL",
+          "AR",
+          "AS",
+          "CO",
+          "CT",
+          "DE",
+          "GA",
+          "HI",
+          "IA",
+          "ID",
+          "IL",
+          "IN",
+          "KS",
+          "KY",
+          "LA",
+          "MA",
+          "MD",
+          "ME",
+          "MI",
+          "MN",
+          "MO",
+          "MS",
+          "MT",
+          "NC",
+          "ND",
+          "NE",
+          "NJ",
+          "NM",
+          "NY",
+          "OH",
+          "OK",
+          "PA",
+          "PR",
+          "RI",
+          "SC",
+          "UT",
+          "VI",
+          "VT",
+          "WI",
+          "WV",
+          "DC",
+          "NH",
+          "TN",
+          "VA",
+          "other"
+        ],
+        "default": "none",
+        "assumption": "No credit claimed for net income tax paid to another state (Schedule S)",
+        "description": "Schedule S: the postal abbreviation of the state or U.S. possession whose net income tax was paid on income also taxed by California, or 'other' for one not in General Information C"
+      },
+      "ca_s_more_than_one_state": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Net income tax was paid to at most one other state",
+        "description": "Net income tax was paid to more than one other state (a separate Schedule S for each)"
+      },
+      "ca_s_line3": {
+        "type": "money",
+        "description": "Schedule S Part I line 1 column (b): double-taxed income taxable by California (with a source in the other state under California law)"
+      },
+      "ca_s_line7": {
+        "type": "money",
+        "description": "Schedule S line 7: the other state's income tax liability, net of all its credits (no local, federal, foreign or AMT-type tax)"
+      },
+      "ca_s_line8": {
+        "type": "money",
+        "description": "Schedule S Part I line 1 column (c): double-taxed income taxable by the other state"
+      },
+      "ca_s_line9": {
+        "type": "money",
+        "description": "Schedule S line 9: the items of adjusted gross income taxed by the other state"
       }
     },
     "params": {
@@ -6414,6 +6495,116 @@
             "daily": 0.00019
           }
         }
+      },
+      "ca_ostc": {
+        "authority": [
+          "ftb-540-s-2024",
+          "ftb-540-s-instructions-2024",
+          "ftb-540-s-2025",
+          "ftb-540-s-instructions-2025"
+        ],
+        "by_year": {
+          "2024": {
+            "states": {
+              "AL": 1,
+              "AS": 1,
+              "AR": 1,
+              "CO": 1,
+              "CT": 1,
+              "DE": 1,
+              "GA": 1,
+              "HI": 1,
+              "ID": 1,
+              "IL": 1,
+              "IN": 1,
+              "IA": 1,
+              "KS": 1,
+              "KY": 1,
+              "LA": 1,
+              "ME": 1,
+              "MD": 1,
+              "MA": 1,
+              "MI": 1,
+              "MN": 1,
+              "MS": 1,
+              "MO": 1,
+              "MT": 1,
+              "NE": 1,
+              "NJ": 1,
+              "NM": 1,
+              "NY": 1,
+              "NC": 1,
+              "ND": 1,
+              "OH": 1,
+              "OK": 1,
+              "PA": 1,
+              "PR": 1,
+              "RI": 1,
+              "SC": 1,
+              "UT": 1,
+              "VT": 1,
+              "VI": 1,
+              "WV": 1,
+              "WI": 1
+            },
+            "limited": {
+              "DC": 1,
+              "NH": 1,
+              "TN": 1,
+              "VA": 1
+            }
+          },
+          "2025": {
+            "states": {
+              "AL": 1,
+              "AS": 1,
+              "AR": 1,
+              "CO": 1,
+              "CT": 1,
+              "DE": 1,
+              "GA": 1,
+              "HI": 1,
+              "ID": 1,
+              "IL": 1,
+              "IN": 1,
+              "IA": 1,
+              "KS": 1,
+              "KY": 1,
+              "LA": 1,
+              "ME": 1,
+              "MD": 1,
+              "MA": 1,
+              "MI": 1,
+              "MN": 1,
+              "MS": 1,
+              "MO": 1,
+              "MT": 1,
+              "NE": 1,
+              "NJ": 1,
+              "NM": 1,
+              "NY": 1,
+              "NC": 1,
+              "ND": 1,
+              "OH": 1,
+              "OK": 1,
+              "PA": 1,
+              "PR": 1,
+              "RI": 1,
+              "SC": 1,
+              "UT": 1,
+              "VT": 1,
+              "VI": 1,
+              "WV": 1,
+              "WI": 1
+            },
+            "limited": {
+              "DC": 1,
+              "NH": 1,
+              "TN": 1,
+              "VA": 1
+            }
+          }
+        }
       }
     },
     "steps": [
@@ -6728,9 +6919,21 @@
         "note": "Nonrefundable Renter's Credit Qualification Record, questions 2 and 11."
       },
       {
+        "name": "ca_s_line2",
+        "line": "Schedule S line 2",
+        "expr": "max(0, ca_line35 - ca_line40 - ca_line46)",
+        "note": "Form 540 line 48 without the other state tax credit."
+      },
+      {
+        "name": "ca_s_line12",
+        "line": "Schedule S line 12 (Form 540 line 43-45, credit code 187)",
+        "expr": "0 if ca_other_state == 'none' else (unsupported('California allows the other state tax credit to residents only for the states in Schedule S General Information C; a group nonresident return is not figured (TODO 14.3)') if ca_other_state == 'other' else (unsupported('the other state tax credit for DC, NH, TN or VA covers only certain taxes or dual residents and is not figured (TODO 14.3)') if ca_other_state in ca_ostc['limited'] else (unsupported('Schedule S for more than one state is not figured (TODO 14.3)') if ca_s_more_than_one_state else (unsupported('the order of the stated special credits and the other state tax credit is not figured (TODO 14.3)') if ca_nonrefundable_credits > 0 else min(round_cents(ca_s_line2 * (min(1, round_to(ca_s_line3 / ca_line17, 4)) if ca_line17 > 0 else 0)), round_cents(ca_s_line7 * (min(1, round_to(ca_s_line8 / ca_s_line9, 4)) if ca_s_line9 > 0 else 0)))))))",
+        "note": "The smaller of line 6 (line 2 times line 3 over line 4, Form 540 line 17) and line 11 (line 7 times line 8 over line 9)."
+      },
+      {
         "name": "ca_line47",
         "line": "Form 540 line 47",
-        "expr": "ca_line40 + ca_nonrefundable_credits + ca_line46"
+        "expr": "ca_line40 + ca_nonrefundable_credits + ca_line46 + ca_s_line12"
       },
       {
         "name": "ca_line48",
@@ -6883,6 +7086,7 @@
       "ca_line64",
       "ca_line40",
       "ca_line46",
+      "ca_s_line12",
       "ca_line47",
       "ca_line75",
       "ca_line76",

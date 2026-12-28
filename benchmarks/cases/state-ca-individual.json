@@ -543,6 +543,38 @@
         "kind": "worked",
         "derivation": "A single filer with wages of 120,000, California withholding 5,000 and 1,000 of estimated tax paid on the due dates; the 2024 tax was 7,000 on a California AGI of 110,000. Form 540 (2025): line 19 120,000 - 5,706 = 114,294; line 31, Schedule X over 72,724: 3,201.97 + 9.30% of 41,570 (3,866.01) = 7,067.98; line 32 $153; line 48 6,914.98. Schedule P (540): AMTI 120,000; 7% of (120,000 - 92,749) is 1,907.57, under line 31, so line 61 is 0. Line 64 6,914.98; line 78 6,000; line 100 914.98. Form FTB 5805 (2025) Part II, short method: line 1 6,914.98; line 2 90% = 6,223.48; line 3 5,000; line 4 1,914.98 (not under $500); line 5 7,000 (2024 AGI not over $150,000); line 6 6,223.48; line 8 1,000; line 9 6,000; line 10 223.48; line 11 223.48 x .05028767 = 11.24; line 12 0 (paid on or after 4/15/26); line 13 11.24 (Form 540 line 113). Line 114 914.98 + 11.24 = 926.22."
       }
+    },
+    {
+      "id": "ca-540-schedule-s-new-york-wages-mfj-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "mfj",
+        "ca_resident": true,
+        "ca_other_subtractions": 0,
+        "ca_line16_additions": 0,
+        "wages": 150000,
+        "ca_other_state": "NY",
+        "ca_s_line3": 30000,
+        "ca_s_line7": 1500,
+        "ca_s_line8": 30000,
+        "ca_s_line9": 30000
+      },
+      "expect": {
+        "values": {
+          "ca_line19": 138588,
+          "ca_line31": 5855.14,
+          "ca_line35": 5549.14,
+          "ca_s_line12": 1109.83,
+          "ca_line48": 4439.31,
+          "ca_line61": 0,
+          "ca_line64": 4439.31
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "California residents filing jointly with wages of 150,000, of which 30,000 was earned working in New York; New York taxed that 30,000 and its tax after credits was 1,500. Form 540 (2025): line 17 150,000; line 18 $11,412; line 19 138,588; line 31, Schedule Y over 115,084: 3,974.82 + 8.00% of 23,504 (1,880.32) = 5,855.14; line 32 2 x $153 = 306; line 35 5,549.14. Schedule S (2025), New York (listed in General Information C): line 2 5,549.14; line 3 30,000; line 4 150,000; line 5 .2000; line 6 1,109.83; line 7 1,500; lines 8 and 9 30,000; line 10 1.0000; line 11 1,500; line 12 the smaller, 1,109.83. Line 47 1,109.83; line 48 4,439.31. Schedule P (540): AMTI 150,000 less the $123,667 exemption is 26,333, 7% = 1,843.31, under line 31, so line 61 is 0. Line 64 4,439.31."
+      }
     }
   ]
 }
