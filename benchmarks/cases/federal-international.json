@@ -353,6 +353,40 @@
         "kind": "worked",
         "derivation": "Treas. Reg. 1.904-4(c)(1): passive income is high-taxed income when the foreign taxes on it, after allocating deductions, exceed the highest rate of tax specified in section 1 (37%, section 1(j)(2)) times the income. The group (passive income subject to a withholding tax of 15% or more, Reg. 1.904-4(c)(3)(i)) is $6,000 less $900 of deductions = $5,100; 37% x $5,100 = $1,887. Its foreign tax of $2,400 exceeds $1,887, so the group is general category income. Instructions for Form 1116 (2025), line 13: the $2,400 of taxes is entered as a negative number on the passive Form 1116 and a positive number on the general Form 1116. Passive line 14 = line 8 $3,000 - $2,400 = $600; general line 14 = $5,000 + $2,400 = $7,400."
       }
+    },
+    {
+      "id": "form-1116-us-loss-allocated-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 40000,
+        "taxable_interest": 10000,
+        "schedule_c_net_profit": -10000,
+        "has_foreign_taxes": true,
+        "ftc_general_income": 40000,
+        "ftc_general_gross_foreign": 40000,
+        "ftc_general_taxes": 8000,
+        "ftc_passive_income": 10000,
+        "ftc_passive_gross_foreign": 10000,
+        "ftc_passive_taxes": 1000,
+        "ftc_gross_income_all": 50000
+      },
+      "expect": {
+        "values": {
+          "ftc_line18": 24250,
+          "ftc_passive_line16": -2000,
+          "ftc_general_line16": -8000,
+          "ftc_passive_line17": 4850,
+          "ftc_general_line17": 19400,
+          "ftc_passive_odl_new": 2000,
+          "ftc_general_odl_new": 8000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025, single. AGI = wages $40,000 + interest $10,000 - Schedule C loss $10,000 = $40,000; taxable income (Form 1116 line 18) = $40,000 - $15,750 standard deduction = $24,250. Form 1116 line 3f: general $40,000 / $50,000 = 0.8, passive 0.2, so line 6 apportions $12,600 and $3,150 of the $15,750 (line 3a) and line 15 is $27,400 general and $6,850 passive, $34,250 in all. Instructions for Form 1116 (2025), line 16 adjustment 3: the U.S. loss is the line 15 total over line 18, $34,250 - $24,250 = $10,000, allocated by each category's share of the foreign source income: passive $10,000 x 6,850 / 34,250 = $2,000 and general $8,000, entered in parentheses on line 16. Line 17 = $4,850 passive and $19,400 general (together $24,250, line 18). The U.S. loss that offset foreign income is the overall domestic loss for each category: $2,000 and $8,000."
+      }
     }
   ]
 }

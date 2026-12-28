@@ -57,7 +57,6 @@ def test_election_without_form_1116():
 
 @pytest.mark.parametrize("facts", [
     {"foreign_tax_credit": 100},
-    {"ftc_general_losses": 50000},
     {"ftc_general_qdcg": 25000},
 ])
 def test_refusals(facts):
@@ -197,3 +196,40 @@ def test_high_tax_kickout_refusals(facts, words):
     wp = run(**{**HTKO, **facts})
     assert words in str(wp.calculation["abstained"].get("ftc_htko_high"))
     assert "ftc_credit" in wp.calculation["abstained"]
+
+
+PASSIVE_LOSS = {**WAGES, "ftc_passive_income": 3000, "ftc_passive_gross_foreign": 3000, "ftc_gross_income_all": 103000}
+
+
+def test_passive_loss_reduces_general_income():
+    # Line 16 adjustment 2: the passive loss on line 15 reduces the general category's income; that amount is a
+    # separate limitation loss (passive, with respect to general) to recapture in later years, and no U.S. income is used.
+    wp = run(**PASSIVE_LOSS, ftc_passive_losses=10000)
+    p15, g15 = value(wp, "ftc_passive_line7"), value(wp, "ftc_general_line7")
+    assert p15 < 0 < g15 + p15
+    assert value(wp, "ftc_general_line16") == p15 and value(wp, "ftc_general_line17") == g15 + p15
+    assert value(wp, "ftc_passive_sll_new") == -p15 and value(wp, "ftc_passive_ofl_new") == 0
+    assert value(wp, "ftc_passive_line24") == 0 and value(wp, "ftc_credit") > 0
+
+
+def test_passive_loss_beyond_general_income_is_an_overall_foreign_loss():
+    wp = run(**PASSIVE_LOSS, ftc_passive_losses=40000)
+    p15, g15 = value(wp, "ftc_passive_line7"), value(wp, "ftc_general_line7")
+    assert value(wp, "ftc_general_line17") == 0 and value(wp, "ftc_passive_sll_new") == g15
+    assert value(wp, "ftc_passive_ofl_new") == -p15 - g15
+    assert value(wp, "ftc_credit") == 0 and value(wp, "ftc_general_unused") == 5000
+
+
+def test_us_loss_is_allocated_by_foreign_income():
+    # 2025, single: foreign wages 40,000 (general) and foreign interest 10,000 (passive), a U.S. Schedule C loss of
+    # 10,000. Taxable income 40,000 - 15,750 = 24,250 (line 18). Line 3f: 0.8 and 0.2 of the 15,750 deduction, so
+    # line 15 is 27,400 general and 6,850 passive = 34,250. The U.S. loss 34,250 - 24,250 = 10,000 is allocated
+    # 6,850/34,250 = 2,000 to passive and 8,000 to general (line 16), the overall domestic loss accounts created.
+    wp = run(wages=40000, taxable_interest=10000, schedule_c_net_profit=-10000, has_foreign_taxes=True,
+             ftc_general_income=40000, ftc_general_gross_foreign=40000, ftc_general_taxes=8000,
+             ftc_passive_income=10000, ftc_passive_gross_foreign=10000, ftc_passive_taxes=1000, ftc_gross_income_all=50000)
+    assert value(wp, "ftc_line18") == 24250
+    assert (value(wp, "ftc_passive_line7"), value(wp, "ftc_general_line7")) == (6850, 27400)
+    assert (value(wp, "ftc_passive_line16"), value(wp, "ftc_general_line16")) == (-2000, -8000)
+    assert (value(wp, "ftc_passive_line17"), value(wp, "ftc_general_line17")) == (4850, 19400)
+    assert (value(wp, "ftc_passive_odl_new"), value(wp, "ftc_general_odl_new")) == (2000, 8000)
