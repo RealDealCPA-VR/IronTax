@@ -108,7 +108,7 @@
   },
   {
     "id": "fed.eo.form_990t",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Exempt organization business income tax (Form 990-T Parts I-III)",
@@ -288,6 +288,18 @@
           "2026": 3300
         }
       },
+      "sdtw_line17b": {
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i990t-2026"
+        ],
+        "by_year": {
+          "2024": 11150,
+          "2025": 11450,
+          "2026": 0
+        }
+      },
       "cg_15_max": {
         "authority": [
           "f1041sd-2024",
@@ -422,6 +434,14 @@
         "default": 0,
         "assumption": "No 28% rate gain or unrecaptured section 1250 gain",
         "description": "Schedule D (Form 1041) lines 18b and 18c, column (2), of a trust: unrecaptured section 1250 gain and 28% rate gain"
+      },
+      "eo_sd_line18c": {
+        "type": "money",
+        "description": "Schedule D (Form 1041) line 18c, column (2), of a trust: the 28% rate gain, the part of eo_sd_28_or_1250 that is not unrecaptured section 1250 gain (line 18b); asked only when that total is more than zero"
+      },
+      "eo_sd_form4952_line4e": {
+        "type": "money",
+        "description": "Form 4952 line 4e of a trust (or the smaller amount on the dotted line next to it); asked only when eo_sd_line25 (Form 4952 line 4g) is more than zero"
       },
       "eo_trust_cash_170bg": {
         "type": "bool",
@@ -630,8 +650,158 @@
         ]
       },
       {
+        "name": "eo_sdtw_line4",
+        "expr": "eo_sd_form4952_line4e if eo_sd_line25 > 0 else 0",
+        "line": "Schedule D Tax Worksheet line 4: Form 4952 line 4e (asked only with a line 4g amount)",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i990t-2026"
+        ]
+      },
+      {
+        "name": "eo_sdtw_line6",
+        "expr": "max(0, eo_sd_line23 - max(0, eo_sd_line25 - eo_sdtw_line4))",
+        "line": "Lines 2-6: qualified dividends less Form 4952 line 4g over line 4e",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i990t-2026"
+        ]
+      },
+      {
+        "name": "eo_sdtw_line9",
+        "expr": "max(0, max(0, eo_sd_line22) - min(eo_sd_line25, eo_sdtw_line4))",
+        "line": "Lines 7-9: the smaller of Schedule D line 18a or 19, column (2), less the smaller of line 3 or 4",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i990t-2026"
+        ]
+      },
+      {
+        "name": "eo_sdtw_line18c",
+        "expr": "0 if eo_sd_28_or_1250 <= 0 else (unsupported('Schedule D line 18c, column (2), the 28% rate gain, is part of eo_sd_28_or_1250 and cannot be more') if eo_sd_line18c > eo_sd_28_or_1250 else eo_sd_line18c)",
+        "line": "Schedule D line 18c, column (2) (the rest of lines 18b and 18c is line 18b)",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i990t-2026"
+        ]
+      },
+      {
+        "name": "eo_sdtw_line13",
+        "expr": "eo_sdtw_line6 + eo_sdtw_line9 - min(eo_sdtw_line9, eo_sd_28_or_1250)",
+        "line": "Lines 10-13",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i990t-2026"
+        ]
+      },
+      {
+        "name": "eo_sdtw_line14",
+        "expr": "max(0, eo_sd_line21 - eo_sdtw_line13)",
+        "line": "Line 14",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i990t-2026"
+        ]
+      },
+      {
+        "name": "eo_sdtw_line15",
+        "expr": "min(eo_sd_line21, cg_zero_max)",
+        "line": "Line 15",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i990t-2026"
+        ]
+      },
+      {
+        "name": "eo_sdtw_line18",
+        "expr": "max(max(0, eo_sd_line21 - eo_sdtw_line6 - eo_sdtw_line9), min(eo_sdtw_line14, min(eo_sd_line21, sdtw_line17b)))",
+        "line": "Lines 17a-18",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i990t-2026"
+        ]
+      },
+      {
+        "name": "eo_sdtw_line19",
+        "expr": "eo_sdtw_line15 - min(eo_sdtw_line14, eo_sdtw_line15)",
+        "line": "Lines 16 and 19: taxed at 0%",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i990t-2026"
+        ]
+      },
+      {
+        "name": "eo_sdtw_line20",
+        "expr": "min(eo_sd_line21, eo_sdtw_line13)",
+        "line": "Line 20",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i990t-2026"
+        ]
+      },
+      {
+        "name": "eo_sdtw_line26",
+        "expr": "0 if eo_sd_line21 == eo_sdtw_line15 else min(max(0, eo_sdtw_line20 - eo_sdtw_line19), max(0, min(eo_sd_line21, cg_15_max) - (eo_sdtw_line18 + eo_sdtw_line19)))",
+        "line": "Lines 21-26 (skipped when lines 1 and 15 are the same)",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i990t-2026"
+        ]
+      },
+      {
+        "name": "eo_sdtw_line30",
+        "expr": "0 if eo_sd_line21 == eo_sdtw_line15 or eo_sd_line21 == eo_sdtw_line19 + eo_sdtw_line26 else max(0, eo_sdtw_line20 - (eo_sdtw_line19 + eo_sdtw_line26))",
+        "line": "Lines 29-30 (skipped when lines 1 and 29 are the same)",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i990t-2026"
+        ]
+      },
+      {
+        "name": "eo_sdtw_line36",
+        "expr": "0 if eo_sd_line21 == eo_sdtw_line15 or eo_sd_line21 == eo_sdtw_line19 + eo_sdtw_line26 else max(0, min(eo_sdtw_line9, eo_sd_28_or_1250 - eo_sdtw_line18c) - max(0, eo_sdtw_line6 + eo_sdtw_line9 + eo_sdtw_line18 - eo_sd_line21))",
+        "line": "Lines 32-36",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i990t-2026"
+        ]
+      },
+      {
+        "name": "eo_sdtw_line39",
+        "expr": "0 if eo_sd_line21 == eo_sdtw_line15 or eo_sd_line21 == eo_sdtw_line19 + eo_sdtw_line26 or eo_sdtw_line18c == 0 else eo_sd_line21 - (eo_sdtw_line18 + eo_sdtw_line19 + eo_sdtw_line26 + eo_sdtw_line30 + eo_sdtw_line36)",
+        "line": "Lines 38-39 (skipped when Schedule D line 18c, column (2), is zero)",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i990t-2026"
+        ]
+      },
+      {
+        "name": "eo_sdtw_line44",
+        "expr": "min(round_cents(eo_sdtw_line26 * 0.15) + round_cents(eo_sdtw_line30 * 0.20) + round_cents(eo_sdtw_line36 * 0.25) + round_cents(eo_sdtw_line39 * 0.28) + round_cents(bracket_tax(eo_sdtw_line18, trust_rate_schedule)), round_cents(bracket_tax(eo_sd_line21, trust_rate_schedule)))",
+        "line": "Lines 27, 31, 37, 40-44 (the 2024 or 2025 Tax Rate Schedule for estates and trusts)",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i990t-2026"
+        ]
+      },
+      {
         "name": "eo_tax",
-        "expr": "round_cents(eo_line11 * 0.21) if eo_org_type == 'corporation' else ((unsupported('a trust with 28% rate gain or unrecaptured section 1250 gain figures its tax on the Schedule D Tax Worksheet, which is not implemented (TODO 13.24)') if eo_sd_28_or_1250 > 0 else eo_sd_line45) if eo_trust_schedule_d or eo_sd_line22 > 0 or eo_sd_line23 > 0 else round_cents(bracket_tax(eo_line11, trust_rate_schedule)))",
+        "expr": "round_cents(eo_line11 * 0.21) if eo_org_type == 'corporation' else (((unsupported('the Schedule D Tax Worksheet for 2026 is not figured: the 2026 Instructions for Schedule D (Form 1041) are not yet published (TODO 13.24)') if sdtw_line17b == 0 else eo_sdtw_line44) if eo_sd_line21 > 0 and eo_sd_line22 > 0 and (eo_sd_28_or_1250 > 0 or (eo_sd_line25 > 0 and eo_sdtw_line4 > 0)) else eo_sd_line45) if eo_trust_schedule_d or eo_sd_line22 > 0 or eo_sd_line23 > 0 else round_cents(bracket_tax(eo_line11, trust_rate_schedule)))",
         "line": "Form 990-T Part II line 1 (21%) or line 2 (Tax Rate Schedule for Trusts)",
         "authority": [
           "f990t-2024",

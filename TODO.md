@@ -754,6 +754,12 @@ Global acceptance rules (apply to every task):
   §170(b)(1)(G)(iii), 2023 text). 2026, under the Public Law 119-21 amendments, is refused by name. Still open: a
   2024 trust's limit, the 2026 corporate limit, the 2026 section 170(b)(1)(G) limit, the Schedule D Tax Worksheet, a
   trust's section 199A deduction, Schedule A Parts III-X and the guarded organizations.
+  Part 5 done 2026-12-28: a trust's Schedule D Tax Worksheet on Form 990-T for 2024 and 2025 (Instructions for
+  Schedule D (Form 1041); the same lines as Form 1041's, TODO 13.18 part 1), when Schedule D lines 18b or 18c or
+  Form 4952 lines 4e and 4g call for it; line 18c (eo_sd_line18c) and Form 4952 line 4e (eo_sd_form4952_line4e) are
+  asked only then. 2026 is refused by name. Still open: a 2024 trust's limit, the 2026 corporate limit, the 2026
+  section 170(b)(1)(G) limit, the 2026 worksheet, a trust's section 199A deduction, Schedule A Parts III-X and the
+  guarded organizations.
 - [ ] 13.25 What 13.13 refuses or guards: foreign source losses on Form 1116 (separate limitation loss allocation and
   the overall foreign loss recapture), foreign qualified dividends and capital gains that need adjusting (the Worksheet
   for Line 18), the categories other than passive and general (section 951A, foreign branch, section 901(j), treaty
@@ -1235,6 +1241,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Form 990-T Schedule D Tax Worksheet, 13.24 part 5):** a trust's worksheet for 2024 and 2025.
+  Gate: 1,606 tests pass; bench 460/460 (93 source-proven, 367 hand-worked); 171 rules, 891 authorities, 532 snapshots.
 - **2026-12-28 (Form 1041 Schedule D Tax Worksheet, 13.18 part 1):** from the stored 2024 and 2025 instructions.
   Gate: 1,605 tests pass; bench 460/460 (93 source-proven, 367 hand-worked); 171 rules, 891 authorities, 532 snapshots.
 - **2026-12-28 (Trust cash contributions, 13.24 part 4):** section 170(b)(1)(G) on Form 990-T for 2025.

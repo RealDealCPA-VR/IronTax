@@ -97,7 +97,8 @@ def test_corporation_ten_percent_limit():
     (2026, {"eo_org_type": "corporation", "eo_contributions": 100}, "eo_line4"),
     (2024, {"eo_org_type": "trust", "eo_contributions": 100}, "eo_line4"),
     (2025, {"eo_org_type": "corporation", "eo_nol_pre2018": 100, "eo_nol_post2017": 10}, "eo_line6"),
-    (2025, {"eo_org_type": "trust", "eo_trust_schedule_d": True, "eo_sd_28_or_1250": 100}, "eo_tax"),
+    (2026, {"eo_org_type": "trust", "eo_trust_schedule_d": True, "eo_sd_line22": 1000, "eo_sd_28_or_1250": 100,
+            "eo_sd_line18c": 0}, "eo_tax"),
     (2026, {"eo_org_type": "trust", "eo_contributions": 100, "eo_trust_cash_170bg": True}, "eo_line4"),
     (2025, {"eo_org_type": "trust", "eo_contributions": 100, "eo_trust_cash_170bg": True,
             "eo_trust_cash_170bg_amount": 200}, "eo_line4"),
@@ -181,6 +182,20 @@ def test_coordination_flag_is_not_a_fact():
         run(eo_org_type="corporation", eo_ubti_trades=20000, eo_nol_pre2018=100, eo_nol_post2017=10, eo_nol_coordinated=True)
     with pytest.raises(ValueError, match="eo_nol_coordinated"):
         run(trades=[{"activity": "Shop", "income": 1}], eo_org_type="corporation", eo_nol_coordinated=True)
+
+
+def test_trust_schedule_d_tax_worksheet():
+    # The 2025 Schedule D Tax Worksheet (Instructions for Schedule D (Form 1041)), worked by hand: line 1 49,400 with
+    # 30,000 of net capital gain, 6,000 of it line 18b and 4,000 line 18c: 4,000 + 1,500 + 1,120 + 5,164.50 = 11,784.50.
+    facts = dict(eo_org_type="trust", eo_ubti_trades=50400, eo_gross_income=60000, eo_trust_schedule_d=True,
+                 eo_sd_line22=30000, eo_sd_28_or_1250=10000)
+    assert run(**facts).calculation["missing_facts"] == ["eo_sd_line18c"]
+    wp = run(**facts, eo_sd_line18c=4000)
+    assert value(wp, "eo_line11") == 49400 and value(wp, "eo_tax") == Decimal("11784.50")
+    # Form 4952 lines 4e and 4g: 2,400 at 20% plus the tax on 22,400 (6,274.50).
+    wp = run(eo_org_type="trust", eo_ubti_trades=35400, eo_gross_income=60000, eo_sd_line22=10000, eo_sd_line23=5000,
+             eo_sd_line25=3000, eo_sd_form4952_line4e=2000)
+    assert value(wp, "eo_tax") == Decimal("8674.50")
 
 
 def test_trust_tax_on_schedule_d_form_1041():
