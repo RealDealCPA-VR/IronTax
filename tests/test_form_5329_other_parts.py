@@ -74,8 +74,9 @@ def test_schedule_3a_keeps_the_excess_contribution_tax_payable(kb):
 
 
 def test_trump_account_parts_x_and_xi_from_2026(kb):
-    f = {"trump_account_excess": True, "f5329_line57": 2000, "f5329_line59": 500}
+    f = {"trump_account_excess": True, "f5329_line57": 2000, "f5329_line59": 500, "f5329_trump_value": 10000}
     assert tax(kb, f, 2026) == 90                      # 6% of (0 + 2,000 - 500)
+    assert tax(kb, {**f, "f5329_trump_value": 1000}, 2026) == 60  # final 2026 form: 6% of the smaller of 1,500 or 1,000
     assert tax(kb, {"f5329_line62": 120}, 2026) == 120  # Part XI: 100% of the distributed earnings
     assert tax(kb, {**f, "f5329_line62": 120}, 2025) == 0  # no Trump accounts before 2026
     r = evaluate(kb.registry, 2026, {**BASE, "f5329_line62": 120, "prior_year_tax_2210": 1,

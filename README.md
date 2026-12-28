@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-510%2F510-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-511%2F511-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -33,9 +33,9 @@ can't do something, it says so. It does not guess.
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
 | California Tax Table values reproduced exactly | **6,006 / 6,006** (1,001 rows × 3 columns × 2024, 2025) |
-| Benchmark cases (expected values from outside the engine) | **510 / 510**, false certification **0.0** |
+| Benchmark cases (expected values from outside the engine) | **511 / 511**, false certification **0.0** |
 | Authority excerpts verified against stored sources | **1,003 / 1,003**, 0 unverified |
-| Official source snapshots, hash-checked | **568** |
+| Official source snapshots, hash-checked | **583** |
 | Tests | **1,847** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
@@ -128,7 +128,7 @@ All three years include:
 * **Alternative minimum tax:** Form 6251 for 2024–2026, including the 2026 phase-out reset ($500,000 / $1,000,000 at 50%), the married-filing-separately add-back, Part III capital-gain rates reusing the regular-tax worksheets, the senior deduction add-back, and the AMT foreign tax credit, claimed without Form 1116 or figured on an AMT Form 1116 under the simplified limitation election (with the AMT Worksheet for Line 18); itemizers who give only a total are asked for Schedule A taxes only when AMT is possible.
 * **Kiddie tax:** Form 8615 for 2024–2026: the child's net unearned income taxed at the parent's rate (with other children's share on line 12b) against the child's own tax, whichever is larger, with qualified dividends and capital gains split by the Line 5 Worksheets and taxed through the Qualified Dividends and Capital Gain Tax Worksheet at each filing status.
 * **Child's interest and dividends on the parent's return:** Form 8814 for 2024–2026, with the child's qualified dividends and capital gain distributions kept at their preferential rates on the parent's Form 1040 lines 3a and 7, the rest on Schedule 1, the 10% tax on line 16, and the amounts carried into the NIIT, the QBI limit and Form 6251.
-* **Form 5329, all parts:** early distributions, the 10% tax on Coverdell, QTP and ABLE distributions, the 6% taxes on excess contributions to IRAs, Roth IRAs, Coverdell ESAs, Archer MSAs, HSAs and ABLE accounts (capped by the year-end value, with last year's excess carried in), excess accumulation, and from 2026 the Trump account taxes (Parts X and XI).
+* **Form 5329, all parts:** early distributions, the 10% tax on Coverdell, QTP and ABLE distributions, the 6% taxes on excess contributions to IRAs, Roth IRAs, Coverdell ESAs, Archer MSAs, HSAs and ABLE accounts (capped by the year-end value, with last year's excess carried in), excess accumulation, and from 2026 the Trump account taxes (Parts X and XI; the final 2026 form caps Part X at the account's year-end value too).
 * **IRA basis and Roth IRAs:** Form 8606 Parts I-III. Basis is prorated across distributions, conversions and the year-end value (a backdoor Roth comes out to 0 taxable). Line 14 carries the basis to next year, and nonqualified Roth distributions are ordered by contribution basis, then conversion basis. The Pub. 590-B special computation abstains.
 * **Pensions with after-tax contributions:** the Simplified Method Worksheet (lines 1-11, Tables 1 and 2) figures the tax-free part of each payment and the cost recovered so far (line 10, needed next year). The General Rule (Pub. 939) abstains.
 * **Farmland installments (2026):** Form 1062. The net income tax on a sale of qualified farmland to a qualified farmer is refigured without the gain (Tax Table, Tax Computation Worksheet or the capital gain worksheet). The first 25% goes on line 24b, and the full liability goes on Schedule 3 line 13e. IronTax abstains where the refigure needs a method or credit it can't redo.

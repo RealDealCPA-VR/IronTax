@@ -1120,10 +1120,10 @@
     "id": "f8959-2026",
     "citation": "2026 Form 8959",
     "title": "Additional Medicare Tax (2026)",
-    "type": "form_draft",
+    "type": "form",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-f8959-2026-draft",
+    "source_id": "irs-f8959-2026",
     "locator": "Parts I-V (2026 order: I wages, II RRTA, III total to Schedule 2 line 17b, IV self-employment, V withholding)",
     "excerpts": [
       "Medicare wages and tips from Form W-2, box 5.",
@@ -1142,31 +1142,31 @@
       "Additional Medicare Tax on self-employment income. Multiply line 17 by 0.9% (0.009)."
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "i8959-2026",
     "citation": "2026 Instructions for Form 8959",
     "title": "Employer withholding of Additional Medicare Tax on wages over $200,000 (2026)",
-    "type": "form_draft",
+    "type": "form_instructions",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-i8959-2026-draft",
+    "source_id": "irs-i8959-2026",
     "locator": "General Instructions, Withholding",
     "excerpts": [
       "compensation paid in excess of $200,000 in a calendar"
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "f8960-2026",
     "citation": "2026 Form 8960",
     "title": "Net Investment Income Tax, individuals (2026)",
-    "type": "form_draft",
+    "type": "form",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-f8960-2026-draft",
+    "source_id": "irs-f8960-2026",
     "locator": "Parts I-III, lines 1-17",
     "excerpts": [
       "Combine lines 1, 2, 3, 4c, 5d, 6, and 7",
@@ -1176,7 +1176,7 @@
       "Net investment income tax for individuals. Multiply line 16 by 3.8% (0.038)."
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "i8960-2026",
@@ -1258,10 +1258,10 @@
     "id": "f8880-2026",
     "citation": "2026 Form 8880 and its instructions",
     "title": "Credit for qualified retirement savings contributions (saver's credit) (2026)",
-    "type": "form_draft",
+    "type": "form",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-f8880-2026-draft",
+    "source_id": "irs-f8880-2026",
     "locator": "Lines 1-12, the line 9 table, Who Can Take This Credit, Credit Limit Worksheet",
     "excerpts": [
       "In each column, enter the smaller of line 5 or $2,000",
@@ -1284,16 +1284,16 @@
       "is claimed as a"
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "f2441-2026",
     "citation": "2026 Form 2441",
     "title": "Child and dependent care expenses: credit and dependent care benefits (2026)",
-    "type": "form_draft",
+    "type": "form",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-f2441-2026-draft",
+    "source_id": "irs-f2441-2026",
     "locator": "Parts II and III",
     "excerpts": [
       "enter more than $3,000 if you had one qualifying person",
@@ -1306,16 +1306,16 @@
       "Enter $7,500 ($3,750 if married filing separately and you were"
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "i2441-2026",
     "citation": "2026 Instructions for Form 2441",
     "title": "Earned income, the credit limit worksheet and married persons filing separately (2026), and the line 8 phaseout schedule",
-    "type": "form_draft",
+    "type": "form_instructions",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-i2441-2026-draft",
+    "source_id": "irs-i2441-2026",
     "locator": "Lines 4-5, 8, 10, 18-19; Married Persons Filing Separately",
     "excerpts": [
       "line 1z, minus any amount:",
@@ -1330,16 +1330,16 @@
       "206,000 – No limit .20 103,000 – No limit .20"
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "f8863-2026",
     "citation": "2026 Form 8863",
     "title": "Education credits: American opportunity and lifetime learning (2026)",
-    "type": "form_draft",
+    "type": "form",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-f8863-2026-draft",
+    "source_id": "irs-f8863-2026",
     "locator": "Parts I-III",
     "excerpts": [
       "Enter $180,000 if married filing jointly; or $90,000 if single, head of household,",
@@ -1356,7 +1356,7 @@
       "A valid social security number (SSN) is now required to claim an education credit."
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "i8863-2026",
@@ -1383,10 +1383,10 @@
     "id": "f8962-2026",
     "citation": "2026 Form 8962",
     "title": "Premium tax credit: contribution amount, PTC and reconciliation of advance payments (2026)",
-    "type": "form_draft",
+    "type": "form",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-f8962-2026-draft",
+    "source_id": "irs-f8962-2026",
     "locator": "Parts I-III",
     "excerpts": [
       "8a Annual contribution amount. Multiply line 3 by",
@@ -1397,7 +1397,7 @@
       "difference here and on Schedule 2 (Form 1040), line 1a"
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "i8962-2026",
@@ -1436,10 +1436,10 @@
     "id": "f5329-2026",
     "citation": "2026 Form 5329",
     "title": "Additional tax on early distributions (Part I) and on excess accumulation (Part IX) (2026)",
-    "type": "form_draft",
+    "type": "form",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-f5329-2026-draft",
+    "source_id": "irs-f5329-2026",
     "locator": "Parts I and IX",
     "excerpts": [
       "1 Early distributions includible in income (see instructions).",
@@ -1450,16 +1450,16 @@
       "Subtract line 53b from line 52b and multiply the result by 25% (0.25). If zero or less, enter -0-"
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19). The final release changed line 61 from 6% of line 60 to 6% of the smaller of line 60 or the value of the Trump account on December 31, 2026, and reworded lines 14, 22, 30, 38, 46 and 59-62."
   },
   {
     "id": "i5329-2026",
     "citation": "2026 Instructions for Form 5329",
     "title": "SIMPLE IRA 25% rate (line 4) and waiver of the excess accumulation tax (2026)",
-    "type": "form_draft",
+    "type": "form_instructions",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-i5329-2026-draft",
+    "source_id": "irs-i5329-2026",
     "locator": "Line 4; Part IX, Waiver of tax for reasonable cause",
     "excerpts": [
       "SIMPLE IRA plan, you must multiply that amount by 25% instead",
@@ -1467,7 +1467,7 @@
       "shortfall you figured without regard to the waiver, and enter"
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "f1040-2026-retirement",
@@ -2045,16 +2045,16 @@
     "id": "f5329-2026-55",
     "citation": "Form 5329 (2026), line 55",
     "title": "Excess accumulation tax goes on Schedule 2 line 18 (2026)",
-    "type": "form_draft",
+    "type": "form",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-f5329-2026-draft",
+    "source_id": "irs-f5329-2026",
     "locator": "Part IX, line 55",
     "excerpts": [
       "55 Add lines 54a and 54b. Include the total on Schedule 2 (Form 1040), line 18, or Form 1041, Schedule"
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19). The final release changed line 61 from 6% of line 60 to 6% of the smaller of line 60 or the value of the Trump account on December 31, 2026, and reworded lines 14, 22, 30, 38, 46 and 59-62."
   },
   {
     "id": "f1040s2-2026-20",
@@ -2251,33 +2251,33 @@
     "id": "f5329-2026-other",
     "citation": "Form 5329 (2026), Parts II-VIII and X",
     "title": "Additional tax on education and ABLE distributions and on excess contributions (2026)",
-    "type": "form_draft",
+    "type": "form",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-f5329-2026-draft",
+    "source_id": "irs-f5329-2026",
     "locator": "Parts II-VIII, Part X",
     "excerpts": [
       "5 Distributions included in income from a Coverdell ESA, a QTP, or an ABLE account",
       "7 Amount subject to additional tax. Subtract line 6 from line 5",
       "8 Additional tax. Enter 10% (0.10) of line 7.",
       "13 Add lines 10, 11, and 12",
-      "14 Prior year excess contributions. Subtract line 13 from line 9. If zero or less, enter -0-",
+      "14 Prior-year excess contributions. Subtract line 13 from line 9. If zero or less, enter -0-",
       "16 Total excess contributions. Add lines 14 and 15",
       "17 Additional tax. Enter 6% (0.06) of the smaller of line 16 or the value of your traditional IRAs on December 31,",
       "21 Add lines 19 and 20",
-      "22 Prior year excess contributions. Subtract line 21 from line 18. If zero or less, enter -0-",
+      "22 Prior-year excess contributions. Subtract line 21 from line 18. If zero or less, enter -0-",
       "24 Total excess contributions. Add lines 22 and 23",
       "25 Additional tax. Enter 6% (0.06) of the smaller of line 24 or the value of your Roth IRAs on December 31,",
       "29 Add lines 27 and 28",
-      "30 Prior year excess contributions. Subtract line 29 from line 26. If zero or less, enter -0-",
+      "30 Prior-year excess contributions. Subtract line 29 from line 26. If zero or less, enter -0-",
       "32 Total excess contributions. Add lines 30 and 31",
       "33 Additional tax. Enter 6% (0.06) of the smaller of line 32 or the value of your Coverdell ESAs on December 31,",
       "37 Add lines 35 and 36",
-      "38 Prior year excess contributions. Subtract line 37 from line 34. If zero or less, enter -0-",
+      "38 Prior-year excess contributions. Subtract line 37 from line 34. If zero or less, enter -0-",
       "40 Total excess contributions. Add lines 38 and 39",
       "41 Additional tax. Enter 6% (0.06) of the smaller of line 40 or the value of your Archer MSAs on",
       "45 Add lines 43 and 44",
-      "46 Prior year excess contributions. Subtract line 45 from line 42. If zero or less, enter -0-",
+      "46 Prior-year excess contributions. Subtract line 45 from line 42. If zero or less, enter -0-",
       "48 Total excess contributions. Add lines 46 and 47",
       "49 Additional tax. Enter 6% (0.06) of the smaller of line 48 or the value of your HSAs on December 31,",
       "51 Additional tax. Enter 6% (0.06) of the smaller of line 50 or the value of your ABLE account on December",
@@ -2285,31 +2285,31 @@
       "Part X Additional Tax on Excess Contributions to Trump Accounts During the Growth Period."
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19). The final release changed line 61 from 6% of line 60 to 6% of the smaller of line 60 or the value of the Trump account on December 31, 2026, and reworded lines 14, 22, 30, 38, 46 and 59-62."
   },
   {
     "id": "f5329-2026-trump",
     "citation": "Form 5329 (2026), Parts X and XI",
     "title": "Additional taxes on Trump account excess contributions and their distributed earnings (2026)",
-    "type": "form_draft",
+    "type": "form",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-f5329-2026-draft",
+    "source_id": "irs-f5329-2026",
     "locator": "Parts X-XI, lines 56-63",
     "excerpts": [
       "Part X Additional Tax on Excess Contributions to Trump Accounts During the Growth Period.",
       "56 Enter your total excess contributions for 2025. Caution: For 2026, this amount is zero because there",
       "57 Excess contributions made during 2026 (see instructions)",
       "58 Add lines 56 and 57",
-      "59 Distributions of excess contributions (not including earnings) under 530A(d)(5) (see instructions)",
-      "60 Total excess contributions for 2026. Subtract line 59 from 58. If zero or less, enter -0-",
-      "61 Additional tax. Enter 6% (0.06) of line 60. Include this amount on Schedule 2 (Form 1040), line 18",
+      "59 Distributions of excess contributions (not including earnings) under section 530A(d)(5) (see instructions)",
+      "60 Total excess contributions for 2026. Subtract line 59 from line 58. If zero or less, enter -0-",
+      "61 Additional tax. Enter 6% (0.06) of the smaller of line 60 or the value of your Trump account on December 31, 2026. Include this amount on Schedule 2 (Form 1040), line 18",
       "Part XI Additional Tax on Income Attributable to Excess Contributions Distributed From Trump Accounts.",
-      "62 Enter the earnings attributable to the excess contributions distributed from Form 1099-R, box 7d",
+      "62 Enter the earnings attributable to the excess contributions distributed from box 7d of Form 1099-R",
       "63 Additional tax. Enter 100% of line 62. Include this amount on Schedule 2 (Form 1040), line 5"
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19). The final release changed line 61 from 6% of line 60 to 6% of the smaller of line 60 or the value of the Trump account on December 31, 2026, and reworded lines 14, 22, 30, 38, 46 and 59-62."
   },
   {
     "id": "rp-2025-32-4.24",
@@ -3006,10 +3006,10 @@
     "id": "f1041-2026",
     "citation": "Form 1041 (2026)",
     "title": "U.S. income tax return for estates and trusts: page 1, Schedules A, B and G (2026)",
-    "type": "form_draft",
+    "type": "form",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-f1041-2026-draft",
+    "source_id": "irs-f1041-2026",
     "locator": "Page 1 lines 1-29; Schedule A lines 1-7; Schedule B lines 1-15; Schedule G lines 1-19",
     "excerpts": [
       "1 Interest income",
@@ -3034,7 +3034,7 @@
       "b First installment of section 1062 applicable net tax liability. Enter amount from Form 1062, line 15"
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "i1041-2026",
@@ -3062,10 +3062,10 @@
     "id": "f1041sd-2026",
     "citation": "Schedule D (Form 1041) (2026)",
     "title": "Capital loss limit and the tax using maximum capital gains rates for estates and trusts (2026)",
-    "type": "form_draft",
+    "type": "form",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-f1041sd-2026-draft",
+    "source_id": "irs-f1041sd-2026",
     "locator": "Part IV line 20; Part V lines 21-45",
     "excerpts": [
       "21 Enter taxable income from Form 1041, line 23 (or Form 990-T, Part I, line 11)",
@@ -3082,16 +3082,16 @@
       "here and on Form 1041, Schedule G, Part I, line 1a (or Form 990-T, Part II, line 2)"
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "f8960-2026-estates",
     "citation": "Form 8960 (2026), Part III",
     "title": "Net investment income tax for estates and trusts (2026)",
-    "type": "form_draft",
+    "type": "form",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-f8960-2026-draft",
+    "source_id": "irs-f8960-2026",
     "locator": "Part III lines 18a-21",
     "excerpts": [
       "18a Net investment income (line 12 above)",
@@ -3101,7 +3101,7 @@
       "21 Net investment income tax for estates and trusts. Multiply line 20 by 3.8% (0.038)"
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "rp-2025-32-4.01-t5",
@@ -3149,10 +3149,10 @@
     "id": "f1065-2026",
     "citation": "Form 1065 (2026)",
     "title": "U.S. return of partnership income: page 1 and Schedule K (2026)",
-    "type": "form_draft",
+    "type": "form",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-f1065-2026-draft",
+    "source_id": "irs-f1065-2026",
     "locator": "Page 1 lines 1a-23; Schedule K lines 1-14a; Analysis of Net Income (Loss) line 1",
     "excerpts": [
       "3 Gross profit. Subtract line 2 from line 1c",
@@ -3174,7 +3174,7 @@
       "11 Other income (loss) (see instructions)"
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "i1065-2026",
@@ -3208,10 +3208,10 @@
     "id": "f1120s-2026",
     "citation": "Form 1120-S (2026)",
     "title": "U.S. income tax return for an S corporation: page 1 and Schedule K (2026)",
-    "type": "form_draft",
+    "type": "form",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-f1120s-2026-draft",
+    "source_id": "irs-f1120s-2026",
     "locator": "Page 1 lines 1a-22; Schedule K line 1",
     "excerpts": [
       "6 Total income (loss). Add lines 3 through 5",
@@ -3229,7 +3229,7 @@
       "10 Other income (loss) (see instructions)"
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "i1120s-2026-pro-rata",
@@ -6351,12 +6351,12 @@
   },
   {
     "id": "f1120s-2026-tax",
-    "citation": "Form 1120-S (2026, draft), lines 23a-27",
+    "citation": "Form 1120-S (2026), lines 23a-27",
     "title": "S corporation tax and payments (2026)",
     "type": "form",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-f1120s-2026-draft",
+    "source_id": "irs-f1120s-2026",
     "locator": "Page 1 lines 23a-27",
     "verification": "verified",
     "excerpts": [
@@ -6371,16 +6371,17 @@
       "Amount owed. If line 24z is smaller than the total of lines 23c and 25, enter amount owed",
       "Overpayment. If line 24z is larger than the total of lines 23c and 25, enter amount overpaid",
       "Current year’s estimated tax payments and preceding year’s overpayment credited to the current year"
-    ]
+    ],
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "f1065-2026-tax",
-    "citation": "Form 1065 (2026, draft), lines 24-32",
+    "citation": "Form 1065 (2026), lines 24-32",
     "title": "Partnership tax and payment lines (2026)",
     "type": "form",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-f1065-2026-draft",
+    "source_id": "irs-f1065-2026",
     "locator": "Page 1 lines 24-32",
     "verification": "verified",
     "excerpts": [
@@ -6393,7 +6394,8 @@
       "Payment (see instructions)",
       "Amount owed. If the sum of line 29 and line 30 is smaller than line 28, enter amount owed",
       "Overpayment. If the sum of line 29 and line 30 is larger than line 28, enter overpayment"
-    ]
+    ],
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "i1065-2026-tax",
@@ -6435,12 +6437,12 @@
   },
   {
     "id": "f4952-2026",
-    "citation": "Form 4952 (2026, draft) and its instructions",
+    "citation": "Form 4952 (2026) and its instructions",
     "title": "Investment interest expense deduction (2026)",
     "type": "form",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-f4952-2026-draft",
+    "source_id": "irs-f4952-2026",
     "locator": "Parts I-III; instructions for lines 1, 4g and 8",
     "verification": "verified",
     "excerpts": [
@@ -6460,7 +6462,7 @@
       "lines 4b and 4e).",
       "Include investment income reported to you on"
     ],
-    "notes": "The instruction pages print two columns that the text extraction interleaves, so some sentences are quoted as consecutive fragments."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19). The instruction pages print two columns that the text extraction interleaves, so some sentences are quoted as consecutive fragments."
   },
   {
     "id": "f6781-2026",

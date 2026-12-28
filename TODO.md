@@ -348,6 +348,14 @@ Global acceptance rules (apply to every task):
   day: the Form 1040 instructions, Schedule A and its instructions, Pub. 936, Pub. 526, the Instructions for Form
   2210 and the Form 990-T, Schedule A (Form 990-T) and Form 990 instructions at the final URLs are still the 2025
   editions, and Schedule 3-A has no final URL yet.
+  Part 2 done 2026-12-28: 15 more early-release drafts now have final 2026 releases at irs-pdf/ and are replaced
+  (snapshots irs-<form>-2026, 21 records moved off form_draft): Forms 8959, 8960, 8880, 2441, 8863, 8962, 5329,
+  1041, Schedule D (Form 1041), 1065, 1120-S and 4952 and the Instructions for Forms 8959, 2441 and 5329. Each was
+  word-diffed against its draft. The one change in substance: final Form 5329 line 61 taxes 6% of the smaller of
+  line 60 or the Trump account's value on December 31, 2026 (the draft taxed all of line 60), so fed.ind.form_5329
+  1.4.0 asks f5329_trump_value when line 60 is more than zero. Nine Form 5329 excerpts were requoted for reworded
+  lines (14, 22, 30, 38, 46, 59-62). Still drafts: the rest of the 2026 irs-dft snapshots, whose final URLs still
+  serve the 2025 editions.
 - [x] 12.20 Form 1062 (2026): section 1062 installment of the tax on a sale of qualified farmland property to a
   qualified farmer (Form 1040 line 24b, Schedule 3 line 13e) — a guard flags it
   (computed: fed.ind.form_1062 lines 1-15; line 24b, line 24c and Schedule 3 line 13e in fed.ind.payments; abstains
@@ -1640,6 +1648,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (15 more final 2026 releases, 12.19 part 2):** drafts replaced; Form 5329 line 61 capped by the account value.
+  Gate: 1,847 tests pass; bench 511/511 (99 source-proven, 412 hand-worked); 190 rules, 1,003 authorities, 583 snapshots.
 - **2026-12-28 (final 2026 Schedule 8812 instructions, 12.19 part 1):** the four 8812 records leave the draft.
   Gate: 1,847 tests pass; bench 510/510 (99 source-proven, 411 hand-worked); 190 rules, 1,003 authorities, 568 snapshots.
 - **2026-12-28 (Schedule K cancellation of debt, 13.19 part 17):** a partnership's COD to each partner's K-1.

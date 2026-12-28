@@ -298,7 +298,7 @@
   },
   {
     "id": "fed.ind.form_5329",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Additional taxes on IRAs and other tax-favored accounts (Form 5329 Parts I-XI)",
@@ -595,6 +595,10 @@
         "assumption": "No distributions of Trump account excess contributions under section 530A(d)(5)",
         "description": "Form 5329 line 59: distributions of excess contributions (not including earnings) under section 530A(d)(5)"
       },
+      "f5329_trump_value": {
+        "type": "money",
+        "description": "Form 5329 line 61: value of your Trump account on December 31"
+      },
       "f5329_line62": {
         "type": "money",
         "default": 0,
@@ -733,9 +737,19 @@
         ]
       },
       {
+        "name": "f5329_line60",
+        "expr": "0 if not form_has_part_x or not trump_account_excess else max(0, f5329_line56 + f5329_line57 - f5329_line59)",
+        "line": "Form 5329, lines 56-60",
+        "authority": [
+          "f5329-2024",
+          "f5329-2025",
+          "f5329-2026-trump"
+        ]
+      },
+      {
         "name": "f5329_line61",
-        "expr": "0 if not form_has_part_x else (round_cents(max(0, f5329_line56 + f5329_line57 - f5329_line59) * 0.06) if trump_account_excess else 0)",
-        "line": "Form 5329, lines 56-61 (2026: Schedule 2 line 18)",
+        "expr": "0 if f5329_line60 <= 0 else round_cents(min(f5329_line60, max(0, f5329_trump_value)) * 0.06)",
+        "line": "Form 5329, line 61: 6% of the smaller of line 60 or the account's year-end value (2026: Schedule 2 line 18)",
         "authority": [
           "f5329-2024",
           "f5329-2025",
