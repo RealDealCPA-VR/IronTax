@@ -68,7 +68,7 @@
           ]
         },
         {
-          "form": "Form 4797 sales of business property (a case's property_sales), Form 6252 installment sales (installment_sales) and Form 8824 like-kind exchanges (like_kind_exchanges): section 1231 netting with the lookback, section 1245 recapture, unrecaptured section 1250 gain; interest on the deferred tax of installment obligations over $150,000 (section 453A, 2024-2025)",
+          "form": "Form 4797 sales of business property (a case's property_sales), Form 6252 installment sales (installment_sales) and Form 8824 like-kind exchanges (like_kind_exchanges): section 1231 netting with the lookback, section 1245 recapture, unrecaptured section 1250 gain; interest on the deferred tax of installment obligations over $150,000 (section 453A, 2024-2026, with the 25% rate on deferred unrecaptured section 1250 gain)",
           "rules": [
             "fed.ind.form_4797",
             "fed.ind.section_453a_interest"
@@ -268,7 +268,7 @@
           ]
         },
         {
-          "form": "Form 4797 sales, Form 6252 installment sales and Form 8824 like-kind exchanges of business property; interest on the deferred tax of installment obligations over $150,000 (section 453A, 2024-2025)",
+          "form": "Form 4797 sales, Form 6252 installment sales and Form 8824 like-kind exchanges of business property; interest on the deferred tax of installment obligations over $150,000 (section 453A, 2024-2026, with the 25% rate on deferred unrecaptured section 1250 gain)",
           "rules": [
             "fed.ind.form_4797",
             "fed.ind.section_453a_interest"
