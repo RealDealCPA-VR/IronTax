@@ -6856,5 +6856,41 @@
   "text_sha256": "eb3c8e67a22f65c501f0d6a2eec858ff66112c05dfce582ff707f45b6b98bf30",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "IRS"
+ },
+ {
+  "id": "irs-f6781-2024",
+  "title": "Form 6781 (2024), Gains and Losses From Section 1256 Contracts and Straddles",
+  "url": "https://www.irs.gov/pub/irs-prior/f6781--2024.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "456f9dd1772821921ef054df3a7ad821bd5059548e2957e58e79000490e9c484",
+  "original_bytes": 127517,
+  "file": "irs-f6781-2024.txt",
+  "text_sha256": "bad15e357a8af4162f4341124151f1108eef2952b318c4ecea9f727ba127d8d1",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-f6781-2025",
+  "title": "Form 6781 (2025), Gains and Losses From Section 1256 Contracts and Straddles",
+  "url": "https://www.irs.gov/pub/irs-prior/f6781--2025.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "69212af20e69e628a1a7b3a59cf8855c38c4c5b8b6843e9292f5a7234d757a55",
+  "original_bytes": 126572,
+  "file": "irs-f6781-2025.txt",
+  "text_sha256": "fafa0257037d0cfba7872683e599a1c44ed8b8d4502ecea796c7f6026ac2b59a",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-f6781-2026",
+  "title": "Form 6781 (2026), Gains and Losses From Section 1256 Contracts and Straddles",
+  "url": "https://www.irs.gov/pub/irs-pdf/f6781.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "40cf032ef46535e8695ffe22d6c76e0524f5be0eb9bc97ddd5a72207010c73c4",
+  "original_bytes": 121700,
+  "file": "irs-f6781-2026.txt",
+  "text_sha256": "f4b7c90e02402afd060565886d60341d8eef90a98129d6b611168b2d5eefbed9",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
  }
 ]

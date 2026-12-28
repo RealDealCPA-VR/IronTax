@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.income",
-    "version": "1.11.0",
+    "version": "1.12.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total income (Form 1040 line 9) for the supported income types",
@@ -136,7 +136,7 @@
     "steps": [
       {
         "name": "schedule_d_from_lines",
-        "expr": "supplied(schedule_d_short_term_transactions, schedule_d_line4, schedule_d_line5, schedule_d_long_term_transactions, schedule_d_line11, schedule_d_line12, capital_gain_distributions, schedule_d_line6, schedule_d_line14, prior_year_schedule_d_line21_loss, prior_year_taxable_income, prior_year_schedule_d_line7, prior_year_schedule_d_line15, pfic_qef_capital_gain)",
+        "expr": "supplied(schedule_d_short_term_transactions, schedule_d_line4, schedule_d_line5, schedule_d_long_term_transactions, schedule_d_line11, schedule_d_line12, capital_gain_distributions, schedule_d_line6, schedule_d_line14, prior_year_schedule_d_line21_loss, prior_year_taxable_income, prior_year_schedule_d_line7, prior_year_schedule_d_line15, pfic_qef_capital_gain, f6781_line1_gains, f6781_line1_losses, f6781_k1_line1, f6781_line4)",
         "note": "Schedule D is computed when any of its lines, a carryover, or Form 8949 transactions are stated; otherwise Form 1040 line 7 is taken as stated"
       },
       {
@@ -329,7 +329,7 @@
   },
   {
     "id": "fed.ind.schedule_d",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule D (Form 1040): net short-term and long-term gain or loss, line 16, and the line 21 loss limit",
@@ -360,7 +360,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No short-term gain or loss from Forms 6252, 4684, 6781 or 8824",
-        "description": "Schedule D line 4: short-term gain from Form 6252 and short-term gain or (loss) from Forms 4684, 6781 and 8824"
+        "description": "Schedule D line 4: short-term gain from Form 6252 and short-term gain or (loss) from Forms 4684, 6781 Part II and 8824 (Form 6781 Part I line 8 is added from fed.ind.form_6781)"
       },
       "schedule_d_line5": {
         "type": "money",
@@ -378,7 +378,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No long-term gain or loss from Forms 4797, 2439, 6252, 4684, 6781 or 8824",
-        "description": "Schedule D line 11: gain from Form 4797 Part I; long-term gain from Forms 2439 and 6252; long-term gain or (loss) from Forms 4684, 6781 and 8824"
+        "description": "Schedule D line 11: gain from Form 4797 Part I; long-term gain from Forms 2439 and 6252; long-term gain or (loss) from Forms 4684, 6781 Part II and 8824 (Form 6781 Part I line 9 is added from fed.ind.form_6781)"
       },
       "schedule_d_line12": {
         "type": "money",
@@ -426,14 +426,15 @@
     "steps": [
       {
         "name": "schedule_d_line7",
-        "expr": "schedule_d_short_term_transactions + schedule_d_line4 + schedule_d_line5 - schedule_d_line6",
-        "line": "Schedule D, line 7"
+        "expr": "schedule_d_short_term_transactions + schedule_d_line4 + form_6781_line8 + schedule_d_line5 - schedule_d_line6",
+        "line": "Schedule D, line 7 (line 4 includes Form 6781 line 8)",
+        "authority": ["f6781-2024", "f6781-2025", "f6781-2026"]
       },
       {
         "name": "schedule_d_line15",
-        "expr": "schedule_d_long_term_transactions + schedule_d_line11 + schedule_d_line12 + capital_gain_distributions + pfic_qef_capital_gain + form_8814_line10 - schedule_d_line14",
-        "line": "Schedule D, line 15 (with Form 8621 line 7c in Part II)",
-        "authority": ["f8621-2024", "f8621-2025", "f8621-2026", "i8621-2024", "i8621-2025", "i8621-2026"]
+        "expr": "schedule_d_long_term_transactions + schedule_d_line11 + form_6781_line9 + schedule_d_line12 + capital_gain_distributions + pfic_qef_capital_gain + form_8814_line10 - schedule_d_line14",
+        "line": "Schedule D, line 15 (with Form 8621 line 7c in Part II; line 11 includes Form 6781 line 9)",
+        "authority": ["f8621-2024", "f8621-2025", "f8621-2026", "i8621-2024", "i8621-2025", "i8621-2026", "f6781-2024", "f6781-2025", "f6781-2026"]
       },
       {
         "name": "schedule_d_line16",

@@ -1,0 +1,344 @@
+6781 Form                        Gains and Losses From Section 1256                                                        OMB No. 1545-0074
+                                         Contracts and Straddles
+Department of the Treasury                                                                                            2026
+Internal Revenue Service                                   Attach to your tax return.
+Name(s) shown on tax return                                                                                               Attachment
+                                     Go to www.irs.gov/Form6781 for the latest information.
+                                                                                                                        Sequence No. 82
+
+                                                                                                                  Identifying number
+
+Check all applicable boxes.      A Mixed straddle election                                C  Mixed straddle account election
+                                                                                             Net section 1256 contracts loss election
+See instructions.                B Straddle-by-straddle identification election D
+
+Part I Section 1256 Contracts Marked to Market
+
+                             (a) Identification of account                                (b) (Loss)         (c) Gain
+
+1
+
+2 Add the amounts on line 1 in columns (b) and (c) . . . . . . 2 (                                     )
+
+3 Net gain or (loss). Combine line 2, columns (b) and (c) . . . . . . . . . . . . . . . . 3
+
+4 Form 1099-B adjustments. See instructions and attach statement . . . . . . . . . . . . 4
+
+5 Combine lines 3 and 4 . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+    Note: If line 5 shows a net gain, skip line 6 and enter the gain on line 7. Partnerships and S corporations,
+
+    see instructions.
+
+   6 If you have a net section 1256 contracts loss and checked box D above, enter the amount of loss to
+         be carried back. Enter the loss as a positive number. If you didn’t check box D, enter -0- . . . . 6
+
+   7 Combine lines 5 and 6 . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+   8 Short-term capital gain or (loss). Multiply line 7 by 40% (0.40). Enter here and include on line 4 of
+
+         Schedule D or on Form 8949. See instructions . . . . . . . . . . . . . . . . . . 8
+   9 Long-term capital gain or (loss). Multiply line 7 by 60% (0.60). Enter here and include on line 11 of
+
+         Schedule D or on Form 8949. See instructions . . . . . . . . . . . . . . . . . . 9
+ Part II Gains and Losses From Straddles. Attach a separate statement listing each straddle and its components.
+Section A—Losses From Straddles
+
+    (a) Description of property    (b) Date (c) Date        (d) Gross     (e) Cost or          (f) Loss.            (g)     (h) Recognized loss.
+                                 entered into closed out    sales price   other basis      If column (e) is  Unrecognized       If column (f) is
+                                 or acquired or sold                     plus expense      more than (d),                        more than (g),
+                                                                                          enter difference.      gain on
+                                                                             of sale                            offsetting     enter difference.
+                                                                                             Otherwise,         positions   Otherwise, enter -0-.
+                                                                                              enter -0-.
+
+10
+
+11a Enter the short-term portion of losses from line 10, column (h), here and include on line 4 of Schedule
+
+    D or on Form 8949. See instructions . . . . . . . . . . . . . . . . . . . . . . 11a (                                                     )
+
+11b Enter the long-term portion of losses from line 10, column (h), here and include on line 11 of Schedule
+
+    D or on Form 8949. See instructions . . . . . . . . . . . . . . . . . . . . . . 11b (                                                     )
+
+Section B—Gains From Straddles
+
+                   (a) Description of property                (b) Date (c) Date           (d) Gross           (e) Cost or           (f) Gain.
+                                                            entered into closed out       sales price         other basis       If column (d) is
+                                                            or acquired or sold                              plus expense       more than (e),
+                                                                                                                              enter difference.
+                                                                                                                 of sale    Otherwise, enter -0-.
+
+12
+
+13a Enter the short-term portion of gains from line 12, column (f), here and include on line 4 of Schedule D
+
+    or on Form 8949. See instructions . . . . . . . . . . . . . . . . . . . . . . . 13a
+
+13b Enter the long-term portion of gains from line 12, column (f), here and include on line 11 of Schedule
+
+    D or on Form 8949. See instructions . . . . . . . . . . . . . . . . . . . . . . 13b
+
+Part III Unrecognized Gains From Positions Held on Last Day of Tax Year. Memo entry only (see instructions)
+
+                             (a) Description of property                 (b) Date    (c) Fair market         (d) Cost or     (e) Unrecognized
+                                                                         acquired     value on last          other basis     gain. If column (c)
+                                                                                     business day            as adjusted       is more than (d),
+                                                                                       of tax year                            enter difference.
+                                                                                                                            Otherwise, enter -0-.
+
+14
+
+For Paperwork Reduction Act Notice, see instructions.                    Cat. No. 13715G                     Form 6781 (2026) Created 9/14/26
+Form 6781 (2026)                              account in figuring net earnings subject                                                 Page 2
+                                              to self-employment tax. See section
+Section references are to the Internal        1402(i).                                      Box B. Straddle-by-Straddle
+Revenue Code unless otherwise noted.                                                        Identification Election
+                                              Mark-to-Market Rules
+Future Developments                                                                         Make this election for mixed straddles
+                                              Under these rules, each section 1256          according to Temporary Regulations
+For the latest information about              contract held at year end is treated as if    section 1.1092(b)-3T(d) by clearly
+developments related to Form 6781 and         it were sold at fair market value (FMV) on    identifying each position by the earlier of
+its instructions, such as legislation         the last business day of the tax year. The    (a) the close of the day the identified
+enacted after they were published, go to      wash sale rules don’t apply.                  mixed straddle is established, or (b) the
+www.irs.gov/Form6781.                                                                       time the position is disposed of. No
+                                                 If your section 1256 contracts produce     straddle-by-straddle identification
+Reminder                                      capital gain or loss, gains or losses on      election may be made for any straddle
+                                              section 1256 contracts open at the end        for which a mixed straddle election was
+Qualified Opportunity Investment              of the year, or terminated during the         made or if one or more positions are
+                                              year, are treated as 60% long term and        includible in a mixed straddle account. If
+If you held a qualified investment in a       40% short term, regardless of how long        you are making or have previously made
+qualified opportunity fund (QOF) at any       the contracts were held.                      this election, check box B.
+time during the year, you must file your
+return with Form 8997. See the                   The mark-to-market rules don’t apply          If you make this election, any positions
+Instructions for Form 8997.                   if you properly and timely identified a       you held on the day before the election
+                                              section 1256 contract as a hedge.             are deemed sold for their FMV at the
+General Instructions                                                                        close of the last business day before the
+                                              Straddle                                      day of the election. For elections made
+Purpose of Form                                                                             on or before August 18, 2014, take this
+                                              A straddle means offsetting positions         gain or loss into account when
+Use Form 6781 to report:                      with respect to personal property of a        computing taxable income for the year in
+                                              type that is actively traded.                 which the election was made. For
+• Any capital gain or loss on section                                                       elections made after August 18, 2014,
+1256 contracts under the mark-to-             Offsetting Positions                          take this gain or loss into account in the
+market rules, and                                                                           year you would have reported the gain or
+                                              If there is a substantial decrease in risk    loss if the identified mixed straddle had
+• Gains and losses under section 1092         of loss to a taxpayer holding a position      not been established. In addition, when
+from straddle positions.                      because that taxpayer or a related party      the gain or loss that accrued prior to the
+                                              also holds one or more other positions,       time the identified mixed straddle was
+   For details on section 1256 contracts      then those positions are offsetting and       established is taken into account, it will
+and straddles, see Pub. 550, Investment       may be part of a straddle. However, if an     have the same character it would have
+Income and Expenses.                          identified straddle is properly               had if the identified mixed straddle had
+                                              established, other positions held by the      not been established. See Regulations
+Section 1256 Contract                         taxpayer won’t be treated as offsetting       section 1.1092(b)-6 for details.
+                                              with respect to any position that is part
+A section 1256 contract is any:               of the identified straddle.                      Each year you hold positions subject
+                                                                                            to this election, you must mark to market
+• Regulated futures contract,                 General Rule for Straddles                    your section 1256 contracts and
+                                                                                            determine, in accordance with
+• Foreign currency contract,                  If you don’t make any of the elections        Regulations sections 1.1092(b)-3T and
+                                              described in box A, B, or C, and you          1.1092(b)-6, whether you have a net gain
+• Nonequity option,                           have a loss on the section 1256 contract      or loss. If the net gain or loss is
+                                              component, use Part II to reduce the          attributable to a net non-section 1256
+• Dealer equity option, or                    loss by any unrecognized gain on the          position, then the net gain or loss is
+                                              non-section 1256 contract component           treated as a short-term capital gain or
+• Dealer securities futures contract.         before making an entry in Part I. You         loss. Enter it directly on Form 8949 and
+                                              must also reduce the loss from any            identify the election. If the net gain or
+   For definitions of these terms and         section 1256 contract component of a          loss is attributable to a section 1256
+more details, see section 1256(g) and         straddle that would be a mixed straddle       position, enter the gain or loss on Form
+Pub. 550.                                     if the positions had been properly            6781, Part I, and identify the election.
+                                              identified as such.
+   A section 1256 contract doesn’t                                                          Box C. Mixed Straddle Account
+include any securities future contract,       Box A. Mixed Straddle Election                Election
+option on a securities future contract,
+interest rate swap, currency swap, basis      Under section 1256(d), you can elect to       Make this election according to
+swap, commodity swap, equity swap,            have the mark-to-market rules not apply       Temporary Regulations section
+equity index swap, credit default swap,       to section 1256 contracts that are part of    1.1092(b)-4T(f) to establish one or more
+interest rate cap, interest rate floor, or    a mixed straddle. A mixed straddle is         mixed straddle accounts for 2027 by the
+similar agreement.                            any straddle in which at least one but not    due date (without extensions) of your
+                                              all of the positions is a section 1256        2026 tax return. To make this election,
+   Special rules apply to certain foreign     contract. On the day the first section        check box C and attach to your return
+currency contracts. See section 988 and       1256 contract forming part of the             (or your request for an extension of time
+Regulations sections 1.988-1(a)(7) and        straddle is acquired, each position           to file) the statement required by the
+1.988-3. If an election is made under         forming part of the straddle must be          regulations. Report the annual account
+section 988(a)(1)(B) or 988(c)(1)(D), attach  clearly identified as being part of such      net gain or loss from a mixed straddle
+to your return a list of the contracts        straddle. If you make this election, it will  account in Part II and identify the
+covered by the election(s). On the            apply for all later years and you can’t       election. See Temporary Regulations
+attachment, show the net gain or loss         revoke it without IRS consent. If you are     section 1.1092(b)-4T(c)(4) for limits on
+reported from those contracts and             making or have previously made this           the total annual account net gain or loss.
+identify where the gain or loss is            election, check box A and report the
+reported on the return. If an election is     section 1256 contract component in
+made under section 988(a)(1)(B), report       Part II instead of in Part I.
+on Form 6781 the gains and losses from
+section 1256 contracts that are also
+section 988 transactions.
+
+   Options and commodities dealers
+must take any gain or loss from the
+trading of section 1256 contracts into
+Form 6781 (2026)                            transaction for which you didn’t receive                                                  Page 3
+                                            a Form 1099-B or substitute statement,
+Box D. Net Section 1256 Contracts           or received a Form 1099-B that isn’t for       include this amount on Schedule D
+Loss Election                               your tax year.                                 (Form 1040), line 4; or on Schedule D
+                                                                                           (Form 1041), line 4. If you are deferring
+If you have a net section 1256 contracts       If you are completing an amended            any of this amount due to an investment
+loss for 2026, you can elect to carry it    2026 Form 6781 to carry back a net             in a QOF, follow the instructions in the
+back 3 years. Corporations, estates, and    section 1256 contracts loss from 2027 or       next paragraph.
+trusts are not eligible to make this        a later year, report the carryback on line
+election. Your net section 1256 contracts   1. Enter “Net section 1256 contracts loss         For other returns, enter it in Part I of a
+loss is the smaller of:                     carried back from” and the tax year in         Form 8949 with box B checked (if you
+                                            column (a), and enter the amount of the        received a Form 1099-B or substitute
+• The excess of your losses from            loss carried back to 2026 in column (b).       statement for every transaction included
+section 1256 contracts over the total of    See the instructions for box D for details.    on line 1) or box C checked (if you can’t
+(a) your gains from section 1256                                                           check box B). Enter “Form 6781, Part I”
+contracts plus (b) $3,000 ($1,500 if        Line 4                                         on line 1 in column (a). Enter the gain or
+married filing separately), or                                                             (loss) in column (h). Leave all other
+                                            ▲! For information about how to                columns blank.
+• The total you would figure as your                      elect to defer capital gain net
+short-term and long-term capital loss                     income because you invested      Line 9
+carryovers to 2027 if line 6 of Form 6781   CAUTION in a QOF, see the Instructions
+were zero. Use a separate Schedule D        for Form 8949. Don’t use line 4 to show        If you are not deferring any of this
+(Form 1040) and Capital Loss Carryover      the adjustment for a QOF-related               amount due to an investment in a QOF,
+Worksheet (in Pub. 550) to figure this      deferral.                                      include this amount on Schedule D
+amount.                                                                                    (Form 1040), line 11; or on Schedule D
+                                            If the Form 1099-B you received includes       (Form 1041), line 11. If you are deferring
+   The amount you can carry back to any     a straddle or hedging transaction (as          any of this amount due to an investment
+prior year is limited to the smaller of:    defined in section 1256(e)(2)), you may        in a QOF, follow the instructions in the
+                                            need to make certain adjustments, listed       next paragraph.
+• The gain, if any, that you would report   next. Attach a statement listing each of
+on line 16 of Schedule D (Form 1040) for    these adjustments and enter the total(s)          For other returns, enter it in Part II of a
+that carryback year if only gains and       on line 4.                                     Form 8949 with box E checked (if you
+losses from section 1256 contracts were                                                    received a Form 1099-B or substitute
+taken into account; or                      • The section 1256 contract part of a          statement for every transaction included
+                                            mixed straddle, if you made any of the         on line 1) or box F checked (if you can’t
+• The gain, if any, reported on line 16 of  mixed straddle elections.                      check box E). Enter “Form 6781, Part I”
+Schedule D (Form 1040) for that                                                            on line 1 in column (a). Enter the gain or
+carryback year.                             • The amount of the loss, if you didn’t        (loss) in column (h). Leave all other
+                                            make any of the mixed straddle elections       columns blank.
+   The amounts just described are           or the straddle wasn’t identified as a
+figured prior to any carryback from the     mixed straddle and you had a loss on           ▲! If you held a qualified
+loss year. Also, the carryback is allowed   the section 1256 contract part that was                      investment in a QOF at any
+only to the extent it doesn’t increase or   less than the unrecognized gain on the                       time during the year, you must
+produce a net operating loss for the        non-section 1256 contract part. If the         CAUTION file your return with Form
+carryback year. The loss is carried to the  unrecognized gain is less than the loss,       8997. See the Instructions for Form 8997
+earliest year first.                        enter the unrecognized gain. Use Part I        for more information.
+                                            for a loss on the disposition of one or
+   Make the election by checking box D      more positions that are part of a mixed        Part II
+and entering the amount to be carried       straddle and that are non-section 1256
+back on line 6. To carry your loss back,    positions if no disposition of a non-          Use Section A for losses from positions
+file Form 1045, Application for Tentative   section 1256 position in the straddle          that are part of a straddle. Generally, a
+Refund, or an amended return. Attach an     would be a long-term capital gain or loss      loss is allowed to the extent it exceeds
+amended Form 6781 and an amended            and the disposition of one or more             the unrecognized gain on offsetting
+Schedule D (Form 1040) for the              section 1256 positions in the straddle         positions. The part of the loss not
+applicable years.                           would be a capital gain or loss.               allowed is treated as if incurred in the
+                                                                                           following year and is allowed to the
+   On the amended Forms 6781 for the        • The section 1256 contract part of a          same extent. However, a loss from a
+years to which the loss is carried back,    hedging transaction. The gain or loss on       position established in an identified
+report the carryback on line 1 of that      a hedging transaction is treated as            straddle after October 21, 2004, isn’t
+year’s amended Form 6781. Enter “Net        ordinary income or loss. See Pub. 550          allowed. Instead, the basis of each
+section 1256 contracts loss carried back    for details.                                   offsetting position in the identified
+from” and the tax year in column (a), and                                                  straddle that has unrecognized gain is
+enter the amount of the loss carried        Line 5                                         increased by the amount of the
+back in column (b).                                                                        unallowed loss multiplied by the
+                                            Partnerships enter the amount from line        following fraction:
+Specific Instructions                       5 on Form 1065, Schedule K, line 11.
+                                            S corporations enter the amount from                    The unrecognized gain (if any)
+Part I                                      line 5 on Form 1120-S, Schedule K, line                    on the offsetting position
+                                            10. Lines 6 through 9 on Form 6781,
+Line 1                                      Part I, don’t apply to partnerships or S               The total unrecognized gain on
+                                            corporations and are left blank.                       all positions that offset the loss
+Include on line 1 all capital gains and                                                           position in the identified straddle
+losses from section 1256 contracts open     Line 6
+at the end of your tax year or closed out                                                     For more details, see chapter 4 of
+during the year. If you received a Form     See the instructions for box D.                Pub. 550.
+1099-B, Proceeds From Broker and
+Barter Exchange Transactions, or            Line 8                                            Use Section B for gains from positions
+substitute statement, include on line 1                                                    that are part of a straddle.
+the amount from box 11 of each form. In     If you are not deferring any of this
+column (a), enter “Form 1099-B” and the     amount due to an investment in a QOF,
+broker’s name. List separately each
+Form 6781 (2026)                                Line 11a                                                                                   Page 4
+
+   Don’t include in Part II a disposition of    Include this amount on Schedule D                  Form 1040 or 1040-SR. If you
+any of the following.                           (Form 1040), line 4; or on Schedule D           checked “Yes” on line 17 of Schedule D
+                                                (Form 1041), line 4.                            (Form 1040), include the collectibles gain
+• A position that is part of a hedging                                                          or (loss) from Part II on line 3 of the 28%
+transaction.                                       For other returns, enter it in Part I of a   Rate Gain Worksheet in the Instructions
+                                                Form 8949 with box C checked. Enter             for Schedule D (Form 1040).
+• A loss position included in an identified     “Form 6781, Part II” on line 1 in column
+straddle established before October 22,         (a). Enter the (loss) as a negative number         Form 1041. If you must complete the
+2004, unless you disposed of all of the         (in parentheses) in column (h). Leave all       28% Rate Gain Worksheet in the
+positions making up the straddle.               other columns blank.                            Instructions for Schedule D (Form 1041),
+                                                                                                include the collectibles gain or (loss)
+• A loss position included in an identified     Line 11b                                        from Part II on line 3 of that worksheet.
+straddle established after October 21,
+2004.                                           Include this amount on Schedule D               Part III
+                                                (Form 1040), line 11; or on Schedule D
+• A position that is part of a straddle if all  (Form 1041), line 11.                           Complete Part III by listing each position
+of the positions of the straddle are                                                            (whether or not part of a straddle) that
+section 1256 contracts.                            For other returns, enter it in Part II of a  you held at the end of the tax year
+                                                Form 8949 with box F checked. Enter             (including any position you are treated as
+Line 10, Column (a)                             “Form 6781, Part II” on line 1 in column        holding because it is held by a related
+                                                (a). Enter the (loss) as a negative number      party) if the FMV of the position at such
+Enter the property and delivery date and        (in parentheses) in column (h). Leave all       time exceeds your cost or other basis as
+indicate whether the property is a long or      other columns blank.                            adjusted.
+short position.
+                                                Line 13a                                           Don’t include positions that are part of
+Line 10, Column (d)                                                                             an identified straddle or hedging
+                                                If you are not deferring any of this            transaction, property that is stock in
+For positions closed out or sold, enter         amount due to an investment in a QOF,           trade or inventory, or property subject to
+the closing price or sales price.               include this amount on Schedule D               depreciation used in a trade or business.
+                                                (Form 1040), line 4; or on Schedule D
+Line 10, Column (e)                             (Form 1041), line 4. If you are deferring          Don’t complete Part III if you don’t
+                                                any of this amount due to an investment         have a recognized loss on any position
+For positions closed out or sold, enter         in a QOF, follow the instructions in the        (including section 1256 contracts).
+the cost or other basis plus commissions        next paragraph.
+paid. Include nondeductible interest and                                                        Paperwork Reduction Act Notice. We
+carrying charges allocable to personal             For other returns, enter it in Part I of a   ask for you to obtain the information on
+property that is part of a straddle. If any     Form 8949 with box C checked. Enter             this form to carry out the Internal
+part of an unallowed loss from an               “Form 6781, Part II” on line 1 in column        Revenue laws of the United States.
+offsetting position established in an           (a). Enter the gain in column (h). Leave all
+identified straddle after October 21,           other columns blank.                               You are not required to obtain the
+2004, increased your basis in the                                                               information requested on a form that is
+position, also include that amount. See         Line 13b                                        subject to the Paperwork Reduction Act
+Pub. 550 for details.                                                                           unless the form displays a valid OMB
+                                                If you are not deferring any of this            control number. Books or records
+Line 10, Column (f)                             amount due to an investment in a QOF,           relating to a form or its instructions must
+                                                include this amount on Schedule D               be retained as long as their contents
+Include in this column any loss not             (Form 1040), line 11; or on Schedule D          may become material in the
+allowed in the prior year to the extent of      (Form 1041), line 11. If you are deferring      administration of any Internal Revenue
+the unrecognized gain.                          any of this amount due to an investment         law. Generally, tax returns and return
+                                                in a QOF, follow the instructions in the        information are confidential, as required
+Line 10, Column (g)                             next paragraph.                                 by section 6103.
+
+Enter the unrecognized gain on positions           For other returns, enter it in Part II of a     The time needed to complete and file
+offsetting those in columns (a) through         Form 8949 with box F checked. Enter             this form will vary depending on
+(f). Include unrecognized gain on any           “Form 6781, Part II” on line 1 in column        individual circumstances. The estimated
+position you are treated as holding             (a). Enter the gain in column (h). Leave all    burden for individual filers is approved
+because it is held by a related party.          other columns blank.                            under OMB control number 1545-0074;
+Figure the amount to enter in this column                                                       tax-exempt filers, under OMB control
+by subtracting the cost or other basis of       Collectibles gain or (loss). A                  number 1545-0047; business filers,
+the offsetting position from the                collectibles gain or (loss) is any long-        under OMB control number 1545-0123;
+settlement price of that position as of the     term gain or deductible long-term loss          and trust filers, under OMB control
+close of the last business day of your          from the sale or exchange of a collectible      number 1545-0092. For the estimated
+2026 tax year.                                  that is a capital asset. Collectibles           averages, see the instructions for your
+                                                include works of art, rugs, antiques,           income tax return.
+Lines 11 and 13                                 metals (such as gold, silver, and
+                                                platinum bullion), gems, stamps, coins,            If you have comments concerning the
+Separate recognized gains and losses            alcoholic beverages, and certain other          accuracy of these time estimates or
+into short term and long term. Attach a         tangible property.                              suggestions for making this form
+separate statement for each. For                                                                simpler, we would be happy to hear from
+information about holding periods for              If any of the gain or loss you reported      you. See the instructions for the tax
+straddle positions, see Pub. 550 and            in Part II is a collectibles gain or (loss)     return with which this form is filed.
+Temporary Regulations section                   and you are filing Form 1040, 1040-SR,
+1.1092(b)-2T.                                   or 1041, follow the instructions below for
+                                                the form you file.
+   Attach separate statements for (a)
+section 988 contracts that are part of a
+mixed straddle, and (b) any gain on the
+disposition or other termination of any
+position held as part of a conversion
+transaction (as defined in section
+1258(c)). Identify the net gain or loss and
+report it on Form 4797, line 10.
+

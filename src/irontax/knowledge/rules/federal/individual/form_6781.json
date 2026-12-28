@@ -1,0 +1,138 @@
+[
+  {
+    "id": "fed.ind.form_6781",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Section 1256 contracts marked to market (Form 6781 Part I) for Schedule D lines 4 and 11",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f6781-2024",
+      "f6781-2025",
+      "f6781-2026"
+    ],
+    "forms": [
+      "Form 6781, Part I",
+      "Schedule D (Form 1040), lines 4 and 11"
+    ],
+    "notes": "Part I only: the net gain or loss on section 1256 contracts (line 1, including Form 1099-B box 11 and Schedule K-1 amounts) is split 40% short-term (line 8, Schedule D line 4) and 60% long-term (line 9, Schedule D line 11). The box D carryback amount (line 6) is taken as stated, checked against the line 5 loss; how much may be carried back is figured on the prior years' returns. Part II (straddles), Part III, the mixed straddle elections (boxes A-C) and hedging transactions are not figured: their amounts stay on the stated Schedule D lines 4 and 11.",
+    "inputs": {
+      "f6781_line1_gains": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No section 1256 contract gains",
+        "description": "Form 6781 line 1 column (c): gains from section 1256 contracts open at the end of the year or closed out during it (including Form 1099-B box 11), excluding Schedule K-1 amounts, which IronTax adds"
+      },
+      "f6781_line1_losses": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No section 1256 contract losses",
+        "description": "Form 6781 line 1 column (b): losses from section 1256 contracts, as a positive amount (including Form 1099-B box 11), excluding Schedule K-1 amounts"
+      },
+      "f6781_k1_line1": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No section 1256 contracts from Schedule K-1s",
+        "description": "Form 6781 line 1 from Schedule K-1s: the net gain or (loss) from section 1256 contracts (filled from the K-1s)"
+      },
+      "f6781_line4": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Form 1099-B adjustments",
+        "description": "Form 6781 line 4: Form 1099-B adjustments (a straddle or hedging transaction included in Form 1099-B), from the attached statement"
+      },
+      "f6781_line6": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No net section 1256 contracts loss carried back (box D not checked)",
+        "description": "Form 6781 line 6: the net section 1256 contracts loss elected to be carried back (box D), as a positive amount"
+      }
+    },
+    "params": {
+      "f6781_short_term_rate": {
+        "authority": [
+          "f6781-2024",
+          "f6781-2025",
+          "f6781-2026"
+        ],
+        "by_year": {
+          "2024": 0.4,
+          "2025": 0.4,
+          "2026": 0.4
+        }
+      },
+      "f6781_long_term_rate": {
+        "authority": [
+          "f6781-2024",
+          "f6781-2025",
+          "f6781-2026"
+        ],
+        "by_year": {
+          "2024": 0.6,
+          "2025": 0.6,
+          "2026": 0.6
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "f6781_line3",
+        "expr": "unsupported('Form 6781 line 1: give gains and losses as positive amounts') if f6781_line1_gains < 0 or f6781_line1_losses < 0 else f6781_line1_gains - f6781_line1_losses + f6781_k1_line1",
+        "line": "Form 6781 lines 1-3 (Schedule K-1 net amounts on line 1)",
+        "authority": [
+          "f6781-2024",
+          "f6781-2025",
+          "f6781-2026"
+        ]
+      },
+      {
+        "name": "f6781_line5",
+        "expr": "f6781_line3 + f6781_line4",
+        "line": "Form 6781 line 5",
+        "authority": [
+          "f6781-2024",
+          "f6781-2025",
+          "f6781-2026"
+        ]
+      },
+      {
+        "name": "f6781_line7",
+        "expr": "unsupported('Form 6781 line 6: the carryback is a positive amount, at most the net section 1256 contracts loss on line 5') if f6781_line6 < 0 or f6781_line6 > max(0, -f6781_line5) else f6781_line5 + f6781_line6",
+        "line": "Form 6781 lines 6-7",
+        "authority": [
+          "f6781-2024",
+          "f6781-2025",
+          "f6781-2026"
+        ]
+      },
+      {
+        "name": "form_6781_line8",
+        "expr": "f6781_line7 * f6781_short_term_rate",
+        "line": "Form 6781 line 8, to Schedule D line 4",
+        "authority": [
+          "f6781-2024",
+          "f6781-2025",
+          "f6781-2026"
+        ]
+      },
+      {
+        "name": "form_6781_line9",
+        "expr": "f6781_line7 * f6781_long_term_rate",
+        "line": "Form 6781 line 9, to Schedule D line 11",
+        "authority": [
+          "f6781-2024",
+          "f6781-2025",
+          "f6781-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "form_6781_line8",
+      "form_6781_line9"
+    ]
+  }
+]

@@ -149,6 +149,29 @@
       ]
     },
     {
+      "id": "fed.ind.form_6781",
+      "title": "Section 1256 contracts marked to market (Form 6781 Part I): 40% short-term and 60% long-term gain or loss",
+      "years": [
+        2024,
+        2026
+      ],
+      "trigger": [
+        "f6781_line1_gains > 0",
+        "f6781_line1_losses > 0",
+        "f6781_k1_line1 != 0"
+      ],
+      "targets": [
+        "form_6781_line8",
+        "form_6781_line9"
+      ],
+      "keywords": [
+        "section 1256",
+        "form 6781",
+        "futures",
+        "60/40"
+      ]
+    },
+    {
       "id": "fed.ind.schedule_d",
       "title": "Capital gains and losses: Schedule D lines 7, 15, 16 and 21 to Form 1040 line 7",
       "trigger": [
@@ -159,7 +182,10 @@
         "schedule_d_line11 != 0",
         "schedule_d_line12 != 0",
         "capital_gain_distributions != 0",
-        "prior_year_schedule_d_line21_loss > 0"
+        "prior_year_schedule_d_line21_loss > 0",
+        "f6781_line1_gains > 0",
+        "f6781_line1_losses > 0",
+        "f6781_k1_line1 != 0"
       ],
       "targets": [
         "schedule_d_line16",
@@ -183,7 +209,9 @@
         "schedule_d_long_term_transactions < 0",
         "schedule_d_line11 < 0",
         "schedule_d_line12 < 0",
-        "prior_year_schedule_d_line21_loss > 0"
+        "prior_year_schedule_d_line21_loss > 0",
+        "f6781_line1_losses > 0",
+        "f6781_k1_line1 < 0"
       ],
       "targets": [
         "short_term_loss_carryover_next_year",

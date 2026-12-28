@@ -3534,6 +3534,28 @@
         "kind": "worked",
         "derivation": "Partner's Instructions for Schedule K-1 (Form 1065) (2025): box 7 royalties 6,000 on Schedule E line 4; box 13 code I, deductions allocable to royalties, 1,000 on Schedule E line 19, not on Form 8582 (basis 10,000 + 6,000 covers them, worksheet line 15l). Schedule E royalty income 5,000 to Schedule 1 line 5. 2025 single: AGI 120,000 + 5,000 = 125,000; taxable income 125,000 - 15,750 = 109,250; tax by the rate schedule 1,192.50 + 4,386 + 12,072.50 + 24% x 5,900 = 19,067 (no NIIT: modified AGI under 200,000)."
       }
+    },
+    {
+      "id": "form-6781-section-1256-gain-60-40-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 120000,
+        "f6781_line1_gains": 10000
+      },
+      "expect": {
+        "values": {
+          "form_6781_line8": 4000,
+          "form_6781_line9": 6000,
+          "capital_gain_line7": 10000,
+          "total_tax": 19727
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 6781 (2025): line 1 column (c) 10,000 (Form 1099-B box 11) = lines 3, 5 and 7; line 8 = 40% = 4,000 short-term (Schedule D line 4); line 9 = 60% = 6,000 long-term (Schedule D line 11). Schedule D line 16 = 10,000 to Form 1040 line 7. 2025 single: AGI 130,000; taxable income 130,000 - 15,750 = 114,250, of which 6,000 is net capital gain. Qualified Dividends and Capital Gain Tax Worksheet: tax on 108,250 by the rate schedule = 1,192.50 + 4,386 + 12,072.50 + 24% x 4,900 = 18,827; plus 15% x 6,000 = 900 (taxable income is over the 48,350 0% threshold); total 19,727, less than the regular tax on 114,250. No NIIT (modified AGI under 200,000)."
+      }
     }
   ]
 }

@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-505%2F505-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-506%2F506-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -33,10 +33,10 @@ can't do something, it says so. It does not guess.
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
 | California Tax Table values reproduced exactly | **6,006 / 6,006** (1,001 rows × 3 columns × 2024, 2025) |
-| Benchmark cases (expected values from outside the engine) | **505 / 505**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **1,000 / 1,000**, 0 unverified |
-| Official source snapshots, hash-checked | **564** |
-| Tests | **1,833** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Benchmark cases (expected values from outside the engine) | **506 / 506**, false certification **0.0** |
+| Authority excerpts verified against stored sources | **1,003 / 1,003**, 0 unverified |
+| Official source snapshots, hash-checked | **567** |
+| Tests | **1,842** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -106,7 +106,8 @@ with year-keyed parameters. A return cites only the authorities in effect for it
 All three years include:
 * **Income and AGI:** wages, interest, dividends, and capital gains and losses. Schedule D is computed from its
   lines or from a list of sales (Form 8949 with the Pub. 550 holding period and each year's check boxes), with the
-  §1211(b) loss limit, the capital loss carryover into the year, and the carryover to next year.
+  §1211(b) loss limit, the capital loss carryover into the year, and the carryover to next year. Section 1256
+  contracts (futures, nonequity options) go through Form 6781 Part I: 40% short-term, 60% long-term.
 * **Self-employment tax:** Schedule SE, with each year's Social Security wage base.
 * **QBI deduction:** Form 8995, and Form 8995-A above the threshold for one trade or business (the W-2 wage and
   UBIA limit, the phased-in reduction, and the Schedule A applicable percentage for a specified service business),

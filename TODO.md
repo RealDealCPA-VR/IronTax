@@ -660,7 +660,12 @@ Global acceptance rules (apply to every task):
   Schedule E line 19 against the box 7 / box 6 royalties, outside Form 8582 (K-1 instructions, code I), and out of
   net investment income with them. Also fixed: an S corporation Form 6198 with box 16 code F was not refused; it is
   now, with every Form 7203 deduction line. Still open: partnership 11, 12, 13 codes J-ZZ, 15-17, 20 other than A,
-  B and Z; S corporation 10, 11, 12 codes J-ZZ, 13-15, 16E, 17 other than A, B and V; Form 1116 from Schedule K-3.)
+  B and Z; S corporation 10, 11, 12 codes J-ZZ, 13-15, 16E, 17 other than A, B and V; Form 1116 from Schedule K-3.
+  Part 28 done 2026-12-28 (for box 11 code C): Form 6781 Part I, section 1256 contracts marked to market (2024-2026,
+  from the stored forms and their instructions; new rule fed.ind.form_6781): line 1 gains and losses (and Schedule
+  K-1 amounts), line 4 Form 1099-B adjustments, the box D carryback on line 6 as stated (checked against the line 5
+  loss), line 8 (40%) to Schedule D line 4 and line 9 (60%) to line 11 (fed.ind.schedule_d 1.3.0). Part II
+  (straddles), Part III and the mixed straddle elections stay on the stated Schedule D lines.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -1608,6 +1613,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Form 6781, 13.16 part 28):** section 1256 contracts, 40% short-term and 60% long-term on Schedule D.
+  Gate: 1,842 tests pass; bench 506/506 (99 source-proven, 407 hand-worked); 190 rules, 1,003 authorities, 567 snapshots.
 - **2026-12-28 (Schedule K royalty deductions, 13.19 part 15):** entity royalty deductions to each owner's K-1.
   Gate: 1,833 tests pass; bench 505/505 (99 source-proven, 406 hand-worked); 189 rules, 1,000 authorities, 564 snapshots.
 - **2026-12-28 (K-1 royalty deductions, 13.16 part 27):** code I to Schedule E line 19; S corporation Form 6198 fix.

@@ -6732,5 +6732,35 @@
       "Include investment income reported to you on"
     ],
     "notes": "The instruction pages print two columns that the text extraction interleaves, so some sentences are quoted as consecutive fragments."
+  },
+  {
+    "id": "f6781-2025",
+    "citation": "Form 6781 (2025) and its instructions",
+    "title": "Gains and losses from section 1256 contracts and straddles (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f6781-2025",
+    "locator": "Part I, lines 1-9; instructions for box D and lines 1, 4, 5, 8 and 9",
+    "verification": "verified",
+    "excerpts": [
+      "Add the amounts on line 1 in columns (b) and (c)",
+      "3 Net gain or (loss). Combine line 2, columns (b) and (c)",
+      "4 Form 1099-B adjustments. See instructions and attach statement",
+      "5 Combine lines 3 and 4",
+      "If you have a net section 1256 contracts loss and checked box D above, enter the amount of loss to be carried back.",
+      "7 Combine lines 5 and 6",
+      "8 Short-term capital gain or (loss). Multiply line 7 by 40% (0.40). Enter here and include on line 4 of Schedule D",
+      "9 Long-term capital gain or (loss). Multiply line 7 by 60% (0.60). Enter here and include on line 11 of Schedule D",
+      "Include on line 1 all capital gains and",
+      "losses from section 1256 contracts open",
+      "at the end of your tax year or closed out",
+      "the amount from box 11 of each form.",
+      "treated as 60% long term and",
+      "40% short term, regardless of how long",
+      "Partnerships enter the amount from line",
+      "5 on Form 1065, Schedule K, line 11."
+    ],
+    "notes": "The instruction pages print columns that the text extraction interleaves, so some sentences are quoted as consecutive fragments."
   }
 ]
