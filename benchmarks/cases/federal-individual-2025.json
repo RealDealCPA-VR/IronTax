@@ -3615,6 +3615,33 @@
         "kind": "worked",
         "derivation": "Partner's Instructions for Schedule K-1 (Form 1065) (2025), box 11 code E: the cancellation of debt, 5,000, is included in gross income on Schedule 1 line 8c (no section 108 exclusion); the debt was not allocable to passive activities, so it is not passive income (Instructions for Form 8582). 2025 single: AGI 120,000 + 5,000 = 125,000; taxable income 125,000 - 15,750 = 109,250; tax by the rate schedule 1,192.50 + 4,386 + 12,072.50 + 24% x 5,900 = 19,067 (no NIIT: modified AGI under 200,000)."
       }
+    },
+    {
+      "id": "s-corporation-k1-gilti-and-subpart-f-inclusions-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 120000
+      },
+      "s_corporation_k1s": [
+        {
+          "corporation": "S",
+          "beginning_stock_basis": 10000,
+          "box10e": 3000,
+          "box10f": 2000
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 125000,
+          "total_tax": 19067
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Shareholder's Instructions for Schedule K-1 (Form 1120-S) (2025), box 10 code E: the 3,000 GILTI amount (the corporation elected entity treatment under Proposed Regulations section 1.958-1(e)(2)) goes on Schedule 1 line 8o; code F: the 2,000 subpart F inclusion is reported on Form 1040 (Schedule 1 line 8n, section 951(a) inclusion). 2025 single: AGI 120,000 + 5,000 = 125,000; taxable income 125,000 - 15,750 = 109,250; tax by the rate schedule 1,192.50 + 4,386 + 12,072.50 + 24% x 5,900 = 19,067 (no NIIT: modified AGI under 200,000)."
+      }
     }
   ]
 }

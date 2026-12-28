@@ -300,7 +300,8 @@ FACTS = ("k1_nonpassive_income", "k1_royalties", "k1_business_losses", "k1_se_ea
          "f8582_line2a", "f8582_line2b", "f8582_line2c", "charity_cash_50pct_org", "charity_other_non_50pct_org",
          "charity_noncash_50pct_org", "charity_cg_property_50pct_org_fmv", "charity_cg_property_non_50pct_org",
          "charity_qcc_farmer_100pct", "charity_qcc_other", "f4952_line1",
-         "f4952_k1_line4a", "f4952_k1_line5", "f6781_k1_line1", "other_income")
+         "f4952_k1_line4a", "f4952_k1_line5", "f6781_k1_line1", "other_income", "section_951a_inclusion",
+         "section_951_inclusion")
 
 
 def new_totals() -> dict:

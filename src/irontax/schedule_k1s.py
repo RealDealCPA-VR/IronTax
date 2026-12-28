@@ -22,6 +22,9 @@ A case's ``s_corporation_k1s`` is a list, one entry per K-1:
                              expenses) and D (distributions)
     box10c                   box 10 code C, the net gain or (loss) from section 1256 contracts: a gain on Form 7203
                              line 3i, a loss on line 40 (suspended as other_loss); then Form 6781 line 1
+    box10e, box10f           box 10 codes E and F, the section 951A(a) inclusion (GILTI; net CFC tested income from
+                             2026) and the subpart F inclusion (section 951(a)(1)(A)): Form 7203 line 3i, then
+                             Schedule 1 lines 8o and 8n, added to any amount figured from the case's cfcs
     box16f                   box 16 code F, foreign taxes paid or accrued: Form 7203 line 46 (suspended as
                              foreign_taxes); the credit comes from Schedule K-3 (asked: foreign_taxes_from_k3_given,
                              as for partnership box 21)
@@ -73,7 +76,7 @@ at_risk may add part_iii (Form 6198 Part III, as for partnerships). As for partn
 is refused by name.
 
 Not computed and refused by name: the Regulations section 1.1367-1(g) election, a basis limit that reduces
-contributions under more than one box 12 code, and boxes 10 (other than code C), 11, 12 (other than codes A-I), 13-15, 17 (other than codes
+contributions under more than one box 12 code, and boxes 10 (other than codes C, E and F), 11, 12 (other than codes A-I), 13-15, 17 (other than codes
 A, B and V) and 16 code E.
 """
 from __future__ import annotations
@@ -83,7 +86,7 @@ from decimal import Decimal
 from .schedule_k1 import MONEY as K1065_MONEY, _cents, _d, _flag, new_totals, part_iii, place
 
 TODO = "TODO 13.16"
-MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8a", "box8b", "box8c", "box9", "box10c",
+MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8a", "box8b", "box8c", "box9", "box10c", "box10e", "box10f",
          "box12a", "box12b", "box12c", "box12d", "box12e", "box12f", "box12g", "box12h", "box12i", "box17a", "box17b",
          "box16a", "box16b", "box16c", "box16d", "box16f", "beginning_stock_basis", "contributions",
          "wages_from_corporation")
@@ -186,7 +189,7 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
     """Form 7203 Parts I-III for one S corporation K-1."""
     a = {k: _d(k1.get(k, 0)) for k in MONEY}
     for k in ("beginning_stock_basis", "contributions", "box4", "box5a", "box5b", "box6", "box16a", "box16b",
-              "box16c", "box16d", "wages_from_corporation", "box17a", "box17b", *DEDUCTIONS.values()):
+              "box16c", "box16d", "wages_from_corporation", "box17a", "box17b", "box10e", "box10f", *DEDUCTIONS.values()):
         if a[k] < 0:
             raise ValueError(f"{what}: {k} can't be negative")
     prior = {k: _d(v) for k, v in (k1.get("prior_suspended") or {}).items()}
@@ -202,7 +205,7 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
     line3 = {"3a": max(Decimal(0), a["box1"]), "3b": max(Decimal(0), a["box2"]), "3c": max(Decimal(0), a["box3"]),
              "3d": a["box4"], "3e": a["box5a"], "3f": a["box6"],
              "3g": max(Decimal(0), a["box7"]) + max(Decimal(0), a["box8a"]), "3h": max(Decimal(0), a["box9"]),
-             "3i": max(Decimal(0), a["box10c"]), "3k": a["box16a"] + a["box16b"]}
+             "3i": max(Decimal(0), a["box10c"]) + a["box10e"] + a["box10f"], "3k": a["box16a"] + a["box16b"]}
     line4 = sum(line3.values(), Decimal(0))
     line5 = a["beginning_stock_basis"] + a["contributions"] + line4
     line6 = a["box16d"]
@@ -335,6 +338,9 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
                     raise ValueError(f"{what}: all_at_risk is true, so at_risk and prior_at_risk can't be given")
             return None
         placed = place(t, k1, what, a, w["allowed"], w["wanted"], at_risk_rule)
+        # Box 10 codes E and F: the section 951A(a) and subpart F inclusions, Schedule 1 lines 8o and 8n.
+        t["facts"]["section_951a_inclusion"] += a7["box10e"]
+        t["facts"]["section_951_inclusion"] += a7["box10f"]
         if a7["box16d"] and _flag(k1, "officer_services", what) and a7["wages_from_corporation"] < a7["box16d"]:
             flags.append({"level": "review", "kind": "reasonable compensation",
                           "action": f"{name}: you received {a7['box16d']} of distributions and "

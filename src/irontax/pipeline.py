@@ -291,6 +291,11 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         for name, value in cfcs["facts"].items():
             if name == "owns_cfc_or_pfic" and name in facts:
                 continue
+            if name in facts:   # S corporation K-1 box 10 codes E and F, added to the CFCs' amounts
+                facts[name] = Fact(value + Decimal(str(facts[name].value)), "computed",
+                                   f"Forms 5471 and 8992 for {len(cfcs['rows'])} CFCs plus {facts[name].value} from "
+                                   f"Schedule K-1 (Form 1120-S)")
+                continue
             facts[name] = Fact(value, "computed", f"Forms 5471 and 8992 for {len(cfcs['rows'])} CFCs")
     _nol_first_pass(year, kb, facts)
     stages.append({"stage": "facts", "detail": f"{len(facts)} facts ({len(model_facts)} model-proposed)"
@@ -655,7 +660,8 @@ _K1_ADDED = ("taxable_interest", "tax_exempt_interest", "ordinary_dividends", "q
              "eic_ws1_royalty_rental_income", "charity_cash_50pct_org", "charity_other_non_50pct_org",
              "charity_noncash_50pct_org", "charity_cg_property_50pct_org_fmv", "charity_cg_property_non_50pct_org",
              "charity_qcc_farmer_100pct", "charity_qcc_other", "f4952_line1",
-             "f4952_k1_line4a", "f4952_k1_line5", "f6781_k1_line1", "other_income")
+             "f4952_k1_line4a", "f4952_k1_line5", "f6781_k1_line1", "other_income", "section_951a_inclusion",
+             "section_951_inclusion")
 _K1_COMPUTED = ("k1_nonpassive_income", "k1_royalties", "k1_business_losses", "k1_se_earnings", "k1_qbi",
                 "f8960_line4_k1", "f8582_line1a", "f8582_line1b", "f8582_line1c", "f8582_line2a", "f8582_line2b",
                 "f8582_line2c")
@@ -688,6 +694,13 @@ def _prepare_k1s(case: dict, year: int, facts: dict, conflicts: list, s_corps: d
     for name in _K1_COMPUTED:
         if found[name]:
             _computed(facts, conflicts, name, found[name], ref, "partnership-k1s-and-return-lines")
+    if found["section_951a_inclusion"] or found["section_951_inclusion"]:
+        # S corporation box 10 codes E and F: CFC stock held through the corporation (Form 8960 line 6).
+        if "owns_cfc_or_pfic" not in facts:
+            facts["owns_cfc_or_pfic"] = Fact(True, "computed", f"{ref}: section 951 or 951A(a) inclusions")
+        elif facts["owns_cfc_or_pfic"].value is False:
+            raise ValueError("owns_cfc_or_pfic is false but an S corporation K-1 reports section 951 or 951A(a) "
+                             "inclusions (box 10 codes E and F)")
     if found["eic_ws1_royalty_rental_income"] or prepared["passive"]:
         if "eic_worksheet1_items" not in facts:
             facts["eic_worksheet1_items"] = Fact(True, "computed", f"{ref}: royalties or passive activities")

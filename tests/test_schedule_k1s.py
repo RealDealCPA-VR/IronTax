@@ -314,3 +314,27 @@ def test_box_10_code_c_section_1256_contracts_on_form_7203():
     # A gain on line 3i.
     r = schedule_k1s.prepare([k1(beginning_stock_basis=1000, box10c=500)], 2025)
     assert (r["rows"][0]["form_7203"]["line3"]["3i"], r["totals"]["facts"]["f6781_k1_line1"]) == (500, 500)
+
+
+def test_box_10_codes_e_and_f_section_951a_and_subpart_f_inclusions(kb):
+    # Form 7203 line 3i: 3,000 + 2,000; ending stock basis 1,000 + 5,000 = 6,000.
+    r = schedule_k1s.prepare([k1(beginning_stock_basis=1000, box10e=3000, box10f=2000)], 2025)
+    f = r["totals"]["facts"]
+    assert (r["rows"][0]["form_7203"]["line3"]["3i"], r["rows"][0]["form_7203"]["line15"],
+            f["section_951a_inclusion"], f["section_951_inclusion"]) == (5000, 6000, 3000, 2000)
+    with pytest.raises(ValueError, match="box10e can't be negative"):
+        schedule_k1s.prepare([k1(beginning_stock_basis=1000, box10e=-1)], 2025)
+    # On the return: Schedule 1 lines 8o and 8n; AGI 100,000 + 5,000. With a CFC of the shareholder's own, added
+    # to its subpart F amount: 100,000 + 5,000 + 1,000.
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000},
+            "s_corporation_k1s": [k1(beginning_stock_basis=1000, box10e=3000, box10f=2000)]}
+    assert values(resolve(case, kb))["agi"] == 105000
+    case["cfcs"] = [{"name": "Alpha Ltd", "subpart_f": 1000}]
+    assert values(resolve(case, kb))["agi"] == 106000
+    # CFC stock held through the corporation: Form 8960 line 6 (Regulations section 1.1411-10) is not assumed away.
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 300000, "ordinary_dividends": 10000},
+            "s_corporation_k1s": [k1(beginning_stock_basis=1000, box10f=2000)]}
+    assert "1.1411-10" in str(resolve(case, kb).calculation["abstained"])
+    case["facts"]["owns_cfc_or_pfic"] = False
+    with pytest.raises(ValueError, match="owns_cfc_or_pfic is false"):
+        resolve(case, kb)

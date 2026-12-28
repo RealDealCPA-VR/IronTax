@@ -2774,7 +2774,9 @@
       "Code F. Foreign taxes paid or accrued. Report this amount",
       "Do not use this amount to complete your Form 1116. See Schedule K-3 to complete your Form 1116.",
       "Report deductions allocable to royalties on Schedule E (Form 1040), line 19.",
-      "Code C. Section 1256 contracts and straddles. The corporation will report any net gain or loss from section 1256 contracts"
+      "Code C. Section 1256 contracts and straddles. The corporation will report any net gain or loss from section 1256 contracts",
+      "Report this amount on Schedule 1 (Form 1040), Additional Income and Adjustments to Income, line 8o",
+      "Code F. Inclusions of subpart F income. The corporation will provide your share of its section 951(a)(1)"
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."

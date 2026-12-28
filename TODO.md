@@ -692,7 +692,14 @@ Global acceptance rules (apply to every task):
   allocable to passive activities (Instructions for Form 8582): asked cod_debt_allocable_to_passive and
   cod_excluded_under_section_108; true is refused by name (passive COD income; Form 982). Still open: partnership 11
   (other than codes C and E), 12, 13 codes J-ZZ, 15-17, 20 other than A, B and Z; S corporation 10 (other than code
-  C), 11, 12 codes J-ZZ, 13-15, 16E, 17 other than A, B and V; Form 1116 from Schedule K-3.)
+  C), 11, 12 codes J-ZZ, 13-15, 16E, 17 other than A, B and V; Form 1116 from Schedule K-3.
+  Part 31 done 2026-12-28: S corporation box 10 codes E and F, the section 951A(a) inclusion (GILTI; net CFC tested
+  income from 2026, when the corporation elected entity treatment) and the subpart F inclusion: Form 7203 line 3i,
+  then Schedule 1 lines 8o and 8n (Shareholder's Instructions, codes E and F), added to any amounts figured from the
+  case's cfcs. The CFC stock held through the corporation sets owns_cfc_or_pfic, so Form 8960 line 6 is raised, not
+  assumed away. Still open: partnership 11 (other than codes C and E), 12, 13 codes J-ZZ, 15-17, 20 other than A, B
+  and Z; S corporation 10 (other than codes C, E and F), 11, 12 codes J-ZZ, 13-15, 16E, 17 other than A, B and V;
+  Form 1116 from Schedule K-3.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -1648,6 +1655,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (S corporation GILTI and subpart F inclusions, 13.16 part 31):** box 10 codes E and F to lines 8o and 8n.
+  Gate: 1,848 tests pass; bench 512/512 (99 source-proven, 413 hand-worked); 190 rules, 1,003 authorities, 583 snapshots.
 - **2026-12-28 (15 more final 2026 releases, 12.19 part 2):** drafts replaced; Form 5329 line 61 capped by the account value.
   Gate: 1,847 tests pass; bench 511/511 (99 source-proven, 412 hand-worked); 190 rules, 1,003 authorities, 583 snapshots.
 - **2026-12-28 (final 2026 Schedule 8812 instructions, 12.19 part 1):** the four 8812 records leave the draft.
