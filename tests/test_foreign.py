@@ -233,3 +233,59 @@ def test_us_loss_is_allocated_by_foreign_income():
     assert (value(wp, "ftc_passive_line16"), value(wp, "ftc_general_line16")) == (-2000, -8000)
     assert (value(wp, "ftc_passive_line17"), value(wp, "ftc_general_line17")) == (4850, 19400)
     assert (value(wp, "ftc_passive_odl_new"), value(wp, "ftc_general_odl_new")) == (2000, 8000)
+
+
+# WAGES (2025, single): general line 15 = 20,000 - 0.2 x 15,750 = 16,850; line 18 = 100,000 - 15,750 = 84,250.
+@pytest.mark.parametrize("pct, recapture", [(None, 8425), (1, 12000)])
+def test_overall_foreign_loss_recapture(pct, recapture):
+    # Adjustment 4: the maximum potential recapture is the lesser of 16,850 or the 12,000 balance; the recapture is
+    # the lesser of that or 50% of foreign taxable income (8,425), or all 12,000 when the taxpayer elects 100%.
+    extra = {} if pct is None else {"ftc_ofl_recapture_pct": pct}
+    wp = run(**WAGES, ftc_general_ofl_balance=12000, **extra)
+    assert value(wp, "ftc_general_line16") == -recapture
+    assert value(wp, "ftc_general_line17") == 16850 - recapture
+    assert value(wp, "ftc_general_ofl_balance_next") == 12000 - recapture
+
+
+def test_overall_foreign_loss_balance_rolls_forward():
+    from irontax import carryforward
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", **WAGES, "ftc_general_ofl_balance": 12000}}
+    assert carryforward.roll_forward(case, KB)["next_year"]["facts"]["ftc_general_ofl_balance"] == 3575
+
+
+SLL = {**WAGES, "ftc_passive_income": 5000, "ftc_passive_gross_foreign": 5000, "ftc_passive_taxes": 500,
+       "ftc_gross_income_all": 105000}
+
+
+@pytest.mark.parametrize("balance", [2000, 6000])
+def test_separate_limitation_loss_recapture(balance):
+    # Adjustment 5: passive income, up to the passive account's balance, is recharacterized as general income.
+    wp = run(**SLL, ftc_passive_sll_balance=balance)
+    p15 = value(wp, "ftc_passive_line7")
+    moved = min(balance, p15)
+    assert (value(wp, "ftc_passive_line16"), value(wp, "ftc_general_line16")) == (-moved, moved)
+    assert value(wp, "ftc_passive_line17") == p15 - moved
+    assert value(wp, "ftc_passive_sll_balance_next") == balance - moved
+
+
+@pytest.mark.parametrize("balance, recapture", [(30000, 30000), (40000, 33700)])
+def test_overall_domestic_loss_recapture(balance, recapture):
+    # Adjustment 6: U.S. source taxable income is 84,250 - 16,850 = 67,400; up to 50% of it (33,700), and no more than
+    # the balance, is treated as general category foreign income.
+    wp = run(**WAGES, ftc_general_odl_balance=balance)
+    assert value(wp, "ftc_general_line16") == recapture
+    assert value(wp, "ftc_general_line17") == 16850 + recapture
+    assert value(wp, "ftc_general_odl_balance_next") == balance - recapture
+
+
+@pytest.mark.parametrize("facts, step, words", [
+    ({"ftc_general_ofl_balance": 1000, "ftc_ofl_recapture_pct": 0.4}, "ftc_ofl_recapture", "50% or more"),
+    ({"ftc_ofl_disposition": True}, "ftc_ofl_recapture", "section 904(f)(3)"),
+    ({"ftc_general_odl_balance": 1000, "ftc_odl_election_100": True}, "ftc_odl_recapture", "section 904(g)(5)"),
+    ({"ftc_passive_income": 3000, "ftc_passive_gross_foreign": 3000, "ftc_gross_income_all": 103000, "ftc_passive_losses": 10000,
+      "ftc_general_sll_balance": 500}, "ftc_general_sll_recap", "netted"),
+])
+def test_loss_account_refusals(facts, step, words):
+    wp = run(**{**WAGES, **facts})
+    assert "ftc_credit" in wp.calculation["abstained"]
+    assert words in str(wp.calculation["abstained"]["ftc_credit"])

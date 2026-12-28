@@ -813,6 +813,15 @@ Global acceptance rules (apply to every task):
   (fed.ind.form_1116 1.5.0). The separate limitation loss, overall foreign loss and overall domestic loss amounts
   created are outputs for next year's accounts. Recapturing prior-year accounts (adjustments 4-6, with the section
   904(f)(3) dispositions) is now named by guard fed.ind.guard.foreign_tax_other (1.3.0); before, it went unreported.
+  Part 5 done 2026-12-28: Form 1116 line 16 adjustments 4-6 for passive and general (fed.ind.form_1116 1.6.0).
+  Overall foreign loss accounts (ftc_*_ofl_balance) are recaptured by each account's maximum potential recapture,
+  together at most 50% of foreign taxable income (or the elected share, ftc_ofl_recapture_pct). Separate limitation
+  loss accounts (ftc_*_sll_balance) move the loss category's income, up to the balance, to the other category.
+  Overall domestic loss accounts (ftc_*_odl_balance) treat up to 50% of U.S. source taxable income as foreign, shared
+  by the balances. Every account's year-end balance is an output and rolls into next year's facts (carryforward). Refused
+  by name: a section 904(f)(3) disposition, netting offsetting separate limitation loss accounts, the section
+  904(g)(5) election, and an overall domestic loss recapture in a year with a new overall foreign loss. The guard no
+  longer covers prior-year accounts.
 - [x] 13.26 What 13.14 refuses or takes as stated: Form 2290 Table II (logging vehicles first used after July), used
   vehicles bought from a private seller (prorated tax), the line 3 additional tax and line 5 credits (stated); Form
   720 abstracts other than the common ones (their tax is stated), the fishing rod $10 cap (IRS No. 110), air
@@ -1408,6 +1417,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Form 1116 loss account recapture, 13.25 part 5):** overall foreign, separate limitation and overall domestic loss accounts.
+  Gate: 1,723 tests pass; bench 476/476 (99 source-proven, 377 hand-worked); 186 rules, 974 authorities, 553 snapshots.
 - **2026-12-28 (Form 1116 line 16 loss allocation, 13.25 part 4):** foreign losses between categories and a U.S. loss across them.
   Gate: 1,712 tests pass; bench 475/475 (99 source-proven, 376 hand-worked); 186 rules, 974 authorities, 553 snapshots.
 - **2026-12-28 (Form 1116 high-tax kickout, 13.25 part 3):** one high-taxed passive group moves to the general category.
