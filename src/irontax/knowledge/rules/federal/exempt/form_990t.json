@@ -108,7 +108,7 @@
   },
   {
     "id": "fed.eo.form_990t",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Exempt organization business income tax (Form 990-T Parts I-III)",
@@ -140,7 +140,7 @@
       "Form 990-T Part II lines 1-7",
       "Form 990-T Part III lines 1e-10"
     ],
-    "notes": "Part I line 1 is the sum of the positive Schedule A line 18 amounts (from the case's `unrelated_trades`, or stated). The charitable deduction is limited to 10% of UBTI for a corporation and to the 50%/30% limits for a trust, both figured on line 3; with an NOL carryover the limit applies to line 1 less the line 6 pre-2018 NOL deduction (post-2017 NOLs are already off line 1, trade by trade, and total UBTI is the trades' UBTI less the charitable deduction and the pre-2018 NOLs, Regulations section 1.512(a)-6(g)(1); IRC 170(b)(2)(D) and the 990-T instructions), it is refused for a 2026 corporation (the 2026 draft instructions state the 10% limit, while the 2026 Form 1120 instructions add a 1% floor: refused until the final 990-T instructions) and for a 2024 trust (the 2024 Instructions for Form 990-T could not be read as text) and for a trust that claims the increased limit for cash contributions under section 170(b)(1)(G). Pre-2018 NOLs (line 6) alongside post-2017 carryovers are figured from the case's unrelated_trades (allocated among the trades first, Regulations section 1.512(a)-6(h)(2)) and refused when the totals are stated. A corporation pays 21% of line 11; a trust uses the Tax Rate Schedule for Trusts, or Schedule D (Form 1041) Part V when it has net capital gain or qualified dividends in Part I (line 21 is Part I line 11; the Schedule D Tax Worksheet, for 28% rate or unrecaptured section 1250 gain, is refused). The proxy tax is 21% of the dues not included in the notices (section 6033(e)(2)(A), at the section 11(b) rate), or stated as figured. Other taxes, credits, other amounts due, payments and the penalty are stated totals.",
+    "notes": "Part I line 1 is the sum of the positive Schedule A line 18 amounts (from the case's `unrelated_trades`, or stated). The charitable deduction is limited to 10% of UBTI for a corporation and to the 50%/30% limits for a trust, both figured on line 3; with an NOL carryover the limit applies to line 1 less the line 6 pre-2018 NOL deduction (post-2017 NOLs are already off line 1, trade by trade, and total UBTI is the trades' UBTI less the charitable deduction and the pre-2018 NOLs, Regulations section 1.512(a)-6(g)(1); IRC 170(b)(2)(D) and the 990-T instructions), it is refused for a 2026 corporation (the 2026 draft instructions state the 10% limit, while the 2026 Form 1120 instructions add a 1% floor: refused until the final 990-T instructions) and for a trust that claims the increased limit for cash contributions under section 170(b)(1)(G). Pre-2018 NOLs (line 6) alongside post-2017 carryovers are figured from the case's unrelated_trades (allocated among the trades first, Regulations section 1.512(a)-6(h)(2)) and refused when the totals are stated. A corporation pays 21% of line 11; a trust uses the Tax Rate Schedule for Trusts, or Schedule D (Form 1041) Part V when it has net capital gain or qualified dividends in Part I (line 21 is Part I line 11; the Schedule D Tax Worksheet, for 28% rate or unrecaptured section 1250 gain, is refused). The proxy tax is 21% of the dues not included in the notices (section 6033(e)(2)(A), at the section 11(b) rate), or stated as figured. Other taxes, credits, other amounts due, payments and the penalty are stated totals.",
     "params": {
       "trust_rate_schedule": {
         "authority": [
@@ -236,26 +236,15 @@
       },
       "trust_cash_170bg_figured": {
         "authority": [
+          "irc-170-b-1-g-2024",
           "irc-170-b-1-g-2025",
           "p598",
           "i990t-2026"
         ],
         "by_year": {
-          "2024": 0,
+          "2024": 1,
           "2025": 1,
           "2026": 0
-        }
-      },
-      "trust_limit_figured": {
-        "authority": [
-          "p598",
-          "i990t-2025",
-          "i990t-2026"
-        ],
-        "by_year": {
-          "2024": 0,
-          "2025": 1,
-          "2026": 1
         }
       },
       "filing_threshold": {
@@ -493,6 +482,8 @@
         "expr": "min(eo_trust_cash_170bg_amount, round_cents(max(0, eo_line1 - eo_line6) * 0.60))",
         "line": "Line 4, a trust's cash contributions under section 170(b)(1)(G)(i): at most 60% of UBTI figured without the deduction",
         "authority": [
+          "irc-170-b-1-g-2024",
+          "p598-2024-trust-limit",
           "irc-170-b-1-g-2025",
           "p598",
           "i990t-2026"
@@ -503,6 +494,8 @@
         "expr": "min(eo_contributions - eo_trust_cash_170bg_amount, max(0, round_cents(max(0, eo_line1 - eo_line6) * 0.50) - eo_trust_g_allowed))",
         "line": "Line 4, a trust's other contributions to section 170(b)(1)(A) organizations: the 50% limit reduced by the cash allowed (section 170(b)(1)(G)(iii))",
         "authority": [
+          "irc-170-b-1-g-2024",
+          "p598-2024-trust-limit",
           "irc-170-b-1-g-2025",
           "i990t-2025",
           "p598",
@@ -514,6 +507,8 @@
         "expr": "min(eo_contributions_other, round_cents(max(0, eo_line1 - eo_line6) * 0.30), max(0, round_cents(max(0, eo_line1 - eo_line6) * 0.50) - eo_trust_a_allowed - eo_trust_g_allowed))",
         "line": "Line 4, a trust's contributions to other organizations: the smaller of 30% of UBTI or 50% less the contributions allowed under section 170(b)(1)(A) and (G)",
         "authority": [
+          "irc-170-b-1-g-2024",
+          "p598-2024-trust-limit",
           "irc-170-b-1-g-2025",
           "i990t-2025",
           "p598",
@@ -522,10 +517,12 @@
       },
       {
         "name": "eo_line4",
-        "expr": "0 if eo_contributions + eo_contributions_other == 0 else ((unsupported('the 2026 corporate charitable limit is refused until the final 2026 Instructions for Form 990-T: the draft states the 10% limit, while the 2026 Form 1120 instructions add a 1% floor (TODO 12.19)') if corp_limit_figured == 0 else min(eo_contributions + eo_contributions_other, round_cents(max(0, eo_line1 - eo_line6) * 0.10))) if eo_org_type == 'corporation' else (unsupported('the 2024 trust charitable limit is not figured: the 2024 Instructions for Form 990-T could not be read as text (TODO 13.24)') if trust_limit_figured == 0 else (unsupported('the increased limit for cash contributions of a trust under section 170(b)(1)(G) is figured for 2025 only: from 2026 it follows the Public Law 119-21 amendments, which are not figured (TODO 13.24)') if trust_cash_170bg_figured == 0 else unsupported('eo_trust_cash_170bg_amount is the cash part of eo_contributions, so it cannot be more than eo_contributions') if eo_trust_cash_170bg_amount > eo_contributions else eo_trust_g_allowed + eo_trust_a_allowed + eo_trust_b_allowed) if eo_trust_cash_170bg else min(eo_contributions, round_cents(max(0, eo_line1 - eo_line6) * 0.50)) + min(eo_contributions_other, round_cents(max(0, eo_line1 - eo_line6) * 0.30), max(0, round_cents(max(0, eo_line1 - eo_line6) * 0.50) - min(eo_contributions, round_cents(max(0, eo_line1 - eo_line6) * 0.50))))))",
+        "expr": "0 if eo_contributions + eo_contributions_other == 0 else ((unsupported('the 2026 corporate charitable limit is refused until the final 2026 Instructions for Form 990-T: the draft states the 10% limit, while the 2026 Form 1120 instructions add a 1% floor (TODO 12.19)') if corp_limit_figured == 0 else min(eo_contributions + eo_contributions_other, round_cents(max(0, eo_line1 - eo_line6) * 0.10))) if eo_org_type == 'corporation' else ((unsupported('the increased limit for cash contributions of a trust under section 170(b)(1)(G) is figured for 2024 and 2025 only: from 2026 it follows the Public Law 119-21 amendments, which are not figured (TODO 13.24)') if trust_cash_170bg_figured == 0 else unsupported('eo_trust_cash_170bg_amount is the cash part of eo_contributions, so it cannot be more than eo_contributions') if eo_trust_cash_170bg_amount > eo_contributions else eo_trust_g_allowed + eo_trust_a_allowed + eo_trust_b_allowed) if eo_trust_cash_170bg else min(eo_contributions, round_cents(max(0, eo_line1 - eo_line6) * 0.50)) + min(eo_contributions_other, round_cents(max(0, eo_line1 - eo_line6) * 0.30), max(0, round_cents(max(0, eo_line1 - eo_line6) * 0.50) - min(eo_contributions, round_cents(max(0, eo_line1 - eo_line6) * 0.50))))))",
         "line": "Form 990-T Part I line 4 (corporations 10% of UBTI; trusts 50% and 30%) (the limit applies to UBTI after the NOL deduction)",
         "authority": [
           "p598",
+          "p598-2024-trust-limit",
+          "irc-170-b-1-ab-2024",
           "i990t-2025",
           "i990t-2026",
           "f990t-2024",

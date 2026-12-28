@@ -760,6 +760,12 @@ Global acceptance rules (apply to every task):
   asked only then. 2026 is refused by name. Still open: a 2024 trust's limit, the 2026 corporate limit, the 2026
   section 170(b)(1)(G) limit, the 2026 worksheet, a trust's section 199A deduction, Schedule A Parts III-X and the
   guarded organizations.
+  Part 6 done 2026-12-28: a 2024 trust's contribution limit, figured as for 2025. The 2024 Instructions for Form
+  990-T have no readable text, so it rests on Pub. 598 (Rev. March 2021, still current in 2024: an exempt trust gets
+  an individual's limits, measured against UBTI without the deduction) and IRC 170(b)(1)(A), (B) and (G) (2023
+  text), with the section 170(b)(1)(G) cash limit for 2024 too (fed.eo.form_990t 1.6.0). Still open: the 2026
+  corporate limit, the 2026 section 170(b)(1)(G) limit, the 2026 worksheet, a trust's section 199A deduction,
+  Schedule A Parts III-X and the guarded organizations.
 - [ ] 13.25 What 13.13 refuses or guards: foreign source losses on Form 1116 (separate limitation loss allocation and
   the overall foreign loss recapture), foreign qualified dividends and capital gains that need adjusting (the Worksheet
   for Line 18), the categories other than passive and general (section 951A, foreign branch, section 901(j), treaty
@@ -1246,6 +1252,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (A 2024 trust's Form 990-T contribution limit, 13.24 part 6):** from Pub. 598 and IRC 170(b)(1).
+  Gate: 1,606 tests pass; bench 460/460 (93 source-proven, 367 hand-worked); 171 rules, 894 authorities, 532 snapshots.
 - **2026-12-28 (Section 453A on section 1250 property, 13.30 part 6):** the 25% rate on deferred unrecaptured gain.
   Gate: 1,606 tests pass; bench 460/460 (93 source-proven, 367 hand-worked); 171 rules, 891 authorities, 532 snapshots.
 - **2026-12-28 (Form 990-T Schedule D Tax Worksheet, 13.24 part 5):** a trust's worksheet for 2024 and 2025.

@@ -572,7 +572,7 @@
       "returns": "Form 990 series, Form 990-T",
       "computed": [
         {
-          "form": "Form 990-T unrelated business income tax: each unrelated trade's UBTI with its post-2017 NOL (Schedule A), the charitable deduction (a trust's 2025 section 170(b)(1)(G) cash limit included), a trust's Schedule D (Form 1041) Part V or Schedule D Tax Worksheet (2024-2025), pre-2018 NOLs, the specific deduction, the 21% corporate rate or the trust rate schedule, total tax, payments and the filing requirement",
+          "form": "Form 990-T unrelated business income tax: each unrelated trade's UBTI with its post-2017 NOL (Schedule A), the charitable deduction (a trust's 50%/30% limits from 2024, from Pub. 598 for 2024, and its 2024-2025 section 170(b)(1)(G) cash limit), a trust's Schedule D (Form 1041) Part V or Schedule D Tax Worksheet (2024-2025), pre-2018 NOLs, the specific deduction, the 21% corporate rate or the trust rate schedule, total tax, payments and the filing requirement",
           "rules": [
             "fed.eo.schedule_a",
             "fed.eo.form_990t"
@@ -595,7 +595,7 @@
       ],
       "out_of_scope": [
         {
-          "form": "What 13.12 refuses or takes as stated: a 2024 trust's contribution limit, the 2026 corporate limit and a trust's 2026 section 170(b)(1)(G) limit, a trust's 2026 Schedule D Tax Worksheet, a trust's section 199A deduction, the Schedule A Parts III-X detail, Form 990-PF and the excise taxes on private foundations",
+          "form": "What 13.12 refuses or takes as stated: the 2026 corporate limit and a trust's 2026 section 170(b)(1)(G) limit, a trust's 2026 Schedule D Tax Worksheet, a trust's section 199A deduction, the Schedule A Parts III-X detail, Form 990-PF and the excise taxes on private foundations",
           "todo": "13.24"
         }
       ]

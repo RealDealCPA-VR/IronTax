@@ -6372,5 +6372,59 @@
       "If applicable, enter instead the smaller amount entered on the dotted line next to line 4e of Form 4952."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "p598-2024-trust-limit",
+    "citation": "Pub. 598 (Rev. March 2021), Charitable contributions deduction",
+    "title": "An exempt trust's charitable contributions deduction: the individual limits applied to UBTI (2024)",
+    "type": "publication",
+    "source_id": "irs-p598-2021-03",
+    "url": "https://www.irs.gov/pub/irs-pdf/p598.pdf",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "locator": "Chapter 4, Modifications, Charitable contributions deduction, Deduction limits",
+    "excerpts": [
+      "An exempt trust that is subject to the unrelated business income tax at trust rates is generally allowed a deduction for charitable contributions in the same amounts as allowed for individuals.",
+      "However, the limit on the deduction is determined in relation to the trust's UBTI computed without regard to the deduction, rather than in relation to adjusted gross income.",
+      "Contributions in excess of the limits just described may be carried over to the next 5 tax years."
+    ],
+    "verification": "verified",
+    "notes": "The 2024 Instructions for Form 990-T have no text layer that can be read (their body font has no Unicode map), so the 2024 trust limits rest on this publication, still the current revision (same SHA-256 as the copy at irs.gov when checked 2026-12-28), and on IRC 170(b)(1)."
+  },
+  {
+    "id": "irc-170-b-1-ab-2024",
+    "citation": "IRC §170(b)(1)(A) and (B)",
+    "title": "The 50 percent limit for contributions to section 170(b)(1)(A) organizations and the 30 percent limit for others (2024)",
+    "type": "statute",
+    "source_id": "usc-26-170-2023",
+    "url": "https://www.govinfo.gov/link/uscode/26/170?link-type=pdf&year=2023",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "locator": "26 U.S.C. §170(b)(1)(A) (last sentence) and (B)",
+    "excerpts": [
+      "shall be allowed to the extent that the aggregate of such contributions does not ex- ceed 50 percent of the taxpayer’s contribution base for the taxable year.",
+      "Any charitable contribution other than a charitable contribution to which subparagraph (A) applies shall be allowed to the extent that the aggregate of such contributions does not exceed the lesser of— (i) 30 percent of the taxpayer’s contribution base for the taxable year, or (ii) the excess of 50 percent of the taxpayer’s contribution base for the taxable year over the amount of charitable contributions allowable under subparagraph (A) (determined without regard to subparagraph (C))."
+    ],
+    "verification": "verified",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo); the line-break hyphen in 'ex- ceed' is in the source text."
+  },
+  {
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/170?link-type=pdf&year=2023",
+    "source_id": "usc-26-170-2023",
+    "verification": "verified",
+    "id": "irc-170-b-1-g-2024",
+    "citation": "IRC §170(b)(1)(G) and (B)(ii)",
+    "title": "The 60 percent limit for cash contributions and its coordination with the 50 and 30 percent limits (2024)",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "locator": "26 U.S.C. §170(b)(1)(B)(ii) and (G)(i), (iii)",
+    "excerpts": [
+      "In the case of any contribution of cash to an organization described in subparagraph (A), the total amount of such contributions which may be taken into account under subsection (a) for any taxable year beginning after December 31, 2017, and before January 1, 2026, shall not exceed 60 percent of the taxpayer’s contribution base for such year.",
+      "Contributions taken into account under this subparagraph shall not be taken into account under subparagraph (A).",
+      "subparagraph (A) shall be applied by reducing (but not below zero) the contribution limitation allowed for the taxable year under such subparagraph by the aggregate contributions allowed under this subparagraph for such taxable year, and subparagraph (B) shall be applied by treating any reference to subparagraph (A) as a reference to both subparagraph (A) and this subparagraph.",
+      "(ii) the excess of 50 percent of the taxpayer’s contribution base for the taxable year over the amount of charitable contributions allowable under subparagraph (A) (determined without regard to subparagraph (C))."
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), which applies to taxable years before 2026. Publication 598 (Rev. March 2021, still the current revision in 2024) gives an exempt trust the individual limits, measured against UBTI figured without the deduction."
   }
 ]

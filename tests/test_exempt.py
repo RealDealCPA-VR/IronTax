@@ -74,6 +74,21 @@ def test_trust_contribution_limits_and_rates():
     assert value(other_only, "eo_line4") == 5000 + 15000   # 30% of 50,000, within 50% less the 5,000
 
 
+def test_2024_trust_limits_from_publication_598():
+    # Pub. 598: a trust's limits are an individual's, measured against UBTI without the deduction (2024 Form 990-T
+    # instructions have no readable text). UBTI 50,000: (A) 5,000 within 50%; others: smaller of 30% (15,000) or
+    # 50% less the 5,000 (20,000) = 15,000.
+    wp = run(year=2024, eo_org_type="trust", eo_ubti_trades=50000, eo_gross_income=60000,
+             eo_contributions=5000, eo_contributions_other=20000)
+    assert value(wp, "eo_line4") == 5000 + 15000
+    capped = run(year=2024, eo_org_type="trust", eo_ubti_trades=50000, eo_gross_income=60000,
+                 eo_contributions=40000, eo_contributions_other=20000)
+    assert value(capped, "eo_line4") == 25000   # (A) capped at 50% of 50,000; nothing is left for the others
+    cash = run(year=2024, eo_org_type="trust", eo_ubti_trades=100000, eo_gross_income=120000, eo_contributions=70000,
+               eo_contributions_other=10000, eo_trust_cash_170bg=True, eo_trust_cash_170bg_amount=70000)
+    assert value(cash, "eo_line4") == 60000   # section 170(b)(1)(G): cash capped at 60% of 100,000
+
+
 @pytest.mark.parametrize("contributions, cash, other, expected", [
     (70000, 70000, 10000, 60000),   # cash capped at 60% of 100,000; nothing is left under the 50% for others
     (60000, 30000, 20000, 50000),   # cash 30,000, then the 50% limit less the cash: 20,000 of the rest
@@ -95,7 +110,6 @@ def test_corporation_ten_percent_limit():
 
 @pytest.mark.parametrize("year, facts, target", [
     (2026, {"eo_org_type": "corporation", "eo_contributions": 100}, "eo_line4"),
-    (2024, {"eo_org_type": "trust", "eo_contributions": 100}, "eo_line4"),
     (2025, {"eo_org_type": "corporation", "eo_nol_pre2018": 100, "eo_nol_post2017": 10}, "eo_line6"),
     (2026, {"eo_org_type": "trust", "eo_trust_schedule_d": True, "eo_sd_line22": 1000, "eo_sd_28_or_1250": 100,
             "eo_sd_line18c": 0}, "eo_tax"),
