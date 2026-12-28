@@ -1079,6 +1079,11 @@ Global acceptance rules (apply to every task):
   line 12e; pship_k_royalty_deductions, scorp_k_royalty_deductions; fed.pship.income 1.7.0, fed.scorp.income 1.6.0)
   split into each owner's box 13 or box 12 code I, which go on the owner's Schedule E line 19 (13.16 part 27). Guards
   fed.pship.guard.other_items 1.10.0 and fed.scorp.guard.other_items 1.8.0 now name only the other deductions.
+  Part 16 done 2026-12-28: section 1256 contracts on Schedule K (Form 1065 line 11 and Form 1120-S line 10, other
+  income of that type: the Form 6781 line 5 amount, as Form 6781's instructions direct; pship_k_section_1256,
+  scorp_k_section_1256; fed.pship.income 1.8.0, fed.scorp.income 1.7.0) split into each owner's box 11 or box 10
+  code C, which go on the owner's Form 6781 (13.16 part 29). Guards fed.pship.guard.other_items 1.11.0 and
+  fed.scorp.guard.other_items 1.9.0 updated.
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -1619,6 +1624,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Schedule K section 1256 contracts, 13.19 part 16):** entity section 1256 net to each owner's K-1.
+  Gate: 1,845 tests pass; bench 508/508 (99 source-proven, 409 hand-worked); 190 rules, 1,003 authorities, 567 snapshots.
 - **2026-12-28 (K-1 section 1256 contracts, 13.16 part 29):** box 11 / box 10 code C through basis to Form 6781.
   Gate: 1,844 tests pass; bench 507/507 (99 source-proven, 408 hand-worked); 190 rules, 1,003 authorities, 567 snapshots.
 - **2026-12-28 (Form 6781, 13.16 part 28):** section 1256 contracts, 40% short-term and 60% long-term on Schedule D.

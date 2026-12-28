@@ -3168,7 +3168,8 @@
       "20a Investment income",
       "Investment expenses",
       "21 Total foreign taxes paid or accrued",
-      "Other deductions (see instructions)"
+      "Other deductions (see instructions)",
+      "11 Other income (loss) (see instructions)"
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
@@ -3221,7 +3222,8 @@
       "17a Investment income",
       "Investment expenses",
       "f Foreign taxes paid or accrued",
-      "Other deductions (see instructions)"
+      "Other deductions (see instructions)",
+      "10 Other income (loss) (see instructions)"
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."

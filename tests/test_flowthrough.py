@@ -577,3 +577,16 @@ def test_schedule_k_royalty_deductions_reach_each_owner(kb):
     case["facts"]["scorp_k_royalty_deductions"] = 400
     carol, dan = flowthrough.simulate(case, kb)["owners"]
     assert (carol["k1"]["box12i"], dan["k1"]["box12i"]) == (D("300.00"), D("100.00"))
+
+
+def test_schedule_k_section_1256_contracts_reach_each_owner(kb):
+    # Line 11 (section 1256) 5,000: Ann (60%) 3,000 and Bob (40%) 2,000 in box 11 code C; line 10 a (4,000) loss:
+    # Carol (75%) (3,000), Dan (1,000) in box 10 code C.
+    case = partnership()
+    case["facts"]["pship_k_section_1256"] = 5000
+    ann, bob = flowthrough.simulate(case, kb)["owners"]
+    assert (ann["k1"]["box11c"], bob["k1"]["box11c"]) == (D("3000.00"), D("2000.00"))
+    case = s_corporation()
+    case["facts"]["scorp_k_section_1256"] = -4000
+    carol, dan = flowthrough.simulate(case, kb)["owners"]
+    assert (carol["k1"]["box10c"], dan["k1"]["box10c"]) == (D("-3000.00"), D("-1000.00"))

@@ -3180,7 +3180,8 @@
       "20a Investment income",
       "Investment expenses",
       "21 Total foreign taxes paid or accrued",
-      "Other deductions (see instructions)"
+      "Other deductions (see instructions)",
+      "11 Other income (loss) (see instructions)"
     ],
     "verification": "verified"
   },
@@ -3231,7 +3232,8 @@
       "17a Investment income",
       "Investment expenses",
       "f Foreign taxes paid or accrued",
-      "Other deductions (see instructions)"
+      "Other deductions (see instructions)",
+      "10 Other income (loss) (see instructions)"
     ],
     "verification": "verified"
   },
