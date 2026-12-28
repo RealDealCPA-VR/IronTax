@@ -37,6 +37,12 @@ Instructions, code C; rule fed.ind.form_6781 splits it 40% short-term, 60% long-
 (worksheet line 4k), a loss is limited by basis with the other losses (line 15h, suspended as other_loss). It is not a
 passive activity amount. With amounts not at risk it is refused by name (Form 6198).
 
+Box 11 code E (box11e), cancellation of debt, is included in gross income on Schedule 1 line 8c (Partner's
+Instructions, code E; added to other_income) and increases basis (worksheet line 4k). It is nonpassive income when
+the debt was not allocable to passive activities when discharged (Instructions for Form 8582): asked
+cod_debt_allocable_to_passive, and true is refused by name; asked cod_excluded_under_section_108, and an exclusion
+(Form 982) is refused by name.
+
 Box 21 (box21), foreign taxes paid or accrued, reduces basis and is limited to it (worksheet line 15d, suspended as
 foreign_taxes). The credit is figured from Schedule K-3, not from box 21 (Partner's Instructions, box 21), so
 when box 21 is allowed the return asks foreign_taxes_from_k3_given: the K-3 amounts are in the Form 1116 lines (or
@@ -49,7 +55,7 @@ Form 8865 place its boxes and codes as on Schedule K-1 (Form 1065) (internationa
 are not figured).
 
 A K-1 is a dict. Money keys (default 0): box1, box2, box3, box4a, box4b, box5, box6a, box6b, box7, box8, box9a,
-box9b, box9c, box10, box11c (signed), box14a, box18a, box18b, box18c (as a positive amount), box19a, box21, contributions,
+box9b, box9c, box10, box11c (signed), box11e, box14a, box18a, box18b, box18c (as a positive amount), box19a, box21, contributions,
 liabilities_begin, liabilities_end. beginning_basis is required. prior_suspended may give the losses suspended by
 basis in earlier years (positive amounts) under ordinary, rental_real_estate, other_rental, short_term, long_term,
 section_1231 and nondeductible. qbi (box 20 code Z) may give amount, w2_wages, ubia and sstb.
@@ -86,12 +92,13 @@ from __future__ import annotations
 from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
-         "box9c", "box10", "box11c", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box14a",
+         "box9c", "box10", "box11c", "box11e", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box14a",
          "box18a", "box18b", "box18c", "box19a", "box20a", "box20b", "box21", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
          "active_participation", "interest_held_over_one_year", "unrealized_receivables_or_inventory",
-         "qualified_farmer", "property_basis_equals_amount", "foreign_taxes_from_k3_given")
+         "qualified_farmer", "property_basis_equals_amount", "foreign_taxes_from_k3_given",
+         "cod_debt_allocable_to_passive", "cod_excluded_under_section_108")
 OTHER = ("partnership", "form", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive")
 # Worksheet Part II line 15 loss classes this module carries, with the box that feeds each.
 CLASSES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3", "short_term": "box8",
@@ -134,7 +141,7 @@ def basis(k1: dict, what: str = "K-1") -> dict:
         if v < 0:
             raise ValueError(f"{what}: prior_suspended {k} must be a positive amount")
     for k in ("beginning_basis", "contributions", "liabilities_begin", "liabilities_end", "box5", "box6a",
-              "box6b", "box7", "box18a", "box18b", "box18c", "box19a", "box4a", "box4b", "box20a", "box20b", *DEDUCTIONS.values()):
+              "box6b", "box7", "box18a", "box18b", "box18c", "box19a", "box4a", "box4b", "box11e", "box20a", "box20b", *DEDUCTIONS.values()):
         if a[k] < 0:
             raise ValueError(f"{what}: {k} can't be negative")
     line3c = a["liabilities_end"] - a["liabilities_begin"]
@@ -142,7 +149,7 @@ def basis(k1: dict, what: str = "K-1") -> dict:
     increases = {"4a": max(Decimal(0), a["box1"]), "4b": max(Decimal(0), a["box2"]),
                  "4c": max(Decimal(0), a["box3"]), "4d": a["box5"], "4e": a["box6a"], "4g": a["box7"],
                  "4h": max(Decimal(0), a["box8"]), "4i": max(Decimal(0), a["box9a"]),
-                 "4j": max(Decimal(0), a["box10"]), "4k": max(Decimal(0), a["box11c"]), "4l": a["box18a"] + a["box18b"]}
+                 "4j": max(Decimal(0), a["box10"]), "4k": max(Decimal(0), a["box11c"]) + a["box11e"], "4l": a["box18a"] + a["box18b"]}
     line4o = sum(increases.values(), Decimal(0))
     line7 = a["beginning_basis"] + a["contributions"] + line3e + line4o
     line8d = a["box19a"]
@@ -293,7 +300,7 @@ FACTS = ("k1_nonpassive_income", "k1_royalties", "k1_business_losses", "k1_se_ea
          "f8582_line2a", "f8582_line2b", "f8582_line2c", "charity_cash_50pct_org", "charity_other_non_50pct_org",
          "charity_noncash_50pct_org", "charity_cg_property_50pct_org_fmv", "charity_cg_property_non_50pct_org",
          "charity_qcc_farmer_100pct", "charity_qcc_other", "f4952_line1",
-         "f4952_k1_line4a", "f4952_k1_line5", "f6781_k1_line1")
+         "f4952_k1_line4a", "f4952_k1_line5", "f6781_k1_line1", "other_income")
 
 
 def new_totals() -> dict:
@@ -365,6 +372,14 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
     f["collectibles_gain_reported"] += a["box9b"]
     f["unrecaptured_1250_k1"] += a["box9c"]
     f["f4797_section_1231"] += net["section_1231"]
+    if a["box11e"]:   # box 11 code E: cancellation of debt, Schedule 1 line 8c
+        if _flag(k1, "cod_excluded_under_section_108", what):
+            raise ValueError(f"{what}: cancellation of debt (box 11 code E) excluded from income under section 108 "
+                             f"(Form 982) is not supported ({TODO})")
+        if _flag(k1, "cod_debt_allocable_to_passive", what):
+            raise ValueError(f"{what}: cancellation of debt (box 11 code E) on debt allocable to passive activities is "
+                             f"passive activity income, which is not supported ({TODO})")
+        f["other_income"] += a["box11e"]
     f["f6781_k1_line1"] += net["other_loss"]   # box 11 code C (S corporation box 10 code C) to Form 6781 line 1
     # Charitable contributions (box 13 codes A-G) after the basis limit, to Pub. 526 Worksheet 2.
     given = [c for c in CONTRIBUTIONS if col_c.get(c)]

@@ -3587,6 +3587,34 @@
         "kind": "worked",
         "derivation": "Shareholder's Instructions for Schedule K-1 (Form 1120-S) (2025), box 10 code C: the net loss from section 1256 contracts, 5,000, goes on Form 6781; Form 7203 line 40 allows it (stock basis 10,000). Form 6781 (2025): line 1 (5,000) = lines 3, 5 and 7; line 8 = 40% = (2,000) short-term (Schedule D line 4); line 9 = 60% = (3,000) long-term (line 11). Schedule D line 16 (5,000); line 21 (3,000). Capital Loss Carryover Worksheet for 2026: line 4 = 3,000; short-term 2,000 - 3,000: none; long-term 3,000 - (3,000 - 2,000) = 2,000. 2025 single: AGI 120,000 - 3,000 = 117,000; taxable income 117,000 - 15,750 = 101,250; tax by the rate schedule 1,192.50 + 4,386 + 22% x 52,775 = 17,189."
       }
+    },
+    {
+      "id": "partnership-k1-cancellation-of-debt-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 120000
+      },
+      "partnership_k1s": [
+        {
+          "partnership": "P",
+          "beginning_basis": 10000,
+          "box11e": 5000,
+          "cod_excluded_under_section_108": false,
+          "cod_debt_allocable_to_passive": false
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 125000,
+          "total_tax": 19067
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Partner's Instructions for Schedule K-1 (Form 1065) (2025), box 11 code E: the cancellation of debt, 5,000, is included in gross income on Schedule 1 line 8c (no section 108 exclusion); the debt was not allocable to passive activities, so it is not passive income (Instructions for Form 8582). 2025 single: AGI 120,000 + 5,000 = 125,000; taxable income 125,000 - 15,750 = 109,250; tax by the rate schedule 1,192.50 + 4,386 + 12,072.50 + 24% x 5,900 = 19,067 (no NIIT: modified AGI under 200,000)."
+      }
     }
   ]
 }

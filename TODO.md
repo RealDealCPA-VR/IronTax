@@ -671,7 +671,13 @@ Global acceptance rules (apply to every task):
   limited by basis with the other losses (line 15h, Form 7203 line 40; suspended as other_loss), and the net goes on
   Form 6781 line 1 (f6781_k1_line1). Not passive; refused by name with amounts not at risk. Still open: partnership
   11 (other than code C), 12, 13 codes J-ZZ, 15-17, 20 other than A, B and Z; S corporation 10 (other than code C),
-  11, 12 codes J-ZZ, 13-15, 16E, 17 other than A, B and V; Form 1116 from Schedule K-3.)
+  11, 12 codes J-ZZ, 13-15, 16E, 17 other than A, B and V; Form 1116 from Schedule K-3.
+  Part 30 done 2026-12-28: partnership box 11 code E, cancellation of debt, on Schedule 1 line 8c (Partner's
+  Instructions, code E; added to other_income) and in basis (worksheet line 4k). Nonpassive when the debt was not
+  allocable to passive activities (Instructions for Form 8582): asked cod_debt_allocable_to_passive and
+  cod_excluded_under_section_108; true is refused by name (passive COD income; Form 982). Still open: partnership 11
+  (other than codes C and E), 12, 13 codes J-ZZ, 15-17, 20 other than A, B and Z; S corporation 10 (other than code
+  C), 11, 12 codes J-ZZ, 13-15, 16E, 17 other than A, B and V; Form 1116 from Schedule K-3.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -1624,6 +1630,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (K-1 cancellation of debt, 13.16 part 30):** box 11 code E to Schedule 1 line 8c.
+  Gate: 1,846 tests pass; bench 509/509 (99 source-proven, 410 hand-worked); 190 rules, 1,003 authorities, 567 snapshots.
 - **2026-12-28 (Schedule K section 1256 contracts, 13.19 part 16):** entity section 1256 net to each owner's K-1.
   Gate: 1,845 tests pass; bench 508/508 (99 source-proven, 409 hand-worked); 190 rules, 1,003 authorities, 567 snapshots.
 - **2026-12-28 (K-1 section 1256 contracts, 13.16 part 29):** box 11 / box 10 code C through basis to Form 6781.

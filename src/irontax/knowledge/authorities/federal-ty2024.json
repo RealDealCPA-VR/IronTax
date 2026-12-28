@@ -2779,7 +2779,8 @@
       "Include deductions allocable to royalties on Schedule E (Form 1040), line 19.",
       "Code C. Section 1256 contracts and straddles. The partnership will report any net gain or loss from section 1256 contracts. Report this amount on Form 6781",
       "15h. Other losses",
-      "4k. Other income"
+      "4k. Other income",
+      "Code E. Cancellation of debt. Generally, this cancellation of debt (COD) amount is included in your gross income (Schedule 1 (Form 1040), line 8c)."
     ],
     "verification": "verified"
   },
@@ -2897,7 +2898,8 @@
       "Don’t enter more than $12,500 on line 8 if you’re married filing a separate return and you and your spouse lived apart at all times during the year.",
       "Column (b). Divide each of the individual losses shown in column (a) by the total of all the losses in column (a), and enter this ratio for each activity in column (b).",
       "A. Enter as a positive amount Part I, line 3, of Form 8582",
-      "Multiply each ratio in column (b) by the amount on line C above, and enter the result in column (c)."
+      "Multiply each ratio in column (b) by the amount on line C above, and enter the result in column (c).",
+      "Cancellation of debt income to the extent that at the time the debt was discharged, the debt wasn’t properly allocable under Temporary Regulations section 1.163-8T to passive activities."
     ],
     "verification": "verified"
   },

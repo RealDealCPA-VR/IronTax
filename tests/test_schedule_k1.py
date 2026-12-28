@@ -373,3 +373,20 @@ def test_box_11_code_c_section_1256_contracts_go_to_form_6781(kb):
             "partnership_k1s": [k1(box11c=10000)]}
     v = values(resolve(case, kb))
     assert (v["form_6781_line8"], v["form_6781_line9"], v["capital_gain_line7"]) == (4000, 6000, 10000)
+
+
+def test_box_11_code_e_cancellation_of_debt_on_schedule_1_line_8c(kb):
+    # Schedule 1 line 8c (other income) 4,000; basis 10,000 + 4,000 = 14,000 (worksheet line 4k).
+    cod = dict(cod_excluded_under_section_108=False, cod_debt_allocable_to_passive=False)
+    r = schedule_k1.prepare([k1(box11e=4000, **cod)], 2025)
+    assert (r["facts"]["other_income"], r["rows"][0]["worksheet"]["line18"]) == (4000, 14000)
+    with pytest.raises(ValueError, match="cod_excluded_under_section_108 must be given"):
+        schedule_k1.prepare([k1(box11e=4000)], 2025)
+    with pytest.raises(ValueError, match="Form 982"):
+        schedule_k1.prepare([k1(box11e=4000, **{**cod, "cod_excluded_under_section_108": True})], 2025)
+    with pytest.raises(ValueError, match="passive activity income"):
+        schedule_k1.prepare([k1(box11e=4000, **{**cod, "cod_debt_allocable_to_passive": True})], 2025)
+    # On the return: AGI = 100,000 wages + 4,000.
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000},
+            "partnership_k1s": [k1(box11e=4000, **cod)]}
+    assert values(resolve(case, kb))["agi"] == 104000
