@@ -531,6 +531,28 @@
         "kind": "worked",
         "derivation": "2025 single, wages 200,000: regular tax 37,067; tentative minimum tax 29,094; Form 3800 line 16 = 7,973. Part III line 1b (Form 7207) column (g) = 20,000, column (h) = 20,000 (elective payment election). Line 6 = 20,000 + 3,000 carryforward = 23,000; line 17 = 7,973 (Schedule 3 line 6a). Carryforwards are applied before current-year credits (Instructions for Form 3800, Column (i)), so column (i) = 7,973 - 3,000 = 4,973; column (j) = smaller of 20,000 or 20,000 - 4,973 = 15,027 (Schedule 3 line 13c). Nothing carries forward. Total tax 37,067 - 7,973 = 29,094; payments 15,027; amount owed 14,067."
       }
+    },
+    {
+      "id": "general-business-credit-carryback-on-amended-return-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 200000,
+        "gbc_current_nonpassive": 5000,
+        "gbc_carryback_in": 4000
+      },
+      "expect": {
+        "values": {
+          "general_business_credit": 7973,
+          "gbc_carryback_in_unused": 1027,
+          "gbc_carryforward_next_year": 0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Amended 2025 return, single, wages 200,000: Form 3800 line 16 = 37,067 - 29,094 = 7,973. Line 1 = 5,000; line 5 = 4,000 carried back from 2026 (Instructions for Form 3800, Line 5); line 6 = 9,000; line 17 = 7,973. Credit Ordering Rule: carryforwards, then the credit earned in the year, then the carryback. The 5,000 of 2025 credit is used in full, then 2,973 of the carryback; 1,027 of the 2026 credit is not allowed in 2025 and stays with 2026. No 2025 credit carries forward."
+      }
     }
   ]
 }

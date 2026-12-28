@@ -118,3 +118,13 @@ def test_elective_payment_with_other_current_credits_is_refused(kb):
     wp = resolve(case(gbc_current_nonpassive=25000, gbc_epe_credit=20000, federal_withholding=0), kb)
     assert "order in which credits are used" in str(wp.calculation["abstained"].get("gbc_epe_net"))
     assert values(wp, "general_business_credit") == (7973,)
+
+
+def test_carryback_from_next_year_on_an_amended_return_is_used_last(kb):
+    # Line 6 = 5,000 + 4,000 carried back = 9,000; line 17 = 7,973. This year's 5,000 goes first, then 2,973 of the
+    # carryback; 1,027 of it stays with next year's credit, and nothing of this year's credit carries.
+    wp = resolve(case(gbc_current_nonpassive=5000, gbc_carryback_in=4000), kb)
+    assert values(wp, "general_business_credit", "gbc_carryback_in_unused", "gbc_carryforward_next_year") == (7973, 1027, 0)
+    # Line 35 = 40,000 specified credits carried back; line 37 = 37,067 - 3,016.75 = 34,050.25; 5,949.75 unused.
+    wp = resolve(case(gbc_specified_carryback_in=40000), kb)
+    assert values(wp, "general_business_credit", "gbc_specified_carryback_in_unused") == (34050.25, 5949.75)

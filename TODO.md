@@ -917,6 +917,11 @@ Global acceptance rules (apply to every task):
   Part III line 1 credits; with other current credits or passive credits it is refused by name (the order in which
   credits are used). Rules fed.ind.form_3800_part1 1.3.0, fed.ind.form_3800 1.2.0,
   fed.ind.form_3800_carryforward 1.2.0, fed.ind.payments 1.3.0.
+  Part 12 done 2026-12-28: carrybacks into the year on an amended return: Form 3800 lines 5 and 35
+  (gbc_carryback_in, gbc_specified_carryback_in) are added to lines 6 and 36 and used last (Credit Ordering Rule:
+  carryforwards, the credit earned in the year, then the carryback). The amount not allowed is reported; it stays
+  with the next year's credit. The elective payment's column (i) leaves the carryback out. Rules
+  fed.ind.form_3800_part1 1.4.0 and fed.ind.form_3800 1.3.0.
 - [ ] 13.19 What 13.7 guards: partnership special allocations and section 704(c), changes in partners' or
   shareholders' interests during the year (section 706(d); the S corporation per-day allocation), Schedule K items
   other than Form 1065 lines 1-10, 14a and 18-19 and Form 1120-S lines 1-9 and 16a-16d, worksheet line 1b rentals,
@@ -1462,6 +1467,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (general business credit carrybacks, 13.27 part 12):** Form 3800 lines 5 and 35 on an amended return.
+  Gate: 1,735 tests pass; bench 482/482 (99 source-proven, 383 hand-worked); 186 rules, 979 authorities, 555 snapshots.
 - **2026-12-28 (elective payment election, 13.27 part 11):** Form 3800 Part III columns (h)-(j) and Schedule 3 line 13c.
   Gate: 1,734 tests pass; bench 481/481 (99 source-proven, 382 hand-worked); 186 rules, 979 authorities, 555 snapshots.
 - **2026-12-28 (credit transfer elections, 13.27 part 10):** Form 3800 Part III column (f) for credits sold.

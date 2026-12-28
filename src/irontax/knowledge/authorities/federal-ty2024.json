@@ -5486,7 +5486,10 @@
       "Because applicable credits must first be applied to tax (if any) before being treated as a payment, amounts treated as a payment (net payment election amounts) are limited to the total of unused credits (without application of any EPE).",
       "Column (j) is the net elective payment election (EPE) amount, which is the smaller of column (h) or column (g) minus column (i).",
       "Credits carried forward (Part II, line 34) are applied to your tax liability before current year credits on Part III.",
-      "Column (j), Net EPE amount. The net EPE amount is the smaller of column (h) or column (g) minus column (i). If you have no tax liability figured in Part II, enter the amount from column (h) as the net EPE amount"
+      "Column (j), Net EPE amount. The net EPE amount is the smaller of column (h) or column (g) minus column (i). If you have no tax liability figured in Part II, enter the amount from column (h) as the net EPE amount",
+      "Use Part I, line 5, only when you amend your 2024 return to carry back unused credits from 2025. Enter the non-passive amount that is reported from line 6 of Part IV, column (f).",
+      "Use Part II, line 35, only when you amend your 2024 tax return to carry back unused credits from 2025. Enter the carryback amount that is reported in Part IV, line 5, column (f).",
+      "Therefore, the order in which the credits are used in any tax year is: • Carryforwards to that year, the earliest ones first; • The general business credit earned in that year; and • The carryback to that year."
     ],
     "verification": "verified"
   },
