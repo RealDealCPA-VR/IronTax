@@ -22,11 +22,15 @@ With "form_8849_schedule": 2 the list is Schedule 2, Sales by Registered Ultimat
 lines 3d-3f; at least $200 for lines 1-3 with a diesel claim, $100 for lines 2-3 with a kerosene claim and $200 for
 lines 4-5), and with 8 it is Schedule 8, Registered Credit Card Issuers (lines 1, 2, 3a-5b; at least $200 in all).
 With 3 it is Schedule 3, Certain Fuel Mixtures and the Alternative Fuel Credit (lines 2a-2c and 3a-3i, for 2024: the
-credits expired after 2024), at least $200 unless the case says "filed_electronically": true.
+credits expired after 2024), at least $200 unless the case says "filed_electronically": true. With 5 it is Schedule 5,
+Section 4081(e) and 6435 Claims: each entry one payment of a second tax or one removal of dyed fuel, as
+{"line": 1-10, "gallons": n, "date": "YYYY-MM-DD"} (line 6 with "tax_paid" instead of gallons), figured at the Form 720
+rate for the line's fuel and added by line for Part I.
 """
 from __future__ import annotations
 
 import re
+from datetime import date
 from decimal import Decimal
 
 from .engine import Evaluation, Fact
@@ -52,7 +56,8 @@ S2_USES = {"3d": {1, 9, 10, 11, 13, 14, 15, 16}, "3e": {1, 9, 10, 11, 13, 14, 15
 S2_MINIMUMS = ((("1",), ("1", "2", "3"), 200, "lines 1, 2 and 3"), (("2", "3"), ("2", "3"), 100, "lines 2 and 3"),
                (("4", "5"), ("4", "5"), 200, "lines 4a, 4b, 5a and 5b"))
 SCHEDULES = {1: ("fed.f8849.schedule_1_claim", "s1", S1_USES), 2: ("fed.f8849.schedule_2_claim", "s2", S2_USES),
-             3: ("fed.f8849.schedule_3_claim", "s3", {}), 8: ("fed.f8849.schedule_8_claim", "s8", {})}
+             3: ("fed.f8849.schedule_3_claim", "s3", {}), 5: ("fed.f8849.schedule_5_claim", "s5", {}),
+             8: ("fed.f8849.schedule_8_claim", "s8", {})}
 # Lines a schedule prints without a rate that applies: the rule refuses them by name.
 NO_RATE = {3: ("2d", "3d")}
 
@@ -136,7 +141,8 @@ def prepare_8849(case: dict, year: int, registry) -> dict:
     n = case.get("form_8849_schedule", 1)
     if isinstance(n, bool) or n not in SCHEDULES:
         raise ValueError("form_8849_schedule is 1 (nontaxable use of fuels), 2 (sales by registered ultimate vendors), "
-                         "3 (certain fuel mixtures and the alternative fuel credit) or 8 (registered credit card issuers)")
+                         "3 (certain fuel mixtures and the alternative fuel credit), 5 (section 4081(e) and 6435 "
+                         "claims) or 8 (registered credit card issuers)")
     electronic = case.get("filed_electronically", False)
     if not isinstance(electronic, bool) or (electronic and n != 3):
         raise ValueError("filed_electronically (true or false) is for Schedule 3 (Form 8849), whose $200 minimum does "
@@ -148,6 +154,8 @@ def prepare_8849(case: dict, year: int, registry) -> dict:
     if any(f"f8849_s{k}_refund" in (case.get("facts") or {}) for k in SCHEDULES):
         raise ValueError(f"f8849_s{n}_refund is figured from the case's fuel_claims; leave the schedule refunds out of "
                          "the facts")
+    if n == 5:
+        return _schedule_5(entries, year, registry)
     rates = registry.rules[rule].params[f"{p}_rates"].by_year[year]
     rows, seen = [], set()
     for i, e in enumerate(entries):
@@ -197,3 +205,55 @@ def prepare_8849(case: dict, year: int, registry) -> dict:
                          "8849 instructions)")
     return {"facts": {f"f8849_s{n}_refund": total}, "rows": rows, "schedule": n,
             "authorities": [f"f8849s{n}-{year}", f"f8849-{year}"]}
+
+
+S5_FUELS = {"1": "Gasoline", "2": "Aviation gasoline", "3": "Diesel fuel", "4": "Kerosene", "5": "Diesel-water fuel emulsion",
+            "6": "Dyed diesel fuel, dyed kerosene, and other exempt removals", "7": "Kerosene for use in aviation",
+            "8": "Kerosene for use in commercial aviation (other than foreign trade)", "9": "Dyed diesel fuel (section 6435)",
+            "10": "Dyed kerosene (section 6435)"}
+
+
+def _schedule_5(entries: list, year: int, registry) -> dict:
+    """Schedule 5: a row per second tax paid (section 4081(e), lines 1-8) or dyed fuel removal (section 6435, 9-10)."""
+    rows, kinds = [], set()
+    for i, e in enumerate(entries):
+        if not isinstance(e, dict):
+            raise ValueError(f"fuel_claims {i} must be an object")
+        line = str(e.get("line", "")).strip()
+        where = f"fuel_claims {i} (Schedule 5 line {line or '?'})"
+        unknown = set(e) - {"line", "gallons", "date", "tax_paid", "description"}
+        if unknown:
+            raise ValueError(f"{where}: unknown keys {sorted(unknown)}")
+        if line not in S5_FUELS:
+            raise ValueError(f"{where}: line is the Schedule 5 Part I line of the fuel, 1 to 10")
+        kinds.add("section 6435" if line in ("9", "10") else "section 4081(e)")
+        try:
+            when = date.fromisoformat(str(e.get("date", "")))
+        except ValueError:
+            raise ValueError(f"{where}: date is the date the second tax liability was incurred (section 4081(e)) or the "
+                             "dyed fuel was removed (section 6435), as YYYY-MM-DD") from None
+        if when.year != year:
+            raise ValueError(f"{where}: the date {when} is not in the case's tax year {year}")
+        if line in ("9", "10") and when < date(2025, 12, 31):
+            raise ValueError(f"{where}: lines 9 and 10 are for section 6435 claims effective December 31, 2025, and later")
+        if line == "6":
+            if "tax_paid" not in e or "gallons" in e:
+                raise ValueError(f"{where}: line 6 covers several fuels; give tax_paid, the second tax paid (column (f))")
+            facts = {"s5_line": "6", "s5_tax_paid": _number(e["tax_paid"], f"{where} tax_paid")}
+        else:
+            if "gallons" not in e or "tax_paid" in e:
+                raise ValueError(f"{where}: give gallons; the tax paid is figured at the Form 720 rate for the fuel")
+            facts = {"s5_line": line, "s5_gallons": _number(e["gallons"], f"{where} gallons")}
+        r = Evaluation(registry, year, {k: Fact.of(v) for k, v in facts.items()}).run(["s5_rate", "s5_amount"],
+                                                                                     guards=False)
+        if r.unresolved or r.abstained:
+            raise ValueError(f"{where}: {r.abstained or r.missing}")
+        rows.append({"line": line, "type_of_use": None, "gallons": facts.get("s5_gallons"), "rate": r.values["s5_rate"],
+                     "amount": r.values["s5_amount"], "stated": line == "6", "schedule": 5, "date": when.isoformat(),
+                     "description": str(e.get("description", "")) or S5_FUELS[line]})
+    if len(kinds) > 1:
+        raise ValueError("Schedule 5 (Form 8849): check only one type of claim per schedule; file section 4081(e) claims "
+                         "(lines 1-8) and section 6435 claims (lines 9-10) on separate Forms 8849")
+    total = sum((r["amount"] for r in rows), Decimal(0))
+    return {"facts": {"f8849_s5_refund": total}, "rows": rows, "schedule": 5,
+            "authorities": [f"f8849s5-{year}", f"i8849s5-{year}", f"f8849-{year}"]}

@@ -976,6 +976,14 @@ Global acceptance rules (apply to every task):
   name. 2025 and 2026 claims are refused: the December 2025 Form 720 instructions say the section 6426 credits
   "expired for sales, uses, or removals after 2024" (authority i720-6426-expired). Still open: Schedules A and T,
   Form 7208's special rules, No. 117 for 2026, Form 8849 Schedules 5 and 6 and Schedule 3 line 2d.
+  Part 10 done 2026-12-28: Form 8849 Schedule 5 (section 4081(e) and 6435 claims, Rev. May 2026, and its
+  instructions), "form_8849_schedule": 5 (rule fed.f8849.schedule_5_claim). Each entry is one second tax paid or one
+  dyed fuel removal, with its date. Its tax is figured on the gallons at the Form 720 rate for the line's fuel: IRS
+  Nos. 62, 14, 60, 35, 104, 69 and 77, with lines 9 and 10 at the diesel and kerosene rates. Line 6 covers several
+  fuels, so it takes the tax paid as stated. Part I adds the entries by line. One type of claim per schedule;
+  lines 9 and 10 only for removals from December 31, 2025. Both of the instructions' examples ($1,840.00 gasoline,
+  $1,220.00 dyed diesel) are source-proven benchmark cases. Still open: Schedules A and T, Form 7208's special
+  rules, No. 117 for 2026, Form 8849 Schedule 6 and Schedule 3 line 2d.
 - [ ] 13.30 What 13.15 still refuses by name: section 453A interest on section 1250 property (the 25% rate on
   unrecaptured gain) and for 2026 (waits on the December 2026 underpayment rate, 12.19); several section 197
   intangibles disposed of in one transaction and a loss on one while others from the same transaction are kept
@@ -1363,6 +1371,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Form 8849 Schedule 5, 13.29 part 10):** section 4081(e) and 6435 claims at the Form 720 rates.
+  Gate: 1,686 tests pass; bench 470/470 (99 source-proven, 371 hand-worked); 185 rules, 964 authorities, 549 snapshots.
 - **2026-12-28 (Form 8849 Schedule 3, 13.29 part 9):** fuel mixture and alternative fuel credit claims for 2024.
   Gate: 1,684 tests pass; bench 468/468 (97 source-proven, 371 hand-worked); 184 rules, 958 authorities, 547 snapshots.
 - **2026-12-28 (mixed ODC floor stocks, 13.29 part 8):** every ODC is taxed once one kind meets its amount.

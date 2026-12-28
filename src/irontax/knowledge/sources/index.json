@@ -6652,5 +6652,29 @@
   "text_sha256": "5de1542f135254f18f76141744a0559b52d2b32328f999da57fdfe0483b61940",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "IRS"
+ },
+ {
+  "id": "irs-f8849s5-2026-05",
+  "title": "Schedule 5 (Form 8849), Section 4081(e) and 6435 Claims (Rev. May 2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f8849s5.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "c9b9e144e4bb438cce1aa9c3f5ceb93b2f3f8d48b1e4444ba78e64d45f042d05",
+  "original_bytes": 83198,
+  "file": "irs-f8849s5-2026-05.txt",
+  "text_sha256": "95371de0f5d41642a7e6d6bba4c22c6e4a09972618e3fbdb2fd506ff107aaa71",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i8849s5-2026-05",
+  "title": "Instructions for Schedule 5 (Form 8849) (Rev. May 2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i8849s5.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "9c6f7fd187bae27b46f7ce389079f36baee8af7a2b72568d6b63105a04495e07",
+  "original_bytes": 127343,
+  "file": "irs-i8849s5-2026-05.txt",
+  "text_sha256": "65b69bd6a81bf559046db91d4dcee6ef21e16a812d00a039f82d0fcf92b3b151",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
  }
 ]

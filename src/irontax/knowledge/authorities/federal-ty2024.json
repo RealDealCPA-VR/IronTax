@@ -7148,5 +7148,60 @@
       "The section 6426/6427 credits/ refunds for alternative fuel and alternative fuel mixture (allowed by sections 6426 (d) and (e)) expired for sales, uses, or removals after 2024."
     ],
     "notes": "Applies to every year: claims for 2024 sales or uses stand, and those after 2024 have no credit or refund to claim (Form 720 Schedule C, Form 8849 Schedule 3)."
+  },
+  {
+    "id": "f8849s5-2024",
+    "citation": "Schedule 5 (Form 8849) (Rev. May 2026)",
+    "title": "Schedule 5 (Form 8849), Section 4081(e) and 6435 Claims: Part I lines 1-10 (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f8849s5-2026-05",
+    "locator": "Part I lines 1-10; Type of claim",
+    "verification": "verified",
+    "excerpts": [
+      "1 Gasoline 362 2 Aviation gasoline 324 3 Diesel fuel 360 4 Kerosene 346 5 Diesel-water fuel emulsion 309 6 Dyed diesel fuel, dyed kerosene, and other exempt removals (for section 4081(e) claims) 303 7 Kerosene for use in aviation 369 8 Kerosene for use in commercial aviation (other than foreign trade) 355 9 Dyed diesel fuel (for section 6435 claims) 472 10 Dyed kerosene (for section 6435 claims) 473",
+      "Caution: Check only one per Schedule."
+    ],
+    "notes": "The current revision of Schedule 5, used for claims of any open year, 2024 included (lines 9 and 10 only for removals from December 31, 2025)."
+  },
+  {
+    "id": "i8849s5-2024",
+    "citation": "Instructions for Schedule 5 (Form 8849) (Rev. May 2026)",
+    "title": "Instructions for Schedule 5 (Form 8849): Part I lines and the section 4081(e) and 6435 examples (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i8849s5-2026-05",
+    "locator": "What's New; Section 4081(e) Claims and Section 6435 Claims examples; Specific Instructions, Part I",
+    "verification": "verified",
+    "excerpts": [
+      "Use line 9 for section 6435 claims for dyed diesel",
+      "fuel, effective December 31, 2025, and later.",
+      "Use line 10 for section 6435 claims for dyed",
+      "kerosene, effective December 31, 2025, and later.",
+      "For each type of fuel, enter the total of all amounts",
+      "from column (f), Part II or column (j), Part III.",
+      "Section 4081(e) claims can be made on line 6 for the tax on the following fuels: dyed diesel fuel, dyed kerosene, and",
+      "other exempt removals (gasoline blendstocks, kerosene used for a feedstock, and diesel fuel or kerosene used in Alaska).",
+      "Section 4081(e) claims can be made for kerosene for use in",
+      "aviation by a person that has reported a section 4081 tax",
+      "on Form 720 (IRS No. 69)",
+      "Section 4081(e) claims can be made for kerosene for use in commercial aviation (other than foreign trade) by a person",
+      "that has reported a section 4081 tax on Form 720 (IRS No.",
+      "77) and paid that tax to the government",
+      "If you are making both section 4081(e) claims and section 6435 claims, file separate copies of Form 8849 and Schedule 5 with the appropriate checkbox in Part I marked for each set of claims.",
+      "Janet is a taxable fuel registrant that owns 10,000",
+      "gallons of gasoline that is being transported on a vessel in the United States.",
+      "In Part I of Schedule 5, Caroline enters “1,840.00” in column 1(a).",
+      "On June 25, 2026, Andrew, a taxable fuel registrant,",
+      "removes 10,000 gallons of undyed diesel fuel from an approved terminal at the rack.",
+      "is liable for the $2,440 section 4081 tax imposed on the",
+      "removal, which includes the Leaking Underground Storage Tank",
+      "Trust Fund financing rate (LUST tax).",
+      "On August 10, 2026, Andrew dyes 5,000 gallons of the diesel fuel and removes the dyed diesel fuel from the second approved",
+      "to claim a refund in the amount of the $1,220 section 4081 tax paid with respect to such fuel."
+    ],
+    "notes": "The current revision, used for claims of any open year, 2024 included; quoted as consecutive fragments where the text extraction interleaves the columns."
   }
 ]

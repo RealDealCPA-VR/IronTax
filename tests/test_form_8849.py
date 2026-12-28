@@ -90,7 +90,7 @@ def test_one_schedule_per_form_8849():
     wp = resolve({"tax_year": 2025, "return": "8849", "facts": {"f8849_s1_refund": 900, "f8849_s8_refund": 300}}, KB)
     assert "own" in str(wp.calculation["abstained"].get("f8849_line1a"))
     with pytest.raises(ValueError, match="form_8849_schedule is 1"):
-        claim({"line": "1", "gallons": 1}, form_8849_schedule=5)
+        claim({"line": "1", "gallons": 1}, form_8849_schedule=6)
     with pytest.raises(ValueError, match='"return": "8849"'):
         resolve({"tax_year": 2025, "return": "720", "form_8849_schedule": 2}, KB)
 
@@ -115,3 +115,32 @@ def test_schedule_3_mixtures_and_alternative_fuel_2024():
 def test_schedule_3_credits_expired_after_2024(year):
     with pytest.raises(ValueError, match="expired"):
         claim({"line": "2a", "gallons": 500}, year=year, form_8849_schedule=3)
+
+
+def test_schedule_5_examples_from_the_instructions():
+    # Section 4081(e): 10,000 gallons of gasoline, second tax at $.184 = 1,840.00 (Caroline's claim).
+    wp = claim({"line": 1, "gallons": 10000, "date": "2026-06-09"}, year=2026, form_8849_schedule=5)
+    assert refund(wp) == Decimal("1840.00")
+    # Section 6435: 5,000 gallons of dyed diesel fuel removed August 10, 2026, prior tax at $.244 = 1,220.00.
+    wp = claim({"line": 9, "gallons": 5000, "date": "2026-08-10"}, year=2026, form_8849_schedule=5)
+    assert refund(wp) == Decimal("1220.00")
+    assert "## Schedule 5 (Form 8849)" in wp.to_markdown()
+
+
+def test_schedule_5_lines_add_and_refusals():
+    rows = [{"line": 1, "gallons": 1000, "date": "2025-03-01"}, {"line": 1, "gallons": 500, "date": "2025-04-01"},
+            {"line": 7, "gallons": 1000, "date": "2025-05-01"}, {"line": 6, "tax_paid": 61.00, "date": "2025-06-01"}]
+    # 184.00 + 92.00 + 219.00 (IRS No. 69, $.219) + 61.00 stated
+    assert refund(claim(*rows, form_8849_schedule=5)) == Decimal("556.00")
+    with pytest.raises(ValueError, match="check only one type of claim"):
+        claim({"line": 1, "gallons": 10, "date": "2026-01-05"}, {"line": 9, "gallons": 10, "date": "2026-01-05"},
+              year=2026, form_8849_schedule=5)
+    with pytest.raises(ValueError, match="December 31, 2025"):
+        claim({"line": 10, "gallons": 10, "date": "2025-12-30"}, form_8849_schedule=5)
+    assert refund(claim({"line": 10, "gallons": 10, "date": "2025-12-31"}, form_8849_schedule=5)) == Decimal("2.44")
+    with pytest.raises(ValueError, match="tax_paid"):
+        claim({"line": 6, "gallons": 10, "date": "2025-01-05"}, form_8849_schedule=5)
+    with pytest.raises(ValueError, match="not in the case's tax year"):
+        claim({"line": 1, "gallons": 10, "date": "2024-01-05"}, form_8849_schedule=5)
+    with pytest.raises(ValueError, match="YYYY-MM-DD"):
+        claim({"line": 1, "gallons": 10}, form_8849_schedule=5)

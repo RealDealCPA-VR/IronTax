@@ -1,10 +1,10 @@
 [
   {
     "id": "fed.f8849.return",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
-    "title": "Claim for refund of excise taxes (Form 8849 line 1a with Schedule 1, 2, 3 or 8)",
+    "title": "Claim for refund of excise taxes (Form 8849 line 1a with Schedule 1, 2, 3, 5 or 8)",
     "jurisdiction": "US",
     "years": [
       2024,
@@ -25,16 +25,23 @@
       "f8849s8-2026",
       "f8849s3-2024",
       "f8849s3-2025",
-      "f8849s3-2026"
+      "f8849s3-2026",
+      "f8849s5-2024",
+      "f8849s5-2025",
+      "f8849s5-2026",
+      "i8849s5-2024",
+      "i8849s5-2025",
+      "i8849s5-2026"
     ],
     "forms": [
       "Form 8849",
       "Schedule 1 (Form 8849)",
       "Schedule 2 (Form 8849)",
       "Schedule 3 (Form 8849)",
+      "Schedule 5 (Form 8849)",
       "Schedule 8 (Form 8849)"
     ],
-    "notes": "Line 1a is the total refund of the one schedule attached (Schedules 1, 2, 3 and 8 are each filed with a Form 8849 of their own). Each schedule's total refund is figured from the case's fuel_claims (irontax.excise_claims; \"form_8849_schedule\" 1, 2, 3 or 8). Schedule 1 must total at least $750 and Schedule 8 at least $200 (a smaller Schedule 1 claim is an annual claim, Form 4136); Schedule 2's minimums by fuel ($200 for lines 1-3 with a diesel claim, $100 for lines 2-3 with a kerosene claim, $200 for lines 4-5) are checked from its lines, as is Schedule 3's $200 for lines 2-3 unless the claim is filed electronically. Schedules 5 and 6 are reported by guard fed.f8849.guard.other.",
+    "notes": "Line 1a is the total refund of the one schedule attached (Schedules 1, 2, 3, 5 and 8 are each filed with a Form 8849 of their own). Each schedule's total refund is figured from the case's fuel_claims (irontax.excise_claims; \"form_8849_schedule\" 1, 2, 3, 5 or 8). Schedule 1 must total at least $750 and Schedule 8 at least $200 (a smaller Schedule 1 claim is an annual claim, Form 4136); Schedule 2's minimums by fuel ($200 for lines 1-3 with a diesel claim, $100 for lines 2-3 with a kerosene claim, $200 for lines 4-5) are checked from its lines, as is Schedule 3's $200 for lines 2-3 unless the claim is filed electronically. Schedule 6 is reported by guard fed.f8849.guard.other.",
     "inputs": {
       "f8849_s1_refund": {
         "type": "money",
@@ -59,12 +66,18 @@
         "default": 0,
         "assumption": "No Schedule 3 claim",
         "description": "Schedule 3 (Form 8849) total refund: column (c) of lines 2-3 added (figured from the case's fuel_claims with form_8849_schedule 3)"
+      },
+      "f8849_s5_refund": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Schedule 5 claim",
+        "description": "Schedule 5 (Form 8849) total claim: column (a) of Part I lines 1-10 added (figured from the case's fuel_claims with form_8849_schedule 5)"
       }
     },
     "steps": [
       {
         "name": "f8849_line1a",
-        "expr": "unsupported('Form 8849: Schedules 1, 2, 3 and 8 are each filed with a Form 8849 of their own') if (1 if f8849_s1_refund > 0 else 0) + (1 if f8849_s2_refund > 0 else 0) + (1 if f8849_s3_refund > 0 else 0) + (1 if f8849_s8_refund > 0 else 0) > 1 else unsupported('Schedule 1 (Form 8849): the claim must be at least $750; a smaller amount is an annual claim (Form 4136)') if 0 < f8849_s1_refund < 750 else unsupported('Schedule 8 (Form 8849): the claim must be at least $200') if 0 < f8849_s8_refund < 200 else f8849_s1_refund + f8849_s2_refund + f8849_s3_refund + f8849_s8_refund",
+        "expr": "unsupported('Form 8849: Schedules 1, 2, 3, 5 and 8 are each filed with a Form 8849 of their own') if (1 if f8849_s1_refund > 0 else 0) + (1 if f8849_s2_refund > 0 else 0) + (1 if f8849_s3_refund > 0 else 0) + (1 if f8849_s5_refund > 0 else 0) + (1 if f8849_s8_refund > 0 else 0) > 1 else unsupported('Schedule 1 (Form 8849): the claim must be at least $750; a smaller amount is an annual claim (Form 4136)') if 0 < f8849_s1_refund < 750 else unsupported('Schedule 8 (Form 8849): the claim must be at least $200') if 0 < f8849_s8_refund < 200 else f8849_s1_refund + f8849_s2_refund + f8849_s3_refund + f8849_s5_refund + f8849_s8_refund",
         "line": "Form 8849 line 1a: total refund (the attached schedule's total refund)",
         "authority": [
           "f8849-2024",
@@ -81,7 +94,13 @@
           "f8849s8-2026",
           "f8849s3-2024",
           "f8849s3-2025",
-          "f8849s3-2026"
+          "f8849s3-2026",
+          "f8849s5-2024",
+          "f8849s5-2025",
+          "f8849s5-2026",
+          "i8849s5-2024",
+          "i8849s5-2025",
+          "i8849s5-2026"
         ]
       }
     ],
@@ -728,8 +747,138 @@
     }
   },
   {
+    "id": "fed.f8849.schedule_5_claim",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "One Schedule 5 (Form 8849) section 4081(e) or 6435 claim: the section 4081 tax paid on its gallons",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f8849s5-2024",
+      "f8849s5-2025",
+      "f8849s5-2026",
+      "i8849s5-2024",
+      "i8849s5-2025",
+      "i8849s5-2026",
+      "i720-2024",
+      "i720-2025",
+      "i720-2026"
+    ],
+    "forms": [
+      "Schedule 5 (Form 8849) Parts I-III"
+    ],
+    "notes": "Runs once for each entry of a Form 8849 case's fuel_claims list with \"form_8849_schedule\": 5 (irontax.excise_claims): one payment of a second tax (Part II, section 4081(e)) or one removal of dyed fuel (Part III, section 6435). The amount is the section 4081 tax on the gallons at the Form 720 rate for the line's fuel: line 1 gasoline (IRS No. 62), 2 aviation gasoline (No. 14), 3 and 9 diesel fuel (No. 60), 4 and 10 kerosene (No. 35), 5 diesel-water fuel emulsion (No. 104), 7 kerosene for use in aviation (No. 69) and 8 kerosene for use in commercial aviation (No. 77). Line 6 covers several fuels, so its tax paid is taken as stated. Part I column (a) adds the amounts by line.",
+    "inputs": {
+      "s5_line": {
+        "type": "enum",
+        "values": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "description": "The Schedule 5 Part I line of the fuel"
+      },
+      "s5_gallons": {
+        "type": "number",
+        "default": 0,
+        "assumption": "No gallons (line 6, tax paid stated)",
+        "description": "Part II column (e) or Part III column (i): gallons of fuel claimed"
+      },
+      "s5_tax_paid": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No stated tax paid",
+        "description": "Line 6 only: the second tax paid (Part II column (f)) as stated"
+      }
+    },
+    "steps": [
+      {
+        "name": "s5_rate",
+        "expr": "0 if s5_line == '6' else s5_rates[s5_line]",
+        "line": "The section 4081 rate on Form 720 for the line's fuel",
+        "authority": [
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ]
+      },
+      {
+        "name": "s5_amount",
+        "expr": "s5_tax_paid if s5_line == '6' else round_cents(s5_gallons * s5_rate)",
+        "line": "Part II column (f) or Part III column (j): the section 4081 tax paid",
+        "authority": [
+          "f8849s5-2024",
+          "f8849s5-2025",
+          "f8849s5-2026",
+          "i8849s5-2024",
+          "i8849s5-2025",
+          "i8849s5-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "s5_rate",
+      "s5_amount"
+    ],
+    "params": {
+      "s5_rates": {
+        "authority": [
+          "i720-2024",
+          "i720-2025",
+          "i720-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "1": 0.184,
+            "2": 0.194,
+            "3": 0.244,
+            "4": 0.244,
+            "5": 0.198,
+            "7": 0.219,
+            "8": 0.044,
+            "9": 0.244,
+            "10": 0.244
+          },
+          "2025": {
+            "1": 0.184,
+            "2": 0.194,
+            "3": 0.244,
+            "4": 0.244,
+            "5": 0.198,
+            "7": 0.219,
+            "8": 0.044,
+            "9": 0.244,
+            "10": 0.244
+          },
+          "2026": {
+            "1": 0.184,
+            "2": 0.194,
+            "3": 0.244,
+            "4": 0.244,
+            "5": 0.198,
+            "7": 0.219,
+            "8": 0.044,
+            "9": 0.244,
+            "10": 0.244
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "fed.f8849.guard.other",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -747,13 +896,13 @@
       "f8849_other_schedules": {
         "type": "bool",
         "default": false,
-        "assumption": "The claim is on Schedule 1, 2, 3 or 8",
-        "description": "The claim is on Schedule 5 (section 4081(e) and 6435 claims) or 6 (other claims)"
+        "assumption": "The claim is on Schedule 1, 2, 3, 5 or 8",
+        "description": "The claim is on Schedule 6 (other claims)"
       }
     },
     "condition": "f8849_other_schedules",
-    "provision": "Schedules 5 and 6 (Form 8849)",
-    "message": "Form 8849 Schedules 5 and 6 are not figured; Schedules 1 (nontaxable use of fuels), 2 (sales by registered ultimate vendors), 3 (certain fuel mixtures and the alternative fuel credit, 2024) and 8 (registered credit card issuers) are.",
+    "provision": "Schedule 6 (Form 8849)",
+    "message": "Form 8849 Schedule 6 (other claims) is not figured; Schedules 1 (nontaxable use of fuels), 2 (sales by registered ultimate vendors), 3 (certain fuel mixtures and the alternative fuel credit, 2024), 5 (section 4081(e) and 6435 claims) and 8 (registered credit card issuers) are.",
     "todo": "13.29",
     "affects": [
       "f8849_line1a"
