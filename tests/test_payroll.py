@@ -281,3 +281,59 @@ def test_schedule_h_section_b_rows_4_to_6_from_the_attached_statement():
              "sch_h_b4_wages": 7000, "sch_h_b4_rate": 0, "sch_h_b5_wages": 7000, "sch_h_b5_rate": 0.034,
              "sch_h_b5_contributions": 238, "sch_h_b6_contributions": 50}
     assert value(resolve({"tax_year": 2026, "facts": facts}, KB), "schedule_h_tax") == Decimal("994")
+
+
+FAMILY_EMPLOYER = {
+    "tax_year": 2025, "id": "shop", "state": "TX",
+    "employees": [
+        {"name": "Son", "family": "child_under_18", "family_business": True, "turned_18_or_21_in_year": False,
+         "quarters": [{"wages": 5000, "withholding": 0}]},
+        {"name": "Wife", "family": "spouse", "family_business": True, "quarters": [{}, {"wages": 10000}]},
+        {"name": "Ann", "quarters": [{}, {}, {"wages": 6000}]},
+    ],
+    "quarter_facts": [{"f941_line13": 0}] * 4,
+    "futa_facts": {"f940_line13": 0},
+}
+
+
+def test_family_employees_of_a_business_follow_pub_15_section_3():
+    # Pub. 15 section 3: a child under 18 in the parent's sole proprietorship is exempt from social security, Medicare
+    # and FUTA tax; a spouse in the other spouse's business is exempt from FUTA tax only. Their pay stays in line 2.
+    r = payroll.figure(copy.deepcopy(FAMILY_EMPLOYER), KB)
+    q = [x["case"]["facts"] for x in r["returns"]]
+    assert (q[0]["f941_line2"], q[0]["f941_line5a"], q[0]["f941_line5c"]) == (5000, 0, 0)
+    assert (q[1]["f941_line2"], q[1]["f941_line5a"], q[1]["f941_line5c"]) == (10000, 10000, 10000)
+    w2 = {w["name"]: w for w in r["w2s"]}
+    assert (w2["Son"]["box1"], w2["Son"]["box3"], w2["Son"]["box5"]) == (5000, 0, 0)
+    assert w2["Wife"]["box3"] == 10000
+    f = r["form_940"]["case"]["facts"]
+    assert (f["f940_line3"], f["f940_line4"], f["f940_line5"]) == (21000, 15000, 0)   # Ann's 6,000 is all FUTA wages
+    assert "p15-2025-family" in r["authorities"]
+
+
+def test_family_employees_of_a_corporation_are_covered():
+    case = copy.deepcopy(FAMILY_EMPLOYER)
+    for e in case["employees"][:2]:
+        e["family_business"] = False
+    r = payroll.figure(case, KB)
+    q = [x["case"]["facts"] for x in r["returns"]]
+    assert q[0]["f941_line5a"] == 5000 and r["form_940"]["case"]["facts"]["f940_line4"] == 0
+
+
+@pytest.mark.parametrize("change, match", [
+    ({"turned_18_or_21_in_year": True}, "birthday"),
+    ({"family": "child_under_21"}, "for a business employer family is one of"),
+    ({"family_business": None}, "give family_business"),
+    ({"turned_18_or_21_in_year": None}, "give turned_18_or_21_in_year"),
+    ({"parent_exception": True}, "household employee"),
+])
+def test_family_employee_refusals(change, match):
+    case = copy.deepcopy(FAMILY_EMPLOYER)
+    son = case["employees"][0]
+    for k, v in change.items():
+        if v is None:
+            del son[k]
+        else:
+            son[k] = v
+    with pytest.raises(ValueError, match=match):
+        payroll.figure(case, KB)

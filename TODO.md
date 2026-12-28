@@ -804,6 +804,14 @@ Global acceptance rules (apply to every task):
   Part 2 done 2026-12-27: section 3509 rates on Form 941-X lines 19-22 and Form 944-X lines 18-21, from the
   instructions: 1.5%, 7.44%, 1.74% and 0.18% of the wages when the required information returns were filed, 3.0%,
   8.68%, 2.03% and 0.36% when they weren't, with the two kinds of workers given separately.
+  Part 3 done 2026-12-27: an employer's family members in irontax payroll (Pub. 15, section 3, Family Employees):
+  "family" child_under_18, child_18_to_20, spouse or parent with "family_business" (the family member's own sole
+  proprietorship, or for a child a partnership of the child's parents). A child under 18 is exempt from social
+  security, Medicare and FUTA tax; a child of 18 to 20, a spouse or a parent from FUTA tax only. The pay stays on Form
+  941 line 2 and W-2 box 1, the exempt payments go on Form 940 line 4. A corporation, another partnership or an estate
+  is covered employment; a birthday in the year that changes the exemption is refused by name. Still open: other
+  wages exempt from social security and Medicare tax (Form 941 line 4), the COVID-era Form 941-X lines, mixed
+  corrections, Forms 943-X and CT-1 X, and Form 940 for AS, GU and MP.
 - [ ] 13.29 What 13.26 leaves stated or refuses by name: Form 720 IRS No. 79 (other fuels), Nos. 51 and 117 (credit
   recaptures at the rate used for the credit), No. 142 (designated drugs) and No. 150 (stock repurchases, Form 7208);
   Schedule A (the semimonthly liability record), Schedule C claims and Schedule T (two-party exchange gallons); Form
@@ -1202,6 +1210,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Payroll family employees, 13.28 part 3):** Pub. 15 section 3 exemptions.
+  Gate: 1,589 tests pass; bench 458/458 (93 source-proven, 365 hand-worked); 171 rules, 882 authorities, 530 snapshots.
 - **2026-12-27 (FTB 5805 regular method, 14.4 part 5):** Worksheet II on Forms 540 and 540NR.
   Gate: 1,582 tests pass; bench 458/458 (93 source-proven, 365 hand-worked); 171 rules, 879 authorities, 530 snapshots.
 - **2026-12-27 (Schedule S for two states, 14.3 part 7):** each state's line 12 added.

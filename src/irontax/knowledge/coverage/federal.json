@@ -368,7 +368,7 @@
           ]
         },
         {
-          "form": "Form 941 Part 1 (lines 2-15) and the line 16 monthly liability record, from stated lines or from each employee's pay with the social security wage base and the Additional Medicare Tax withholding threshold",
+          "form": "Form 941 Part 1 (lines 2-15) and the line 16 monthly liability record, from stated lines or from each employee's pay with the social security wage base and the Additional Medicare Tax withholding threshold, and an employer's family members (Pub. 15 section 3)",
           "rules": [
             "fed.f941.return",
             "fed.f941.employee_quarter"

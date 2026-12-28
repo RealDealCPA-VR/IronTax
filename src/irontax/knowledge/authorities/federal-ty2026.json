@@ -5382,5 +5382,24 @@
       "3. Subtract line 15 from the sum of lines 18 and 23. Add the amount of your exclusion to the result. Enter that sum on line 25.",
       "and partly for business or investment, you will need to use two separate Forms 8824 as worksheets."
     ]
+  },
+  {
+    "id": "p15-2026-family",
+    "citation": "Publication 15 (2026), section 3",
+    "title": "An employer's family members: social security, Medicare and FUTA tax (2026)",
+    "type": "publication",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-p15-2026",
+    "locator": "Section 3, Family Employees",
+    "verification": "verified",
+    "excerpts": [
+      "Payments for the services of a child under age 18 who works for their parent in a trade or business aren’t subject to social security and Medicare taxes if the trade or business is a sole proprietorship or a partnership in which each partner is a parent of the child.",
+      "Payments for the services of a child under age 21 who works for their parent, whether or not in a trade or business, aren’t subject to FUTA tax.",
+      "The wages for the services of an individual who works for their spouse in a trade or business are subject to income tax withholding and social security and Medicare taxes, but not to FUTA tax.",
+      "In these situations, the child or spouse is considered to work for the corporation, partnership, or estate, not you.",
+      "Payments for the services of a parent in their child’s (the employer’s) trade or business are subject to income tax withholding and social security and Medicare taxes.",
+      "Payments made to a parent employed by their child aren’t subject to FUTA tax, regardless of the type of services provided."
+    ]
   }
 ]

@@ -38,6 +38,16 @@ in more than one state (the $7,000 is used up in order); a payment's "suta_exclu
 wages excluded from that state's unemployment tax. Schedule A (Form 940) takes the FUTA taxable wages paid in each
 credit reduction state less those excluded (Instructions for Schedule A, Example 2 and Step 2).
 
+An employee who is the employer's family member (Pub. 15, section 3, Family Employees) gives "family":
+child_under_18, child_18_to_20 (a child of the employer), spouse or parent (the employer's), and "family_business":
+true when the employer is that family member's own sole proprietorship (for a child, also a partnership in which each
+partner is a parent of the child). A corporation, another partnership or an estate is not: then all taxes apply
+(Covered services of a child or spouse). With family_business true, a child under 18 is exempt from social security,
+Medicare and FUTA tax, and a child of 18 to 20, a spouse or a parent from FUTA tax only. Their pay stays in Form 941
+line 2 and W-2 box 1. Exempt payments go on Form 940 line 4, and exempt wages are left out of lines 5a-5d and W-2
+boxes 3-7. A child also gives "turned_18_or_21_in_year"; a birthday in the year that changes the exemption is
+refused.
+
 A household employer ("household": true) gets Schedule H instead (fed.ind.schedule_h_employee), with "case" the
 employer's Form 1040 case to resolve with it. A household employee who is family gives "family": spouse,
 child_under_21, parent or under_18 (Instructions for Schedule H, line A; Schedule H line C and line 15). Their cash
@@ -95,7 +105,8 @@ def _employees(case: dict, keys: set[str]) -> list[dict]:
             raise ValueError(f"employee {i} needs a name of its own")
         names.add(e["name"])
         extra = set(e) - {"name", "state", "quarters", "family", "parent_exception", "under_18_exception",
-                          "predecessor_wages", "predecessor_medicare_wages"}
+                          "family_business", "turned_18_or_21_in_year", "predecessor_wages",
+                          "predecessor_medicare_wages"}
         if extra:
             raise ValueError(f"employee {e['name']}: unknown keys {sorted(extra)}")
         quarters = e.get("quarters")
@@ -153,9 +164,7 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
     if unknown:
         raise ValueError(f"unknown payroll case keys {sorted(unknown)}")
     employees = _employees(case, QUARTER_KEYS)
-    if any(e.get("family") or "parent_exception" in e or "under_18_exception" in e for e in employees):
-        raise ValueError("family employees (\"family\") are for a household employer; an employer's family members "
-                         f"may be exempt from social security, Medicare or FUTA tax, which is not figured ({TODO})")
+    exemptions = {e["name"]: _business_family(e) for e in employees}
     quarter_facts = case.get("quarter_facts") or [{}, {}, {}, {}]
     if form == "944" and case.get("quarter_facts"):
         raise ValueError("quarter_facts are Form 941 lines; a Form 944 filer gives annual_facts")
@@ -195,15 +204,23 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
         line3_940 += prior
         w2 = dict.fromkeys(W3_BOXES, ZERO)
         futa_wages = ZERO
+        ss_exempt, futa_exempt = exemptions[e["name"]]
         for q in range(1, 5):
             for row in _payments(e, q):
                 wages, tips = _d(row.get("wages", 0), "wages"), _d(row.get("tips", 0), "tips")
                 exempt = _d(row.get("futa_exempt", 0), "futa_exempt")
                 if exempt > wages + tips:
                     raise ValueError(f"employee {e['name']} quarter {q}: futa_exempt is more than the wages and tips")
-                v = _calc(kb, year, {"emp_wages": wages, "emp_tips": tips, "emp_ss_ytd": ytd["ss"],
+                if futa_exempt:   # Pub. 15 section 3: the family member's pay is exempt from FUTA tax
+                    if "futa_exempt" in row:
+                        raise ValueError(f"employee {e['name']} quarter {q}: futa_exempt is figured for a family "
+                                         "employee (all of the pay is exempt from FUTA tax); leave it out")
+                    exempt = wages + tips
+                # A child under 18 is also exempt from social security and Medicare tax: none of the pay is taxed.
+                taxed_wages, taxed_tips = (ZERO, ZERO) if ss_exempt else (wages, tips)
+                v = _calc(kb, year, {"emp_wages": taxed_wages, "emp_tips": taxed_tips, "emp_ss_ytd": ytd["ss"],
                                      "emp_medicare_ytd": ytd["medicare"], "emp_futa_ytd": ytd["futa"],
-                                     "emp_futa_exempt": exempt},
+                                     "emp_futa_exempt": ZERO if ss_exempt else exempt},
                           ["emp_ss_wages", "emp_ss_tips", "emp_medicare_wages", "emp_addl_medicare_wages",
                            "emp_futa_wages", "emp_ss_tax", "emp_medicare_tax"], f"employee {e['name']} quarter {q}")
                 ytd["ss"] += v["emp_ss_wages"] + v["emp_ss_tips"]
@@ -319,10 +336,45 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
             "reconciliation": {k: recon[k] for k in ("recon_box2", "recon_box3", "recon_box5", "recon_box7",
                                                      "recon_taxes")},
             "authorities": [f"iw2w3-{year}", f"f940sa-{year}"]
-            + ([f"p15-{year}-successor"] if any("predecessor_medicare_wages" in e for e in employees) else [])}
+            + ([f"p15-{year}-successor"] if any("predecessor_medicare_wages" in e for e in employees) else [])
+            + ([f"p15-{year}-family"] if any(e.get("family") for e in employees) else [])}
 
 
 FAMILY = ("spouse", "child_under_21", "parent", "under_18")
+BUSINESS_FAMILY = ("child_under_18", "child_18_to_20", "spouse", "parent")
+
+
+def _business_family(e: dict) -> tuple[bool, bool]:
+    """Whether a business employer's family member is exempt from social security and Medicare tax, and from FUTA tax
+    (Pub. 15, section 3, Family Employees)."""
+    if "parent_exception" in e or "under_18_exception" in e:
+        raise ValueError(f"employee {e['name']}: parent_exception and under_18_exception are for a household "
+                         "employee (Schedule H)")
+    fam = e.get("family")
+    if fam is None:
+        if "family_business" in e or "turned_18_or_21_in_year" in e:
+            raise ValueError(f"employee {e['name']}: family_business and turned_18_or_21_in_year go with family")
+        return False, False
+    if fam not in BUSINESS_FAMILY:
+        raise ValueError(f"employee {e['name']}: for a business employer family is one of "
+                         f"{', '.join(BUSINESS_FAMILY)} (Pub. 15, section 3; a child of 21 or older is not exempt)")
+    if not isinstance(e.get("family_business"), bool):
+        raise ValueError(f"employee {e['name']}: give family_business true or false: whether the employer is the "
+                         f"{'parent' if fam.startswith('child') else fam}'s sole proprietorship"
+                         + (" or a partnership in which each partner is a parent of the child" if fam.startswith("child")
+                            else "") + " (a corporation, another partnership or an estate is not)")
+    if fam.startswith("child"):
+        if not isinstance(e.get("turned_18_or_21_in_year"), bool):
+            raise ValueError(f"employee {e['name']}: give turned_18_or_21_in_year true or false (whether the child "
+                             "turned 18 or 21 during the year)")
+        if e["turned_18_or_21_in_year"] and e["family_business"]:
+            raise ValueError(f"employee {e['name']}: pay before and after an 18th or 21st birthday in the year is "
+                             f"taxed differently, which is not figured ({TODO})")
+    elif "turned_18_or_21_in_year" in e:
+        raise ValueError(f"employee {e['name']}: turned_18_or_21_in_year is for a child")
+    if not e["family_business"]:
+        return False, False   # covered services: the child or spouse works for the corporation, partnership or estate
+    return fam == "child_under_18", True
 
 
 def _family(e: dict) -> tuple[bool, bool]:
@@ -360,6 +412,9 @@ def _household(case: dict, kb: KnowledgeBase, year: int) -> dict:
     if unknown:
         raise ValueError(f"unknown household payroll case keys {sorted(unknown)}")
     employees = _employees(case, HOUSEHOLD_KEYS)
+    if any("family_business" in e or "turned_18_or_21_in_year" in e for e in employees):
+        raise ValueError("family_business and turned_18_or_21_in_year are for a business employer; a household "
+                         "employee who is family gives family (and parent_exception or under_18_exception)")
     if any("predecessor_wages" in e or "predecessor_medicare_wages" in e for e in employees):
         raise ValueError("predecessor_wages are for a successor employer's Form 940; Schedule H counts only the "
                          "household employer's own cash wages")
