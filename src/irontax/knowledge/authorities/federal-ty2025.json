@@ -5060,7 +5060,13 @@
       "3. Add lines 1 and 2c",
       "All others: If line 3 is $232,600 or less ($116,300 or less if married filing separately for 2024), multiply line 3 by 26% (0.26). Otherwise, multiply line 3 by 28% (0.28) and subtract $4,652 ($2,326 if married filing separately for 2024) from the result.",
       "5. Tax on the amount on line 2c. If line 2c is $232,600 or less",
-      "6. Subtract line 5 from line 4. Enter the result here and on Form 8801, line 11"
+      "6. Subtract line 5 from line 4. Enter the result here and on Form 8801, line 11",
+      "If you have an AMT capital gain excess, figure the amounts to enter on lines 28, 29, and 30 of Form 8801 using the following modifications (only for purposes of Part III of Form 8801).",
+      "of your 2024 Qualified Dividends and Capital Gain Tax Worksheet or line 9 of your 2024 Schedule D Tax Worksheet (but not below zero) by your AMT capital gain excess.",
+      "2. Reduce the amount on line 2 of your 2024 Qualified Dividends and Capital Gain Tax Worksheet or line 6 of your 2024 Schedule D Tax Worksheet (but not below zero) by any of your AMT capital gain excess not used in (1).",
+      "To see if you have an AMT capital gain excess, subtract Form 8801, line 10, from line 4 of your 2024 Qualified Dividends and Capital Gain Tax Worksheet or line 10 of your 2024 Schedule D Tax Worksheet, whichever applies. If the result is more than zero, that amount is your AMT capital gain excess.",
+      "enter the amount from line 3 of this worksheet on Form 8801, line 27. Complete the rest of Part III of Form 8801.",
+      "Then enter the amount from Form 8801, line 55, here."
     ],
     "verification": "verified"
   },

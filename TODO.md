@@ -895,6 +895,14 @@ Global acceptance rules (apply to every task):
   - line 26: the credit allowed, which Section C (lines 27-29) also subtracts;
   - the unused amount is reported.
   Rules fed.ind.form_3800_part1 and fed.ind.form_3800 1.1.0.
+  Part 9 done 2026-12-28: Form 8801 line 11 after a Form 2555 exclusion last year with a capital gain worksheet
+  (Instructions for Form 8801, Foreign Earned Income Tax Worksheet and Form 2555 under lines 28-30, 2024-2026):
+  - Part III runs on line 27 = worksheet line 3;
+  - the Qualified Dividends and Capital Gain Tax Worksheet's line 4 is reduced by the AMT capital gain excess (line 4
+    less line 10);
+  - line 11 = line 55 less the tax on line 2c.
+  A Schedule D Tax Worksheet is figured when there is no excess. With an excess it is refused by name, because lines
+  29 and 30 would be refigured with the Unrecaptured Section 1250 Gain Worksheet. Rule fed.ind.form_8801_part1 1.2.0.
 - [ ] 13.19 What 13.7 guards: partnership special allocations and section 704(c), changes in partners' or
   shareholders' interests during the year (section 706(d); the S corporation per-day allocation), Schedule K items
   other than Form 1065 lines 1-10, 14a and 18-19 and Form 1120-S lines 1-9 and 16a-16d, worksheet line 1b rentals,
@@ -1440,6 +1448,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Form 8801 after Form 2555, 13.27 part 9):** Part III with the AMT capital gain excess.
+  Gate: 1,730 tests pass; bench 479/479 (99 source-proven, 380 hand-worked); 186 rules, 976 authorities, 555 snapshots.
 - **2026-12-28 (empowerment zone employment credit, 13.27 part 8):** Form 8844 and Form 3800 Section B.
   Gate: 1,729 tests pass; bench 478/478 (99 source-proven, 379 hand-worked); 186 rules, 976 authorities, 555 snapshots.
 - **2026-12-28 (AMT foreign tax credit, 13.27 part 7):** the AMT Form 1116 under the simplified limitation election.

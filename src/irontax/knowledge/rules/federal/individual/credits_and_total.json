@@ -4506,7 +4506,7 @@
   },
   {
     "id": "fed.ind.form_8801_part1",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Credit for prior year minimum tax available this year (Form 8801 Parts I and III, lines 1-21)",
@@ -4529,7 +4529,7 @@
     "documentation": [
       "Last year's Form 6251, Form 8801 and tax worksheet (Qualified Dividends and Capital Gain Tax Worksheet or Schedule D Tax Worksheet)"
     ],
-    "notes": "From last year's return only: the net minimum tax on exclusion items (Part I, with Part III when last year's tax used a capital gain worksheet, at last year's exemption amounts and rate brackets), subtracted from last year's AMT, plus last year's carryforward and unallowed electric vehicle credit. After a Form 2555 exclusion last year, line 11 comes from the Foreign Earned Income Tax Worksheet (the tax on line 10 plus the exclusions, less the tax on the exclusions) when last year's tax used no capital gain worksheet; with a capital gain worksheet (Part III with the Form 2555 modifications) it is refused by name.",
+    "notes": "From last year's return only: the net minimum tax on exclusion items (Part I, with Part III when last year's tax used a capital gain worksheet, at last year's exemption amounts and rate brackets), subtracted from last year's AMT, plus last year's carryforward and unallowed electric vehicle credit. After a Form 2555 exclusion last year, line 11 comes from the Foreign Earned Income Tax Worksheet (the tax on line 10 plus the exclusions, less the tax on the exclusions) when last year's tax used no capital gain worksheet; with a capital gain worksheet (Part III with the Form 2555 modifications) it is refused by name. After a Form 2555 exclusion last year with a capital gain worksheet, Part III runs on line 27 = Foreign Earned Income Tax Worksheet line 3, with line 28 reduced by the AMT capital gain excess (Qualified Dividends and Capital Gain Tax Worksheet); a Schedule D Tax Worksheet with an AMT capital gain excess is refused by name (the Unrecaptured Section 1250 Gain Worksheet would be refigured).",
     "inputs": {
       "mtc_prior_amt": {
         "type": "money",
@@ -4885,8 +4885,34 @@
         "line": "Part III"
       },
       {
+        "name": "mtc_cg_excess",
+        "expr": "0 if not mtc_prior_form_2555 or mtc_prior_tax_worksheet == 'none' else max(0, (mtc_prior_ws_line4 if mtc_qdcg else mtc_prior_sdtw_line10) - mtc_line10)",
+        "line": "The AMT capital gain excess after Form 2555 last year: worksheet line 4 (or Schedule D Tax Worksheet line 10) less Form 8801 line 10",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
+        "name": "mtc_l27",
+        "expr": "mtc_line10 + mtc_fei_line2c if mtc_prior_form_2555 else mtc_line10",
+        "line": "Line 27: line 10, or line 3 of the Foreign Earned Income Tax Worksheet after Form 2555 last year",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
         "name": "mtc_l28",
-        "expr": "mtc_prior_ws_line4",
+        "expr": "mtc_prior_ws_line4 - mtc_cg_excess if mtc_qdcg else mtc_prior_ws_line4",
         "line": "Line 28",
         "authority": [
           "f8801-2024",
@@ -4912,7 +4938,7 @@
       },
       {
         "name": "mtc_l31",
-        "expr": "min(mtc_line10, mtc_l28 if mtc_qdcg else min(mtc_l28 + mtc_l29, mtc_prior_sdtw_line10))",
+        "expr": "min(mtc_l27, mtc_l28 if mtc_qdcg else min(mtc_l28 + mtc_l29, mtc_prior_sdtw_line10))",
         "line": "Lines 30-31",
         "authority": [
           "f8801-2024",
@@ -4925,7 +4951,7 @@
       },
       {
         "name": "mtc_l32",
-        "expr": "mtc_line10 - mtc_l31",
+        "expr": "mtc_l27 - mtc_l31",
         "line": "Line 32",
         "authority": [
           "f8801-2024",
@@ -4951,7 +4977,7 @@
       },
       {
         "name": "mtc_l37",
-        "expr": "min(mtc_line10, mtc_l28)",
+        "expr": "min(mtc_l27, mtc_l28)",
         "line": "Line 37",
         "authority": [
           "f8801-2024",
@@ -5003,7 +5029,7 @@
       },
       {
         "name": "mtc_l48",
-        "expr": "0 if mtc_l47 == mtc_line10 else mtc_l37 - mtc_l47",
+        "expr": "0 if mtc_l47 == mtc_l27 else mtc_l37 - mtc_l47",
         "line": "Line 48",
         "authority": [
           "f8801-2024",
@@ -5016,7 +5042,7 @@
       },
       {
         "name": "mtc_l51",
-        "expr": "0 if mtc_l47 == mtc_line10 or mtc_l29 <= 0 else mtc_line10 - (mtc_l32 + mtc_l47 + mtc_l48)",
+        "expr": "0 if mtc_l47 == mtc_l27 or mtc_l29 <= 0 else mtc_l27 - (mtc_l32 + mtc_l47 + mtc_l48)",
         "line": "Lines 50-51",
         "authority": [
           "f8801-2024",
@@ -5029,7 +5055,7 @@
       },
       {
         "name": "mtc_line55",
-        "expr": "min((round_cents(mtc_l32 * 0.26) if mtc_l32 <= mtc_rate_break[mtc_mfs_key] else round_cents(mtc_l32 * 0.28 - mtc_rate_subtract[mtc_mfs_key])) + round_cents(mtc_l45 * 0.15) + round_cents(mtc_l48 * 0.20) + round_cents(mtc_l51 * 0.25), (round_cents(mtc_line10 * 0.26) if mtc_line10 <= mtc_rate_break[mtc_mfs_key] else round_cents(mtc_line10 * 0.28 - mtc_rate_subtract[mtc_mfs_key])))",
+        "expr": "min((round_cents(mtc_l32 * 0.26) if mtc_l32 <= mtc_rate_break[mtc_mfs_key] else round_cents(mtc_l32 * 0.28 - mtc_rate_subtract[mtc_mfs_key])) + round_cents(mtc_l45 * 0.15) + round_cents(mtc_l48 * 0.20) + round_cents(mtc_l51 * 0.25), (round_cents(mtc_l27 * 0.26) if mtc_l27 <= mtc_rate_break[mtc_mfs_key] else round_cents(mtc_l27 * 0.28 - mtc_rate_subtract[mtc_mfs_key])))",
         "line": "Lines 33, 46, 49 and 52-55",
         "authority": [
           "f8801-2024",
@@ -5067,8 +5093,21 @@
         ]
       },
       {
+        "name": "mtc_fei_line5",
+        "expr": "round_cents(mtc_fei_line2c * 0.26) if mtc_fei_line2c <= mtc_rate_break[mtc_mfs_key] else round_cents(mtc_fei_line2c * 0.28 - mtc_rate_subtract[mtc_mfs_key])",
+        "line": "Foreign Earned Income Tax Worksheet line 5: the tax on line 2c",
+        "authority": [
+          "f8801-2024",
+          "f8801-2025",
+          "f8801-2026",
+          "i8801-2024",
+          "i8801-2025",
+          "i8801-2026"
+        ]
+      },
+      {
         "name": "mtc_line11",
-        "expr": "0 if mtc_line10 <= 0 else ((mtc_fei_line6 if mtc_prior_tax_worksheet == 'none' else unsupported('Form 8801 Part III after a Form 2555 exclusion last year with a capital gain worksheet (the AMT capital gain excess modifications) is not implemented (TODO 13.27)')) if mtc_prior_form_2555 else ((round_cents(mtc_line10 * 0.26) if mtc_line10 <= mtc_rate_break[mtc_mfs_key] else round_cents(mtc_line10 * 0.28 - mtc_rate_subtract[mtc_mfs_key])) if mtc_prior_tax_worksheet == 'none' else mtc_line55))",
+        "expr": "0 if mtc_line10 <= 0 else ((mtc_fei_line6 if mtc_prior_tax_worksheet == 'none' else (unsupported('Form 8801 Part III after a Form 2555 exclusion last year with the Schedule D Tax Worksheet and an AMT capital gain excess (lines 29 and 30 refigured with the Unrecaptured Section 1250 Gain Worksheet) is not implemented (TODO 13.27)') if not mtc_qdcg and mtc_cg_excess > 0 else mtc_line55 - mtc_fei_line5)) if mtc_prior_form_2555 else ((round_cents(mtc_line10 * 0.26) if mtc_line10 <= mtc_rate_break[mtc_mfs_key] else round_cents(mtc_line10 * 0.28 - mtc_rate_subtract[mtc_mfs_key])) if mtc_prior_tax_worksheet == 'none' else mtc_line55))",
         "line": "Line 11; after Form 2555 last year, the Foreign Earned Income Tax Worksheet line 6",
         "authority": [
           "f8801-2024",

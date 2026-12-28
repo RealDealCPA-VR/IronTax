@@ -104,10 +104,41 @@ def test_form_8801_line_23_with_the_amt_foreign_tax_credit(kb):
     assert values(wp, "minimum_tax_credit", "mtc_carryforward_next_year", "total_tax") == (7973, 23840, 28844)
 
 
-def test_form_2555_with_a_capital_gain_worksheet_last_year_is_refused(kb):
-    wp = resolve(case(mtc_prior_amt=31813, mtc_prior_6251_line10=37539, mtc_prior_form_2555=True,
-                      **{**PRIOR, "mtc_prior_tax_worksheet": "qdcg", "mtc_prior_ws_line4": 20000, "mtc_prior_ws_line5": 165400}), kb)
-    assert "Form 2555" in str(wp.calculation["abstained"].get("minimum_tax_credit"))
+# Last year (2024) single after Form 2555: Form 6251 income 300,000, so line 10 = 300,000 - 85,700 = 214,300; Form 2555
+# exclusions 100,000, so Foreign Earned Income Tax Worksheet line 3 = Form 8801 line 27 = 314,300.
+FEI = {"mtc_prior_filing_status": "single", "mtc_prior_6251_income": 300000, "mtc_prior_exclusion_items": 0, "mtc_prior_form_2555": True,
+       "mtc_prior_2555_exclusions": 100000, "mtc_prior_amt": 10000}
+
+
+def trace(wp, rule):
+    return {t["step"]: t["result"] for t in wp.calculation["trace"] if t["rule"] == rule}
+
+
+def test_form_2555_with_the_qualified_dividends_worksheet_last_year(kb):
+    # AMT capital gain excess = 250,000 - 214,300 = 35,700, so line 28 = 214,300 (= lines 30, 31 and 37); line 32 =
+    # 100,000; line 36 = 0 (47,025 < 64,300); line 45 = 214,300. Line 53 = 26,000 + 15% x 214,300 = 58,145 < line 54
+    # (314,300 x 28% - 4,652 = 83,352). Worksheet line 6 = 58,145 - 26% x 100,000 = 32,145 = line 11; line 15 =
+    # 32,145 - 25,000 = 7,145; line 21 = 10,000 - 7,145 = 2,855, all allowed (room 7,973).
+    wp = resolve(case(mtc_prior_6251_line10=25000, mtc_prior_tax_worksheet="qdcg", mtc_prior_ws_line4=250000,
+                      mtc_prior_ws_line5=64300, **FEI), kb)
+    t = trace(wp, "fed.ind.form_8801_part1")
+    assert (t["mtc_cg_excess"], t["mtc_l28"], t["mtc_line55"], t["mtc_line11"]) == (35700, 214300, 58145, 32145)
+    assert values(wp, "minimum_tax_credit", "mtc_carryforward_next_year") == (2855, 0)
+
+
+def test_form_2555_with_the_schedule_d_tax_worksheet_last_year(kb):
+    # No AMT capital gain excess (Schedule D Tax Worksheet line 10 = 50,000 < 214,300): line 28 = 30 = 31 = 50,000;
+    # line 32 = 264,300; line 45 = 50,000 (518,900 - 264,300 = 254,600). Line 53 = 264,300 x 28% - 4,652 + 7,500 =
+    # 76,852; line 11 = 76,852 - 26,000 = 50,852; line 15 = 5,852; line 21 = 4,148.
+    sdtw = {"mtc_prior_tax_worksheet": "sdtw", "mtc_prior_ws_line4": 50000, "mtc_prior_sdtw_line10": 50000,
+            "mtc_prior_ws_line5": 264300, "mtc_prior_sdtw_line21": 264300}
+    wp = resolve(case(mtc_prior_6251_line10=45000, **sdtw, **FEI), kb)
+    assert trace(wp, "fed.ind.form_8801_part1")["mtc_line11"] == 50852
+    assert values(wp, "minimum_tax_credit", "mtc_carryforward_next_year") == (4148, 0)
+    # With an AMT capital gain excess the Unrecaptured Section 1250 Gain Worksheet would be refigured: refused.
+    wp = resolve(case(mtc_prior_6251_line10=45000, **{**sdtw, "mtc_prior_ws_line4": 250000, "mtc_prior_sdtw_line10": 250000},
+                      **FEI), kb)
+    assert "Unrecaptured Section 1250" in str(wp.calculation["abstained"].get("minimum_tax_credit"))
 
 
 @pytest.mark.parametrize("facts, message", [

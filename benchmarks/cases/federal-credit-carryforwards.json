@@ -454,6 +454,35 @@
         "kind": "worked",
         "derivation": "2025 single, wages 200,000: Form 3800 line 11 = 12 = regular tax 37,067; line 13 = 25% x (37,067 - 25,000) = 3,016.75; line 14 = Form 6251 line 9 = (200,000 - 88,100) x 26% = 29,094; line 16 = 7,973, line 17 = 5,000 (line 6). Form 8844 (Rev. March 2020): line 2 = 20% x 75,000 = 15,000 = line 4. Form 3800 Section B: line 18 = 75% x 29,094 = 21,820.50; line 19 = 21,820.50 (more than 3,016.75); line 20 = 37,067 - 21,820.50 = 15,246.50; line 21 = 15,246.50 - 5,000 = 10,246.50; line 22 = 15,000 + 1,000 carryforward = 16,000; line 24 = 500; line 25 = 16,500; line 26 = 10,246.50 (6,253.50 not allowed). Section C: line 27 = 37,067 - 3,016.75 = 34,050.25; line 28 = 5,000 + 10,246.50 = 15,246.50; line 29 = 18,803.75; line 36 = 6,000, line 37 = 6,000. Line 38 = 5,000 + 10,246.50 + 6,000 = 21,246.50. Total tax = 37,067 - 21,246.50 = 15,820.50 (no AMT: 29,094 is less than the regular tax before credits)."
       }
+    },
+    {
+      "id": "minimum-tax-credit-form-2555-capital-gain-excess-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 200000,
+        "mtc_prior_amt": 10000,
+        "mtc_prior_filing_status": "single",
+        "mtc_prior_6251_income": 300000,
+        "mtc_prior_exclusion_items": 0,
+        "mtc_prior_form_2555": true,
+        "mtc_prior_2555_exclusions": 100000,
+        "mtc_prior_6251_line10": 25000,
+        "mtc_prior_tax_worksheet": "qdcg",
+        "mtc_prior_ws_line4": 250000,
+        "mtc_prior_ws_line5": 64300
+      },
+      "expect": {
+        "values": {
+          "minimum_tax_credit": 2855,
+          "mtc_carryforward_next_year": 0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 8801 for 2025 (2024 single). Part I: line 4 = 300,000; exemption 85,700 (no phase-out under 609,350), line 10 = 214,300. Foreign Earned Income Tax Worksheet: line 2c = 100,000, line 3 = 314,300 = Form 8801 line 27 (last year's tax used the Qualified Dividends and Capital Gain Tax Worksheet). AMT capital gain excess = worksheet line 4 250,000 - line 10 214,300 = 35,700; modifications 1-2 reduce worksheet lines 3 and 2 by it, so line 28 = 214,300 = line 30 = line 31 = line 37; line 32 = 100,000. Line 35 = 64,300, line 36 = max(0, 47,025 - 64,300) = 0, line 38 = 0; line 45 = min(214,300, 518,900 - 64,300) = 214,300; line 47 = 214,300, line 48 = 0, line 51 = 0. Line 53 = 26% x 100,000 + 15% x 214,300 = 26,000 + 32,145 = 58,145; line 54 = 28% x 314,300 - 4,652 = 83,352; line 55 = 58,145 = worksheet line 4. Worksheet line 5 = 26% x 100,000 = 26,000; line 6 = 32,145 = line 11. Line 15 = 32,145 - 25,000 = 7,145; line 21 = 10,000 - 7,145 = 2,855. 2025: line 22 = regular tax 37,067 (taxable income 184,250), line 23 = (200,000 - 88,100) x 26% = 29,094; room 7,973, so the whole 2,855 is allowed and nothing carries."
+      }
     }
   ]
 }
