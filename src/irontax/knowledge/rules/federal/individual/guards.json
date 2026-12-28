@@ -421,4 +421,30 @@
       "total_income"
     ]
   }
+,
+  {
+    "id": "fed.ind.guard.adoption_employer_benefits",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Employer-provided adoption benefits (Form 8839 Part III)",
+    "authorities": [
+      "f8839-2024",
+      "f8839-2025",
+      "f8839-2026"
+    ],
+    "inputs": {},
+    "condition": "adoption_employer_benefits > 0",
+    "provision": "Employer-provided adoption benefits (Form W-2 box 12, code T): the Form 8839 Part III exclusion and the taxable benefits on Form 1040 line 1f",
+    "message": "Employer-provided adoption benefits are not figured: Form 8839 Part III decides how much is excluded and how much is taxable on Form 1040 line 1f.",
+    "todo": "13.27",
+    "affects": [
+      "total_income"
+    ]
+  }
 ]

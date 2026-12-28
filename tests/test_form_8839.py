@@ -103,3 +103,8 @@ def test_more_than_three_children_on_a_second_form(kb):
     assert "children 4 to 6" in str(wp.calculation["abstained"].get("adoption_credit"))
     wp = resolve(case(adoption_child1_expenses=10000, adoption_child4_expenses=10000), kb)
     assert values(wp, "adoption_refundable_credit") == (10000,)
+
+
+def test_employer_benefits_without_a_credit_are_reported_not_ignored(kb):
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000, "adoption_employer_benefits": 4000}}, kb)
+    assert any(i["id"] == "fed.ind.guard.adoption_employer_benefits" for i in wp.issues)

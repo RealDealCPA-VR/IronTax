@@ -785,6 +785,9 @@ Global acceptance rules (apply to every task):
   stated credit or a Form 1116 credit is still refused when it could change the AMT. Part 6 done 2026-12-27: Form
   8839 for more than three children: children 4 to 6 on a second Form 8839, combined on one form's lines 7-9 and
   12-18 (Instructions for Form 8839, More Than Three Eligible Children); more than six is refused by name.)
+  Gap closed 2026-12-27: employer-provided adoption benefits with no adoption credit claimed were ignored without a
+  word; guard fed.ind.guard.adoption_employer_benefits now reports them (Form 8839 Part III and line 1f stay open:
+  line 1f would have to join the wages input, which every wage-based rule reads).
 - [ ] 13.19 What 13.7 guards: partnership special allocations and section 704(c), changes in partners' or
   shareholders' interests during the year (section 706(d); the S corporation per-day allocation), Schedule K items
   other than Form 1065 lines 1-10, 14a and 18-19 and Form 1120-S lines 1-9 and 16a-16d, worksheet line 1b rentals,
@@ -1172,6 +1175,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Employer adoption benefits guard, 13.27):** a silent gap closed.
+  Gate: 1,564 tests pass; bench 454/454 (93 source-proven, 361 hand-worked); 171 rules, 867 authorities, 530 snapshots.
 - **2026-12-27 (Form 8824 additional depreciation, 13.30 part 5):** the section 1250 line 21 rule.
   Gate: 1,563 tests pass; bench 454/454 (93 source-proven, 361 hand-worked); 170 rules, 867 authorities, 530 snapshots.
 - **2026-12-27 (Form 8824 with a section 121 exclusion, 13.30 part 4):** a former home exchanged.

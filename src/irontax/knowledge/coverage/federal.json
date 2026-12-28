@@ -216,6 +216,12 @@
           ]
         },
         {
+          "form": "Employer-provided adoption benefits (Form 8839 Part III and Form 1040 line 1f)",
+          "guards": [
+            "fed.ind.guard.adoption_employer_benefits"
+          ]
+        },
+        {
           "form": "NOL carrybacks",
           "guards": [
             "fed.ind.guard.nol_other"
