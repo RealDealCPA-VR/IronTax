@@ -304,3 +304,13 @@ def test_form_6198_with_box_16_code_f_or_box_12_code_i_is_refused():
         with pytest.raises(ValueError, match="Form 6198 with amounts other than box 1"):
             schedule_k1s.prepare([k1(beginning_stock_basis=1000, box1=-100, all_at_risk=False,
                                      at_risk={"adjusted_basis_begin": 1000}, **extra)], 2025)
+
+
+def test_box_10_code_c_section_1256_contracts_on_form_7203():
+    # A loss on line 40: line 10 = 1,000 + 2,000 = 3,000 covers it; ending stock basis 2,600; Form 6781 line 1 -400.
+    r = schedule_k1s.prepare([k1(beginning_stock_basis=1000, box1=2000, box10c=-400)], 2025)
+    w = r["rows"][0]["form_7203"]
+    assert (w["line40"]["c"], w["line15"], r["totals"]["facts"]["f6781_k1_line1"]) == (400, 2600, -400)
+    # A gain on line 3i.
+    r = schedule_k1s.prepare([k1(beginning_stock_basis=1000, box10c=500)], 2025)
+    assert (r["rows"][0]["form_7203"]["line3"]["3i"], r["totals"]["facts"]["f6781_k1_line1"]) == (500, 500)

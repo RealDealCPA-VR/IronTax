@@ -356,3 +356,20 @@ def test_box_13_code_i_royalty_deductions_on_schedule_e_line_19():
     # Basis 1,000 for a 3,000 loss and 1,000 of royalty deductions: 250 allowed, 750 suspended.
     r = schedule_k1.prepare([k1(beginning_basis=1000, box1=-3000, box13i=1000)], 2025)
     assert r["facts"]["k1_royalties"] == -250 and r["rows"][0]["worksheet"]["suspended"]["royalty_deductions"] == 750
+
+
+def test_box_11_code_c_section_1256_contracts_go_to_form_6781(kb):
+    # A gain increases basis (worksheet line 4k): 10,000 + 5,000 = 15,000; Form 6781 line 1 5,000.
+    r = schedule_k1.prepare([k1(box11c=5000)], 2025)
+    assert (r["rows"][0]["worksheet"]["line18"], r["facts"]["f6781_k1_line1"]) == (15000, 5000)
+    # A loss is limited by basis (line 15h): 1,000 for 3,000 + 1,000 of losses: 250 allowed, 750 suspended.
+    r = schedule_k1.prepare([k1(beginning_basis=1000, box1=-3000, box11c=-1000)], 2025)
+    assert r["facts"]["f6781_k1_line1"] == -250 and r["rows"][0]["worksheet"]["suspended"]["other_loss"] == 750
+    with pytest.raises(ValueError, match="Form 6198"):
+        schedule_k1.prepare([k1(box1=-100, box11c=-10, all_at_risk=False,
+                                at_risk={"nonrecourse_begin": 0, "nonrecourse_end": 0})], 2025)
+    # On the return: Form 6781 line 8 = 40% of 10,000, line 9 = 60%.
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000},
+            "partnership_k1s": [k1(box11c=10000)]}
+    v = values(resolve(case, kb))
+    assert (v["form_6781_line8"], v["form_6781_line9"], v["capital_gain_line7"]) == (4000, 6000, 10000)

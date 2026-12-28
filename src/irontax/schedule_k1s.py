@@ -20,6 +20,8 @@ A case's ``s_corporation_k1s`` is a list, one entry per K-1:
     box17a, box17b           box 17 codes A and B, investment income and expenses: Form 4952 lines 4a and 5
     box16a ... box16d        box 16 codes A (tax-exempt interest), B (other tax-exempt income), C (nondeductible
                              expenses) and D (distributions)
+    box10c                   box 10 code C, the net gain or (loss) from section 1256 contracts: a gain on Form 7203
+                             line 3i, a loss on line 40 (suspended as other_loss); then Form 6781 line 1
     box16f                   box 16 code F, foreign taxes paid or accrued: Form 7203 line 46 (suspended as
                              foreign_taxes); the credit comes from Schedule K-3 (asked: foreign_taxes_from_k3_given,
                              as for partnership box 21)
@@ -71,7 +73,7 @@ at_risk may add part_iii (Form 6198 Part III, as for partnerships). As for partn
 is refused by name.
 
 Not computed and refused by name: the Regulations section 1.1367-1(g) election, a basis limit that reduces
-contributions under more than one box 12 code, and boxes 10, 11, 12 (other than codes A-I), 13-15, 17 (other than codes
+contributions under more than one box 12 code, and boxes 10 (other than code C), 11, 12 (other than codes A-I), 13-15, 17 (other than codes
 A, B and V) and 16 code E.
 """
 from __future__ import annotations
@@ -81,7 +83,7 @@ from decimal import Decimal
 from .schedule_k1 import MONEY as K1065_MONEY, _cents, _d, _flag, new_totals, part_iii, place
 
 TODO = "TODO 13.16"
-MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8a", "box8b", "box8c", "box9",
+MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8a", "box8b", "box8c", "box9", "box10c",
          "box12a", "box12b", "box12c", "box12d", "box12e", "box12f", "box12g", "box12h", "box12i", "box17a", "box17b",
          "box16a", "box16b", "box16c", "box16d", "box16f", "beginning_stock_basis", "contributions",
          "wages_from_corporation")
@@ -93,10 +95,10 @@ AT_RISK = ("adjusted_basis_begin", "increases", "decreases", "part_iii")
 LOAN_KEYS = ("balance_begin", "debt_basis_begin", "advances", "repayment", "formal_note", "held_over_one_year")
 # Form 7203 Part III lines for the loss classes (the boxes that feed them use Schedule K-1 (Form 1120-S) numbers).
 BOXES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3", "short_term": "box7",
-         "long_term": "box8a", "section_1231": "box9"}
+         "long_term": "box8a", "section_1231": "box9", "other_loss": "box10c"}
 # Schedule K-1 (Form 1120-S) box -> the Schedule K-1 (Form 1065) box with the same line on the return.
 AS_1065 = {"box1": "box1", "box2": "box2", "box3": "box3", "box4": "box5", "box5a": "box6a", "box5b": "box6b",
-           "box6": "box7", "box7": "box8", "box8a": "box9a", "box8b": "box9b", "box8c": "box9c", "box9": "box10",
+           "box6": "box7", "box7": "box8", "box8a": "box9a", "box8b": "box9b", "box8c": "box9c", "box9": "box10", "box10c": "box11c",
            "box16a": "box18a", "box16f": "box21", "box17a": "box20a", "box17b": "box20b",
            **{f"box12{c}": f"box13{c}" for c in "abcdefghi"}}
 # Form 7203 line 42, charitable contributions: one class per box 12 code (named as for partnership box 13).
@@ -161,7 +163,7 @@ def form_6198(k1: dict, a: dict, ordinary: Decimal, what: str) -> dict:
     if not isinstance(at, dict) or set(at) - set(AT_RISK) or "adjusted_basis_begin" not in at:
         raise ValueError(f"{what}: some amounts are not at risk, so give at_risk {{\"adjusted_basis_begin\" (Form 6198 "
                          f"line 6), \"increases\" (line 7), \"decreases\" (line 9), and \"part_iii\" for Part III}}")
-    for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box2", "box3",
+    for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box11c", "box2", "box3",
                 *(AS_1065[box] for box in DEDUCTIONS.values())):
         if a[key]:
             raise ValueError(f"{what}: Form 6198 with amounts other than box 1 ({key}) is not supported ({TODO})")
@@ -200,7 +202,7 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
     line3 = {"3a": max(Decimal(0), a["box1"]), "3b": max(Decimal(0), a["box2"]), "3c": max(Decimal(0), a["box3"]),
              "3d": a["box4"], "3e": a["box5a"], "3f": a["box6"],
              "3g": max(Decimal(0), a["box7"]) + max(Decimal(0), a["box8a"]), "3h": max(Decimal(0), a["box9"]),
-             "3k": a["box16a"] + a["box16b"]}
+             "3i": max(Decimal(0), a["box10c"]), "3k": a["box16a"] + a["box16b"]}
     line4 = sum(line3.values(), Decimal(0))
     line5 = a["beginning_stock_basis"] + a["contributions"] + line4
     line6 = a["box16d"]
@@ -271,6 +273,7 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
                        "d": sum((col_d[c] for c in CONTRIBUTIONS), Decimal(0))},
             "line43": {"a": col_a["investment_interest"], "c": col_c["investment_interest"],
                        "d": col_d["investment_interest"]},
+            "line40": {"a": col_a["other_loss"], "c": col_c["other_loss"], "d": col_d["other_loss"]},
             "line45": {"a": col_a["royalty_deductions"], "c": col_c["royalty_deductions"],
                        "d": col_d["royalty_deductions"]},
             "line46": {"a": col_a["foreign_taxes"], "c": col_c["foreign_taxes"], "d": col_d["foreign_taxes"]},

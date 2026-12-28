@@ -665,7 +665,13 @@ Global acceptance rules (apply to every task):
   from the stored forms and their instructions; new rule fed.ind.form_6781): line 1 gains and losses (and Schedule
   K-1 amounts), line 4 Form 1099-B adjustments, the box D carryback on line 6 as stated (checked against the line 5
   loss), line 8 (40%) to Schedule D line 4 and line 9 (60%) to line 11 (fed.ind.schedule_d 1.3.0). Part II
-  (straddles), Part III and the mixed straddle elections stay on the stated Schedule D lines.)
+  (straddles), Part III and the mixed straddle elections stay on the stated Schedule D lines.
+  Part 29 done 2026-12-28: section 1256 contracts from K-1s, partnership box 11 code C and S corporation box 10 code C
+  (K-1 instructions: report on Form 6781): a gain increases basis (worksheet line 4k, Form 7203 line 3i), a loss is
+  limited by basis with the other losses (line 15h, Form 7203 line 40; suspended as other_loss), and the net goes on
+  Form 6781 line 1 (f6781_k1_line1). Not passive; refused by name with amounts not at risk. Still open: partnership
+  11 (other than code C), 12, 13 codes J-ZZ, 15-17, 20 other than A, B and Z; S corporation 10 (other than code C),
+  11, 12 codes J-ZZ, 13-15, 16E, 17 other than A, B and V; Form 1116 from Schedule K-3.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -1613,6 +1619,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (K-1 section 1256 contracts, 13.16 part 29):** box 11 / box 10 code C through basis to Form 6781.
+  Gate: 1,844 tests pass; bench 507/507 (99 source-proven, 408 hand-worked); 190 rules, 1,003 authorities, 567 snapshots.
 - **2026-12-28 (Form 6781, 13.16 part 28):** section 1256 contracts, 40% short-term and 60% long-term on Schedule D.
   Gate: 1,842 tests pass; bench 506/506 (99 source-proven, 407 hand-worked); 190 rules, 1,003 authorities, 567 snapshots.
 - **2026-12-28 (Schedule K royalty deductions, 13.19 part 15):** entity royalty deductions to each owner's K-1.
