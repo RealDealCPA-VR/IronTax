@@ -1007,6 +1007,14 @@ Global acceptance rules (apply to every task):
   spouses (Form 540 and 540NR line 6, refused before): line 7 is 0 when both can be claimed and 1 when only one can,
   and the blind and senior credits (lines 8-9) go only to a spouse who cannot be claimed; line 18 uses the Standard
   Deduction Worksheet for Dependents ("you (or your spouse/RDP)"). New input ca_dependent_spouses.
+  Part 5 done 2026-12-27: form FTB 5805 Worksheet II, the regular method, on Form 540 line 113 and Form 540NR line 123
+  (ca.ind.form_540 2.8.0, ca.ind.form_540nr 2.7.0; ca_5805_regular_method). Line 1 is Part II line 6 times 30%, 40%,
+  0% and 30%; line 2 the estimated payments by due date (ca_5805_est_q1-q4) plus withholding in the same shares, or the
+  actual uneven amounts (Part I question 3, ca_5805_withheld_q1-q4). Each payment goes to earlier underpayments first.
+  The penalty runs to the paying installment's due date or April 15 at each period's rate (2024: 7%/366 then 8%/365;
+  2025: 8% then 7%/365), with days counted as the FTB maximum-days table counts them. Refused by name: payments made
+  off their due dates (subsequent-payment computations), tax paid with a return filed before February 1, choosing
+  both methods, and the annualized method (still open with the rest of this item).
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
 
@@ -1194,6 +1202,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (FTB 5805 regular method, 14.4 part 5):** Worksheet II on Forms 540 and 540NR.
+  Gate: 1,582 tests pass; bench 458/458 (93 source-proven, 365 hand-worked); 171 rules, 879 authorities, 530 snapshots.
 - **2026-12-27 (Schedule S for two states, 14.3 part 7):** each state's line 12 added.
   Gate: 1,573 tests pass; bench 457/457 (93 source-proven, 364 hand-worked); 171 rules, 877 authorities, 530 snapshots.
 - **2026-12-27 (Schedule S limited states, 14.3 part 6):** DC, NH, TN and VA for the taxes named.

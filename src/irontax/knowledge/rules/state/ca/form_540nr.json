@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540nr",
-    "version": "2.6.0",
+    "version": "2.7.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California nonresident or part-year resident income tax return (Form 540NR)",
@@ -44,7 +44,9 @@
       "ftb-540-s-2025",
       "ftb-540-s-nonresident-2025",
       "ftb-540nr-ostc-2025",
-      "ftb-540nr-p-ostc-2025"
+      "ftb-540nr-p-ostc-2025",
+      "ftb-5805-regular-2024",
+      "ftb-5805-regular-2025"
     ],
     "forms": [
       "Form 540NR (California Nonresident or Part-Year Resident Income Tax Return)",
@@ -52,9 +54,10 @@
       "Form FTB 5805 (Underpayment of Estimated Tax), Part II short method",
       "Schedule P (540NR) Parts II and III (section A1)",
       "Form FTB 3514 Parts VI, VIII and X (part-year resident CalEITC, YCTC and FYTC)",
-      "Schedule S (Other State Tax Credit) for a nonresident of California"
+      "Schedule S (Other State Tax Credit) for a nonresident of California",
+      "Form FTB 5805 Worksheet II (regular method)"
     ],
-    "notes": "Lines 7-31 are the Form 540 computation on income from all sources (ca.ind.form_540: Schedule CA columns B and C, the deduction, line 19 and the line 31 tax). California AGI (Schedule CA (540NR) Part II line 27 column E) is stated. Part IV prorates the deduction by California AGI over AGI from all sources; line 36 is the tax rate on all income, rounded to four places as the FTB does, and lines 38-39 prorate the exemption credits (after the AGI Limitation Worksheet). Line 50 is the FTB 3506 credit (not prorated; a nonresident needs California-source earned income) and line 61 the renter's credit by full months of residence (6-11). Lines 51-55 figure the joint custody head of household or dependent parent credit (30% of line 31 less line 11, or line n, plus line 41) and the senior head of household credit (2% of line 19), each prorated by line 38 and capped. The other special credits (lines 58-60), Schedule P (540NR) Part II is figured when there are no stated AMT adjustments: the total tentative minimum tax (Schedule P (540) Part I and lines 22-24 on income from all sources) gives the California AMT rate (line 42, four places), applied to California AMTI (California AGI less the AMT itemized deductions prorated by line 38); line 45 less line 37 is line 71. With stated adjustments the AMT is stated. With a tentative minimum tax the child and dependent care credit offsets only line 42 less it (Part III Section A1). The refundable credits on lines 85-87 are the form FTB 3514 CalEITC, YCTC and FYTC (figured as on Form 540: California earned income is wages subject to California withholding, through ca_eitc_earned_income_adjustment) times line 38, for filers who lived in California at least 183 days; Worksheet 4 (negative total taxable income) is refused. Line 84 (the motion picture credit) is stated. Line 123 is the stated penalty unless the form FTB 5805 short method is chosen (line 1 is lines 63, 71 and 72 plus section 453A interest; line 3 lines 81 and 83; the $1,000,000 test uses California AGI, line 32). Schedule S (credit code 187, lines 58-59) is figured for a nonresident all year whose state of residence is in General Information D (Arizona, Guam, Oregon or Virginia): line 2 is line 63 before the credit, line 4 California AGI (line 32), line 9 the total AGI taxed by the state of residence; the credit is not prorated by line 38 and, in Schedule P (540NR) Section B3, is not limited by the tentative minimum tax. Part-year residents, another state, more than one state and stated special credits beside it are refused.",
+    "notes": "Lines 7-31 are the Form 540 computation on income from all sources (ca.ind.form_540: Schedule CA columns B and C, the deduction, line 19 and the line 31 tax). California AGI (Schedule CA (540NR) Part II line 27 column E) is stated. Part IV prorates the deduction by California AGI over AGI from all sources; line 36 is the tax rate on all income, rounded to four places as the FTB does, and lines 38-39 prorate the exemption credits (after the AGI Limitation Worksheet). Line 50 is the FTB 3506 credit (not prorated; a nonresident needs California-source earned income) and line 61 the renter's credit by full months of residence (6-11). Lines 51-55 figure the joint custody head of household or dependent parent credit (30% of line 31 less line 11, or line n, plus line 41) and the senior head of household credit (2% of line 19), each prorated by line 38 and capped. The other special credits (lines 58-60), Schedule P (540NR) Part II is figured when there are no stated AMT adjustments: the total tentative minimum tax (Schedule P (540) Part I and lines 22-24 on income from all sources) gives the California AMT rate (line 42, four places), applied to California AMTI (California AGI less the AMT itemized deductions prorated by line 38); line 45 less line 37 is line 71. With stated adjustments the AMT is stated. With a tentative minimum tax the child and dependent care credit offsets only line 42 less it (Part III Section A1). The refundable credits on lines 85-87 are the form FTB 3514 CalEITC, YCTC and FYTC (figured as on Form 540: California earned income is wages subject to California withholding, through ca_eitc_earned_income_adjustment) times line 38, for filers who lived in California at least 183 days; Worksheet 4 (negative total taxable income) is refused. Line 84 (the motion picture credit) is stated. Line 123 is the stated penalty unless the form FTB 5805 short method is chosen (line 1 is lines 63, 71 and 72 plus section 453A interest; line 3 lines 81 and 83; the $1,000,000 test uses California AGI, line 32). Schedule S (credit code 187, lines 58-59) is figured for a nonresident all year whose state of residence is in General Information D (Arizona, Guam, Oregon or Virginia): line 2 is line 63 before the credit, line 4 California AGI (line 32), line 9 the total AGI taxed by the state of residence; the credit is not prorated by line 38 and, in Schedule P (540NR) Section B3, is not limited by the tentative minimum tax. Part-year residents, another state, more than one state and stated special credits beside it are refused. Form FTB 5805 Worksheet II (regular method): line 1 is Part II line 6 times 30%, 40%, 0% and 30%; line 2 the estimated payments made by each due date plus withholding (Part II line 3) in the same shares, or the actual uneven amounts. Lines 3-9 apply each payment to earlier underpayments first. The penalty runs on each underpayment from its due date to the due date of the payment that pays it, or to April 15 of the next year, at each period's rate (2024: 7% over 366 days to June 30, 8% over 365 after; 2025: 8% then 7%, over 365). Days are counted as the FTB's maximum-days table counts them (76 and 289 for the first installment, 15 and 289 for the second, 212 for the third, 90 for the fourth): after the due date through the day paid, so an underpayment paid on June 15 runs 61 days, and rate period 2 runs 77 days to September 15 and 199 to January 15. Each payment is taken as made on its due date; payments made on other dates and tax paid with a return filed before February 1 are refused.",
     "inputs": {
       "ca_withholding": {
         "type": "money",
@@ -253,6 +256,54 @@
       "ca_nr_nonresident_all_year": {
         "type": "bool",
         "description": "A nonresident of California for all of the year (not a part-year resident): Schedule S General Information D and E"
+      },
+      "ca_5805_regular_method": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The form FTB 5805 regular method (Worksheet II) is not used",
+        "description": "Figure the estimated tax penalty (Form 540 line 113 or Form 540NR line 123) with the form FTB 5805 regular method (Worksheet II)"
+      },
+      "ca_5805_est_q1": {
+        "type": "money",
+        "description": "Form FTB 5805 Worksheet II line 2 column (a): California estimated tax paid by April 15 (including a prior-year overpayment applied)"
+      },
+      "ca_5805_est_q2": {
+        "type": "money",
+        "description": "Worksheet II line 2 column (b): California estimated tax paid after April 15 and by June 15"
+      },
+      "ca_5805_est_q3": {
+        "type": "money",
+        "description": "Worksheet II line 2 column (c): California estimated tax paid after June 15 and by September 15"
+      },
+      "ca_5805_est_q4": {
+        "type": "money",
+        "description": "Worksheet II line 2 column (d): California estimated tax paid after September 15 and by January 15 of the next year"
+      },
+      "ca_5805_withheld_q1": {
+        "type": "money",
+        "description": "Form FTB 5805 Part I question 3: California tax actually withheld by April 15"
+      },
+      "ca_5805_withheld_q2": {
+        "type": "money",
+        "description": "Part I question 3: California tax actually withheld after April 15 and by June 15"
+      },
+      "ca_5805_withheld_q3": {
+        "type": "money",
+        "description": "Part I question 3: California tax actually withheld after June 15 and by September 15"
+      },
+      "ca_5805_withheld_q4": {
+        "type": "money",
+        "description": "Part I question 3: California tax actually withheld after September 15 (to the end of the year)"
+      },
+      "ca_5805_paid_on_due_dates": {
+        "type": "bool",
+        "description": "Each California estimated payment was made on its due date (Worksheet II takes it as paid that day; one paid earlier or later needs the subsequent-payment computations)"
+      },
+      "ca_5805_paid_before_feb_1": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The return was not filed, with the tax paid, before February 1 of the next year",
+        "description": "The return was filed and the tax paid before February 1 of the next year (the tax paid then goes in Worksheet II column (d))"
       }
     },
     "params": {
@@ -365,6 +416,50 @@
             "GU": 1,
             "OR": 1,
             "VA": 1
+          }
+        }
+      },
+      "ca_nr_5805w": {
+        "authority": [
+          "ftb-5805-regular-2024",
+          "ftb-5805-regular-2025"
+        ],
+        "by_year": {
+          "2024": {
+            "share_a": 0.3,
+            "share_b": 0.4,
+            "share_c": 0,
+            "share_d": 0.3,
+            "r1": 0.07,
+            "y1": 366,
+            "r2": 0.08,
+            "y2": 365,
+            "a1": 76,
+            "a2": 289,
+            "b1": 15,
+            "b2": 289,
+            "d2": 90,
+            "a_to_b": 61,
+            "p2_to_c": 77,
+            "p2_to_d": 199
+          },
+          "2025": {
+            "share_a": 0.3,
+            "share_b": 0.4,
+            "share_c": 0,
+            "share_d": 0.3,
+            "r1": 0.08,
+            "y1": 365,
+            "r2": 0.07,
+            "y2": 365,
+            "a1": 76,
+            "a2": 289,
+            "b1": 15,
+            "b2": 289,
+            "d2": 90,
+            "a_to_b": 61,
+            "p2_to_c": 77,
+            "p2_to_d": 199
           }
         }
       }
@@ -571,7 +666,7 @@
       {
         "name": "ca_nr_5805_line6",
         "line": "Form FTB 5805 Part II line 6 (Form 540NR)",
-        "expr": "0 if not (ca_5805_short_method and ca_nr_5805_line4 >= ca_nr_5805['threshold'][('mfs' if filing_status == 'mfs' else 'other')]) else (round_cents(ca_nr_5805_line1 * ca_nr_5805['current_rate']) if ca_nr_line32 >= ca_nr_5805['high_agi'][('mfs' if filing_status == 'mfs' else 'other')] or not ca_prior_year_return_filed else min(round_cents(ca_nr_5805_line1 * ca_nr_5805['current_rate']), round_cents(ca_prior_year_tax * (ca_nr_5805['prior_rate'] if ca_prior_year_ca_agi > ca_nr_5805['prior_agi'][('mfs' if filing_status == 'mfs' else 'other')] else 1))))"
+        "expr": "0 if not ((ca_5805_short_method or ca_5805_regular_method) and ca_nr_5805_line4 >= ca_nr_5805['threshold'][('mfs' if filing_status == 'mfs' else 'other')]) else (round_cents(ca_nr_5805_line1 * ca_nr_5805['current_rate']) if ca_nr_line32 >= ca_nr_5805['high_agi'][('mfs' if filing_status == 'mfs' else 'other')] or not ca_prior_year_return_filed else min(round_cents(ca_nr_5805_line1 * ca_nr_5805['current_rate']), round_cents(ca_prior_year_tax * (ca_nr_5805['prior_rate'] if ca_prior_year_ca_agi > ca_nr_5805['prior_agi'][('mfs' if filing_status == 'mfs' else 'other')] else 1))))"
       },
       {
         "name": "ca_nr_5805_line10",
@@ -579,9 +674,185 @@
         "expr": "0 if not (ca_5805_short_method and ca_nr_5805_line4 >= ca_nr_5805['threshold'][('mfs' if filing_status == 'mfs' else 'other')]) else max(0, ca_nr_5805_line6 - ca_withholding - ca_withholding_592b_593 - (ca_estimated_payments - ca_extension_payment))"
       },
       {
+        "name": "ca_nr_5805w_wh",
+        "line": "Form FTB 5805 Part II line 3 (withholding)",
+        "expr": "ca_withholding + ca_withholding_592b_593"
+      },
+      {
+        "name": "ca_nr_5805w_est",
+        "line": "Estimated tax payments (Form 540NR line 82, less an extension payment)",
+        "expr": "ca_estimated_payments - ca_extension_payment"
+      },
+      {
+        "name": "ca_nr_5805w_ok",
+        "line": "Worksheet II line 2 inputs",
+        "expr": "((ca_5805_est_q1 + ca_5805_est_q2 + ca_5805_est_q3 + ca_5805_est_q4 == ca_nr_5805w_est or unsupported('the four estimated payments (ca_5805_est_q1 to ca_5805_est_q4) must add up to the estimated tax payments stated')) if ca_nr_5805w_est > 0 else True) and ((ca_5805_withheld_q1 + ca_5805_withheld_q2 + ca_5805_withheld_q3 + ca_5805_withheld_q4 == ca_nr_5805w_wh or unsupported('the four amounts withheld (ca_5805_withheld_q1 to ca_5805_withheld_q4) must add up to the withholding (Form FTB 5805 Part I question 3)')) if ca_5805_uneven_withholding else True)"
+      },
+      {
+        "name": "ca_nr_5805w_1a",
+        "line": "Worksheet II line 1, column (a)",
+        "expr": "round_cents(ca_nr_5805_line6 * ca_nr_5805w['share_a'])"
+      },
+      {
+        "name": "ca_nr_5805w_2a",
+        "line": "Worksheet II line 2, column (a)",
+        "expr": "((ca_5805_withheld_q1 if ca_5805_uneven_withholding else round_cents(ca_nr_5805w_wh * ca_nr_5805w['share_a'])) + (ca_5805_est_q1 if ca_nr_5805w_est > 0 else 0)) if ca_nr_5805w_ok else 0"
+      },
+      {
+        "name": "ca_nr_5805w_1b",
+        "line": "Worksheet II line 1, column (b)",
+        "expr": "round_cents(ca_nr_5805_line6 * ca_nr_5805w['share_b'])"
+      },
+      {
+        "name": "ca_nr_5805w_2b",
+        "line": "Worksheet II line 2, column (b)",
+        "expr": "((ca_5805_withheld_q2 if ca_5805_uneven_withholding else round_cents(ca_nr_5805w_wh * ca_nr_5805w['share_b'])) + (ca_5805_est_q2 if ca_nr_5805w_est > 0 else 0)) if ca_nr_5805w_ok else 0"
+      },
+      {
+        "name": "ca_nr_5805w_2c",
+        "line": "Worksheet II line 2, column (c)",
+        "expr": "((ca_5805_withheld_q3 if ca_5805_uneven_withholding else round_cents(ca_nr_5805w_wh * ca_nr_5805w['share_c'])) + (ca_5805_est_q3 if ca_nr_5805w_est > 0 else 0)) if ca_nr_5805w_ok else 0"
+      },
+      {
+        "name": "ca_nr_5805w_1d",
+        "line": "Worksheet II line 1, column (d)",
+        "expr": "round_cents(ca_nr_5805_line6 * ca_nr_5805w['share_d'])"
+      },
+      {
+        "name": "ca_nr_5805w_2d",
+        "line": "Worksheet II line 2, column (d)",
+        "expr": "((ca_5805_withheld_q4 if ca_5805_uneven_withholding else round_cents(ca_nr_5805w_wh * ca_nr_5805w['share_d'])) + (ca_5805_est_q4 if ca_nr_5805w_est > 0 else 0)) if ca_nr_5805w_ok else 0"
+      },
+      {
+        "name": "ca_nr_5805w_8a",
+        "line": "Worksheet II line 8, column (a)",
+        "expr": "max(0, ca_nr_5805w_1a - ca_nr_5805w_2a)"
+      },
+      {
+        "name": "ca_nr_5805w_9a",
+        "line": "Worksheet II line 9, column (a)",
+        "expr": "max(0, ca_nr_5805w_2a - ca_nr_5805w_1a)"
+      },
+      {
+        "name": "ca_nr_5805w_4b",
+        "line": "Worksheet II line 4, column (b)",
+        "expr": "ca_nr_5805w_2b + ca_nr_5805w_9a"
+      },
+      {
+        "name": "ca_nr_5805w_6b",
+        "line": "Worksheet II line 6, column (b)",
+        "expr": "max(0, ca_nr_5805w_4b - ca_nr_5805w_8a)"
+      },
+      {
+        "name": "ca_nr_5805w_7b",
+        "line": "Worksheet II line 7, column (b)",
+        "expr": "max(0, ca_nr_5805w_8a - ca_nr_5805w_4b)"
+      },
+      {
+        "name": "ca_nr_5805w_8b",
+        "line": "Worksheet II line 8, column (b)",
+        "expr": "max(0, ca_nr_5805w_1b - ca_nr_5805w_6b)"
+      },
+      {
+        "name": "ca_nr_5805w_9b",
+        "line": "Worksheet II line 9, column (b)",
+        "expr": "max(0, ca_nr_5805w_6b - ca_nr_5805w_1b)"
+      },
+      {
+        "name": "ca_nr_5805w_4c",
+        "line": "Worksheet II line 4, column (c)",
+        "expr": "ca_nr_5805w_2c + ca_nr_5805w_9b"
+      },
+      {
+        "name": "ca_nr_5805w_5c",
+        "line": "Worksheet II line 5, column (c)",
+        "expr": "ca_nr_5805w_7b + ca_nr_5805w_8b"
+      },
+      {
+        "name": "ca_nr_5805w_6c",
+        "line": "Worksheet II line 6 and line 9, column (c) (line 1 is zero, so line 8 is zero)",
+        "expr": "max(0, ca_nr_5805w_4c - ca_nr_5805w_5c)"
+      },
+      {
+        "name": "ca_nr_5805w_7c",
+        "line": "Worksheet II line 7, column (c)",
+        "expr": "max(0, ca_nr_5805w_5c - ca_nr_5805w_4c)"
+      },
+      {
+        "name": "ca_nr_5805w_4d",
+        "line": "Worksheet II line 4, column (d)",
+        "expr": "ca_nr_5805w_2d + ca_nr_5805w_6c"
+      },
+      {
+        "name": "ca_nr_5805w_6d",
+        "line": "Worksheet II line 6, column (d)",
+        "expr": "max(0, ca_nr_5805w_4d - ca_nr_5805w_7c)"
+      },
+      {
+        "name": "ca_nr_5805w_8d",
+        "line": "Worksheet II line 8, column (d)",
+        "expr": "max(0, ca_nr_5805w_1d - ca_nr_5805w_6d)"
+      },
+      {
+        "name": "ca_nr_5805w_pab",
+        "line": "Column (a) underpayment paid on June 15",
+        "expr": "min(ca_nr_5805w_8a, ca_nr_5805w_4b)"
+      },
+      {
+        "name": "ca_nr_5805w_pac",
+        "line": "Column (a) underpayment paid on September 15",
+        "expr": "min(ca_nr_5805w_8a - ca_nr_5805w_pab, ca_nr_5805w_4c)"
+      },
+      {
+        "name": "ca_nr_5805w_pbc",
+        "line": "Column (b) underpayment paid on September 15",
+        "expr": "min(ca_nr_5805w_8b, ca_nr_5805w_4c - ca_nr_5805w_pac)"
+      },
+      {
+        "name": "ca_nr_5805w_pad",
+        "line": "Column (a) underpayment paid on January 15",
+        "expr": "min(ca_nr_5805w_8a - ca_nr_5805w_pab - ca_nr_5805w_pac, ca_nr_5805w_4d)"
+      },
+      {
+        "name": "ca_nr_5805w_pbd",
+        "line": "Column (b) underpayment paid on January 15",
+        "expr": "min(ca_nr_5805w_8b - ca_nr_5805w_pbc, ca_nr_5805w_4d - ca_nr_5805w_pad)"
+      },
+      {
+        "name": "ca_nr_5805w_11a",
+        "line": "Worksheet II line 11, column (a) (rate period 1)",
+        "expr": "round_cents((ca_nr_5805w_pab * ca_nr_5805w['a_to_b'] + (ca_nr_5805w_8a - ca_nr_5805w_pab) * ca_nr_5805w['a1']) * ca_nr_5805w['r1'] / ca_nr_5805w['y1'])"
+      },
+      {
+        "name": "ca_nr_5805w_13a",
+        "line": "Worksheet II line 13, column (a) (rate period 2)",
+        "expr": "round_cents((ca_nr_5805w_pac * ca_nr_5805w['p2_to_c'] + ca_nr_5805w_pad * ca_nr_5805w['p2_to_d'] + (ca_nr_5805w_8a - ca_nr_5805w_pab - ca_nr_5805w_pac - ca_nr_5805w_pad) * ca_nr_5805w['a2']) * ca_nr_5805w['r2'] / ca_nr_5805w['y2'])"
+      },
+      {
+        "name": "ca_nr_5805w_11b",
+        "line": "Worksheet II line 11, column (b) (rate period 1)",
+        "expr": "round_cents(ca_nr_5805w_8b * ca_nr_5805w['b1'] * ca_nr_5805w['r1'] / ca_nr_5805w['y1'])"
+      },
+      {
+        "name": "ca_nr_5805w_13b",
+        "line": "Worksheet II line 13, column (b) (rate period 2)",
+        "expr": "round_cents((ca_nr_5805w_pbc * ca_nr_5805w['p2_to_c'] + ca_nr_5805w_pbd * ca_nr_5805w['p2_to_d'] + (ca_nr_5805w_8b - ca_nr_5805w_pbc - ca_nr_5805w_pbd) * ca_nr_5805w['b2']) * ca_nr_5805w['r2'] / ca_nr_5805w['y2'])"
+      },
+      {
+        "name": "ca_nr_5805w_13d",
+        "line": "Worksheet II line 13, column (d) (rate period 2)",
+        "expr": "round_cents(ca_nr_5805w_8d * ca_nr_5805w['d2'] * ca_nr_5805w['r2'] / ca_nr_5805w['y2'])"
+      },
+      {
+        "name": "ca_nr_5805w_line14",
+        "line": "Form FTB 5805 Worksheet II line 14 (Part II line 13)",
+        "expr": "0 if ca_nr_5805w_8a + ca_nr_5805w_8b + ca_nr_5805w_8d <= 0 else (unsupported('tax paid with a return filed before February 1 (form FTB 5805 Worksheet II column (d)) is not figured (TODO 14.4)') if ca_5805_paid_before_feb_1 else (unsupported('an estimated payment made before or after its due date needs the Worksheet II subsequent-payment computations, which are not figured (TODO 14.4)') if ca_nr_5805w_est > 0 and not ca_5805_paid_on_due_dates else ca_nr_5805w_11a + ca_nr_5805w_13a + ca_nr_5805w_11b + ca_nr_5805w_13b + ca_nr_5805w_13d))",
+        "note": "Form FTB 5805 Worksheet II (regular method): line 1 is Part II line 6 times 30%, 40%, 0% and 30%; line 2 the estimated payments made by each due date plus withholding (Part II line 3) in the same shares, or the actual uneven amounts. Lines 3-9 apply each payment to earlier underpayments first. The penalty runs on each underpayment from its due date to the due date of the payment that pays it, or to April 15 of the next year, at each period's rate (2024: 7% over 366 days to June 30, 8% over 365 after; 2025: 8% then 7%, over 365). Days are counted as the FTB's maximum-days table counts them (76 and 289 for the first installment, 15 and 289 for the second, 212 for the third, 90 for the fourth): after the due date through the day paid, so an underpayment paid on June 15 runs 61 days, and rate period 2 runs 77 days to September 15 and 199 to January 15. Each payment is taken as made on its due date; payments made on other dates and tax paid with a return filed before February 1 are refused."
+      },
+      {
         "name": "ca_nr_line123",
         "line": "Form 540NR line 123 (form FTB 5805 Part II line 13)",
-        "expr": "ca_estimated_tax_penalty if not ca_5805_short_method else (unsupported('form FTB 5805 Part III (annualized income installment method) is not figured (TODO 14.4)') if ca_5805_annualized else (unsupported('form FTB 5805 with actual uneven withholding dates needs the regular method (Worksheet II), which is not figured (TODO 14.4)') if ca_5805_uneven_withholding else (0 if ca_nr_5805_line10 <= 0 else (unsupported('the form FTB 5805 short method cannot be used when an estimated payment was late; the regular method (Worksheet II) is not figured (TODO 14.4)') if ca_estimated_payments - ca_extension_payment > 0 and not ca_5805_payments_on_time else max(0, round_cents(ca_nr_5805_line10 * ca_nr_5805['factor']) - round_cents(ca_nr_5805_line10 * ca_5805_days_paid_early * ca_nr_5805['daily']))))))"
+        "expr": "ca_estimated_tax_penalty if not (ca_5805_short_method or ca_5805_regular_method) else (unsupported('choose the form FTB 5805 short method or the regular method, not both') if ca_5805_short_method and ca_5805_regular_method else (unsupported('form FTB 5805 Part III (annualized income installment method) is not figured (TODO 14.4)') if ca_5805_annualized else ((ca_nr_5805w_line14 if ca_5805_regular_method else (unsupported('the form FTB 5805 short method takes withholding as paid evenly: with actual uneven withholding use the regular method (ca_5805_regular_method)') if ca_5805_uneven_withholding else (0 if ca_nr_5805_line10 <= 0 else (unsupported('the form FTB 5805 short method cannot be used when an estimated payment was late, and a late payment needs the regular method subsequent-payment computations, which are not figured (TODO 14.4)') if ca_estimated_payments - ca_extension_payment > 0 and not ca_5805_payments_on_time else max(0, round_cents(ca_nr_5805_line10 * ca_nr_5805['factor']) - round_cents(ca_nr_5805_line10 * ca_5805_days_paid_early * ca_nr_5805['daily'])))))))))"
       },
       {
         "name": "ca_nr_line121",
@@ -630,6 +901,41 @@
       "ca_nr_line101",
       "ca_nr_line104",
       "ca_nr_line121",
+      "ca_nr_5805w_wh",
+      "ca_nr_5805w_est",
+      "ca_nr_5805w_ok",
+      "ca_nr_5805w_1a",
+      "ca_nr_5805w_2a",
+      "ca_nr_5805w_1b",
+      "ca_nr_5805w_2b",
+      "ca_nr_5805w_2c",
+      "ca_nr_5805w_1d",
+      "ca_nr_5805w_2d",
+      "ca_nr_5805w_8a",
+      "ca_nr_5805w_9a",
+      "ca_nr_5805w_4b",
+      "ca_nr_5805w_6b",
+      "ca_nr_5805w_7b",
+      "ca_nr_5805w_8b",
+      "ca_nr_5805w_9b",
+      "ca_nr_5805w_4c",
+      "ca_nr_5805w_5c",
+      "ca_nr_5805w_6c",
+      "ca_nr_5805w_7c",
+      "ca_nr_5805w_4d",
+      "ca_nr_5805w_6d",
+      "ca_nr_5805w_8d",
+      "ca_nr_5805w_pab",
+      "ca_nr_5805w_pac",
+      "ca_nr_5805w_pbc",
+      "ca_nr_5805w_pad",
+      "ca_nr_5805w_pbd",
+      "ca_nr_5805w_11a",
+      "ca_nr_5805w_13a",
+      "ca_nr_5805w_11b",
+      "ca_nr_5805w_13b",
+      "ca_nr_5805w_13d",
+      "ca_nr_5805w_line14",
       "ca_nr_line123",
       "ca_nr_line124",
       "ca_nr_line125"

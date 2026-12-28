@@ -617,3 +617,55 @@ def test_schedule_s_for_two_states_adds_each_line_12():
     assert (v["ca_s1_line12"], v["ca_s2_line12"], v["ca_s_line12"]) == (Decimal("1109.83"), 614, Decimal("1723.83"))
     wp, _, _ = _run(2025, **SCHS)
     assert "ca_other_state_2" not in wp.calculation["missing_facts"]
+
+
+REG = {**{k: v for k, v in FTB5805.items() if k not in ("ca_5805_short_method", "ca_5805_payments_on_time")},
+       "ca_5805_regular_method": True, "ca_5805_paid_on_due_dates": True}
+
+
+def test_form_ftb_5805_regular_method():
+    # Worksheet II (2025), required annual payment 6,223.48: line 1 1,867.04 / 2,489.39 / 0 / 1,867.04; withholding 5,000
+    # as 1,500 / 2,000 / 0 / 1,500 and the 1,000 estimate on January 15. Column (a) 367.04 short, paid June 15: 61 days
+    # at 8% = 4.91. Column (b) 856.43 short, paid January 15: 15 days at 8% (2.82) and 199 days at 7% (32.69). Column (d)
+    # 223.47 short, unpaid: 90 days at 7% = 3.86. Line 14 44.28.
+    _, v, _ = _run(2025, **REG, ca_5805_est_q1=0, ca_5805_est_q2=0, ca_5805_est_q3=0, ca_5805_est_q4=1000)
+    assert v["ca_line113"] == Decimal("44.28") and v["ca_line114"] == v["ca_line100"] + Decimal("44.28")
+
+
+def test_form_ftb_5805_regular_method_with_uneven_withholding():
+    # Withheld 1,000 / 1,000 / 1,000 / 2,000 and 250 of estimates each due date: column (a) 617.04 paid June 15 (8.25);
+    # column (b) 1,856.43 (6.10 to June 30), 1,250 paid September 15 (77 days) and 606.43 January 15 (199 days) at 7%
+    # = 41.60; column (d) 223.47 unpaid (3.86). Total 59.81.
+    _, v, _ = _run(2025, **REG, ca_5805_uneven_withholding=True, ca_5805_withheld_q1=1000, ca_5805_withheld_q2=1000,
+                   ca_5805_withheld_q3=1000, ca_5805_withheld_q4=2000, ca_5805_est_q1=250, ca_5805_est_q2=250,
+                   ca_5805_est_q3=250, ca_5805_est_q4=250)
+    assert v["ca_line113"] == Decimal("59.81")
+
+
+def test_form_ftb_5805_regular_method_2024_rates():
+    # 2024: required annual payment 6,000 (the 2024 tax, AGI not over $150,000); 1,800 / 2,400 / 0 / 1,800 against
+    # 1,800 / 2,400 / 0 / 1,500: only column (d) is short, 300 for 90 days at 8% over 365 = 5.92.
+    _, v, _ = _run(2024, **{**REG, "ca_prior_year_tax": 6000, "ca_estimated_payments": 700}, ca_5805_est_q1=300,
+                   ca_5805_est_q2=400, ca_5805_est_q3=0, ca_5805_est_q4=0)
+    assert v["ca_line113"] == Decimal("5.92")
+
+
+def test_form_540nr_ftb_5805_regular_method():
+    # Form 540NR (2025): line 1 2,020.81, required annual payment 90% = 1,818.73 (the 2024 tax 3,000 is larger);
+    # 545.62 / 727.49 / 0 / 545.62 against withholding 450 / 600 / 0 / 450: column (a) 95.62 paid June 15 (1.28),
+    # column (b) 223.11 paid January 15 (0.73 + 8.51), column (d) 318.73 unpaid (5.50). Total 16.02.
+    _, v, _ = _nr(2025, ca_5805_regular_method=True, ca_prior_year_tax=3000, ca_prior_year_ca_agi=80000)
+    assert v["ca_nr_line123"] == Decimal("16.02") and v["ca_nr_line124"] == Decimal("536.83")
+
+
+@pytest.mark.parametrize("extra, words", [
+    ({"ca_5805_short_method": True}, "not both"),
+    ({"ca_5805_paid_on_due_dates": False}, "subsequent-payment"),
+    ({"ca_5805_paid_before_feb_1": True}, "February 1"),
+    ({"ca_5805_est_q4": 900}, "must add up"),
+    ({"ca_5805_annualized": True}, "annualized income installment method"),
+])
+def test_form_ftb_5805_regular_method_refusals(extra, words):
+    facts = {**REG, "ca_5805_est_q1": 0, "ca_5805_est_q2": 0, "ca_5805_est_q3": 0, "ca_5805_est_q4": 1000, **extra}
+    _, _, abstained = _run(2025, **facts)
+    assert words in abstained["ca_line113"]

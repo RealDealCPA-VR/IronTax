@@ -1664,5 +1664,53 @@
       "If you have a credit from more than one state, figure the credit separately by completing a separate Schedule S for each state. Add the credits from each state’s Schedule S, line 12 and enter the total on your tax return."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "ftb-5805-regular-2024",
+    "citation": "FTB, 2024 Instructions for Form FTB 5805",
+    "title": "Form FTB 5805 Worksheet II, Regular Method to Figure Your Underpayment and Penalty, tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-5805-instructions-2024",
+    "locator": "Instructions for Worksheet II (lines 1, 2 and 8; Payment Application; maximum days); Worksheet II Parts I and II",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-5805-instructions.html",
+    "excerpts": [
+      "For most taxpayers, this is the amount shown on form FTB 5805, Side 2, Part II, line 6 multiplied by 30% for column (a) and column (d), enter -0- in column (c), and 40% for column (b).",
+      "Enter in column (a) and column (d) the result of the amount shown on form FTB 5805, Part ll, line 3 multiplied by 30%, enter -0- in column (c) and 40% for column (b).",
+      "Your payments are applied to any underpayment balance on an earlier installment.",
+      "Maximum days in a rate period per quarter: Installment Days in Rate Period 1 Period 2 1 76 289 2 15 289 3 212 4 90",
+      "Rate Period 1: April 15, 2024 – June 30, 2024",
+      "Underpayment on line 8 (see instructions) × (Number of days on line 10 ÷ 366) × .07",
+      "Rate Period 2: July 1, 2024 – April 15, 2025",
+      "Underpayment on line 8 (see instructions) × (Number of days on line 12 ÷ 365) × .08",
+      "If you file your tax return and pay the tax due before February 1, 2025, enter the amount of tax paid with your tax return in column (d)."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-5805-regular-2025",
+    "citation": "FTB, 2025 Instructions for Form FTB 5805",
+    "title": "Form FTB 5805 Worksheet II, Regular Method to Figure Your Underpayment and Penalty, tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-5805-instructions-2025",
+    "locator": "Instructions for Worksheet II (lines 1, 2 and 8; Payment Application; maximum days); Worksheet II Parts I and II",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-5805-instructions.html",
+    "excerpts": [
+      "For most taxpayers, this is the amount shown on form FTB 5805, Side 2, Part II, line 6 multiplied by 30% for column (a) and column (d), enter -0- in column (c), and 40% for column (b).",
+      "Enter in column (a) and column (d) the result of the amount shown on form FTB 5805, Part ll, line 3 multiplied by 30%, enter -0- in column (c) and 40% for column (b).",
+      "Your payments are applied to any underpayment balance on an earlier installment.",
+      "Maximum days in a rate period per quarter: Installment Days in Rate Period 1 Period 2 1 76 289 2 15 289 3 212 4 90",
+      "Rate Period 1: April 15, 2025 – June 30, 2025",
+      "Underpayment on line 8 (see instructions) × (Number of days on line 10 ÷ 365) × .08",
+      "Rate Period 2: July 1, 2025 – April 15, 2026",
+      "Underpayment on line 8 (see instructions) × (Number of days on line 12 ÷ 365) × .07",
+      "If you file your tax return and pay the tax due before February 1, 2026, enter the amount of tax paid with your tax return in column (d)."
+    ],
+    "verification": "verified"
   }
 ]
