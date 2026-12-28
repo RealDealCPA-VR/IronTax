@@ -6448,5 +6448,29 @@
   "text_sha256": "bed40d28fe4d16d4edf01e185bcd337536166c71841cad389c00b1a8f87e9ee9",
   "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
   "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "irs-i1041sd-2024",
+  "title": "2024 Instructions for Schedule D (Form 1041)",
+  "url": "https://www.irs.gov/pub/irs-prior/i1041sd--2024.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "5aabe245a81f89d0ab65d91df753fa16cc7ec19d45df44d07cb4299fe9ae20fa",
+  "original_bytes": 267088,
+  "file": "irs-i1041sd-2024.txt",
+  "text_sha256": "4fbf5a46cb1f9930b1054c03c7fef8926bc2f087e659ede8ea52175a318b0868",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i1041sd-2025",
+  "title": "2025 Instructions for Schedule D (Form 1041)",
+  "url": "https://www.irs.gov/pub/irs-prior/i1041sd--2025.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "edd9b0d88fac965c62da8e9ba5fb8f7ee18a90a3b57f03bac3cc6ea0fdec97c8",
+  "original_bytes": 269429,
+  "file": "irs-i1041sd-2025.txt",
+  "text_sha256": "8b08db10491e28b1c5f32bafc38bfdb184a6c8a88a162810772079a20c25a818",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
  }
 ]

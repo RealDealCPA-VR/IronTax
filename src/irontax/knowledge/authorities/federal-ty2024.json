@@ -6350,5 +6350,27 @@
       "However, the 90% limit doesn’t apply to an ATNOL that is attributable to qualified disaster losses before December 19, 2004"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i1041sd-2024-sdtw",
+    "citation": "2024 Instructions for Schedule D (Form 1041), Schedule D Tax Worksheet",
+    "title": "The Schedule D Tax Worksheet of an estate or trust (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1041sd-2024",
+    "url": "https://www.irs.gov/pub/irs-prior/i1041sd--2024.pdf",
+    "locator": "Schedule D Tax Worksheet",
+    "excerpts": [
+      "Complete this worksheet only if:",
+      "Exception: Don't use this worksheet to figure the estate's or trust's tax if line 18a, column (2), or line 19, column (2), of Schedule D or Form 1041, line 23, is zero or less",
+      "15. Enter the smaller of line 1 or $3,150",
+      "17b. Enter the smaller of line 1 or $11,150",
+      "23. Enter the smaller of line 1 or $15,450",
+      "Multiply line 36 by 25% (0.25)",
+      "Multiply line 39 by 28% (0.28)",
+      "If applicable, enter instead the smaller amount entered on the dotted line next to line 4e of Form 4952."
+    ],
+    "verification": "verified"
   }
 ]

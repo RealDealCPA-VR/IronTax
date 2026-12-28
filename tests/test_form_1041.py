@@ -83,13 +83,39 @@ def test_schedule_b_line_1_with_losses(kb, line17, line4, expected):
     assert r.values["fid_sch_b_line7"] == max(0, expected - line4)
 
 
+def test_schedule_d_tax_worksheet(kb):
+    # 2025 Instructions for Schedule D (Form 1041), Schedule D Tax Worksheet, worked by hand: taxable income 49,400
+    # with 30,000 of net capital gain, 6,000 of it unrecaptured section 1250 gain (line 18b) and 4,000 28% rate gain
+    # (line 18c): 4,000 + 1,500 + 1,120 + 5,164.50 (the tax on line 18, 19,400) = 11,784.50.
+    facts = {"fid_entity": "estate", "fid_interest": 20000, "fid_capital_gain": 30000, "fid_sch_d_line18a_col2": 30000,
+             "fid_sch_d_line19_col2": 30000, "fid_sch_d_28_or_1250_col2": 10000}
+    assert calc(kb, 2025, facts, ["fid_sch_g_line1a"]).missing == ["fid_sch_d_line18c_col2"]
+    r = calc(kb, 2025, {**facts, "fid_sch_d_line18c_col2": 4000}, ["fid_sch_g_line1a"])
+    assert r.values["fid_sch_g_line1a"] == D("11784.50")
+    # Form 4952 lines 4e and 4g: line 5 is 1,000, so 4,000 of the 5,000 qualified dividends and 8,000 of the 10,000 gain
+    # stay at the capital gain rates; line 1 34,400, line 18 22,400: 2,400 + 6,274.50 = 8,674.50.
+    facts = {"fid_entity": "estate", "fid_interest": 20000, "fid_ordinary_dividends": 5000,
+             "fid_qualified_dividends_estate": 5000, "fid_capital_gain": 10000, "fid_sch_d_line18a_col2": 10000,
+             "fid_sch_d_line19_col2": 10000, "fid_form4952_line4g": 3000}
+    assert calc(kb, 2025, facts, ["fid_sch_g_line1a"]).missing == ["fid_form4952_line4e"]
+    r = calc(kb, 2025, {**facts, "fid_form4952_line4e": 2000}, ["fid_sch_g_line1a"])
+    assert r.values["fid_sch_g_line1a"] == D("8674.50")
+    # The exception: with no net capital gain in column (2) the worksheet is not used (2024 Tax Rate Schedule).
+    r = calc(kb, 2024, {"fid_entity": "estate", "fid_interest": 20000, "fid_sch_d_28_or_1250_col2": 100}, ["fid_sch_g_line1a"])
+    assert "fid_sch_g_line1a" in r.values and r.missing == []
+
+
 @pytest.mark.parametrize("year, facts, target, message", [
     (2025, {"fid_entity": "estate", "fid_capital_gain": -4000}, "fid_line9", "$3,000"),
     (2025, {"fid_entity": "simple_trust", "fid_charity_paid": 100}, "fid_sch_a_line7", "simple trust"),
     (2025, {"fid_entity": "simple_trust", "fid_other_distributions": 100}, "fid_sch_b_line11", "simple trust"),
     (2025, {"fid_entity": "estate", "fid_interest": 100, "fid_taxes": 500}, "fid_nol_check", "net operating loss"),
-    (2025, {"fid_entity": "estate", "fid_interest": 50000, "fid_ordinary_dividends": 100,
-            "fid_qualified_dividends_estate": 100, "fid_sch_d_28_or_1250_col2": 10}, "fid_sch_g_line1a", "Schedule D Tax Worksheet"),
+    (2026, {"fid_entity": "estate", "fid_interest": 50000, "fid_capital_gain": 1000, "fid_sch_d_line18a_col2": 1000,
+            "fid_sch_d_line19_col2": 1000, "fid_sch_d_28_or_1250_col2": 10, "fid_sch_d_line18c_col2": 0},
+     "fid_sch_g_line1a", "Schedule D Tax Worksheet"),
+    (2025, {"fid_entity": "estate", "fid_interest": 50000, "fid_capital_gain": 1000, "fid_sch_d_line18a_col2": 1000,
+            "fid_sch_d_line19_col2": 1000, "fid_sch_d_28_or_1250_col2": 10, "fid_sch_d_line18c_col2": 20},
+     "fid_sch_g_line1a", "cannot be more"),
     (2024, {"fid_entity": "estate", "fid_section_1062_first_installment": 5}, "fid_amount_owed", "before 2025"),
 ])
 def test_what_is_refused_by_name(kb, year, facts, target, message):

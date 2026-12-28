@@ -441,7 +441,7 @@
   },
   {
     "id": "fed.fid.tax",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule G: the tax on taxable income (rate schedule and Schedule D Part V), the net investment income tax, payments, and the amount owed or overpaid (Form 1041 lines 24-29)",
@@ -502,6 +502,14 @@
         "description": "Form 4952 line 4g: qualified dividends and net capital gain elected as investment income",
         "default": 0,
         "assumption": "No Form 4952 election"
+      },
+      "fid_form4952_line4e": {
+        "type": "money",
+        "description": "Form 4952 line 4e: net capital gain from the disposition of property held for investment (or the smaller amount on the dotted line next to it); asked only when line 4g is more than zero"
+      },
+      "fid_sch_d_line18c_col2": {
+        "type": "money",
+        "description": "Schedule D (Form 1041) line 18c, column (2): the estate's or trust's 28% rate gain, the part of fid_sch_d_28_or_1250_col2 that is not unrecaptured section 1250 gain (line 18b); asked only when that total is more than zero"
       },
       "fid_lump_sum_tax": {
         "type": "money",
@@ -669,6 +677,18 @@
           "2026": 3300
         }
       },
+      "sdtw_line17b": {
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i1041-2026"
+        ],
+        "by_year": {
+          "2024": 11150,
+          "2025": 11450,
+          "2026": 0
+        }
+      },
       "cg_15_max": {
         "authority": [
           "f1041sd-2024",
@@ -793,8 +813,158 @@
         ]
       },
       {
+        "name": "fid_sdtw_line4",
+        "expr": "fid_form4952_line4e if fid_form4952_line4g > 0 else 0",
+        "line": "Schedule D Tax Worksheet line 4: Form 4952 line 4e (asked only with a line 4g amount)",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i1041-2026"
+        ]
+      },
+      {
+        "name": "fid_sdtw_line6",
+        "expr": "max(0, fid_qualified_dividends_estate - max(0, fid_form4952_line4g - fid_sdtw_line4))",
+        "line": "Lines 2-6: qualified dividends (Form 1041 line 2b(2)) less line 4g over line 4e",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i1041-2026"
+        ]
+      },
+      {
+        "name": "fid_sdtw_line9",
+        "expr": "max(0, max(0, min(fid_sch_d_line18a_col2, fid_sch_d_line19_col2)) - min(fid_form4952_line4g, fid_sdtw_line4))",
+        "line": "Lines 7-9: the smaller of Schedule D line 18a or 19, column (2), less the smaller of line 3 or 4",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i1041-2026"
+        ]
+      },
+      {
+        "name": "fid_sdtw_line18c",
+        "expr": "0 if fid_sch_d_28_or_1250_col2 <= 0 else (unsupported('Schedule D line 18c, column (2), the 28% rate gain, is part of fid_sch_d_28_or_1250_col2 and cannot be more') if fid_sch_d_line18c_col2 > fid_sch_d_28_or_1250_col2 else fid_sch_d_line18c_col2)",
+        "line": "Schedule D line 18c, column (2) (the rest of lines 18b and 18c is line 18b)",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i1041-2026"
+        ]
+      },
+      {
+        "name": "fid_sdtw_line13",
+        "expr": "fid_sdtw_line6 + fid_sdtw_line9 - min(fid_sdtw_line9, fid_sch_d_28_or_1250_col2)",
+        "line": "Lines 10-13: line 10 less the smaller of line 9 or Schedule D lines 18b and 18c, column (2)",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i1041-2026"
+        ]
+      },
+      {
+        "name": "fid_sdtw_line14",
+        "expr": "max(0, fid_pv_line21 - fid_sdtw_line13)",
+        "line": "Line 14",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i1041-2026"
+        ]
+      },
+      {
+        "name": "fid_sdtw_line15",
+        "expr": "min(fid_pv_line21, cg_zero_max)",
+        "line": "Line 15",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i1041-2026"
+        ]
+      },
+      {
+        "name": "fid_sdtw_line18",
+        "expr": "max(max(0, fid_pv_line21 - fid_sdtw_line6 - fid_sdtw_line9), min(fid_sdtw_line14, min(fid_pv_line21, sdtw_line17b)))",
+        "line": "Lines 17a-18: the larger of line 1 less line 10, or the smaller of line 14 or line 17b",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i1041-2026"
+        ]
+      },
+      {
+        "name": "fid_sdtw_line19",
+        "expr": "fid_sdtw_line15 - min(fid_sdtw_line14, fid_sdtw_line15)",
+        "line": "Lines 16 and 19: taxed at 0%",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i1041-2026"
+        ]
+      },
+      {
+        "name": "fid_sdtw_line20",
+        "expr": "min(fid_pv_line21, fid_sdtw_line13)",
+        "line": "Line 20",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i1041-2026"
+        ]
+      },
+      {
+        "name": "fid_sdtw_line26",
+        "expr": "0 if fid_pv_line21 == fid_sdtw_line15 else min(max(0, fid_sdtw_line20 - fid_sdtw_line19), max(0, min(fid_pv_line21, cg_15_max) - (fid_sdtw_line18 + fid_sdtw_line19)))",
+        "line": "Lines 21-26 (skipped when lines 1 and 15 are the same)",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i1041-2026"
+        ]
+      },
+      {
+        "name": "fid_sdtw_line30",
+        "expr": "0 if fid_pv_line21 == fid_sdtw_line15 or fid_pv_line21 == fid_sdtw_line19 + fid_sdtw_line26 else max(0, fid_sdtw_line20 - (fid_sdtw_line19 + fid_sdtw_line26))",
+        "line": "Lines 29-30 (skipped when lines 1 and 29 are the same)",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i1041-2026"
+        ]
+      },
+      {
+        "name": "fid_sdtw_line36",
+        "expr": "0 if fid_pv_line21 == fid_sdtw_line15 or fid_pv_line21 == fid_sdtw_line19 + fid_sdtw_line26 else max(0, min(fid_sdtw_line9, fid_sch_d_28_or_1250_col2 - fid_sdtw_line18c) - max(0, fid_sdtw_line6 + fid_sdtw_line9 + fid_sdtw_line18 - fid_pv_line21))",
+        "line": "Lines 32-36: the smaller of line 9 or Schedule D line 18b, column (2), less line 10 plus line 18 over line 1",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i1041-2026"
+        ]
+      },
+      {
+        "name": "fid_sdtw_line39",
+        "expr": "0 if fid_pv_line21 == fid_sdtw_line15 or fid_pv_line21 == fid_sdtw_line19 + fid_sdtw_line26 or fid_sdtw_line18c == 0 else fid_pv_line21 - (fid_sdtw_line18 + fid_sdtw_line19 + fid_sdtw_line26 + fid_sdtw_line30 + fid_sdtw_line36)",
+        "line": "Lines 38-39 (skipped when Schedule D line 18c, column (2), is zero)",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i1041-2026"
+        ]
+      },
+      {
+        "name": "fid_sdtw_line44",
+        "expr": "min(round_cents(fid_sdtw_line26 * 0.15) + round_cents(fid_sdtw_line30 * 0.20) + round_cents(fid_sdtw_line36 * 0.25) + round_cents(fid_sdtw_line39 * 0.28) + round_cents(bracket_tax(fid_sdtw_line18, rate_schedule)), round_cents(bracket_tax(fid_pv_line21, rate_schedule)))",
+        "line": "Lines 27, 31, 37, 40-44: the smaller of the tax at the capital gain rates plus the tax on line 18, or the tax on line 1 (Tax Rate Schedule)",
+        "authority": [
+          "i1041sd-2024-sdtw",
+          "i1041sd-2025-sdtw",
+          "i1041-2026"
+        ]
+      },
+      {
         "name": "fid_sch_g_line1a",
-        "expr": "0 if fid_pv_line21 <= 0 else (unsupported('the Schedule D Tax Worksheet (28% rate or unrecaptured section 1250 gain, or line 2b(1) with a Form 4952 election) is not implemented') if fid_sch_d_28_or_1250_col2 > 0 or (fid_qualified_dividends_beneficiaries > 0 and fid_form4952_line4g > 0) else (fid_pv_line45 if fid_pv_line26 > 0 else round_cents(bracket_tax(fid_pv_line21, rate_schedule))))",
+        "expr": "0 if fid_pv_line21 <= 0 else ((unsupported('the Schedule D Tax Worksheet for 2026 is not figured: the 2026 Instructions for Schedule D (Form 1041) are not yet published (TODO 13.18)') if sdtw_line17b == 0 else fid_sdtw_line44) if (fid_sch_d_28_or_1250_col2 > 0 or (fid_qualified_dividends_beneficiaries > 0 and fid_form4952_line4g > 0) or (fid_form4952_line4g > 0 and fid_sdtw_line4 > 0)) and min(fid_sch_d_line18a_col2, fid_sch_d_line19_col2) > 0 else (fid_pv_line45 if fid_pv_line26 > 0 else round_cents(bracket_tax(fid_pv_line21, rate_schedule))))",
         "line": "Schedule G line 1a",
         "authority": [
           "i1041-2024",

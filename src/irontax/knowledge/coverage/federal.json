@@ -287,7 +287,7 @@
           ]
         },
         {
-          "form": "Estates and trusts (Form 1041), 2024-2026: total and adjusted total income, the charitable deduction (Schedule A), distributable net income and the income distribution deduction (Schedule B), the exemption, the tax on the compressed brackets with Schedule D Part V for qualified dividends and capital gains, the net investment income tax (Form 8960 Part III), payments and the amount owed or overpaid",
+          "form": "Estates and trusts (Form 1041), 2024-2026: total and adjusted total income, the charitable deduction (Schedule A), distributable net income and the income distribution deduction (Schedule B), the exemption, the tax on the compressed brackets with Schedule D Part V for qualified dividends and capital gains (the Schedule D Tax Worksheet for 28% rate and unrecaptured section 1250 gain and Form 4952 elections, 2024-2025), the net investment income tax (Form 8960 Part III), payments and the amount owed or overpaid",
           "rules": [
             "fed.fid.income",
             "fed.fid.distribution_deduction",
@@ -342,7 +342,7 @@
           "todo": "13.17"
         },
         {
-          "form": "Schedule K-1 (Form 1041) for each beneficiary (DNI by class of income), the Schedule D Tax Worksheet, Schedule I alternative minimum tax, the net operating loss of an estate or trust, and what the Form 1041 guards report",
+          "form": "Schedule K-1 (Form 1041) for each beneficiary (DNI by class of income), the 2026 Schedule D Tax Worksheet (instructions not yet published), Schedule I alternative minimum tax, the net operating loss of an estate or trust, and what the Form 1041 guards report",
           "todo": "13.18"
         },
         {

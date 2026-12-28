@@ -644,6 +644,11 @@ Global acceptance rules (apply to every task):
   the beneficiary side, now guarded by fed.ind.guard.k1), the Schedule D Tax Worksheet, Schedule I alternative
   minimum tax (stated today), the net operating loss of an estate or trust, grantor trusts, ESBTs and other special
   filers, the separate share rule, Schedule J accumulation distributions, and tax-exempt income other than interest
+  Part 1 done 2026-12-28: the Schedule D Tax Worksheet (Instructions for Schedule D (Form 1041), 2024 and 2025)
+  on Schedule G line 1a, used when Schedule D line 18b or 18c, column (2), is more than zero, line 2b(1) and Form
+  4952 line 4g are, or Form 4952 lines 4e and 4g are, except when line 18a or 19, column (2), or line 23 is zero or
+  less. Line 18c is asked when lines 18b and 18c are given, and Form 4952 line 4e when line 4g is. 2026 is refused
+  by name until the 2026 instructions are published.
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -1230,6 +1235,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Form 1041 Schedule D Tax Worksheet, 13.18 part 1):** from the stored 2024 and 2025 instructions.
+  Gate: 1,605 tests pass; bench 460/460 (93 source-proven, 367 hand-worked); 171 rules, 891 authorities, 532 snapshots.
 - **2026-12-28 (Trust cash contributions, 13.24 part 4):** section 170(b)(1)(G) on Form 990-T for 2025.
   Gate: 1,603 tests pass; bench 459/459 (93 source-proven, 366 hand-worked); 171 rules, 889 authorities, 530 snapshots.
 - **2026-12-28 (ATNOL carryover, 13.20 part 4):** the ATNOL carried to the next year.

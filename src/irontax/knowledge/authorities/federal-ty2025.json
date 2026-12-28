@@ -5728,5 +5728,27 @@
       "(ii) the excess of 50 percent of the taxpayer’s contribution base for the taxable year over the amount of charitable contributions allowable under subparagraph (A) (determined without regard to subparagraph (C))."
     ],
     "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), which applies to taxable years before 2026. The Instructions for Form 990-T (2025) apply the trust limits to UBTI figured without the deduction and point to section 170(b)(1)(G) for cash contributions."
+  },
+  {
+    "id": "i1041sd-2025-sdtw",
+    "citation": "2025 Instructions for Schedule D (Form 1041), Schedule D Tax Worksheet",
+    "title": "The Schedule D Tax Worksheet of an estate or trust (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1041sd-2025",
+    "url": "https://www.irs.gov/pub/irs-prior/i1041sd--2025.pdf",
+    "locator": "Schedule D Tax Worksheet",
+    "excerpts": [
+      "Complete this worksheet only if:",
+      "Exception: Don't use this worksheet to figure the estate's or trust's tax if line 18a, column (2), or line 19, column (2), of Schedule D or Form 1041, line 23, is zero or less",
+      "15. Enter the smaller of line 1 or $3,250",
+      "17b. Enter the smaller of line 1 or $11,450",
+      "23. Enter the smaller of line 1 or $15,900",
+      "Multiply line 36 by 25% (0.25)",
+      "Multiply line 39 by 28% (0.28)",
+      "If applicable, enter instead the smaller amount entered on the dotted line next to line 4e of Form 4952."
+    ],
+    "verification": "verified"
   }
 ]
