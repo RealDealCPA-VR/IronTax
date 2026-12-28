@@ -322,6 +322,37 @@
         "kind": "worked",
         "derivation": "2025 Instructions for Form 8865: Schedule K-1 (Form 8865) boxes are reported as in the Partner's Instructions for Schedule K-1 (Form 1065). Box 1 ordinary business income of 4,000 with material participation is nonpassive income on Schedule E Part II and Schedule 1 line 5; basis 10,000 is enough. AGI = 50,000 + 4,000 = 54,000."
       }
+    },
+    {
+      "id": "form-1116-high-tax-kickout-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 100000,
+        "has_foreign_taxes": true,
+        "ftc_general_income": 20000,
+        "ftc_general_gross_foreign": 20000,
+        "ftc_general_taxes": 5000,
+        "ftc_passive_income": 10000,
+        "ftc_passive_gross_foreign": 10000,
+        "ftc_passive_taxes": 3000,
+        "ftc_gross_income_all": 110000,
+        "ftc_htko_income": 6000,
+        "ftc_htko_deductions": 900,
+        "ftc_htko_taxes": 2400
+      },
+      "expect": {
+        "values": {
+          "ftc_htko_line13": 2400,
+          "ftc_passive_line14": 600,
+          "ftc_general_line14": 7400
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Treas. Reg. 1.904-4(c)(1): passive income is high-taxed income when the foreign taxes on it, after allocating deductions, exceed the highest rate of tax specified in section 1 (37%, section 1(j)(2)) times the income. The group (passive income subject to a withholding tax of 15% or more, Reg. 1.904-4(c)(3)(i)) is $6,000 less $900 of deductions = $5,100; 37% x $5,100 = $1,887. Its foreign tax of $2,400 exceeds $1,887, so the group is general category income. Instructions for Form 1116 (2025), line 13: the $2,400 of taxes is entered as a negative number on the passive Form 1116 and a positive number on the general Form 1116. Passive line 14 = line 8 $3,000 - $2,400 = $600; general line 14 = $5,000 + $2,400 = $7,400."
+      }
     }
   ]
 }

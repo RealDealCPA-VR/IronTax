@@ -797,6 +797,15 @@ Global acceptance rules (apply to every task):
   33 times the international boycott factor from Schedule A (Form 5713) line 3 (ftc_boycott_factor), line 35 = 33 -
   34 (fed.ind.form_1116 1.3.0). A factor outside 0 to 1, and a factor with the election to claim the credit without
   Form 1116, are refused by name; guard fed.ind.guard.foreign_tax_other (1.1.0) no longer covers it.
+  Part 3 done 2026-12-28: the high-tax kickout for one group of passive income (Treas. Reg. 1.904-4(c), stored from
+  the April 2024 CFR; Instructions for Form 1116, High-taxed income and line 13). The group (ftc_htko_income, its
+  deductions and taxes, inside the passive amounts) is high-taxed when its foreign taxes exceed the highest section 1
+  rate, 37% (section 1(j)(2), kept from 2026 by P.L. 119-21 section 70101), times its income after deductions. Its
+  line 1a and line 6 amounts then move from passive to general (the HTKO column) and its taxes go on line 13
+  (fed.ind.form_1116 1.4.0). Refused by name: a group whose deductions reach its income (the Reg. 1.904-4(c)(2)(ii)
+  loss-group reallocation), the election without Form 1116, and adjusted foreign qualified dividends or capital gains
+  in passive income. More than one group, or a reclassification to a category other than general, stays with guard
+  fed.ind.guard.foreign_tax_other (1.2.0).
 - [x] 13.26 What 13.14 refuses or takes as stated: Form 2290 Table II (logging vehicles first used after July), used
   vehicles bought from a private seller (prorated tax), the line 3 additional tax and line 5 credits (stated); Form
   720 abstracts other than the common ones (their tax is stated), the fishing rod $10 cap (IRS No. 110), air
@@ -1392,6 +1401,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Form 1116 high-tax kickout, 13.25 part 3):** one high-taxed passive group moves to the general category.
+  Gate: 1,710 tests pass; bench 474/474 (99 source-proven, 375 hand-worked); 186 rules, 974 authorities, 553 snapshots.
 - **2026-12-28 (Form 720 Schedules A and T, 13.29 part 13):** semimonthly liability totals and two-party exchange gallons.
   Gate: 1,702 tests pass; bench 473/473 (99 source-proven, 374 hand-worked); 186 rules, 971 authorities, 552 snapshots.
 - **2026-12-28 (Form 7208 special rules, 13.29 part 12):** applicable specified affiliates and expatriated entities.

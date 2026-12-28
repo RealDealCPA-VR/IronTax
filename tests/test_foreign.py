@@ -152,3 +152,48 @@ def test_boycott_factor_reduces_the_credit_on_line_34():
 def test_boycott_factor_refusals(facts):
     wp = run(**facts)
     assert {"ftc_credit", "ftc_line34", "ftc_line35"} & set(wp.calculation["abstained"])
+
+
+HTKO = {**WAGES, "ftc_passive_income": 10000, "ftc_passive_gross_foreign": 10000, "ftc_passive_taxes": 3000,
+        "ftc_gross_income_all": 110000, "ftc_htko_income": 6000, "ftc_htko_deductions": 900}
+
+
+@pytest.mark.parametrize("year", [2024, 2025, 2026])
+def test_high_tax_kickout_moves_the_group_to_general(year):
+    # Group: 6,000 of passive income less 900 of deductions = 5,100; 37% of it is 1,887. Foreign tax of 2,400 exceeds
+    # that, so the group is high-taxed: line 1a and line 6 move to the general form (HTKO column), and line 13 moves
+    # the 2,400 of taxes (passive line 14 = 3,000 - 2,400; general line 14 = 5,000 + 2,400).
+    base = run(year=year, **{**HTKO, "ftc_htko_income": 0, "ftc_htko_deductions": 0})
+    wp = run(year=year, **HTKO, ftc_htko_taxes=2400)
+    assert value(wp, "ftc_htko_high") is True and value(wp, "ftc_htko_line13") == 2400
+    assert value(wp, "ftc_passive_line7") == value(base, "ftc_passive_line7") - 5100
+    assert value(wp, "ftc_general_line7") == value(base, "ftc_general_line7") + 5100
+    assert (value(wp, "ftc_passive_line14"), value(wp, "ftc_general_line14")) == (600, 7400)
+
+
+def test_high_tax_kickout_group_taxed_at_or_below_37_percent_stays_passive():
+    base = run(**{**HTKO, "ftc_htko_income": 0, "ftc_htko_deductions": 0})
+    wp = run(**HTKO, ftc_htko_taxes=1887)   # exactly 37% of 5,100 does not exceed it
+    assert value(wp, "ftc_htko_high") is False and value(wp, "ftc_htko_line13") == 0
+    assert value(wp, "ftc_passive_line7") == value(base, "ftc_passive_line7")
+    assert value(wp, "ftc_credit") == value(base, "ftc_credit")
+
+
+def test_high_tax_kickout_only_into_general_with_no_general_taxes():
+    # All the foreign tax is on the high-taxed group: the general form's credit comes from line 13 alone.
+    facts = {**HTKO, "ftc_general_income": 0, "ftc_general_gross_foreign": 0, "ftc_general_taxes": 0,
+             "ftc_gross_income_all": 110000, "ftc_passive_taxes": 2400, "ftc_htko_taxes": 2400}
+    wp = run(**facts)
+    assert value(wp, "ftc_general_line14") == 2400 and value(wp, "ftc_general_line24") > 0
+    assert value(wp, "ftc_passive_line14") == 0
+
+
+@pytest.mark.parametrize("facts, words", [
+    ({"ftc_htko_deductions": 6000, "ftc_htko_taxes": 2400}, "Reg. 1.904-4(c)(2)(ii)"),
+    ({"ftc_htko_income": 12000, "ftc_htko_taxes": 2400}, "part of the passive category"),
+    ({"ftc_htko_taxes": 3500}, "part of the passive category"),
+])
+def test_high_tax_kickout_refusals(facts, words):
+    wp = run(**{**HTKO, **facts})
+    assert words in str(wp.calculation["abstained"].get("ftc_htko_high"))
+    assert "ftc_credit" in wp.calculation["abstained"]

@@ -6712,5 +6712,17 @@
   "text_sha256": "6a55c488e5fef87bb5bee206ec8a0e261e86a8c0431f2f6d7063583314db9eaf",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "IRS"
+ },
+ {
+  "id": "cfr-26-1.904-4-2024",
+  "title": "26 CFR 1.904-4, Separate application of section 904 with respect to certain categories of income (April 1, 2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol11/pdf/CFR-2024-title26-vol11-sec1-904-4.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "031479cca5b222d75628e682b902b5b78fff5c711d22a8e8bdae46059a64c553",
+  "original_bytes": 258833,
+  "file": "cfr-26-1.904-4-2024.txt",
+  "text_sha256": "ca7f93122efca2148d5d5088bb256e9a05192798d93a02feda3daa340ed9e868",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

@@ -3758,7 +3758,12 @@
       "Divide line 3d by line 3e and round off the result to at least four decimal places",
       "If line 18 is zero, enter “0.” If line 18 is greater than zero and line 17 is more than line 18, enter “1.”",
       "Individuals. Enter the total of Form 1040, 1040-SR, or 1040-NR, line 16, and Schedule 2 (Form 1040), Part I, line 1z, less any tax included on line 16 from Form 4972",
-      "1. Line 5 of the Qualified Dividends and Capital Gain Tax Worksheet doesn’t exceed: a. $403,550 if married filing jointly or qualifying surviving spouse, b. $201,775 if married filing separately, c. $201,775 if single, or d. $201,750 if head of household. 2. The amount of your foreign source net capital gain plus the amount of your foreign source qualified dividends is less than $20,000."
+      "1. Line 5 of the Qualified Dividends and Capital Gain Tax Worksheet doesn’t exceed: a. $403,550 if married filing jointly or qualifying surviving spouse, b. $201,775 if married filing separately, c. $201,775 if single, or d. $201,750 if head of household. 2. The amount of your foreign source net capital gain plus the amount of your foreign source qualified dividends is less than $20,000.",
+      "High-taxed income. Passive income doesn’t include high-taxed income. High-taxed income is income if the foreign taxes you paid on the income (after allocation of expenses) exceed the highest U.S. tax that can be imposed on the income.",
+      "On your Form 1116 for passive category income,",
+      "passive income that is treated as another category of income because it is high taxed should be included on line 1a in the column for the country entered on line i. Also, enter the high-taxed income in the “HTKO” column on line 1a as a negative number. On your Form 1116 for the other category of income, the high-taxed income should be entered as a positive number on line 1a in the “HTKO” column.",
+      "Don’t enter any amounts on lines 2 through 5 for your “HTKO” column. Add all deductions that are definitely related or apportioned to passive income that is treated as another category of income because it is high taxed and enter the total amount of those deductions on line 6 in the appropriate “HTKO” column.",
+      "You must adjust the foreign taxes paid or accrued if they relate to passive income that is treated as other category income because it is high taxed. On your Form 1116 for passive category income, enter as a negative number (in parentheses) the amount of your foreign taxes that relate to that income. On your Form 1116 for the other category income, enter as a positive number the amount of foreign taxes that relate to that income."
     ],
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   },
@@ -6153,5 +6158,19 @@
       "for Form 2290, line 5, for reference)."
     ],
     "notes": "The current revision, used for claims of any open year, 2026 included (CRN 475 only for remittance transfers after December 31, 2025); quoted as consecutive fragments where the text extraction interleaves the columns."
+  },
+  {
+    "id": "pl-119-21-70101",
+    "citation": "Pub. L. 119-21, § 70101",
+    "title": "Extension of the section 1(j) reduced rates for taxable years beginning after 2025",
+    "type": "statute",
+    "source_id": "pl-119-21",
+    "effective_from": "2026-01-01",
+    "locator": "§ 70101(a), (c)",
+    "verification": "verified",
+    "excerpts": [
+      "SEC. 70101. EXTENSION AND ENHANCEMENT OF REDUCED RATES. (a) IN GENERAL.—Section 1(j) is amended— (1) in paragraph (1), by striking ‘‘, and before January 1, 2026’’,",
+      "(c) EFFECTIVE DATE.—The amendments made by this section shall apply to taxable years beginning after December 31, 2025. SEC. 70102."
+    ]
   }
 ]

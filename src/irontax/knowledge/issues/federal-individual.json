@@ -1087,6 +1087,8 @@
         "ftc_general_line19",
         "ftc_general_line24",
         "ftc_general_unused",
+        "ftc_htko_high",
+        "ftc_htko_line13",
         "ftc_passive_carryover_next_year",
         "ftc_general_carryover_next_year",
         "ftc_passive_carryover_expired",
@@ -1096,7 +1098,8 @@
         "foreign tax",
         "1116",
         "foreign tax credit",
-        "taxes paid abroad"
+        "taxes paid abroad",
+        "high-tax kickout"
       ]
     },
     {
