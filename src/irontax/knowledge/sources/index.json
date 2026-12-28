@@ -6640,5 +6640,17 @@
   "text_sha256": "6a6e22bbf45331562a0fef6830bcb02a5b8fa642f0f8040bcccdf218f2a7b5c9",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "irs-f8849s3-2023-01",
+  "title": "Schedule 3 (Form 8849), Certain Fuel Mixtures and the Alternative Fuel Credit, with instructions (Rev. January 2023)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f8849s3.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "8e142702171c6a5b3a2c22ac1b29fc914b656c75d9806a4c57b75e7f6ecc5b2d",
+  "original_bytes": 113678,
+  "file": "irs-f8849s3-2023-01.txt",
+  "text_sha256": "5de1542f135254f18f76141744a0559b52d2b32328f999da57fdfe0483b61940",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
  }
 ]

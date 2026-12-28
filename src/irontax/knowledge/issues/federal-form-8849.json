@@ -3,10 +3,11 @@
   "issues": [
     {
       "id": "fed.f8849.return",
-      "title": "Claim for refund of excise taxes (Form 8849, Schedules 1, 2 and 8)",
+      "title": "Claim for refund of excise taxes (Form 8849, Schedules 1, 2, 3 and 8)",
       "trigger": [
         "f8849_s1_refund >= 0",
         "f8849_s2_refund >= 0",
+        "f8849_s3_refund >= 0",
         "f8849_s8_refund >= 0"
       ],
       "targets": [
@@ -20,7 +21,10 @@
         "Schedule 2",
         "Schedule 8",
         "registered ultimate vendor",
-        "credit card issuer"
+        "credit card issuer",
+        "Schedule 3",
+        "alternative fuel credit",
+        "biodiesel mixture"
       ]
     }
   ],

@@ -146,8 +146,10 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         raise ValueError('vehicles are for a heavy highway vehicle use tax return: give the case "return": "2290"')
     if return_type != "720" and case.get("automobiles"):
         raise ValueError('automobiles are for the gas guzzler tax on a quarterly excise tax return: give the case "return": "720"')
-    if return_type != "8849" and case.get("form_8849_schedule") is not None:
-        raise ValueError('form_8849_schedule is for a claim for refund of excise taxes: give the case "return": "8849"')
+    if return_type != "8849" and (case.get("form_8849_schedule") is not None
+                                  or case.get("filed_electronically") is not None):
+        raise ValueError('form_8849_schedule and filed_electronically are for a claim for refund of excise taxes: give '
+                         'the case "return": "8849"')
     if return_type not in ("720", "8849") and case.get("fuel_claims"):
         raise ValueError('fuel_claims are Schedule C claims on a quarterly excise tax return ("return": "720") or '
                          'Schedule 1 claims on a claim for refund of excise taxes ("return": "8849")')

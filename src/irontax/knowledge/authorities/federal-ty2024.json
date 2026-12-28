@@ -7115,5 +7115,38 @@
       "pounds of CFC–113."
     ],
     "notes": "Quoted from the Code of Federal Regulations, April 1, 2024 edition (govinfo), as consecutive fragments: the two-column text extraction interleaves the columns. Paragraph (d)(3) is the halons (Halon-1211, Halon-1301 and Halon-2402) and (d)(4) methyl chloroform. Example 5 applies the 1994 amounts, whose structure (e)(5) repeats for 1995 and later: a holder liable because one kind meets its amount owes the tax on every kind held, including a kind held below its own amount."
+  },
+  {
+    "id": "f8849s3-2024",
+    "citation": "Schedule 3 (Form 8849) (Rev. January 2023)",
+    "title": "Schedule 3 (Form 8849), Certain Fuel Mixtures and the Alternative Fuel Credit: lines 2-3 and instructions (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f8849s3-2023-01",
+    "locator": "Lines 2a-3i (rate column); Specific Instructions, Line 3 and Claim requirements",
+    "verification": "verified",
+    "excerpts": [
+      "a Biodiesel (other than agri-biodiesel) mixtures $1.00 $ 307 b Agri-biodiesel mixtures 440 c Renewable diesel mixtures 1.00 d Sustainable aviation fuel mixtures (see instructions) 3 Alternative Fuel Credit 1.00",
+      "a Liquefied petroleum gas (LPG) (see instructions) $.50 $ 426 b “P” Series fuels .50 427 c Compressed natural gas (CNG) (see instructions) .50 428 d Liquefied hydrogen sold or used before 2023 .50 429 e Fischer-Tropsch process liquid fuel from coal (including peat) .50 430 f Liquid fuel derived from biomass .50 431 g Liquefied natural gas (LNG) (see instructions) .50 432 h Liquefied gas derived from biomass .50 436 i Compressed gas derived from biomass .50 437",
+      "Use line 3d only for claims for sales or uses occurring before January 1, 2023, and within the statute of",
+      "The amount of the claim must be at least $200 unless the claim is filed electronically. To meet the minimum, amounts from lines 2 and 3",
+      "may be"
+    ],
+    "notes": "The current revision of Schedule 3, used for claims of any open year, 2024 included. The text extraction prints the rate column offset by a line: the three $1.00 rates are lines 2a, 2b and 2c (line 2d's rate is given only as see instructions, and the instructions print none)."
+  },
+  {
+    "id": "i720-6426-expired",
+    "citation": "Instructions for Form 720 (Rev. December 2025), What's New",
+    "title": "The section 6426 mixture and alternative fuel credits expired for sales, uses or removals after 2024",
+    "type": "form_instructions",
+    "source_id": "irs-i720-2025-12",
+    "locator": "What's New, Schedule C, lines 12a-12c and line 13",
+    "verification": "verified",
+    "excerpts": [
+      "The section 6426/6427 credits/ refunds for mixtures of biodiesel, renewable diesel, and agri-biodiesel (allowed by section 6426 (c)(5)) expired for sales, uses, or removals after 2024.",
+      "The section 6426/6427 credits/ refunds for alternative fuel and alternative fuel mixture (allowed by sections 6426 (d) and (e)) expired for sales, uses, or removals after 2024."
+    ],
+    "notes": "Applies to every year: claims for 2024 sales or uses stand, and those after 2024 have no credit or refund to claim (Form 720 Schedule C, Form 8849 Schedule 3)."
   }
 ]

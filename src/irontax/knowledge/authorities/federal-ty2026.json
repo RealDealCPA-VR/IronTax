@@ -5993,5 +5993,24 @@
       "The amount of the claim must be at least $200. To meet this minimum, amounts from lines 1 through 5 may be"
     ],
     "notes": "The current revision of Schedule 8 (the October 2006 schedule is the one the IRS posts), used for claims of any open year, 2026 included. The text extraction interleaves the rate column: line 3b's rate (.218, kerosene taxed at $.219) follows line 3a's, and line 4b's (.183) follows line 4a's."
+  },
+  {
+    "id": "f8849s3-2026",
+    "citation": "Schedule 3 (Form 8849) (Rev. January 2023)",
+    "title": "Schedule 3 (Form 8849), Certain Fuel Mixtures and the Alternative Fuel Credit: lines 2-3 and instructions (2026)",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f8849s3-2023-01",
+    "locator": "Lines 2a-3i (rate column); Specific Instructions, Line 3 and Claim requirements",
+    "verification": "verified",
+    "excerpts": [
+      "a Biodiesel (other than agri-biodiesel) mixtures $1.00 $ 307 b Agri-biodiesel mixtures 440 c Renewable diesel mixtures 1.00 d Sustainable aviation fuel mixtures (see instructions) 3 Alternative Fuel Credit 1.00",
+      "a Liquefied petroleum gas (LPG) (see instructions) $.50 $ 426 b “P” Series fuels .50 427 c Compressed natural gas (CNG) (see instructions) .50 428 d Liquefied hydrogen sold or used before 2023 .50 429 e Fischer-Tropsch process liquid fuel from coal (including peat) .50 430 f Liquid fuel derived from biomass .50 431 g Liquefied natural gas (LNG) (see instructions) .50 432 h Liquefied gas derived from biomass .50 436 i Compressed gas derived from biomass .50 437",
+      "Use line 3d only for claims for sales or uses occurring before January 1, 2023, and within the statute of",
+      "The amount of the claim must be at least $200 unless the claim is filed electronically. To meet the minimum, amounts from lines 2 and 3",
+      "may be"
+    ],
+    "notes": "The current revision of Schedule 3, used for claims of any open year, 2026 included. The text extraction prints the rate column offset by a line: the three $1.00 rates are lines 2a, 2b and 2c (line 2d's rate is given only as see instructions, and the instructions print none)."
   }
 ]

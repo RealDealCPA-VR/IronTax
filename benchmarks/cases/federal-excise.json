@@ -564,6 +564,34 @@
         "kind": "worked",
         "derivation": "Instructions for Form 6627 (Rev. January 2026), Part VI: liable for the floor stocks tax with 'At least 400 pounds of ODCs, other than halons or methyl chloroform' (here 500 pounds of CFC-11) or 'At least 50 pounds of halons' (here only 10). 26 CFR 52.4682-4(e)(6) Example 5: a holder liable because one kind meets its amount, with another kind below its own, owes tax on both ('Nevertheless, tax is imposed on both'). 2026 floor stocks tax per pound: CFC-11 $0.45, Halon-1301 $4.50. 500 x $0.45 = $225.00; 10 x $4.50 = $45.00. Part VI line 4 (IRS No. 20): $270.00, the only Part II tax, so Form 720 Part II line 2 is $270.00 and, with no deposits, line 10 is $270.00."
       }
+    },
+    {
+      "id": "form-8849-schedule-3-biodiesel-and-cng-2024",
+      "category": "complex",
+      "tax_year": 2024,
+      "return": "8849",
+      "form_8849_schedule": 3,
+      "fuel_claims": [
+        {
+          "line": "2a",
+          "gallons": 1200,
+          "description": "B20 blend: gallons of biodiesel in the mixture"
+        },
+        {
+          "line": "3c",
+          "gallons": 800,
+          "description": "CNG, gasoline gallon equivalents"
+        }
+      ],
+      "expect": {
+        "values": {
+          "f8849_line1a": 1600.0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Schedule 3 (Form 8849) (Rev. January 2023), used for 2024 sales: line 2a, biodiesel (other than agri-biodiesel) mixtures, $1.00 a gallon of biodiesel in the mixture: 1,200 x $1.00 = $1,200.00; line 3c, compressed natural gas, $.50 a gasoline gallon equivalent: 800 x $.50 = $400.00. Total refund $1,600.00, at least the $200 minimum for lines 2 and 3 combined; Form 8849 line 1a $1,600.00. The Instructions for Form 720 (Rev. December 2025) say the section 6426 credits expired for sales, uses, or removals after 2024, so these are 2024 sales."
+      }
     }
   ]
 }

@@ -90,6 +90,28 @@ def test_one_schedule_per_form_8849():
     wp = resolve({"tax_year": 2025, "return": "8849", "facts": {"f8849_s1_refund": 900, "f8849_s8_refund": 300}}, KB)
     assert "own" in str(wp.calculation["abstained"].get("f8849_line1a"))
     with pytest.raises(ValueError, match="form_8849_schedule is 1"):
-        claim({"line": "1", "gallons": 1}, form_8849_schedule=3)
+        claim({"line": "1", "gallons": 1}, form_8849_schedule=5)
     with pytest.raises(ValueError, match='"return": "8849"'):
         resolve({"tax_year": 2025, "return": "720", "form_8849_schedule": 2}, KB)
+
+
+def test_schedule_3_mixtures_and_alternative_fuel_2024():
+    # 2a 150 x $1.00 = 150.00; 3c 100 x $.50 = 50.00 (lines 2 and 3 combined: 200.00, the minimum).
+    rows = [{"line": "2a", "gallons": 150}, {"line": "3c", "gallons": 100}]
+    assert refund(claim(*rows, year=2024, form_8849_schedule=3)) == Decimal("200.00")
+    rows[1]["gallons"] = 99   # 49.50; total 199.50 < 200 unless filed electronically
+    with pytest.raises(ValueError, match=r"\$200 the claim must be unless it is filed electronically"):
+        claim(*rows, year=2024, form_8849_schedule=3)
+    assert refund(claim(*rows, year=2024, form_8849_schedule=3, filed_electronically=True)) == Decimal("199.50")
+    with pytest.raises(ValueError, match="line 2d"):
+        claim({"line": "2d", "gallons": 500}, year=2024, form_8849_schedule=3)
+    with pytest.raises(ValueError, match="before 2023"):
+        claim({"line": "3d", "gallons": 500}, year=2024, form_8849_schedule=3)
+    with pytest.raises(ValueError, match="filed_electronically"):
+        claim({"line": "1a", "gallons": 5000}, filed_electronically=True)
+
+
+@pytest.mark.parametrize("year", [2025, 2026])
+def test_schedule_3_credits_expired_after_2024(year):
+    with pytest.raises(ValueError, match="expired"):
+        claim({"line": "2a", "gallons": 500}, year=year, form_8849_schedule=3)

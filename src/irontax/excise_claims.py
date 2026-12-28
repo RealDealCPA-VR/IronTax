@@ -21,6 +21,8 @@ use 5 at the instructions' type of use 5 rate, type_of_use checked on lines 1a, 
 With "form_8849_schedule": 2 the list is Schedule 2, Sales by Registered Ultimate Vendors (lines 1a-5b; type_of_use on
 lines 3d-3f; at least $200 for lines 1-3 with a diesel claim, $100 for lines 2-3 with a kerosene claim and $200 for
 lines 4-5), and with 8 it is Schedule 8, Registered Credit Card Issuers (lines 1, 2, 3a-5b; at least $200 in all).
+With 3 it is Schedule 3, Certain Fuel Mixtures and the Alternative Fuel Credit (lines 2a-2c and 3a-3i, for 2024: the
+credits expired after 2024), at least $200 unless the case says "filed_electronically": true.
 """
 from __future__ import annotations
 
@@ -50,7 +52,9 @@ S2_USES = {"3d": {1, 9, 10, 11, 13, 14, 15, 16}, "3e": {1, 9, 10, 11, 13, 14, 15
 S2_MINIMUMS = ((("1",), ("1", "2", "3"), 200, "lines 1, 2 and 3"), (("2", "3"), ("2", "3"), 100, "lines 2 and 3"),
                (("4", "5"), ("4", "5"), 200, "lines 4a, 4b, 5a and 5b"))
 SCHEDULES = {1: ("fed.f8849.schedule_1_claim", "s1", S1_USES), 2: ("fed.f8849.schedule_2_claim", "s2", S2_USES),
-             8: ("fed.f8849.schedule_8_claim", "s8", {})}
+             3: ("fed.f8849.schedule_3_claim", "s3", {}), 8: ("fed.f8849.schedule_8_claim", "s8", {})}
+# Lines a schedule prints without a rate that applies: the rule refuses them by name.
+NO_RATE = {3: ("2d", "3d")}
 
 
 def _number(value, what: str) -> Decimal:
@@ -131,8 +135,12 @@ def prepare_8849(case: dict, year: int, registry) -> dict:
     """A Form 8849 schedule's total refund from the case's fuel_claims, with a row per line."""
     n = case.get("form_8849_schedule", 1)
     if isinstance(n, bool) or n not in SCHEDULES:
-        raise ValueError("form_8849_schedule is 1 (nontaxable use of fuels), 2 (sales by registered ultimate vendors) "
-                         "or 8 (registered credit card issuers)")
+        raise ValueError("form_8849_schedule is 1 (nontaxable use of fuels), 2 (sales by registered ultimate vendors), "
+                         "3 (certain fuel mixtures and the alternative fuel credit) or 8 (registered credit card issuers)")
+    electronic = case.get("filed_electronically", False)
+    if not isinstance(electronic, bool) or (electronic and n != 3):
+        raise ValueError("filed_electronically (true or false) is for Schedule 3 (Form 8849), whose $200 minimum does "
+                         "not apply to a claim filed electronically")
     rule, p, uses = SCHEDULES[n]
     entries = case.get("fuel_claims")
     if not isinstance(entries, list) or not entries:
@@ -150,7 +158,7 @@ def prepare_8849(case: dict, year: int, registry) -> dict:
         unknown = set(e) - (KEYS - {"amount"})
         if unknown:
             raise ValueError(f"{where}: unknown keys {sorted(unknown)} (Schedule {n} figures every line from gallons)")
-        if line not in rates:
+        if line not in rates and line not in NO_RATE.get(n, ()):
             raise ValueError(f"{where}: not a line of Schedule {n} (Form 8849): lines {', '.join(rates)}")
         if line in seen:
             raise ValueError(f"{where}: give each Schedule {n} line once (its gallons for the period of claim)")
@@ -183,5 +191,9 @@ def prepare_8849(case: dict, year: int, registry) -> dict:
                 raise ValueError(f"Schedule 2 (Form 8849) {name}: the claims total {total}, less than the ${least} the "
                                  "claim must be (Claim requirements; see Annual Claims in the Form 8849 instructions)")
     total = sum((r["amount"] for r in rows), Decimal(0))
+    if n == 3 and not electronic and total < 200:
+        raise ValueError(f"Schedule 3 (Form 8849) lines 2 and 3: the claims total {total}, less than the $200 the claim "
+                         "must be unless it is filed electronically (Claim requirements; see Annual Claims in the Form "
+                         "8849 instructions)")
     return {"facts": {f"f8849_s{n}_refund": total}, "rows": rows, "schedule": n,
             "authorities": [f"f8849s{n}-{year}", f"f8849-{year}"]}

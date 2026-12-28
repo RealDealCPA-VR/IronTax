@@ -969,6 +969,13 @@ Global acceptance rules (apply to every task):
   a kind below its own amount: "Nevertheless, tax is imposed on both". Part VI line 4 is now figured in that case
   instead of refused (rule fed.excise.odc_floor_stocks 1.1.0, authority reg-52.4682-4-e). Still open: Schedules A
   and T, Form 7208's special rules, No. 117 for 2026 and Form 8849 Schedules 3, 5 and 6.
+  Part 9 done 2026-12-28: Form 8849 Schedule 3 (certain fuel mixtures and the alternative fuel credit, Rev. January
+  2023), "form_8849_schedule": 3 (rule fed.f8849.schedule_3_claim): lines 2a-2c at $1.00 and 3a-3i at $.50, the $200
+  minimum for lines 2 and 3 unless "filed_electronically": true. Line 3d (liquefied hydrogen, before 2023 only) and
+  line 2d (sustainable aviation fuel mixtures: no rate printed on the schedule or in its instructions) are refused by
+  name. 2025 and 2026 claims are refused: the December 2025 Form 720 instructions say the section 6426 credits
+  "expired for sales, uses, or removals after 2024" (authority i720-6426-expired). Still open: Schedules A and T,
+  Form 7208's special rules, No. 117 for 2026, Form 8849 Schedules 5 and 6 and Schedule 3 line 2d.
 - [ ] 13.30 What 13.15 still refuses by name: section 453A interest on section 1250 property (the 25% rate on
   unrecaptured gain) and for 2026 (waits on the December 2026 underpayment rate, 12.19); several section 197
   intangibles disposed of in one transaction and a loss on one while others from the same transaction are kept
@@ -1356,6 +1363,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Form 8849 Schedule 3, 13.29 part 9):** fuel mixture and alternative fuel credit claims for 2024.
+  Gate: 1,684 tests pass; bench 468/468 (97 source-proven, 371 hand-worked); 184 rules, 958 authorities, 547 snapshots.
 - **2026-12-28 (mixed ODC floor stocks, 13.29 part 8):** every ODC is taxed once one kind meets its amount.
   Gate: 1,681 tests pass; bench 467/467 (97 source-proven, 370 hand-worked); 183 rules, 954 authorities, 546 snapshots.
 - **2026-12-28 (Form 6627 Part III, 13.29 part 7):** imported chemical substances (IRS No. 17).
