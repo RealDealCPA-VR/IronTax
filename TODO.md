@@ -643,7 +643,12 @@ Global acceptance rules (apply to every task):
   corporation box 12 code H (Form 7203 line 43), limited by basis with the other deductions (suspended as
   investment_interest), then Form 4952 line 1 (Instructions, code H: include on Form 4952 line 1); refused by name
   with amounts not at risk. Still open: the other K-1 boxes (partnership 11, 12, 13 codes I-ZZ, 15-17, 20 other than
-  Z; S corporation 10, 11, 12 codes I-ZZ, 13-15, 16E-F, 17 other than V).)
+  Z; S corporation 10, 11, 12 codes I-ZZ, 13-15, 16E-F, 17 other than V).
+  Part 25 done 2026-12-28: partnership box 20 codes A and B and S corporation box 17 codes A and B (investment income
+  and expenses) to Form 4952 lines 4a and 5, as the K-1 instructions say (fed.ind.form_4952 1.1.0 adds them to the
+  stated lines, which leave them out; line 4a is still asked). They do not change basis. Still open: partnership
+  11, 12, 13 codes I-ZZ, 15-17, 20 other than A, B and Z; S corporation 10, 11, 12 codes I-ZZ, 13-15, 16E-F, 17 other
+  than A, B and V.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -1579,6 +1584,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (K-1 investment income and expenses, 13.16 part 25):** box 20 / box 17 codes A and B to Form 4952.
+  Gate: 1,825 tests pass; bench 500/500 (99 source-proven, 401 hand-worked); 189 rules, 1,000 authorities, 564 snapshots.
 - **2026-12-28 (Schedule K investment interest, 13.19 part 12):** entity investment interest to each owner's K-1.
   Gate: 1,823 tests pass; bench 499/499 (99 source-proven, 400 hand-worked); 189 rules, 1,000 authorities, 564 snapshots.
 - **2026-12-28 (K-1 investment interest, 13.16 part 24):** box 13 / box 12 code H to Form 4952 line 1.

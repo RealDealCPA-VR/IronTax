@@ -15,6 +15,7 @@ A case's ``s_corporation_k1s`` is a list, one entry per K-1:
                              adjusts stock basis by the property's adjusted basis: one that differs is refused)
     box12h                   box 12 code H, investment interest expense: Form 7203 line 43 (suspended as
                              investment_interest), then Form 4952 line 1
+    box17a, box17b           box 17 codes A and B, investment income and expenses: Form 4952 lines 4a and 5
     box16a ... box16d        box 16 codes A (tax-exempt interest), B (other tax-exempt income), C (nondeductible
                              expenses) and D (distributions)
     loan                     a loan from the shareholder to the corporation (Form 7203 Part II, one column), or
@@ -65,8 +66,8 @@ at_risk may add part_iii (Form 6198 Part III, as for partnerships). As for partn
 is refused by name.
 
 Not computed and refused by name: the Regulations section 1.1367-1(g) election, a basis limit that reduces
-contributions under more than one box 12 code, and boxes 10, 11, 12 (other than codes A-H), 13-15, 17 (other than code
-V) and 16 codes E and F.
+contributions under more than one box 12 code, and boxes 10, 11, 12 (other than codes A-H), 13-15, 17 (other than codes
+A, B and V) and 16 codes E and F.
 """
 from __future__ import annotations
 
@@ -76,7 +77,7 @@ from .schedule_k1 import MONEY as K1065_MONEY, _cents, _d, _flag, new_totals, pa
 
 TODO = "TODO 13.16"
 MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8a", "box8b", "box8c", "box9",
-         "box12a", "box12b", "box12c", "box12d", "box12e", "box12f", "box12g", "box12h",
+         "box12a", "box12b", "box12c", "box12d", "box12e", "box12f", "box12g", "box12h", "box17a", "box17b",
          "box16a", "box16b", "box16c", "box16d", "beginning_stock_basis", "contributions", "wages_from_corporation")
 BOOLS = ("material_participation", "trading_business", "active_participation", "all_at_risk", "officer_services",
          "qualified_farmer", "property_basis_equals_amount",
@@ -90,7 +91,8 @@ BOXES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3
 # Schedule K-1 (Form 1120-S) box -> the Schedule K-1 (Form 1065) box with the same line on the return.
 AS_1065 = {"box1": "box1", "box2": "box2", "box3": "box3", "box4": "box5", "box5a": "box6a", "box5b": "box6b",
            "box6": "box7", "box7": "box8", "box8a": "box9a", "box8b": "box9b", "box8c": "box9c", "box9": "box10",
-           "box16a": "box18a", **{f"box12{c}": f"box13{c}" for c in "abcdefgh"}}
+           "box16a": "box18a", "box17a": "box20a", "box17b": "box20b",
+           **{f"box12{c}": f"box13{c}" for c in "abcdefgh"}}
 # Form 7203 line 42, charitable contributions: one class per box 12 code (named as for partnership box 13).
 CONTRIBUTIONS = {f"contributions_{c}": f"box12{c}" for c in "abcdefg"}
 # Form 7203 line 43, investment interest expense (box 12 code H).
@@ -173,7 +175,7 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
     """Form 7203 Parts I-III for one S corporation K-1."""
     a = {k: _d(k1.get(k, 0)) for k in MONEY}
     for k in ("beginning_stock_basis", "contributions", "box4", "box5a", "box5b", "box6", "box16a", "box16b",
-              "box16c", "box16d", "wages_from_corporation", *DEDUCTIONS.values()):
+              "box16c", "box16d", "wages_from_corporation", "box17a", "box17b", *DEDUCTIONS.values()):
         if a[k] < 0:
             raise ValueError(f"{what}: {k} can't be negative")
     prior = {k: _d(v) for k, v in (k1.get("prior_suspended") or {}).items()}

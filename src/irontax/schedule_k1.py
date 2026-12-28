@@ -23,7 +23,9 @@ more than one code (worksheet line 15j is one line; how its allowed part divides
 
 Box 13 code H (box13h), investment interest expense, is a deduction on worksheet line 15k, limited by basis like the
 others (suspended as investment_interest); what basis allows goes to Form 4952 line 1 (fed.ind.form_4952, which then
-asks line 4a). With amounts not at risk it is refused by name (Form 6198 line 4).
+asks line 4a). With amounts not at risk it is refused by name (Form 6198 line 4). Box 20 codes A and B (box20a,
+box20b), investment income and investment expenses, go to Form 4952 lines 4a and 5 as the Partner's Instructions say
+(f4952_k1_line4a, f4952_k1_line5); they do not change basis.
 
 A foreign partnership's Schedule K-1 (Form 8865) is given the same way with "form": "8865": the Instructions for
 Form 8865 place its boxes and codes as on Schedule K-1 (Form 1065) (international items on Schedules K-2 and K-3
@@ -68,7 +70,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
          "box9c", "box10", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box14a",
-         "box18a", "box18b", "box18c", "box19a", "contributions", "liabilities_begin",
+         "box18a", "box18b", "box18c", "box19a", "box20a", "box20b", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
          "active_participation", "interest_held_over_one_year", "unrealized_receivables_or_inventory",
@@ -113,7 +115,7 @@ def basis(k1: dict, what: str = "K-1") -> dict:
         if v < 0:
             raise ValueError(f"{what}: prior_suspended {k} must be a positive amount")
     for k in ("beginning_basis", "contributions", "liabilities_begin", "liabilities_end", "box5", "box6a",
-              "box6b", "box7", "box18a", "box18b", "box18c", "box19a", "box4a", "box4b", *DEDUCTIONS.values()):
+              "box6b", "box7", "box18a", "box18b", "box18c", "box19a", "box4a", "box4b", "box20a", "box20b", *DEDUCTIONS.values()):
         if a[k] < 0:
             raise ValueError(f"{what}: {k} can't be negative")
     line3c = a["liabilities_end"] - a["liabilities_begin"]
@@ -270,7 +272,8 @@ FACTS = ("k1_nonpassive_income", "k1_royalties", "k1_business_losses", "k1_se_ea
          "f4797_ordinary", "f8960_line5b", "eic_ws1_royalty_rental_income", "f8582_line1a", "f8582_line1b", "f8582_line1c",
          "f8582_line2a", "f8582_line2b", "f8582_line2c", "charity_cash_50pct_org", "charity_other_non_50pct_org",
          "charity_noncash_50pct_org", "charity_cg_property_50pct_org_fmv", "charity_cg_property_non_50pct_org",
-         "charity_qcc_farmer_100pct", "charity_qcc_other", "f4952_line1")
+         "charity_qcc_farmer_100pct", "charity_qcc_other", "f4952_line1",
+         "f4952_k1_line4a", "f4952_k1_line5")
 
 
 def new_totals() -> dict:
@@ -351,6 +354,8 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
                                     else "charity_qcc_other")
         f[name] += allowed[c]
     f["f4952_line1"] += allowed.get("investment_interest", Decimal(0))
+    f["f4952_k1_line4a"] += a["box20a"]
+    f["f4952_k1_line5"] += a["box20b"]
     # Form 8960: Schedule 1 line 5 is line 4a; nonpassive, non-trading business income comes out on line 4b,
     # and a nonpassive section 1231 amount comes out of line 5a on line 5b. The passive amounts Form 8582 allows
     # are added by rule fed.ind.form_8960 (k1_passive_reported).

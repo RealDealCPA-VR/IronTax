@@ -2551,7 +2551,9 @@
       "or rancher, you qualify for a 100% AGI limitation for this contribution. Otherwise, your deduction for this contribution is subject to a 50% AGI limitation.",
       "15j. Charitable contributions",
       "Code H. Investment interest expense. Include this amount on Form 4952, line 1.",
-      "15k. Investment interest expense"
+      "15k. Investment interest expense",
+      "Code A. Investment income. Report this amount on Form 4952, Part II, line 4a.",
+      "Code B. Investment expenses. Report this amount on Form 4952, Part II, line 5."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
@@ -2756,7 +2758,9 @@
       "Code G. Contributions (100%).",
       "you qualify for a 100% AGI limitation for this contribution.",
       "If the corporation made a property contribution, it will report on an attached statement your share of both the fair market value (FMV) and adjusted basis of the property. Use these amounts to adjust your stock basis.",
-      "Code H. Investment interest expense. Report this amount on Form 4952, line 1."
+      "Code H. Investment interest expense. Report this amount on Form 4952, line 1.",
+      "Code A. Investment income. Report this amount on Form 4952, line 4a.",
+      "Code B. Investment expenses. Report this amount on Form 4952, line 5."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
@@ -6423,7 +6427,8 @@
       "Include investment interest expense reported to you on",
       "from a partnership or an S corporation.",
       "(don’t enter more than the sum of",
-      "lines 4b and 4e)."
+      "lines 4b and 4e).",
+      "Include investment income reported to you on"
     ],
     "notes": "The instruction pages print two columns that the text extraction interleaves, so some sentences are quoted as consecutive fragments."
   }

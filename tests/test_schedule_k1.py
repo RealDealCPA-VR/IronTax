@@ -314,3 +314,16 @@ def test_box_13_code_h_on_the_return(kb):
             "partnership_k1s": [k1(beginning_basis=50000, box1=20000, box13h=6000)]}
     v = values(resolve(case, kb))
     assert (v["form_4952_line8"], v["form_4952_line7"], v["schedule_a_total"]) == (4000, 2000, 23000)
+
+
+def test_box_20_codes_a_and_b_go_to_form_4952_lines_4a_and_5(kb):
+    # Form 4952: line 1 6,000 (box 13 code H); line 4a = 1,000 stated + 3,500 (box 20 code A) = 4,500; line 5 500
+    # (box 20 code B); line 6 4,000; line 8 4,000; line 7 2,000. Basis is not changed by codes A and B.
+    r = schedule_k1.prepare([k1(box1=5000, box20a=3500, box20b=500)], 2025)
+    assert (r["facts"]["f4952_k1_line4a"], r["facts"]["f4952_k1_line5"]) == (3500, 500)
+    assert r["rows"][0]["worksheet"]["line18"] == 15000
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000, "salt_income_or_sales_taxes": 10000,
+                                        "mortgage_interest_form_1098": 9000, "f4952_line4a": 1000},
+            "partnership_k1s": [k1(beginning_basis=50000, box1=20000, box13h=6000, box20a=3500, box20b=500)]}
+    v = values(resolve(case, kb))
+    assert (v["form_4952_line8"], v["form_4952_line7"]) == (4000, 2000)

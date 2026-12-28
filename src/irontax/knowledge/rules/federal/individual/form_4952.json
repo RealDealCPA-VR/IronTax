@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_4952",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Investment interest expense deduction (Form 4952) for Schedule A line 9",
@@ -36,13 +36,13 @@
       "f4952_line4a": {
         "type": "money",
         "assumption": "",
-        "description": "Form 4952 line 4a: gross income from property held for investment (interest, ordinary dividends, annuities and royalties not from a trade or business, including Schedule K-1 investment income), excluding net gain from the disposition of property held for investment"
+        "description": "Form 4952 line 4a: gross income from property held for investment (interest, ordinary dividends, annuities and royalties not from a trade or business), excluding net gain from the disposition of property held for investment and the Schedule K-1 investment income (partnership box 20 code A, S corporation box 17 code A), which IronTax adds"
       },
       "f4952_line4b": {
         "type": "money",
         "default": 0,
         "assumption": "No qualified dividends on line 4a",
-        "description": "Form 4952 line 4b: qualified dividends included on line 4a"
+        "description": "Form 4952 line 4b: qualified dividends included on line 4a (including any in the Schedule K-1 investment income)"
       },
       "f4952_line4d": {
         "type": "money",
@@ -66,7 +66,19 @@
         "type": "money",
         "default": 0,
         "assumption": "No investment expenses",
-        "description": "Form 4952 line 5: investment expenses (allowed deductions, other than interest, directly connected with the production of investment income)"
+        "description": "Form 4952 line 5: investment expenses (allowed deductions, other than interest, directly connected with the production of investment income), excluding the Schedule K-1 investment expenses (box 20 code B, box 17 code B), which IronTax adds"
+      },
+      "f4952_k1_line4a": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Schedule K-1 investment income",
+        "description": "Form 4952 line 4a from Schedule K-1s: partnership box 20 code A and S corporation box 17 code A (filled from the K-1s)"
+      },
+      "f4952_k1_line5": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Schedule K-1 investment expenses",
+        "description": "Form 4952 line 5 from Schedule K-1s: partnership box 20 code B and S corporation box 17 code B (filled from the K-1s)"
       }
     },
     "steps": [
@@ -81,8 +93,18 @@
         ]
       },
       {
+        "name": "f4952_line4a_total",
+        "expr": "f4952_line4a + f4952_k1_line4a",
+        "line": "Form 4952 line 4a (the stated amount plus the Schedule K-1 investment income)",
+        "authority": [
+          "f4952-2024",
+          "f4952-2025",
+          "f4952-2026"
+        ]
+      },
+      {
         "name": "f4952_line4c",
-        "expr": "unsupported('Form 4952 line 4b (qualified dividends included on line 4a) cannot exceed line 4a') if f4952_line4b > f4952_line4a else f4952_line4a - f4952_line4b",
+        "expr": "unsupported('Form 4952 line 4b (qualified dividends included on line 4a) cannot exceed line 4a') if f4952_line4b > f4952_line4a_total else f4952_line4a_total - f4952_line4b",
         "line": "Form 4952 line 4c",
         "authority": [
           "f4952-2024",
@@ -112,8 +134,8 @@
       },
       {
         "name": "f4952_line6",
-        "expr": "max(0, f4952_line4h - f4952_line5)",
-        "line": "Form 4952 line 6",
+        "expr": "max(0, f4952_line4h - (f4952_line5 + f4952_k1_line5))",
+        "line": "Form 4952 lines 5-6 (line 5: the stated amount plus the Schedule K-1 investment expenses)",
         "authority": [
           "f4952-2024",
           "f4952-2025",

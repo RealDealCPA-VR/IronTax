@@ -274,3 +274,8 @@ def test_box_12_code_h_investment_interest_on_form_7203_line_43():
     r = schedule_k1s.prepare([k1(beginning_stock_basis=1000, box1=4000, box12h=3000)], 2025)
     w, f = r["rows"][0]["form_7203"], r["totals"]["facts"]
     assert (w["line43"]["a"], w["line43"]["c"], w["line15"], f["f4952_line1"]) == (3000, 3000, 2000, 3000)
+
+
+def test_box_17_codes_a_and_b_go_to_form_4952():
+    f = schedule_k1s.prepare([k1(beginning_stock_basis=1000, box1=4000, box17a=2500, box17b=300)], 2025)["totals"]["facts"]
+    assert (f["f4952_k1_line4a"], f["f4952_k1_line5"]) == (2500, 300)
