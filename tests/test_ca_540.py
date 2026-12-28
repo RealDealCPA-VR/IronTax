@@ -277,3 +277,27 @@ def test_foster_youth_tax_credit_for_both_spouses():
 def test_yctc_with_no_earned_income_is_refused():
     _, v, _ = _run(2025, wages=0, taxable_interest=500, ca_yctc_zero_earned_income_claim=True)
     assert "ca_line76" not in v and "ca_line78" not in v
+
+
+ITEMIZER = {"filing_status": "mfj", "wages": 150000, "salt_income_or_sales_taxes": 9000, "salt_real_estate_taxes": 7000,
+            "mortgage_interest_form_1098": 12000, "gifts_by_cash_or_check": 2000, "ca_tax_preparation_fees": 1000}
+
+
+def test_schedule_ca_part_ii_from_the_federal_schedule_a():
+    _, v, _ = _run(2025, **ITEMIZER)
+    # taxes 7,000 (no state income tax), interest 12,000, gifts 2,000; tax preparation 1,000 is under 2% of 150,000
+    assert v["ca_line18"] == 21000
+    _, v, _ = _run(2025, **{**ITEMIZER, "ca_tax_preparation_fees": 3500})
+    assert v["ca_line18"] == 21500                                 # 3,500 - 3,000
+
+
+def test_schedule_ca_line_29_worksheet():
+    _, v, _ = _run(2025, filing_status="single", wages=300000, salt_real_estate_taxes=10000,
+                   mortgage_interest_form_1098=20000, investment_interest=5000)
+    # line 28 35,000; worksheet line 4 .80 x 30,000 = 24,000; line 8 .06 x (300,000 - 252,203) = 2,867.82
+    assert v["ca_line18"] == Decimal("32132.18")
+
+
+def test_schedule_ca_refuses_gifts_over_half_of_agi():
+    _, v, _ = _run(2025, **{**ITEMIZER, "gifts_by_cash_or_check": 80000})
+    assert "ca_line18" not in v

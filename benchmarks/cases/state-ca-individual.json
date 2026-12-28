@@ -423,6 +423,38 @@
         "kind": "worked",
         "derivation": "The same household with wages of 30,000. Form 540 (2025): line 19 30,000 - 11,412 = 18,588; line 31 186 (Tax Table row 18,551-18,650, head of household column); line 32 628, so line 64 is 0. Form FTB 3514 (2025): EITC Table row 29,951-30,000, 1 child: 88 (line 75). YCTC: line 25 30,000 - 27,425 = 2,575; line 26 25.75; line 27 25.75 x $21.71 = 559.0325, truncated 559.03; line 28 1,189 - 559.03 = 629.97, rounded to 630 (line 76). Line 78 150 + 88 + 630 = 868, refunded on line 115."
       }
+    },
+    {
+      "id": "ca-540-schedule-ca-itemized-mfj-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "mfj",
+        "wages": 150000,
+        "salt_income_or_sales_taxes": 9000,
+        "salt_real_estate_taxes": 7000,
+        "mortgage_interest_form_1098": 12000,
+        "gifts_by_cash_or_check": 2000,
+        "ca_tax_preparation_fees": 4500,
+        "ca_resident": true,
+        "ca_other_subtractions": 0,
+        "ca_line16_additions": 0,
+        "ca_amt": 0
+      },
+      "expect": {
+        "values": {
+          "ca_line13": 150000,
+          "ca_line18": 22500,
+          "ca_line19": 127500,
+          "ca_line31": 4968.1,
+          "ca_line32": 306,
+          "ca_line64": 4662.1
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "A couple with wages of 150,000 itemize: state income tax 9,000, real estate tax 7,000, mortgage interest 12,000 (Form 1098), cash gifts 2,000, and 4,500 of tax preparation and investment fees. Schedule CA (540) Part II (2025): line 5a column B takes out the 9,000 state income tax, leaving taxes of 7,000 (no federal SALT limit at 16,000); line 10 12,000; line 14 2,000 (under 50% of federal AGI); line 18 21,000; lines 22-25: 4,500 - 2% of 150,000 (3,000) = 1,500; line 28 and 29 22,500 (federal AGI is under $504,411); line 30 22,500, larger than $11,412. Form 540: line 19 150,000 - 22,500 = 127,500; line 31, Schedule Y over 115,084: 3,974.82 + 8% of 12,416 (993.28) = 4,968.10; line 32 2 x $153 = 306; line 64 4,662.10."
+      }
     }
   ]
 }

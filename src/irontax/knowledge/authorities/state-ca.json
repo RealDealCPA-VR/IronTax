@@ -620,5 +620,89 @@
       "If both taxpayer and spouse/RDP are claiming the FYTC, multiply line 37 by $43.42."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "ftb-540-ca-instructions-2024",
+    "citation": "FTB, 2024 Instructions for Schedule CA (540)",
+    "title": "Schedule CA (540) Part II: California differences in itemized deductions and the line 29 worksheet, tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-540-ca-instructions-2024",
+    "locator": "Specific Line Instructions, Part II, lines 5a, 5e, 6, 11, 19-22 and 29",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-540-ca-instructions.html",
+    "excerpts": [
+      "California does not allow a deduction for state and local income tax (including limited partnership tax and income or franchise tax paid by corporations) and State Disability Insurance (SDI) or state and local general sales tax. Enter that amount on line 5a, column B.",
+      "Line 5e – The federal deduction for state and local tax is limited to $10,000 ($5,000 for married filing separately) for the aggregate of state and local income taxes and property taxes. California does not conform. If your deduction was limited under federal law, enter an adjustment on line 5e, column C for the amount over the federal limit.",
+      "California does not allow a deduction for foreign income taxes. Enter that amount on line 6, column B.",
+      "California limits the amount of your deduction to 50% of your federal AGI.",
+      "Under federal law, the deduction for miscellaneous itemized deductions subject to the 2% floor is suspended. California law does not conform.",
+      "Is the amount on Form 540, line 13 more than the amount shown below for your filing status? Single or married/RDP filing separately $244,857 Head of Household $367,291 Married/RDP filing jointly or qualifying surviving spouse/RDP $489,719 NO Transfer the amount from line 28 to line 29.",
+      "Itemized Deductions Worksheet Amount from Schedule CA (540), Part II, line 28. Add the amounts on federal Schedule A (Form 1040), line 4, line 9, and line 15 plus any gambling losses included on line 16, if applicable. Subtract line 2 from line 1. If the result is zero, STOP. Enter the amount from line 1 on Schedule CA (540), Part II, line 29. Multiply line 3 by 80% (.80). Amount from Form 540, line 13. Enter the amount from line 29 instructions for your filing status. Subtract line 6 from line 5. If the result is zero or less, STOP. Enter the amount from line 1 on Schedule CA (540), Part II, line 29. Multiply line 7 by 6% (.06). Compare line 4 and line 8. Enter the smaller amount here. Total itemized deductions. Subtract line 9 from line 1."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540-ca-2024",
+    "citation": "FTB, 2024 Schedule CA (540), California Adjustments - Residents",
+    "title": "Schedule CA (540) Part II lines 3, 24-28, tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-540-ca-2024",
+    "locator": "Schedule CA (540), Part II",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-540-ca.pdf",
+    "excerpts": [
+      "Multiply line 2 by 7.5% (0.075)",
+      "Multiply line 23 by 2% (0.02). If less than zero, enter 0.",
+      "Subtract line 24 from line 22. If line 24 is more than line 22, enter 0.",
+      "Total Itemized Deductions. Add line 18 and line 25",
+      "Combine line 26 and line 27"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540-ca-instructions-2025",
+    "citation": "FTB, 2025 Instructions for Schedule CA (540)",
+    "title": "Schedule CA (540) Part II: California differences in itemized deductions and the line 29 worksheet, tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-540-ca-instructions-2025",
+    "locator": "Specific Line Instructions, Part II, lines 5a, 5e, 6, 11, 19-22 and 29",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html",
+    "excerpts": [
+      "California does not allow a deduction for state and local income tax (including limited partnership tax and income or franchise tax paid by corporations) and State Disability Insurance (SDI) or state and local general sales tax. Enter that amount on line 5a, column B.",
+      "Line 5e – The federal deduction for state and local tax is limited to $40,000 ($20,000 for married filing separately) for the aggregate of state and local income taxes and property taxes. California does not conform. If your deduction was limited under federal law, enter an adjustment on line 5e, column C for the amount over the federal limit.",
+      "California does not allow a deduction for foreign income taxes. Enter that amount on line 6, column B.",
+      "California limits the amount of your deduction to 50% of your federal AGI.",
+      "Under federal law, the deduction for miscellaneous itemized deductions subject to the 2% floor is suspended. California law does not conform.",
+      "Is the amount on Form 540, line 13 more than the amount shown below for your filing status? Single or married/RDP filing separately $252,203 Head of Household $378,310 Married/RDP filing jointly or qualifying surviving spouse/RDP $504,411 NO Transfer the amount from line 28 to line 29.",
+      "Itemized Deductions Worksheet Amount from Schedule CA (540), Part II, line 28. Add the amounts on federal Schedule A (Form 1040), line 4, line 9, and line 15 plus any gambling losses included on line 16, if applicable. Subtract line 2 from line 1. If the result is zero, STOP. Enter the amount from line 1 on Schedule CA (540), Part II, line 29. Multiply line 3 by 80% (.80). Amount from Form 540, line 13. Enter the amount from line 29 instructions for your filing status. Subtract line 6 from line 5. If the result is zero or less, STOP. Enter the amount from line 1 on Schedule CA (540), Part II, line 29. Multiply line 7 by 6% (.06). Compare line 4 and line 8. Enter the smaller amount here. Total itemized deductions. Subtract line 9 from line 1."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540-ca-2025",
+    "citation": "FTB, 2025 Schedule CA (540), California Adjustments - Residents",
+    "title": "Schedule CA (540) Part II lines 3, 24-28, tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-540-ca-2025",
+    "locator": "Schedule CA (540), Part II",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-540-ca.pdf",
+    "excerpts": [
+      "Multiply line 2 by 7.5% (0.075)",
+      "Multiply line 23 by 2% (0.02). If less than zero, enter 0.",
+      "Subtract line 24 from line 22. If line 24 is more than line 22, enter 0.",
+      "Total Itemized Deductions. Add line 18 and line 25",
+      "Combine line 26 and line 27"
+    ],
+    "verification": "verified"
   }
 ]

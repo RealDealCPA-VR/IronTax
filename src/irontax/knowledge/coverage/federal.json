@@ -687,6 +687,12 @@
           "rules": [
             "ca.ind.form_540"
           ]
+        },
+        {
+          "form": "Schedule CA (540) Part II (California itemized deductions from the federal Schedule A lines, the 2% miscellaneous deductions and the line 29 limitation)",
+          "rules": [
+            "ca.ind.form_540"
+          ]
         }
       ],
       "guarded": [

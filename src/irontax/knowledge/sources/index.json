@@ -6136,5 +6136,53 @@
   "text_sha256": "6e48c9fb7bdb8865c61a313c0c22e1f0df5b1438e2d515c9f43a78c7836e4fc8",
   "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
   "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-540-ca-2024",
+  "title": "2024 Schedule CA (540), California Adjustments - Residents",
+  "url": "https://www.ftb.ca.gov/forms/2024/2024-540-ca.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "e6efd18c0b45a09725dfb8867e80b9731e14489052be28cbbf88bd629cc7ca8b",
+  "original_bytes": 165808,
+  "file": "ftb-540-ca-2024.txt",
+  "text_sha256": "ec17716465f907c6291c6fd567d203ca8c20ba283a06e4f769edc5a87670087c",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-540-ca-instructions-2024",
+  "title": "2024 Instructions for Schedule CA (540)",
+  "url": "https://www.ftb.ca.gov/forms/2024/2024-540-ca-instructions.html",
+  "retrieved": "2026-12-27",
+  "original_sha256": "857844864d8aafd5beab1c51a46f507f5bc1c3daa539443391c23854e117e40f",
+  "original_bytes": 146916,
+  "file": "ftb-540-ca-instructions-2024.txt",
+  "text_sha256": "94af3ae225dc74a40888c944bb843da908db28139c096ab39b030552b97c85a2",
+  "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-540-ca-2025",
+  "title": "2025 Schedule CA (540), California Adjustments - Residents",
+  "url": "https://www.ftb.ca.gov/forms/2025/2025-540-ca.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "0927485bff61e49f21623c2df4f1e92b3b4d20ed52377814684f9bf814980660",
+  "original_bytes": 184576,
+  "file": "ftb-540-ca-2025.txt",
+  "text_sha256": "03a413ec68adae9f2a3ae7f36fe8fd711a0463d9b33d7303b87fc050c0076df6",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-540-ca-instructions-2025",
+  "title": "2025 Instructions for Schedule CA (540)",
+  "url": "https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html",
+  "retrieved": "2026-12-27",
+  "original_sha256": "ac9a82743687f3018607f19b357d51988d96aaf3f22167f8ed9f129c4f939eba",
+  "original_bytes": 150191,
+  "file": "ftb-540-ca-instructions-2025.txt",
+  "text_sha256": "b7888dd77c412f980d91da7f9d63fb16acd1df6f377988cdf7c50ae2eb7ec643",
+  "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
+  "publisher": "Franchise Tax Board (California)"
  }
 ]

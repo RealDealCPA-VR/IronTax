@@ -881,6 +881,12 @@ Global acceptance rules (apply to every task):
   differs. YCTC ($1,154/$1,189) and FYTC (one or both spouses) apply the $100 reductions as the form truncates and
   rounds them. The eligibility tests other than income are one stated answer (ca_eitc_qualifies), asked only when
   the income tests pass. The YCTC with zero or negative earned income and the part-year credits (540NR) stay out.
+  Part 9 done 2026-12-27: ca.ind.form_540 1.8.0 figures Schedule CA (540) Part II when the federal Schedule A is
+  given line by line: line 5a (state and local income or sales taxes) comes out and the federal SALT limit is
+  undone (line 5e), lines 19-25 bring back the miscellaneous deductions over 2% of federal AGI, line 27 is stated,
+  and the line 29 Itemized Deductions Worksheet applies 6% of AGI over the threshold, at most 80%. Other column B
+  and C differences are two stated amounts. Gifts over 50% of federal AGI are refused. A stated Schedule A total
+  still uses the stated California total.
 - [ ] 14.3 Multistate apportionment / credits for taxes paid to other states
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
@@ -1069,6 +1075,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Schedule CA (540) Part II, 14.2 part 9):** California itemized deductions from the federal Schedule A.
+  Gate: 1,516 tests pass; bench 439/439 (92 source-proven, 347 hand-worked); 170 rules, 825 authorities, 508 snapshots.
 - **2026-12-27 (Form FTB 3514, 14.2 part 8):** CalEITC, the Young Child Tax Credit and the Foster Youth Tax Credit.
   Gate: 1,513 tests pass; bench 438/438 (92 source-proven, 346 hand-worked); 170 rules, 821 authorities, 504 snapshots.
 - **2026-12-27 (Form FTB 3506, 14.2 part 7):** the California child and dependent care credit on Form 540 line 40.
