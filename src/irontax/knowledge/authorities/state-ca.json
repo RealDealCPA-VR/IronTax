@@ -1592,5 +1592,45 @@
       "Line 20 – If you have Other State Tax Credit, complete column (a) through column (c). Get California Schedule S, Other State Tax Credit, for more information."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "ftb-540-s-limited-states-2024",
+    "citation": "FTB, 2024 Instructions for Schedule S",
+    "title": "Schedule S General Information C: the taxes of DC, New Hampshire, Tennessee and Virginia that qualify, tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-540-s-instructions-2024",
+    "locator": "General Information C, California Residents (and its dual resident note)",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-540-s-instructions.html",
+    "excerpts": [
+      "District of Columbia (DC) (unincorporated business tax and income tax, the latter for dual residents only)",
+      "New Hampshire (NH) (business profits tax)",
+      "Tennessee (TN) (excise tax only)",
+      "Virginia (VA) (dual residents*)",
+      "A dual resident is any taxpayer who is defined as a California resident under California law and a Virginia resident under Virginia law. If you are a dual resident, you are allowed to claim the other state tax credit for taxes paid to Virginia on Virginia source income."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540-s-limited-states-2025",
+    "citation": "FTB, 2025 Instructions for Schedule S",
+    "title": "Schedule S General Information C: the taxes of DC, New Hampshire, Tennessee and Virginia that qualify, tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-540-s-instructions-2025",
+    "locator": "General Information C, California Residents (and its dual resident note)",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-540-s-instructions.html",
+    "excerpts": [
+      "District of Columbia (DC) (unincorporated business tax and income tax, the latter for dual residents only)",
+      "New Hampshire (NH) (business profits tax)",
+      "Tennessee (TN) (excise tax only)",
+      "Virginia (VA) (dual residents*)",
+      "A dual resident is any taxpayer who is defined as a California resident under California law and a Virginia resident under Virginia law. If you are a dual resident, you are allowed to claim the other state tax credit for taxes paid to Virginia on Virginia source income."
+    ],
+    "verification": "verified"
   }
 ]

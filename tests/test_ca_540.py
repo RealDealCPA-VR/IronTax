@@ -413,7 +413,6 @@ def test_schedule_s_none_asks_nothing():
 
 @pytest.mark.parametrize("extra, words", [
     ({"ca_other_state": "other"}, "General Information C"),
-    ({"ca_other_state": "VA"}, "dual residents"),
     ({"ca_s_more_than_one_state": True}, "more than one state"),
     ({"ca_nonrefundable_credits": 50}, "order of the stated special credits"),
 ])
@@ -592,3 +591,16 @@ def test_schedule_s_540nr_refusals(extra, words):
 def test_schedule_s_for_a_resident_refuses_a_general_information_d_state():
     _, _, abstained = _run(2025, **{**SCHS, "ca_other_state": "AZ"})
     assert "General Information C" in abstained["ca_s_line12"]
+
+
+def test_schedule_s_limited_states_only_for_the_taxes_named():
+    # General Information C: DC, NH, TN and VA qualify only for the taxes it names (a Virginia dual resident here).
+    _, ny, _ = _run(2025, **SCHS)
+    wp, v, _ = _run(2025, **{**SCHS, "ca_other_state": "VA", "ca_s_limited_tax_qualifies": True})
+    assert v["ca_s_line12"] == ny["ca_s_line12"] == Decimal("1109.83")
+    _, v, _ = _run(2025, **{**SCHS, "ca_other_state": "TN", "ca_s_limited_tax_qualifies": False})
+    assert v["ca_s_line12"] == 0
+    wp, _, _ = _run(2025, **{**SCHS, "ca_other_state": "NH"})
+    assert "ca_s_limited_tax_qualifies" in wp.calculation["missing_facts"]
+    wp, _, _ = _run(2025, **SCHS)
+    assert "ca_s_limited_tax_qualifies" not in wp.calculation["missing_facts"]

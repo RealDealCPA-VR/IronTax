@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540",
-    "version": "2.5.0",
+    "version": "2.6.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California resident income tax (Form 540 lines 7-115)",
@@ -50,7 +50,9 @@
       "ftb-540-special-credits-2024",
       "ftb-540-special-credits-2025",
       "ftb-540-dependent-spouse-2024",
-      "ftb-540-dependent-spouse-2025"
+      "ftb-540-dependent-spouse-2025",
+      "ftb-540-s-limited-states-2024",
+      "ftb-540-s-limited-states-2025"
     ],
     "forms": [
       "California Form 540, lines 7-115",
@@ -619,6 +621,10 @@
           "both"
         ],
         "description": "On a joint return with Form 540 line 6 checked: who someone else can claim as a dependent (the taxpayer, the spouse/RDP, or both)"
+      },
+      "ca_s_limited_tax_qualifies": {
+        "type": "bool",
+        "description": "For DC, New Hampshire, Tennessee or Virginia: the tax on Schedule S line 7 is one General Information C allows: the DC unincorporated business tax, or DC income tax as a dual resident; the New Hampshire business profits tax; the Tennessee excise tax; Virginia tax as a dual resident (a resident of both California and Virginia under their laws) on Virginia-source income"
       }
     },
     "params": {
@@ -7006,8 +7012,8 @@
       {
         "name": "ca_s_line12",
         "line": "Schedule S line 12 (Form 540 line 43-45, credit code 187)",
-        "expr": "0 if ca_other_state == 'none' else (unsupported('California allows the other state tax credit to residents only for the states in Schedule S General Information C; a group nonresident return is not figured (TODO 14.3)') if ca_other_state == 'other' or (ca_other_state not in ca_ostc['states'] and ca_other_state not in ca_ostc['limited']) else (unsupported('the other state tax credit for DC, NH, TN or VA covers only certain taxes or dual residents and is not figured (TODO 14.3)') if ca_other_state in ca_ostc['limited'] else (unsupported('Schedule S for more than one state is not figured (TODO 14.3)') if ca_s_more_than_one_state else (unsupported('the order of the stated special credits and the other state tax credit is not figured (TODO 14.3)') if ca_nonrefundable_credits > 0 else min(round_cents(ca_s_line2 * (min(1, round_to(ca_s_line3 / ca_line17, 4)) if ca_line17 > 0 else 0)), round_cents(ca_s_line7 * (min(1, round_to(ca_s_line8 / ca_s_line9, 4)) if ca_s_line9 > 0 else 0)))))))",
-        "note": "The smaller of line 6 (line 2 times line 3 over line 4, Form 540 line 17) and line 11 (line 7 times line 8 over line 9)."
+        "expr": "0 if ca_other_state == 'none' else (unsupported('California allows the other state tax credit to residents only for the states in Schedule S General Information C; a group nonresident return is not figured (TODO 14.3)') if ca_other_state == 'other' or (ca_other_state not in ca_ostc['states'] and ca_other_state not in ca_ostc['limited']) else (0 if ca_other_state in ca_ostc['limited'] and not ca_s_limited_tax_qualifies else (unsupported('Schedule S for more than one state is not figured (TODO 14.3)') if ca_s_more_than_one_state else (unsupported('the order of the stated special credits and the other state tax credit is not figured (TODO 14.3)') if ca_nonrefundable_credits > 0 else min(round_cents(ca_s_line2 * (min(1, round_to(ca_s_line3 / ca_line17, 4)) if ca_line17 > 0 else 0)), round_cents(ca_s_line7 * (min(1, round_to(ca_s_line8 / ca_s_line9, 4)) if ca_s_line9 > 0 else 0)))))))",
+        "note": "The smaller of line 6 (line 2 times line 3 over line 4, Form 540 line 17) and line 11 (line 7 times line 8 over line 9). For DC, NH, TN and VA only the taxes General Information C names qualify; any other tax of those states gives no credit."
       },
       {
         "name": "ca_line47",

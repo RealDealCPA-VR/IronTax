@@ -719,7 +719,7 @@
           ]
         },
         {
-          "form": "Schedule S (Other State Tax Credit) for a California resident, one state",
+          "form": "Schedule S (Other State Tax Credit) for a California resident, one state (DC, NH, TN and VA for the taxes General Information C names)",
           "rules": [
             "ca.ind.form_540"
           ]
@@ -763,7 +763,7 @@
           "todo": "14.4"
         },
         {
-          "form": "Business apportionment (Schedule R) for Form 540NR, California AGI by Schedule CA (540NR) column (stated), Schedule S for more than one state, for DC, NH, TN and VA (residents) and for part-year residents, and form FTB 3514 Worksheet 4",
+          "form": "Business apportionment (Schedule R) for Form 540NR, California AGI by Schedule CA (540NR) column (stated), Schedule S for more than one state, for a group nonresident return and for part-year residents, and form FTB 3514 Worksheet 4",
           "todo": "14.3"
         }
       ]

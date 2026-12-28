@@ -577,6 +577,36 @@
       }
     },
     {
+      "id": "ca-540-schedule-s-virginia-dual-resident-mfj-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "mfj",
+        "ca_resident": true,
+        "ca_other_subtractions": 0,
+        "ca_line16_additions": 0,
+        "wages": 150000,
+        "ca_other_state": "VA",
+        "ca_s_line3": 30000,
+        "ca_s_line7": 1500,
+        "ca_s_line8": 30000,
+        "ca_s_line9": 30000,
+        "ca_s_limited_tax_qualifies": true
+      },
+      "expect": {
+        "values": {
+          "ca_line35": 5549.14,
+          "ca_s_line12": 1109.83,
+          "ca_line48": 4439.31,
+          "ca_line64": 4439.31
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "California residents filing jointly with wages of 150,000, 30,000 of it earned working in Virginia; they are dual residents (California residents under California law and Virginia residents under Virginia law), and Virginia's tax after credits on that 30,000 was 1,500. 2025 Instructions for Schedule S, General Information C: Virginia qualifies for dual residents, on Virginia-source income. Form 540 (2025): line 19 138,588; line 31 3,974.82 + 8.00% of 23,504 = 5,855.14; line 32 306; line 35 5,549.14. Schedule S: line 2 5,549.14; line 3 30,000; line 4 150,000; line 5 .2000; line 6 1,109.83; line 7 1,500; lines 8 and 9 30,000; line 10 1.0000; line 11 1,500; line 12 1,109.83. Line 48 4,439.31; Schedule P (540): AMTI 150,000 less $123,667 is 26,333, 7% = 1,843.31, under line 31, so line 61 0; line 64 4,439.31."
+      }
+    },
+    {
       "id": "ca-540nr-nonresident-single-2025",
       "category": "routine",
       "tax_year": 2025,

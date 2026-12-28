@@ -975,6 +975,12 @@ Global acceptance rules (apply to every task):
   resident, any other state, more than one state, and stated special credits beside it. Form 540 now refuses AZ, GU
   and OR for a resident (General Information C). Still open: part-year residents, Schedule S for more than one state
   or for DC, NH, TN and VA, business apportionment and Schedule CA (540NR) sourcing.
+  Part 6 done 2026-12-27: Schedule S for a resident with tax paid to DC, New Hampshire, Tennessee or Virginia, which
+  General Information C allows only for certain taxes (DC unincorporated business tax, or income tax as a dual
+  resident; the NH business profits tax; the TN excise tax; VA as a dual resident on Virginia-source income): the
+  stated ca_s_limited_tax_qualifies decides; a tax that qualifies is figured like any listed state, another gives no
+  credit. Still open: part-year residents, more than one state, group nonresident returns, business apportionment
+  and Schedule CA (540NR) sourcing.
 - [ ] 14.4 California Form 540 remainders (from 14.2): registered domestic partners (pro forma federal return) and a
   California filing status that differs from the federal one (both refused); the special credits on lines 43-45 and
   the rest of Schedule P (540) Part III (stated, refused when the TMT limits them); the other Schedule CA (540)
@@ -1183,6 +1189,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Schedule S limited states, 14.3 part 6):** DC, NH, TN and VA for the taxes named.
+  Gate: 1,571 tests pass; bench 456/456 (93 source-proven, 363 hand-worked); 171 rules, 875 authorities, 530 snapshots.
 - **2026-12-27 (Schedule S on Form 540NR, 14.3 part 5):** a nonresident of AZ, GU, OR or VA.
   Gate: 1,571 tests pass; bench 455/455 (93 source-proven, 362 hand-worked); 171 rules, 873 authorities, 530 snapshots.
 - **2026-12-27 (Employer adoption benefits guard, 13.27):** a silent gap closed.
