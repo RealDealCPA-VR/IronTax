@@ -15,6 +15,11 @@ the year (section 706(d)) is shared the same way under the proration method with
 Reg. 1.706-4(a)(3), (c)): the case gives "varying_interests": {"method": "proration", "extraordinary_items": false},
 the partners' agreement to proration and the absence of extraordinary items, which may not be prorated.
 
+With a section 1377(a)(2) terminating election or a qualifying disposition election, the year is treated as two tax
+years, the first ending at the close of the election's date (Form 1120-S instructions, Special Rules): the case gives
+"closing_of_books": {"election": "section_1377a2" or "qualifying_disposition", "date", "first_part_facts"}, the
+first part's facts; the second part is the year less the first, and each part is shared by day among its holders.
+
 An owner that is not an individual ("owner_type" estate, trust, corporation, exempt_organization or ira) gets its
 Schedule K-1, without box 14 code A for a partner (Form 1065 instructions, line 14a: not for an estate, a trust, a
 corporation, an exempt organization or an IRA); its own return is not figured here, so it has no "case".
@@ -199,7 +204,11 @@ def simulate(case: dict, kb: KnowledgeBase | None = None) -> dict:
         total = Decimal(100 * ((datetime.date(year, 12, 31) - datetime.date(year, 1, 1)).days + 1))
     else:
         weights, total = [_d(o["share"], "share") for o in owners], Decimal(100)
-    parts = {box: split(Decimal(v[name]), weights, total) for box, name in boxes.items()}
+    closing = case.get("closing_of_books")
+    if closing is not None:
+        parts = _closed_parts(case, owners, facts, v, boxes, kb, year)
+    else:
+        parts = {box: split(Decimal(v[name]), weights, total) for box, name in boxes.items()}
     k1s = []
     for n, o in enumerate(owners):
         k1 = {box: parts[box][n] for box in boxes if box != "se_base"}
@@ -237,6 +246,57 @@ def simulate(case: dict, kb: KnowledgeBase | None = None) -> dict:
         except ValueError as exc:
             raise ValueError(f"owner {o['name']}: {exc}") from None
         out["owners"].append({"name": o["name"], "share": _item_g(o), "k1": k1, "work_product": wp})
+    return out
+
+
+def _closed_parts(case: dict, owners: list[dict], facts: dict, v: dict, boxes: dict, kb: KnowledgeBase,
+                  year: int) -> dict:
+    """Each box split as two tax years: the first part's amount from first_part_facts, the second the rest, each by
+    share-days within its part."""
+    c = case["closing_of_books"]
+    if case["return"] != "1120S":
+        raise ValueError("closing_of_books is for an S corporation's section 1377(a)(2) or qualifying disposition "
+                         f"election; for a partnership see varying_interests ({TODO})")
+    unknown = set(c) - {"election", "date", "first_part_facts"}
+    if unknown or c.get("election") not in ("section_1377a2", "qualifying_disposition"):
+        raise ValueError('closing_of_books takes "election" (section_1377a2 or qualifying_disposition), "date" and '
+                         '"first_part_facts"')
+    first, last = datetime.date(year, 1, 1), datetime.date(year, 12, 31)
+    end = _date(c.get("date"), "closing_of_books date")
+    if not first <= end < last:
+        raise ValueError(f"the closing_of_books date must fall in {year} before December 31")
+    if "weight" not in owners[0]:
+        raise ValueError("closing_of_books needs the shareholders' holdings, which show the change in ownership")
+    if c["election"] == "section_1377a2" and not any(
+            max(_date(h["to"], "to") for h in o["holdings"]) == end for o in owners):
+        raise ValueError("a section 1377(a)(2) election is for a shareholder who terminates the entire interest: no "
+                         "shareholder's holdings end on the closing_of_books date")
+    if v.get("scorp_enpi_tax"):
+        raise ValueError(f"the excess net passive income tax with a closing of the books is not figured ({TODO})")
+    part_facts = dict(c.get("first_part_facts") or {})
+    ev = Evaluation(kb.registry, year, {k: Fact.of(x) for k, x in part_facts.items()}).run(
+        sorted(set(boxes.values())), guards=False)
+    missing = sorted(n for n in set(boxes.values()) if n not in ev.values)
+    if missing:
+        raise ValueError(f"closing_of_books first_part_facts do not give {', '.join(missing)}")
+    cut = (end - first).days + 1
+    w1, w2 = [], []
+    for o in owners:
+        a = b = Decimal(0)
+        for h in o["holdings"]:
+            s, e = (_date(h["from"], "from") - first).days, (_date(h["to"], "to") - first).days + 1
+            share = _d(h["share"], "share")
+            a += share * max(0, min(e, cut) - s)
+            b += share * max(0, e - max(s, cut))
+        w1.append(a)
+        w2.append(b)
+    days = (last - first).days + 1
+    out = {}
+    for box, name in boxes.items():
+        one = Decimal(ev.values[name])
+        p1 = split(one, w1, Decimal(100 * cut))
+        p2 = split(Decimal(v[name]) - one, w2, Decimal(100 * (days - cut)))
+        out[box] = [x + y for x, y in zip(p1, p2)]
     return out
 
 

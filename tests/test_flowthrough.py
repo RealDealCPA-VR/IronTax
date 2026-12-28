@@ -332,3 +332,41 @@ def test_section_706d_needs_proration_without_extraordinary_items(kb, varying):
         case["varying_interests"] = varying
     with pytest.raises(ValueError, match="1.706-4"):
         flowthrough.simulate(case, kb)
+
+
+def closing_case(election="qualifying_disposition"):
+    # Carol sells 25% of the stock to Dan on March 31, 2026 and the corporation elects to close its books that day.
+    # First part (January 1-March 31): ordinary income 80,000 - 20,000 - 20,000 - 12,000 - 13,000 = 15,000, interest
+    # 500, distributions 10,000, all Carol's. Second part: the year less the first: 85,000, 1,500 and 30,000, shared
+    # 75% / 25%. Carol: box 1 15,000 + 63,750 = 78,750; box 4 500 + 1,125 = 1,625; box 16d 10,000 + 22,500 = 32,500.
+    # Dan: 21,250; 375; 7,500.
+    case = s_corporation()
+    case["owners"][0].pop("share")
+    case["owners"][0]["holdings"] = [{"from": "2026-01-01", "to": "2026-03-31", "share": 100},
+                                     {"from": "2026-04-01", "to": "2026-12-31", "share": 75}]
+    case["owners"][1].pop("share")
+    case["owners"][1]["holdings"] = [{"from": "2026-04-01", "to": "2026-12-31", "share": 25}]
+    case["closing_of_books"] = {"election": election, "date": "2026-03-31", "first_part_facts": {
+        "scorp_gross_receipts": 80000, "scorp_cost_of_goods_sold": 20000, "scorp_officer_compensation": 20000,
+        "scorp_salaries": 12000, "scorp_deductions": 13000, "scorp_k_interest": 500, "scorp_k_distributions": 10000}}
+    return case
+
+
+def test_an_election_to_close_the_books_splits_the_year_in_two(kb):
+    r = flowthrough.simulate(closing_case(), kb)
+    carol, dan = r["owners"]
+    assert (carol["k1"]["box1"], carol["k1"]["box4"], carol["k1"]["box16d"]) == (D("78750.00"), D("1625.00"), D("32500.00"))
+    assert (dan["k1"]["box1"], dan["k1"]["box4"], dan["k1"]["box16d"]) == (D("21250.00"), D("375.00"), D("7500.00"))
+
+
+@pytest.mark.parametrize("change, message", [
+    (lambda c: c["closing_of_books"].update(election="section_1377a2"), "entire interest"),
+    (lambda c: c["closing_of_books"].update(election="other"), "takes"),
+    (lambda c: c["closing_of_books"].update(date="2026-12-31"), "before December 31"),
+    (lambda c: c["closing_of_books"].update(first_part_facts={"scorp_k_qualified_dividends": 5}), "do not give"),
+])
+def test_closing_of_books_refused_by_name(kb, change, message):
+    case = closing_case()
+    change(case)
+    with pytest.raises(ValueError, match=message):
+        flowthrough.simulate(case, kb)

@@ -3384,7 +3384,11 @@
       "Each shareholder's pro rata share items (boxes 1 through 17 of Schedule K-1) are figured by multiplying the corresponding Schedule K amount by the percentage in item G.",
       "Items of income, gain, loss, deduction, or credit are allocated to a shareholder on a daily basis, according to the number of shares of stock held by the shareholder on each day of the corporation's tax year.",
       "percentage of ownership is weighted for the number of days in the tax year that stock was owned.",
-      "Shareholders who dispose of stock are treated as shareholders for the day of their disposition."
+      "Shareholders who dispose of stock are treated as shareholders for the day of their disposition.",
+      "with the consent of all affected shareholders (including those whose interest is terminated), may elect to allocate income and expenses, etc., as if the corporation",
+      "tax year consisted of 2 separate tax years, the first of which ends on the date of the shareholder",
+      "If a qualifying disposition takes place during the tax year, the corporation may make an irrevocable election to allocate income and expenses, etc., as if the",
+      "tax year consisted of 2 tax years, the first of which ends on the close of the day the qualifying disposition occurs."
     ],
     "verification": "verified"
   },
