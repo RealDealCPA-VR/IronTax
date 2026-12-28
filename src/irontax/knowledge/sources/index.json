@@ -6568,5 +6568,17 @@
   "text_sha256": "c96f249f7f90514fb9e1dae5504f9bb607990418a4b4457ca91d17fd3b08739d",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "IRS"
+ },
+ {
+  "id": "usc-26-3306-2023",
+  "title": "26 U.S.C. 3306, Definitions (Federal Unemployment Tax Act) (2023 main edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/3306?link-type=pdf&year=2023",
+  "retrieved": "2026-12-28",
+  "original_sha256": "59775a8bf7708c4503ce361df6c8df36d44bec6c1e6081e860929c9f8edefc43",
+  "original_bytes": 192598,
+  "file": "usc-26-3306-2023.txt",
+  "text_sha256": "9647bbb193ec84f6514e8de6f7298f28e3229503e686c34baef67482e057ab69",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

@@ -900,7 +900,7 @@
   },
   {
     "id": "fed.f940.guard.territory",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -915,19 +915,20 @@
       "i940-2026",
       "i941-2024",
       "i941-2025",
-      "i941-2026"
+      "i941-2026",
+      "irc-3306-c-j"
     ],
     "inputs": {
       "f940_employer_as_gu_mp": {
         "type": "bool",
         "default": false,
         "assumption": "The employer is not in American Samoa, Guam or the Commonwealth of the Northern Mariana Islands",
-        "description": "The employer is in American Samoa, Guam or the Commonwealth of the Northern Mariana Islands (the Instructions for Form 940 name the District of Columbia, Puerto Rico and the U.S. Virgin Islands, not these, among the unemployment funds that earn the credit)"
+        "description": "The employer pays for service in American Samoa, Guam or the Commonwealth of the Northern Mariana Islands and some of it is FUTA employment (a U.S. citizen working for an American employer, IRC 3306(c)(B) and (j)(3)), or it also pays for service in a State, or irontax payroll was not told american_employer and us_citizen (the Instructions for Form 940 name the District of Columbia, Puerto Rico and the U.S. Virgin Islands, not these, among the unemployment funds that earn the credit)"
       }
     },
     "condition": "f940_employer_as_gu_mp",
     "provision": "Form 940 for employers in American Samoa, Guam and the CNMI",
-    "message": "Form 940 for an employer in American Samoa, Guam or the Commonwealth of the Northern Mariana Islands is not figured.",
+    "message": "Form 940 for an employer in American Samoa, Guam or the Commonwealth of the Northern Mariana Islands is not figured, except in irontax payroll when no payment is FUTA employment (no Form 940; give american_employer and us_citizen): the Instructions for Form 940 do not say how payments for service there are reported.",
     "todo": "13.28",
     "affects": [
       "f940_line12"

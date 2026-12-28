@@ -51,6 +51,15 @@ line 2 and W-2 box 1. Exempt payments go on Form 940 line 4, and exempt wages ar
 boxes 3-7. A child also gives "turned_18_or_21_in_year"; a birthday in the year that changes the exemption is
 refused.
 
+An employer in American Samoa, Guam or the Northern Mariana Islands (the case's or an employee's or payment's
+"state" AS, GU or MP) gives "american_employer" (IRC 3306(j)(3): a U.S. resident individual, a partnership two-thirds
+of whose partners are U.S. residents, a trust whose trustees all are, or a corporation organized under federal or
+State law; for FUTA tax "State" and "United States" include only the States, the District of Columbia, Puerto Rico and
+the U.S. Virgin Islands) and, for an American employer, each employee's "us_citizen". When every payment is for
+service there and none is by a U.S. citizen for an American employer, none of it is FUTA employment (IRC 3306(c)):
+there is no Form 940. Otherwise guard fed.f940.guard.territory reports the Form 940: the Instructions for Form 940
+don't say how such payments are reported.
+
 A household employer ("household": true) gets Schedule H instead (fed.ind.schedule_h_employee), with "case" the
 employer's Form 1040 case to resolve with it. A household employee who is family gives "family": spouse,
 child_under_21, parent or under_18 (Instructions for Schedule H, line A; Schedule H line C and line 15). Their cash
@@ -71,6 +80,12 @@ from .money import round_half_up, to_jsonable
 
 TODO = "TODO 13.28"
 NO_FORM_940 = {"AS", "GU", "MP"}   # American Samoa, Guam, Northern Mariana Islands: guard fed.f940.guard.territory
+NOT_FUTA_EMPLOYMENT = (
+    "No Form 940: every payment is for service in American Samoa, Guam or the Northern Mariana Islands, which are "
+    "outside the United States as IRC 3306(j)(2) defines it for FUTA tax, and none is by a citizen of the United "
+    "States as an employee of an American employer (IRC 3306(c)(B) and (j)(3)), so none of it is employment for FUTA "
+    "tax. This assumes none of the service is on or in connection with an American vessel or American aircraft "
+    "(IRC 3306(c)(A)(ii)).")
 QUARTER_KEYS = {"wages", "tips", "withholding", "box1_wages", "futa_exempt", "fica_exempt", "ss_withheld",
                 "medicare_withheld", "state", "suta_excluded"}
 HOUSEHOLD_KEYS = {"wages", "withholding"}
@@ -109,9 +124,11 @@ def _employees(case: dict, keys: set[str]) -> list[dict]:
         names.add(e["name"])
         extra = set(e) - {"name", "state", "quarters", "family", "parent_exception", "under_18_exception",
                           "family_business", "turned_18_or_21_in_year", "predecessor_wages",
-                          "predecessor_medicare_wages"}
+                          "predecessor_medicare_wages", "us_citizen"}
         if extra:
             raise ValueError(f"employee {e['name']}: unknown keys {sorted(extra)}")
+        if "us_citizen" in e and not isinstance(e["us_citizen"], bool):
+            raise ValueError(f"employee {e['name']}: us_citizen is true or false")
         quarters = e.get("quarters")
         if not isinstance(quarters, list) or not 1 <= len(quarters) <= 4:
             raise ValueError(f"employee {e['name']}: quarters is a list of up to four quarters, January-March first")
@@ -163,10 +180,12 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
     if form not in ("941", "944"):
         raise ValueError('employer_return is "941" (quarterly) or "944" (annual)')
     unknown = set(case) - {"id", "tax_year", "employer_return", "state", "employees", "quarter_facts", "annual_facts",
-                           "futa_facts", "w3", "household"}
+                           "futa_facts", "w3", "household", "american_employer"}
     if unknown:
         raise ValueError(f"unknown payroll case keys {sorted(unknown)}")
     employees = _employees(case, QUARTER_KEYS)
+    if "american_employer" in case and not isinstance(case["american_employer"], bool):
+        raise ValueError("american_employer is true or false (IRC 3306(j)(3))")
     exemptions = {e["name"]: _business_family(e) for e in employees}
     quarter_facts = case.get("quarter_facts") or [{}, {}, {}, {}]
     if form == "944" and case.get("quarter_facts"):
@@ -315,8 +334,30 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
                            "credit_reduction": cr})
     futa_facts = dict(case.get("futa_facts") or {})
     paid_in = {r.get("state") for e in employees for q in range(1, 5) for r in _payments(e, q)}
-    if {employer_state, *(e.get("state") for e in employees), *paid_in} & NO_FORM_940:
+    places = {r.get("state") or e.get("state") or employer_state
+              for e in employees for q in range(1, 5) for r in _payments(e, q)}
+    # IRC 3306(c) and (j): service in AS, GU or MP is FUTA employment only when a U.S. citizen performs it for an
+    # American employer. When no payment is FUTA employment there is no Form 940.
+    no_940 = bool(places) and places <= NO_FORM_940 and (
+        case.get("american_employer") is False
+        or (case.get("american_employer") is True and all(e.get("us_citizen") is False for e in employees)))
+    if no_940:
+        if case.get("futa_facts"):
+            raise ValueError("futa_facts are Form 940 lines, and there is no Form 940: no payment is FUTA employment")
+        if any(e.get("predecessor_wages") for e in employees):
+            raise ValueError("predecessor_wages count toward a Form 940, and there is no Form 940: no payment is "
+                             "FUTA employment")
+        form_940 = {"form": "Form 940", "not_required": NOT_FUTA_EMPLOYMENT, "case": None, "schedule_a": [],
+                    "work_product": None}
+    elif {employer_state, *(e.get("state") for e in employees), *paid_in} & NO_FORM_940:
         futa_facts["f940_employer_as_gu_mp"] = True   # reported by guard fed.f940.guard.territory
+    if not no_940:
+        form_940 = _form_940(kb, year, case, futa_facts, quarters, schedule_a, line3_940, line4_940)
+    return _finish(kb, year, case, form, employees, quarters, returns, form_940, w2s, no_940)
+
+
+def _form_940(kb, year, case, futa_facts, quarters, schedule_a, line3_940, line4_940) -> dict:
+    from .pipeline import resolve
     total_futa = sum((t["futa"] for t in quarters), ZERO)
     futa_facts.update(f940_line3=line3_940, f940_line4=line4_940, f940_line5=line3_940 - line4_940 - total_futa,
                       f940_line11=sum((s["credit_reduction"] for s in schedule_a), ZERO))
@@ -325,8 +366,10 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
                                            "f940_all_excluded": futa_facts.get("f940_all_excluded", False)},
                                 ["f940_quarter_liability"], f"Form 940 quarter {q}")["f940_quarter_liability"]
     case_940 = {"tax_year": year, "return": "940", "id": f"{case.get('id', 'payroll')}:940", "facts": futa_facts}
-    form_940 = {"form": "Form 940", "case": case_940, "schedule_a": schedule_a, "work_product": resolve(case_940, kb)}
+    return {"form": "Form 940", "case": case_940, "schedule_a": schedule_a, "work_product": resolve(case_940, kb)}
 
+
+def _finish(kb, year, case, form, employees, quarters, returns, form_940, w2s, no_940) -> dict:
     # ── W-3 and its reconciliation with the returns
     w3_figured = {b: sum((w[b] for w in w2s), ZERO) for b in W3_BOXES}
     stated = case.get("w3")
@@ -355,7 +398,8 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
             + ([f"p15-{year}-exempt"] if any("fica_exempt" in r for e in employees for q in range(1, 5)
                                              for r in _payments(e, q)) else [])
             + ([f"i941-{year}-line4" if form == "941" else f"i944-{year}-line3"]
-               if any(r["no_wages_subject"] for r in returns) else [])}
+               if any(r["no_wages_subject"] for r in returns) else [])
+            + (["irc-3306-c-j"] if no_940 else [])}
 
 
 FAMILY = ("spouse", "child_under_21", "parent", "under_18")
@@ -498,7 +542,8 @@ def _household(case: dict, kb: KnowledgeBase, year: int) -> dict:
 def work_products(result: dict) -> list:
     if result["kind"] == "household":
         return [result["work_product"]] if result["work_product"] is not None else []
-    return [r["work_product"] for r in result["returns"]] + [result["form_940"]["work_product"]]
+    return [r["work_product"] for r in result["returns"]] + ([result["form_940"]["work_product"]]
+                                                             if result["form_940"]["work_product"] else [])
 
 
 def reconciled(result: dict) -> bool:
@@ -525,7 +570,9 @@ def render_markdown(result: dict) -> str:
         if result["work_product"] is not None:
             text += "\n\n---\n\n" + result["work_product"].to_markdown()
         return text
-    lines = [f"# Payroll — {result['tax_year']} (Form {result['form']}, Form 940, Forms W-2 and W-3)", "",
+    no_940 = result["form_940"].get("not_required")
+    lines = [f"# Payroll — {result['tax_year']} (Form {result['form']}{'' if no_940 else ', Form 940'}, Forms W-2 "
+             "and W-3)", "",
              "## Forms W-2", "", "| Employee | Box 1 | Box 2 | Box 3 | Box 4 | Box 5 | Box 6 | Box 7 |",
              "|---|---:|---:|---:|---:|---:|---:|---:|"]
     for w in result["w2s"] + [{"name": "**W-3 (figured)**", **result["w3_figured"]}]:
@@ -546,8 +593,10 @@ def render_markdown(result: dict) -> str:
                   "|---|---:|---:|---:|"]
         for s in result["form_940"]["schedule_a"]:
             lines.append(f"| {s['state']} | {_money(s['futa_wages'])} | {s['rate']} | {_money(s['credit_reduction'])} |")
+    if no_940:
+        lines += ["", "## Form 940", "", no_940]
     parts = ["\n".join(lines)]
-    for r in result["returns"] + [result["form_940"]]:
+    for r in result["returns"] + ([] if no_940 else [result["form_940"]]):
         box = ("\n\n**Line 4 is checked:** no wages, tips and other compensation on line 2 are subject to social "
                "security or Medicare tax." if r.get("no_wages_subject") and r["form"].startswith("Form 941") else
                "\n\n**Line 3 is checked:** no wages, tips and other compensation on line 1 are subject to social "
@@ -565,6 +614,8 @@ def to_dict(result: dict) -> dict[str, Any]:
                         "returns": [{"form": r["form"], "facts": r["case"]["facts"],
                                      "no_wages_subject": r["no_wages_subject"],
                                      "work_product": r["work_product"].to_dict()} for r in result["returns"]],
-                        "form_940": {"facts": result["form_940"]["case"]["facts"],
-                                     "schedule_a": result["form_940"]["schedule_a"],
-                                     "work_product": result["form_940"]["work_product"].to_dict()}})
+                        "form_940": ({"not_required": result["form_940"]["not_required"]}
+                                     if result["form_940"].get("not_required") else
+                                     {"facts": result["form_940"]["case"]["facts"],
+                                      "schedule_a": result["form_940"]["schedule_a"],
+                                      "work_product": result["form_940"]["work_product"].to_dict()})})

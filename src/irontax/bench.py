@@ -292,7 +292,8 @@ def _run_payroll(case: dict, kb: KnowledgeBase) -> dict:
     else:
         wps = {("941-Q" + r["form"][-1] if r["form"].startswith("Form 941") else "944"): r["work_product"]
                for r in result["returns"]}
-        wps["940"] = result["form_940"]["work_product"]
+        if result["form_940"]["work_product"] is not None:
+            wps["940"] = result["form_940"]["work_product"]
 
     def amount(name: str, got, want) -> None:
         checks.append({"type": "value", "name": name, "expected": want, "got": to_jsonable(got),

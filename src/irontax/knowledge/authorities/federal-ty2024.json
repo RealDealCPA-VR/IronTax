@@ -6900,5 +6900,36 @@
       "Column 4 (tax correction) -98.00"
     ],
     "notes": "The current revision of the instructions, used for corrections of any open year, 2024 included. The PDF prints columns whose lines the text extraction interleaves, so some sentences are quoted as consecutive fragments. Lines 8 and 12 use the Tier 2 rates on Form CT-1 for the year corrected (fct1-2024)."
+  },
+  {
+    "id": "irc-3306-c-j",
+    "citation": "26 U.S.C. 3306(c), (j)",
+    "title": "FUTA employment; State, United States and American employer",
+    "type": "statute",
+    "source_id": "usc-26-3306-2023",
+    "locator": "Section 3306(c)(A)-(B) and (j)(1)-(3)",
+    "verification": "verified",
+    "excerpts": [
+      "(i) within the United States, or (ii) on or in connection with an American vessel",
+      "performed after 1971 outside the",
+      "United States (except in a contiguous country",
+      "with which the United States has an agreement relating to unemployment compensation) by a",
+      "citizen of the United States as an employee of",
+      "an American employer (as defined in subsection",
+      "The term ‘‘State’’ includes the District of Columbia, the Commonwealth of Puerto Rico,",
+      "and the Virgin Islands.",
+      "The term ‘‘United States’’ when used in a",
+      "geographical sense includes the States, the",
+      "The term ‘‘American employer’’ means a",
+      "person who is—",
+      "(A) an individual who is a resident of the",
+      "(B) a partnership, if two-thirds or more of",
+      "the partners are residents of the United",
+      "(C) a trust, if all of the trustees are resi-",
+      "dents of the United States, or",
+      "(D) a corporation organized under the laws",
+      "of the United States or of any State."
+    ],
+    "notes": "The code prints two columns that the text extraction interleaves, so the provisions are quoted as consecutive fragments. Service in American Samoa, Guam or the Northern Mariana Islands is outside the United States for FUTA tax and is employment only when a U.S. citizen performs it for an American employer (or on or in connection with an American vessel or aircraft)."
   }
 ]

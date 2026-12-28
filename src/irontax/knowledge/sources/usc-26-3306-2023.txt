@@ -1,0 +1,1358 @@
+Page 2809  TITLE 26—INTERNAL REVENUE CODE                         § 3306
+
+a State, by subsections (a) and (b) of section 3302                             EFFECTIVE DATE OF 1954 AMENDMENT
+against the tax imposed by section 3301 for any
+taxable year if, on October 31 of such taxable                       Act Sept. 1, 1954, ch. 1212, § 4(c), 68 Stat. 1135, provided
+year, the Secretary of Labor certifies to the Sec-                that the amendment made by that section is effective
+retary of the Treasury his finding, after reason-                 with respect to services performed after Dec. 31, 1954.
+able notice and opportunity for hearing to the
+State agency, that the unemployment com-                          APPLICABILITY TO FEDERAL LAND BANKS, FEDERAL IN-
+pensation law of such State is inconsistent with                     TERMEDIATE CREDIT BANKS, AND BANKS FOR CO-
+any one or more of the conditions on the basis
+of which such permission is granted or that, in                      OPERATIVES
+the application of the State law with respect to
+the 12-month period ending on such October 31,                       Pub. L. 86–778, title V, § 531(g), Sept. 13, 1960, 74 Stat.
+there has been a substantial failure to comply                    984, as amended by Pub. L. 99–514, § 2, Oct. 22, 1986, 100
+with any one or more of such conditions. For                      Stat. 2095, provided that: ‘‘Notwithstanding section
+purposes of section 3310, a finding of the Sec-                   203(b) of the Farm Credit Act of 1959, sections 3305(b),
+retary of Labor under this subsection shall be                    3306(c)(6), and 3308 of the Internal Revenue Code of 1986
+treated as a finding under section 3304(c).                       [formerly I.R.C. 1954], and sections 1501(a) and 1507(a) of
+                                                                  the Social Security Act [sections 1361(a) and 1367 of
+(Aug. 16, 1954, ch. 736, 68A Stat. 445; Sept. 1, 1954,            Title 42, The Public Health and Welfare] shall be appli-
+ch. 1212, § 4(c), 68 Stat. 1135; Pub. L. 86–778, title            cable, according to their terms, to the Federal land
+V, § 531(a), (b), Sept. 13, 1960, 74 Stat. 983; Pub. L.           banks, Federal intermediate credit banks, and banks
+91–373, title I, § 123, Aug. 10, 1970, 84 Stat. 702;              for cooperatives.’’
+Pub. L. 94–455, title XIX, §§ 1903(a)(15),
+1906(b)(13)(C), Oct. 4, 1976, 90 Stat. 1809, 1834; Pub.           § 3306. Definitions
+L. 114–92, div. C, title XXXV, § 3503, Nov. 25, 2015,
+129 Stat. 1219.)                                                  (a) Employer
+
+                                Editorial Notes                      For purposes of this chapter—
+
+                                  AMENDMENTS                         (1) In general
+
+   2015—Subsecs. (g), (h)(2), (i). Pub. L. 114–92 sub-                  The term ‘‘employer’’ means, with respect to
+stituted ‘‘Secretary of Transportation’’ for ‘‘Secretary             any calendar year, any person who—
+of Commerce’’.
+                                                                           (A) during any calendar quarter in the cal-
+   1976—Subsec. (g). Pub. L. 94–455, § 1903(a)(15)(A),                  endar year or the preceding calendar year
+struck out ‘‘on or after July 1, 1953,’’ after ‘‘respect to             paid wages of $1,500 or more, or
+service performed’’.
+                                                                           (B) on each of some 20 days during the cal-
+   Subsec. (h). Pub. L. 94–455, 1903(a)(15)(B), struck out              endar year or during the preceding calendar
+‘‘on or after July 1, 1953, and’’ after ‘‘as to service per-            year, each day being in a different calendar
+formed’’.                                                               week, employed at least one individual in
+                                                                        employment for some portion of the day.
+   Subsec. (j). Pub. L. 94–455, §§ 1903(a)(15)(C),
+1906(b)(13)(C), struck out ‘‘after December 31, 1971,’’              For purposes of this paragraph, there shall not
+after ‘‘for any taxable year’’ and substituted ‘‘to the              be taken into account any wages paid to, or
+Secretary of the Treasury’’ for ‘‘to the Secretary’’.                employment of, an employee performing do-
+                                                                     mestic services referred to in paragraph (3).
+   1970—Subsec. (j). Pub. L. 91–373 added subsec. (j).
+   1960—Subsec. (b). Pub. L. 86–778, § 531(a), substituted           (2) Agricultural labor
+‘‘(other than an instrumentality to which section
+3306(c)(6) applies)’’ for ‘‘except such as are (1) wholly               In the case of agricultural labor, the term
+owned by the United States, or (2) exempt from the tax               ‘‘employer’’ means, with respect to any cal-
+imposed by section 3301 by virtue of any other provi-                endar year, any person who—
+sion of law,’’ and added cl. (C).
+   Subsec. (g). Pub. L. 86–778, § 531(b), substituted ‘‘nei-               (A) during any calendar quarter in the cal-
+ther wholly nor partially’’ for ‘‘not wholly’’.                         endar year or the preceding calendar year
+   1954—Subsec. (e). Act Sept. 1, 1954, repealed subsec.                paid wages of $20,000 or more for agricultural
+(e) which related to the Bonneville Power Adminis-                      labor, or
+trator.
+                                                                           (B) on each of some 20 days during the cal-
+          Statutory Notes and Related Subsidiaries                      endar year or during the preceding calendar
+                                                                        year, each day being in a different calendar
+              EFFECTIVE DATE OF 1960 AMENDMENT                          week, employed at least 10 individuals in
+                                                                        employment in agricultural labor for some
+   Pub. L. 86–778, title V, § 535, Sept. 13, 1960, 74 Stat. 985,        portion of the day.
+provided that: ‘‘The amendments made by this part
+[part 3 (§§ 531–535) of title V of Pub. L. 86–778, enacting          (3) Domestic service
+section 3308 and amending this section and section 3306
+of this title] (other than the amendments made by sub-                  In the case of domestic service in a private
+sections (e) and (f) of section 531 [amending sections               home, local college club, or local chapter of a
+1361 and 1367 of Title 42, The Public Health and Wel-                college fraternity or sorority, the term ‘‘em-
+fare]) shall apply with respect to remuneration paid                 ployer’’ means, with respect to any calendar
+after 1961 for services performed after 1961. The amend-             year, any person who during any calendar
+ments made by subsections (e) and (f) of section 531                 quarter in the calendar year or the preceding
+shall apply with respect to any week of unemployment                 calendar year paid wages in cash of $1,000 or
+which begins after December 31, 1960.’’ [The second sen-             more for such service.
+tence of section 535 was repealed by Pub. L. 89–554,
+§ 8(a), Sept. 6, 1966, 80 Stat. 661.]                                (4) Special rule
+
+                                                                        A person treated as an employer under para-
+                                                                     graph (3) shall not be treated as an employer
+                                                                     with respect to wages paid for any service
+                                                                     other than domestic service referred to in
+                                                                     paragraph (3) unless such person is treated as
+                                                                     an employer under paragraph (1) or (2) with re-
+                                                                     spect to such other service.
+§ 3306  TITLE 26—INTERNAL REVENUE CODE                 Page 2810
+
+(b) Wages                                                 (5) any payment made to, or on behalf of, an
+                                                       employee or his beneficiary—
+   For purposes of this chapter, the term
+‘‘wages’’ means all remuneration for employ-                 (A) from or to a trust described in section
+ment, including the cash value of all remunera-           401(a) which is exempt from tax under sec-
+tion (including benefits) paid in any medium              tion 501(a) at the time of such payment un-
+other than cash; except that such term shall not          less such payment is made to an employee of
+include—                                                  the trust as remuneration for services ren-
+                                                          dered as such employee and not as a bene-
+      (1) that part of the remuneration which,            ficiary of the trust, or
+   after remuneration (other than remuneration
+   referred to in the succeeding paragraphs of               (B) under or to an annuity plan which, at
+   this subsection) equal to $7,000 with respect to       the time of such payment, is a plan de-
+   employment has been paid to an individual by           scribed in section 403(a),
+   an employer during any calendar year, is paid
+   to such individual by such employer during                (C) under a simplified employee pension
+   such calendar year. If an employer (herein-            (as defined in section 408(k)(1)), other than
+   after referred to as successor employer) during        any contributions described in section
+   any calendar year acquires substantially all           408(k)(6),
+   the property used in a trade or business of an-
+   other employer (hereinafter referred to as a              (D) under or to an annuity contract de-
+   predecessor), or used in a separate unit of a          scribed in section 403(b), other than a pay-
+   trade or business of a predecessor, and imme-          ment for the purchase of such contract
+   diately after the acquisition employs in his           which is made by reason of a salary reduc-
+   trade or business an individual who imme-              tion agreement (whether evidenced by a
+   diately prior to the acquisition was employed          written instrument or otherwise),
+   in the trade or business of such predecessor,
+   then, for the purpose of determining whether              (E) under or to an exempt governmental
+   the successor employer has paid remuneration           deferred compensation plan (as defined in
+   (other than remuneration referred to in the            section 3121(v)(3)),
+   succeeding paragraphs of this subsection) with
+   respect to employment equal to $7,000 to such             (F) to supplement pension benefits under a
+   individual during such calendar year, any re-          plan or trust described in any of the fore-
+   muneration (other than remuneration referred           going provisions of this paragraph to take
+   to in the succeeding paragraphs of this sub-           into account some portion or all of the in-
+   section) with respect to employment paid (or           crease in the cost of living (as determined by
+   considered under this paragraph as having              the Secretary of Labor) since retirement but
+   been paid) to such individual by such prede-           only if such supplemental payments are
+   cessor during such calendar year and prior to          under a plan which is treated as a welfare
+   such acquisition shall be considered as having         plan under section 3(2)(B)(ii) of the Em-
+   been paid by such successor employer;                  ployee Retirement Income Security Act of
+                                                          1974,
+      (2) the amount of any payment (including
+   any amount paid by an employer for insurance              (G) under a cafeteria plan (within the
+   or annuities, or into a fund, to provide for any       meaning of section 125) if such payment
+   such payment) made to, or on behalf of, an             would not be treated as wages without re-
+   employee or any of his dependents under a              gard to such plan and it is reasonable to be-
+   plan or system established by an employer              lieve that (if section 125 applied for purposes
+   which makes provision for his employees gen-           of this section) section 125 would not treat
+   erally (or for his employees generally and             any wages as constructively received, or
+   their dependents) or for a class or classes of
+   his employees (or for a class or classes of his           (H) under an arrangement to which section
+   employees and their dependents), on account            408(p) applies, other than any elective con-
+   of—                                                    tributions under paragraph (2)(A)(i) thereof,1
+
+         (A) sickness or accident disability (but, in     (6) the payment by an employer (without de-
+      the case of payments made to an employee         duction from the remuneration of the em-
+      or any of his dependents, this subparagraph      ployee)—
+      shall exclude from the term ‘‘wages’’ only
+      payments which are received under a work-              (A) of the tax imposed upon an employee
+      men’s compensation law), or                         under section 3101, or
+
+         (B) medical or hospitalization expenses in          (B) of any payment required from an em-
+      connection with sickness or accident dis-           ployee under a State unemployment com-
+      ability, or                                         pensation law,
+
+         (C) death;                                    with respect to remuneration paid to an em-
+                                                       ployee for domestic service in a private home
+      [(3) Repealed. Pub. L. 98–21, title III,         of the employer or for agricultural labor;
+   § 324(b)(3)(B), Apr. 20, 1983, 97 Stat. 124]
+                                                          (7) remuneration paid in any medium other
+      (4) any payment on account of sickness or        than cash to an employee for service not in
+   accident disability, or medical or hospitaliza-     the course of the employer’s trade or business;
+   tion expenses in connection with sickness or
+   accident disability, made by an employer to,           [(8) Repealed. Pub. L. 98–21, title III,
+   or on behalf of, an employee after the expira-      § 324(b)(3)(B), Apr. 20, 1983, 97 Stat. 124]
+   tion of 6 calendar months following the last
+   calendar month in which the employee worked            (9) remuneration paid to or on behalf of an
+   for such employer;                                  employee if (and to the extent that) at the
+                                                       time of the payment of such remuneration it
+                                                       is reasonable to believe that a corresponding
+                                                       deduction is allowable under section 217 (de-
+                                                       termined without regard to section 274(n));
+
+                                                       1 So in original. The comma probably should be a semicolon.
+Page 2811  TITLE 26—INTERNAL REVENUE CODE               § 3306
+
+      (10) any payment or series of payments by an      ed for purposes of this chapter and chapter 22 as
+   employer to an employee or any of his depend-        the employer with respect to such wages. Noth-
+   ents which is paid—                                  ing in the regulations prescribed for purposes of
+                                                        chapter 24 (relating to income tax withholding)
+         (A) upon or after the termination of an        which provides an exclusion from ‘‘wages’’ as
+      employee’s employment relationship be-            used in such chapter shall be construed to re-
+      cause of (i) death, or (ii) retirement for dis-   quire a similar exclusion from ‘‘wages’’ in the
+      ability, and                                      regulations prescribed for purposes of this chap-
+                                                        ter.
+         (B) under a plan established by the em-
+      ployer which makes provision for his em-          (c) Employment
+      ployees generally or a class or classes of his
+      employees (or for such employees or class or         For purposes of this chapter, the term ‘‘em-
+      classes of employees and their dependents),       ployment’’ means any service performed prior to
+                                                        1955, which was employment for purposes of sub-
+   other than any such payment or series of pay-        chapter C of chapter 9 of the Internal Revenue
+   ments which would have been paid if the em-          Code of 1939 under the law applicable to the pe-
+   ployee’s employment relationship had not             riod in which such service was performed, and
+   been so terminated;                                  (A) any service, of whatever nature, performed
+                                                        after 1954 by an employee for the person employ-
+      (11) remuneration for agricultural labor paid     ing him, irrespective of the citizenship or resi-
+   in any medium other than cash;                       dence of either, (i) within the United States, or
+                                                        (ii) on or in connection with an American vessel
+      [(12) Repealed. Pub. L. 113–295, div. A, title    or American aircraft under a contract of service
+   II, § 221(a)(19)(B)(vi), Dec. 19, 2014, 128 Stat.    which is entered into within the United States
+   4040]                                                or during the performance of which and while
+                                                        the employee is employed on the vessel or air-
+      (13) any payment made, or benefit furnished,      craft it touches at a port in the United States,
+   to or for the benefit of an employee if at the       if the employee is employed on and in connec-
+   time of such payment or such furnishing it is        tion with such vessel or aircraft when outside
+   reasonable to believe that the employee will         the United States, and (B) any service, of what-
+   be able to exclude such payment or benefit           ever nature, performed after 1971 outside the
+   from income under section 127, 129, 134(b)(4), or    United States (except in a contiguous country
+   134(b)(5);                                           with which the United States has an agreement
+                                                        relating to unemployment compensation) by a
+      (14) the value of any meals or lodging fur-       citizen of the United States as an employee of
+   nished by or on behalf of the employer if at         an American employer (as defined in subsection
+   the time of such furnishing it is reasonable to      (j)(3)), except—
+   believe that the employee will be able to ex-
+   clude such items from income under section                 (1) agricultural labor (as defined in sub-
+   119;                                                    section (k)) unless—
+
+      (15) any payment made by an employer to a                  (A) such labor is performed for a person
+   survivor or the estate of a former employee                who—
+   after the calendar year in which such em-
+   ployee died;                                                     (i) during any calendar quarter in the
+                                                                 calendar year or the preceding calendar
+      (16) any benefit provided to or on behalf of               year paid remuneration in cash of $20,000
+   an employee if at the time such benefit is pro-               or more to individuals employed in agri-
+   vided it is reasonable to believe that the em-                cultural labor (including labor performed
+   ployee will be able to exclude such benefit                   by an alien referred to in subparagraph
+   from income under section 74(c), 108(f)(4), 117,              (B)), or
+   or 132;
+                                                                    (ii) on each of some 20 days during the
+      (17) any payment made to or for the benefit                calendar year or the preceding calendar
+   of an employee if at the time of such payment                 year, each day being in a different cal-
+   it is reasonable to believe that the employee                 endar week, employed in agricultural
+   will be able to exclude such payment from in-                 labor (including labor performed by an
+   come under section 106(b);                                    alien referred to in subparagraph (B)) for
+                                                                 some portion of the day (whether or not at
+      (18) any payment made to or for the benefit                the same moment of time) 10 or more indi-
+   of an employee if at the time of such payment                 viduals; and
+   it is reasonable to believe that the employee
+   will be able to exclude such payment from in-                 (B) such labor is not agricultural labor
+   come under section 106(d);                                 performed by an individual who is an alien
+                                                              admitted to the United States to perform
+      (19) remuneration on account of—                        agricultural labor pursuant to sections 214(c)
+         (A) a transfer of a share of stock to any in-        and 101(a)(15)(H) of the Immigration and Na-
+                                                              tionality Act;
+      dividual pursuant to an exercise of an incen-
+      tive stock option (as defined in section                (2) domestic service in a private home, local
+      422(b)) or under an employee stock purchase          college club, or local chapter of a college fra-
+      plan (as defined in section 423(b)), or              ternity or sorority unless performed for a per-
+                                                           son who paid cash remuneration of $1,000 or
+         (B) any disposition by the individual of          more to individuals employed in such domes-
+      such stock; or                                       tic service in any calendar quarter in the cal-
+                                                           endar year or the preceding calendar year;
+      (20) any benefit or payment which is exclud-
+   able from the gross income of the employee
+   under section 139B(b).
+
+Except as otherwise provided in regulations pre-
+scribed by the Secretary, any third party which
+makes a payment included in wages solely by
+reason of the parenthetical matter contained in
+subparagraph (A) of paragraph (2) shall be treat-
+§ 3306  TITLE 26—INTERNAL REVENUE CODE              Page 2812
+
+   (3) service not in the course of the employ-     college, or university, or (ii) by the spouse of
+er’s trade or business performed in any cal-        such a student, if such spouse is advised, at
+endar quarter by an employee, unless the cash       the time such spouse commences to perform
+remuneration paid for such service is $50 or        such service, that (I) the employment of such
+more and such service is performed by an indi-      spouse to perform such service is provided
+vidual who is regularly employed by such em-        under a program to provide financial assist-
+ployer to perform such service. For purposes        ance to such student by such school, college,
+of this paragraph, an individual shall be           or university, and (II) such employment will
+deemed to be regularly employed by an em-           not be covered by any program of unemploy-
+ployer during a calendar quarter only if—           ment insurance, or
+
+      (A) on each of some 24 days during such          (C) service performed by an individual who is
+   quarter such individual performs for such        enrolled at a nonprofit or public educational
+   employer for some portion of the day service     institution which normally maintains a reg-
+   not in the course of the employer’s trade or     ular faculty and curriculum and normally has
+   business, or                                     a regularly organized body of students in at-
+                                                    tendance at the place where its educational
+      (B) such individual was regularly em-         activities are carried on as a student in a full-
+   ployed (as determined under subparagraph         time program, taken for credit at such institu-
+   (A)) by such employer in the performance of      tion, which combines academic instruction
+   such service during the preceding calendar       with work experience, if such service is an in-
+   quarter;                                         tegral part of such program, and such institu-
+                                                    tion has so certified to the employer, except
+   (4) service performed on or in connection        that this subparagraph shall not apply to serv-
+with a vessel or aircraft not an American ves-      ice performed in a program established for or
+sel or American aircraft, if the employee is        on behalf of an employer or group of employ-
+employed on and in connection with such ves-        ers, or
+sel or aircraft when outside the United States;
+                                                       (D) service performed in the employ of a hos-
+   (5) service performed by an individual in the    pital, if such service is performed by a patient
+employ of his son, daughter, or spouse, and         of such hospital;
+service performed by a child under the age of
+21 in the employ of his father or mother;              (11) service performed in the employ of a for-
+                                                    eign government (including service as a con-
+   (6) service performed in the employ of the       sular or other officer or employee or a nondip-
+United States Government or of an instrumen-        lomatic representative);
+tality of the United States which is—
+                                                       (12) service performed in the employ of an
+      (A) wholly or partially owned by the          instrumentality wholly owned by a foreign
+   United States, or                                government—
+
+      (B) exempt from the tax imposed by sec-             (A) if the service is of a character similar
+   tion 3301 by virtue of any provision of law         to that performed in foreign countries by
+   which specifically refers to such section (or       employees of the United States Government
+   the corresponding section of prior law) in          or of an instrumentality thereof; and
+   granting such exemption;
+                                                          (B) if the Secretary of State shall certify
+   (7) service performed in the employ of a            to the Secretary of the Treasury that the
+State, or any political subdivision thereof, or        foreign government, with respect to whose
+in the employ of an Indian tribe, or any in-           instrumentality exemption is claimed,
+strumentality of any one or more of the fore-          grants an equivalent exemption with respect
+going which is wholly owned by one or more             to similar service performed in the foreign
+States or political subdivisions or Indian             country by employees of the United States
+tribes; and any service performed in the em-           Government and of instrumentalities there-
+ploy of any instrumentality of one or more             of;
+States or political subdivisions to the extent
+that the instrumentality is, with respect to           (13) service performed as a student nurse in
+such service, immune under the Constitution         the employ of a hospital or a nurses’ training
+of the United States from the tax imposed by        school by an individual who is enrolled and is
+section 3301;                                       regularly attending classes in a nurses’ train-
+                                                    ing school chartered or approved pursuant to
+   (8) service performed in the employ of a reli-   State law; and service performed as an intern
+gious, charitable, educational, or other organi-    in the employ of a hospital by an individual
+zation described in section 501(c)(3) which is      who has completed a 4 years’ course in a med-
+exempt from income tax under section 501(a);        ical school chartered or approved pursuant to
+                                                    State law;
+   (9) service performed by an individual as an
+employee or employee representative as de-             (14) service performed by an individual for a
+fined in section 1 of the Railroad Unemploy-        person as an insurance agent or as an insur-
+ment Insurance Act (45 U.S.C. 351);                 ance solicitor, if all such service performed by
+                                                    such individual for such person is performed
+   (10)(A) service performed in any calendar        for remuneration solely by way of commis-
+quarter in the employ of any organization ex-       sion;
+empt from income tax under section 501(a)
+(other than an organization described in sec-          (15)(A) service performed by an individual
+tion 401(a)) or under section 521, if the remu-     under the age of 18 in the delivery or distribu-
+neration for such service is less than $50, or      tion of newspapers or shopping news, not in-
+                                                    cluding delivery or distribution to any point
+   (B) service performed in the employ of a         for subsequent delivery or distribution;
+school, college, or university, if such service is
+performed (i) by a student who is enrolled and         (B) service performed by an individual in,
+is regularly attending classes at such school,      and at the time of, the sale of newspapers or
+Page 2813  TITLE 26—INTERNAL REVENUE CODE              § 3306
+
+   magazines to ultimate consumers, under an           riod by an employee for the person employing
+   arrangement under which the newspapers or           him do not constitute employment, then none of
+   magazines are to be sold by him at a fixed          the services of such employee for such period
+   price, his compensation being based on the re-      shall be deemed to be employment. As used in
+   tention of the excess of such price over the        this subsection, the term ‘‘pay period’’ means a
+   amount at which the newspapers or magazines         period (of not more than 31 consecutive days) for
+   are charged to him, whether or not he is guar-      which a payment of remuneration is ordinarily
+   anteed a minimum amount of compensation             made to the employee by the person employing
+   for such service, or is entitled to be credited     him. This subsection shall not be applicable
+   with the unsold newspapers or magazines             with respect to services performed in a pay pe-
+   turned back;                                        riod by an employee for the person employing
+                                                       him, where any of such service is excepted by
+      (16) service performed in the employ of an       subsection (c)(9).
+   international organization;
+                                                       (e) State agency
+      (17) service performed by an individual in (or
+   as an officer or member of the crew of a vessel        For purposes of this chapter, the term ‘‘State
+   while it is engaged in) the catching, taking,       agency’’ means any State officer, board, or
+   harvesting, cultivating, or farming of any          other authority, designated under a State law to
+   kind of fish, shellfish, crustacea, sponges, sea-   administer the unemployment fund in such
+   weeds, or other aquatic forms of animal and         State.
+   vegetable life (including service performed by
+   any such individual as an ordinary incident to      (f) Unemployment fund
+   any such activity), except—
+                                                          For purposes of this chapter, the term ‘‘unem-
+         (A) service performed in connection with      ployment fund’’ means a special fund, estab-
+      the catching or taking of salmon or halibut,     lished under a State law and administered by a
+      for commercial purposes, and                     State agency, for the payment of compensation.
+                                                       Any sums standing to the account of the State
+         (B) service performed on or in connection     agency in the Unemployment Trust Fund estab-
+      with a vessel of more than 10 net tons (deter-   lished by section 904 of the Social Security Act,
+      mined in the manner provided for deter-          as amended (42 U.S.C. 1104), shall be deemed to
+      mining the register tonnage of merchant          be a part of the unemployment fund of the
+      vessels under the laws of the United States);    State, and no sums paid out of the Unemploy-
+                                                       ment Trust Fund to such State agency shall
+      (18) service described in section 3121(b)(20);   cease to be a part of the unemployment fund of
+      (19) service which is performed by a non-        the State until expended by such State agency.
+   resident alien individual for the period he is      An unemployment fund shall be deemed to be
+   temporarily present in the United States as a       maintained during a taxable year only if
+   nonimmigrant under subparagraph (F), (J),           throughout such year, or such portion of the
+   (M), or (Q) of section 101(a)(15) of the Immigra-   year as the unemployment fund was in exist-
+   tion and Nationality Act, as amended (8 U.S.C.      ence, no part of the moneys of such fund was ex-
+   1101(a)(15)(F), (J), (M), or (Q)), and which is     pended for any purpose other than the payment
+   performed to carry out the purpose specified        of compensation (exclusive of expenses of ad-
+   in subparagraph (F), (J), (M), or (Q), as the       ministration) and for refunds of sums erro-
+   case may be;                                        neously paid into such fund and refunds paid in
+      (20) service performed by a full time student    accordance with the provisions of section
+   (as defined in subsection (q)) in the employ of     3305(b); except that—
+   an organized camp—
+                                                             (1) an amount equal to the amount of em-
+         (A) if such camp—                                ployee payments into the unemployment fund
+            (i) did not operate for more than 7           of a State may be used in the payment of cash
+                                                          benefits to individuals with respect to their
+         months in the calendar year and did not          disability, exclusive of expenses of administra-
+         operate for more than 7 months in the pre-       tion;
+         ceding calendar year, or
+                                                             (2) the amounts specified by section 903(c)(2)
+            (ii) had average gross receipts for any 6     or 903(d)(4) of the Social Security Act may,
+         months in the preceding calendar year            subject to the conditions prescribed in such
+         which were not more than 331⁄3 percent of        section, be used for expenses incurred by the
+         its average gross receipts for the other 6       State for administration of its unemployment
+         months in the preceding calendar year;           compensation law and public employment of-
+         and                                              fices,1
+
+         (B) if such full time student performed             (3) nothing in this subsection shall be con-
+      services in the employ of such camp for less        strued to prohibit deducting any amount from
+      than 13 calendar weeks in such calendar             unemployment compensation otherwise pay-
+      year; or                                            able to an individual and using the amount so
+                                                          deducted to pay for health insurance, or the
+      (21) service performed by a person com-             withholding of Federal, State, or local indi-
+   mitted to a penal institution.                         vidual income tax, if the individual elected to
+                                                          have such deduction made and such deduction
+(d) Included and excluded service                         was made under a program approved by the
+                                                          Secretary of Labor;
+   For purposes of this chapter, if the services
+performed during one-half or more of any pay                 (4) amounts may be deducted from unem-
+period by an employee for the person employing            ployment benefits and used to repay overpay-
+him constitute employment, all the services of            ments as provided in section 303(g) of the So-
+such employee for such period shall be deemed             cial Security Act;
+to be employment; but if the services performed
+during more than one-half of any such pay pe-
+§ 3306  TITLE 26—INTERNAL REVENUE CODE                  Page 2814
+
+      (5) amounts may be withdrawn for the pay-               performance of service described in subpara-
+   ment of short-time compensation under a                    graph (A), but only if such operators pro-
+   short-time compensation program (as defined                duced more than one-half of the commodity
+   in subsection (v)); and                                    with respect to which such service is per-
+                                                              formed;’’.
+      (6) amounts may be withdrawn for the pay-
+   ment of allowances under a self-employment           [(l) Repealed. Sept. 1, 1954, ch. 1212, § 4(c), 68
+   assistance program (as defined in subsection               Stat. 1135]
+   (t)).
+                                                        (m) American vessel and aircraft
+(g) Contributions
+                                                           For purposes of this chapter, the term ‘‘Amer-
+   For purposes of this chapter, the term ‘‘con-        ican vessel’’ means any vessel documented or
+tributions’’ means payments required by a State         numbered under the laws of the United States;
+law to be made into an unemployment fund by             and includes any vessel which is neither docu-
+any person on account of having individuals in          mented or numbered under the laws of the
+his employ, to the extent that such payments            United States nor documented under the laws of
+are made by him without being deducted or de-           any foreign country, if its crew is employed
+ductible from the remuneration of individuals in        solely by one or more citizens or residents of the
+his employ.                                             United States or corporations organized under
+                                                        the laws of the United States or of any State;
+(h) Compensation                                        and the term ‘‘American aircraft’’ means an air-
+                                                        craft registered under the laws of the United
+   For purposes of this chapter, the term ‘‘com-        States.
+pensation’’ means cash benefits payable to indi-
+viduals with respect to their unemployment.             (n) Vessels operated by general agents of United
+                                                              States
+(i) Employee
+                                                           Notwithstanding the provisions of subsection
+   For purposes of this chapter, the term ‘‘em-         (c)(6), service performed by officers and mem-
+ployee’’ has the meaning assigned to such term          bers of the crew of a vessel which would other-
+by section 3121(d), except that paragraph (4) and       wise be included as employment under sub-
+subparagraphs (B) and (C) of paragraph (3) shall        section (c) shall not be excluded by reason of the
+not apply.                                              fact that it is performed on or in connection
+                                                        with an American vessel—
+(j) State, United States, and American employer
+                                                              (1) owned by or bareboat chartered to the
+   For purposes of this chapter—                           United States and
+
+   (1) State                                                  (2) whose business is conducted by a general
+                                                           agent of the Secretary of Transportation.
+      The term ‘‘State’’ includes the District of
+   Columbia, the Commonwealth of Puerto Rico,           For purposes of this chapter, each such general
+   and the Virgin Islands.                              agent shall be considered a legal entity in his
+                                                        capacity as such general agent, separate and dis-
+   (2) United States                                    tinct from his identity as a person employing in-
+                                                        dividuals on his own account, and the officers
+      The term ‘‘United States’’ when used in a         and members of the crew of such an American
+   geographical sense includes the States, the          vessel whose business is conducted by a general
+   District of Columbia, the Commonwealth of            agent of the Secretary of Transportation shall
+   Puerto Rico, and the Virgin Islands.                 be deemed to be performing services for such
+                                                        general agent rather than the United States.
+   (3) American employer                                Each such general agent who in his capacity as
+                                                        such is an employer within the meaning of sub-
+      The term ‘‘American employer’’ means a            section (a) shall be subject to all the require-
+   person who is—                                       ments imposed upon an employer under this
+                                                        chapter with respect to service which con-
+         (A) an individual who is a resident of the     stitutes employment by reason of this sub-
+      United States,                                    section.
+
+         (B) a partnership, if two-thirds or more of    (o) Special rule in case of certain agricultural
+      the partners are residents of the United                workers
+      States,
+                                                           (1) Crew leaders who are registered or provide
+         (C) a trust, if all of the trustees are resi-           specialized agricultural labor
+      dents of the United States, or
+                                                              For purposes of this chapter, any individual
+         (D) a corporation organized under the laws        who is a member of a crew furnished by a crew
+      of the United States or of any State.                leader to perform agricultural labor for any
+                                                           other person shall be treated as an employee
+An individual who is a citizen of the Common-              of such crew leader—
+wealth of Puerto Rico or the Virgin Islands (but
+not otherwise a citizen of the United States)                    (A) if—
+shall be considered, for purposes of this section,                  (i) such crew leader holds a valid certifi-
+as a citizen of the United States.
+                                                                 cate of registration under the Migrant and
+(k) Agricultural labor                                           Seasonal Agricultural Worker Protection
+                                                                 Act; or
+   For purposes of this chapter, the term ‘‘agri-
+cultural labor’’ has the meaning assigned to                        (ii) substantially all the members of
+such term by subsection (g) of section 3121, ex-                 such crew operate or maintain tractors,
+cept that for purposes of this chapter subpara-
+graph (B) of paragraph (4) of such subsection (g)
+shall be treated as reading:
+
+         ‘‘(B) in the employ of a group of operators
+      of farms (or a cooperative organization of
+      which such operators are members) in the
+Page 2815  TITLE 26—INTERNAL REVENUE CODE              § 3306
+
+         mechanized harvesting or crop-dusting         (r) Treatment of certain deferred compensation
+         equipment, or any other mechanized                  and salary reduction arrangements
+         equipment, which is provided by such crew
+         leader; and                                      (1) Certain employer contributions treated as
+                                                                wages
+         (B) if such individual is not an employee of
+      such other person within the meaning of                Nothing in any paragraph of subsection (b)
+      subsection (i).                                     (other than paragraph (1)) shall exclude from
+                                                          the term ‘‘wages’’—
+   (2) Other crew leaders
+                                                                (A) any employer contribution under a
+      For purposes of this chapter, in the case of           qualified cash or deferred arrangement (as
+   any individual who is furnished by a crew                 defined in section 401(k)) to the extent not
+   leader to perform agricultural labor for any              included in gross income by reason of sec-
+   other person and who is not treated as an em-             tion 402(e)(3), or
+   ployee of such crew leader under paragraph
+   (1)—                                                         (B) any amount treated as an employer
+                                                             contribution under section 414(h)(2) where
+         (A) such other person and not the crew              the pickup referred to in such section is pur-
+      leader shall be treated as the employer of             suant to a salary reduction agreement
+      such individual; and                                   (whether evidenced by a written instrument
+                                                             or otherwise).
+         (B) such other person shall be treated as
+      having paid cash remuneration to such indi-         (2) Treatment of certain nonqualified deferred
+      vidual in an amount equal to the amount of                compensation plans
+      cash remuneration paid to such individual
+      by the crew leader (either on his behalf or on         (A) In general
+      behalf of such other person) for the agricul-
+      tural labor performed for such other person.              Any amount deferred under a nonqualified
+                                                             deferred compensation plan shall be taken
+   (3) Crew leader                                           into account for purposes of this chapter as
+                                                             of the later of—
+      For purposes of this subsection, the term
+   ‘‘crew leader’’ means an individual who—                        (i) when the services are performed, or
+                                                                   (ii) when there is no substantial risk of
+         (A) furnishes individuals to perform agri-             forfeiture of the rights to such amount.
+      cultural labor for any other person,
+                                                             (B) Taxed only once
+         (B) pays (either on his behalf or on behalf
+      of such other person) the individuals so fur-             Any amount taken into account as wages
+      nished by him for the agricultural labor per-          by reason of subparagraph (A) (and the in-
+      formed by them, and                                    come attributable thereto) shall not there-
+                                                             after be treated as wages for purposes of this
+         (C) has not entered into a written agree-           chapter.
+      ment with such other person under which
+      such individual is designated as an employee           (C) Nonqualified deferred compensation plan
+      of such other person.
+                                                                For purposes of this paragraph, the term
+(p) Concurrent employment by two or more em-                 ‘‘nonqualified deferred compensation plan’’
+      ployers                                                means any plan or other arrangement for de-
+                                                             ferral of compensation other than a plan de-
+   For purposes of sections 3301, 3302, and                  scribed in subsection (b)(5).
+3306(b)(1), if two or more related corporations
+concurrently employ the same individual and            (s) Tips treated as wages
+compensate such individual through a common
+paymaster which is one of such corporations,              For purposes of this chapter, the term
+each such corporation shall be considered to           ‘‘wages’’ includes tips which are—
+have paid as remuneration to such individual
+only the amounts actually disbursed by it to                 (1) received while performing services which
+such individual and shall not be considered to            constitute employment, and
+have paid as remuneration to such individual
+amounts actually disbursed to such individual                (2) included in a written statement furnished
+by another of such corporations.                          to the employer pursuant to section 6053(a).
+
+(q) Full time student                                  (t) Self-employment assistance program
+
+   For purposes of subsection (c)(20), an indi-           For the purposes of this chapter, the term
+vidual shall be treated as a full time student for     ‘‘self-employment assistance program’’ means a
+any period—                                            program under which—
+
+      (1) during which the individual is enrolled as         (1) individuals who meet the requirements
+   a full time student at an educational institu-         described in paragraph (3) are eligible to re-
+   tion, or                                               ceive an allowance in lieu of regular unem-
+                                                          ployment compensation under the State law
+      (2) which is between academic years or              for the purpose of assisting such individuals in
+   terms if—                                              establishing a business and becoming self-em-
+                                                          ployed;
+         (A) the individual was enrolled as a full
+      time student at an educational institution             (2) the allowance payable to individuals pur-
+      for the immediately preceding academic              suant to paragraph (1) is payable in the same
+      year or term, and                                   amount, at the same interval, on the same
+                                                          terms, and subject to the same conditions, as
+         (B) there is a reasonable assurance that         regular unemployment compensation under
+      the individual will be so enrolled for the im-      the State law, except that—
+      mediately succeeding academic year or term
+      after the period described in subparagraph                (A) State requirements relating to avail-
+      (A).                                                   ability for work, active search for work, and
+                                                             refusal to accept work are not applicable to
+                                                             such individuals;
+§ 3306  TITLE 26—INTERNAL REVENUE CODE               Page 2816
+
+         (B) State requirements relating to dis-        termined by the State to be appropriate (but
+      qualifying income are not applicable to in-       in no case more than 60 percent), are not dis-
+      come earned from self-employment by such          qualified from unemployment compensation;
+      individuals; and
+                                                           (4) the amount of unemployment compensa-
+         (C) such individuals are considered to be      tion payable to any such employee is a pro
+      unemployed for the purposes of Federal and        rata portion of the unemployment compensa-
+      State laws applicable to unemployment             tion which would otherwise be payable to the
+      compensation,                                     employee if such employee were unemployed;
+
+   as long as such individuals meet the require-           (5) such employees meet the availability for
+   ments applicable under this subsection;              work and work search test requirements while
+                                                        collecting short-time compensation benefits,
+      (3) individuals may receive the allowance de-     by being available for their workweek as re-
+   scribed in paragraph (1) if such individuals—        quired by the State agency;
+
+         (A) are eligible to receive regular unem-         (6) eligible employees may participate, as
+      ployment compensation under the State law,        appropriate, in training (including employer-
+      or would be eligible to receive such com-         sponsored training or worker training funded
+      pensation except for the requirements de-         under the Workforce Innovation and Oppor-
+      scribed in subparagraph (A) or (B) of para-       tunity Act) to enhance job skills if such pro-
+      graph (2);                                        gram has been approved by the State agency;
+
+         (B) are identified pursuant to a State            (7) the State agency shall require employers
+      worker profiling system as individuals likely     to certify that if the employer provides health
+      to exhaust regular unemployment com-              benefits and retirement benefits under a de-
+      pensation; and                                    fined benefit plan (as defined in section 414(j))
+                                                        or contributions under a defined contribution
+         (C) are participating in self-employment       plan (as defined in section 414(i)) to any em-
+      assistance activities which—                      ployee whose workweek is reduced under the
+                                                        program that such benefits will continue to be
+            (i) include entrepreneurial training,       provided to employees participating in the
+         business counseling, and technical assist-     short-time compensation program under the
+         ance; and                                      same terms and conditions as though the
+                                                        workweek of such employee had not been re-
+            (ii) are approved by the State agency;      duced or to the same extent as other employ-
+         and                                            ees not participating in the short-time com-
+                                                        pensation program;
+         (D) are actively engaged on a full-time
+      basis in activities (which may include train-        (8) the State agency shall require an em-
+      ing) relating to the establishment of a busi-     ployer to submit a written plan describing the
+      ness and becoming self-employed;                  manner in which the requirements of this sub-
+                                                        section will be implemented (including a plan
+      (4) the aggregate number of individuals re-       for giving advance notice, where feasible, to
+   ceiving the allowance under the program does         an employee whose workweek is to be reduced)
+   not at any time exceed 5 percent of the num-         together with an estimate of the number of
+   ber of individuals receiving regular unemploy-       layoffs that would have occurred absent the
+   ment compensation under the State law at             ability to participate in short-time compensa-
+   such time;                                           tion and such other information as the Sec-
+                                                        retary of Labor determines is appropriate;
+      (5) the program does not result in any cost
+   to the Unemployment Trust Fund (established             (9) the terms of the employer’s written plan
+   by section 904(a) of the Social Security Act) in     and implementation shall be consistent with
+   excess of the cost that would be incurred by         employer obligations under applicable Federal
+   such State and charged to such Fund if the           and State laws; and
+   State had not participated in such program;
+   and                                                     (10) upon request by the State and approval
+                                                        by the Secretary of Labor, only such other
+      (6) the program meets such other require-         provisions are included in the State law that
+   ments as the Secretary of Labor determines to        are determined to be appropriate for purposes
+   be appropriate.                                      of a short-time compensation program.
+
+(u) Indian tribe                                     (Aug. 16, 1954, ch. 736, 68A Stat. 447; Sept. 1, 1954,
+                                                     ch. 1212, §§ 1, 4(c), 68 Stat. 1130, 1135; Pub. L.
+   For purposes of this chapter, the term ‘‘Indian   86–70, § 22(a), June 25, 1959, 73 Stat. 146; Pub. L.
+tribe’’ has the meaning given to such term by        86–624, § 18(d), July 12, 1960, 74 Stat. 416; Pub. L.
+section 4(e) of the Indian Self-Determination        86–778, title V, §§ 531(c), 532–534, 543(a), Sept. 13,
+and Education Assistance Act (25 U.S.C. 5304(e)),    1960, 74 Stat. 983, 984, 986; Pub. L. 87–256, § 110(f),
+and includes any subdivision, subsidiary, or         Sept. 21, 1961, 75 Stat. 537; Pub. L. 87–792, § 7(k),
+business enterprise wholly owned by such an In-      Oct. 10, 1962, 76 Stat. 830; Pub. L. 88–650, § 4(c),
+dian tribe.                                          Oct. 13, 1964, 78 Stat. 1077; Pub. L. 90–248, title V,
+                                                     § 504(b), Jan. 2, 1968, 81 Stat. 935; Pub. L. 91–53,
+(v) Short-time compensation program                  § 1, Aug. 7, 1969, 83 Stat. 91; Pub. L. 91–373, title
+                                                     I, §§ 101(a), 102(a), 103(a), 105(a), (b), 106(a), title
+   For purposes of this section, the term ‘‘short-   III, § 302, Aug. 10, 1970, 84 Stat. 696, 697, 699, 700,
+time compensation program’’ means a program          713; Pub. L. 94–455, title XIX, §§ 1903(a)(16),
+under which—                                         1906(b)(13)(C), Oct. 4, 1976, 90 Stat. 1810, 1834; Pub.
+                                                     L. 94–566, title I, §§ 111 (a), (b), 112(a), 113(a),
+      (1) the participation of an employer is vol-   114(a), 116(b), title II, § 211(a), Oct. 20, 1976, 90
+   untary;
+
+      (2) an employer reduces the number of hours
+   worked by employees in lieu of layoffs;
+
+      (3) such employees whose workweeks have
+   been reduced by at least 10 percent, and by not
+   more than the percentage, if any, that is de-
+Page 2817  TITLE 26—INTERNAL REVENUE CODE                        § 3306
+
+Stat. 2667–2669, 2672, 2676; Pub. L. 95–216, title III,          of the 1939 Code to the 1986 Code, see table I preceding
+§ 314(b), Dec. 20, 1977, 91 Stat. 1536; Pub. L. 95–472,          section 1 of this title. See, also, section 7851(e) of this
+§ 3(a), Oct. 17, 1978, 92 Stat. 1333; Pub. L. 95–600,            title for provision that references in the 1986 Code to a
+title I, § 164(b)(2), Nov. 6, 1978, 92 Stat. 2813; Pub.          provision of the 1939 Code, not then applicable, shall be
+L. 96–84, § 4(a), (b), Oct. 10, 1979, 93 Stat. 654; Pub.         deemed a reference to the corresponding provision of
+L. 96–222, title I, § 101(a)(10)(B)(ii), Apr. 1, 1980, 94        the 1986 Code, which is then applicable.
+Stat. 201; Pub. L. 96–499, title XI, § 1141(b), Dec.
+5, 1980, 94 Stat. 2694; Pub. L. 97–34, title I,                     Sections 214(c) and 101(a)(15)(H) of the Immigration
+§ 124(e)(2)(A), title VIII, § 822(a), Aug. 13, 1981, 95          and Nationality Act, referred to in subsec. (c)(1)(B), are
+Stat. 200, 351; Pub. L. 97–248, title II, §§ 271(a),             classified to sections 1184(c) and 1101(a)(15)(H), respec-
+276(a)(1), (b)(1), (2), 277, Sept. 3, 1982, 96 Stat. 554,        tively, of Title 8, Aliens and Nationality.
+558, 559; Pub. L. 98–21, title III, §§ 324(b)(1)–(4)(B),
+327(c), 328(c), Apr. 20, 1983, 97 Stat. 123, 124, 127,              Sections 303(g), 903(c)(2), (d)(4), and 904(a) of the So-
+128; Pub. L. 98–135, title II, §§ 201(a), 202, Oct. 24,          cial Security Act, referred to in subsecs. (f)(2), (4) and
+1983, 97 Stat. 860; Pub. L. 98–369, div. A, title IV,            (t)(5), are classified to sections 503(g), 1103(c)(2), (d)(4),
+§ 491(d)(37), title V, § 531(d)(3), div. B, title VI,            and 1104(a), respectively, of Title 42, The Public Health
+§ 2661(o)(4), July 18, 1984, 98 Stat. 851, 884, 1159;            and Welfare.
+Pub. L. 99–272, title XII, § 12401(b)(2), title XIII,
+§ 13303(a), Apr. 7, 1986, 100 Stat. 297, 327; Pub. L.               The Migrant and Seasonal Agricultural Worker Pro-
+99–509, title IX, § 9002(b)(2)(B), Oct. 21, 1986, 100            tection Act, referred to in subsec. (o)(1)(A)(i), is Pub. L.
+Stat. 1971; Pub. L. 99–514, title I, § 122(e)(3), title          97–470, Jan. 14, 1983, 96 Stat. 2584, which is classified
+XI, §§ 1108(g)(8), 1151(d)(2)(B), title XVIII,                   generally to chapter 20 (§ 1801 et seq.) of Title 29, Labor.
+§§ 1884(3), 1899A(44), (45), Oct. 22, 1986, 100 Stat.            For complete classification of this Act to the Code, see
+2112, 2435, 2505, 2919, 2961; Pub. L. 99–595, Oct. 31,           Short Title note set out under section 1801 of Title 29
+1986, 100 Stat. 3348; Pub. L. 100–647, title I,                  and Tables.
+§§ 1001(d)(2)(C)(iii), (g)(4)(B)(ii), 1011B(a) (22)(C),
+(23)(A), 1018(u)(50), title VIII, § 8016(a)(3)(B), Nov.             The Workforce Innovation and Opportunity Act, re-
+10, 1988, 102 Stat. 3351, 3352, 3486, 3593, 3792; Pub.           ferred to in subsec. (v)(6), is Pub. L. 113–128, July 22,
+L. 101–140, title II, § 203(a)(2), Nov. 8, 1989, 103             2014, 128 Stat. 1425, which enacted chapter 32 (§ 3101 et
+Stat. 830; Pub. L. 102–318, title III, § 303(a), title           seq.) of Title 29, Labor, repealed chapter 30 (§ 2801 et
+IV, § 401(a)(2), title V, § 521(b)(35), July 3, 1992, 106        seq.) of Title 29 and chapter 73 (§ 9201 et seq.) of Title 20,
+Stat. 297, 298, 312; Pub. L. 103–182, title V, § 507(a),         Education, and made amendments to numerous other
+(b)(2), Dec. 8, 1993, 107 Stat. 2153, 2154; Pub. L.              sections and notes in the Code. For complete classifica-
+103–296, title III, § 320(a)(1)(E), Aug. 15, 1994, 108           tion of this Act to the Code, see Short Title note set
+Stat. 1535; Pub. L. 103–465, title VII, § 702(c)(2),             out under section 3101 of Title 29 and Tables.
+Dec. 8, 1994, 108 Stat. 4997; Pub. L. 104–188, title
+I, §§ 1203(a), 1421(b)(8)(C), 1704(t)(10), Aug. 20, 1996,                                          AMENDMENTS
+110 Stat. 1773, 1798, 1888; Pub. L. 104–191, title III,
+§ 301(c)(2)(B), Aug. 21, 1996, 110 Stat. 2049; Pub. L.              2020—Subsec. (v)(6). Pub. L. 116–136 substituted
+105–33, title V, § 5406(a), Aug. 5, 1997, 111 Stat. 605;         ‘‘Workforce Innovation and Opportunity Act’’ for
+Pub. L. 106–554, § 1(a)(7) [title I, § 166(a), (d)], Dec.        ‘‘Workforce Investment Act of 1998’’.
+21, 2000, 114 Stat. 2763, 2763A–627; Pub. L. 107–147,
+title II, § 209(d)(1), Mar. 9, 2002, 116 Stat. 33; Pub.             2018—Subsec. (b)(5)(F). Pub. L. 115–141, § 401(a)(212),
+L. 108–121, title I, § 106(b)(3), Nov. 11, 2003, 117             substituted comma for semicolon at end.
+Stat. 1339; Pub. L. 108–173, title XII,
+§ 1201(d)(2)(B), Dec. 8, 2003, 117 Stat. 2477; Pub. L.              Subsec. (c)(19). Pub. L. 115–141, § 401(a)(213), sub-
+108–357, title II, § 251(a)(3), title III, § 320(b)(3),          stituted ‘‘service’’ for ‘‘Service’’.
+Oct. 22, 2004, 118 Stat. 1458, 1473; Pub. L. 108–375,
+div. A, title V, § 585(b)(2)(C), Oct. 28, 2004, 118                 Subsec. (u). Pub. L. 115–141, § 401(a)(214), substituted
+Stat. 1932; Pub. L. 110–245, title I, § 115(b), June             ‘‘25 U.S.C. 5304(e)’’ for ‘‘25 U.S.C. 450b(e)’’.
+17, 2008, 122 Stat. 1636; Pub. L. 112–96, title II,
+§ 2161(a)(1), (b)(1)(B), Feb. 22, 2012, 126 Stat. 171,              Subsec. (v). Pub. L. 115–141, § 401(a)(215), substituted
+172; Pub. L. 113–295, div. A, title II,                          ‘‘this section’’ for ‘‘this part’’ in introductory provi-
+§ 221(a)(19)(B)(vi), Dec. 19, 2014, 128 Stat. 4040;              sions.
+Pub. L. 114–92, div. C, title XXXV, § 3503, Nov. 25,
+2015, 129 Stat. 1219; Pub. L. 115–141, div. U, title                2015—Subsec. (n). Pub. L. 114–92 substituted ‘‘Sec-
+IV, § 401(a)(212)–(215), Mar. 23, 2018, 132 Stat. 1194;          retary of Transportation’’ for ‘‘Secretary of Com-
+Pub. L. 116–136, div. A, title II, § 2108(f), Mar. 27,           merce’’ in par. (2) and concluding provisions.
+2020, 134 Stat. 329.)
+                                                                    2014—Subsec. (b)(12). Pub. L. 113–295 struck out par.
+                                Editorial Notes                  (12) which read as follows: ‘‘any contribution, payment,
+                                                                 or service, provided by an employer which may be ex-
+                           REFERENCES IN TEXT                    cluded from the gross income of an employee, his
+                                                                 spouse, or his dependents, under the provisions of sec-
+   Section 3(2)(B)(ii) of the Employee Retirement In-            tion 120 (relating to amounts received under qualified
+come Security Act of 1974, referred to in subsec.                group legal services plans);’’.
+(b)(5)(F), is classified to section 1002(2)(B)(ii) of Title 29,
+Labor.                                                              2012—Subsec. (f)(5). Pub. L. 112–96, § 2161(b)(1)(B)(i),
+                                                                 added par. (5) and struck out former par. (5) relating to
+   Subchapter C of chapter 9 of the Internal Revenue             short-time compensation which read as follows:
+Code of 1939, referred to in subsec. (c), was comprised of       ‘‘amounts may be withdrawn for the payment of short-
+sections 1600 to 1611 of former Title 26, Internal Rev-          time compensation under a plan approved by the Sec-
+enue Code. Subchapter C of chapter 9 was repealed by             retary of Labor; and’’. Former par. (5) relating to self-
+section 7851(a)(3) of this title. For table of comparisons       employment assistance program redesignated (6).
+
+                                                                    Subsec. (f)(6). Pub. L. 112–96, § 2161(b)(1)(B)(ii), redesig-
+                                                                 nated par. (5) relating to self-employment assistance
+                                                                 program as (6).
+
+                                                                    Subsec. (v). Pub. L. 112–96, § 2161(a)(1), added subsec.
+                                                                 (v).
+
+                                                                    2008—Subsec. (b)(20). Pub. L. 110–245 added par. (20).
+                                                                    2004—Subsec. (b)(13). Pub. L. 108–375 substituted
+                                                                 ‘‘134(b)(4), or 134(b)(5)’’ for ‘‘or 134(b)(4)’’.
+                                                                    Subsec. (b)(16). Pub. L. 108–357, § 320(b)(3), inserted
+                                                                 ‘‘108(f)(4),’’ after ‘‘74(c),’’.
+                                                                    Subsec. (b)(19). Pub. L. 108–357, § 251(a)(3), added par.
+                                                                 (19).
+                                                                    2003—Subsec. (b)(13). Pub. L. 108–121 substituted
+                                                                 ‘‘, 129, or 134(b)(4)’’ for ‘‘or 129’’.
+                                                                    Subsec. (b)(18). Pub. L. 108–173 added par. (18).
+                                                                    2002—Subsec. (f)(2). Pub. L. 107–147 inserted ‘‘or
+                                                                 903(d)(4)’’ before ‘‘of the Social Security Act’’.
+                                                                    2000—Subsec. (c)(7). Pub. L. 106–554, § 1(a)(7) [title I,
+                                                                 § 166(a)], inserted ‘‘or in the employ of an Indian tribe,’’
+§ 3306  TITLE 26—INTERNAL REVENUE CODE                           Page 2818
+
+after ‘‘service performed in the employ of a State, or              Subsec. (o)(1)(A)(i). Pub. L. 99–514, § 1884(3), sub-
+any political subdivision thereof,’’ and ‘‘or Indian             stituted ‘‘Migrant and Seasonal Agricultural Worker
+tribes’’ after ‘‘wholly owned by one or more States or           Protection Act’’ for ‘‘Farm Labor Contractor Registra-
+political subdivisions’’.                                        tion Act of 1963’’.
+
+   Subsec. (u). Pub. L. 106–554, § 1(a)(7) [title I, § 166(d)],     1984—Subsec. (b). Pub. L. 98–369, § 531(d)(3)(A), in pro-
+added subsec. (u).                                               visions preceding par. (1), inserted ‘‘(including bene-
+                                                                 fits)’’.
+   1997—Subsec. (c)(21). Pub. L. 105–33 added par. (21).
+   1996—Subsec. (b)(5)(H). Pub. L. 104–188, § 1421(b)(8)(C),        Subsec. (b)(5)(C) to (G). Pub. L. 98–369, § 491(d)(37),
+added subpar. (H).                                               struck out subpar. (C) which provided: ‘‘under or to a
+   Subsec. (b)(17). Pub. L. 104–191 added par. (17).             bond purchase plan which, at the time of such pay-
+   Subsec. (c)(1)(B). Pub. L. 104–188, § 1203(a), struck out     ment, is a qualified bond purchase plan described in
+‘‘before January 1, 1995,’’ after ‘‘labor performed’’.           section 405(a),’’ and redesignated subpars. (D) to (G) as
+   Subsec. (k). Pub. L. 104–188, § 1704(t)(10), inserted a pe-   (C) to (F), respectively.
+riod at end.
+   1994—Subsec. (c)(19). Pub. L. 103–296 substituted ‘‘(J),         Subsec. (b)(16). Pub. L. 98–369, § 531(d)(3)(B), added par.
+(M), or (Q)’’ for ‘‘(J), or (M)’’ wherever appearing.            (16).
+   Subsec. (f)(3) to (5). Pub. L. 103–465 added par. (3) and
+redesignated former pars. (3) and (4) as (4) and (5) relat-         Subsec. (r)(1)(B). Pub. L. 98–369, § 2661(o)(4), sub-
+ing to payment of short-time compensation, respec-               stituted ‘‘section 414(h)(2) where the pickup referred to
+tively.                                                          in such section is pursuant to a salary reduction agree-
+   1993—Subsec. (f)(5). Pub. L. 103–182, § 507(b)(2), added      ment (whether evidenced by a written instrument or
+par. (5).                                                        otherwise)’’ for ‘‘section 414(h)(2)’’.
+   Subsec. (t). Pub. L. 103–182, § 507(a), added subsec. (t).
+   1992—Subsec. (c)(1)(B). Pub. L. 102–318, § 303(a), sub-          Subsec. (s). Pub. L. 98–369, § 1073(a), added subsec. (s).
+stituted ‘‘1995’’ for ‘‘1993’’.                                     1983—Subsec. (b). Pub. L. 98–21, § 327(c)(4), added sen-
+   Subsec. (f)(4). Pub. L. 102–318, § 401(a)(2), added par.      tence at end providing that nothing in the regulations
+(4).                                                             prescribed for purposes of chapter 24 (relating to in-
+   Subsec. (r)(1)(A). Pub. L. 102–318, § 521(b)(35), sub-        come tax withholding) which provides an exclusion
+stituted ‘‘402(e)(3)’’ for ‘‘402(a)(8)’’.                        from ‘‘wages’’ as used in such chapter shall be con-
+   1989—Subsec. (t). Pub. L. 101–140 amended this section        strued to require a similar exclusion from ‘‘wages’’ in
+to read as if amendments by Pub. L. 100–647,                     regulations prescribed for purposes of this chapter.
+§ 1011B(a)(22)(C), had not been enacted, see 1988 Amend-            Pub. L. 98–21, § 324(b)(4)(B), added sentence at end pro-
+ment note below.                                                 viding that, except as otherwise provided in regulations
+   1988—Subsec. (b)(5)(G). Pub. L. 100–647,                      prescribed by the Secretary, any third party which
+§ 1011B(a)(23)(A), inserted ‘‘if such payment would not          makes a payment included in wages solely by reason of
+be treated as wages without regard to such plan and it           parenthetical text contained in subpar. (A) of par. (2)
+is reasonable to believe that (if section 125 applied for        shall be treated for purposes of this chapter and chap-
+purposes of this section) section 125 would not treat            ter 22 as the employer with respect to such wages.
+any wages as constructively received’’ after ‘‘section              Subsec. (b)(2). Pub. L. 98–21, § 324(b)(3)(A), (4)(A),
+125)’’.                                                          struck out ‘‘(A) retirement or’’, redesignated subpars.
+   Subsec. (b)(9). Pub. L. 100–647, § 1001(g)(4)(B)(ii), in-     (B) to (D) as (A) to (C), respectively, and in subpar. (A),
+serted ‘‘(determined without regard to section 274(n))’’         as so redesignated, substituted ‘‘sickness or accident
+after ‘‘section 217’’.                                           disability (but, in the case of payments made to an em-
+   Subsec. (c)(1)(B). Pub. L. 100–647, § 1018(u)(50), amend-     ployee or any of his dependents, this subparagraph
+ed Pub. L. 99–272, § 13303(a), see 1986 Amendment notes          shall exclude from the term ‘wages’ only payments
+below.                                                           which are received under a workman’s compensation
+   Subsec. (c)(19). Pub. L. 100–647, § 1001(d)(2)(C)(iii), sub-  law)’’ for ‘‘sickness or accident disability’’.
+stituted ‘‘(F), (J), or (M)’’ for ‘‘(F) or (J)’’ in three           Subsec. (b)(3). Pub. L. 98–21, § 324(b)(3)(B), struck out
+places.                                                          par. (3) which related to any payment made to an em-
+   Subsec. (i). Pub. L. 100–647, § 8016(a)(3)(B), substituted    ployee (including any amount paid by an employer for
+‘‘paragraph (4) and subparagraphs (B) and (C) of para-           insurance or annuities, or into a fund, to provide for
+graph (3)’’ for ‘‘paragraph (3) and subparagraphs (B) and        any such payment) on account of retirement.
+(C) of paragraph (4)’’.                                             Subsec. (b)(5)(D). Pub. L. 98–21, § 328(c), substituted
+   Subsec. (t). Pub. L. 100–647, § 1011B(a)(22)(C), added        ‘‘section 219(b)(2)’’ for ‘‘section 219’’.
+subsec. (t) relating to benefits provided under certain             Subsec. (b)(5)(E) to (G). Pub. L. 98–21, § 324(b)(2), added
+employee benefit plans.                                          subpars. (E) to (G).
+   1986—Subsec. (b)(2)(A). Pub. L. 99–514, § 1899A(44), sub-        Subsec. (b)(8). Pub. L. 98–21, § 324(b)(3)(B), struck out
+stituted ‘‘workmen’s compensation’’ for ‘‘workman’s              par. (8) which related to any payment (other than vaca-
+compensation’’.                                                  tion or sick pay) made to an employee after the month
+   Subsec. (b)(5)(C). Pub. L. 99–514, § 1108(g)(8), added sub-   in which he attained the age of 65, if he did not work
+par. (C) and struck out former subpar. (C) which read as         for the employer in the period for which such payment
+follows: ‘‘under a simplified employee pension if, at the        was made.
+time of the payment, it is reasonable to believe that               Subsec. (b)(10)(A). Pub. L. 98–21, § 324(b)(3)(C), struck
+the employee will be entitled to a deduction under sec-          out cl. (iii) which related to retirement after attaining
+tion 219(b)(2) for such payment,’’.                              an age specified in the plan referred to in subpar. (B) or
+   Subsec. (b)(5)(G). Pub. L. 99–514, § 1151(d)(2)(B), added     in a pension plan of the employer.
+subpar. (G).                                                        Subsec. (b)(14). Pub. L. 98–21, § 327(c)(1)–(3), added par.
+   Subsec. (b)(13). Pub. L. 99–514, § 1899A(45), substituted     (14).
+a semicolon for a comma.                                            Subsec. (b)(15). Pub. L. 98–135, § 201(a), added par. (15).
+   Subsec. (b)(16). Pub. L. 99–514, § 122(e)(3), inserted ref-      Subsec. (c)(1)(B). Pub. L. 98–135, § 202, substituted
+erence to section 74(c).                                         ‘‘1986’’ for ‘‘1984’’.
+   Subsec. (c)(1)(B). Pub. L. 99–595 substituted ‘‘January          Subsec. (r). Pub. L. 98–21, § 324(b)(1), added subsec. (r).
+1, 1993’’ for ‘‘January 1, 1988’’.                                  1982—Subsec. (b)(1). Pub. L. 97–248, § 271(a), sub-
+   Pub. L. 99–272, § 13303(a), as amended by Pub. L.             stituted ‘‘$7,000’’ for ‘‘$6,000’’ wherever appearing.
+100–647, § 1018(u)(50), substituted ‘‘January 1, 1988’’ for         Subsec. (c)(1)(B). Pub. L. 97–248, § 277, substituted
+‘‘January 1, 1986’’.                                             ‘‘1984’’ for ‘‘1982’’.
+   Subsec. (f)(3). Pub. L. 99–272, § 12401(b)(2), added par.        Subsec. (c)(10)(C). Pub. L. 97–248, § 276(a)(1), struck out
+(3).                                                             ‘‘under the age of 22’’ after ‘‘service performed by an in-
+   Subsec. (i). Pub. L. 99–509 substituted ‘‘paragraph (3)       dividual’’.
+and subparagraphs (B) and (C) of paragraph (4)’’ for                Subsec. (c)(20). Pub. L. 97–248, § 276(b)(1), added par.
+‘‘subparagraphs (B) and (C) of paragraph (3)’’.                  (20).
+                                                                    Subsec. (q). Pub. L. 97–248, § 276(b)(2), added subsec.
+                                                                 (q).
+Page 2819  TITLE 26—INTERNAL REVENUE CODE                       § 3306
+
+   1981—Subsec. (b)(13). Pub. L. 97–34, § 124(e)(2)(A), sub-    except that subpars. (B) and (C) of par. (3) were not ap-
+stituted ‘‘section 127 or 129’’ for ‘‘section 127’’.            plicable, as meaning of ‘‘employee’’ for purposes of this
+                                                                chapter for a definition of ‘‘employee’’ as persons in-
+   Subsec. (c)(18), (19). Pub. L. 97–34, § 822(a), added par.   cluding officers of corporations but not including inde-
+(18) and redesignated former par. (18) as (19).                 pendent contractors under common law rules or per-
+                                                                sons not employees under such rules.
+   1980—Subsec. (b)(5)(D). Pub. L. 96–222 added subpar.
+(D).                                                               Subsec. (j)(3). Pub. L. 91–373, § 105(b), inserted defini-
+                                                                tion of ‘‘American employer’’.
+   Subsec. (b)(6). Pub. L. 96–499 struck out ‘‘(or the cor-
+responding section of prior law)’’ after ‘‘section 3101’’ in       Subsec. (k). Pub. L. 91–373, § 103(a), substituted as def-
+subpar. (A) and inserted ‘‘with respect to remuneration         inition of ‘‘agricultural labor’’ a simple reference to
+paid to an employee for domestic service in a private           that term as defined, with a minor exception, in section
+home of the employer or for agricultural labor’’ fol-           3121 of this title for a full definition of the term, the re-
+lowing subpar. (B).                                             sult of which, in view of the substance of section 3121,
+                                                                excluded from the definition of agricultural labor serv-
+   1979—Subsec. (c)(1)(A). Pub. L. 96–84, § 4(b), sub-          ices performed in connection with the production or
+stituted ‘‘including labor performed by an alien’’ for          harvesting of maple sirup, maple sugar, or mushrooms,
+‘‘not taking into account labor performed before Janu-          or the hatching of poultry unless performed on a farm,
+ary 1, 1980, by an alien’’ in parenthetical text of cls. (i)    and provided a new series of tests to determine whether
+and (ii).                                                       the handling, planting, drying, packing, packaging,
+                                                                processing, freezing, grading, storing, or delivering ag-
+   Subsec. (c)(1)(B). Pub. L. 96–84, § 4(a), substituted        ricultural or horticultural commodities constitute ag-
+‘‘January 1, 1982’’ for ‘‘January 1, 1980’’.                    ricultural labor.
+
+   1978—Subsec. (b)(12). Pub. L. 95–472 added par. (12).           1969—Subsec. (a). Pub. L. 90–53 made status of em-
+   Subsec. (b)(13). Pub. L. 95–600 added par. (13).             ployer depend also on employment during preceding
+   1977—Subsec. (p). Pub. L. 95–216 added subsec. (p).          taxable year.
+   1976—Subsec. (a). Pub. L. 94–566, § 114(a), redesignated
+existing provisions, consisting of an introductory                 1968—Subsec. (b)(10). Pub. L. 90–248 added par. (10).
+phrase and pars. (1) and (2), as par. (1), consisting of an        1964—Subsec. (b)(9). Pub. L. 88–650 added par. (9).
+introductory phrase and subpars. (A) and (B), inserted             1962—Subsec. (b)(5). Pub. L. 87–792 substituted ‘‘is a
+provisions following subpar. (B) as so redesignated, and        plan described in section 403(a)’’ for ‘‘meets the require-
+added pars. (2), (3), and (4).                                  ments of section 401(a)(3), (4), (5), and (6)’’ in subpar.
+   Subsec. (b)(1). Pub. L. 94–566, § 211(a), substituted        (B), and added subpar. (C).
+‘‘$6,000’’ for ‘‘$4,200’’ wherever appearing.                      1961—Subsec. (c)(18). Pub. L. 87–256 added par. (18).
+   Subsec. (b)(11). Pub. L. 94–566, § 111(a), added par. (11).     1960—Subsec. (c). Pub. L. 86–778, § 532(a), included em-
+   Subsec. (c). Pub. L. 94–566, § 116(b)(1), struck out ‘‘or    ployment on or in connection with an American air-
+in the Virgin Islands’’ after ‘‘agreement relating to un-       craft within cl. (B) of the opening provisions.
+employment compensation’’ in parenthetical provisions              Subsec. (c)(4). Pub. L. 86–778, § 532(b), excluded service
+of cl. (B) preceding par. (1).                                  performed on or in connection with an aircraft that is
+   Subsec. (c)(1). Pub. L. 94–566, § 111(b), inserted ‘‘un-     not an American aircraft.
+less’’ after ‘‘subsection (k))’’ and added subpars. (A) and        Subsec. (c)(6). Pub. L. 86–778, § 531(c), substituted
+(B).                                                            ‘‘wholly or partially owned’’ for ‘‘wholly owned’’ in cl.
+   Subsec. (c)(2). Pub. L. 94–566, § 113(a), inserted ‘‘unless  (A), and inserted ‘‘which specifically refers to such sec-
+performed for a person who paid cash remuneration of            tion (or the corresponding section of prior law) in
+$1,000 or more to individuals employed in such domestic         granting such exemption’’ in cl. (B).
+service in any calendar quarter in the calendar year or            Subsec. (c)(8). Pub. L. 86–778, § 533, substituted ‘‘serv-
+the preceding calendar year’’ after ‘‘sorority’’.               ice performed in the employ of a religious, charitable,
+   Subsec. (c)(9). Pub. L. 94–455, § 1903(a)(16)(A), struck     educational, or other organization described in section
+out ‘‘52 Stat. 1094, 1095;’’ before ‘‘45 U.S.C. 351’’.          501(c)(3) which is exempt from income tax under section
+   Subsec. (c)(12)(B). Pub. L. 94–455, § 1906(b)(13)(C), sub-   501(a)’’ for ‘‘service performed in the employ of a cor-
+stituted ‘‘to the Secretary of the Treasury’’ for ‘‘to the      poration, community chest, fund, or foundation, orga-
+Secretary’’.                                                    nized and operated exclusively for religious, charitable,
+   Subsec. (c)(18). Pub. L. 94–455, § 1903(a)(16)(B), inserted  scientific, testing for public safety, literary, or edu-
+‘‘(8 U.S.C. 1101(a)(15)(F) or (J))’’ after ‘‘Immigration and    cational purposes, or for the prevention of cruelty to
+Nationality Act, as amended’’.                                  children or animals, no part of the net earnings of
+   Subsec. (f). Pub. L. 94–455, § 1903(a)(16)(C), struck out    which inures to the benefit of any private shareholder
+‘‘49 Stat. 640; 52 Stat. 1104, 1105;’’ before ‘‘42 U.S.C.       or individual, and no substantial part of the activities
+1104’’.                                                         of which is carrying on propaganda, or otherwise at-
+   Subsec. (j). Pub. L. 94–566, § 116(b)(2), inserted ref-      tempting, to influence legislation.’’
+erence to the Virgin Islands in pars. (1) and (2) and in           Subsec. (c)(10). Pub. L. 86–778, § 534, struck out provi-
+provisions following par. (3).                                  sions which excepted from definition of ‘‘employment’’
+   Subsec. (n). Pub. L. 94–455, § 1903(a)(16)(D), struck out    service in connection with the collection of dues or pre-
+‘‘on or after July 1, 1953,’’ after ‘‘service performed’’.      miums for a fraternal beneficiary society, order, or as-
+   Subsec. (o). Pub. L. 94–566, § 112(a), added subsec. (o).    sociation which is preformed away from the home of-
+   1970—Subsec. (a). Pub. L. 91–373, § 101(a), expanded def-    fice or is ritualistic service in connection with any
+inition of ‘‘employer’’ by reducing from 4 to 1 the num-        such society, order, or association, service performed in
+ber of individuals which a person had to employ on              the employ of an agricultural or horticultural organi-
+each of some 20 days during the calendar year or the            zation described in section 501(c)(5) of this title, service
+preceding calendar year in order to qualify as an em-           performed in the employ of a voluntary employees’
+ployer and inserted provisions making a person an em-           beneficiary association providing for the payment of
+ployer who paid wages of $1,500 or more during any cal-         life, sick, accident, or other benefits to members or
+endar quarter in the calendar year or the preceding cal-        their dependents or designated beneficiaries, and serv-
+endar year.                                                     ice performed in the employ of a school, college, or uni-
+   Subsec. (b)(1). Pub. L. 91–373, § 302, substituted           versity, not exempt from income tax under section
+‘‘$4,200’’ for ‘‘$3,000’’.                                      501(a) of this title if such service is performed by a stu-
+   Subsec. (c). Pub. L. 91–373, § 105(a), inserted reference    dent who is enrolled and regularly attending classes.
+to service performed after 1971 outside the United                 Subsec. (j). Pub. L. 86–778, § 543(a), included the Com-
+States by a citizen of the United States as an employee         monwealth of Puerto Rico and struck out ‘‘Hawaii’’
+of an American employer.                                        from definition of ‘‘State’’, defined ‘‘United States’’,
+   Subsec. (c)(10). Pub. L. 91–373, § 106(a), designated ex-    and inserted provisions requiring an individual who is
+isting provisions of subpar. (B) as cl. (i) thereof and         a citizen of the Commonwealth of Puerto Rico (but not
+added cl. (ii) of subpar. (B) and subpars. (C) and (D).         otherwise a citizen of the United States) to be consid-
+   Subsec. (i). Pub. L. 91–373, § 102(a), substituted mean-
+ing assigned ‘‘employee’’ by section 3121(d) of this title,
+§ 3306  TITLE 26—INTERNAL REVENUE CODE                              Page 2820
+
+ered for purposes of this section, as a citizen of the                 ‘‘(2) TRANSITION RULE.—For purposes of the Federal
+United States.                                                      Unemployment Tax Act [26 U.S.C. 3301 et seq.], service
+                                                                    performed in the employ of an Indian tribe (as defined
+   Pub. L. 86–624 struck out ‘‘Hawaii, and’’ before ‘‘the           in section 3306(u) of the Internal Revenue Code of 1986
+District of Columbia’’.                                             (as added by this section)) shall not be treated as em-
+                                                                    ployment (within the meaning of section 3306 of such
+   Subsec. (m). Pub. L. 86–778, § 532(c), included aircraft         Code) if—
+in heading and defined ‘‘American aircraft’’.
+                                                                          ‘‘(A) it is service which is performed before the date
+   1959—Subsec. (j). Pub. L. 86–70 struck out ‘‘Alaska,’’              of the enactment of this Act [Dec. 21, 2000] and with
+before ‘‘Hawaii’’.                                                     respect to which the tax imposed under the Federal
+                                                                       Unemployment Tax Act has not been paid, and
+   1954—Subsec. (a). Act Sept. 1, 1954, changed definition
+of employer from ‘‘eight or more’’ to ‘‘4 or more’’.                      ‘‘(B) such Indian tribe reimburses a State unem-
+                                                                       ployment fund for unemployment benefits paid for
+   Subsec. (l). Act Sept. 1, 1954, repealed subsec. (l)                service attributable to such tribe for such period.’’
+which related to certain employees of Bonneville Power
+Administrator.                                                                    EFFECTIVE DATE OF 1997 AMENDMENT
+
+          Statutory Notes and Related Subsidiaries                     Pub. L. 105–33, title V, § 5406(b), Aug. 5, 1997, 111 Stat.
+                                                                    605, provided that: ‘‘The amendments made by this sec-
+              EFFECTIVE DATE OF 2014 AMENDMENT                      tion [amending this section] shall apply with respect to
+                                                                    service performed after January 1, 1994.’’
+   Amendment by Pub. L. 113–295 effective Dec. 19, 2014,
+subject to a savings provision, see section 221(b) of Pub.                       EFFECTIVE DATE OF 1996 AMENDMENTS
+L. 113–295, set out as a note under section 1 of this title.
+                                                                       Amendment by Pub. L. 104–191 applicable to taxable
+    EFFECTIVE DATE OF 2012 AMENDMENT; TRANSITION                    years beginning after Dec. 31, 1996, see section 301(j) of
+                                    PROVISION                       Pub. L. 104–191, set out as a note under section 62 of
+                                                                    this title.
+   Pub. L. 112–96, title II, § 2161(a)(2), (3), Feb. 22, 2012, 126
+Stat. 172, provided that:                                              Pub. L. 104–188, title I, § 1203(b), Aug. 20, 1996, 110 Stat.
+                                                                    1773, provided that: ‘‘The amendment made by sub-
+   ‘‘(2) EFFECTIVE DATE.—Subject to paragraph (3), the              section (a) [amending this section] shall apply to serv-
+amendment made by paragraph (1) [amending this sec-                 ices performed after December 31, 1994.’’
+tion] shall take effect on the date of the enactment of
+this Act [Feb. 22, 2012].                                              Amendment by section 1421(b)(8)(C) of Pub. L. 104–188
+                                                                    applicable to taxable years beginning after Dec. 31,
+   ‘‘(3) TRANSITION PERIOD FOR EXISTING PROGRAMS.—In                1996, see section 1421(e) of Pub. L. 104–188, set out as a
+the case of a State that is administering a short-time              note under section 72 of this title.
+compensation program as of the date of the enactment
+of this Act and the State law cannot be administered                             EFFECTIVE DATE OF 1994 AMENDMENTS
+consistent with the amendment made by paragraph (1),
+such amendment shall take effect on the earlier of—                    Amendment by Pub. L. 103–465 applicable to pay-
+                                                                    ments made after Dec. 31, 1996, see section 702(d) of
+      ‘‘(A) the date the State changes its State law in             Pub. L. 103–465, set out as a note under section 3304 of
+   order to be consistent with such amendment; or                   this title.
+
+      ‘‘(B) the date that is 2 years and 6 months after the            Amendment by Pub. L. 103–296 effective with calendar
+   date of the enactment of this Act.’’                             quarter following Aug. 15, 1994, see section 320(c) of
+                                                                    Pub. L. 103–296, set out as a note under section 871 of
+              EFFECTIVE DATE OF 2008 AMENDMENT                      this title.
+
+   Amendment by Pub. L. 110–245 effective as if included                          EFFECTIVE DATE OF 1993 AMENDMENT
+in section 5 of Pub. L. 110–142, see section 115(d) of Pub.
+L. 110–245, set out as a note under section 3121 of this               Pub. L. 103–182, title V, § 507(e), Dec. 8, 1993, 107 Stat.
+title.                                                              2154, as amended by Pub. L. 105–306, § 3, Oct. 28, 1998, 112
+                                                                    Stat. 2926, which provided that section 507 of Pub. L.
+             EFFECTIVE DATE OF 2004 AMENDMENTS                      103–182 took effect on Dec. 8, 1993, was repealed by Pub.
+                                                                    L. 116–113, title VI, § 601, Jan. 29, 2020, 134 Stat. 78, effec-
+   Amendment by Pub. L. 108–375 applicable to travel                tive on the date the USMCA entered into force (July 1,
+benefits provided after Oct. 28, 2004, see section 585(b)(3)        2020).
+of Pub. L. 108–375, set out as a note under section 134 of
+this title.                                                                       EFFECTIVE DATE OF 1992 AMENDMENT
+
+   Amendment by section 251(a)(3) of Pub. L. 108–357 ap-               Amendment by section 521(b)(35) of Pub. L. 102–318 ap-
+plicable to stock acquired pursuant to options exer-                plicable to distributions after Dec. 31, 1992, see section
+cised after Oct. 22, 2004, see section 251(d) of Pub. L.            521(e) of Pub. L. 102–318, set out as a note under section
+108–357, set out as a note under section 421 of this title.         402 of this title.
+
+   Amendment by section 320(b)(3) of Pub. L. 108–357 ap-                          EFFECTIVE DATE OF 1989 AMENDMENT
+plicable to amounts received by an individual in tax-
+able years beginning after Dec. 31, 2003, see section                  Amendment by Pub. L. 101–140 effective as if included
+320(c) of Pub. L. 108–357, set out as a note under section          in section 1151 of Pub. L. 99–514, see section 203(c) of
+108 of this title.                                                  Pub. L. 101–140, set out as a note under section 79 of
+                                                                    this title.
+             EFFECTIVE DATE OF 2003 AMENDMENTS
+                                                                                  EFFECTIVE DATE OF 1988 AMENDMENT
+   Amendment by Pub. L. 108–173 applicable to taxable
+years beginning after Dec. 31, 2003, see section 1201(k) of            Amendment by section 1011B(a)(22)(C) of Pub. L.
+Pub. L. 108–173, set out as a note under section 62 of              100–647 not applicable to any individual who separated
+this title.                                                         from service with the employer before Jan. 1, 1989, see
+                                                                    section 1011B(a)(22)(F) of Pub. L. 100–647, set out as a
+   Amendment by Pub. L. 108–121 applicable to taxable               note under section 3121 of this title.
+years beginning after Dec. 31, 2002, see section 106(c) of
+Pub. L. 108–121, set out as a note under section 134 of                Pub. L. 100–647, title I, § 1018(u)(50), Nov. 10, 1988, 102
+this title.                                                         Stat. 3593, provided that the amendment made by that
+                                                                    section is effective Apr. 7, 1986.
+    EFFECTIVE DATE OF 2000 AMENDMENT; TRANSITION
+                                        RULE                           Amendment by sections 1001(d)(2)(C)(iii), (g)(4)(B)(ii),
+                                                                    and 1011B(a)(23)(A) of Pub. L. 100–647 effective, except as
+   Pub. L. 106–554, § 1(a)(7) [title I, § 166(e)], Dec. 21, 2000,   otherwise provided, as if included in the provision of
+114 Stat. 2763, 2763A–628, provided that:
+
+   ‘‘(1) EFFECTIVE DATE.—The amendments made by this
+section [amending this section and section 3309 of this
+title] shall apply to service performed on or after the
+date of the enactment of this Act [Dec. 21, 2000].
+Page 2821  TITLE 26—INTERNAL REVENUE CODE                       § 3306
+
+the Tax Reform Act of 1986, Pub. L. 99–514, to which            cept for certain employer contributions made during
+such amendment relates, see section 1019(a) of Pub. L.          1984 under a qualified cash or deferred arrangement,
+100–647, set out as a note under section 1 of this title.       and except in the case of an agreement with certain
+                                                                nonqualified deferred compensation plans in existence
+   Amendment by section 8016(a)(3)(B) of Pub. L. 100–647        on Mar. 24, 1983, see section 324(d) of Pub. L. 98–21 set
+effective Nov. 10, 1988, except that any amendment to a         out as a note under section 3121 of this title.
+provision of a particular Public Law which is referred
+to by its number, or to a provision of the Social Secu-            Amendment by section 327(c)(1)–(3) of Pub. L. 98–21
+rity Act [42 U.S.C. 301 et seq.], or to this title as added     applicable to remuneration paid after Dec. 31, 1984, see
+or amended by a provision of a particular Public Law            section 327(d)(3) of Pub. L. 98–21, as amended, set out as
+which is so referred to, effective as though included or        a note under section 3121 of this title.
+reflected in the relevant provisions of that Public Law
+at the time of its enactment, see section 8016(b) of Pub.          Amendment by section 327(c)(4) of Pub. L. 98–21 appli-
+L. 100–647, set out as a note under section 3111 of this        cable to remuneration (other than amounts excluded
+title.                                                          under 26 U.S.C. 119) paid after Mar. 4, 1983, and to any
+                                                                such remuneration paid on or before such date which
+              EFFECTIVE DATE OF 1986 AMENDMENT                  the employer treated as wages when paid, see section
+                                                                327(d)(2) of Pub. L. 98–21, as amended, set out as a note
+   Amendment by section 122(e)(3) of Pub. L. 99–514 ap-         under section 3121 of this title.
+plicable to prizes and awards granted after Dec. 31, 1986,
+see section 151(c) of Pub. L. 99–514, set out as a note            Amendment by section 328(c) of Pub. L. 98–21 applica-
+under section 1 of this title.                                  ble to remuneration paid after Dec. 31, 1984, see section
+                                                                328(d)(2) of Pub. L. 98–21, set out as a note under section
+   Amendment by section 1108(g)(8) of Pub. L. 99–514 ap-        3121 of this title.
+plicable to years beginning after Dec. 31, 1986, see sec-
+tion 1108(h) of Pub. L. 99–514, set out as a note under                  EFFECTIVE AND TERMINATION DATES OF 1982
+section 219 of this title.                                                                        AMENDMENTS
+
+   Amendment by section 1151(d)(2)(B) of Pub. L. 99–514            Amendment by section 271(a) of Pub. L. 97–248 appli-
+applicable to taxable years beginning after Dec. 31,            cable to remuneration paid after Dec. 31, 1982, see sec-
+1983, see section 1151(k)(5) of Pub. L. 99–514, set out as      tion 271(d)(1) of Pub. L. 97–248, as amended, set out as
+a note under section 79 of this title.                          a note under section 3301 of this title.
+
+   Amendment by Pub. L. 99–509 effective, except as oth-           Pub. L. 97–248, title II, § 276(a)(2), Sept. 3, 1982, 96 Stat.
+erwise provided, with respect to payments due with re-          558, provided that: ‘‘The amendment made by para-
+spect to wages paid after Dec. 31, 1986, including wages        graph (1) [amending this section] shall apply with re-
+paid after such date by a State (or political subdivision       spect to services performed after the date of the enact-
+thereof) that modified its agreement pursuant to sec-           ment of this Act [Sept. 3, 1982].’’
+tion 418(e)(2) of Title 42, The Public Health and Welfare,
+see section 9002(d) of Pub. L. 99–509, set out as a note           Pub. L. 97–248, title II, § 276(b)(3), Sept. 3, 1982, 96 Stat.
+under section 418 of Title 42.                                  559, provided that: ‘‘The amendments made by this sub-
+                                                                section [amending this section] shall apply to remu-
+   Amendment by Pub. L. 99–272 applicable to recoveries         neration paid after December 31, 1982, and before Janu-
+made on or after Apr. 7, 1986, and applicable with re-          ary 1, 1984.’’
+spect to overpayments made before, on, or after such
+date, see section 12401(c) of Pub. L. 99–272, set out as a                    EFFECTIVE DATE OF 1981 AMENDMENT
+note under section 503 of Title 42.
+                                                                   Amendment by section 124(e)(2)(A) of Pub. L. 97–34 ap-
+              EFFECTIVE DATE OF 1984 AMENDMENT                  plicable to remuneration paid after Dec. 31, 1981, see
+                                                                section 124(f) of Pub. L. 97–34, set out as an Effective
+   Amendment by section 491(d)(37) of Pub. L. 98–369 ap-        Date of 1981 Amendment note under section 21 of this
+plicable to obligations issued after Dec. 31, 1983, see sec-    title.
+tion 491(f)(1) of Pub. L. 98–369, set out as a note under
+section 62 of this title.                                          Pub. L. 97–34, title VIII, § 822(b), Aug. 13, 1981, 95 Stat.
+                                                                351, as amended by Pub. L. 97–362, title II, § 203, Oct. 25,
+   Amendment by section 531(d)(3) of Pub. L. 98–369 ef-         1982, 96 Stat. 1733; Pub. L. 98–369, div. A, title X, § 1074,
+fective Jan. 1, 1985, see section 531(h) of Pub. L. 98–369,     July 18, 1984, 98 Stat. 1053; Pub. L. 99–272, title XIII,
+set out as an Effective Date note under section 132 of          § 13303(c)(1), Apr. 7, 1986, 100 Stat. 327, provided that:
+this title.                                                     ‘‘The amendments made by subsection (a) [amending
+                                                                this section] shall apply to remuneration paid after De-
+   Pub. L. 98–369, div. A, title X, § 1073(b), July 18, 1984,   cember 31, 1980.’’
+98 Stat. 1053, provided that:
+                                                                             EFFECTIVE DATE OF 1980 AMENDMENTS
+   ‘‘(1) IN GENERAL.—Except as provided in paragraph (2),
+the amendment made by subsection (a) [amending this                For effective date of amendment by Pub. L. 96–499,
+section] shall take effect on January 1, 1986.                  see section 1141(c) of Pub. L. 96–499, set out as a note
+                                                                under section 3121 of this title.
+   ‘‘(2) EXCEPTION FOR CERTAIN STATES.—In the case of
+any State the legislature of which—                                Amendment by Pub. L. 96–222 applicable to payments
+                                                                made on or after Jan. 1, 1979, see section 101(b)(1)(E) of
+      ‘‘(A) did not meet in a regular session which begins      Pub. L. 96–222, set out as a note under section 3121 of
+   during 1984 and after the date of the enactment of           this title.
+   this Act [July 18, 1984], and
+                                                                              EFFECTIVE DATE OF 1979 AMENDMENT
+      ‘‘(B) did not meet in a session which began before
+   the date of the enactment of this Act and remained              Pub. L. 96–84, § 4(c), Oct. 10, 1979, 93 Stat. 654, provided
+   in session for at least 25 calendar days after such date     that: ‘‘The amendments made by this section [amend-
+   of enactment,                                                ing this section] shall apply to remuneration paid after
+the amendment made by subsection (a) shall take ef-             December 31, 1979, for services performed after such
+fect on January 1, 1987.’’                                      date.’’
+   Pub. L. 98–369, div. B, title VI, § 2661(o)(4), July 18,
+1984, 98 Stat. 1159, provided that the amendment made                        EFFECTIVE DATE OF 1978 AMENDMENTS
+by that section is effective Jan. 1, 1985.
+                                                                   Amendment by Pub. L. 95–600 applicable with respect
+             EFFECTIVE DATE OF 1983 AMENDMENTS                  to taxable years beginning after Dec. 31, 1978, see sec-
+                                                                tion 164(d) of Pub. L. 95–600, set out as an Effective Date
+   Pub. L. 98–135, title II, § 201(b), Oct. 24, 1983, 97 Stat.  note under section 127 of this title.
+860, provided that: ‘‘The amendments made by sub-
+section (a) [amending this section] shall apply to remu-           Amendment by Pub. L. 95–472 applicable with respect
+neration paid after the date of the enactment of this           to taxable years beginning after Dec. 31, 1976, see sec-
+Act [Oct. 24, 1983].’’                                          tion 3(d) of Pub. L. 95–472, set out as a note under sec-
+                                                                tion 3121 of this title.
+   Amendment by section 324(b)(1)–(4)(B) of Pub. L. 98–21
+applicable to remuneration paid after Dec. 31, 1984, ex-
+§ 3306  TITLE 26—INTERNAL REVENUE CODE                             Page 2822
+
+              EFFECTIVE DATE OF 1977 AMENDMENT                     504(d) of Pub. L. 90–248, set out as a note under section
+                                                                   3121 of this title.
+   Amendment by Pub. L. 95–216 applicable with respect
+to wages paid after Dec. 31, 1978, see section 314(c) of                         EFFECTIVE DATE OF 1964 AMENDMENT
+Pub. L. 95–216, set out as a note under section 3121 of
+this title.                                                           Amendment by Pub. L. 88–650 applicable with respect
+                                                                   to remuneration paid on or after first day of first cal-
+              EFFECTIVE DATE OF 1976 AMENDMENT                     endar month which begins more than ten days after
+                                                                   Oct. 13, 1964, see section 4(d) of Pub. L. 88–650, set out
+   Pub. L. 94–566, title I, § 111(c), Oct. 20, 1976, 90 Stat.      as a note under section 3121 of this title.
+2667, provided that: ‘‘The amendments made by this
+section [amending this section] shall apply with re-                             EFFECTIVE DATE OF 1962 AMENDMENT
+spect to remuneration paid after December 31, 1977, for
+services performed after such date.’’                                 Amendment by Pub. L. 87–792 applicable to taxable
+                                                                   years beginning after Dec. 31, 1962, see section 8 of Pub.
+   Pub. L. 94–566, title I, § 112(b), Oct. 20, 1976, 90 Stat.      L. 87–792, set out as a note under section 22 of this title.
+2668, provided that: ‘‘The amendment made by sub-
+section (a) [amending this section] shall apply with re-                         EFFECTIVE DATE OF 1961 AMENDMENT
+spect to remuneration paid after December 31, 1977, for
+services performed after such date.’’                                 Amendment by Pub. L. 87–256 applicable with respect
+                                                                   to service performed after Dec. 31, 1961, see section
+   Pub. L. 94–566, title I, § 113(b), Oct. 20, 1976, 90 Stat.      110(h)(3) of Pub. L. 87–256, set out as a note under sec-
+2669, provided that: ‘‘The amendment made by sub-                  tion 3121 of this title.
+section (a) [amending this section] shall apply with re-
+spect to remuneration paid after December 31, 1977, for                         EFFECTIVE DATE OF 1960 AMENDMENTS
+services performed after such date.’’
+                                                                      Amendment by sections 531(c) and 532 to 534 of Pub.
+   Pub. L. 94–566, title I, § 114(c), Oct. 20, 1976, 90 Stat.      L. 86–778 applicable with respect to remuneration paid
+2670, provided that: ‘‘The amendments made by this                 after 1961 for services performed after 1961, see section
+section [amending this section and section 6157 of this            535 of Pub. L. 86–778, set out as a note under section 3305
+title] shall apply with respect to remuneration paid               of this title.
+after December 31, 1977, for services performed after
+such date.’’                                                          Pub. L. 86–778, title V, § 543(a), Sept. 13, 1960, 74 Stat.
+                                                                   986, provided that the amendment made by that section
+   Amendment by section 116(b) of Pub. L. 94–566 appli-            is effective with respect to remuneration paid after
+cable with respect to remuneration paid after Dec. 31 of           Dec. 31, 1960, for services performed after such date.
+the year in which the Secretary of Labor approves for
+the first time an unemployment compensation law sub-                  Amendment by Pub. L. 86–624 effective on Aug. 21,
+mitted to him by the Virgin Islands for approval, for              1959, see section 18(k) of Pub. L. 86–624, set out as a note
+services performed after such Dec. 31, see section                 under section 3121 of this title.
+116(f)(2) of Pub. L. 94–566, set out as a note under sec-
+tion 3304 of this title.                                                         EFFECTIVE DATE OF 1959 AMENDMENT
+
+   Pub. L. 94–566, title II, § 211(d)(1), Oct. 20, 1976, 90 Stat.     Amendment by Pub. L. 86–70 effective Jan. 3, 1959, see
+2677, provided that: ‘‘The amendment made by sub-                  section 22(i) of Pub. L. 86–70, set out as a note under
+section (a) [amending this section] shall apply to remu-           section 3121 of this title.
+neration paid after December 31, 1977.’’
+                                                                                 EFFECTIVE DATE OF 1954 AMENDMENT
+              EFFECTIVE DATE OF 1970 AMENDMENT
+                                                                      Act Sept. 1, 1954, ch. 1212, § 1, 68 Stat. 1130, provided
+   Pub. L. 91–373, title I, § 101(c)(1), Aug. 10, 1970, 84 Stat.   that the amendment made by that section is effective
+696, provided that: ‘‘The amendments made by sub-                  with respect to services performed after Dec. 31, 1955.
+sections (a) and (b)(1) [amending this section and sec-
+tion 6157 of this title] shall apply with respect to cal-             Act Sept. 1, 1954, ch. 1212, § 4(c), 68 Stat. 1135, provided
+endar years beginning after December 31, 1971.’’                   that the amendment made by that section is effective
+                                                                   with respect to services performed after Dec. 31, 1954.
+   Pub. L. 91–373, title I, § 102(c), Aug. 10, 1970, 84 Stat.
+696, provided that: ‘‘The amendment made by sub-                   TECHNICAL ASSISTANCE AND GUIDANCE FOR SHORT-TIME
+section (a) [amending this section] shall apply with re-                                   COMPENSATION PROGRAMS
+spect to remuneration paid after December 31, 1971, for
+services performed after such date.’’                                 Pub. L. 116–127, div. D, § 4104, Mar. 18, 2020, 134 Stat.
+                                                                   194, which required the Secretary of Labor to provide
+   Pub. L. 91–373, title I, § 103(b), Aug. 10, 1970, 84 Stat.      States with technical assistance and guidance for
+697, provided that: ‘‘The amendment made by sub-                   short-time compensation programs, was repealed by
+section (a) [amending this section] shall apply with re-           Pub. L. 116–136, div. A, title II, § 2111(d), Mar. 27, 2020,
+spect to remuneration paid after December 31, 1971, for            134 Stat. 333. See section 9029 of Title 15, Commerce and
+services performed after such date.’’                              Trade.
+
+   Pub. L. 91–373, title I, § 105(c), Aug. 10, 1970, 84 Stat.         NO INFERENCE TO BE DRAWN FROM AMENDMENT BY
+700, provided that: ‘‘The amendments made by this sec-                                             PUB. L. 108–121
+tion [amending this section] shall apply with respect to
+service performed after December 31, 1971.’’                          No inference to be drawn from amendment to subsec.
+                                                                   (b)(13) of this section by section 106 of Pub. L. 108–121
+   Pub. L. 91–373, title I, § 106(b), Aug. 10, 1970, 84 Stat.      with respect to tax treatment of any amounts under
+701, provided that: ‘‘Subsection (a) [amending this sec-           program described in section 134(b)(4) of this title for
+tion] shall apply with respect to remuneration paid                any taxable year beginning before Jan. 1, 2003, see sec-
+after December 31, 1969.’’                                         tion 106(d) of Pub. L. 108–121, set out as a note under
+                                                                   section 134 of this title.
+   Pub. L. 91–373, title III, § 302, Aug. 10, 1970, 84 Stat. 713,
+provided that the amendment made by that section is                                       REPORTING REQUIREMENTS
+effective with respect to remuneration paid after Dec.
+31, 1971.                                                             Pub. L. 103–182, title V, § 507(c), (d), Dec. 8, 1993, 107
+                                                                   Stat. 2154, which set out reporting requirements related
+              EFFECTIVE DATE OF 1969 AMENDMENT                     to self-employment assistance programs, was repealed
+                                                                   by Pub. L. 116–113, title VI, § 601, Jan. 29, 2020, 134 Stat.
+   Amendment by Pub. L. 91–53 applicable with respect
+to calendar years beginning after Dec. 31, 1969, see sec-
+tion 4(a) of Pub. L. 91–53, set out as an Effective Date
+note under section 6157 of this title.
+
+              EFFECTIVE DATE OF 1968 AMENDMENT
+
+   Amendment by Pub. L. 90–248 applicable with respect
+to remuneration paid after Jan. 2, 1968, see section
+Page 2823  TITLE 26—INTERNAL REVENUE CODE                        § 3308
+
+78, effective on the date the USMCA entered into force             REMUNERATION PAID AFTER SEPT. 30, 1985, TO FULL-
+(July 1, 2020).                                                         TIME STUDENTS EMPLOYED BY SUMMER CAMPS
+
+EXCLUSION FROM WAGES AND COMPENSATION OF RE-                        Pub. L. 99–272, title XIII, § 13303(b), Apr. 7, 1986, 100
+   FUNDS REQUIRED FROM EMPLOYERS TO COMPENSATE                   Stat. 327, provided that: ‘‘Notwithstanding paragraph
+   FOR DUPLICATION OF MEDICARE BENEFITS BY HEALTH                (3) of section 276(b) of the Tax Equity and Fiscal Re-
+   CARE BENEFITS PROVIDED BY EMPLOYERS                           sponsibility Act of 1982 [see Effective Date of 1982
+                                                                 Amendments note above], the amendments made by
+   For purposes of this chapter, the term ‘‘wages’’ shall        paragraphs (1) and (2) of such section 276(b) [amending
+not include the amount of any refund required under              this section] shall also apply to remuneration paid
+section 421 of Pub. L. 100–360, 42 U.S.C. 1395b note, see        after September 19, 1985.’’
+section 10202 of Pub. L. 101–239, set out as a note under
+section 1395b of Title 42, The Public Health and Wel-            ADMINISTRATION OF PROVISIONS COVERING PAYMENTS
+fare.                                                               TO EMPLOYEES ON ACCOUNT OF SICKNESS OR ACCI-
+                                                                    DENT DISABILITY
+  NONENFORCEMENT OF AMENDMENT MADE BY SECTION
+        1151 OF PUB. L. 99–514 FOR FISCAL YEAR 1990                 Pub. L. 98–21, title III, § 324(b)(4)(C), Apr. 20, 1983, 97
+                                                                 Stat. 124, provided that: ‘‘Rules similar to the rules of
+   No monies appropriated by Pub. L. 101–136 to be used          subsections (d) and (e) of section 3 of the Act entitled
+to implement or enforce section 1151 of Pub. L. 99–514           ‘An Act to amend the Omnibus Reconciliation Act of
+or the amendments made by such section, see section              1981 to restore minimum benefits under the Social Se-
+528 of Pub. L. 101–136, set out as a note under section 89       curity Act’ (Public Law 97–123), approved December 29,
+of this title.                                                   1981 [set out as notes under section 3121 of this title],
+                                                                 shall apply in the administration of section
+           PLAN AMENDMENTS NOT REQUIRED UNTIL                    3306(b)(2)(A) of such Code (as amended by subparagraph
+                                JANUARY 1, 1998                  (A)).’’
+
+   For provisions directing that if any amendments               APPLICABILITY TO FEDERAL LAND BANKS, FEDERAL IN-
+made by subtitle D [§§ 1401–1465] of title I of Pub. L.             TERMEDIATE CREDIT BANKS, AND BANKS FOR CO-
+104–188 require an amendment to any plan or annuity
+contract, such amendment shall not be required to be                OPERATIVES
+made before the first day of the first plan year begin-
+ning on or after Jan. 1, 1998, see section 1465 of Pub. L.          Applicability of subsec. (c)(6) of this section to Fed-
+104–188, set out as a note under section 401 of this title.      eral land banks, Federal intermediate credit banks, and
+                                                                 banks for cooperatives, see section 531(g) of Pub. L.
+           PLAN AMENDMENTS NOT REQUIRED UNTIL                    86–778, set out as a note under section 3305 of this title.
+                                JANUARY 1, 1994
+                                                                 § 3307. Deductions as constructive payments
+   For provisions directing that if any amendments
+made by subtitle B [§§ 521–523] of title V of Pub. L.               Whenever under this chapter or any act of
+102–318 require an amendment to any plan, such plan              Congress, or under the law of any State, an em-
+amendment shall not be required to be made before the            ployer is required or permitted to deduct any
+first plan year beginning on or after Jan. 1, 1994, see          amount from the remuneration of an employee
+section 523 of Pub. L. 102–318, set out as a note under          and to pay the amount deducted to the United
+section 401 of this title.                                       States, a State, or any political subdivision
+                                                                 thereof, then for purposes of this chapter the
+           PLAN AMENDMENTS NOT REQUIRED UNTIL                    amount so deducted shall be considered to have
+                                JANUARY 1, 1989                  been paid to the employee at the time of such
+                                                                 deduction.
+   For provisions directing that if any amendments
+made by subtitle A or subtitle C of title XI [§§ 1101–1147       (Aug. 16, 1954, ch. 736, 68A Stat. 454.)
+and 1171–1177] or title XVIII [§§ 1800–1899A] of Pub. L.
+99–514 require an amendment to any plan, such plan               § 3308. Instrumentalities of the United States
+amendment shall not be required to be made before the
+first plan year beginning on or after Jan. 1, 1989, see             Notwithstanding any other provision of law
+section 1140 of Pub. L. 99–514, as amended, set out as a         (whether enacted before or after the enactment
+note under section 401 of this title.                            of this section) which grants to any instrumen-
+                                                                 tality of the United States an exemption from
+APPLICABILITY OF UNEMPLOYMENT COMPENSATION TAX                   taxation, such instrumentality shall not be ex-
+   TO CERTAIN SERVICES PERFORMED FOR CERTAIN IN-                 empt from the tax imposed by section 3301 un-
+   DIAN TRIBAL GOVERNMENTS                                       less such other provision of law grants a specific
+                                                                 exemption, by reference to section 3301 (or the
+   Pub. L. 99–514, title XVII, § 1705, Oct. 22, 1986, 100 Stat.  corresponding section of prior law), from the tax
+2780, provided that:                                             imposed by such section.
+
+   ‘‘(a) IN GENERAL.—For purposes of the Federal Unem-           (Added Pub. L. 86–778, title V, § 531(d)(1), Sept. 13,
+ployment Tax Act [26 U.S.C. 3301 et seq.], service per-          1960, 74 Stat. 983.)
+formed in the employ of a qualified Indian tribal gov-
+ernment shall not be treated as employment (within                                               Editorial Notes
+the meaning of section 3306 of such Act) if it is serv-
+ice—                                                                                        REFERENCES IN TEXT
+
+      ‘‘(1) which is performed—                                     Enacted before or after the enactment of this section,
+         ‘‘(A) before, on, or after the date of the enactment    referred to in text, means enacted before or after Sept.
+                                                                 13, 1960, the date of approval of Pub. L. 86–778.
+      of this Act [Oct. 22, 1986], but before January 1, 1988,
+      and                                                                                      PRIOR PROVISIONS
+
+         ‘‘(B) during a period in which the Indian tribal           A prior section 3309 was renumbered section 3311 of
+      government is not covered by a State unemploy-             this title.
+      ment compensation program, and
+      ‘‘(2) with respect to which the tax imposed under
+   the Federal Unemployment Tax Act has not been
+   paid.
+   ‘‘(b) DEFINITION.—For purposes of this section, the
+term ‘qualified Indian tribal government’ means an In-
+dian tribal government the service for which is not cov-
+ered by a State unemployment compensation program
+on June 11, 1986.’’
+
