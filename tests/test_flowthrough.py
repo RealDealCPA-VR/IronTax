@@ -564,3 +564,16 @@ def test_schedule_k_foreign_taxes_reach_each_owners_basis(kb):
         o["k1"]["foreign_taxes_from_k3_given"] = True
     carol, dan = flowthrough.simulate(case, kb)["owners"]
     assert (carol["k1"]["box16f"], dan["k1"]["box16f"]) == (D("600.00"), D("200.00"))
+
+
+def test_schedule_k_royalty_deductions_reach_each_owner(kb):
+    # Line 13e (royalty deductions) 2,000: Ann (60%) 1,200 and Bob (40%) 800 in box 13 code I; line 12e 400: Carol
+    # (75%) 300, Dan 100 in box 12 code I.
+    case = partnership()
+    case["facts"].update(pship_k_royalties=5000, pship_k_royalty_deductions=2000)
+    ann, bob = flowthrough.simulate(case, kb)["owners"]
+    assert (ann["k1"]["box13i"], bob["k1"]["box13i"]) == (D("1200.00"), D("800.00"))
+    case = s_corporation()
+    case["facts"]["scorp_k_royalty_deductions"] = 400
+    carol, dan = flowthrough.simulate(case, kb)["owners"]
+    assert (carol["k1"]["box12i"], dan["k1"]["box12i"]) == (D("300.00"), D("100.00"))

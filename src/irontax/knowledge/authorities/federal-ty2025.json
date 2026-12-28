@@ -3173,7 +3173,8 @@
       "Investment interest expense",
       "20a Investment income",
       "Investment expenses",
-      "21 Total foreign taxes paid or accrued"
+      "21 Total foreign taxes paid or accrued",
+      "Other deductions (see instructions)"
     ],
     "verification": "verified"
   },
@@ -3198,7 +3199,8 @@
       "Rentals for which services were rendered to the occupants (other than services usually or customarily rendered for the rental of space for occupancy only).",
       "Net income (loss) from certain rental real estate activities (see instructions)",
       "Partners may agree to allocate specific items in a ratio different from the ratio for sharing income or loss.",
-      "Lines 3b and 4b. Allocate the amounts on these lines in the same way Form 1065, page 1, line 23, is allocated to these particular partners."
+      "Lines 3b and 4b. Allocate the amounts on these lines in the same way Form 1065, page 1, line 23, is allocated to these particular partners.",
+      "Enter deductions related to royalty income."
     ],
     "verification": "verified"
   },
@@ -3222,7 +3224,8 @@
       "Investment interest expense",
       "17a Investment income",
       "Investment expenses",
-      "f Foreign taxes paid or accrued"
+      "f Foreign taxes paid or accrued",
+      "Other deductions (see instructions)"
     ],
     "verification": "verified"
   },

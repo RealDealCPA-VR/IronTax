@@ -1064,6 +1064,10 @@ Global acceptance rules (apply to every task):
   pship_k_foreign_taxes, scorp_k_foreign_taxes; fed.pship.income 1.6.0, fed.scorp.income 1.5.0) split into each
   owner's box 21 or box 16 code F, which reduce the owner's basis (13.16 part 26). Guards fed.pship.guard.other_items
   1.9.0 and fed.scorp.guard.other_items 1.7.0 no longer name them. Schedules K-2 and K-3 are not prepared.
+  Part 15 done 2026-12-28: other deductions related to royalty income on Schedule K (Form 1065 line 13e, Form 1120-S
+  line 12e; pship_k_royalty_deductions, scorp_k_royalty_deductions; fed.pship.income 1.7.0, fed.scorp.income 1.6.0)
+  split into each owner's box 13 or box 12 code I, which go on the owner's Schedule E line 19 (13.16 part 27). Guards
+  fed.pship.guard.other_items 1.10.0 and fed.scorp.guard.other_items 1.8.0 now name only the other deductions.
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -1604,6 +1608,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Schedule K royalty deductions, 13.19 part 15):** entity royalty deductions to each owner's K-1.
+  Gate: 1,833 tests pass; bench 505/505 (99 source-proven, 406 hand-worked); 189 rules, 1,000 authorities, 564 snapshots.
 - **2026-12-28 (K-1 royalty deductions, 13.16 part 27):** code I to Schedule E line 19; S corporation Form 6198 fix.
   Gate: 1,832 tests pass; bench 504/504 (99 source-proven, 405 hand-worked); 189 rules, 1,000 authorities, 564 snapshots.
 - **2026-12-28 (Schedule K foreign taxes, 13.19 part 14):** entity foreign taxes to each owner's K-1.
