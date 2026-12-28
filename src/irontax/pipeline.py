@@ -991,6 +991,14 @@ def render_markdown(wp: WorkProduct) -> str:
                          f"{_fmt(r['exclusion'])} | {_fmt(r['charitable'])} | {_fmt(r['taxable'])} |")
         for r in g["not_reported"]:
             lines.append(f"| {r['donee']} | U.S. citizen spouse (not on Schedule A: marital deduction) | {_fmt(r['value'])} | | | | 0 |")
+        if g.get("qtp_elections"):
+            lines += ["", "Schedule A line B: section 529(c)(2)(B) election (gift splitting applied first). Attach the "
+                      "explanation: each beneficiary's total contribution, the amount elected and the beneficiary's "
+                      "name.", "", "| Beneficiary | Donor's share contributed | Elected | Gift this year | "
+                      "Gift on each of the next 4 years' Forms 709 |", "|---|---|---|---|---|"]
+            for q in g["qtp_elections"]:
+                lines.append(f"| {q['donee']} | {_fmt(q['share'])} | {_fmt(q['elected'])} | {_fmt(q['this_year'])} | "
+                             f"{_fmt(q['qtp_later_years'])} |")
     if wp.schedule_c_line3:
         lines += ["", "## Schedule C line 3: debt-financed stock (sections 245(a) and 246A)", "",
                   "| Stock | Ownership | Dividends | Base (U.S.-source for foreign) | Rate | Average indebtedness | "

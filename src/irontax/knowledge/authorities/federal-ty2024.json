@@ -6317,5 +6317,21 @@
       "Payments for the services of a parent in their child’s (the employer’s) trade or business are subject to income tax withholding and social security and Medicare taxes.",
       "Payments made to a parent employed by their child aren't subject to FUTA tax, regardless of the type of services provided."
     ]
+  },
+  {
+    "id": "i709-2024-qtp",
+    "citation": "Instructions for Form 709 (2024)",
+    "title": "Form 709 Schedule A line B: the section 529(c)(2)(B) election for qualified tuition program contributions (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i709-2024",
+    "locator": "Schedule A, Line B. Qualified Tuition Programs (529 Plans or Programs)",
+    "verification": "verified",
+    "excerpts": [
+      "If in 2024, you contributed more than $18,000 to a qualified tuition plan (QTP) on behalf of any one person, you may elect to treat up to $90,000 of the contribution for that person as if you had made it ratably over a 5-year period.",
+      "You must report all of your 2024 QTP contributions for any single person that exceed $90,000 (in addition to any other gifts you made to that person).",
+      "If you are electing gift splitting, apply the gift-splitting rules before applying the QTP rules. Each spouse would then decide individually whether to make this QTP election."
+    ]
   }
 ]

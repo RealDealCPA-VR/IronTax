@@ -488,7 +488,7 @@
       "returns": "Forms 706 and 709",
       "computed": [
         {
-          "form": "Form 709 gift tax: the annual exclusion by donee (including a spouse who is not a U.S. citizen), gift splitting, gifts to a spouse and to charity, the tax and applicable credit with prior gifts and DSUE",
+          "form": "Form 709 gift tax: the annual exclusion by donee (including a spouse who is not a U.S. citizen), gift splitting, gifts to a spouse and to charity, the section 529(c)(2)(B) 5-year election for qualified tuition program contributions (Schedule A line B), the tax and applicable credit with prior gifts and DSUE",
           "rules": [
             "fed.gift.donee",
             "fed.gift.form_709"
@@ -512,7 +512,7 @@
       ],
       "out_of_scope": [
         {
-          "form": "Form 709 Schedule D and Form 706 Schedule R (GST tax), QTIP and QDOT elections, the section 529 5-year election, sections 2701-2702 and 2032A valuations, Form 706-NA, the Schedule B column (c) and Form 706 line 7 worksheets (stated), and the schedules behind each Form 706 total",
+          "form": "Form 709 Schedule D and Form 706 Schedule R (GST tax), QTIP and QDOT elections, sections 2701-2702 and 2032A valuations, Form 706-NA, the Schedule B column (c) and Form 706 line 7 worksheets (stated), and the schedules behind each Form 706 total",
           "todo": "13.23"
         }
       ]

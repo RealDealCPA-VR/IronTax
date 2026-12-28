@@ -50,6 +50,33 @@
       }
     },
     {
+      "id": "gift-709-qtp-five-year-election-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "return": "709",
+      "gifts": [
+        {
+          "donee": "Max",
+          "value": 100000,
+          "qtp_election": 95000
+        }
+      ],
+      "expect": {
+        "values": {
+          "gift_line1": 5000,
+          "gift_line4": 900,
+          "gift_line7": 5541800,
+          "gift_line12": 900,
+          "gift_line17": 0,
+          "gift_credit_remaining": 5540900
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Instructions for Form 709 (2025), Schedule A line B and its example: Pat contributes $100,000 to a QTP for Max and elects to treat $95,000 as made ratably over 5 years, so Pat reports $5,000 (the amount over $95,000) + $19,000 (the 1/5 portion) = $24,000 to Max for 2025. Annual exclusion 19,000 (present interest): taxable gifts 5,000 (line 1). Table for Computing Gift Tax: 18% x 5,000 = 900 (lines 4 and 6). Line 7: 5,541,800, the basic credit amount for 2025. Line 12 = smaller of 900 and 5,541,800 = 900; line 17 0; credit left 5,541,800 - 900 = 5,540,900."
+      }
+    },
+    {
       "id": "gift-709-prior-gifts-and-tax-2024",
       "category": "complex",
       "tax_year": 2024,

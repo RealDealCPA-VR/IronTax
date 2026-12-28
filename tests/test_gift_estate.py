@@ -87,6 +87,37 @@ def test_gift_refusals(case, message):
         gift(**case)
 
 
+def test_qtp_five_year_election_follows_the_instructions_example():
+    # Instructions for Form 709 (2025), line B example: Pat contributes 100,000 for Max and elects 95,000, so Pat
+    # reports 5,000 + 19,000 = 24,000 to Max for 2025 and 19,000 in each later year.
+    wp = gift(gifts=[{"donee": "Max", "value": 100000, "qtp_election": 95000}])
+    q = wp.gift_schedule["qtp_elections"][0]
+    assert (q["this_year"], q["qtp_later_years"]) == (24000, 19000)
+    assert value(wp, "gift_line1") == 5000 and value(wp, "gift_line4") == 900
+    assert "i709-2025-qtp" in wp.gift_schedule["authorities"] and "section 529(c)(2)(B)" in wp.to_markdown()
+
+
+def test_qtp_election_applies_after_gift_splitting():
+    # Gift splitting first: the donor's half of the spouse's 90,000 contribution is 45,000, all elected: 9,000 a year.
+    wp = gift(year=2024, split_gifts=True,
+              spouse_gifts=[{"donee": "Grandson", "value": 90000, "qtp_election": 45000}])
+    q = wp.gift_schedule["qtp_elections"][0]
+    assert (q["share"], q["this_year"], q["qtp_later_years"]) == (45000, 9000, 9000)
+    assert value(wp, "gift_line1") == 0
+
+
+@pytest.mark.parametrize("row, message", [
+    ({"value": 19000, "qtp_election": 19000}, "more than the annual exclusion"),
+    ({"value": 120000, "qtp_election": 100000}, "at most 95000"),
+    ({"value": 50000, "qtp_election": 0}, "more than zero"),
+    ({"value": 50000, "qtp_election": 50000, "future_interest": True}, "present interest"),
+    ({"value": 50000, "qtp_election": 50000, "kind": "charity"}, "qualified tuition program"),
+])
+def test_qtp_election_refusals(row, message):
+    with pytest.raises(ValueError, match=message):
+        gift(gifts=[{"donee": "Max", **row}])
+
+
 def test_gifts_need_a_709():
     with pytest.raises(ValueError, match="709"):
         resolve({"tax_year": 2025, "gifts": [{"donee": "A", "value": 1}], "facts": {}}, KB)

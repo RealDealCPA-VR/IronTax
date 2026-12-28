@@ -574,13 +574,13 @@
       "gift_other_situation": {
         "type": "bool",
         "default": false,
-        "assumption": "A U.S. citizen or resident donor with no generation-skipping transfers, QTIP elections, section 529 5-year elections or sections 2701-2702 valuations",
+        "assumption": "A U.S. citizen or resident donor with no generation-skipping transfers, QTIP elections or sections 2701-2702 valuations (a section 529 5-year election is figured from the gifts list)",
         "description": "Any of: generation-skipping transfers (Schedule A Part 2 or 3, Schedule D), a nonresident donor who is not a U.S. citizen, terminable interests given to a spouse (QTIP elections), the 5-year election for contributions to a qualified tuition program, or valuation under sections 2701 or 2702"
       }
     },
     "condition": "gift_other_situation",
-    "provision": "Form 709 Schedule D (GST), Schedule A Parts 2-3, QTIP and section 529(c)(2)(B) elections, nonresident donors",
-    "message": "Generation-skipping transfers, QTIP and section 529 elections, nonresident donors and sections 2701-2702 valuations are not figured.",
+    "provision": "Form 709 Schedule D (GST), Schedule A Parts 2-3, QTIP elections, nonresident donors",
+    "message": "Generation-skipping transfers, QTIP elections, nonresident donors and sections 2701-2702 valuations are not figured.",
     "todo": "13.23",
     "affects": [
       "gift_line17"

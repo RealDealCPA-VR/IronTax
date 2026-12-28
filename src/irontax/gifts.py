@@ -15,6 +15,13 @@ spouse made to a third party is the donor's, so "spouse_gifts" lists the consent
 Gifts outright to a U.S. citizen spouse are not entered on Schedule A (the marital deduction takes them all).
 The donor's share is then totaled by donee and fed.gift.donee figures each donee's annual exclusion (present
 interests only) and charitable deduction; the totals are Schedule A Part 4 lines 1, 2 and 7.
+
+A contribution to a qualified tuition program (529 plan) of more than the annual exclusion may carry
+"qtp_election": the amount elected under section 529(c)(2)(B) (Schedule A line B), at most five times the annual
+exclusion. As the Instructions for Form 709 direct, gift splitting comes first: the election applies to the donor's
+share, and each spouse decides on their own share. This year's gift is the share less the amount elected plus
+one-fifth of it. The row reports the fifth to enter as a gift to the same donee on each of the next four years'
+Forms 709 ("qtp_later_years").
 """
 from __future__ import annotations
 
@@ -25,7 +32,7 @@ from .engine import Evaluation, Fact
 
 TODO = "TODO 13.23"
 KINDS = ("individual", "charity", "spouse", "noncitizen_spouse")
-GIFT_KEYS = {"donee", "value", "kind", "future_interest", "terminable", "description"}
+GIFT_KEYS = {"donee", "value", "kind", "future_interest", "terminable", "description", "qtp_election"}
 FIGURED = {"gift_sch_a_line1", "gift_sch_a_line2", "gift_charitable", "gift_marital_gifts", "gift_marital_exclusions"}
 
 
@@ -64,8 +71,16 @@ def _gifts(rows: Any, whose: str) -> list[dict]:
         if kind == "spouse" and g.get("future_interest"):
             raise ValueError(f"{where} ({g['donee']}): a gift of a future interest to a spouse is reported on "
                              f"Schedule A with a marital deduction, which is not figured ({TODO})")
-        out.append({"donee": str(g["donee"]), "value": value, "kind": kind,
-                    "future_interest": bool(g.get("future_interest"))})
+        row = {"donee": str(g["donee"]), "value": value, "kind": kind, "future_interest": bool(g.get("future_interest"))}
+        if "qtp_election" in g:
+            elected = _d(g["qtp_election"], f"{where} ({g['donee']}) qtp_election")
+            if elected <= 0:
+                raise ValueError(f"{where} ({g['donee']}): qtp_election must be more than zero")
+            if kind != "individual" or row["future_interest"]:
+                raise ValueError(f"{where} ({g['donee']}): qtp_election is for a contribution to a qualified tuition "
+                                 "program for an individual (a present interest)")
+            row["qtp_election"] = elected
+        out.append(row)
     return out
 
 
@@ -87,9 +102,25 @@ def prepare(case: dict, year: int, registry) -> dict:
         raise ValueError("gift splitting needs a spouse who is a U.S. citizen or resident; a gift to a spouse who is "
                          f"not a U.S. citizen is not split ({TODO})")
     shares = []   # the donor's share of each gift
+    exclusion = registry.rules["fed.gift.donee"].params["annual_exclusion"].by_year[year]
+    qtp = []
     for g, whose in [(g, "donor") for g in own] + [(g, "spouse") for g in spouse]:
         half = split and g["kind"] not in ("spouse", "noncitizen_spouse")
-        shares.append({**g, "made_by": whose, "share": (g["value"] / 2) if half else g["value"]})
+        share = (g["value"] / 2) if half else g["value"]
+        if "qtp_election" in g:   # Schedule A line B: gift splitting first, then the election on the donor's share
+            elected = g["qtp_election"]
+            if share <= exclusion:
+                raise ValueError(f"QTP contribution for {g['donee']}: the election is for a contribution of more than "
+                                 f"the annual exclusion ({exclusion}); the donor's share is {share}")
+            if elected > min(share, 5 * exclusion):
+                raise ValueError(f"QTP contribution for {g['donee']}: the election covers at most "
+                                 f"{min(share, 5 * exclusion)} (the donor's share, up to five times the annual "
+                                 "exclusion)")
+            fifth = elected / 5
+            qtp.append({"donee": g["donee"], "share": share, "elected": elected, "this_year": share - elected + fifth,
+                        "qtp_later_years": fifth})
+            share = share - elected + fifth
+        shares.append({**g, "made_by": whose, "share": share})
     not_reported = [s for s in shares if s["kind"] == "spouse"]
     donees: dict[tuple[str, str], dict] = {}
     for s in shares:
@@ -119,4 +150,5 @@ def prepare(case: dict, year: int, registry) -> dict:
              "gift_charitable": sum((r["charitable"] for r in rows), Decimal(0))}
     return {"facts": facts, "rows": rows, "split": split,
             "not_reported": [{"donee": s["donee"], "value": s["value"]} for s in not_reported],
-            "authorities": [f"i709-{year}"]}
+            **({"qtp_elections": qtp} if qtp else {}),
+            "authorities": [f"i709-{year}"] + ([f"i709-{year}-qtp"] if qtp else [])}

@@ -713,6 +713,11 @@ Global acceptance rules (apply to every task):
   Schedule R), QTIP and QDOT elections and terminable interests, the section 529 5-year election, sections 2701-2702
   and 2032A valuations, nonresident donors and decedents (Form 706-NA), the Worksheet for Schedule B column (c) and
   the Form 706 Line 7 Worksheet from the donor's prior returns, and the Form 706 schedules behind each total
+  Part 1 done 2026-12-27: the section 529(c)(2)(B) 5-year election (Schedule A line B) from a gift's "qtp_election":
+  gift splitting first, then this year's gift is the donor's share less the amount elected plus one-fifth of it; the
+  work paper lists the fifth to report on each of the next four years' Forms 709 and the explanation to attach. An
+  election over five times the annual exclusion, on a share not over the exclusion, or on a gift that is not a
+  present interest to an individual is refused by name.
 - [ ] 13.24 What 13.12 refuses or takes as stated: charitable contributions with an NOL carryover, a 2024 trust's
   contribution limit (the 2024 Instructions for Form 990-T have no readable text layer), the 2026 corporate limit until
   the final instructions settle the 1% floor, pre-2018 NOLs alongside post-2017 carryovers, Schedule D (Form 1041)
@@ -1210,6 +1215,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Section 529 5-year election, 13.23 part 1):** Form 709 Schedule A line B from the gifts list.
+  Gate: 1,596 tests pass; bench 459/459 (93 source-proven, 366 hand-worked); 171 rules, 885 authorities, 530 snapshots.
 - **2026-12-27 (Payroll family employees, 13.28 part 3):** Pub. 15 section 3 exemptions.
   Gate: 1,589 tests pass; bench 458/458 (93 source-proven, 365 hand-worked); 171 rules, 882 authorities, 530 snapshots.
 - **2026-12-27 (FTB 5805 regular method, 14.4 part 5):** Worksheet II on Forms 540 and 540NR.
