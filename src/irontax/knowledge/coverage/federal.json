@@ -729,6 +729,12 @@
           "rules": [
             "ca.ind.form_540"
           ]
+        },
+        {
+          "form": "Schedule P (540NR) Part II (California AMT for Form 540NR) and Part III Section A1",
+          "rules": [
+            "ca.ind.form_540nr"
+          ]
         }
       ],
       "guarded": [

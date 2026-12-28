@@ -928,6 +928,14 @@ Global acceptance rules (apply to every task):
   Part III credit limits, form FTB 5805 on Form 540NR, and a filer marked both resident and 540NR. 2026 stays guarded.
   Still open here: Schedule P (540NR), the 540NR special-credit proration and part-year CalEITC/YCTC, and business
   apportionment.
+  Part 3 done 2026-12-27: ca.ind.form_540nr 2.3.0 figures Schedule P (540NR) Part II when Schedule P Part I has no
+  stated adjustments: line 24 (the total TMT from Schedule P (540) on income from all sources) over line 21 gives the
+  California AMT rate (line 42, four places); California AMTI (line 40) is California AGI less the AMT itemized
+  deductions (AGI less AMTI) prorated by line 38; line 45 (line 43 less Form 540NR line 37) is line 71. With a
+  tentative minimum tax the FTB 3506 credit offsets only line 42 less line 43 (Part III Section A1), and stated special
+  credits that would need the rest of Part III are refused. With stated adjustments the AMT stays stated
+  (ca_nr_amt). The 540NR special credits were done in 14.4 part 2. Still open: part-year CalEITC/YCTC/FYTC and
+  business apportionment.
 - [ ] 14.4 California Form 540 remainders (from 14.2): registered domestic partners (pro forma federal return) and a
   California filing status that differs from the federal one (both refused); the special credits on lines 43-45 and
   the rest of Schedule P (540) Part III (stated, refused when the TMT limits them); the other Schedule CA (540)
@@ -1132,6 +1140,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Schedule P (540NR), 14.3 part 3):** the California AMT for part-year residents and nonresidents.
+  Gate: 1,552 tests pass; bench 448/448 (92 source-proven, 356 hand-worked); 170 rules, 853 authorities, 530 snapshots.
 - **2026-12-27 (Form FTB 5805 on Form 540NR, 14.4 part 3):** the short-method penalty for nonresidents.
   Gate: 1,550 tests pass; bench 447/447 (92 source-proven, 355 hand-worked); 170 rules, 849 authorities, 526 snapshots.
 - **2026-12-27 (Form 540NR special credits, 14.4 part 2):** lines 51-55 prorated.

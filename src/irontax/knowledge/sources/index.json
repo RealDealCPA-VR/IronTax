@@ -6400,5 +6400,53 @@
   "text_sha256": "5fb1cfa3586192788479f6a8fd8055f6cf401f4dc8239e2dd76f92f24be225ed",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-540nr-p-2024",
+  "title": "2024 Schedule P (540NR), Alternative Minimum Tax and Credit Limitations - Nonresidents or Part-Year Residents",
+  "url": "https://www.ftb.ca.gov/forms/2024/2024-540nr-p.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "e72ae34fca3e5635a3fa5cac8b11085c5903ed0add18b280b5e73af40d9658d7",
+  "original_bytes": 408044,
+  "file": "ftb-540nr-p-2024.txt",
+  "text_sha256": "a9d4e0a24c9db3f0dfead1a46b27cbd3bdb3963c82ac7cca610eca3250666abf",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-540nr-p-instructions-2024",
+  "title": "2024 Instructions for Schedule P (540NR)",
+  "url": "https://www.ftb.ca.gov/forms/2024/2024-540nr-p-instructions.html",
+  "retrieved": "2026-12-27",
+  "original_sha256": "9bab6508f04b39cc15472e1f160c578e1890c8f9ce3464d3109462333683e95d",
+  "original_bytes": 96089,
+  "file": "ftb-540nr-p-instructions-2024.txt",
+  "text_sha256": "b522b91b5f53cc94ad00c6d5e962f18f8d344b04eb4db57a4fb6f9c346a99da4",
+  "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-540nr-p-2025",
+  "title": "2025 Schedule P (540NR), Alternative Minimum Tax and Credit Limitations - Nonresidents or Part-Year Residents",
+  "url": "https://www.ftb.ca.gov/forms/2025/2025-540nr-p.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "206e769341a486c23cf1c857e002446c34e7991305cec461aedae5cdb7948151",
+  "original_bytes": 184109,
+  "file": "ftb-540nr-p-2025.txt",
+  "text_sha256": "2ad789311471acdcb4559f4f6f90f919b5fd8a6466507ae4df7bb3d423c79e9f",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-540nr-p-instructions-2025",
+  "title": "2025 Instructions for Schedule P (540NR)",
+  "url": "https://www.ftb.ca.gov/forms/2025/2025-540nr-p-instructions.html",
+  "retrieved": "2026-12-27",
+  "original_sha256": "32d7493c8380913da496327ac7114f5e929e7904ccfc8e2ee1a519d7b4ccf124",
+  "original_bytes": 110481,
+  "file": "ftb-540nr-p-instructions-2025.txt",
+  "text_sha256": "bed40d28fe4d16d4edf01e185bcd337536166c71841cad389c00b1a8f87e9ee9",
+  "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
+  "publisher": "Franchise Tax Board (California)"
  }
 ]

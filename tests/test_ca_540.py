@@ -424,7 +424,7 @@ def test_schedule_s_refusals(extra, words):
 
 
 NR = {"filing_status": "single", "ca_part_year_or_nonresident": True, "ca_other_subtractions": 0, "ca_line16_additions": 0,
-      "wages": 100000, "ca_nr_ca_agi": 40000, "ca_nr_amt": 0, "ca_withholding": 1500}
+      "wages": 100000, "ca_nr_ca_agi": 40000, "ca_withholding": 1500}
 
 
 def _nr(year, **facts):
@@ -476,7 +476,7 @@ def test_form_540nr_dependent_care_credit_needs_california_earned_income():
 
 @pytest.mark.parametrize("extra, words", [
     ({"ca_resident": True}, "not both"),
-    ({"ca_nr_credits_limited_by_tmt": True}, "Schedule P (540NR)"),
+    ({"ca_amt_adjustments": 5000, "ca_nr_amt": 0, "ca_nr_credits_limited_by_tmt": True}, "Schedule P (540NR)"),
     ({"ca_5805_short_method": True, "ca_prior_year_tax": 3000, "ca_prior_year_ca_agi": 80000, "ca_5805_annualized": True}, "annualized"),
 ])
 def test_form_540nr_refusals(extra, words):
@@ -520,3 +520,17 @@ def test_form_540nr_ftb_5805_short_method():
     assert v["ca_nr_line123"] == Decimal("16.03") and v["ca_nr_line124"] == Decimal("536.84")
     wp, v, _ = _nr(2025, ca_5805_short_method=True, ca_withholding=1700)            # line 4 320.81: under $500
     assert v["ca_nr_line123"] == 0 and "ca_prior_year_tax" not in wp.calculation["missing_facts"]
+
+
+def test_schedule_p_540nr_amt():
+    _, v, _ = _nr(2025, wages=250000, salt_real_estate_taxes=30000, salt_personal_property_taxes=2000,
+                  mortgage_interest_form_1098=40000, ca_other_miscellaneous_expenses=60000, ca_nr_ca_agi=125000, ca_withholding=0)
+    assert v["ca_nr_p_line40"] == 105000 and v["ca_nr_p_line42"] == Decimal("0.0391")
+    assert v["ca_nr_line71"] == Decimal("169.5")                        # 4,105.50 - 3,936.00
+
+
+def test_schedule_p_540nr_with_stated_adjustments_asks_for_the_amt():
+    wp, _, _ = _nr(2025, ca_amt_adjustments=5000)
+    assert "ca_nr_amt" in wp.calculation["missing_facts"]
+    wp, v, _ = _nr(2025)
+    assert "ca_nr_amt" not in wp.calculation["missing_facts"] and v["ca_nr_line71"] == 0

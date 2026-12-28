@@ -587,7 +587,6 @@
         "ca_line16_additions": 0,
         "wages": 100000,
         "ca_nr_ca_agi": 40000,
-        "ca_nr_amt": 0,
         "ca_withholding": 1500
       },
       "expect": {
@@ -652,7 +651,6 @@
         "ca_line16_additions": 0,
         "wages": 100000,
         "ca_nr_ca_agi": 40000,
-        "ca_nr_amt": 0,
         "ca_withholding": 1500,
         "ca_joint_custody_hoh": true
       },
@@ -683,7 +681,6 @@
         "ca_line16_additions": 0,
         "wages": 100000,
         "ca_nr_ca_agi": 40000,
-        "ca_nr_amt": 0,
         "ca_withholding": 1500,
         "ca_5805_short_method": true,
         "ca_prior_year_tax": 3000,
@@ -701,6 +698,45 @@
       "evidence": {
         "kind": "worked",
         "derivation": "The nonresident of ca-540nr-nonresident-single-2025 (Form 540NR line 63 2,020.81, lines 71 and 72 0, 1,500 withheld, no estimated payments), whose 2024 California tax was 3,000 on a California AGI of 80,000. Form FTB 5805 (2025) Part II, short method: line 1 2,020.81; line 2 90% = 1,818.73; line 3 (Form 540NR lines 81 and 83) 1,500; line 4 520.81 (not under $500); line 5 3,000; line 6 1,818.73; lines 8-9 1,500; line 10 318.73; line 11 318.73 x .05028767 = 16.03; line 12 0; line 13 16.03 (Form 540NR line 123). Line 121 520.81; line 124 520.81 + 16.03 = 536.84."
+      }
+    },
+    {
+      "id": "ca-540nr-schedule-p-amt-itemizer-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "ca_part_year_or_nonresident": true,
+        "ca_other_subtractions": 0,
+        "ca_line16_additions": 0,
+        "wages": 250000,
+        "salt_real_estate_taxes": 30000,
+        "salt_personal_property_taxes": 2000,
+        "mortgage_interest_form_1098": 40000,
+        "ca_other_miscellaneous_expenses": 60000,
+        "ca_nr_ca_agi": 125000
+      },
+      "expect": {
+        "values": {
+          "ca_line19": 123000,
+          "ca_line31": 7877.64,
+          "ca_nr_line35": 61500,
+          "ca_nr_line36": 0.064,
+          "ca_nr_line37": 3936,
+          "ca_nr_line39": 76.5,
+          "ca_nr_line40": 3859.5,
+          "ca_p_amti": 210000,
+          "ca_p_line24": 8207.57,
+          "ca_nr_p_line40": 105000,
+          "ca_nr_p_line42": 0.0391,
+          "ca_nr_p_line43": 4105.5,
+          "ca_nr_line71": 169.5,
+          "ca_nr_line74": 4029
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "A single part-year resident with wages of 250,000, half earned while a California resident (California AGI 125,000), who itemizes: real estate tax 30,000, personal property tax 2,000, mortgage interest 40,000 and 60,000 of miscellaneous expenses. Form 540NR (2025): Schedule CA (540NR) Part III: taxes 32,000, interest 40,000, miscellaneous 60,000 - 2% of 250,000 = 55,000; total 127,000 (AGI under $252,203, no limitation); line 19 250,000 - 127,000 = 123,000; line 31, Schedule X: 3,201.97 + 9.30% of 50,276 = 7,877.64. Part IV: line 3 125,000 / 250,000 = .5000; line 4 63,500; line 35 61,500. Line 36 7,877.64 / 123,000 = .064046, rounded .0640; line 37 3,936.00; line 38 .5000; line 39 $153 x .5000 = 76.50; line 40 3,859.50. Schedule P (540NR) (2025): Part I line 21 123,000 + 32,000 (taxes, line 3) + 55,000 (line 5) = 210,000; line 22 $92,749; line 24 7% of 117,251 = 8,207.57; line 25 and line 32 125,000; line 35 127,000 - 87,000 = 40,000; line 36 210,000; line 37 250,000; line 38 125,000 / 250,000 = .5000; line 39 20,000; line 40 105,000; line 42 8,207.57 / 210,000 = .039084, four places .0391; line 43 105,000 x .0391 = 4,105.50; line 44 3,936.00; line 45 169.50 (Form 540NR line 71). Line 74 3,859.50 + 169.50 = 4,029.00."
       }
     }
   ]
