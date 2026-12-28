@@ -277,6 +277,41 @@
         "kind": "worked",
         "derivation": "Federal Form 8814 (2025): line 4 3,000 + 1,000 = 4,000; line 6 4,000 - 2,700 = 1,300, all on line 12 (no qualified dividends or capital gain distributions), so federal AGI is 90,000 + 1,300 = 91,300. Form FTB 3803 (2025): line 4 4,000 (California taxes the same interest); line 6 1,300, the same as federal line 6, so no Schedule CA (540) line 8z entry (FTB 3803 instructions, line 6); line 8 4,000 - 1,350 = 2,650, not less than $1,350, so line 9 is $14. Form 540: line 13 91,300; line 18 $11,412; line 19 79,888; the 2025 Tax Table row 79,851-79,950, column 2 or 5, is 1,924, plus $14 is 1,938 on line 31; line 32 2 x $153 = 306; line 33 1,632; line 64 1,632."
       }
+    },
+    {
+      "id": "ca-540-ftb-3800-child-unearned-income-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "taxable_interest": 20000,
+        "can_be_claimed_as_dependent": true,
+        "files_form_8615": true,
+        "child_unearned_income_8615": 20000,
+        "parent_filing_status_8615": "mfj",
+        "parent_taxable_income_8615": 200000,
+        "parent_qualified_dividends_8615": 0,
+        "parent_net_capital_gain_8615": 0,
+        "ca_parent_taxable_income_3800": 200000,
+        "ca_resident": true,
+        "ca_other_subtractions": 0,
+        "ca_line16_additions": 0,
+        "ca_amt": 0
+      },
+      "expect": {
+        "values": {
+          "ca_line17": 20000,
+          "ca_line18": 1350,
+          "ca_line19": 18650,
+          "ca_line31": 1621.9,
+          "ca_line32": 0,
+          "ca_line64": 1621.9
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 540 (2025): line 17 20,000 (interest only); line 18 from the Standard Deduction Worksheet for Dependents, the larger of $450 (no earned income) and $1,350; line 19 18,650. Form FTB 3800 (2025): line 1 20,000 (AGI less no earned income); line 2 $2,700; line 3 17,300; line 4 18,650; line 5 17,300; line 6 200,000 (parent's taxable income); line 8 217,300; line 9 Schedule Y: 6,403.94 + 9.30% of (217,300 - 145,448) = 13,086.18; line 10 6,403.94 + 9.30% of (200,000 - 145,448) = 11,477.28; line 11 and 13 1,608.90; line 14 1,350, taxed at 13 (Tax Table row 1,251-1,350, column 1); line 16 1,621.90; line 17 261 (row 18,551-18,650, column 1); line 18 1,621.90 on Form 540 line 31. Line 32 is 0 (no personal credit for a dependent), so line 64 is 1,621.90."
+      }
     }
   ]
 }

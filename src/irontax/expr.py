@@ -103,6 +103,23 @@ def base_tax(amount: Decimal, rows: list[dict]) -> Decimal:
     return row["base"] + row["rate"] * (amount - row["over"])
 
 
+def ca_tax(amount: Decimal, rows: list[dict]) -> Decimal:
+    """California Form 540 line 31 tax: the Tax Table at $100,000 or less, the Tax Rate Schedule above it.
+
+    The Tax Table rows are $100 wide ($1-$50 first, $99,951-$100,000 last, $50 wide). Each row is the schedule
+    tax at its centre (the multiple of $100 it contains, or $99,975 for the last row), rounded to whole dollars:
+    the bench checks this against every published row (irontax.bench.ca_tax_table_benchmark). Above $100,000 the
+    schedule amount is rounded to cents. ``rows`` are the printed schedule rows (over, rate, base).
+    """
+    amount = _num(amount, "ca_tax")
+    if amount <= 50:
+        return ZERO
+    if amount > 100000:
+        return round_half_up(base_tax(amount, rows), 2)
+    point = Decimal(99975) if amount > 99950 else ceil_to_multiple(amount - 50, Decimal(100))
+    return round_half_up(round_half_up(base_tax(point, rows), 2), 0)
+
+
 def eic_table(amount: Decimal, rates: dict, amounts: dict, limits: dict) -> Decimal:
     """Earned Income Credit Table amount for one column (filing status x number of children).
 
@@ -163,6 +180,7 @@ FUNCTIONS: dict[str, Callable[..., Any]] = {
     "tax_table": tax_table,
     "worksheet_tax": worksheet_tax,
     "base_tax": base_tax,
+    "ca_tax": ca_tax,
     "eic_table": eic_table,
     "every": every,
     "unsupported": unsupported,

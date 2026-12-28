@@ -348,5 +348,103 @@
       "Enter all interest income taxable by California and received by your child in 2025."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "ftb-3800-2024",
+    "citation": "FTB, 2024 Form FTB 3800, Tax Computation for Certain Children with Unearned Income",
+    "title": "Form FTB 3800 lines 1-18, tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-3800-2024",
+    "locator": "Form FTB 3800, Parts I-III",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-3800.pdf",
+    "excerpts": [
+      "If this amount is $2,600 or less, stop here; do not file this form",
+      "2 If the child did not itemize deductions on Form 540 or Form 540NR, enter $2,600.",
+      "3 Subtract line 2 from line 1. If zero or less, stop here;",
+      "5 Net unearned income. Enter the smaller of line 3 or line 4.",
+      "7 Enter the total net unearned income, if any, from form(s) FTB 3800, line 5, of all other children of the parent identified above.",
+      "9 Enter the tax on the amount on line 8 based on the parent’s filing status.",
+      "11 Subtract line 10 from line 9.",
+      "b Divide line 5 by line 12a. Enter the result as a decimal (rounded to four places)",
+      "13 Multiply line 11 by the decimal amount on line 12b.",
+      "14 Subtract line 5 from line 4",
+      "15 Enter the tax on the amount on line 14 based on the child’s filing status.",
+      "16 Add line 13 and line 15",
+      "17 Enter the tax on the amount on line 4 based on the child’s filing status.",
+      "18 Compare the amounts on line 16 and line 17. Enter the larger of the two amounts here and on the child’s Form 540, line 31."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-3800-instructions-2024",
+    "citation": "FTB, 2024 Instructions for Form FTB 3800",
+    "title": "Form FTB 3800 line 1, 2, 6 and 10 instructions, tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-3800-instructions-2024",
+    "locator": "Specific Line Instructions",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-3800-instructions.html",
+    "excerpts": [
+      "If the child had earned income (defined below), use the following worksheet to figure the amount to enter on form FTB 3800, line 1.",
+      "Enter the amount of the child’s adjusted gross income from Form 540, line 17 or Form 540NR, line 17, whichever applies Enter the child’s earned income (wages, tips, and other payments received for personal services performed) Subtract line 2 from line 1.",
+      "Line 2 – If the child itemized deductions, enter the greater of: $2,600, or $1,300 plus the portion of the amount on Form 540 or Form 540NR, line 18, that is directly connected with the production of the unearned income shown on form FTB 3800, line 1.",
+      "Line 6 – Enter the taxable income from Form 540, line 19; or total taxable income from Form 540NR, line 19 of the parent whose name is shown at the top of form FTB 3800.",
+      "Line 10 – Enter the tax shown on the tax return of the parent identified at the top of form FTB 3800 from Form 540, line 31."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-3800-2025",
+    "citation": "FTB, 2025 Form FTB 3800, Tax Computation for Certain Children with Unearned Income",
+    "title": "Form FTB 3800 lines 1-18, tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-3800-2025",
+    "locator": "Form FTB 3800, Parts I-III",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-3800.pdf",
+    "excerpts": [
+      "If this amount is $2,700 or less, stop here; do not file this form",
+      "2 If the child did not itemize deductions on Form 540 or Form 540NR, enter $2,700.",
+      "3 Subtract line 2 from line 1. If zero or less, stop here;",
+      "5 Net unearned income. Enter the smaller of line 3 or line 4.",
+      "7 Enter the total net unearned income, if any, from form(s) FTB 3800, line 5, of all other children of the parent identified above.",
+      "9 Enter the tax on the amount on line 8 based on the parent’s filing status.",
+      "11 Subtract line 10 from line 9.",
+      "b Divide line 5 by line 12a. Enter the result as a decimal (rounded to four places)",
+      "13 Multiply line 11 by the decimal amount on line 12b.",
+      "14 Subtract line 5 from line 4",
+      "15 Enter the tax on the amount on line 14 based on the child’s filing status.",
+      "16 Add line 13 and line 15",
+      "17 Enter the tax on the amount on line 4 based on the child’s filing status.",
+      "18 Compare the amounts on line 16 and line 17. Enter the larger of the two amounts here and on the child’s Form 540, line 31."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-3800-instructions-2025",
+    "citation": "FTB, 2025 Instructions for Form FTB 3800",
+    "title": "Form FTB 3800 line 1, 2, 6 and 10 instructions, tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-3800-instructions-2025",
+    "locator": "Specific Line Instructions",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-3800-instructions.html",
+    "excerpts": [
+      "If the child had earned income (defined below), use the following worksheet to figure the amount to enter on form FTB 3800, line 1.",
+      "Enter the amount of the child's adjusted gross income from Form 540, line 17 or Form 540NR, line 17, whichever applies Enter the child's earned income (wages, tips, and other payments received for personal services performed) Subtract line 2 from line 1.",
+      "Line 2 – If the child itemized deductions, enter the greater of: $2,700, or $1,350 plus the portion of the amount on Form 540 or Form 540NR, line 18, that is directly connected with the production of the unearned income shown on form FTB 3800, line 1.",
+      "Line 6 – Enter the taxable income from Form 540, line 19; or total taxable income from Form 540NR, line 19 of the parent whose name is shown at the top of form FTB 3800.",
+      "Line 10 – Enter the tax shown on the tax return of the parent identified at the top of form FTB 3800 from Form 540, line 31."
+    ],
+    "verification": "verified"
   }
 ]

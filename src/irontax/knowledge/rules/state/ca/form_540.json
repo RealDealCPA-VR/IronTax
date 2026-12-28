@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California resident income tax (Form 540 lines 7-115)",
@@ -18,15 +18,20 @@
       "ftb-3803-2024",
       "ftb-3803-2025",
       "ftb-3803-instructions-2024",
-      "ftb-3803-instructions-2025"
+      "ftb-3803-instructions-2025",
+      "ftb-3800-2024",
+      "ftb-3800-2025",
+      "ftb-3800-instructions-2024",
+      "ftb-3800-instructions-2025"
     ],
     "forms": [
       "California Form 540, lines 7-115",
       "Nonrefundable Renter's Credit Qualification Record",
       "Schedule CA (540) Part I, column B lines 1, 6 and 7",
-      "Form FTB 3803 (Parents' Election to Report Child's Interest and Dividends)"
+      "Form FTB 3803 (Parents' Election to Report Child's Interest and Dividends)",
+      "Form FTB 3800 (Tax Computation for Certain Children with Unearned Income)"
     ],
-    "notes": "Starts from federal AGI (Form 1040 line 11, rule fed.ind.agi) on line 13. Schedule CA (540) Part I column B takes taxable social security from the federal return (line 6, rule fed.ind.social_security) and the state income tax refund (line 1) and unemployment compensation (line 7) as stated; the rest of Schedule CA is not prepared: its other subtractions, its additions (line 16), Part II itemized deductions (line 18), the line 40-45 credits, the refundable credits on lines 74-77 (CalEITC, YCTC, FYTC, motion picture), use tax, the individual shared responsibility penalty, contributions, penalties and interest, Schedule P (540) alternative minimum tax (line 61) and line 63 other taxes are taken as stated. Line 31 uses the Tax Table at $100,000 or less (each $100 row valued at its centre, as the bench checks against every published row) and the Tax Rate Schedules above it. Line 32 applies the AGI Limitation Worksheet. Line 46 is the nonrefundable renter's credit when the filer answers the Qualification Record's other questions favorably: the California AGI test (question 2) and the amount by filing status (question 11) are figured. Lines 93-115 carry payments to the refund or the amount due. A filer someone else can claim as a dependent (line 6) gets no personal, blind or senior credit and the California Standard Deduction Worksheet for Dependents, whose line 1 is line 2 of the federal worksheet (earned income plus $450). A parent who files federal Form 8814 makes the same election on form FTB 3803: its line 9 tax is added to line 31, and a line 6 that differs from the federal one (interest taxable by only one of the two) goes to Schedule CA (540) line 8z. Refused: registered domestic partners (a pro forma federal AGI), a California filing status different from the federal one, a joint return with a spouse someone else can claim,, form FTB 3800, and FTB 3803 for more than one child.",
+    "notes": "Starts from federal AGI (Form 1040 line 11, rule fed.ind.agi) on line 13. Schedule CA (540) Part I column B takes taxable social security from the federal return (line 6, rule fed.ind.social_security) and the state income tax refund (line 1) and unemployment compensation (line 7) as stated; the rest of Schedule CA is not prepared: its other subtractions, its additions (line 16), Part II itemized deductions (line 18), the line 40-45 credits, the refundable credits on lines 74-77 (CalEITC, YCTC, FYTC, motion picture), use tax, the individual shared responsibility penalty, contributions, penalties and interest, Schedule P (540) alternative minimum tax (line 61) and line 63 other taxes are taken as stated. Line 31 uses the Tax Table at $100,000 or less (each $100 row valued at its centre, as the bench checks against every published row) and the Tax Rate Schedules above it. Line 32 applies the AGI Limitation Worksheet. Line 46 is the nonrefundable renter's credit when the filer answers the Qualification Record's other questions favorably: the California AGI test (question 2) and the amount by filing status (question 11) are figured. Lines 93-115 carry payments to the refund or the amount due. A filer someone else can claim as a dependent (line 6) gets no personal, blind or senior credit and the California Standard Deduction Worksheet for Dependents, whose line 1 is line 2 of the federal worksheet (earned income plus $450). A child who files federal Form 8615 files form FTB 3800: the child's unearned income is California AGI less earned income, the parent's tax comes from the parent's stated California taxable income, and line 18 replaces line 31. A parent who files federal Form 8814 makes the same election on form FTB 3803: its line 9 tax is added to line 31, and a line 6 that differs from the federal one (interest taxable by only one of the two) goes to Schedule CA (540) line 8z. Refused: registered domestic partners (a pro forma federal AGI), a California filing status different from the federal one, a joint return with a spouse someone else can claim,, FTB 3803 for more than one child, and form FTB 3800 for a child whose parent files Form 540NR.",
     "inputs": {
       "ca_resident": {
         "type": "bool",
@@ -189,6 +194,28 @@
         "default": 0,
         "assumption": "The child's interest taxable by California equals the federally taxable interest",
         "description": "Form FTB 3803 line 1a less federal Form 8814 line 1a: interest taxable by California minus interest taxable federally (for example, less U.S. savings bond interest, plus other states' municipal bond interest)"
+      },
+      "ca_parent_taxable_income_3800": {
+        "type": "money",
+        "description": "Form FTB 3800 line 6: the parent's California taxable income (the parent's Form 540 line 19)"
+      },
+      "ca_other_children_net_unearned_3800": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other children's forms FTB 3800 for this parent",
+        "description": "Form FTB 3800 line 7: the total of line 5 of the parent's other children's forms FTB 3800"
+      },
+      "ca_directly_connected_itemized_3800": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No itemized deductions directly connected with the unearned income",
+        "description": "Form FTB 3800 line 2 (child who itemizes): the part of Form 540 line 18 directly connected with producing the unearned income"
+      },
+      "ca_parent_files_540nr_3800": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The parent files Form 540",
+        "description": "The parent named on form FTB 3800 files Form 540NR"
       }
     },
     "params": {
@@ -566,16 +593,6 @@
           }
         }
       },
-      "ca_table_limit": {
-        "authority": [
-          "ftb-540-2024",
-          "ftb-540-2025"
-        ],
-        "by_year": {
-          "2024": 100000,
-          "2025": 100000
-        }
-      },
       "ca_hst_threshold": {
         "authority": [
           "ftb-540-2024",
@@ -671,12 +688,30 @@
             "rate": 0.01
           }
         }
+      },
+      "ca_3800": {
+        "authority": [
+          "ftb-3800-2024",
+          "ftb-3800-2025",
+          "ftb-3800-instructions-2024",
+          "ftb-3800-instructions-2025"
+        ],
+        "by_year": {
+          "2024": {
+            "base": 2600,
+            "half": 1300
+          },
+          "2025": {
+            "base": 2700,
+            "half": 1350
+          }
+        }
       }
     },
     "steps": [
       {
         "name": "ca_supported",
-        "expr": "unsupported('a registered domestic partner figures California from a pro forma federal return, which is not prepared (TODO 14.2)') if ca_rdp else (unsupported('a California filing status different from the federal one is not figured (TODO 14.2)') if ca_filing_status_differs else (unsupported('a joint return on which someone else can claim a spouse as a dependent (Form 540 line 6) is not figured (TODO 14.2)') if can_be_claimed_as_dependent and ca_joint else (unsupported('form FTB 3800 (tax on a child with unearned income) is not figured (TODO 14.2)') if files_form_8615 else (unsupported('form FTB 3803 for more than one child is not figured (TODO 14.2)') if files_form_8814 and form_8814_more_than_one else True))))"
+        "expr": "unsupported('a registered domestic partner figures California from a pro forma federal return, which is not prepared (TODO 14.2)') if ca_rdp else (unsupported('a California filing status different from the federal one is not figured (TODO 14.2)') if ca_filing_status_differs else (unsupported('a joint return on which someone else can claim a spouse as a dependent (Form 540 line 6) is not figured (TODO 14.2)') if can_be_claimed_as_dependent and ca_joint else (unsupported('form FTB 3800 with a parent who files Form 540NR is not figured (TODO 14.2)') if files_form_8615 and ca_parent_files_540nr_3800 else (unsupported('form FTB 3803 for more than one child is not figured (TODO 14.2)') if files_form_8814 and form_8814_more_than_one else True))))"
       },
       {
         "name": "ca_joint",
@@ -782,10 +817,58 @@
         "expr": "'y' if ca_joint else ('z' if filing_status == 'hoh' else 'x')"
       },
       {
+        "name": "ca_regular_tax",
+        "line": "Form 540 line 31 (Tax Table or Tax Rate Schedule)",
+        "expr": "ca_tax(ca_line19, ca_rates[ca_schedule])"
+      },
+      {
+        "name": "ca_3800_line1",
+        "line": "Form FTB 3800 line 1",
+        "expr": "max(0, ca_line17 - earned_income)",
+        "note": "The line 1 worksheet: California AGI less earned income (with no earned income, the unearned income in California AGI)."
+      },
+      {
+        "name": "ca_3800_line2",
+        "line": "Form FTB 3800 line 2",
+        "expr": "max(ca_3800['base'], ca_3800['half'] + ca_directly_connected_itemized_3800) if ca_line18 == ca_itemized_deductions and ca_itemized_deductions > ca_standard_deduction else ca_3800['base']"
+      },
+      {
+        "name": "ca_3800_line3",
+        "line": "Form FTB 3800 line 3",
+        "expr": "ca_3800_line1 - ca_3800_line2"
+      },
+      {
+        "name": "ca_3800_line5",
+        "line": "Form FTB 3800 line 5",
+        "expr": "max(0, min(ca_3800_line3, ca_line19)) if files_form_8615 and ca_3800_line1 > ca_3800['base'] else 0"
+      },
+      {
+        "name": "ca_3800_line8",
+        "line": "Form FTB 3800 line 8",
+        "expr": "ca_3800_line5 + max(0, ca_parent_taxable_income_3800) + ca_other_children_net_unearned_3800"
+      },
+      {
+        "name": "ca_3800_line11",
+        "line": "Form FTB 3800 line 11",
+        "expr": "ca_tax(ca_3800_line8, ca_rates[('y' if parent_filing_status_8615 in ('mfj', 'qss') else ('z' if parent_filing_status_8615 == 'hoh' else 'x'))]) - ca_tax(max(0, ca_parent_taxable_income_3800), ca_rates[('y' if parent_filing_status_8615 in ('mfj', 'qss') else ('z' if parent_filing_status_8615 == 'hoh' else 'x'))])",
+        "note": "Line 9 (tax on line 8) less line 10 (the parent's line 31 tax on the parent's taxable income), both at the parent's filing status."
+      },
+      {
+        "name": "ca_3800_line13",
+        "line": "Form FTB 3800 line 13",
+        "expr": "ca_3800_line11 if ca_other_children_net_unearned_3800 <= 0 else round_cents(ca_3800_line11 * round_to(ca_3800_line5 / (ca_3800_line5 + ca_other_children_net_unearned_3800), 4))"
+      },
+      {
+        "name": "ca_3800_line18",
+        "line": "Form FTB 3800 line 18",
+        "expr": "max(ca_3800_line13 + ca_tax(ca_line19 - ca_3800_line5, ca_rates[ca_schedule]), ca_regular_tax)",
+        "note": "Line 16 (line 13 plus the child's tax on line 14) or line 17 (the child's tax on line 4), the larger."
+      },
+      {
         "name": "ca_line31",
         "line": "Form 540 line 31",
-        "expr": "(0 if ca_line19 <= 50 else (round_dollar(round_cents(base_tax(99975 if ca_line19 > 99950 else ceil_to(ca_line19 - 50, 100), ca_rates[ca_schedule]))) if ca_line19 <= ca_table_limit else round_cents(base_tax(ca_line19, ca_rates[ca_schedule])))) + ca_3803_line9",
-        "note": "Tax Table rows are $100 wide (the last is $99,951-$100,000) and each is valued at its centre; above $100,000 the Tax Rate Schedule, rounded to cents. Plus form FTB 3803 line 9."
+        "expr": "(ca_3800_line18 if ca_3800_line5 > 0 else ca_regular_tax) + ca_3803_line9",
+        "note": "The Tax Table or Tax Rate Schedule (ca_tax), or form FTB 3800 line 18 for a child with net unearned income; plus form FTB 3803 line 9."
       },
       {
         "name": "ca_limit_threshold",

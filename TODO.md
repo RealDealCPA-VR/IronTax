@@ -863,7 +863,13 @@ Global acceptance rules (apply to every task):
   the limit ($13,000/$13,500) it is refused. Line 9 ($13/$14, or 1% of line 8) is added to line 31. A line 6 that
   differs from federal Form 8814 line 6 goes to Schedule CA (540) line 8z, column B or C, as the FTB 3803
   instructions direct (new line 16 step). Sources: the 2024 and 2025 forms and HTML instructions. FTB 3803 for more
-  than one child and form FTB 3800 stay refused.
+  than one child stays refused.
+  Part 6 done 2026-12-27: ca.ind.form_540 1.5.0 figures form FTB 3800 for a child who files federal Form 8615.
+  Line 1 is California AGI less earned income (the line 1 worksheet); line 2 $2,600/$2,700, or for a child who
+  itemizes the larger of that and $1,300/$1,350 plus the directly connected deductions; lines 9 and 10 use the
+  parent's stated California taxable income and filing status; line 12b is rounded to four places; line 18
+  replaces line 31. Line 31 tax now comes from a shared ca_tax function (Tax Table method, then Tax Rate
+  Schedule). A parent who files Form 540NR stays refused.
 - [ ] 14.3 Multistate apportionment / credits for taxes paid to other states
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
@@ -1052,6 +1058,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form FTB 3800, 14.2 part 6):** a child's net unearned income at the parent's California rate.
+  Gate: 1,506 tests pass; bench 435/435 (92 source-proven, 343 hand-worked); 170 rules, 813 authorities, 496 snapshots.
 - **2026-12-27 (Form FTB 3803, 14.2 part 5):** a parent's election for a child's interest and dividends on Form 540.
   Gate: 1,504 tests pass; bench 434/434 (92 source-proven, 342 hand-worked); 170 rules, 809 authorities, 492 snapshots.
 - **2026-12-27 (California dependent filers, 14.2 part 4):** line 6, line 7 and the Standard Deduction Worksheet for Dependents.

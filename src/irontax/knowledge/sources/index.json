@@ -5992,5 +5992,53 @@
   "text_sha256": "b3fd5863a3cae980cc34a9ad402e4a711eb6813a816fa24b4d0cf66f4a916042",
   "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
   "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-3800-2024",
+  "title": "2024 Form FTB 3800, Tax Computation for Certain Children with Unearned Income",
+  "url": "https://www.ftb.ca.gov/forms/2024/2024-3800.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "3143330021abcb9533cfe096a5660c432931ff2c2f08430fd10466b0803350ea",
+  "original_bytes": 103903,
+  "file": "ftb-3800-2024.txt",
+  "text_sha256": "1f5dbd6a75bd77e5a4ac3d131bfaa21416150b5bf29242dcf0e2a8300ee09dd8",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-3800-instructions-2024",
+  "title": "2024 Instructions for Form FTB 3800",
+  "url": "https://www.ftb.ca.gov/forms/2024/2024-3800-instructions.html",
+  "retrieved": "2026-12-27",
+  "original_sha256": "843e3e01b8887befe2dd227883b74caa52af48bf1c9730fe222b58ebbe4ae51c",
+  "original_bytes": 41115,
+  "file": "ftb-3800-instructions-2024.txt",
+  "text_sha256": "38737e4a3b59b76885502db8fd2e594aeff2a0211f16a3d1836096b157da42f2",
+  "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-3800-2025",
+  "title": "2025 Form FTB 3800, Tax Computation for Certain Children with Unearned Income",
+  "url": "https://www.ftb.ca.gov/forms/2025/2025-3800.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "3f0f34630f2d80b134d216af53f61202080831eefe6b737000c2ea5e7ae137d3",
+  "original_bytes": 108070,
+  "file": "ftb-3800-2025.txt",
+  "text_sha256": "61d067e937ebff92dd3b5da34fd0e57f017f1b70be4ed56d7a6d4a119985e24b",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-3800-instructions-2025",
+  "title": "2025 Instructions for Form FTB 3800",
+  "url": "https://www.ftb.ca.gov/forms/2025/2025-3800-instructions.html",
+  "retrieved": "2026-12-27",
+  "original_sha256": "1be5de424884f2d2bfd72bab86b8f6f402412872e8036284a2f783b57bc7a372",
+  "original_bytes": 43457,
+  "file": "ftb-3800-instructions-2025.txt",
+  "text_sha256": "66df04e3f43d8f759f79be9bf35afa4d21790d7e886c77ba0b5558621f11703c",
+  "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
+  "publisher": "Franchise Tax Board (California)"
  }
 ]

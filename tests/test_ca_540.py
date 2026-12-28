@@ -75,7 +75,7 @@ def test_schedule_ca_amounts_and_schedule_p_must_be_stated():
     ({"ca_rdp": True}, "registered domestic partner"),
     ({"ca_filing_status_differs": True}, "filing status different"),
     ({"can_be_claimed_as_dependent": True}, "joint return on which"),
-    ({"files_form_8615": True}, "FTB 3800"),
+    ({"files_form_8615": True, "ca_parent_files_540nr_3800": True}, "FTB 3800"),
     ({"files_form_8814": True, "form_8814_more_than_one": True, "child_taxable_interest_8814": 3000,
       "child_ordinary_dividends_8814": 0}, "more than one child"),
 ])
@@ -187,3 +187,27 @@ def test_form_ftb_3803_small_amount_is_taxed_at_one_percent():
     _, plain, _ = _run(2024, wages=60000)
     assert v["ca_line13"] == plain["ca_line13"]                  # line 4 1,800 is not over $2,600
     assert v["ca_line31"] - plain["ca_line31"] == 5              # (1,800 - 1,300) x 1%
+
+
+CHILD = {"filing_status": "single", "taxable_interest": 20000, "can_be_claimed_as_dependent": True,
+         "files_form_8615": True, "child_unearned_income_8615": 20000, "parent_filing_status_8615": "mfj",
+         "parent_taxable_income_8615": 200000, "parent_qualified_dividends_8615": 0, "parent_net_capital_gain_8615": 0}
+
+
+def test_form_ftb_3800_taxes_net_unearned_income_at_the_parent_rate():
+    _, v, _ = _run(2025, **CHILD, ca_parent_taxable_income_3800=200000)
+    # line 5 = min(20,000 - 2,700, 20,000 - 1,350) = 17,300; parent Schedule Y on 217,300 less on 200,000
+    # line 11: Schedule Y tax on 217,300 (13,086.18) less on 200,000 (11,477.28) = 1,608.90
+    assert v["ca_line31"] == Decimal("1608.90") + 13              # line 13 + tax on line 14 (1,350): 13
+    assert v["ca_line64"] == v["ca_line31"]                        # no exemption credit for a dependent
+
+
+def test_form_ftb_3800_other_children_share_and_the_child_rate_floor():
+    _, v, _ = _run(2025, **CHILD, ca_parent_taxable_income_3800=200000, ca_other_children_net_unearned_3800=17300)
+    # two children with equal net unearned income share line 11 half and half (line 12b .5000)
+    full = Decimal("13086.18") + (17300 * Decimal("0.093")).quantize(Decimal("0.01")) - Decimal("11477.28")
+    assert v["ca_line31"] == (full / 2).quantize(Decimal("0.01")) + 13
+    _, v, _ = _run(2025, **CHILD, ca_parent_taxable_income_3800=0)
+    plain = {k: x for k, x in CHILD.items() if "8615" not in k}
+    _, own, _ = _run(2025, **plain)
+    assert v["ca_line31"] == own["ca_line31"] == 261               # the parent rate is lower: line 17 wins
