@@ -402,19 +402,19 @@
           ]
         },
         {
-          "form": "Form 941-X Part 3 (lines 7, 8, 11-16, 19-23 and 27): corrections of a quarter's wages, withholding and tax, with the employer-share-only rates and the section 3509 rates for reclassified workers",
+          "form": "Form 941-X Part 3 (lines 7, 8, 11-16, 19-23 and 27): corrections of a quarter's wages, withholding and tax, with the employer-share-only rates (alone or mixed with both-share corrections on one line) and the section 3509 rates for reclassified workers",
           "rules": [
             "fed.f941x.return"
           ]
         },
         {
-          "form": "Form 944-X Part 3 (lines 7, 8, 11-15, 18-22 and 27): corrections of a year's wages, withholding and tax, with the employer-share-only rates and the section 3509 rates for reclassified workers",
+          "form": "Form 944-X Part 3 (lines 7, 8, 11-15, 18-22 and 27): corrections of a year's wages, withholding and tax, with the employer-share-only rates (alone or mixed with both-share corrections on one line) and the section 3509 rates for reclassified workers",
           "rules": [
             "fed.f944x.return"
           ]
         },
         {
-          "form": "Form 943-X Part 3 (lines 6, 9-13, 16-20 and 25): corrections of a year's agricultural wages, withholding and tax, with the employer-share-only rates and the section 3509 rates for reclassified workers",
+          "form": "Form 943-X Part 3 (lines 6, 9-13, 16-20 and 25): corrections of a year's agricultural wages, withholding and tax, with the employer-share-only rates (alone or mixed with both-share corrections on one line) and the section 3509 rates for reclassified workers",
           "rules": [
             "fed.f943x.return"
           ]
@@ -469,7 +469,7 @@
           ]
         },
         {
-          "form": "Forms 941-X, 943-X, 944-X and CT-1 X COVID-era credit lines and mixed employer-share corrections",
+          "form": "Forms 941-X, 943-X, 944-X and CT-1 X COVID-era credit lines (they correct returns before 2024; the 2024-2026 returns have no such lines)",
           "guards": [
             "fed.f941x.guard.other",
             "fed.f943x.guard.other",

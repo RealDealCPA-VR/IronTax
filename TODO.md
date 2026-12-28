@@ -892,6 +892,15 @@ Global acceptance rules (apply to every task):
   reported by guard fed.ct1x.guard.other; a prior-year nonadministrative Additional Medicare Tax correction (lines
   11 and 17) is refused by name. Still open: the COVID-era Forms 941-X, 943-X, 944-X and CT-1 X lines, mixed
   corrections, and Form 940 for AS, GU and MP.
+  Part 7 done 2026-12-28: mixed employer-share corrections. The instructions say that when you correct both shares
+  for some employees and only the employer share for others, you enter "the properly calculated amount" in column 4.
+  A line's employer-share-only part of column 3 (f941x_line8_employer_only and the like on Form 941-X lines 8, 11 and
+  12, Form 944-X lines 8, 11 and 12 and Form 943-X lines 6 and 9) is taken at 0.062 or 0.0145 and the rest at 0.124
+  or 0.029, rounded once. The COVID-era lines are settled as outside the engine's years. They correct qualified sick
+  and family leave wages and COBRA premium assistance reported on returns before 2024; the 2024-2026 Forms 941, 943,
+  944 and CT-1 stored here have no such lines. The four guards now say so. The 944-X guard no longer names line 18
+  (a section 3509 line) as a COBRA line, and the 941-X and 944-X guards no longer name the section 3509 lines.
+  Still open: Form 940 for AS, GU and MP.
 - [ ] 13.29 What 13.26 leaves stated or refuses by name: Form 720 IRS No. 79 (other fuels), Nos. 51 and 117 (credit
   recaptures at the rate used for the credit), No. 142 (designated drugs) and No. 150 (stock repurchases, Form 7208);
   Schedule A (the semimonthly liability record), Schedule C claims and Schedule T (two-party exchange gallons); Form
@@ -1305,6 +1314,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Mixed employer-share corrections, 13.28 part 7):** Forms 941-X, 944-X and 943-X.
+  Gate: 1,660 tests pass; bench 464/464 (96 source-proven, 368 hand-worked); 177 rules, 940 authorities, 540 snapshots.
 - **2026-12-28 (Form CT-1 X, 13.28 part 6):** corrections of a year's railroad retirement taxes.
   Gate: 1,650 tests pass; bench 464/464 (96 source-proven, 368 hand-worked); 177 rules, 940 authorities, 540 snapshots.
 - **2026-12-28 (Form 943-X, 13.28 part 5):** corrections of a year's Form 943 for agricultural employers.

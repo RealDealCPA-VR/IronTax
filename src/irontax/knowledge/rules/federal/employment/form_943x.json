@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.f943x.return",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Adjusted employer's annual federal tax return for agricultural employees (Form 943-X Part 3, lines 6-25)",
@@ -21,7 +21,7 @@
     "forms": [
       "Form 943-X"
     ],
-    "notes": "The case's tax year is the year of the Form 943 corrected; the current revision (February 2026) is used for every open year. Each line takes column 3 (the corrected amount less the amount originally reported). Column 4 is column 3 times the tax rate on lines 6 (0.124), 9 (0.029) and 10 (0.009), the employer-share-only rates 0.062 and 0.0145 on a decrease, column 3 itself on lines 11 and 12 and column 3 reversed on line 13. Line 25 is line 20 when no refundable credit is corrected. The COVID-era sick and family leave and COBRA lines are reported by guard fed.f943x.guard.other. Lines 16-19 use the section 3509 rates for reclassified workers: 1.5%, 7.44%, 1.74% and 0.18% of the column 3 wages when the required information returns were filed, 3.0%, 8.68%, 2.03% and 0.36% when they weren't; workers of both kinds are given separately and each part is rounded.",
+    "notes": "The case's tax year is the year of the Form 943 corrected; the current revision (February 2026) is used for every open year. Each line takes column 3 (the corrected amount less the amount originally reported). Column 4 is column 3 times the tax rate on lines 6 (0.124), 9 (0.029) and 10 (0.009), the employer-share-only rates 0.062 and 0.0145 on a decrease, column 3 itself on lines 11 and 12 and column 3 reversed on line 13. Line 25 is line 20 when no refundable credit is corrected. Mixed corrections (both shares for some employees, the employer share only for others) take the employer-share-only part of column 3 separately and enter the properly calculated amount: each part at its rate, rounded once. The COVID-era sick and family leave and COBRA lines are reported by guard fed.f943x.guard.other. Lines 16-19 use the section 3509 rates for reclassified workers: 1.5%, 7.44%, 1.74% and 0.18% of the column 3 wages when the required information returns were filed, 3.0%, 8.68%, 2.03% and 0.36% when they weren't; workers of both kinds are given separately and each part is rounded.",
     "inputs": {
       "f943x_line11": {
         "type": "money",
@@ -107,6 +107,18 @@
         "assumption": "Line 22 not corrected for workers without information returns",
         "description": "Form 943-X line 19 column 3 (special addition to wages for Additional Medicare Tax, section 3509): corrected wages of workers reclassified as employees for whom you didn't file the required information returns, less the amount previously reported for them; negative for a decrease"
       },
+      "f943x_line6_employer_only": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 6 corrects both shares for every employee, or the line 4b or 5c box covers the whole line",
+        "description": "Form 943-X line 6: the part of column 3 that is a decrease to social security wages of employees for whom you correct only the employer share of tax (negative), when you correct both shares for other employees on the same line; column 4 is the properly calculated amount, this part at 0.062 and the rest at 0.124"
+      },
+      "f943x_line9_employer_only": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 9 corrects both shares for every employee, or the line 4b or 5c box covers the whole line",
+        "description": "Form 943-X line 9: the part of column 3 that is a decrease to Medicare wages of employees for whom you correct only the employer share of tax (negative), when you correct both shares for other employees on the same line; column 4 is the properly calculated amount, this part at 0.0145 and the rest at 0.029"
+      },
       "f943x_employer_share_only": {
         "type": "bool",
         "default": false,
@@ -123,8 +135,8 @@
     "steps": [
       {
         "name": "f943x_line6_tax",
-        "expr": "(unsupported('Form 943-X line 6: the employer-share-only rate applies to a decrease') if f943x_employer_share_only and f943x_line6 > 0 else round_cents(f943x_line6 * (0.062 if f943x_employer_share_only else 0.124)))",
-        "line": "Form 943-X line 6 column 4 (column 3 x 0.124; 0.062 for the employer share only)",
+        "expr": "(unsupported('Form 943-X line 6: the employer-share-only rate applies to a decrease') if (f943x_employer_share_only and f943x_line6 > 0) or f943x_line6_employer_only > 0 else unsupported('Form 943-X line 6: give the employer-share-only part only when the line 4b or 5c box does not cover the whole line') if f943x_employer_share_only and f943x_line6_employer_only != 0 else round_cents(f943x_line6 * 0.062) if f943x_employer_share_only else round_cents((f943x_line6 - f943x_line6_employer_only) * 0.124 + f943x_line6_employer_only * 0.062))",
+        "line": "Form 943-X line 6 column 4 (column 3 x 0.124; 0.062 for the employer share only, and for a mix the properly calculated amount: each part at its rate, rounded once)",
         "authority": [
           "f943x-2024",
           "f943x-2025",
@@ -136,8 +148,8 @@
       },
       {
         "name": "f943x_line9_tax",
-        "expr": "(unsupported('Form 943-X line 9: the employer-share-only rate applies to a decrease') if f943x_employer_share_only and f943x_line9 > 0 else round_cents(f943x_line9 * (0.0145 if f943x_employer_share_only else 0.029)))",
-        "line": "Form 943-X line 9 column 4 (column 3 x 0.029; 0.0145 for the employer share only)",
+        "expr": "(unsupported('Form 943-X line 9: the employer-share-only rate applies to a decrease') if (f943x_employer_share_only and f943x_line9 > 0) or f943x_line9_employer_only > 0 else unsupported('Form 943-X line 9: give the employer-share-only part only when the line 4b or 5c box does not cover the whole line') if f943x_employer_share_only and f943x_line9_employer_only != 0 else round_cents(f943x_line9 * 0.0145) if f943x_employer_share_only else round_cents((f943x_line9 - f943x_line9_employer_only) * 0.029 + f943x_line9_employer_only * 0.0145))",
+        "line": "Form 943-X line 9 column 4 (column 3 x 0.029; 0.0145 for the employer share only, and for a mix the properly calculated amount: each part at its rate, rounded once)",
         "authority": [
           "f943x-2024",
           "f943x-2025",
@@ -341,7 +353,7 @@
   },
   {
     "id": "fed.f943x.guard.other",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -360,12 +372,12 @@
         "type": "bool",
         "default": false,
         "assumption": "Only lines 6 and 9-19 are corrected",
-        "description": "Any of: qualified sick or family leave wages and credits (lines 7, 8, 14, 15b, 23, 24b, 26, 27 and 31-36), the COBRA premium assistance credit (lines 15c, 15d and 24c), or a mix of employer-share-only and both-share corrections on one line"
+        "description": "Any of: qualified sick or family leave wages and credits (lines 7, 8, 14, 15b, 23, 24b, 26, 27 and 31-36), the COBRA premium assistance credit (lines 15c, 15d and 24c)"
       }
     },
     "condition": "f943x_other_lines",
     "provision": "Form 943-X lines 7-8, 14-15, 23-24, 26-27, 31-36",
-    "message": "Form 943-X COVID-era credit lines and mixed employer-share corrections are not figured.",
+    "message": "Form 943-X COVID-era credit lines are not figured. They correct qualified sick and family leave wages and COBRA premium assistance reported on returns before 2024; the 2024-2026 Forms 943 have no such lines, and this engine figures 2024-2026.",
     "todo": "13.28",
     "affects": [
       "f943x_line20",

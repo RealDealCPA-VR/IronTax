@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.f944x.return",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Adjusted employer's annual federal tax return (Form 944-X Part 3, lines 7-27)",
@@ -113,6 +113,24 @@
         "assumption": "Line 21 not corrected for workers without information returns",
         "description": "Form 944-X line 21 column 3 (special addition to wages for Additional Medicare Tax, section 3509): corrected wages of workers reclassified as employees for whom you didn't file the required information returns, less the amount previously reported for them; negative for a decrease"
       },
+      "f944x_line8_employer_only": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 8 corrects both shares for every employee, or the line 4b or 5c box covers the whole line",
+        "description": "Form 944-X line 8: the part of column 3 that is a decrease to social security wages of employees for whom you correct only the employer share of tax (negative), when you correct both shares for other employees on the same line; column 4 is the properly calculated amount, this part at 0.062 and the rest at 0.124"
+      },
+      "f944x_line11_employer_only": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 11 corrects both shares for every employee, or the line 4b or 5c box covers the whole line",
+        "description": "Form 944-X line 11: the part of column 3 that is a decrease to social security tips of employees for whom you correct only the employer share of tax (negative), when you correct both shares for other employees on the same line; column 4 is the properly calculated amount, this part at 0.062 and the rest at 0.124"
+      },
+      "f944x_line12_employer_only": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 12 corrects both shares for every employee, or the line 4b or 5c box covers the whole line",
+        "description": "Form 944-X line 12: the part of column 3 that is a decrease to Medicare wages and tips of employees for whom you correct only the employer share of tax (negative), when you correct both shares for other employees on the same line; column 4 is the properly calculated amount, this part at 0.0145 and the rest at 0.029"
+      },
       "f944x_employer_share_only": {
         "type": "bool",
         "default": false,
@@ -129,8 +147,8 @@
     "steps": [
       {
         "name": "f944x_line8_tax",
-        "expr": "(unsupported('Form 944-X line 8: the employer-share-only rate applies to a decrease') if f944x_employer_share_only and f944x_line8 > 0 else round_cents(f944x_line8 * (0.062 if f944x_employer_share_only else 0.124)))",
-        "line": "Form 944-X line 8 column 4 (column 3 x 0.124; 0.062 for the employer share only)",
+        "expr": "(unsupported('Form 944-X line 8: the employer-share-only rate applies to a decrease') if (f944x_employer_share_only and f944x_line8 > 0) or f944x_line8_employer_only > 0 else unsupported('Form 944-X line 8: give the employer-share-only part only when the line 4b or 5c box does not cover the whole line') if f944x_employer_share_only and f944x_line8_employer_only != 0 else round_cents(f944x_line8 * 0.062) if f944x_employer_share_only else round_cents((f944x_line8 - f944x_line8_employer_only) * 0.124 + f944x_line8_employer_only * 0.062))",
+        "line": "Form 944-X line 8 column 4 (column 3 x 0.124; 0.062 for the employer share only, and for a mix the properly calculated amount: each part at its rate, rounded once)",
         "authority": [
           "f944x-2024",
           "f944x-2025",
@@ -142,8 +160,8 @@
       },
       {
         "name": "f944x_line11_tax",
-        "expr": "(unsupported('Form 944-X line 11: the employer-share-only rate applies to a decrease') if f944x_employer_share_only and f944x_line11 > 0 else round_cents(f944x_line11 * (0.062 if f944x_employer_share_only else 0.124)))",
-        "line": "Form 944-X line 11 column 4 (column 3 x 0.124; 0.062 for the employer share only)",
+        "expr": "(unsupported('Form 944-X line 11: the employer-share-only rate applies to a decrease') if (f944x_employer_share_only and f944x_line11 > 0) or f944x_line11_employer_only > 0 else unsupported('Form 944-X line 11: give the employer-share-only part only when the line 4b or 5c box does not cover the whole line') if f944x_employer_share_only and f944x_line11_employer_only != 0 else round_cents(f944x_line11 * 0.062) if f944x_employer_share_only else round_cents((f944x_line11 - f944x_line11_employer_only) * 0.124 + f944x_line11_employer_only * 0.062))",
+        "line": "Form 944-X line 11 column 4 (column 3 x 0.124; 0.062 for the employer share only, and for a mix the properly calculated amount: each part at its rate, rounded once)",
         "authority": [
           "f944x-2024",
           "f944x-2025",
@@ -152,8 +170,8 @@
       },
       {
         "name": "f944x_line12_tax",
-        "expr": "(unsupported('Form 944-X line 12: the employer-share-only rate applies to a decrease') if f944x_employer_share_only and f944x_line12 > 0 else round_cents(f944x_line12 * (0.0145 if f944x_employer_share_only else 0.029)))",
-        "line": "Form 944-X line 12 column 4 (column 3 x 0.029; 0.0145 for the employer share only)",
+        "expr": "(unsupported('Form 944-X line 12: the employer-share-only rate applies to a decrease') if (f944x_employer_share_only and f944x_line12 > 0) or f944x_line12_employer_only > 0 else unsupported('Form 944-X line 12: give the employer-share-only part only when the line 4b or 5c box does not cover the whole line') if f944x_employer_share_only and f944x_line12_employer_only != 0 else round_cents(f944x_line12 * 0.0145) if f944x_employer_share_only else round_cents((f944x_line12 - f944x_line12_employer_only) * 0.029 + f944x_line12_employer_only * 0.0145))",
+        "line": "Form 944-X line 12 column 4 (column 3 x 0.029; 0.0145 for the employer share only, and for a mix the properly calculated amount: each part at its rate, rounded once)",
         "authority": [
           "f944x-2024",
           "f944x-2025",
@@ -358,7 +376,7 @@
   },
   {
     "id": "fed.f944x.guard.other",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -376,13 +394,13 @@
       "f944x_other_lines": {
         "type": "bool",
         "default": false,
-        "assumption": "Only lines 6-8 and 11-15 are corrected",
-        "description": "Any of: qualified sick or family leave wages and credits (lines 9, 10, 16, 17b, 25, 26b, 28-40), the COBRA premium assistance credit (lines 17c, 17d, 18, 26c), or a mix of employer-share-only and both-share corrections on one line"
+        "assumption": "Only lines 6-8, 11-15 and 18-21 are corrected",
+        "description": "Any of: qualified sick or family leave wages and credits (lines 9, 10, 16, 17b, 25, 26b, 28-40), the COBRA premium assistance credit (lines 17c, 17d, 26c)"
       }
     },
     "condition": "f944x_other_lines",
-    "provision": "Form 944-X lines 9-10, 16-21, 25-40",
-    "message": "Form 944-X COVID-era credit lines and mixed employer-share corrections are not figured.",
+    "provision": "Form 944-X lines 9-10, 16-17, 23-40",
+    "message": "Form 944-X COVID-era credit lines are not figured. They correct qualified sick and family leave wages and COBRA premium assistance reported on returns before 2024; the 2024-2026 Forms 944 have no such lines, and this engine figures 2024-2026.",
     "todo": "13.28",
     "affects": [
       "f944x_line22",

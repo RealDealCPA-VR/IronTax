@@ -5304,7 +5304,7 @@
     "effective_from": "2025-01-01",
     "effective_to": "2025-12-31",
     "source_id": "irs-i941x-2026-04",
-    "locator": "Specific Instructions, lines 7, 8, 11-16, 23 and 27",
+    "locator": "Specific Instructions (with mixed employer-share corrections), lines 7, 8, 11-16, 23 and 27",
     "verification": "verified",
     "excerpts": [
       "Multiply the amount in column 3 by 0.124 and enter that result in column 4.",
@@ -5320,7 +5320,8 @@
       "because you’re correcting only the employer share of tax on a decrease to Medicare wages and tips, use 0.0145 (1.45%) when multiplying the amount in column 3.",
       "If the employer issued the required information returns, use the section 3509 rates as follows. • For social security taxes, use the employer rate of 6.2% plus 20% of the employee rate of 6.2%, for a total rate of 7.44% of wages. • For Medicare taxes, use the employer rate of 1.45% plus 20% of the employee rate of 1.45%, for a total rate of 1.74% of wages. • For Additional Medicare Tax, 0.18% (20% of the employee rate of 0.9%) of wages subject to Additional Medicare Tax. • For federal income tax withholding, the rate is 1.5% of wages.",
       "For social security taxes, use the employer rate of 6.2% plus 40% of the employee rate of 6.2%, for a total rate of 8.68% of wages. • For Medicare taxes, use the employer rate of 1.45% plus 40% of the employee rate of 1.45%, for a total rate of 2.03% of wages. • For Additional Medicare Tax, 0.36% (40% of the employee rate of 0.9%) of wages subject to Additional Medicare Tax. • For federal income tax withholding, the rate is 3.0% of wages.",
-      "If you filed the required information returns for some employees but didn’t file them for other employees, be sure to use the applicable rates for each employee when calculating the amounts in column 4 and show your calculations on line 43."
+      "If you filed the required information returns for some employees but didn’t file them for other employees, be sure to use the applicable rates for each employee when calculating the amounts in column 4 and show your calculations on line 43.",
+      "If you’re correcting both shares of tax for some employees and only the employer share for other employees, enter the properly calculated amount in column 4."
     ],
     "notes": "The current revision of Form 941-X corrects quarters of any open year, 2025 included."
   },
@@ -5352,7 +5353,7 @@
     "effective_from": "2025-01-01",
     "effective_to": "2025-12-31",
     "source_id": "irs-i944x-2026-02",
-    "locator": "Specific Instructions, lines 8, 12, 13, 15, 22 and 27",
+    "locator": "Specific Instructions (with mixed employer-share corrections), lines 8, 12, 13, 15, 22 and 27",
     "verification": "verified",
     "excerpts": [
       "Multiply the amount in column 3 by 0.124 (12.4% tax rate) and enter the result in column 4.",
@@ -5369,7 +5370,8 @@
       "-200.00 x 0.029 -5.80",
       "If the employer issued the required information returns, use the section 3509 rates as follows. • For social security taxes, use the employer rate of 6.2% plus 20% of the employee rate of 6.2%, for a total rate of 7.44% of wages. • For Medicare taxes, use the employer rate of 1.45% plus 20% of the employee rate of 1.45%, for a total rate of 1.74% of wages. • For Additional Medicare Tax, 0.18% (20% of the employee rate of 0.9%) of wages subject to Additional Medicare Tax. • For federal income tax withholding, the rate is 1.5% of wages.",
       "For social security taxes, use the employer rate of 6.2% plus 40% of the employee rate of 6.2%, for a total rate of 8.68% of wages. • For Medicare taxes, use the employer rate of 1.45% plus 40% of the employee rate of 1.45%, for a total rate of 2.03% of wages. • For Additional Medicare Tax, 0.36% (40% of the employee rate of 0.9%) of wages subject to Additional Medicare Tax. • For federal income tax withholding, the rate is 3.0% of wages.",
-      "If you filed the required information returns for some employees but didn’t file them for other employees, be sure to use the applicable rates for each employee when calculating the amounts in column 4 and show your calculations on line 43."
+      "If you filed the required information returns for some employees but didn’t file them for other employees, be sure to use the applicable rates for each employee when calculating the amounts in column 4 and show your calculations on line 43.",
+      "If you’re correcting both shares of tax for some employees and only the employer share for other employees, enter the properly calculated amount in column 4."
     ],
     "notes": "The current revision of Form 944-X corrects any open year, 2025 included."
   },
@@ -6030,7 +6032,7 @@
     "effective_from": "2025-01-01",
     "effective_to": "2025-12-31",
     "source_id": "irs-i943x-2026-02",
-    "locator": "Specific Instructions, lines 6, 9-13, 16-20 and 25",
+    "locator": "Specific Instructions (with mixed employer-share corrections), lines 6, 9-13, 16-20 and 25",
     "verification": "verified",
     "excerpts": [
       "Multiply the amount in column 3 by 0.124 (12.4% tax",
@@ -6075,7 +6077,10 @@
       "Tax rate (2.9%) x 0.029 Column 4 (tax correction) -58.00",
       "Tax rate (0.9%) x 0.009",
       "Column 4 (tax correction) 243.00",
-      "Report “-2,700.00” as your correction in column 4."
+      "Report “-2,700.00” as your correction in column 4.",
+      "If you’re correcting both shares of tax for some employees and",
+      "only the employer share for other employees, enter the",
+      "properly calculated amount in column 4."
     ],
     "notes": "The current revision of the instructions, used for corrections of any open year, 2025 included. The PDF prints three columns whose lines pdftotext interleaves, so some sentences are quoted as consecutive fragments."
   },

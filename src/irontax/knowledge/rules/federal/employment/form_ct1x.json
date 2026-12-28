@@ -395,7 +395,7 @@
     },
     "condition": "ct1x_other_lines",
     "provision": "Form CT-1 X lines 19-20d, 24-25c, 27-38",
-    "message": "Form CT-1 X COVID-era credit lines are not figured.",
+    "message": "Form CT-1 X COVID-era credit lines are not figured. They correct qualified sick and family leave compensation and COBRA premium assistance reported on returns before 2024; the 2024-2026 Forms CT-1 have no such lines, and this engine figures 2024-2026.",
     "todo": "13.28",
     "affects": [
       "ct1x_line21",
