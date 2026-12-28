@@ -577,12 +577,12 @@
   },
   {
     "id": "i1040s8-2026",
-    "citation": "2026 Instructions for Schedule 8812 (draft)",
+    "citation": "2026 Instructions for Schedule 8812",
     "title": "Who qualifies for the child tax credit, tax year 2026",
-    "type": "form_draft",
+    "type": "form_instructions",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-i1040s8-2026-draft",
+    "source_id": "irs-i1040s8-2026",
     "locator": "What's New; Qualifying Child; Modified AGI",
     "excerpts": [
       "child is $2,200.",
@@ -592,16 +592,16 @@
       "amount on line 3 of Schedule 8812."
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19). The $2,200 and $1,700 amounts are the final amounts of Rev. Proc. 2025-32 §4.05 (record rp-2025-32-4.05); the taxpayer SSN rule is Pub. L. 119-21 §70104 (record pl-119-21-70104)."
+    "notes": "Final 2026 release (revised Dec 23, 2026), which replaced the early-release draft; every excerpt is unchanged from the draft (TODO 12.19). The $2,200 and $1,700 amounts are the final amounts of Rev. Proc. 2025-32 §4.05 (record rp-2025-32-4.05); the taxpayer SSN rule is Pub. L. 119-21 §70104 (record pl-119-21-70104)."
   },
   {
     "id": "i1040s8-2026-eiw",
-    "citation": "2026 Instructions for Schedule 8812, Earned Income Worksheet (draft)",
+    "citation": "2026 Instructions for Schedule 8812, Earned Income Worksheet",
     "title": "Earned income for the additional child tax credit (Schedule 8812 line 18a)",
-    "type": "form_draft",
+    "type": "form_instructions",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-i1040s8-2026-draft",
+    "source_id": "irs-i1040s8-2026",
     "locator": "Earned Income Worksheet, lines 1a-3",
     "excerpts": [
       "1a. Enter the amount from line 1z of Form 1040, 1040-SR, or 1040-NR",
@@ -610,7 +610,7 @@
       "3. Combine lines 1a, 1b, 2a, 2b, and 2e. If zero or less, stop."
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release (revised Dec 23, 2026), which replaced the early-release draft; every excerpt is unchanged from the draft (TODO 12.19)."
   },
   {
     "id": "i1040gi-2026-file",
@@ -1223,10 +1223,10 @@
     "id": "i1040s8-2026-amt-rrta",
     "citation": "2026 Instructions for Schedule 8812, Additional Medicare Tax and RRTA Tax Worksheet",
     "title": "Line 21 when Additional Medicare Tax was withheld or paid (2026)",
-    "type": "form_draft",
+    "type": "form_instructions",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-i1040s8-2026-draft",
+    "source_id": "irs-i1040s8-2026",
     "locator": "Additional Medicare Tax and RRTA Tax Worksheet, lines 1-7 and 16",
     "excerpts": [
       "Enter the social security tax withheld (Form(s) W-2, box 4,",
@@ -1237,7 +1237,7 @@
       "Add lines 6, 7, 11, and 15. Enter here and on line 21 of Schedule 8812"
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release (revised Dec 23, 2026), which replaced the early-release draft; every excerpt is unchanged from the draft (TODO 12.19)."
   },
   {
     "id": "f1040s2-2026-payroll",
@@ -4703,14 +4703,14 @@
   },
   {
     "id": "i1040s8-2026-clwb",
-    "citation": "2026 Instructions for Schedule 8812 (draft), Credit Limit Worksheets A and B",
+    "citation": "2026 Instructions for Schedule 8812, Credit Limit Worksheets A and B",
     "title": "Credit Limit Worksheet B: the residential clean energy credit before the refundable child tax credit (2026)",
-    "type": "form_draft",
+    "type": "form_instructions",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-i1040s8-2026-draft",
+    "source_id": "irs-i1040s8-2026",
     "locator": "Line 13, Credit Limit Worksheets A and B",
-    "url": "https://www.irs.gov/pub/irs-dft/i1040s8--dft.pdf",
+    "url": "https://www.irs.gov/pub/irs-pdf/i1040s8.pdf",
     "excerpts": [
       "c. Residential clean energy credit, Form 5695. d. District of Columbia first-time homebuyer credit, Form 8859. 2. You are not filing Form 2555. 3. Line 4 of Schedule 8812 is more than zero.",
       "Subtract line 4 from line 3. Enter here and on Schedule 8812, line 13",
@@ -4721,7 +4721,7 @@
       "Enter this amount on line 4 of Credit Limit Worksheet A."
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release (revised Dec 23, 2026), which replaced the early-release draft; every excerpt is unchanged from the draft (TODO 12.19)."
   },
   {
     "id": "f8396-2026",

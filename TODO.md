@@ -341,6 +341,13 @@ Global acceptance rules (apply to every task):
   Instructions for Form 2210 and the Penalty Worksheet rates when published (the 2026 Form 2210 is a draft; the posted
   draft instructions are still the 2025 edition); replace the 2026 Form 990-T, Schedule A (Form 990-T) and Form 990
   and 990-T instruction drafts (13.12) and settle the 2026 corporate charitable limit on Form 990-T
+  Part 1 done 2026-12-28: the final 2026 Instructions for Schedule 8812 (revised Dec 23, 2026) are posted at
+  irs-pdf/i1040s8.pdf (snapshot irs-i1040s8-2026). Records i1040s8-2026, -eiw, -amt-rrta and -clwb now cite it as
+  form_instructions; all 22 excerpts are unchanged from the draft (the final differs only in layout and a What's New
+  note on Schedule 3-A), and bench case ctc-filer-without-ssn-abstains-2026 now quotes the final. Checked the same
+  day: the Form 1040 instructions, Schedule A and its instructions, Pub. 936, Pub. 526, the Instructions for Form
+  2210 and the Form 990-T, Schedule A (Form 990-T) and Form 990 instructions at the final URLs are still the 2025
+  editions, and Schedule 3-A has no final URL yet.
 - [x] 12.20 Form 1062 (2026): section 1062 installment of the tax on a sale of qualified farmland property to a
   qualified farmer (Form 1040 line 24b, Schedule 3 line 13e) — a guard flags it
   (computed: fed.ind.form_1062 lines 1-15; line 24b, line 24c and Schedule 3 line 13e in fed.ind.payments; abstains
@@ -1633,6 +1640,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (final 2026 Schedule 8812 instructions, 12.19 part 1):** the four 8812 records leave the draft.
+  Gate: 1,847 tests pass; bench 510/510 (99 source-proven, 411 hand-worked); 190 rules, 1,003 authorities, 568 snapshots.
 - **2026-12-28 (Schedule K cancellation of debt, 13.19 part 17):** a partnership's COD to each partner's K-1.
   Gate: 1,847 tests pass; bench 510/510 (99 source-proven, 411 hand-worked); 190 rules, 1,003 authorities, 567 snapshots.
 - **2026-12-28 (K-1 cancellation of debt, 13.16 part 30):** box 11 code E to Schedule 1 line 8c.

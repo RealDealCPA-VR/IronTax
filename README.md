@@ -35,7 +35,7 @@ can't do something, it says so. It does not guess.
 | California Tax Table values reproduced exactly | **6,006 / 6,006** (1,001 rows × 3 columns × 2024, 2025) |
 | Benchmark cases (expected values from outside the engine) | **510 / 510**, false certification **0.0** |
 | Authority excerpts verified against stored sources | **1,003 / 1,003**, 0 unverified |
-| Official source snapshots, hash-checked | **567** |
+| Official source snapshots, hash-checked | **568** |
 | Tests | **1,847** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 

@@ -6892,5 +6892,17 @@
   "text_sha256": "f4b7c90e02402afd060565886d60341d8eef90a98129d6b611168b2d5eefbed9",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "IRS"
+ },
+ {
+  "id": "irs-i1040s8-2026",
+  "title": "2026 Instructions for Schedule 8812 (Form 1040)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i1040s8.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "8be36c33bc2a1607e5cbf6665d41e6cba1e83927b4c903490c31725166009105",
+  "original_bytes": 257522,
+  "file": "irs-i1040s8-2026.txt",
+  "text_sha256": "f43b70f3b9dd596c8a1aa43210611deda6a469eb33b3aa10d6ada5a47fb8b9fa",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
  }
 ]

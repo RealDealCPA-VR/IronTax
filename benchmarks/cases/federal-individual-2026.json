@@ -509,7 +509,7 @@
       },
       "evidence": {
         "kind": "source",
-        "source_id": "irs-i1040s8-2026-draft",
+        "source_id": "irs-i1040s8-2026",
         "quote": "You must have a valid SSN to claim the CTC or ACTC."
       },
       "notes": "The CTC and ACTC are not allowed; whether the child then counts for the credit for other dependents is not modeled, so the engine abstains."
