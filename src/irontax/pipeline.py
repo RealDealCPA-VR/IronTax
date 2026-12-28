@@ -834,6 +834,7 @@ def _prepare_form_4797(case: dict, year: int, kb: KnowledgeBase, facts: dict, co
                 a = row["section_453a"]
                 v = Evaluation(kb.registry, year, {"s453a_gain_ordinary": Fact.of(a["gain_ordinary"]),
                                                    "s453a_gain_capital": Fact.of(a["gain_capital"]),
+                                                   "s453a_gain_unrecaptured_1250": Fact.of(a["gain_unrecaptured_1250"]),
                                                    "s453a_applicable_pct": Fact.of(a["applicable_pct"])}
                                ).run(["s453a_deferred_tax", "s453a_interest"], guards=False).values
                 a["deferred_tax"], a["interest"] = v["s453a_deferred_tax"], v["s453a_interest"]

@@ -57,6 +57,23 @@ def test_next_year_carries_the_percentage():
     assert carried[0]["section_453a_percentage"] == Decimal("0.500000") and carried[0]["prior_payments"] == 1000000
 
 
+def test_unrecaptured_section_1250_gain_still_deferred_is_priced_at_25_percent(kb):
+    # A building sold for 8,000,000 (basis 4,000,000 after 1,000,000 of straight-line depreciation): line 19 0.5. The
+    # 1,000,000 payment reports 500,000, all unrecaptured section 1250 gain (reported first), so 500,000 of it is still
+    # deferred. IRC 453A(c)(3) takes the section 1(h) rates: 500,000 x 25% + 3,000,000 x 20% = 725,000 deferred tax;
+    # applicable percentage (7,000,000 - 5,000,000) / 7,000,000 = 0.285714; x 7% = 14,499.99.
+    s = sale(description="Building", property_type="1250", macrs_real_property=True, net_investment_income=True,
+             selling_price=8000000, cost=5000000, depreciation=1000000, payments=1000000, section_453a_interest=True)
+    a = form6252.prepare([s], 2025)["rows"][0]["section_453a"]
+    assert (a["gain_unrecaptured_1250"], a["gain_capital"]) == (500000, 3000000)
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 50000}, "installment_sales": [s]}, kb)
+    assert Decimal(str(wp.facts["provided"]["other_taxes"]["value"])) == Decimal("14499.99")
+    # Once the 1,000,000 of unrecaptured gain has been reported, the deferred gain is all at 20%.
+    later = form6252.prepare([{**s, "date_sold": "2024-03-01", "prior_payments": 2000000,
+                               "section_453a_percentage": 0.285714}], 2025)["rows"][0]["section_453a"]
+    assert (later["gain_unrecaptured_1250"], later["gain_capital"]) == (0, 2500000)
+
+
 def test_short_term_gain_is_priced_at_the_ordinary_rate():
     r = form6252.prepare([sale(date_acquired="2025-01-02", date_sold="2025-06-01", **BIG)], 2025)
     assert r["rows"][0]["section_453a"]["gain_ordinary"] == 8000000
@@ -67,7 +84,6 @@ def test_short_term_gain_is_priced_at_the_ordinary_rate():
     ({"section_453a_interest": True}, "not more than \\$5 million"),
     ({**BIG, "section_453a_exception": "farm"}, "don't apply"),
     ({**BIG, "section_453a_exception": "barn"}, "farm or personal_use"),
-    ({**BIG, "property_type": "1250", "net_investment_income": True, "macrs_real_property": True}, "section 1250"),
     ({"selling_price": 100000, "cost": 10000, "payments": 10000, "pledged": True}, "over \\$150,000"),
     ({"pledged": True}, "pledge_proceeds"),
     ({"pledged": True, "pledge_proceeds": 1, "payments_before_pledge": 60000}, "payments_before_pledge"),

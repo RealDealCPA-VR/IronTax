@@ -67,7 +67,8 @@ party, section 1250 property, a home exclusion, the pledge rule or section 453A 
 already counted are left out of payments (they are on line 23). Interest on deferred tax (section 453A, Pub. 537):
 the applicable percentage is (aggregate - $5 million) / aggregate for the obligations arising this year from sales
 over $150,000, and the unrecognized gain at the close of the year (contract price less payments to date, times
-line 19) is priced by rule fed.ind.section_453a_interest; section 1250 property is refused. Part III (a second disposition by a
+line 19) is priced by rule fed.ind.section_453a_interest; for section 1250 property the unrecaptured section 1250 gain
+not yet reported is priced at 25% (IRC 453A(c)(3) with 1(h)(1)(E)), the rest at 20%. Part III (a second disposition by a
 related party): line 32 is the smaller of the amount realized or the year-of-sale contract price, line 33 lines 22
 plus 23, line 34 the excess, line 35 line 34 times line 19; line 36 is zero (the recapture was income in the year of
 sale) and line 37 goes where line 26 goes. Next year line 34 is a payment of a prior year (line 23).
@@ -167,9 +168,6 @@ def prepare(sales: list[dict], year: int) -> dict:
                     raise ValueError(f"{what}: the selling price is over $150,000, so give {key} true or false")
             if s["section_453a_interest"] and exception:
                 raise ValueError(f"{what}: the interest rules don't apply to {exception.replace('_', '-')} property")
-            if s["section_453a_interest"] and kind == "1250":
-                raise ValueError(f"{what}: section 453A interest on section 1250 property (the 25% rate on unrecaptured "
-                                 "gain) is not supported (TODO 13.30)")
         elif s.get("pledged") or s.get("section_453a_interest"):
             raise ValueError(f"{what}: the pledge rule and the interest on deferred tax apply only to a selling price "
                              "over $150,000")
@@ -263,8 +261,13 @@ def prepare(sales: list[dict], year: int) -> dict:
         if price > PLEDGE_AND_453A_PRICE and s.get("section_453a_interest"):
             unpaid = max(ZERO, line[18] - line[22] - line[23] - line.get(34, ZERO))
             gain = unpaid * line[19]
+            deferred_1250 = ZERO
+            if kind == "1250" and term != "short":   # IRC 453A(c)(3) and 1(h)(1)(E): unrecaptured gain still deferred
+                reported = max(ZERO, line[23] * line[19]) + line[26] + line.get(37, ZERO)   # reported first
+                deferred_1250 = min(gain, max(ZERO, min(dep, total_gain) - recapture - reported))
             row["section_453a"] = {"gain_ordinary": gain if term == "short" else ZERO,
-                                   "gain_capital": ZERO if term == "short" else gain,
+                                   "gain_capital": ZERO if term == "short" else gain - deferred_1250,
+                                   "gain_unrecaptured_1250": deferred_1250,
                                    "applicable_pct": None if sold.year == year else
                                    _pct(s.get("section_453a_percentage"), f"{what} section_453a_percentage")}
         if sold.year == year:

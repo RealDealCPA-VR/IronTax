@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.section_453a_interest",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Interest on the deferred tax of an installment obligation (section 453A), Schedule 2",
@@ -28,6 +28,17 @@
     ],
     "notes": "irontax.form6252 runs this rule once per installment obligation that owes the interest; the total goes to other_taxes. For 2026 the method is IRC 453A(c) (Publication 537 for 2026 is not stored) and the December 2026 underpayment rate is Rev. Rul. 2026-15.",
     "params": {
+      "max_unrecaptured_1250_rate": {
+        "authority": [
+          "irc-1-h-rate-groups",
+          "irc-453a-c"
+        ],
+        "by_year": {
+          "2024": 0.25,
+          "2025": 0.25,
+          "2026": 0.25
+        }
+      },
       "max_ordinary_rate": {
         "authority": [
           "rp-2023-34-3.01-t1",
@@ -74,6 +85,12 @@
         "type": "money",
         "description": "Gain not recognized at the close of the year taxed at the maximum long-term capital gain rate"
       },
+      "s453a_gain_unrecaptured_1250": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No unrecaptured section 1250 gain is deferred",
+        "description": "Gain not recognized at the close of the year that will be unrecaptured section 1250 gain when recognized (taxed at most at 25% under section 1(h)(1)(E))"
+      },
       "s453a_applicable_pct": {
         "type": "number",
         "description": "Applicable percentage from the year of sale: the aggregate face amount over $5 million divided by the aggregate face amount"
@@ -82,12 +99,13 @@
     "steps": [
       {
         "name": "s453a_deferred_tax",
-        "expr": "round_cents(s453a_gain_ordinary * max_ordinary_rate + s453a_gain_capital * max_capital_gain_rate)",
-        "line": "Step 1: the deferred tax liability (the unrecognized gain times the maximum rate)",
+        "expr": "round_cents(s453a_gain_ordinary * max_ordinary_rate + s453a_gain_capital * max_capital_gain_rate + s453a_gain_unrecaptured_1250 * max_unrecaptured_1250_rate)",
+        "line": "Step 1: the deferred tax liability (the unrecognized gain times the maximum rate; for gain that will be long-term capital gain, the section 1(h) rate: 25% for unrecaptured section 1250 gain, 20% for the rest)",
         "authority": [
           "p537-2024-453a",
           "p537-2025-453a",
-          "irc-453a-c"
+          "irc-453a-c",
+          "irc-1-h-rate-groups"
         ]
       },
       {

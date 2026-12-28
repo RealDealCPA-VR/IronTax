@@ -890,6 +890,11 @@ Global acceptance rules (apply to every task):
   received. Refused with section 1245 depreciation, a section 121 exclusion or a holding of 1 year or less. Still open
   here: section 453A interest on section 1250 property, section 197(f)(1), Form 6252 contingent payments, and Form
   8824 installment notes and a property used partly as a home.
+  Part 6 done 2026-12-28: section 453A interest on section 1250 property: the unrecaptured section 1250 gain still
+  deferred (the unrecaptured gain less what has been reported, which is reported first) is priced at 25% and the
+  rest at 20% (IRC 453A(c)(3), with the section 1(h) rates for gain that will be long-term capital gain;
+  fed.ind.section_453a_interest 1.2.0). Still open: section 197(f)(1), Form 6252 contingent payments, and Form 8824
+  installment notes and a property used partly as a home.
 
 ## Phase 14 — State and local
 
@@ -1241,6 +1246,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Section 453A on section 1250 property, 13.30 part 6):** the 25% rate on deferred unrecaptured gain.
+  Gate: 1,606 tests pass; bench 460/460 (93 source-proven, 367 hand-worked); 171 rules, 891 authorities, 532 snapshots.
 - **2026-12-28 (Form 990-T Schedule D Tax Worksheet, 13.24 part 5):** a trust's worksheet for 2024 and 2025.
   Gate: 1,606 tests pass; bench 460/460 (93 source-proven, 367 hand-worked); 171 rules, 891 authorities, 532 snapshots.
 - **2026-12-28 (Form 1041 Schedule D Tax Worksheet, 13.18 part 1):** from the stored 2024 and 2025 instructions.
