@@ -327,3 +327,21 @@ def test_box_20_codes_a_and_b_go_to_form_4952_lines_4a_and_5(kb):
             "partnership_k1s": [k1(beginning_basis=50000, box1=20000, box13h=6000, box20a=3500, box20b=500)]}
     v = values(resolve(case, kb))
     assert (v["form_4952_line8"], v["form_4952_line7"]) == (4000, 2000)
+
+
+def test_box_21_foreign_taxes_reduce_basis_and_the_credit_comes_from_k3():
+    # Worksheet line 15d: 300 allowed (basis 10,000 + 5,000); ending basis 14,700. Nothing goes to Form 1116.
+    r = schedule_k1.prepare([k1(box1=5000, box21=300, foreign_taxes_from_k3_given=True)], 2025)
+    w = r["rows"][0]["worksheet"]
+    assert (w["foreign_taxes_allowed"], w["line18"]) == (300, 14700)
+    assert r["facts"].get("ftc_passive_taxes", 0) == 0
+    with pytest.raises(ValueError, match="foreign_taxes_from_k3_given must be given"):
+        schedule_k1.prepare([k1(box1=5000, box21=300)], 2025)
+    with pytest.raises(ValueError, match="credited from Schedule K-3"):
+        schedule_k1.prepare([k1(box1=5000, box21=300, foreign_taxes_from_k3_given=False)], 2025)
+    # Basis 1,000 against a 2,000 loss and 500 of foreign taxes: the limit reduces them, refused by name.
+    with pytest.raises(ValueError, match="basis limit reduces"):
+        schedule_k1.prepare([k1(beginning_basis=1000, box1=-2000, box21=500, foreign_taxes_from_k3_given=True)], 2025)
+    with pytest.raises(ValueError, match="basis limit reduces"):
+        schedule_k1.prepare([k1(box1=5000, prior_suspended={"foreign_taxes": 100}, foreign_taxes_from_k3_given=True)],
+                            2025)

@@ -648,7 +648,13 @@ Global acceptance rules (apply to every task):
   and expenses) to Form 4952 lines 4a and 5, as the K-1 instructions say (fed.ind.form_4952 1.1.0 adds them to the
   stated lines, which leave them out; line 4a is still asked). They do not change basis. Still open: partnership
   11, 12, 13 codes I-ZZ, 15-17, 20 other than A, B and Z; S corporation 10, 11, 12 codes I-ZZ, 13-15, 16E-F, 17 other
-  than A, B and V.)
+  than A, B and V.
+  Part 26 done 2026-12-28: foreign taxes paid or accrued, partnership box 21 (worksheet line 15d) and S corporation
+  box 16 code F (Form 7203 line 46), reduce basis and are limited to it (suspended as foreign_taxes). The K-1
+  instructions say not to use them for Form 1116 (Schedule K-3 gives the credit), so the return asks
+  foreign_taxes_from_k3_given and refuses false by name; foreign taxes the basis limit reduces or that carry from an
+  earlier year are refused by name. Still open: partnership 11, 12, 13 codes I-ZZ, 15-17, 20 other than A, B and Z;
+  S corporation 10, 11, 12 codes I-ZZ, 13-15, 16E, 17 other than A, B and V; figuring Form 1116 from Schedule K-3.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -1588,6 +1594,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (K-1 foreign taxes, 13.16 part 26):** box 21 / box 16 code F through the basis limit; credit from K-3.
+  Gate: 1,828 tests pass; bench 502/502 (99 source-proven, 403 hand-worked); 189 rules, 1,000 authorities, 564 snapshots.
 - **2026-12-28 (Schedule K investment income, 13.19 part 13):** entity investment income and expenses to each owner.
   Gate: 1,826 tests pass; bench 501/501 (99 source-proven, 402 hand-worked); 189 rules, 1,000 authorities, 564 snapshots.
 - **2026-12-28 (K-1 investment income and expenses, 13.16 part 25):** box 20 / box 17 codes A and B to Form 4952.

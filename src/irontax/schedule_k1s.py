@@ -18,6 +18,9 @@ A case's ``s_corporation_k1s`` is a list, one entry per K-1:
     box17a, box17b           box 17 codes A and B, investment income and expenses: Form 4952 lines 4a and 5
     box16a ... box16d        box 16 codes A (tax-exempt interest), B (other tax-exempt income), C (nondeductible
                              expenses) and D (distributions)
+    box16f                   box 16 code F, foreign taxes paid or accrued: Form 7203 line 46 (suspended as
+                             foreign_taxes); the credit comes from Schedule K-3 (asked: foreign_taxes_from_k3_given,
+                             as for partnership box 21)
     loan                     a loan from the shareholder to the corporation (Form 7203 Part II, one column), or
                              a list of them: balance_begin (line 16), debt_basis_begin (line 21), advances (line
                              17), repayment (line 19), formal_note (true: a written note; false: an open
@@ -67,7 +70,7 @@ is refused by name.
 
 Not computed and refused by name: the Regulations section 1.1367-1(g) election, a basis limit that reduces
 contributions under more than one box 12 code, and boxes 10, 11, 12 (other than codes A-H), 13-15, 17 (other than codes
-A, B and V) and 16 codes E and F.
+A, B and V) and 16 code E.
 """
 from __future__ import annotations
 
@@ -78,9 +81,10 @@ from .schedule_k1 import MONEY as K1065_MONEY, _cents, _d, _flag, new_totals, pa
 TODO = "TODO 13.16"
 MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8a", "box8b", "box8c", "box9",
          "box12a", "box12b", "box12c", "box12d", "box12e", "box12f", "box12g", "box12h", "box17a", "box17b",
-         "box16a", "box16b", "box16c", "box16d", "beginning_stock_basis", "contributions", "wages_from_corporation")
+         "box16a", "box16b", "box16c", "box16d", "box16f", "beginning_stock_basis", "contributions",
+         "wages_from_corporation")
 BOOLS = ("material_participation", "trading_business", "active_participation", "all_at_risk", "officer_services",
-         "qualified_farmer", "property_basis_equals_amount",
+         "qualified_farmer", "property_basis_equals_amount", "foreign_taxes_from_k3_given",
          "stock_held_over_one_year", "note_held_over_one_year", "section_1367_1g_election")
 OTHER = ("corporation", "loan", "prior_suspended", "prior_passive", "qbi", "at_risk", "prior_at_risk")
 AT_RISK = ("adjusted_basis_begin", "increases", "decreases", "part_iii")
@@ -91,12 +95,13 @@ BOXES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3
 # Schedule K-1 (Form 1120-S) box -> the Schedule K-1 (Form 1065) box with the same line on the return.
 AS_1065 = {"box1": "box1", "box2": "box2", "box3": "box3", "box4": "box5", "box5a": "box6a", "box5b": "box6b",
            "box6": "box7", "box7": "box8", "box8a": "box9a", "box8b": "box9b", "box8c": "box9c", "box9": "box10",
-           "box16a": "box18a", "box17a": "box20a", "box17b": "box20b",
+           "box16a": "box18a", "box16f": "box21", "box17a": "box20a", "box17b": "box20b",
            **{f"box12{c}": f"box13{c}" for c in "abcdefgh"}}
 # Form 7203 line 42, charitable contributions: one class per box 12 code (named as for partnership box 13).
 CONTRIBUTIONS = {f"contributions_{c}": f"box12{c}" for c in "abcdefg"}
 # Form 7203 line 43, investment interest expense (box 12 code H).
-DEDUCTIONS = {**CONTRIBUTIONS, "investment_interest": "box12h"}
+# Form 7203 line 46, foreign taxes paid or accrued (box 16 code F).
+DEDUCTIONS = {**CONTRIBUTIONS, "investment_interest": "box12h", "foreign_taxes": "box16f"}
 
 
 def _pro_rata(wanted: dict, limit: Decimal) -> dict:
@@ -262,6 +267,7 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
                        "d": sum((col_d[c] for c in CONTRIBUTIONS), Decimal(0))},
             "line43": {"a": col_a["investment_interest"], "c": col_c["investment_interest"],
                        "d": col_d["investment_interest"]},
+            "line46": {"a": col_a["foreign_taxes"], "c": col_c["foreign_taxes"], "d": col_d["foreign_taxes"]},
             "allowed": {c: col_c[c] + col_d[c] for c in wanted}, "wanted": wanted}
 
 

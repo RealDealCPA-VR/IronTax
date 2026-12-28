@@ -27,12 +27,19 @@ asks line 4a). With amounts not at risk it is refused by name (Form 6198 line 4)
 box20b), investment income and investment expenses, go to Form 4952 lines 4a and 5 as the Partner's Instructions say
 (f4952_k1_line4a, f4952_k1_line5); they do not change basis.
 
+Box 21 (box21), foreign taxes paid or accrued, reduces basis and is limited to it (worksheet line 15d, suspended as
+foreign_taxes). The credit is figured from Schedule K-3, not from box 21 (Partner's Instructions, box 21), so
+when box 21 is allowed the return asks foreign_taxes_from_k3_given: the K-3 amounts are in the Form 1116 lines (or
+the credit taken without Form 1116, or the deduction) given for the return; false is refused by name. Refused by
+name: foreign taxes the basis limit reduces or that were suspended in earlier years (how the K-3 amounts by
+category are reduced or carried is not figured), and with amounts not at risk (Form 6198).
+
 A foreign partnership's Schedule K-1 (Form 8865) is given the same way with "form": "8865": the Instructions for
 Form 8865 place its boxes and codes as on Schedule K-1 (Form 1065) (international items on Schedules K-2 and K-3
 are not figured).
 
 A K-1 is a dict. Money keys (default 0): box1, box2, box3, box4a, box4b, box5, box6a, box6b, box7, box8, box9a,
-box9b, box9c, box10, box14a, box18a, box18b, box18c (as a positive amount), box19a, contributions,
+box9b, box9c, box10, box14a, box18a, box18b, box18c (as a positive amount), box19a, box21, contributions,
 liabilities_begin, liabilities_end. beginning_basis is required. prior_suspended may give the losses suspended by
 basis in earlier years (positive amounts) under ordinary, rental_real_estate, other_rental, short_term, long_term,
 section_1231 and nondeductible. qbi (box 20 code Z) may give amount, w2_wages, ubia and sstb.
@@ -70,11 +77,11 @@ from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
          "box9c", "box10", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box14a",
-         "box18a", "box18b", "box18c", "box19a", "box20a", "box20b", "contributions", "liabilities_begin",
+         "box18a", "box18b", "box18c", "box19a", "box20a", "box20b", "box21", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
          "active_participation", "interest_held_over_one_year", "unrealized_receivables_or_inventory",
-         "qualified_farmer", "property_basis_equals_amount")
+         "qualified_farmer", "property_basis_equals_amount", "foreign_taxes_from_k3_given")
 OTHER = ("partnership", "form", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive")
 # Worksheet Part II line 15 loss classes this module carries, with the box that feeds each.
 CLASSES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3", "short_term": "box8",
@@ -86,7 +93,8 @@ CHARITY = {"box13a": "charity_cash_50pct_org", "box13b": "charity_other_non_50pc
            "box13e": "charity_cg_property_50pct_org_fmv", "box13f": "charity_cg_property_non_50pct_org"}
 # Worksheet line 15k: investment interest expense (box 13 code H), to Form 4952 line 1.
 INVESTMENT_INTEREST = {"investment_interest": "box13h"}
-DEDUCTIONS = {**CONTRIBUTIONS, **INVESTMENT_INTEREST}
+# Worksheet line 15d: foreign taxes paid or accrued (box 21), which reduce basis and are limited to it.
+DEDUCTIONS = {**CONTRIBUTIONS, **INVESTMENT_INTEREST, "foreign_taxes": "box21"}
 QBI_KEYS = ("amount", "w2_wages", "ubia", "sstb")
 TODO = "TODO 13.16"
 
@@ -157,6 +165,7 @@ def basis(k1: dict, what: str = "K-1") -> dict:
             "line12d": line12d, "line14": line14, "line15c": col_c, "line15d": allowed, "line16": line16,
             "line18": line14 - line16,
             "line15j": sum((allowed[c] for c in CONTRIBUTIONS), Decimal(0)), "line15k": allowed["investment_interest"],
+            "foreign_taxes_allowed": allowed["foreign_taxes"],
             "suspended": {**{c: col_c[c] - allowed[c] for c in (*CLASSES, *DEDUCTIONS)},
                           "nondeductible": line12c - line12d}}
 
@@ -355,6 +364,17 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
         f[name] += allowed[c]
     f["f4952_line1"] += allowed.get("investment_interest", Decimal(0))
     f["f4952_k1_line4a"] += a["box20a"]
+    # Foreign taxes (partnership box 21, S corporation box 16 code F): the credit comes from Schedule K-3.
+    ft = col_c.get("foreign_taxes", Decimal(0))
+    if ft:
+        if ft != a["box21"] or allowed["foreign_taxes"] < ft:
+            raise ValueError(f"{what}: foreign taxes the basis limit reduces or carries from an earlier year (partnership "
+                             f"box 21, S corporation box 16 code F) are not supported: how the Schedule K-3 amounts by "
+                             f"category are reduced is not figured ({TODO})")
+        if not _flag(k1, "foreign_taxes_from_k3_given", what):
+            raise ValueError(f"{what}: foreign taxes (partnership box 21, S corporation box 16 code F) are credited from "
+                             f"Schedule K-3, not from the K-1: give the K-3 amounts on the return's Form 1116 lines "
+                             f"(ftc_passive_taxes, ftc_general_taxes) or the credit taken without Form 1116 ({TODO})")
     f["f4952_k1_line5"] += a["box20b"]
     # Form 8960: Schedule 1 line 5 is line 4a; nonpassive, non-trading business income comes out on line 4b,
     # and a nonpassive section 1231 amount comes out of line 5a on line 5b. The passive amounts Form 8582 allows
