@@ -1,0 +1,35 @@
+{
+  "return": "CT1X",
+  "issues": [
+    {
+      "id": "fed.ct1x.return",
+      "title": "Adjusted employer's annual railroad retirement tax return or claim for refund (Form CT-1 X)",
+      "trigger": "true",
+      "targets": [
+        "ct1x_line6_tax",
+        "ct1x_line7_tax",
+        "ct1x_line8_tax",
+        "ct1x_line9_tax",
+        "ct1x_line10_tax",
+        "ct1x_line11_tax",
+        "ct1x_line12_tax",
+        "ct1x_line13_tax",
+        "ct1x_line14_tax",
+        "ct1x_line15_tax",
+        "ct1x_line16_tax",
+        "ct1x_line17_tax",
+        "ct1x_line21",
+        "ct1x_line26",
+        "ct1x_amount_owed",
+        "ct1x_credit"
+      ],
+      "keywords": [
+        "CT-1 X",
+        "ct1x",
+        "railroad correction",
+        "RRTA correction"
+      ]
+    }
+  ],
+  "conflicts": []
+}

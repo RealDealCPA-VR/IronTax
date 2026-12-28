@@ -872,6 +872,41 @@
         ],
         "derivation": "Instructions for Form 943-X, examples for lines 6 and 9: social security wages and Medicare wages each decreased by $2,000 (column 3 -2,000.00): line 6 column 4 -2,000 x 0.124 = -248.00 and line 9 column 4 -2,000 x 0.029 = -58.00. Line 20 combines column 4 of lines 6-19 and line 25 lines 20-24c: -306.00, a credit (overreported tax) of $306."
       }
+    },
+    {
+      "id": "form-ct1x-compensation-counted-twice-2024",
+      "category": "edge",
+      "tax_year": 2024,
+      "return": "CT1X",
+      "facts": {
+        "ct1x_line6": -2000,
+        "ct1x_line7": -2000,
+        "ct1x_line8": -2000,
+        "ct1x_line12": -2000
+      },
+      "expect": {
+        "values": {
+          "ct1x_line6_tax": -124,
+          "ct1x_line7_tax": -29,
+          "ct1x_line8_tax": -262,
+          "ct1x_line12_tax": -98,
+          "ct1x_line26": -513,
+          "ct1x_credit": 513
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-ict1x-2025-04",
+        "quote": [
+          "You reported $9,000 as Tier 1 Employer",
+          "compensation in computing the tax on line 1 of your 2024",
+          "Tax rate (13.1%) x 0.131",
+          "Column 4 (tax correction) -262.00",
+          "Tax rate (4.9%) x 0.049",
+          "Column 4 (tax correction) -98.00"
+        ],
+        "derivation": "Instructions for Form CT-1 X, examples for lines 6, 7, 8 and 12: $2,000 of compensation counted twice on the 2024 Form CT-1 (column 3 -2,000.00 on each line). Line 6: -2,000 x 0.062 = -124.00; line 7: -2,000 x 0.0145 = -29.00; line 8 at the 2024 Form CT-1 line 3 rate: -2,000 x 0.131 = -262.00; line 12 at the line 7 rate: -2,000 x 0.049 = -98.00. Line 21 combines column 4 of lines 6-20c and line 26 lines 21-25c: -513.00, a credit of $513."
+      }
     }
   ]
 }

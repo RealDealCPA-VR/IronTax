@@ -885,6 +885,13 @@ Global acceptance rules (apply to every task):
   nonadministrative Additional Medicare Tax correction is refused by name, and a Form 943 return with corrections
   now points to Form 943-X. Still open: the COVID-era Forms 941-X, 943-X and 944-X lines, mixed corrections, Form
   CT-1 X and Form 940 for AS, GU and MP.
+  Part 6 done 2026-12-28: Form CT-1 X ("return": "CT1X", rule fed.ct1x.return) from the April 2025 revision used
+  for every open year: lines 6-17 at 0.062, 0.0145 and 0.009, lines 8 and 12 at the Tier 2 rates on Form CT-1 for
+  the year corrected (13.1% and 4.9%), line 18 copied, line 21 and line 26 with the amount owed or the credit. The
+  instructions' 2024 compensation-counted-twice examples are a source-proven benchmark case. The COVID-era lines are
+  reported by guard fed.ct1x.guard.other; a prior-year nonadministrative Additional Medicare Tax correction (lines
+  11 and 17) is refused by name. Still open: the COVID-era Forms 941-X, 943-X, 944-X and CT-1 X lines, mixed
+  corrections, and Form 940 for AS, GU and MP.
 - [ ] 13.29 What 13.26 leaves stated or refuses by name: Form 720 IRS No. 79 (other fuels), Nos. 51 and 117 (credit
   recaptures at the rate used for the credit), No. 142 (designated drugs) and No. 150 (stock repurchases, Form 7208);
   Schedule A (the semimonthly liability record), Schedule C claims and Schedule T (two-party exchange gallons); Form
@@ -1298,6 +1305,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Form CT-1 X, 13.28 part 6):** corrections of a year's railroad retirement taxes.
+  Gate: 1,650 tests pass; bench 464/464 (96 source-proven, 368 hand-worked); 177 rules, 940 authorities, 540 snapshots.
 - **2026-12-28 (Form 943-X, 13.28 part 5):** corrections of a year's Form 943 for agricultural employers.
   Gate: 1,647 tests pass; bench 463/463 (95 source-proven, 368 hand-worked); 175 rules, 934 authorities, 538 snapshots.
 - **2026-12-28 (Form 720 Schedule C claims, 13.29 part 4):** lines 1-10 at the printed rates with the minimum claims.

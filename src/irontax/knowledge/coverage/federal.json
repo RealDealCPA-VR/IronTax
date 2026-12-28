@@ -353,7 +353,7 @@
     },
     {
       "tax_type": "Employment taxes",
-      "returns": "Schedule SE, Form 8959, Forms 941, 941-X, 940, 943, 944, 944-X, 945, CT-1, Schedule H, W-2/W-3",
+      "returns": "Schedule SE, Form 8959, Forms 941, 941-X, 940, 943, 943-X, 944, 944-X, 945, CT-1, CT-1 X, Schedule H, W-2/W-3",
       "computed": [
         {
           "form": "Self-employment tax (Schedule SE Part I)",
@@ -426,6 +426,12 @@
           ]
         },
         {
+          "form": "Form CT-1 X Part 3 (lines 6-18, 21 and 26): corrections of a year's railroad retirement compensation and tax, with the Tier 2 rates for the year corrected",
+          "rules": [
+            "fed.ct1x.return"
+          ]
+        },
+        {
           "form": "Form 945 (lines 1-7m): nonpayroll withholding and backup withholding, the balance due or overpayment and the monthly liability summary",
           "rules": [
             "fed.f945.return"
@@ -463,11 +469,12 @@
           ]
         },
         {
-          "form": "Forms 941-X, 943-X and 944-X COVID-era credit lines and mixed employer-share corrections",
+          "form": "Forms 941-X, 943-X, 944-X and CT-1 X COVID-era credit lines and mixed employer-share corrections",
           "guards": [
             "fed.f941x.guard.other",
             "fed.f943x.guard.other",
-            "fed.f944x.guard.other"
+            "fed.f944x.guard.other",
+            "fed.ct1x.guard.other"
           ]
         },
         {
@@ -485,7 +492,7 @@
       ],
       "out_of_scope": [
         {
-          "form": "Form 941-X lines 9-10, 17-18 and 24-40, Form 944-X lines 9-10, 16-17 and 23-40, Form 943-X lines 7-8, 14-15, 23-24, 26-27 and 31-36, Form CT-1 X, Form 940 for employers in American Samoa, Guam and the CNMI",
+          "form": "Form 941-X lines 9-10, 17-18 and 24-40, Form 944-X lines 9-10, 16-17 and 23-40, Form 943-X lines 7-8, 14-15, 23-24, 26-27 and 31-36, Form CT-1 X lines 19-20d, 24-25c and 27-38, Form 940 for employers in American Samoa, Guam and the CNMI",
           "todo": "13.28"
         }
       ]

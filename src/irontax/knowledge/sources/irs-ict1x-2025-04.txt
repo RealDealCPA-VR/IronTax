@@ -1,0 +1,1642 @@
+Instructions for Form CT-1 X
+
+(Rev. April 2025)
+
+Adjusted Employer's Annual Railroad Retirement Tax Return or Claim for Refund
+
+Section references are to the Internal Revenue Code             employee retention credit and qualified health plan
+unless otherwise noted.                                         expenses allocable to that compensation on a Form CT-1
+                                                                filed for 2020 and 2021. The period of limitations for
+Future Developments                                             making corrections to qualified compensation paid in 2020
+                                                                for the employee retention credit and qualified health plan
+For the latest information about developments related to        expenses allocable to that compensation generally
+Form CT-1 X and its instructions, such as legislation           expired for most employers on February 29, 2024. The
+enacted after they were published, go to IRS.gov/CT1X.          period of limitations for making corrections to qualified
+                                                                compensation paid in 2021 for the employee retention
+          Before you proceed with these instructions and        credit and qualified health plan expenses allocable to that
+                                                                compensation generally expired for most employers on
+ TIP completing Form CT-1 X, you'll need a copy of the          February 28, 2025. Lines 39 and 40 were used only if your
+                                                                business was a recovery startup business in the third or
+          Instructions for Form CT-1 because these              fourth quarter of 2021. These instructions no longer
+instructions don't repeat all of the information included in    discuss these lines. If you think that the period of
+the Instructions for Form CT-1. For example, these              limitations is still open for correcting your 2020 or 2021
+instructions don't discuss who is eligible to claim the credit  Form CT-1, you can still file the March 2024 revision of
+for qualified sick and family leave compensation or the         Form CT-1 X to use lines 20a, 25a, 31, 32, 39, and 40.
+COBRA premium assistance credit. The current
+Instructions for Form CT-1 are available at IRS.gov/CT1. If     Reminders
+you need a prior revision of the Instructions for Form CT-1,
+select the link for "All Form CT-1 revisions" under "Other
+items you may find useful."
+
+What’s New                                                                If a line on Form CT-1 X doesn’t apply to you,
+
+Period of limitations to make certain corrections ex-            ! leave it blank. If you’re correcting a year before
+pired; Form CT-1 X, lines 20a, 22, 23, 25a, 31, 32, 39,
+and 40 are now reserved for future use. Lines 20a, 22,          CAUTION 2021, you must leave blank lines 20b, 20c, 20d,
+23, 25a, 31, 32, 39, and 40 are now reserved for future         25b, 25c, 33, 34, 35, 36, 37, and 38.
+use because the period of limitations for correcting these
+lines has generally expired for most employers. Generally,      The COVID-19 related credit for qualified sick and
+you may correct overreported taxes on a previously filed        family leave compensation is limited to leave taken
+Form CT-1 if you file Form CT-1 X within 3 years of the         after March 31, 2020, and before October 1, 2021,
+date Form CT-1 was filed or 2 years from the date you           and can no longer be claimed on Form CT-1.
+paid the tax reported on Form CT-1, whichever is later.         Generally, the credit for qualified sick and family leave
+You may correct underreported taxes on a previously filed       compensation, as enacted under the Families First
+Form CT-1 if you file Form CT-1 X within 3 years of the         Coronavirus Response Act (FFCRA) and amended and
+date the Form CT-1 was filed. We call each of these time        extended by the COVID-related Tax Relief Act of 2020, for
+frames a period of limitations. For purposes of the period      leave taken after March 31, 2020, and before April 1,
+of limitations, Form CT-1 for a calendar year is considered     2021, and the credit for qualified sick and family leave
+filed on the last day of February of the succeeding year if     compensation under sections 3131, 3132, and 3133 of
+filed before that date. For an example of the period of         the Internal Revenue Code, as enacted under the
+limitations, see Is There a Deadline for Filing Form CT-1 X,    American Rescue Plan Act of 2021 (the ARP), for leave
+later. Before using any line on Form CT-1 X, you must           taken after March 31, 2021, and before October 1, 2021,
+consider if the period of limitations, as described above, is   have expired. However, employers that pay qualified sick
+still open for the year that you’re correcting.                 and family leave compensation in a later year for leave
+                                                                taken after March 31, 2020, and before October 1, 2021,
+   Lines 22 and 23 were previously used to correct the          are eligible to claim a credit for qualified sick and family
+deferred amount of the Tier 1 Employer and Tier 1               leave compensation paid in that year. Effective for tax
+Employee tax for 2020. The period of limitations for            periods beginning after December 31, 2023, the lines
+making corrections to the deferred amount of the Tier 1         used to claim the credit for qualified sick and family leave
+Employer and Tier 1 Employee tax generally expired for          compensation were removed from Form CT-1 because it
+most employers on February 29, 2024. These instructions         would be extremely rare for an employer to pay
+no longer discuss these deferrals. If you think that the        compensation after December 31, 2023, for qualified sick
+period of limitations is still open for correcting your 2020    and family leave taken after March 31, 2020, and before
+Form CT-1, you can still file the March 2024 revision of        October 1, 2021. Instead, if you're eligible to claim the
+Form CT-1 X to use lines 22 and 23.                             credit for qualified sick and family leave compensation
+                                                                because you paid the compensation after December 31,
+   Lines 20a, 25a, 31, 32, 39, and 40 were used only            2023, for an earlier applicable leave period, file Form CT-1
+when correcting qualified compensation paid for the             X to claim the credit for qualified sick and family leave
+                                                                compensation for the year that you paid the compensation
+
+Mar 17, 2025  Instructions for Form CT-1 X (Rev. 4-2025) Catalog Number 20339E
+              Department of the Treasury Internal Revenue Service www.irs.gov
+after you file Form CT-1. Filing a Form CT-1 X before filing    credit using Worksheet 1. You'll also use this worksheet to
+a Form CT-1 for the year may result in errors or delays in      figure this credit if you’re claiming it for the first time on
+processing your Form CT-1 X.                                    Form CT-1 X. If you claimed the credit for qualified sick
+                                                                and family leave compensation for leave taken after March
+   You will also continue to use Form CT-1 X to make            31, 2021, and before October 1, 2021, and you make any
+corrections to the credit for qualified sick and family leave   corrections on Form CT-1 X to amounts used to figure this
+compensation for earlier years if the period of limitations is  credit, you'll need to refigure the amount of this credit
+still open. Corrections to amounts reported on Form CT-1,       using Worksheet 2. You'll also use this worksheet to figure
+lines 16, 23, 30, 31, 32, and 33, for the credit for qualified  this credit if you’re claiming it for the first time on Form
+sick and family leave compensation for leave taken after        CT-1 X. If you claimed the COBRA premium assistance
+March 31, 2020, and before April 1, 2021, are reported on       credit and you make any corrections on Form CT-1 X to
+Form CT-1 X, lines 19, 24, 27, 28, 29, and 30,                  amounts used to figure this credit, you'll need to refigure
+respectively. Corrections to amounts reported on Form           the amount of this credit using Worksheet 3. You'll also
+CT-1, lines 17b, 24b, 36, 37, 38, 39, 40, and 41, for the       use this worksheet to figure this credit if you’re claiming it
+credit for qualified sick and family leave compensation for     for the first time on Form CT-1 X.
+leave taken after March 31, 2021, and before October 1,
+2021, are reported on Form CT-1 X, lines 20b, 25b, 33,          Employee consents to support a claim for refund.
+34, 35, 36, 37, and 38, respectively.                           Rev. Proc. 2017-28, 2017-14 I.R.B. 1061, available at
+                                                                IRS.gov/irb/2017-14_IRB#RP-2017-28, provides
+Credit for COBRA premium assistance payments is                 guidance to employers on the requirements for employee
+limited to periods of coverage beginning on or after            consents used by an employer to support a claim for
+April 1, 2021, through periods of coverage beginning            refund of overcollected Railroad Retirement Tax Act
+on or before September 30, 2021. Section 9501 of the            (RRTA) taxes. The revenue procedure clarifies the basic
+ARP provides for COBRA premium assistance in the form           requirements for both a request for employee consent and
+of a full reduction in the premium otherwise payable by         for the employee consent, and permits a consent to be
+certain individuals and their families who elect COBRA          requested, furnished, and retained in an electronic format
+continuation coverage due to a loss of coverage as the          as an alternative to paper format. The revenue procedure
+result of a reduction in hours or an involuntary termination    also contains guidance concerning when an employer
+of employment (assistance eligible individuals). This           may claim a refund of only the employer share of
+COBRA premium assistance was available for periods of           overcollected RRTA taxes. The revenue procedure
+coverage beginning on or after April 1, 2021, through           requires that any request for consent include an Additional
+periods of coverage beginning on or before September            Medicare Tax notice indicating that any claim on the
+30, 2021. A premium payee was entitled to the COBRA             employee’s behalf won’t include a claim for overpaid Tier 1
+premium assistance credit at the time an eligible individual    Employee Additional Medicare Tax.
+elects coverage. Therefore, other than in rare
+circumstances, due to the COBRA notice and election             Correcting Tier 1 Employee Additional Medicare Tax
+period requirements (generally, employers have 60 days          withholding and compensation subject to Tier 1 Em-
+to provide notice and assistance eligible individuals have      ployee Additional Medicare Tax withholding.
+60 days to elect coverage), January 2022 was generally          Compensation (including tips) and sick pay subject to Tier
+the end of the period in which an assistance eligible           1 Employee Additional Medicare Tax withholding are
+individual would have elected coverage. Under some rare         reported on Form CT-1, lines 6 and 12. Certain errors
+circumstances, it may be possible for a premium payee to        discovered on a previously filed Form CT-1 are corrected
+become entitled to the COBRA premium assistance credit          on Form CT-1 X, lines 11 and 17. However, you can’t file
+after January 2022. In these rare instances, the credit was     Form CT-1 X to correct Tier 1 Employee Additional
+still claimed on Form CT-1 filed for 2022 and an                Medicare Tax actually withheld from an employee in a
+adjustment, if needed, can be made on Form CT-1 X for           prior year. See the instructions for lines 11 and 17, later,
+2022. Employers eligible to claim the COBRA premium             for more information on the types of errors that can be
+assistance credit after 2022 must file Form CT-1 X to           corrected and how the correction is reported on Form
+claim the credit.                                               CT-1 X. For more information about Tier 1 Employee
+                                                                Additional Medicare Tax withholding, see the Instructions
+   For more information on COBRA premium assistance             for Form CT-1 or go to IRS.gov/ADMTfaqs.
+payments and the credit, see Notice 2021-31, 2021-23
+I.R.B. 1173, available at IRS.gov/irb/                          General Instructions:
+2021-23_IRB#NOT-2021-31; and Notice 2021-46,                    Understanding Form CT-1 X
+2021-33 I.R.B. 303, available at IRS.gov/irb/
+2021-33_IRB#NOT-2021-46.                                        What Is the Purpose of Form CT-1 X?
+
+   Corrections to amounts reported on Form CT-1, lines          Use Form CT-1 X to correct errors on a previously filed
+17c, 17d, and 24c, for the COBRA premium assistance             Form CT-1. Use Form CT-1 X to correct:
+credit are reported on Form CT-1 X, lines 20c, 20d, and
+25c, respectively.                                              • Tier 1 Employee tax, Tier 1 Employee Medicare tax,
+
+          If you claimed the credit for qualified sick and      Tier 1 Employee Additional Medicare Tax, and Tier 2
+                                                                Employee tax;
+ ! family leave compensation for leave taken after
+                                                                                         Instructions for Form CT-1 X (Rev. 4-2025)
+CAUTION March 31, 2020, and before April 1, 2021, and you
+make any corrections on Form CT-1 X to amounts used to
+figure this credit, you'll need to refigure the amount of this
+
+2
+• Tier 1 Employer tax, Tier 1 Employer Medicare tax, and      underreported tax amounts only and a second Form CT-1
+                                                              X correcting the overreported tax amounts.
+Tier 2 Employer tax;
+                                                                 You’ll use the adjustment process if you underreported
+• Amounts reported on Form CT-1 for the credit for            RRTA taxes and are making a payment, or if you
+                                                              overreported RRTA taxes and will be applying the credit to
+qualified sick and family leave compensation for leave        Form CT-1 for the period during which you file Form CT-1
+taken after March 31, 2020, and before April 1, 2021,         X. However, see the Caution under Is There a Deadline for
+including adjustments to Form CT-1, lines 16, 23, 30, 31,     Filing Form CT-1 X, later, if you’re correcting overreported
+32, and 33;                                                   tax amounts during the last 90 days of a period of
+                                                              limitations. You’ll use the claim process if you overreported
+• Amounts reported on Form CT-1 for the credit for            RRTA taxes and are requesting a refund or abatement of
+                                                              the overreported tax amount. Follow the chart on page 6
+qualified sick and family leave compensation for leave        of Form CT-1 X for help in choosing whether to use the
+taken after March 31, 2021, and before October 1, 2021,       adjustment process or the claim process. Be sure to
+including adjustments to Form CT-1, lines 17b, 24b, 36,       provide a detailed explanation on line 43 for each
+37, 38, 39, 40, and 41; and                                   correction that you show on Form CT-1 X.
+
+• Amounts reported on Form CT-1 for the COBRA                    Continue to report current year adjustments on Form
+                                                              CT-1, line 14.
+premium assistance credit, for periods of coverage
+beginning on or after April 1, 2021, through periods of          You have additional requirements to complete when
+coverage beginning on or before September 30, 2021,           filing Form CT-1 X, such as certifying that you filed (or will
+including adjustments to Form CT-1, lines 17c, 17d, and       file) all applicable Forms W-2, Wage and Tax Statement,
+24c.                                                          and Forms W-2c, Corrected Wage and Tax Statement,
+                                                              with the Social Security Administration (SSA). For
+   Use Form 843, Claim for Refund and Request for             corrections of overreported Tier 1 and Tier 2 taxes, you
+Abatement, to request a refund or abatement of assessed       must make any certifications that apply to your situation.
+interest or penalties. Don’t request a refund or abatement
+of assessed interest or penalties on Form CT-1 or Form           Be sure to give us a detailed explanation on line 43 for
+CT-1 X.                                                       each correction you show on Form CT-1 X.
+
+          We use the terms “correct” and “corrections” on               Don’t use Form CT-1 X to correct Form 941,
+
+ TIP Form CT-1 X and in these instructions to include          ! 941-SS, 943, 944, or 945. Instead, use the "X"
+
+          interest-free adjustments under sections 6205 and   CAUTION form that corresponds to those forms (Form
+6413 and claims for refund and abatement under sections       941-X, 943-X, 944-X, or 945-X).
+6402, 6414, and 6404. See Rev. Rul. 2009-39 for
+examples of how the interest-free adjustment and claim        Where Can You Get Help?
+for refund rules apply in 10 different situations. You can
+find Rev. Rul. 2009-39, 2009-52 I.R.B. 951 at IRS.gov/irb/    For help filing Form CT-1 X or for questions about RRTA
+2009-52_IRB#RR-2009-39.                                       taxes and tax corrections, you can:
+
+   When you discover an error on a previously filed Form      • Go to IRS.gov/EmploymentTaxes and IRS.gov/
+CT-1, you must:
+                                                              CorrectingEmploymentTaxes;
+• Correct that error using Form CT-1 X;
+• File a separate Form CT-1 X for each Form CT-1 that         • See Pub. 15, Employer's Tax Guide; or
+                                                              • Call the IRS Business and Specialty Tax Line toll free at
+you’re correcting; and
+                                                              800-829-4933 or 800-829-4059 (TDD/TTY for persons
+• Generally, file Form CT-1 X separately. Don’t file Form     who are deaf, hard of hearing, or have a speech
+                                                              disability), Monday–Friday from 7:00 a.m. to 7:00 p.m.
+CT-1 X with Form CT-1. However, see the instructions for      local time (Alaska and Hawaii follow Pacific time).
+line 42, later, for an exception.
+                                                                 See also How Can You Get Forms, Instructions, and
+   If you didn’t file a Form CT-1 for 1 or more years, don’t  Publications From the IRS, later.
+use Form CT-1 X. Instead, file Form CT-1 for each of
+those years. Also, see When Should You File Form CT-1         When Should You File Form CT-1 X?
+X, later. However, if you didn’t file Forms CT-1 because
+you improperly treated workers as independent                 File Form CT-1 X when you discover an error on a
+contractors or nonemployees and are now reclassifying         previously filed Form CT-1.
+them as employees, see the instructions for line 42, later.
+                                                                 However, if your only errors on Form CT-1 relate to
+          Unless otherwise specified in these instructions,   RRTA tax liabilities reported in Part II of Form CT-1 or on
+                                                              Form 945-A, Annual Record of Federal Tax Liability, don’t
+ TIP an underreported employment tax credit should            file Form CT-1 X. To correct federal tax liabilities reported
+                                                              in Part II of Form CT-1, file Form 945-A, but only enter the
+          be treated like an overreported tax amount. An      monthly totals. The daily entries aren’t required. For more
+overreported employment tax credit should be treated like     information about correcting RRTA tax liabilities reported
+an underreported tax amount. For more information,            on Form 945-A, see the Instructions for Form 945-A.
+including which process to select on lines 1 and 2, see
+Correcting an employment tax credit, later.                   Due dates. The due date for filing Form CT-1 X depends
+                                                              on when you discover an error and if you underreported or
+   Report the correction of underreported and
+overreported tax amounts for the same tax period on a                                                                                    3
+single Form CT-1 X, unless you’re requesting a refund or
+abatement. If you’re requesting a refund or abatement and
+are correcting both underreported and overreported tax
+amounts, file one Form CT-1 X correcting the
+
+Instructions for Form CT-1 X (Rev. 4-2025)
+overreported tax. If you underreported tax, see                          Form CT-1 X can’t be used to correct overreported
+Underreported tax, later. For overreported tax amounts,
+you may choose to either make an interest-free                  ! amounts of Tier 1 Employee Additional Medicare
+adjustment or file a claim for refund or abatement. If you’re
+correcting overreported tax amounts, see Overreported          CAUTION Tax unless the amounts weren’t withheld from
+tax—Adjustment process or Overreported tax—Claim               employee compensation.
+process, later.
+                                                                  Example—You want your credit applied to Form
+   If any due date falls on a Saturday, Sunday, or legal       CT-1. You filed your 2024 Form CT-1 on February 24,
+holiday, you may file Form CT-1 X on the next business         2025, and payments were timely made. On May 5, 2025,
+day. The term “legal holiday” means any legal holiday in       you discover that you overreported tax on your 2024 Form
+the District of Columbia. See Pub. 15 for the list of legal    CT-1. You file Form CT-1 X on June 3, 2025, and check
+holidays. If we receive Form CT-1 X after the due date, we     the box on line 1 to indicate you want to use the
+will treat Form CT-1 X as filed on time if the envelope        adjustment process. The IRS treats your credit as a tax
+containing Form CT-1 X is properly addressed, contains         deposit made on January 1, 2025. When you file your
+sufficient postage, and is postmarked by the U.S. Postal       2025 Form CT-1, include the amount from Form CT-1 X,
+Service (USPS) on or before the due date, or sent by an        line 26, on the “Total railroad retirement tax deposits” line
+IRS-designated private delivery service (PDS) on or            of your 2025 Form CT-1.
+before the due date. If you don’t follow these guidelines,
+we will consider Form CT-1 X filed when it is actually         Overreported tax—Claim process. If you overreported
+received. For more information about PDSs, see Where           tax on Form CT-1, you may choose to file a claim for
+Should You File Form CT-1 X, later.                            refund or abatement on Form CT-1 X any time before the
+                                                               period of limitations on credit or refund for Form CT-1
+Underreported tax. If you’re correcting underreported          expires. If you also need to correct any underreported tax
+tax, you must file Form CT-1 X by the due date of the          amounts, you must file another Form CT-1 X reporting
+return for the return period in which you discovered the       only corrections to the underreported tax amounts. See Is
+error and pay the amount you owe by the time you file.         There a Deadline for Filing Form CT-1 X, later.
+Filing and paying on time generally will ensure that your
+correction is interest free and not subject to failure-to-pay            You may not file a refund claim to correct Tier 1
+(FTP) or failure-to-deposit (FTD) penalties. See What
+About Penalties and Interest, later. For details on how to      ! Employee Additional Medicare Tax actually
+make a payment, see the instructions for line 26, later.
+                                                               CAUTION withheld from employees.
+   If Form CT-1 X is filed late (after the due date of the
+return for the return period in which you discovered the       Is There a Deadline for Filing Form
+error), you must attach an amended Form 945-A to Form          CT-1 X?
+CT-1 X. Otherwise, the IRS may assess an “averaged”
+FTD penalty. See “Averaged” FTD penalty in section 11 of       Generally, you may correct overreported taxes on a
+Pub. 15 for more information about “averaged” FTD              previously filed Form CT-1 if you file Form CT-1 X within 3
+penalties. The total tax reported on Form 945-A, line M,       years of the date Form CT-1 was filed or 2 years from the
+must match the corrected total tax (Form CT-1, line 15         date you paid the tax reported on Form CT-1, whichever is
+(line 19 for tax years 2020–2023), combined with any           later. You may correct underreported taxes on a previously
+correction reported on Form CT-1 X, line 21) for the year,     filed Form CT-1 if you file Form CT-1 X within 3 years of
+less any previous abatements and interest-free tax             the date the Form CT-1 was filed. We call each of these
+assessments.                                                   time frames a period of limitations. For purposes of the
+                                                               period of limitations, Form CT-1 is considered filed on the
+   Example—You owe tax. On March 14, 2025, you                 last day in February of the succeeding year if filed before
+discovered that you underreported $1,000 of RRTA               that date.
+compensation on your 2024 Form CT-1. File Form CT-1 X
+and pay the amount you owe by March 2, 2026 (February             Example. You filed your 2022 Form CT-1 on January
+28, 2026, is a Saturday), because you discovered the           30, 2023, and payments were timely made. The IRS treats
+error in 2025, and March 2, 2026, is the due date for that     the return as if it were filed on February 28, 2023. On
+year. If you file Form CT-1 X before March 2, 2026, pay the    January 15, 2026, you discover that you overreported
+amount you owe by the time you file.                           RRTA compensation on that form by $10,000. To correct
+                                                               the error, you must file Form CT-1 X by March 2, 2026
+          Form CT-1 X can’t be used to correct                 (February 28, 2026, is a Saturday), which is the end of the
+                                                               period of limitations, and use the claim process.
+ ! underreported amounts of Tier 1 Employee
+                                                                         If you file Form CT-1 X to correct overreported tax
+CAUTION Additional Medicare Tax unless the amounts were
+withheld from employee compensation.                            ! amounts in the last 90 days of a period of
+
+Overreported tax—Adjustment process. If you                    CAUTION limitations, you must use the claim process. You
+overreported tax and choose to apply the credit to Form        can’t use the adjustment process. If you are also
+CT-1, file an adjusted return on Form CT-1 X as soon as        correcting underreported tax amounts, you must file
+possible after you discover the error but more than 90         another Form CT-1 X to correct the underreported tax
+days before the period of limitations on the credit or refund  amounts using the adjustment process and pay any tax
+for Form CT-1 expires. See Is There a Deadline for Filing      due.
+Form CT-1 X, later.
+                                                               Where Should You File Form CT-1 X?
+4
+                                                               Send your completed Form CT-1 X to:
+
+                                                                                        Instructions for Form CT-1 X (Rev. 4-2025)
+     Department of the Treasury                                  How Should You Report Negative Amounts?
+     Internal Revenue Service Center
+     Cincinnati, OH 45999-0007                                   Form CT-1 X uses negative numbers to show reductions
+                                                                 in tax (credits) and positive numbers to show additional
+PDSs can’t deliver to P.O. boxes. You must use the USPS          tax (amounts you owe).
+to mail an item to a P.O. box address. Go to IRS.gov/PDS
+for the current list of PDSs. If you file Form CT-1 X using a       When reporting a negative amount in columns 3 and 4,
+PDS, send it to the following address.                           use a minus sign instead of parentheses. For example,
+                                                                 enter “-10.59” instead of “(10.59).” However, if you’re
+     Ogden-Internal Revenue Submission Processing                completing the return on your computer and your software
+     Center                                                      only allows you to use parentheses to report negative
+     1973 Rulon White Blvd.                                      amounts, you may use them.
+     Ogden, UT 84201
+                                                                 How Should You Make Entries on Form CT-1 X?
+Use this address even though Form CT-1 X mailed
+through the USPS goes to Cincinnati.                             You can help the IRS process Form CT-1 X timely and
+                                                                 accurately if you follow these guidelines.
+How Should You Complete Form CT-1
+X?                                                               • Type or print your entries.
+                                                                 • Use Courier font (if possible) for all typed or
+Use a Separate Form CT-1 X for Each Year You’re
+Correcting                                                       computer-generated entries.
+Use a separate Form CT-1 X for each Form CT-1 that
+you’re correcting. For example, if you found errors on your      • Omit dollar signs. You may use commas and decimal
+Forms CT-1 for 2023 and 2024, file one Form CT-1 X to
+correct the 2023 Form CT-1. File a second Form CT-1 X to         points, if desired. Enter dollar amounts to the left of any
+correct the 2024 Form CT-1.                                      preprinted decimal point and cents to the right of it.
+
+Employer Identification Number (EIN), RRB                        • Always show an amount for cents, even if it is zero.
+Number, Name, and Address
+Enter your EIN, RRB number, name, and address in the             Don’t round entries to whole dollars.
+spaces provided. Also enter your name and EIN on the
+top of pages 2, 3, 4, and 5, and on any attachments. If          • Complete all five pages and sign Form CT-1 X on
+your address has changed since you filed your Form
+CT-1, enter the corrected information and the IRS will           page 5.
+update your address of record. Be sure to write your
+name, EIN, “Form CT-1 X,” and the calendar year you’re           • Staple multiple sheets in the upper-left corner.
+correcting on the top of any attachments.
+                                                                 What About Penalties and Interest?
+Return You’re Correcting
+Enter the calendar year of the Form CT-1 you’re correcting       Generally, your correction of an underreported tax amount
+in the box at the top of page 1. Enter the same calendar         won’t be subject to an FTP penalty, an FTD penalty, or
+year on pages 2, 3, 4, and 5.                                    interest if you:
+
+Enter the Date You Discovered Errors                             • File on time (by the due date of the year in which you
+You must enter the date you discovered errors. You
+discover an error when you have enough information to be         discover the error),
+able to correct it. If you’re reporting several errors that you
+discovered at different times, enter the earliest date you       • Pay the amount shown on line 26 by the time you file
+discovered an error here. Report any subsequent dates
+and related errors on line 43.                                   Form CT-1 X,
+
+Must You Make an Entry on Each Line?                             • Enter the date you discovered the error, and
+You must provide all of the information requested at the         • Explain in detail the grounds and facts relied on to
+top of page 1 of Form CT-1 X. You must check one box
+(but not both) in Part 1. In Part 2, you must check the box      support the correction.
+on line 3 and any applicable boxes on lines 4 and 5. In
+Part 3, if any line doesn’t apply, leave it blank. Complete         No correction will be eligible for interest-free treatment
+Parts 4 and 5 as instructed.                                     if any of the following apply.
+
+Instructions for Form CT-1 X (Rev. 4-2025)                       • The underreported amounts relate to an issue that was
+
+                                                                 raised in an examination of a prior period.
+
+                                                                 • You knowingly underreported your employment tax
+
+                                                                 liability.
+
+                                                                 • You received a notice and demand for payment.
+                                                                 • You received a notice of determination under section
+
+                                                                 7436.
+
+                                                                    If you receive a notice about a penalty after you file this
+                                                                 return, reply to the notice with an explanation and we will
+                                                                 determine if you meet reasonable-cause criteria. Don’t
+                                                                 attach an explanation when you file your return.
+
+                                                                 Overview of the Process
+
+                                                                 To correct a previously filed Form CT-1, use Form CT-1 X
+                                                                 to file either an adjusted railroad retirement tax return or a
+                                                                 claim for refund or abatement. The adjustment process
+                                                                 and the claim process are outlined below.
+
+                                                                   If you underreported the tax. If you underreported
+                                                                 the tax on a previously filed Form CT-1, check the box on
+                                                                 line 1 and pay any additional amount you owe by the
+                                                                 time you file Form CT-1 X. For details on how to make a
+                                                                 payment, see the instructions for line 26, later.
+
+                                                                                                                                            5
+   Example—You underreported RRTA taxes. On June                  If you’re correcting both underreported tax amounts
+20, 2025, you discovered an error that results in additional   and overreported tax amounts on this form, you must
+tax on your 2024 Form CT-1. File Form CT-1 X by March          check this box. If you check this box, any negative amount
+2, 2026 (February 28, 2026, is a Saturday), and pay the        shown on line 26 will be applied as a credit (tax deposit) to
+amount you owe by the time you file. See When Should           your Form CT-1 for the year in which you’re filing this form.
+You File Form CT-1 X, earlier. Don’t attach Form CT-1 X to     See Example—You want your overreported tax applied as
+your 2025 Form CT-1.                                           a credit on Form CT-1, earlier.
+
+  If you overreported the tax. If you overreported the                   Form CT-1 X can’t be used to correct overreported
+tax on a previously filed Form CT-1, choose one of the
+following options.                                              ! amounts of Tier 1 Employee Additional Medicare
+
+• Use the adjustment process. Check the box on line 1 to       CAUTION Tax unless the amounts weren’t withheld from
+                                                               employee compensation.
+apply any credit (negative amount) from line 26 to Form
+CT-1 for the year during which you file Form CT-1 X.           If you owe tax. Pay the amount shown on line 26 by the
+                                                               time you file Form CT-1 X. Generally, you won’t be
+• Use the claim process. Check the box on line 2 to file a     charged interest if you file on time, pay on time, enter the
+                                                               date you discovered the error, and explain the correction
+claim on Form CT-1 X requesting a refund or abatement of       on line 43.
+the amount shown on line 26.
+                                                               If you have a credit. You overreported RRTA taxes (you
+          To ensure that the IRS has enough time to            have a negative amount on line 26) and want the IRS to
+                                                               apply the credit to Form CT-1 for the period during which
+ TIP process a credit for an overreporting tax                 you filed Form CT-1 X. The IRS will apply your credit on
+                                                               the first day of the Form CT-1 year during which you filed
+          adjustment in the year during which you file Form    Form CT-1 X. However, the credit you show on Form CT-1
+CT-1 X, you’re encouraged to file Form CT-1 X correcting       X, line 26, may not be fully available on your Form CT-1 if
+the overreported tax amount in the first 11 months of a        the IRS corrects it during processing or you owe other
+year. For example, if you discover an overreported tax         taxes, penalties, or interest. The IRS will notify you if your
+amount in December, you may want to file Form CT-1 X in        claimed credit changes or if the amount available as a
+the first 11 months of the next year. However, there must      credit on Form CT-1 was reduced because of unpaid
+be 90 days remaining on the period of limitations when         taxes, penalties, or interest.
+you file Form CT-1 X. See the Caution under Is There a
+Deadline for Filing Form CT-1 X, earlier. This should                    Don’t check the box on line 1 if you’re correcting
+ensure that the IRS will have enough time to process the
+Form CT-1 X so that the credit will be posted before you        ! overreported tax amounts and the period of
+file Form CT-1, thus avoiding an erroneous balance due
+notice from the IRS. See the example next.                     CAUTION limitations on credit or refund for Form CT-1 will
+                                                               expire within 90 days of the date you file Form CT-1 X.
+   Example—You want your overreported tax applied              Instead, check the box on line 2. See Is There a Deadline
+as a credit on Form CT-1. On December 19, 2025, you            for Filing Form CT-1 X, earlier.
+discover you overreported your tax on your 2024 Form
+CT-1 and want to choose the adjustment process. To             2. Claim
+allow the IRS enough time to process the credit, you file
+Form CT-1 X on March 10, 2026, and take the credit on          Check the box on line 2 to use the claim process if you’re
+your 2026 Form CT-1.                                           correcting overreported tax amounts only and you’re
+                                                               claiming a refund or abatement for the negative amount
+Specific Instructions                                          (credit) shown on line 26. Don’t check this box if you’re
+                                                               correcting any underreported tax amounts on this form.
+Part 1: Select ONLY One Process
+                                                                  You must check the box on line 2 if you have a credit (a
+Because Form CT-1 X may be used to file either an              negative amount on line 26) and the period of limitations
+adjusted railroad retirement tax return or a claim for refund  on credit or refund for Form CT-1 will expire within 90 days
+or abatement, you must check one box on either line 1 or       of the date you file Form CT-1 X. See Is There a Deadline
+line 2. Don’t check both boxes.                                for Filing Form CT-1 X, earlier.
+
+Correcting an employment tax credit. For boxes 1 and              The IRS usually processes claims shortly after they are
+2, if you underreported an employment tax credit, treat it     filed. The IRS will notify you if your claim is denied,
+like you overreported a tax amount. If you overreported an     accepted as filed, or selected to be examined. See Pub.
+employment tax credit, treat it like you underreported a tax   556, Examination of Returns, Appeal Rights, and Claims
+amount. If you're filing Form CT-1 X to adjust only an         for Refund, for more information.
+employment tax credit and you're not correcting any
+overreported taxes on Form CT-1 X, lines 6–17, skip lines         Unless the IRS corrects Form CT-1 X during
+4 and 5.                                                       processing or you owe other taxes, penalties, or interest,
+                                                               the IRS will refund the amount shown on line 26, plus any
+1. Adjusted Railroad Retirement Tax Return                     interest that applies.
+
+Check the box on line 1 if you’re correcting underreported               You may not file a refund claim to correct Tier 1
+tax amounts or overreported tax amounts and you would
+like to use the adjustment process to correct the errors.       ! Employee Additional Medicare Tax actually
+
+                                                               CAUTION withheld from employees.
+
+6                                                              Instructions for Form CT-1 X (Rev. 4-2025)
+Part 2: Complete the Certifications                             received written statements from the employees stating
+                                                                that they didn’t and won’t receive a refund or credit for the
+You must complete all certifications that apply by checking     prior year taxes. Don’t send these statements to the IRS.
+the appropriate boxes. If all of your corrections relate to     Keep them for your records. Generally, all employment tax
+underreported tax amounts, complete line 3 only; skip           records must be kept for at least 4 years. Records related
+lines 4 and 5 and go to Part 3.                                 to qualified sick leave compensation and qualified family
+                                                                leave compensation for leave taken after March 31, 2021,
+   If your corrections relate to overreported tax amounts,      and before October 1, 2021, should be kept for at least 6
+other than corrections related to underreported                 years. Copies must be submitted to the IRS if requested.
+employment tax credits, you have a duty to ensure that
+your employees' rights to recover overpaid Employee             4b. Check the box on line 4b to certify that your
+RRTA taxes that you withheld are protected. The                 overreported amount is only for Employer RRTA taxes on
+certifications on lines 4 and 5 address the requirement to:     those employees whom you were unable to find or those
+                                                                who didn’t give you a statement described on line 4a.
+• Repay or reimburse your employees for the
+                                                                4c. Check the box on line 4c to certify that your
+overcollection of Employee RRTA taxes, or                       overreported amount is only for RRTA taxes and/or Tier 1
+                                                                Employee Additional Medicare Tax that you didn’t withhold
+• Obtain consents from your employees to file a claim on        from your employees.
+
+their behalf. See Rev. Proc. 2017-28 for guidance on the        5. Certifying Claims
+requirements for both a request for employee consent and
+for the employee consent.                                       If you’re filing a claim for refund or abatement of
+                                                                overreported RRTA tax and/or Tier 1 Employee Additional
+   For purposes of these certifications, Employee RRTA          Medicare Tax and checked the box on line 2, check the
+taxes consist of Tier 1 Employee tax, Tier 1 Employee           appropriate box on line 5. You may need to check more
+Medicare tax, and Tier 2 Employee tax. Employer RRTA            than one box. If you obtained written statements or
+taxes consist of Tier 1 Employer tax, Tier 1 Employer           consents from some employees but you couldn’t locate
+Medicare tax, and Tier 2 Employer tax.                          employees or secure the statements of the remaining
+                                                                employees, check all applicable boxes. Provide a
+3. Filing Forms W-2 or Forms W-2c                               summary on line 43 of the amount of the corrections for
+                                                                the employees who provided statements or consents and
+Check the box on line 3 to certify that you filed or will file  those who didn’t.
+Forms W-2 or Forms W-2c with the SSA, as required,
+showing your employees' correct wage and tax amounts.                     You may not file a refund claim to correct Tier 1
+See the General Instructions for Forms W-2 and W-3 for
+detailed information about filing requirements.                  ! Employee Additional Medicare Tax actually
+
+   You must check the box on line 3 to certify that you filed   CAUTION withheld from employees. If you request their
+Forms W-2 or Forms W-2c even if your corrections on             consent to file a claim for employee RRTA taxes you must
+Form CT-1 X don’t change amounts shown on those                 tell your employees that you can’t claim a refund of any
+forms. For example, if your only correction to Form CT-1        Tier 1 Employee Additional Medicare Tax on their behalf.
+involves misstated tax adjustments, which don’t change          See Rev. Proc. 2017-28 for sample language to use in
+the amounts reported on your employees’ Forms W-2 (see          your request.
+the instructions for line 18, later), check the box on line 3
+to certify that you already filed all required Forms W-2 and    5a. Check the box on line 5a if your overreported tax
+W-2c with the SSA. In this situation, you’re certifying that    includes overcollected Employee RRTA taxes for each
+you don’t need to file Form W-2c because you already            affected employee. You’re certifying that you repaid or
+filed a correct Form W-2.                                       reimbursed the employees their shares of the prior year
+                                                                Employee RRTA taxes and you received written
+4. Certifying Overreporting Adjustments                         statements from those employees stating that they didn’t
+                                                                and won’t receive a refund or credit for the prior year
+If you overreported RRTA tax and/or Tier 1 Employee             taxes. Don’t send these statements to the IRS. Keep them
+Additional Medicare Tax and checked the box on line 1,          for your records. Generally, all employment tax records
+check the appropriate box on line 4. You may need to            must be kept for at least 4 years. Records related to
+check more than one box. If you obtained written                qualified sick leave compensation and qualified family
+statements from some employees but you couldn’t locate          leave compensation for leave taken after March 31, 2021,
+employees or secure the statements of the remaining             and before October 1, 2021, should be kept for at least 6
+employees, check all applicable boxes. Provide a                years. Copies must be submitted to the IRS if requested.
+summary on line 43 of the amount of the corrections for
+both the employees who provided written statements and          5b. Check the box on line 5b if your overreported tax
+for those who didn’t.                                           includes overcollected prior year Employee RRTA taxes
+                                                                for each affected employee and you haven’t yet repaid or
+          You may not use Form CT-1 X to correct                reimbursed the Employee RRTA taxes. You’re certifying
+                                                                that you received consent from each affected employee to
+ ! overreported amounts of Tier 1 Employee                      file a claim on the employee share of those taxes and you
+                                                                received written statements from those employees stating
+CAUTION Additional Medicare Tax unless the amounts              that they didn’t and won’t receive a refund or credit for the
+weren’t withheld from employee compensation.                    prior year taxes.
+
+4a. Check the box on line 4a if your overreported amount                                                                                   7
+includes each affected employee share of overcollected
+Employee RRTA taxes. You’re certifying that you repaid or
+reimbursed the prior year Employee RRTA taxes and you
+
+Instructions for Form CT-1 X (Rev. 4-2025)
+   An employee consent must:                                      instructions for each line carefully before entering amounts
+                                                                  in the columns.
+• Contain the name, address, and social security number
+                                                                     If any line doesn’t apply to you, leave it blank.
+(or truncated taxpayer identification number, when
+appropriate) of the employee;                                               If you previously adjusted or amended Form CT-1
+
+• Contain the name, address, and EIN of the employer;              ! using Form CT-1 X, or because of an IRS
+• Contain the tax period(s), the type of tax, and the
+                                                                  CAUTION examination change, show amounts in column 2
+amount of tax for which the consent is provided;                  that include those previously reported corrections.
+
+• Affirmatively state that the employee authorizes the            6. Tier 1 Employer Tax—Compensation
+
+employer to claim a refund for the overpayment of the                       For purposes of these instructions, all references
+employee share of tax;
+                                                                   TIP to “sick pay” mean ordinary sick pay, not “qualified
+• Include the employee's written statement certifying that
+                                                                            sick leave compensation.”
+the employee hasn't made any previous claims (or the
+claims were rejected) and won't make any future claims for           If you’re correcting the compensation (other than tips
+refund or credit of the amount of the overcollection;             and sick pay) for the Tier 1 Employer tax you reported on
+                                                                  Form CT-1, line 1, enter the total corrected amount for all
+• Identify the basis of the claim; and                            employees in column 1. In column 2, enter the amount you
+• Be dated and contain the employee's signature under             originally reported or as previously corrected. In column 3,
+                                                                  enter the difference between columns 1 and 2. If you (or
+penalties of perjury. The penalties of perjury statement          the IRS) previously corrected the amount reported on
+should be located immediately above the required                  Form CT-1, line 1, enter in column 2 the amount after any
+signature.                                                        previous corrections.
+
+   Don’t send these statements and consents to the IRS.            line 6 (column 1)            If the amount in column 2 is larger than
+Keep them for your records. Generally, all employment tax         - line 6 (column 2)           the amount in column 1, use a minus
+records must be kept for at least 4 years. Records related         line 6 (column 3)            sign in column 3.
+to qualified sick leave compensation and qualified family
+leave compensation for leave taken after March 31, 2021,             Multiply the amount in column 3 by 0.062 (6.2% tax
+and before October 1, 2021, should be kept for at least 6         rate) and enter the result in column 4.
+years. Copies must be submitted to the IRS if requested.
+                                                                  line 6 (column 3)    If the amount in column 3 used a minus sign,
+   In certain situations, you may not have repaid or                      x 0.062      also use a minus sign in column 4.
+reimbursed your employees or obtained their consents
+prior to filing a claim, such as in cases where the period of     line 6 (column 4)
+limitations on credit or refund is about to expire. In those
+situations, file Form CT-1 X but don’t check a box on                Example—Tier 1 Employer compensation
+line 5. Tell us on line 43 that you haven’t repaid or             decreased. You reported $9,000 as Tier 1 Employer
+reimbursed employees or obtained consents at the time             compensation in computing the tax on line 1 of your 2024
+you file the claim. However, you must repay or reimburse          Form CT-1. In December 2025, you discovered that you
+your employees and certify that you have done so before           included $2,000 in compensation for one of your
+the IRS can allow the claim.                                      employees twice. To correct the error, figure the difference
+                                                                  on Form CT-1 X as shown.
+5c. Check the box on line 5c to certify that your
+overreported tax is only for the Employer RRTA taxes. This        Column 1 (corrected amount)               7,000.00
+applies when affected employees didn’t give you consent           Column 2 (Form CT-1, line 1)             - 9,000.00
+to file a claim for refund for the Employee RRTA taxes,           Column 3 (difference)                    -2,000.00
+they couldn’t be found, or they didn’t give you a statement
+described on line 5b.                                                Use the difference in column 3 to determine your tax
+                                                                  correction.
+5d. Check the box on line 5d to certify that your
+overreported amount is only for RRTA taxes and/or Tier 1          Column 3 (difference)         -2,000.00
+Employee Additional Medicare Tax that you didn’t withhold         Tax rate (6.2%)                 x 0.062
+from your employees.                                              Column 4 (tax correction)       -124.00
+
+Part 3: Enter the Corrections for the                                                  Instructions for Form CT-1 X (Rev. 4-2025)
+
+Calendar Year You’re Correcting
+
+What Amounts Should You Report in Part 3?
+
+On lines 6–17, columns 1 and 2, show amounts for all of
+your employees, not just for those employees whose
+amounts you’re correcting.
+
+   If a correction that you report in column 4 includes both
+underreported and overreported amounts (see the
+instructions for line 41, later), provide details for each error
+on line 43.
+
+   Because special circumstances apply for lines 18, 19,
+20b–20d, 24, 25b, 25c, 27–30, and 33–38, read the
+
+8
+   Be sure to explain the reasons for this correction on            line 8 (column 1)            If the amount in column 2 is larger
+line 43.                                                           - line 8 (column 2)           than the amount in column 1, use a
+                                                                    line 8 (column 3)            minus sign in column 3.
+7. Tier 1 Employer Medicare
+Tax—Compensation                                                      Multiply the amount in column 3 by the rate stated on
+                                                                   line 3 of the Form CT-1 for the year that you’re
+If you’re correcting the compensation (other than tips and         correcting and enter the result in column 4. If the amount
+sick pay) for the Tier 1 Employer Medicare tax you                 in column 3 used a minus sign, also use a minus sign in
+reported on Form CT-1, line 2, enter the total corrected           column 4.
+amount in column 1. In column 2, enter the amount you
+originally reported or as previously corrected. In column 3,          Example—Tier 2 Employer compensation
+enter the difference between columns 1 and 2.                      decreased. Following Example—Tier 1 Employer
+                                                                   compensation decreased in the instructions for line 6, the
+ line 7 (column 1)            If the amount in column 2 is larger  compensation that you counted twice was also Tier 2
+- line 7 (column 2)           than the amount in column 1, use a   Employer compensation. Because you’re correcting your
+ line 7 (column 3)            minus sign in column 3.              2024 Form CT-1 in this example, use the rate from line 3
+                                                                   (13.1%) shown on that return. To correct the error, figure
+   Multiply the amount in column 3 by 0.0145 (1.45% tax            the difference on Form CT-1 X as shown.
+rate) and enter the result in column 4.
+
+line 7 (column 3)    If the amount in column 3 used a minus sign,  Column 1 (corrected amount)               7,000.00
+         x 0.0145    also use a minus sign in column 4.            Column 2 (Form CT-1, line 3)             - 9,000.00
+                                                                   Column 3 (difference)                    -2,000.00
+line 7 (column 4)
+
+   Example—Tier 1 Employer Medicare                                   Use the difference in column 3 to determine your tax
+compensation decreased. Following Example—Tier 1                   correction.
+Employer compensation decreased in the instructions for
+line 6, the compensation that you counted twice was also           Column 3 (difference)         -2,000.00
+Tier 1 Employer Medicare compensation. To correct the              Tax rate (13.1%)                x 0.131
+error, figure the difference on Form CT-1 X as shown.              Column 4 (tax correction)       -262.00
+
+Column 1 (corrected amount)                7,000.00                   Be sure to explain the reasons for this correction on
+Column 2 (Form CT-1, line 2)              - 9,000.00               line 43.
+Column 3 (difference)                     -2,000.00
+                                                                   9. Tier 1 Employee Tax—Compensation
+   Use the difference in column 3 to determine your tax
+correction.                                                        If you’re correcting the compensation, including tips
+                                                                   reported, but excluding sick pay, for the Tier 1 Employee
+Column 3 (difference)         -2,000.00                            tax you reported on Form CT-1, line 4, enter the total
+Tax rate (1.45%)               x 0.0145                            corrected amount in column 1. In column 2, enter the
+Column 4 (tax correction)                                          amount you originally reported or as previously corrected.
+                                  -29.00                           In column 3, enter the difference between columns 1 and
+                                                                   2.
+
+   Be sure to explain the reasons for this correction on            line 9 (column 1)            If the amount in column 2 is larger than
+line 43.                                                           - line 9 (column 2)           the amount in column 1, use a minus
+                                                                    line 9 (column 3)            sign in column 3.
+8. Tier 2 Employer Tax—Compensation
+                                                                      Multiply the amount in column 3 by 0.062 (6.2% tax
+If you’re correcting the compensation (other than tips) for        rate) and report the result in column 4.
+the Tier 2 Employer tax you reported on Form CT-1, line 3,
+enter the total corrected amount in column 1. In column 2,         line 9 (column 3)
+enter the amount you originally reported or as previously                      x 0.062
+corrected. In column 3, enter the difference between
+columns 1 and 2.                                                   line 9 (column 4)
+
+                                                                                        If the amount in column 3 used a minus sign,
+                                                                                        also use a minus sign in column 4.
+
+Instructions for Form CT-1 X (Rev. 4-2025)                                                                                                 9
+   Be sure to explain the reasons for this correction on             line 11 (column 1)          If the amount in column 2 is larger
+line 43.                                                            - line 11 (column 2)         than the amount in column 1, use a
+                                                                     line 11 (column 3)          minus sign in column 3.
+10. Tier 1 Employee Medicare
+Tax—Compensation                                                       Multiply the amount in column 3 by 0.009 (0.9% tax
+                                                                    rate) and enter the result in column 4.
+If you’re correcting the compensation, including tips
+reported, but excluding sick pay, for the Tier 1 Employee           line 11 (column 3)
+Medicare tax you reported on Form CT-1, line 5, enter the                         x 0.009
+total corrected amount in column 1. In column 2, enter the
+amount you originally reported or as previously corrected.          line 11 (column 4)
+In column 3, enter the difference between columns 1 and
+2.
+
+ line 10 (column 1)                                                                        If the amount in column 3 used a minus sign,
+- line 10 (column 2)                                                                       also use a minus sign in column 4.
+ line 10 (column 3)
+                      If the amount in column 2 is larger
+                      than the amount in column 1, use a               Example—Prior year administrative error
+                      minus sign in column 3.                       (incorrectly reported amount of Tier 1 Employee
+                                                                    Additional Medicare Tax actually withheld). Nathan
+   Multiply the amount in column 3 by 0.0145 (1.45% tax             Smith's compensation exceeded the $200,000
+rate) and enter the result in column 4.                             withholding threshold for Tier 1 Employee Additional
+                                                                    Medicare Tax in November 2024. The total compensation
+line 10 (column 3)    If the amount in column 3 used a minus sign,  paid to Nathan for 2024 was $230,000. You withheld $270
+            x 0.0145  also use a minus sign in column 4.            ($30,000 x 0.009) from Nathan's compensation. However,
+                                                                    on your 2024 Form CT-1 you mistakenly reported $3,000
+line 10 (column 4)                                                  on line 6 (Compensation column), and Tier 1 Employee
+                                                                    Additional Medicare Tax withheld of $27 on line 6 (Tax
+   Be sure to explain the reasons for this correction on            column). You discovered the error on March 17, 2025.
+line 43.                                                            This is an example of an administrative error that may be
+                                                                    corrected in a later calendar year because the amount
+11. Tier 1 Employee Additional Medicare                             actually withheld differs from the amount reported on your
+Tax—Compensation (Other Than Sick Pay)                              2024 Form CT-1. Use Form CT-1 X, line 11, to correct the
+                                                                    error as shown.
+You may use Form CT-1 X to correct errors to Tier 1
+Employee Additional Medicare Tax withholding for prior              Column 1 (corrected amount)  30,000.00
+years if the amount reported on Form CT-1, line 6, isn’t the        Column 2 (Form CT-1, line 6  - 3,000.00
+amount you actually withheld. This type of error is an              (Compensation column))
+administrative error. The administrative error adjustment           Column 3 (difference)        27,000.00
+corrects the amount reported on Form CT-1 to agree with
+the amount actually withheld from employees.                           Use the difference in column 3 to determine your tax
+                                                                    correction.
+   If a prior year error was a nonadministrative error, you
+may correct only the compensation subject to Tier 1                 Column 3 (difference)        27,000.00
+Employee Additional Medicare Tax withholding that was               Tax rate (0.9%)                 x 0.009
+originally reported on Form CT-1, line 6, or previously             Column 4 (tax correction)        243.00
+corrected on Form CT-1 X. You can’t correct the tax
+reported on Form CT-1, line 6.                                         Be sure to explain the reasons for this correction on
+                                                                    line 43.
+Prior year administrative errors. If you’re correcting the
+compensation subject to Tier 1 Employee Additional                  Prior year nonadministrative errors. You may correct
+Medicare Tax withholding that you reported on Form CT-1,            only the compensation subject to Tier 1 Employee
+line 6, enter the total corrected amount in column 1. In            Additional Medicare Tax withholding that you reported on
+column 2, enter the amount you originally reported or as            Form CT-1, line 6 (Compensation column). Enter the total
+previously corrected. In column 3, enter the difference             corrected amount in column 1. In column 2, enter the
+between columns 1 and 2.                                            amount you originally reported or as previously corrected.
+                                                                    In column 3, enter the difference between columns 1 and
+                                                                    2.
+
+10                                                                                         Instructions for Form CT-1 X (Rev. 4-2025)
+ line 11 (column 1)   If the amount in column 2 is larger    and didn’t report Leah's $20,000 in compensation subject
+- line 11 (column 2)  than the amount in column 1, use a     to Tier 1 Employee Additional Medicare Tax withholding
+ line 11 (column 3)   minus sign in column 3.                on line 6 of your 2024 Form CT-1.
+
+                                                                You discovered both errors on March 17, 2025. Use
+                                                             Form CT-1 X, line 11, to correct the errors as shown.
+
+   Don’t multiply the amount in column 3 by 0.009 (0.9%      Column 1 (corrected amount)                 50,000.00
+tax rate). Leave column 4 blank and explain the reasons      Column 2 (Form CT-1, line 6                 - 3,000.00
+for this correction on line 43.                              (Compensation column))
+                                                             Column 3 (difference)                       47,000.00
+   Example—Prior year nonadministrative error
+(failure to withhold Tier 1 Employee Additional                 Determine the portion of compensation reported in
+Medicare Tax when required). Leah Green's                    column 3 that is related to the administrative error
+compensation exceeded the $200,000 withholding               ($47,000 - $20,000 (nonadministrative error) = $27,000
+threshold for Tier 1 Employee Additional Medicare Tax in     (administrative error)). Multiply this portion of column 3 by
+December 2024. The total compensation paid to Leah for       0.009 (0.9% tax rate) to determine your tax correction.
+2024 was $220,000. You were required to withhold $180
+($20,000 x 0.009) but you withheld nothing and didn’t        Difference related to administrative error  27,000.00
+report an amount on line 6 of your 2024 Form CT-1. You       Tax rate (0.9%)                                x 0.009
+discovered the error on March 17, 2025. File Form CT-1 X     Column 4 (tax correction)                       243.00
+to correct the compensation subject to Tier 1 Employee
+Additional Medicare Tax withholding for your 2024 Form          Be sure to explain the reasons for these corrections on
+CT-1, but you may not correct the Tier 1 Employee            line 43. You must also report that $20,000 of the amount
+Additional Medicare Tax withheld (column 4) because the      shown in column 3 was related to the correction of a prior
+error involves a previous year and the amount previously     year nonadministrative error and $27,000 of the amount
+reported for the employee represents the actual amount       shown in column 3 was related to the correction of an
+withheld from the employee during 2024.                      administrative error.
+
+Combination of prior year administrative and nonad-          12. Tier 2 Employee Tax—Compensation
+ministrative errors. If you’re reporting both
+administrative errors and nonadministrative errors for the   If you’re correcting the compensation, including tips
+same prior year, enter the total corrected amount in         reported, for the Tier 2 Employee tax you reported on
+column 1. In column 2, enter the amount you originally       Form CT-1, line 7, enter the total corrected amount in
+reported or as previously corrected. In column 3, enter the  column 1. In column 2, enter the amount you originally
+difference between columns 1 and 2. However, multiply        reported or as previously corrected. In column 3, enter the
+only the amount of compensation reported in column 3         difference between columns 1 and 2.
+that is related to administrative errors by 0.009 (0.9% tax
+rate). Don’t multiply any compensation reported in column     line 12 (column 1)          If the amount in column 2 is larger
+3 that was related to nonadministrative errors by 0.009      - line 12 (column 2)         than the amount in column 1, use a
+(0.9% tax rate). Use line 43 to explain in detail your        line 12 (column 3)          minus sign in column 3.
+corrections. The explanation must include the reasons for
+the corrections and a breakdown of the amount reported          Multiply the amount in column 3 by the rate stated on
+in column 3 into the amounts related to administrative       line 7 of the Form CT-1 for the year that you’re
+errors and nonadministrative errors.                         correcting and enter the result in column 4. If the amount
+                                                             in column 3 used a minus sign, also use a minus sign in
+   Example—Combination of prior year                         column 4.
+administrative and nonadministrative errors. Nathan
+Smith's compensation exceeded the $200,000                      Example—Tier 2 Employee compensation
+withholding threshold for Tier 1 Employee Additional         decreased. Following Example—Tier 1 Employer
+Medicare Tax in November 2024. The total compensation        compensation decreased in the instructions for line 6, the
+paid to Nathan for 2024 was $230,000. You withheld $270      compensation that you counted twice was also Tier 2
+($30,000 x 0.009) from Nathan's compensation. However,       Employee compensation. Because you’re correcting your
+on your 2024 Form CT-1, you mistakenly reported $3,000       2024 Form CT-1 in this example, use the rate for line 7
+on line 6 (Compensation column), and Tier 1 Employee         (4.9%) shown on that return. To correct the error, figure
+Additional Medicare Tax withheld of $27 on line 6 (Tax       the difference on Form CT-1 X as shown.
+column). The difference in compensation subject to Tier 1
+Employee Additional Medicare Tax related to this                                                                               11
+administrative error is $27,000 ($30,000 - $3,000).
+
+   Leah Green's compensation exceeded the $200,000
+withholding threshold for Tier 1 Employee Additional
+Medicare Tax in December 2024. The total compensation
+paid to Leah for 2024 was $220,000. You were required to
+withhold $180 ($20,000 x 0.009) but you withheld nothing
+
+Instructions for Form CT-1 X (Rev. 4-2025)
+Column 1 (corrected amount)    7,000.00                              Column 3 (difference)      1,000.00
+Column 2 (Form CT-1, line 7)  - 9,000.00                             Tax rate (6.2%)            x 0.062
+Column 3 (difference)         -2,000.00                              Column 4 (tax correction)
+                                                                                                    62.00
+
+   Use the difference in column 3 to determine your tax                 Be sure to explain the reasons for this correction on
+correction.                                                          line 43.
+
+Column 3 (difference)         -2,000.00                              14. Tier 1 Employer Medicare Tax—Sick Pay
+Tax rate (4.9%)                 x 0.049
+Column 4 (tax correction)         -98.00                             If you’re correcting the sick pay for the Tier 1 Employer
+                                                                     Medicare tax you reported on Form CT-1, line 9, enter the
+   Be sure to explain the reasons for this correction on             total corrected amount in column 1. In column 2, enter the
+line 43.                                                             amount you originally reported or as previously corrected.
+                                                                     In column 3, enter the difference between columns 1 and
+          For purposes of these instructions, all references         2.
+
+ TIP to “sick pay” mean ordinary sick pay, not “qualified             line 14 (column 1)        If the amount in column 2 is larger
+                                                                     - line 14 (column 2)       than the amount in column 1, use a
+          sick leave compensation.”                                   line 14 (column 3)        minus sign in column 3.
+
+13. Tier 1 Employer Tax—Sick Pay                                        Multiply the amount in column 3 by 0.0145 (1.45% tax
+                                                                     rate) and enter the result in column 4.
+If you’re correcting the sick pay for the Tier 1 Employer tax
+you reported on Form CT-1, line 8, enter the total                   line 14 (column 3)
+corrected amount in column 1. In column 2, enter the                            x 0.0145
+amount you originally reported or as previously corrected.
+In column 3, enter the difference between columns 1 and              line 14 (column 4)
+2.
+
+ line 13 (column 1)                                                                         If the amount in column 3 used a minus sign,
+- line 13 (column 2)                                                                        also use a minus sign in column 4.
+ line 13 (column 3)
+                              If the amount in column 2 is larger
+                              than the amount in column 1, use a        Be sure to explain the reasons for this correction on
+                              minus sign in column 3.                line 43.
+
+   Multiply the amount in column 3 by 0.062 (6.2% tax                15. Tier 1 Employee Tax—Sick Pay
+rate) and enter the result in column 4.
+                                                                     If you’re correcting the sick pay for the Tier 1 Employee tax
+line 13 (column 3)     If the amount in column 3 used a minus sign,  you reported on Form CT-1, line 10, enter the total
+              x 0.062  also use a minus sign in column 4.            corrected amount in column 1. In column 2, enter the
+                                                                     amount you originally reported or as previously corrected.
+line 13 (column 4)                                                   In column 3, enter the difference between columns 1 and
+                                                                     2.
+
+   Example—Tier 1 Employer sick pay increased. You                    line 15 (column 1)        If the amount in column 2 is larger
+reported $8,000 as Tier 1 Employer sick pay in computing             - line 15 (column 2)       than the amount in column 1, use a
+the tax on line 8 of your 2024 Form CT-1. In December                 line 15 (column 3)        minus sign in column 3.
+2025, you discover that you overlooked $1,000 in sick pay
+for one of your employees. To correct the error, figure the
+difference on Form CT-1 X as shown.
+
+Column 1 (corrected amount)    9,000.00                                 Multiply the amount in column 3 by 0.062 (6.2% tax
+Column 2 (Form CT-1, line 8)  - 8,000.00                             rate) and enter the result in column 4.
+Column 3 (difference)
+                               1,000.00                              line 15 (column 3)
+                                                                                   x 0.062
+   Use the difference in column 3 to determine your tax                                     If the amount in column 3 used a minus sign,
+correction.                                                          line 15 (column 4)     also use a minus sign in column 4.
+
+                                                                        Be sure to explain the reasons for this correction on
+                                                                     line 43.
+
+12                                                                                          Instructions for Form CT-1 X (Rev. 4-2025)
+16. Tier 1 Employee Medicare Tax—Sick Pay                                     You may need to report negative numbers in any
+
+If you’re correcting the sick pay for the Tier 1 Employee            TIP column. Make sure that the difference you enter in
+Medicare tax you reported on Form CT-1, line 11, enter
+the total corrected amount in column 1. In column 2, enter                    column 3 accurately represents the change to
+the amount you originally reported or as previously                 adjustments originally reported or previously corrected on
+corrected. In column 3, enter the difference between                Form CT-1, line 14.
+columns 1 and 2.
+                                                                       Copy the amount in column 3 to column 4. Include any
+ line 16 (column 1)   If the amount in column 2 is larger           minus sign shown in column 3.
+- line 16 (column 2)  than the amount in column 1, use a
+ line 16 (column 3)   minus sign in column 3.                          On line 43, describe what you misreported on Form
+                                                                    CT-1. Tell us which current year adjustments have
+   Multiply the amount in column 3 by 0.0145 (1.45% tax             changed, that is, fractions of cents; uncollected Tier 1
+rate) and enter the result in column 4.                             Employee tax, Tier 1 Employee Medicare tax, or Tier 2
+                                                                    Employee tax on tips; or credits for overpayments of
+line 16 (column 3)    If the amount in column 3 used a minus sign,  penalties or interest paid on tax for earlier years.
+           x 0.0145   also use a minus sign in column 4.
+                                                                              Only use line 18 to correct adjustments for
+line 16 (column 4)
+                                                                     ! fractions of cents; uncollected Tier 1 Employee
+   Be sure to explain the reasons for this correction on
+line 43.                                                            CAUTION tax, Tier 1 Employee Medicare tax, Tier 1
+                                                                    Employee Additional Medicare Tax, and Tier 2 Employee
+17. Tier 1 Employee Additional Medicare                             tax on tips; or credits for overpayments of penalty or
+Tax—Sick Pay                                                        interest previously reported. File a separate Form CT-1 X
+                                                                    for each year being corrected.
+You may use Form CT-1 X to correct errors to Tier 1
+Employee Additional Medicare Tax withholding for prior                        Form CT-1 X and these instructions use the terms
+years if the amount reported on Form CT-1, line 12, isn’t
+the amount you actually withheld. This type of error is an           TIP “nonrefundable” and “refundable” when
+administrative error.
+                                                                              discussing credits. The term “nonrefundable”
+   If a prior year error was a nonadministrative error, you         means the portion of the credit which is limited by law to
+may correct only the sick pay subject to Tier 1 Employee            certain taxes. The term “refundable” means the portion of
+Additional Medicare Tax withholding that was originally             the credit which is in excess of those taxes.
+reported on Form CT-1, line 12, or previously corrected on
+Form CT-1 X. You can’t correct the tax reported on Form             19. Nonrefundable Portion of Credit for Qualified
+CT-1, line 12.                                                      Sick and Family Leave Compensation for Leave
+                                                                    Taken After March 31, 2020, and Before April 1,
+   For more information on the types of errors that can be          2021
+corrected on line 17, see the detailed examples in the
+instructions for line 11, earlier.                                            Generally, the period of limitations for correcting
+
+18. Tax Adjustments                                                  ! the nonrefundable portion of credit for qualified
+
+Don’t enter an amount on line 18 unless you need to                 CAUTION sick and family leave compensation paid in 2020
+correct any current year adjustments reported on Form               expired on February 29, 2024, for most employers.
+CT-1, line 14. However, if you need to correct sick pay             Generally, the period of limitations for correcting the
+adjustments for prior years reported on Form CT-1,                  nonrefundable portion of credit for qualified sick and
+line 14, include the corrections in the calculations of Form        family leave compensation paid in 2021 expired on
+CT-1 X, lines 13–17.                                                February 28, 2025, for most employers. For more
+                                                                    information about the period of limitations, see Is There a
+   Enter the corrected amount for tax adjustments in                Deadline for Filing Form CT-1 X, earlier.
+column 1. Enter the originally reported or previously
+corrected current year amount from Form CT-1, line 14, in              If you’re correcting the nonrefundable portion of the
+column 2. In column 3, enter the difference between                 credit for qualified sick and family leave compensation for
+columns 1 and 2.                                                    leave taken after March 31, 2020, and before April 1,
+                                                                    2021, that you reported on Form CT-1, line 16, enter the
+     line 18 (column 1)                                             total corrected amount from Worksheet 1, Step 2, line 2j,
+    - line 18 (column 2)                                            in column 1. In column 2, enter the amount you originally
+                                                                    reported or as previously corrected. In column 3, enter the
+     line 18 (column 3)                                             difference between columns 1 and 2. For more information
+                                                                    about the credit for qualified sick and family leave
+                                                                    compensation, go to IRS.gov/PLC.
+
+                                                                       Copy the amount in column 3 to column 4. However, to
+                                                                    properly show the amount as a credit or balance due item,
+                                                                    enter a positive number in column 3 as a negative number
+                                                                    in column 4 or a negative number in column 3 as a
+                                                                    positive number in column 4.
+
+Instructions for Form CT-1 X (Rev. 4-2025)                          13
+          Adjustments to the nonrefundable portion of the        Column 1    Column 2     Column 3      Column 4
+                                                                 (corrected  (Form CT-1,  (difference)  (tax correction)
+ TIP credit for qualified sick and family leave                  amount)     line 16)
+                                                                 2,000.00    1,000.00     1,000.00      -1,000.00
+          compensation for leave taken after March 31,
+2020, and before April 1, 2021, are reported on Form CT-1           Be sure to explain the reasons for this correction on
+X, line 19, and adjustments to the refundable portion of         line 43.
+the credit are reported on Form CT-1 X, line 24.
+Adjustments to qualified sick leave compensation and             20b. Nonrefundable Portion of Credit for
+qualified family leave compensation for leave taken after        Qualified Sick and Family Leave Compensation
+March 31, 2020, and before April 1, 2021, are reported on        for Leave Taken After March 31, 2021, and
+Form CT-1 X, lines 27 and 29, respectively. Adjustments          Before October 1, 2021
+to qualified health plan expenses allocable to qualified
+sick leave compensation and qualified family leave                         Generally, the period of limitations for correcting
+compensation for leave taken after March 31, 2020, and
+before April 1, 2021, are reported on Form CT-1 X, lines          ! the nonrefundable portion of credit for qualified
+28 and 30, respectively. For corrections to 2020 Form
+CT-1, line 16, if the period of limitations is still open, the   CAUTION sick and family leave compensation paid in 2021
+credit for qualified sick and family leave compensation is       expired on February 28, 2025, for most employers. For
+only available for compensation paid with respect to leave       more information about the period of limitations, see Is
+taken after March 31, 2020, and before January 1, 2021.          There a Deadline for Filing Form CT-1 X, earlier.
+For corrections to 2021, 2022, or 2023 Form CT-1, line 16,
+the credit for qualified sick and family leave compensation         If you’re correcting the nonrefundable portion of the
+is only available for compensation paid in 2021, 2022, or        credit for qualified sick and family leave compensation for
+2023 with respect to any leave taken after March 31,             leave taken after March 31, 2021, and before October 1,
+2020, and before April 1, 2021. If you're correcting a year      2021, that you reported on Form CT-1, line 17b, enter the
+before 2020 because the period of limitations is still open,     total corrected amount from Worksheet 2, Step 2, line 2r,
+don't enter any amount on line 19. If you claimed the credit     in column 1. In column 2, enter the amount you originally
+for qualified sick and family leave compensation for leave       reported or as previously corrected. In column 3, enter the
+taken after March 31, 2020, and before April 1, 2021, on         difference between columns 1 and 2. For more information
+your original Form CT-1, and you make any corrections on         about the credit for qualified sick and family leave
+Form CT-1 X for the year to amounts used to figure this          compensation, go to IRS.gov/PLC.
+credit, you’ll need to refigure the amount of the credit
+using Worksheet 1. You’ll also use this worksheet to figure         For corrections to 2021, 2022, or 2023 Form CT-1,
+this credit if you’re claiming the credit for the first time on  line 17b, the credit for qualified sick and family leave
+Form CT-1 X. For more information about the credit for           compensation is only available for compensation paid in
+qualified sick and family leave compensation, go to              2021, 2022, or 2023 with respect to leave taken after
+IRS.gov/PLC.                                                     March 31, 2021, and before October 1, 2021. If you're
+                                                                 correcting a year before 2021 because the period of
+   Example—Nonrefundable portion of credit for                   limitations is still open, don't enter any amount on line 20b.
+qualified sick and family leave compensation
+increased. You originally reported a $1,000                         Copy the amount in column 3 to column 4. However, to
+nonrefundable portion of credit for qualified sick and           properly show the amount as a credit or balance due item,
+family leave compensation on your 2021 Form CT-1,                enter a positive number in column 3 as a negative number
+line 16, but later determined that you understated qualified     in column 4 or a negative number in column 3 as a
+sick leave compensation eligible for the credit. If your         positive number in column 4. For an example of how to
+period of limitations is still open, use Worksheet 1 to          report amounts in columns 1–4 for an employment tax
+refigure the correct nonrefundable portion of the credit for     credit, see the instructions for line 19, earlier.
+qualified sick and family leave compensation and you
+determine that the correct credit is now $2,000. To correct         Be sure to explain the reasons for this correction on
+the error, figure the difference on Form CT-1 X as shown.        line 43.
+
+Column 1 (corrected amount)     2,000.00                         20c. Nonrefundable Portion of COBRA Premium
+Column 2 (Form CT-1, line 16)  - 1,000.00                        Assistance Credit
+Column 3 (difference)
+                                1,000.00                         COBRA premium assistance was available for periods of
+                                                                 coverage beginning on or after April 1, 2021, through
+   To properly show the credit increase as a reduction to        periods of coverage beginning on or before September
+your balance, enter the positive number in column 3 as a         30, 2021. For more information, see Credit for COBRA
+negative number in column 4. Here is how you would               premium assistance payments is limited to periods of
+enter the numbers on Form CT-1 X, line 19.                       coverage beginning on or after April 1, 2021, through
+                                                                 periods of coverage beginning on or before September
+                                                                 30, 2021 under Reminders, earlier.
+
+14                                                                           Instructions for Form CT-1 X (Rev. 4-2025)
+          Premium payees that receive an election from an      2025, for most employers. For more information about the
+                                                               period of limitations, see Is There a Deadline for Filing
+ TIP assistance eligible individual are entitled to the        Form CT-1 X, earlier.
+
+          COBRA premium assistance credit for premiums            If you’re correcting the refundable portion of the credit
+not paid during the quarter in which the election is           for qualified sick and family leave compensation for leave
+received. See Notice 2021-31 for more information.             taken after March 31, 2020, and before April 1, 2021, that
+                                                               you reported on Form CT-1, line 23, enter the total
+   If you’re correcting the nonrefundable portion of the       corrected amount from Worksheet 1, Step 2, line 2k, in
+COBRA premium assistance credit that you reported on           column 1. In column 2, enter the amount you originally
+Form CT-1, line 17c, enter the total corrected amount from     reported or as previously corrected. In column 3, enter the
+Worksheet 3, Step 2, line 2g, in column 1. In column 2,        difference between columns 1 and 2. For more information
+enter the amount you originally reported or as previously      about the credit for qualified sick and family leave
+corrected. In column 3, enter the difference between           compensation, go to IRS.gov/PLC.
+columns 1 and 2.
+                                                                  For corrections to 2020 Form CT-1, line 23, if the period
+   Copy the amount in column 3 to column 4. However, to        of limitations is still open, the credit for qualified sick and
+properly show the amount as a credit or balance due item,      family leave compensation is only available for
+enter a positive number in column 3 as a negative number       compensation paid with respect to leave taken after March
+in column 4 or a negative number in column 3 as a              31, 2020, and before January 1, 2021. For corrections to
+positive number in column 4. For an example of how to          2021, 2022, or 2023 Form CT-1, line 23, the credit for
+report amounts in columns 1–4 for an employment tax            qualified sick and family leave compensation is only
+credit, see the instructions for line 19, earlier.             available for compensation paid in 2021, 2022, or 2023
+                                                               with respect to any leave taken after March 31, 2020, and
+   Be sure to explain the reasons for this correction on       before April 1, 2021. If you're correcting a year before
+line 43.                                                       2020 because the period of limitations is still open, don't
+                                                               enter any amount on line 24.
+20d. Number of Individuals Provided COBRA
+Premium Assistance                                                Copy the amount in column 3 to column 4. However, to
+                                                               properly show the amount as a credit or balance due item,
+If you’re correcting the number of individuals provided        enter a positive number in column 3 as a negative number
+COBRA premium assistance that you reported on Form             in column 4 or a negative number in column 3 as a
+CT-1, line 17d, enter the total corrected amount in column     positive number in column 4. For an example of how to
+1. In column 2, enter the amount you originally reported or    report amounts in columns 1–4 for an employment tax
+as previously corrected. In column 3, enter the difference     credit, see the instructions for line 19, earlier.
+between columns 1 and 2.
+                                                                  Be sure to explain the reasons for this correction on
+   Be sure to explain the reasons for this correction on       line 43.
+line 43.
+                                                               25b. Refundable Portion of Credit for Qualified
+21. Subtotal                                                   Sick and Family Leave Compensation for Leave
+                                                               Taken After March 31, 2021, and Before October
+Combine the amounts from column 4 on lines 6–20c and           1, 2021
+enter the result on line 21.
+                                                                         Generally, the period of limitations for correcting
+   Example. You entered “-500.00” in column 4 of line 6,
+“-100.00” in column 4 of line 7, and “1,400.00” in column 4     ! the refundable portion of credit for qualified sick
+of line 18. Combine these amounts and enter “800.00” in
+column 4 of line 21.                                           CAUTION and family leave compensation paid in 2021
+                                                               expired on February 28, 2025, for most employers. For
+Line 6       -500.00                                           more information about the period of limitations, see Is
+Line 7       -100.00                                           There a Deadline for Filing Form CT-1 X, earlier.
+Line 18  + 1,400.00
+Line 21       800.00                                              If you’re correcting the refundable portion of the credit
+                                                               for qualified sick and family leave compensation for leave
+24. Refundable Portion of Credit for Qualified                 taken after March 31, 2021, and before October 1, 2021,
+Sick and Family Leave Compensation for Leave                   that you reported on Form CT-1, line 24b, enter the total
+Taken After March 31, 2020, and Before April 1,                corrected amount from Worksheet 2, Step 2, line 2s, in
+2021                                                           column 1. In column 2, enter the amount you originally
+                                                               reported or as previously corrected. In column 3, enter the
+          Generally, the period of limitations for correcting  difference between columns 1 and 2. For more information
+                                                               about the credit for qualified sick and family leave
+ ! the refundable portion of credit for qualified sick         compensation, go to IRS.gov/PLC.
+
+CAUTION and family leave compensation paid in 2020                For corrections to 2021, 2022, or 2023 Form CT-1,
+expired on February 29, 2024, for most employers.              line 24b, the credit for qualified sick and family leave
+Generally, the period of limitations for correcting the        compensation is only available for compensation paid in
+refundable portion of credit for qualified sick and family     2021, 2022, or 2023 with respect to leave taken after
+leave compensation paid in 2021 expired on February 28,        March 31, 2021, and before October 1, 2021. If you're
+
+Instructions for Form CT-1 X (Rev. 4-2025)                                                                                              15
+correcting a year before 2021 because the period of             Amount you owe. If the amount entered on line 26 is a
+limitations is still open, don't enter any amount on line 25b.  positive number, you must pay the amount you owe by
+                                                                the time you file Form CT-1 X. You may not use any
+   Copy the amount in column 3 to column 4. However, to         credit that you show on another Form CT-1 X to pay the
+properly show the amount as a credit or balance due item,       amount you owe, even if you filed for the amount you owe
+enter a positive number in column 3 as a negative number        and the credit at the same time.
+in column 4 or a negative number in column 3 as a
+positive number in column 4. For an example of how to              If you owe tax and are filing a timely Form CT-1 X, don’t
+report amounts in columns 1–4 for an employment tax             file an amended Form 945-A unless you were assessed
+credit, see the instructions for line 19, earlier.              an FTD penalty caused by an incorrect, incomplete, or
+                                                                missing Form 945-A. Don’t include the tax increase
+   Be sure to explain the reasons for this correction on        reported on Form CT-1 X on any amended Form 945-A
+line 43.                                                        you file.
+
+25c. Refundable Portion of COBRA Premium                           If you owe tax and are filing a late Form CT-1 X, that is,
+Assistance Credit                                               after the due date for Form CT-1 for the period in which
+                                                                you discovered the error, you must file an amended Form
+COBRA premium assistance was available for periods of           945-A with the Form CT-1 X. Otherwise, the IRS may
+coverage beginning on or after April 1, 2021, through           assess an “averaged” FTD penalty. The total tax reported
+periods of coverage beginning on or before September            on Form 945-A, line M, must match the corrected tax
+30, 2021. For more information, see Credit for COBRA            (Form CT-1, line 15 (line 19 for tax years 2020–2023),
+premium assistance payments is limited to periods of            combined with any correction reported on Form CT-1 X,
+coverage beginning on or after April 1, 2021, through           line 21) for the year, less any previous abatements and
+periods of coverage beginning on or before September            interest-free tax assessments.
+30, 2021 under Reminders, earlier.
+                                                                  Payment methods. You may pay the amount you owe
+   If you’re correcting the refundable portion of the           on line 26 electronically using the Electronic Federal Tax
+COBRA premium assistance credit that you reported on            Payment System (EFTPS) or by a check or money order.
+Form CT-1, line 24c, enter the total corrected amount from
+Worksheet 3, Step 2, line 2h, in column 1. In column 2,         • The preferred method of payment is EFTPS. For more
+enter the amount you originally reported or as previously
+corrected. In column 3, enter the difference between            information, go to EFTPS.gov or call 800-555-4477. To
+columns 1 and 2.                                                contact EFTPS using Telecommunications Relay Services
+                                                                (TRS) for people who are deaf, hard of hearing, or have a
+   Copy the amount in column 3 to column 4. However, to         speech disability, dial 711 and then provide the TRS
+properly show the amount as a credit or balance due item,       assistant the 800-555-4477 number above or
+enter a positive number in column 3 as a negative number        800-733-4829. Additional information about EFTPS is also
+in column 4 or a negative number in column 3 as a               available in Pub. 966.
+positive number in column 4. For an example of how to
+report amounts in columns 1–4 for an employment tax             • If you pay by check or money order, make it payable to
+credit, see the instructions for line 19, earlier.
+                                                                “United States Treasury.” On your check or money order,
+   Be sure to explain the reasons for this correction on        be sure to write your EIN, “Form CT-1 X,” and the year
+line 43.                                                        corrected.
+
+26. Total                                                          You don’t have to pay if the amount you owe is less than
+                                                                $1.
+Combine the amounts from column 4 on lines 21–25c and
+enter the result on line 26.                                    Lines 27–30 and 33–38
+                                                                For lines 27–30 and 33–38, you’ll only enter amounts in
+Your credit. If the amount entered on line 26 is less than      columns 1, 2, and 3. These lines don’t have an entry
+zero, for example, “-115.00,” you have a credit because         space for column 4 because these adjustments don’t
+you overreported your RRTA taxes.                               directly result in an increase or decrease to your tax. The
+                                                                amounts entered on lines 27–30 and 33–38 are amounts
+• If you checked the box on line 1, include this amount on      that you use on Worksheets 1–3, as applicable, to figure
+                                                                your credits. If you reported an incorrect amount on lines
+Form CT-1, line 16 (“Total railroad retirement tax              30–33 and 36–41 on your original Form CT-1, then you’ll
+deposits”), for the year during which you filed Form CT-1       use lines 27–30 and 33–38 of Form CT-1 X to report the
+X. Don’t make any changes to your Record of Railroad            correction. You’ll also use these lines to report amounts if
+Retirement Tax Liability in Part II of Form CT-1 or on Form     you’re claiming any credits for the first time on Form CT-1
+945-A, unless you were assessed an FTD penalty. For             X. Use Worksheets 1–3, as applicable, to refigure your
+more information, see the Instructions for Form 945-A.          credits based on the corrected amounts reported in
+The amounts reported on the record should reflect your          column 1. Be sure to explain the reasons for your
+actual tax liability for the period.                            corrections to lines 27–30 and 33–38 on line 43.
+
+• If you checked the box on line 2, you’re filing a claim for                            Instructions for Form CT-1 X (Rev. 4-2025)
+
+refund or abatement of the amount shown.
+
+   If your credit is less than $1, we will send a refund or
+apply it to your next return only if you ask us in writing to
+do so.
+
+16
+27. Qualified Sick Leave Compensation for                      29. Qualified Family Leave Compensation for
+Leave Taken After March 31, 2020, and Before                   Leave Taken After March 31, 2020, and Before
+April 1, 2021                                                  April 1, 2021
+
+          Generally, the period of limitations for correcting            Generally, the period of limitations for correcting
+
+ ! qualified sick leave compensation paid in 2020               ! qualified family leave compensation paid in 2020
+
+CAUTION expired on February 29, 2024, for most                 CAUTION expired on February 29, 2024, for most
+employers. Generally, the period of limitations for            employers. Generally, the period of limitations for
+correcting qualified sick leave compensation paid in 2021      correcting qualified family leave compensation paid in
+expired on February 28, 2025, for most employers. For          2021 expired on February 28 2025, for most employers.
+more information about the period of limitations, see Is       For more information about the period of limitations, see Is
+There a Deadline for Filing Form CT-1 X, earlier.              There a Deadline for Filing Form CT-1 X, earlier.
+
+   If you’re correcting the qualified sick leave                  If you’re correcting the qualified family leave
+compensation for leave taken after March 31, 2020, and         compensation for leave taken after March 31, 2020, and
+before April 1, 2021, that you reported on Form CT-1,          before April 1, 2021, you reported on Form CT-1, line 32,
+line 30, enter the total corrected amount for all employees    enter the total corrected amount for all employees in
+in column 1. In column 2, enter the amount you originally      column 1. In column 2, enter the amount you originally
+reported or as previously corrected. In column 3, enter the    reported or as previously corrected. In column 3, enter the
+difference between columns 1 and 2. Qualified sick leave       difference between columns 1 and 2. Qualified family
+compensation reported on this line is compensation             leave compensation reported on this line is compensation
+(determined without regard to the exclusions under             (determined without regard to the exclusions under
+section 3231(e)(1)) paid under the Emergency Paid Sick         section 3231(e)(1)) paid under the Emergency Family and
+Leave Act (EPSLA) as enacted under the FFCRA and as            Medical Leave Expansion Act (Expanded FMLA) as
+amended by the COVID-related Tax Relief Act of 2020.           enacted under the FFCRA and as amended by the
+Enter the corrected amount from column 1 on Worksheet          COVID-related Tax Relief Act of 2020. Enter the corrected
+1, Step 2, line 2a.                                            amount from column 1 on Worksheet 1, Step 2, line 2e.
+
+   Be sure to explain the reasons for this correction on          Be sure to explain the reasons for this correction on
+line 43.                                                       line 43.
+
+28. Qualified Health Plan Expenses Allocable to                30. Qualified Health Plan Expenses Allocable to
+Qualified Sick Leave Compensation for Leave                    Qualified Family Leave Compensation for Leave
+Taken After March 31, 2020, and Before April 1,                Taken After March 31, 2020, and Before April 1,
+2021                                                           2021
+
+          Generally, the period of limitations for correcting            Generally, the period of limitations for correcting
+
+ ! qualified health plan expenses allocable to                  ! qualified health plan expenses allocable to
+
+CAUTION qualified sick leave compensation paid in 2020         CAUTION qualified family leave compensation paid in 2020
+expired on February 29, 2024, for most employers.              expired on February 29, 2024, for most employers.
+Generally, the period of limitations for correcting qualified  Generally, the period of limitations for correcting qualified
+health plan expenses allocable to qualified sick leave         health plan expenses allocable to qualified family leave
+compensation paid in 2021 expired on February 28, 2025,        compensation paid in 2021 expired on February 28, 2025,
+for most employers. For more information about the period      for most employers. For more information about the period
+of limitations, see Is There a Deadline for Filing Form CT-1   of limitations, see Is There a Deadline for Filing Form CT-1
+X, earlier.                                                    X, earlier.
+
+   If you’re correcting the qualified health plan expenses        If you’re correcting the qualified health plan expenses
+allocable to qualified sick leave compensation for leave       allocable to qualified family leave compensation for leave
+taken after March 31, 2020, and before April 1, 2021, that     taken after March 31, 2020, and before April 1, 2021, that
+you reported on Form CT-1, line 31, enter the total            you reported on Form CT-1, line 33, enter the total
+corrected amount for all employees in column 1. In column      corrected amount for all employees in column 1. In column
+2, enter the amount you originally reported or as              2, enter the amount you originally reported or as
+previously corrected. In column 3, enter the difference        previously corrected. In column 3, enter the difference
+between columns 1 and 2. Enter the corrected amount            between columns 1 and 2. Enter the corrected amount
+from column 1 on Worksheet 1, Step 2, line 2b.                 from column 1 on Worksheet 1, Step 2, line 2f.
+
+   Be sure to explain the reasons for this correction on          Be sure to explain the reasons for this correction on
+line 43.                                                       line 43.
+
+Instructions for Form CT-1 X (Rev. 4-2025)                     17
+33. Qualified Sick Leave Compensation for                         If you’re correcting the amounts under certain
+Leave Taken After March 31, 2021, and Before                   collectively bargained agreements allocable to qualified
+October 1, 2021                                                sick leave compensation for leave taken after March 31,
+                                                               2021, and before October 1, 2021, that you reported on
+          Generally, the period of limitations for correcting  Form CT-1, line 38, enter the total corrected amount for all
+                                                               employees in column 1. In column 2, enter the amount you
+ ! qualified sick leave compensation paid in 2021              originally reported or as previously corrected. In column 3,
+                                                               enter the difference between columns 1 and 2. Enter the
+CAUTION expired on February 28, 2025, for most                 corrected amount from column 1 on Worksheet 2, Step 2,
+employers. For more information about the period of            line 2c.
+limitations, see Is There a Deadline for Filing Form CT-1 X,
+earlier.                                                          Be sure to explain the reasons for this correction on
+                                                               line 43.
+   If you’re correcting the qualified sick leave
+compensation for leave taken after March 31, 2021, and         36. Qualified Family Leave Compensation for
+before October 1, 2021, that you reported on Form CT-1,        Leave Taken After March 31, 2021, and Before
+line 36, enter the total corrected amount in column 1. In      October 1, 2021
+column 2, enter the amount you originally reported or as
+previously corrected. In column 3, enter the difference                  Generally, the period of limitations for correcting
+between columns 1 and 2. Qualified sick leave
+compensation reported on this line is compensation              ! qualified family leave compensation paid in 2021
+(determined without regard to the exclusions under
+section 3231(e)(1)) paid under the EPSLA as enacted            CAUTION expired on February 28, 2025, for most
+under the FFCRA and amended for purposes of the ARP.           employers. For more information about the period of
+Enter the corrected amount from column 1 on Worksheet          limitations, see Is There a Deadline for Filing Form CT-1 X,
+2, Step 2, line 2a.                                            earlier.
+
+   Be sure to explain the reasons for this correction on          If you’re correcting the qualified family leave
+line 43.                                                       compensation for leave taken after March 31, 2021, and
+                                                               before October 1, 2021, that you reported on Form CT-1,
+34. Qualified Health Plan Expenses Allocable to                line 39, enter the total corrected amount in column 1. In
+Qualified Sick Leave Compensation for Leave                    column 2, enter the amount you originally reported or as
+Taken After March 31, 2021, and Before October                 previously corrected. In column 3, enter the difference
+1, 2021                                                        between columns 1 and 2. Qualified family leave
+                                                               compensation reported on this line is compensation
+          Generally, the period of limitations for correcting  (determined without regard to the exclusions under
+                                                               section 3231(e)(1)) paid under the Expanded FMLA as
+ ! qualified health plan expenses allocable to                 enacted under the FFCRA and amended for purposes of
+                                                               the ARP. Enter the corrected amount from column 1 on
+CAUTION qualified sick leave compensation paid in 2021         Worksheet 2, Step 2, line 2g.
+expired on February 28, 2025, for most employers. For
+more information about the period of limitations, see Is          Be sure to explain the reasons for this correction on
+There a Deadline for Filing Form CT-1 X, earlier.              line 43.
+
+   If you’re correcting the qualified health plan expenses     37. Qualified Health Plan Expenses Allocable to
+allocable to qualified sick leave compensation for leave       Qualified Family Leave Compensation for Leave
+taken after March 31, 2021, and before October 1, 2021,        Taken After March 31, 2021, and Before October
+that you reported on Form CT-1, line 37, enter the total       1, 2021
+corrected amount for all employees in column 1. In column
+2, enter the amount you originally reported or as                        Generally, the period of limitations for correcting
+previously corrected. In column 3, enter the difference
+between columns 1 and 2. Enter the corrected amount             ! qualified health plan expenses allocable to
+from column 1 on Worksheet 2, Step 2, line 2b.
+                                                               CAUTION qualified family leave compensation paid in 2021
+   Be sure to explain the reasons for this correction on       expired on February 28, 2025, for most employers. For
+line 43.                                                       more information about the period of limitations, see Is
+                                                               There a Deadline for Filing Form CT-1 X, earlier.
+35. Amounts Under Certain Collectively
+Bargained Agreements Allocable to Qualified                       If you’re correcting the qualified health plan expenses
+Sick Leave Compensation for Leave Taken After                  allocable to qualified family leave compensation for leave
+March 31, 2021, and Before October 1, 2021                     taken after March 31, 2021, and before October 1, 2021,
+                                                               that you reported on Form CT-1, line 40, enter the total
+          Generally, the period of limitations for correcting  corrected amount for all employees in column 1. In column
+                                                               2, enter the amount you originally reported or as
+ ! the amounts under certain collectively bargained            previously corrected. In column 3, enter the difference
+                                                               between columns 1 and 2. Enter the corrected amount
+CAUTION agreements allocable to qualified sick leave           from column 1 on Worksheet 2, Step 2, line 2h.
+compensation paid in 2021 expired on February 28, 2025,
+for most employers. For more information about the period         Be sure to explain the reasons for this correction on
+of limitations, see Is There a Deadline for Filing Form CT-1   line 43.
+X, earlier.
+                                                                                        Instructions for Form CT-1 X (Rev. 4-2025)
+18
+38. Amounts Under Certain Collectively                         top of Form CT-1 X, including the date you discovered the
+Bargained Agreements Allocable to Qualified                    error, and provide a detailed explanation on line 43.
+Family Leave Compensation for Leave Taken
+After March 31, 2021, and Before October 1,                    43. Explain Your Corrections
+2021
+                                                               Treasury regulations require you to explain in detail the
+          Generally, the period of limitations for correcting  grounds and facts relied upon to support each correction.
+                                                               On line 43, describe in detail each correction you entered
+ ! the amounts under certain collectively bargained            in column 4 on lines 6–19, 20b–20d, 24, 25b, and 25c.
+                                                               Also use line 43 to describe corrections made on lines 27–
+CAUTION agreements allocable to qualified family leave         30 and 33–38. If you need more space, attach additional
+compensation paid in 2021 expired on February 28, 2025,        sheets, but be sure to write your name, EIN, “Form CT-1
+for most employers. For more information about the period      X,” and the calendar year you’re correcting on the top of
+of limitations, see Is There a Deadline for Filing Form CT-1   each sheet.
+X, earlier.
+                                                                  You must describe the events that caused the
+   If you’re correcting the amounts under certain              underreported or overreported amounts. Explanations
+collectively bargained agreements allocable to qualified       such as “RRTA compensation was overstated,”
+family leave compensation for leave taken after March 31,      “administrative/payroll errors were discovered,” or “taxes
+2021, and before October 1, 2021, that you reported on         were not withheld” are insufficient and may delay the
+Form CT-1, line 41, enter the total corrected amount for all   processing of your Form CT-1 X because the IRS may
+employees in column 1. In column 2, enter the amount you       need to ask for a more complete explanation.
+originally reported or as previously corrected. In column 3,
+enter the difference between columns 1 and 2. Enter the           Provide the following information in your explanation of
+corrected amount from column 1 on Worksheet 2, Step 2,         each correction.
+line 2i.
+                                                               • Form CT-1 X line number(s) affected.
+   Be sure to explain the reasons for this correction on       • Date you discovered the error.
+line 43.                                                       • Difference (amount of the error).
+                                                               • Cause of the error.
+Part 4: Explain Your Corrections for
+the Calendar Year You’re Correcting                            You may report the information in paragraph form. The
+                                                               following paragraph is an example.
+41. Corrections of Both Underreported and
+Overreported Amounts                                              “The $1,000 difference shown in column 3 of lines 6
+                                                               and 7 was discovered on May 15, 2025, during an internal
+Check the box on line 41 if any corrections you entered on     payroll audit. We discovered that we included $1,000 of
+lines 6–19, 20b–20d, 24, 25b, 25c, 27–30, or 33–38 in          compensation for one of our employees twice. This
+column 3 reflect both underreported and overreported           correction removes the reported compensation that was
+amounts.                                                       never paid.”
+
+   Example. If you had an increase to Tier 1 Employer          Part 5: Sign Here
+compensation of $15,000 for Nathan Smith and a
+decrease to Tier 1 Employer compensation of $5,000 for         You must complete all five pages of Form CT-1 X and sign
+Leah Green, you would enter $10,000 on line 6, column 3.       it on page 5. If you don’t sign, the processing of Form
+That $10,000 represents the net change resulting from          CT-1 X will be delayed.
+corrections.
+                                                               Who must sign Form CT-1 X? The following persons
+   On line 43, you must explain the reasons for both the       are authorized to sign the return for each type of business
+$15,000 increase and the $5,000 decrease.                      entity.
+
+42. Did You Reclassify Any Workers?                            • Sole proprietorship—The individual who owns the
+
+Check the box on line 42 if you reclassified any workers to    business.
+be independent contractors or nonemployees. Also check
+this box if the IRS (or you) determined that workers you       • Corporation (including a limited liability company
+treated as independent contractors or nonemployees
+should be classified as employees. On line 43, provide a       (LLC) treated as a corporation)—The president, the
+detailed reason why any worker was reclassified.               vice president, or other principal officer duly authorized to
+                                                               sign.
+Return not filed because you didn’t treat any workers
+as employees. If you didn’t previously file Form CT-1          • Partnership (including an LLC treated as a
+because you mistakenly treated all workers as
+independent contractors or nonemployees, file a Form           partnership) or unincorporated organization—A
+CT-1 for each delinquent year.                                 responsible and duly authorized partner, member, or
+                                                               officer having knowledge of its affairs.
+   Write “Misclassified Employees” in bold letters
+across the top margin of page 1 of each Form CT-1.             • Single-member LLC treated as a disregarded entity
+Complete Form CT-1 using the Instructions for Form CT-1.
+Attach a Form CT-1 X to each Form CT-1. Complete the           for federal income tax purposes—The owner of the
+                                                               LLC or a principal officer duly authorized to sign.
+Instructions for Form CT-1 X (Rev. 4-2025)
+                                                               • Trust or estate—The fiduciary.
+
+                                                                  A duly authorized agent of the taxpayer may also sign
+                                                               Form CT-1 X if a valid power of attorney has been filed.
+
+                                                               Alternative signature method. Corporate officers or
+                                                               duly authorized agents may sign Form CT-1 X by rubber
+                                                               stamp, mechanical device, or computer software program.
+
+                                                                                                                                        19
+For details and required documentation, see Rev. Proc.         Paperwork Reduction Act Notice. We ask for the
+2005-39, 2005-28 I.R.B. 82, available at IRS.gov/irb/          information on Form CT-1 X to carry out the Internal
+2005-28_IRB#RP-2005-39.                                        Revenue laws of the United States. You’re required to give
+                                                               us the information. We need it to ensure that you’re
+Paid Preparer Use Only                                         complying with these laws and to allow us to figure and
+                                                               collect the right amount of tax.
+A paid preparer must sign Form CT-1 X and provide the
+information in the Paid Preparer Use Only section of Part 5       You're not required to provide the information requested
+if the preparer was paid to prepare Form CT-1 X and isn’t      on a form that is subject to the Paperwork Reduction Act
+an employee of the filing entity. Paid preparers must sign     unless the form displays a valid OMB control number.
+paper returns with a manual signature. The preparer must       Books or records relating to a form or its instructions must
+give the employer the return to file with the IRS and          be retained as long as their contents may become
+include a copy of the return for the employer's records.       material in the administration of any Internal Revenue law.
+                                                               Generally, tax returns and return information are
+   If you’re a paid preparer, write your Preparer Tax          confidential, as required by section 6103.
+Identification Number (PTIN) in the space provided.
+Include your complete address. If you work for a firm, write      The time needed to complete and file Form CT-1 X will
+the firm's name and the EIN of the firm. You can apply for     vary depending on individual circumstances. The
+a PTIN online or by filing Form W-12. For more information     estimated burden for employers filing Form CT-1 X is
+about applying for a PTIN online, go to IRS.gov/PTIN. You      approved under OMB control number 1545-0029 and is
+can’t use your PTIN in place of the EIN of the tax             included in the estimates shown in the Instructions for
+preparation firm.                                              Form 941.
+
+   Generally, you’re not required to complete this section if
+you’re filing the return as a reporting agent and have a
+valid Form 8655 on file with the IRS. However, a reporting
+agent must complete this section if the reporting agent
+offered legal advice, for example, advising the client on
+determining whether its workers are employees or
+independent contractors for federal tax purposes.
+
+How Can You Get Forms, Instructions,
+
+and Publications From the IRS?
+
+          You can download or print some of the forms and
+          publications you may need at IRS.gov/Forms.
+          Otherwise, you can go to IRS.gov/OrderForms to
+place an order and have forms mailed to you. The IRS will
+process your order for forms and publications as soon as
+possible. Don’t resubmit requests you’ve already sent us.
+You can get forms and publications faster online.
+
+20                                                             Instructions for Form CT-1 X (Rev. 4-2025)
+Worksheet 1. Adjusted Credit for Qualified Sick and Family Leave                                                                                     Keep for Your Records
+Compensation for Leave Taken After March 31, 2020, and Before
+April 1, 2021
+
+You must use this worksheet if you claimed the credit for qualified sick and family leave compensation for leave taken after March 31, 2020, and
+before April 1, 2021, on your original Form CT-1 and you correct any amounts used to figure the credit for qualified sick and family leave
+compensation for leave taken after March 31, 2020, and before April 1, 2021. You'll also use this worksheet to figure this credit if you're claiming it
+for the first time on Form CT-1 X.
+
+Step 1.             Figure the Tier 1 Employer Tax
+
+         1a Enter the amount from Form CT-1, line 1 (Tax Column), or, if corrected, enter the
+                   amount from Form CT-1 X, line 6, column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1a
+
+         1b Enter the amount from Form CT-1, line 8 (Tax Column), or, if corrected, enter the
+                   amount from Form CT-1 X, line 13, column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1b
+
+         1c Tier 1 Employer tax. Add lines 1a and 1b . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                      1c
+
+Step 2.             Figure the credit for qualified sick and family leave compensation                                                            2a
+            2a      Qualified sick leave compensation reported on Form CT-1, line 30, or, if corrected, the
+                    amount from Form CT-1 X, line 27, column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                      2a(i)
+            2a(i)   Enter the amount, if any, included on line 2a that is compensation excluded from the                                          2a(ii)
+                    definition of compensation under section 3231(e)(1) . . . . . . . . . . . . . . . . . . . . . . . . .
+            2a(ii)  Subtract line 2a(i) from line 2a . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+         2b Qualified health plan expenses allocable to qualified sick leave compensation reported
+                   on Form CT-1, line 31, or, if corrected, Form CT-1 X, line 28, column 1 . . . . . . . . . . . . 2b
+
+         2c Tier 1 Employer Medicare tax on qualified sick leave compensation. Multiply line 2a(ii)
+                   by 1.45% (0.0145) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2c
+
+         2d Credit for qualified sick leave compensation. Add lines 2a, 2b, and 2c . . . . . . . . .                                                      2d
+
+         2e Qualified family leave compensation reported on Form CT-1, line 32, or, if corrected,
+                   the amount from Form CT-1 X, line 29, column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2e
+
+         2e(i) Enter the amount, if any, included on line 2e that is compensation excluded from the 2e(i)
+                   definition of compensation under section 3231(e)(1) . . . . . . . . . . . . . . . . . . . . . . . . .
+
+         2e(ii) Subtract line 2e(i) from line 2e . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2e(ii)
+
+         2f         Qualified health plan expenses allocable to qualified family leave compensation
+                    reported on Form CT-1, line 33, or, if corrected, the amount from Form CT-1 X, line 30,
+                    column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2f
+
+         2g Tier 1 Employer Medicare tax on qualified family leave compensation. Multiply
+                   line 2e(ii) by 1.45% (0.0145) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2g
+
+         2h Credit for qualified family leave compensation. Add lines 2e, 2f, and 2g . . . . . . .                                                        2h
+
+         2i         Credit for qualified sick and family leave compensation. Add lines 2d
+                    and 2h . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          2i
+
+         2j         Nonrefundable portion of credit for qualified sick and family leave
+                    compensation for leave taken after March 31, 2020, and before April 1, 2021.
+                    Enter the smaller of line 1c or line 2i. Enter this amount on Form CT-1 X, line 19,
+                    column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          2j
+
+         2k Refundable portion of credit for qualified sick and family leave compensation
+                    for leave taken after March 31, 2020, and before April 1, 2021. Subtract line 2j
+                    from line 2i and enter this amount on Form CT-1 X, line 24, column 1 . . . . . . . . . . . . .                                        2k
+
+Instructions for Form CT-1 X (Rev. 4-2025)                                                                                                                                  21
+Worksheet 2. Adjusted Credit for Qualified Sick and Family Leave                                                                                         Keep for Your Records
+Compensation for Leave Taken After March 31, 2021, and Before
+October 1, 2021
+
+You must use this worksheet if you claimed the credit for qualified sick and family leave compensation for leave taken after March 31, 2021, and before
+October 1, 2021, on your original Form CT-1 and you correct any amounts used to figure the credit for qualified sick and family leave compensation for leave
+taken after March 31, 2021, and before October 1, 2021. You'll also use this worksheet to figure this credit if you're claiming it for the first time on Form CT-1 X.
+
+Step 1.      Figure the Tier 1 Employer Medicare Tax
+
+         1a Enter the amount from Form CT-1, line 2 (Tax Column), or, if corrected, the amount from Form
+                   CT-1 X, line 7, column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1a
+
+         1b Enter the amount from Form CT-1, line 9 (Tax Column), or, if corrected, the amount from Form
+                   CT-1 X, line 14, column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1b
+
+         1c Tier 1 Employer Medicare tax. Add lines 1a and 1b . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                  1c
+
+Step 2.      Figure the credit for qualified sick and family leave compensation
+
+         2a Qualified sick leave compensation for leave taken after March 31, 2021, and before October 1,
+                   2021, reported on Form CT-1, line 36, or, if corrected, the amount from Form CT-1 X, line 33,
+                   column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2a
+
+         2a(i) Enter the amount, if any, included on line 2a that is compensation excluded from the definition
+                   of compensation under section 3231(e)(1) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2a(i)
+
+         2a(ii) Subtract line 2a(i) from line 2a . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2a(ii)
+
+         2a(iii) Enter the amount, if any, included on line 2a that was not included as compensation on Form
+                   CT-1, lines 1, 4, 8, and 10, or, if corrected, on Form CT-1 X, lines 6, 9, 13, and 15, because the
+                   qualified sick leave compensation was limited by the Tier 1 compensation base . . . . . . . . . . . 2a(iii)
+
+         2a(iv) Subtract line 2a(iii) from line 2a(ii) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2a(iv)
+
+         2b Qualified health plan expenses allocable to qualified sick leave compensation taken after March
+                   31, 2021, and before October 1, 2021, reported on Form CT-1, line 37, or, if corrected, the
+                   amount from Form CT-1 X, line 34, column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2b
+
+         2c Amounts under certain collectively bargained agreements allocable to qualified sick leave
+                   compensation for leave taken after March 31, 2021, and before October 1, 2021, reported on
+                   Form CT-1, line 38, or, if corrected, the amount from Form CT-1 X, line 35, column 1 . . . . . . . 2c
+
+         2d Tier 1 Employer tax on qualified sick leave compensation. Multiply line 2a(iv) by 6.2%
+                   (0.062) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2d
+
+         2e Tier 1 Employer Medicare tax on qualified sick leave compensation. Multiply line 2a(ii) by 1.45%
+                   (0.0145) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2e
+
+         2f  Credit for qualified sick leave compensation. Add lines 2a, 2b, 2c, 2d, and 2e . . . . . . . . .                                            2f
+
+         2g Qualified family leave compensation for leave taken after March 31, 2021, and before October
+                   1, 2021, reported on Form CT-1, line 39, or, if corrected, the amount from Form CT-1 X, line 36,
+                   column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2g
+
+         2g(i) Enter the amount, if any, included on line 2g that is compensation excluded from the definition
+                   of compensation under section 3231(e)(1) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2g(i)
+
+         2g(ii) Subtract line 2g(i) from line 2g . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2g(ii)
+
+         2g(iii) Enter the amount, if any, included on line 2g that was not included as compensation on Form
+                   CT-1, lines 1, 4, 8, and 10, or, if corrected, on Form CT-1 X, lines 6, 9, 13, and 15, because the
+                   qualified family leave compensation was limited by the Tier 1 compensation base . . . . . . . . . 2g(iii)
+
+         2g(iv) Subtract line 2g(iii) from line 2g(ii) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2g(iv)
+
+         2h Qualified health plan expenses allocable to qualified family leave compensation taken after
+                   March 31, 2021, and before October 1, 2021, reported on Form CT-1, line 40, or, if corrected,
+                   the amount from Form CT-1 X, line 37, column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2h
+
+         2i  Amounts under certain collectively bargained agreements allocable to qualified family leave
+             compensation for leave taken after March 31, 2021, and before October 1, 2021, reported on
+             Form CT-1, line 41, or, if corrected, the amount from Form CT-1 X, line 38, column 1 . . . . . . . 2i
+
+         2j  Tier 1 Employer tax on qualified family leave compensation. Multiply line 2g(iv) by 6.2%
+             (0.062) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2j
+
+         2k Tier 1 Employer Medicare tax on qualified family leave compensation. Multiply line 2g(ii) by
+                   1.45% (0.0145) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2k
+
+         2l  Credit for qualified family leave compensation. Add lines 2g, 2h, 2i, 2j, and 2k . . . . . . . . .                                          2l
+
+         2m Credit for qualified sick and family leave compensation. Add lines 2f and 2l . . . . . . . . . .                                             2m
+
+         2n Reserved for future use
+
+         2o Enter any credit claimed under section 41 for increasing research activities with respect to any
+                   compensation taken into account for the credit for qualified sick and family leave
+                   compensation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2o
+
+         2p Reserved for future use
+
+         2q Credit for qualified sick and family leave compensation after adjusting for other credits.
+             Subtract line 2o from line 2m . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                   2q
+
+         2r  Nonrefundable portion of credit for qualified sick and family leave compensation for
+             leave taken after March 31, 2021, and before October 1, 2021. Enter the smaller of line 1c
+             or line 2q. Enter this amount on Form CT-1 X, line 20b, column 1 . . . . . . . . . . . . . . . . . . . . .                                  2r
+
+         2s Refundable portion of credit for qualified sick and family leave compensation for leave
+             taken after March 31, 2021, and before October 1, 2021. Subtract line 2r from line 2q and
+             enter this amount on Form CT-1 X, line 25b, column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                2s
+
+22                                                                                                     Instructions for Form CT-1 X (Rev. 4-2025)
+Worksheet 3. Adjusted COBRA Premium Assistance Credit                                                                                                 Keep for Your Records
+
+You must use this worksheet if you claimed the COBRA premium assistance credit on your original Form CT-1 and you correct any amounts used to figure the
+COBRA premium assistance credit. You'll also use this worksheet to figure this credit if you're claiming it for the first time on Form CT-1 X.
+
+Step 1.      Figure the Tier 1 Employer Medicare Tax
+
+         1a If you completed Worksheet 2 and you’re also claiming the COBRA premium assistance credit,
+
+             enter the amount from Worksheet 2, Step 1, line 1c. Otherwise, complete lines 1b–1d below
+
+             and then go to Step 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                1a
+
+         1b Enter the amount from Form CT-1, line 2 (Tax Column), or, if corrected, the amount from Form
+                   CT-1 X, line 7, column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1b
+
+         1c Enter the amount from Form CT-1, line 9 (Tax Column), or, if corrected, the amount from Form
+                   CT-1 X, line 14, column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1c
+
+         1d Tier 1 Employer Medicare tax. Add lines 1b and 1c . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                 1d
+
+Step 2.      Figure the COBRA premium assistance credit
+
+         2a Enter the COBRA premium assistance that you provided for periods of coverage beginning on
+                   or after April 1, 2021, through periods of coverage beginning on or before September 30,
+                   2021 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2a
+
+         2b Enter the amount of the Tier 1 Employer Medicare tax from Step 1, line 1a, or, if applicable,
+                   Step 1, line 1d . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2b
+
+         2c Enter the amount of the nonrefundable portion of the credit for qualified sick and family leave
+                   compensation for leave taken after March 31, 2021, and before October 1, 2021 (this amount
+                   may come from Worksheet 2, Step 2, line 2r, in these instructions if you're correcting that credit
+                   or you may need to enter the credit claimed on your original Form CT-1) . . . . . . . . . . . . . . . 2c
+
+         2d Reserved for future use
+
+         2e Reserved for future use
+
+         2f  Subtract line 2c from line 2b . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2f
+
+         2g Nonrefundable portion of the COBRA premium assistance credit. Enter the smaller of
+
+             line 2a or line 2f. Enter this amount on Form CT-1 X, line 20c, column 1 . . . . . . . . . . . . . . . .                                 2g
+
+         2h Refundable portion of the COBRA premium assistance credit. Subtract line 2g from
+
+             line 2a and enter this amount on Form CT-1 X, line 25c, column 1 . . . . . . . . . . . . . . . . . . .                                   2h
+
+Instructions for Form CT-1 X (Rev. 4-2025)                                                                                                                                   23
+

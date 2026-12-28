@@ -6544,5 +6544,29 @@
   "text_sha256": "3747b74e3fac3fa0bd15e4e4937952c8d3b6f6ebd49f6cda165ace2733d1c73e",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "IRS"
+ },
+ {
+  "id": "irs-fct1x-2025-04",
+  "title": "Form CT-1 X, Adjusted Employer's Annual Railroad Retirement Tax Return or Claim for Refund (Rev. April 2025)",
+  "url": "https://www.irs.gov/pub/irs-pdf/fct1x.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "4fcf974be87748eb7685d652f0ff2d5b9f033525ab87fa91952d7a974496b0be",
+  "original_bytes": 201522,
+  "file": "irs-fct1x-2025-04.txt",
+  "text_sha256": "04d9369e2aa9cd93c0ae180cc67919f1b709e450e0c84ea2f662427c0181c2e4",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-ict1x-2025-04",
+  "title": "Instructions for Form CT-1 X (Rev. April 2025)",
+  "url": "https://www.irs.gov/pub/irs-pdf/ict1x.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "5f342e032269cec71474ac39fe38303b1199115ab5b9aa72f35e04c3bc68c87c",
+  "original_bytes": 348008,
+  "file": "irs-ict1x-2025-04.txt",
+  "text_sha256": "c96f249f7f90514fb9e1dae5504f9bb607990418a4b4457ca91d17fd3b08739d",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
  }
 ]

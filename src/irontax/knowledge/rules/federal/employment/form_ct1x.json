@@ -1,0 +1,405 @@
+[
+  {
+    "id": "fed.ct1x.return",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Adjusted employer's annual railroad retirement tax return (Form CT-1 X Part 3, lines 6-26)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "fct1x-2024",
+      "fct1x-2025",
+      "fct1x-2026",
+      "ict1x-2024",
+      "ict1x-2025",
+      "ict1x-2026"
+    ],
+    "forms": [
+      "Form CT-1 X"
+    ],
+    "notes": "The case's tax year is the year of the Form CT-1 corrected; the current revision (April 2025) is used for every open year. Each line takes column 3 (the corrected amount less the amount originally reported). Column 4 is column 3 times 0.062 (lines 6, 9, 13 and 15), 0.0145 (lines 7, 10, 14 and 16), 0.009 (lines 11 and 17) or the Tier 2 rates printed on Form CT-1 for the year corrected (line 8, the line 3 employer rate; line 12, the line 7 employee rate); line 18 copies column 3. Line 26 is line 21 when no refundable credit is corrected. The COVID-era sick and family leave and COBRA lines are reported by guard fed.ct1x.guard.other.",
+    "inputs": {
+      "ct1x_line6": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 6 not corrected",
+        "description": "Form CT-1 X line 6 column 3: Tier 1 Employer Tax compensation (Form CT-1 line 1) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "ct1x_line7": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 7 not corrected",
+        "description": "Form CT-1 X line 7 column 3: Tier 1 Employer Medicare Tax compensation (Form CT-1 line 2) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "ct1x_line8": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 8 not corrected",
+        "description": "Form CT-1 X line 8 column 3: Tier 2 Employer Tax compensation (Form CT-1 line 3) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "ct1x_line9": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 9 not corrected",
+        "description": "Form CT-1 X line 9 column 3: Tier 1 Employee Tax compensation (Form CT-1 line 4) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "ct1x_line10": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 10 not corrected",
+        "description": "Form CT-1 X line 10 column 3: Tier 1 Employee Medicare Tax compensation (Form CT-1 line 5) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "ct1x_line11": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 11 not corrected",
+        "description": "Form CT-1 X line 11 column 3: Tier 1 Employee Additional Medicare Tax compensation other than sick pay (Form CT-1 line 6) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "ct1x_line11_prior_year_nonadministrative": {
+        "type": "bool",
+        "default": false,
+        "assumption": "A line 11 correction is of a prior-year administrative error",
+        "description": "Form CT-1 X line 11: the correction is of a prior-year nonadministrative error (only the compensation, not the tax, may be corrected)"
+      },
+      "ct1x_line12": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 12 not corrected",
+        "description": "Form CT-1 X line 12 column 3: Tier 2 Employee Tax compensation (Form CT-1 line 7) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "ct1x_line13": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 13 not corrected",
+        "description": "Form CT-1 X line 13 column 3: Tier 1 Employer Tax sick pay (Form CT-1 line 8) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "ct1x_line14": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 14 not corrected",
+        "description": "Form CT-1 X line 14 column 3: Tier 1 Employer Medicare Tax sick pay (Form CT-1 line 9) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "ct1x_line15": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 15 not corrected",
+        "description": "Form CT-1 X line 15 column 3: Tier 1 Employee Tax sick pay (Form CT-1 line 10) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "ct1x_line16": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 16 not corrected",
+        "description": "Form CT-1 X line 16 column 3: Tier 1 Employee Medicare Tax sick pay (Form CT-1 line 11) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "ct1x_line17": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 17 not corrected",
+        "description": "Form CT-1 X line 17 column 3: Tier 1 Employee Additional Medicare Tax sick pay (Form CT-1 line 12) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "ct1x_line17_prior_year_nonadministrative": {
+        "type": "bool",
+        "default": false,
+        "assumption": "A line 17 correction is of a prior-year administrative error",
+        "description": "Form CT-1 X line 17: the correction is of a prior-year nonadministrative error (only the sick pay, not the tax, may be corrected)"
+      },
+      "ct1x_line18": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 18 not corrected",
+        "description": "Form CT-1 X line 18 column 3: current year tax adjustments (Form CT-1 line 14) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      }
+    },
+    "steps": [
+      {
+        "name": "ct1x_line6_tax",
+        "expr": "round_cents(ct1x_line6 * 0.062)",
+        "line": "Form CT-1 X line 6 column 4 (column 3 x 0.062)",
+        "authority": [
+          "fct1x-2024",
+          "fct1x-2025",
+          "fct1x-2026",
+          "ict1x-2024",
+          "ict1x-2025",
+          "ict1x-2026"
+        ]
+      },
+      {
+        "name": "ct1x_line7_tax",
+        "expr": "round_cents(ct1x_line7 * 0.0145)",
+        "line": "Form CT-1 X line 7 column 4 (column 3 x 0.0145)",
+        "authority": [
+          "fct1x-2024",
+          "fct1x-2025",
+          "fct1x-2026",
+          "ict1x-2024",
+          "ict1x-2025",
+          "ict1x-2026"
+        ]
+      },
+      {
+        "name": "ct1x_line8_tax",
+        "expr": "round_cents(ct1x_line8 * tier2_rates['employer'])",
+        "line": "Form CT-1 X line 8 column 4 (column 3 x the Tier 2 employer rate on Form CT-1 line 3 for the year corrected)",
+        "authority": [
+          "fct1x-2024",
+          "fct1x-2025",
+          "fct1x-2026",
+          "ict1x-2024",
+          "ict1x-2025",
+          "ict1x-2026",
+          "fct1-2024",
+          "fct1-2025",
+          "fct1-2026"
+        ]
+      },
+      {
+        "name": "ct1x_line9_tax",
+        "expr": "round_cents(ct1x_line9 * 0.062)",
+        "line": "Form CT-1 X line 9 column 4 (column 3 x 0.062)",
+        "authority": [
+          "fct1x-2024",
+          "fct1x-2025",
+          "fct1x-2026",
+          "ict1x-2024",
+          "ict1x-2025",
+          "ict1x-2026"
+        ]
+      },
+      {
+        "name": "ct1x_line10_tax",
+        "expr": "round_cents(ct1x_line10 * 0.0145)",
+        "line": "Form CT-1 X line 10 column 4 (column 3 x 0.0145)",
+        "authority": [
+          "fct1x-2024",
+          "fct1x-2025",
+          "fct1x-2026",
+          "ict1x-2024",
+          "ict1x-2025",
+          "ict1x-2026"
+        ]
+      },
+      {
+        "name": "ct1x_line11_tax",
+        "expr": "0 if ct1x_line11 == 0 else (unsupported('Form CT-1 X line 11: a prior-year nonadministrative error corrects only the compensation, not the tax (TODO 13.28)') if ct1x_line11_prior_year_nonadministrative else round_cents(ct1x_line11 * 0.009))",
+        "line": "Form CT-1 X line 11 column 4 (column 3 x 0.009)",
+        "authority": [
+          "fct1x-2024",
+          "fct1x-2025",
+          "fct1x-2026",
+          "ict1x-2024",
+          "ict1x-2025",
+          "ict1x-2026"
+        ]
+      },
+      {
+        "name": "ct1x_line12_tax",
+        "expr": "round_cents(ct1x_line12 * tier2_rates['employee'])",
+        "line": "Form CT-1 X line 12 column 4 (column 3 x the Tier 2 employee rate on Form CT-1 line 7 for the year corrected)",
+        "authority": [
+          "fct1x-2024",
+          "fct1x-2025",
+          "fct1x-2026",
+          "ict1x-2024",
+          "ict1x-2025",
+          "ict1x-2026",
+          "fct1-2024",
+          "fct1-2025",
+          "fct1-2026"
+        ]
+      },
+      {
+        "name": "ct1x_line13_tax",
+        "expr": "round_cents(ct1x_line13 * 0.062)",
+        "line": "Form CT-1 X line 13 column 4 (column 3 x 0.062)",
+        "authority": [
+          "fct1x-2024",
+          "fct1x-2025",
+          "fct1x-2026",
+          "ict1x-2024",
+          "ict1x-2025",
+          "ict1x-2026"
+        ]
+      },
+      {
+        "name": "ct1x_line14_tax",
+        "expr": "round_cents(ct1x_line14 * 0.0145)",
+        "line": "Form CT-1 X line 14 column 4 (column 3 x 0.0145)",
+        "authority": [
+          "fct1x-2024",
+          "fct1x-2025",
+          "fct1x-2026",
+          "ict1x-2024",
+          "ict1x-2025",
+          "ict1x-2026"
+        ]
+      },
+      {
+        "name": "ct1x_line15_tax",
+        "expr": "round_cents(ct1x_line15 * 0.062)",
+        "line": "Form CT-1 X line 15 column 4 (column 3 x 0.062)",
+        "authority": [
+          "fct1x-2024",
+          "fct1x-2025",
+          "fct1x-2026",
+          "ict1x-2024",
+          "ict1x-2025",
+          "ict1x-2026"
+        ]
+      },
+      {
+        "name": "ct1x_line16_tax",
+        "expr": "round_cents(ct1x_line16 * 0.0145)",
+        "line": "Form CT-1 X line 16 column 4 (column 3 x 0.0145)",
+        "authority": [
+          "fct1x-2024",
+          "fct1x-2025",
+          "fct1x-2026",
+          "ict1x-2024",
+          "ict1x-2025",
+          "ict1x-2026"
+        ]
+      },
+      {
+        "name": "ct1x_line17_tax",
+        "expr": "0 if ct1x_line17 == 0 else (unsupported('Form CT-1 X line 17: a prior-year nonadministrative error corrects only the compensation, not the tax (TODO 13.28)') if ct1x_line17_prior_year_nonadministrative else round_cents(ct1x_line17 * 0.009))",
+        "line": "Form CT-1 X line 17 column 4 (column 3 x 0.009)",
+        "authority": [
+          "fct1x-2024",
+          "fct1x-2025",
+          "fct1x-2026",
+          "ict1x-2024",
+          "ict1x-2025",
+          "ict1x-2026"
+        ]
+      },
+      {
+        "name": "ct1x_line21",
+        "expr": "ct1x_line6_tax + ct1x_line7_tax + ct1x_line8_tax + ct1x_line9_tax + ct1x_line10_tax + ct1x_line11_tax + ct1x_line12_tax + ct1x_line13_tax + ct1x_line14_tax + ct1x_line15_tax + ct1x_line16_tax + ct1x_line17_tax + ct1x_line18",
+        "line": "Form CT-1 X line 21: column 4 of lines 6 through 20c combined (line 18 copies column 3)",
+        "authority": [
+          "fct1x-2024",
+          "fct1x-2025",
+          "fct1x-2026",
+          "ict1x-2024",
+          "ict1x-2025",
+          "ict1x-2026"
+        ]
+      },
+      {
+        "name": "ct1x_line26",
+        "expr": "ct1x_line21",
+        "line": "Form CT-1 X line 26: lines 21 through 25c (more than zero: the amount you owe; less than zero: your credit)",
+        "authority": [
+          "fct1x-2024",
+          "fct1x-2025",
+          "fct1x-2026",
+          "ict1x-2024",
+          "ict1x-2025",
+          "ict1x-2026"
+        ]
+      },
+      {
+        "name": "ct1x_amount_owed",
+        "expr": "max(0, ct1x_line26)",
+        "line": "Form CT-1 X line 26 a positive number: the amount you owe",
+        "authority": [
+          "ict1x-2024",
+          "ict1x-2025",
+          "ict1x-2026"
+        ]
+      },
+      {
+        "name": "ct1x_credit",
+        "expr": "max(0, 0 - ct1x_line26)",
+        "line": "Form CT-1 X line 26 less than zero: the credit (applied to Form CT-1 with line 1, refunded or abated with line 2)",
+        "authority": [
+          "fct1x-2024",
+          "fct1x-2025",
+          "fct1x-2026",
+          "ict1x-2024",
+          "ict1x-2025",
+          "ict1x-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "ct1x_line6_tax",
+      "ct1x_line7_tax",
+      "ct1x_line8_tax",
+      "ct1x_line9_tax",
+      "ct1x_line10_tax",
+      "ct1x_line11_tax",
+      "ct1x_line12_tax",
+      "ct1x_line13_tax",
+      "ct1x_line14_tax",
+      "ct1x_line15_tax",
+      "ct1x_line16_tax",
+      "ct1x_line17_tax",
+      "ct1x_line21",
+      "ct1x_line26",
+      "ct1x_amount_owed",
+      "ct1x_credit"
+    ],
+    "params": {
+      "tier2_rates": {
+        "authority": [
+          "fct1-2024",
+          "fct1-2025",
+          "fct1-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "employer": 0.131,
+            "employee": 0.049
+          },
+          "2025": {
+            "employer": 0.131,
+            "employee": 0.049
+          },
+          "2026": {
+            "employer": 0.131,
+            "employee": 0.049
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "fed.ct1x.guard.other",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Form CT-1 X lines not figured",
+    "authorities": [
+      "fct1x-2024",
+      "fct1x-2025",
+      "fct1x-2026"
+    ],
+    "inputs": {
+      "ct1x_other_lines": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Only lines 6-18 are corrected",
+        "description": "Any of: qualified sick or family leave compensation and credits (lines 19, 20b, 24, 25b and 27-38) or the COBRA premium assistance credit (lines 20c, 20d and 25c)"
+      }
+    },
+    "condition": "ct1x_other_lines",
+    "provision": "Form CT-1 X lines 19-20d, 24-25c, 27-38",
+    "message": "Form CT-1 X COVID-era credit lines are not figured.",
+    "todo": "13.28",
+    "affects": [
+      "ct1x_line21",
+      "ct1x_line26"
+    ]
+  }
+]
