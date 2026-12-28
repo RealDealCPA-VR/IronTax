@@ -3345,7 +3345,11 @@
       "Line 4c. Guaranteed payments to general partners and limited partners for services provided to the partnership are net earnings from self-employment and are reported on this line.",
       "3a Subtract line 2 from line 1e. If line 1e is a loss, increase the loss on line 1e by the amount on line 2",
       "Generally, a limited partner's share of partnership income (loss) isn't included in net earnings (loss) from self-employment.",
-      "Don't complete this line for any partner that is an estate, a trust, a corporation, an exempt organization, or an IRA."
+      "Don't complete this line for any partner that is an estate, a trust, a corporation, an exempt organization, or an IRA.",
+      "Include on line 1b any part of the net income (loss) from rental real estate activities from Schedule K, line 2, that is from:",
+      "Rentals of real estate held for sale to customers in the course of a trade or business as a real estate dealer, or",
+      "Rentals for which services were rendered to the occupants (other than services usually or customarily rendered for the rental of space for occupancy only).",
+      "Net income (loss) from certain rental real estate activities (see instructions)"
     ],
     "verification": "verified"
   },

@@ -283,3 +283,17 @@ def test_owner_type_refused_by_name(kb, change, message):
     change(case["owners"][1])
     with pytest.raises(ValueError, match=message):
         flowthrough.simulate(case, kb)
+
+
+def test_worksheet_line_1b_rentals_count_toward_self_employment(kb):
+    # Schedule K line 2 rental real estate income 20,000, all from rentals with services to the occupants (worksheet
+    # line 1b). Line 3a = 160,000 + 20,000 = 180,000; Ann (60%, general partner): box 14 code A = 108,000 + 40,000
+    # guaranteed payments = 148,000; Bob (limited, no guaranteed payments) has none.
+    case = partnership()
+    case["facts"].update(pship_k_rental_real_estate=20000, pship_ws_line1b=20000)
+    for o in case["owners"]:
+        o["k1"]["active_participation"] = True
+    r = flowthrough.simulate(case, kb)
+    ann, bob = r["owners"]
+    assert ann["k1"]["box14a"] == D("148000.00") and ann["k1"]["box2"] == D("12000.00") and "box14a" not in bob["k1"]
+    assert D(str(r["entity"].calculation["values"]["pship_se_base"])) == D("180000")

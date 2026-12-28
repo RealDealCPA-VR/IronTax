@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.pship.income",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Partnership ordinary business income, Schedule K and net earnings from self-employment (Form 1065)",
@@ -168,6 +168,12 @@
         "default": 0,
         "assumption": "No nondeductible expenses",
         "description": "Schedule K line 18c: nondeductible expenses"
+      },
+      "pship_ws_line1b": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No rental real estate income from dealer property or rentals with services to the occupants",
+        "description": "Worksheet for Figuring Net Earnings (Loss) From Self-Employment line 1b: the part of Schedule K line 2 from rentals of real estate held for sale to customers as a real estate dealer, or rentals with services rendered to the occupants"
       }
     },
     "steps": [
@@ -213,7 +219,7 @@
       },
       {
         "name": "pship_se_base",
-        "expr": "pship_line23 + pship_k_other_rental - pship_form_4797_gain",
+        "expr": "pship_line23 + pship_ws_line1b + pship_k_other_rental - pship_form_4797_gain",
         "line": "Worksheet for Figuring Net Earnings (Loss) From Self-Employment lines 1a-3a",
         "authority": [
           "i1065-2024",
@@ -836,7 +842,7 @@
   },
   {
     "id": "fed.pship.guard.other_items",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -858,7 +864,7 @@
         "type": "bool",
         "default": false,
         "assumption": "No Schedule K items other than lines 1-10, 14a and 18-19, no special allocations or changes in interests",
-        "description": "Any of: Schedule K lines 11-13e (other income, section 179, charitable contributions, investment interest, other deductions), 14b-14c, 15-17, 20c or 21; special allocations that differ from the partners' profit shares or section 704(c) allocations; a change in a partner's interest during the year; or worksheet line 1b rentals"
+        "description": "Any of: Schedule K lines 11-13e (other income, section 179, charitable contributions, investment interest, other deductions), 14b-14c, 15-17, 20c or 21; special allocations that differ from the partners' profit shares or section 704(c) allocations; or a change in a partner's interest during the year"
       }
     },
     "condition": "pship_has_other_items",

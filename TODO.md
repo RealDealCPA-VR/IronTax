@@ -962,6 +962,11 @@ Global acceptance rules (apply to every task):
   for Form 1065, line 14a), and its own return is not figured (no "case"; the work paper says so). Still open:
   special allocations and section 704(c), section 706(d), the other Schedule K lines, worksheet line 1b, the S
   corporation elections and the built-in gains tax pass-through.
+  Part 5 done 2026-12-28: worksheet line 1b (fed.pship.income 1.1.0): pship_ws_line1b, the part of Schedule K line
+  2 from a real estate dealer's rentals or rentals with services to the occupants, joins line 3a and so the general
+  partners' box 14 code A. Guard fed.pship.guard.other_items 1.2.0 no longer names it. Still open: special
+  allocations and section 704(c), section 706(d), the other Schedule K lines, the S corporation elections and the
+  built-in gains tax pass-through.
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -1502,6 +1507,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (worksheet line 1b rentals, 13.19 part 5):** rental real estate with services in self-employment earnings.
+  Gate: 1,760 tests pass; bench 488/488 (99 source-proven, 389 hand-worked); 188 rules, 993 authorities, 557 snapshots.
 - **2026-12-28 (owners that are not individuals, 13.19 part 4):** K-1 only, no box 14 code A.
   Gate: 1,759 tests pass; bench 487/487 (99 source-proven, 388 hand-worked); 188 rules, 993 authorities, 557 snapshots.
 - **2026-12-28 (Form 1065 tax and payment lines, 13.19 part 3):** lines 24-32.
