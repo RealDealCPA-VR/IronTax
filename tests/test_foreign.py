@@ -289,3 +289,44 @@ def test_loss_account_refusals(facts, step, words):
     wp = run(**{**WAGES, **facts})
     assert "ftc_credit" in wp.calculation["abstained"]
     assert words in str(wp.calculation["abstained"]["ftc_credit"])
+
+
+AMT_FTC = {"wages": 200000, "has_foreign_taxes": True, "ftc_general_income": 50000, "ftc_general_gross_foreign": 50000,
+           "ftc_general_taxes": 15000, "ftc_gross_income_all": 200000, "amt_iso_adjustment": 300000}
+
+
+def test_amt_foreign_tax_credit_simplified_limitation():
+    # 2025, single. Regular: taxable income 184,250, tax 37,067; Form 1116 line 17 = 50,000 - 0.25 x 15,750 = 46,062.50,
+    # line 19 = 0.25, credit 9,266.75, so Form 6251 line 10 = 27,800.25. AMT: line 4 = 184,250 + 15,750 + 300,000 =
+    # 500,000; line 6 = 500,000 - 88,100 = 411,900; line 7 = 411,900 x 28% - 4,782 = 110,550. AMT Form 1116 (simplified
+    # election): line 17 = 46,062.50, line 18 = 500,000, line 21 = 110,550 x 0.092125 = 10,184.42 (under the 15,000 of
+    # taxes) = line 8. AMT = 110,550 - 10,184.42 - 27,800.25 = 72,565.33; 4,815.58 of AMTFTC is left to carry.
+    wp = run(**AMT_FTC, amt_ftc_simplified=True)
+    assert value(wp, "ftc_credit") == Decimal("9266.75")
+    assert value(wp, "amt_line8") == Decimal("10184.42")
+    assert value(wp, "amt") == Decimal("72565.33")
+    assert value(wp, "amt1116_general_unused") == Decimal("4815.58")
+
+
+def test_amt_foreign_tax_credit_without_the_simplified_election_is_refused():
+    wp = run(**AMT_FTC)
+    assert "simplified limitation election" in str(wp.calculation["abstained"].get("amt"))
+
+
+def test_amt_foreign_tax_credit_with_a_high_tax_kickout_group_is_refused():
+    wp = run(**AMT_FTC, amt_ftc_simplified=True, ftc_passive_income=6000, ftc_passive_gross_foreign=6000,
+             ftc_passive_taxes=2400, ftc_htko_income=6000)
+    assert "AMT rate" in str(wp.calculation["abstained"].get("amt"))
+
+
+def test_amt_worksheet_for_line_18_with_qualified_dividends():
+    # U.S. qualified dividends make Part III's tax (line 38) less than the flat tax (line 39): the AMT Form 1116 line 18
+    # is line 4 less line 36 x 0.1071, line 33 x 0.2857, line 30 x 0.4643 and line 23.
+    wp = run(**{**AMT_FTC, "ftc_gross_income_all": 260000}, amt_ftc_simplified=True, ordinary_dividends=60000,
+             qualified_dividends=60000)
+    steps = {t["step"]: t["result"] for t in wp.calculation["trace"] if t["rule"] == "fed.ind.form_6251"}
+    assert steps["amt1116_ws18_needed"] is True and steps["amt_l38"] < steps["amt_l39"]
+    reduce = (round(Decimal(str(steps["amt_l36"])) * Decimal("0.1071"), 2) + round(Decimal(str(steps["amt_l33"])) * Decimal("0.2857"), 2)
+              + round(Decimal(str(steps["amt_l30"])) * Decimal("0.4643"), 2) + Decimal(str(steps["amt_l23"])))
+    assert Decimal(str(steps["amt1116_line18"])) == Decimal(str(steps["amt_line4"])) - reduce
+    assert Decimal(str(steps["amt_l30"])) > 0 and value(wp, "amt_line8") > 0

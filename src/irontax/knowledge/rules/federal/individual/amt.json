@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_6251",
-    "version": "1.11.0",
+    "version": "1.12.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Alternative minimum tax (Form 6251; Schedule 2 line 2)",
@@ -29,7 +29,7 @@
       "Exemption Worksheet—Line 5",
       "Schedule 2 (Form 1040), line 2"
     ],
-    "notes": "Line 1 (1b from 2025) is taxable income before the zero floor plus, from 2025, the enhanced deduction for seniors (Form 6251 subtracts Schedule 1-A line 37/43 from Form 1040 line 14; tips, overtime and car loan interest stay deducted). Line 2a adds back the standard deduction or Schedule A line 7 taxes. Lines 2b, 2g, 2i and the rest (lines 2c-3, net) are preparer amounts. Part III reuses the regular tax worksheets' lines (no gains refigured for the AMT). Line 10 is Form 1040 line 16 plus Schedule 2 line 1z less Schedule 3 line 1. When itemized deductions are given only as a total, Schedule A line 7 is asked only if an upper bound (the SALT limit plus Schedule A line 6, and at most twice the total) leaves the tentative minimum tax above line 10. Abstains: an AMT foreign tax credit when line 7 is more than line 10 (otherwise the AMT is zero whatever line 8 is), gains refigured for the AMT, a REMIC residual interest. When a minimum tax credit is available (Form 8801 line 21) or Form 3800 is filed, the upper-bound screen is skipped so that line 9 is exact for Form 8801 line 23. Line 8, the AMT foreign tax credit, is figured when the foreign tax credit was claimed without Form 1116 (the same amount as Schedule 3 line 1); a stated credit or a Form 1116 credit is refused when it could change the AMT.",
+    "notes": "Line 1 (1b from 2025) is taxable income before the zero floor plus, from 2025, the enhanced deduction for seniors (Form 6251 subtracts Schedule 1-A line 37/43 from Form 1040 line 14; tips, overtime and car loan interest stay deducted). Line 2a adds back the standard deduction or Schedule A line 7 taxes. Lines 2b, 2g, 2i and the rest (lines 2c-3, net) are preparer amounts. Part III reuses the regular tax worksheets' lines (no gains refigured for the AMT). Line 10 is Form 1040 line 16 plus Schedule 2 line 1z less Schedule 3 line 1. When itemized deductions are given only as a total, Schedule A line 7 is asked only if an upper bound (the SALT limit plus Schedule A line 6, and at most twice the total) leaves the tentative minimum tax above line 10. Abstains: an AMT foreign tax credit when line 7 is more than line 10 (otherwise the AMT is zero whatever line 8 is), gains refigured for the AMT, a REMIC residual interest. When a minimum tax credit is available (Form 8801 line 21) or Form 3800 is filed, the upper-bound screen is skipped so that line 9 is exact for Form 8801 line 23. Line 8, the AMT foreign tax credit, is figured when the foreign tax credit was claimed without Form 1116 (the same amount as Schedule 3 line 1); a stated credit or a Form 1116 credit is refused when it could change the AMT. Line 8 with Form 1116 under the simplified limitation election (amt_ftc_simplified): an AMT Form 1116 for each category with the regular line 17, line 18 from Form 6251 line 4 (or the AMT Worksheet for Line 18 when Part III's tax is below the flat tax, unless the adjustment exception applies and line 17 is within the 26% bracket), line 20 from Form 6251 line 7, lines 9-14 with the AMTFTC carryover stated (amt_ftc_*_carryover), and Part IV with the boycott factor. Without the election (AMT Part I amounts), with a high-tax kickout group (tested at the AMT rate) or with a stated credit it is still refused by name when it could change the AMT.",
     "inputs": {
       "amt_atnold": {
         "type": "money",
@@ -102,6 +102,24 @@
         "default": false,
         "assumption": "Form 1116 is completed (no election to claim the credit without it)",
         "description": "Elect to claim the credit without Form 1116: all foreign income is passive category income reported on payee statements (Forms 1099-DIV, 1099-INT and similar) and creditable foreign taxes are not more than $300 ($600 married filing jointly)"
+      },
+      "amt_ftc_simplified": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No simplified limitation election for the AMTFTC",
+        "description": "You made (this year or for the first year you claimed an AMTFTC) the simplified limitation election: the AMT Form 1116 uses the regular line 17"
+      },
+      "amt_ftc_passive_carryover": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No passive AMTFTC carryover",
+        "description": "AMT Form 1116 line 10, passive category: the AMTFTC carryover from earlier years"
+      },
+      "amt_ftc_general_carryover": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No general AMTFTC carryover",
+        "description": "AMT Form 1116 line 10, general category: the AMTFTC carryover from earlier years"
       }
     },
     "params": {
@@ -459,7 +477,7 @@
       },
       {
         "name": "amt_supported",
-        "expr": "True if amt_line6 <= 0 or amt_screen else (unsupported('Capital gains refigured for the AMT (Form 6251 Part III) are not implemented') if amt_gains_refigured else (unsupported('A REMIC residual interest (Form 6251 line 4 floor) is not implemented') if amt_remic_residual_interest else (unsupported('Form 6251 line 7 with Form 2555 (the Foreign Earned Income Tax Worksheet for the AMT) is not implemented') if files_form_2555 else (unsupported('Form 6251 line 8: the AMT foreign tax credit is figured only for a credit claimed without Form 1116 (ftc_election); a stated credit or a Form 1116 credit could change the AMT here because line 7 is more than line 10 (TODO 13.27)') if (foreign_tax_credit > 0 or (ftc_credit > 0 and not amt_ftc_by_election)) and amt_line7 > amt_line10 else True))))",
+        "expr": "True if amt_line6 <= 0 or amt_screen else (unsupported('Capital gains refigured for the AMT (Form 6251 Part III) are not implemented') if amt_gains_refigured else (unsupported('A REMIC residual interest (Form 6251 line 4 floor) is not implemented') if amt_remic_residual_interest else (unsupported('Form 6251 line 7 with Form 2555 (the Foreign Earned Income Tax Worksheet for the AMT) is not implemented') if files_form_2555 else (unsupported('Form 6251 line 8: the AMT foreign tax credit is figured only for a credit claimed without Form 1116 (ftc_election) or with Form 1116 under the simplified limitation election (amt_ftc_simplified); a stated credit, or a Form 1116 credit without that election (AMT Part I amounts), could change the AMT here because line 7 is more than line 10 (TODO 13.27)') if (foreign_tax_credit > 0 or (ftc_credit > 0 and not amt_ftc_by_election and not amt_ftc_simplified)) and amt_line7 > amt_line10 else True))))",
         "authority": [
           "f6251-2024",
           "f6251-2025",
@@ -561,8 +579,28 @@
         "line": "Lines 35-36"
       },
       {
+        "name": "amt_l38",
+        "expr": "(round_cents(amt_l17 * 0.26) if amt_l17 <= amt_rate_break[amt_mfs_key] else round_cents(amt_l17 * 0.28 - amt_rate_subtract[amt_mfs_key])) + round_cents(amt_l30 * 0.15) + round_cents(amt_l33 * 0.20) + round_cents(amt_l36 * 0.25)",
+        "line": "Line 38 (the Part III tax)",
+        "authority": [
+          "f6251-2024",
+          "f6251-2025",
+          "f6251-2026"
+        ]
+      },
+      {
+        "name": "amt_l39",
+        "expr": "(round_cents(amt_line6 * 0.26) if amt_line6 <= amt_rate_break[amt_mfs_key] else round_cents(amt_line6 * 0.28 - amt_rate_subtract[amt_mfs_key]))",
+        "line": "Line 39 (the tax on line 6 at 26% and 28%)",
+        "authority": [
+          "f6251-2024",
+          "f6251-2025",
+          "f6251-2026"
+        ]
+      },
+      {
         "name": "amt_line7",
-        "expr": "min((round_cents(amt_l17 * 0.26) if amt_l17 <= amt_rate_break[amt_mfs_key] else round_cents(amt_l17 * 0.28 - amt_rate_subtract[amt_mfs_key])) + round_cents(amt_l30 * 0.15) + round_cents(amt_l33 * 0.20) + round_cents(amt_l36 * 0.25), (round_cents(amt_line6 * 0.26) if amt_line6 <= amt_rate_break[amt_mfs_key] else round_cents(amt_line6 * 0.28 - amt_rate_subtract[amt_mfs_key])))",
+        "expr": "min(amt_l38, amt_l39)",
         "line": "Lines 18 and 31-40 (line 7)",
         "authority": [
           "f6251-2024",
@@ -576,9 +614,201 @@
         "line": "The foreign tax credit was claimed without Form 1116"
       },
       {
+        "name": "amt1116_ws18_needed",
+        "expr": "(amt_qdcg or amt_sdtw) and amt_l38 < amt_l39 and amt_l17 > 0 and not (ftc_adjustment_exception_met and amt_l17 <= amt_rate_break[amt_mfs_key])",
+        "line": "AMT Worksheet for Line 18 needed: Part III tax below the flat tax with line 17 above zero, and the adjustment exception not met",
+        "authority": [
+          "f6251-2024",
+          "f6251-2025",
+          "f6251-2026",
+          "i6251-2024-amtftc",
+          "i6251-2025-amtftc",
+          "i6251-2026-amtftc",
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026"
+        ]
+      },
+      {
+        "name": "amt1116_line18",
+        "expr": "max(0, amt_line4 - (round_cents(amt_l36 * 0.1071) + round_cents(amt_l33 * 0.2857) + round_cents(amt_l30 * 0.4643) + amt_l23)) if amt1116_ws18_needed else amt_line4",
+        "line": "AMT Form 1116 line 18: Form 6251 line 4, or the AMT Worksheet for Line 18 (lines 36, 33 and 30 times 0.1071, 0.2857 and 0.4643, plus line 23, subtracted)",
+        "authority": [
+          "f6251-2024",
+          "f6251-2025",
+          "f6251-2026",
+          "i6251-2024-amtftc",
+          "i6251-2025-amtftc",
+          "i6251-2026-amtftc",
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026"
+        ]
+      },
+      {
+        "name": "amt1116_passive_line14",
+        "expr": "ftc_passive_taxes + amt_ftc_passive_carryover - ftc_passive_reduction",
+        "line": "AMT Form 1116 lines 9-14, passive category (line 10: the AMTFTC carryover)",
+        "authority": [
+          "f6251-2024",
+          "f6251-2025",
+          "f6251-2026",
+          "i6251-2024-amtftc",
+          "i6251-2025-amtftc",
+          "i6251-2026-amtftc",
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026"
+        ]
+      },
+      {
+        "name": "amt1116_passive_line19",
+        "expr": "0 if ftc_passive_line17 <= 0 or amt1116_line18 <= 0 else min(1, ftc_passive_line17 / amt1116_line18)",
+        "line": "AMT Form 1116 line 19, passive category (line 17 is the regular line 17)",
+        "authority": [
+          "f6251-2024",
+          "f6251-2025",
+          "f6251-2026",
+          "i6251-2024-amtftc",
+          "i6251-2025-amtftc",
+          "i6251-2026-amtftc",
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026"
+        ]
+      },
+      {
+        "name": "amt1116_passive_line24",
+        "expr": "0 if not (ftc_passive_taxes + amt_ftc_passive_carryover > 0) else min(amt1116_passive_line14, round_cents(amt_line7 * amt1116_passive_line19))",
+        "line": "AMT Form 1116 lines 20-24, passive category (line 20: Form 6251 line 7)",
+        "authority": [
+          "f6251-2024",
+          "f6251-2025",
+          "f6251-2026",
+          "i6251-2024-amtftc",
+          "i6251-2025-amtftc",
+          "i6251-2026-amtftc",
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026"
+        ]
+      },
+      {
+        "name": "amt1116_passive_unused",
+        "expr": "0 if not amt_ftc_simplified or not (ftc_passive_taxes + amt_ftc_passive_carryover > 0) else max(0, amt1116_passive_line14 - amt1116_passive_line24)",
+        "line": "AMTFTC available to carry, passive category",
+        "authority": [
+          "f6251-2024",
+          "f6251-2025",
+          "f6251-2026",
+          "i6251-2024-amtftc",
+          "i6251-2025-amtftc",
+          "i6251-2026-amtftc",
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026"
+        ]
+      },
+      {
+        "name": "amt1116_general_line14",
+        "expr": "ftc_general_taxes + amt_ftc_general_carryover - ftc_general_reduction",
+        "line": "AMT Form 1116 lines 9-14, general category (line 10: the AMTFTC carryover)",
+        "authority": [
+          "f6251-2024",
+          "f6251-2025",
+          "f6251-2026",
+          "i6251-2024-amtftc",
+          "i6251-2025-amtftc",
+          "i6251-2026-amtftc",
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026"
+        ]
+      },
+      {
+        "name": "amt1116_general_line19",
+        "expr": "0 if ftc_general_line17 <= 0 or amt1116_line18 <= 0 else min(1, ftc_general_line17 / amt1116_line18)",
+        "line": "AMT Form 1116 line 19, general category (line 17 is the regular line 17)",
+        "authority": [
+          "f6251-2024",
+          "f6251-2025",
+          "f6251-2026",
+          "i6251-2024-amtftc",
+          "i6251-2025-amtftc",
+          "i6251-2026-amtftc",
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026"
+        ]
+      },
+      {
+        "name": "amt1116_general_line24",
+        "expr": "0 if not (ftc_general_taxes + amt_ftc_general_carryover > 0) else min(amt1116_general_line14, round_cents(amt_line7 * amt1116_general_line19))",
+        "line": "AMT Form 1116 lines 20-24, general category (line 20: Form 6251 line 7)",
+        "authority": [
+          "f6251-2024",
+          "f6251-2025",
+          "f6251-2026",
+          "i6251-2024-amtftc",
+          "i6251-2025-amtftc",
+          "i6251-2026-amtftc",
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026"
+        ]
+      },
+      {
+        "name": "amt1116_general_unused",
+        "expr": "0 if not amt_ftc_simplified or not (ftc_general_taxes + amt_ftc_general_carryover > 0) else max(0, amt1116_general_line14 - amt1116_general_line24)",
+        "line": "AMTFTC available to carry, general category",
+        "authority": [
+          "f6251-2024",
+          "f6251-2025",
+          "f6251-2026",
+          "i6251-2024-amtftc",
+          "i6251-2025-amtftc",
+          "i6251-2026-amtftc",
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026"
+        ]
+      },
+      {
+        "name": "amt1116_line33",
+        "expr": "unsupported('the AMT foreign tax credit with a high-tax kickout group is not figured: the group is tested at the AMT rate (TODO 13.27)') if ftc_htko_income > 0 else min(amt_line7, amt1116_passive_line24 + amt1116_general_line24)",
+        "line": "AMT Form 1116 line 33",
+        "authority": [
+          "f6251-2024",
+          "f6251-2025",
+          "f6251-2026",
+          "i6251-2024-amtftc",
+          "i6251-2025-amtftc",
+          "i6251-2026-amtftc",
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026"
+        ]
+      },
+      {
+        "name": "amt1116_line35",
+        "expr": "amt1116_line33 - round_cents(amt1116_line33 * ftc_boycott_factor)",
+        "line": "AMT Form 1116 lines 34-35 (Part IV with the international boycott factor): the AMTFTC",
+        "authority": [
+          "f6251-2024",
+          "f6251-2025",
+          "f6251-2026",
+          "i6251-2024-amtftc",
+          "i6251-2025-amtftc",
+          "i6251-2026-amtftc",
+          "f1116-2024",
+          "f1116-2025",
+          "f1116-2026"
+        ]
+      },
+      {
         "name": "amt_line8",
-        "expr": "ftc_credit if amt_ftc_by_election else 0",
-        "line": "Line 8: the AMT foreign tax credit (with the election to claim the credit without Form 1116, the Schedule 3 line 1 credit)",
+        "expr": "ftc_credit if amt_ftc_by_election else (amt1116_line35 if has_foreign_taxes and amt_ftc_simplified and foreign_tax_credit == 0 else 0)",
+        "line": "Line 8: the AMT foreign tax credit (with the election to claim the credit without Form 1116, the Schedule 3 line 1 credit; under the simplified limitation election, the AMT Form 1116 line 35)",
         "authority": [
           "f6251-2024",
           "f6251-2025",
@@ -590,7 +820,7 @@
       },
       {
         "name": "amt_line9",
-        "expr": "0 if amt_line6 <= 0 else (unsupported('Form 6251 line 8, the AMT foreign tax credit, is figured only for a credit claimed without Form 1116 (ftc_election); Form 8801 line 23 and Form 3800 need line 9 (TODO 13.27)') if foreign_tax_credit > 0 or (ftc_credit > 0 and not amt_ftc_by_election) else (max(0, amt_line7 - amt_line8) if amt_supported else 0))",
+        "expr": "0 if amt_line6 <= 0 else (unsupported('Form 6251 line 8, the AMT foreign tax credit, is figured only for a credit claimed without Form 1116 (ftc_election) or with Form 1116 under the simplified limitation election (amt_ftc_simplified); Form 8801 line 23 and Form 3800 need line 9 (TODO 13.27)') if foreign_tax_credit > 0 or (ftc_credit > 0 and not amt_ftc_by_election and not amt_ftc_simplified) else (max(0, amt_line7 - amt_line8) if amt_supported else 0))",
         "line": "Line 9 (tentative minimum tax, for Form 8801 line 23)",
         "authority": [
           "f6251-2024",
@@ -621,7 +851,10 @@
     "outputs": [
       "amt",
       "amt_line9",
-      "amt_atnol_carryover_next_year"
+      "amt_atnol_carryover_next_year",
+      "amt_line8",
+      "amt1116_passive_unused",
+      "amt1116_general_unused"
     ]
   }
 ]

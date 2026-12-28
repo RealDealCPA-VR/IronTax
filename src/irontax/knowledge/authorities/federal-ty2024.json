@@ -5539,7 +5539,7 @@
   {
     "id": "i6251-2024-amtftc",
     "citation": "Instructions for Form 6251 (2024), line 8",
-    "title": "The AMT foreign tax credit when the foreign tax credit is claimed without Form 1116 (2024)",
+    "title": "The AMT foreign tax credit: with the election to claim the credit without Form 1116, and the AMT Form 1116 under the simplified limitation election (2024)",
     "type": "form_instructions",
     "effective_from": "2024-01-01",
     "effective_to": "2024-12-31",
@@ -5549,7 +5549,17 @@
     "excerpts": [
       "Figuring the AMTFTC. If you made an election to claim the foreign tax credit on your 2024 tax return without filing Form 1116, your AMTFTC is the same as the foreign tax credit",
       "on Schedule 3 (Form 1040), line 1. Enter that amount on Form 6251, line 8.",
-      "You will figure the AMTFTC using the same limitation rules that apply to the foreign tax credit for regular tax purposes, but with AMT amounts."
+      "You will figure the AMTFTC using the same limitation rules that apply to the foreign tax credit for regular tax purposes, but with AMT amounts.",
+      "You may elect to use a simplified section 904 limitation to figure your AMTFTC. If you do, when figuring your AMTFTC, you will use the same net foreign source income for AMT that you used for regular tax. (The amount on line 17 of your AMT Form 1116 will be the same as the amount on line 17 of your regular tax Form 1116.)",
+      "Simplified limitation election. If you previously made or are making the simplified limitation election, complete Part II and lines 9 through 14. Use your AMTFTC carryover, if any, on line 10. Skip lines 15 and 16. Enter on your AMT Form 1116, line 17, the same amount you entered on that line for the regular tax.",
+      "Step 4. Enter the amount from line 4 of Form 6251 on line 18 of the AMT Form 1116 unless you must complete an AMT Worksheet for Line 18.",
+      "In most cases, you must complete an AMT Worksheet for Line 18 if you completed Part III of Form 6251 and: • Line 38 of Form 6251 is smaller than line 39, and • Line 17 of Form 6251 is greater than zero.",
+      "1. Enter the amount from Form 6251, line 4, on line 1 of the worksheet. 2. Skip lines 2 and 3 of the worksheet. 3. Enter the amount from Form 6251, line 36, on line 4 of the worksheet. 4. Multiply line 4 of the worksheet by 0.1071 (instead of the number used for regular tax). Enter the result on line 5 of the worksheet. 5. Enter the amount from Form 6251, line 33, on line 6 of the worksheet. 6. Multiply line 6 of the worksheet by 0.2857 (instead of the number used for regular tax). Enter the result on line 7 of the worksheet. 7. Enter the amount from Form 6251, line 30, on line 8 of the worksheet. 8. Multiply line 8 of the worksheet by 0.4643 (instead of the number used for regular tax). Enter the result on line 9 of the worksheet. 9. Enter the amount from Form 6251, line 23, on line 10 of the worksheet. 10. Complete lines 11 and 12 of the worksheet, as instructed on the worksheet.",
+      "Step 5. Enter the amount from Form 6251, line 7, on the AMT Form 1116, line 20. Complete lines 19 through 24 of the AMT Form 1116. Step 6. Complete Part IV of the first AMT Form 1116 only. Enter on Form 6251, line 8, the amount from line 35 of the first AMT Form 1116.",
+      "When applying the separate categories of income, use the applicable AMT rate instead of the regular tax rate to determine if any income is “high-taxed.”",
+      "But even if you meet the requirements above, you don’t need to complete an AMT Worksheet for Line 18 if: • You qualify for the adjustment exception under Qualified Dividends and Capital Gain Tax Worksheet (Individuals) or Adjustments to foreign qualified dividends under Schedule D Filers in the Instructions for Form 1116, and",
+      "If your AMTFTC is limited, the unused amount may generally be carried back or forward according to section 904(c).",
+      "• Line 17 of Form 6251 isn’t more than $232,600 ($116,300 if married filing separately"
     ],
     "verification": "verified"
   },

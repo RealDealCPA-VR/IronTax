@@ -111,7 +111,7 @@
           ]
         },
         {
-          "form": "Other taxes: AMT (Form 6251), Forms 8959, 8960, 5329, 8814, 1062",
+          "form": "Other taxes: AMT (Form 6251, with the AMT foreign tax credit claimed without Form 1116 or on an AMT Form 1116 under the simplified limitation election), Forms 8959, 8960, 5329, 8814, 1062",
           "rules": [
             "fed.ind.form_6251",
             "fed.ind.form_8959",
@@ -674,7 +674,7 @@
       ],
       "out_of_scope": [
         {
-          "form": "What 13.13 refuses or guards: a section 904(f)(3) disposition, netting offsetting separate limitation loss accounts and the section 904(g)(5) election, foreign capital gains of a Schedule D filer (Worksheets A and B) and foreign qualified dividends with a Form 4952 line 4g election, other categories and the AMT foreign tax credit",
+          "form": "What 13.13 refuses or guards: a section 904(f)(3) disposition, netting offsetting separate limitation loss accounts and the section 904(g)(5) election, foreign capital gains of a Schedule D filer (Worksheets A and B) and foreign qualified dividends with a Form 4952 line 4g election, other categories and the AMT foreign tax credit with Form 1116 without the simplified limitation election or with a high-tax kickout group",
           "todo": "13.25"
         },
         {

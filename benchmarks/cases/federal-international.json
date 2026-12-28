@@ -413,6 +413,34 @@
         "kind": "worked",
         "derivation": "2025, single, wages $100,000 of which $20,000 is general category foreign income. Form 1116 line 3f = 20,000 / 100,000 = 0.2, so line 6 apportions $3,150 of the $15,750 standard deduction and line 15 is $16,850. Instructions for Form 1116 (2025), line 16 adjustment 4: the maximum potential recapture of the general overall foreign loss account is the lesser of the category's income, $16,850, or the $12,000 balance = $12,000; the amount recharacterized is the lesser of that or 50% of the total foreign taxable income, 50% x $16,850 = $8,425. Line 16 is ($8,425), line 17 = $16,850 - $8,425 = $8,425, and $12,000 - $8,425 = $3,575 stays in the account."
       }
+    },
+    {
+      "id": "amt-foreign-tax-credit-simplified-limitation-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 200000,
+        "has_foreign_taxes": true,
+        "ftc_general_income": 50000,
+        "ftc_general_gross_foreign": 50000,
+        "ftc_general_taxes": 15000,
+        "ftc_gross_income_all": 200000,
+        "amt_iso_adjustment": 300000,
+        "amt_ftc_simplified": true
+      },
+      "expect": {
+        "values": {
+          "ftc_credit": 9266.75,
+          "amt_line8": 10184.42,
+          "amt": 72565.33,
+          "amt1116_general_unused": 4815.58
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025, single. Regular tax: taxable income $200,000 - $15,750 = $184,250; tax $184,250 x 24% - $7,153 = $37,067 (Tax Computation Worksheet). Form 1116 (general): line 3f = 50,000 / 200,000 = 0.25, line 6 = 0.25 x $15,750 = $3,937.50, line 17 = $46,062.50, line 19 = 46,062.50 / 184,250 = 0.25, line 21 = $9,266.75 (less than the $15,000 of taxes) = the credit. Form 6251 line 10 = $37,067 - $9,266.75 = $27,800.25. Form 6251: line 4 = $184,250 + $15,750 standard deduction + $300,000 incentive stock options = $500,000; exemption $88,100 (no phase-out below $626,350), line 6 = $411,900; line 7 = $411,900 x 28% - $4,782 = $110,550. Instructions for Form 6251 (2025), line 8, simplified limitation election: the AMT Form 1116 line 17 is the regular $46,062.50; line 18 is Form 6251 line 4, $500,000 (no Part III); line 20 is line 7, $110,550; line 21 = $110,550 x 0.092125 = $10,184.42, under the $15,000 of taxes, so line 8 = $10,184.42 and $4,815.58 of AMTFTC is unused. AMT = $110,550 - $10,184.42 - $27,800.25 = $72,565.33."
+      }
     }
   ]
 }

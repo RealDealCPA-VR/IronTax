@@ -872,6 +872,19 @@ Global acceptance rules (apply to every task):
   Gap closed 2026-12-27: employer-provided adoption benefits with no adoption credit claimed were ignored without a
   word; guard fed.ind.guard.adoption_employer_benefits now reports them (Form 8839 Part III and line 1f stay open:
   line 1f would have to join the wages input, which every wage-based rule reads).
+  Part 7 done 2026-12-28: Form 6251 line 8 with Form 1116 under the simplified limitation election
+  (amt_ftc_simplified; Instructions for Form 6251, line 8, 2024-2026). There is an AMT Form 1116 for each category,
+  with these lines:
+  - line 17: the regular line 17;
+  - line 18: Form 6251 line 4, or the AMT Worksheet for Line 18 (lines 36, 33 and 30 times 0.1071, 0.2857 and
+    0.4643, plus line 23) when line 38 is below line 39, unless the adjustment exception applies with line 17 inside
+    the 26% bracket;
+  - line 20: Form 6251 line 7;
+  - lines 9-14: with the AMTFTC carryover stated;
+  - Part IV: with the boycott factor.
+  This feeds line 9 (Forms 8801 and 3800). Rules fed.ind.form_6251 1.12.0 and fed.ind.form_1116 1.6.1. Still refused
+  by name: the AMTFTC without the election (AMT Part I amounts), with a high-tax kickout group (tested at the AMT
+  rate) or with a stated credit.
 - [ ] 13.19 What 13.7 guards: partnership special allocations and section 704(c), changes in partners' or
   shareholders' interests during the year (section 706(d); the S corporation per-day allocation), Schedule K items
   other than Form 1065 lines 1-10, 14a and 18-19 and Form 1120-S lines 1-9 and 16a-16d, worksheet line 1b rentals,
@@ -1417,6 +1430,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (AMT foreign tax credit, 13.27 part 7):** the AMT Form 1116 under the simplified limitation election.
+  Gate: 1,727 tests pass; bench 477/477 (99 source-proven, 378 hand-worked); 186 rules, 974 authorities, 553 snapshots.
 - **2026-12-28 (Form 1116 loss account recapture, 13.25 part 5):** overall foreign, separate limitation and overall domestic loss accounts.
   Gate: 1,723 tests pass; bench 476/476 (99 source-proven, 377 hand-worked); 186 rules, 974 authorities, 553 snapshots.
 - **2026-12-28 (Form 1116 line 16 loss allocation, 13.25 part 4):** foreign losses between categories and a U.S. loss across them.

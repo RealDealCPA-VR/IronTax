@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_1116",
-    "version": "1.6.0",
+    "version": "1.6.1",
     "status": "validated",
     "kind": "calculation",
     "title": "Foreign tax credit (Form 1116, passive and general category income; Schedule 3 line 1)",
@@ -361,8 +361,18 @@
     },
     "steps": [
       {
+        "name": "ftc_adjustment_exception_met",
+        "expr": "ftc_ws18_base <= ftc_adjustment_exception[filing_status] and ftc_passive_qdcg + ftc_general_qdcg < 20000",
+        "line": "The adjustment exception: foreign qualified dividends and capital gains under $20,000 and taxable income within the threshold",
+        "authority": [
+          "i1116-2024",
+          "i1116-2025",
+          "i1116-2026"
+        ]
+      },
+      {
         "name": "ftc_qdcg_adjust",
-        "expr": "ftc_ws18_required and not (ftc_ws18_base <= ftc_adjustment_exception[filing_status] and ftc_passive_qdcg + ftc_general_qdcg < 20000)",
+        "expr": "ftc_ws18_required and not ftc_adjustment_exception_met",
         "line": "Foreign qualified dividends and capital gains: adjust line 1a and complete the Worksheet for Line 18 (needed, and the adjustment exception is not met; when it is met the election not to adjust is made)",
         "authority": [
           "i1116-2024",
@@ -1373,7 +1383,8 @@
       "ftc_passive_odl_balance_next",
       "ftc_general_ofl_balance_next",
       "ftc_general_sll_balance_next",
-      "ftc_general_odl_balance_next"
+      "ftc_general_odl_balance_next",
+      "ftc_adjustment_exception_met"
     ]
   },
   {
