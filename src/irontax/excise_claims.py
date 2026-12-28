@@ -25,7 +25,10 @@ With 3 it is Schedule 3, Certain Fuel Mixtures and the Alternative Fuel Credit (
 credits expired after 2024), at least $200 unless the case says "filed_electronically": true. With 5 it is Schedule 5,
 Section 4081(e) and 6435 Claims: each entry one payment of a second tax or one removal of dyed fuel, as
 {"line": 1-10, "gallons": n, "date": "YYYY-MM-DD"} (line 6 with "tax_paid" instead of gallons), figured at the Form 720
-rate for the line's fuel and added by line for Part I.
+rate for the line's fuel and added by line for Part I. With 6 it is Schedule 6, Other Claims: each entry
+{"crn": n, "amount": stated refund} for a tax in the instructions' Tax and CRN chart or on Forms 2290 (365), 730
+(368) or 11-C (367), or {"crn": 310, "gallons": n} for diesel-water fuel emulsion blending ($.046 a gallon, at least
+$750).
 """
 from __future__ import annotations
 
@@ -57,7 +60,7 @@ S2_MINIMUMS = ((("1",), ("1", "2", "3"), 200, "lines 1, 2 and 3"), (("2", "3"), 
                (("4", "5"), ("4", "5"), 200, "lines 4a, 4b, 5a and 5b"))
 SCHEDULES = {1: ("fed.f8849.schedule_1_claim", "s1", S1_USES), 2: ("fed.f8849.schedule_2_claim", "s2", S2_USES),
              3: ("fed.f8849.schedule_3_claim", "s3", {}), 5: ("fed.f8849.schedule_5_claim", "s5", {}),
-             8: ("fed.f8849.schedule_8_claim", "s8", {})}
+             6: ("fed.f8849.schedule_6_claim", "s6", {}), 8: ("fed.f8849.schedule_8_claim", "s8", {})}
 # Lines a schedule prints without a rate that applies: the rule refuses them by name.
 NO_RATE = {3: ("2d", "3d")}
 
@@ -142,7 +145,7 @@ def prepare_8849(case: dict, year: int, registry) -> dict:
     if isinstance(n, bool) or n not in SCHEDULES:
         raise ValueError("form_8849_schedule is 1 (nontaxable use of fuels), 2 (sales by registered ultimate vendors), "
                          "3 (certain fuel mixtures and the alternative fuel credit), 5 (section 4081(e) and 6435 "
-                         "claims) or 8 (registered credit card issuers)")
+                         "claims), 6 (other claims) or 8 (registered credit card issuers)")
     electronic = case.get("filed_electronically", False)
     if not isinstance(electronic, bool) or (electronic and n != 3):
         raise ValueError("filed_electronically (true or false) is for Schedule 3 (Form 8849), whose $200 minimum does "
@@ -156,6 +159,8 @@ def prepare_8849(case: dict, year: int, registry) -> dict:
                          "the facts")
     if n == 5:
         return _schedule_5(entries, year, registry)
+    if n == 6:
+        return _schedule_6(entries, year, registry)
     rates = registry.rules[rule].params[f"{p}_rates"].by_year[year]
     rows, seen = [], set()
     for i, e in enumerate(entries):
@@ -257,3 +262,44 @@ def _schedule_5(entries: list, year: int, registry) -> dict:
     total = sum((r["amount"] for r in rows), Decimal(0))
     return {"facts": {"f8849_s5_refund": total}, "rows": rows, "schedule": 5,
             "authorities": [f"f8849s5-{year}", f"i8849s5-{year}", f"f8849-{year}"]}
+
+
+def _schedule_6(entries: list, year: int, registry) -> dict:
+    """Schedule 6: a stated refund for each CRN, or CRN 310 figured from gallons."""
+    params = registry.rules["fed.f8849.schedule_6_claim"].params
+    taxes, emulsion_rate = params["s6_taxes"].by_year[year], params["s6_emulsion_rate"].by_year[year]
+    rows = []
+    for i, e in enumerate(entries):
+        if not isinstance(e, dict):
+            raise ValueError(f"fuel_claims {i} must be an object")
+        crn = str(e.get("crn", "")).strip()
+        where = f"fuel_claims {i} (Schedule 6 CRN {crn or '?'})"
+        unknown = set(e) - {"crn", "amount", "gallons", "description"}
+        if unknown:
+            raise ValueError(f"{where}: unknown keys {sorted(unknown)}")
+        if crn not in taxes:
+            raise ValueError(f"{where}: crn is a CRN the Schedule 6 instructions list: {', '.join(sorted(taxes))}")
+        if crn == "310":
+            if "gallons" not in e or "amount" in e:
+                raise ValueError(f"{where}: give gallons of undyed diesel fuel used to make the emulsion; the claim is "
+                                 "figured at $.046 a gallon")
+            facts = {"s6_crn": crn, "s6_gallons": _number(e["gallons"], f"{where} gallons")}
+        else:
+            if "amount" not in e or "gallons" in e:
+                raise ValueError(f"{where}: give amount, the refund claimed as you figured it (attach how you figured "
+                                 "it, as the instructions ask)")
+            facts = {"s6_crn": crn, "s6_amount": _number(e["amount"], f"{where} amount")}
+        r = Evaluation(registry, year, {k: Fact.of(v) for k, v in facts.items()}).run(["s6_refund"], guards=False)
+        if r.unresolved or r.abstained:
+            raise ValueError(f"{where}: {r.abstained or r.missing}")
+        rows.append({"line": crn, "type_of_use": None, "gallons": facts.get("s6_gallons"),
+                     "rate": emulsion_rate if crn == "310" else None, "amount": r.values["s6_refund"],
+                     "stated": crn != "310", "schedule": 6, "description": str(e.get("description", "")) or taxes[crn]})
+    emulsion = sum((r["amount"] for r in rows if r["line"] == "310"), Decimal(0))
+    if any(r["line"] == "310" for r in rows) and emulsion < 750:
+        raise ValueError(f"Schedule 6 (Form 8849) CRN 310: the diesel-water fuel emulsion claim is {emulsion}, less than "
+                         "the $750 it must be (combining it with a Schedule 1 claim is not figured; see Annual Claims in "
+                         "the Form 8849 instructions)")
+    total = sum((r["amount"] for r in rows), Decimal(0))
+    return {"facts": {"f8849_s6_refund": total}, "rows": rows, "schedule": 6,
+            "authorities": [f"f8849s6-{year}", f"i8849s6-{year}", f"f8849-{year}"]}

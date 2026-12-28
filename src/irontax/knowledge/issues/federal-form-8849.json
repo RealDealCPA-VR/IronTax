@@ -3,12 +3,13 @@
   "issues": [
     {
       "id": "fed.f8849.return",
-      "title": "Claim for refund of excise taxes (Form 8849, Schedules 1, 2, 3, 5 and 8)",
+      "title": "Claim for refund of excise taxes (Form 8849, Schedules 1, 2, 3, 5, 6 and 8)",
       "trigger": [
         "f8849_s1_refund >= 0",
         "f8849_s2_refund >= 0",
         "f8849_s3_refund >= 0",
         "f8849_s5_refund >= 0",
+        "f8849_s6_refund >= 0",
         "f8849_s8_refund >= 0"
       ],
       "targets": [
@@ -29,7 +30,10 @@
         "Schedule 5",
         "section 4081(e)",
         "section 6435",
-        "second tax"
+        "second tax",
+        "Schedule 6",
+        "other claims",
+        "CRN"
       ]
     }
   ],

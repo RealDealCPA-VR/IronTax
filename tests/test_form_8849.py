@@ -48,8 +48,6 @@ def test_minimum_and_refusals():
             claim(row)
     with pytest.raises(ValueError, match="fuel_claims"):
         resolve({"tax_year": 2025, "return": "1040", "fuel_claims": [{"line": "3a", "gallons": 1}]}, KB)
-    wp = claim({"line": "3a", "gallons": 4000, "type_of_use": 2}, facts={"f8849_other_schedules": True})
-    assert any(g["rule"] == "fed.f8849.guard.other" for g in wp.unsupported)
 
 
 def test_stated_refund_without_claims():
@@ -90,7 +88,7 @@ def test_one_schedule_per_form_8849():
     wp = resolve({"tax_year": 2025, "return": "8849", "facts": {"f8849_s1_refund": 900, "f8849_s8_refund": 300}}, KB)
     assert "own" in str(wp.calculation["abstained"].get("f8849_line1a"))
     with pytest.raises(ValueError, match="form_8849_schedule is 1"):
-        claim({"line": "1", "gallons": 1}, form_8849_schedule=6)
+        claim({"line": "1", "gallons": 1}, form_8849_schedule=7)
     with pytest.raises(ValueError, match='"return": "8849"'):
         resolve({"tax_year": 2025, "return": "720", "form_8849_schedule": 2}, KB)
 
@@ -144,3 +142,22 @@ def test_schedule_5_lines_add_and_refusals():
         claim({"line": 1, "gallons": 10, "date": "2024-01-05"}, form_8849_schedule=5)
     with pytest.raises(ValueError, match="YYYY-MM-DD"):
         claim({"line": 1, "gallons": 10}, form_8849_schedule=5)
+
+
+def test_schedule_6_other_claims():
+    # CRN 310: 20,000 gallons x $.046 = 920.00; CRN 326 stated 1,250.50; CRN 365 stated 330.00.
+    rows = [{"crn": 310, "gallons": 20000}, {"crn": 326, "amount": 1250.50}, {"crn": 365, "amount": 330}]
+    wp = claim(*rows, year=2026, form_8849_schedule=6)
+    assert refund(wp) == Decimal("2500.50")
+    assert "## Schedule 6 (Form 8849)" in wp.to_markdown()
+    with pytest.raises(ValueError, match=r"\$750"):
+        claim({"crn": 310, "gallons": 10000}, form_8849_schedule=6)   # 460.00
+    with pytest.raises(ValueError, match="after December 31, 2025"):
+        claim({"crn": 475, "amount": 12}, form_8849_schedule=6)
+    assert refund(claim({"crn": 475, "amount": 12}, year=2026, form_8849_schedule=6)) == Decimal("12")
+    with pytest.raises(ValueError, match="CRN the Schedule 6 instructions list"):
+        claim({"crn": 999, "amount": 1}, form_8849_schedule=6)
+    with pytest.raises(ValueError, match="give amount"):
+        claim({"crn": 326, "gallons": 1}, form_8849_schedule=6)
+    wp = resolve({"tax_year": 2025, "return": "8849", "facts": {"f8849_s1_refund": 900, "f8849_s6_refund": 50}}, KB)
+    assert "Schedule 6 beside" in str(wp.calculation["abstained"].get("f8849_line1a"))

@@ -1,10 +1,10 @@
 [
   {
     "id": "fed.f8849.return",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "calculation",
-    "title": "Claim for refund of excise taxes (Form 8849 line 1a with Schedule 1, 2, 3, 5 or 8)",
+    "title": "Claim for refund of excise taxes (Form 8849 line 1a with Schedule 1, 2, 3, 5, 6 or 8)",
     "jurisdiction": "US",
     "years": [
       2024,
@@ -31,7 +31,13 @@
       "f8849s5-2026",
       "i8849s5-2024",
       "i8849s5-2025",
-      "i8849s5-2026"
+      "i8849s5-2026",
+      "f8849s6-2024",
+      "f8849s6-2025",
+      "f8849s6-2026",
+      "i8849s6-2024",
+      "i8849s6-2025",
+      "i8849s6-2026"
     ],
     "forms": [
       "Form 8849",
@@ -39,9 +45,10 @@
       "Schedule 2 (Form 8849)",
       "Schedule 3 (Form 8849)",
       "Schedule 5 (Form 8849)",
+      "Schedule 6 (Form 8849)",
       "Schedule 8 (Form 8849)"
     ],
-    "notes": "Line 1a is the total refund of the one schedule attached (Schedules 1, 2, 3, 5 and 8 are each filed with a Form 8849 of their own). Each schedule's total refund is figured from the case's fuel_claims (irontax.excise_claims; \"form_8849_schedule\" 1, 2, 3, 5 or 8). Schedule 1 must total at least $750 and Schedule 8 at least $200 (a smaller Schedule 1 claim is an annual claim, Form 4136); Schedule 2's minimums by fuel ($200 for lines 1-3 with a diesel claim, $100 for lines 2-3 with a kerosene claim, $200 for lines 4-5) are checked from its lines, as is Schedule 3's $200 for lines 2-3 unless the claim is filed electronically. Schedule 6 is reported by guard fed.f8849.guard.other.",
+    "notes": "Line 1a is the total refund of the one schedule attached (Schedules 1, 2, 3, 5 and 8 are each filed with a Form 8849 of their own). Each schedule's total refund is figured from the case's fuel_claims (irontax.excise_claims; \"form_8849_schedule\" 1, 2, 3, 5, 6 or 8). Schedule 1 must total at least $750 and Schedule 8 at least $200 (a smaller Schedule 1 claim is an annual claim, Form 4136); Schedule 2's minimums by fuel ($200 for lines 1-3 with a diesel claim, $100 for lines 2-3 with a kerosene claim, $200 for lines 4-5) are checked from its lines, as is Schedule 3's $200 for lines 2-3 unless the claim is filed electronically. Schedule 6 (other claims) is one schedule per case too; its CRN 310 claim must be at least $750 (combining it with a Schedule 1 claim is refused by name).",
     "inputs": {
       "f8849_s1_refund": {
         "type": "money",
@@ -72,12 +79,18 @@
         "default": 0,
         "assumption": "No Schedule 5 claim",
         "description": "Schedule 5 (Form 8849) total claim: column (a) of Part I lines 1-10 added (figured from the case's fuel_claims with form_8849_schedule 5)"
+      },
+      "f8849_s6_refund": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Schedule 6 claim",
+        "description": "Schedule 6 (Form 8849) total refund: lines 1-5 added (figured from the case's fuel_claims with form_8849_schedule 6)"
       }
     },
     "steps": [
       {
         "name": "f8849_line1a",
-        "expr": "unsupported('Form 8849: Schedules 1, 2, 3, 5 and 8 are each filed with a Form 8849 of their own') if (1 if f8849_s1_refund > 0 else 0) + (1 if f8849_s2_refund > 0 else 0) + (1 if f8849_s3_refund > 0 else 0) + (1 if f8849_s5_refund > 0 else 0) + (1 if f8849_s8_refund > 0 else 0) > 1 else unsupported('Schedule 1 (Form 8849): the claim must be at least $750; a smaller amount is an annual claim (Form 4136)') if 0 < f8849_s1_refund < 750 else unsupported('Schedule 8 (Form 8849): the claim must be at least $200') if 0 < f8849_s8_refund < 200 else f8849_s1_refund + f8849_s2_refund + f8849_s3_refund + f8849_s5_refund + f8849_s8_refund",
+        "expr": "unsupported('Form 8849: one schedule per claim; Schedules 1, 2, 3, 5 and 8 are each filed with a Form 8849 of their own, and a Schedule 6 beside another schedule is not figured') if (1 if f8849_s1_refund > 0 else 0) + (1 if f8849_s2_refund > 0 else 0) + (1 if f8849_s3_refund > 0 else 0) + (1 if f8849_s5_refund > 0 else 0) + (1 if f8849_s6_refund > 0 else 0) + (1 if f8849_s8_refund > 0 else 0) > 1 else unsupported('Schedule 1 (Form 8849): the claim must be at least $750; a smaller amount is an annual claim (Form 4136)') if 0 < f8849_s1_refund < 750 else unsupported('Schedule 8 (Form 8849): the claim must be at least $200') if 0 < f8849_s8_refund < 200 else f8849_s1_refund + f8849_s2_refund + f8849_s3_refund + f8849_s5_refund + f8849_s6_refund + f8849_s8_refund",
         "line": "Form 8849 line 1a: total refund (the attached schedule's total refund)",
         "authority": [
           "f8849-2024",
@@ -100,7 +113,13 @@
           "f8849s5-2026",
           "i8849s5-2024",
           "i8849s5-2025",
-          "i8849s5-2026"
+          "i8849s5-2026",
+          "f8849s6-2024",
+          "f8849s6-2025",
+          "f8849s6-2026",
+          "i8849s6-2024",
+          "i8849s6-2025",
+          "i8849s6-2026"
         ]
       }
     ],
@@ -877,35 +896,210 @@
     }
   },
   {
-    "id": "fed.f8849.guard.other",
-    "version": "1.3.0",
+    "id": "fed.f8849.schedule_6_claim",
+    "version": "1.0.0",
     "status": "validated",
-    "kind": "guard",
+    "kind": "calculation",
+    "title": "One Schedule 6 (Form 8849) claim: a stated refund by CRN, or CRN 310 at its claim rate",
     "jurisdiction": "US",
     "years": [
       2024,
       2026
     ],
-    "title": "Form 8849 schedules not figured",
     "authorities": [
-      "f8849-2024",
-      "f8849-2025",
-      "f8849-2026"
+      "f8849s6-2024",
+      "f8849s6-2025",
+      "f8849s6-2026",
+      "i8849s6-2024",
+      "i8849s6-2025",
+      "i8849s6-2026"
     ],
+    "forms": [
+      "Schedule 6 (Form 8849) lines 1-5"
+    ],
+    "notes": "Runs once for each entry of a Form 8849 case's fuel_claims list with \"form_8849_schedule\": 6 (irontax.excise_claims). Schedule 6 is for claims not reportable on Schedules 1, 2, 3, 5 and 8: a refund of a tax in the instructions' Tax and CRN chart (Form 720), on Form 2290 (CRN 365), Form 730 (CRN 368) or Form 11-C (CRN 367) is the amount the claimant figured and states (the instructions ask for how it was figured, which IronTax does not see). CRN 310, diesel-water fuel emulsion blending, is figured: $.046 a gallon of undyed diesel fuel taxed at $.244 used to make the emulsion. CRN 475, the remittance transfer tax, is only for transfers after December 31, 2025.",
     "inputs": {
-      "f8849_other_schedules": {
-        "type": "bool",
-        "default": false,
-        "assumption": "The claim is on Schedule 1, 2, 3, 5 or 8",
-        "description": "The claim is on Schedule 6 (other claims)"
+      "s6_crn": {
+        "type": "enum",
+        "values": [
+          "398",
+          "383",
+          "392",
+          "396",
+          "304",
+          "305",
+          "340",
+          "397",
+          "438",
+          "341",
+          "308",
+          "387",
+          "342",
+          "344",
+          "389",
+          "317",
+          "326",
+          "327",
+          "328",
+          "441",
+          "454",
+          "475",
+          "310",
+          "365",
+          "368",
+          "367"
+        ],
+        "description": "The CRN of the tax claimed"
+      },
+      "s6_gallons": {
+        "type": "number",
+        "default": 0,
+        "assumption": "No gallons (a stated claim)",
+        "description": "CRN 310 only: gallons of undyed diesel fuel used to produce the diesel-water fuel emulsion"
+      },
+      "s6_amount": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No stated amount",
+        "description": "The amount of refund claimed, as figured by the claimant (every CRN but 310)"
       }
     },
-    "condition": "f8849_other_schedules",
-    "provision": "Schedule 6 (Form 8849)",
-    "message": "Form 8849 Schedule 6 (other claims) is not figured; Schedules 1 (nontaxable use of fuels), 2 (sales by registered ultimate vendors), 3 (certain fuel mixtures and the alternative fuel credit, 2024), 5 (section 4081(e) and 6435 claims) and 8 (registered credit card issuers) are.",
-    "todo": "13.29",
-    "affects": [
-      "f8849_line1a"
-    ]
+    "steps": [
+      {
+        "name": "s6_refund",
+        "expr": "unsupported('Schedule 6 (Form 8849) CRN 475: the remittance transfer tax applies to transfers after December 31, 2025') if s6_crn == '475' and not s6_remittance else round_cents(s6_gallons * s6_emulsion_rate) if s6_crn == '310' else s6_amount",
+        "line": "Schedule 6 lines 1-5: amount of refund (CRN 310 at $.046 a gallon)",
+        "authority": [
+          "f8849s6-2024",
+          "f8849s6-2025",
+          "f8849s6-2026",
+          "i8849s6-2024",
+          "i8849s6-2025",
+          "i8849s6-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "s6_refund"
+    ],
+    "params": {
+      "s6_emulsion_rate": {
+        "authority": [
+          "i8849s6-2024",
+          "i8849s6-2025",
+          "i8849s6-2026"
+        ],
+        "by_year": {
+          "2024": 0.046,
+          "2025": 0.046,
+          "2026": 0.046
+        }
+      },
+      "s6_remittance": {
+        "authority": [
+          "i8849s6-2024",
+          "i8849s6-2025",
+          "i8849s6-2026"
+        ],
+        "by_year": {
+          "2024": false,
+          "2025": false,
+          "2026": true
+        }
+      },
+      "s6_taxes": {
+        "authority": [
+          "i8849s6-2024",
+          "i8849s6-2025",
+          "i8849s6-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "398": "Ozone-depleting chemicals",
+            "383": "Truck, trailer, and semitrailer chassis and bodies, and tractors",
+            "392": "Passenger vehicles (luxury tax)",
+            "396": "Taxable tires other than biasply or super single tires",
+            "304": "Taxable tires, biasply or super single tires",
+            "305": "Taxable tires, super single tires designed for steering",
+            "340": "Gas guzzler automobiles",
+            "397": "Vaccines",
+            "438": "Taxable medical devices",
+            "341": "Sport fishing equipment",
+            "308": "Fishing rods and fishing poles",
+            "387": "Fishing tackle boxes",
+            "342": "Electric outboard motors",
+            "344": "Bows, quivers, broadheads, and points",
+            "389": "Arrow shafts",
+            "317": "Imported chemical substances",
+            "326": "Transportation of persons by air",
+            "327": "Use of international air travel facilities",
+            "328": "Transportation of property by air",
+            "441": "Repurchase of corporate stock",
+            "454": "Chemicals (other than ODCs)",
+            "475": "Remittance transfer tax",
+            "310": "Diesel-water fuel emulsion blending",
+            "365": "Form 2290 (heavy highway vehicle use tax)",
+            "368": "Form 730 (tax on wagers)",
+            "367": "Form 11-C (occupational tax on wagering)"
+          },
+          "2025": {
+            "398": "Ozone-depleting chemicals",
+            "383": "Truck, trailer, and semitrailer chassis and bodies, and tractors",
+            "392": "Passenger vehicles (luxury tax)",
+            "396": "Taxable tires other than biasply or super single tires",
+            "304": "Taxable tires, biasply or super single tires",
+            "305": "Taxable tires, super single tires designed for steering",
+            "340": "Gas guzzler automobiles",
+            "397": "Vaccines",
+            "438": "Taxable medical devices",
+            "341": "Sport fishing equipment",
+            "308": "Fishing rods and fishing poles",
+            "387": "Fishing tackle boxes",
+            "342": "Electric outboard motors",
+            "344": "Bows, quivers, broadheads, and points",
+            "389": "Arrow shafts",
+            "317": "Imported chemical substances",
+            "326": "Transportation of persons by air",
+            "327": "Use of international air travel facilities",
+            "328": "Transportation of property by air",
+            "441": "Repurchase of corporate stock",
+            "454": "Chemicals (other than ODCs)",
+            "475": "Remittance transfer tax",
+            "310": "Diesel-water fuel emulsion blending",
+            "365": "Form 2290 (heavy highway vehicle use tax)",
+            "368": "Form 730 (tax on wagers)",
+            "367": "Form 11-C (occupational tax on wagering)"
+          },
+          "2026": {
+            "398": "Ozone-depleting chemicals",
+            "383": "Truck, trailer, and semitrailer chassis and bodies, and tractors",
+            "392": "Passenger vehicles (luxury tax)",
+            "396": "Taxable tires other than biasply or super single tires",
+            "304": "Taxable tires, biasply or super single tires",
+            "305": "Taxable tires, super single tires designed for steering",
+            "340": "Gas guzzler automobiles",
+            "397": "Vaccines",
+            "438": "Taxable medical devices",
+            "341": "Sport fishing equipment",
+            "308": "Fishing rods and fishing poles",
+            "387": "Fishing tackle boxes",
+            "342": "Electric outboard motors",
+            "344": "Bows, quivers, broadheads, and points",
+            "389": "Arrow shafts",
+            "317": "Imported chemical substances",
+            "326": "Transportation of persons by air",
+            "327": "Use of international air travel facilities",
+            "328": "Transportation of property by air",
+            "441": "Repurchase of corporate stock",
+            "454": "Chemicals (other than ODCs)",
+            "475": "Remittance transfer tax",
+            "310": "Diesel-water fuel emulsion blending",
+            "365": "Form 2290 (heavy highway vehicle use tax)",
+            "368": "Form 730 (tax on wagers)",
+            "367": "Form 11-C (occupational tax on wagering)"
+          }
+        }
+      }
+    }
   }
 ]

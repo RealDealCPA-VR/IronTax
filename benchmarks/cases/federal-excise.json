@@ -616,7 +616,7 @@
         "source_id": "irs-i8849s5-2026-05",
         "quote": [
           "Janet is a taxable fuel registrant that owns 10,000",
-            "gallons of gasoline that is being transported on a vessel in the United States.",
+          "gallons of gasoline that is being transported on a vessel in the United States.",
           "In Part I of Schedule 5, Caroline enters “1,840.00” in column 1(a)."
         ],
         "derivation": "Instructions for Schedule 5 (Form 8849) (Rev. May 2026), section 4081(e) example: Caroline pays the second section 4081 tax on the removal of the same 10,000 gallons of gasoline on June 9, 2026, and claims it on Schedule 5 line 1: $1,840.00 in column 1(a) (10,000 x $.184, the Form 720 IRS No. 62 rate). It is the only claim, so the total claim and Form 8849 line 1a are $1,840.00."
@@ -647,9 +647,31 @@
           "On August 10, 2026, Andrew dyes 5,000 gallons of the diesel fuel and removes the dyed diesel fuel from the second approved",
           "to claim a refund in the amount of the $1,220 section 4081 tax paid with respect to such fuel.",
           "Use line 9 for section 6435 claims for dyed diesel",
-            "fuel, effective December 31, 2025, and later."
+          "fuel, effective December 31, 2025, and later."
         ],
         "derivation": "Instructions for Schedule 5 (Form 8849) (Rev. May 2026), section 6435 example: Andrew paid the section 4081 tax (including the LUST tax) on 10,000 gallons of undyed diesel fuel removed June 25, 2026 ($2,440), then dyed and removed 5,000 of those gallons on August 10, 2026. His Schedule 5 claim, on line 9 (dyed diesel fuel, section 6435 claims), is the $1,220 section 4081 tax paid on those 5,000 gallons (5,000 x $.244). It is the only claim, so Form 8849 line 1a is $1,220.00."
+      }
+    },
+    {
+      "id": "form-8849-schedule-6-diesel-water-emulsion-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "return": "8849",
+      "form_8849_schedule": 6,
+      "fuel_claims": [
+        {
+          "crn": 310,
+          "gallons": 18000
+        }
+      ],
+      "expect": {
+        "values": {
+          "f8849_line1a": 828.0
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Instructions for Schedule 6 (Form 8849) (Rev. June 2026), Diesel-water fuel emulsion blending (CRN 310): 'The claim rate for undyed diesel fuel taxed at $.244 (CRN 310) and used to produce a diesel-water fuel emulsion is $.046 per gallon of diesel fuel' and 'The amount claimed must be at least $750.' 18,000 gallons x $.046 = $828.00, at least $750. It is the only claim, so the Schedule 6 total refund and Form 8849 line 1a are $828.00."
       }
     }
   ]

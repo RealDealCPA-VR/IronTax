@@ -6676,5 +6676,29 @@
   "text_sha256": "65b69bd6a81bf559046db91d4dcee6ef21e16a812d00a039f82d0fcf92b3b151",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "IRS"
+ },
+ {
+  "id": "irs-f8849s6-2013-08",
+  "title": "Schedule 6 (Form 8849), Other Claims (Rev. August 2013)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f8849s6.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "21ebaebc73cfe192a811c8041146b843ea5c588b01d07b2d012852001b3e5cb0",
+  "original_bytes": 54069,
+  "file": "irs-f8849s6-2013-08.txt",
+  "text_sha256": "c68a0eb4b85085f7ef8dc20d810ef7d55ccd9ab0590cd74b3e23777852113dac",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i8849s6-2026-06",
+  "title": "Instructions for Schedule 6 (Form 8849) (Rev. June 2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i8849s6.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "172de4728ba6077f95095e2fc66b6b8893e8f044bf4511594b14af4c9aff0476",
+  "original_bytes": 141695,
+  "file": "irs-i8849s6-2026-06.txt",
+  "text_sha256": "a417d26c8b555a6554cd7a2d9e60c9379f317a8d94fd69c1b3964b0f51ebf2ab",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
  }
 ]

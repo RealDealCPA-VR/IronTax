@@ -537,7 +537,7 @@
       "returns": "Forms 720, 2290 and 8849",
       "out_of_scope": [
         {
-          "form": "Form 720 IRS No. 117 for 2026 (the rate used to figure the credit), Form 7208 for an applicable specified affiliate or stock of an applicable foreign corporation or covered surrogate foreign corporation, Schedule A (the semimonthly liability record), Schedule C claims on the lines whose printed rate is marked to see the instructions and on lines 12-14 (stated), Schedule T (two-party exchange gallons), and Form 8849 Schedule 6 and Schedule 3 line 2d",
+          "form": "Form 720 IRS No. 117 for 2026 (the rate used to figure the credit), Form 7208 for an applicable specified affiliate or stock of an applicable foreign corporation or covered surrogate foreign corporation, Schedule A (the semimonthly liability record), Schedule C claims on the lines whose printed rate is marked to see the instructions and on lines 12-14 (stated), Schedule T (two-party exchange gallons), and Form 8849 Schedule 3 line 2d (sustainable aviation fuel mixtures: no rate printed) and a Schedule 6 claim beside another schedule",
           "todo": "13.29"
         }
       ],
@@ -583,22 +583,15 @@
           ]
         },
         {
-          "form": "Form 8849 with Schedule 1 (nontaxable use of fuels), Schedule 2 (sales by registered ultimate vendors), Schedule 3 (certain fuel mixtures and the alternative fuel credit, 2024; the credits expired after 2024), Schedule 5 (section 4081(e) and 6435 claims, at the Form 720 rate for each fuel) or Schedule 8 (registered credit card issuers): each line's claim at the rate printed on the schedule, Schedule 1's type of use 5 bus rates on lines 6 and 7a, the allowable types of use, each schedule's minimum claim, and line 1a",
+          "form": "Form 8849 with Schedule 1 (nontaxable use of fuels), Schedule 2 (sales by registered ultimate vendors), Schedule 3 (certain fuel mixtures and the alternative fuel credit, 2024; the credits expired after 2024), Schedule 5 (section 4081(e) and 6435 claims, at the Form 720 rate for each fuel), Schedule 6 (other claims: stated refunds by CRN, CRN 310 at $.046 a gallon) or Schedule 8 (registered credit card issuers): each line's claim at the rate printed on the schedule, Schedule 1's type of use 5 bus rates on lines 6 and 7a, the allowable types of use, each schedule's minimum claim, and line 1a",
           "rules": [
             "fed.f8849.return",
             "fed.f8849.schedule_1_claim",
             "fed.f8849.schedule_2_claim",
             "fed.f8849.schedule_3_claim",
             "fed.f8849.schedule_5_claim",
+            "fed.f8849.schedule_6_claim",
             "fed.f8849.schedule_8_claim"
-          ]
-        }
-      ],
-      "guarded": [
-        {
-          "form": "Form 8849 Schedule 6, and Schedule 3 line 2d (sustainable aviation fuel mixtures, no printed rate)",
-          "guards": [
-            "fed.f8849.guard.other"
           ]
         }
       ]

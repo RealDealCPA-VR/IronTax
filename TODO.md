@@ -984,6 +984,14 @@ Global acceptance rules (apply to every task):
   lines 9 and 10 only for removals from December 31, 2025. Both of the instructions' examples ($1,840.00 gasoline,
   $1,220.00 dyed diesel) are source-proven benchmark cases. Still open: Schedules A and T, Form 7208's special
   rules, No. 117 for 2026, Form 8849 Schedule 6 and Schedule 3 line 2d.
+  Part 11 done 2026-12-28: Form 8849 Schedule 6 (other claims, Rev. August 2013, with the June 2026 instructions),
+  "form_8849_schedule": 6 (rule fed.f8849.schedule_6_claim). A claim for a tax in the instructions' Tax and CRN
+  chart, or on Forms 2290 (CRN 365), 730 (368) or 11-C (367), is the refund the claimant figured and states. CRN
+  310 (diesel-water fuel emulsion blending) is figured at $.046 a gallon, at least $750. CRN 475 (the remittance
+  transfer tax) is only for 2026. Every Form 8849 schedule is now figured, so guard fed.f8849.guard.other is
+  retired. Refused by name: Schedule 3 line 2d (no rate printed) and a Schedule 6 beside another schedule (the CRN
+  310 minimum met with a Schedule 1 claim). Still open: Schedules A and T, Form 7208's special rules and No. 117 for
+  2026.
 - [ ] 13.30 What 13.15 still refuses by name: section 453A interest on section 1250 property (the 25% rate on
   unrecaptured gain) and for 2026 (waits on the December 2026 underpayment rate, 12.19); several section 197
   intangibles disposed of in one transaction and a loss on one while others from the same transaction are kept
@@ -1371,6 +1379,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Form 8849 Schedule 6, 13.29 part 11):** other claims by CRN; CRN 310 at $.046 a gallon.
+  Gate: 1,687 tests pass; bench 471/471 (99 source-proven, 372 hand-worked); 185 rules, 970 authorities, 551 snapshots.
 - **2026-12-28 (Form 8849 Schedule 5, 13.29 part 10):** section 4081(e) and 6435 claims at the Form 720 rates.
   Gate: 1,686 tests pass; bench 470/470 (99 source-proven, 371 hand-worked); 185 rules, 964 authorities, 549 snapshots.
 - **2026-12-28 (Form 8849 Schedule 3, 13.29 part 9):** fuel mixture and alternative fuel credit claims for 2024.
