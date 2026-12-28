@@ -5709,5 +5709,24 @@
       "However, the 90% limit doesn’t apply to an ATNOL that is attributable to qualified disaster losses before December 19, 2004"
     ],
     "verification": "verified"
+  },
+  {
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/170?link-type=pdf&year=2023",
+    "source_id": "usc-26-170-2023",
+    "verification": "verified",
+    "id": "irc-170-b-1-g-2025",
+    "citation": "IRC §170(b)(1)(G) and (B)(ii)",
+    "title": "The 60 percent limit for cash contributions and its coordination with the 50 and 30 percent limits (2025)",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "locator": "26 U.S.C. §170(b)(1)(B)(ii) and (G)(i), (iii)",
+    "excerpts": [
+      "In the case of any contribution of cash to an organization described in subparagraph (A), the total amount of such contributions which may be taken into account under subsection (a) for any taxable year beginning after December 31, 2017, and before January 1, 2026, shall not exceed 60 percent of the taxpayer’s contribution base for such year.",
+      "Contributions taken into account under this subparagraph shall not be taken into account under subparagraph (A).",
+      "subparagraph (A) shall be applied by reducing (but not below zero) the contribution limitation allowed for the taxable year under such subparagraph by the aggregate contributions allowed under this subparagraph for such taxable year, and subparagraph (B) shall be applied by treating any reference to subparagraph (A) as a reference to both subparagraph (A) and this subparagraph.",
+      "(ii) the excess of 50 percent of the taxpayer’s contribution base for the taxable year over the amount of charitable contributions allowable under subparagraph (A) (determined without regard to subparagraph (C))."
+    ],
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo), which applies to taxable years before 2026. The Instructions for Form 990-T (2025) apply the trust limits to UBTI figured without the deduction and point to section 170(b)(1)(G) for cash contributions."
   }
 ]

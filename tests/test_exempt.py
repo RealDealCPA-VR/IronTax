@@ -74,6 +74,20 @@ def test_trust_contribution_limits_and_rates():
     assert value(other_only, "eo_line4") == 5000 + 15000   # 30% of 50,000, within 50% less the 5,000
 
 
+@pytest.mark.parametrize("contributions, cash, other, expected", [
+    (70000, 70000, 10000, 60000),   # cash capped at 60% of 100,000; nothing is left under the 50% for others
+    (60000, 30000, 20000, 50000),   # cash 30,000, then the 50% limit less the cash: 20,000 of the rest
+    (20000, 20000, 40000, 50000),   # cash 20,000; others: smaller of 30% or 50% less the 20,000 = 30,000
+])
+def test_trust_cash_contributions_under_section_170_b_1_g(contributions, cash, other, expected):
+    # IRC 170(b)(1)(G) (2023 text, years before 2026): cash to 170(b)(1)(A) organizations up to 60% of the base,
+    # which reduces the 50% limit for the other (A) contributions and counts as (A) for the 30% limit of (B)(ii).
+    wp = run(year=2025, eo_org_type="trust", eo_ubti_trades=100000, eo_gross_income=120000,
+             eo_contributions=contributions, eo_contributions_other=other, eo_trust_cash_170bg=True,
+             eo_trust_cash_170bg_amount=cash)
+    assert value(wp, "eo_line4") == expected
+
+
 def test_corporation_ten_percent_limit():
     wp = run(year=2024, eo_org_type="corporation", eo_ubti_trades=40000, eo_gross_income=90000, eo_contributions=10000)
     assert value(wp, "eo_line4") == 4000 and value(wp, "eo_tax") == 7350
@@ -84,7 +98,9 @@ def test_corporation_ten_percent_limit():
     (2024, {"eo_org_type": "trust", "eo_contributions": 100}, "eo_line4"),
     (2025, {"eo_org_type": "corporation", "eo_nol_pre2018": 100, "eo_nol_post2017": 10}, "eo_line6"),
     (2025, {"eo_org_type": "trust", "eo_trust_schedule_d": True, "eo_sd_28_or_1250": 100}, "eo_tax"),
-    (2025, {"eo_org_type": "trust", "eo_contributions": 100, "eo_trust_cash_170bg": True}, "eo_line4"),
+    (2026, {"eo_org_type": "trust", "eo_contributions": 100, "eo_trust_cash_170bg": True}, "eo_line4"),
+    (2025, {"eo_org_type": "trust", "eo_contributions": 100, "eo_trust_cash_170bg": True,
+            "eo_trust_cash_170bg_amount": 200}, "eo_line4"),
     (2025, {"eo_org_type": "corporation", "eo_trust_199a": 100}, "eo_line10"),
     (2025, {"eo_org_type": "corporation", "eo_credits": 1e9}, "eo_p3_line2"),
 ])

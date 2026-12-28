@@ -572,7 +572,7 @@
       "returns": "Form 990 series, Form 990-T",
       "computed": [
         {
-          "form": "Form 990-T unrelated business income tax: each unrelated trade's UBTI with its post-2017 NOL (Schedule A), the charitable deduction, pre-2018 NOLs, the specific deduction, the 21% corporate rate or the trust rate schedule, total tax, payments and the filing requirement",
+          "form": "Form 990-T unrelated business income tax: each unrelated trade's UBTI with its post-2017 NOL (Schedule A), the charitable deduction (a trust's 2025 section 170(b)(1)(G) cash limit included), pre-2018 NOLs, the specific deduction, the 21% corporate rate or the trust rate schedule, total tax, payments and the filing requirement",
           "rules": [
             "fed.eo.schedule_a",
             "fed.eo.form_990t"
@@ -587,7 +587,7 @@
       ],
       "guarded": [
         {
-          "form": "Private foundations, supporting and sponsoring organizations, consolidated returns, multiple specific deductions, the section 170(b)(1)(G) cash limit and section 965/1062 amounts",
+          "form": "Private foundations, supporting and sponsoring organizations, consolidated returns, multiple specific deductions, the section 170(b)(1)(G) cash limit for 2026 (Public Law 119-21) and section 965/1062 amounts",
           "guards": [
             "fed.eo.guard.other"
           ]

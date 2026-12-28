@@ -743,6 +743,12 @@ Global acceptance rules (apply to every task):
   increased limit for cash contributions under section 170(b)(1)(G) is now refused instead of capped at 50%.
   Still open: a 2024 trust's limit, the 2026 corporate limit, the section 170(b)(1)(G) limit, the Schedule D Tax
   Worksheet, a trust's section 199A deduction, Schedule A Parts III-X and the guarded organizations.
+  Part 4 done 2026-12-28: a trust's 2025 cash contributions under section 170(b)(1)(G) (eo_trust_cash_170bg_amount,
+  the cash part of eo_contributions): at most 60% of UBTI figured without the deduction, which reduces the 50% limit
+  for the other section 170(b)(1)(A) contributions and counts with them in the (B)(ii) limit for others (IRC
+  §170(b)(1)(G)(iii), 2023 text). 2026, under the Public Law 119-21 amendments, is refused by name. Still open: a
+  2024 trust's limit, the 2026 corporate limit, the 2026 section 170(b)(1)(G) limit, the Schedule D Tax Worksheet, a
+  trust's section 199A deduction, Schedule A Parts III-X and the guarded organizations.
 - [ ] 13.25 What 13.13 refuses or guards: foreign source losses on Form 1116 (separate limitation loss allocation and
   the overall foreign loss recapture), foreign qualified dividends and capital gains that need adjusting (the Worksheet
   for Line 18), the categories other than passive and general (section 951A, foreign branch, section 901(j), treaty
@@ -1224,6 +1230,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Trust cash contributions, 13.24 part 4):** section 170(b)(1)(G) on Form 990-T for 2025.
+  Gate: 1,603 tests pass; bench 459/459 (93 source-proven, 366 hand-worked); 171 rules, 889 authorities, 530 snapshots.
 - **2026-12-28 (ATNOL carryover, 13.20 part 4):** the ATNOL carried to the next year.
   Gate: 1,599 tests pass; bench 459/459 (93 source-proven, 366 hand-worked); 171 rules, 888 authorities, 530 snapshots.
 - **2026-12-28 (ATNOLD with the 90% limit, 13.20 part 3):** Form 6251 line 2f from the ATNOL carryovers.

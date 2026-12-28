@@ -108,7 +108,7 @@
   },
   {
     "id": "fed.eo.form_990t",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Exempt organization business income tax (Form 990-T Parts I-III)",
@@ -230,6 +230,18 @@
         ],
         "by_year": {
           "2024": 1,
+          "2025": 1,
+          "2026": 0
+        }
+      },
+      "trust_cash_170bg_figured": {
+        "authority": [
+          "irc-170-b-1-g-2025",
+          "p598",
+          "i990t-2026"
+        ],
+        "by_year": {
+          "2024": 0,
           "2025": 1,
           "2026": 0
         }
@@ -417,6 +429,10 @@
         "assumption": "The trust does not claim the increased limit for cash contributions under section 170(b)(1)(G)",
         "description": "A trust claims the increased limit for cash contributions under section 170(b)(1)(G)"
       },
+      "eo_trust_cash_170bg_amount": {
+        "type": "money",
+        "description": "Section 170(b)(1)(G): the part of eo_contributions (contributions to organizations described in section 170(b)(1)(A)) that is cash the trust applies the 60% limit to, with its carryovers under clause (ii); asked only when eo_trust_cash_170bg is true"
+      },
       "eo_proxy_not_noticed": {
         "type": "money",
         "default": 0,
@@ -453,8 +469,40 @@
         ]
       },
       {
+        "name": "eo_trust_g_allowed",
+        "expr": "min(eo_trust_cash_170bg_amount, round_cents(max(0, eo_line1 - eo_line6) * 0.60))",
+        "line": "Line 4, a trust's cash contributions under section 170(b)(1)(G)(i): at most 60% of UBTI figured without the deduction",
+        "authority": [
+          "irc-170-b-1-g-2025",
+          "p598",
+          "i990t-2026"
+        ]
+      },
+      {
+        "name": "eo_trust_a_allowed",
+        "expr": "min(eo_contributions - eo_trust_cash_170bg_amount, max(0, round_cents(max(0, eo_line1 - eo_line6) * 0.50) - eo_trust_g_allowed))",
+        "line": "Line 4, a trust's other contributions to section 170(b)(1)(A) organizations: the 50% limit reduced by the cash allowed (section 170(b)(1)(G)(iii))",
+        "authority": [
+          "irc-170-b-1-g-2025",
+          "i990t-2025",
+          "p598",
+          "i990t-2026"
+        ]
+      },
+      {
+        "name": "eo_trust_b_allowed",
+        "expr": "min(eo_contributions_other, round_cents(max(0, eo_line1 - eo_line6) * 0.30), max(0, round_cents(max(0, eo_line1 - eo_line6) * 0.50) - eo_trust_a_allowed - eo_trust_g_allowed))",
+        "line": "Line 4, a trust's contributions to other organizations: the smaller of 30% of UBTI or 50% less the contributions allowed under section 170(b)(1)(A) and (G)",
+        "authority": [
+          "irc-170-b-1-g-2025",
+          "i990t-2025",
+          "p598",
+          "i990t-2026"
+        ]
+      },
+      {
         "name": "eo_line4",
-        "expr": "0 if eo_contributions + eo_contributions_other == 0 else ((unsupported('the 2026 corporate charitable limit is refused until the final 2026 Instructions for Form 990-T: the draft states the 10% limit, while the 2026 Form 1120 instructions add a 1% floor (TODO 12.19)') if corp_limit_figured == 0 else min(eo_contributions + eo_contributions_other, round_cents(max(0, eo_line1 - eo_line6) * 0.10))) if eo_org_type == 'corporation' else (unsupported('the increased limit for cash contributions of a trust under section 170(b)(1)(G) is not figured (TODO 13.24)') if eo_trust_cash_170bg else unsupported('the 2024 trust charitable limit is not figured: the 2024 Instructions for Form 990-T could not be read as text (TODO 13.24)') if trust_limit_figured == 0 else min(eo_contributions, round_cents(max(0, eo_line1 - eo_line6) * 0.50)) + min(eo_contributions_other, round_cents(max(0, eo_line1 - eo_line6) * 0.30), max(0, round_cents(max(0, eo_line1 - eo_line6) * 0.50) - min(eo_contributions, round_cents(max(0, eo_line1 - eo_line6) * 0.50))))))",
+        "expr": "0 if eo_contributions + eo_contributions_other == 0 else ((unsupported('the 2026 corporate charitable limit is refused until the final 2026 Instructions for Form 990-T: the draft states the 10% limit, while the 2026 Form 1120 instructions add a 1% floor (TODO 12.19)') if corp_limit_figured == 0 else min(eo_contributions + eo_contributions_other, round_cents(max(0, eo_line1 - eo_line6) * 0.10))) if eo_org_type == 'corporation' else (unsupported('the 2024 trust charitable limit is not figured: the 2024 Instructions for Form 990-T could not be read as text (TODO 13.24)') if trust_limit_figured == 0 else (unsupported('the increased limit for cash contributions of a trust under section 170(b)(1)(G) is figured for 2025 only: from 2026 it follows the Public Law 119-21 amendments, which are not figured (TODO 13.24)') if trust_cash_170bg_figured == 0 else unsupported('eo_trust_cash_170bg_amount is the cash part of eo_contributions, so it cannot be more than eo_contributions') if eo_trust_cash_170bg_amount > eo_contributions else eo_trust_g_allowed + eo_trust_a_allowed + eo_trust_b_allowed) if eo_trust_cash_170bg else min(eo_contributions, round_cents(max(0, eo_line1 - eo_line6) * 0.50)) + min(eo_contributions_other, round_cents(max(0, eo_line1 - eo_line6) * 0.30), max(0, round_cents(max(0, eo_line1 - eo_line6) * 0.50) - min(eo_contributions, round_cents(max(0, eo_line1 - eo_line6) * 0.50))))))",
         "line": "Form 990-T Part I line 4 (corporations 10% of UBTI; trusts 50% and 30%) (the limit applies to UBTI after the NOL deduction)",
         "authority": [
           "p598",
