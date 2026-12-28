@@ -990,6 +990,13 @@ Global acceptance rules (apply to every task):
   effect (section 704(b)), section 704(c), and the section 706(d)(2) cash basis and 706(d)(3) tiered partnership
   rules with a varying interest. Still open: those, the interim closing method, the other Schedule K lines and the
   built-in gains tax pass-through.
+  Part 9 done 2026-12-28: the interim closing method for one variation with the calendar day convention (Treas. Reg.
+  1.706-4(a)(3)(vi)-(vii)): "varying_interests": {"method": "interim_closing", "convention": "calendar_day",
+  "extraordinary_items": false, "date", "first_part_facts"} makes two segments, each a separate distributive share
+  period (the second is the year less the first), with each partner's interest constant within a segment. Refused by
+  name: more than one variation, the semi-monthly or monthly convention, and extraordinary items (guard
+  fed.pship.guard.other_items 1.5.0). Still open: those, section 704(b) substantial economic effect, section 704(c),
+  sections 706(d)(2)-(3), the other Schedule K lines and the built-in gains tax pass-through.
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -1530,6 +1537,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (interim closing method, 13.19 part 9):** one variation, two segments.
+  Gate: 1,780 tests pass; bench 492/492 (99 source-proven, 393 hand-worked); 188 rules, 994 authorities, 558 snapshots.
 - **2026-12-28 (partnership special allocations, 13.19 part 8):** the partnership agreement's percentages by item.
   Gate: 1,776 tests pass; bench 491/491 (99 source-proven, 392 hand-worked); 188 rules, 994 authorities, 558 snapshots.
 - **2026-12-28 (S corporation closing of the books, 13.19 part 7):** the year as two tax years on an election.

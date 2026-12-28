@@ -13,7 +13,11 @@ instructions, item G), and a shareholder who disposes of stock is a shareholder 
 buyer's period starts the next day. Every day's shares must add up to 100%. A partner's interest that varies during
 the year (section 706(d)) is shared the same way under the proration method with the calendar day convention (Treas.
 Reg. 1.706-4(a)(3), (c)): the case gives "varying_interests": {"method": "proration", "extraordinary_items": false},
-the partners' agreement to proration and the absence of extraordinary items, which may not be prorated.
+the partners' agreement to proration and the absence of extraordinary items, which may not be prorated. Under the
+interim closing method (the default) with one variation and the calendar day convention, the case gives
+"varying_interests": {"method": "interim_closing", "convention": "calendar_day", "extraordinary_items": false,
+"date", "first_part_facts"}: the first segment ends at the close of that date, each segment is a separate
+distributive share period (Treas. Reg. 1.706-4(a)(3)(vi)-(vii)), and each partner's interest is constant within it.
 
 With a section 1377(a)(2) terminating election or a qualifying disposition election, the year is treated as two tax
 years, the first ending at the close of the election's date (Form 1120-S instructions, Special Rules): the case gives
@@ -89,12 +93,18 @@ def _holdings(case: dict, owners: list[dict]) -> list[dict]:
     """Daily-basis allocation (section 1377(a)(1)): each owner's share-days, checked to add up to 100% on every day.
 
     Returns copies of the owners with "share" (item G, the day-weighted percentage) and "weight" (share-days)."""
-    if case["return"] != "1120S" and case.get("varying_interests") != {"method": "proration", "extraordinary_items": False}:
+    vi = case.get("varying_interests") or {}
+    interim = (vi.get("method") == "interim_closing" and vi.get("convention") == "calendar_day"
+               and vi.get("extraordinary_items") is False and set(vi) == {"method", "convention", "extraordinary_items",
+                                                                          "date", "first_part_facts"})
+    if case["return"] != "1120S" and vi != {"method": "proration", "extraordinary_items": False} and not interim:
         raise ValueError("a partner's interest that changes during the year (section 706(d)) is figured under the "
                          'proration method: give "varying_interests": {"method": "proration", "extraordinary_items": '
-                         "false}, the partners' agreement to proration (without it the interim closing method applies) "
-                         f"and no extraordinary items (Treas. Reg. 1.706-4); the interim closing method and extraordinary "
-                         f"items are not figured ({TODO})")
+                         "false}, the partners' agreement to proration (without it the interim closing method applies), "
+                         "or for one variation under the interim closing method {\"method\": \"interim_closing\", "
+                         "\"convention\": \"calendar_day\", \"extraordinary_items\": false, \"date\", "
+                         "\"first_part_facts\"} (Treas. Reg. 1.706-4); other conventions, more than one interim closing and "
+                         f"extraordinary items are not figured ({TODO})")
     year = int(case["tax_year"])
     first, last = datetime.date(year, 1, 1), datetime.date(year, 12, 31)
     days = (last - first).days + 1
@@ -238,6 +248,8 @@ def simulate(case: dict, kb: KnowledgeBase | None = None) -> dict:
     else:
         weights, total = [_d(o["share"], "share") for o in owners], Decimal(100)
     closing = case.get("closing_of_books")
+    if rt == "1065" and (case.get("varying_interests") or {}).get("method") == "interim_closing":
+        closing = case["varying_interests"]
     if closing is not None:
         parts = _closed_parts(case, owners, facts, v, boxes, kb, year)
     else:
@@ -292,21 +304,25 @@ def _closed_parts(case: dict, owners: list[dict], facts: dict, v: dict, boxes: d
                   year: int) -> dict:
     """Each box split as two tax years: the first part's amount from first_part_facts, the second the rest, each by
     share-days within its part."""
-    c = case["closing_of_books"]
-    if case["return"] != "1120S":
-        raise ValueError("closing_of_books is for an S corporation's section 1377(a)(2) or qualifying disposition "
-                         f"election; for a partnership see varying_interests ({TODO})")
-    unknown = set(c) - {"election", "date", "first_part_facts"}
-    if unknown or c.get("election") not in ("section_1377a2", "qualifying_disposition"):
-        raise ValueError('closing_of_books takes "election" (section_1377a2 or qualifying_disposition), "date" and '
-                         '"first_part_facts"')
+    partnership = case["return"] == "1065"
+    if partnership:
+        if "closing_of_books" in case:
+            raise ValueError("closing_of_books is for an S corporation's section 1377(a)(2) or qualifying disposition "
+                             "election; a partnership's interim closing is given in varying_interests")
+        c = case["varying_interests"]
+    else:
+        c = case["closing_of_books"]
+        unknown = set(c) - {"election", "date", "first_part_facts"}
+        if unknown or c.get("election") not in ("section_1377a2", "qualifying_disposition"):
+            raise ValueError('closing_of_books takes "election" (section_1377a2 or qualifying_disposition), "date" and '
+                             '"first_part_facts"')
     first, last = datetime.date(year, 1, 1), datetime.date(year, 12, 31)
     end = _date(c.get("date"), "closing_of_books date")
     if not first <= end < last:
         raise ValueError(f"the closing_of_books date must fall in {year} before December 31")
     if "weight" not in owners[0]:
         raise ValueError("closing_of_books needs the shareholders' holdings, which show the change in ownership")
-    if c["election"] == "section_1377a2" and not any(
+    if not partnership and c["election"] == "section_1377a2" and not any(
             max(_date(h["to"], "to") for h in o["holdings"]) == end for o in owners):
         raise ValueError("a section 1377(a)(2) election is for a shareholder who terminates the entire interest: no "
                          "shareholder's holdings end on the closing_of_books date")
@@ -322,11 +338,20 @@ def _closed_parts(case: dict, owners: list[dict], facts: dict, v: dict, boxes: d
     w1, w2 = [], []
     for o in owners:
         a = b = Decimal(0)
+        shares1, shares2 = set(), set()
         for h in o["holdings"]:
             s, e = (_date(h["from"], "from") - first).days, (_date(h["to"], "to") - first).days + 1
             share = _d(h["share"], "share")
             a += share * max(0, min(e, cut) - s)
             b += share * max(0, e - max(s, cut))
+            if s < cut:
+                shares1.add(share)
+            if e > cut:
+                shares2.add(share)
+        if partnership and (len(shares1) > 1 or len(shares2) > 1 or (a and a != max(shares1) * cut)
+                            or (b and b != max(shares2) * ((last - first).days + 1 - cut))):
+            raise ValueError(f"owner {o['name']}: under the interim closing method a partner's interest is constant "
+                             f"within each segment; more than one variation is not figured ({TODO})")
         w1.append(a)
         w2.append(b)
     days = (last - first).days + 1

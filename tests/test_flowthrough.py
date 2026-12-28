@@ -417,3 +417,44 @@ def test_special_allocations_are_for_partnerships(kb):
     case["owners"][0]["allocations"] = {"box5": 100}
     with pytest.raises(ValueError, match="change in a partner"):
         flowthrough.simulate(case, kb)
+
+
+def interim_case():
+    # Interim closing at the close of June 30, 2025 (calendar day convention). First segment: 200,000 - 80,000 -
+    # 40,000 - 20,000 guaranteed payments = 60,000, interest 1,000, long-term gain 10,000; second segment, the year
+    # less the first: 100,000, interest 2,000, no gain. Ann 60% throughout; Bob 40% in the first, Cy 40% in the second.
+    case = proration_case()
+    case["varying_interests"] = {"method": "interim_closing", "convention": "calendar_day", "extraordinary_items": False,
+                                 "date": "2025-06-30", "first_part_facts": {
+                                     "pship_gross_receipts": 200000, "pship_cost_of_goods_sold": 80000,
+                                     "pship_deductions": 40000, "pship_guaranteed_payments": 20000,
+                                     "pship_k_interest": 1000, "pship_k_long_term": 10000}}
+    return case
+
+
+def test_one_interim_closing_makes_two_segments(kb):
+    # Box 1: Ann 36,000 + 60,000 = 96,000; Bob 24,000; Cy 40,000. Box 5: Ann 600 + 1,200 = 1,800; Bob 400; Cy 800.
+    # Box 9a: Ann 6,000; Bob 4,000; Cy none. Ann's box 14 code A: 96,000 + 40,000 = 136,000.
+    ann, bob, cy = flowthrough.simulate(interim_case(), kb)["owners"]
+    assert (ann["k1"]["box1"], bob["k1"]["box1"], cy["k1"]["box1"]) == (D("96000.00"), D("24000.00"), D("40000.00"))
+    assert (ann["k1"]["box5"], bob["k1"]["box5"], cy["k1"]["box5"]) == (D("1800.00"), D("400.00"), D("800.00"))
+    assert (ann["k1"]["box9a"], bob["k1"]["box9a"], "box9a" in cy["k1"]) == (D("6000.00"), D("4000.00"), False)
+    assert ann["k1"]["box14a"] == D("136000.00")
+
+
+@pytest.mark.parametrize("change, message", [
+    (lambda c: c["varying_interests"].update(convention="monthly"), "1.706-4"),
+    (lambda c: c["owners"][2].update(holdings=[{"from": "2025-07-01", "to": "2025-09-30", "share": 40},
+                                               {"from": "2025-10-01", "to": "2025-12-31", "share": 20}]), "constant"),
+    (lambda c: c.update(closing_of_books={"election": "qualifying_disposition", "date": "2025-06-30",
+                                          "first_part_facts": {}}), "S corporation"),
+])
+def test_interim_closing_refused_by_name(kb, change, message):
+    case = interim_case()
+    change(case)
+    if message == "constant":
+        case["owners"][0]["holdings"] = [{"from": "2025-01-01", "to": "2025-09-30", "share": 60},
+                                         {"from": "2025-10-01", "to": "2025-12-31", "share": 80}]
+        case["owners"][0].pop("share", None)
+    with pytest.raises(ValueError, match=message):
+        flowthrough.simulate(case, kb)
