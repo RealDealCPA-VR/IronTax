@@ -936,6 +936,11 @@ Global acceptance rules (apply to every task):
   credits that would need the rest of Part III are refused. With stated adjustments the AMT stays stated
   (ca_nr_amt). The 540NR special credits were done in 14.4 part 2. Still open: part-year CalEITC/YCTC/FYTC and
   business apportionment.
+  Part 4 done 2026-12-27: ca.ind.form_540nr 2.4.0 figures Form 540NR lines 85-87: the form FTB 3514 CalEITC, YCTC
+  and FYTC (as on Form 540, with California earned income limited to wages subject to California withholding through
+  ca_eitc_earned_income_adjustment) times line 38, for filers who lived in California at least 183 days. Worksheet 4
+  (negative total taxable income) is refused; line 84 (motion picture credit) is stated. Still open: business
+  apportionment (Schedule R) and Schedule CA (540NR) column D/E sourcing beyond the stated California AGI.
 - [ ] 14.4 California Form 540 remainders (from 14.2): registered domestic partners (pro forma federal return) and a
   California filing status that differs from the federal one (both refused); the special credits on lines 43-45 and
   the rest of Schedule P (540) Part III (stated, refused when the TMT limits them); the other Schedule CA (540)
@@ -1140,6 +1145,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Part-year CalEITC, YCTC and FYTC, 14.3 part 4):** Form 540NR lines 85-87.
+  Gate: 1,553 tests pass; bench 449/449 (92 source-proven, 357 hand-worked); 170 rules, 855 authorities, 530 snapshots.
 - **2026-12-27 (Schedule P (540NR), 14.3 part 3):** the California AMT for part-year residents and nonresidents.
   Gate: 1,552 tests pass; bench 448/448 (92 source-proven, 356 hand-worked); 170 rules, 853 authorities, 530 snapshots.
 - **2026-12-27 (Form FTB 5805 on Form 540NR, 14.4 part 3):** the short-method penalty for nonresidents.

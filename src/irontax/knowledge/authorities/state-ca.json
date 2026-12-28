@@ -1358,5 +1358,49 @@
       "Certain Children Under Age 24 Your exemption amount is limited to the amount of your earned income plus $9,750 if condition 1, 2, or 3 below applies to you."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "ftb-3514-540nr-2024",
+    "citation": "FTB, 2024 Instructions for Form FTB 3514",
+    "title": "Form FTB 3514 for Form 540NR filers (183 days in California; lines 21-22, 29-30 and 40-41), tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-3514-booklet-2024",
+    "locator": "Step 1; Steps 7, 9 and 11 (Worksheet 4); Differences between California and federal law",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-3514-instructions.html",
+    "excerpts": [
+      "If you are filing Form 540NR, did you and your spouse/RDP live in California for at least 183 days",
+      "If you file Form 540NR, enter your California exemption credit percentage from Form 540NR, line 38 on form FTB 3514, line 21.",
+      "Complete this worksheet only if you are a part-year resident with negative total taxable income and you entered zero on Form 540NR, line 19.",
+      "Multiply line 20 by line 21 and enter the result on form FTB 3514, line 22. This amount should also be entered on Form 540NR, line 85.",
+      "Multiply line 28 by line 29 and enter the result on form FTB 3514, line 30. This amount should also be entered on Form 540NR, line 86.",
+      "Multiply line 39 by line 40 and enter the result on form FTB 3514, line 41. This amount should also be entered on Form 540NR, line 87.",
+      "California allows this credit for wage income (wages, salaries, tips and other employee compensation) that is subject to California withholding."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-3514-540nr-2025",
+    "citation": "FTB, 2025 Instructions for Form FTB 3514",
+    "title": "Form FTB 3514 for Form 540NR filers (183 days in California; lines 21-22, 29-30 and 40-41), tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-3514-booklet-2025",
+    "locator": "Step 1; Steps 7, 9 and 11 (Worksheet 4); Differences between California and federal law",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-3514-instructions.html",
+    "excerpts": [
+      "If you are filing Form 540NR, did you and your spouse/RDP live in California for at least 183 days",
+      "If you file Form 540NR, enter your California exemption credit percentage from Form 540NR, line 38 on form FTB 3514, line 21.",
+      "Complete this worksheet only if you are a part-year resident with negative total taxable income and you entered zero on Form 540NR, line 19.",
+      "Multiply line 20 by line 21 and enter the result on form FTB 3514, line 22. This amount should also be entered on Form 540NR, line 85.",
+      "Multiply line 28 by line 29 and enter the result on form FTB 3514, line 30. This amount should also be entered on Form 540NR, line 86.",
+      "Multiply line 39 by line 40 and enter the result on form FTB 3514, line 41. This amount should also be entered on Form 540NR, line 87.",
+      "California allows this credit for wage income (wages, salaries, tips and other employee compensation) that is subject to California withholding."
+    ],
+    "verification": "verified"
   }
 ]

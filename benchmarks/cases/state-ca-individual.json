@@ -738,6 +738,40 @@
         "kind": "worked",
         "derivation": "A single part-year resident with wages of 250,000, half earned while a California resident (California AGI 125,000), who itemizes: real estate tax 30,000, personal property tax 2,000, mortgage interest 40,000 and 60,000 of miscellaneous expenses. Form 540NR (2025): Schedule CA (540NR) Part III: taxes 32,000, interest 40,000, miscellaneous 60,000 - 2% of 250,000 = 55,000; total 127,000 (AGI under $252,203, no limitation); line 19 250,000 - 127,000 = 123,000; line 31, Schedule X: 3,201.97 + 9.30% of 50,276 = 7,877.64. Part IV: line 3 125,000 / 250,000 = .5000; line 4 63,500; line 35 61,500. Line 36 7,877.64 / 123,000 = .064046, rounded .0640; line 37 3,936.00; line 38 .5000; line 39 $153 x .5000 = 76.50; line 40 3,859.50. Schedule P (540NR) (2025): Part I line 21 123,000 + 32,000 (taxes, line 3) + 55,000 (line 5) = 210,000; line 22 $92,749; line 24 7% of 117,251 = 8,207.57; line 25 and line 32 125,000; line 35 127,000 - 87,000 = 40,000; line 36 210,000; line 37 250,000; line 38 125,000 / 250,000 = .5000; line 39 20,000; line 40 105,000; line 42 8,207.57 / 210,000 = .039084, four places .0391; line 43 105,000 x .0391 = 4,105.50; line 44 3,936.00; line 45 169.50 (Form 540NR line 71). Line 74 3,859.50 + 169.50 = 4,029.00."
       }
+    },
+    {
+      "id": "ca-540nr-part-year-caleitc-yctc-single-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "ca_part_year_or_nonresident": true,
+        "ca_other_subtractions": 0,
+        "ca_line16_additions": 0,
+        "wages": 20000,
+        "ca_nr_ca_agi": 16000,
+        "ca_withholding": 200,
+        "ca_eitc_qualifies": true,
+        "ca_eitc_qualifying_children": 1,
+        "ca_yctc_child_under_6": true,
+        "ca_eitc_earned_income_adjustment": -4000,
+        "ca_nr_lived_in_ca_183_days": true
+      },
+      "expect": {
+        "values": {
+          "ca_line19": 14294,
+          "ca_nr_line35": 11435.2,
+          "ca_nr_line38": 0.8,
+          "ca_nr_line85": 311.2,
+          "ca_nr_line86": 951.2,
+          "ca_nr_line87": 0,
+          "ca_nr_line88": 1462.4
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "A single parent of one child under six who moved to California in April 2025 and lived there more than 183 days: wages 20,000, of which 4,000 was earned in another state before the move (not subject to California withholding) and 16,000 in California (California AGI 16,000); 200 withheld. Form 540NR (2025): line 17 20,000; line 18 standard deduction 5,706; line 19 14,294. Schedule CA (540NR) Part IV: line 3 16,000 / 20,000 = .8000; line 4 5,706 x .8 = 4,564.80; line 35 16,000 - 4,564.80 = 11,435.20. Line 38 11,435.20 / 14,294 = .8000. Form FTB 3514 (2025): line 19 (wages subject to California withholding) 16,000; federal AGI 20,000 is at least $6,998 and differs from line 19, so the credit is the smaller of the EITC Table amounts for 16,000 (row 15,951-16,000, one child: 509) and 20,000 (row 19,951-20,000, one child: 389): line 20 389. Line 21 .8000; line 22 389 x .8 = 311.20 (Form 540NR line 85). YCTC: line 24 1,189 (line 19 not over $27,425), line 28 1,189; line 29 .8000; line 30 951.20 (line 86). No FYTC (line 87 0). Line 88: 200 + 311.20 + 951.20 = 1,462.40."
+      }
     }
   ]
 }

@@ -534,3 +534,14 @@ def test_schedule_p_540nr_with_stated_adjustments_asks_for_the_amt():
     assert "ca_nr_amt" in wp.calculation["missing_facts"]
     wp, v, _ = _nr(2025)
     assert "ca_nr_amt" not in wp.calculation["missing_facts"] and v["ca_nr_line71"] == 0
+
+
+def test_form_540nr_part_year_caleitc_is_prorated():
+    facts = dict(wages=20000, ca_nr_ca_agi=16000, ca_withholding=200, ca_eitc_qualifies=True, ca_eitc_qualifying_children=1,
+                 ca_yctc_child_under_6=True, ca_eitc_earned_income_adjustment=-4000)
+    _, v, _ = _nr(2025, ca_nr_lived_in_ca_183_days=True, **facts)
+    assert v["ca_nr_line85"] == Decimal("311.20") and v["ca_nr_line86"] == Decimal("951.20")
+    _, v, _ = _nr(2025, ca_nr_lived_in_ca_183_days=False, **facts)            # fewer than 183 days in California
+    assert v["ca_nr_line85"] == 0 and v["ca_nr_line86"] == 0
+    wp, v, _ = _nr(2025)                                                        # federal AGI over the limit: not asked
+    assert "ca_nr_lived_in_ca_183_days" not in wp.calculation["missing_facts"] and v["ca_nr_line85"] == 0
