@@ -1,0 +1,100 @@
+Schedule 8                           Registered Credit Card Issuers                                                        OMB No. 1545-1420
+(Form 8849)
+                                  ᮣ Attach to Form 8849. Do not file with any other schedule.                 Total refund (see instructions)
+(October 2006)                                                                                    EIN
+Department of the Treasury                                                                                   $
+Internal Revenue Service                                                                               To ᮣ
+
+Name as shown on Form 8849
+
+Period of claim: Enter month, day, and year                            From ᮣ
+                        in MMDDYYYY format.
+
+Claimant’s registration no. ᮣ C C                                                   You must enter your registration number to make a
+                                                                                    claim on Schedule 8.
+
+Note. For lines 1 through 5, claimant (a) has not collected the amount of tax from the ultimate purchaser or has obtained the
+written consent of the ultimate purchaser to make the claim, (b) has repaid or agreed to repay the amount of tax to the ultimate
+vendor, has obtained the written consent of the ultimate vendor to make the claim, or has made arrangements that directly or
+indirectly provide the ultimate vendor with repayment of the tax, and (c) has obtained the required certificate from the ultimate
+purchaser and has no reason to believe any of the information in the certificate is false.
+
+1 Sales of Undyed Diesel Fuel            (a) Rate                      (b) Gallons           (c) Amount of refund                      (d)
+     Use by a state or local government  $ .243                                               Multiply col. (a) by col. (b)           CRN
+
+                                                                                    $                                                 360
+
+2 Sales of Undyed Kerosene (Other Than Kerosene For Use in Aviation)
+
+                                         (a) Rate                      (b) Gallons           (c) Amount of refund                      (d)
+                                                                                              Multiply col. (a) by col. (b)           CRN
+Use by a state or local government       $ .243                                     $
+                                                                                                                                      346
+3 Sales of Kerosene for Use in Aviation                                (b) Gallons           (c) Amount of refund
+                                                             (a) Rate  (b) Gallons            Multiply col. (a) by col. (b)            (d)
+                                                                                    $                                                 CRN
+ a Use by a state or local government    $ .243
+     (kerosene taxed at $ .244)             .218                                             (c) Amount of refund                     346
+                                                                                              Multiply col. (a) by col. (b)           369
+ b Use by a state or local government    (a) Rate
+     (kerosene taxed at $ .219)                                                                                                        (d)
+                                                                                                                                      CRN
+4 Sales of Gasoline
+
+ a Use by a nonprofit educational        $ .183                                     $                                                 362
+     organization                           .183
+
+ b Use by a state or local government    (a) Rate
+5 Sales of Aviation Gasoline
+
+                                                                       (b) Gallons                     (c) Amount of refund            (d)
+                                                                                                       Multiply col. (a) by col. (b)  CRN
+
+a Use by a nonprofit educational
+
+organization                             $ .193                                     $                                                324
+
+b Use by a state or local government     .193                                                          Schedule 8 (Form 8849) (10-2006)
+
+For Privacy Act and Paperwork Reduction Act Notice, see Form 8849 instructions.     Cat. No. 47991M
+Schedule 8 (Form 8849) (10-2006)                                                                                                    Page 2
+
+Instructions                                                    Required Certificate
+
+Purpose of Schedule                                             See Model Certificate R in Pub. 510, Excise Taxes for 2006.
+
+New Schedule 8, Registered Credit Card Issuers, is used by      How To File
+registered credit card issuers to make a claim for refund or
+payment of tax paid on certain sales of taxable fuel (diesel    Attach Schedule 8 to Form 8849. On the envelope write
+fuel, kerosene, and gasoline) to state and local governments    “Registered Credit Card Issuer Claim” and mail to the IRS at
+and certain sales of gasoline to nonprofit educational          the address under Where To File in the Form 8849
+organizations. The taxable fuel must have been purchased        instructions.
+with a credit card issued to the state or local government or
+nonprofit educational organization by the credit card issuer    Lines 1 Through 5
+making the claim. These rules apply to taxable fuel sold after
+December 31, 2005.                                              Claim requirements. The following requirements must be
+                                                                met.
+   Claims may be made for the fuels and uses as listed on
+lines 1 through 5. To make a claim, the credit card issuer         1. The claim must be for taxable fuel sold during a period
+must:                                                           that is at least 1 week.
+
+   1. Be registered by the IRS, and                                2. The amount of the claim must be at least $200. To meet
+                                                                this minimum, amounts from lines 1 through 5 may be
+   2. Meet the conditions described in the note above line 1.   combined.
+
+   If 1 and 2 above are not met, or if the taxable fuel is         3. The claim must be filed by the last day of the first
+purchased without the use of a credit card issued by the        quarter following the earliest quarter of the claimant’s income
+credit card issuer to a state or local government or nonprofit  tax year included in the claim. For example, a calendar-year
+educational organization, the credit card issuer cannot make    claimant’s claim for diesel fuel sold during September and
+the claim.                                                      October must be filed by December 31.
+
+Registration Number                                             Note. If the requirements above are not met for lines 1
+                                                                through 3, see Annual Claims in the Form 8849 instructions.
+You must enter your registration number. You are registered
+if you received a letter of registration with a registration    Total Refund
+number from the IRS that has not been revoked or
+suspended. If you do not have a registration number, you        Add all amounts in column (c) and enter the result in the
+cannot make this claim. Use Form 637, Application for           total refund box at the top of the schedule.
+Registration (For Certain Excise Tax Activities), to apply for
+one.
+

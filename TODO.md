@@ -947,6 +947,14 @@ Global acceptance rules (apply to every task):
   Schedules 2, 3, 5, 6 and 8 are reported by guard fed.f8849.guard.other. Still open: Schedules A and T, Form 6627
   Part III, the mixed floor stocks case, Form 7208's special rules, No. 117 for 2026 and Form 8849 Schedules 2, 3,
   5, 6 and 8.
+  Part 6 done 2026-12-28: Form 8849 Schedules 2 (sales by registered ultimate vendors, Rev. December 2020) and 8
+  (registered credit card issuers, October 2006, the posted revision), chosen with "form_8849_schedule": 2 or 8
+  (rules fed.f8849.schedule_2_claim and fed.f8849.schedule_8_claim). Each line is figured at the rate printed on the
+  schedule, with type_of_use checked on Schedule 2 lines 3d-3f. Schedule 2's minimums are checked by fuel: $200 for
+  lines 1-3 with a diesel claim, $100 for lines 2-3 with a kerosene claim, $200 for lines 4-5. Schedule 8 must total
+  $200. Form 8849 line 1a takes the one schedule attached; more than one is refused, since each is filed with its own
+  Form 8849. Still open: Schedules A and T, Form 6627 Part III, the mixed floor stocks case, Form 7208's special
+  rules, No. 117 for 2026 and Form 8849 Schedules 3, 5 and 6.
 - [ ] 13.30 What 13.15 still refuses by name: section 453A interest on section 1250 property (the 25% rate on
   unrecaptured gain) and for 2026 (waits on the December 2026 underpayment rate, 12.19); several section 197
   intangibles disposed of in one transaction and a loss on one while others from the same transaction are kept
@@ -1334,6 +1342,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Form 8849 Schedules 2 and 8, 13.29 part 6):** registered ultimate vendors and credit card issuers.
+  Gate: 1,670 tests pass; bench 465/465 (97 source-proven, 368 hand-worked); 182 rules, 953 authorities, 545 snapshots.
 - **2026-12-28 (Form 8849 Schedule 1, 13.29 part 5):** refund claims for nontaxable use of fuels.
   Gate: 1,667 tests pass; bench 465/465 (97 source-proven, 368 hand-worked); 180 rules, 947 authorities, 543 snapshots.
 - **2026-12-28 (Form 940 for AS, GU and MP, 13.28 part 8):** no Form 940 without FUTA employment (IRC 3306).

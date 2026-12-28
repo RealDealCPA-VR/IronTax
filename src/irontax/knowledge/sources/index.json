@@ -6604,5 +6604,29 @@
   "text_sha256": "a81e19294b377d6353e21803fd3ef0e66f1d63eae61737dc90ae1d4f21e2eeb8",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "IRS"
+ },
+ {
+  "id": "irs-f8849s2-2020-12",
+  "title": "Schedule 2 (Form 8849), Sales by Registered Ultimate Vendors, with instructions (Rev. December 2020)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f8849s2.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "4282421566b01108086b1d6fb0e29ee3358827cfcf760e8f4c8a95cb8597cec7",
+  "original_bytes": 136041,
+  "file": "irs-f8849s2-2020-12.txt",
+  "text_sha256": "a99d45262d6af4213c3bc4b2c20b77db15ec7fb6e477bb7c9ffc6bbbaf0bb521",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-f8849s8-2006-10",
+  "title": "Schedule 8 (Form 8849), Registered Credit Card Issuers, with instructions (October 2006)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f8849s8.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "85e035688d37165c33c50dcefe5612ffed70da73f226fe65f9c2f24a0f7f75c1",
+  "original_bytes": 208958,
+  "file": "irs-f8849s8-2006-10.txt",
+  "text_sha256": "45773c735ac4af15fc1c476d291b3785446763fc25091f66b83654a95c482187",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
  }
 ]

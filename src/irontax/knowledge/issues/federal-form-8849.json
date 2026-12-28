@@ -3,8 +3,12 @@
   "issues": [
     {
       "id": "fed.f8849.return",
-      "title": "Claim for refund of excise taxes (Form 8849, Schedule 1)",
-      "trigger": "f8849_s1_refund >= 0",
+      "title": "Claim for refund of excise taxes (Form 8849, Schedules 1, 2 and 8)",
+      "trigger": [
+        "f8849_s1_refund >= 0",
+        "f8849_s2_refund >= 0",
+        "f8849_s8_refund >= 0"
+      ],
       "targets": [
         "f8849_line1a"
       ],
@@ -12,7 +16,11 @@
         "8849",
         "fuel refund",
         "nontaxable use of fuels",
-        "Schedule 1"
+        "Schedule 1",
+        "Schedule 2",
+        "Schedule 8",
+        "registered ultimate vendor",
+        "credit card issuer"
       ]
     }
   ],

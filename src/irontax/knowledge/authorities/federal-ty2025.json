@@ -6248,5 +6248,58 @@
       "1a Total refund."
     ],
     "notes": "The current revision of Form 8849, used for claims of any open year, 2025 included."
+  },
+  {
+    "id": "f8849s2-2025",
+    "citation": "Schedule 2 (Form 8849) (Rev. December 2020)",
+    "title": "Schedule 2 (Form 8849), Sales by Registered Ultimate Vendors: lines 1-5 and instructions (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f8849s2-2020-12",
+    "locator": "Lines 1-5 (rate column); line instructions, Claim requirements",
+    "verification": "verified",
+    "excerpts": [
+      "a Use by a state or local government $.243 $ 360 .17 b Use in certain intercity and local",
+      "a Use by a state or local government $.243 $ 346 b Sales from a blocked pump .243 c Use in certain intercity and local buses .17",
+      "a Use in commercial aviation (other than foreign trade) $.175",
+      "taxed at $.244 .200",
+      "c Nonexempt use in noncommercial aviation .025",
+      "d Other nontaxable uses taxed at $.244 .243",
+      "e Other nontaxable uses taxed at $.219 .218",
+      "f LUST tax on aviation fuels used in foreign trade .001",
+      "a Use by a nonprofit educational organization $.183 $ 362 b Use by a state or local government .183",
+      "a Use by a nonprofit educational organization $.193 $ b Use by a state or local government .193",
+      "The amount of the claim must be at least $200. To meet this",
+      "minimum, amounts from lines 1, 2, and 3 may be combined.",
+      "The amount of the claim must be at least $100. To meet this minimum, amounts from lines 2 and 3 may be combined.",
+      "The amount of the claim must be at least $200. To meet this",
+      "minimum, amounts from lines 4a, 4b, 5a, and 5b may be combined.",
+      "For lines 3d and 3e, the kerosene sold for use in",
+      "noncommercial aviation must have been sold during the period of",
+      "claim for type of use 1, 9, 10, 11, 13, 14, 15, or 16.",
+      "For line 3f, the kerosene sold for use in noncommercial aviation must have been",
+      "sold during the period of claim for type of use 9."
+    ],
+    "notes": "The current revision of Schedule 2, used for claims of any open year, 2025 included; its instructions are printed with it and quoted as consecutive fragments where the text extraction interleaves the columns. The rate of line 1b (.17) is printed above its line text."
+  },
+  {
+    "id": "f8849s8-2025",
+    "citation": "Schedule 8 (Form 8849) (October 2006)",
+    "title": "Schedule 8 (Form 8849), Registered Credit Card Issuers: lines 1-5 and instructions (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f8849s8-2006-10",
+    "locator": "Lines 1-5 (rate column); Lines 1 Through 5, Claim requirements",
+    "verification": "verified",
+    "excerpts": [
+      "Use by a state or local government $ .243 Multiply col. (a) by col. (b) CRN $ 360",
+      "a Use by a state or local government $ .243 (kerosene taxed at $ .244) .218",
+      "a Use by a nonprofit educational $ .183 $ 362 organization .183",
+      "a Use by a nonprofit educational organization $ .193 $ 324 b Use by a state or local government .193",
+      "The amount of the claim must be at least $200. To meet this minimum, amounts from lines 1 through 5 may be"
+    ],
+    "notes": "The current revision of Schedule 8 (the October 2006 schedule is the one the IRS posts), used for claims of any open year, 2025 included. The text extraction interleaves the rate column: line 3b's rate (.218, kerosene taxed at $.219) follows line 3a's, and line 4b's (.183) follows line 4a's."
   }
 ]

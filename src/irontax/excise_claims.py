@@ -18,6 +18,9 @@ A Form 8849 case ("return": "8849") gives the same list for Schedule 1 (Form 884
 (prepare_8849): lines 1-8, each at the rate printed on the line (fed.f8849.schedule_1_claim), line 6 or 7a with type of
 use 5 at the instructions' type of use 5 rate, type_of_use checked on lines 1a, 2b, 2d, 3a, 4a, 4e, 4f, 5c-5e, 6 and
 7a, and the total refund at least $750 (Claim Requirements; a smaller claim is an annual claim on Form 4136).
+With "form_8849_schedule": 2 the list is Schedule 2, Sales by Registered Ultimate Vendors (lines 1a-5b; type_of_use on
+lines 3d-3f; at least $200 for lines 1-3 with a diesel claim, $100 for lines 2-3 with a kerosene claim and $200 for
+lines 4-5), and with 8 it is Schedule 8, Registered Credit Card Issuers (lines 1, 2, 3a-5b; at least $200 in all).
 """
 from __future__ import annotations
 
@@ -42,6 +45,12 @@ S1_USES = {"1a": {2, 4, 5, 7, 11, 12, 13, 14, 15}, "2b": {2, 9, 10, 11, 13, 14, 
            "5c": {1, 9, 10, 11, 13, 15, 16}, "5d": {1, 9, 10, 11, 13, 15, 16}, "5e": {9},
            **{f"6{c}": {1, 2, 4, 5, 6, 7, 11, 13, 14, 15} for c in "abcdefgh"},
            "7a": {1, 2, 5, 6, 7, 8, 11, 12, 13, 14, 15}}
+S2_USES = {"3d": {1, 9, 10, 11, 13, 14, 15, 16}, "3e": {1, 9, 10, 11, 13, 14, 15, 16}, "3f": {9}}
+# Schedule 2: a claim for a fuel must meet its minimum with the lines the instructions let it combine.
+S2_MINIMUMS = ((("1",), ("1", "2", "3"), 200, "lines 1, 2 and 3"), (("2", "3"), ("2", "3"), 100, "lines 2 and 3"),
+               (("4", "5"), ("4", "5"), 200, "lines 4a, 4b, 5a and 5b"))
+SCHEDULES = {1: ("fed.f8849.schedule_1_claim", "s1", S1_USES), 2: ("fed.f8849.schedule_2_claim", "s2", S2_USES),
+             8: ("fed.f8849.schedule_8_claim", "s8", {})}
 
 
 def _number(value, what: str) -> Decimal:
@@ -119,43 +128,60 @@ def prepare(case: dict, year: int, registry) -> dict:
 
 
 def prepare_8849(case: dict, year: int, registry) -> dict:
-    """Schedule 1 (Form 8849) total refund from the case's fuel_claims, with a row per line."""
+    """A Form 8849 schedule's total refund from the case's fuel_claims, with a row per line."""
+    n = case.get("form_8849_schedule", 1)
+    if isinstance(n, bool) or n not in SCHEDULES:
+        raise ValueError("form_8849_schedule is 1 (nontaxable use of fuels), 2 (sales by registered ultimate vendors) "
+                         "or 8 (registered credit card issuers)")
+    rule, p, uses = SCHEDULES[n]
     entries = case.get("fuel_claims")
     if not isinstance(entries, list) or not entries:
-        raise ValueError("fuel_claims is a non-empty list of Schedule 1 (Form 8849) claims")
-    if "f8849_s1_refund" in (case.get("facts") or {}):
-        raise ValueError("f8849_s1_refund is figured from the case's fuel_claims; leave it out of the facts")
-    rates = registry.rules["fed.f8849.schedule_1_claim"].params["s1_rates"].by_year[year]
+        raise ValueError(f"fuel_claims is a non-empty list of Schedule {n} (Form 8849) claims")
+    if any(f"f8849_s{k}_refund" in (case.get("facts") or {}) for k in SCHEDULES):
+        raise ValueError(f"f8849_s{n}_refund is figured from the case's fuel_claims; leave the schedule refunds out of "
+                         "the facts")
+    rates = registry.rules[rule].params[f"{p}_rates"].by_year[year]
     rows, seen = [], set()
     for i, e in enumerate(entries):
         if not isinstance(e, dict):
             raise ValueError(f"fuel_claims {i} must be an object")
         line = str(e.get("line", "")).strip().lower()
-        where = f"fuel_claims {i} (Schedule 1 line {line or '?'})"
+        where = f"fuel_claims {i} (Schedule {n} line {line or '?'})"
         unknown = set(e) - (KEYS - {"amount"})
         if unknown:
-            raise ValueError(f"{where}: unknown keys {sorted(unknown)} (Schedule 1 figures every line from gallons)")
+            raise ValueError(f"{where}: unknown keys {sorted(unknown)} (Schedule {n} figures every line from gallons)")
         if line not in rates:
-            raise ValueError(f"{where}: not a line of Schedule 1 (Form 8849): lines 1a-8b")
+            raise ValueError(f"{where}: not a line of Schedule {n} (Form 8849): lines {', '.join(rates)}")
         if line in seen:
-            raise ValueError(f"{where}: give each Schedule 1 line once (its gallons for the period of claim)")
+            raise ValueError(f"{where}: give each Schedule {n} line once (its gallons for the period of claim)")
         seen.add(line)
         use = e.get("type_of_use")
-        if line in S1_USES:
-            if isinstance(use, bool) or not isinstance(use, int) or use not in S1_USES[line]:
+        if line in uses:
+            if isinstance(use, bool) or not isinstance(use, int) or use not in uses[line]:
                 raise ValueError(f"{where}: type_of_use is the number from the Type of Use Table allowed on this "
-                                 f"line: {', '.join(map(str, sorted(S1_USES[line])))}")
+                                 f"line: {', '.join(map(str, sorted(uses[line])))}")
         elif use is not None:
-            raise ValueError(f"{where}: this line names its use; type_of_use is for lines {', '.join(S1_USES)}")
+            raise ValueError(f"{where}: this line names its use"
+                             + (f"; type_of_use is for lines {', '.join(uses)}" if uses else ""))
         if "gallons" not in e:
             raise ValueError(f"{where}: give gallons; the claim is figured at the rate printed on the line")
         gallons = _number(e["gallons"], f"{where} gallons")
-        facts = {"s1_line": line, "s1_gallons": gallons, "s1_bus": use == 5 and (line.startswith("6") or line == "7a")}
-        r = Evaluation(registry, year, {k: Fact.of(v) for k, v in facts.items()}).run(["s1_rate", "s1_amount"],
+        facts = {f"{p}_line": line, f"{p}_gallons": gallons}
+        if n == 1:
+            facts["s1_bus"] = use == 5 and (line.startswith("6") or line == "7a")
+        r = Evaluation(registry, year, {k: Fact.of(v) for k, v in facts.items()}).run([f"{p}_rate", f"{p}_amount"],
                                                                                      guards=False)
         if r.unresolved or r.abstained:
             raise ValueError(f"{where}: {r.abstained or r.missing}")
-        rows.append({"line": line, "type_of_use": use, "gallons": gallons, "rate": r.values["s1_rate"],
-                     "amount": r.values["s1_amount"], "stated": False, "description": str(e.get("description", ""))})
+        rows.append({"line": line, "type_of_use": use, "gallons": gallons, "rate": r.values[f"{p}_rate"],
+                     "amount": r.values[f"{p}_amount"], "stated": False, "description": str(e.get("description", "")),
+                     "schedule": n})
+    if n == 2:
+        for fuel, combined, least, name in S2_MINIMUMS:
+            total = sum((r["amount"] for r in rows if r["line"][0] in combined), Decimal(0))
+            if any(r["line"][0] in fuel and r["amount"] > 0 for r in rows) and total < least:
+                raise ValueError(f"Schedule 2 (Form 8849) {name}: the claims total {total}, less than the ${least} the "
+                                 "claim must be (Claim requirements; see Annual Claims in the Form 8849 instructions)")
     total = sum((r["amount"] for r in rows), Decimal(0))
-    return {"facts": {"f8849_s1_refund": total}, "rows": rows, "authorities": [f"f8849s1-{year}", f"f8849-{year}"]}
+    return {"facts": {f"f8849_s{n}_refund": total}, "rows": rows, "schedule": n,
+            "authorities": [f"f8849s{n}-{year}", f"f8849-{year}"]}

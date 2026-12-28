@@ -55,3 +55,41 @@ def test_minimum_and_refusals():
 def test_stated_refund_without_claims():
     wp = resolve({"tax_year": 2026, "return": "8849", "facts": {"f8849_s1_refund": 900}}, KB)
     assert refund(wp) == 900
+
+
+def test_schedule_2_registered_ultimate_vendor():
+    # 1a 1,000 x .243 = 243; 3d (type of use 14) 400 x .243 = 97.20; 4b 600 x .183 = 109.80; 5a 500 x .193 = 96.50.
+    # Diesel: lines 1-3 total 340.20 >= 200; kerosene: lines 2-3 total 97.20 < 100.
+    rows = [{"line": "1a", "gallons": 1000}, {"line": "3d", "gallons": 400, "type_of_use": 14},
+            {"line": "4b", "gallons": 600}, {"line": "5a", "gallons": 500}]
+    with pytest.raises(ValueError, match=r"lines 2 and 3.*\$100"):
+        claim(*rows, form_8849_schedule=2)
+    rows[1]["gallons"] = 500   # 3d 500 x .243 = 121.50
+    wp = claim(*rows, form_8849_schedule=2)
+    # 243 + 121.50 + 109.80 + 96.50 = 570.80 (gasoline lines 4-5: 206.30 >= 200).
+    assert refund(wp) == Decimal("570.80")
+    assert "## Schedule 2 (Form 8849)" in wp.to_markdown()
+    with pytest.raises(ValueError, match=r"lines 4a, 4b, 5a and 5b"):
+        claim({"line": "4a", "gallons": 1000}, form_8849_schedule=2)   # 183.00 < 200
+    with pytest.raises(ValueError, match="type_of_use"):
+        claim({"line": "3f", "gallons": 1000, "type_of_use": 2}, form_8849_schedule=2)
+    with pytest.raises(ValueError, match="not a line of Schedule 2"):
+        claim({"line": "6a", "gallons": 1000}, form_8849_schedule=2)
+
+
+def test_schedule_8_credit_card_issuer():
+    # 1: 500 x .243 = 121.50; 3b 200 x .218 = 43.60; 5b 100 x .193 = 19.30. Total 184.40 < 200.
+    rows = [{"line": "1", "gallons": 500}, {"line": "3b", "gallons": 200}, {"line": "5b", "gallons": 100}]
+    wp = claim(*rows, form_8849_schedule=8)
+    assert "at least $200" in str(wp.calculation["abstained"].get("f8849_line1a"))
+    rows[0]["gallons"] = 600   # 145.80; total 208.70
+    assert refund(claim(*rows, form_8849_schedule=8)) == Decimal("208.70")
+
+
+def test_one_schedule_per_form_8849():
+    wp = resolve({"tax_year": 2025, "return": "8849", "facts": {"f8849_s1_refund": 900, "f8849_s8_refund": 300}}, KB)
+    assert "own" in str(wp.calculation["abstained"].get("f8849_line1a"))
+    with pytest.raises(ValueError, match="form_8849_schedule is 1"):
+        claim({"line": "1", "gallons": 1}, form_8849_schedule=3)
+    with pytest.raises(ValueError, match='"return": "8849"'):
+        resolve({"tax_year": 2025, "return": "720", "form_8849_schedule": 2}, KB)
