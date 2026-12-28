@@ -1,0 +1,149 @@
+[
+  {
+    "id": "fed.ind.form_4952",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Investment interest expense deduction (Form 4952) for Schedule A line 9",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f4952-2024",
+      "f4952-2025",
+      "f4952-2026"
+    ],
+    "forms": [
+      "Form 4952",
+      "Schedule A (Form 1040), line 9"
+    ],
+    "notes": "Used when Form 4952 line 1 or line 2 is stated (or line 1 comes from a Schedule K-1). Line 4a is asked then: the gross income from property held for investment, including investment income reported on Schedule K-1. Line 8 goes to Schedule A line 9; interest attributable to royalties or a nonpassive trade or business, and an amount on Form 6198 line 4, are left to the stated lines. The line 4g election also feeds the tax worksheets through form_4952_line4g.",
+    "inputs": {
+      "f4952_line1": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No investment interest expense",
+        "description": "Form 4952 line 1: investment interest expense paid or accrued this year (a Schedule K-1 amount, partnership box 13 code H or S corporation box 12 code C, is added)"
+      },
+      "f4952_line2": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No disallowed investment interest carried over",
+        "description": "Form 4952 line 2: disallowed investment interest expense from last year's Form 4952 line 7"
+      },
+      "f4952_line4a": {
+        "type": "money",
+        "assumption": "",
+        "description": "Form 4952 line 4a: gross income from property held for investment (interest, ordinary dividends, annuities and royalties not from a trade or business, including Schedule K-1 investment income), excluding net gain from the disposition of property held for investment"
+      },
+      "f4952_line4b": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified dividends on line 4a",
+        "description": "Form 4952 line 4b: qualified dividends included on line 4a"
+      },
+      "f4952_line4d": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No net gain from the disposition of investment property",
+        "description": "Form 4952 line 4d: net gain from the disposition of property held for investment"
+      },
+      "form_4952_line4e": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No net capital gain from investment property",
+        "description": "Form 4952 line 4e: the smaller of line 4d or the net capital gain from the disposition of property held for investment"
+      },
+      "form_4952_line4g": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Form 4952 line 4g election",
+        "description": "Form 4952 line 4g: qualified dividends and net capital gain elected to be included in investment income"
+      },
+      "f4952_line5": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No investment expenses",
+        "description": "Form 4952 line 5: investment expenses (allowed deductions, other than interest, directly connected with the production of investment income)"
+      }
+    },
+    "steps": [
+      {
+        "name": "f4952_line3",
+        "expr": "f4952_line1 + f4952_line2",
+        "line": "Form 4952 line 3",
+        "authority": [
+          "f4952-2024",
+          "f4952-2025",
+          "f4952-2026"
+        ]
+      },
+      {
+        "name": "f4952_line4c",
+        "expr": "unsupported('Form 4952 line 4b (qualified dividends included on line 4a) cannot exceed line 4a') if f4952_line4b > f4952_line4a else f4952_line4a - f4952_line4b",
+        "line": "Form 4952 line 4c",
+        "authority": [
+          "f4952-2024",
+          "f4952-2025",
+          "f4952-2026"
+        ]
+      },
+      {
+        "name": "f4952_line4f",
+        "expr": "unsupported('Form 4952 line 4e cannot exceed line 4d') if form_4952_line4e > f4952_line4d else f4952_line4d - form_4952_line4e",
+        "line": "Form 4952 line 4f",
+        "authority": [
+          "f4952-2024",
+          "f4952-2025",
+          "f4952-2026"
+        ]
+      },
+      {
+        "name": "f4952_line4h",
+        "expr": "unsupported('Form 4952 line 4g cannot be more than the sum of lines 4b and 4e') if form_4952_line4g > f4952_line4b + form_4952_line4e else f4952_line4c + f4952_line4f + form_4952_line4g",
+        "line": "Form 4952 lines 4g-4h",
+        "authority": [
+          "f4952-2024",
+          "f4952-2025",
+          "f4952-2026"
+        ]
+      },
+      {
+        "name": "f4952_line6",
+        "expr": "max(0, f4952_line4h - f4952_line5)",
+        "line": "Form 4952 line 6",
+        "authority": [
+          "f4952-2024",
+          "f4952-2025",
+          "f4952-2026"
+        ]
+      },
+      {
+        "name": "form_4952_line7",
+        "expr": "max(0, f4952_line3 - f4952_line6)",
+        "line": "Form 4952 line 7: disallowed investment interest expense carried forward",
+        "authority": [
+          "f4952-2024",
+          "f4952-2025",
+          "f4952-2026"
+        ]
+      },
+      {
+        "name": "form_4952_line8",
+        "expr": "min(f4952_line3, f4952_line6)",
+        "line": "Form 4952 line 8: investment interest expense deduction (to Schedule A line 9)",
+        "authority": [
+          "f4952-2024",
+          "f4952-2025",
+          "f4952-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "form_4952_line7",
+      "form_4952_line8"
+    ]
+  }
+]

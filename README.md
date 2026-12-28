@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-496%2F496-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-497%2F497-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -33,10 +33,10 @@ can't do something, it says so. It does not guess.
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
 | California Tax Table values reproduced exactly | **6,006 / 6,006** (1,001 rows × 3 columns × 2024, 2025) |
-| Benchmark cases (expected values from outside the engine) | **496 / 496**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **997 / 997**, 0 unverified |
-| Official source snapshots, hash-checked | **561** |
-| Tests | **1,808** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Benchmark cases (expected values from outside the engine) | **497 / 497**, false certification **0.0** |
+| Authority excerpts verified against stored sources | **1,000 / 1,000**, 0 unverified |
+| Official source snapshots, hash-checked | **564** |
+| Tests | **1,819** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -117,7 +117,8 @@ All three years include:
   limit ($10,000 for 2024; from 2025 the $40,000/$40,400 limit with its MAGI phasedown worksheet), and for 2026
   the mortgage insurance premiums worksheet, the 0.5% charitable floor and the overall limitation. For 2024 and 2025
   it also runs Pub. 936 Table 1 (the mortgage debt limits) and Pub. 526 Worksheet 2 (the charitable percentage limits
-  and the amount to carry over). A Schedule A total can still be supplied instead.
+  and the amount to carry over). Form 4952 (2024-2026) limits investment interest to net investment income for
+  line 9 and carries the rest forward. A Schedule A total can still be supplied instead.
 * **Tax:** the Tax Table, the Tax Computation Worksheet, the Qualified Dividends and Capital Gain Tax Worksheet, and
   the Schedule D Tax Worksheet (28% rate gain, unrecaptured section 1250 gain, Form 4952 line 4g), each checked against
   an independent IRC §1(h) computation.

@@ -633,7 +633,12 @@ Global acceptance rules (apply to every task):
   1120-S), 2024-2026): Form 7203 line 42 in Part III (columns (a)-(e) per code, stock basis then debt basis, carried
   forward as prior_suspended contributions_a ... contributions_g), then Pub. 526 Worksheet 2 as for partnership box
   13. A property contribution adjusts stock basis by the property's adjusted basis, so codes C-G ask
-  property_basis_equals_amount and refuse one that differs. Still open: the other K-1 boxes.)
+  property_basis_equals_amount and refuse one that differs. Still open: the other K-1 boxes.
+  Part 23 done 2026-12-28 (for the K-1 investment interest boxes): Form 4952, 2024-2026 (new rule fed.ind.form_4952):
+  lines 1-8 from the stated lines (line 4a asked; lines 4b, 4e and 4g checked against their limits), line 8 on
+  Schedule A line 9 (fed.ind.schedule_a 1.6.0) and line 7 carried forward; Schedule A line 9 as stated is refused
+  alongside the Form 4952 lines. Still open: the K-1 boxes themselves (partnership box 13 code H, S corporation box 12
+  code H) and the other K-1 boxes.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -1565,6 +1570,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Form 4952, 13.16 part 23):** investment interest limited to net investment income.
+  Gate: 1,819 tests pass; bench 497/497 (99 source-proven, 398 hand-worked); 189 rules, 1,000 authorities, 564 snapshots.
 - **2026-12-28 (Schedule K charitable contributions, 13.19 part 11):** entity contributions to each owner's K-1.
   Gate: 1,808 tests pass; bench 496/496 (99 source-proven, 397 hand-worked); 188 rules, 997 authorities, 561 snapshots.
 - **2026-12-28 (S corporation K-1 charitable contributions, 13.16 part 22):** box 12 codes A-G through Form 7203 line 42.

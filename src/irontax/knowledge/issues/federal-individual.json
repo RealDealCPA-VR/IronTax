@@ -127,6 +127,28 @@
       ]
     },
     {
+      "id": "fed.ind.form_4952",
+      "title": "Investment interest expense limited to net investment income (Form 4952), with the amount to carry forward",
+      "years": [
+        2024,
+        2026
+      ],
+      "trigger": [
+        "f4952_line1 > 0",
+        "f4952_line2 > 0"
+      ],
+      "targets": [
+        "form_4952_line8",
+        "form_4952_line7"
+      ],
+      "keywords": [
+        "investment interest",
+        "form 4952",
+        "margin interest",
+        "net investment income"
+      ]
+    },
+    {
       "id": "fed.ind.schedule_d",
       "title": "Capital gains and losses: Schedule D lines 7, 15, 16 and 21 to Form 1040 line 7",
       "trigger": [

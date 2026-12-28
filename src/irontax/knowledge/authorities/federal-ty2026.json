@@ -6393,5 +6393,33 @@
       "Ordinary income as a deduction for taxes on Form 1120-S,"
     ],
     "notes": "The PDF prints two columns that the text extraction interleaves, so the paragraph is quoted as consecutive fragments."
+  },
+  {
+    "id": "f4952-2026",
+    "citation": "Form 4952 (2026, draft) and its instructions",
+    "title": "Investment interest expense deduction (2026)",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f4952-2026-draft",
+    "locator": "Parts I-III; instructions for lines 1, 4g and 8",
+    "verification": "verified",
+    "excerpts": [
+      "3 Total investment interest expense. Add lines 1 and 2",
+      "Qualified dividends included on line 4a",
+      "Subtract line 4b from line 4a",
+      "Subtract line 4e from line 4d",
+      "Investment income. Add lines 4c, 4f, and 4g",
+      "Net investment income. Subtract line 5 from line 4h. If zero or less, enter -0-",
+      "Subtract line 6 from line 3. If zero or less, enter -0-",
+      "8 Investment interest expense deduction. Enter the smaller of line 3 or line 6.",
+      "Generally, enter the amount from line 8 (excluding",
+      "line 9, even if all or part of it is",
+      "Include investment interest expense reported to you on",
+      "from a partnership or an S corporation.",
+      "(don’t enter more than the sum of",
+      "lines 4b and 4e)."
+    ],
+    "notes": "The instruction pages print two columns that the text extraction interleaves, so some sentences are quoted as consecutive fragments."
   }
 ]

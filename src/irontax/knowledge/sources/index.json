@@ -6820,5 +6820,41 @@
   "text_sha256": "fde2e2d75deaa502d46ae3d03664d0a849067e211fe8761c985daac86715b96f",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "IRS"
+ },
+ {
+  "id": "irs-f4952-2024",
+  "title": "Form 4952, Investment Interest Expense Deduction (2024), with instructions",
+  "url": "https://www.irs.gov/pub/irs-prior/f4952--2024.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "173c1e8618c88e6af4bcbfe66ba34a8e6d3281a2a0fb479cb17a9f5698e7cbb0",
+  "original_bytes": 92947,
+  "file": "irs-f4952-2024.txt",
+  "text_sha256": "62f0c9141190ae809b52d53ef0bccd180e363e056d59a514054b6f2ad1f0d32e",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-f4952-2025",
+  "title": "Form 4952, Investment Interest Expense Deduction (2025), with instructions",
+  "url": "https://www.irs.gov/pub/irs-prior/f4952--2025.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "5113c1669c7ca4ab49b3e6322c675e14f53d6053b49e59fea27677dbc210df03",
+  "original_bytes": 93053,
+  "file": "irs-f4952-2025.txt",
+  "text_sha256": "0d24be4e7e0955dba6f3db83a4115b465e018463b08ac4bc5a1b912dbc0a7c05",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-f4952-2026-draft",
+  "title": "Form 4952, Investment Interest Expense Deduction (2026), draft",
+  "url": "https://www.irs.gov/pub/irs-dft/f4952--dft.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "3ddbc607b62b1b17e03df6059120b0f91a7691808657442136fda08db5ef7c41",
+  "original_bytes": 237720,
+  "file": "irs-f4952-2026-draft.txt",
+  "text_sha256": "eb3c8e67a22f65c501f0d6a2eec858ff66112c05dfce582ff707f45b6b98bf30",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
  }
 ]
