@@ -6280,5 +6280,23 @@
       "Don’t enter on line 25 more than the amount shown on line 24. Any excess must be reported in future years on Form 6252 up to the taxable part of the installment sale until all of the recapture has been reported.",
       "Subtract line 25 from line 24."
     ]
+  },
+  {
+    "id": "i8824-2024-home",
+    "citation": "Instructions for Form 8824 (2024)",
+    "title": "Form 8824 for property used as a home: the section 121 exclusion on lines 19, 20 and 25 (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i8824-2024",
+    "locator": "Property Used as Home",
+    "verification": "verified",
+    "excerpts": [
+      "was owned and used as your main home for at least a total of 2 years during the 5-year period ending on the date of the exchange",
+      "1. Subtract line 18 from line 17. Enter that result on line 19.",
+      "2. On line 20, enter the smaller of: a. Line 15 minus the exclusion, or b. Line 19. Don't enter less than zero.",
+      "3. Subtract line 15 from the sum of lines 18 and 23. Add the amount of your exclusion to the result. Enter that sum on line 25.",
+      "and partly for business or investment, you will need to use two separate Forms 8824 as worksheets."
+    ]
   }
 ]

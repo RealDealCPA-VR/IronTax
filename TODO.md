@@ -836,6 +836,11 @@ Global acceptance rules (apply to every task):
   excess. Line 26 is line 24 less line 25. With a related party, section 1250 property, a reduced price or section
   453A interest it is refused. Still open here: section 453A interest on section 1250 property, section 197(f)(1),
   contingent payments and the Form 8824 combinations.
+  Part 4 done 2026-12-27: Form 8824 for a former main home now wholly business or investment property (2024-2026,
+  Instructions for Form 8824, Property Used as Home): section_121_exclusion makes line 20 the smaller of line 15 less
+  the exclusion or line 19 and adds the exclusion back on line 25. Refused by name: a property used partly as a home
+  (two worksheets), and an exclusion with a related party, other property given, section 1245 depreciation, or
+  depreciation when line 20 is more than zero. Installment notes and additional depreciation stay refused.
 
 ## Phase 14 — State and local
 
@@ -1160,6 +1165,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form 8824 with a section 121 exclusion, 13.30 part 4):** a former home exchanged.
+  Gate: 1,560 tests pass; bench 453/453 (93 source-proven, 360 hand-worked); 170 rules, 867 authorities, 530 snapshots.
 - **2026-12-27 (Form 6252 line 25 recapture, 13.30 part 3):** sections 1252, 1254 and 1255.
   Gate: 1,556 tests pass; bench 452/452 (93 source-proven, 359 hand-worked); 170 rules, 864 authorities, 530 snapshots.
 - **2026-12-27 (Form 6252 reduced selling price, 13.30 part 2):** Pub. 537 Worksheet B.

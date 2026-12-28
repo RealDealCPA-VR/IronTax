@@ -80,6 +80,9 @@ def test_unrecaptured_1250_gain_follows_section_1_h_6():
     ({"date_received": "2025-09-01"}, "180"),
     ({"date_transferred": "2024-12-01"}, "not 2025"),
     ({"multi_asset": True}, "multi asset"),
+    ({"partly_home": True}, "partly home"),
+    ({"section_121_exclusion": 500000}, "not more than the realized gain"),
+    ({"section_121_exclusion": 1000, "related_party": True, "related_disposition": False}, "section 121 exclusion with"),
     ({"other_property_given": True}, "other_property_given keys"),
     ({"additional_depreciation": True}, "additional depreciation"),
     ({"net_investment_income": "yes"}, "net_investment_income"),
@@ -106,3 +109,13 @@ def test_pipeline_sends_line_22_through_form_4797(kb):
     assert Decimal(str(f["schedule_d_line11"]["value"])) == 5000
     assert Decimal(str(f["form_4797_other_gains"]["value"])) == 35000
     assert {c.name: c.value for c in wp.conclusions}["total_income"] == 90000
+
+
+def test_former_home_exchanged_with_a_section_121_exclusion():
+    home = dict(property_use="investment", adjusted_basis=200000, like_kind_received_fmv=400000, cash_received=300000,
+                liabilities_relieved=0, liabilities_assumed=0, section_121_exclusion=250000)
+    line = lines(**home)
+    assert (line[15], line[19], line[20], line[22], line[24], line[25]) == (300000, 500000, 50000, 50000, 450000, 200000)
+    assert lines(**dict(home, cash_received=50000, like_kind_received_fmv=650000))[20] == 0   # boot under the exclusion
+    with pytest.raises(ValueError, match="depreciation and recognized gain"):
+        lines(**dict(home, property_use="business", depreciation=10000, net_investment_income=False))

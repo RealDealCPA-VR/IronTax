@@ -3234,6 +3234,39 @@
         "kind": "worked",
         "derivation": "Form 6252 (2025): line 5 120,000; line 13 40,000; line 14 80,000; line 18 120,000; line 19 80,000 / 120,000 = 0.6667 (rounded to 4 digits); line 22 30,000; line 24 30,000 x 0.6667 = 20,001; line 25, the section 1252 recapture from Form 4797 line 28b (8,000), not more than line 24: 8,000, to Form 4797 line 15; line 26 12,001 to Form 4797 line 4 (trade or business property held more than 1 year), a net section 1231 gain that goes to Schedule D line 11."
       }
+    },
+    {
+      "id": "form-8824-former-home-section-121-exclusion-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single"
+      },
+      "like_kind_exchanges": [
+        {
+          "real_property": true,
+          "property_use": "investment",
+          "related_party": false,
+          "date_acquired": "2015-01-01",
+          "date_transferred": "2025-03-01",
+          "date_identified": "2025-03-20",
+          "date_received": "2025-05-01",
+          "description": "a house that was the main home 2015-2023, then held for investment, for investment land",
+          "adjusted_basis": 200000,
+          "like_kind_received_fmv": 400000,
+          "cash_received": 300000,
+          "section_121_exclusion": 250000
+        }
+      ],
+      "expect": {
+        "values": {
+          "forms_schedule_d_line11": 50000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Instructions for Form 8824 (2025), Property Used as Home: the house was the main home for at least 2 of the 5 years before the exchange, so section 121 excludes up to $250,000 (single, Pub. 523). Line 15 300,000 cash; line 16 400,000; line 17 700,000; line 18 200,000; step 1: line 19 = 700,000 - 200,000 = 500,000, with the 250,000 exclusion written in; step 2: line 20 is the smaller of line 15 less the exclusion (50,000) or line 19: 50,000; line 21 0; line 22 50,000, a long-term capital gain on Schedule D line 11; line 23 50,000; line 24 450,000; step 3: line 25 = 200,000 + 50,000 - 300,000 + 250,000 = 200,000."
+      }
     }
   ]
 }

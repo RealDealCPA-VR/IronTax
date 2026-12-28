@@ -28,6 +28,12 @@ An exchange is a dict (Form 8824 line numbers in brackets):
                                 of other property is added to cash_received (then cash only), and each property's
                                 basis is returned in "received_bases" (Regulations section 1.1031(j)-1(c): line 25
                                 allocated over the like-kind properties by FMV; other property takes its FMV)
+    section_121_exclusion       the gain excluded under section 121 (Pub. 523) when the property given up was your main
+                                home for 2 of the 5 years before the exchange and is now wholly business or investment
+                                property (Instructions for Form 8824, Property Used as Home): line 20 is the smaller of
+                                line 15 less the exclusion or line 19, and line 25 adds the exclusion back. Refused with
+                                a related party, other property given, section 1245 depreciation, or depreciation when
+                                line 20 is more than zero; a property used partly as a home (partly_home) is refused
     liabilities_relieved        liabilities the other party assumed [15] (0)
     liabilities_assumed         liabilities you assumed [18] (0)
     cash_paid                   cash you paid [18] (0)
@@ -58,7 +64,7 @@ gain) or the line 20 gain plus the FMV of the non-section 1245 property received
 (business, held more than 1 year), Form 4797 line 16 (2026: 17; held 1 year or less) or Schedule D. The Schedule D
 worksheet has no Form 8824 line, so the unrecaptured section 1250 gain in line 22 is figured from section
 1(h)(6)(A): the gain that would be ordinary under the line 21 section 1250 rule if all depreciation counted.
-Multi-asset exchanges, section 121 exclusions, installment notes, accelerated
+Multi-asset exchanges, a property used partly as a home, installment notes, accelerated
 section 1250 depreciation and the 45- and 180-day limits being missed are refused by name.
 """
 from __future__ import annotations
@@ -114,7 +120,7 @@ def prepare(exchanges: list[dict], year: int) -> dict:
                 raise ValueError(f"{what}: with a disposition within 2 years (or replacement property a related party "
                                  "sold into the exchange) and no line 11 exception, report the property given up as if "
                                  "the exchange had been a sale (property_sales or transactions)")
-        for key in ("multi_asset", "section_121_exclusion", "installment_note", "additional_depreciation"):
+        for key in ("multi_asset", "partly_home", "installment_note", "additional_depreciation"):
             if x.get(key):
                 raise ValueError(f"{what}: {key.replace('_', ' ')} is not supported (TODO 13.30)")
         transferred = _date(x.get("date_transferred"), f"{what} date_transferred")
@@ -155,7 +161,18 @@ def prepare(exchanges: list[dict], year: int) -> dict:
         line[17] = line[15] + line[16]
         line[18] = basis + (a["exchange_expenses"] - used) + max(ZERO, -net_relief)
         line[19] = line[17] - line[18]
-        line[20] = max(ZERO, min(line[15], line[19]))
+        excluded = _d(x.get("section_121_exclusion", 0), f"{what} section_121_exclusion")
+        if excluded:
+            if not ZERO < excluded <= line[19]:
+                raise ValueError(f"{what}: the section 121 exclusion must be more than 0 and not more than the realized "
+                                 "gain (line 19)")
+            if related or x.get("other_property_given") or a["section_1245_depreciation"]:
+                raise ValueError(f"{what}: a section 121 exclusion with a related party, other property given or "
+                                 "section 1245 depreciation is not supported (TODO 13.30)")
+        line[20] = max(ZERO, min(line[15] - excluded, line[19]))   # Property Used as Home, step 2
+        if excluded and dep and line[20] > 0:
+            raise ValueError(f"{what}: a section 121 exclusion with depreciation and recognized gain (line 20) is not "
+                             "supported: the unrecaptured section 1250 gain is not figured for it (TODO 13.30)")
         received_non_1245 = line[16]   # the replacement is real property; section 1245 property received is refused
         line[21] = ZERO
         if a["section_1245_depreciation"] and line[19] > 0:
@@ -163,9 +180,11 @@ def prepare(exchanges: list[dict], year: int) -> dict:
         line[22] = max(ZERO, line[20] - line[21])
         line[23] = line[21] + line[22]
         line[24] = line[19] if line[19] < 0 else line[19] - line[23]
-        line[25] = line[18] + line[23] - line[15]
+        line[25] = line[18] + line[23] - line[15] + excluded          # step 3 adds the exclusion back
         row = {"description": x.get("description", ""), "property_use": use, "term": term, "lines": line,
                "unrecaptured_1250": ZERO}
+        if excluded:
+            row["section_121_exclusion"] = excluded
         if props:
             row["received_bases"] = _allocate(props, line[25])
         totals["f4797_ordinary"] += line[21]                     # Form 4797 line 16 (2026: 17)
