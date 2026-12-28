@@ -63,7 +63,8 @@ def test_carryback_reduces_the_carryforward(kb):
 
 
 @pytest.mark.parametrize("facts, message", [
-    ({"gbc_current_nonpassive": 1000, "gbc_elective_payment_or_transfer": True}, "Elective payment"),
+    ({"gbc_current_nonpassive": 1000, "gbc_elective_payment": True}, "Elective payment"),
+    ({"gbc_current_nonpassive": 1000, "gbc_transfer_out": 2000}, "gbc_transfer_out"),
 ])
 def test_cases_not_figured_are_refused_by_name(kb, facts, message):
     wp = resolve(case(**facts), kb)
@@ -92,3 +93,12 @@ def test_empowerment_zone_wages_for_2026_are_refused_but_the_carryforward_is_tak
     assert "December 31, 2025" in str(wp.calculation["abstained"].get("general_business_credit"))
     wp = resolve({"tax_year": 2026, "facts": {"filing_status": "single", "wages": 200000, "gbc_empowerment_zone": 1000}}, kb)
     assert values(wp, "gbc_line26", "general_business_credit") == (1000, 1000)
+
+
+def test_credits_sold_under_section_6418_leave_column_g(kb):
+    # 10,000 earned, 4,000 sold: line 1 (column (g)) = 6,000, under the 7,973 limit, so nothing carries.
+    c = case(gbc_current_nonpassive=10000, gbc_transfer_out=4000)
+    assert values(resolve(c, kb), "general_business_credit", "gbc_carryforward_next_year") == (6000, 0)
+    # 30,000 specified credits, 10,000 sold: line 30 = 20,000 against line 29 = 37,067 - 3,016.75 = 34,050.25.
+    c = case(gbc_specified_current=30000, gbc_specified_transfer_out=10000)
+    assert values(resolve(c, kb), "general_business_credit", "gbc_specified_carryforward_next_year") == (20000, 0)

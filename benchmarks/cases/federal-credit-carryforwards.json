@@ -483,6 +483,28 @@
         "kind": "worked",
         "derivation": "Form 8801 for 2025 (2024 single). Part I: line 4 = 300,000; exemption 85,700 (no phase-out under 609,350), line 10 = 214,300. Foreign Earned Income Tax Worksheet: line 2c = 100,000, line 3 = 314,300 = Form 8801 line 27 (last year's tax used the Qualified Dividends and Capital Gain Tax Worksheet). AMT capital gain excess = worksheet line 4 250,000 - line 10 214,300 = 35,700; modifications 1-2 reduce worksheet lines 3 and 2 by it, so line 28 = 214,300 = line 30 = line 31 = line 37; line 32 = 100,000. Line 35 = 64,300, line 36 = max(0, 47,025 - 64,300) = 0, line 38 = 0; line 45 = min(214,300, 518,900 - 64,300) = 214,300; line 47 = 214,300, line 48 = 0, line 51 = 0. Line 53 = 26% x 100,000 + 15% x 214,300 = 26,000 + 32,145 = 58,145; line 54 = 28% x 314,300 - 4,652 = 83,352; line 55 = 58,145 = worksheet line 4. Worksheet line 5 = 26% x 100,000 = 26,000; line 6 = 32,145 = line 11. Line 15 = 32,145 - 25,000 = 7,145; line 21 = 10,000 - 7,145 = 2,855. 2025: line 22 = regular tax 37,067 (taxable income 184,250), line 23 = (200,000 - 88,100) x 26% = 29,094; room 7,973, so the whole 2,855 is allowed and nothing carries."
       }
+    },
+    {
+      "id": "general-business-credit-sold-under-section-6418-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 200000,
+        "gbc_current_nonpassive": 10000,
+        "gbc_transfer_out": 4000,
+        "gbc_carryforward_2yr": 3000
+      },
+      "expect": {
+        "values": {
+          "general_business_credit": 7973,
+          "gbc_carryforward_next_year": 1027
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 single, wages 200,000: regular tax 37,067 = Form 3800 line 11; tentative minimum tax (200,000 - 88,100) x 26% = 29,094; line 13 = 3,016.75; line 16 = 7,973. Part III line 2: column (e) 10,000, column (f) -4,000 (credit sold under section 6418; Instructions for Form 3800, Column (f), Credit transfer election amount), column (g) 6,000 = Part I line 1. Line 6 = 6,000 + 3,000 carryforward (2023) = 9,000; line 17 = 7,973. Carryforward used first: 3,000, then 4,973 of the 6,000; 1,027 carried to 2026."
+      }
     }
   ]
 }

@@ -903,6 +903,12 @@ Global acceptance rules (apply to every task):
   - line 11 = line 55 less the tax on line 2c.
   A Schedule D Tax Worksheet is figured when there is no excess. With an excess it is refused by name, because lines
   29 and 30 would be refigured with the Unrecaptured Section 1250 Gain Worksheet. Rule fed.ind.form_8801_part1 1.2.0.
+  Part 10 done 2026-12-28: section 6418 transfer elections on Form 3800 (Instructions for Form 3800, Column (f),
+  2024-2026). Credits sold (gbc_transfer_out, gbc_specified_transfer_out) leave column (g): column (e) less column
+  (f) is Part I line 1 or Part II line 30, and the carryforward. A noncorporate transferee figures credits bought on
+  Form 8582-CR (sections 38 and 469), so they come in through the passive credits allowed. Rules
+  fed.ind.form_3800_part1 1.2.0 and fed.ind.form_3800_carryforward 1.1.0. The elective payment election (section
+  6417) is still refused by name.
 - [ ] 13.19 What 13.7 guards: partnership special allocations and section 704(c), changes in partners' or
   shareholders' interests during the year (section 706(d); the S corporation per-day allocation), Schedule K items
   other than Form 1065 lines 1-10, 14a and 18-19 and Form 1120-S lines 1-9 and 16a-16d, worksheet line 1b rentals,
@@ -1448,6 +1454,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (credit transfer elections, 13.27 part 10):** Form 3800 Part III column (f) for credits sold.
+  Gate: 1,732 tests pass; bench 480/480 (99 source-proven, 381 hand-worked); 186 rules, 976 authorities, 555 snapshots.
 - **2026-12-28 (Form 8801 after Form 2555, 13.27 part 9):** Part III with the AMT capital gain excess.
   Gate: 1,730 tests pass; bench 479/479 (99 source-proven, 380 hand-worked); 186 rules, 976 authorities, 555 snapshots.
 - **2026-12-28 (empowerment zone employment credit, 13.27 part 8):** Form 8844 and Form 3800 Section B.

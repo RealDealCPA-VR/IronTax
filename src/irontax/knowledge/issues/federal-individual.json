@@ -1006,7 +1006,9 @@
         "ez_wages > 0",
         "ez_passthrough > 0",
         "gbc_ez_passive_allowed > 0",
-        "gbc_elective_payment_or_transfer"
+        "gbc_transfer_out > 0",
+        "gbc_specified_transfer_out > 0",
+        "gbc_elective_payment"
       ],
       "targets": [
         "general_business_credit",

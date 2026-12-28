@@ -5181,7 +5181,11 @@
       "Individuals. Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 19; and Schedule 3 (Form 1040), lines 2 through 6 4, 5a, 5b, and 7. Don’t include any general business credit claimed on Form 3800, any credit for prior-year minimum tax, or any credit claimed on Form 8912",
       "See section 38(c)(6) for special rules that apply to married couples filing separate returns",
       "Line 22 Combine the amounts from Part III, line 3, column (e), with the sum of the non-passive activity credit amounts in Part IV, line 3, column (f). The carryforward and carryback for Form 8844 will flow to this line.",
-      "Line 24 Enter the applicable passive activity credit amount for the empowerment zone and renewal community employment credit allowed from Form 8582-CR or Form 8810."
+      "Line 24 Enter the applicable passive activity credit amount for the empowerment zone and renewal community employment credit allowed from Form 8582-CR or Form 8810.",
+      "Column (f), Credit transfer election amount. Indicate the transfer election by entering the amount transferred by you to another entity as a negative amount. If you are a transferee, enter the amount transferred to you as a positive amount.",
+      "Column (g) combines non-passive credits from column (e) with amounts transferred in or out, shown in column (f).",
+      "You are a noncorporate taxpayer, personal service corporation or closely held corporation to which was transferred an IRA 2022 credit from a transferor for cash",
+      "Then you must apply the rules under sections 38 and 469. File Form 8582-CR or Form 8810 (as applicable) to figure your total general business credit allowed from passive activities for the current year."
     ],
     "verification": "verified"
   },
