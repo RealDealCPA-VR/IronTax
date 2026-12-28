@@ -3161,6 +3161,47 @@
         "kind": "worked",
         "derivation": "2025 single: taxable income 200,000 - 15,750 = 184,250; regular tax by the 2025 rate schedule 1,192.50 + 4,386 + 12,072.50 + 24% x 80,900 = 19,416, total 37,067. Foreign tax credit by the election without Form 1116 (taxes of 250, not over 300): 250 (Schedule 3 line 1). Form 6251 (2025): line 1 = 184,250, line 2a = 15,750, line 2i = 100,000; line 4 = 300,000; exemption 88,100 (no phase-out under 626,350); line 6 = 211,900; line 7 = 26% x 211,900 = 55,094. Instructions for Form 6251, line 8: with the election, the AMTFTC is the Schedule 3 line 1 credit, 250. Line 9 = 54,844; line 10 = 37,067 - 250 = 36,817; line 11 = 18,027. Total tax 37,067 - 250 + 18,027 = 54,844."
       }
+    },
+    {
+      "id": "form-6252-selling-price-reduced-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single"
+      },
+      "installment_sales": [
+        {
+          "related_party": false,
+          "description": "land (Pub. 537 example: sold in 2023, price reduced in 2025)",
+          "property_type": "capital",
+          "date_acquired": "2010-05-01",
+          "date_sold": "2023-06-01",
+          "selling_price": 100000,
+          "cost": 40000,
+          "payments": 15000,
+          "prior_payments": 40000,
+          "reduced_selling_price": {
+            "selling_price": 85000,
+            "year": 2025,
+            "prior_income": 24000,
+            "future_installments": 45000
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "forms_schedule_d_line11": 7000
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-p537-2025",
+        "quote": [
+          "In 2023, you sold land with a basis of $40,000 for $100,000. Your gross profit was $60,000. In 2023, you received a $20,000 down payment and the buyer’s note for $80,000.",
+          "In 2025, you and the buyer agreed to reduce the purchase price to $85,000 and payments during 2025, 2026, and 2027 are reduced to $15,000 for each year.",
+          "You will report a gain of $7,000 (46.67% of $15,000) on each of the $15,000 installments due in 2025, 2026, and 2027."
+        ]
+      }
     }
   ]
 }

@@ -5597,5 +5597,28 @@
       "If the amount on line 3 is $1 million or less, complete Part I and then attach the form to Form 720. If the amount on line 3 is more than $1 million, continue to Part II."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "p537-2025-reduced",
+    "citation": "Publication 537 (2025)",
+    "title": "Selling price reduced: Worksheet B, the new gross profit percentage (2025)",
+    "type": "publication",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-p537-2025",
+    "locator": "Selling Price Reduced; Worksheet B. New Gross Profit Percentage—Selling Price Reduced",
+    "verification": "verified",
+    "excerpts": [
+      "If the selling price is reduced at a later date, the gross profit on the sale will also change.",
+      "Refigure your gross profit using Worksheet B. You will spread any remaining gain over future installments.",
+      "Worksheet B. New Gross Profit Percentage—Selling Price Reduced",
+      "Enter the reduced selling price for the property",
+      "Enter any depreciation recapture",
+      "This is your adjusted gross profit",
+      "Enter any installment sale income reported in prior year(s)",
+      "Future installments",
+      "This is your new gross profit percentage",
+      "Apply this percentage to all future payments to determine how much of each of those payments is installment sale income."
+    ]
   }
 ]

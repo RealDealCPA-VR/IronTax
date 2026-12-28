@@ -825,6 +825,12 @@ Global acceptance rules (apply to every task):
   Part 1 done 2026-12-27: section 453A interest for 2026, at the December 2026 underpayment rate of 7% from
   Rev. Rul. 2026-15, with the method quoted from IRC 453A(c) (Publication 537 for 2026 is not stored). The rest of
   this item is open.
+  Part 2 done 2026-12-27: a Form 6252 selling price reduced after the year of sale (2024-2025), from Pub. 537's
+  Selling Price Reduced and Worksheet B: the new gross profit percentage is (reduced price - line 13 - income reported
+  before the reduction) / the installments still due, kept to 10 places (line 19 is "rounded to at least 4 digits"),
+  and the contract price falls by the reduction. Pub. 537's example is a source-proven benchmark case ($7,000 of each
+  $15,000). Refused by name: 2026 (no Publication 537 stored), and a reduction with a related party, section 1250
+  property, a home exclusion, the pledge rule or section 453A interest.
 
 ## Phase 14 — State and local
 
@@ -1149,6 +1155,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form 6252 reduced selling price, 13.30 part 2):** Pub. 537 Worksheet B.
+  Gate: 1,555 tests pass; bench 451/451 (93 source-proven, 358 hand-worked); 170 rules, 861 authorities, 530 snapshots.
 - **2026-12-27 (Joint return with a dependent spouse, 14.4 part 4):** Form 540 lines 6-9.
   Gate: 1,553 tests pass; bench 450/450 (92 source-proven, 358 hand-worked); 170 rules, 859 authorities, 530 snapshots.
 - **2026-12-27 (Part-year CalEITC, YCTC and FYTC, 14.3 part 4):** Form 540NR lines 85-87.

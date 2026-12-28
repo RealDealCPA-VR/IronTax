@@ -6239,5 +6239,28 @@
     ],
     "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo).",
     "verification": "verified"
+  },
+  {
+    "id": "p537-2024-reduced",
+    "citation": "Publication 537 (2024)",
+    "title": "Selling price reduced: Worksheet B, the new gross profit percentage (2024)",
+    "type": "publication",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-p537-2024",
+    "locator": "Selling Price Reduced; Worksheet B. New Gross Profit Percentage—Selling Price Reduced",
+    "verification": "verified",
+    "excerpts": [
+      "If the selling price is reduced at a later date, the gross profit on the sale will also change.",
+      "Refigure your gross profit using Worksheet B. You will spread any remaining gain over future installments.",
+      "Worksheet B. New Gross Profit Percentage—Selling Price Reduced",
+      "Enter the reduced selling price for the property",
+      "Enter any depreciation recapture",
+      "This is your adjusted gross profit",
+      "Enter any installment sale income reported in prior year(s)",
+      "Future installments",
+      "This is your new gross profit percentage",
+      "Apply this percentage to all future payments to determine how much of each of those payments is installment sale income."
+    ]
   }
 ]

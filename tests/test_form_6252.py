@@ -78,6 +78,8 @@ def test_placement_by_property_and_holding_period():
     ({"property_type": "1245"}, "net_investment_income"),
     ({"property_type": "1245", "net_investment_income": True, "excluded_home_gain": 5}, "main home"),
     ({"reduced_selling_price": True}, "reduced selling price"),
+    ({"reduced_selling_price": {"selling_price": 20000, "year": 2025, "prior_income": 0, "future_installments": 1}},
+     "after the year of sale"),
     ({"payments": 20000}, "contract price"),
     ({"selling_price": 250000, "debt_assumed": 0}, "pledged"),
     ({"selling_price": 250000, "debt_assumed": 0, "pledged": True, "section_453a_interest": False}, "pledge_proceeds"),
@@ -106,3 +108,23 @@ def test_pipeline_combines_forms_4797_and_6252(kb):
     assert Decimal(str(f["schedule_d_line11"]["value"])) == 5000 + 1000   # Form 4797 line 9 and Form 6252 long term
     assert Decimal(str(f["schedule_d_line4"]["value"])) == 1000           # Form 6252 short term
     assert {c.name: c.value for c in wp.conclusions}["total_income"] == 47000
+
+
+def test_pub_537_selling_price_reduced_example():
+    land = {"description": "land", "property_type": "capital", "related_party": False, "date_acquired": "2010-05-01",
+            "date_sold": "2023-06-01", "selling_price": 100000, "cost": 40000, "prior_payments": 40000, "payments": 15000,
+            "reduced_selling_price": {"selling_price": 85000, "year": 2025, "prior_income": 24000,
+                                      "future_installments": 45000}}
+    prepared = form6252.prepare([land], 2025)
+    row = prepared["rows"][0]
+    assert row["worksheet_b"][8] == 21000 and row["lines"][24] == Decimal("7000.00")   # 46.67% of $15,000
+    assert prepared["facts"]["f6252_schedule_d_long"] == Decimal("7000.00")
+    later = dict(land, prior_payments=55000)                                    # 2026 is not stored; 2025 again
+    with pytest.raises(ValueError, match="future_installments should be"):
+        form6252.prepare([later], 2025)
+    with pytest.raises(ValueError, match="not stored"):
+        form6252.prepare([dict(land, reduced_selling_price=dict(land["reduced_selling_price"], year=2026))], 2026)
+    carried, finished = form6252.next_year([dict(land, prior_payments=70000)],
+                                           form6252.prepare([dict(land, prior_payments=70000, reduced_selling_price=dict(
+                                               land["reduced_selling_price"], year=2024))], 2025))
+    assert finished and not carried                                             # 85,000 received: the note is paid

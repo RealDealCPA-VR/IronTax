@@ -41,6 +41,10 @@ An installment sale is a dict (Form 6252 line numbers in brackets):
                           $5 million total and owes no interest)
     section_453a_percentage after the year of sale, with section_453a_interest: the applicable percentage figured in
                           the year of sale (next_year carries it)
+    reduced_selling_price after the year of sale, when the buyer and seller later reduced the price (2024 and 2025):
+                          {"selling_price": the reduced price [Worksheet B line 1], "year": the year of the reduction,
+                          "prior_income": installment sale income reported before that year [line 7],
+                          "future_installments": the principal still due when the price was reduced [line 9]}
 
 Rules (Form 6252 instructions; Pub. 537): the section 1245 recapture (Form 4797 Part III) is ordinary income in the
 year of sale, goes on line 12 and Form 4797 line 13, and is added to the basis; line 19 is the year-of-sale gross
@@ -48,8 +52,12 @@ profit percentage, rounded here to 4 decimals; line 24 is line 22 times line 19;
 (section 1231 property held more than 1 year), Form 4797 line 10 (held 1 year or less) or Schedule D lines 4 and 11
 (capital assets). For section 1250 property the unrecaptured section 1250 gain is reported first: the smaller of
 line 26 or the unrecaptured gain not yet reported (Instructions for Schedule D, Unrecaptured Section 1250 Gain
-Worksheet line 4). A loss, a sale to a related party, a reduced selling price, line 25 recapture (sections 1252,
-1254, 1255) are refused by name. Pledge rule: the net proceeds of a debt secured by the obligation are a payment
+Worksheet line 4). A loss, a sale to a related party, line 25 recapture (sections 1252,
+1254, 1255) are refused by name. A selling price reduced after the year of sale (Pub. 537, Selling Price Reduced)
+replaces line 19 with Worksheet B's new gross profit percentage, (reduced price - line 13 - income reported before
+the reduction) / the installments still due, kept to 10 decimal places (line 19 is "rounded to at least 4
+digits") so the Pub. 537 example comes out to the dollar; the contract price falls by the reduction. With a related
+party, section 1250 property, a home exclusion, the pledge rule or section 453A interest it is refused. Pledge rule: the net proceeds of a debt secured by the obligation are a payment
 (line 21) up to the contract price less earlier payments; later payments on the obligation that the proceeds
 already counted are left out of payments (they are on line 23). Interest on deferred tax (section 453A, Pub. 537):
 the applicable percentage is (aggregate - $5 million) / aggregate for the obligations arising this year from sales
@@ -99,7 +107,7 @@ def prepare(sales: list[dict], year: int) -> dict:
                 raise ValueError(f"{what}: a sale of depreciable property to a related person can't use the installment "
                                  "method: all payments to be received are considered received in the year of sale. "
                                  "Report it as a sale (property_sales or transactions), or give no_tax_avoidance true")
-        for key in ("reduced_selling_price", "contingent_payments", "line_25_recapture"):
+        for key in ("contingent_payments", "line_25_recapture"):
             if s.get(key):
                 raise ValueError(f"{what}: {key.replace('_', ' ')} is not supported (TODO 13.30)")
         try:
@@ -122,6 +130,23 @@ def prepare(sales: list[dict], year: int) -> dict:
                              "not supported; give macrs_real_property true for 27.5- or 39-year straight-line MACRS")
         if sold.year == year and amt["prior_payments"]:
             raise ValueError(f"{what}: prior_payments must be 0 in the year of sale")
+        reduced = s.get("reduced_selling_price")
+        if reduced is not None:   # Pub. 537, Selling Price Reduced (Worksheet B)
+            if not isinstance(reduced, dict) or set(reduced) != {"selling_price", "year", "prior_income",
+                                                                 "future_installments"}:
+                raise ValueError(f"{what}: a reduced selling price is {{selling_price, year, prior_income, "
+                                 "future_installments}} (Pub. 537 Worksheet B lines 1, 7 and 9, and the year of the "
+                                 "reduction)")
+            if year not in (2024, 2025):
+                raise ValueError(f"{what}: a reduced selling price is figured for 2024 and 2025; Publication 537 for "
+                                 f"{year} is not stored (TODO 13.30)")
+            if not isinstance(reduced["year"], int) or not sold.year < reduced["year"] <= year:
+                raise ValueError(f"{what}: the reduced selling price year must be after the year of sale and not after "
+                                 f"{year} (a price reduced in the year of sale is the selling_price)")
+            if related or kind == "1250" or s.get("excluded_home_gain") or s.get("pledged") \
+                    or s.get("section_453a_interest"):
+                raise ValueError(f"{what}: a reduced selling price with a related party, section 1250 property, a home "
+                                 "exclusion, the pledge rule or section 453A interest is not supported (TODO 13.30)")
         exception = s.get("section_453a_exception")
         if exception not in (None, "farm", "personal_use"):
             raise ValueError(f"{what}: section_453a_exception is farm or personal_use")
@@ -156,6 +181,26 @@ def prepare(sales: list[dict], year: int) -> dict:
         line[17] = max(ZERO, line[6] - line[13])
         line[18] = line[7] + line[17]
         line[19] = (line[16] / line[18]).quantize(Decimal("0.0001"), ROUND_HALF_UP)
+        contract = line[18]
+        worksheet_b = None
+        if reduced is not None:
+            wb = {1: _d(reduced["selling_price"], f"{what} reduced selling_price"), 5: line[13],
+                  7: _d(reduced["prior_income"], f"{what} reduced prior_income"),
+                  9: _d(reduced["future_installments"], f"{what} reduced future_installments")}
+            if not 0 < wb[1] < price:
+                raise ValueError(f"{what}: the reduced selling price must be more than 0 and less than selling_price")
+            contract = line[18] - (price - wb[1])
+            if reduced["year"] == year and wb[9] != contract - amt["prior_payments"]:
+                raise ValueError(f"{what}: future_installments should be the reduced contract price less the payments "
+                                 f"before {year}: {contract - amt['prior_payments']}")
+            wb[6] = wb[1] - wb[5]
+            wb[8] = wb[6] - wb[7]
+            if wb[9] <= 0 or wb[8] < 0:
+                raise ValueError(f"{what}: Worksheet B line 8 is below zero or line 9 is not more than zero; a loss is "
+                                 "not figured")
+            wb[10] = (wb[8] / wb[9]).quantize(Decimal("0.0000000001"), ROUND_HALF_UP)
+            line[19] = wb[10]
+            worksheet_b = wb
         line[20] = line[17] if sold.year == year else ZERO
         pledge = ZERO
         if s.get("pledged"):   # the net proceeds of the secured debt are a payment, up to the unpaid contract price
@@ -167,9 +212,12 @@ def prepare(sales: list[dict], year: int) -> dict:
         line[21] = amt["payments"] + pledge
         line[22] = line[20] + line[21]
         line[23] = amt["prior_payments"]
-        if line[22] + line[23] > line[18]:
-            raise ValueError(f"{what}: payments to date exceed the contract price (line 18)")
+        if line[22] + line[23] > contract:
+            raise ValueError(f"{what}: payments to date exceed the contract price (line 18"
+                             f"{', less the price reduction' if reduced is not None else ''})")
         line[24] = max(ZERO, line[22] * line[19])
+        if reduced is not None:
+            line[24] = line[24].quantize(Decimal("0.01"), ROUND_HALF_UP)
         line[25] = ZERO
         line[26] = line[24] - line[25]
         line[37] = ZERO
@@ -195,6 +243,9 @@ def prepare(sales: list[dict], year: int) -> dict:
                     line[37] = line[35] - line[36]
         row = {"description": s.get("description", ""), "property_type": kind, "term": term, "lines": line,
                "year_of_sale": sold.year == year, "unrecaptured_1250": ZERO, "pledge_payment": pledge}
+        if worksheet_b:
+            row["worksheet_b"] = worksheet_b
+            row["reduced_contract_price"] = contract
         if price > PLEDGE_AND_453A_PRICE and s.get("section_453a_interest"):
             unpaid = max(ZERO, line[18] - line[22] - line[23] - line.get(34, ZERO))
             gain = unpaid * line[19]
@@ -251,7 +302,7 @@ def next_year(sales: list[dict], prepared: dict) -> tuple[list[dict], list[dict]
     for s, row in zip(sales, prepared["rows"]):
         line = row["lines"]
         paid = line[22] + line[23] + line.get(34, ZERO)   # line 34 is next year's line 23 (a deemed payment)
-        if paid >= line[18]:
+        if paid >= row.get("reduced_contract_price", line[18]):
             finished.append({"description": s.get("description", ""), "reason": "contract price received"})
             continue
         nxt = {k: v for k, v in s.items() if k not in ("payments", "second_disposition", "pledge_proceeds",
