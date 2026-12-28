@@ -71,6 +71,18 @@ def test_pdf_source_is_extracted(kb_copy, tmp_path):
     assert kb2.store.sources["test-pdf"].original_sha256 == __import__("hashlib").sha256(f.read_bytes()).hexdigest()
 
 
+@pytest.mark.skipif(not _pdf_extractor_available(), reason="needs poppler's pdftotext or pip install 'irontax[pdf]'")
+def test_pdf_padded_with_nul_bytes_is_extracted(kb_copy, tmp_path):
+    f = tmp_path / "doc.pdf"
+    f.write_bytes(_minimal_pdf("Penalty rate .05028767") + b"\0" * 4096)     # as the FTB serves its 2024 FTB 5805
+    sources.add_source(str(f), "test-padded", "Padded PDF", kb_copy, url="https://www.ftb.ca.gov/x.pdf")
+    kb2 = KnowledgeBase.load(kb_copy.root)
+    assert "Penalty rate .05028767" in kb2.store.source_text("test-padded")
+    s = kb2.store.sources["test-padded"]
+    assert s.original_sha256 == __import__("hashlib").sha256(f.read_bytes()).hexdigest()
+    assert "4096 NUL bytes after the final %%EOF dropped" in s.extracted_with
+
+
 def test_pdf_without_an_extractor_is_refused(kb_copy, tmp_path, monkeypatch):
     import builtins
     real_import = builtins.__import__

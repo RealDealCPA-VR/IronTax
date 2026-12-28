@@ -830,7 +830,7 @@ Global acceptance rules (apply to every task):
 
 - [ ] 14.1 State framework (conformity to federal by date, additions/subtractions); California Revenue and Taxation
   Code snapshots (1.11 could not store them: leginfo.legislature.ca.gov answers with a bot challenge)
-- [ ] 14.2 California resident individual (Form 540) as first state slice
+- [x] 14.2 California resident individual (Form 540) as first state slice
   Part 1 done 2026-12-27: rule ca.ind.form_540, 2024-2025, Form 540 lines 7-64. It covers exemption credits with
   the AGI Limitation Worksheet, line 13 federal AGI, stated Schedule CA (540) subtractions and additions, the
   California standard deduction or stated itemized deductions (married filing separately follows the spouse), and
@@ -898,7 +898,24 @@ Global acceptance rules (apply to every task):
   separately worksheet included) and is limited for certain children under 24; the tentative minimum tax is 7%.
   When there is a tentative minimum tax, the child and dependent care credit offsets only the excess of line 35 over
   it (Part III Section A1); stated special credits that would need the rest of Part III are refused.
+  Part 12 done 2026-12-27: ca.ind.form_540 2.1.0 figures form FTB 5805 Part II with the short method when asked
+  (ca_5805_short_method): line 1 is Form 540 lines 48, 61 and 62 plus section 453A interest; no penalty under
+  $500/$250; the required annual payment is the smaller of 90% of line 1 and the prior year's tax (110% over
+  $150,000/$75,000 of prior AGI; 90% only at $1,000,000/$500,000 of California AGI or with no 12-month prior
+  return); line 11 uses the form's factor (.05576573 for 2024, .05028767 for 2025) less the daily rate for days paid
+  before April 15. Late estimated payments, the annualized method and uneven withholding are refused. Without the
+  short method line 113 stays the stated penalty (the FTB figures it in most cases). The FTB serves its 2024 form
+  padded with NUL bytes after %%EOF; `sources add` now drops that padding before extraction and still hashes the
+  bytes as served.
+  Ticked 2026-12-27: Form 540 runs from federal AGI to the refund or amount owed for 2024 and 2025, with every line
+  figured or stated and every gap refused by name. What remains moves to 14.4.
 - [ ] 14.3 Multistate apportionment / credits for taxes paid to other states
+- [ ] 14.4 California Form 540 remainders (from 14.2): registered domestic partners (pro forma federal return) and a
+  California filing status that differs from the federal one (both refused); the special credits on lines 43-45 and
+  the rest of Schedule P (540) Part III (stated, refused when the TMT limits them); the other Schedule CA (540)
+  column B and C differences (stated); a joint return with a spouse someone else can claim, FTB 3803 for more than
+  one child and FTB 3800 with a Form 540NR parent (refused); form FTB 5805's regular and annualized methods
+  (refused); 2026 (guarded until the FTB publishes its 2026 booklet).
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
 
@@ -1086,6 +1103,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form FTB 5805, 14.2 part 12; 14.2 ticked):** the short-method underpayment penalty on line 113; leftovers to 14.4.
+  Gate: 1,529 tests pass; bench 442/442 (92 source-proven, 350 hand-worked); 170 rules, 833 authorities, 516 snapshots.
 - **2026-12-27 (Schedule CA (540) Part I and Schedule P (540), 14.2 parts 10-11):** named Part I differences and the California AMT.
   Gate: 1,522 tests pass; bench 441/441 (92 source-proven, 349 hand-worked); 170 rules, 829 authorities, 512 snapshots.
 - **2026-12-27 (Schedule CA (540) Part II, 14.2 part 9):** California itemized deductions from the federal Schedule A.

@@ -6232,5 +6232,53 @@
   "text_sha256": "d58727a161ce1cb874b8edf07c76e738f0c60fba49bdc0697fc9d5d72ecdd9cf",
   "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
   "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-5805-2024",
+  "title": "2024 Form FTB 5805, Underpayment of Estimated Tax by Individuals and Fiduciaries",
+  "url": "https://www.ftb.ca.gov/forms/2024/2024-5805.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "18e8089b12eecdf764445be72d24db1676c400488d82994f31582b758352b1f3",
+  "original_bytes": 200704,
+  "file": "ftb-5805-2024.txt",
+  "text_sha256": "e2a7d527c63804f3313bcde872657deacb8deab667c48bb30243d1f5f2f56e58",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF; 80510 NUL bytes after the final %%EOF dropped",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-5805-instructions-2024",
+  "title": "2024 Instructions for Form FTB 5805",
+  "url": "https://www.ftb.ca.gov/forms/2024/2024-5805-instructions.html",
+  "retrieved": "2026-12-27",
+  "original_sha256": "cb75c95908e9bf7799225a1526af2abee06aea17ec41ef6480de40575bc54478",
+  "original_bytes": 64384,
+  "file": "ftb-5805-instructions-2024.txt",
+  "text_sha256": "0c8b26d5ca150e756dbec22883e2dad68163ca8f777fc4aca944d435d5465fe0",
+  "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-5805-2025",
+  "title": "2025 Form FTB 5805, Underpayment of Estimated Tax by Individuals and Fiduciaries",
+  "url": "https://www.ftb.ca.gov/forms/2025/2025-5805.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "cf9a00556393ef16056d2f84dd2d579f845a8f8978580c75c5df4451fd675467",
+  "original_bytes": 116749,
+  "file": "ftb-5805-2025.txt",
+  "text_sha256": "b6e726dbc42b78101fbd8002b70a9a181934456dc5211faa7dfda95f9a011a2e",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-5805-instructions-2025",
+  "title": "2025 Instructions for Form FTB 5805",
+  "url": "https://www.ftb.ca.gov/forms/2025/2025-5805-instructions.html",
+  "retrieved": "2026-12-27",
+  "original_sha256": "05c6f76ff72069295e6cf1e15e04900fee36e017fd592c79466eabbd37bf4ef7",
+  "original_bytes": 73783,
+  "file": "ftb-5805-instructions-2025.txt",
+  "text_sha256": "64fe4d7ea49d366e3166c2a0ae89b4648335e146ef42ad515d9e4bf36a9487fd",
+  "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
+  "publisher": "Franchise Tax Board (California)"
  }
 ]

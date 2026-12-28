@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California resident income tax (Form 540 lines 7-115)",
@@ -38,7 +38,11 @@
       "ftb-540-p-instructions-2024",
       "ftb-540-p-2024",
       "ftb-540-p-instructions-2025",
-      "ftb-540-p-2025"
+      "ftb-540-p-2025",
+      "ftb-5805-2024",
+      "ftb-5805-instructions-2024",
+      "ftb-5805-2025",
+      "ftb-5805-instructions-2025"
     ],
     "forms": [
       "California Form 540, lines 7-115",
@@ -49,9 +53,10 @@
       "Form FTB 3506 (Child and Dependent Care Expenses Credit)",
       "Form FTB 3514 (California Earned Income Tax Credit, Young Child Tax Credit, Foster Youth Tax Credit)",
       "Schedule CA (540) Part II (Adjustments to Federal Itemized Deductions)",
-      "Schedule P (540) (Alternative Minimum Tax and Credit Limitations - Residents)"
+      "Schedule P (540) (Alternative Minimum Tax and Credit Limitations - Residents)",
+      "Form FTB 5805 (Underpayment of Estimated Tax by Individuals and Fiduciaries), Part II short method"
     ],
-    "notes": "Starts from federal AGI (Form 1040 line 11, rule fed.ind.agi) on line 13. Schedule CA (540) Part I column B takes taxable social security from the federal return (line 6, rule fed.ind.social_security) and the state income tax refund (line 1) and unemployment compensation (line 7) as stated; the rest of Schedule CA is not prepared: its other subtractions, its additions (line 16), Part II itemized deductions (line 18), the line 40-45 credits, the refundable credits on lines 74-77 (CalEITC, YCTC, FYTC, motion picture), use tax, the individual shared responsibility penalty, contributions, penalties and interest, Schedule P (540) alternative minimum tax (line 61) and line 63 other taxes are taken as stated. Line 31 uses the Tax Table at $100,000 or less (each $100 row valued at its centre, as the bench checks against every published row) and the Tax Rate Schedules above it. Line 32 applies the AGI Limitation Worksheet. Line 46 is the nonrefundable renter's credit when the filer answers the Qualification Record's other questions favorably: the California AGI test (question 2) and the amount by filing status (question 11) are figured. Lines 93-115 carry payments to the refund or the amount due. A filer someone else can claim as a dependent (line 6) gets no personal, blind or senior credit and the California Standard Deduction Worksheet for Dependents, whose line 1 is line 2 of the federal worksheet (earned income plus $450). Line 40 is form FTB 3506: federal Form 2441 line 6 times the line 7 decimal (by federal AGI) times the line 9 decimal (50%, 43% or 34%; none over $100,000), plus a stated line 11. Schedule CA (540) Part I also takes out interest on U.S. obligations, adds other states' municipal bond interest, employer HSA contributions and HSA earnings, and adds back the federal HSA and educator expense deductions. When the federal Schedule A is given line by line, Schedule CA (540) Part II is figured from it: state and local income or sales taxes come out, the federal SALT limit is undone, the 2% miscellaneous deductions come back, and the line 29 worksheet reduces the total over the AGI threshold. Line 61 is figured on Schedule P (540): AMTI adds back the standard deduction, or the medical (smaller of the deduction and 2.5% of federal AGI), tax and miscellaneous deductions and the line 29 limitation, plus stated other adjustments; the exemption phases out at 25%; the tentative minimum tax is 7%. The child and dependent care credit is limited to the excess of line 35 over the tentative minimum tax. Lines 75-77 come from form FTB 3514: the California EITC from the published EITC Table (California earned income, and federal AGI when it differs and is over the line 5 amount), the YCTC and the FYTC with their $100 reductions. A child who files federal Form 8615 files form FTB 3800: the child's unearned income is California AGI less earned income, the parent's tax comes from the parent's stated California taxable income, and line 18 replaces line 31. A parent who files federal Form 8814 makes the same election on form FTB 3803: its line 9 tax is added to line 31, and a line 6 that differs from the federal one (interest taxable by only one of the two) goes to Schedule CA (540) line 8z. Refused: registered domestic partners (a pro forma federal AGI), a California filing status different from the federal one, a joint return with a spouse someone else can claim,, FTB 3803 for more than one child, and form FTB 3800 for a child whose parent files Form 540NR.",
+    "notes": "Starts from federal AGI (Form 1040 line 11, rule fed.ind.agi) on line 13. Schedule CA (540) Part I column B takes taxable social security from the federal return (line 6, rule fed.ind.social_security) and the state income tax refund (line 1) and unemployment compensation (line 7) as stated; the rest of Schedule CA is not prepared: its other subtractions, its additions (line 16), Part II itemized deductions (line 18), the line 40-45 credits, the refundable credits on lines 74-77 (CalEITC, YCTC, FYTC, motion picture), use tax, the individual shared responsibility penalty, contributions, penalties and interest, Schedule P (540) alternative minimum tax (line 61) and line 63 other taxes are taken as stated. Line 31 uses the Tax Table at $100,000 or less (each $100 row valued at its centre, as the bench checks against every published row) and the Tax Rate Schedules above it. Line 32 applies the AGI Limitation Worksheet. Line 46 is the nonrefundable renter's credit when the filer answers the Qualification Record's other questions favorably: the California AGI test (question 2) and the amount by filing status (question 11) are figured. Lines 93-115 carry payments to the refund or the amount due. A filer someone else can claim as a dependent (line 6) gets no personal, blind or senior credit and the California Standard Deduction Worksheet for Dependents, whose line 1 is line 2 of the federal worksheet (earned income plus $450). Line 40 is form FTB 3506: federal Form 2441 line 6 times the line 7 decimal (by federal AGI) times the line 9 decimal (50%, 43% or 34%; none over $100,000), plus a stated line 11. Schedule CA (540) Part I also takes out interest on U.S. obligations, adds other states' municipal bond interest, employer HSA contributions and HSA earnings, and adds back the federal HSA and educator expense deductions. When the federal Schedule A is given line by line, Schedule CA (540) Part II is figured from it: state and local income or sales taxes come out, the federal SALT limit is undone, the 2% miscellaneous deductions come back, and the line 29 worksheet reduces the total over the AGI threshold. Line 61 is figured on Schedule P (540): AMTI adds back the standard deduction, or the medical (smaller of the deduction and 2.5% of federal AGI), tax and miscellaneous deductions and the line 29 limitation, plus stated other adjustments; the exemption phases out at 25%; the tentative minimum tax is 7%. The child and dependent care credit is limited to the excess of line 35 over the tentative minimum tax. Lines 75-77 come from form FTB 3514: the California EITC from the published EITC Table (California earned income, and federal AGI when it differs and is over the line 5 amount), the YCTC and the FYTC with their $100 reductions. A child who files federal Form 8615 files form FTB 3800: the child's unearned income is California AGI less earned income, the parent's tax comes from the parent's stated California taxable income, and line 18 replaces line 31. A parent who files federal Form 8814 makes the same election on form FTB 3803: its line 9 tax is added to line 31, and a line 6 that differs from the federal one (interest taxable by only one of the two) goes to Schedule CA (540) line 8z. Refused: registered domestic partners (a pro forma federal AGI), a California filing status different from the federal one, a joint return with a spouse someone else can claim,, FTB 3803 for more than one child, and form FTB 3800 for a child whose parent files Form 540NR. Line 113 is the stated penalty unless the short method of form FTB 5805 Part II is chosen: then the required annual payment is the smaller of 90% of this year's tax and 100% (110% above the AGI limit) of last year's, and the underpayment is multiplied by the form's factor less the daily rate for days paid before April 15. The annualized method, uneven withholding and late estimated payments (the regular method) are refused.",
     "inputs": {
       "ca_resident": {
         "type": "bool",
@@ -186,8 +191,8 @@
       "ca_estimated_tax_penalty": {
         "type": "money",
         "default": 0,
-        "assumption": "No estimated tax penalty",
-        "description": "Form 540 line 113: underpayment of estimated tax (form FTB 5805 or 5805F), as figured"
+        "assumption": "No estimated tax penalty shown on the return (in most cases the FTB figures the penalty and bills it)",
+        "description": "Form 540 line 113: underpayment of estimated tax (form FTB 5805 or 5805F), as figured, when the form FTB 5805 short method is not chosen"
       },
       "ca_other_subtractions": {
         "type": "money",
@@ -445,6 +450,60 @@
         "default": 0,
         "assumption": "No foreign income taxes or generation-skipping tax on Schedule A line 6",
         "description": "Schedule CA (540) Part II line 6, column B: foreign income taxes and generation-skipping transfer tax in federal Schedule A line 6"
+      },
+      "ca_5805_short_method": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Form FTB 5805 is not completed; line 113 is the stated penalty",
+        "description": "Figure line 113 on form FTB 5805 Part II with the short method"
+      },
+      "ca_5805_annualized": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The annualized income installment method is not used",
+        "description": "Form FTB 5805 Part I question 2: the annualized income installment method (Part III) is used"
+      },
+      "ca_5805_uneven_withholding": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Withholding is treated as paid in equal installments",
+        "description": "Form FTB 5805 Part I question 3: the actual uneven withholding amounts and dates are used"
+      },
+      "ca_5805_payments_on_time": {
+        "type": "bool",
+        "description": "Every California estimated tax payment was made by its due date (the short method cannot be used when any was late)"
+      },
+      "ca_453a_interest": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No IRC section 453A interest in Form 540 line 63",
+        "description": "Section 453A interest included in Form 540 line 63 (form FTB 5805 Part II line 1)"
+      },
+      "ca_extension_payment": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Form 540 line 72 holds only estimated tax payments",
+        "description": "The part of Form 540 line 72 that is not an estimated tax payment (a payment made with the extension)"
+      },
+      "ca_prior_year_return_filed": {
+        "type": "bool",
+        "default": true,
+        "assumption": "A 12-month California return was filed for the prior year",
+        "description": "A California return covering all 12 months of the prior year was filed (if not, form FTB 5805 line 6 is 90% of this year's tax)"
+      },
+      "ca_prior_year_tax": {
+        "type": "money",
+        "description": "Form FTB 5805 Part II line 5: the prior year's tax (Form 540 lines 48, 61 and 62 plus section 453A interest)"
+      },
+      "ca_prior_year_ca_agi": {
+        "type": "money",
+        "description": "The California AGI shown on the prior year's return (110% of the prior year's tax applies above $150,000, or $75,000 if married/RDP filing separately this year)"
+      },
+      "ca_5805_days_paid_early": {
+        "type": "count",
+        "default": 0,
+        "assumption": "The underpayment was paid on or after April 15 of the following year",
+        "description": "Form FTB 5805 Part II line 12: the number of days before April 15 of the following year on which the line 10 underpayment was paid"
       }
     },
     "params": {
@@ -6309,6 +6368,52 @@
             "mfs_max": 479188
           }
         }
+      },
+      "ca_5805": {
+        "authority": [
+          "ftb-5805-2024",
+          "ftb-5805-instructions-2024",
+          "ftb-5805-2025",
+          "ftb-5805-instructions-2025"
+        ],
+        "by_year": {
+          "2024": {
+            "threshold": {
+              "other": 500,
+              "mfs": 250
+            },
+            "current_rate": 0.9,
+            "prior_rate": 1.1,
+            "prior_agi": {
+              "other": 150000,
+              "mfs": 75000
+            },
+            "high_agi": {
+              "other": 1000000,
+              "mfs": 500000
+            },
+            "factor": 0.05576573,
+            "daily": 0.00022
+          },
+          "2025": {
+            "threshold": {
+              "other": 500,
+              "mfs": 250
+            },
+            "current_rate": 0.9,
+            "prior_rate": 1.1,
+            "prior_agi": {
+              "other": 150000,
+              "mfs": 75000
+            },
+            "high_agi": {
+              "other": 1000000,
+              "mfs": 500000
+            },
+            "factor": 0.05028767,
+            "daily": 0.00019
+          }
+        }
       }
     },
     "steps": [
@@ -6721,14 +6826,42 @@
         "expr": "ca_line94 + ca_line96 + ca_line100 + ca_contributions if ca_line99 <= 0 else max(0, ca_contributions - ca_line99)"
       },
       {
+        "name": "ca_5805_line1",
+        "line": "Form FTB 5805 Part II line 1",
+        "expr": "ca_line48 + ca_line61 + ca_line62 + ca_453a_interest"
+      },
+      {
+        "name": "ca_5805_line4",
+        "line": "Form FTB 5805 Part II line 4",
+        "expr": "ca_5805_line1 - ca_withholding - ca_withholding_592b_593",
+        "note": "Line 3 is Form 540 lines 71 and 73."
+      },
+      {
+        "name": "ca_5805_line6",
+        "line": "Form FTB 5805 Part II line 6",
+        "expr": "0 if not (ca_5805_short_method and ca_5805_line4 >= ca_5805['threshold'][('mfs' if filing_status == 'mfs' else 'other')]) else (round_cents(ca_5805_line1 * ca_5805['current_rate']) if ca_line17 >= ca_5805['high_agi'][('mfs' if filing_status == 'mfs' else 'other')] or not ca_prior_year_return_filed else min(round_cents(ca_5805_line1 * ca_5805['current_rate']), round_cents(ca_prior_year_tax * (ca_5805['prior_rate'] if ca_prior_year_ca_agi > ca_5805['prior_agi'][('mfs' if filing_status == 'mfs' else 'other')] else 1))))",
+        "note": "The smaller of line 2 (90% of line 1) and line 5; line 2 when California AGI is $1,000,000 ($500,000 married/RDP filing separately) or more, or when there was no 12-month prior-year return."
+      },
+      {
+        "name": "ca_5805_line10",
+        "line": "Form FTB 5805 Part II line 10",
+        "expr": "0 if not (ca_5805_short_method and ca_5805_line4 >= ca_5805['threshold'][('mfs' if filing_status == 'mfs' else 'other')]) else max(0, ca_5805_line6 - ca_withholding - ca_withholding_592b_593 - (ca_estimated_payments - ca_extension_payment))"
+      },
+      {
+        "name": "ca_line113",
+        "line": "Form 540 line 113 (form FTB 5805 Part II line 13)",
+        "expr": "ca_estimated_tax_penalty if not ca_5805_short_method else (unsupported('form FTB 5805 Part III (annualized income installment method) is not figured (TODO 14.2)') if ca_5805_annualized else (unsupported('form FTB 5805 with actual uneven withholding dates needs the regular method (Worksheet II), which is not figured (TODO 14.2)') if ca_5805_uneven_withholding else (0 if ca_5805_line10 <= 0 else (unsupported('the form FTB 5805 short method cannot be used when an estimated payment was late; the regular method (Worksheet II) is not figured (TODO 14.2)') if ca_estimated_payments - ca_extension_payment > 0 and not ca_5805_payments_on_time else max(0, round_cents(ca_5805_line10 * ca_5805['factor']) - round_cents(ca_5805_line10 * ca_5805_days_paid_early * ca_5805['daily']))))))",
+        "note": "Line 11 (line 10 times the factor) less line 12 (line 10 times the days paid before April 15 times the daily rate)."
+      },
+      {
         "name": "ca_line114",
         "line": "Form 540 line 114",
-        "expr": "ca_line111 + ca_interest_penalties + ca_estimated_tax_penalty if ca_line111 > 0 else max(0, ca_contributions + ca_interest_penalties + ca_estimated_tax_penalty - ca_line99)"
+        "expr": "ca_line111 + ca_interest_penalties + ca_line113 if ca_line111 > 0 else max(0, ca_contributions + ca_interest_penalties + ca_line113 - ca_line99)"
       },
       {
         "name": "ca_line115",
         "line": "Form 540 line 115",
-        "expr": "max(0, ca_line99 - ca_contributions - ca_interest_penalties - ca_estimated_tax_penalty)"
+        "expr": "max(0, ca_line99 - ca_contributions - ca_interest_penalties - ca_line113)"
       }
     ],
     "outputs": [
@@ -6758,6 +6891,7 @@
       "ca_line97",
       "ca_line100",
       "ca_line111",
+      "ca_line113",
       "ca_line114",
       "ca_line115"
     ]

@@ -508,6 +508,41 @@
         "kind": "worked",
         "derivation": "A single filer with wages of 250,000 itemizes: real estate tax 30,000, personal property tax 2,000, mortgage interest 40,000 and 60,000 of investment and other miscellaneous expenses. Schedule CA (540) Part II (2025): taxes 32,000; interest 40,000; line 25 60,000 - 2% of 250,000 (5,000) = 55,000; line 28 and 29 127,000 (AGI under $252,203). Form 540: line 19 250,000 - 127,000 = 123,000; line 31, Schedule X over 72,724: 3,201.97 + 9.30% of 50,276 (4,675.67) = 7,877.64; line 32 $153; line 48 7,724.64. Schedule P (540) (2025): line 3 32,000; line 5 55,000; line 15 123,000; AMTI 210,000; line 22 $92,749 (under $347,808); line 23 117,251; line 24 7% = 8,207.57; line 26 8,207.57 - 7,877.64 = 329.93 (Form 540 line 61). Line 64 7,724.64 + 329.93 = 8,054.57."
       }
+    },
+    {
+      "id": "ca-540-ftb-5805-short-method-single-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "ca_resident": true,
+        "ca_other_subtractions": 0,
+        "ca_line16_additions": 0,
+        "wages": 120000,
+        "ca_withholding": 5000,
+        "ca_estimated_payments": 1000,
+        "ca_5805_short_method": true,
+        "ca_5805_payments_on_time": true,
+        "ca_prior_year_tax": 7000,
+        "ca_prior_year_ca_agi": 110000
+      },
+      "expect": {
+        "values": {
+          "ca_line19": 114294,
+          "ca_line31": 7067.98,
+          "ca_line48": 6914.98,
+          "ca_line61": 0,
+          "ca_line64": 6914.98,
+          "ca_line78": 6000,
+          "ca_line100": 914.98,
+          "ca_line113": 11.24,
+          "ca_line114": 926.22
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "A single filer with wages of 120,000, California withholding 5,000 and 1,000 of estimated tax paid on the due dates; the 2024 tax was 7,000 on a California AGI of 110,000. Form 540 (2025): line 19 120,000 - 5,706 = 114,294; line 31, Schedule X over 72,724: 3,201.97 + 9.30% of 41,570 (3,866.01) = 7,067.98; line 32 $153; line 48 6,914.98. Schedule P (540): AMTI 120,000; 7% of (120,000 - 92,749) is 1,907.57, under line 31, so line 61 is 0. Line 64 6,914.98; line 78 6,000; line 100 914.98. Form FTB 5805 (2025) Part II, short method: line 1 6,914.98; line 2 90% = 6,223.48; line 3 5,000; line 4 1,914.98 (not under $500); line 5 7,000 (2024 AGI not over $150,000); line 6 6,223.48; line 8 1,000; line 9 6,000; line 10 223.48; line 11 223.48 x .05028767 = 11.24; line 12 0 (paid on or after 4/15/26); line 13 11.24 (Form 540 line 113). Line 114 914.98 + 11.24 = 926.22."
+      }
     }
   ]
 }

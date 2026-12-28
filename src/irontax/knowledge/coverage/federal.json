@@ -705,6 +705,12 @@
           "rules": [
             "ca.ind.form_540"
           ]
+        },
+        {
+          "form": "Form FTB 5805 Part II, short method (California underpayment of estimated tax penalty, Form 540 line 113)",
+          "rules": [
+            "ca.ind.form_540"
+          ]
         }
       ],
       "guarded": [

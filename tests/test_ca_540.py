@@ -356,3 +356,37 @@ def test_stated_itemized_total_asks_for_amt_addbacks_only_above_the_exemption():
     assert "ca_amt_itemized_addbacks" not in wp.calculation["missing_facts"]
     wp, _, _ = _run(2025, filing_status="single", wages=160000, ca_itemized_deductions=30000)
     assert "ca_amt_itemized_addbacks" in wp.calculation["missing_facts"]
+
+
+FTB5805 = {"filing_status": "single", "wages": 120000, "ca_withholding": 5000, "ca_estimated_payments": 1000,
+           "ca_5805_short_method": True, "ca_5805_payments_on_time": True, "ca_prior_year_tax": 7000,
+           "ca_prior_year_ca_agi": 110000}
+
+
+def test_form_ftb_5805_short_method():
+    _, v, _ = _run(2025, **FTB5805)
+    assert v["ca_line113"] == Decimal("11.24")           # (6,223.48 - 6,000) x .05028767
+    assert v["ca_line114"] == v["ca_line100"] + Decimal("11.24")
+
+
+def test_form_ftb_5805_prior_year_110_percent_and_early_payment_2024():
+    _, v, _ = _run(2024, **{**FTB5805, "ca_prior_year_tax": 6000, "ca_prior_year_ca_agi": 160000, "ca_5805_days_paid_early": 30})
+    line10 = min((v["ca_line48"] * Decimal("0.9")).quantize(Decimal("0.01")), Decimal("6600.00")) - 6000
+    expect = (line10 * Decimal(".05576573")).quantize(Decimal("0.01")) - (line10 * 30 * Decimal(".00022")).quantize(Decimal("0.01"))
+    assert v["ca_line113"] == expect and expect > 0
+
+
+def test_form_ftb_5805_under_500_owes_nothing_and_asks_nothing():
+    wp, v, _ = _run(2025, filing_status="single", wages=120000, ca_withholding=6600, ca_5805_short_method=True)
+    assert v["ca_line113"] == 0
+    assert not {"ca_prior_year_tax", "ca_prior_year_ca_agi"} & set(wp.calculation["missing_facts"])
+
+
+@pytest.mark.parametrize("extra, words", [
+    ({"ca_5805_payments_on_time": False}, "estimated payment was late"),
+    ({"ca_5805_annualized": True}, "annualized income installment method"),
+    ({"ca_5805_uneven_withholding": True}, "uneven withholding"),
+])
+def test_form_ftb_5805_refusals(extra, words):
+    _, _, abstained = _run(2025, **{**FTB5805, **extra})
+    assert words in abstained["ca_line113"]

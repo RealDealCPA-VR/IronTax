@@ -101,6 +101,10 @@ def _extract(data: bytes, suffix: str, mode: str = "layout") -> tuple[str, str]:
     if mode not in MODES:
         raise IronTaxError(f"unknown extraction mode {mode!r}; use {', '.join(MODES)}")
     if data[:5] == b"%PDF-":
+        note, body = "", data.rstrip(b"\0")
+        if len(body) < len(data) and body.rstrip().endswith(b"%%EOF"):
+            # Some servers pad a complete PDF with NUL bytes, which pdftotext refuses; the hash stays the served bytes.
+            note, data = f"; {len(data) - len(body)} NUL bytes after the final %%EOF dropped", body
         exe = shutil.which("pdftotext")
         if exe:
             with tempfile.TemporaryDirectory() as td:
@@ -109,7 +113,7 @@ def _extract(data: bytes, suffix: str, mode: str = "layout") -> tuple[str, str]:
                 subprocess.run([exe, *MODES[mode], "-enc", "UTF-8", str(pdf), str(Path(td) / "out.txt")],
                                check=True, capture_output=True, timeout=300)
                 text = (Path(td) / "out.txt").read_bytes().decode("utf-8")
-            return text.replace("\r\n", "\n"), f"pdftotext {' '.join(MODES[mode] + ['-enc', 'UTF-8'])}, CRLF -> LF"
+            return text.replace("\r\n", "\n"), f"pdftotext {' '.join(MODES[mode] + ['-enc', 'UTF-8'])}, CRLF -> LF{note}"
         if mode != "layout":
             raise IronTaxError(f"extraction mode {mode!r} needs poppler's pdftotext on PATH")
         try:
@@ -119,7 +123,7 @@ def _extract(data: bytes, suffix: str, mode: str = "layout") -> tuple[str, str]:
         except ImportError:
             raise IronTaxError("PDF text extraction needs poppler's pdftotext on PATH or pip install 'irontax[pdf]'") from None
         text = "\n".join(page.extract_text() or "" for page in PdfReader(io.BytesIO(data)).pages)
-        return text.replace("\r\n", "\n"), "pypdf extract_text"
+        return text.replace("\r\n", "\n"), f"pypdf extract_text{note}"
     if suffix.lower() in (".htm", ".html") or data.lstrip()[:14].lower().startswith((b"<!doctype html", b"<html")):
         return html_text(data), "HTML text (html.parser: script and style dropped, block tags as line breaks)"
     if suffix.lower() in (".txt", ".text", ""):
