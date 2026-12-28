@@ -1,0 +1,343 @@
+[
+  {
+    "id": "fed.f8849.return",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Claim for refund of excise taxes (Form 8849 line 1a with Schedule 1)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f8849-2024",
+      "f8849-2025",
+      "f8849-2026",
+      "f8849s1-2024",
+      "f8849s1-2025",
+      "f8849s1-2026"
+    ],
+    "forms": [
+      "Form 8849",
+      "Schedule 1 (Form 8849)"
+    ],
+    "notes": "Line 1a is the total refund of the schedule attached. Schedule 1's total refund is figured from the case's fuel_claims (irontax.excise_claims), at least $750 (Claim Requirements); a smaller claim is an annual claim (Form 4136). Schedules 2, 3, 5, 6 and 8 are reported by guard fed.f8849.guard.other.",
+    "inputs": {
+      "f8849_s1_refund": {
+        "type": "money",
+        "description": "Schedule 1 (Form 8849) total refund: column (d) of lines 1-8 added (figured from the case's fuel_claims)"
+      }
+    },
+    "steps": [
+      {
+        "name": "f8849_line1a",
+        "expr": "unsupported('Schedule 1 (Form 8849): the claim must be at least $750; a smaller amount is an annual claim (Form 4136)') if f8849_s1_refund < 750 else f8849_s1_refund",
+        "line": "Form 8849 line 1a: total refund (Schedule 1 total refund)",
+        "authority": [
+          "f8849-2024",
+          "f8849-2025",
+          "f8849-2026",
+          "f8849s1-2024",
+          "f8849s1-2025",
+          "f8849s1-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "f8849_line1a"
+    ]
+  },
+  {
+    "id": "fed.f8849.schedule_1_claim",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "One Schedule 1 (Form 8849) claim at the rate printed for its line",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f8849s1-2024",
+      "f8849s1-2025",
+      "f8849s1-2026"
+    ],
+    "forms": [
+      "Schedule 1 (Form 8849) lines 1-8"
+    ],
+    "notes": "Runs once for each entry of a Form 8849 case's fuel_claims list (irontax.excise_claims): the gallons (gasoline or diesel gallon equivalents for lines 6a, 6c and 6g) times the rate printed on the line, or for line 6 or 7a with type of use 5 (certain intercity and local buses) the instructions' type of use 5 rate.",
+    "inputs": {
+      "s1_line": {
+        "type": "enum",
+        "values": [
+          "1a",
+          "1b",
+          "2a",
+          "2b",
+          "2c",
+          "2d",
+          "3a",
+          "3b",
+          "3c",
+          "3d",
+          "3e",
+          "4a",
+          "4b",
+          "4c",
+          "4d",
+          "4e",
+          "4f",
+          "5a",
+          "5b",
+          "5c",
+          "5d",
+          "5e",
+          "6a",
+          "6b",
+          "6c",
+          "6d",
+          "6e",
+          "6f",
+          "6g",
+          "6h",
+          "7a",
+          "7b",
+          "8a",
+          "8b"
+        ],
+        "description": "The Schedule 1 line of the claim (for example 3a)"
+      },
+      "s1_gallons": {
+        "type": "number",
+        "description": "Gallons claimed (gasoline gallon equivalents for lines 6a and 6c, diesel gallon equivalents for line 6g)"
+      },
+      "s1_bus": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Not type of use 5",
+        "description": "Line 6 or 7a: the fuel was used in certain intercity and local buses (type of use 5)"
+      }
+    },
+    "steps": [
+      {
+        "name": "s1_rate",
+        "expr": "s1_bus_rates[s1_line] if s1_bus else s1_rates[s1_line]",
+        "line": "Schedule 1 column (b): the rate printed on the line (line 6 or 7a with type of use 5: the instructions' type of use 5 rate)",
+        "authority": [
+          "f8849s1-2024",
+          "f8849s1-2025",
+          "f8849s1-2026"
+        ]
+      },
+      {
+        "name": "s1_amount",
+        "expr": "round_cents(s1_gallons * s1_rate)",
+        "line": "Schedule 1 column (d): column (b) times column (c)",
+        "authority": [
+          "f8849s1-2024",
+          "f8849s1-2025",
+          "f8849s1-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "s1_rate",
+      "s1_amount"
+    ],
+    "params": {
+      "s1_rates": {
+        "authority": [
+          "f8849s1-2024",
+          "f8849s1-2025",
+          "f8849s1-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "1a": 0.183,
+            "1b": 0.184,
+            "2a": 0.15,
+            "2b": 0.193,
+            "2c": 0.194,
+            "2d": 0.001,
+            "3a": 0.243,
+            "3b": 0.243,
+            "3c": 0.243,
+            "3d": 0.17,
+            "3e": 0.244,
+            "4a": 0.243,
+            "4b": 0.243,
+            "4c": 0.17,
+            "4d": 0.244,
+            "4e": 0.043,
+            "4f": 0.218,
+            "5a": 0.2,
+            "5b": 0.175,
+            "5c": 0.243,
+            "5d": 0.218,
+            "5e": 0.001,
+            "6a": 0.183,
+            "6b": 0.183,
+            "6c": 0.183,
+            "6d": 0.183,
+            "6e": 0.243,
+            "6f": 0.243,
+            "6g": 0.243,
+            "6h": 0.183,
+            "7a": 0.197,
+            "7b": 0.198,
+            "8a": 0.001,
+            "8b": 0.001
+          },
+          "2025": {
+            "1a": 0.183,
+            "1b": 0.184,
+            "2a": 0.15,
+            "2b": 0.193,
+            "2c": 0.194,
+            "2d": 0.001,
+            "3a": 0.243,
+            "3b": 0.243,
+            "3c": 0.243,
+            "3d": 0.17,
+            "3e": 0.244,
+            "4a": 0.243,
+            "4b": 0.243,
+            "4c": 0.17,
+            "4d": 0.244,
+            "4e": 0.043,
+            "4f": 0.218,
+            "5a": 0.2,
+            "5b": 0.175,
+            "5c": 0.243,
+            "5d": 0.218,
+            "5e": 0.001,
+            "6a": 0.183,
+            "6b": 0.183,
+            "6c": 0.183,
+            "6d": 0.183,
+            "6e": 0.243,
+            "6f": 0.243,
+            "6g": 0.243,
+            "6h": 0.183,
+            "7a": 0.197,
+            "7b": 0.198,
+            "8a": 0.001,
+            "8b": 0.001
+          },
+          "2026": {
+            "1a": 0.183,
+            "1b": 0.184,
+            "2a": 0.15,
+            "2b": 0.193,
+            "2c": 0.194,
+            "2d": 0.001,
+            "3a": 0.243,
+            "3b": 0.243,
+            "3c": 0.243,
+            "3d": 0.17,
+            "3e": 0.244,
+            "4a": 0.243,
+            "4b": 0.243,
+            "4c": 0.17,
+            "4d": 0.244,
+            "4e": 0.043,
+            "4f": 0.218,
+            "5a": 0.2,
+            "5b": 0.175,
+            "5c": 0.243,
+            "5d": 0.218,
+            "5e": 0.001,
+            "6a": 0.183,
+            "6b": 0.183,
+            "6c": 0.183,
+            "6d": 0.183,
+            "6e": 0.243,
+            "6f": 0.243,
+            "6g": 0.243,
+            "6h": 0.183,
+            "7a": 0.197,
+            "7b": 0.198,
+            "8a": 0.001,
+            "8b": 0.001
+          }
+        }
+      },
+      "s1_bus_rates": {
+        "authority": [
+          "f8849s1-2024",
+          "f8849s1-2025",
+          "f8849s1-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "6a": 0.109,
+            "6b": 0.11,
+            "6c": 0.109,
+            "6d": 0.11,
+            "6e": 0.17,
+            "6f": 0.17,
+            "6g": 0.169,
+            "6h": 0.11,
+            "7a": 0.124
+          },
+          "2025": {
+            "6a": 0.109,
+            "6b": 0.11,
+            "6c": 0.109,
+            "6d": 0.11,
+            "6e": 0.17,
+            "6f": 0.17,
+            "6g": 0.169,
+            "6h": 0.11,
+            "7a": 0.124
+          },
+          "2026": {
+            "6a": 0.109,
+            "6b": 0.11,
+            "6c": 0.109,
+            "6d": 0.11,
+            "6e": 0.17,
+            "6f": 0.17,
+            "6g": 0.169,
+            "6h": 0.11,
+            "7a": 0.124
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "fed.f8849.guard.other",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Form 8849 schedules not figured",
+    "authorities": [
+      "f8849-2024",
+      "f8849-2025",
+      "f8849-2026"
+    ],
+    "inputs": {
+      "f8849_other_schedules": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Only Schedule 1 is attached",
+        "description": "The claim is on Schedule 2 (sales by registered ultimate vendors), 3 (certain fuel mixtures and the alternative fuel credit), 5 (section 4081(e) and 6435 claims), 6 (other claims) or 8 (registered credit card issuers)"
+      }
+    },
+    "condition": "f8849_other_schedules",
+    "provision": "Schedules 2, 3, 5, 6 and 8 (Form 8849)",
+    "message": "Form 8849 Schedules 2, 3, 5, 6 and 8 are not figured; only Schedule 1 (nontaxable use of fuels) is.",
+    "todo": "13.29",
+    "affects": [
+      "f8849_line1a"
+    ]
+  }
+]

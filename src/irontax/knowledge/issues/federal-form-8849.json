@@ -1,0 +1,20 @@
+{
+  "return": "8849",
+  "issues": [
+    {
+      "id": "fed.f8849.return",
+      "title": "Claim for refund of excise taxes (Form 8849, Schedule 1)",
+      "trigger": "f8849_s1_refund >= 0",
+      "targets": [
+        "f8849_line1a"
+      ],
+      "keywords": [
+        "8849",
+        "fuel refund",
+        "nontaxable use of fuels",
+        "Schedule 1"
+      ]
+    }
+  ],
+  "conflicts": []
+}

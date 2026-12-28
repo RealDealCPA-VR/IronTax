@@ -13,6 +13,11 @@ type of use 5 rate. The lines whose printed rate is marked "See instructions to 
 stated. type_of_use is given, and checked against the instructions' allowable uses, on lines 1a, 2d, 3a, 4a, 4e,
 5c, 5e and 6; the other lines name their use. The total is Part III line 4. The minimum claims are checked:
 $750 for lines 1-6 with 14b-14d, $200 for lines 7-9, $100 for lines 8-9 and $200 for lines 10-11.
+
+A Form 8849 case ("return": "8849") gives the same list for Schedule 1 (Form 8849), Nontaxable Use of Fuels
+(prepare_8849): lines 1-8, each at the rate printed on the line (fed.f8849.schedule_1_claim), line 6 or 7a with type of
+use 5 at the instructions' type of use 5 rate, type_of_use checked on lines 1a, 2b, 2d, 3a, 4a, 4e, 4f, 5c-5e, 6 and
+7a, and the total refund at least $750 (Claim Requirements; a smaller claim is an annual claim on Form 4136).
 """
 from __future__ import annotations
 
@@ -30,6 +35,13 @@ MINIMUMS = (("lines 1-6 and 14b-14d", ("1", "2", "3", "4", "5", "6", "14b", "14c
             ("lines 7, 8 and 9", ("7", "8", "9"), 200), ("lines 8 and 9", ("8", "9"), 100),
             ("lines 10 and 11", ("10", "11"), 200))
 TRIGGER = {"lines 7, 8 and 9": ("7",), "lines 8 and 9": ("8", "9")}
+
+
+S1_USES = {"1a": {2, 4, 5, 7, 11, 12, 13, 14, 15}, "2b": {2, 9, 10, 11, 13, 14, 15, 16}, "2d": {9},
+           "3a": {2, 6, 7, 8, 11, 12, 13, 14, 15}, "4a": {2, 6, 7, 8, 11, 12, 13, 14, 15}, "4e": {2}, "4f": {2},
+           "5c": {1, 9, 10, 11, 13, 15, 16}, "5d": {1, 9, 10, 11, 13, 15, 16}, "5e": {9},
+           **{f"6{c}": {1, 2, 4, 5, 6, 7, 11, 13, 14, 15} for c in "abcdefgh"},
+           "7a": {1, 2, 5, 6, 7, 8, 11, 12, 13, 14, 15}}
 
 
 def _number(value, what: str) -> Decimal:
@@ -104,3 +116,46 @@ def prepare(case: dict, year: int, registry) -> dict:
                              "must be (Instructions for Form 720, claim requirements; see Annual Claims there)")
     total = sum((r["amount"] for r in rows), Decimal(0))
     return {"facts": {"ex_claims": total}, "rows": rows, "authorities": [f"f720-{year}-schc", f"i720-{year}-schc"]}
+
+
+def prepare_8849(case: dict, year: int, registry) -> dict:
+    """Schedule 1 (Form 8849) total refund from the case's fuel_claims, with a row per line."""
+    entries = case.get("fuel_claims")
+    if not isinstance(entries, list) or not entries:
+        raise ValueError("fuel_claims is a non-empty list of Schedule 1 (Form 8849) claims")
+    if "f8849_s1_refund" in (case.get("facts") or {}):
+        raise ValueError("f8849_s1_refund is figured from the case's fuel_claims; leave it out of the facts")
+    rates = registry.rules["fed.f8849.schedule_1_claim"].params["s1_rates"].by_year[year]
+    rows, seen = [], set()
+    for i, e in enumerate(entries):
+        if not isinstance(e, dict):
+            raise ValueError(f"fuel_claims {i} must be an object")
+        line = str(e.get("line", "")).strip().lower()
+        where = f"fuel_claims {i} (Schedule 1 line {line or '?'})"
+        unknown = set(e) - (KEYS - {"amount"})
+        if unknown:
+            raise ValueError(f"{where}: unknown keys {sorted(unknown)} (Schedule 1 figures every line from gallons)")
+        if line not in rates:
+            raise ValueError(f"{where}: not a line of Schedule 1 (Form 8849): lines 1a-8b")
+        if line in seen:
+            raise ValueError(f"{where}: give each Schedule 1 line once (its gallons for the period of claim)")
+        seen.add(line)
+        use = e.get("type_of_use")
+        if line in S1_USES:
+            if isinstance(use, bool) or not isinstance(use, int) or use not in S1_USES[line]:
+                raise ValueError(f"{where}: type_of_use is the number from the Type of Use Table allowed on this "
+                                 f"line: {', '.join(map(str, sorted(S1_USES[line])))}")
+        elif use is not None:
+            raise ValueError(f"{where}: this line names its use; type_of_use is for lines {', '.join(S1_USES)}")
+        if "gallons" not in e:
+            raise ValueError(f"{where}: give gallons; the claim is figured at the rate printed on the line")
+        gallons = _number(e["gallons"], f"{where} gallons")
+        facts = {"s1_line": line, "s1_gallons": gallons, "s1_bus": use == 5 and (line.startswith("6") or line == "7a")}
+        r = Evaluation(registry, year, {k: Fact.of(v) for k, v in facts.items()}).run(["s1_rate", "s1_amount"],
+                                                                                     guards=False)
+        if r.unresolved or r.abstained:
+            raise ValueError(f"{where}: {r.abstained or r.missing}")
+        rows.append({"line": line, "type_of_use": use, "gallons": gallons, "rate": r.values["s1_rate"],
+                     "amount": r.values["s1_amount"], "stated": False, "description": str(e.get("description", ""))})
+    total = sum((r["amount"] for r in rows), Decimal(0))
+    return {"facts": {"f8849_s1_refund": total}, "rows": rows, "authorities": [f"f8849s1-{year}", f"f8849-{year}"]}

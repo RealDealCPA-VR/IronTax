@@ -6580,5 +6580,29 @@
   "text_sha256": "9647bbb193ec84f6514e8de6f7298f28e3229503e686c34baef67482e057ab69",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "irs-f8849s1-2020-05",
+  "title": "Schedule 1 (Form 8849), Nontaxable Use of Fuels, with instructions (Rev. May 2020)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f8849s1.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "272f60e9f3e7fa4cae7b0f7b7b9eac13fd3974484a0db8bb88f53e3db5011f29",
+  "original_bytes": 145149,
+  "file": "irs-f8849s1-2020-05.txt",
+  "text_sha256": "a815245433fb267607ee8aead8362b89f172348e9c59cd91691f3fb496bb0f60",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-f8849-2026-05",
+  "title": "Form 8849, Claim for Refund of Excise Taxes (Rev. May 2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f8849.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "19d647fcebe522d5dba8c23a7ed8b42f31f21fd23652da46f11739da92058cff",
+  "original_bytes": 114322,
+  "file": "irs-f8849-2026-05.txt",
+  "text_sha256": "a81e19294b377d6353e21803fd3ef0e66f1d63eae61737dc90ae1d4f21e2eeb8",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
  }
 ]

@@ -112,7 +112,7 @@ class WorkProduct:
 # catalog file names its return, and the guards of the other returns do not run.
 RETURNS = {"1040": "fed.ind.", "1120": "fed.corp.", "1041": "fed.fid.", "1065": "fed.pship.", "1120S": "fed.scorp.",
            "941": "fed.f941.", "944": "fed.f944.", "940": "fed.f940.", "945": "fed.f945.", "943": "fed.f943.", "941X": "fed.f941x.", "944X": "fed.f944x.", "943X": "fed.f943x.", "CT1X": "fed.ct1x.", "CT1": "fed.ct1.", "709": "fed.gift.", "706": "fed.estate.",
-           "990T": "fed.eo.", "2290": "fed.hvut.", "720": "fed.excise."}
+           "990T": "fed.eo.", "2290": "fed.hvut.", "720": "fed.excise.", "8849": "fed.f8849."}
 
 
 def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) -> WorkProduct:
@@ -146,8 +146,9 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         raise ValueError('vehicles are for a heavy highway vehicle use tax return: give the case "return": "2290"')
     if return_type != "720" and case.get("automobiles"):
         raise ValueError('automobiles are for the gas guzzler tax on a quarterly excise tax return: give the case "return": "720"')
-    if return_type != "720" and case.get("fuel_claims"):
-        raise ValueError('fuel_claims are Schedule C claims on a quarterly excise tax return: give the case "return": "720"')
+    if return_type not in ("720", "8849") and case.get("fuel_claims"):
+        raise ValueError('fuel_claims are Schedule C claims on a quarterly excise tax return ("return": "720") or '
+                         'Schedule 1 claims on a claim for refund of excise taxes ("return": "8849")')
     if return_type != "720" and any(case.get(k) for k in ("chemicals", "odcs", "odc_products", "odc_floor_stocks")):
         raise ValueError('chemicals and ODCs are for the environmental taxes on a quarterly excise tax return: give the case "return": "720"')
 
@@ -267,9 +268,14 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     fuel_claims = {}
     if case.get("fuel_claims") is not None:
         from . import excise_claims
-        fuel_claims = excise_claims.prepare(case, year, reg)
-        facts["ex_claims"] = Fact(fuel_claims["facts"]["ex_claims"], "computed",
-                                  f"Form 720 Schedule C from {len(fuel_claims['rows'])} claims")
+        if case.get("return") == "8849":
+            fuel_claims = excise_claims.prepare_8849(case, year, reg)
+            facts["f8849_s1_refund"] = Fact(fuel_claims["facts"]["f8849_s1_refund"], "computed",
+                                            f"Schedule 1 (Form 8849) from {len(fuel_claims['rows'])} claims")
+        else:
+            fuel_claims = excise_claims.prepare(case, year, reg)
+            facts["ex_claims"] = Fact(fuel_claims["facts"]["ex_claims"], "computed",
+                                      f"Form 720 Schedule C from {len(fuel_claims['rows'])} claims")
     cfcs = {}
     if case.get("cfcs"):
         from . import cfc
@@ -403,7 +409,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
              "706": ("estate_overpayment", "estate_balance_due", "estate_total_transfer_taxes"),
              "990T": ("eo_p3_line10", "eo_p3_line9", "eo_p3_line4"),
              "2290": ("", "hvut_line6", "hvut_line4"),
-             "720": ("ex_line11a", "ex_line10", "ex_line3")}.get(return_type, ())
+             "720": ("ex_line11a", "ex_line10", "ex_line3"),
+             "8849": ("f8849_line1a", "", "")}.get(return_type, ())
     for k, name in zip(("refund", "amount_owed", "total_tax"), names):
         if name in result.values:
             summary[k] = result.values[name]
@@ -1027,11 +1034,12 @@ def render_markdown(wp: WorkProduct) -> str:
             lines += ["", "Part 2: " + "; ".join(f"line {n} {_fmt(p2[f'line{n}'])}" for n in range(1, 9))
                       + f". Total GST tax {_fmt(d['tax'])} (Schedule A Part 4 line 10 and Part II line 16)."]
     if wp.form_720_claims:
-        lines += ["", "## Form 720 Schedule C: claims (Part III line 4)", "",
+        lines += ["", "## Schedule 1 (Form 8849): nontaxable use of fuels (line 1a)" if wp.meta.get("return") == "8849" else
+                  "## Form 720 Schedule C: claims (Part III line 4)", "",
                   "| Line | Type of use | Gallons | Rate | Amount of claim |", "|---|---|---|---|---|"]
         for r in wp.form_720_claims:
             lines.append(f"| {r['line']}{' ' + r['description'] if r['description'] else ''} | "
-                         f"{'Bus (5)' if r['type_of_use'] == 5 and r['line'].startswith('6') else r['type_of_use'] or ''} | "
+                         f"{'Bus (5)' if r['type_of_use'] == 5 and (r['line'].startswith('6') or (wp.meta.get('return') == '8849' and r['line'] == '7a')) else r['type_of_use'] or ''} | "
                          f"{'' if r['stated'] else f'{r["gallons"]:,}'} | {'stated' if r['stated'] else r['rate']} | "
                          f"{_fmt(r['amount'])} |")
     if wp.schedule_c_line3:

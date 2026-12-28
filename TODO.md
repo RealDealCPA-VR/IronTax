@@ -937,6 +937,16 @@ Global acceptance rules (apply to every task):
   return with no Part I or II liability are refused, and claims alone now start the Form 720 work (before, a
   stated ex_claims with nothing else figured nothing). Still open: Schedules A and T, Form 6627 Part III, the mixed
   floor stocks case, Form 7208's special rules, No. 117 for 2026 and Form 8849.
+  Part 5 done 2026-12-28: Form 8849 with Schedule 1, Nontaxable Use of Fuels ("return": "8849" with the same
+  fuel_claims list; irontax.excise_claims.prepare_8849, rules fed.f8849.schedule_1_claim and fed.f8849.return), from
+  Schedule 1 (Rev. May 2020, its instructions printed with it) and Form 8849 (Rev. May 2026). Every line 1a-8b is
+  figured at the rate printed on Schedule 1, including the lines that Form 720 marks to see the instructions; line
+  6 or 7a with type of use 5 uses the bus rates ($.124 on 7a). Types of use are checked against the allowable uses
+  in the instructions. The total refund goes to line 1a and must be at least $750; a smaller claim is refused by name
+  as an annual claim (Form 4136). The instructions' $805.62 LPG bus example is a source-proven benchmark case.
+  Schedules 2, 3, 5, 6 and 8 are reported by guard fed.f8849.guard.other. Still open: Schedules A and T, Form 6627
+  Part III, the mixed floor stocks case, Form 7208's special rules, No. 117 for 2026 and Form 8849 Schedules 2, 3,
+  5, 6 and 8.
 - [ ] 13.30 What 13.15 still refuses by name: section 453A interest on section 1250 property (the 25% rate on
   unrecaptured gain) and for 2026 (waits on the December 2026 underpayment rate, 12.19); several section 197
   intangibles disposed of in one transaction and a loss on one while others from the same transaction are kept
@@ -1324,6 +1334,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Form 8849 Schedule 1, 13.29 part 5):** refund claims for nontaxable use of fuels.
+  Gate: 1,667 tests pass; bench 465/465 (97 source-proven, 368 hand-worked); 180 rules, 947 authorities, 543 snapshots.
 - **2026-12-28 (Form 940 for AS, GU and MP, 13.28 part 8):** no Form 940 without FUTA employment (IRC 3306).
   Gate: 1,663 tests pass; bench 464/464 (96 source-proven, 368 hand-worked); 177 rules, 941 authorities, 541 snapshots.
 - **2026-12-28 (Mixed employer-share corrections, 13.28 part 7):** Forms 941-X, 944-X and 943-X.

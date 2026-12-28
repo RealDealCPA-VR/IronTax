@@ -534,10 +534,10 @@
     },
     {
       "tax_type": "Excise taxes",
-      "returns": "Forms 720 and 2290",
+      "returns": "Forms 720, 2290 and 8849",
       "out_of_scope": [
         {
-          "form": "Form 720 IRS No. 117 for 2026 (the rate used to figure the credit), Form 7208 for an applicable specified affiliate or stock of an applicable foreign corporation or covered surrogate foreign corporation, Schedule A (the semimonthly liability record), Schedule C claims on the lines whose printed rate is marked to see the instructions and on lines 12-14 (stated), Schedule T (two-party exchange gallons), Form 6627 Part III (imported chemical substances), floor stocks of more than one kind of ODC when one is held below its amount, and Form 8849 claims",
+          "form": "Form 720 IRS No. 117 for 2026 (the rate used to figure the credit), Form 7208 for an applicable specified affiliate or stock of an applicable foreign corporation or covered surrogate foreign corporation, Schedule A (the semimonthly liability record), Schedule C claims on the lines whose printed rate is marked to see the instructions and on lines 12-14 (stated), Schedule T (two-party exchange gallons), Form 6627 Part III (imported chemical substances), floor stocks of more than one kind of ODC when one is held below its amount, and Form 8849 Schedules 2, 3, 5, 6 and 8",
           "todo": "13.29"
         }
       ],
@@ -579,6 +579,21 @@
           "form": "Form 7208: the excise tax on repurchase of corporate stock (lines 10-11, Form 720 IRS No. 150), with no tax when line 3 is $1 million or less",
           "rules": [
             "fed.excise.form_7208"
+          ]
+        },
+        {
+          "form": "Form 8849 with Schedule 1 (nontaxable use of fuels): each line's claim at the rate printed on Schedule 1, the type of use 5 bus rates on lines 6 and 7a, the allowable types of use, the $750 minimum, and line 1a",
+          "rules": [
+            "fed.f8849.return",
+            "fed.f8849.schedule_1_claim"
+          ]
+        }
+      ],
+      "guarded": [
+        {
+          "form": "Form 8849 Schedules 2, 3, 5, 6 and 8",
+          "guards": [
+            "fed.f8849.guard.other"
           ]
         }
       ]
