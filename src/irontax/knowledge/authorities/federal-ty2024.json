@@ -7734,5 +7734,28 @@
       "share period."
     ],
     "notes": "The CFR prints two columns that the text extraction interleaves, so the provisions are quoted as consecutive fragments. With the partners' agreement to the proration method, no interim closings and no extraordinary items, the year is one segment whose items are prorated among the proration periods, each variation taking effect at the end of the day on which it occurs."
+  },
+  {
+    "id": "i1120ssd-2024-big",
+    "citation": "Instructions for Schedule D (Form 1120-S) (2024), line 23",
+    "title": "The built-in gains tax as a deemed loss of the S corporation (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1120ssd-2024",
+    "locator": "Part III, line 23",
+    "verification": "verified",
+    "excerpts": [
+      "The built-in gains tax is treated as a loss sustained by the",
+      "deemed loss is determined by allocating the loss",
+      "proportionately among the net recognized built-in gains",
+      "giving rise to the tax and attributing the character of each net",
+      "recognized built-in gain to the allocable portion of the loss.",
+      "Deduct the tax attributable to the following.",
+      "Short-term capital gain as short-term capital loss on",
+      "Long-term capital gain as long-term capital loss on",
+      "Ordinary income as a deduction for taxes on Form 1120-S,"
+    ],
+    "notes": "The PDF prints two columns that the text extraction interleaves, so the paragraph is quoted as consecutive fragments."
   }
 ]

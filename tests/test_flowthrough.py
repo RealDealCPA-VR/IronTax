@@ -230,9 +230,8 @@ def test_passive_items_other_than_schedule_k_interest_dividends_and_royalties_ar
                                                                 "scorp_k_qualified_dividends": 1}}, kb)
     assert "scorp_k_interest_passed" in wp.calculation["abstained"]
     case = s_corporation()
-    case["facts"]["scorp_builtin_gains_tax"] = 100
-    with pytest.raises(ValueError, match="1366"):
-        flowthrough.simulate(case, kb)
+    case["facts"]["scorp_builtin_gains_tax"] = 100   # without the built-in gains by character
+    assert {"scorp_line22", "scorp_k_long_term_passed"} <= set(flowthrough.simulate(case, kb)["missing"])
 
 
 @pytest.mark.parametrize("facts, line28, owed, over", [
@@ -457,4 +456,43 @@ def test_interim_closing_refused_by_name(kb, change, message):
                                          {"from": "2025-10-01", "to": "2025-12-31", "share": 80}]
         case["owners"][0].pop("share", None)
     with pytest.raises(ValueError, match=message):
+        flowthrough.simulate(case, kb)
+
+
+def big_case():
+    # Built-in gains tax 21,000 on net recognized built-in gains of 100,000: 20,000 ordinary (Form 4797) and 80,000
+    # long-term capital gain (all of Schedule K line 8a).
+    case = s_corporation()
+    case["facts"].update(scorp_form_4797_gain=20000, scorp_k_long_term=80000, scorp_builtin_gains_tax=21000,
+                         scorp_big_ordinary=20000, scorp_big_long_term=80000)
+    return case
+
+
+def test_the_built_in_gains_tax_is_a_deemed_loss_by_character(kb):
+    # Long-term part 21,000 x 80% = 16,800 off line 8a (63,200); ordinary part 4,200 on line 12. Line 21 = 200,000 +
+    # 4,200 = 204,200; line 22 = 320,000 - 204,200 = 115,800. Carol 75%: box 1 86,850, box 8a 47,400; Dan 28,950, 15,800.
+    r = flowthrough.simulate(big_case(), kb)
+    v = r["entity"].calculation["values"]
+    assert (D(str(v["scorp_big_loss_long_term"])), D(str(v["scorp_big_loss_ordinary"]))) == (D("16800.00"), D("4200.00"))
+    carol, dan = r["owners"]
+    assert (carol["k1"]["box1"], carol["k1"]["box8a"]) == (D("86850.00"), D("47400.00"))
+    assert (dan["k1"]["box1"], dan["k1"]["box8a"]) == (D("28950.00"), D("15800.00"))
+
+
+@pytest.mark.parametrize("facts, abstained", [
+    ({"scorp_big_section_1231": 10000}, "scorp_big_gain"),
+    ({"scorp_k_collectibles": 5000}, "scorp_k_long_term_passed"),
+    ({"scorp_big_ordinary": -1}, "scorp_big_gain"),
+])
+def test_built_in_gains_tax_cases_not_figured_abstain(kb, facts, abstained):
+    case = big_case()
+    case["facts"].update(facts)
+    wp = resolve({"tax_year": 2026, "return": "1120S", "facts": case["facts"]}, kb)
+    assert abstained in wp.calculation["abstained"]
+
+
+def test_built_in_gains_tax_with_a_closing_of_books_refused(kb):
+    case = closing_case()
+    case["facts"].update(scorp_builtin_gains_tax=1000, scorp_big_ordinary=5000)
+    with pytest.raises(ValueError, match="built-in gains tax"):
         flowthrough.simulate(case, kb)

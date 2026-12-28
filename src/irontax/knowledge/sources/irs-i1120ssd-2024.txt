@@ -1,0 +1,563 @@
+2024
+
+Instructions for Schedule D
+(Form 1120-S)
+
+Capital Gains and Losses and Built-in Gains
+
+Section references are to the Internal Revenue Code unless         • Election to defer a qualified section 1231 gain invested in a
+otherwise noted.
+                                                                   qualified opportunity fund (QOF).
+
+Future Developments                                                   Use Form 4684, Casualties and Thefts, to report
+                                                                   involuntary conversions of property due to casualty or theft.
+For the latest information about developments related to
+Schedule D (Form 1120-S) and its instructions, such as                Use Form 6781, Gains and Losses From Section 1256
+legislation enacted after they were published, go to IRS.gov/      Contracts and Straddles, to report gains and losses from
+Form1120S.                                                         section 1256 contracts and straddles.
+
+General Instructions                                               Additional information. For more information, see the
+                                                                   instructions for the forms listed above. Also, see Pub. 544,
+Purpose of Schedule                                                Sales and Other Dispositions of Assets, and Pub. 550,
+                                                                   Investment Income and Expenses.
+Use Schedule D to report the following.
+                                                                   Capital Assets
+• The overall capital gains and losses from transactions
+                                                                   Each item of property the corporation held (whether or not
+reported on Form 8949, Sales and Other Dispositions of             connected with its trade or business) is a capital asset except
+Capital Assets.                                                    the following.
+
+• Certain transactions the corporation doesn't have to report      • Stock in trade or other property included in inventory or
+
+on Form 8949.                                                      held mainly for sale to customers. However, see the Note
+                                                                   below.
+• Capital gains from Form 6252, Installment Sale Income.
+• Capital gains and losses from Form 8824, Like-Kind               • Accounts or notes receivable acquired in the ordinary
+
+Exchanges.                                                         course of the trade or business for services rendered or from
+                                                                   the sale of stock in trade or other property included in
+• Gains on distributions to shareholders of appreciated            inventory or held mainly for sale to customers.
+
+capital assets.                                                    • Depreciable or real property used in the trade or business,
+
+• Capital gain distributions.                                      even if it is fully depreciated.
+• Tax on built-in gains. See Part III. Built-in Gains Tax, later.
+                                                                   • Certain copyrights; literary, musical, or artistic
+Other Forms the Corporation May
+                                                                   compositions; letters or memoranda; or similar property.
+Have To File                                                       However, see the Note below.
+
+Use Form 8949 to report the sale or exchange of a capital          • Certain patents, inventions, models, or designs (whether
+asset (defined later) not reported on another form or
+schedule and to report the deferral or exclusion of capital        or not patented); secret formulas or processes; or similar
+gains. See the Instructions for Form 8949. Complete all            property.
+necessary pages of Form 8949 before you complete line 1b,
+2, 3, 8b, 9, or 10 of Schedule D. See Lines 1a and                 • U.S. Government publications, including the
+8a—Transactions Not Reported on Form 8949, later, for more
+information about when to use Form 8949.                           Congressional Record, that the corporation received from the
+                                                                   government, other than by purchase at the normal sales
+   Use Form 4797, Sales of Business Property, to report the        price, or that the corporation got from another taxpayer who
+following.                                                         had received it in a similar way, if the corporation's basis is
+                                                                   determined by reference to the previous owner's basis.
+• The sale, exchange, or distribution of real property used in
+                                                                   • Certain commodities derivative financial instruments held
+a trade or business.
+                                                                   by a dealer in connection with its dealer activities.
+• The sale, exchange, or distribution of depreciable and
+                                                                   • Certain identified hedging transactions entered into in the
+amortizable property.
+                                                                   normal course of the trade or business.
+• The sale or other disposition of securities or commodities
+                                                                   • Supplies regularly used in the trade or business.
+held in connection with a trading business, if the corporation
+made a mark-to-market election.                                       For details, see section 1221(a).
+
+• The involuntary conversion (from other than casualty or          Note. The corporation can elect to treat as capital assets
+                                                                   certain musical compositions or copyrights in musical works
+theft) of property used in the corporation's trade or business     it sold or exchanged. See section 1221(b)(3) and Pub. 550
+and capital assets held in connection with a trade or business     for details.
+or a transaction entered into for profit.
+                                                                   Short- or Long-Term Gain or Loss
+• The disposition of noncapital assets other than inventory
+                                                                   Report short-term gains or losses in Part I. Report long-term
+or property held primarily for sale to customers in the ordinary   gains or losses in Part II. The holding period for short-term
+course of the corporation's trade or business.                     capital gains and losses is generally 1 year or less. The
+
+Oct 4, 2024   Instructions for Form 1120SSCHD (2024) Catalog Number 64419L
+             Department of the Treasury Internal Revenue Service www.irs.gov
+holding period for long-term capital gains and losses is            How to report. If applicable, report the sale or exchange
+generally more than 1 year. However, an exception applies         on Form 8949, Part II, as the corporation otherwise would
+for certain sales of applicable partnership interests. See        without regard to the exclusion (with the appropriate box
+Transactions with respect to applicable partnership interests,    checked). Enter “X” in column (f). Enter the amount of the
+later.                                                            exclusion as a negative number (in parentheses) in column
+                                                                  (g). Complete all remaining columns. See the Instructions for
+   For more information about holding periods, see the            Form 8949 for details.
+Instructions for Form 8949.
+                                                                     Report the sale or exchange of DC Zone business
+Items for Special Treatment                                       property on Form 4797. See the Instructions for Form 4797
+                                                                  for details.
+Note. For more information, see Pub. 544.
+                                                                  Exclusion of gain from qualified community assets. If
+Gain from installment sales. If the corporation sold              the corporation sold or exchanged a qualified community
+property at a gain and it will receive a payment in a tax year    asset acquired after 2001 and before 2010, it may be able to
+after the year of sale, it must generally report the sale on the  exclude any qualified capital gain that the corporation would
+installment method unless it elects not to. However, the          otherwise include in income. The exclusion applies to an
+installment method may not be used to report sales of stock       interest in, or property of, certain renewal community
+or securities traded on an established securities market.         businesses.
+
+   Use Form 6252 to report the sale on the installment              Qualified community asset. A qualified community
+method. Also, use Form 6252 to report any payment received        asset is any of the following.
+during the tax year from a sale made in an earlier year that
+was reported on the installment method. Enter gain from the       • Qualified community stock.
+installment sales on Schedule D, line 4 or line 11, as            • Qualified community partnership interest.
+applicable. See the instructions for Form 6252.                   • Qualified community business property.
+
+   To elect out of the installment method, report the full          Qualified capital gain. Qualified capital gain is any gain
+amount of the gain on Form 8949, Form 4797, or both for the       recognized on the sale or exchange of a qualified community
+year of the sale on a return filed by the due date (including     asset, but doesn't include any of the following.
+extensions). If the original return was filed on time without
+making the election, the corporation can make the election        • Gain treated as ordinary income under section 1245.
+on an amended return filed no later than 6 months after the       • Section 1250 gain figured as if section 1250 applied to all
+original due date of the return (excluding extensions). Enter
+“Filed pursuant to section 301.9100-2” at the top of the          depreciation rather than the additional depreciation.
+amended return.
+                                                                  • Gain attributable to real property, or an intangible asset,
+Gain on distributions of appreciated property. Generally,
+gain (but not loss) is recognized on a nonliquidating             that isn't an integral part of a renewal community business.
+distribution of appreciated property to the extent that the
+property's fair market value (FMV) exceeds its adjusted           • Gain from a related-party transaction. See Sales and
+basis. See section 311.
+                                                                  Exchanges Between Related Persons in chapter 2 of Pub.
+Exclusion of gain from DC Zone assets. If the corporation         544.
+sold or exchanged a District of Columbia Enterprise Zone
+(DC Zone) asset acquired after 1997 and before 2012, and          • Gains attributable to periods after December 31, 2014.
+held for more than 5 years, it can exclude any qualified
+capital gain that the corporation would otherwise include in         See section 1400F (as in effect before its repeal) for more
+income. The exclusion applies to an interest in, or property of,  details and special rules.
+certain businesses operating in the District of Columbia.
+                                                                    How to report. If applicable, report the sale or exchange
+  DC Zone asset. A DC Zone asset is any of the following.         on Form 8949, Part II, as the corporation otherwise would
+                                                                  without regard to the exclusion (with the appropriate box
+• DC Zone business stock.                                         checked). Enter “X” in column (f) and enter the amount of the
+• DC Zone partnership interest.                                   excluded gain as a negative number (in parentheses) in
+• DC Zone business property.                                      column (g). Complete all remaining columns. See the
+                                                                  Instructions for Form 8949.
+  Qualified capital gain. Qualified capital gain is any gain
+recognized on the sale or exchange of a DC Zone asset, but           Report the sale or exchange of qualified community
+doesn't include any of the following.                             business property on Form 4797. See the Instructions for
+                                                                  Form 4797 for more details.
+• Gain attributable to periods before 1998 and after 2016.
+• Gain treated as ordinary income under section 1245.             Gain on the constructive sale of certain appreciated fi-
+• Gain attributable to unrecaptured section 1250 gain on the      nancial positions. Generally, the S corporation must
+                                                                  recognize gain (but not loss) on the date it enters into a
+sale of an interest in a partnership that is a DC Zone            constructive sale of any appreciated position in stock, a
+business. See the instructions for Form 1120-S, Schedule K,       partnership interest, or certain debt instruments as if the
+line 8c, for information on how to report unrecaptured section    position were disposed of at FMV on that date.
+1250 gain.
+                                                                     The S corporation is treated as making a constructive sale
+• Gain on the sale or exchange of an interest in a                of an appreciated position when it (or a related person, in
+                                                                  some cases) does one of the following.
+partnership attributable to real property or an intangible asset
+that isn't an integral part of a DC Zone business.                • Enters into a short sale of the same or substantially
+
+• Gain from a related-party transaction. See Sales and            identical property (that is, a “short sale against the box”).
+
+Exchanges Between Related Persons in chapter 2 of Pub.            • Enters into an offsetting notional principal contract relating
+544.
+                                                                  to the same or substantially identical property.
+
+                                                                  • Enters into a futures or forward contract to deliver the
+
+                                                                  same or substantially identical property.
+
+                                                                  • Acquires the same or substantially identical property (if the
+
+                                                                  appreciated position is a short sale, an offsetting notional
+                                                                  principal contract, or a futures or forward contract).
+
+2                                                                 Instructions for Schedule D (Form 1120-S) (2024)
+Exception. Generally, constructive sale treatment doesn't           a portion of a loss recognized on the sale, exchange, or
+apply if:                                                           retirement of a contingent payment debt instrument subject to
+                                                                    the noncontingent bond method may be treated as an
+• The S corporation closed the transaction before the end of        ordinary loss rather than as a capital loss. See Regulations
+                                                                    section 1.1275-4(b) and Pub. 1212, Guide to Original Issue
+the 30th day after the end of the tax year in which it was          Discount Instruments, for more information on contingent
+entered into,                                                       payment debt instruments subject to the noncontingent bond
+                                                                    method. See the Instructions for Form 8949 for detailed
+• The S corporation held the appreciated position to which          information about how to report the disposition of a
+                                                                    contingent payment debt instrument.
+the transaction relates throughout the 60-day period starting
+on the date the transaction was closed, and                         Loss from a sale or exchange between the corporation
+                                                                    and a related person. Except for distributions in complete
+• At no time during that 60-day period was the S                    liquidation of a corporation, no loss is allowed from the sale
+                                                                    or exchange of property between the corporation and certain
+corporation's risk of loss reduced by holding certain other         related persons. See section 267.
+positions.
+                                                                    Loss from a wash sale. A wash sale occurs if the
+   For details and other exceptions to these rules, see Pub.        corporation acquires (by purchase or exchange), or has a
+550.                                                                contract or option to acquire, substantially identical stock or
+                                                                    securities within 30 days before or after the date of the sale or
+Gain from certain constructive ownership transactions.              exchange. The corporation can’t deduct a loss from a wash
+Gain in excess of the net underlying long-term gain the             sale of stock or securities (including contracts or options to
+corporation would have recognized if it had held a financial        acquire or sell stock or securities) unless the corporation is a
+asset directly during the term of a derivative contract must be     dealer in stock or securities and the loss was sustained in a
+treated as ordinary income. See section 1260.                       transaction made in the ordinary course of the corporation's
+                                                                    trade or business. For more information on wash sales, see
+Gain on disposition of market discount bonds. In                    section 1091 and Pub. 550.
+general, a capital gain upon the disposition of a market
+discount bond is treated as interest income to the extent of           The wash sale rules don’t apply to a redemption of shares
+accrued market discount as of the date of disposition. See          in a floating-NAV (net asset value) money market fund
+sections 1276 through 1278 and Pub. 550 for more                    (MMF). For redemptions of shares in any MMF after October
+information on market discount. See the Instructions for Form       2, 2023, the wash sale rules don't apply.
+8949 for detailed information about how to report the
+disposition of a market discount bond.                                 Report the transaction as the corporation otherwise would
+                                                                    on Form 8949, Part I or II (depending on how long the
+Gain or loss on distribution of property in complete liq-           corporation owned the stock or securities). Check the
+uidation. Generally, gain or loss is recognized on property         appropriate box. Enter “W” in column (f). Enter the
+distributed in a complete liquidation. Treat the property as if it  nondeductible loss as a positive number in column (g).
+had been sold at its FMV. See section 336.                          Complete all remaining columns. See the Instructions for
+                                                                    Form 8949.
+Gain or loss on an option to buy or sell property. See
+sections 1032 and 1234 for the rules that apply to a                Loss from securities that are capital assets that become
+purchaser or grantor of an option or a securities futures           worthless during the year. Except for securities held by a
+contract (as defined in section 1234B). See Pub. 550 for            bank, treat the loss as a capital loss as of the last day of the
+details.                                                            tax year. See section 582 for the rules on the treatment of
+                                                                    securities held by a bank. Also see section 165(g).
+Gain or loss from a short sale of property. Report the
+gain or loss on Form 8949 to the extent that the property           Undistributed long-term gains from a regulated invest-
+used to close the short sale is considered a capital asset in       ment company (RIC) or real estate investment trust (RE-
+the hands of the taxpayer. Report any short sale in the year        IT). Report the corporation's share of long-term gains from
+the sale closes.                                                    Form 2439, Notice to Shareholder of Undistributed
+                                                                    Long-Term Capital Gains, on Form 8949, Part II (with box F
+   If a short sale closed in 2024 but the corporation didn’t get    checked). Enter “From Form 2439” in column (a). Enter the
+a 2024 Form 1099-B (or substitute statement) for it because         gain in column (h). Leave all other columns blank. See the
+the corporation entered into it before 2011, report it on Form      Instructions for Form 8949.
+8949 in Part I with box C checked or Part II with box F
+checked (whichever applies). In column (a), enter (for              NAV method for money market funds. Report capital gain
+example) “100 sh. XYZ Co.—2010 short sale closed.” Fill in          or loss determined under the NAV method with respect to
+the other columns according to their instructions. Report the       shares in a money market fund on Form 8949, Part I, with box
+short sale the same way if the corporation received a 2024          C checked. Enter the name of each fund followed by “(NAV)”
+Form 1099-B (or substitute statement) that doesn't show the         in column (a). Enter the net gain or loss in column (h). Leave
+proceeds (sales price).                                             all other columns blank. See the Instructions for Form 8949.
+
+Gain on certain short-term federal, state, and municipal            Deferral of gain invested in a qualified opportunity fund
+obligations (other than tax-exempt obligations). If a               (QOF). If the corporation realized gain from an actual, or
+short-term governmental obligation (other than a tax-exempt         deemed, sale or exchange with an unrelated person and
+obligation) that is a capital asset is acquired at an acquisition   during the 180-day period beginning on the date the
+discount, a portion of any gain realized is treated as ordinary     corporation realized the gain, invested an amount of the gain
+income and any remaining balance is treated as a short-term         in a QOF, the corporation may be able to elect to temporarily
+capital gain. See section 1271.                                     defer part or all of the gain that would otherwise be included
+
+Contingent payment debt instruments. Any gain                                                                                                      3
+recognized on the sale, exchange, or retirement of a
+contingent payment debt instrument subject to the
+noncontingent bond method is generally treated as interest
+income rather than as capital gain. In certain situations, all or
+
+Instructions for Schedule D (Form 1120-S) (2024)
+in income. If the corporation makes the election, the gain is     held for more than 6 months, it can postpone gain if it
+included in income only to the extent, if any, the amount of      purchased other QSB stock during the 60-day period that
+realized gain exceeds the aggregate amount invested in a          began on the date of the sale. The corporation must
+QOF during the 180-day period beginning on the date gain is       recognize gain to the extent the sale proceeds exceed the
+realized. The corporation may also be able to permanently         cost of the replacement stock. Reduce the basis of the
+exclude the gain from the sale or exchange of any investment      replacement stock by any postponed gain.
+in a QOF if the investment is held for at least 10 years. For
+more information, see section 1400Z-2.                               If the corporation chooses to postpone gain, report the
+                                                                  entire gain realized on the sale on Form 8949, Part I or II (with
+  Qualified opportunity fund (QOF). A QOF is any                  the appropriate box checked). Enter “R” in column (f). Enter
+investment vehicle that is organized as either a corporation or   the amount of the postponed gain as a negative number (in
+partnership for the purpose of investing in eligible property     parentheses) in column (g). Complete all remaining columns.
+that is located in a qualified opportunity zone and that          See the Instructions for Form 8949.
+satisfies the ownership requirements of section 1400Z-2.
+                                                                            The corporation must also separately state the
+  How to report. If applicable, report the eligible gain on
+Schedule D as it would otherwise be reported if the                ! amount of the gain rolled over on qualified stock
+corporation were not making the election. See the
+Instructions for Form 8949 for information on how to report       CAUTION under section 1045 on Form 1120-S, Schedule K,
+the deferral. You will also need to annually attach to your tax   line 10. Each shareholder must determine if they qualify for
+return Form 8997, Initial and Annual Statement of Qualified       the rollover at the shareholder level. Also, the corporation
+Opportunity Fund (QOF) Investments, until you dispose of the      must separately state on that line (and not on Form 8949) any
+QOF investment. For more information, see Form 8997 and           gain that could qualify for the section 1045 rollover at the
+its instructions.                                                 shareholder level instead of the corporate level (because a
+                                                                  shareholder was entitled to purchase replacement stock). If
+Bonds and other debt instruments. See Pub. 550.                   the corporation had a gain on qualified stock that could
+                                                                  qualify for the exclusion under section 1202, report that gain
+Collectibles gain (28% rate gain) or loss. Report any             on Form 8949 (and on Form 1120-S, Schedule K, line 10).
+28% rate gain or loss on Form 1120-S, Schedule K, line 8b
+(and each shareholder's share in box 8b of Schedule K-1              To be QSB stock, the stock must meet all of the following
+(Form 1120-S)). A collectibles gain or loss is any long-term      tests.
+gain or deductible long-term loss from the sale or exchange
+of a collectible that is a capital asset.                         • It must be stock in a C corporation.
+                                                                  • It must have been originally issued after August 10, 1993.
+   Collectibles include works of art, rugs, antiques, metals      • As of the date the stock was issued, the corporation was a
+(such as gold, silver, and platinum bullion), gems, stamps,
+coins, alcoholic beverages, and certain other tangible            qualified small business. A qualified small business is a
+property.                                                         domestic C corporation with total gross assets of $50 million
+                                                                  or less (a) at all times after August 9, 1993, and before the
+   Report any 28% rate gain or loss from a sale or exchange       stock was issued; and (b) immediately after the stock was
+of a collectible on Form 8949, Part II (with the appropriate box  issued. Gross assets include those of any predecessor of the
+checked). See the Instructions for Form 8949.                     corporation. All corporations that are members of the same
+                                                                  parent-subsidiary controlled group are treated as one
+   Also include gain (but not loss) from the sale or exchange     corporation.
+of an interest in a partnership or trust held more than 1 year
+and attributable to unrealized appreciation of collectibles.      • The corporation must have acquired the stock at its
+See Regulations section 1.1(h)-1. Also, attach the statement
+required under Regulations section 1.1(h)-1(e).                   original issue (either directly or through an underwriter),
+                                                                  either in exchange for money or other property or as pay for
+Disposition of converted wetland or highly erodible               services (other than as an underwriter) to the corporation. In
+cropland. Any loss on the disposition of converted wetland        certain cases, the corporation may meet the test if it acquired
+or highly erodible cropland that is first used for farming after  the stock from another person who met this test (such as by
+March 1, 1986, is reported as a long-term capital loss on         gift or inheritance) or through a conversion or exchange of
+Form 8949, but any gain on such a disposition is reported as      QSB stock held by the corporation.
+ordinary gain on Form 4797. See section 1257 for details.
+                                                                  • During substantially all the time the corporation held the
+Nonbusiness bad debts. A nonbusiness bad debt must be
+treated as a short-term capital loss and can be deducted only     stock:
+in the year the debt becomes totally worthless. See section
+166(d) and Nonbusiness Bad Debts in Pub. 550 for details.            1. The issuer was a C corporation;
+
+Nonrecognition of gain on sale of stock to an employee               2. At least 80% of the value of the issuer's assets were
+stock ownership plan (ESOP) or an eligible cooperative.           used in the active conduct of one or more qualified
+See section 1042 and Temporary Regulations section                businesses (defined below); and
+1.1042-1T for rules under which the corporation can elect not
+to recognize gain from the sale of certain stock to an ESOP          3. The issuing corporation wasn't a foreign corporation,
+or an eligible cooperative.                                       domestic international sales corporation (DISC), former
+                                                                  DISC, corporation that has made (or that has a subsidiary
+Real estate subdivided for sale. Certain lots or parcels          that has made) a section 936 election, RIC, REIT, real estate
+that are part of a tract of real estate subdivided for sale may   mortgage investment conduit (REMIC), financial asset
+be treated as capital assets. See section 1237.                   securitization investment trust (FASIT), or cooperative.
+                                                                  Note. A specialized small business investment company
+Rollover of gain from qualified small business (QSB)              (SSBIC) is treated as having met test 2 above.
+stock. If the corporation sold QSB stock (defined below) it
+                                                                     A qualified business is any business other than the
+                                                                  following.
+
+                                                                  • One involving services performed in the field of health, law,
+
+                                                                  engineering, architecture, accounting, actuarial science,
+
+4                                                                 Instructions for Schedule D (Form 1120-S) (2024)
+performing arts, consulting, athletics, financial services, or     treated as short term. An applicable partnership interest is
+brokerage services.                                                any interest in a partnership that, directly or indirectly, is
+                                                                   transferred to (or is held by) the taxpayer in connection with
+• One whose principal asset is the reputation or skill of one      the performance of substantial services by the taxpayer, or
+                                                                   any other related person, in any applicable trade or business.
+or more employees.                                                 See section 1061 and Pub. 541 for details.
+
+• Any banking, insurance, financing, leasing, investing, or           Figure gains and losses with respect to the applicable
+                                                                   partnership interest on Form 8949 by applying the special
+similar business.                                                  holding period rules discussed above. See the Instructions
+                                                                   for Form 8949.
+• Any farming business (including the raising or harvesting
+                                                                   Specific Instructions
+of trees).
+                                                                   Complete all necessary pages of Form 8949 before
+• Any business involving the production of products for            completing line 1b, 2, 3, 8b, 9, or 10 of Schedule D.
+
+which percentage depletion can be claimed.                         Rounding Off to Whole Dollars
+
+• Any business of operating a hotel, motel, restaurant, or         Cents can be rounded to whole dollars on Schedule D. If
+                                                                   cents are rounded to whole dollars, all amounts must be
+similar business.                                                  rounded. To round, drop amounts under 50 cents and
+                                                                   increase amounts from 50 to 99 cents to the next dollar. For
+   For more details about limits and additional requirements       example, $1.49 becomes $1 and $2.50 becomes $3.
+that may apply, see Pub. 550 or section 1202.
+                                                                      If two or more amounts have to be added to figure the
+Sale of a partnership interest. A sale or other disposition        amount to enter on a line, include cents when adding the
+of an interest in a partnership owning unrealized receivables      amounts and round off only the total.
+or inventory items may result in ordinary gain or loss. See
+Pub. 541, Partnerships.                                            Disposal of QOF Investment
+
+Special rules for traders in securities. Traders in                If you disposed of any investment in a QOF during the tax
+securities are engaged in the business of buying and selling       year, check the box on the top of Schedule D and see the
+securities for their own account. To be engaged in a business      Instructions for Form 8949 for additional reporting
+as a trader in securities, the corporation:                        requirements.
+
+• Must seek to profit from daily market movements in the           Parts I and II
+
+prices of securities and not from dividends, interest, or capital  Lines 1a and 8a—Transactions Not Reported on
+appreciation;                                                      Form 8949
+
+• Must be involved in a trading activity that is substantial;      The corporation can report on line 1a (for short-term
+                                                                   transactions) or line 8a (for long-term transactions) the
+and                                                                aggregate totals from any transactions (other than sales of
+                                                                   collectibles) for which:
+• Must carry on the activity with continuity and regularity.
+                                                                   • The corporation received a Form 1099-B (or substitute
+   The following facts and circumstances should be
+considered in determining if a corporation's activity is a         statement) that shows basis was reported to the IRS and
+business.                                                          doesn't show any adjustments in box 1f or box 1g;
+
+• Typical holding periods for securities bought and sold.          • The Ordinary checkbox in box 2 of Form 1099-B (or
+• The frequency and dollar amounts of the corporation's
+                                                                   substitute statement) isn't checked;
+trades during the year.
+                                                                   • The QOF checkbox in box 3 of Form 1099-B (or substitute
+• The extent to which the shareholders pursue the activity to
+                                                                   statement) isn’t checked; and
+produce income for a livelihood.
+                                                                   • The corporation doesn't need to make any adjustments to
+• The amount of time devoted to the activity.
+                                                                   the basis or type of gain or loss reported on Form 1099-B (or
+   Like an investor, a trader must generally report each sale      substitute statement), or to its gain or loss.
+of securities (taking into account commissions and any other
+costs of acquiring or disposing of the securities) on Form            See How To Complete Form 8949, Columns (f) and (g) in
+8949 unless one of the exceptions described under                  the Instructions for Form 8949 for details about possible
+Exceptions to reporting each transaction on a separate row in      adjustments to the corporation's gain or loss.
+the Instructions for Form 8949 applies. However, if a trader
+made the mark-to-market election (see the Instructions for            If the corporation chooses to report these transactions on
+Form 4797), each transaction is reported in Part II of Form        lines 1a and 8a, don’t report them on Form 8949. Also, the
+4797 instead of on Form 8949.                                      corporation doesn’t need to attach a statement to explain the
+                                                                   entries on lines 1a and 8a.
+   The limitation on investment interest expense that applies
+to investors doesn't apply to interest paid or incurred in a          Figure gain or loss on each line. Subtract the cost or other
+trading business. A trader reports interest expense and other      basis in column (e) from the proceeds (sales price) in column
+expenses (excluding commissions and other costs of                 (d). Enter the gain or loss in column (h). Enter negative
+acquiring and disposing of securities) from a trading business     amounts in parentheses.
+on page 1 of Form 1120-S.
+                                                                      Example 1—basis reported to the IRS. The
+   A trader may also hold securities for investment. The rules     corporation received a Form 1099-B reporting the sale of
+for investors will generally apply to those securities. If they
+apply, allocate interest and other expenses between the                                                                                           5
+corporation's trading business and investment securities.
+Report investment interest expense on Form 1120-S,
+Schedule K, line 12c; and in box 12 of Schedule K-1 (Form
+1120-S) using code H.
+
+Transactions with respect to applicable partnership in-
+terests. The long-term holding period for gains and losses
+with respect to applicable partnership interests is more than 3
+years. If the holding period is 3 years or less, gains and
+losses with respect to applicable partnership interests are
+
+Instructions for Schedule D (Form 1120-S) (2024)
+stock held for 3 years, showing proceeds (in box 1d) of              An S corporation may owe the tax if it has net recognized
+$6,000 and cost or other basis (in box 1e) of $2,000. Box 12      built-in gain during the applicable recognition period. For
+is checked, meaning that basis was reported to the IRS. The       computation details, see Regulations section 1.1374-1(a).
+corporation doesn't need to make any adjustments to the
+amounts reported on Form 1099-B or enter any codes. This             The applicable recognition period is the 5-year period
+was the corporation's only 2024 transaction. Instead of           beginning:
+reporting this transaction on Form 8949, the corporation can
+enter $6,000 on Schedule D, line 8a, column (d); $2,000 in        • For an asset held when the S corporation was a C
+column (e); and $4,000 ($6,000 − $2,000) in column (h).
+                                                                  corporation, on the first day of the first tax year for which the
+   If the corporation had a second transaction that was the       corporation is an S corporation; or
+same except that the proceeds were $5,000 and the basis
+was $3,000, combine the two transactions. Enter $11,000           • For a transferred-basis acquisition, on the date the asset
+($6,000 + $5,000) on Schedule D, line 8a, column (d); $5,000
+($2,000 + $3,000) in column (e); and $6,000 ($11,000 −            was acquired by the S corporation.
+$5,000) in column (h).
+                                                                     A corporation described in both (1) and (2) above must
+   Example 2—basis not reported to the IRS. The                   figure the built-in gains tax separately for the group of assets
+corporation received a Form 1099-B showing proceeds (in           it held at the time its S election became effective and for each
+box 1d) of $6,000 and cost or other basis (in box 1e) of          group of transferred-basis acquisitions. For details, see
+$2,000. Box 12 isn't checked, meaning that basis wasn't           Regulations section 1.1374-8.
+reported to the IRS. Don’t report this transaction on line 1a or
+line 8a. Instead, report the transaction on Form 8949.               Certain transactions involving the disposal of timber, coal,
+Complete all necessary pages of Form 8949 before                  or domestic iron ore under section 631 aren’t subject to the
+completing line 1b, 2, 3, 8b, 9, or 10 of Schedule D.             built-in gains tax. See Rev. Rul. 2001-50, which is on
+                                                                  page 343 of Internal Revenue Bulletin 2001-43 at
+   Example 3—adjustment. The corporation received a               IRS.gov/pub/irs-irbs/irb01-43.pdf.
+Form 1099-B showing proceeds (in box 1d) of $6,000 and
+cost or other basis (in box 1e) of $2,000. Box 12 is checked,     Line 16
+meaning that basis was reported to the IRS. However, the
+basis shown in box 1e is incorrect. Don’t report this             Generally, enter the amount that would be the taxable income
+transaction on line 1a or line 8a. Instead, report the            of the corporation for the tax year if only recognized built-in
+transaction on Form 8949. See the instructions for Form           gains (including any carryover of gain under section 1374(d)
+8949, columns (f), (g), and (h). Complete all necessary           (2)(B)) and recognized built-in losses were taken into
+pages of Form 8949 before completing line 1b, 2, 3, 8b, 9, or     account.
+10 of Schedule D.
+                                                                     Generally, recognized built-in gain includes the following
+Lines 1b, 2, 3, 8b, 9, and 10, Column                             items.
+(h)—Transactions Reported on Form 8949
+                                                                     1. Any gain recognized during the applicable recognition
+Figure gain or loss on each line. First, subtract cost or other   period on the sale, distribution, or other disposition of any
+basis in column (e) from proceeds (sales price) in column (d).    asset, except to the extent the corporation establishes that:
+Then, combine the results with any adjustments in column
+(g). Enter the results in column (h). Enter negative amounts in      a. The asset wasn't held by the corporation as of the
+parentheses.                                                      beginning of the applicable recognition period, or
+
+   Example 1—gain. Column (d) is $6,000 and column (e)               b. The gain exceeds the excess of the FMV of the asset
+is $2,000. Enter $4,000 in column (h).                            as of the beginning of the applicable recognition period over
+                                                                  the adjusted basis of the asset at that time.
+   Example 2—loss. Column (d) is $6,000 and column (e)
+is $8,000. Enter ($2,000) in column (h).                             2. Any item of income that is properly taken into account
+                                                                  during the applicable recognition period but is attributable to
+   Example 3—adjustment. Column (d) is $6,000, column             periods before the applicable recognition period.
+(e) is $2,000, and column (g) is ($1,000). Enter $3,000
+($6,000 − $2,000 − $1,000) in column (h).                            Generally, recognized built-in loss includes the following
+                                                                  items.
+Line 13. Capital Gain Distributions
+                                                                     1. Any loss recognized during the applicable recognition
+Enter the total capital gain distributions paid to the            period on the disposition of any asset to the extent the
+corporation during the year.                                      corporation establishes that:
+
+Part III. Built-in Gains Tax                                         a. The asset was held by the corporation as of the
+                                                                  beginning of the applicable recognition period; and
+Section 1374 provides for a tax on built-in gains. The built-in
+gains tax may apply to the following S corporations.                 b. The loss doesn't exceed the excess of the adjusted
+                                                                  basis of the asset as of the beginning of the applicable
+   1. An S corporation that was a C corporation before it         recognition period, over the FMV of the asset as of that time.
+elected to be an S corporation.
+                                                                     2. Any amount that is allowed as a deduction during the
+   2. An S corporation that acquired an asset with a basis        applicable recognition period (determined without regard to
+determined (in whole or in part) by reference to its basis (or    any carryover) but is attributable to periods before the
+the basis of any other property) in the hands of a C              applicable recognition period.
+corporation (a transferred-basis acquisition). See section
+1374(d)(8).                                                          For details, see section 1374(d) and Regulations section
+                                                                  1.1374-4.
+6
+                                                                     The corporation must show on an attachment its total net
+                                                                  recognized built-in gain and list separately any capital gain or
+                                                                  loss and ordinary gain or loss.
+
+                                                                                Instructions for Schedule D (Form 1120-S) (2024)
+Line 17                                                           acquired in a transferred-basis acquisition (defined earlier).
+                                                                  The section 1374(b)(2) deduction must be figured and
+Figure taxable income by completing lines 1 through 28 of         applied separately for each separate group of assets. See
+Form 1120. Follow the Instructions for Form 1120. Enter the       section 1374(b)(2) and Regulations section 1.1374-5.
+amount from line 28 of Form 1120 on line 17 of Schedule D.
+Attach to Schedule D the Form 1120 computation or other           Line 22
+worksheet used to figure taxable income.
+                                                                  Enter the section 1374(b)(3) credit. Generally, this is any
+   For corporations figuring the built-in gains tax for separate  general business credit arising in tax years for which the
+groups of assets, taxable income must be apportioned to           corporation was a C corporation or acquired in a
+each group of assets in proportion to the net recognized          transferred-basis acquisition (defined earlier). The section
+built-in gain for each group of assets. For details, see          1374(b)(3) credit must be figured and applied separately for
+Regulations section 1.1374-8.                                     each separate group of assets. Section 1374(b)(3) business
+                                                                  credit and minimum tax credit carryforwards from C
+Note. Taxable income is figured as provided in section            corporation years are subject to the business credit limitation
+1375(b)(1)(B) and is generally figured in the same manner as      in section 38(c) and the alternative minimum tax (AMT) credit
+taxable income for line 9 of the Excess Net Passive Income        limitation in section 53(c), as modified by Regulations section
+Tax Worksheet for Line 23a in the Instructions for Form           1.1374-6(b).
+1120-S.
+                                                                            The AMT refundable credit provisions do not apply to
+Line 18
+                                                                   ! S corporations. See sections 1371(b)(1) and 1374(b)
+If, for any tax year in the recognition period, the amount on
+line 16 exceeds the taxable income on line 17, the excess is      CAUTION (3)(B).
+treated as a recognized built-in gain in the succeeding tax
+year. This carryover provision applies only in the case of an S   Line 23
+corporation that made its election to be an S corporation after
+March 30, 1988. See section 1374(d)(2)(B).                        The built-in gains tax is treated as a loss sustained by the
+                                                                  corporation during the same tax year. The character of the
+   For corporations figuring the built-in gains tax for separate  deemed loss is determined by allocating the loss
+groups of assets, don’t use the amount from Form 1120-S,          proportionately among the net recognized built-in gains
+Schedule B, line 8. Instead, figure the amount of net             giving rise to the tax and attributing the character of each net
+unrealized built-in gain separately for each group of assets.     recognized built-in gain to the allocable portion of the loss.
+                                                                  Deduct the tax attributable to the following.
+Line 19
+                                                                  • Short-term capital gain as short-term capital loss on
+Enter the section 1374(b)(2) deduction. Generally, this is any
+net operating loss (NOL) carryforward or capital loss             Schedule D, line 6.
+carryforward (to the extent of net capital gain included in
+recognized built-in gain for the tax year) either arising in tax  • Long-term capital gain as long-term capital loss on
+years for which the corporation was a C corporation or
+                                                                  Schedule D, line 14.
+
+                                                                  • Ordinary income as a deduction for taxes on Form 1120-S,
+
+                                                                  line 12.
+
+Instructions for Schedule D (Form 1120-S) (2024)                  7
+

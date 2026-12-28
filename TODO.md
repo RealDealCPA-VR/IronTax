@@ -997,6 +997,14 @@ Global acceptance rules (apply to every task):
   name: more than one variation, the semi-monthly or monthly convention, and extraordinary items (guard
   fed.pship.guard.other_items 1.5.0). Still open: those, section 704(b) substantial economic effect, section 704(c),
   sections 706(d)(2)-(3), the other Schedule K lines and the built-in gains tax pass-through.
+  Part 10 done 2026-12-28: the built-in gains tax pass-through (Instructions for Schedule D (Form 1120-S), line 23:
+  the tax is a loss whose character follows the net recognized built-in gains that gave rise to it). New inputs
+  scorp_big_short_term, scorp_big_long_term and scorp_big_ordinary give those gains; the short-term part reduces
+  Schedule K line 7, the long-term part line 8a, and the ordinary part is a line 12 deduction in line 21 (fed.scorp.income
+  1.1.0, fed.scorp.tax_and_payments 1.1.0). A section 1231 built-in gain, or collectibles or unrecaptured section 1250
+  gain with a long-term part, abstain by name; with a closing of the books it is refused. Still open: special
+  allocations without substantial economic effect (704(b)), section 704(c), the interim closing method beyond one
+  variation, sections 706(d)(2)-(3) and the other Schedule K lines.
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -1537,6 +1545,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (built-in gains tax pass-through, 13.19 part 10):** the tax as a deemed loss by character.
+  Gate: 1,785 tests pass; bench 493/493 (99 source-proven, 394 hand-worked); 188 rules, 997 authorities, 561 snapshots.
 - **2026-12-28 (interim closing method, 13.19 part 9):** one variation, two segments.
   Gate: 1,780 tests pass; bench 492/492 (99 source-proven, 393 hand-worked); 188 rules, 994 authorities, 558 snapshots.
 - **2026-12-28 (partnership special allocations, 13.19 part 8):** the partnership agreement's percentages by item.

@@ -28,7 +28,13 @@
         "scorp_line27",
         "scorp_k_interest_passed",
         "scorp_k_ordinary_dividends_passed",
-        "scorp_k_royalties_passed"
+        "scorp_k_royalties_passed",
+        "scorp_big_gain",
+        "scorp_big_loss_short_term",
+        "scorp_big_loss_long_term",
+        "scorp_big_loss_ordinary",
+        "scorp_k_short_term_passed",
+        "scorp_k_long_term_passed"
       ],
       "keywords": [
         "excess net passive income",

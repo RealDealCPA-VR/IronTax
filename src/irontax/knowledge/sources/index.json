@@ -6784,5 +6784,41 @@
   "text_sha256": "b985f14f196336682af26104b36c82baafdd90db0961feeb84861798157352d4",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "irs-i1120ssd-2024",
+  "title": "Instructions for Schedule D (Form 1120-S) (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i1120ssd--2024.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "6cd68282ddf074b9d4d4722b88abf8db78a0ac58378ae960cea4bd61f012c9e4",
+  "original_bytes": 188562,
+  "file": "irs-i1120ssd-2024.txt",
+  "text_sha256": "096028c65435d2eb2b8d06d6d9eeeac7be651c842c6547144f7a3b4a6a4722b6",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i1120ssd-2025",
+  "title": "Instructions for Schedule D (Form 1120-S) (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/i1120ssd--2025.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "37fe14f1482b495a3d7c9b8afddb185708a21c2497d04600e4af043522100509",
+  "original_bytes": 182324,
+  "file": "irs-i1120ssd-2025.txt",
+  "text_sha256": "8f856696db69aa02e53973db501116e6f1b0ac16f7808c5c0ac582db9132cdeb",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i1120ssd-2026-draft",
+  "title": "Instructions for Schedule D (Form 1120-S) (2026), draft",
+  "url": "https://www.irs.gov/pub/irs-dft/i1120ssd--dft.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "8e8a838f2b3c166acfd1df8615ad50d66fde4933d06a443f9249f34e09dc53a9",
+  "original_bytes": 351354,
+  "file": "irs-i1120ssd-2026-draft.txt",
+  "text_sha256": "fde2e2d75deaa502d46ae3d03664d0a849067e211fe8761c985daac86715b96f",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
  }
 ]

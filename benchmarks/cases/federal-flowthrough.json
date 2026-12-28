@@ -1033,6 +1033,88 @@
           "pship_k_long_term": 10000
         }
       }
+    },
+    {
+      "id": "s-corporation-built-in-gains-tax-deemed-loss-2026",
+      "category": "complex",
+      "tax_year": 2026,
+      "return": "1120S",
+      "entity_name": "Widget Inc",
+      "facts": {
+        "scorp_gross_receipts": 400000,
+        "scorp_cost_of_goods_sold": 100000,
+        "scorp_officer_compensation": 80000,
+        "scorp_salaries": 50000,
+        "scorp_deductions": 70000,
+        "scorp_k_interest": 2000,
+        "scorp_k_distributions": 40000,
+        "scorp_form_4797_gain": 20000,
+        "scorp_k_long_term": 80000,
+        "scorp_builtin_gains_tax": 21000,
+        "scorp_big_ordinary": 20000,
+        "scorp_big_long_term": 80000
+      },
+      "owners": [
+        {
+          "name": "Carol",
+          "share": 75,
+          "k1": {
+            "beginning_stock_basis": 50000,
+            "material_participation": true,
+            "officer_services": true,
+            "wages_from_corporation": 80000,
+            "trading_business": false,
+            "all_at_risk": true
+          },
+          "case": {
+            "facts": {
+              "filing_status": "single",
+              "wages": 80000
+            }
+          }
+        },
+        {
+          "name": "Dan",
+          "share": 25,
+          "k1": {
+            "beginning_stock_basis": 20000,
+            "material_participation": false,
+            "officer_services": false,
+            "trading_business": false,
+            "all_at_risk": true
+          },
+          "case": {
+            "facts": {
+              "filing_status": "single"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "scorp_line22": 115800,
+          "scorp_big_loss_long_term": 16800,
+          "scorp_big_loss_ordinary": 4200
+        },
+        "owners": {
+          "Carol": {
+            "k1": {
+              "box1": 86850,
+              "box8a": 47400
+            }
+          },
+          "Dan": {
+            "k1": {
+              "box1": 28950,
+              "box8a": 15800
+            }
+          }
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "S corporation (Carol 75%, Dan 25%) with a built-in gains tax of 21,000 (Schedule D (Form 1120-S) line 23) on net recognized built-in gains of 100,000: 20,000 ordinary income (Form 4797) and 80,000 long-term capital gain (all of Schedule K line 8a). Instructions for Schedule D (Form 1120-S), line 23: the tax is a loss of the corporation, its character found by allocating it proportionately among the net recognized built-in gains giving rise to it; the long-term part is a long-term capital loss and the ordinary part a deduction for taxes on Form 1120-S line 12. Long-term part 21,000 x 80,000 / 100,000 = 16,800; ordinary part 4,200. Line 6 = 400,000 - 100,000 + 20,000 = 320,000; line 21 = 80,000 + 50,000 + 70,000 + 4,200 = 204,200; line 22 = 115,800. Line 8a = 80,000 - 16,800 = 63,200. Carol: box 1 = 86,850, box 8a = 47,400. Dan: box 1 = 28,950, box 8a = 15,800."
+      }
     }
   ]
 }

@@ -354,7 +354,7 @@
   },
   {
     "id": "fed.scorp.income",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "S corporation ordinary business income and Schedule K (Form 1120-S)",
@@ -369,7 +369,10 @@
       "f1120s-2026",
       "i1120s-2024-pro-rata",
       "i1120s-2025-pro-rata",
-      "i1120s-2026-pro-rata"
+      "i1120s-2026-pro-rata",
+      "i1120ssd-2024-big",
+      "i1120ssd-2025-big",
+      "i1120ssd-2026-big"
     ],
     "forms": [
       "Form 1120-S page 1",
@@ -423,7 +426,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No other deductions",
-        "description": "Form 1120-S lines 9-20: every other deduction, as the preparer determined it"
+        "description": "Form 1120-S lines 9-20: every other deduction, as the preparer determined it (without the built-in gains tax attributable to ordinary income, which IronTax adds on line 12 from scorp_builtin_gains_tax)"
       },
       "scorp_k_rental_real_estate": {
         "type": "money",
@@ -465,13 +468,13 @@
         "type": "money",
         "default": 0,
         "assumption": "No net short-term capital gain",
-        "description": "Schedule K line 7: net short-term capital gain (loss)"
+        "description": "Schedule K line 7: net short-term capital gain (loss) (before the built-in gains tax deducted as a short-term capital loss, which IronTax applies)"
       },
       "scorp_k_long_term": {
         "type": "money",
         "default": 0,
         "assumption": "No net long-term capital gain",
-        "description": "Schedule K line 8a: net long-term capital gain (loss)"
+        "description": "Schedule K line 8a: net long-term capital gain (loss) (before the built-in gains tax deducted as a long-term capital loss, which IronTax applies)"
       },
       "scorp_k_collectibles": {
         "type": "money",
@@ -539,12 +542,15 @@
       },
       {
         "name": "scorp_line21",
-        "expr": "scorp_officer_compensation + scorp_salaries + scorp_deductions",
-        "line": "Form 1120-S line 21",
+        "expr": "scorp_officer_compensation + scorp_salaries + scorp_deductions + scorp_big_loss_ordinary",
+        "line": "Form 1120-S line 21 (line 12 includes the built-in gains tax attributable to ordinary income)",
         "authority": [
           "f1120s-2024",
           "f1120s-2025",
-          "f1120s-2026"
+          "f1120s-2026",
+          "i1120ssd-2024-big",
+          "i1120ssd-2025-big",
+          "i1120ssd-2026-big"
         ]
       },
       {
@@ -566,7 +572,7 @@
   },
   {
     "id": "fed.scorp.tax_and_payments",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "S corporation tax and payments (Form 1120-S lines 23a-27) and the excess net passive income tax",
@@ -583,13 +589,16 @@
       "i1120s-2025-tax",
       "i1120s-2026-tax",
       "irc-1375",
-      "irc-1366-f-3"
+      "irc-1366-f-3",
+      "i1120ssd-2024-big",
+      "i1120ssd-2025-big",
+      "i1120ssd-2026-big"
     ],
     "forms": [
       "Form 1120-S lines 23a-27",
       "Excess Net Passive Income Tax Worksheet for Line 23a"
     ],
-    "notes": "The worksheet's line 7 ratio is applied unrounded (line 8 = line 6 x line 4 / line 2, to the cent). Line 9, taxable income under Regulations section 1.1374-1A(d)(1), is figured on Form 1120 lines 1-28 and stated. The tax reduces each item of passive investment income passed through (section 1366(f)(3)): figured when the worksheet's passive investment income is exactly the Schedule K interest, ordinary dividends and royalties; otherwise, or with qualified dividends, refused by name. The LIFO recapture installment, the built-in gains tax (Schedule D Part III line 23) and the other line 23c taxes are stated.",
+    "notes": "The worksheet's line 7 ratio is applied unrounded (line 8 = line 6 x line 4 / line 2, to the cent). Line 9, taxable income under Regulations section 1.1374-1A(d)(1), is figured on Form 1120 lines 1-28 and stated. The tax reduces each item of passive investment income passed through (section 1366(f)(3)): figured when the worksheet's passive investment income is exactly the Schedule K interest, ordinary dividends and royalties; otherwise, or with qualified dividends, refused by name. The LIFO recapture installment, the built-in gains tax (Schedule D Part III line 23) and the other line 23c taxes are stated. The built-in gains tax is a deemed loss allocated among the net recognized built-in gains that gave rise to it (stated by character): the short-term part reduces Schedule K line 7, the long-term part line 8a, and the ordinary part is a line 12 deduction; a section 1231 built-in gain, and collectibles or unrecaptured section 1250 gain with a long-term part, are refused by name.",
     "inputs": {
       "scorp_aep_at_year_end": {
         "type": "bool",
@@ -690,6 +699,54 @@
         "default": 0,
         "assumption": "No royalties",
         "description": "Schedule K line 6: royalties"
+      },
+      "scorp_big_short_term": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No short-term built-in gain",
+        "description": "Net recognized built-in gain giving rise to the built-in gains tax that is short-term capital gain"
+      },
+      "scorp_big_long_term": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No long-term built-in gain",
+        "description": "Net recognized built-in gain giving rise to the built-in gains tax that is long-term capital gain"
+      },
+      "scorp_big_ordinary": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No ordinary built-in gain",
+        "description": "Net recognized built-in gain giving rise to the built-in gains tax that is ordinary income"
+      },
+      "scorp_big_section_1231": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No section 1231 built-in gain",
+        "description": "Net recognized built-in gain giving rise to the built-in gains tax that is section 1231 gain"
+      },
+      "scorp_k_short_term": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No net short-term capital gain",
+        "description": "Schedule K line 7: net short-term capital gain (loss) (before the built-in gains tax deducted as a short-term capital loss, which IronTax applies)"
+      },
+      "scorp_k_long_term": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No net long-term capital gain",
+        "description": "Schedule K line 8a: net long-term capital gain (loss) (before the built-in gains tax deducted as a long-term capital loss, which IronTax applies)"
+      },
+      "scorp_k_collectibles": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No collectibles",
+        "description": "Schedule K line 8b: collectibles (28%) gain (loss)"
+      },
+      "scorp_k_unrecaptured_1250": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No unrecaptured section 1250 gain",
+        "description": "Schedule K line 8c: unrecaptured section 1250 gain"
       }
     },
     "steps": [
@@ -825,6 +882,66 @@
           "i1120s-2026-tax",
           "irc-1366-f-3"
         ]
+      },
+      {
+        "name": "scorp_big_gain",
+        "expr": "0 if scorp_builtin_gains_tax == 0 else (unsupported('the built-in gains tax is a deemed loss allocated among the net recognized built-in gains that gave rise to it: give them by character (scorp_big_short_term, scorp_big_long_term, scorp_big_ordinary)') if scorp_big_short_term + scorp_big_long_term + scorp_big_ordinary + scorp_big_section_1231 <= 0 or min(scorp_big_short_term, scorp_big_long_term, scorp_big_ordinary, scorp_big_section_1231) < 0 else (unsupported('a section 1231 built-in gain: the instructions name only short-term, long-term and ordinary gain for the deemed loss (TODO 13.19)') if scorp_big_section_1231 > 0 else scorp_big_short_term + scorp_big_long_term + scorp_big_ordinary))",
+        "line": "Schedule D (Form 1120-S) line 23: the net recognized built-in gains that gave rise to the built-in gains tax",
+        "authority": [
+          "i1120ssd-2024-big",
+          "i1120ssd-2025-big",
+          "i1120ssd-2026-big"
+        ]
+      },
+      {
+        "name": "scorp_big_loss_short_term",
+        "expr": "0 if scorp_big_gain == 0 else round_cents(scorp_builtin_gains_tax * scorp_big_short_term / scorp_big_gain)",
+        "line": "The part of the built-in gains tax attributable to short-term capital gain, a short-term capital loss on Schedule D line 6",
+        "authority": [
+          "i1120ssd-2024-big",
+          "i1120ssd-2025-big",
+          "i1120ssd-2026-big"
+        ]
+      },
+      {
+        "name": "scorp_big_loss_long_term",
+        "expr": "0 if scorp_big_gain == 0 else round_cents(scorp_builtin_gains_tax * scorp_big_long_term / scorp_big_gain)",
+        "line": "The part attributable to long-term capital gain, a long-term capital loss on Schedule D line 14",
+        "authority": [
+          "i1120ssd-2024-big",
+          "i1120ssd-2025-big",
+          "i1120ssd-2026-big"
+        ]
+      },
+      {
+        "name": "scorp_big_loss_ordinary",
+        "expr": "0 if scorp_big_gain == 0 else scorp_builtin_gains_tax - scorp_big_loss_short_term - scorp_big_loss_long_term",
+        "line": "The part attributable to ordinary income, a deduction for taxes on Form 1120-S line 12 (the rest of the tax, so the parts add up to it)",
+        "authority": [
+          "i1120ssd-2024-big",
+          "i1120ssd-2025-big",
+          "i1120ssd-2026-big"
+        ]
+      },
+      {
+        "name": "scorp_k_short_term_passed",
+        "expr": "scorp_k_short_term - scorp_big_loss_short_term",
+        "line": "Schedule K line 7 after the built-in gains tax deemed loss",
+        "authority": [
+          "i1120ssd-2024-big",
+          "i1120ssd-2025-big",
+          "i1120ssd-2026-big"
+        ]
+      },
+      {
+        "name": "scorp_k_long_term_passed",
+        "expr": "unsupported('collectibles or unrecaptured section 1250 gain with a long-term built-in gains tax deemed loss: which rate group the loss reduces is not figured (TODO 13.19)') if scorp_big_loss_long_term > 0 and scorp_k_collectibles + scorp_k_unrecaptured_1250 != 0 else scorp_k_long_term - scorp_big_loss_long_term",
+        "line": "Schedule K line 8a after the built-in gains tax deemed loss",
+        "authority": [
+          "i1120ssd-2024-big",
+          "i1120ssd-2025-big",
+          "i1120ssd-2026-big"
+        ]
       }
     ],
     "outputs": [
@@ -838,7 +955,13 @@
       "scorp_line27",
       "scorp_k_interest_passed",
       "scorp_k_ordinary_dividends_passed",
-      "scorp_k_royalties_passed"
+      "scorp_k_royalties_passed",
+      "scorp_big_gain",
+      "scorp_big_loss_short_term",
+      "scorp_big_loss_long_term",
+      "scorp_big_loss_ordinary",
+      "scorp_k_short_term_passed",
+      "scorp_k_long_term_passed"
     ]
   },
   {

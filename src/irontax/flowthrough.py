@@ -59,8 +59,8 @@ PARTNERSHIP_BOXES = {"box1": "pship_line23", "box2": "pship_k_rental_real_estate
                      "box18b": "pship_k_other_tax_exempt", "box18c": "pship_k_nondeductible", "se_base": "pship_se_base"}
 S_CORPORATION_BOXES = {"box1": "scorp_line22", "box2": "scorp_k_rental_real_estate", "box3": "scorp_k_other_rental",
                        "box4": "scorp_k_interest_passed", "box5a": "scorp_k_ordinary_dividends_passed",
-                       "box5b": "scorp_k_qualified_dividends", "box6": "scorp_k_royalties_passed", "box7": "scorp_k_short_term",
-                       "box8a": "scorp_k_long_term", "box8b": "scorp_k_collectibles", "box8c": "scorp_k_unrecaptured_1250",
+                       "box5b": "scorp_k_qualified_dividends", "box6": "scorp_k_royalties_passed", "box7": "scorp_k_short_term_passed",
+                       "box8a": "scorp_k_long_term_passed", "box8b": "scorp_k_collectibles", "box8c": "scorp_k_unrecaptured_1250",
                        "box9": "scorp_k_section_1231", "box16a": "scorp_k_tax_exempt_interest",
                        "box16b": "scorp_k_other_tax_exempt", "box16c": "scorp_k_nondeductible",
                        "box16d": "scorp_k_distributions"}
@@ -236,9 +236,6 @@ def simulate(case: dict, kb: KnowledgeBase | None = None) -> dict:
     v = Evaluation(kb.registry, year, {k: Fact.of(x) for k, x in facts.items()}).run(
         sorted(set(boxes.values())), guards=False).values
     missing = sorted(n for n in set(boxes.values()) if n not in v)
-    if rt == "1120S" and not missing and _d(facts.get("scorp_builtin_gains_tax", 0), "scorp_builtin_gains_tax") > 0:
-        raise ValueError("the built-in gains tax is treated as a loss allocated among the recognized built-in gains "
-                         f"(section 1366(f)(2)), which is not figured for the shareholders' K-1s ({TODO})")
     out = {"entity": entity, "owners": [], "missing": missing}
     if missing:   # the entity's work product says what it needs; no K-1 is built from a partial Schedule K
         return out
@@ -326,8 +323,9 @@ def _closed_parts(case: dict, owners: list[dict], facts: dict, v: dict, boxes: d
             max(_date(h["to"], "to") for h in o["holdings"]) == end for o in owners):
         raise ValueError("a section 1377(a)(2) election is for a shareholder who terminates the entire interest: no "
                          "shareholder's holdings end on the closing_of_books date")
-    if v.get("scorp_enpi_tax"):
-        raise ValueError(f"the excess net passive income tax with a closing of the books is not figured ({TODO})")
+    if v.get("scorp_enpi_tax") or _d(facts.get("scorp_builtin_gains_tax", 0), "scorp_builtin_gains_tax"):
+        raise ValueError("the excess net passive income tax or the built-in gains tax with a closing of the books is "
+                         f"not figured ({TODO})")
     part_facts = dict(c.get("first_part_facts") or {})
     ev = Evaluation(kb.registry, year, {k: Fact.of(x) for k, x in part_facts.items()}).run(
         sorted(set(boxes.values())), guards=False)
