@@ -6772,5 +6772,17 @@
   "text_sha256": "c2e1b6735b9dca0ae7d0ee091e37b5961f269c5de7ec4f1baf747aed2070353d",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "cfr-26-1.706-4-2024",
+  "title": "26 CFR 1.706-4, Determination of distributive share when a partner's interest varies (2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-706-4.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "51681f79e7b2fc00f139a6fc3b86fd610088bb8ad6ebbd82466b2992b75606b8",
+  "original_bytes": 191952,
+  "file": "cfr-26-1.706-4-2024.txt",
+  "text_sha256": "b985f14f196336682af26104b36c82baafdd90db0961feeb84861798157352d4",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

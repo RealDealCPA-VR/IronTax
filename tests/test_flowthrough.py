@@ -1,4 +1,5 @@
 """Entity-level to owner-level flow-through: Form 1065 and Form 1120-S with each owner's K-1 and Form 1040."""
+import copy
 import json
 from decimal import Decimal as D
 
@@ -297,3 +298,37 @@ def test_worksheet_line_1b_rentals_count_toward_self_employment(kb):
     ann, bob = r["owners"]
     assert ann["k1"]["box14a"] == D("148000.00") and ann["k1"]["box2"] == D("12000.00") and "box14a" not in bob["k1"]
     assert D(str(r["entity"].calculation["values"]["pship_se_base"])) == D("180000")
+
+
+def proration_case():
+    # 2025 (365 days): Bob holds 40% through June 30 (181 days) and sells it to Cy, who holds it from July 1 (184 days).
+    case = partnership(varying_interests={"method": "proration", "extraordinary_items": False})
+    bob = case["owners"][1]
+    bob.pop("share")
+    bob["holdings"] = [{"from": "2025-01-01", "to": "2025-06-30", "share": 40}]
+    cy = copy.deepcopy(bob)
+    cy.update(name="Cy", holdings=[{"from": "2025-07-01", "to": "2025-12-31", "share": 40}], distributions=0)
+    case["owners"].append(cy)
+    return case
+
+
+def test_a_partner_interest_that_varies_is_prorated_by_day(kb):
+    # Proration method, calendar day convention (Treas. Reg. 1.706-4): box 1 (160,000): Bob 160,000 x 40% x 181/365 =
+    # 31,736.99, Cy x 184/365 = 32,263.01, Ann 96,000; box 5 (3,000): Bob 595.07, Cy 604.93, Ann 1,800.
+    r = flowthrough.simulate(proration_case(), kb)
+    ann, bob, cy = r["owners"]
+    assert (ann["k1"]["box1"], bob["k1"]["box1"], cy["k1"]["box1"]) == (D("96000.00"), D("31736.99"), D("32263.01"))
+    assert (ann["k1"]["box5"], bob["k1"]["box5"], cy["k1"]["box5"]) == (D("1800.00"), D("595.07"), D("604.93"))
+    assert ann["k1"]["box14a"] == D("136000.00") and (bob["share"], cy["share"]) == (D("19.8356"), D("20.1644"))
+
+
+@pytest.mark.parametrize("varying", [None, {"method": "interim_closing", "extraordinary_items": False},
+                                     {"method": "proration", "extraordinary_items": True}])
+def test_section_706d_needs_proration_without_extraordinary_items(kb, varying):
+    case = proration_case()
+    if varying is None:
+        case.pop("varying_interests")
+    else:
+        case["varying_interests"] = varying
+    with pytest.raises(ValueError, match="1.706-4"):
+        flowthrough.simulate(case, kb)

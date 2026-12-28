@@ -589,6 +589,126 @@
         "kind": "worked",
         "derivation": "Same partnership as partnership-general-and-limited-partner-flowthrough-2025 (line 23 = 160,000; Ann 60% general partner with 40,000 guaranteed payments for services; Bob 40% limited partner), plus Schedule K line 2 rental real estate income of 20,000, all from rentals with services rendered to the occupants. Worksheet for Figuring Net Earnings (Loss) From Self-Employment (Instructions for Form 1065): line 1a 160,000 + line 1b 20,000 = line 3a 180,000. Ann's box 14 code A = 60% x 180,000 + 40,000 = 148,000; Bob, a limited partner without guaranteed payments, has none. Box 2: Ann 12,000, Bob 8,000."
       }
+    },
+    {
+      "id": "partnership-interest-sold-midyear-proration-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "return": "1065",
+      "entity_name": "ABC LLC",
+      "facts": {
+        "pship_gross_receipts": 500000,
+        "pship_cost_of_goods_sold": 200000,
+        "pship_deductions": 100000,
+        "pship_k_interest": 3000,
+        "pship_k_long_term": 10000
+      },
+      "owners": [
+        {
+          "name": "Ann",
+          "share": 60,
+          "general_partner": true,
+          "guaranteed_payments_services": 40000,
+          "distributions": 50000,
+          "k1": {
+            "beginning_basis": 100000,
+            "material_participation": true,
+            "trading_business": false,
+            "all_at_risk": true
+          },
+          "case": {
+            "facts": {
+              "filing_status": "single",
+              "federal_withholding": 20000
+            }
+          }
+        },
+        {
+          "name": "Bob",
+          "general_partner": false,
+          "distributions": 20000,
+          "k1": {
+            "beginning_basis": 60000,
+            "material_participation": false,
+            "trading_business": false,
+            "all_at_risk": true
+          },
+          "case": {
+            "facts": {
+              "filing_status": "single",
+              "wages": 80000
+            }
+          },
+          "holdings": [
+            {
+              "from": "2025-01-01",
+              "to": "2025-06-30",
+              "share": 40
+            }
+          ]
+        },
+        {
+          "name": "Cy",
+          "general_partner": false,
+          "distributions": 0,
+          "k1": {
+            "beginning_basis": 60000,
+            "material_participation": false,
+            "trading_business": false,
+            "all_at_risk": true
+          },
+          "case": {
+            "facts": {
+              "filing_status": "single",
+              "wages": 80000
+            }
+          },
+          "holdings": [
+            {
+              "from": "2025-07-01",
+              "to": "2025-12-31",
+              "share": 40
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "values": {
+          "pship_line23": 160000
+        },
+        "owners": {
+          "Ann": {
+            "k1": {
+              "box1": 96000,
+              "box5": 1800,
+              "box9a": 6000,
+              "box14a": 136000
+            }
+          },
+          "Bob": {
+            "k1": {
+              "box1": 31736.99,
+              "box5": 595.07,
+              "box9a": 1983.56
+            }
+          },
+          "Cy": {
+            "k1": {
+              "box1": 32263.01,
+              "box5": 604.93,
+              "box9a": 2016.44
+            }
+          }
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Same partnership as partnership-general-and-limited-partner-flowthrough-2025 (line 23 = 160,000; interest 3,000; long-term gain 10,000; Ann 60% general partner all year). Bob, a limited partner, holds 40% through June 30, 2025 and sells it to Cy, who holds it from July 1. The partners agree to the proration method with no extraordinary items: Treas. Reg. 1.706-4 (one segment, items prorated among proration periods, calendar day convention: the variation occurs at the end of June 30). 2025 has 365 days: January 1-June 30 = 181, July 1-December 31 = 184. Bob: 40% x 181/365; Cy: 40% x 184/365. Box 1: Bob 64,000 x 181/365 = 11,584,000/365 = 31,736.99 (31,736.986), Cy 11,776,000/365 = 32,263.01 (32,263.014), Ann 96,000. Box 5: Bob 1,200 x 181/365 = 595.07, Cy 1,200 x 184/365 = 604.93, Ann 1,800. Box 9a: Bob 4,000 x 181/365 = 724,000/365 = 1,983.56 (1,983.562), Cy 736,000/365 = 2,016.44 (2,016.438), Ann 6,000. Ann's box 14 code A = 96,000 + 40,000 = 136,000."
+      },
+      "varying_interests": {
+        "method": "proration",
+        "extraordinary_items": false
+      }
     }
   ]
 }

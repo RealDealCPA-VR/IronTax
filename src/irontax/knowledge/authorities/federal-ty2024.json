@@ -7672,5 +7672,43 @@
       "Report the gross elective payment election amount from Form 3800, Part III, line 6, column (h).",
       "Line 30. Payment. Enter any prepayments related to lines 24 through 27 above."
     ]
+  },
+  {
+    "id": "reg-1.706-4",
+    "citation": "Treas. Reg. 1.706-4",
+    "title": "Determination of distributive share when a partner's interest varies",
+    "type": "regulation_final",
+    "source_id": "cfr-26-1.706-4-2024",
+    "locator": "Paragraphs (a)(3)(iii), (a)(3)(vi), (a)(3)(ix), (c)(1)(i), (c)(3)(i) and (e)(1)",
+    "verification": "verified",
+    "excerpts": [
+      "the interim closing method or the pro-",
+      "ration method. Absent an agreement of",
+      "the partners (within the meaning of",
+      "paragraph (f) of this section) to use the",
+      "proration method, the partnership",
+      "shall use the interim closing method.",
+      "(ix) Ninth, prorate the items of in-",
+      "come, gain, loss, deduction, and credit",
+      "in each segment among the proration",
+      "periods within the segment.",
+      "If there are no interim closings, the",
+      "partnership has one segment, which",
+      "corresponds to its entire taxable year.",
+      "(i) Calendar day convention. Under the",
+      "calendar day convention, each vari-",
+      "ation is deemed to occur for purposes",
+      "of this section at the end of the day on",
+      "which the variation occurs.",
+      "A partnership generally shall use",
+      "the calendar day convention for each",
+      "variation; however, for all variations",
+      "during a taxable year for which the",
+      "partnership uses the interim closing",
+      "method, the partnership may instead",
+      "Extraordinary items may",
+      "not be prorated."
+    ],
+    "notes": "The CFR prints two columns that the text extraction interleaves, so the provisions are quoted as consecutive fragments. With the partners' agreement to the proration method, no interim closings and no extraordinary items, the year is one segment whose items are prorated among the proration periods, each variation taking effect at the end of the day on which it occurs."
   }
 ]

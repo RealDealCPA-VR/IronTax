@@ -10,7 +10,10 @@ An S corporation shareholder whose stock changed during the year gives "holdings
 calendar tax year, each {"from", "to", "share"} with both dates included. Items are allocated on a daily basis
 (section 1377(a)(1)); item G is each shareholder's percentage weighted for the days it was held (Form 1120-S
 instructions, item G), and a shareholder who disposes of stock is a shareholder for the day of disposition, so the
-buyer's period starts the next day. Every day's shares must add up to 100%.
+buyer's period starts the next day. Every day's shares must add up to 100%. A partner's interest that varies during
+the year (section 706(d)) is shared the same way under the proration method with the calendar day convention (Treas.
+Reg. 1.706-4(a)(3), (c)): the case gives "varying_interests": {"method": "proration", "extraordinary_items": false},
+the partners' agreement to proration and the absence of extraordinary items, which may not be prorated.
 
 An owner that is not an individual ("owner_type" estate, trust, corporation, exempt_organization or ira) gets its
 Schedule K-1, without box 14 code A for a partner (Form 1065 instructions, line 14a: not for an estate, a trust, a
@@ -74,9 +77,12 @@ def _holdings(case: dict, owners: list[dict]) -> list[dict]:
     """Daily-basis allocation (section 1377(a)(1)): each owner's share-days, checked to add up to 100% on every day.
 
     Returns copies of the owners with "share" (item G, the day-weighted percentage) and "weight" (share-days)."""
-    if case["return"] != "1120S":
-        raise ValueError("a partner's interest that changes during the year (section 706(d): the interim closing or "
-                         f"proration method) is not figured; holdings are for S corporation shareholders ({TODO})")
+    if case["return"] != "1120S" and case.get("varying_interests") != {"method": "proration", "extraordinary_items": False}:
+        raise ValueError("a partner's interest that changes during the year (section 706(d)) is figured under the "
+                         'proration method: give "varying_interests": {"method": "proration", "extraordinary_items": '
+                         "false}, the partners' agreement to proration (without it the interim closing method applies) "
+                         f"and no extraordinary items (Treas. Reg. 1.706-4); the interim closing method and extraordinary "
+                         f"items are not figured ({TODO})")
     year = int(case["tax_year"])
     first, last = datetime.date(year, 1, 1), datetime.date(year, 12, 31)
     days = (last - first).days + 1
@@ -111,7 +117,7 @@ def _holdings(case: dict, owners: list[dict]) -> list[dict]:
         out.append(o)
     for d, total in enumerate(per_day):
         if total != 100:
-            raise ValueError(f"the shareholders' stock adds up to {total}% on {first + datetime.timedelta(d)}, not 100%")
+            raise ValueError(f"the owners' shares add up to {total}% on {first + datetime.timedelta(d)}, not 100%")
     return out
 
 

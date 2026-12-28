@@ -1,0 +1,718 @@
+Internal Revenue Service, Treasury                                   § 1.706–4
+
+disposition of the partner’s entire in-        nership taxable years that begin on or
+terest in the partnership solely for pur-      after August 3, 2015.
+poses of section 706.
+                                               [T.D. 6500, 25 FR 11814, Nov. 26, 1960; 25 FR
+   (3) Disposition of less than entire inter-  14021, Dec. 31, 1960, as amended by T.D. 7286,
+est. If a partner sells or exchanges a         38 FR 26912, Sept. 27, 1973; T.D. 8123, 52 FR
+part of his interest in a partnership, or      3623, Feb. 5, 1987; T.D. 8996, 67 FR 35020, May
+if the interest of a partner is reduced,       17, 2002; T.D. 9009, 67 FR 48019, July 23, 2002;
+the partnership taxable year shall con-        T.D. 9576, 77 FR 8124, Feb. 14, 2012; T.D. 9728,
+tinue to its normal end.                       80 FR 45877, Aug. 3, 2015; 80 FR 68243, Nov. 4,
+                                               2015; T.D. 9908, 85 FR 59434, Sept. 22, 2020]
+   (4) Determination of distributive shares.
+See section 706(d)(2), 706(d)(3), and          § 1.706–2 Certain allocable cash to as is
+§ 1.706–4 for rules regarding the meth-              items. [Reserved]
+ods to be used in determining the dis-
+tributive shares of items described in         § 1.706–2T Temporary  regulations;
+section 702(a) for partners whose inter-
+ests in the partnership vary during the        question and answer under the Tax
+partnership’s taxable year as a result
+of a disposition of a partner’s entire in-     Reform Act of 1984.
+terest in a partnership as described in
+paragraph (c)(2) of this section or as a          Question 1: For purposes of section
+result of a disposition of less than a         706(d), how is an otherwise deductible
+partner’s entire interest as described in      amount that is deferred under section
+paragraph (c)(3) of this section.              267(a)(2) treated?
+
+   (5) Transfer of interest by gift. The          Answer 1: In the year the deduction is
+transfer of a partnership interest by          allowed, the deduction will constitute
+gift does not close the partnership tax-       an allocable cash basis item under sec-
+able year with respect to the donor.           tion 706(d)(2)(B)(iv).
+However, the income up to the date of
+gift attributable to the donor’s interest      (Secs. 267(f)(2)(B), 706(d)(2)(B)(iv), 1502, and
+shall be allocated to him under section        7805, Internal Revenue Code of 1954 (98 Stat.
+704(e)(2).                                     704, 26 U.S.C. 267; 98 Stat. 589, 26 U.S.C. 706;
+                                               68A Stat. 367, 26 U.S.C. 1502; 68A Stat. 917, 26
+   (6) Foreign taxes. For rules relating to    U.S.C. 7805))
+the treatment of foreign taxes paid or
+accrued by a partnership, see § 1.901–         [T.D. 7991, 49 FR 47001, Nov. 30, 1984]
+2(f)(4)(i) and (f)(4)(ii).
+                                               § 1.706–3 Items attributable to interest
+   (d) Effective/applicability date. (1) The         in lower tier partnership. [Re-
+rules for paragraphs (a) and (b) of this             served]
+section apply for partnership taxable
+years ending on or after May 17, 2002,         § 1.706–4 Determination of distributive
+except for paragraphs (b)(5) and (6) of              share when a partner’s interest var-
+this section, which generally apply to               ies.
+partnership taxable years beginning on
+or after July 23, 2002 (however, see              (a) General rule—(1) Variations subject
+paragraphs (b)(5)(iii) and (b)(6)(v) of        to this section. Except as provided in
+this section for certain exceptions to         paragraph (a)(2) of this section, this
+and transition relief from the applica-        section provides rules for determining
+bility dates of paragraphs (b)(5) and (6)      the partners’ distributive shares of
+of this section).                              partnership items when a partner’s in-
+                                               terest in a partnership varies during
+   (2) The rules for paragraph (c)(1) of       the taxable year as a result of the dis-
+this section apply for partnership tax-        position of a partial or entire interest
+able years beginning after December 31,        in a partnership as described in § 1.706–
+1953. All other paragraphs under para-         1(c)(2) and (3), or with respect to a part-
+graph (c) of this section apply for part-      ner whose interest in a partnership is
+                                               reduced as described in § 1.706–1(c)(3),
+                                               including by the entry of a new partner
+                                               (collectively, a ‘‘variation’’).
+
+                                                  (2) Coordination with sections
+                                               706(d)(2) and 706(d)(3) and other Code
+                                               sections. Items subject to allocation
+                                               under other rules, including sections
+                                               108(e)(8) and 108(i) (which provide spe-
+                                               cial allocation rules for certain items
+
+                                    575
+§ 1.706–4                                   26 CFR Ch. I (4–1–24 Edition)
+
+from the discharge or retirement of in-     different methods during the same tax-
+debtedness section), section 704(c) (re-    able year in guidance published in the
+lating to allocations with respect to       Internal Revenue Bulletin.
+certain contributed property), § 1.704–
+3(a)(6) (relating to allocations with re-      (iv) Fourth, determine when each
+spect to revalued property), section        variation is deemed to have occurred
+706(d)(2) (relating to the determination    under the partnership’s selected con-
+of partners’ distributive shares of allo-   vention (as described in paragraph (c)
+cable cash basis items), and section        of this section).
+706(d)(3) (relating the determination of
+partners’ distributive share of any item       (v) Fifth, determine whether there is
+of an upper tier partnership attrib-        an agreement of the partners (within
+utable to a lower tier partnership), are    the meaning of paragraph (f) of this
+not subject to the rules of this section.   section) to perform regular monthly or
+In addition, the rules of this section do   semi-monthly interim closings (as de-
+not apply in making allocation of book      scribed in paragraph (d) of this sec-
+items pursuant to § 1.704–1(b)(2)(iv)(e),   tion). If so, then the partnership will
+(f), or (s). In all cases, all partnership  perform an interim closing of its books
+items for each taxable year must be al-     at the end of each month (in the case of
+located among the partners, and no          an agreement to perform monthly clos-
+partnership items may be duplicated,        ings) or at the end and middle of each
+regardless of the particular provision      month (in the case of an agreement to
+of section 706 (or other Code section)      perform semi-monthly closings), re-
+which applies, and regardless of the        gardless of whether any variation oc-
+method or convention adopted by the         curs. Absent an agreement of the part-
+partnership.                                ners to perform regular monthly or
+                                            semi-monthly interim closings, the
+   (3) Allocation of items subject to this  only interim closings during the part-
+section. In determining the distributive    nership’s taxable year will be at the
+share under section 702(a) of partner-      deemed time of the occurrence of vari-
+ship items subject to this section, the     ations for which the partnership uses
+partnership shall follow the steps de-      the interim closing method.
+scribed in this paragraph (a)(3)(i)
+through (x).                                   (vi) Sixth, determine the partner-
+                                            ship’s segments, which are specific pe-
+   (i) First, determine whether either of   riods of the partnership’s taxable year
+the exceptions in paragraph (b) of this     created by interim closings of the part-
+section (regarding certain changes          nership’s books. The first segment
+among contemporaneous partners and          shall commence with the beginning of
+partnerships for which capital is not a     the taxable year of the partnership and
+material income-producing factor) ap-       shall end at the time of the first in-
+plies.                                      terim closing. Any additional segment
+                                            shall commence immediately after the
+   (ii) Second, determine which of its      closing of the prior segment and shall
+items are subject to allocation under       end at the time of the next interim
+the special rules for extraordinary         closing. However, the last segment of
+items in paragraph (e) of this section,     the partnership’s taxable year shall
+and allocate those items accordingly.       end no later than the close of the last
+                                            day of the partnership’s taxable year.
+   (iii) Third, determine with respect to   If there are no interim closings, the
+each variation whether it will apply        partnership has one segment, which
+the interim closing method or the pro-      corresponds to its entire taxable year.
+ration method. Absent an agreement of
+the partners (within the meaning of            (vii) Seventh, apportion the partner-
+paragraph (f) of this section) to use the   ship’s items for the year among its seg-
+proration method, the partnership           ments. The partnership shall determine
+shall use the interim closing method.       the items of income, gain, loss, deduc-
+The partnership may use different           tion, and credit of the partnership for
+methods (interim closing or proration)      each segment. In general, a partnership
+for different variations within each        shall treat each segment as though the
+partnership taxable year; however, the      segment were a separate distributive
+Commissioner may place restrictions         share period. For example, a partner-
+on the ability of partnerships to use       ship may compute a capital loss for a
+
+           576
+Internal Revenue Service, Treasury         § 1.706–4
+
+segment of a taxable year even though      $33,000 of ordinary deductions, earned
+the partnership has a net capital gain     $12,000 of capital gain in the ordinary
+for the entire taxable year. For pur-      course of its business, and sustained
+poses of determining allocations to        $9,000 of capital loss in the ordinary
+segments, any special limitation or re-    course of its business. Within that
+quirement relating to the timing or        year, PRS earned $60,000 of ordinary in-
+amount of income, gain, loss, deduc-       come, incurred $24,000 of ordinary de-
+tion, or credit applicable to the entire   ductions, earned $12,000 of capital gain,
+partnership taxable year will be ap-       and sustained $6,000 of capital loss be-
+plied based upon the partnership’s sat-    tween January 1, 2017, and July 31, 2017,
+isfaction of the limitation or require-    and PRS earned $15,000 of gross ordi-
+ment as of the end of the partnership’s    nary income, incurred $9,000 of gross
+taxable year. For example, the ex-         ordinary deductions, and sustained
+penses related to the election to ex-      $3,000 of capital loss between August 1,
+pense a section 179 asset must first be    2017, and December 31, 2017. None of
+calculated (and limited if applicable)     PRS’s items are extraordinary items
+based on the partnership’s full taxable    within the meaning of paragraph (e)(2)
+year, and then the effect of any limita-   of this section. Capital is a material in-
+tion must be apportioned among the         come-producing factor for PRS. For
+segments in accordance with the in-        2017, PRS determines the distributive
+terim closing method or the proration      shares of A, B, C, D, and E as follows:
+method using any reasonable method.
+                                              (i) First, PRS determines that none
+   (viii) Eighth, determine the partner-   of the exceptions in paragraph (b) of
+ship’s proration periods, which are spe-   this section apply because capital is a
+cific portions of a segment created by a   material-income producing factor and
+variation for which the partnership        no variation is the result of a change in
+chooses to apply the proration method.     allocations among contemporaneous
+The first proration period in each seg-    partners.
+ment begins at the beginning of the
+segment, and ends at the first time of        (ii) Second, PRS determines that
+the first variation within the segment     none of its items are extraordinary
+for which the partnership selects the      items subject to allocation under para-
+proration method. The next proration       graph (e) of this section.
+period begins immediately after the
+close of the prior proration period and       (iii) Third, the partners of PRS agree
+ends at the time of the next variation     (within the meaning of paragraph (f) of
+for which the partnership selects the      this section) to apply the proration
+proration method. However, each pro-       method to the April 16, 2017, variation,
+ration period shall end no later than      and PRS accepts the default applica-
+the close of the segment.                  tion of the interim closing method to
+                                           the August 6, 2017, variation.
+   (ix) Ninth, prorate the items of in-
+come, gain, loss, deduction, and credit       (iv) Fourth, PRS determines the
+in each segment among the proration        deemed date of the variations for pur-
+periods within the segment.                poses of this section based upon PRS’s
+                                           selected convention. Because PRS ap-
+   (x) Tenth, determine the partners’      plied the proration method to the April
+distributive shares of partnership         16, 2017, variation, PRS must use the
+items under section 702(a) by taking       calendar day convention with respect
+into account the partners’ interests in    to the April 16, 2017, variation pursuant
+such items during each segment and         to paragraph (c) of this section. There-
+proration period.                          fore, the variation that resulted from
+                                           A’s sale to D on April 16, 2017, is
+   (4) Example.                            deemed to occur for purposes of this
+   At the beginning of 2017, PRS, a cal-   section at the end of the day on April
+endar year partnership, has three equal    16, 2017. Further, the partners of PRS
+partners, A, B, and C. On April 16, 2017,  agree (within the meaning of paragraph
+A sells 50% of its interest in PRS to      (f) of this section) to apply the semi-
+new partner D. On August 6, 2017, B        monthly convention to the August 6,
+sells 50% of its interest in PRS to new    2017, variation. Therefore, the August
+partner E. During 2015, PRS earned         6, 2017, variation is deemed to occur at
+$75,000 of ordinary income, incurred       the end of the day on July 31, 2017.
+
+                                    577
+§ 1.706–4                                   26 CFR Ch. I (4–1–24 Edition)
+
+   (v) Fifth, the partners of PRS do not    each had a one-third interest in PRS.
+agree to perform regular semi-monthly       Thus, A and D are each allocated $5,000
+or monthly closings as described in         gross ordinary income, $2,000 gross or-
+paragraph (d) of this section. There-       dinary deductions, $1,000 capital gain,
+fore, PRS will have only one interim        and $500 capital loss, and B and C are
+closing for 2017, occurring at the end of   each allocated $10,000 gross ordinary
+the day on July 31.                         income, $4,000 gross ordinary deduc-
+                                            tions, $2,000 capital gain, and $1,000
+   (vi) Sixth, PRS determines that it       capital loss for the second proration
+has two segments for 2017. The first        period. For the second segment of
+segment commences January 1, 2017,          PRS’s taxable year, A, B, D, and E each
+and ends at the close of the day on July    had a one-sixth interest in PRS and C
+31, 2017. The second segment com-           had a one-third interest in PRS. Thus,
+mences at the beginning of the day on       A, B, D, and E are each allocated $2,500
+August 1, 2017, and ends at the close of    gross ordinary income, $1,500 gross or-
+the day on December 31, 2017.               dinary deductions, and $500 capital
+                                            loss, and C is allocated $5,000 gross or-
+   (vii) Seventh, PRS determines that       dinary income, $3,000 gross ordinary de-
+during the first segment of its taxable     ductions, and $1,000 capital loss for the
+year (beginning January 1, 2017, and        second segment.
+ending July 31, 2017), it had $60,000 of
+ordinary income, $24,000 of ordinary de-       (b) Exceptions—(1) Permissible changes
+ductions, $12,000 of capital gain, and      among contemporaneous partners. The
+$6,000 of capital loss. PRS determines      general rule of paragraph (a)(3) of this
+that during the second segment of its       section, with respect to the varying in-
+taxable year (beginning August 1, 2017,     terests of a partner described in § 1.706–
+and ending December 31, 2017), it had       1(c)(3), will not preclude changes in the
+$15,000 of gross ordinary income, $9,000    allocations of the distributive share of
+of gross ordinary deductions, and $3,000    items described in section 702(a) among
+of capital loss.                            contemporaneous partners for the en-
+                                            tire partnership taxable year (or
+   (viii) Eighth, PRS determines that it    among contemporaneous partners for a
+has two proration periods. The first        segment if the item is entirely attrib-
+proration period begins January 1, 2017,    utable to a segment), provided that—
+and ends at the close of the day on
+April 16, 2017; the second proration pe-       (i) Any variation in a partner’s inter-
+riod begins April 17, 2017, and ends at     est is not attributable to a contribu-
+the close of the day on July 31, 2017.      tion of money or property by a partner
+                                            to the partnership or a distribution of
+   (ix) Ninth, PRS prorates its income      money or property by the partnership
+from the first segment of its taxable       to a partner; and
+year among the two proration periods.
+Because each proration period has 106          (ii) The allocations resulting from
+days, PRS allocates 50% of its items        the modification satisfy the provisions
+from the first segment to each prora-       of section 704(b) and the regulations
+tion period. Thus, each proration pe-       promulgated thereunder.
+riod contains $30,000 gross ordinary in-
+come, $12,000 gross ordinary deduc-            (2) Safe harbor for partnerships for
+tions, $6,000 capital gain, and $3,000      which capital is not a material income-
+capital loss.                               producing factor. Notwithstanding para-
+                                            graph (a)(3) of this section, with re-
+   (x) Tenth, PRS calculates each part-     spect to any taxable year in which
+ner’s distributive share. Because A, B,     there is a change in any partner’s in-
+and C were equal partners during the        terest in a partnership for which cap-
+first proration period, each is allocated   ital is not a material income-producing
+one-third of the partnership’s items at-    factor, the partnership and such part-
+tributable to that proration period.        ner may choose to determine the part-
+Thus, A, B, and C are each allocated        ner’s distributive share of partnership
+$10,000 gross ordinary income, $4,000       income, gain, loss, deduction, and cred-
+gross ordinary deductions, $2,000 cap-      it using any reasonable method to ac-
+ital gain, and $1,000 capital loss for the  count for the varying interests of the
+first proration period. For the second      partners in the partnership during the
+proration period, A and D each had a
+one-sixth interest in PRS and B and C
+
+           578
+Internal Revenue Service, Treasury         § 1.706–4
+
+taxable year provided that the alloca-     be deemed to occur no earlier than the
+tions satisfy the provisions of section    first day of the partnership’s taxable
+704(b).                                    year, and no later than the close of the
+                                           final day of the partnership’s taxable
+   (c) Conventions—(1) In general. Con-    year. Thus, in the case of a calendar
+ventions are rules of administrative       year partnership applying either the
+convenience that determine when each       semi-monthly or monthly convention
+variation is deemed to occur for pur-      to a variation occurring on January 1st
+poses of this section. Because the tim-    through January 15th, the variation
+ing of each variation is necessary to      will be deemed to occur for purposes of
+determine the partnership’s segments       this section at the beginning of the day
+and proration periods, which are used      on January 1st.
+to determine the partners’ distributive
+shares, the convention used by the            (ii) In the case of a partner who be-
+partnership with respect to a variation    comes a partner during the partner-
+will generally affect the allocation of    ship’s taxable year as a result of a vari-
+partnership items. However, see para-      ation, and ceases to be a partner as a
+graph (e) of this section for special      result of another variation, if both
+rules regarding extraordinary items,       such variations would be deemed to
+which generally must be allocated          occur at the same time under the rules
+without regard to the partnership’s        of paragraph (c)(1) of this section, then
+convention. Subject to the limitations     the variations with respect to that
+set forth in paragraphs (c)(2) and (3) of  partner’s interest will instead be treat-
+this section, partnerships may gen-        ed as occurring on the dates each vari-
+erally choose from the following three     ation actually occurred. Thus, the
+conventions:                               partnership must treat such a partner
+                                           as a partner for the entire portion of
+   (i) Calendar day convention. Under the  its taxable year during which the part-
+calendar day convention, each vari-        ner actually owned an interest. See Ex-
+ation is deemed to occur for purposes      ample 2 of paragraph (c)(4) of this sec-
+of this section at the end of the day on   tion. However, this paragraph (c)(2)(ii)
+which the variation occurs.                does not apply to publicly traded part-
+                                           nerships (as defined in section 7704(b))
+   (ii) Semi-monthly convention. Under     that are treated as partnerships with
+the semi-monthly convention, each          respect to holders of publicly traded
+variation is deemed to occur for pur-      units (as described in § 1.7704–1(b) or
+poses of this section either:              1.7704–1(c)(1)).
+
+   (A) In the case of a variation occur-      (iii) Notwithstanding paragraph
+ring on the 1st through the 15th day of    (c)(1)(iii) of this section, a publicly
+a calendar month, at the end of the        traded partnership (as defined in sec-
+last day of the immediately preceding      tion 7704(b)) that is treated as a part-
+calendar month; or                         nership may consistently treat all vari-
+                                           ations occurring during each month as
+   (B) In the case of a variation occur-   occurring at the end of the last day of
+ring on the 16th through the last day of   that calendar month if the publicly
+a calendar month, at the end of the        traded partnership uses the monthly
+15th calendar day of that month.           convention for those variations.
+
+   (iii) Monthly convention. Under the        (3) Permissible conventions for each var-
+monthly convention, each variation is      iation—(i) Rules applicable to all partner-
+deemed to occur for purposes of this       ships. A partnership generally shall use
+section either:                            the calendar day convention for each
+                                           variation; however, for all variations
+   (A) In the case of a variation occur-   during a taxable year for which the
+ring on the 1st through the 15th day of    partnership uses the interim closing
+a calendar month, at the end of the        method, the partnership may instead
+last day of the immediately preceding      use the semi-monthly or monthly con-
+calendar month; or                         vention by agreement of the partners
+                                           (within the meaning of paragraph (f) of
+   (B) In the case of a variation occur-   this section). The partnership must use
+ring on the 16th through the last day of   the same convention for all variations
+a calendar month, at the end of the
+last day of that calendar month.
+
+   (2) Exceptions. (i) Notwithstanding
+paragraph (c)(1) of this section, all
+variations within a taxable year shall
+
+                                    579
+§ 1.706–4                                         26 CFR Ch. I (4–1–24 Edition)
+
+for which the partnership uses the in-            purposes of this section at the end of the day
+terim closing method.                             on February 29, 2016, and October 15, 2016, re-
+                                                  spectively. If the partners of PRS agree to
+   (ii) Publicly traded partnerships. A           use the monthly convention, the March 11
+publicly traded partnership (as defined           and October 21 variations will be deemed to
+in section 7704(b)) that is treated as a          occur for purposes of this section at the end
+partnership may, by agreement of the              of the day on February 29, 2016, and October
+partners (within the meaning of para-             31, 2016, respectively. Pursuant to paragraph
+graph (f) of this section) use any of the         (c)(3) of this section PRS must use the cal-
+calendar day, the semi-monthly, or the            endar day convention with respect to the
+monthly conventions with respect to               June 12 variation; thus, the June 12 variation
+all variations during the taxable year            is deemed to occur for purposes of this sec-
+relating to its publicly-traded units (as         tion at the end of the day on June 12, 2016.
+described in § 1.7704–1(b) or (c)(1)), re-
+gardless of whether the publicly traded              Example 2. PRS is a calendar year partner-
+partnership uses the proration method             ship that uses the interim closing method
+with respect to those variations. A               and monthly convention to account for vari-
+publicly traded partnership must use              ations during its taxable year. PRS is not a
+the same convention for all variations            publicly traded partnership. On January 20,
+during the taxable year relating to its           2016, new partner A purchases an interest in
+publicly traded units. A publicly traded          PRS from one of PRS’s existing partners. On
+partnership must use the calendar day             February 14, 2016, A sells its entire interest
+convention with respect to all vari-              in PRS. These transfers do not result in a
+ations relating to its non-publicly trad-         termination of PRS under section 708. Under
+ed units for which the publicly traded            the rules of paragraph (c)(1)(iii) of this sec-
+partnership uses the proration method.            tion, the January 20, 2016, variation and the
+                                                  February 14, 2016, variation would both be
+   (4) Examples. The following examples           deemed to occur at the same time: the end of
+illustrate the principles in this para-           the day on January 31, 2016. Therefore, under
+graph (c).                                        the exception in paragraph (c)(2)(ii) of this
+                                                  section, the rules of paragraph (c)(1) of this
+   Example 1. PRS is a calendar year partner-     section do not apply, and instead the Janu-
+ship with four equal partners A, B, C, and D.     ary 20, 2016, variation and the February 14
+PRS is not a publicly traded partnership.         variation are considered to occur on January
+PRS has the following three variations that       20, 2016, and February 14, 2016, respectively.
+occur during its 2016 taxable year: on March      PRS must perform a closing of the books on
+11, A sells its entire interest in PRS to new     both January 20, 2016, and February 14, 2016,
+partner E; on June 12, PRS partially redeems      and allocate A a share of PRS’s items attrib-
+B’s interest in PRS with a distribution com-      utable to that segment.
+prising a partial return of B’s capital; on Oc-
+tober 21, C sells part of C’s interest in PRS        (d)(1) Optional regular monthly or semi-
+to new partner E. These transfers do not re-      monthly interim closings. Under the rules
+sult in a termination of PRS under section        of this section, a partnership is not re-
+708. Pursuant to paragraph (a)(3)(iii) of this    quired to perform an interim closing of
+section, the partners of PRS agree (within        its books except at the time of any var-
+the meaning of paragraph (f) of this section)     iation for which the partnership uses
+to use the interim closing method with re-        the interim closing method (taking
+spect to the variations occurring on March        into account the applicable conven-
+11 and October 21 and agree to use the prora-     tion). However, a partnership may, by
+tion method with respect to the variation oc-     agreement of the partners (within the
+curring on June 12. Pursuant to paragraph         meaning of paragraph (f) of this sec-
+(c)(3) of this section, the partners of PRS       tion) perform regular monthly or semi-
+may agree (within the meaning of paragraph        monthly interim closings of its books,
+(f) of this section) to use any of the calendar   regardless of whether any variation oc-
+day, semi-monthly, or monthly conventions         curs. Regardless of whether the part-
+with respect to the March 11 and October 21       ners agree to perform these regular in-
+variations, but must use the same conven-         terim closings, the partnership must
+tion for both variations. If the partners of      continue to apply the interim closing
+PRS agree to use the calendar day conven-         or proration method to its variations
+tion, the March 11 and October 21 variations      according to the rules of this section.
+will be deemed to occur for purposes of this
+section at the end of the day on March 11,           (2) Example. The following example il-
+2016, and October 21, 2016, respectively. If the  lustrates the principles in this para-
+partners of PRS agree to use the semi-            graph (d).
+monthly convention, the March 11 and Octo-
+ber 21 variations will be deemed to occur for        Example. (i) PRS is a calendar year part-
+                                                  nership with five equal partners A, B, C, D,
+
+           580
+Internal Revenue Service, Treasury               § 1.706–4
+
+and E. PRS has the following two variations      August 31, September, October, and Novem-
+that occur during its 2016 taxable year: on      ber. B, C, D, E, and F will each be allocated
+August 29, A sells its entire interest in PRS    one-fifth of all items in the proration period
+to new partner F; on December 27, PRS com-       from December 1 through December 27. C, D,
+pletely liquidates B’s interest in PRS with a    E, and F will each be allocated one-quarter
+distribution. These variations do not result     of all items in the proration period from De-
+in a termination of PRS under section 708.       cember 28 through December 31.
+
+   (ii) The partners of PRS agree (within the       (e) Extraordinary items—(1) General
+meaning of paragraph (f) of this section) to     principles. Extraordinary items may
+use the interim closing method and the semi-     not be prorated. The partnership must
+monthly convention with respect to the vari-     allocate extraordinary items among
+ation occurring on August 29. Thus, the Au-      the partners in proportion to their in-
+gust variation is deemed to occur for pur-       terests in the partnership item at the
+poses of this section at the end of the day on   time of day on which the extraordinary
+August 15, 2016. The partners of PRS agree       item occurred, regardless of the meth-
+(within the meaning of paragraph (f) of this     od (interim closing or proration meth-
+section) to use the proration method with re-    od) and convention (daily, semi-month-
+spect to the December 27 variation. There-       ly, or monthly) otherwise used by the
+fore, PRS must use the calendar day conven-      partnership. These rules require the al-
+tion with respect to the December variation      location of extraordinary items as an
+pursuant to paragraph (c) of this section.       exception to the proration method,
+Thus, the December variation is deemed to        which would otherwise ratably allocate
+occur for purposes of this section at the end    the extraordinary items across the seg-
+of the day on December 27, 2016.                 ment, and the conventions, which
+                                                 could otherwise inappropriately shift
+   (iii) Pursuant to paragraph (d)(1) of this    extraordinary items between a trans-
+section, the partners of PRS agree (within       feror and transferee. However, publicly
+the meaning of paragraph (f) of this section)    traded partnerships (as defined in sec-
+to perform regular monthly interim closings.     tion 7704(b)) that are treated as part-
+Therefore, PRS will have twelve interim          nerships may, but are not required to,
+closings for its 2016 taxable year, one at the   apply their selected convention in de-
+end of every month and one at the end of the     termining who held publicly traded
+day on August 15. Therefore, PRS will have       units (as described in § 1.7704–1(b) or
+thirteen segments for 2016, one cor-             (c)(1)) at the time of the occurrence of
+responding to each month from January            an extraordinary item. Extraordinary
+through July, one segment from August 1          items continue to be subject to any
+through August 15, one segment from August       special limitation or requirement re-
+16 through August 31, and one corresponding      lating to the timing or amount of in-
+to each month from September through De-         come, gain, loss, deduction, or credit
+cember. PRS must apportion its items             applicable to the entire partnership
+among these segments under the rules of          taxable year (for example, the limita-
+paragraph (a)(3) of this section.                tion for section 179 expenses).
+
+   (iv) PRS will have two proration periods         (2) Definition. Except as provided in
+for 2016, one from December 1 through De-        paragraph (e)(3) of this section, an ex-
+cember 27, and one from December 28              traordinary item is:
+through December 31. Pursuant to the rules
+of paragraph (a)(3) of this section, PRS will       (i) Any item from the disposition or
+prorate the items in its December segment        abandonment (other than in the ordi-
+among these two proration periods. There-        nary course of business) of a capital
+fore, PRS will apportion 27/31 of all items in   asset as defined in section 1221 (deter-
+its December segment to the proration pe-        mined without the application of any
+riod from December 1 through December 27,        other rules of law);
+and 4/31 of all items in its December segment
+to the proration period from December 28            (ii) Any item from the disposition or
+through December 31.                             abandonment (other than in the ordi-
+                                                 nary course of business) of property
+   (v) Pursuant to the rules of paragraph        used in a trade or business as defined in
+(a)(3)(x) of this section, PRS determines the    section 1231(b) (determined without the
+partners’ distributive shares of partnership     application of any holding period re-
+items under section 702(a) by taking into ac-    quirement);
+count the partners’ interests in such items
+during each of the thirteen segments and            (iii) Any item from the disposition or
+two proration periods. Thus, A, B, C, D, and     abandonment of an asset described in
+E will each be allocated one-fifth of all items
+in the following segments: January, Feb-
+ruary, March, April, May, June, July, and
+August 1 through August 15. B, C, D, E, and
+F will each be allocated one-fifth of all items
+in the following segments: August 16 through
+
+                                    581
+§ 1.706–4                                      26 CFR Ch. I (4–1–24 Edition)
+
+section 1221(a)(1), (a)(3), (a)(4), or (a)(5)  partnership’s taxable year the total of
+if substantially all the assets in the         all items in the particular class of ex-
+same category from the same trade or           traordinary items (as enumerated in
+business are disposed of or abandoned          paragraphs (e)(2)(i) through (xi) of this
+in one transaction (or series of related       section, for example, all tort or similar
+transactions);                                 liabilities, but in no event counting an
+                                               extraordinary item more than once) is
+   (iv) Any item from assets disposed of       less than five percent of the partner-
+in an applicable asset acquisition under       ship’s gross income, including tax-ex-
+section 1060(c);                               empt income described in section
+                                               705(a)(1)(B), in the case of income or
+   (v) Any item resulting from any             gain items, or gross expenses and
+change in accounting method initiated          losses, including section 705(a)(2)(B) ex-
+by the filing of the appropriate form          penditures, in the case of losses and ex-
+after a variation occurs;                      pense items; and the total amount of
+                                               the extraordinary items from all class-
+   (vi) Any item from the discharge or         es of extraordinary items amounting to
+retirement of indebtedness (except             less than five percent of the partner-
+items subject to section 108(e)(8) or          ship’s gross income, including tax-ex-
+108(i), which are subject to special allo-     empt income described in section
+cation rules provided in section               705(a)(1)(B), in the case of income or
+108(e)(8) and 108(i));                         gain items, or gross expenses and
+                                               losses, including section 705(a)(2)(B) ex-
+   (vii) Any item from the settlement of       penditures, in the case of losses and ex-
+a tort or similar third-party liability        pense items, does not exceed $10 mil-
+or payment of a judgment;                      lion in the taxable year, determined by
+                                               treating all such extraordinary items
+   (viii) Any credit, to the extent it         as positive amounts.
+arises from activities or items that are
+not ratably allocated (for example, the           (4) Examples. The following examples
+rehabilitation credit under section 47,        illustrate the provisions of this para-
+which is based on placement in serv-           graph (e).
+ice);
+                                                  Example 1. PRS, a calendar year partner-
+   (ix) For all partnerships, any addi-        ship, uses the proration method and calendar
+tional item if, the partners agree (with-      day convention to account for varying inter-
+in the meaning of paragraph (f) of this        ests of the partners. At 3:15 p.m. on Decem-
+section) to consistently treat such            ber 7, 2015, PRS recognizes an extraordinary
+item as an extraordinary item for that         item within the meaning of paragraph (e)(2)
+taxable year; however, this rule does          of this section. On December 12, 2016, A, a
+not apply if treating that additional          partner in PRS, disposes of its entire inter-
+item as an extraordinary item would            est in PRS. PRS does not experience a termi-
+result in a substantial distortion of in-      nation under section 708 during 2016. PRS has
+come in any partner’s return; any addi-        no other extraordinary items for the taxable
+tional extraordinary items continue to         year, the small item exception of paragraph
+be subject to any special limitation or        (e)(3) of this section does not apply, the ex-
+requirement relating to the timing or          ceptions in paragraph (b) of this section do
+amount of income, gain, loss, deduc-           not apply, and PRS is not a publicly traded
+tion, or credit applicable to the entire       partnership. Pursuant to paragraph (e)(1) of
+partnership taxable year (for example,         this section, the item of income, gain, loss,
+the limitation for section 179 expenses);      deduction, or credit attributable to the ex-
+                                               traordinary item will be allocated in accord-
+   (x) Any item which, in the opinion of       ance with the partners’ interests in the ex-
+the Commissioner, would, if ratably al-        traordinary item at 3:15 p.m. on December 7,
+located, result in a substantial distor-       2016. The remaining partnership items of
+tion of income in any return in which          PRS that are subject to this section must be
+the item is included;                          prorated across the partnership’s taxable
+                                               year in accordance with paragraph (a)(3) of
+   (xi) Any item identified as an addi-        this section.
+tional class of extraordinary item in
+guidance published in the Internal Rev-           Example 2. Assume the same facts as in Ex-
+enue Bulletin.                                 ample 1, except that PRS uses the interim
+                                               closing method and monthly convention to
+   (3) Small item exception. A partnership     account for varying interests of the partners.
+may treat an item described in para-
+graph (e)(2) of this section as other
+than an extraordinary item for pur-
+poses of this paragraph (e) if, for the
+
+           582
+Internal Revenue Service, Treasury                 § 1.706–4
+
+Pursuant to paragraph (c)(1)(iii) of this sec-     section, and PRS also recognizes $12 million
+tion, the December 12 variation is deemed to       of gross income from a tort settlement as de-
+have occurred for purposes of this section at      scribed in paragraph (e)(2)(vii) of this sec-
+the end of the day on November 30, 2016.           tion. PRS’s gross income (including the
+Thus, A will not generally be allocated any        gross income from the extraordinary items)
+items of PRS attributable to the segment be-       for the taxable year is $200 million. The gain
+tween December 1, 2016, and December 31,           from all items described in paragraph
+2016; however, pursuant to paragraph (e)(1) of     (e)(2)(ii) of this section is less than five per-
+this section, PRS must allocate the item of        cent of PRS’s gross income ($8 million gross
+income, gain, loss, deduction, or credit at-       income from the asset sale divided by $200
+tributable to the extraordinary item in ac-        million total gross income, or four percent)
+cordance with the partners’ interests in the       and all of the extraordinary items of PRS
+extraordinary item at the time of day on           from classes that are less than five percent
+which the extraordinary item occurred, re-         of PRS’s gross income ($8 million), in the ag-
+gardless of the convention used by PRS.            gregate, do not exceed $10 million for the
+Thus, because A was a partner in PRS at 3:15       taxable year. Thus, the $8 million gain recog-
+p.m. on December 7, 2016 (ignoring applica-        nized on the asset sale is considered a small
+tion of PRS’s convention), A must be allo-         item under paragraph (e)(3) of this section
+cated a share of the extraordinary item.           and is therefore excepted from the rules of
+                                                   paragraph (e)(1) of this section. Because the
+   Example 3. Assume the same facts as in Ex-      gross income attributable to the tort settle-
+ample 2, except that PRS is a publicly traded      ment exceeds five percent of PRS’s gross in-
+partnership (within the meaning of section         come (six percent), the tort settlement gross
+7704(b)) and A held a publicly traded unit (as     income is not considered a small item under
+described in § 1.7704–1(b) or 1.7704–1(c)(1)) in   paragraph (e)(3) of this section. Therefore,
+PRS. Under PRS’s monthly convention, the           the $12 million gross income attributable to
+December 12 variation is deemed to have oc-        the tort settlement must be allocated ac-
+curred for purposes of this section at the end     cording to the rules of paragraph (e)(1) of
+of the day on November 30, 2016. Pursuant to       this section in accordance with PRS’s part-
+paragraph (e)(1) of this section, a publicly       ners’ interests in the item at the time of the
+traded partnership (as defined in section          day that the tort settlement income arose.
+7704(b)) may choose to respect its conven-
+tions in determining who held its publicly            Example 6. Assume the same facts as Exam-
+traded units (as described in § 1.7704–1(b) or     ple 5, except that during the year, PRS also
+§ 1.7704–1(c)(1)) at the time of the occurrence    recognizes two additional extraordinary
+of an extraordinary item. Therefore, PRS           items: $2 million of gross income from the
+may choose to treat A as not having been a         sale of a capital asset described in paragraph
+partner in PRS for purposes of this para-          (e)(2)(i) of this section, and $1 million of
+graph (e) at the time the extraordinary item       gross income from discharge of indebtedness
+arose, and thus PRS may choose not to allo-        described in paragraph (e)(2)(vi) of this sec-
+cate A any share of the extraordinary item.        tion. Although the gain from items described
+                                                   in each of paragraphs (e)(2)(i), (e)(2)(ii), and
+   Example 4. A and B each own a 15 percent        (e)(2)(vi) of this section is each less than five
+interest in PRS, a partnership that is not a       percent of PRS’s gross income, the extraor-
+publicly traded partnership and for which          dinary items of PRS from classes that are
+capital is a material income-producing fac-        less than five percent of PRS’s gross income
+tor. At 9:00 a.m. on April 25, 2016, A sells its   ($11 million), in the aggregate, exceeds $10
+entire interest in PRS to new partner D. At        million for the taxable year. Thus, none of
+3:00 p.m. on April 25, 2016, PRS incurs an ex-     the items are considered small items under
+traordinary item (within the meaning of            paragraph (e)(3) of this section. Therefore,
+paragraph (e)(2) of this section). At 5:00 p.m.    the items attributable to the sale of the cap-
+on April 25, 2016, B sells its entire interest in  ital asset, the sale of the trade or business
+PRS to new partner E. Under paragraph              asset, the discharge of indebtedness income,
+(e)(1) of this section, PRS must allocate the      and the tort settlement must each be allo-
+extraordinary item in accordance with the          cated according to the rules of paragraph
+partners’ interests at 3:00 p.m. on April 25,      (e)(1) of this section in accordance with
+2016. Accordingly, a portion of the extraor-       PRS’s partners’ interests in the items at the
+dinary item will be allocated to each of B         time of the day that the items arose.
+and D, but no portion will be allocated to A
+or E.                                                 (f) Agreement of the partners. For pur-
+                                                   poses of paragraphs (a)(3)(iii) (relating
+   Example 5. PRS, a calendar year partner-        to selection of the proration method),
+ship that is not a publicly traded partner-        (c)(3) (relating to selection of the semi-
+ship, has a variation in a partner’s interest      monthly or monthly convention), (d)
+during 2016 and the exceptions in paragraph        (relating to performance of regular
+(b) of this section do not apply. During 2016
+PRS has two extraordinary items: PRS rec-
+ognizes $8 million of gross income on the sale
+outside the ordinary course of business of an
+asset described in paragraph (e)(2)(ii) of this
+
+                                    583
+§ 1.706–5                                     26 CFR Ch. I (4–1–24 Edition)
+
+monthly or semi-monthly interim clos-         years that begin on or after August 3,
+ings), and (e)(2)(ix) (relating to selec-     2015.
+tion of additional extraordinary items)
+of this section, the term agreement of        [T.D. 9728, 80 FR 45883, Aug. 3, 2015]
+the partners means either an agree-
+ment of all the partners to select the        § 1.707–0 Table of contents.
+method, convention, or extraordinary
+item in a dated, written statement               This section lists the captions that
+maintained with the partnership’s             appear in §§ 1.707–1 through 1.707–9.
+books and records, including, for exam-
+ple, a selection that is included in the        § 1.707–1 Transactions Between Partner and
+partnership agreement, or a selection                                    Partnership
+of the method, convention, or extraor-
+dinary item made by a person author-             (a) Partner not acting in capacity as part-
+ized to make that selection, including        ner.
+under a grant of general authority pro-
+vided for by either state law or in the          (b) Certain sales or exchanges of property
+partnership agreement, if that person’s       with respect to controlled partnerships.
+selection is in a dated, written state-
+ment maintained with the partner-                (1) Losses disallowed.
+ship’s books and records. In either              (2) Gains treated as ordinary income.
+case, the dated written agreement                (3) Ownership of a capital or profits inter-
+must be maintained with the partner-          est.
+ship’s books and records by the due              (c) Guaranteed payments.
+date, including extension, of the part-
+nership’s tax return.                             § 1.707–2 Disguised Payments for Services.
+                                                                          [Reserved]
+   (g) Effective/applicability date. Except
+with respect to paragraph (c)(3) of this            § 1.707–3 Disguised Sales of Property to
+section, this section applies for part-                       Partnership; General Rule.
+nership taxable years that begin on or
+after August 3, 2015. The rules of para-         (a) Treatment of transfers as a sale.
+graph (c)(3) of this section apply for           (1) In general.
+taxable years of partnerships other              (2) Definition and timing of sale.
+than existing publicly traded partner-           (3) Application of disguised sale rules.
+ships that begin on or after August 3,           (4) Deemed terminations under section 708.
+2015. For purposes of the immediately            (b) Transfers treated as a sale.
+preceding sentence, an existing pub-             (1) In general.
+licly traded partnership is a partner-           (2) Facts and circumstances.
+ship described in section 7704(b) that           (c) Transfers made within two years pre-
+was formed prior to April 14, 2009. For       sumed to be a sale.
+purposes of this effective date provi-           (1) In general.
+sion, the termination of a publicly              (2) Disclosure of transfers made within two
+traded partnership under section              years.
+708(b)(1)(B) due to the sale or exchange         (d) Transfers made more than two years
+of 50 percent or more of the total inter-     apart presumed not to be a sale.
+ests in partnership capital and profits          (e) Scope.
+is disregarded in determining whether            (f) Examples.
+the publicly traded partnership is an
+existing publicly traded partnership.         § 1.707–4 Disguised Sales of Property to Part-
+                                                 nership; Special Rules Applicable to Guaran-
+[T.D. 9728, 80 FR 45878, Aug. 3, 2015; 80 FR     teed Payments, Preferred Returns, Operating
+68243, 68244, Nov. 4, 2015]                      Cash Flow Distributions, and Reimbursements
+                                                 of Preformation Expenditures
+§ 1.706–5 Taxable year determination.
+                                                 (a) Guaranteed payments and preferred re-
+   (a) In general. For purposes of § 1.706–   turns.
+4, the taxable year of a partnership
+shall be determined without regard to            (1) Guaranteed payment not treated as
+section 706(c)(2)(A) and its regulations.     part of a sale.
+
+   (b) Effective/applicability date. This        (i) In general.
+section applies for partnership taxable          (ii) Reasonable guaranteed payments.
+                                                 (iii) Unreasonable guaranteed payments.
+                                                 (2) Presumption regarding reasonable pre-
+                                              ferred returns.
+                                                 (3) Definition of reasonable preferred re-
+                                              turns and guaranteed payments.
+                                                 (i) In general.
+                                                 (ii) Reasonable amount.
+                                                 (4) Examples.
+                                                 (b) Presumption regarding operating cash
+                                              flow distributions.
+                                                 (1) In general.
+
+           584
+

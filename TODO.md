@@ -967,6 +967,13 @@ Global acceptance rules (apply to every task):
   partners' box 14 code A. Guard fed.pship.guard.other_items 1.2.0 no longer names it. Still open: special
   allocations and section 704(c), section 706(d), the other Schedule K lines, the S corporation elections and the
   built-in gains tax pass-through.
+  Part 6 done 2026-12-28: section 706(d) under the proration method (Treas. Reg. 1.706-4, stored
+  cfr-26-1.706-4-2024): a partner's "holdings" in irontax simulate, with the case's "varying_interests": {"method":
+  "proration", "extraordinary_items": false} (the partners' agreement; without it the interim closing method
+  applies), share every item by day with the calendar day convention (fed.pship.income 1.2.0). The interim closing
+  method and extraordinary items are refused by name; guard fed.pship.guard.other_items 1.3.0 says so. Still open:
+  special allocations and section 704(c), the interim closing method, the other Schedule K lines, the S corporation
+  elections and the built-in gains tax pass-through.
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -1507,6 +1514,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (section 706(d) proration method, 13.19 part 6):** a partner's interest that varies, shared by day.
+  Gate: 1,764 tests pass; bench 489/489 (99 source-proven, 390 hand-worked); 188 rules, 994 authorities, 558 snapshots.
 - **2026-12-28 (worksheet line 1b rentals, 13.19 part 5):** rental real estate with services in self-employment earnings.
   Gate: 1,760 tests pass; bench 488/488 (99 source-proven, 389 hand-worked); 188 rules, 993 authorities, 557 snapshots.
 - **2026-12-28 (owners that are not individuals, 13.19 part 4):** K-1 only, no box 14 code A.
