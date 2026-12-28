@@ -1,0 +1,1847 @@
+Instructions for Form 943-X
+
+(Rev. February 2026)
+
+Adjusted Employer’s Annual Federal Tax Return for Agricultural Employees or Claim
+for Refund
+
+Section references are to the Internal Revenue Code             Aggregate return filers must identify themselves.
+unless otherwise noted.                                         Aggregate return filers must use the new Aggregate
+                                                                Return Filers Only section on Form 943-X to identify
+Future Developments                                             whether they’re filing an aggregate return as a section
+                                                                3504 agent, certified professional employer organization
+For the latest information about developments related to        (CPEO), or other third party. For more information about
+Form 943-X and its instructions, such as legislation            these types of aggregate return filers, see Certification
+enacted after they were published, go to IRS.gov/               program for professional employer organizations (PEOs)
+Form943X.                                                       and You may need to attach Schedule R (Form 943) to
+                                                                your Form 943-X, later. For more information about
+Tip: Before you proceed with these instructions and             completing this new section on Form 943-X, see
+completing Form 943-X, you’ll need a copy of the                Aggregate Return Filers Only, later.
+Instructions for Form 943 because these instructions don’t
+repeat all of the information included in the Instructions for  Limitation on COVID-19 related employee retention
+Form 943. For example, these instructions don’t discuss         credit corrections and extension of assessment peri-
+who is eligible to claim the credit for qualified sick and      od. P.L. 119-21 prevents the allowance of the employee
+family leave wages or the COBRA premium assistance              retention credit or refund for the third and fourth quarters
+credit. The current Instructions for Form 943 are available     of 2021, unless the claim was filed on or before January
+at IRS.gov/Form943. If you need a prior revision of the         31, 2024. P.L. 119-21 also extends the period of
+Instructions for Form 943, select the link for “All revisions   assessment for the third and fourth quarters of 2021 to 6
+for Form 943” under “Other items you may find useful.”          years after the credit was claimed or from when the
+                                                                original return was filed, whichever is later. Therefore,
+What’s New                                                      records related to qualified wages for the COVID-19
+                                                                related employee retention credit paid after June 30,
+Federal income tax withholding on qualified overtime            2021, and before January 1, 2022, should be kept for at
+compensation. For tax years beginning after 2024 and            least 7 years.
+ending before 2029, P.L. 119-21, commonly known as the
+One Big Beautiful Bill Act, allows individuals (employees       Reminders
+and other workers not treated as employees) to deduct up
+to $12,500 ($25,000 if married filing jointly) of qualified     Caution: If a line on Form 943-X doesn’t apply to you,
+overtime compensation on their income tax returns.              leave it blank. If you’re correcting a year before 2021, you
+Employers must use an employee’s updated Form W-4,              must leave blank lines 15b, 15c, 15d, 24b, 24c, 31, 32, 33,
+Employee’s Withholding Certificate, if one is submitted by      34, 35, and 36.
+the employee, and the federal income tax withholding
+procedures in Pub. 15-T, Federal Income Tax Withholding         References applicable to other forms. Unless
+Methods, to allow the employee to account for their             otherwise noted, references throughout these instructions
+expected deduction and receive more money in each               to Form W-2 include Forms W-2AS, W-2CM, W-2GU,
+paycheck instead of waiting until filing their income tax       W-2VI, and 499R-2/W-2PR; references to Form W-2c
+return to receive the full benefit of this deduction.           include Form 499R-2c/W-2cPR; references to Form W-3
+However, if you didn’t account for this deduction               include Form W-3SS and Form W-3 (PR); and references
+accurately when withholding federal income tax from your        to Form W-3c include Form W-3C (PR).
+employees, you can’t file a Form 943-X to correct federal
+income tax withholding for prior years for                      Forms in Spanish. Many forms and instructions
+nonadministrative errors. In other words, you can’t correct     discussed in these instructions have Spanish-language
+federal income tax actually withheld from an employee in        versions available for employers and employees. Some
+a prior year if you discover that you didn’t withhold the       examples include Form 941 (sp), Form 943(sp), Form
+right amount. For example, you can’t correct federal            SS-4 (sp), Form W-4 (sp), and Form W-9 (sp). Although
+income tax withheld in a prior year because you used the        these instructions don’t reference Spanish-language
+wrong income tax withholding table, or you didn’t treat a       forms and instructions in each instance that one is
+payment correctly as taxable or nontaxable. Overtime            available, you can see Pub. 15 (sp) or go to IRS.gov/
+compensation is still generally subject to both the             SpanishForms to determine if a Spanish-language version
+employer share and employee share of social security tax        is available.
+and Medicare tax. For more information about qualified
+overtime compensation and the federal income tax                Electronic filing of Form 943-X. You can file Form
+withholding procedures, see Pub. 15, Employer’s Tax             943-X electronically using Modernized e-File (MeF). For
+Guide, and Pub. 15-T.                                           more information on electronic filing, go to IRS.gov/
+                                                                EmploymentEfile.
+
+Feb 5, 2026  Instructions for Form 943-X (Rev. 2-2026) Catalog Number 20333Q
+             Department of the Treasury Internal Revenue Service www.irs.gov
+Period of limitations to make certain corrections ex-             The COVID-19 related credit for qualified sick and
+pired; Form 943-X, lines 15a, 21, 22, 24a, 28, 29, 30,            family leave wages is limited to leave taken after
+37, and 38 are reserved for future use. Lines 15a, 21,            March 31, 2020, and before October 1, 2021, and can
+22, 24a, 28, 29, 30, 37, and 38 are reserved for future use       no longer be claimed on Form 943. Generally, the
+because the period of limitations for correcting these lines      credit for qualified sick and family leave wages, as
+has generally expired for most employers. Generally, you          enacted under the Families First Coronavirus Response
+may correct overreported taxes on a previously filed Form         Act (FFCRA) and amended and extended by the
+943 if you file Form 943-X within 3 years of the date Form        COVID-related Tax Relief Act of 2020, for leave taken after
+943 was filed or 2 years from the date you paid the tax           March 31, 2020, and before April 1, 2021, and the credit
+reported on Form 943, whichever is later. You may correct         for qualified sick and family leave wages under sections
+underreported taxes on a previously filed Form 943 if you         3131, 3132, and 3133 of the Internal Revenue Code, as
+file Form 943-X within 3 years of the date the Form 943           enacted under the American Rescue Plan Act of 2021 (the
+was filed. We call each of these time frames a period of          ARP), for leave taken after March 31, 2021, and before
+limitations. For purposes of the period of limitations, Form      October 1, 2021, have expired. However, employers that
+943 for a calendar year is considered filed on April 15 of        pay qualified sick and family leave wages in a later year for
+the succeeding year if filed before that date. For an             leave taken after March 31, 2020, and before October 1,
+example of the period of limitations, see Is There a              2021, are eligible to claim a credit for qualified sick and
+Deadline for Filing Form 943-X, later. Before using any line      family leave wages paid in that year. Effective for tax
+on Form 943-X, you must consider if the period of                 periods beginning after 2023, the lines used to claim the
+limitations, as described above, is still open for the year       credit for qualified sick and family leave wages were
+that you’re correcting.                                           removed from Form 943 because it would be extremely
+                                                                  rare for an employer to pay wages after 2023 for qualified
+   Lines 21 and 22 were previously used to correct the            sick and family leave taken after March 31, 2020, and
+deferred amount of the employer and employee share of             before October 1, 2021. Instead, if you’re eligible to claim
+social security tax for 2020. The period of limitations for       the credit for qualified sick and family leave wages
+making corrections to the deferred amount of the                  because you paid the wages after 2023 for an earlier
+employer or employee share of social security tax                 applicable leave period, file Form 943-X to claim the credit
+generally expired for most employers on April 15, 2024.           for qualified sick and family leave wages paid for the year
+These instructions no longer discuss these deferrals. If          that you paid the wages after you file Form 943. Filing a
+you think that the period of limitations is still open for        Form 943-X before filing a Form 943 for the year may
+correcting your 2020 Form 943, you can still file the             result in errors or delays in processing your Form 943-X.
+February 2024 revision of Form 943-X to use lines 21 and
+22.                                                                  You will also continue to use Form 943-X to make
+                                                                  corrections to the credit for qualified sick and family leave
+   Lines 15a, 24a, 28, 29, 37, and 38 were used only              wages for earlier years if the period of limitations is still
+when correcting qualified wages paid for the employee             open. Corrections to amounts reported on Form 943, lines
+retention credit and qualified health plan expenses               2a, 2b, 12b, 14d, 18, and 19, for the credit for qualified
+allocable to those wages on a Form 943 filed for 2020 and         sick and family leave wages for leave taken after March
+2021. The period of limitations for making corrections to         31, 2020, and before April 1, 2021, are reported on Form
+qualified wages paid in 2020 for the employee retention           943-X, lines 7, 8, 14, 23, 26, and 27, respectively.
+credit and qualified health plan expenses allocable to            Corrections to amounts reported on Form 943, lines 12d,
+those wages generally expired for most employers on               14f, 22, 23, 24, 25, 26, and 27, for the credit for qualified
+April 15, 2024. The period of limitations for making              sick and family leave wages for leave taken after March
+corrections to qualified wages paid in 2021 for the               31, 2021, and before October 1, 2021, are reported on
+employee retention credit and qualified health plan               Form 943-X, lines 15b, 24b, 31, 32, 33, 34, 35, and 36,
+expenses allocable to those wages generally expired for           respectively.
+most employers on April 15, 2025. Lines 37 and 38 were
+used only if your business was a recovery startup                 Credit for COBRA premium assistance payments is
+business in the third or fourth quarter of 2021. These            limited to periods of coverage beginning on or after
+instructions no longer discuss these lines. If you think that     April 1, 2021, through periods of coverage beginning
+the period of limitations is still open for correcting your       on or before September 30, 2021. Section 9501 of the
+2020 or 2021 Form 943, you can still file the February            ARP provides for COBRA premium assistance in the form
+2024 revision of Form 943-X to use lines 15a, 24a, 28, 29,        of a full reduction in the premium otherwise payable by
+37, and 38.                                                       certain individuals and their families who elect COBRA
+                                                                  continuation coverage due to a loss of coverage as the
+   Line 30 was used only when correcting qualified wages          result of a reduction in hours or an involuntary termination
+paid in 2020 for the work opportunity tax credit against          of employment (assistance eligible individuals). This
+payroll tax liability for qualified tax-exempt organizations      COBRA premium assistance was available for periods of
+that hire eligible unemployed veterans (Form 5884-C).             coverage beginning on or after April 1, 2021, through
+The period of limitations for making corrections to line 30       periods of coverage beginning on or before September
+generally expired for most employers on April 15, 2024.           30, 2021. A premium payee was entitled to the COBRA
+These instructions no longer discuss this line. If you think      premium assistance credit at the time an eligible individual
+that the period of limitations is still open for correcting your  elects coverage. Therefore, other than in rare
+2020 Form 943, you can still file the February 2024               circumstances, due to the COBRA notice and election
+revision of Form 943-X to use line 30.
+
+2                                                                 Instructions for Form 943-X (Rev. 2-2026)
+period requirements (generally, employers have 60 days           For quarters beginning before 2023, the payroll tax
+to provide notice and an assistance eligible individual has   credit can be used only against the employer share of
+60 days to elect coverage), January 2022 was generally        social security tax for the quarter and any remaining credit
+the end of the period in which an assistance eligible         is carried forward to the next quarter. Starting in the first
+individual would have elected coverage. Under some rare       quarter of 2023, the payroll tax credit is first used to
+circumstances, it may be possible for a premium payee to      reduce the employer share of social security tax up to
+become entitled to the COBRA premium assistance credit        $250,000 per quarter and any remaining credit reduces
+after January 2022. In these rare instances, the credit is    the employer share of Medicare tax for the quarter. Any
+still claimed on Form 943 filed for 2022 and an               remaining credit, after reducing the employer share of
+adjustment, if needed, can be made on Form 943-X for          social security tax and the employer share of Medicare
+2022. Employers eligible to claim the COBRA premium           tax, is then carried forward to the next quarter. Form 8974
+assistance credit after 2022 must file Form 943-X to claim    is used to determine the amount of the credit that can be
+the credit.                                                   used in the current quarter. Corrections to this credit are
+                                                              made on Form 943-X, line 13. If you make a correction to
+   For more information on COBRA premium assistance           Form 943-X, line 13, you must attach a corrected Form
+payments and the credit, see Notice 2021-31, 2021-23          8974. For more information, see the Instructions for Form
+I.R.B. 1173, available at IRS.gov/irb/                        8974 and go to IRS.gov/ResearchPayrollTC.
+2021-23_IRB#NOT-2021-31; and Notice 2021-46,
+2021-33 I.R.B. 303, available at IRS.gov/irb/                 Employee consents to support a claim for refund.
+2021-33_IRB#NOT-2021-46.                                      Rev. Proc. 2017-28, 2017-14 I.R.B. 1061, available at
+                                                              IRS.gov/irb/2017-14_IRB#RP-2017-28, provides
+   Corrections to amounts reported on Form 943, lines         guidance to employers on the requirements for employee
+12e, 12f, and 14g, for the COBRA premium assistance           consents used by an employer to support a claim for
+credit are reported on Form 943-X, lines 15c, 15d, and        refund of overcollected social security tax and Medicare
+24c, respectively.                                            tax. The revenue procedure clarifies the basic
+                                                              requirements for both a request for employee consent and
+Caution: If you claimed the credit for qualified sick and     for the employee consent, and permits a consent to be
+family leave wages for leave taken after March 31, 2020,      requested, furnished, and retained in an electronic format
+and before April 1, 2021, and you make any corrections on     as an alternative to a paper format. The revenue
+Form 943-X to amounts used to figure this credit, you’ll      procedure also contains guidance concerning when an
+need to refigure the amount of this credit using Worksheet    employer may claim a refund of only the employer share of
+1. You’ll also use this worksheet to figure this credit if    overcollected social security tax and Medicare tax. The
+you’re claiming it for the first time on Form 943-X. If you   revenue procedure requires that any request for consent
+claimed the credit for qualified sick and family leave        include an Additional Medicare Tax notice indicating that
+wages for leave taken after March 31, 2021, and before        any claim on the employees’ behalf won’t include a claim
+October 1, 2021, and you make any corrections on Form         for overpaid Additional Medicare Tax.
+943-X to amounts used to figure this credit, you’ll need to
+refigure the amount of this credit using Worksheet 2. You’ll  Correcting federal income tax withheld. Generally,
+also use this worksheet to figure this credit if you’re       you may only correct administrative errors to federal
+claiming it for the first time on Form 943-X. If you claimed  income tax withholding (that is, errors in which the amount
+the COBRA premium assistance credit and you make any          reported on Form 943, line 8, isn’t the amount you actually
+corrections on Form 943-X to amounts used to figure this      withheld from an employee’s wages) and errors for which
+credit, you’ll need to refigure the amount of this credit     section 3509 rates apply. See section 13 of Pub. 15 for
+using Worksheet 3. You’ll also use this worksheet to figure   more information about corrections during the calendar
+this credit if you’re claiming it for the first time on Form  year and about administrative errors. See section 2 of
+943-X.                                                        Pub. 15 for more information about section 3509. If section
+                                                              3509 rates apply, see the instructions for lines 16–19,
+Qualified small business payroll tax credit for in-           later.
+creasing research activities. For tax years beginning
+before 2023, a qualified small business may elect to claim    Caution: Only transposition or math errors involving the
+up to $250,000 of its credit for increasing research          inaccurate reporting of the amount actually withheld are
+activities as a payroll tax credit. The Inflation Reduction   administrative errors.
+Act of 2022 (the IRA) increases the election amount to
+$500,000 for tax years beginning after 2022. The payroll         You can’t file a Form 943-X to correct federal income
+tax credit election must be made on or before the due date    tax withholding for prior years for nonadministrative errors.
+of the originally filed income tax return (including          In other words, you can’t correct federal income tax
+extensions). The portion of the credit used against payroll   actually withheld from an employee in a prior year if you
+taxes is allowed in the first calendar quarter beginning      discover that you didn’t withhold the right amount. For
+after the date that the qualified small business filed its    example, you can’t correct federal income tax withheld in
+income tax return. The election and determination of the      a prior year because you used the wrong income tax
+credit amount that will be used against the employer’s        withholding table or you didn’t treat a payment correctly as
+payroll taxes are made on Form 6765, Credit for               taxable or nontaxable. Similarly, if you paid federal income
+Increasing Research Activities. The amount from Form          tax in a prior year on behalf of your employee rather than
+6765 must then be reported on Form 8974, Qualified            deducting it from the employee’s pay (which resulted in
+Small Business Payroll Tax Credit for Increasing Research     additional wages subject to tax), and in a subsequent year
+Activities.
+                                                                                                                                         3
+Instructions for Form 943-X (Rev. 2-2026)
+you determine that you incorrectly calculated the amount       agents approved by the IRS under section 3504. To
+of tax, you can’t correct the federal income tax               request approval to act as an agent for an employer, the
+withholding. However, you must still make any necessary        agent files Form 2678 with the IRS. Aggregate Forms 943
+corrections to the amount of wages you reported on Form        are also filed by CPEOs approved by the IRS under
+943 and Form W-2, Wage and Tax Statement, for a prior          section 7705. CPEOs file Form 8973, Certified
+year by filing Form 943-X and Form W-2c, Corrected             Professional Employer Organization/Customer Reporting
+Wage and Tax Statement, respectively.                          Agreement, to notify the IRS that they started or ended a
+                                                               service contract with a customer.
+Tip: The amount actually withheld is reflected on payroll
+information or on Form W-2, which can be used by the              Other third-party payers that file aggregate Forms 943,
+employee to claim a credit for withholding for individual      such as non-certified PEOs, must complete and file
+income tax return purposes.                                    Schedule R (Form 943) if they have clients that are
+                                                               claiming the qualified small business payroll tax credit for
+Correcting Additional Medicare Tax withholding and             increasing research activities, the credit for qualified sick
+wages subject to Additional Medicare Tax withhold-             and family leave wages, and/or the COBRA premium
+ing. Wages subject to Additional Medicare Tax                  assistance credit. If you’re an other third-party payer that
+withholding are reported on Form 943, line 6. Certain          didn’t file Schedule R (Form 943) with Form 943 because
+errors discovered on a previously filed Form 943 are           you didn’t meet these requirements, but are now filing
+corrected on Form 943-X, line 10. However, you can’t file      Form 943-X to report these credits, then you must now file
+a Form 943-X to correct the wrong amount of Additional         Schedule R (Form 943) and attach it to Form 943-X.
+Medicare Tax actually withheld from an employee in a
+prior year, including any amount you paid on behalf of your       If you’re filing an aggregate Form 943-X, you must
+employee rather than deducting it from the employee’s          identify yourself on Form 943-X. For more information, see
+pay (which resulted in additional wages subject to tax).       Aggregate Return Filers Only, later.
+See the instructions for line 10, later, for more information
+on the types of errors that can be corrected and how the       General Instructions:
+correction is reported on Form 943-X. For more                 Understanding Form 943-X
+information about Additional Medicare Tax withholding,
+see the Instructions for Form 943 or go to IRS.gov/            What Is the Purpose of Form 943-X?
+ADMTfaqs.
+                                                               Use Form 943-X to correct errors on a previously filed
+Certification program for professional employer or-            Form 943. Use Form 943-X to correct:
+ganizations (PEOs). The Stephen Beck Jr., Achieving a
+Better Life Experience (ABLE) Act of 2014 required the         • Wages subject to social security tax;
+IRS to establish a voluntary certification program for         • Wages subject to Medicare tax;
+PEOs. PEOs handle various payroll administration and tax       • Wages subject to Additional Medicare Tax withholding;
+reporting responsibilities for their business clients and are  • Federal income tax withheld from wages;
+typically paid a fee based on payroll costs. To become and     • Qualified small business payroll tax credit for increasing
+remain certified under the certification program, CPEOs
+must meet various requirements described in sections           research activities;
+3511 and 7705 and related published guidance.
+Certification as a CPEO may affect the employment tax          • Amounts reported on Form 943 for the credit for
+liabilities of both the CPEO and its customers. A CPEO is
+generally treated for employment tax purposes as the           qualified sick and family leave wages for leave taken after
+employer of any individual who performs services for a         March 31, 2020, and before April 1, 2021, including
+customer of the CPEO and is covered by a contract              adjustments to Form 943, lines 2a, 2b, 12b, 14d, 18, and
+described in section 7705(e)(2) between the CPEO and           19;
+the customer (CPEO contract), but only for wages and
+other compensation paid to the individual by the CPEO. To      • Amounts reported on Form 943 for the credit for
+become a CPEO, the organization must apply through the
+IRS Online Registration System. For more information or        qualified sick and family leave wages for leave taken after
+to apply to become a CPEO, go to IRS.gov/CPEO.                 March 31, 2021, and before October 1, 2021, including
+                                                               adjustments to Form 943, lines 12d, 14f, 22, 23, 24, 25,
+You may need to attach Schedule R (Form 943) to                26, and 27; and
+your Form 943-X. If you were required to file Schedule R
+(Form 943), Allocation Schedule for Aggregate Form 943         • Amounts reported on Form 943 for the COBRA
+Filers, when you filed Form 943, you must complete
+Schedule R (Form 943) when correcting an aggregate             premium assistance credit for periods of coverage
+Form 943. Schedule R (Form 943) is completed only for          beginning on or after April 1, 2021, through periods of
+those clients and customers who have corrections               coverage beginning on or before September 30, 2021,
+reported on Form 943-X. Schedule R (Form 943) is filed         including adjustments to Form 943, lines 12e, 12f, and
+as an attachment to Form 943-X.                                14g.
+
+   Approved section 3504 agents and CPEOs must                    Use Form 843, Claim for Refund and Request for
+complete and file Schedule R (Form 943) when filing an         Abatement, to request a refund or abatement of assessed
+aggregate Form 943. Aggregate Forms 943 are filed by           interest or penalties. Don’t request a refund or abatement
+                                                               of assessed interest or penalties on Form 943 or 943-X.
+4
+                                                               Tip: We use the terms “correct” and “corrections” on
+                                                               Form 943-X and in these instructions to include
+                                                               interest-free adjustments under sections 6205 and 6413
+                                                               and claims for refund and abatement under sections
+                                                               6402, 6414, and 6404. See Rev. Rul. 2009-39 for
+
+                                                                                         Instructions for Form 943-X (Rev. 2-2026)
+examples of how the interest-free adjustment and claim         you must make any certifications that apply to your
+for refund rules apply in 10 different situations. You can     situation.
+find Rev. Rul. 2009-39, 2009-52 I.R.B. 951, at IRS.gov/irb/
+2009-52_IRB#RR-2009-39.                                        Caution: Don’t use Form 943-X to correct Form CT-1,
+                                                               941, 941-SS, 944, or 945. Instead, use the “X” form that
+   When you discover an error on a previously filed Form       corresponds to those forms (Form CT-1 X, 941-X, 944-X,
+943, you must:                                                 or 945-X).
+
+• Correct that error using Form 943-X;                         Where Can You Get Help?
+• File a separate Form 943-X for each Form 943 that
+                                                               For help filing Form 943-X or for questions about federal
+you’re correcting; and                                         employment taxes and tax corrections, you can:
+
+• Generally, file Form 943-X separately. Don’t file Form       • Go to IRS.gov/EmploymentTaxes and IRS.gov/
+
+943-X with Form 943. However, if you didn’t previously file    CorrectingEmploymentTaxes;
+Form 943 because you mistakenly treated your employees
+as nonemployees, you may have to file Form 943-X with          • See Pub. 15; or
+Form 943. See the instructions for line 40, later.             • Call the IRS Business and Specialty Tax Line toll free at
+
+   If you didn’t file a Form 943 for 1 or more years for       800-829-4933 or 800-829-4059 (TDD/TTY for persons
+which you should have filed Form 943, don’t use Form           who are deaf, hard of hearing, or have a speech
+943-X. Instead, file Form 943 for each of those years.         disability), Monday–Friday from 7:00 a.m. to 7:00 p.m.
+Also, see When Should You File Form 943-X, later.              local time (Alaska and Hawaii follow Pacific time;
+However, if you didn’t file Form(s) 943 because you            employers in Puerto Rico receive service from 8:00 a.m.
+improperly treated workers as independent contractors or       to 8:00 p.m. local time).
+nonemployees and are now reclassifying them as
+employees, see the instructions for line 40, later.               See also How Can You Get Forms, Instructions, and
+                                                               Publications From the IRS, later.
+Tip: Unless otherwise specified in these instructions, an
+underreported employment tax credit should be treated          Tip: For tax years beginning after 2023, Pub. 15 will be
+like an overreported tax amount. An overreported               used by all employers, including agricultural employers.
+employment tax credit should be treated like an                Pub. 51 has been discontinued, but you may still need to
+underreported tax amount. For more information,                reference the Pub. 51 that was applicable for the tax year
+including which process to select on lines 1 and 2, see        that you’re correcting.
+Correcting an employment tax credit, later.
+                                                               When Should You File Form 943-X?
+   Report the correction of underreported and
+overreported tax amounts for the same year on a single         File Form 943-X when you discover an error on a
+Form 943-X, unless you’re requesting a refund or               previously filed Form 943.
+abatement. If you’re requesting a refund or abatement and
+you’re correcting both underreported and overreported tax         However, if your only errors on Form 943 relate to the
+amounts, file one Form 943-X correcting the                    number of employees (Form 943, line 1) or to federal tax
+underreported tax amounts only and a second Form               liabilities reported on your Monthly Summary of Federal
+943-X correcting the overreported tax amounts.                 Tax Liability on Form 943, line 17, or on Form 943-A,
+                                                               Agricultural Employer’s Record of Federal Tax Liability,
+   You’ll use the adjustment process if you underreported      don’t file Form 943-X. For more information about
+employment taxes and are making a payment, or if you           correcting federal tax liabilities reported on your Monthly
+overreported employment taxes and will be applying the         Summary of Federal Tax Liability on Form 943, line 17, or
+credit to Form 943 for the period during which you file        on Form 943-A, see the Form 943-A instructions.
+Form 943-X. However, see the Caution under Is There a
+Deadline for Filing Form 943-X, later, if you’re correcting    Due dates. The due date for filing Form 943-X depends
+overreported tax amounts during the last 90 days of a          on when you discover an error and if you underreported or
+period of limitations. You’ll use the claim process if you     overreported tax. If you underreported tax, see
+overreported employment taxes and are requesting a             Underreported tax, later. For overreported tax amounts,
+refund or abatement of the overreported tax amount.            you may choose to either make an interest-free
+Follow the chart on page 6 of Form 943-X for help in           adjustment or file a claim for refund or abatement. If you’re
+choosing whether to use the adjustment process or the          correcting overreported tax amounts, see Overreported
+claim process. Be sure to give us a detailed explanation       tax—Adjustment process and Overreported tax—Claim
+on line 41 for each correction that you show on Form           process, later.
+943-X.
+                                                                  If any due date falls on a Saturday, Sunday, or legal
+   Continue to report current-year adjustments for             holiday, you may file Form 943-X on the next business day.
+fractions of cents, third-party sick pay, and group-term life  If we receive Form 943-X after the due date, we will treat
+insurance on Form 943, line 10.                                Form 943-X as filed on time if the envelope containing
+                                                               Form 943-X is properly addressed, contains sufficient
+   You have additional requirements to complete when           postage, and is postmarked by the U.S. Postal Service
+filing Form 943-X, such as certifying that you filed (or will  (USPS) on or before the due date, or sent by an
+file) all applicable Forms W-2 and Forms W-2c. For             IRS-designated private delivery service (PDS) on or
+corrections of overreported federal income tax, social         before the due date. If you don’t follow these guidelines,
+security tax, Medicare tax, or Additional Medicare Tax,        we will consider Form 943-X filed when it is actually
+                                                               received. See Pub. 15 for more information on legal
+Instructions for Form 943-X (Rev. 2-2026)
+                                                                                                                                          5
+holidays. For more information about PDSs, see Where           another Form 943-X reporting only corrections to the
+Should You File Form 943-X, later.                             underreported tax amounts. See Is There a Deadline for
+                                                               Filing Form 943-X, later.
+Underreported tax. If you’re correcting underreported
+tax, you must file Form 943-X by the due date of the return    Caution: You may not file a refund claim to correct federal
+for the return period in which you discovered the error        income tax or Additional Medicare Tax actually withheld
+(January 31 of the following year) and pay the amount you      from employees.
+owe by the time you file. Doing so will generally ensure
+that your correction is interest free and not subject to       Is There a Deadline for Filing Form
+failure-to-pay (FTP) or failure-to-deposit (FTD) penalties.    943-X?
+See What About Penalties and Interest, later. For details
+on how to make a payment, see the instructions for             Generally, you may correct overreported taxes on a
+line 25, later.                                                previously filed Form 943 if you file Form 943-X within 3
+                                                               years of the date Form 943 was filed or 2 years from the
+   If Form 943-X is filed late (after the due date of the      date you paid the tax reported on Form 943, whichever is
+return for the return period in which you discovered the       later. You may correct underreported taxes on a previously
+error), you must attach an amended Form 943-A to Form          filed Form 943 if you file Form 943-X within 3 years of the
+943-X. Otherwise, the IRS may assess an “averaged” FTD         date the Form 943 was filed. We call each of these time
+penalty. See “Averaged” FTD penalty in section 11 of Pub.      frames a period of limitations. For purposes of the period
+15 for more information about “averaged” FTD penalties.        of limitations, Form 943 is considered filed on April 15 of
+The total tax reported on Form 943-A, line M, must match       the succeeding calendar year if filed before that date.
+the corrected tax (Form 943, line 13, combined with any
+correction reported on Form 943-X, line 20) for the year,         Example. You filed your 2023 Form 943 on January
+less any previous abatements and interest-free tax             31, 2024, and payments were timely made. The IRS treats
+assessments.                                                   the return as if it were filed on April 15, 2024. On January
+                                                               22, 2027, you discover that you overreported social
+   Example—You owe tax. On February 13, 2026, you              security and Medicare wages on that form by $350. To
+discovered that you underreported $1,000 of social             correct the error, you must file Form 943-X by April 15,
+security and Medicare wages on your 2025 Form 943. File        2027, and use the claim process.
+Form 943-X and pay the amount you owe by February 1,
+2027 (January 31, 2027, is a Sunday), because you              Caution: If you file Form 943-X to correct overreported
+discovered the error in 2026 and February 1, 2027, is the      tax amounts in the last 90 days of a period of limitations,
+due date for that year. If you file Form 943-X before          you must use the claim process. You can’t use the
+February 1, 2027, pay the amount you owe by the time           adjustment process. If you’re also correcting
+you file.                                                      underreported tax amounts, you must file another Form
+                                                               943-X to correct the underreported tax amounts using the
+Caution: Form 943-X can’t be used to correct                   adjustment process and pay any tax due.
+underreported amounts of Additional Medicare Tax unless
+the amounts were withheld from employee wages.                 Where Should You File Form 943-X?
+
+Overreported tax—Adjustment process. If you                    Send your completed Form 943-X to the address shown
+overreported tax and choose to apply the credit to Form        next.
+943, file an adjusted return on Form 943-X soon after you
+discover the error but more than 90 days before the period                    IF you’re in...            THEN use this address...
+of limitations on the credit or refund for Form 943 expires.
+See Is There a Deadline for Filing Form 943-X, later.          Connecticut, Delaware, District of     Department of the Treasury
+                                                               Columbia, Florida, Georgia, Illinois,  Internal Revenue Service
+Caution: Form 943-X can’t be used to correct                   Indiana, Kentucky, Maine, Maryland,    Cincinnati, OH 45999-0008
+overreported amounts of Additional Medicare Tax unless         Massachusetts, Michigan, New
+the amounts weren’t withheld from employee wages.              Hampshire, New Jersey, New York,       Department of the Treasury
+                                                               North Carolina, Ohio, Pennsylvania,    Internal Revenue Service
+   Example—You want your credit applied to Form                Rhode Island, South Carolina,          Ogden, UT 84201-0008
+943. You filed your 2025 Form 943 on February 2, 2026,         Tennessee, Vermont, Virginia, West
+and payments were timely made. On May 4, 2026, you             Virginia, Wisconsin
+discover that you overreported tax on your 2025 Form
+943. You file Form 943-X on June 5, 2026, and check the        Alabama, Alaska, Arizona,
+box on line 1 to indicate you want to use the adjustment       Arkansas, California, Colorado,
+process. The IRS treats your credit as a tax deposit made      Hawaii, Idaho, Iowa, Kansas,
+on January 1, 2026. When you file your 2026 Form 943,          Louisiana, Minnesota, Mississippi,
+include the amount from Form 943-X, line 25, on the “Total     Missouri, Montana, Nebraska,
+deposits” line of your 2026 Form 943.                          Nevada, New Mexico, North Dakota,
+                                                               Oklahoma, Oregon, South Dakota,
+Overreported tax—Claim process. If you overreported            Texas, Utah, Washington, Wyoming
+tax on Form 943, you may choose to file a claim for refund
+or abatement on Form 943-X any time before the period of
+limitations on the credit or refund expires. If you also need
+to correct any underreported tax amounts, you must file
+
+6                                                              Instructions for Form 943-X (Rev. 2-2026)
+               IF you’re in...            THEN use this address...  clients or customers (employers) onto a single Form
+                                                                    943-X.
+No legal residence or principal place  Internal Revenue Service
+of business in any state               P.O. Box 409101              Section 3504 Agent. Check this box if you’re a section
+                                       Ogden, UT 84409              3504 agent filing an aggregate Form 943-X. You must
+Special filing address for exempt                                   attach Schedule R (Form 943) to your aggregate Form
+organizations; federal, state, and     Department of the Treasury   943-X. For more information about section 3504 agents,
+local governmental entities; and       Internal Revenue Service     see You may need to attach Schedule R (Form 943) to
+Indian tribal governmental entities,   Ogden, UT 84201-0008         your Form 943-X, earlier, and section 16 of Pub. 15.
+regardless of location
+                                                                    Certified Professional Employer Organization
+   PDSs can’t deliver to P.O. boxes. You must use the               (CPEO). Check this box if you’re a CPEO filing an
+USPS to mail an item to a P.O. box address. Go to                   aggregate Form 943-X on behalf of your customers. You
+IRS.gov/PDS for the current list of PDSs. If you file Form          must attach Schedule R (Form 943) to your aggregate
+943-X using a PDS, send it to the following address.                Form 943-X. For more information about CPEOs, see
+                                                                    Certification program for professional employer
+     Ogden—Internal Revenue Submission Processing                   organizations (PEOs), earlier, and section 16 of Pub.15.
+     Center
+     1973 Rulon White Blvd.                                         Other Third Party. If you’re filing an aggregate Form
+     Ogden, UT 84201                                                943-X but you’re not a section 3504 agent or a CPEO, you
+                                                                    must check this box. For example, a non-certified PEO
+Use this address even if your business is located in a state        filing an aggregate Form 943-X must check this box.
+that files in Cincinnati.
+                                                                    Must You Make an Entry on Each Line?
+How Should You Complete Form
+943-X?                                                              You must provide all of the information requested at the
+                                                                    top of Form 943-X, page 1. You must check one box (but
+Use a Separate Form 943-X for Each Year You’re                      not both) in Part 1. In Part 2, you must check the box on
+Correcting                                                          line 3 and any applicable boxes on lines 4 and 5. In Part 3,
+Use a separate Form 943-X for each Form 943 that you’re             if any line doesn’t apply, leave it blank. Complete Parts 4
+correcting. For example, if you found errors on your Forms          and 5 as instructed.
+943 for 2024 and 2025, file one Form 943-X to correct the
+2024 Form 943, and file a second Form 943-X to correct              How Should You Report Negative Amounts?
+the 2025 Form 943.
+                                                                    Form 943-X uses negative numbers to show reductions in
+Employer Identification Number (EIN), Name,                         tax (credits) and positive numbers to show additional tax
+and Address                                                         (amounts you owe).
+Enter your EIN, name, and address in the spaces
+provided. Also, enter your name and EIN on the top of                  When reporting a negative amount in columns 3 and 4,
+pages 2, 3, 4, and 5, and on any attachments. If your               use a minus sign instead of parentheses. For example,
+address has changed since you filed your Form 943, enter            enter “-10.59” instead of “(10.59).” However, if you’re
+the corrected information and the IRS will update your              completing the return on your computer and your software
+address of record. Be sure to write your name, EIN, “Form           only allows you to use parentheses to report negative
+943-X,” and the calendar year you’re correcting on the top          amounts, you may use them.
+of any attachments.
+                                                                    How Should You Make Entries on Form 943-X?
+Return You’re Correcting
+Enter the calendar year of the Form 943 you’re correcting           You can help the IRS process Form 943-X timely and
+in the box at the top of page 1. Enter the same calendar            accurately if you follow these guidelines.
+year on pages 2, 3, 4, and 5, and on any attachments.
+                                                                    • Type or print your entries.
+Enter the Date You Discovered Errors                                • Use Courier font (if possible) for all typed or
+You must enter the date you discovered errors. You
+discover an error when you have enough information to be            computer-generated entries.
+able to correct the error. If you’re reporting several errors
+you discovered at different times, enter the earliest date          • Omit dollar signs. You may use commas and decimal
+you discovered an error here. Report any subsequent
+dates and related errors on line 41.                                points, if desired. Enter dollar amounts to the left of any
+                                                                    preprinted decimal point and cents to the right of it.
+Aggregate Return Filers Only
+If you’re filing an aggregate Form 943-X, check the                 • Always show an amount for cents, even if it is zero.
+appropriate box to identify yourself. An aggregate Form
+943-X is a return that combines amounts from multiple               Don’t round entries to whole dollars.
+
+Instructions for Form 943-X (Rev. 2-2026)                           • Complete all five pages and sign Form 943-X on
+
+                                                                    page 5.
+
+                                                                    • Staple multiple sheets in the upper-left corner.
+
+                                                                    What About Penalties and Interest?
+
+                                                                    Generally, your correction of an underreported tax amount
+                                                                    won’t be subject to an FTP penalty, an FTD penalty, or
+                                                                    interest if you:
+
+                                                                    • File on time (by the due date of Form 943 for the year in
+
+                                                                    which you discover the error),
+
+                                                                    • Pay the amount shown on line 25 by the time you file
+
+                                                                    Form 943-X,
+
+                                                                                                                                               7
+• Enter the date you discovered the error, and                  the IRS enough time to process the credit, you file Form
+• Explain in detail the grounds and facts relied upon to        943-X on January 2, 2026, and take the credit on your
+                                                                2026 Form 943.
+support the correction.
+                                                                Specific Instructions:
+   No correction will be eligible for interest-free treatment
+if any of the following apply.                                  Part 1: Select ONLY One Process
+
+• The amounts underreported relate to an issue that was         Because Form 943-X may be used to file either an
+                                                                adjusted employment tax return or a claim for refund or
+raised in an examination of a prior period.                     abatement, you must check one box on either line 1 or
+                                                                line 2. Don’t check both boxes.
+• You knowingly underreported your employment tax
+                                                                Correcting an employment tax credit. For lines 1 and
+liability.                                                      2, if you underreported an employment tax credit, treat it
+                                                                like you overreported a tax amount. If you overreported an
+• You received a notice and demand for payment.                 employment tax credit, treat it like you underreported a tax
+• You received a notice of determination under section          amount. If you’re filing Form 943-X to adjust only an
+                                                                employment tax credit and you’re not correcting any
+7436.                                                           overreported taxes on Form 943-X, lines 6–11, skip lines 4
+                                                                and 5.
+   If you receive a notice about a penalty after you file this
+return, reply to the notice with an explanation and we will     1. Adjusted Employment Tax Return
+determine if you meet reasonable-cause criteria. Don’t          Check the box on line 1 if you’re correcting underreported
+attach an explanation when you file your return.                tax amounts or overreported tax amounts and you would
+                                                                like to use the adjustment process to correct the errors.
+Overview of the Process
+                                                                   If you’re correcting both underreported tax amounts
+To correct a previously filed Form 943, use Form 943-X to       and overreported tax amounts on this form, you must
+file either an adjusted employment tax return or a claim for    check this box. If you check this box, any negative amount
+refund or abatement. The adjustment process and the             shown on line 25 will be applied as a credit (tax deposit) to
+claim process are outlined below.                               your Form 943 for the year in which you’re filing this form.
+                                                                See Example—You want your overreported tax applied as
+  If you underreported the tax. If you underreported            a credit to Form 943, earlier.
+the tax on a previously filed Form 943, check the box on
+line 1 and pay any additional amount you owe by the             Caution: Form 943-X can’t be used to correct
+time you file Form 943-X. For details on how to make a          overreported amounts of Additional Medicare Tax unless
+payment, see the instructions for line 25, later.               the amounts weren’t withheld from employee wages.
+
+   Example—You underreported employment taxes.                  If you owe tax. Pay the amount shown on line 25 by the
+On June 18, 2026, you discovered an error that results in       time you file Form 943-X. Generally, you won’t be
+additional tax on your 2025 Form 943. File Form 943-X by        charged interest if you file on time, pay on time, enter the
+February 1, 2027 (January 31, 2027, is a Sunday), and           date you discovered the error, and explain the correction
+pay the amount you owe by the time you file. See When           on line 41.
+Should You File Form 943-X, earlier. Don’t attach Form
+943-X to your 2026 Form 943.                                    If you have a credit. You overreported employment
+                                                                taxes (you have a negative amount on line 25) and want
+  If you overreported the tax. If you overreported the          the IRS to apply the credit on Form 943 for the period
+tax on a previously filed Form 943, choose one of the           during which you filed Form 943-X. The IRS will apply your
+following options.                                              credit on the first day of the Form 943 year during which
+                                                                you filed Form 943-X. However, the credit you show on
+• Use the adjustment process. Check the box on line 1 to        Form 943-X, line 25, may not be fully available on your
+                                                                Form 943 if the IRS corrects it during processing or you
+apply any credit (negative amount) from line 25 to Form         owe other taxes, penalties, or interest. The IRS will notify
+943 for the year during which you file Form 943-X.              you if your claimed credit changes or if the amount
+                                                                available as a credit on Form 943 was reduced because of
+• Use the claim process. Check the box on line 2 to file a      unpaid taxes, penalties, or interest.
+
+claim on Form 943-X requesting a refund or abatement of         Caution: Don’t check the box on line 1 if you’re correcting
+the amount shown on line 25.                                    overreported tax amounts and the period of limitations on
+                                                                credit or refund for Form 943 will expire within 90 days of
+   To ensure that the IRS has enough time to process a          the date you file Form 943-X. See Is There a Deadline for
+credit for an overreporting tax adjustment in the year          Filing Form 943-X, earlier.
+during which you file Form 943-X, you’re encouraged to
+file Form 943-X correcting the overreported tax amount in                                 Instructions for Form 943-X (Rev. 2-2026)
+the first 11 months of a year. For example, if you discover
+an overreported tax amount in December, you may want
+to file Form 943-X during the first 11 months of the next
+year. However, there must be 90 days remaining on the
+period of limitations when you file Form 943-X. See the
+Caution under Is There a Deadline for Filing Form 943-X,
+earlier. This should ensure that the IRS will have enough
+time to process Form 943-X so the credit will be posted
+before you file Form 943, thus avoiding an erroneous
+balance due notice from the IRS. See the example next.
+
+   Example—You want your overreported tax applied
+as a credit on Form 943. On December 19, 2025, you
+discover you overreported your tax on your 2024 Form
+943 and want to choose the adjustment process. To allow
+
+8
+2. Claim                                                        4. Certifying Overreporting Adjustments
+
+Check the box on line 2 to use the claim process if you’re      If you overreported federal income tax, social security tax,
+correcting overreported tax amounts only and you’re             Medicare tax, or Additional Medicare Tax and checked the
+claiming a refund or abatement for the negative amount          box on line 1, check the appropriate box on line 4. You
+(credit) shown on line 25. Don’t check this box if you’re       may need to check more than one box. If you obtained
+correcting any underreported tax amounts on this form.          written statements from some employees but you couldn’t
+                                                                locate employees or secure the statements of the
+   You must check the box on line 2 if you have a credit (a     remaining employees, check all applicable boxes. Provide
+negative amount on line 25) and the period of limitations       a summary on line 41 of the amount of the corrections for
+on credit or refund for Form 943 will expire within 90 days     the employees who provided written statements and for
+of the date you file Form 943-X. See Is There a Deadline        those who didn’t.
+for Filing Form 943-X, earlier.
+                                                                Caution: You may not use Form 943-X to correct
+   The IRS usually processes claims shortly after they are      overreported amounts of Additional Medicare Tax unless
+filed. The IRS will notify you if your claim is denied,         the amounts weren’t withheld from employee wages.
+accepted as filed, or selected to be examined. See Pub.
+556, Examination of Returns, Appeal Rights, and Claims          4a. Check the box on line 4a if your overreported amount
+for Refund, for more information.                               includes each affected employee share of overcollected
+                                                                taxes. You’re certifying that you repaid or reimbursed the
+   Unless the IRS corrects Form 943-X during processing         employee share of prior-year taxes and you received
+or you owe other taxes, penalties, or interest, the IRS will    written statements from the employees stating that they
+refund the amount shown on line 25, plus any interest that      didn’t and won’t receive a refund or credit for the prior-year
+applies.                                                        taxes. Don’t send these statements to the IRS. Keep them
+                                                                for your records. Generally, all employment tax records
+Caution: You may not file a refund claim to correct federal     must be kept for at least 4 years. Records related to
+income tax or Additional Medicare Tax actually withheld         qualified sick leave wages and qualified family leave
+from employees.                                                 wages for leave taken after March 31, 2021, and before
+                                                                October 1, 2021, should be kept for at least 6 years.
+Part 2: Complete the Certifications                             Copies must be submitted to the IRS if requested.
+
+You must complete all certifications that apply by checking     4b. Check the box on line 4b to certify that your
+the appropriate boxes. If all of your corrections relate to     overreported amount is only for the employer share of
+underreported tax amounts, complete line 3 only; skip           taxes on those employees who you were unable to find, or
+lines 4 and 5 and go to Part 3. If your corrections relate to   who didn’t give you a statement described on line 4a.
+overreported tax amounts, other than corrections related
+to underreported employment tax credits, you have a duty        4c. Check the box on line 4c to certify that your
+to ensure that your employees’ rights to recover overpaid       overreported amount is only for federal income tax, social
+employee social security and Medicare taxes that you            security tax, Medicare tax, or Additional Medicare Tax that
+withheld are protected. The certifications on lines 4 and 5     you didn’t withhold from your employees.
+address the requirement to:
+                                                                5. Certifying Claims
+• Repay or reimburse your employees for the
+                                                                If you’re filing a claim for refund or abatement of
+overcollection of employee social security and Medicare         overreported federal income tax, social security tax,
+taxes, or                                                       Medicare tax, or Additional Medicare Tax and checked the
+                                                                box on line 2, check the appropriate box on line 5. You
+• Obtain consents from your employees to file a claim on        may need to check more than one box. If you obtained
+                                                                written statements or consents from some employees but
+their behalf. See Rev. Proc. 2017-28 for guidance on the        you couldn’t locate employees or secure the statements of
+requirements for both a request for employee consent and        the remaining employees, check all applicable boxes.
+for the employee consent.                                       Provide a summary on line 41 of the amount of the
+                                                                corrections for the employees who provided statements or
+3. Filing Forms W-2 or Forms W-2c                               consents and for those who didn’t.
+
+Check the box on line 3 to certify that you filed or will file  Caution: You may not file a refund claim to correct the
+Forms W-2 or Forms W-2c with the Social Security                incorrect amount of federal income tax or Additional
+Administration (SSA), as required, showing your                 Medicare Tax actually withheld from employees. If you
+employees’ correct wage and tax amounts. See the                request their consent to file a claim for social security tax
+General Instructions for Forms W-2 and W-3 for detailed         or Medicare tax, you must tell your employees that you
+information about filing requirements.                          can’t claim a refund of any Additional Medicare Tax on
+                                                                their behalf. See Rev. Proc. 2017-28 for sample language
+   You must check the box on line 3 to certify that you filed   to use in your request.
+Forms W-2 or Forms W-2c even if your corrections on
+Form 943-X don’t change amounts shown on those forms.           5a. Check the box on line 5a if your overreported tax
+For example, if your only correction to Form 943 involves       includes each affected employee share of prior-year social
+misstated tax adjustments, which don’t impact the               security and Medicare taxes. You’re certifying that you
+amounts reported on your employees’ Forms W-2 (see the          repaid or reimbursed the employees their shares of
+instructions for line 12, later), check the box on line 3 to
+certify that you already filed all required Forms W-2 and                                                                                  9
+W-2c with the SSA. In this situation, you’re certifying that
+you don’t need to file Form W-2c because you already
+filed a correct Form W-2.
+
+Instructions for Form 943-X (Rev. 2-2026)
+prior-year social security and Medicare taxes and you          5d. Check the box on line 5d to certify that your
+received written statements from those employees stating       overreported amount is only for federal income tax, social
+that they didn’t and won’t receive a refund or credit for the  security tax, Medicare tax, or Additional Medicare Tax that
+prior-year taxes. Don’t send these statements to the IRS.      you didn’t withhold from your employees.
+Keep them for your records. Generally, all employment tax
+records must be kept for at least 4 years. Records related     Part 3: Enter the Corrections for the
+to qualified sick leave wages and qualified family leave       Calendar Year You’re Correcting
+wages for leave taken after March 31, 2021, and before
+October 1, 2021, should be kept for at least 6 years.          What Amounts Should You Report in Part 3?
+Copies must be submitted to the IRS if requested.
+                                                               On lines 6–11, columns 1 and 2, for each line you’re
+5b. Check the box on line 5b if your overreported tax          correcting, show amounts for all of your employees, not
+includes each affected employee share of prior-year social     just for those employees whose amounts you’re
+security and Medicare taxes and you haven’t yet repaid or      correcting.
+reimbursed the employee share of taxes. You’re certifying
+that you received consent from each affected employee to          If a correction that you report in column 4 includes both
+file a claim on the employee share of those taxes and you      underreported and overreported amounts (see the
+received written statements from those employees stating       instructions for line 39, later), give us details for each error
+that they didn’t and won’t receive a refund or credit for the  on line 41.
+prior-year taxes.
+                                                                  Because special circumstances apply for lines 12–14,
+   An employee consent must:                                   15b–19, 23, 24b, 24c, 26, 27, and 31–36, read the
+                                                               instructions for each line carefully before entering amounts
+• Contain the name, address, and social security number        in the columns.
+
+(or truncated taxpayer identification number, when                If any line doesn’t apply to you, leave it blank.
+appropriate) of the employee;
+                                                               Caution: If you previously adjusted or amended Form
+• Contain the name, address, and EIN of the employer;          943 using Form 943-X or because of an IRS examination
+• Contain the tax period(s), the type of tax, and the          change, show amounts in column 2 that include those
+                                                               previously reported corrections.
+amount of tax for which the consent is provided;
+                                                               6. Wages Subject to Social Security Tax
+• Affirmatively state that the employee authorizes the
+                                                               Tip: Qualified sick leave wages and qualified family leave
+employer to claim a refund for the overpayment of the          wages for leave taken after March 31, 2021, and before
+employee share of tax;                                         October 1, 2021, were included on Form 943, line 2, and
+                                                               can be adjusted only on Form 943-X, line 6.
+• Include the employee’s written statement certifying that
+                                                                  If you’re correcting the taxable social security wages
+the employee hasn’t made any previous claims (or the           you reported on Form 943, line 2, enter the total corrected
+claims were rejected) and won’t make any future claims         amount for all employees in column 1. In column 2, enter
+for refund or credit of the amount of the overcollection;      the amount you originally reported or as previously
+                                                               corrected. In column 3, enter the difference between
+• Identify the basis of the claim; and                         columns 1 and 2.
+• Be dated and contain the employee’s signature under
+                                                                  If you or the IRS previously corrected the amount
+penalties of perjury. The penalties of perjury statement       reported on Form 943, line 2, enter in column 2 the
+should be located immediately above the required               amount after any previous corrections.
+signature.
+                                                                line 6 (column 1)   If the amount in column 2 is larger than the
+   Don’t send these statements and consents to the IRS.        - line 6 (column 2)  amount in column 1, use a minus sign in
+Keep them for your records. Generally, all employment tax                           column 3.
+records must be kept for at least 4 years. Records related      line 6 (column 3)
+to qualified sick leave wages and qualified family leave
+wages for leave taken after March 31, 2021, and before            Multiply the amount in column 3 by 0.124 (12.4% tax
+October 1, 2021, should be kept for at least 6 years.          rate) and enter that result in column 4.
+Copies must be submitted to the IRS if requested.
+                                                               line 6 (column 3)    If the amount in column 3 used a minus sign,
+   In certain situations, you may not have repaid or                       x 0.124  also use a minus sign in column 4.
+reimbursed your employees or obtained their consents
+before filing a claim, such as in cases where the period of    line 6 (column 4)
+limitations on credit or refund is about to expire. In those
+situations, file Form 943-X but don’t check a box on line 5.      If you checked the box on Form 943-X, line 4b or
+Tell us on line 41 that you haven’t repaid or reimbursed       line 5c, because you’re correcting only the employer share
+employees or obtained consents at the time you file the
+claim. However, you must repay or reimburse your                                         Instructions for Form 943-X (Rev. 2-2026)
+employees and certify that you have done so before the
+IRS can allow the claim.
+
+5c. Check the box on line 5c to certify that your
+overreported tax is only for the employer share of social
+security and Medicare taxes. This applies when affected
+employees didn’t give you consent to file a claim for refund
+for the employee share of social security and Medicare
+taxes, they couldn’t be found, or they didn’t give you a
+statement described on line 5b.
+
+10
+of tax on a decrease to social security wages, use 0.062        use this worksheet to figure this credit if you’re claiming
+(6.2%) when multiplying the amount shown in column 3. If        the credit for the first time on Form 943-X. For more
+you’re correcting both shares of tax for some employees         information about the credit for qualified sick and family
+and only the employer share for other employees, enter          leave wages, go to IRS.gov/PLC.
+the properly calculated amount in column 4. Be sure to
+show your calculations on line 41.                                 Qualified sick leave wages paid with respect to leave
+                                                                taken after March 31, 2020, and before April 1, 2021,
+   Example—Social security wages decreased. You                 aren’t subject to the employer share of social security tax;
+reported $9,000 as social security wages on your 2025           therefore, the tax rate on these wages is 6.2% (0.062). For
+Form 943, line 2. In December of 2026, you discover that        more information about qualified sick leave wages, see
+you included $2,000 in social security wages for one of         Definition of qualified sick and family leave wages for
+your employees twice. To correct the error, figure the          leave taken after March 31, 2020, and before April 1,
+difference on Form 943-X as shown.                              2021, later, and go to IRS.gov/PLC. If you’re correcting the
+                                                                qualified sick leave wages you reported on Form 943,
+Column 1 (corrected amount)                 7,000.00            line 2a, enter the total corrected amount in column 1. In
+Column 2 (Form 943, line 2)                - 9,000.00           column 2, enter the amount you originally reported or as
+Column 3 (difference)                      -2,000.00            previously corrected. In column 3, enter the difference
+                                                                between columns 1 and 2.
+
+   Use the difference in column 3 to determine your tax          line 7 (column 1)   If the amount in column 2 is larger than the
+correction.                                                     - line 7 (column 2)  amount in column 1, use a minus sign in
+                                                                                     column 3.
+                                                                 line 7 (column 3)
+
+Column 3 (difference)                      -2,000.00
+Tax rate (12.4%)                             x 0.124
+Column 4 (tax correction)                    -248.00
+
+   Be sure to explain the reasons for this correction on           Multiply the amount in column 3 by 0.062 and enter that
+line 41.                                                        result in column 4.
+
+Caution: Before completing line 7 or 8, determine if the        line 7 (column 3)    If the amount in column 3 used a minus sign,
+period of limitations for correcting the line is still open.                x 0.062  also use a minus sign in column 4.
+Generally, the period of limitations expired on April 15,
+2024, for wages paid in 2020; April 15, 2025, for wages         line 7 (column 4)
+paid in 2021; and April 15, 2026, for wages paid in 2022.
+For more information about the period of limitations, see Is    Caution: If you erroneously reported qualified sick leave
+There a Deadline for Filing Form 943-X, earlier.                wages for leave taken after March 31, 2020, and before
+                                                                April 1, 2021, on Form 943, line 2, instead of on line 2a,
+7. Qualified Sick Leave Wages (For Leave Taken                  you’ll need to make a correction on Form 943-X, lines 6
+After March 31, 2020, and Before April 1, 2021)                 and 7, and enter the properly calculated amount in column
+                                                                4 for each line.
+Tip: Adjustments to the social security tax on qualified
+sick leave wages and qualified family leave wages for              Example—Qualified sick leave wages increased.
+leave taken after March 31, 2020, and before April 1,           You paid $2,000 of qualified sick leave wages to only one
+2021, are reported on Form 943-X, lines 7 and 8,                of your employees on March 25, 2022, for leave taken
+respectively. Adjustments to the nonrefundable portion of       after March 31, 2020, and before April 1, 2021. In March
+the credit for qualified sick and family leave wages for        2026, you discovered that you only reported $1,000 of
+leave taken after March 31, 2020, and before April 1,           qualified sick leave wages on your 2022 Form 943. To
+2021, are reported on Form 943-X, line 14, and                  correct the error, figure the difference on Form 943-X as
+adjustments to the refundable portion of the credit are         shown.
+reported on Form 943-X, line 23. Adjustments to qualified
+health plan expenses allocable to qualified sick leave          Column 1 (corrected amount)    2,000.00
+wages and to qualified family leave wages for leave taken       Column 2 (Form 943, line 2a)  - 1,000.00
+after March 31, 2020, and before April 1, 2021, are             Column 3 (difference)
+reported on Form 943-X, lines 26 and 27, respectively. For                                     1,000.00
+corrections to a 2020 Form 943, the credit for qualified
+sick and family leave wages is only available for wages            Use the difference in column 3 to determine your tax
+paid with respect to leave taken after March 31, 2020, and      correction.
+before January 1, 2021. If you claimed the credit for
+qualified sick and family leave wages for leave taken after     Column 3 (difference)         1,000.00
+March 31, 2020, and before April 1, 2021, on your original      Tax rate (6.2%)                x 0.062
+Form 943, and you make any corrections on Form 943-X            Column 4 (tax correction)         62.00
+to amounts used to figure this credit, you’ll need to refigure
+the amount of this credit using Worksheet 1. You’ll also
+
+Instructions for Form 943-X (Rev. 2-2026)                                                                                          11
+   Be sure to explain the reasons for this correction on               Column 3 (difference)        -2,000.00
+line 41.                                                               Tax rate (6.2%)                x 0.062
+                                                                       Column 4 (tax correction)      -124.00
+8. Qualified Family Leave Wages (For Leave
+Taken After March 31, 2020, and Before April 1,                           Be sure to explain the reasons for this correction on
+2021)                                                                  line 41.
+
+Qualified family leave wages paid with respect to leave                9. Wages Subject to Medicare Tax
+taken after March 31, 2020, and before April 1, 2021,
+aren’t subject to the employer share of social security tax;           If you’re correcting the taxable Medicare wages you
+therefore, the tax rate on these wages is 6.2% (0.062). For            reported on Form 943, line 4, enter the total corrected
+more information about qualified family leave wages, see               amount in column 1. In column 2, enter the amount you
+Definition of qualified sick and family leave wages for                originally reported or as previously corrected. In column 3,
+leave taken after March 31, 2020, and before April 1,                  enter the difference between columns 1 and 2.
+2021, later, and go to IRS.gov/PLC. If you’re correcting the
+qualified family leave wages you reported on Form 943,                  line 9 (column 1)   If the amount in column 2 is larger than the
+line 2b, enter the total corrected amount in column 1. In              - line 9 (column 2)  amount in column 1, use a minus sign in
+column 2, enter the amount you originally reported or as                                    column 3.
+previously corrected. In column 3, enter the difference                 line 9 (column 3)
+between columns 1 and 2.
+
+     line 8 (column 1)   If the amount in column 2 is larger than the
+    - line 8 (column 2)  amount in column 1, use a minus sign in
+                         column 3.
+     line 8 (column 3)
+
+                                                                          Multiply the amount in column 3 by 0.029 (2.9% tax
+                                                                       rate) and enter that result in column 4.
+
+   Multiply the amount in column 3 by 0.062 and enter that             line 9 (column 3)    If the amount in column 3 used a minus sign,
+result in column 4.                                                                x 0.029  also use a minus sign in column 4.
+
+                                                                       line 9 (column 4)
+
+    line 8 (column 3)    If the amount in column 3 used a minus sign,     If you checked the box on Form 943-X, line 4b or
+                x 0.062  also use a minus sign in column 4.            line 5c, because you’re correcting only the employer share
+                                                                       of tax on a decrease to Medicare wages, use 0.0145
+    line 8 (column 4)                                                  (1.45%) when multiplying the amount in column 3. If you’re
+                                                                       correcting both shares of tax for some employees and
+Caution: If you erroneously reported qualified family                  only the employer share for other employees, enter the
+leave wages for leave taken after March 31, 2020, and                  properly calculated amount in column 4. Be sure to
+before April 1, 2021, on Form 943, line 2, instead of on               explain your calculations on line 41.
+line 2b, you’ll need to make a correction on Form 943-X,
+lines 6 and 8, and enter the properly calculated amount in                Example—Medicare wages decreased. Following
+column 4 for each line.                                                Example—Social security wages decreased in the
+                                                                       instructions for line 6, the wages that you counted twice
+   Example—Qualified family leave wages                                were also taxable Medicare wages. To correct the error,
+decreased. You paid $1,000 of qualified family leave                   figure the difference on Form 943-X as shown.
+wages to only one of your employees on March 25, 2022,
+for leave taken after March 31, 2020, and before April 1,              Column 1 (corrected amount)   7,000.00
+2021. In March 2026, you discovered that you erroneously               Column 2 (Form 943, line 4)  - 9,000.00
+reported $3,000 of qualified family leave wages on your                Column 3 (difference)        -2,000.00
+2022 Form 943. To correct the error, figure the difference
+on Form 943-X as shown.
+
+Column 1 (corrected amount)    1,000.00                                   Use the difference in column 3 to determine your tax
+Column 2 (Form 943, line 2b)  - 3,000.00                               correction.
+Column 3 (difference)         -2,000.00
+
+   Use the difference in column 3 to determine your tax                Column 3 (difference)        -2,000.00
+correction.                                                            Tax rate (2.9%)                x 0.029
+                                                                       Column 4 (tax correction)        -58.00
+
+                                                                          Be sure to explain the reasons for this correction on
+                                                                       line 41.
+
+12                                                                                          Instructions for Form 943-X (Rev. 2-2026)
+10. Wages Subject to Additional Medicare Tax                        Column 1 (corrected amount)  30,000.00
+Withholding                                                         Column 2 (Form 943, line 6)  - 3,000.00
+                                                                    Column 3 (difference)        27,000.00
+You may use Form 943-X to correct errors to Additional
+Medicare Tax withholding for prior years if the amount                 Use the difference in column 3 to determine your tax
+reported on Form 943, line 7, isn’t the amount you actually         correction.
+withheld. This type of error is an administrative error. The
+administrative error adjustment corrects the amount                 Column 3 (difference)        27,000.00
+reported on Form 943 to agree with the amount actually              Tax rate (0.9%)                 x 0.009
+withheld from employees.                                            Column 4 (tax correction)        243.00
+
+   You may also correct errors to Additional Medicare Tax              Be sure to explain the reasons for this correction on
+withholding for prior years if section 3509 rates apply. If         line 41.
+section 3509 rates apply, see the instructions for lines 16–
+19, later.                                                          Prior-year nonadministrative errors. You may correct
+                                                                    only the taxable wages subject to Additional Medicare
+   If a prior-year error was a nonadministrative error, you         Tax withholding that you reported on Form 943, line 6.
+may correct only the wages subject to Additional                    Enter the total corrected amount in column 1. In column 2,
+Medicare Tax withholding that were originally reported on           enter the amount you originally reported or as previously
+Form 943, line 6, or previously corrected on Form 943-X.            corrected. In column 3, enter the difference between
+You can’t correct the tax reported on Form 943, line 7.             columns 1 and 2.
+
+Prior-year administrative errors. If you’re correcting the           line 10 (column 1)
+wages subject to Additional Medicare Tax withholding that           - line 10 (column 2)
+you reported on Form 943, line 6, enter the total corrected
+amount in column 1. In column 2, enter the amount you                line 10 (column 3)
+originally reported or as previously corrected. In column 3,
+enter the difference between columns 1 and 2.
+
+ line 10 (column 1)                                                                       If the amount in column 2 is larger than the
+- line 10 (column 2)                                                                      amount in column 1, use a minus sign in
+                                                                                          column 3.
+ line 10 (column 3)
+                      If the amount in column 2 is larger than the
+                      amount in column 1, use a minus sign in          Don’t multiply the amount in column 3 by 0.009 (0.9%
+                      column 3.                                     tax rate). Leave column 4 blank and explain the reasons
+                                                                    for this correction on line 41.
+   Multiply the amount in column 3 by 0.009 (0.9% tax
+rate) and enter that result in column 4.                               Example—Prior-year nonadministrative error
+                                                                    (failure to withhold Additional Medicare Tax when
+line 10 (column 3)    If the amount in column 3 used a minus sign,  required). Leah Green’s wages exceeded the $200,000
+             x 0.009  also use a minus sign in column 4.            withholding threshold for Additional Medicare Tax in
+                                                                    December 2025. The total wages paid to Leah for 2025
+line 10 (column 4)                                                  were $220,000. You were required to withhold $180
+                                                                    ($20,000 x 0.009) but you withheld nothing and didn’t
+   Example—Prior-year administrative error                          report an amount on line 6 or line 7 of your 2025 Form
+(incorrectly reported amount of Additional Medicare                 943. You discovered the error on March 11, 2026. File
+Tax actually withheld). Nathan Black’s wages exceeded               Form 943-X to correct the wages subject to Additional
+the $200,000 withholding threshold for Additional                   Medicare Tax withholding for your 2025 Form 943, but you
+Medicare Tax in November 2025. The total wages paid to              may not correct the Additional Medicare Tax withheld
+Nathan for 2025 were $230,000. You withheld $270                    (column 4) because the error involves a previous year and
+($30,000 x 0.009) from Nathan’s wages. However, on your             the amount previously reported for the employee
+2025 Form 943, you mistakenly reported $3,000 on line 6,            represents the actual amount withheld from the employee
+and Additional Medicare Tax withheld of $27 on line 7. You          during 2025.
+discovered the error on March 11, 2026. This is an
+example of an administrative error that may be corrected            Combination of prior-year administrative and nonad-
+in a later calendar year because the amount actually                ministrative errors. If you’re reporting both
+withheld isn’t the amount reported on your 2025 Form                administrative errors and nonadministrative errors for the
+943. Use Form 943-X, line 10, to correct the error as               same prior year, enter the total corrected amount in
+shown.                                                              column 1. In column 2, enter the amount you originally
+                                                                    reported or as previously corrected. In column 3, enter the
+                                                                    difference between columns 1 and 2. However, multiply
+                                                                    only the amount of wages reported in column 3 that are
+                                                                    related to administrative errors by 0.009 (0.9% tax rate).
+                                                                    Don’t multiply any wages reported in column 3 that are
+                                                                    related to nonadministrative errors by 0.009 (0.9% tax
+                                                                    rate). Use line 41 to explain in detail your corrections. The
+
+Instructions for Form 943-X (Rev. 2-2026)                                                                                               13
+explanation must include the reasons for the corrections        line 11 (column 1)   If the amount in column 2 is larger than the
+and a breakdown of the amount reported in column 3 into        - line 11 (column 2)  amount in column 1, use a minus sign in
+the amounts related to administrative errors and                                     column 3.
+nonadministrative errors.                                       line 11 (column 3)
+
+   Example—Combination of prior-year                              Copy the amount in column 3 to column 4. Include any
+administrative and nonadministrative errors. Nathan            minus sign shown in column 3.
+Black’s wages exceeded the $200,000 withholding
+threshold for Additional Medicare Tax in November 2025.        Caution: Generally, you may only correct administrative
+The total wages paid to Nathan for 2025 were $230,000.         errors to federal income tax withholding (that is, errors in
+You withheld $270 ($30,000 x 0.009) from Nathan’s              which the amount reported on Form 943, line 8, isn’t the
+wages. However, on your 2025 Form 943, you mistakenly          amount you actually withheld from an employee’s wages)
+reported $3,000 on line 6, and Additional Medicare Tax         and errors for which section 3509 rates apply. Only
+withheld of $27 on line 7. The difference in wages subject     transposition or math errors involving the inaccurate
+to Additional Medicare Tax related to this administrative      reporting of the amount withheld are “administrative
+error is $27,000 ($30,000 − $3,000).                           errors.” The administrative error adjustment corrects the
+                                                               amount reported on Form 943 to agree with the amount
+   Leah Green’s wages exceeded the $200,000                    actually withheld from employees. See section 2 of Pub.
+withholding threshold for Additional Medicare Tax in           15 for more information about corrections during the
+December 2025. The total wages paid to Leah for 2025           calendar year and about administrative errors. If section
+were $220,000. You were required to withhold $180              3509 rates apply, see the instructions for lines 16–19,
+($20,000 x 0.009) but you withheld nothing and didn’t          later.
+report Leah’s $20,000 in wages subject to Additional
+Medicare Tax withholding on line 6 of your 2025 Form              You can’t file a Form 943-X to correct federal income
+943.                                                           tax withholding for prior years for nonadministrative errors.
+                                                               In other words, you can’t correct federal income tax
+   You discovered both errors on March 11, 2026. Use           actually withheld from an employee in a prior year if you
+Form 943-X, line 10, to correct the errors as shown.           discover that you didn’t withhold the right amount. For
+                                                               example, you can’t correct federal income tax withheld in
+Column 1 (corrected amount)                 50,000.00          a prior year because you used the wrong income tax
+Column 2 (Form 943, line 6)                 - 3,000.00         withholding table or you didn’t treat a payment correctly as
+Column 3 (difference)                       47,000.00          taxable or nontaxable. Similarly, if you paid federal income
+                                                               tax in a prior year on behalf of your employee rather than
+   Determine the portion of wages reported in column 3         deducting it from the employee’s pay (which resulted in
+that is related to the administrative error ($47,000 −         additional wages subject to tax), and in a subsequent year
+$20,000 (nonadministrative error) = $27,000                    you determine that you incorrectly calculated the amount
+(administrative error)). Multiply this portion of column 3 by  of tax, you can’t correct the federal income tax
+0.009 (0.9% tax rate) to determine your tax correction.        withholding.
+
+Difference related to administrative error  27,000.00             Example—Prior-year nonadministrative error
+Tax rate (0.9%)                                x 0.009         (failure to withhold federal income tax when
+Column 4 (tax correction)                       243.00         required). You were required to withhold $400 of federal
+                                                               income tax from an employee bonus that was paid in
+   Be sure to explain the reasons for these corrections on     December of 2025 but you withheld nothing. You
+line 41. You must also report that $20,000 of the amount       discovered the error on March 13, 2026. You can’t file
+shown in column 3 was related to the correction of a           Form 943-X to correct federal income tax withheld
+prior-year nonadministrative error and $27,000 of the          reported on your 2025 Form 943 because the error
+amount shown in column 3 was related to the correction of      involves a previous year and the amount previously
+an administrative error.                                       reported for the employee represents the actual amount
+                                                               withheld from the employee during 2025.
+11. Federal Income Tax Withheld
+                                                                  Example—Prior-year administrative error
+If you’re correcting the federal income tax withheld from      (incorrectly reported amount of federal income tax
+wages you reported on Form 943, line 8, enter the total        actually withheld). You had three employees. In 2025,
+corrected amount in column 1. In column 2, enter the           you withheld $1,000 of federal income tax from Nathan
+amount you originally reported or as previously corrected.     Black, $2,000 from Leah Green, and $6,000 from Becky
+In column 3, enter the difference between columns 1 and        Lee. The total amount of federal income tax you withheld
+2.                                                             was $9,000. You mistakenly reported $6,000 on line 8 of
+                                                               your 2025 Form 943. You discovered the error on March
+                                                               13, 2026. This is an example of an administrative error
+                                                               that may be corrected in a later calendar year because the
+                                                               amount actually withheld from employees’ wages isn’t the
+                                                               amount reported on Form 943. Use Form 943-X to correct
+
+14                                                                                   Instructions for Form 943-X (Rev. 2-2026)
+the error. Enter $9,000 in column 1 and $6,000 in column       adjustment should have been $9,600 (shown as
+2. Subtract the amount in column 2 from the amount in          “-9,600.00”) because your third-party sick pay payer
+column 1.                                                      withheld that amount of social security and Medicare
+                                                               taxes from your employees. You discover the error in April
+Column 1 (corrected amount)   9,000.00                         of 2026. To correct the error, figure the difference on Form
+Column 2 (Form 943, line 8)  - 6,000.00                        943-X as shown.
+Column 3 (difference)
+                              3,000.00
+
+   Report the $3,000.00 as a tax correction in column 4.       Column 1 (corrected amount)                -9,600.00
+                                                               Column 2 (Form 943, line 10)             - (6,900.00)
+   Be sure to explain the reasons for this correction on       Column 3 (difference)
+line 41.                                                                                                  -2,700.00
+
+   Example—Nonadministrative error reporting                      Here is how you would enter the numbers on Form
+income tax because of repayment of wages paid in               943-X.
+prior year. You prepaid Jack Brown $4,000 of wages for
+2 months of work in September 2025. You withheld $400          Column 1            Column 2             Column 3
+of federal income tax at the time you paid Jack. These         (corrected amount)  (Form 943, line 10)  (difference)
+amounts were reported on your 2025 Form 943. Jack left         -9,600.00           -6,900.00            -2,700.00
+employment in October 2025 (after only 1 month of
+service). In February 2026, Jack repaid $2,000 to you for         Report “-2,700.00” as your correction in column 4.
+the 1 month he didn’t work. You can’t file Form 943-X to
+reduce the federal income tax withheld because you                In this example, you’re claiming a credit for $2,700 in
+actually withheld the federal income tax from wages. You       overreported tax for your 2025 Form 943. Always enter the
+also can’t file Form 943-X to reduce wages because the         same amount in column 4 (including any minus sign) that
+wages were income to Jack for the prior year. These            you enter in column 3.
+amounts were correctly reported on Form 943.
+                                                                  Be sure to explain the reasons for this correction on
+12. Tax Adjustments                                            line 41.
+
+Tip: For purposes of these instructions, all references to     Caution: Only use line 12 to correct adjustments for
+“sick pay” mean ordinary sick pay, not “qualified sick leave   fractions of cents, third-party sick pay, or group-term life
+wages.”                                                        insurance previously reported. File a separate Form 943-X
+                                                               for each year being corrected.
+   Don’t enter an amount on line 12 unless you need to
+correct any adjustments reported on Form 943, line 10.         13. Qualified Small Business Payroll Tax Credit
+Amounts reported on line 12 reflect corrections of             for Increasing Research Activities
+amounts misstated on Form 943, line 10. See                    Caution: The payroll tax credit election must be made on
+Example—Third-party sick pay underreported, later.             or before the due date of the originally filed income tax
+                                                               return (including extensions). Any election to take the
+   Enter in column 1 the total corrected amount for Form       payroll tax credit may be revoked only with the consent of
+943, line 10. Enter in column 2 the total originally reported  the IRS.
+or previously corrected amount from Form 943, line 10. In
+column 3, enter the difference between columns 1 and 2.           If you’re correcting the qualified small business payroll
+                                                               tax credit for increasing research activities that you
+   line 12 (column 1)                                          reported on Form 943, line 12 (line 12a for years after
+                                                               2019 and before 2024), enter the total corrected amount
+ - line 12 (column 2)                                          in column 1. In column 2, enter the amount you originally
+                                                               reported or as previously corrected. In column 3, enter the
+   line 12 (column 3)                                          difference between columns 1 and 2.
+
+Tip: You may need to report negative numbers in any               Copy the amount in column 3 to column 4. However, to
+column. Make sure that the difference you enter in column      properly show the amount as a credit or balance due item,
+3 accurately represents the change to adjustments              enter a positive number in column 3 as a negative number
+originally reported or previously corrected on Form 943,       in column 4 or a negative number in column 3 as a
+line 10.                                                       positive number in column 4.
+
+   Copy the amount in column 3 to column 4. Include any           You must attach a corrected Form 8974 and explain the
+minus sign shown in column 3.                                  reasons for this correction on line 41.
+
+   On line 41, describe what you misreported on Form           Tip: Form 943-X and these instructions use the terms
+943. Tell us if your adjustment is for fractions of cents,     “nonrefundable” and “refundable” when discussing
+third-party sick pay, or group-term life insurance.            credits. The term “nonrefundable” means the portion of
+                                                               the credit that is limited by law to certain taxes. The term
+   Example—Third-party sick pay underreported.                 “refundable” means the portion of the credit that is in
+You reported $6,900 (shown as “-6,900.00”) as a                excess of those taxes.
+third-party sick pay adjustment (reduction to tax) on your
+2025 Form 943, line 10. Your third-party sick pay                                                                                       15
+
+Instructions for Form 943-X (Rev. 2-2026)
+14. Nonrefundable Portion of Credit for Qualified                     The 2020 Instructions for Form 943 were released
+                                                                   before the COVID-related Tax Relief Act of 2020 was
+Sick and Family Leave Wages for Leave Taken                        enacted on December 27, 2020; therefore, Worksheet 1 in
+                                                                   the 2020 Instructions for Form 943 didn’t include lines to
+After March 31, 2020, and Before April 1, 2021                     add the wages that meet an exclusion under sections
+                                                                   3121(b)(1)–(22) when figuring the credit for qualified sick
+Caution: Before completing line 14, determine if the               and family leave wages. If your Form 943 for 2020 didn’t
+period of limitations for correcting the line is still open.       claim the correct amount of the credit for qualified sick and
+Generally, the period of limitations expired on April 15,          family leave wages because you paid qualified sick leave
+2024, for wages paid in 2020; April 15, 2025, for wages            wages and/or qualified family leave wages that meet an
+paid in 2021; and April 15, 2026, for wages paid in 2022.          exclusion under sections 3121(b)(1)–(22), and the period
+For more information about the period of limitations, see Is       of limitations is still open, you may file Form 943-X and
+There a Deadline for Filing Form 943-X, earlier.                   complete Worksheet 1 to claim the correct amount of the
+                                                                   credit. You’ll also include on Form 943-X, lines 26 and 27,
+   If you’re correcting the nonrefundable portion of the           and on Worksheet 1 any qualified health plan expenses
+credit for qualified sick and family leave wages for leave         allocable to those wages. The appropriate lines related to
+taken after March 31, 2020, and before April 1, 2021, that         the exclusions under sections 3121(b)(1)–(22) were
+you reported on Form 943, line 12b, enter the total                added to Worksheet 1 in the 2021 Instructions for Form
+corrected amount from Worksheet 1, Step 2, line 2j, in             943.
+column 1. In column 2, enter the amount you originally
+reported or as previously corrected. In column 3, enter the           Example—Nonrefundable portion of credit for
+difference between columns 1 and 2. For more information           qualified sick and family leave wages increased. You
+about the credit for qualified sick and family leave wages,        originally reported a $1,000 nonrefundable portion of the
+go to IRS.gov/PLC.                                                 credit for qualified sick and family leave wages on Form
+                                                                   943, line 12b, for 2022, for leave taken after March 31,
+   Copy the amount in column 3 to column 4. However, to            2020, and before April 1, 2021. In March 2026, you
+properly show the amount as a credit or balance due item,          discovered that you made an error when figuring the
+enter a positive number in column 3 as a negative number           credit. You use Worksheet 1 to refigure the nonrefundable
+in column 4 or a negative number in column 3 as a                  portion of the credit for qualified sick and family leave
+positive number in column 4.                                       wages and you determine that the credit is $2,000. To
+                                                                   correct the error, figure the difference on Form 943-X as
+   For corrections to 2020 Form 943, line 12b, if the period       shown.
+of limitations is still open, the credit for qualified sick and
+family leave wages is only available for wages paid with           Column 1 (corrected amount)                   2,000.00
+respect to leave taken after March 31, 2020, and before            Column 2 (Form 943, line 12b)                - 1,000.00
+January 1, 2021. For corrections to 2021, 2022, or 2023            Column 3 (difference)
+Form 943, line 12b, the credit for qualified sick and family                                                     1,000.00
+leave wages is only available for wages paid in 2021,
+2022, or 2023 with respect to any leave taken after March             To properly show the credit increase as a reduction to
+31, 2020, and before April 1, 2021. If you’re correcting a         your tax balance, enter the positive number in column 3 as
+year before 2020 because the period of limitations is still        a negative number in column 4. Here is how you would
+open, don’t enter any amount on line 14.                           enter the numbers on Form 943-X, line 14.
+
+Definition of qualified sick and family leave wages for            Column 1    Column 2           Column 3      Column 4
+leave taken after March 31, 2020, and before April 1,              (corrected  (Form 943,         (difference)  (tax correction)
+2021. For purposes of the credit for qualified sick and            amount)     line 12b)
+family leave wages, qualified sick and family leave wages          2,000.00    1,000.00           1,000.00      -1,000.00
+are wages for social security and Medicare tax purposes,
+determined without regard to the exclusions from the                  Be sure to explain the reasons for this correction on
+definition of employment under sections 3121(b)(1)–(22),           line 41.
+that an employer pays that otherwise meet the
+requirements of the Emergency Paid Sick Leave Act                  15b. Nonrefundable Portion of Credit for
+(EPSLA) or the Emergency Family and Medical Leave                  Qualified Sick and Family Leave Wages for
+Expansion Act (Expanded FMLA), as enacted under the                Leave Taken After March 31, 2021, and Before
+FFCRA and amended by the COVID-related Tax Relief Act              October 1, 2021
+of 2020. However, don’t include any wages otherwise
+excluded under sections 3121(b)(1)–(22) when reporting             Caution: Before completing line 15b, determine if the
+qualified sick and family leave wages on your employment           period of limitations for correcting the line is still open.
+tax return and when figuring the credit on Worksheet 1,            Generally, the period of limitations expired on April 15,
+Step 2, lines 2a and 2a(i), and on Step 2, lines 2e and            2025, for wages paid in 2021; and April 15, 2026, for
+2e(i). Instead, include qualified sick leave wages and             wages paid in 2022. For more information about the
+qualified family leave wages excluded from the definition          period of limitations, see Is There a Deadline for Filing
+of employment under sections 3121(b)(1)–(22) separately            Form 943-X, earlier.
+in Step 2, line 2a(iii) and/or line 2e(iii), respectively, before
+you figure your total credit in Step 2, line 2d (credit for
+qualified sick leave wages), or Step 2, line 2h (credit for
+qualified family leave wages).
+
+16                                                                             Instructions for Form 943-X (Rev. 2-2026)
+   If you’re correcting the nonrefundable portion of the     Tip: Premium payees that receive an election from an
+credit for qualified sick and family leave wages for leave   assistance eligible individual are entitled to the COBRA
+taken after March 31, 2021, and before October 1, 2021,      premium assistance credit for premiums not paid during
+that you reported on Form 943, line 12d, enter the total     the quarter in which the election is received. See Notice
+corrected amount from Worksheet 2, Step 2, line 2r, in       2021-31 for more information.
+column 1. In column 2, enter the amount you originally
+reported or as previously corrected. In column 3, enter the     If you’re correcting the nonrefundable portion of the
+difference between columns 1 and 2. For more information     COBRA premium assistance credit that you reported on
+about the credit for qualified sick and family leave wages,  Form 943, line 12e, enter the total corrected amount from
+go to IRS.gov/PLC.                                           Worksheet 3, Step 2, line 2g, in column 1. In column 2,
+                                                             enter the amount you originally reported or as previously
+   Copy the amount in column 3 to column 4. However, to      corrected. In column 3, enter the difference between
+properly show the amount as a credit or balance due item,    columns 1 and 2.
+enter a positive number in column 3 as a negative number
+in column 4 or a negative number in column 3 as a               Copy the amount in column 3 to column 4. However, to
+positive number in column 4. For an example of how to        properly show the amount as a credit or balance due item,
+report amounts in columns 1–4 for an employment tax          enter a positive number in column 3 as a negative number
+credit, see the instructions for line 14, earlier.           in column 4 or a negative number in column 3 as a
+                                                             positive number in column 4. For an example of how to
+   For corrections to 2021, 2022, or 2023 Form 943,          report amounts in columns 1–4 for an employment tax
+line 12d, the credit for qualified sick and family leave     credit, see the instructions for line 14, earlier.
+wages is only available for wages paid in 2021, 2022, or
+2023 with respect to any leave taken after March 31,            Be sure to explain the reasons for this correction on
+2021, and before October 1, 2021. If you’re correcting a     line 41.
+year before 2021 because the period of limitations is still
+open, don’t enter any amount on line 15b.                    15d. Number of Individuals Provided COBRA
+                                                             Premium Assistance
+Definition of qualified sick and family leave wages for
+leave taken after March 31, 2021, and before October         If you’re correcting the number of individuals provided
+1, 2021. For purposes of this credit, qualified sick leave   COBRA premium assistance that you reported on Form
+wages and qualified family leave wages are wages for         943, line 12f, enter the total corrected amount in column 1.
+social security and Medicare tax purposes, determined        In column 2, enter the amount you originally reported or as
+without regard to the exclusions from the definition of      previously corrected. In column 3, enter the difference
+employment under sections 3121(b)(1)–(22), that an           between columns 1 and 2.
+employer pays that otherwise meet the requirements of
+the EPSLA or Expanded FMLA, as enacted under the                Be sure to explain the reasons for this correction on
+FFCRA and amended for purposes of the ARP. Taxable           line 41.
+qualified sick leave wages and qualified family leave
+wages for leave taken after March 31, 2021, and before       16–19. Special Additions to Wages for Federal
+October 1, 2021, were included on Form 943, line 2, and      Income Tax, Social Security Taxes, Medicare
+can be adjusted only on Form 943-X, line 6. Total qualified  Taxes, and Additional Medicare Tax
+sick and family leave wages for leave taken after March
+31, 2021, and before October 1, 2021, including any          Section 3509 provides special rates for the employee
+qualified leave wages that were above the social security    share of social security tax, Medicare tax, Additional
+wage base limit and any qualified leave wages excluded       Medicare Tax, and federal income tax withholding when
+from the definition of employment under sections 3121(b)     workers are reclassified as employees in certain
+(1)–(22), were included on Form 943, lines 22 and 25,        circumstances. The applicable rate depends on whether
+respectively, and can be adjusted only on Form 943-X,        you filed required information returns. An employer can’t
+lines 31 and 34, respectively. Use Worksheet 2 to figure     recover any tax paid under this provision from the
+your credit.                                                 employees. The full employer share of social security and
+                                                             Medicare taxes is due for all reclassifications.
+   Be sure to explain the reasons for this correction on
+line 41.                                                     Caution: Section 3509 rates aren’t available if you
+                                                             intentionally disregarded the requirements to withhold
+15c. Nonrefundable Portion of COBRA Premium                  taxes from the employee, or if you withheld federal income
+Assistance Credit                                            tax but didn’t withhold social security and Medicare taxes.
+                                                             Section 3509 rates are also not available for certain
+COBRA premium assistance is available for periods of         statutory employees.
+coverage beginning on or after April 1, 2021, through
+periods of coverage beginning on or before September            On lines 16–19, enter only corrections to wages
+30, 2021. For more information, see Credit for COBRA         resulting from reclassifying certain workers as employees
+premium assistance payments is limited to periods of         when section 3509 rates are used to calculate the taxes.
+coverage beginning on or after April 1, 2021, through
+periods of coverage beginning on or before September            If the employer issued the required information returns,
+30, 2021, under Reminders, earlier.                          use the section 3509 rates as follows.
+
+Instructions for Form 943-X (Rev. 2-2026)                    • For social security tax, use the employer rate of 6.2%
+
+                                                             plus 20% of the employee rate of 6.2%, for a total rate of
+                                                             7.44% of wages.
+
+                                                                                                                                      17
+• For Medicare tax, use the employer rate of 1.45% plus         after March 31, 2020, and before April 1, 2021, that you
+                                                                reported on Form 943, line 14d, enter the total corrected
+20% of the employee rate of 1.45%, for a total rate of          amount from Worksheet 1, Step 2, line 2k, in column 1. In
+1.74% of wages.                                                 column 2, enter the amount you originally reported or as
+                                                                previously corrected. In column 3, enter the difference
+• For Additional Medicare Tax, 0.18% (20% of the                between columns 1 and 2. For more information about the
+                                                                credit for qualified sick and family leave wages, go to
+employee rate of 0.9%) of wages subject to Additional           IRS.gov/PLC.
+Medicare Tax.
+                                                                   Copy the amount in column 3 to column 4. However, to
+• For federal income tax withholding, the rate is 1.5% of       properly show the amount as a credit or balance due item,
+                                                                enter a positive number in column 3 as a negative number
+wages.                                                          in column 4 or a negative number in column 3 as a
+                                                                positive number in column 4. For an example of how to
+   If the employer didn’t issue the required information        report amounts in columns 1–4 for an employment tax
+returns, use the section 3509 rates as follows.                 credit, see the instructions for line 14, earlier.
+
+• For social security tax, use the employer rate of 6.2%           For corrections to 2020 Form 943, line 14d, if the period
+                                                                of limitations is still open, the credit for qualified sick and
+plus 40% of the employee rate of 6.2%, for a total rate of      family leave wages is only available for wages paid with
+8.68% of wages.                                                 respect to leave taken after March 31, 2020, and before
+                                                                January 1, 2021. For corrections to 2021, 2022, or 2023
+• For Medicare tax, use the employer rate of 1.45% plus         Form 943, line 14d, if the period of limitations is still open,
+                                                                the credit for qualified sick and family leave wages is only
+40% of the employee rate of 1.45%, for a total rate of          available for wages paid in 2021, 2022, or 2023 with
+2.03% of wages.                                                 respect to any leave taken after March 31, 2020, and
+                                                                before April 1, 2021. If you’re correcting a year before
+• For Additional Medicare Tax, 0.36% (40% of the                2020 because the period of limitations is still open, don’t
+                                                                enter any amount on line 23.
+employee rate of 0.9%) of wages subject to Additional
+Medicare Tax.                                                      Be sure to explain the reasons for this correction on
+                                                                line 41.
+• For federal income tax withholding, the rate is 3.0% of
+                                                                24b. Refundable Portion of Credit for Qualified
+wages.                                                          Sick and Family Leave Wages for Leave Taken
+                                                                After March 31, 2021, and Before October 1,
+   Unlike some other lines on Form 943-X, enter in column       2021
+1 only the corrected wages for workers being reclassified,
+not the amount paid to all employees. Enter in column 2         Caution: Before completing line 24b, determine if the
+previously reported wages (if any) to reclassified              period of limitations for correcting the line is still open.
+employees. To get the amount for column 4, use the              Generally, the period of limitations expired on April 15,
+applicable section 3509 rates. If you filed the required        2025, for wages paid in 2021; and April 15, 2026, for
+information returns for some employees but didn’t file          wages paid in 2022. For more information about the
+them for other employees, be sure to use the applicable         period of limitations, see Is There a Deadline for Filing
+rates for each employee when calculating the amounts in         Form 943-X, earlier.
+column 4 and show your calculations on line 41. The tax
+correction in column 4 will be a positive number if you            If you’re correcting the refundable portion of the credit
+increased the amount of wages you previously reported.          for qualified sick and family leave wages for leave taken
+See the instructions for line 40, later, for more information.  after March 31, 2021, and before October 1, 2021, that
+                                                                you reported on Form 943, line 14f, enter the total
+20. Subtotal                                                    corrected amount from Worksheet 2, Step 2, line 2s, in
+                                                                column 1. In column 2, enter the amount you originally
+Combine the amounts on lines 6–19 of column 4 and               reported or as previously corrected. In column 3, enter the
+enter the total on line 20.                                     difference between columns 1 and 2. For more information
+                                                                about the credit for qualified sick and family leave wages,
+   Example. You entered “1,400.00” in column 4 of line 6,       go to IRS.gov/PLC.
+“-500.00” in column 4 of line 9, and “-100.00” in column 4
+of line 11. Combine these amounts and enter “800.00” in            Copy the amount in column 3 to column 4. However, to
+column 4 of line 20.                                            properly show the amount as a credit or balance due item,
+                                                                enter a positive number in column 3 as a negative number
+Line 6 (column 4)     1,400.00                                  in column 4 or a negative number in column 3 as a
+Line 9 (column 4)     (500.00)                                  positive number in column 4. For an example of how to
+Line 11 (column 4)  + (100.00)                                  report amounts in columns 1–4 for an employment tax
+                                                                credit, see the instructions for line 14, earlier.
+Line 20 (column 4)      800.00
+                                                                   For corrections to 2021, 2022, or 2023 Form 943,
+23. Refundable Portion of Credit for Qualified                  line 14f, the credit for qualified sick and family leave wages
+Sick and Family Leave Wages for Leave Taken
+After March 31, 2020, and Before April 1, 2021                                            Instructions for Form 943-X (Rev. 2-2026)
+
+Caution: Before completing line 23, determine if the
+period of limitations for correcting the line is still open.
+Generally, the period of limitations expired on April 15,
+2024, for wages paid in 2020; April 15, 2025, for wages
+paid in 2021; and April 15, 2026, for wages paid in 2022.
+For more information about the period of limitations, see Is
+There a Deadline for Filing Form 943-X, earlier.
+
+   If you’re correcting the refundable portion of the credit
+for qualified sick and family leave wages for leave taken
+
+18
+is only available for wages paid in 2021, 2022, or 2023        an FTD penalty caused by an incorrect, incomplete, or
+with respect to any leave taken after March 31, 2021, and      missing Form 943-A. Don’t include the tax increase
+before October 1, 2021. If you’re correcting a year before     reported on Form 943-X on any amended Form 943-A you
+2021 because the period of limitations is still open, don’t    file.
+enter any amount on line 24b.
+                                                                  If you owe tax and are filing a late Form 943-X, that is,
+   Be sure to explain the reasons for this correction on       after the due date of Form 943 for the year in which you
+line 41.                                                       discovered the error, you must file an amended Form
+                                                               943-A with the Form 943-X. Otherwise, the IRS may
+24c. Refundable Portion of COBRA Premium                       assess an “averaged” FTD penalty. The total tax reported
+Assistance Credit                                              on Form 943-A, line M, must match the corrected tax
+                                                               (Form 943, line 13, combined with any correction reported
+COBRA premium assistance is available for periods of           on Form 943-X, line 20) for the year, less any previous
+coverage beginning on or after April 1, 2021, through          abatements and interest-free tax assessments.
+periods of coverage beginning on or before September
+30, 2021. For more information, see Credit for COBRA           Payment methods. You’re encouraged to pay the
+premium assistance payments is limited to periods of           amount you owe on line 25 electronically by electronic
+coverage beginning on or after April 1, 2021, through          funds transfer (EFT), or by credit or debit card. An EFT
+periods of coverage beginning on or before September           can be made using the Electronic Federal Tax Payment
+30, 2021, under Reminders, earlier.                            System (EFTPS), or your IRS business tax account. If you
+                                                               can’t pay electronically, pay by check or money order.
+   If you’re correcting the refundable portion of the
+COBRA premium assistance credit that you reported on           • For more information about EFTPS, go to EFTPS.gov or
+Form 943, line 14g, enter the total corrected amount from
+Worksheet 3, Step 2, line 2h, in column 1. In column 2,        call EFTPS Customer Service at 800-555-4477
+enter the amount you originally reported or as previously      (800-244-4829 (Spanish) or 303-967-5916 if you’re
+corrected. In column 3, enter the difference between           outside the United States (toll call)). To contact EFTPS
+columns 1 and 2.                                               using Telecommunications Relay Services (TRS) for
+                                                               people who are deaf, hard of hearing, or have a speech
+   Copy the amount in column 3 to column 4. However, to        disability, dial 711 and then provide the TRS assistant the
+properly show the amount as a credit or balance due item,      800-555-4477 number above or 800-733-4829. Additional
+enter a positive number in column 3 as a negative number       information about EFTPS is also available in Pub. 966.
+in column 4 or a negative number in column 3 as a
+positive number in column 4. For an example of how to          • For more information about making payments through
+report amounts in columns 1–4 for an employment tax
+credit, see the instructions for line 14, earlier.             your IRS business tax account, go to IRS.gov/
+                                                               BusinessAccount.
+   Be sure to explain the reasons for this correction on
+line 41.                                                       • To pay by credit or debit card, go to IRS.gov/
+
+25. Total                                                      PayByCard. Your payment will be processed by a payment
+                                                               processor who will charge a processing fee.
+Combine the amounts from column 4 on lines 20–24c and
+enter the result on line 25.                                   • If you pay by check or money order, make it payable to
+
+Your credit. If the amount entered on line 25 is less than     “United States Treasury.” On your check or money order,
+zero, for example, “-115.00,” you have a credit because        be sure to write your EIN, “Form 943-X,” and the year
+you overreported your federal employment taxes.                corrected.
+
+• If you checked the box on line 1, include this amount on        You don’t have to pay if the amount you owe is less than
+                                                               $1.
+the “Total deposits” line of Form 943 for the year during
+which you filed Form 943-X. Don’t make any changes to          Lines 26, 27, and 31–36
+your record of federal tax liability reported on Form 943,
+line 17, or Form 943-A, unless you were assessed an FTD        For lines 26, 27, and 31–36, you’ll only enter amounts in
+penalty. For more information, see the Form 943-A              columns 1, 2, and 3. These lines don’t have an entry
+instructions.                                                  space for column 4 because these adjustments don’t
+                                                               directly result in an increase or decrease to your tax. The
+• If you checked the box on line 2, you’re filing a claim for  amounts entered on lines 26, 27, and 31–36 are amounts
+                                                               that you use on Worksheets 1–3, as applicable, to figure
+refund or abatement of the amount shown.                       your credits. If you reported an incorrect amount on lines
+                                                               18, 19, and 22–27 on your original Form 943, then you’ll
+   If your credit is less than $1, we will send a refund or    use lines 26, 27, and 31–36, respectively, of Form 943-X
+apply it to your next return only if you ask us in writing to  to report the corrections. Use Worksheets 1–3, as
+do so.                                                         applicable, to refigure your credits based on the corrected
+                                                               amounts reported in column 1. Be sure to explain the
+Amount you owe. If the amount on line 25 is a positive         reasons for your corrections on line 41.
+number, you must pay the amount you owe by the time
+you file Form 943-X. You may not use any credit that you       Caution: Before completing line(s) 26, 27, or 31–36,
+show on another Form 943-X to pay the amount you owe,          determine if the period of limitations for correcting the line
+even if you filed for the amount you owe and the credit at     is still open. Generally, the period of limitations expired on
+the same time.                                                 April 15, 2024, for wages paid in 2020; April 15, 2025, for
+                                                               wages paid in 2021; and April 15, 2026, for wages paid in
+   If you owe tax and are filing a timely Form 943-X, don’t
+file an amended Form 943-A unless you were assessed                                                                                     19
+
+Instructions for Form 943-X (Rev. 2-2026)
+2022. For more information about the period of limitations,       Be sure to explain the reasons for this correction on
+see Is There a Deadline for Filing Form 943-X, earlier.        line 41.
+
+26. Qualified Health Plan Expenses Allocable to                33. Amounts Under Certain Collectively
+Qualified Sick Leave Wages for Leave Taken                     Bargained Agreements Allocable to Qualified
+After March 31, 2020, and Before April 1, 2021                 Sick Leave Wages for Leave Taken After March
+                                                               31, 2021, and Before October 1, 2021
+If you’re correcting the qualified health plan expenses
+allocable to qualified sick leave wages for leave taken after  If you’re correcting the amounts under certain collectively
+March 31, 2020, and before April 1, 2021, that you             bargained agreements allocable to qualified sick leave
+reported on Form 943, line 18, enter the total corrected       wages for leave taken after March 31, 2021, and before
+amount for all employees in column 1. In column 2, enter       October 1, 2021, that you reported on Form 943, line 24,
+the amount you originally reported or as previously            enter the total corrected amount for all employees in
+corrected. In column 3, enter the difference between           column 1. In column 2, enter the amount you originally
+columns 1 and 2. Enter the corrected amount from column        reported or as previously corrected. In column 3, enter the
+1 on Worksheet 1, Step 2, line 2b.                             difference between columns 1 and 2. Enter the corrected
+                                                               amount from column 1 on Worksheet 2, Step 2, line 2c.
+   Be sure to explain the reasons for this correction on
+line 41.                                                          Be sure to explain the reasons for this correction on
+                                                               line 41.
+27. Qualified Health Plan Expenses Allocable to
+Qualified Family Leave Wages for Leave Taken                   34. Qualified Family Leave Wages for Leave
+After March 31, 2020, and Before April 1, 2021                 Taken After March 31, 2021, and Before October
+                                                               1, 2021
+If you’re correcting the qualified health plan expenses
+allocable to qualified family leave wages for leave taken      If you’re correcting the qualified family leave wages for
+after March 31, 2020, and before April 1, 2021, that you       leave taken after March 31, 2021, and before October 1,
+reported on Form 943, line 19, enter the total corrected       2021, that you reported on Form 943, line 25, enter the
+amount for all employees in column 1. In column 2, enter       total corrected amount in column 1. In column 2, enter the
+the amount you originally reported or as previously            amount you originally reported or as previously corrected.
+corrected. In column 3, enter the difference between           In column 3, enter the difference between columns 1 and
+columns 1 and 2. Enter the corrected amount from column        2. Enter the corrected amount from column 1 on
+1 on Worksheet 1, Step 2, line 2f.                             Worksheet 2, Step 2, line 2g.
+
+   Be sure to explain the reasons for this correction on          Be sure to explain the reasons for this correction on
+line 41.                                                       line 41.
+
+31. Qualified Sick Leave Wages for Leave Taken                 35. Qualified Health Plan Expenses Allocable to
+After March 31, 2021, and Before October 1,                    Qualified Family Leave Wages for Leave Taken
+2021                                                           After March 31, 2021, and Before October 1,
+                                                               2021
+If you’re correcting the qualified sick leave wages for leave
+taken after March 31, 2021, and before October 1, 2021,        If you’re correcting the qualified health plan expenses
+that you reported on Form 943, line 22, enter the total        allocable to qualified family leave wages for leave taken
+corrected amount in column 1. In column 2, enter the           after March 31, 2021, and before October 1, 2021, that
+amount you originally reported or as previously corrected.     you reported on Form 943, line 26, enter the total
+In column 3, enter the difference between columns 1 and        corrected amount for all employees in column 1. In column
+2. Enter the corrected amount from column 1 on                 2, enter the amount you originally reported or as
+Worksheet 2, Step 2, line 2a.                                  previously corrected. In column 3, enter the difference
+                                                               between columns 1 and 2. Enter the corrected amount
+   Be sure to explain the reasons for this correction on       from column 1 on Worksheet 2, Step 2, line 2h.
+line 41.
+                                                                  Be sure to explain the reasons for this correction on
+32. Qualified Health Plan Expenses Allocable to                line 41.
+Qualified Sick Leave Wages for Leave Taken
+After March 31, 2021, and Before October 1,                    36. Amounts Under Certain Collectively
+2021                                                           Bargained Agreements Allocable to Qualified
+                                                               Family Leave Wages for Leave Taken After
+If you’re correcting the qualified health plan expenses        March 31, 2021, and Before October 1, 2021
+allocable to qualified sick leave wages for leave taken after
+March 31, 2021, and before October 1, 2021, that you           If you’re correcting the amounts under certain collectively
+reported on Form 943, line 23, enter the total corrected       bargained agreements allocable to qualified family leave
+amount for all employees in column 1. In column 2, enter       wages for leave taken after March 31, 2021, and before
+the amount you originally reported or as previously            October 1, 2021, that you reported on Form 943, line 27,
+corrected. In column 3, enter the difference between           enter the total corrected amount for all employees in
+columns 1 and 2. Enter the corrected amount from column        column 1. In column 2, enter the amount you originally
+1 on Worksheet 2, Step 2, line 2b.                             reported or as previously corrected. In column 3, enter the
+
+20                                                                                       Instructions for Form 943-X (Rev. 2-2026)
+difference between columns 1 and 2. Enter the corrected      the top of Form 943-X, including the date you discovered
+amount from column 1 on Worksheet 2, Step 2, line 2i.        the error, and provide a detailed explanation on line 41.
+
+   Be sure to explain the reasons for this correction on     41. Explain Your Corrections
+line 41.
+                                                             Treasury regulations require you to explain in detail the
+Part 4: Explain Your Corrections for                         grounds and facts relied upon to support each correction.
+the Calendar Year You’re Correcting                          On line 41, describe in detail each correction you entered
+                                                             in column 4 on lines 6–14, 15b–19, 23, 24b, and 24c. Also,
+39. Corrections of Both Underreported and                    use line 41 to describe in detail corrections made on lines
+Overreported Amounts                                         26, 27, and 31–36. If you need more space, attach
+                                                             additional sheets, but be sure to write your name, EIN,
+Check the box on line 39 if any corrections you entered on   “Form 943-X,” and the calendar year you’re correcting on
+line(s) 6–14,15b–19, 23, 24b, 24c, 26, 27, or 31–36          the top of each sheet.
+column 3, reflect both underreported and overreported
+amounts.                                                        You must describe the events that caused the
+                                                             underreported or overreported amounts. Explanations
+   Example. If you had an increase to social security        such as “social security and Medicare wages were
+wages of $15,000 for Nathan Black and a decrease to          overstated,” “administrative/payroll errors were
+social security wages of $5,000 for Leah Green, you would    discovered,” or “taxes were not withheld” are insufficient
+enter $10,000 on line 6, column 3. That $10,000              and may delay processing your Form 943-X because the
+represents the net change from offsetting corrections.       IRS may need to ask for a more complete explanation.
+
+   On line 41, you must explain the reasons for both the        Provide the following information in your explanation for
+$15,000 increase and the $5,000 decrease.                    each correction.
+
+40. Did You Reclassify Any Workers?                          • Form 943-X line number(s) affected.
+                                                             • Date you discovered the error.
+Check the box on line 40 if you reclassified any workers to  • Amount of the error.
+be independent contractors or nonemployees. Also, check      • Cause of the error.
+this box if the IRS or you determined that workers you
+treated as independent contractors or nonemployees              You may report the information in paragraph form. The
+should be classified as employees. On line 41, give us a     following paragraph is an example.
+detailed reason why any worker was reclassified and, if
+you used section 3509 rates on lines 16–19 for any worker       “The $1,000 difference shown in column 3 of lines 6
+reclassified as an employee, explain why section 3509        and 9 was discovered on May 15, 2025, during an internal
+rates apply and what rates you used.                         payroll audit. We discovered that we included $1,000 of
+                                                             wages for one of the employees twice. This correction
+Return not filed because you didn’t treat any workers        removes the reported wages that were never paid.”
+as employees. If you didn’t previously file Form 943
+because you mistakenly treated workers as independent           For corrections shown on lines 16–19, explain why the
+contractors or nonemployees, file a Form 943 for each        correction was necessary and attach any notice you
+delinquent year.                                             received from the IRS.
+
+   On each Form 943 for which you’re entitled to use         Part 5: Sign Here
+section 3509 rates, complete the following steps.
+                                                             You must complete all five pages of Form 943-X and sign
+• Write “Misclassified Employees” in bold letters            it on page 5. If you don’t sign, processing of Form 943-X
+                                                             will be delayed.
+across the top margin of page 1.
+                                                             Who must sign Form 943-X? The following persons are
+• Enter a zero on line 13.                                   authorized to sign the return for each type of business
+• Complete the signature area.                               entity.
+• Attach a completed Form 943-X (see instructions next).
+                                                             • Sole proprietorship—The individual who owns the
+   On each attached Form 943-X, complete the following
+steps.                                                       business.
+
+• Complete the top of Form 943-X, including the date you     • Corporation (including a limited liability company
+
+discovered the error.                                        (LLC) treated as a corporation)—The president, the
+                                                             vice president, or other principal officer duly authorized to
+• Enter the wage amounts on lines 16–19, column 1.           sign.
+• Enter zeros on lines 16–19, column 2.
+• Complete columns 3 and 4 as instructed in Part 3.          • Partnership (including an LLC treated as a
+• Provide a detailed statement on line 41.
+• Complete the signature area.                               partnership) or unincorporated organization—A
+                                                             responsible and duly authorized partner, member, or
+Caution: If you can’t use section 3509 rates (for example,   officer having knowledge of its affairs.
+because the workers you treated as nonemployees were
+certain statutory employees), file a Form 943 for each       • Single-member LLC treated as a disregarded entity
+delinquent year. Write “Misclassified Employees” in
+bold letters across the top margin of page 1 of each Form    for federal income tax purposes—The owner of the
+943. Complete Form 943 using the Instructions for Form       LLC or a principal officer duly authorized to sign.
+943. Attach a Form 943-X to each Form 943. Complete
+                                                             • Trust or estate—The fiduciary.
+Instructions for Form 943-X (Rev. 2-2026)
+                                                                                                                                      21
+   Form 943-X may also be signed by a duly authorized           If you’re a paid preparer, enter your preparer tax
+agent of the taxpayer if a valid power of attorney has been  identification number (PTIN) in the space provided.
+filed.                                                       Include your complete address. If you work for a firm,
+                                                             enter the firm’s name and the EIN of the firm. You can
+Alternative signature method. Corporate officers or          apply for a PTIN online or by filing Form W-12. For more
+duly authorized agents may sign Form 943-X by rubber         information about applying for a PTIN online, go to
+stamp, mechanical device, or computer software program.      IRS.gov/PTIN. You can’t use your PTIN in place of the EIN
+For details and required documentation, see Rev. Proc.       of the tax preparation firm.
+2005-39, 2005-28 I.R.B. 82, available at IRS.gov/irb/
+2005-28_IRB#RP-2005-39.                                         Generally, you’re not required to complete this section if
+                                                             you’re filing the return as a reporting agent and have a
+Paid Preparer Use Only                                       valid Form 8655 on file with the IRS. However, a reporting
+                                                             agent must complete this section if the reporting agent
+A paid preparer must sign Form 943-X and provide the         offered legal advice, for example, advising the client on
+information in the Paid Preparer Use Only section of Part 5  determining whether its workers are employees or
+if the preparer was paid to prepare Form 943-X and isn’t     independent contractors for federal tax purposes.
+an employee of the filing entity. Paid preparers must sign
+paper returns with a manual signature. The preparer must
+give you a copy of the return in addition to the copy to be
+filed with the IRS.
+
+22                                                           Instructions for Form 943-X (Rev. 2-2026)
+Worksheet 1. Adjusted Credit for Qualified Sick and Family Leave Wages for Leave Taken After March 31,
+2020, and Before April 1, 2021
+
+Keep for Your Records
+
+ You must use this worksheet if you claimed the credit for qualified sick and family leave wages for leave taken after March 31, 2020, and
+ before April 1, 2021, on your original Form 943 and you correct any amounts used to figure the credit for qualified sick and family leave
+ wages for leave taken after March 31, 2020, and before April 1, 2021. You’ll also use this worksheet to figure this credit if you’re claiming it
+ for the first time on Form 943-X.
+
+Step 1.         Determine the corrected employer share of social security tax after it is reduced by any credit claimed on Form
+           1a   8974 and any credit to be claimed on Form 5884-C and/or Form 5884-D
+           1b
+           1c   Enter the amount of social security wages from Form 943, line 2, or, if corrected,
+                the amount from Form 943-X, line 6, column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1a
+           1d
+           1e   Multiply line 1a by 6.2% (0.062) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1b
+           1f
+           1g   If you’re a third-party payer of sick pay that isn’t an agent and you’re claiming
+                credits for amounts paid to your employees, enter the employer share of social
+           1h   security tax included on Form 943, line 10, or, if corrected, the amount of the
+           1i   employer share of social security tax on sick pay that you included on Form 943-X,
+           1j   line 12, column 1 (enter as a negative number) . . . . . . . . . . . . . . . . . . . . . . . . . . . 1c
+
+                Employer share of social security tax included on Form 943-X, line 17,
+                column 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1d
+
+                Employer share of social security tax. Combine lines 1b, 1c, and 1d . . . . . . . . .                                          1e
+
+                Enter the amount from Form 8974, line 12 (including any amended Form 8974
+                attached to Form 943-X) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1f
+
+                Enter the amount from Form 5884-C, line 11, for this year (for 2020, this amount
+                was also included on Form 943, line 22, or, if corrected, the amount from Form
+                943-X, line 30, column 1) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1g
+
+                Enter the amount from Form 5884-D, line 12, for the year . . . . . . . . . . . . . . . . . . . . 1h
+
+                Total nonrefundable credits already used against the employer share of
+                social security tax. Add lines 1f, 1g, and 1h . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                        1i
+
+                Employer share of social security tax remaining. Subtract line 1i                                                              1j
+                from line 1e . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+Step 2.         Figure the sick and family leave credit
+
+         2a Qualified sick leave wages reported on Form 943, line 2a, or, if corrected, the
+                   amount from Form 943-X, line 7, column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2a
+
+         2a(i)  Qualified sick leave wages included on Form 943, line 4, or, if corrected, the
+                amount from Form 943-X, line 9, column 1, but not included on Form 943, line 2a,
+                or Form 943-X, line 7, column 1, because the wages reported on that line were
+                limited by the social security wage base . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2a(i)
+
+         2a(ii) Total qualified sick leave wages. Add lines 2a and 2a(i) . . . . . . . . . . . . . . . . . . . . . . 2a(ii)
+
+         2a(iii) Qualified sick leave wages excluded from the definition of employment under
+                   sections 3121(b)(1)–(22) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2a(iii)
+
+         2b Qualified health plan expenses allocable to qualified sick leave wages (Form 943,
+                   line 18, or, if corrected, Form 943-X, line 26, column 1) . . . . . . . . . . . . . . . . . . . . . . 2b
+
+         2c Employer share of Medicare tax on qualified sick leave wages. Multiply line 2a(ii)
+                   by 1.45% (0.0145) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2c
+
+         2d Credit for qualified sick leave wages. Add lines 2a(ii), 2a(iii), 2b, and 2c . . . . . .                                           2d
+
+         2e Qualified family leave wages reported on Form 943, line 2b, or, if corrected, the
+                   amount from Form 943-X, line 8, column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2e
+
+         2e(i)  Qualified family leave wages included on Form 943, line 4, or, if corrected, the
+                amount from Form 943-X, line 9, column 1, but not included on Form 943, line 2b,
+                or Form 943-X, line 8, column 1, because the wages reported on that line were
+                limited by the social security wage base . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2e(i)
+
+         2e(ii) Total qualified family leave wages. Add lines 2e and 2e(i) . . . . . . . . . . . . . . . . . . . . 2e(ii)
+
+         2e(iii) Qualified family leave wages excluded from the definition of employment under
+                   sections 3121(b)(1)–(22) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2e(iii)
+
+         2f     Qualified health plan expenses allocable to qualified family leave wages (Form
+                943, line 19, or, if corrected, Form 943-X, line 27, column 1) . . . . . . . . . . . . . . . . . . 2f
+
+         2g Employer share of Medicare tax on qualified family leave wages. Multiply line 2e(ii)
+                   by 1.45% (0.0145) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2g
+
+         2h Credit for qualified family leave wages. Add lines 2e(ii), 2e(iii), 2f,                                                            2h
+                and 2g . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+         2i     Credit for qualified sick and family leave wages. Add lines 2d and 2h . . . . . . .                                            2i
+
+         2j     Nonrefundable portion of credit for qualified sick and family leave wages
+                for leave taken after March 31, 2020, and before April 1, 2021. Enter the
+                smaller of line 1j or line 2i. Enter this amount on Form 943-X, line 14,
+                column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     2j
+
+         2k Refundable portion of credit for qualified sick and family leave wages for
+                leave taken after March 31, 2020, and before April 1, 2021. Subtract line 2j
+                from line 2i and enter this amount on Form 943-X, line 23, column 1 . . . . . . . . . . . .                                    2k
+
+Instructions for Form 943-X (Rev. 2-2026)                                                                                                          23
+Worksheet 2. Adjusted Credit for Qualified Sick and Family Leave Wages for Leave Taken After March 31,
+2021, and Before October 1, 2021
+
+Keep for Your Records
+
+You must use this worksheet if you claimed the credit for qualified sick and family leave wages for leave taken after March 31, 2021, and before October 1, 2021,
+on your original Form 943 and you correct any amounts used to figure the credit for qualified sick and family leave wages for leave taken after March 31, 2021,
+and before October 1, 2021. You’ll also use this worksheet to figure this credit if you’re claiming it for the first time on Form 943-X.
+
+Step 1.          Determine the corrected employer share of Medicare tax
+             1a  Enter the amount of Medicare wages from Form 943, line 4, or, if corrected, the amount from
+             1b  Form 943-X, line 9, column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1a
+             1c  Multiply line 1a by 1.45% (0.0145) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1b
+                 If you’re a third-party payer of sick pay that isn’t an agent and you’re claiming credits for amounts
+             1d  paid to your employees, enter the employer share of Medicare tax included on Form 943, line 10,
+                 or, if corrected, the amount of the employer share of Medicare tax on sick pay that you included
+                 on Form 943-X, line 12, column 1 (enter as a negative number) . . . . . . . . . . . . . . . . . . . . . . 1c
+                 Employer share of Medicare tax included on Form 943-X, line 18, column 4 . . . . . . . . . . . . . . 1d
+
+         1e Employer share of Medicare tax. Combine lines 1b, 1c, and 1d . . . . . . . . . . . . . . . . . . . . .                                         1e
+
+         1f      For corrections to tax years beginning after December 31, 2022, only, enter the amount from                                   1f
+                 Form 8974, line 16 (including any amended Form 8974 attached to Form 943-X) . . . . . . . . . .
+
+         1g Employer share of Medicare tax remaining. Subtract line 1f from line 1e . . . . . . . . . . . . . .                                            1g
+
+Step 2.          Figure the sick and family leave credit
+
+         2a Qualified sick leave wages for leave taken after March 31, 2021, and before October 1, 2021,
+                   reported on Form 943, line 22, or, if corrected, the amount from Form 943-X, line 31,
+                   column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2a
+
+         2a(i)   Qualified sick leave wages included on Form 943, line 22, or, if corrected, the amount from Form
+                 943-X, line 31, column 1, that were not included as wages reported on Form 943, lines 2 and 4,
+                 or, if corrected, the amount from Form 943-X, lines 6 and 9, column 1, because the qualified sick
+                 leave wages were excluded from the definition of employment under sections 3121(b)(1)–
+                 (22) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2a(i)
+
+         2a(ii) Subtract line 2a(i) from line 2a . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2a(ii)
+
+         2a(iii) Qualified sick leave wages included on Form 943, line 22, or, if corrected, the amount from Form
+                   943-X, line 31, column 1, that were not included as wages reported on Form 943, line 2, or, if
+                   corrected, the amount from Form 943-X, line 6, column 1, because the qualified sick leave wages
+                   were limited by the social security wage base . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2a(iii)
+
+         2a(iv) Subtract line 2a(iii) from line 2a(ii) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2a(iv)
+
+         2b Qualified health plan expenses allocable to qualified sick leave wages for leave taken after March
+                   31, 2021, and before October 1, 2021, reported on Form 943, line 23, or, if corrected, the amount
+                   from Form 943-X, line 32, column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2b
+
+         2c Amounts under certain collectively bargained agreements allocable to qualified sick leave wages
+                   for leave taken after March 31, 2021, and before October 1, 2021, reported on Form 943, line 24,
+                   or, if corrected, the amount from Form 943-X, line 33, column 1 . . . . . . . . . . . . . . . . . . . . . . . 2c
+
+         2d Employer share of social security tax on qualified sick leave wages. Multiply line 2a(iv) by 6.2%
+                   (0.062) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2d
+
+         2e Employer share of Medicare tax on qualified sick leave wages. Multiply line 2a(ii) by 1.45%
+                   (0.0145) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2e
+
+         2f      Credit for qualified sick leave wages. Add lines 2a, 2b, 2c, 2d, and 2e . . . . . . . . . . . . . . . .                                   2f
+
+         2g Qualified family leave wages for leave taken after March 31, 2021, and before October 1, 2021,
+                   reported on Form 943, line 25, or, if corrected, the amount from Form 943-X, line 34,
+                   column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2g
+
+         2g(i)   Qualified family leave wages included on Form 943, line 25, or, if corrected, the amount from
+                 Form 943-X, line 34, column 1, that were not included as wages reported on Form 943, lines 2
+                 and 4, or, if corrected, the amount from Form 943-X, lines 6 and 9, column 1, because the
+                 qualified family leave wages were excluded from the definition of employment under sections
+                 3121(b)(1)–(22) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2g(i)
+
+         2g(ii) Subtract line 2g(i) from line 2g . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2g(ii)
+
+         2g(iii) Qualified family leave wages included on Form 943, line 25, or, if corrected, the amount from
+                   Form 943-X, line 34, column 1, that were not included as wages reported on Form 943, line 2, or,
+                   if corrected, the amount from Form 943-X, line 6, column 1, because the qualified family leave
+                   wages were limited by the social security wage base . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2g(iii)
+
+         2g(iv) Subtract line 2g(iii) from line 2g(ii) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2g(iv)
+
+         2h Qualified health plan expenses allocable to qualified family leave wages for leave taken after
+                   March 31, 2021, and before October 1, 2021, reported on Form 943, line 26, or, if corrected, the
+                   amount from Form 943-X, line 35, column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2h
+
+         2i      Amounts under certain collectively bargained agreements allocable to qualified family leave
+                 wages for leave taken after March 31, 2021, and before October 1, 2021, reported on Form 943,
+                 line 27, or, if corrected, the amount from Form 943-X, line 36, column 1 . . . . . . . . . . . . . . . . . 2i
+
+         2j      Employer share of social security tax on qualified family leave wages. Multiply line 2g(iv) by 6.2%
+                 (0.062) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2j
+
+         2k Employer share of Medicare tax on qualified family leave wages. Multiply line 2g(ii) by 1.45%
+                   (0.0145) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2k
+
+         2l      Credit for qualified family leave wages. Add lines 2g, 2h, 2i, 2j, and 2k . . . . . . . . . . . . . . .                                   2l
+
+         2m Credit for qualified sick and family leave wages. Add lines 2f and 2l . . . . . . . . . . . . . . . . .                                        2m
+
+         2n Reserved for future use
+
+         2o Enter any credit claimed under section 41 for increasing research activities with respect to any
+                   wages taken into account for the credit for qualified sick and family leave wages . . . . . . . . . . . 2o
+
+         2p Reserved for future use
+
+         2q Credit for qualified sick and family leave wages after adjusting for other credits. Subtract
+                 line 2o from line 2m . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .              2q
+
+         2r      Nonrefundable portion of credit for qualified sick and family leave wages for leave taken
+                 after March 31, 2021, and before October 1, 2021. Enter the smaller of line 1g or line 2q.
+                 Enter this amount on Form 943-X, line 15b, column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                             2r
+
+         2s Refundable portion of credit for qualified sick and family leave wages for leave taken
+                 after March 31, 2021, and before October 1, 2021. Subtract line 2r from line 2q and enter this
+                 amount on Form 943-X, line 24b, column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                          2s
+
+24                                                        Instructions for Form 943-X (Rev. 2-2026)
+Worksheet 3. Adjusted COBRA Premium Assistance Credit
+
+Keep for Your Records
+
+ You must use this worksheet if you claimed the COBRA premium assistance credit on your original Form 943 and you correct any amounts used to figure the
+ COBRA premium assistance credit. You’ll also use this worksheet to figure this credit if you’re claiming it for the first time on Form 943-X.
+
+Step 1.      Determine the corrected employer share of Medicare tax
+
+         1a If you completed Worksheet 2 and you’re also claiming the COBRA premium assistance credit,
+             enter the amount listed on Worksheet 2, line 1g. Otherwise, complete lines 1b–1h below and
+             then go to Step 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .              1a
+
+         1b Enter the amount of Medicare wages from Form 943, line 4, or, if corrected, the amount from
+                   Form 943-X, line 9, column 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1b
+
+         1c  Multiply line 1b by 1.45% (0.0145) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1c
+
+         1d If you’re a third-party payer of sick pay that isn’t an agent and you’re claiming credits for
+                   amounts paid to your employees, enter the employer share of Medicare tax included on Form
+                   943, line 10, or, if corrected, the amount of the employer share of Medicare tax on sick pay that
+                   you included on Form 943-X, line 12, column 1 (enter as a negative number) . . . . . . . . . . . 1d
+
+         1e Employer share of Medicare tax included on Form 943-X, line 18, column 4 . . . . . . . . . . . . . 1e
+
+         1f  Employer share of Medicare tax. Combine lines 1c, 1d, and 1e . . . . . . . . . . . . . . . . . . .                                       1f
+
+         1g For corrections to tax years beginning after December 31, 2022, only, enter the amount from 1g
+                   Form 8974, line 16 (including any amended Form 8974 attached to Form 943-X) . . . . . . . . .
+
+         1h Employer share of Medicare tax remaining. Subtract line 1g from line 1f . . . . . . . . . . . .                                           1h
+
+Step 2.      Figure the COBRA premium assistance credit
+
+         2a Enter the COBRA premium assistance that you provided for periods of coverage beginning on
+                   or after April 1, 2021, through periods of coverage beginning on or before September 30,
+                   2021 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2a
+
+         2b Enter the amount of the employer share of Medicare tax from Step 1, line 1a, or, if applicable,
+                   Step 1, line 1h . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2b
+
+         2c Enter the amount of the nonrefundable portion of the credit for qualified sick and family leave
+                   wages for leave taken after March 31, 2021, and before October 1, 2021 (this amount may
+                   come from Worksheet 2, Step 2, line 2r, in these instructions if you’re correcting that credit or
+                   you may need to enter the credit claimed on your original Form 943) . . . . . . . . . . . . . . . . . . 2c
+
+         2d Reserved for future use
+
+         2e Reserved for future use
+
+         2f  Subtract line 2c from line 2b . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2f
+
+         2g Nonrefundable portion of the COBRA premium assistance credit. Enter the smaller of
+             line 2a or line 2f. Enter this amount on Form 943-X, line 15c, column 1 . . . . . . . . . . . . . . . .                                  2g
+
+         2h Refundable portion of the COBRA premium assistance credit. Subtract line 2g from
+             line 2a and enter this amount on Form 943-X, line 24c, column 1 . . . . . . . . . . . . . . . . . . . .                                  2h
+
+How Can You Get Forms, Instructions,                                    You’re not required to provide the information requested
+and Publications From the IRS?                                       on a form that is subject to the Paperwork Reduction Act
+                                                                     unless the form displays a valid OMB control number.
+You can view, download, or print most of the forms,                  Books or records relating to a form or its instructions must
+instructions, and publications you may need at IRS.gov/              be retained as long as their contents may become
+Forms. Otherwise, you can go to IRS.gov/OrderForms to                material in the administration of any Internal Revenue law.
+place an order and have them mailed to you. The IRS will             Generally, tax returns and return information are
+process your order for forms and publications as soon as             confidential, as required by section 6103.
+possible. Don’t resubmit requests you’ve already sent us.
+You can get forms and publications faster online.                       The time needed to complete and file Form 943-X will
+                                                                     vary depending on individual circumstances. The
+Paperwork Reduction Act Notice. We ask for the                       estimated burden for employers filing Form 943-X is
+information on Form 943-X to carry out the Internal                  approved under OMB control number 1545-0029 and is
+Revenue laws of the United States. You’re required to give           included in the estimates shown in the Instructions for
+us the information. We need it to ensure that you’re                 Form 943.
+complying with these laws and to allow us to figure and
+collect the right amount of tax.
+
+Instructions for Form 943-X (Rev. 2-2026)                                                                                                                 25
+

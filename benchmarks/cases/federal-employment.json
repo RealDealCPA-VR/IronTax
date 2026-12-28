@@ -845,6 +845,33 @@
         ],
         "derivation": "State B is Texas and State C California for 2025: Schedule A credit reduction 3,000 x 0.012 = 36 (line 11). Line 8 = 7,000 x 0.006 = 42; line 12 = 42 + 36 = 78."
       }
+    },
+    {
+      "id": "form-943x-wages-counted-twice-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "return": "943X",
+      "facts": {
+        "f943x_line6": -2000,
+        "f943x_line9": -2000
+      },
+      "expect": {
+        "values": {
+          "f943x_line6_tax": -248,
+          "f943x_line9_tax": -58,
+          "f943x_line25": -306,
+          "f943x_credit": 306
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-i943x-2026-02",
+        "quote": [
+          "Column 3 (difference) -2,000.00 Tax rate (12.4%) x 0.124 Column 4 (tax correction) -248.00",
+          "Tax rate (2.9%) x 0.029 Column 4 (tax correction) -58.00"
+        ],
+        "derivation": "Instructions for Form 943-X, examples for lines 6 and 9: social security wages and Medicare wages each decreased by $2,000 (column 3 -2,000.00): line 6 column 4 -2,000 x 0.124 = -248.00 and line 9 column 4 -2,000 x 0.029 = -58.00. Line 20 combines column 4 of lines 6-19 and line 25 lines 20-24c: -306.00, a credit (overreported tax) of $306."
+      }
     }
   ]
 }

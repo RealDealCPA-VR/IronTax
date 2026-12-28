@@ -1,0 +1,30 @@
+{
+  "return": "943X",
+  "issues": [
+    {
+      "id": "fed.f943x.return",
+      "title": "Adjusted employer's annual federal tax return for agricultural employees or claim for refund (Form 943-X)",
+      "trigger": "true",
+      "targets": [
+        "f943x_line6_tax",
+        "f943x_line9_tax",
+        "f943x_line10_tax",
+        "f943x_line16_tax",
+        "f943x_line17_tax",
+        "f943x_line18_tax",
+        "f943x_line19_tax",
+        "f943x_line20",
+        "f943x_line25",
+        "f943x_amount_owed",
+        "f943x_credit"
+      ],
+      "keywords": [
+        "943-X",
+        "943x",
+        "correction",
+        "amended agricultural payroll"
+      ]
+    }
+  ],
+  "conflicts": []
+}

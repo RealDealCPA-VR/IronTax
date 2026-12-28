@@ -877,6 +877,14 @@ Global acceptance rules (apply to every task):
   checked when none of a return's pay is subject to the taxes. Guard fed.f941.guard.other still reports exempt wages
   on a return stated line by line. Still open: the COVID-era Form 941-X lines, mixed corrections, Forms 943-X and
   CT-1 X, and Form 940 for AS, GU and MP.
+  Part 5 done 2026-12-28: Form 943-X ("return": "943X", rule fed.f943x.return) from the February 2026 revision used
+  for every open year: lines 6, 9 and 10 at 0.124, 0.029 and 0.009 (the employer-share-only rates 0.062 and 0.0145
+  on a decrease), lines 11 and 12 copied, line 13 reversed, lines 16-19 at the section 3509 rates, line 20 and line
+  25 with the amount owed or the credit. The instructions' wages-counted-twice examples are a source-proven
+  benchmark case. COVID-era lines and mixed corrections are reported by guard fed.f943x.guard.other, a prior-year
+  nonadministrative Additional Medicare Tax correction is refused by name, and a Form 943 return with corrections
+  now points to Form 943-X. Still open: the COVID-era Forms 941-X, 943-X and 944-X lines, mixed corrections, Form
+  CT-1 X and Form 940 for AS, GU and MP.
 - [ ] 13.29 What 13.26 leaves stated or refuses by name: Form 720 IRS No. 79 (other fuels), Nos. 51 and 117 (credit
   recaptures at the rate used for the credit), No. 142 (designated drugs) and No. 150 (stock repurchases, Form 7208);
   Schedule A (the semimonthly liability record), Schedule C claims and Schedule T (two-party exchange gallons); Form
@@ -1290,6 +1298,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Form 943-X, 13.28 part 5):** corrections of a year's Form 943 for agricultural employers.
+  Gate: 1,647 tests pass; bench 463/463 (95 source-proven, 368 hand-worked); 175 rules, 934 authorities, 538 snapshots.
 - **2026-12-28 (Form 720 Schedule C claims, 13.29 part 4):** lines 1-10 at the printed rates with the minimum claims.
   Gate: 1,643 tests pass; bench 462/462 (94 source-proven, 368 hand-worked); 173 rules, 928 authorities, 536 snapshots.
 - **2026-12-28 (International boycott reduction, 13.25 part 2):** Form 1116 line 34 by the Schedule A (Form 5713) factor.

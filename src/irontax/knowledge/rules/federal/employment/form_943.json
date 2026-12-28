@@ -276,7 +276,7 @@
   },
   {
     "id": "fed.f943.guard.other",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -295,12 +295,12 @@
         "type": "bool",
         "default": false,
         "assumption": "No corrections of earlier years",
-        "description": "Corrections of earlier years' Forms 943 (Form 943-X)"
+        "description": "Corrections of earlier years' Forms 943 (Form 943-X: a separate case with \"return\": \"943X\")"
       }
     },
     "condition": "f943_other_situation",
     "provision": "Form 943-X",
-    "message": "Form 943-X corrections are not figured.",
+    "message": "Corrections of an earlier year's Form 943 are not figured on Form 943: they are Form 943-X, a case with \"return\": \"943X\".",
     "todo": "13.28",
     "affects": [
       "f943_line13"

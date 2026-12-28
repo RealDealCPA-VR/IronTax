@@ -6520,5 +6520,29 @@
   "text_sha256": "5a10c93e93d44732e50c46f3378efa618b56e30fe7d4d7417ed757b5946ba03a",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "IRS"
+ },
+ {
+  "id": "irs-f943x-2026-02",
+  "title": "Form 943-X, Adjusted Employer's Annual Federal Tax Return for Agricultural Employees or Claim for Refund (Rev. February 2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f943x.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "988f4b4becd41c2c55cf922b79c9c9b6d527e96a6a741f8f72afb4675f937aa9",
+  "original_bytes": 200808,
+  "file": "irs-f943x-2026-02.txt",
+  "text_sha256": "9e4cd12620742da055283b336869050f36a7dd0fb2608d31bcfd26bff3614ecc",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i943x-2026-02",
+  "title": "Instructions for Form 943-X (Rev. February 2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i943x.pdf",
+  "retrieved": "2026-12-28",
+  "original_sha256": "9f7f8f04e4357dff64043af7f54ed7e7f0872d19912c8be21cbf5cc678bbd14d",
+  "original_bytes": 362244,
+  "file": "irs-i943x-2026-02.txt",
+  "text_sha256": "3747b74e3fac3fa0bd15e4e4937952c8d3b6f6ebd49f6cda165ace2733d1c73e",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
  }
 ]

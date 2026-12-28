@@ -1,0 +1,375 @@
+[
+  {
+    "id": "fed.f943x.return",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Adjusted employer's annual federal tax return for agricultural employees (Form 943-X Part 3, lines 6-25)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f943x-2024",
+      "f943x-2025",
+      "f943x-2026",
+      "i943x-2024",
+      "i943x-2025",
+      "i943x-2026"
+    ],
+    "forms": [
+      "Form 943-X"
+    ],
+    "notes": "The case's tax year is the year of the Form 943 corrected; the current revision (February 2026) is used for every open year. Each line takes column 3 (the corrected amount less the amount originally reported). Column 4 is column 3 times the tax rate on lines 6 (0.124), 9 (0.029) and 10 (0.009), the employer-share-only rates 0.062 and 0.0145 on a decrease, column 3 itself on lines 11 and 12 and column 3 reversed on line 13. Line 25 is line 20 when no refundable credit is corrected. The COVID-era sick and family leave and COBRA lines are reported by guard fed.f943x.guard.other. Lines 16-19 use the section 3509 rates for reclassified workers: 1.5%, 7.44%, 1.74% and 0.18% of the column 3 wages when the required information returns were filed, 3.0%, 8.68%, 2.03% and 0.36% when they weren't; workers of both kinds are given separately and each part is rounded.",
+    "inputs": {
+      "f943x_line11": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 11 not corrected",
+        "description": "Form 943-X line 11 column 3: federal income tax withheld (Form 943 line 8) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "f943x_line6": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 6 not corrected",
+        "description": "Form 943-X line 6 column 3: taxable social security wages (Form 943 line 2) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "f943x_line9": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 9 not corrected",
+        "description": "Form 943-X line 9 column 3: taxable Medicare wages (Form 943 line 4) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "f943x_line10": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 10 not corrected",
+        "description": "Form 943-X line 10 column 3: wages subject to Additional Medicare Tax withholding (Form 943 line 6) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "f943x_line12": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 12 not corrected",
+        "description": "Form 943-X line 12 column 3: tax adjustments (Form 943 line 10) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "f943x_line13": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 13 not corrected",
+        "description": "Form 943-X line 13 column 3: qualified small business payroll tax credit for increasing research activities (Form 943 line 12; attach a corrected Form 8974) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "f943x_line16_filed": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 19 not corrected",
+        "description": "Form 943-X line 16 column 3 (special addition to wages for federal income tax, section 3509): corrected wages of workers reclassified as employees for whom you filed the required information returns, less the amount previously reported for them; negative for a decrease"
+      },
+      "f943x_line16_unfiled": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 19 not corrected for workers without information returns",
+        "description": "Form 943-X line 16 column 3 (special addition to wages for federal income tax, section 3509): corrected wages of workers reclassified as employees for whom you didn't file the required information returns, less the amount previously reported for them; negative for a decrease"
+      },
+      "f943x_line17_filed": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 20 not corrected",
+        "description": "Form 943-X line 17 column 3 (special addition to wages for social security taxes, section 3509): corrected wages of workers reclassified as employees for whom you filed the required information returns, less the amount previously reported for them; negative for a decrease"
+      },
+      "f943x_line17_unfiled": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 20 not corrected for workers without information returns",
+        "description": "Form 943-X line 17 column 3 (special addition to wages for social security taxes, section 3509): corrected wages of workers reclassified as employees for whom you didn't file the required information returns, less the amount previously reported for them; negative for a decrease"
+      },
+      "f943x_line18_filed": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 21 not corrected",
+        "description": "Form 943-X line 18 column 3 (special addition to wages for Medicare taxes, section 3509): corrected wages of workers reclassified as employees for whom you filed the required information returns, less the amount previously reported for them; negative for a decrease"
+      },
+      "f943x_line18_unfiled": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 21 not corrected for workers without information returns",
+        "description": "Form 943-X line 18 column 3 (special addition to wages for Medicare taxes, section 3509): corrected wages of workers reclassified as employees for whom you didn't file the required information returns, less the amount previously reported for them; negative for a decrease"
+      },
+      "f943x_line19_filed": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 22 not corrected",
+        "description": "Form 943-X line 19 column 3 (special addition to wages for Additional Medicare Tax, section 3509): corrected wages of workers reclassified as employees for whom you filed the required information returns, less the amount previously reported for them; negative for a decrease"
+      },
+      "f943x_line19_unfiled": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Line 22 not corrected for workers without information returns",
+        "description": "Form 943-X line 19 column 3 (special addition to wages for Additional Medicare Tax, section 3509): corrected wages of workers reclassified as employees for whom you didn't file the required information returns, less the amount previously reported for them; negative for a decrease"
+      },
+      "f943x_employer_share_only": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Both the employer and employee shares are corrected",
+        "description": "Form 943-X line 4b or 5c: correcting only the employer share of tax on a decrease to social security or Medicare wages (lines 6 and 9 use 0.062 and 0.0145)"
+      },
+      "f943x_line10_prior_year_nonadministrative": {
+        "type": "bool",
+        "default": false,
+        "assumption": "A line 10 correction is of a prior-year administrative error",
+        "description": "Form 943-X line 10: the correction is of a prior-year nonadministrative error (only the wages, not the tax, may be corrected)"
+      }
+    },
+    "steps": [
+      {
+        "name": "f943x_line6_tax",
+        "expr": "(unsupported('Form 943-X line 6: the employer-share-only rate applies to a decrease') if f943x_employer_share_only and f943x_line6 > 0 else round_cents(f943x_line6 * (0.062 if f943x_employer_share_only else 0.124)))",
+        "line": "Form 943-X line 6 column 4 (column 3 x 0.124; 0.062 for the employer share only)",
+        "authority": [
+          "f943x-2024",
+          "f943x-2025",
+          "f943x-2026",
+          "i943x-2024",
+          "i943x-2025",
+          "i943x-2026"
+        ]
+      },
+      {
+        "name": "f943x_line9_tax",
+        "expr": "(unsupported('Form 943-X line 9: the employer-share-only rate applies to a decrease') if f943x_employer_share_only and f943x_line9 > 0 else round_cents(f943x_line9 * (0.0145 if f943x_employer_share_only else 0.029)))",
+        "line": "Form 943-X line 9 column 4 (column 3 x 0.029; 0.0145 for the employer share only)",
+        "authority": [
+          "f943x-2024",
+          "f943x-2025",
+          "f943x-2026",
+          "i943x-2024",
+          "i943x-2025",
+          "i943x-2026"
+        ]
+      },
+      {
+        "name": "f943x_line10_tax",
+        "expr": "0 if f943x_line10 == 0 else (unsupported('Form 943-X line 10: a prior-year nonadministrative error corrects only the wages, not the tax (TODO 13.28)') if f943x_line10_prior_year_nonadministrative else round_cents(f943x_line10 * 0.009))",
+        "line": "Form 943-X line 10 column 4 (column 3 x 0.009)",
+        "authority": [
+          "f943x-2024",
+          "f943x-2025",
+          "f943x-2026",
+          "i943x-2024",
+          "i943x-2025",
+          "i943x-2026"
+        ]
+      },
+      {
+        "name": "f943x_line13_tax",
+        "expr": "0 - f943x_line13",
+        "line": "Form 943-X line 13 column 4 (column 3 with its sign reversed)",
+        "authority": [
+          "i943x-2024",
+          "i943x-2025",
+          "i943x-2026"
+        ]
+      },
+      {
+        "name": "f943x_line16_tax",
+        "expr": "round_cents(f943x_line16_filed * s3509_rates['filed']['fit']) + round_cents(f943x_line16_unfiled * s3509_rates['unfiled']['fit'])",
+        "line": "Form 943-X line 16 column 4: section 3509 rate for federal income tax (1.5% with the information returns filed, 3% without)",
+        "authority": [
+          "f943x-2024",
+          "f943x-2025",
+          "f943x-2026",
+          "i943x-2024",
+          "i943x-2025",
+          "i943x-2026"
+        ]
+      },
+      {
+        "name": "f943x_line17_tax",
+        "expr": "round_cents(f943x_line17_filed * s3509_rates['filed']['ss']) + round_cents(f943x_line17_unfiled * s3509_rates['unfiled']['ss'])",
+        "line": "Form 943-X line 17 column 4: section 3509 rate for social security taxes (7.44% with the information returns filed, 8.68% without)",
+        "authority": [
+          "f943x-2024",
+          "f943x-2025",
+          "f943x-2026",
+          "i943x-2024",
+          "i943x-2025",
+          "i943x-2026"
+        ]
+      },
+      {
+        "name": "f943x_line18_tax",
+        "expr": "round_cents(f943x_line18_filed * s3509_rates['filed']['medicare']) + round_cents(f943x_line18_unfiled * s3509_rates['unfiled']['medicare'])",
+        "line": "Form 943-X line 18 column 4: section 3509 rate for Medicare taxes (1.74% with the information returns filed, 2.03% without)",
+        "authority": [
+          "f943x-2024",
+          "f943x-2025",
+          "f943x-2026",
+          "i943x-2024",
+          "i943x-2025",
+          "i943x-2026"
+        ]
+      },
+      {
+        "name": "f943x_line19_tax",
+        "expr": "round_cents(f943x_line19_filed * s3509_rates['filed']['addl']) + round_cents(f943x_line19_unfiled * s3509_rates['unfiled']['addl'])",
+        "line": "Form 943-X line 19 column 4: section 3509 rate for Additional Medicare Tax (0.18% with the information returns filed, 0.36% without)",
+        "authority": [
+          "f943x-2024",
+          "f943x-2025",
+          "f943x-2026",
+          "i943x-2024",
+          "i943x-2025",
+          "i943x-2026"
+        ]
+      },
+      {
+        "name": "f943x_line20",
+        "expr": "f943x_line11 + f943x_line6_tax + f943x_line9_tax + f943x_line10_tax + f943x_line12 + f943x_line13_tax + f943x_line16_tax + f943x_line17_tax + f943x_line18_tax + f943x_line19_tax",
+        "line": "Form 943-X line 20: column 4 of lines 6 through 19 combined (lines 11 and 12 copy column 3)",
+        "authority": [
+          "f943x-2024",
+          "f943x-2025",
+          "f943x-2026",
+          "i943x-2024",
+          "i943x-2025",
+          "i943x-2026"
+        ]
+      },
+      {
+        "name": "f943x_line25",
+        "expr": "f943x_line20",
+        "line": "Form 943-X line 25: lines 20 through 24c (more than zero: the amount you owe; less than zero: your credit)",
+        "authority": [
+          "f943x-2024",
+          "f943x-2025",
+          "f943x-2026",
+          "i943x-2024",
+          "i943x-2025",
+          "i943x-2026"
+        ]
+      },
+      {
+        "name": "f943x_amount_owed",
+        "expr": "max(0, f943x_line25)",
+        "line": "Form 943-X line 25 more than zero: the amount you owe",
+        "authority": [
+          "f943x-2024",
+          "f943x-2025",
+          "f943x-2026",
+          "i943x-2024",
+          "i943x-2025",
+          "i943x-2026"
+        ]
+      },
+      {
+        "name": "f943x_credit",
+        "expr": "max(0, 0 - f943x_line25)",
+        "line": "Form 943-X line 25 less than zero: the credit (applied to Form 943 with line 1, refunded or abated with line 2)",
+        "authority": [
+          "i943x-2024",
+          "i943x-2025",
+          "i943x-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "f943x_line6_tax",
+      "f943x_line9_tax",
+      "f943x_line10_tax",
+      "f943x_line16_tax",
+      "f943x_line17_tax",
+      "f943x_line18_tax",
+      "f943x_line19_tax",
+      "f943x_line20",
+      "f943x_line25",
+      "f943x_amount_owed",
+      "f943x_credit"
+    ],
+    "params": {
+      "s3509_rates": {
+        "authority": [
+          "i943x-2024",
+          "i943x-2025",
+          "i943x-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "filed": {
+              "fit": 0.015,
+              "ss": 0.0744,
+              "medicare": 0.0174,
+              "addl": 0.0018
+            },
+            "unfiled": {
+              "fit": 0.03,
+              "ss": 0.0868,
+              "medicare": 0.0203,
+              "addl": 0.0036
+            }
+          },
+          "2025": {
+            "filed": {
+              "fit": 0.015,
+              "ss": 0.0744,
+              "medicare": 0.0174,
+              "addl": 0.0018
+            },
+            "unfiled": {
+              "fit": 0.03,
+              "ss": 0.0868,
+              "medicare": 0.0203,
+              "addl": 0.0036
+            }
+          },
+          "2026": {
+            "filed": {
+              "fit": 0.015,
+              "ss": 0.0744,
+              "medicare": 0.0174,
+              "addl": 0.0018
+            },
+            "unfiled": {
+              "fit": 0.03,
+              "ss": 0.0868,
+              "medicare": 0.0203,
+              "addl": 0.0036
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "fed.f943x.guard.other",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Form 943-X lines not figured",
+    "authorities": [
+      "f943x-2024",
+      "f943x-2025",
+      "f943x-2026"
+    ],
+    "inputs": {
+      "f943x_other_lines": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Only lines 6 and 9-19 are corrected",
+        "description": "Any of: qualified sick or family leave wages and credits (lines 7, 8, 14, 15b, 23, 24b, 26, 27 and 31-36), the COBRA premium assistance credit (lines 15c, 15d and 24c), or a mix of employer-share-only and both-share corrections on one line"
+      }
+    },
+    "condition": "f943x_other_lines",
+    "provision": "Form 943-X lines 7-8, 14-15, 23-24, 26-27, 31-36",
+    "message": "Form 943-X COVID-era credit lines and mixed employer-share corrections are not figured.",
+    "todo": "13.28",
+    "affects": [
+      "f943x_line20",
+      "f943x_line25"
+    ]
+  }
+]

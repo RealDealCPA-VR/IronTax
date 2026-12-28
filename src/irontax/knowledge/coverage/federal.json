@@ -414,6 +414,12 @@
           ]
         },
         {
+          "form": "Form 943-X Part 3 (lines 6, 9-13, 16-20 and 25): corrections of a year's agricultural wages, withholding and tax, with the employer-share-only rates and the section 3509 rates for reclassified workers",
+          "rules": [
+            "fed.f943x.return"
+          ]
+        },
+        {
           "form": "Form CT-1 (Part I lines 1-18 and Part II line V): Tier 1 and Tier 2 railroad retirement taxes from stated compensation",
           "rules": [
             "fed.ct1.return"
@@ -457,14 +463,15 @@
           ]
         },
         {
-          "form": "Forms 941-X and 944-X COVID-era credit lines and mixed employer-share corrections",
+          "form": "Forms 941-X, 943-X and 944-X COVID-era credit lines and mixed employer-share corrections",
           "guards": [
             "fed.f941x.guard.other",
+            "fed.f943x.guard.other",
             "fed.f944x.guard.other"
           ]
         },
         {
-          "form": "Form 943-X (corrections of Form 943)",
+          "form": "Corrections of earlier years given on a Form 943 return (they go on Form 943-X, return 943X)",
           "guards": [
             "fed.f943.guard.other"
           ]
@@ -478,7 +485,7 @@
       ],
       "out_of_scope": [
         {
-          "form": "Form 941-X lines 9-10, 17-18 and 24-40, Form 944-X lines 9-10, 16-17 and 23-40, Form 943-X, Form CT-1 X, Form 940 for employers in American Samoa, Guam and the CNMI",
+          "form": "Form 941-X lines 9-10, 17-18 and 24-40, Form 944-X lines 9-10, 16-17 and 23-40, Form 943-X lines 7-8, 14-15, 23-24, 26-27 and 31-36, Form CT-1 X, Form 940 for employers in American Samoa, Guam and the CNMI",
           "todo": "13.28"
         }
       ]
