@@ -413,7 +413,9 @@ def test_schedule_s_none_asks_nothing():
 
 @pytest.mark.parametrize("extra, words", [
     ({"ca_other_state": "other"}, "General Information C"),
-    ({"ca_s_more_than_one_state": True}, "more than one state"),
+    ({"ca_s_more_than_one_state": True, "ca_s_more_than_two_states": True}, "more than two states"),
+    ({"ca_s_more_than_one_state": True, "ca_other_state_2": "NY", "ca_s2_line3": 1, "ca_s2_line7": 1, "ca_s2_line8": 1,
+      "ca_s2_line9": 1}, "same state"),
     ({"ca_nonrefundable_credits": 50}, "order of the stated special credits"),
 ])
 def test_schedule_s_refusals(extra, words):
@@ -604,3 +606,14 @@ def test_schedule_s_limited_states_only_for_the_taxes_named():
     assert "ca_s_limited_tax_qualifies" in wp.calculation["missing_facts"]
     wp, _, _ = _run(2025, **SCHS)
     assert "ca_s_limited_tax_qualifies" not in wp.calculation["missing_facts"]
+
+
+def test_schedule_s_for_two_states_adds_each_line_12():
+    # A separate Schedule S for each state (2025): New York as before (1,109.83) and Pennsylvania on 20,000 of wages taxed
+    # 614: line 6 5,549.14 x .1333 = 739.70, line 11 614 x 1.0000 = 614, so 614; the total 1,723.83.
+    two = {**SCHS, "ca_s_more_than_one_state": True, "ca_other_state_2": "PA", "ca_s2_line3": 20000, "ca_s2_line7": 614,
+           "ca_s2_line8": 20000, "ca_s2_line9": 20000}
+    _, v, _ = _run(2025, **two)
+    assert (v["ca_s1_line12"], v["ca_s2_line12"], v["ca_s_line12"]) == (Decimal("1109.83"), 614, Decimal("1723.83"))
+    wp, _, _ = _run(2025, **SCHS)
+    assert "ca_other_state_2" not in wp.calculation["missing_facts"]

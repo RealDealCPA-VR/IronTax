@@ -1632,5 +1632,37 @@
       "A dual resident is any taxpayer who is defined as a California resident under California law and a Virginia resident under Virginia law. If you are a dual resident, you are allowed to claim the other state tax credit for taxes paid to Virginia on Virginia source income."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "ftb-540-s-more-than-one-state-2024",
+    "citation": "FTB, 2024 Instructions for Schedule S",
+    "title": "Schedule S: a credit from more than one state, tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-540-s-instructions-2024",
+    "locator": "Specific Line Instructions, Credit from more than one state",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-540-s-instructions.html",
+    "excerpts": [
+      "If you have a credit from more than one state, figure the credit separately by completing a separate Schedule S for each state. Add the credits from each state’s Schedule S, line 12 and enter the total on your tax return."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540-s-more-than-one-state-2025",
+    "citation": "FTB, 2025 Instructions for Schedule S",
+    "title": "Schedule S: a credit from more than one state, tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-540-s-instructions-2025",
+    "locator": "Specific Line Instructions, Credit from more than one state",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-540-s-instructions.html",
+    "excerpts": [
+      "If you have a credit from more than one state, figure the credit separately by completing a separate Schedule S for each state. Add the credits from each state’s Schedule S, line 12 and enter the total on your tax return."
+    ],
+    "verification": "verified"
   }
 ]

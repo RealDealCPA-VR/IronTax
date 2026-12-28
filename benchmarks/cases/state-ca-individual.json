@@ -577,6 +577,42 @@
       }
     },
     {
+      "id": "ca-540-schedule-s-new-york-and-pennsylvania-mfj-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "mfj",
+        "ca_resident": true,
+        "ca_other_subtractions": 0,
+        "ca_line16_additions": 0,
+        "wages": 150000,
+        "ca_other_state": "NY",
+        "ca_s_line3": 30000,
+        "ca_s_line7": 1500,
+        "ca_s_line8": 30000,
+        "ca_s_line9": 30000,
+        "ca_s_more_than_one_state": true,
+        "ca_other_state_2": "PA",
+        "ca_s2_line3": 20000,
+        "ca_s2_line7": 614,
+        "ca_s2_line8": 20000,
+        "ca_s2_line9": 20000
+      },
+      "expect": {
+        "values": {
+          "ca_line35": 5549.14,
+          "ca_s_line12": 1723.83,
+          "ca_line48": 3825.31,
+          "ca_line61": 0,
+          "ca_line64": 3825.31
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "The residents of ca-540-schedule-s-new-york-wages-mfj-2025 (wages 150,000; 30,000 earned in New York, taxed 1,500 there) also earned 20,000 of the 150,000 working in Pennsylvania, which taxed it 614 after credits. 2025 Instructions for Schedule S: figure a separate Schedule S for each state and add the line 12 amounts. Form 540: line 35 5,549.14. New York: line 12 1,109.83 (as in that case). Pennsylvania (General Information C): line 2 5,549.14; line 3 20,000; line 4 150,000; line 5 .1333; line 6 5,549.14 x .1333 = 739.70; line 7 614; lines 8 and 9 20,000; line 10 1.0000; line 11 614; line 12 614. Total credit 1,723.83; line 48 5,549.14 - 1,723.83 = 3,825.31. Schedule P (540): AMTI 150,000 less $123,667 = 26,333, 7% = 1,843.31, under line 31 (5,855.14), so line 61 0. Line 64 3,825.31."
+      }
+    },
+    {
       "id": "ca-540-schedule-s-virginia-dual-resident-mfj-2025",
       "category": "routine",
       "tax_year": 2025,

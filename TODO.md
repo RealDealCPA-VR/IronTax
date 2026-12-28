@@ -981,6 +981,11 @@ Global acceptance rules (apply to every task):
   stated ca_s_limited_tax_qualifies decides; a tax that qualifies is figured like any listed state, another gives no
   credit. Still open: part-year residents, more than one state, group nonresident returns, business apportionment
   and Schedule CA (540NR) sourcing.
+  Part 7 done 2026-12-27: a resident's Schedule S for two states (ca.ind.form_540 2.7.0): a separate Schedule S for
+  each, with the same line 2 and line 4, and the line 12 amounts added (Schedule S instructions, Credit from more than
+  one state); more than two states and a second Schedule S for the same state are refused by name. Still open:
+  part-year residents, more than two states, group nonresident returns, business apportionment and Schedule CA
+  (540NR) sourcing.
 - [ ] 14.4 California Form 540 remainders (from 14.2): registered domestic partners (pro forma federal return) and a
   California filing status that differs from the federal one (both refused); the special credits on lines 43-45 and
   the rest of Schedule P (540) Part III (stated, refused when the TMT limits them); the other Schedule CA (540)
@@ -1189,6 +1194,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Schedule S for two states, 14.3 part 7):** each state's line 12 added.
+  Gate: 1,573 tests pass; bench 457/457 (93 source-proven, 364 hand-worked); 171 rules, 877 authorities, 530 snapshots.
 - **2026-12-27 (Schedule S limited states, 14.3 part 6):** DC, NH, TN and VA for the taxes named.
   Gate: 1,571 tests pass; bench 456/456 (93 source-proven, 363 hand-worked); 171 rules, 875 authorities, 530 snapshots.
 - **2026-12-27 (Schedule S on Form 540NR, 14.3 part 5):** a nonresident of AZ, GU, OR or VA.

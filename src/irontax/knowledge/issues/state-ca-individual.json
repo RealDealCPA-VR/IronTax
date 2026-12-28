@@ -30,6 +30,8 @@
         "ca_custody_parent_credit",
         "ca_senior_hoh_credit",
         "ca_line46",
+        "ca_s1_line12",
+        "ca_s2_line12",
         "ca_s_line12",
         "ca_line47",
         "ca_line75",
