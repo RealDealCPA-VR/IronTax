@@ -958,6 +958,10 @@ Global acceptance rules (apply to every task):
   Part 3 done 2026-12-27: ca.ind.form_540nr 2.2.0 figures form FTB 5805's short method on Form 540NR line 123 (line 1
   is lines 63, 71 and 72 plus section 453A interest, line 3 lines 81 and 83, the $1,000,000 test on California AGI);
   it was refused there before. The regular and annualized methods stay refused on both forms.
+  Part 4 done 2026-12-27: ca.ind.form_540 2.4.0 figures a joint return on which someone else can claim one or both
+  spouses (Form 540 and 540NR line 6, refused before): line 7 is 0 when both can be claimed and 1 when only one can,
+  and the blind and senior credits (lines 8-9) go only to a spouse who cannot be claimed; line 18 uses the Standard
+  Deduction Worksheet for Dependents ("you (or your spouse/RDP)"). New input ca_dependent_spouses.
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
 
@@ -1145,6 +1149,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Joint return with a dependent spouse, 14.4 part 4):** Form 540 lines 6-9.
+  Gate: 1,553 tests pass; bench 450/450 (92 source-proven, 358 hand-worked); 170 rules, 859 authorities, 530 snapshots.
 - **2026-12-27 (Part-year CalEITC, YCTC and FYTC, 14.3 part 4):** Form 540NR lines 85-87.
   Gate: 1,553 tests pass; bench 449/449 (92 source-proven, 357 hand-worked); 170 rules, 855 authorities, 530 snapshots.
 - **2026-12-27 (Schedule P (540NR), 14.3 part 3):** the California AMT for part-year residents and nonresidents.

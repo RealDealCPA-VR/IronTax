@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540",
-    "version": "2.3.0",
+    "version": "2.4.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California resident income tax (Form 540 lines 7-115)",
@@ -48,7 +48,9 @@
       "ftb-540-s-2025",
       "ftb-540-s-instructions-2025",
       "ftb-540-special-credits-2024",
-      "ftb-540-special-credits-2025"
+      "ftb-540-special-credits-2025",
+      "ftb-540-dependent-spouse-2024",
+      "ftb-540-dependent-spouse-2025"
     ],
     "forms": [
       "California Form 540, lines 7-115",
@@ -605,6 +607,15 @@
         "default": false,
         "assumption": "No credit for senior head of household",
         "description": "Credit for senior head of household (code 163): 65 or older at year end, a head of household in either of the two prior years for a qualifying individual who died during those years, and AGI not over the booklet's limit"
+      },
+      "ca_dependent_spouses": {
+        "type": "enum",
+        "values": [
+          "taxpayer",
+          "spouse",
+          "both"
+        ],
+        "description": "On a joint return with Form 540 line 6 checked: who someone else can claim as a dependent (the taxpayer, the spouse/RDP, or both)"
       }
     },
     "params": {
@@ -6650,7 +6661,7 @@
     "steps": [
       {
         "name": "ca_supported",
-        "expr": "unsupported('a registered domestic partner figures California from a pro forma federal return, which is not prepared (TODO 14.2)') if ca_rdp else (unsupported('a California filing status different from the federal one is not figured (TODO 14.2)') if ca_filing_status_differs else (unsupported('a joint return on which someone else can claim a spouse as a dependent (Form 540 line 6) is not figured (TODO 14.2)') if can_be_claimed_as_dependent and ca_joint else (unsupported('form FTB 3800 with a parent who files Form 540NR is not figured (TODO 14.2)') if files_form_8615 and ca_parent_files_540nr_3800 else (unsupported('form FTB 3803 for more than one child is not figured (TODO 14.2)') if files_form_8814 and form_8814_more_than_one else True))))"
+        "expr": "unsupported('a registered domestic partner figures California from a pro forma federal return, which is not prepared (TODO 14.2)') if ca_rdp else (unsupported('a California filing status different from the federal one is not figured (TODO 14.2)') if ca_filing_status_differs else (unsupported('form FTB 3800 with a parent who files Form 540NR is not figured (TODO 14.2)') if files_form_8615 and ca_parent_files_540nr_3800 else (unsupported('form FTB 3803 for more than one child is not figured (TODO 14.2)') if files_form_8814 and form_8814_more_than_one else True)))"
       },
       {
         "name": "ca_joint",
@@ -6659,18 +6670,32 @@
       {
         "name": "ca_line7_count",
         "line": "Form 540 line 7",
-        "expr": "(0 if can_be_claimed_as_dependent else (2 if ca_joint else 1)) if ca_supported else 0",
-        "note": "Line 6 checked (single, head of household or married/RDP filing separately): 0."
+        "expr": "((2 if ca_joint else 1) if not can_be_claimed_as_dependent else (0 if filing_status != 'mfj' or ca_dependent_spouses == 'both' else 1)) if ca_supported else 0",
+        "note": "Line 6 checked: 0, except 1 on a joint return when only one spouse/RDP can be claimed as a dependent.",
+        "authority": [
+          "ftb-540-dependent-spouse-2024",
+          "ftb-540-dependent-spouse-2025"
+        ]
       },
       {
         "name": "ca_line8_count",
         "line": "Form 540 line 8",
-        "expr": "0 if can_be_claimed_as_dependent else (1 if taxpayer_blind else 0) + ((1 if spouse_blind else 0) if filing_status == 'mfj' else 0)"
+        "expr": "(0 if (can_be_claimed_as_dependent and (filing_status != 'mfj' or ca_dependent_spouses != 'spouse')) else (1 if taxpayer_blind else 0)) + ((0 if (can_be_claimed_as_dependent and ca_dependent_spouses != 'taxpayer') else (1 if spouse_blind else 0)) if filing_status == 'mfj' else 0)",
+        "note": "No credit for a person someone else can claim as a dependent; on a joint return the other spouse/RDP still claims it.",
+        "authority": [
+          "ftb-540-dependent-spouse-2024",
+          "ftb-540-dependent-spouse-2025"
+        ]
       },
       {
         "name": "ca_line9_count",
         "line": "Form 540 line 9",
-        "expr": "0 if can_be_claimed_as_dependent else (1 if taxpayer_65_or_older else 0) + ((1 if spouse_65_or_older else 0) if filing_status == 'mfj' else 0)"
+        "expr": "(0 if (can_be_claimed_as_dependent and (filing_status != 'mfj' or ca_dependent_spouses != 'spouse')) else (1 if taxpayer_65_or_older else 0)) + ((0 if (can_be_claimed_as_dependent and ca_dependent_spouses != 'taxpayer') else (1 if spouse_65_or_older else 0)) if filing_status == 'mfj' else 0)",
+        "note": "No credit for a person someone else can claim as a dependent; on a joint return the other spouse/RDP still claims it.",
+        "authority": [
+          "ftb-540-dependent-spouse-2024",
+          "ftb-540-dependent-spouse-2025"
+        ]
       },
       {
         "name": "ca_line11",

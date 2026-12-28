@@ -74,7 +74,6 @@ def test_schedule_ca_amounts_must_be_stated():
 @pytest.mark.parametrize("facts, words", [
     ({"ca_rdp": True}, "registered domestic partner"),
     ({"ca_filing_status_differs": True}, "filing status different"),
-    ({"can_be_claimed_as_dependent": True}, "joint return on which"),
     ({"files_form_8615": True, "ca_parent_files_540nr_3800": True}, "FTB 3800"),
     ({"files_form_8814": True, "form_8814_more_than_one": True, "child_taxable_interest_8814": 3000,
       "child_ordinary_dividends_8814": 0}, "more than one child"),
@@ -545,3 +544,17 @@ def test_form_540nr_part_year_caleitc_is_prorated():
     assert v["ca_nr_line85"] == 0 and v["ca_nr_line86"] == 0
     wp, v, _ = _nr(2025)                                                        # federal AGI over the limit: not asked
     assert "ca_nr_lived_in_ca_183_days" not in wp.calculation["missing_facts"] and v["ca_nr_line85"] == 0
+
+
+def test_form_540_joint_return_with_a_dependent_spouse():
+    def counts(**kw):
+        _, v, _ = _run(2025, wages=60000, can_be_claimed_as_dependent=True, **kw)
+        return v["ca_line32"]
+    one = counts(ca_dependent_spouses="spouse")
+    assert one == 153                                                   # line 7: 1 x $153
+    assert counts(ca_dependent_spouses="both") == 0
+    # blind and 65 or older: only the spouse who cannot be claimed gets the credit
+    assert counts(ca_dependent_spouses="spouse", taxpayer_blind=True, spouse_blind=True,
+                  taxpayer_65_or_older=False, spouse_65_or_older=False) == 306
+    wp, _, _ = _run(2025, wages=60000)
+    assert "ca_dependent_spouses" not in wp.calculation["missing_facts"]

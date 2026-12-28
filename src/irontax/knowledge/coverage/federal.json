@@ -747,11 +747,11 @@
       ],
       "out_of_scope": [
         {
-          "form": "Schedule CA (540) adjustments other than lines 1, 6 and 7 of column B, and its itemized deductions, Schedule P (540) AMT, the line 40-45 credits and the refundable credits (CalEITC, YCTC, FYTC), the estimated tax penalty (FTB 5805), registered domestic partners, a joint return with a spouse someone else can claim, FTB 3803 for more than one child and FTB 3800 with a parent filing Form 540NR",
-          "todo": "14.2"
+          "form": "Registered domestic partners (pro forma federal return), a California filing status different from the federal one, FTB 3803 for more than one child, FTB 3800 with a parent filing Form 540NR, form FTB 5805's regular and annualized methods, special credits other than joint custody head of household, dependent parent and senior head of household (stated), Schedule P Part III beyond what the TMT leaves (refused) and Schedule CA column B and C differences other than those figured (stated)",
+          "todo": "14.4"
         },
         {
-          "form": "Form 540NR, other-state tax credits",
+          "form": "Business apportionment (Schedule R) for Form 540NR, California AGI by Schedule CA (540NR) column (stated), Schedule S for more than one state or for DC, NH, TN and VA, and form FTB 3514 Worksheet 4",
           "todo": "14.3"
         }
       ]

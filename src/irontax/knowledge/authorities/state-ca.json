@@ -1402,5 +1402,85 @@
       "California allows this credit for wage income (wages, salaries, tips and other employee compensation) that is subject to California withholding."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "ftb-540-dependent-spouse-2024",
+    "citation": "FTB, 2024 Form 540 Booklet",
+    "title": "Form 540 lines 6-9 and the Standard Deduction Worksheet for Dependents on a joint return, tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-540-booklet-2024-raw",
+    "locator": "Line 6, Line 7, Line 8, Line 9; California Standard Deduction Worksheet for Dependents",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-540-booklet.pdf",
+    "excerpts": [
+      "Check the box on line 6 if someone else can claim you or your spouse/RDP as a dependent on their tax return, even if they chose not to.",
+      "Married/RDP filing jointly and both you and your spouse/RDP can be claimed as dependents, enter -0-.",
+      "Married/RDP filing jointly and only one spouse/RDP can be claimed as a dependent, enter 1.",
+      "Do not claim this credit if someone else can claim you as a dependent on their tax return.",
+      "Use this worksheet only if your parent, or someone else, can claim you (or your spouse/RDP) as a dependent on their"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540nr-dependent-spouse-2024",
+    "citation": "FTB, 2024 Form 540NR Booklet",
+    "title": "Form 540NR lines 6-9 and the Standard Deduction Worksheet for Dependents on a joint return, tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-540nr-booklet-2024",
+    "locator": "Line 6, Line 7, Line 8, Line 9; California Standard Deduction Worksheet for Dependents",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-540nr-booklet.pdf",
+    "excerpts": [
+      "Check the box on line 6 if someone else can claim you or your spouse/RDP as a dependent on their tax return, even if they chose not to.",
+      "Married/RDP filing jointly and both you and your spouse/RDP can be claimed as dependents, enter -0-.",
+      "Married/RDP filing jointly and only one spouse/RDP can be claimed as a dependent, enter 1.",
+      "Do not claim this credit if someone else can claim you as a dependent on their tax return.",
+      "Use this worksheet only if your parent, or someone else, can claim you (or your spouse/RDP) as a dependent on their"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540-dependent-spouse-2025",
+    "citation": "FTB, 2025 Form 540 Booklet",
+    "title": "Form 540 lines 6-9 and the Standard Deduction Worksheet for Dependents on a joint return, tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-540-booklet-2025-raw",
+    "locator": "Line 6, Line 7, Line 8, Line 9; California Standard Deduction Worksheet for Dependents",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-540-booklet.pdf",
+    "excerpts": [
+      "Check the box on line 6 if someone else can claim you or your spouse/RDP as a dependent on their tax return, even if they chose not to.",
+      "Married/RDP filing jointly and both you and your spouse/RDP can be claimed as dependents, enter -0-.",
+      "Married/RDP filing jointly and only one spouse/RDP can be claimed as a dependent, enter 1.",
+      "Do not claim this credit if someone else can claim you as a dependent on their tax return.",
+      "Use this worksheet only if your parent, or someone else, can claim you (or your spouse/RDP) as a dependent on their"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540nr-dependent-spouse-2025",
+    "citation": "FTB, 2025 Form 540NR Booklet",
+    "title": "Form 540NR lines 6-9 and the Standard Deduction Worksheet for Dependents on a joint return, tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-540nr-booklet-2025",
+    "locator": "Line 6, Line 7, Line 8, Line 9; California Standard Deduction Worksheet for Dependents",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-540nr-booklet.pdf",
+    "excerpts": [
+      "Check the box on line 6 if someone else can claim you or your spouse/RDP as a dependent on their tax return, even if they chose not to.",
+      "Married/RDP filing jointly and both you and your spouse/RDP can be claimed as dependents, enter -0-.",
+      "Married/RDP filing jointly and only one spouse/RDP can be claimed as a dependent, enter 1.",
+      "Do not claim this credit if someone else can claim you as a dependent on their tax return.",
+      "Use this worksheet only if your parent, or someone else, can claim you (or your spouse/RDP) as a dependent on their"
+    ],
+    "verification": "verified"
   }
 ]

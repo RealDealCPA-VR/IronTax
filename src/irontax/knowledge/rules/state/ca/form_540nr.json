@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540nr",
-    "version": "2.4.0",
+    "version": "2.5.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California nonresident or part-year resident income tax return (Form 540NR)",
@@ -34,7 +34,9 @@
       "ftb-3514-540nr-2024",
       "ftb-3514-540nr-2025",
       "ftb-3514-2024",
-      "ftb-3514-2025"
+      "ftb-3514-2025",
+      "ftb-540nr-dependent-spouse-2024",
+      "ftb-540nr-dependent-spouse-2025"
     ],
     "forms": [
       "Form 540NR (California Nonresident or Part-Year Resident Income Tax Return)",
