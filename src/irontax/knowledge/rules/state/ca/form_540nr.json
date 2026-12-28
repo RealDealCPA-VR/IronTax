@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540nr",
-    "version": "2.5.0",
+    "version": "2.6.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California nonresident or part-year resident income tax return (Form 540NR)",
@@ -36,16 +36,25 @@
       "ftb-3514-2024",
       "ftb-3514-2025",
       "ftb-540nr-dependent-spouse-2024",
-      "ftb-540nr-dependent-spouse-2025"
+      "ftb-540nr-dependent-spouse-2025",
+      "ftb-540-s-2024",
+      "ftb-540-s-nonresident-2024",
+      "ftb-540nr-ostc-2024",
+      "ftb-540nr-p-ostc-2024",
+      "ftb-540-s-2025",
+      "ftb-540-s-nonresident-2025",
+      "ftb-540nr-ostc-2025",
+      "ftb-540nr-p-ostc-2025"
     ],
     "forms": [
       "Form 540NR (California Nonresident or Part-Year Resident Income Tax Return)",
       "Schedule CA (540NR) Part IV (California taxable income)",
       "Form FTB 5805 (Underpayment of Estimated Tax), Part II short method",
       "Schedule P (540NR) Parts II and III (section A1)",
-      "Form FTB 3514 Parts VI, VIII and X (part-year resident CalEITC, YCTC and FYTC)"
+      "Form FTB 3514 Parts VI, VIII and X (part-year resident CalEITC, YCTC and FYTC)",
+      "Schedule S (Other State Tax Credit) for a nonresident of California"
     ],
-    "notes": "Lines 7-31 are the Form 540 computation on income from all sources (ca.ind.form_540: Schedule CA columns B and C, the deduction, line 19 and the line 31 tax). California AGI (Schedule CA (540NR) Part II line 27 column E) is stated. Part IV prorates the deduction by California AGI over AGI from all sources; line 36 is the tax rate on all income, rounded to four places as the FTB does, and lines 38-39 prorate the exemption credits (after the AGI Limitation Worksheet). Line 50 is the FTB 3506 credit (not prorated; a nonresident needs California-source earned income) and line 61 the renter's credit by full months of residence (6-11). Lines 51-55 figure the joint custody head of household or dependent parent credit (30% of line 31 less line 11, or line n, plus line 41) and the senior head of household credit (2% of line 19), each prorated by line 38 and capped. The other special credits (lines 58-60), Schedule P (540NR) Part II is figured when there are no stated AMT adjustments: the total tentative minimum tax (Schedule P (540) Part I and lines 22-24 on income from all sources) gives the California AMT rate (line 42, four places), applied to California AMTI (California AGI less the AMT itemized deductions prorated by line 38); line 45 less line 37 is line 71. With stated adjustments the AMT is stated. With a tentative minimum tax the child and dependent care credit offsets only line 42 less it (Part III Section A1). The refundable credits on lines 85-87 are the form FTB 3514 CalEITC, YCTC and FYTC (figured as on Form 540: California earned income is wages subject to California withholding, through ca_eitc_earned_income_adjustment) times line 38, for filers who lived in California at least 183 days; Worksheet 4 (negative total taxable income) is refused. Line 84 (the motion picture credit) is stated. Line 123 is the stated penalty unless the form FTB 5805 short method is chosen (line 1 is lines 63, 71 and 72 plus section 453A interest; line 3 lines 81 and 83; the $1,000,000 test uses California AGI, line 32).",
+    "notes": "Lines 7-31 are the Form 540 computation on income from all sources (ca.ind.form_540: Schedule CA columns B and C, the deduction, line 19 and the line 31 tax). California AGI (Schedule CA (540NR) Part II line 27 column E) is stated. Part IV prorates the deduction by California AGI over AGI from all sources; line 36 is the tax rate on all income, rounded to four places as the FTB does, and lines 38-39 prorate the exemption credits (after the AGI Limitation Worksheet). Line 50 is the FTB 3506 credit (not prorated; a nonresident needs California-source earned income) and line 61 the renter's credit by full months of residence (6-11). Lines 51-55 figure the joint custody head of household or dependent parent credit (30% of line 31 less line 11, or line n, plus line 41) and the senior head of household credit (2% of line 19), each prorated by line 38 and capped. The other special credits (lines 58-60), Schedule P (540NR) Part II is figured when there are no stated AMT adjustments: the total tentative minimum tax (Schedule P (540) Part I and lines 22-24 on income from all sources) gives the California AMT rate (line 42, four places), applied to California AMTI (California AGI less the AMT itemized deductions prorated by line 38); line 45 less line 37 is line 71. With stated adjustments the AMT is stated. With a tentative minimum tax the child and dependent care credit offsets only line 42 less it (Part III Section A1). The refundable credits on lines 85-87 are the form FTB 3514 CalEITC, YCTC and FYTC (figured as on Form 540: California earned income is wages subject to California withholding, through ca_eitc_earned_income_adjustment) times line 38, for filers who lived in California at least 183 days; Worksheet 4 (negative total taxable income) is refused. Line 84 (the motion picture credit) is stated. Line 123 is the stated penalty unless the form FTB 5805 short method is chosen (line 1 is lines 63, 71 and 72 plus section 453A interest; line 3 lines 81 and 83; the $1,000,000 test uses California AGI, line 32). Schedule S (credit code 187, lines 58-59) is figured for a nonresident all year whose state of residence is in General Information D (Arizona, Guam, Oregon or Virginia): line 2 is line 63 before the credit, line 4 California AGI (line 32), line 9 the total AGI taxed by the state of residence; the credit is not prorated by line 38 and, in Schedule P (540NR) Section B3, is not limited by the tentative minimum tax. Part-year residents, another state, more than one state and stated special credits beside it are refused.",
     "inputs": {
       "ca_withholding": {
         "type": "money",
@@ -240,6 +249,10 @@
       "ca_nr_lived_in_ca_183_days": {
         "type": "bool",
         "description": "You (and your spouse/RDP on a joint return) lived in California for at least 183 days of the year (184 in a leap year), as form FTB 3514 Step 1 requires of Form 540NR filers"
+      },
+      "ca_nr_nonresident_all_year": {
+        "type": "bool",
+        "description": "A nonresident of California for all of the year (not a part-year resident): Schedule S General Information D and E"
       }
     },
     "params": {
@@ -332,6 +345,26 @@
             },
             "factor": 0.05028767,
             "daily": 0.00019
+          }
+        }
+      },
+      "ca_nr_ostc_states": {
+        "authority": [
+          "ftb-540-s-nonresident-2024",
+          "ftb-540-s-nonresident-2025"
+        ],
+        "by_year": {
+          "2024": {
+            "AZ": 1,
+            "GU": 1,
+            "OR": 1,
+            "VA": 1
+          },
+          "2025": {
+            "AZ": 1,
+            "GU": 1,
+            "OR": 1,
+            "VA": 1
           }
         }
       }
@@ -445,9 +478,20 @@
         "note": "The Form 540 amount ($60 or $120, or half for the joint homeowner exception) by full months: the chart's $30-$55 and $60-$110 for 6-11 months."
       },
       {
+        "name": "ca_nr_s_line2",
+        "line": "Schedule S line 2 (Form 540NR line 63 without the other state tax credit)",
+        "expr": "max(0, ca_nr_line42 - (ca_nr_line50 + ca_nr_line55 + ca_nr_special_credits + ca_nr_line61))"
+      },
+      {
+        "name": "ca_nr_s_line12",
+        "line": "Schedule S line 12 for a nonresident (Form 540NR lines 58-59, credit code 187)",
+        "expr": "0 if ca_other_state == 'none' else (unsupported('the other state tax credit for a part-year resident (resident rules for the resident part of the year) is not figured (TODO 14.3)') if not ca_nr_nonresident_all_year else (unsupported('California allows a nonresident the other state tax credit only for a state of residence in Schedule S General Information D: Arizona, Guam, Oregon or Virginia') if ca_other_state not in ca_nr_ostc_states else (unsupported('Schedule S for more than one state is not figured (TODO 14.3)') if ca_s_more_than_one_state else (unsupported('the order of the stated special credits and the other state tax credit is not figured (TODO 14.3)') if ca_nr_special_credits > 0 else min(round_cents(ca_nr_s_line2 * (min(1, round_to(ca_s_line3 / ca_nr_line32, 4)) if ca_nr_line32 > 0 else 0)), round_cents(ca_s_line7 * (min(1, round_to(ca_s_line8 / ca_s_line9, 4)) if ca_s_line9 > 0 else 0)))))))",
+        "note": "Line 5 and line 10 are rounded to four places and at most 1.0000, as on Form 540. The credit is not multiplied by line 38."
+      },
+      {
         "name": "ca_nr_line62",
         "line": "Form 540NR line 62",
-        "expr": "unsupported('the Schedule P (540NR) Part III credit limitation is not figured (TODO 14.3)') if (ca_amt_adjustments != 0 and ca_nr_credits_limited_by_tmt) or (ca_amt_adjustments == 0 and ca_nr_special_credits > 0 and ca_nr_p_line43 > 0 and ca_nr_line50 + ca_nr_special_credits > max(0, ca_nr_line42 - ca_nr_p_line43)) else ca_nr_line50 + ca_nr_line55 + ca_nr_special_credits + ca_nr_line61"
+        "expr": "unsupported('the Schedule P (540NR) Part III credit limitation is not figured (TODO 14.3)') if (ca_amt_adjustments != 0 and ca_nr_credits_limited_by_tmt) or (ca_amt_adjustments == 0 and ca_nr_special_credits > 0 and ca_nr_p_line43 > 0 and ca_nr_line50 + ca_nr_special_credits > max(0, ca_nr_line42 - ca_nr_p_line43)) else ca_nr_line50 + ca_nr_line55 + ca_nr_special_credits + ca_nr_line61 + ca_nr_s_line12"
       },
       {
         "name": "ca_nr_line63",
@@ -569,6 +613,8 @@
       "ca_nr_line53",
       "ca_nr_line55",
       "ca_nr_line61",
+      "ca_nr_s_line2",
+      "ca_nr_s_line12",
       "ca_nr_line62",
       "ca_nr_line63",
       "ca_nr_p_line40",

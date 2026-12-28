@@ -967,6 +967,14 @@ Global acceptance rules (apply to every task):
   ca_eitc_earned_income_adjustment) times line 38, for filers who lived in California at least 183 days. Worksheet 4
   (negative total taxable income) is refused; line 84 (motion picture credit) is stated. Still open: business
   apportionment (Schedule R) and Schedule CA (540NR) column D/E sourcing beyond the stated California AGI.
+  Part 5 done 2026-12-27: Form 540NR gave no other state tax credit and refused nothing when one was claimed.
+  ca.ind.form_540nr 2.6.0 figures Schedule S for a nonresident all year whose state of residence is in General
+  Information D (Arizona, Guam, Oregon or Virginia): line 2 is line 63 without the credit, line 4 California AGI (line
+  32), line 9 the total AGI taxed by the state of residence; the credit (code 187, lines 58-59) is not prorated by line
+  38 and, in Schedule P (540NR) Section B3, is not limited by the tentative minimum tax. Refused by name: a part-year
+  resident, any other state, more than one state, and stated special credits beside it. Form 540 now refuses AZ, GU
+  and OR for a resident (General Information C). Still open: part-year residents, Schedule S for more than one state
+  or for DC, NH, TN and VA, business apportionment and Schedule CA (540NR) sourcing.
 - [ ] 14.4 California Form 540 remainders (from 14.2): registered domestic partners (pro forma federal return) and a
   California filing status that differs from the federal one (both refused); the special credits on lines 43-45 and
   the rest of Schedule P (540) Part III (stated, refused when the TMT limits them); the other Schedule CA (540)
@@ -1175,6 +1183,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Schedule S on Form 540NR, 14.3 part 5):** a nonresident of AZ, GU, OR or VA.
+  Gate: 1,571 tests pass; bench 455/455 (93 source-proven, 362 hand-worked); 171 rules, 873 authorities, 530 snapshots.
 - **2026-12-27 (Employer adoption benefits guard, 13.27):** a silent gap closed.
   Gate: 1,564 tests pass; bench 454/454 (93 source-proven, 361 hand-worked); 171 rules, 867 authorities, 530 snapshots.
 - **2026-12-27 (Form 8824 additional depreciation, 13.30 part 5):** the section 1250 line 21 rule.

@@ -558,3 +558,37 @@ def test_form_540_joint_return_with_a_dependent_spouse():
                   taxpayer_65_or_older=False, spouse_65_or_older=False) == 306
     wp, _, _ = _run(2025, wages=60000)
     assert "ca_dependent_spouses" not in wp.calculation["missing_facts"]
+
+
+AZ = {"ca_other_state": "AZ", "ca_nr_nonresident_all_year": True, "ca_s_line3": 40000, "ca_s_line7": 2180, "ca_s_line8": 40000,
+      "ca_s_line9": 100000}
+
+
+def test_schedule_s_for_a_nonresident_of_a_general_information_d_state():
+    # Schedule S (2025) for an Arizona resident: line 2 is line 63 before the credit (2,020.81); line 5 is 40,000 / 40,000
+    # (California AGI, line 32) = 1.0000, so line 6 2,020.81; line 10 40,000 / 100,000 = .4000, line 11 2,180 x .4000 = 872.
+    _, v, _ = _nr(2025, **AZ)
+    assert v["ca_nr_s_line12"] == 872 and v["ca_nr_line63"] == Decimal("1148.81") and v["ca_nr_line125"] == Decimal("351.19")
+    _, v, _ = _nr(2024, **{**AZ, "ca_other_state": "OR", "ca_s_line7": 9000})     # the California side is smaller: line 6
+    assert v["ca_nr_s_line12"] == v["ca_nr_line40"] and v["ca_nr_line63"] == 0
+
+
+def test_schedule_s_none_asks_a_nonresident_nothing():
+    wp, v, _ = _nr(2025)
+    assert v["ca_nr_s_line12"] == 0 and "ca_nr_nonresident_all_year" not in wp.calculation["missing_facts"]
+
+
+@pytest.mark.parametrize("extra, words", [
+    ({"ca_nr_nonresident_all_year": False}, "part-year resident"),
+    ({"ca_other_state": "NY"}, "General Information D"),
+    ({"ca_s_more_than_one_state": True}, "more than one state"),
+    ({"ca_nr_special_credits": 50}, "order of the stated special credits"),
+])
+def test_schedule_s_540nr_refusals(extra, words):
+    _, _, abstained = _nr(2025, **{**AZ, **extra})
+    assert words in abstained["ca_nr_s_line12"]
+
+
+def test_schedule_s_for_a_resident_refuses_a_general_information_d_state():
+    _, _, abstained = _run(2025, **{**SCHS, "ca_other_state": "AZ"})
+    assert "General Information C" in abstained["ca_s_line12"]

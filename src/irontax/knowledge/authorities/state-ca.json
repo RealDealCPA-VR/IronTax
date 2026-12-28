@@ -1482,5 +1482,115 @@
       "Use this worksheet only if your parent, or someone else, can claim you (or your spouse/RDP) as a dependent on their"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "ftb-540-s-nonresident-2024",
+    "citation": "FTB, 2024 Instructions for Schedule S",
+    "title": "Schedule S for California nonresidents and part-year residents (General Information D and E; Part I and lines 2, 4 and 9), tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-540-s-instructions-2024",
+    "locator": "General Information D and E; Part I; Part II lines 2, 4 and 9",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-540-s-instructions.html",
+    "excerpts": [
+      "California nonresident individuals, estates, or trusts that are residents of one of the following states or U.S. possessions and paid a net income tax to that state or U.S. possession on income that is also taxed by California may claim the other state tax credit: Arizona (AZ), Guam (GU), Oregon (OR), and Virginia (VA).",
+      "California part-year residents: Follow the instructions for residents for the part of the year that you were a California resident. Follow the instructions for nonresidents for the part of the year that you were a nonresident.",
+      "Nonresidents of California should enter in column (b) only the amount of double-taxed income that is included in Schedule CA (540NR)",
+      "In column (c), enter only the amount of double-taxed income that is included in adjusted gross income taxed by your state of residence.",
+      "Nonresidents – Form 540NR, line 63 (without other state tax credit and PTE elective tax credit).",
+      "Nonresidents – Form 540NR, line 32, and any California source lump-sum distribution from Schedule G-1.",
+      "Nonresidents – Enter total adjusted gross income taxed by the other state."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540nr-ostc-2024",
+    "citation": "FTB, 2024 Form 540NR Tax Booklet",
+    "title": "Form 540NR: the other state tax credit is not prorated by line 38 and is claimed on lines 58-59, tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-540nr-booklet-2024",
+    "locator": "Line 38; Line 58 through Line 60",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-540nr-booklet.pdf",
+    "excerpts": [
+      "This percentage does not apply to the Nonrefundable Renter’s Credit, Nonrefundable Child and Dependent Care Expenses Credit, Other State Tax Credit, or credits that are conditional upon a transaction occurring wholly within California.",
+      "To claim only one or two credits, enter the credit name, code, and amount of the credit on line 58 and line 59."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540nr-p-ostc-2024",
+    "citation": "FTB, 2024 Instructions for Schedule P (540NR)",
+    "title": "Schedule P (540NR) Part III Section B3: the other state tax credit, tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-540nr-p-instructions-2024",
+    "locator": "Section B3 Instructions, Line 20",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-540nr-p-instructions.html",
+    "excerpts": [
+      "Line 20 – If you have Other State Tax Credit, complete column (a) through column (c). Get California Schedule S, Other State Tax Credit, for more information."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540-s-nonresident-2025",
+    "citation": "FTB, 2025 Instructions for Schedule S",
+    "title": "Schedule S for California nonresidents and part-year residents (General Information D and E; Part I and lines 2, 4 and 9), tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-540-s-instructions-2025",
+    "locator": "General Information D and E; Part I; Part II lines 2, 4 and 9",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-540-s-instructions.html",
+    "excerpts": [
+      "California nonresident individuals, estates, or trusts that are residents of one of the following states or U.S. possessions and paid a net income tax to that state or U.S. possession on income that is also taxed by California may claim the other state tax credit: Arizona (AZ), Guam (GU), Oregon (OR), and Virginia (VA).",
+      "California part-year residents: Follow the instructions for residents for the part of the year that you were a California resident. Follow the instructions for nonresidents for the part of the year that you were a nonresident.",
+      "Nonresidents of California should enter in column (b) only the amount of double-taxed income that is included in Schedule CA (540NR)",
+      "In column (c), enter only the amount of double-taxed income that is included in adjusted gross income taxed by your state of residence.",
+      "Nonresidents – Form 540NR, line 63 (without other state tax credit and PTE elective tax credit).",
+      "Nonresidents – Form 540NR, line 32, and any California source lump-sum distribution from Schedule G-1.",
+      "Nonresidents – Enter total adjusted gross income taxed by the other state."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540nr-ostc-2025",
+    "citation": "FTB, 2025 Form 540NR Tax Booklet",
+    "title": "Form 540NR: the other state tax credit is not prorated by line 38 and is claimed on lines 58-59, tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-540nr-booklet-2025",
+    "locator": "Line 38; Line 58 through Line 60",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-540nr-booklet.pdf",
+    "excerpts": [
+      "This percentage does not apply to the Nonrefundable Renter’s Credit, Nonrefundable Child and Dependent Care Expenses Credit, Other State Tax Credit, or credits that are conditional upon a transaction occurring wholly within California.",
+      "To claim only one or two credits, enter the credit name, code, and amount of the credit on line 58 and line 59."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540nr-p-ostc-2025",
+    "citation": "FTB, 2025 Instructions for Schedule P (540NR)",
+    "title": "Schedule P (540NR) Part III Section B3: the other state tax credit, tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-540nr-p-instructions-2025",
+    "locator": "Section B3 Instructions, Line 20",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-540nr-p-instructions.html",
+    "excerpts": [
+      "Line 20 – If you have Other State Tax Credit, complete column (a) through column (c). Get California Schedule S, Other State Tax Credit, for more information."
+    ],
+    "verification": "verified"
   }
 ]

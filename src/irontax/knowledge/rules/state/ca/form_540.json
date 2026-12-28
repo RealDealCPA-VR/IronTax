@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540",
-    "version": "2.4.0",
+    "version": "2.5.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California resident income tax (Form 540 lines 7-115)",
@@ -562,11 +562,14 @@
           "NH",
           "TN",
           "VA",
+          "AZ",
+          "GU",
+          "OR",
           "other"
         ],
         "default": "none",
         "assumption": "No credit claimed for net income tax paid to another state (Schedule S)",
-        "description": "Schedule S: the postal abbreviation of the state or U.S. possession whose net income tax was paid on income also taxed by California, or 'other' for one not in General Information C"
+        "description": "Schedule S: the postal abbreviation of the state or U.S. possession whose net income tax was paid on income also taxed by California, or 'other' for one not in General Information C; a nonresident (Form 540NR) gives the state of residence (General Information D: AZ, GU, OR or VA)"
       },
       "ca_s_more_than_one_state": {
         "type": "bool",
@@ -576,7 +579,7 @@
       },
       "ca_s_line3": {
         "type": "money",
-        "description": "Schedule S Part I line 1 column (b): double-taxed income taxable by California (with a source in the other state under California law)"
+        "description": "Schedule S Part I line 1 column (b): double-taxed income taxable by California (a resident: with a source in the other state under California law; a nonresident: included in Schedule CA (540NR) Part II line 27 column E)"
       },
       "ca_s_line7": {
         "type": "money",
@@ -584,11 +587,11 @@
       },
       "ca_s_line8": {
         "type": "money",
-        "description": "Schedule S Part I line 1 column (c): double-taxed income taxable by the other state"
+        "description": "Schedule S Part I line 1 column (c): double-taxed income taxable by the other state (a nonresident: included in the adjusted gross income taxed by the state of residence)"
       },
       "ca_s_line9": {
         "type": "money",
-        "description": "Schedule S line 9: the items of adjusted gross income taxed by the other state"
+        "description": "Schedule S line 9: the items of adjusted gross income taxed by the other state (a nonresident: the total adjusted gross income taxed by it)"
       },
       "ca_joint_custody_hoh": {
         "type": "bool",
@@ -7003,7 +7006,7 @@
       {
         "name": "ca_s_line12",
         "line": "Schedule S line 12 (Form 540 line 43-45, credit code 187)",
-        "expr": "0 if ca_other_state == 'none' else (unsupported('California allows the other state tax credit to residents only for the states in Schedule S General Information C; a group nonresident return is not figured (TODO 14.3)') if ca_other_state == 'other' else (unsupported('the other state tax credit for DC, NH, TN or VA covers only certain taxes or dual residents and is not figured (TODO 14.3)') if ca_other_state in ca_ostc['limited'] else (unsupported('Schedule S for more than one state is not figured (TODO 14.3)') if ca_s_more_than_one_state else (unsupported('the order of the stated special credits and the other state tax credit is not figured (TODO 14.3)') if ca_nonrefundable_credits > 0 else min(round_cents(ca_s_line2 * (min(1, round_to(ca_s_line3 / ca_line17, 4)) if ca_line17 > 0 else 0)), round_cents(ca_s_line7 * (min(1, round_to(ca_s_line8 / ca_s_line9, 4)) if ca_s_line9 > 0 else 0)))))))",
+        "expr": "0 if ca_other_state == 'none' else (unsupported('California allows the other state tax credit to residents only for the states in Schedule S General Information C; a group nonresident return is not figured (TODO 14.3)') if ca_other_state == 'other' or (ca_other_state not in ca_ostc['states'] and ca_other_state not in ca_ostc['limited']) else (unsupported('the other state tax credit for DC, NH, TN or VA covers only certain taxes or dual residents and is not figured (TODO 14.3)') if ca_other_state in ca_ostc['limited'] else (unsupported('Schedule S for more than one state is not figured (TODO 14.3)') if ca_s_more_than_one_state else (unsupported('the order of the stated special credits and the other state tax credit is not figured (TODO 14.3)') if ca_nonrefundable_credits > 0 else min(round_cents(ca_s_line2 * (min(1, round_to(ca_s_line3 / ca_line17, 4)) if ca_line17 > 0 else 0)), round_cents(ca_s_line7 * (min(1, round_to(ca_s_line8 / ca_s_line9, 4)) if ca_s_line9 > 0 else 0)))))))",
         "note": "The smaller of line 6 (line 2 times line 3 over line 4, Form 540 line 17) and line 11 (line 7 times line 8 over line 9)."
       },
       {

@@ -611,6 +611,41 @@
       }
     },
     {
+      "id": "ca-540nr-schedule-s-arizona-resident-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "ca_part_year_or_nonresident": true,
+        "ca_other_subtractions": 0,
+        "ca_line16_additions": 0,
+        "wages": 100000,
+        "ca_nr_ca_agi": 40000,
+        "ca_withholding": 1500,
+        "ca_other_state": "AZ",
+        "ca_nr_nonresident_all_year": true,
+        "ca_s_line3": 40000,
+        "ca_s_line7": 2180,
+        "ca_s_line8": 40000,
+        "ca_s_line9": 100000
+      },
+      "expect": {
+        "values": {
+          "ca_nr_line40": 2020.81,
+          "ca_nr_s_line12": 872,
+          "ca_nr_line62": 872,
+          "ca_nr_line63": 1148.81,
+          "ca_nr_line74": 1148.81,
+          "ca_nr_line101": 351.19,
+          "ca_nr_line125": 351.19
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "The nonresident of ca-540nr-nonresident-single-2025 (wages 100,000, 40,000 of it earned working in California, 1,500 withheld) is a resident of Arizona all year, which taxes all 100,000 and whose income tax net of its credits is 2,180. 2025 Instructions for Schedule S: Arizona is in General Information D, so a nonresident may claim the credit. Part I: the 40,000 of California wages is double-taxed: column (b) 40,000 (in Schedule CA (540NR) line 27 column E) and column (c) 40,000. Part II: line 2 is Form 540NR line 63 without the credit, 2,020.81 (line 42 2,020.81 from the base case, no other credits); line 3 40,000; line 4 California AGI (Form 540NR line 32) 40,000; line 5 1.0000; line 6 2,020.81; line 7 2,180; line 8 40,000; line 9 total AGI taxed by Arizona 100,000; line 10 .4000; line 11 872.00; line 12 the smaller, 872.00 (code 187 on line 58, not multiplied by line 38, as the line 38 instructions say). Form 540NR: line 62 872; line 63 2,020.81 - 872 = 1,148.81; line 71 0; line 74 1,148.81; line 92 1,500; line 101 overpaid 351.19; line 125 refund 351.19."
+      }
+    },
+    {
       "id": "ca-540-joint-custody-hoh-credit-single-2025",
       "category": "routine",
       "tax_year": 2025,

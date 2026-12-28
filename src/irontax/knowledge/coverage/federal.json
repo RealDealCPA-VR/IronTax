@@ -741,6 +741,12 @@
           "rules": [
             "ca.ind.form_540nr"
           ]
+        },
+        {
+          "form": "Schedule S (Other State Tax Credit) on Form 540NR for a nonresident all year of Arizona, Guam, Oregon or Virginia, one state",
+          "rules": [
+            "ca.ind.form_540nr"
+          ]
         }
       ],
       "guarded": [
@@ -757,7 +763,7 @@
           "todo": "14.4"
         },
         {
-          "form": "Business apportionment (Schedule R) for Form 540NR, California AGI by Schedule CA (540NR) column (stated), Schedule S for more than one state or for DC, NH, TN and VA, and form FTB 3514 Worksheet 4",
+          "form": "Business apportionment (Schedule R) for Form 540NR, California AGI by Schedule CA (540NR) column (stated), Schedule S for more than one state, for DC, NH, TN and VA (residents) and for part-year residents, and form FTB 3514 Worksheet 4",
           "todo": "14.3"
         }
       ]
