@@ -1273,6 +1273,86 @@
         "kind": "worked",
         "derivation": "S corporation (Carol 75%, Dan 25% all year): line 22 = 400,000 - 100,000 - (80,000 + 50,000 + 70,000) = 100,000; Schedule K line 4 interest 2,000; line 12c investment interest expense 4,000, reported on Schedule K-1 box 12 code H (Shareholder's Instructions: report on Form 4952 line 1). Investment interest is separately stated, so line 22 is unchanged. Carol: box 1 75,000, box 4 1,500, box 12 code H 3,000. Dan: 25,000, 500, 1,000."
       }
+    },
+    {
+      "id": "partnership-schedule-k-investment-income-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "return": "1065",
+      "entity_name": "ABC LLC",
+      "facts": {
+        "pship_gross_receipts": 500000,
+        "pship_cost_of_goods_sold": 200000,
+        "pship_deductions": 100000,
+        "pship_k_interest": 3000,
+        "pship_k_long_term": 10000,
+        "pship_k_investment_income": 5000,
+        "pship_k_investment_expenses": 1000
+      },
+      "owners": [
+        {
+          "name": "Ann",
+          "share": 60,
+          "general_partner": true,
+          "guaranteed_payments_services": 40000,
+          "distributions": 50000,
+          "k1": {
+            "beginning_basis": 100000,
+            "material_participation": true,
+            "trading_business": false,
+            "all_at_risk": true
+          },
+          "case": {
+            "facts": {
+              "filing_status": "single",
+              "federal_withholding": 20000
+            }
+          }
+        },
+        {
+          "name": "Bob",
+          "share": 40,
+          "general_partner": false,
+          "distributions": 20000,
+          "k1": {
+            "beginning_basis": 60000,
+            "material_participation": false,
+            "trading_business": false,
+            "all_at_risk": true
+          },
+          "case": {
+            "facts": {
+              "filing_status": "single",
+              "wages": 80000
+            }
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "pship_line23": 160000
+        },
+        "owners": {
+          "Ann": {
+            "k1": {
+              "box1": 96000,
+              "box20a": 3000,
+              "box20b": 600
+            }
+          },
+          "Bob": {
+            "k1": {
+              "box1": 64000,
+              "box20a": 2000,
+              "box20b": 400
+            }
+          }
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Same partnership as partnership-general-and-limited-partner-flowthrough-2025 (line 23 = 160,000; Ann 60%, Bob 40%), plus Schedule K line 20a investment income 5,000 and line 20b investment expenses 1,000, reported in box 20 codes A and B (Partner's Instructions: Form 4952 lines 4a and 5). Ann: 3,000 and 600; Bob: 2,000 and 400. Line 23 is unchanged."
+      }
     }
   ]
 }

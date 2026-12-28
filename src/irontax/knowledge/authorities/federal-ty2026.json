@@ -3148,7 +3148,9 @@
       "1 Net income (loss). Combine Schedule K, lines 1 through 11. From the result, subtract the sum of Schedule K, lines 12 through 13e, and 21",
       "13a Cash contributions",
       "Noncash contributions",
-      "Investment interest expense"
+      "Investment interest expense",
+      "20a Investment income",
+      "Investment expenses"
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
@@ -3196,7 +3198,9 @@
       "1 Ordinary business income (loss) (page 1, line 22)",
       "12a Cash charitable contributions",
       "Noncash charitable contributions",
-      "Investment interest expense"
+      "Investment interest expense",
+      "17a Investment income",
+      "Investment expenses"
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."

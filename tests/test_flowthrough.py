@@ -535,3 +535,16 @@ def test_schedule_k_investment_interest_reaches_each_owners_form_4952(kb):
     case["facts"]["scorp_k_investment_interest"] = 4000
     carol, dan = flowthrough.simulate(case, kb)["owners"]
     assert (carol["k1"]["box12h"], dan["k1"]["box12h"]) == (D("3000.00"), D("1000.00"))
+
+
+def test_schedule_k_investment_income_and_expenses_reach_each_owner(kb):
+    # Line 20a 5,000 and 20b 1,000: Ann (60%) 3,000 and 600, Bob 2,000 and 400; line 17a 4,000, 17b 800: Carol (75%)
+    # 3,000 and 600, Dan 1,000 and 200.
+    case = partnership()
+    case["facts"].update(pship_k_investment_income=5000, pship_k_investment_expenses=1000)
+    ann, bob = flowthrough.simulate(case, kb)["owners"]
+    assert (ann["k1"]["box20a"], ann["k1"]["box20b"], bob["k1"]["box20a"]) == (D("3000.00"), D("600.00"), D("2000.00"))
+    case = s_corporation()
+    case["facts"].update(scorp_k_investment_income=4000, scorp_k_investment_expenses=800)
+    carol, dan = flowthrough.simulate(case, kb)["owners"]
+    assert (carol["k1"]["box17a"], carol["k1"]["box17b"], dan["k1"]["box17b"]) == (D("3000.00"), D("600.00"), D("200.00"))

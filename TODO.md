@@ -1044,6 +1044,10 @@ Global acceptance rules (apply to every task):
   pship_k_investment_interest, scorp_k_investment_interest; fed.pship.income 1.4.0, fed.scorp.income 1.3.0) split
   into each owner's box 13 or box 12 code H, which the owner's return takes to Form 4952 (13.16 part 24). Guards
   fed.pship.guard.other_items 1.7.0 and fed.scorp.guard.other_items 1.5.0 no longer name it.
+  Part 13 done 2026-12-28: investment income and expenses on Schedule K (Form 1065 lines 20a-20b, Form 1120-S lines
+  17a-17b; pship_k_investment_income/_expenses, scorp_k_investment_income/_expenses; fed.pship.income 1.5.0,
+  fed.scorp.income 1.4.0) split into each owner's box 20 or box 17 codes A and B, which go to Form 4952 (13.16 part
+  25). Guards fed.pship.guard.other_items 1.8.0 and fed.scorp.guard.other_items 1.6.0 updated.
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -1584,6 +1588,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Schedule K investment income, 13.19 part 13):** entity investment income and expenses to each owner.
+  Gate: 1,826 tests pass; bench 501/501 (99 source-proven, 402 hand-worked); 189 rules, 1,000 authorities, 564 snapshots.
 - **2026-12-28 (K-1 investment income and expenses, 13.16 part 25):** box 20 / box 17 codes A and B to Form 4952.
   Gate: 1,825 tests pass; bench 500/500 (99 source-proven, 401 hand-worked); 189 rules, 1,000 authorities, 564 snapshots.
 - **2026-12-28 (Schedule K investment interest, 13.19 part 12):** entity investment interest to each owner's K-1.
