@@ -1035,6 +1035,10 @@ Global acceptance rules (apply to every task):
   through the basis limit to Pub. 526 Worksheet 2 (13.16 parts 21-22). Guards fed.pship.guard.other_items 1.6.0 and
   fed.scorp.guard.other_items 1.4.0 no longer name them. Still open: the other Schedule K lines and the items listed
   in part 10.
+  Part 12 done 2026-12-28: investment interest expense on Schedule K (Form 1065 line 13c, Form 1120-S line 12c;
+  pship_k_investment_interest, scorp_k_investment_interest; fed.pship.income 1.4.0, fed.scorp.income 1.3.0) split
+  into each owner's box 13 or box 12 code H, which the owner's return takes to Form 4952 (13.16 part 24). Guards
+  fed.pship.guard.other_items 1.7.0 and fed.scorp.guard.other_items 1.5.0 no longer name it.
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -1575,6 +1579,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Schedule K investment interest, 13.19 part 12):** entity investment interest to each owner's K-1.
+  Gate: 1,823 tests pass; bench 499/499 (99 source-proven, 400 hand-worked); 189 rules, 1,000 authorities, 564 snapshots.
 - **2026-12-28 (K-1 investment interest, 13.16 part 24):** box 13 / box 12 code H to Form 4952 line 1.
   Gate: 1,822 tests pass; bench 498/498 (99 source-proven, 399 hand-worked); 189 rules, 1,000 authorities, 564 snapshots.
 - **2026-12-28 (Form 4952, 13.16 part 23):** investment interest limited to net investment income.

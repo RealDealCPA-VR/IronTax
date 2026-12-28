@@ -520,3 +520,18 @@ def test_schedule_k_noncash_contributions_reach_each_shareholder(kb):
     del case["owners"][0]["k1"]["property_basis_equals_amount"]
     with pytest.raises(ValueError, match="property_basis_equals_amount"):
         flowthrough.simulate(case, kb)
+
+
+def test_schedule_k_investment_interest_reaches_each_owners_form_4952(kb):
+    # Line 13c 5,000: Ann (60%) 3,000 and Bob (40%) 2,000 in box 13 code H; line 12c 4,000: Carol 3,000, Dan 1,000.
+    case = partnership()
+    case["facts"]["pship_k_investment_interest"] = 5000
+    for o in case["owners"]:
+        o["case"]["facts"]["f4952_line4a"] = 10000
+    ann, bob = flowthrough.simulate(case, kb)["owners"]
+    assert (ann["k1"]["box13h"], bob["k1"]["box13h"]) == (D("3000.00"), D("2000.00"))
+    assert ann["work_product"].calculation["values"]["form_4952_line8"] == 3000
+    case = s_corporation()
+    case["facts"]["scorp_k_investment_interest"] = 4000
+    carol, dan = flowthrough.simulate(case, kb)["owners"]
+    assert (carol["k1"]["box12h"], dan["k1"]["box12h"]) == (D("3000.00"), D("1000.00"))

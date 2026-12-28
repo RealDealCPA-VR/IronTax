@@ -57,14 +57,15 @@ PARTNERSHIP_BOXES = {"box1": "pship_line23", "box2": "pship_k_rental_real_estate
                      "box9a": "pship_k_long_term", "box9b": "pship_k_collectibles", "box9c": "pship_k_unrecaptured_1250",
                      "box10": "pship_k_section_1231", "box18a": "pship_k_tax_exempt_interest",
                      "box18b": "pship_k_other_tax_exempt", "box18c": "pship_k_nondeductible", "se_base": "pship_se_base",
-                     **{f"box13{c}": f"pship_k_contributions_{c}" for c in "abcdefg"}}
+                     **{f"box13{c}": f"pship_k_contributions_{c}" for c in "abcdefg"}, "box13h": "pship_k_investment_interest"}
 S_CORPORATION_BOXES = {"box1": "scorp_line22", "box2": "scorp_k_rental_real_estate", "box3": "scorp_k_other_rental",
                        "box4": "scorp_k_interest_passed", "box5a": "scorp_k_ordinary_dividends_passed",
                        "box5b": "scorp_k_qualified_dividends", "box6": "scorp_k_royalties_passed", "box7": "scorp_k_short_term_passed",
                        "box8a": "scorp_k_long_term_passed", "box8b": "scorp_k_collectibles", "box8c": "scorp_k_unrecaptured_1250",
                        "box9": "scorp_k_section_1231", "box16a": "scorp_k_tax_exempt_interest",
                        "box16b": "scorp_k_other_tax_exempt", "box16c": "scorp_k_nondeductible",
-                       "box16d": "scorp_k_distributions", **{f"box12{c}": f"scorp_k_contributions_{c}" for c in "abcdefg"}}
+                       "box16d": "scorp_k_distributions", **{f"box12{c}": f"scorp_k_contributions_{c}" for c in "abcdefg"},
+                       "box12h": "scorp_k_investment_interest"}
 
 
 def _d(value, what: str) -> Decimal:
