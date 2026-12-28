@@ -300,7 +300,8 @@
           "rules": [
             "fed.pship.income",
             "fed.scorp.income",
-            "fed.scorp.tax_and_payments"
+            "fed.scorp.tax_and_payments",
+            "fed.pship.tax_and_payment"
           ]
         }
       ],

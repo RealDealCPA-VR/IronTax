@@ -6582,5 +6582,42 @@
       "Overpayment. If line 24z is larger than the total of lines 23c and 25, enter amount overpaid",
       "Current year’s estimated tax payments and preceding year’s overpayment credited to the current year"
     ]
+  },
+  {
+    "id": "f1065-2025-tax",
+    "citation": "Form 1065 (2025), lines 24-32",
+    "title": "Partnership tax and payment lines (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f1065-2025",
+    "locator": "Page 1 lines 24-32",
+    "verification": "verified",
+    "excerpts": [
+      "Interest due under the look-back method—completed long-term contracts (attach Form 8697)",
+      "Interest due under the look-back method—income forecast method (attach Form 8866)",
+      "BBA AAR imputed underpayment (see instructions)",
+      "Other taxes (see instructions)",
+      "Total balance due. Add lines 24 through 27",
+      "Elective payment election amount from Form 3800",
+      "Payment (see instructions)",
+      "Amount owed. If the sum of line 29 and line 30 is smaller than line 28, enter amount owed",
+      "Overpayment. If the sum of line 29 and line 30 is larger than line 28, enter overpayment"
+    ]
+  },
+  {
+    "id": "i1065-2025-tax",
+    "citation": "Instructions for Form 1065 (2025), lines 29 and 30",
+    "title": "Partnership elective payment election amount and payment (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1065-2025",
+    "locator": "Lines 29 and 30",
+    "verification": "verified",
+    "excerpts": [
+      "Report the gross elective payment election amount from column (h) of Form 3800, Part III, line 6.",
+      "Line 30. Payment. Enter any prepayments related to lines 24 through 27 above."
+    ]
   }
 ]

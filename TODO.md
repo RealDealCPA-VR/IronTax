@@ -951,6 +951,12 @@ Global acceptance rules (apply to every task):
   section 1366(f)(2) loss is not allocated). Still open: special allocations and section 704(c), section 706(d), the
   other Schedule K lines, worksheet line 1b, owners that are not individuals, the elections, the built-in gains tax
   pass-through, and Form 1065 lines 24-32.
+  Part 3 done 2026-12-28: Form 1065 lines 24-32 (new rule fed.pship.tax_and_payment, 2024-2026): the look-back
+  interest (Forms 8697 and 8866), the BBA AAR imputed underpayment and other taxes stated on lines 24-27, line 28
+  their total, and line 31 or 32 against the elective payment election amount (line 29) and prepayments (line 30).
+  Guard fed.pship.guard.other_items 1.1.0 no longer names the page 1 tax lines. Still open: special allocations and
+  section 704(c), section 706(d), the other Schedule K lines, worksheet line 1b, owners that are not individuals,
+  the S corporation elections and the built-in gains tax pass-through.
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -1491,6 +1497,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Form 1065 tax and payment lines, 13.19 part 3):** lines 24-32.
+  Gate: 1,755 tests pass; bench 486/486 (99 source-proven, 387 hand-worked); 188 rules, 993 authorities, 557 snapshots.
 - **2026-12-28 (Form 1120-S tax and payments, 13.19 part 2):** the excess net passive income tax and lines 23a-27.
   Gate: 1,752 tests pass; bench 485/485 (99 source-proven, 386 hand-worked); 187 rules, 987 authorities, 557 snapshots.
 - **2026-12-28 (S corporation stock held for part of the year, 13.19 part 1):** daily-basis allocation in irontax

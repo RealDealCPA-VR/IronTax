@@ -241,6 +241,111 @@
     ]
   },
   {
+    "id": "fed.pship.tax_and_payment",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Partnership tax and payment (Form 1065 lines 24-32)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1065-2024-tax",
+      "f1065-2025-tax",
+      "f1065-2026-tax",
+      "i1065-2024-tax",
+      "i1065-2025-tax",
+      "i1065-2026-tax"
+    ],
+    "forms": [
+      "Form 1065 lines 24-32"
+    ],
+    "notes": "Lines 24-27 are figured on their own forms (Form 8697, Form 8866, the BBA AAR imputed underpayment from Form 8082, and the other taxes) and stated; lines 28, 31 and 32 are figured from them.",
+    "inputs": {
+      "pship_lookback_interest_8697": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No look-back interest (Form 8697)",
+        "description": "Line 24: interest due under the look-back method for completed long-term contracts (Form 8697)"
+      },
+      "pship_lookback_interest_8866": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No look-back interest (Form 8866)",
+        "description": "Line 25: interest due under the look-back method for the income forecast method (Form 8866)"
+      },
+      "pship_bba_imputed_underpayment": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No BBA AAR imputed underpayment",
+        "description": "Line 26: the BBA AAR imputed underpayment, with its interest and penalties"
+      },
+      "pship_other_taxes": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other taxes",
+        "description": "Line 27: other taxes (for example Form 4255 recapture)"
+      },
+      "pship_elective_payment": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No elective payment election amount",
+        "description": "Line 29: the gross elective payment election amount from Form 3800, Part III, line 6, column (h)"
+      },
+      "pship_payment": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No prepayments",
+        "description": "Line 30: prepayments related to lines 24 through 27"
+      }
+    },
+    "steps": [
+      {
+        "name": "pship_line28",
+        "expr": "pship_lookback_interest_8697 + pship_lookback_interest_8866 + pship_bba_imputed_underpayment + pship_other_taxes",
+        "line": "Form 1065 lines 24-28",
+        "authority": [
+          "f1065-2024-tax",
+          "f1065-2025-tax",
+          "f1065-2026-tax"
+        ]
+      },
+      {
+        "name": "pship_line31",
+        "expr": "max(0, pship_line28 - pship_elective_payment - pship_payment)",
+        "line": "Form 1065 lines 29-31",
+        "authority": [
+          "f1065-2024-tax",
+          "f1065-2025-tax",
+          "f1065-2026-tax",
+          "i1065-2024-tax",
+          "i1065-2025-tax",
+          "i1065-2026-tax"
+        ]
+      },
+      {
+        "name": "pship_line32",
+        "expr": "max(0, pship_elective_payment + pship_payment - pship_line28)",
+        "line": "Form 1065 line 32",
+        "authority": [
+          "f1065-2024-tax",
+          "f1065-2025-tax",
+          "f1065-2026-tax",
+          "i1065-2024-tax",
+          "i1065-2025-tax",
+          "i1065-2026-tax"
+        ]
+      }
+    ],
+    "outputs": [
+      "pship_line28",
+      "pship_line31",
+      "pship_line32"
+    ]
+  },
+  {
     "id": "fed.scorp.income",
     "version": "1.0.0",
     "status": "validated",
@@ -731,7 +836,7 @@
   },
   {
     "id": "fed.pship.guard.other_items",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -752,8 +857,8 @@
       "pship_has_other_items": {
         "type": "bool",
         "default": false,
-        "assumption": "No Schedule K items other than lines 1-10, 14a and 18-19, no special allocations or changes in interests, and no page 1 tax lines",
-        "description": "Any of: Schedule K lines 11-13e (other income, section 179, charitable contributions, investment interest, other deductions), 14b-14c, 15-17, 20c or 21; special allocations that differ from the partners' profit shares or section 704(c) allocations; a change in a partner's interest during the year; worksheet line 1b rentals; or page 1 lines 24-27 (look-back interest, BBA imputed underpayment)"
+        "assumption": "No Schedule K items other than lines 1-10, 14a and 18-19, no special allocations or changes in interests",
+        "description": "Any of: Schedule K lines 11-13e (other income, section 179, charitable contributions, investment interest, other deductions), 14b-14c, 15-17, 20c or 21; special allocations that differ from the partners' profit shares or section 704(c) allocations; a change in a partner's interest during the year; or worksheet line 1b rentals"
       }
     },
     "condition": "pship_has_other_items",

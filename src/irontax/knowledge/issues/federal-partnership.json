@@ -16,6 +16,21 @@
         "partnership",
         "1065"
       ]
+    },
+    {
+      "id": "fed.pship.tax_and_payment",
+      "title": "Partnership tax and payment (Form 1065 lines 24-32)",
+      "trigger": "true",
+      "targets": [
+        "pship_line28",
+        "pship_line31",
+        "pship_line32"
+      ],
+      "keywords": [
+        "partnership",
+        "1065",
+        "imputed underpayment"
+      ]
     }
   ],
   "conflicts": []

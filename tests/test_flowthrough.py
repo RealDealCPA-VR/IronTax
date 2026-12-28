@@ -232,3 +232,17 @@ def test_passive_items_other_than_schedule_k_interest_dividends_and_royalties_ar
     case["facts"]["scorp_builtin_gains_tax"] = 100
     with pytest.raises(ValueError, match="1366"):
         flowthrough.simulate(case, kb)
+
+
+@pytest.mark.parametrize("facts, line28, owed, over", [
+    # Form 1065 line 28 = lines 24-27; line 31 or 32 against lines 29 and 30.
+    ({"pship_lookback_interest_8697": 1200, "pship_bba_imputed_underpayment": 5000, "pship_payment": 2000}, D(6200), D(4200), D(0)),
+    ({"pship_lookback_interest_8866": 300, "pship_other_taxes": 700, "pship_elective_payment": 2500}, D(1000), D(0), D(1500)),
+    ({}, D(0), D(0), D(0)),
+])
+def test_partnership_tax_and_payment_lines(kb, facts, line28, owed, over):
+    case = partnership()
+    case["facts"].update(facts)
+    r = flowthrough.simulate(case, kb)
+    values = r["entity"].calculation["values"]
+    assert [D(str(values[n])) for n in ("pship_line28", "pship_line31", "pship_line32")] == [line28, owed, over]
