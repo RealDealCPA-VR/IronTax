@@ -128,3 +128,18 @@ def test_pub_537_selling_price_reduced_example():
                                            form6252.prepare([dict(land, prior_payments=70000, reduced_selling_price=dict(
                                                land["reduced_selling_price"], year=2024))], 2025))
     assert finished and not carried                                             # 85,000 received: the note is paid
+
+
+def test_line_25_recapture_is_capped_at_line_24_and_carried():
+    farm = sale(property_type="nondepreciable", net_investment_income=False, selling_price=120000, debt_assumed=0,
+                cost=40000, expenses=0, payments=30000, line_25_recapture=8000)
+    prepared = form6252.prepare([farm], 2025)
+    line = prepared["rows"][0]["lines"]
+    assert (line[24], line[25], line[26]) == (Decimal("20001.0000"), 8000, Decimal("12001.0000"))
+    assert prepared["facts"]["f4797_ordinary"] == 8000 and prepared["facts"]["f4797_section_1231"] == line[26]
+    big = form6252.prepare([dict(farm, line_25_recapture=25000)], 2025)
+    assert big["rows"][0]["lines"][25] == line[24] and big["rows"][0]["lines"][26] == 0
+    carried, _ = form6252.next_year([dict(farm, line_25_recapture=25000)], big)
+    assert carried[0]["line_25_recapture"] == Decimal("4999.0000")          # the excess waits for next year
+    with pytest.raises(ValueError, match="line 25 recapture with a related party"):
+        form6252.prepare([dict(farm, property_type="1250", macrs_real_property=True, depreciation=1000)], 2025)

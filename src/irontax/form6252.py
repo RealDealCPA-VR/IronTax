@@ -41,6 +41,9 @@ An installment sale is a dict (Form 6252 line numbers in brackets):
                           $5 million total and owes no interest)
     section_453a_percentage after the year of sale, with section_453a_interest: the applicable percentage figured in
                           the year of sale (next_year carries it)
+    line_25_recapture     ordinary income recapture on section 1252, 1254 or 1255 property not yet reported (Form 4797
+                          line 27c, 28b or 29b in the year of sale), or what remains of it later (next_year carries it);
+                          also recapture remaining on section 1245 or 1250 property sold before June 7, 1984 [25] (0)
     reduced_selling_price after the year of sale, when the buyer and seller later reduced the price (2024 and 2025):
                           {"selling_price": the reduced price [Worksheet B line 1], "year": the year of the reduction,
                           "prior_income": installment sale income reported before that year [line 7],
@@ -52,8 +55,10 @@ profit percentage, rounded here to 4 decimals; line 24 is line 22 times line 19;
 (section 1231 property held more than 1 year), Form 4797 line 10 (held 1 year or less) or Schedule D lines 4 and 11
 (capital assets). For section 1250 property the unrecaptured section 1250 gain is reported first: the smaller of
 line 26 or the unrecaptured gain not yet reported (Instructions for Schedule D, Unrecaptured Section 1250 Gain
-Worksheet line 4). A loss, a sale to a related party, line 25 recapture (sections 1252,
-1254, 1255) are refused by name. A selling price reduced after the year of sale (Pub. 537, Selling Price Reduced)
+Worksheet line 4). A loss and contingent payments are refused by name.
+Line 25 is the section 1252, 1254 or 1255 recapture not yet reported, at most line 24; it goes to Form 4797 line 15
+and the excess waits for later years (with a related party, section 1250 property, a reduced price or section 453A
+interest it is refused). A selling price reduced after the year of sale (Pub. 537, Selling Price Reduced)
 replaces line 19 with Worksheet B's new gross profit percentage, (reduced price - line 13 - income reported before
 the reduction) / the installments still due, kept to 10 decimal places (line 19 is "rounded to at least 4
 digits") so the Pub. 537 example comes out to the dollar; the contract price falls by the reduction. With a related
@@ -107,7 +112,7 @@ def prepare(sales: list[dict], year: int) -> dict:
                 raise ValueError(f"{what}: a sale of depreciable property to a related person can't use the installment "
                                  "method: all payments to be received are considered received in the year of sale. "
                                  "Report it as a sale (property_sales or transactions), or give no_tax_avoidance true")
-        for key in ("contingent_payments", "line_25_recapture"):
+        for key in ("contingent_payments",):
             if s.get(key):
                 raise ValueError(f"{what}: {key.replace('_', ' ')} is not supported (TODO 13.30)")
         try:
@@ -147,6 +152,12 @@ def prepare(sales: list[dict], year: int) -> dict:
                     or s.get("section_453a_interest"):
                 raise ValueError(f"{what}: a reduced selling price with a related party, section 1250 property, a home "
                                  "exclusion, the pledge rule or section 453A interest is not supported (TODO 13.30)")
+        recapture_25 = _d(s.get("line_25_recapture", 0), f"{what} line_25_recapture")
+        if recapture_25 < 0:
+            raise ValueError(f"{what}: line_25_recapture is not below zero")
+        if recapture_25 and (related or kind == "1250" or reduced is not None or s.get("section_453a_interest")):
+            raise ValueError(f"{what}: line 25 recapture with a related party, section 1250 property, a reduced "
+                             "selling price or section 453A interest is not supported (TODO 13.30)")
         exception = s.get("section_453a_exception")
         if exception not in (None, "farm", "personal_use"):
             raise ValueError(f"{what}: section_453a_exception is farm or personal_use")
@@ -218,7 +229,7 @@ def prepare(sales: list[dict], year: int) -> dict:
         line[24] = max(ZERO, line[22] * line[19])
         if reduced is not None:
             line[24] = line[24].quantize(Decimal("0.01"), ROUND_HALF_UP)
-        line[25] = ZERO
+        line[25] = min(recapture_25, line[24])   # "Don't enter on line 25 more than the amount shown on line 24"
         line[26] = line[24] - line[25]
         line[37] = ZERO
         if related and sold.year + 2 >= year and line[22] + line[23] < line[18]:   # Part III
@@ -243,6 +254,9 @@ def prepare(sales: list[dict], year: int) -> dict:
                     line[37] = line[35] - line[36]
         row = {"description": s.get("description", ""), "property_type": kind, "term": term, "lines": line,
                "year_of_sale": sold.year == year, "unrecaptured_1250": ZERO, "pledge_payment": pledge}
+        if recapture_25:
+            row["line_25_remaining"] = recapture_25 - line[25]
+            totals["f4797_ordinary"] += line[25]                               # Form 4797 line 15
         if worksheet_b:
             row["worksheet_b"] = worksheet_b
             row["reduced_contract_price"] = contract
@@ -271,7 +285,7 @@ def prepare(sales: list[dict], year: int) -> dict:
                 row["unrecaptured_1250"] = max(ZERO, min(gain, unrecaptured - reported))
                 totals["f6252_unrecaptured_1250"] += row["unrecaptured_1250"]
         if kind != "capital" and not nii:
-            totals["f8960_line5b"] -= gain + (recapture if sold.year == year else ZERO)
+            totals["f8960_line5b"] -= gain + line[25] + (recapture if sold.year == year else ZERO)
         rows.append(row)
         if sold.year == year and price > PLEDGE_AND_453A_PRICE and not exception:
             arising += line[18] - line[22]
@@ -306,7 +320,9 @@ def next_year(sales: list[dict], prepared: dict) -> tuple[list[dict], list[dict]
             finished.append({"description": s.get("description", ""), "reason": "contract price received"})
             continue
         nxt = {k: v for k, v in s.items() if k not in ("payments", "second_disposition", "pledge_proceeds",
-                                                         "payments_before_pledge")}
+                                                         "payments_before_pledge", "line_25_recapture")}
+        if row.get("line_25_remaining"):
+            nxt["line_25_recapture"] = row["line_25_remaining"]
         if "section_453a" in row:
             nxt["section_453a_percentage"] = row["section_453a"]["applicable_pct"]
         if s.get("pledged"):

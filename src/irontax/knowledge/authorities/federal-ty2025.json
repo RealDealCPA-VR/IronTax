@@ -5620,5 +5620,23 @@
       "This is your new gross profit percentage",
       "Apply this percentage to all future payments to determine how much of each of those payments is installment sale income."
     ]
+  },
+  {
+    "id": "i6252-2025-line25",
+    "citation": "Form 6252 and its instructions (2025)",
+    "title": "Form 6252 line 25: section 1252, 1254 and 1255 recapture, at most line 24, the excess carried forward (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f6252-2025",
+    "locator": "Line 25; line 26",
+    "verification": "verified",
+    "excerpts": [
+      "Enter here and on Form 4797, line 15, any ordinary income recapture on section 1252, 1254, or 1255 property for the year of sale or all remaining recapture from a prior year sale.",
+      "The amount from line 27c, 28b, or 29b of Form 4797 is the ordinary income recapture.",
+      "Also report on this line any ordinary income recapture remaining from prior years on section 1245 or 1250 property sold before June 7, 1984.",
+      "Don’t enter on line 25 more than the amount shown on line 24. Any excess must be reported in future years on Form 6252 up to the taxable part of the installment sale until all of the recapture has been reported.",
+      "Subtract line 25 from line 24."
+    ]
   }
 ]

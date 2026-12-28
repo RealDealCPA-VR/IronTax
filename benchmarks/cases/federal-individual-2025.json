@@ -3202,6 +3202,38 @@
           "You will report a gain of $7,000 (46.67% of $15,000) on each of the $15,000 installments due in 2025, 2026, and 2027."
         ]
       }
+    },
+    {
+      "id": "form-6252-line-25-section-1252-recapture-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single"
+      },
+      "installment_sales": [
+        {
+          "related_party": false,
+          "description": "farmland held since 2015 (section 1252 recapture of 8,000 on Form 4797 line 28b)",
+          "property_type": "nondepreciable",
+          "net_investment_income": false,
+          "date_acquired": "2015-01-01",
+          "date_sold": "2025-04-01",
+          "selling_price": 120000,
+          "cost": 40000,
+          "payments": 30000,
+          "line_25_recapture": 8000
+        }
+      ],
+      "expect": {
+        "values": {
+          "form_4797_ordinary_gain": 8000,
+          "forms_schedule_d_line11": 12001
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 6252 (2025): line 5 120,000; line 13 40,000; line 14 80,000; line 18 120,000; line 19 80,000 / 120,000 = 0.6667 (rounded to 4 digits); line 22 30,000; line 24 30,000 x 0.6667 = 20,001; line 25, the section 1252 recapture from Form 4797 line 28b (8,000), not more than line 24: 8,000, to Form 4797 line 15; line 26 12,001 to Form 4797 line 4 (trade or business property held more than 1 year), a net section 1231 gain that goes to Schedule D line 11."
+      }
     }
   ]
 }

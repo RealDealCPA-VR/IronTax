@@ -831,6 +831,11 @@ Global acceptance rules (apply to every task):
   and the contract price falls by the reduction. Pub. 537's example is a source-proven benchmark case ($7,000 of each
   $15,000). Refused by name: 2026 (no Publication 537 stored), and a reduction with a related party, section 1250
   property, a home exclusion, the pledge rule or section 453A interest.
+  Part 3 done 2026-12-27: Form 6252 line 25 (2024-2026): the section 1252, 1254 or 1255 recapture not yet reported
+  (and pre-June 7, 1984 section 1245/1250 recapture), at most line 24, to Form 4797 line 15; next_year carries the
+  excess. Line 26 is line 24 less line 25. With a related party, section 1250 property, a reduced price or section
+  453A interest it is refused. Still open here: section 453A interest on section 1250 property, section 197(f)(1),
+  contingent payments and the Form 8824 combinations.
 
 ## Phase 14 — State and local
 
@@ -1155,6 +1160,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form 6252 line 25 recapture, 13.30 part 3):** sections 1252, 1254 and 1255.
+  Gate: 1,556 tests pass; bench 452/452 (93 source-proven, 359 hand-worked); 170 rules, 864 authorities, 530 snapshots.
 - **2026-12-27 (Form 6252 reduced selling price, 13.30 part 2):** Pub. 537 Worksheet B.
   Gate: 1,555 tests pass; bench 451/451 (93 source-proven, 358 hand-worked); 170 rules, 861 authorities, 530 snapshots.
 - **2026-12-27 (Joint return with a dependent spouse, 14.4 part 4):** Form 540 lines 6-9.
