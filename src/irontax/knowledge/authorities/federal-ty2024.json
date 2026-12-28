@@ -7536,5 +7536,99 @@
       "Under the election, the unused current year credit is treated as a payment made on the later of the due date of the return (without extension) or the date on which the return is filed. It does not reduce the required annual payment amount and is not counted as an estimated tax payment for the year."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "irc-1375",
+    "citation": "26 U.S.C. 1375",
+    "title": "Tax on excess net passive income of an S corporation with accumulated earnings and profits",
+    "type": "statute",
+    "source_id": "usc-26-1375-2023",
+    "locator": "Section 1375(a), (b)(1)(A), (b)(2)",
+    "verification": "verified",
+    "excerpts": [
+      "If for the taxable year an S corporation has—",
+      "(1) accumulated earnings and profits at the",
+      "close of such taxable year, and",
+      "(2) gross receipts more than 25 percent of",
+      "which are passive investment income,",
+      "Such tax shall be computed by multiplying the",
+      "excess net passive income by the highest rate of",
+      "tax specified in section 11(b).",
+      "the term ‘‘excess net passive income’’ means",
+      "an amount which bears the same ratio to the",
+      "net passive income for the taxable year as—",
+      "The term ‘‘net passive income’’ means—",
+      "(A) passive investment income, reduced by"
+    ],
+    "notes": "The code prints two columns that the text extraction interleaves, so the provisions are quoted as consecutive fragments. The highest rate in section 11(b) is the 21% the Form 1120-S worksheet applies."
+  },
+  {
+    "id": "irc-1366-f-3",
+    "citation": "26 U.S.C. 1366(f)(3)",
+    "title": "Reduction in pass-thru for tax imposed on excess net passive income",
+    "type": "statute",
+    "source_id": "usc-26-1366-2023",
+    "locator": "Section 1366(f)(3)",
+    "verification": "verified",
+    "excerpts": [
+      "If any tax is imposed under section 1375 for",
+      "any taxable year on an S corporation, for pur-",
+      "poses of subsection (a), each item of passive",
+      "investment income shall be reduced by an",
+      "amount which bears the same ratio to the",
+      "amount of such tax as—",
+      "(A) the amount of such item, bears to",
+      "(B) the total passive investment income for the taxable year."
+    ],
+    "notes": "The code prints two columns that the text extraction interleaves, so the provision is quoted as consecutive fragments."
+  },
+  {
+    "id": "i1120s-2024-tax",
+    "citation": "Instructions for Form 1120-S (2024), lines 23a-23b and the Excess Net Passive Income Tax Worksheet",
+    "title": "S corporation excess net passive income tax, LIFO recapture installment and built-in gains tax (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1120s-2024",
+    "locator": "Line 23a, Excess Net Passive Income Tax Worksheet for Line 23a, Line 23b",
+    "verification": "verified",
+    "excerpts": [
+      "If the corporation has AE&P at the close of its tax year and has passive investment income for the tax year that is in excess of 25% of gross receipts, the corporation must figure its excess net passive income and pay tax on it.",
+      "Multiply line 1 by 25% (0.25).",
+      "Excess passive investment income—Subtract line 3 from line 2",
+      "Net passive income—Subtract line 5 from line 2",
+      "Divide amount on line 4 by amount on line 2",
+      "Excess net passive income—Multiply line 6 by line 7",
+      "Enter smaller of line 8 or line 9",
+      "Excess net passive income tax—Multiply line 10 by 21% (0.21).",
+      "Income and deductions on lines 1, 2, and 5 are from total operations for the tax year.",
+      "Reduce each item of passive investment income passed through to shareholders by its portion of any excess net passive income tax reported on line 23a.",
+      "Enter the built-in gains tax from line 23 of Part III of Schedule D.",
+      "Include this year's installment in the total amount to be entered on line 23a."
+    ]
+  },
+  {
+    "id": "f1120s-2024-tax",
+    "citation": "Form 1120-S (2024), lines 23a-27",
+    "title": "S corporation tax and payments (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f1120s-2024",
+    "locator": "Page 1 lines 23a-27",
+    "verification": "verified",
+    "excerpts": [
+      "Excess net passive income or LIFO recapture tax (see instructions)",
+      "Tax from Schedule D (Form 1120-S)",
+      "Add lines 23a and 23b (see instructions for additional taxes)",
+      "Tax deposited with Form 7004",
+      "Credit for federal tax paid on fuels (attach Form 4136)",
+      "Elective payment election amount from Form 3800",
+      "Add lines 24a through 24d",
+      "Estimated tax penalty (see instructions)",
+      "Amount owed. If line 24z is smaller than the total of lines 23c and 25, enter amount owed",
+      "Overpayment. If line 24z is larger than the total of lines 23c and 25, enter amount overpaid",
+      "Current year’s estimated tax payments and preceding year’s overpayment credited to the current year"
+    ]
   }
 ]

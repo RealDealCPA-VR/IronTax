@@ -453,6 +453,283 @@
     ]
   },
   {
+    "id": "fed.scorp.tax_and_payments",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "S corporation tax and payments (Form 1120-S lines 23a-27) and the excess net passive income tax",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1120s-2024-tax",
+      "f1120s-2025-tax",
+      "f1120s-2026-tax",
+      "i1120s-2024-tax",
+      "i1120s-2025-tax",
+      "i1120s-2026-tax",
+      "irc-1375",
+      "irc-1366-f-3"
+    ],
+    "forms": [
+      "Form 1120-S lines 23a-27",
+      "Excess Net Passive Income Tax Worksheet for Line 23a"
+    ],
+    "notes": "The worksheet's line 7 ratio is applied unrounded (line 8 = line 6 x line 4 / line 2, to the cent). Line 9, taxable income under Regulations section 1.1374-1A(d)(1), is figured on Form 1120 lines 1-28 and stated. The tax reduces each item of passive investment income passed through (section 1366(f)(3)): figured when the worksheet's passive investment income is exactly the Schedule K interest, ordinary dividends and royalties; otherwise, or with qualified dividends, refused by name. The LIFO recapture installment, the built-in gains tax (Schedule D Part III line 23) and the other line 23c taxes are stated.",
+    "inputs": {
+      "scorp_aep_at_year_end": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No accumulated earnings and profits at the close of the tax year",
+        "description": "The corporation has accumulated earnings and profits (AE&P) at the close of its tax year"
+      },
+      "scorp_enpi_gross_receipts": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No gross receipts stated for the worksheet",
+        "description": "Excess Net Passive Income Tax Worksheet line 1: gross receipts for the tax year (section 1362(d)(3)(B)), from total operations"
+      },
+      "scorp_passive_investment_income": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No passive investment income",
+        "description": "Worksheet line 2: passive investment income (section 1362(d)(3)(C)), from total operations"
+      },
+      "scorp_passive_deductions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No deductions connected with passive investment income",
+        "description": "Worksheet line 5: deductions directly connected with the production of the passive investment income (section 1375(b)(2))"
+      },
+      "scorp_enpi_taxable_income": {
+        "type": "money",
+        "description": "Worksheet line 9: taxable income as defined in Regulations section 1.1374-1A(d)(1), figured on Form 1120 lines 1-28"
+      },
+      "scorp_lifo_recapture_installment": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No LIFO recapture installment",
+        "description": "Line 23a: this year's installment of the LIFO recapture tax (Regulations section 1.1363-2)"
+      },
+      "scorp_builtin_gains_tax": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No built-in gains tax",
+        "description": "Line 23b: the built-in gains tax from Schedule D (Form 1120-S) Part III line 23"
+      },
+      "scorp_other_taxes": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No additional taxes on line 23c",
+        "description": "Line 23c additional taxes (Form 4255 recapture, Form 8697 or 8866 look-back interest and the like), as figured"
+      },
+      "scorp_estimated_payments": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No estimated tax payments",
+        "description": "Line 24a: current year's estimated tax payments and the preceding year's overpayment credited"
+      },
+      "scorp_form_7004_deposit": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No tax deposited with Form 7004",
+        "description": "Line 24b: tax deposited with Form 7004"
+      },
+      "scorp_fuel_tax_credit": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No fuel tax credit",
+        "description": "Line 24c: credit for federal tax paid on fuels (Form 4136)"
+      },
+      "scorp_elective_payment": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No elective payment election amount",
+        "description": "Line 24d: elective payment election amount from Form 3800"
+      },
+      "scorp_estimated_tax_penalty": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No estimated tax penalty",
+        "description": "Line 25: estimated tax penalty (Form 2220)"
+      },
+      "scorp_k_interest": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No interest income",
+        "description": "Schedule K line 4: interest income"
+      },
+      "scorp_k_ordinary_dividends": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No ordinary dividends",
+        "description": "Schedule K line 5a: ordinary dividends"
+      },
+      "scorp_k_qualified_dividends": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified dividends",
+        "description": "Schedule K line 5b: qualified dividends"
+      },
+      "scorp_k_royalties": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No royalties",
+        "description": "Schedule K line 6: royalties"
+      }
+    },
+    "steps": [
+      {
+        "name": "scorp_enpi_line3",
+        "expr": "round_cents(scorp_enpi_gross_receipts * 0.25)",
+        "line": "Worksheet line 3: 25% of gross receipts",
+        "authority": [
+          "i1120s-2024-tax",
+          "i1120s-2025-tax",
+          "i1120s-2026-tax",
+          "irc-1375"
+        ]
+      },
+      {
+        "name": "scorp_enpi_line8",
+        "expr": "0 if scorp_passive_investment_income <= scorp_enpi_line3 else round_cents(max(0, scorp_passive_investment_income - scorp_passive_deductions) * (scorp_passive_investment_income - scorp_enpi_line3) / scorp_passive_investment_income)",
+        "line": "Worksheet lines 4, 6, 7 and 8: excess net passive income, net passive income times excess passive investment income over passive investment income",
+        "authority": [
+          "i1120s-2024-tax",
+          "i1120s-2025-tax",
+          "i1120s-2026-tax",
+          "irc-1375"
+        ]
+      },
+      {
+        "name": "scorp_enpi_tax",
+        "expr": "round_cents(max(0, min(scorp_enpi_line8, scorp_enpi_taxable_income)) * 0.21) if scorp_aep_at_year_end and scorp_enpi_line8 > 0 else 0",
+        "line": "Worksheet lines 9-11: the smaller of line 8 or taxable income, times 21% (only with AE&P at year end)",
+        "authority": [
+          "i1120s-2024-tax",
+          "i1120s-2025-tax",
+          "i1120s-2026-tax",
+          "irc-1375"
+        ]
+      },
+      {
+        "name": "scorp_line23a",
+        "expr": "scorp_enpi_tax + scorp_lifo_recapture_installment",
+        "line": "Form 1120-S line 23a",
+        "authority": [
+          "f1120s-2024-tax",
+          "f1120s-2025-tax",
+          "f1120s-2026-tax",
+          "i1120s-2024-tax",
+          "i1120s-2025-tax",
+          "i1120s-2026-tax"
+        ]
+      },
+      {
+        "name": "scorp_line23c",
+        "expr": "scorp_line23a + scorp_builtin_gains_tax + scorp_other_taxes",
+        "line": "Form 1120-S lines 23b and 23c",
+        "authority": [
+          "f1120s-2024-tax",
+          "f1120s-2025-tax",
+          "f1120s-2026-tax",
+          "i1120s-2024-tax",
+          "i1120s-2025-tax",
+          "i1120s-2026-tax"
+        ]
+      },
+      {
+        "name": "scorp_line24z",
+        "expr": "scorp_estimated_payments + scorp_form_7004_deposit + scorp_fuel_tax_credit + scorp_elective_payment",
+        "line": "Form 1120-S lines 24a-24z",
+        "authority": [
+          "f1120s-2024-tax",
+          "f1120s-2025-tax",
+          "f1120s-2026-tax"
+        ]
+      },
+      {
+        "name": "scorp_line26",
+        "expr": "max(0, scorp_line23c + scorp_estimated_tax_penalty - scorp_line24z)",
+        "line": "Form 1120-S lines 25 and 26",
+        "authority": [
+          "f1120s-2024-tax",
+          "f1120s-2025-tax",
+          "f1120s-2026-tax"
+        ]
+      },
+      {
+        "name": "scorp_line27",
+        "expr": "max(0, scorp_line24z - scorp_line23c - scorp_estimated_tax_penalty)",
+        "line": "Form 1120-S line 27",
+        "authority": [
+          "f1120s-2024-tax",
+          "f1120s-2025-tax",
+          "f1120s-2026-tax"
+        ]
+      },
+      {
+        "name": "scorp_pii_reduction_ok",
+        "expr": "True if scorp_enpi_tax == 0 else (unsupported('the excess net passive income tax reduces each item of passive investment income passed through (section 1366(f)(3)); this is figured only when the worksheet line 2 amount is the Schedule K interest, ordinary dividends and royalties, not rents, annuities or other amounts (TODO 13.19)') if scorp_passive_investment_income != scorp_k_interest + scorp_k_ordinary_dividends + scorp_k_royalties else (unsupported('the reduction of qualified dividends for the excess net passive income tax is not figured (TODO 13.19)') if scorp_k_qualified_dividends > 0 else True))",
+        "line": "Section 1366(f)(3): the items of passive investment income the reduction applies to",
+        "authority": [
+          "i1120s-2024-tax",
+          "i1120s-2025-tax",
+          "i1120s-2026-tax",
+          "irc-1366-f-3"
+        ]
+      },
+      {
+        "name": "scorp_k_interest_passed",
+        "expr": "scorp_k_interest - (round_cents(scorp_enpi_tax * scorp_k_interest / scorp_passive_investment_income) if scorp_pii_reduction_ok and scorp_enpi_tax > 0 else 0)",
+        "line": "Schedule K line 4 passed through, less its share of the line 23a excess net passive income tax",
+        "authority": [
+          "i1120s-2024-tax",
+          "i1120s-2025-tax",
+          "i1120s-2026-tax",
+          "irc-1366-f-3"
+        ]
+      },
+      {
+        "name": "scorp_k_ordinary_dividends_passed",
+        "expr": "scorp_k_ordinary_dividends - (round_cents(scorp_enpi_tax * scorp_k_ordinary_dividends / scorp_passive_investment_income) if scorp_pii_reduction_ok and scorp_enpi_tax > 0 else 0)",
+        "line": "Schedule K line 5a passed through, less its share of the tax",
+        "authority": [
+          "i1120s-2024-tax",
+          "i1120s-2025-tax",
+          "i1120s-2026-tax",
+          "irc-1366-f-3"
+        ]
+      },
+      {
+        "name": "scorp_k_royalties_passed",
+        "expr": "scorp_k_royalties - ((scorp_enpi_tax - (scorp_k_interest - scorp_k_interest_passed) - (scorp_k_ordinary_dividends - scorp_k_ordinary_dividends_passed)) if scorp_pii_reduction_ok and scorp_enpi_tax > 0 else 0)",
+        "line": "Schedule K line 6 passed through, less the rest of the tax (so the reductions add up to it)",
+        "authority": [
+          "i1120s-2024-tax",
+          "i1120s-2025-tax",
+          "i1120s-2026-tax",
+          "irc-1366-f-3"
+        ]
+      }
+    ],
+    "outputs": [
+      "scorp_enpi_line3",
+      "scorp_enpi_line8",
+      "scorp_enpi_tax",
+      "scorp_line23a",
+      "scorp_line23c",
+      "scorp_line24z",
+      "scorp_line26",
+      "scorp_line27",
+      "scorp_k_interest_passed",
+      "scorp_k_ordinary_dividends_passed",
+      "scorp_k_royalties_passed"
+    ]
+  },
+  {
     "id": "fed.pship.guard.other_items",
     "version": "1.0.0",
     "status": "validated",
@@ -490,7 +767,7 @@
   },
   {
     "id": "fed.scorp.guard.other_items",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -511,12 +788,12 @@
       "scorp_has_other_items": {
         "type": "bool",
         "default": false,
-        "assumption": "No Schedule K items other than lines 1-9 and 16a-16d, no section 1377(a)(2) or qualifying disposition election, and no entity-level tax",
-        "description": "Any of: Schedule K lines 10-15, 16e, 16f or 17 (other income, section 179, charitable contributions, investment interest, other deductions, credits, international and AMT items, loan repayments, foreign taxes); a section 1377(a)(2) terminating election or a qualifying disposition election (a change in stock ownership without an election is figured on a daily basis from the owners' holdings); or page 1 line 23 (excess net passive income, LIFO recapture or built-in gains tax)"
+        "assumption": "No Schedule K items other than lines 1-9 and 16a-16d, no section 1377(a)(2) or qualifying disposition election",
+        "description": "Any of: Schedule K lines 10-15, 16e, 16f or 17 (other income, section 179, charitable contributions, investment interest, other deductions, credits, international and AMT items, loan repayments, foreign taxes); a section 1377(a)(2) terminating election or a qualifying disposition election (a change in stock ownership without an election is figured on a daily basis from the owners' holdings)"
       }
     },
     "condition": "scorp_has_other_items",
-    "provision": "S corporation items other than Schedule K lines 1-9 and 16a-16d, elections to close the year on a change in ownership, and entity-level taxes",
+    "provision": "S corporation items other than Schedule K lines 1-9 and 16a-16d, elections to close the year on a change in ownership",
     "message": "These S corporation items are not computed or allocated.",
     "todo": "13.19",
     "affects": [

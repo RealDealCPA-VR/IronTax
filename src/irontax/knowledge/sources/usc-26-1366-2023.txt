@@ -1,0 +1,354 @@
+Page 2453  TITLE 26—INTERNAL REVENUE CODE                                                          § 1366
+
+10, 1988, 102 Stat. 3407, 3608; Pub. L. 109–135, title                  ‘‘(B) there was a ruling request with respect to the
+IV, § 411(a), Dec. 21, 2005, 119 Stat. 2636.)                        business filed with the Internal Revenue Service ex-
+                                                                     pressing an intent to make such an election.’’
+                                Editorial Notes
+                                                                                EFFECTIVE DATE OF 1986 AMENDMENT
+                                  AMENDMENTS
+                                                                     Amendment by section 511(d)(2)(C) of Pub. L. 99–514
+   2005—Subsec. (d)(5). Pub. L. 109–135 added par. (5).           applicable to taxable years beginning after Dec. 31,
+   1988—Subsec. (d). Pub. L. 100–647, § 1006(f)(7), struck        1986, see section 511(e) of Pub. L. 99–514, set out as a
+out subsec. (d) which related to distributions of appre-          note under section 163 of this title.
+ciated property.
+   Subsec. (d)(4)(D). Pub. L. 100–647, § 2004(n), added sub-         Amendment by section 632(b) of Pub. L. 99–514 appli-
+par. (D).                                                         cable to any distribution in complete liquidation, and
+   Subsec. (e). Pub. L. 100–647, § 1006(f)(7), struck out sub-    any sale or exchange, made by a corporation after July
+sec. (e) which provided that subsec. (d) not apply to re-         31, 1986, unless such corporation is completely liq-
+organizations, etc.                                               uidated before Jan. 1, 1987, any transaction described in
+   1987—Subsec. (d). Pub. L. 100–203 added subsec. (d) re-        section 338 of this title for which the acquisition date
+lating to recapture of LIFO benefits.                             occurs after Dec. 31, 1986, and any distribution, not in
+   1986—Subsec. (a). Pub. L. 99–514, § 701(e)(4)(J), struck       complete liquidation, made after Dec. 31, 1986, with ex-
+out ‘‘and in section 58(d)’’ after ‘‘this subchapter’’.           ceptions and special and transitional rules, see section
+   Subsec. (c)(2). Pub. L. 99–514, § 511(d)(2)(C), redesig-       633 of Pub. L. 99–514, set out as an Effective Date note
+nated subpars. (B) and (C) as (A) and (B), respectively,          under section 336 of this title.
+and struck out former subpar. (A) which read as fol-
+lows: ‘‘section 163(d) (relating to limitation on interest           Amendment by section 701(e)(4)(J) of Pub. L. 99–514
+on investment indebtedness),’’.                                   applicable to taxable years beginning after Dec. 31,
+   Subsec. (e). Pub. L. 99–514, § 632(b), amended subsec.         1986, with certain exceptions and qualifications, see
+(e) generally, substituting ‘‘reorganizations, etc.’’ for         section 701(f) of Pub. L. 99–514, set out as an Effective
+‘‘complete liquidations and reorganizations’’, in head-           Date note under section 55 of this title.
+ing and in text struck out reference to property in com-
+plete liquidation of the corporation.                                           EFFECTIVE DATE OF 1984 AMENDMENT
+   1984—Subsec. (b)(4). Pub. L. 98–369, § 721(p), added par.
+(4).                                                                 Amendment by Pub. L. 98–369 effective as if included
+   Subsec. (c)(2). Pub. L. 98–369, § 721(b)(1), redesignated      in the Subchapter S Revision Act of 1982, Pub. L. 97–354,
+subpars. (B) to (D) as (A) to (C), respectively, and              see section 721(y)(1) of Pub. L. 98–369, set out as a note
+struck out subpar. (A) which provided ‘‘subsection                under section 1361 of this title.
+(b)(5) or (d)(4) of section 108 (relating to income from
+discharge of indebtedness),’’.                                                                   EFFECTIVE DATE
+   Subsec. (d). Pub. L. 98–369, § 721(a)(2), substituted ‘‘Ex-
+cept as provided in subsection (e), if’’ for ‘‘If’’.                 Section applicable to taxable years beginning after
+   Subsec. (e). Pub. L. 98–369, § 721(a)(1), added subsec.        Dec. 31, 1982, see section 6(a) of Pub. L. 97–354, set out
+(e).                                                              as a note under section 1361 of this title.
+
+          Statutory Notes and Related Subsidiaries                APPLICABILITY OF CERTAIN AMENDMENTS BY PUB. L.
+                                                                     99–514 IN RELATION TO TREATY OBLIGATIONS OF
+              EFFECTIVE DATE OF 2005 AMENDMENT                       UNITED STATES
+
+   Pub. L. 109–135, title IV, § 411(b), Dec. 21, 2005, 119 Stat.     For applicability of amendment by section 701(e)(4)(J)
+2636, provided that: ‘‘The amendment made by this sec-            of Pub. L. 99–514 notwithstanding any treaty obligation
+tion [amending this section] shall take effect as if in-          of the United States in effect on Oct. 22, 1986, with pro-
+cluded in section 10227 of the Omnibus Budget Rec-                vision that for such purposes any amendment by title
+onciliation Act of 1987 [Pub. L. 100–203].’’                      I of Pub. L. 100–647 be treated as if it had been included
+                                                                  in the provision of Pub. L. 99–514 to which such amend-
+              EFFECTIVE DATE OF 1988 AMENDMENT                    ment relates, see section 1012(aa)(2), (4) of Pub. L.
+                                                                  100–647, set out as a note under section 861 of this title.
+   Amendment by section 1006(f)(7) of Pub. L. 100–647 ef-
+fective, except as otherwise provided, as if included in                 PART II—TAX TREATMENT OF
+the provision of the Tax Reform Act of 1986, Pub. L.                                 SHAREHOLDERS
+99–514, to which such amendment relates, see section
+1019(a) of Pub. L. 100–647, set out as a note under sec-          Sec.   Pass-thru of items to shareholders.
+tion 1 of this title.                                                    Adjustments to basis of stock of shareholders,
+                                                                  1366.
+   Amendment by section 2004(n) of Pub. L. 100–647 effec-         1367.     etc.
+tive, except as otherwise provided, as if included in the                Distributions.
+provisions of the Revenue Act of 1987, Pub. L. 100–203,           1368.
+title X, to which such amendment relates, see section
+2004(u) of Pub. L. 100–647, set out as a note under sec-          § 1366. Pass-thru of items to shareholders
+tion 56 of this title.
+                                                                  (a) Determination of shareholder’s tax liability
+              EFFECTIVE DATE OF 1987 AMENDMENT
+                                                                     (1) In general
+   Pub. L. 100–203, title X, § 10227(b), Dec. 22, 1987, 101
+Stat. 1330–417, provided that:                                          In determining the tax under this chapter of
+                                                                     a shareholder for the shareholder’s taxable
+   ‘‘(1) IN GENERAL.—Except as provided in paragraph (2)             year in which the taxable year of the S cor-
+the amendment made by subsection (a) [amending this                  poration ends (or for the final taxable year of
+section] shall apply in the case of elections made after             a shareholder who dies, or of a trust or estate
+December 17, 1987.                                                   which terminates, before the end of the cor-
+                                                                     poration’s taxable year), there shall be taken
+   ‘‘(2) EXCEPTION.—The amendment made by subsection                 into account the shareholder’s pro rata share
+(a) shall not apply in the case of any election made by              of the corporation’s—
+a corporation after December 17, 1987, and before Janu-
+ary 1, 1989, if, on or before December 17, 1987—                           (A) items of income (including tax-exempt
+                                                                        income), loss, deduction, or credit the sepa-
+      ‘‘(A) there was a resolution adopted by the board of              rate treatment of which could affect the li-
+   directors of such corporation to make an election                    ability for tax of any shareholder, and
+   under subchapter S of chapter 1 of the Internal Rev-
+   enue Code of 1986, or                                                   (B) nonseparately computed income or
+                                                                        loss.
+§ 1366  TITLE 26—INTERNAL REVENUE CODE                  Page 2454
+
+   For purposes of the preceding sentence, the                graph (1), such loss or deduction shall be
+   items referred to in subparagraph (A) shall in-            treated as incurred by the shareholder on
+   clude amounts described in paragraph (4) or (6)            the last day of any post-termination transi-
+   of section 702(a).                                         tion period.
+
+   (2) Nonseparately computed income or loss de-              (B) Cannot exceed shareholder’s basis in
+         fined                                                      stock
+
+      For purposes of this subchapter, the term                  The aggregate amount of losses and deduc-
+   ‘‘nonseparately computed income or loss’’                  tions taken into account by a shareholder
+   means gross income minus the deductions al-                under subparagraph (A) shall not exceed the
+   lowed to the corporation under this chapter,               adjusted basis of the shareholder’s stock in
+   determined by excluding all items described in             the corporation (determined at the close of
+   paragraph (1)(A).                                          the last day of the post-termination transi-
+                                                              tion period and without regard to this para-
+(b) Character passed thru                                     graph).
+
+   The character of any item included in a share-             (C) Adjustment in basis of stock
+holder’s pro rata share under paragraph (1) of
+subsection (a) shall be determined as if such                    The shareholder’s basis in the stock of the
+item were realized directly from the source from              corporation shall be reduced by the amount
+which realized by the corporation, or incurred in             allowed as a deduction by reason of this
+the same manner as incurred by the corporation.               paragraph.
+
+(c) Gross income of a shareholder                             (D) At-risk limitations
+
+   In any case where it is necessary to determine                To the extent that any increase in ad-
+the gross income of a shareholder for purposes of             justed basis described in subparagraph (B)
+this title, such gross income shall include the               would have increased the shareholder’s
+shareholder’s pro rata share of the gross income              amount at risk under section 465 if such in-
+of the corporation.                                           crease had occurred on the day preceding the
+                                                              commencement of the post-termination
+(d) Special rules for losses and deductions                   transition period, rules similar to the rules
+                                                              described in subparagraphs (A) through (C)
+   (1) Cannot exceed shareholder’s basis in stock             shall apply to any losses disallowed by rea-
+         and debt                                             son of section 465(a).
+
+      The aggregate amount of losses and deduc-            (4) Application of limitation on charitable con-
+   tions taken into account by a shareholder                     tributions
+   under subsection (a) for any taxable year shall
+   not exceed the sum of—                                     In the case of any charitable contribution of
+                                                           property to which the second sentence of sec-
+         (A) the adjusted basis of the shareholder’s       tion 1367(a)(2) applies, paragraph (1) shall not
+      stock in the S corporation (determined with          apply to the extent of the excess (if any) of—
+      regard to paragraphs (1) and (2)(A) of section
+      1367(a) for the taxable year), and                         (A) the shareholder’s pro rata share of
+                                                              such contribution, over
+         (B) the shareholder’s adjusted basis of any
+      indebtedness of the S corporation to the                   (B) the shareholder’s pro rata share of the
+      shareholder (determined without regard to               adjusted basis of such property.
+      any adjustment under paragraph (2) of sec-
+      tion 1367(b) for the taxable year).               (e) Treatment of family group
+
+   (2) Indefinite carryover of disallowed losses           If an individual who is a member of the family
+         and deductions                                 (within the meaning of section 704(e)(2) of one or
+                                                        more shareholders of an S corporation renders
+      (A) In general                                    services for the corporation or furnishes capital
+                                                        to the corporation without receiving reasonable
+         Except as provided in subparagraph (B),        compensation therefor, the Secretary shall
+      any loss or deduction which is disallowed for     make such adjustments in the items taken into
+      any taxable year by reason of paragraph (1)       account by such individual and such share-
+      shall be treated as incurred by the corpora-      holders as may be necessary in order to reflect
+      tion in the succeeding taxable year with re-      the value of such services or capital.
+      spect to that shareholder.
+                                                        (f) Special rules
+      (B) Transfers of stock between spouses or in-
+            cident to divorce                              (1) Subsection (a) not to apply to credit allow-
+                                                                 able under section 34
+         In the case of any transfer described in
+      section 1041(a) of stock of an S corporation,           Subsection (a) shall not apply with respect
+      any loss or deduction described in subpara-          to any credit allowable under section 34 (relat-
+      graph (A) with respect such stock shall be           ing to certain uses of gasoline and special
+      treated as incurred by the corporation in the        fuels).
+      succeeding taxable year with respect to the
+      transferee.                                          (2) Treatment of tax imposed on built-in gains
+
+   (3) Carryover of disallowed losses and deduc-              If any tax is imposed under section 1374 for
+         tions to post-termination transition period       any taxable year on an S corporation, for pur-
+                                                           poses of subsection (a), the amount so imposed
+      (A) In general                                       shall be treated as a loss sustained by the S
+                                                           corporation during such taxable year. The
+         If for the last taxable year of a corporation     character of such loss shall be determined by
+      for which it was an S corporation a loss or          allocating the loss proportionately among the
+      deduction was disallowed by reason of para-
+Page 2455  TITLE 26—INTERNAL REVENUE CODE                     § 1366
+
+   recognized built-in gains giving rise to such                 gains from sales or exchanges of property described in
+   tax.                                                          section 1231 shall be reduced by the amount of such
+                                                                 excess.
+   (3) Reduction in pass-thru for tax imposed on              For purposes of the preceding sentence, the term ‘long-
+         excess net passive income                            term capital gain’ shall not include any gain from the
+                                                              sale or exchange of property described in section 1231.’’
+      If any tax is imposed under section 1375 for               Pub. L. 99–514, § 701(e)(4)(K), struck out ‘‘56 or’’ before
+   any taxable year on an S corporation, for pur-             ‘‘1374’’.
+   poses of subsection (a), each item of passive                 1984—Subsec. (f). Pub. L. 98–369, § 474(r)(26), sub-
+   investment income shall be reduced by an                   stituted ‘‘section 34’’ for ‘‘section 39’’ in heading and
+   amount which bears the same ratio to the                   text.
+   amount of such tax as—                                        Subsec. (f)(1). Pub. L. 98–369, § 735(c)(16), substituted
+                                                              ‘‘and special fuels’’ for ‘‘, special fuels, and lubricating
+         (A) the amount of such item, bears to                oil’’.
+         (B) the total passive investment income
+      for the taxable year.                                             Statutory Notes and Related Subsidiaries
+
+(Added Pub. L. 97–354, § 2, Oct. 19, 1982, 96 Stat.                         EFFECTIVE DATE OF 2007 AMENDMENT
+1677; amended Pub. L. 98–369, div. A, title IV,
+§ 474(r)(26), title VII, § 735(c)(16), July 18, 1984, 98         Amendment by Pub. L. 110–172 effective as if included
+Stat. 844, 985; Pub. L. 99–514, title VI, § 632(c)(2),        in the provisions of the Pension Protection Act of 2006,
+title VII, § 701(e)(4)(K), Oct. 22, 1986, 100 Stat.           Pub. L. 109–280, to which such amendment relates, see
+2277, 2343; Pub. L. 100–647, title I, § 1006(f)(5)(E),        section 3(j) of Pub. L. 110–172, set out as a note under
+Nov. 10, 1988, 102 Stat. 3406; Pub. L. 101–239, title         section 170 of this title.
+VII, § 7811(c)(7), Dec. 19, 1989, 103 Stat. 2407; Pub.
+L. 104–188, title I, §§ 1302(e), 1307(c)(3)(A),                             EFFECTIVE DATE OF 2004 AMENDMENT
+1309(a)(1), 1312, Aug. 20, 1996, 110 Stat. 1779, 1782,
+1783, 1784; Pub. L. 108–357, title II, § 235(a), Oct.            Pub. L. 108–357, title II, § 235(b), Oct. 22, 2004, 118 Stat.
+22, 2004, 118 Stat. 1435; Pub. L. 110–172, § 3(b), Dec.       1435, as amended by Pub. L. 109–135, title IV, § 403(c),
+29, 2007, 121 Stat. 2474; Pub. L. 115–141, div. U,            Dec. 21, 2005, 119 Stat. 2620, provided that: ‘‘The amend-
+title IV, § 401(a)(192), Mar. 23, 2018, 132 Stat. 1193.)      ment made by this section [amending this section]
+                                                              shall apply to transfers after December 31, 2004.’’
+                                Editorial Notes
+                                                                            EFFECTIVE DATE OF 1996 AMENDMENT
+                                  AMENDMENTS
+                                                                 Amendment by Pub. L. 104–188 applicable to taxable
+   2018—Subsec. (e). Pub. L. 115–141 substituted ‘‘section    years beginning after Dec. 31, 1996, see section 1317(a) of
+704(e)(2)’’ for ‘‘section 704(e)(3)’’.                        Pub. L. 104–188, set out as a note under section 641 of
+                                                              this title.
+   2007—Subsec. (d)(4). Pub. L. 110–172 added par. (4).
+   2004—Subsec. (d)(2). Pub. L. 108–357 reenacted heading                   EFFECTIVE DATE OF 1989 AMENDMENT
+without change and amended text of par. (2) generally.
+Prior to amendment, text read as follows: ‘‘Any loss or          Amendment by Pub. L. 101–239 effective, except as
+deduction which is disallowed for any taxable year by         otherwise provided, as if included in the provision of
+reason of paragraph (1) shall be treated as incurred by       the Technical and Miscellaneous Revenue Act of 1988,
+the corporation in the succeeding taxable year with re-       Pub. L. 100–647, to which such amendment relates, see
+spect to that shareholder.’’                                  section 7817 of Pub. L. 101–239, set out as a note under
+   1996—Subsec. (a)(1). Pub. L. 104–188, § 1302(e), inserted  section 1 of this title.
+‘‘, or of a trust or estate which terminates,’’ after ‘‘who
+dies’’ in introductory provisions.                                          EFFECTIVE DATE OF 1988 AMENDMENT
+   Subsec. (d)(1)(A). Pub. L. 104–188, § 1309(a)(1), sub-
+stituted ‘‘paragraphs (1) and (2)(A)’’ for ‘‘paragraph           Amendment by Pub. L. 100–647 effective, except as
+(1)’’.                                                        otherwise provided, as if included in the provision of
+   Subsec. (d)(3)(D). Pub. L. 104–188, § 1312, added subpar.  the Tax Reform Act of 1986, Pub. L. 99–514, to which
+(D).                                                          such amendment relates, see section 1019(a) of Pub. L.
+   Subsec. (g). Pub. L. 104–188, § 1307(c)(3)(A), struck out  100–647, set out as a note under section 1 of this title.
+subsec. (g) which provided a cross reference to sub-
+chapter D of chapter 63 of this title.                                      EFFECTIVE DATE OF 1986 AMENDMENT
+   1989—Subsec. (f)(2). Pub. L. 101–239 substituted
+‘‘Treatment of tax imposed on built-in gains’’ for ‘‘Re-         Amendment by section 632(c)(2) of Pub. L. 99–514 ap-
+duction in pass-thru for tax imposed on built-in gains’’      plicable to taxable years beginning after Dec. 31, 1986,
+in heading and amended text generally. Prior to               but only in cases where the return for the taxable year
+amendment, text read as follows: ‘‘If any tax is imposed      is filed pursuant to an S election made after Dec. 31,
+under section 1374 for any taxable year on an S corpora-      1986, with exceptions and special and transitional rules,
+tion, for purposes of subsection (a), the amount of each      see section 633 of Pub. L. 99–514, as amended, set out as
+recognized built-in gain (within the meaning of section       an Effective Date note under section 336 of this title.
+1374) for such taxable year shall be reduced by its pro-
+portionate share of such tax.’’                                  Amendment by section 701(e)(4)(K) of Pub. L. 99–514
+   1988—Subsec. (f)(2). Pub. L. 100–647 substituted ‘‘with-   applicable to taxable years beginning after Dec. 31,
+in the meaning of section 1374’’ for ‘‘as defined in sec-     1986, with certain exceptions and qualifications, see
+tion 1374(d)(2)’’.                                            section 701(f) of Pub. L. 99–514, set out as an Effective
+   1986—Subsec. (f)(2). Pub. L. 99–514, § 632(c)(2), amended  Date note under section 55 of this title.
+par. (2) generally. Prior to amendment, par. (2), reduc-
+tion in pass-thru for tax imposed on capital gain, read                     EFFECTIVE DATE OF 1984 AMENDMENT
+as follows: ‘‘If any tax is imposed under section 1374 for
+any taxable year on an S corporation, for purposes of            Amendment by section 474(r)(26) of Pub. L. 98–369 ap-
+subsection (a)—                                               plicable to taxable years beginning after Dec. 31, 1983,
+                                                              and to carrybacks from such years, see section 475(a) of
+      ‘‘(A) the amount of the corporation’s long-term         Pub. L. 98–369, set out as a note under section 21 of this
+   capital gains for the taxable year shall be reduced by     title.
+   the amount of such tax, and
+                                                                 Amendment by section 735(c)(16) of Pub. L. 98–369 ef-
+      ‘‘(B) if the amount of such tax exceeds the amount      fective, except as otherwise provided, as if included in
+   of such long-term capital gains, the corporation’s         the provisions of the Highway Revenue Act of 1982, title
+                                                              V of Pub. L. 97–424, to which such amendment relates,
+                                                              see section 736 of Pub. L. 98–369, set out as a note under
+                                                              section 4051 of this title.
+§ 1367  TITLE 26—INTERNAL REVENUE CODE                         Page 2456
+
+                               EFFECTIVE DATE                  (b) Special rules
+
+   Section applicable to taxable years beginning after            (1) Income items
+Dec. 31, 1982, except that in the case of a taxable year
+beginning during 1982, subsec. (f)(3) of this section and            An amount which is required to be included
+sections 1362(d)(3) and 1375 of this title shall apply, and       in the gross income of a shareholder and
+section 1372(e)(5) of this title as in effect on the day be-      shown on his return shall be taken into ac-
+fore Oct. 19, 1982, shall not apply, see section 6(a), (b)(3)     count under subparagraph (A) or (B) of sub-
+of Pub. L. 97–354, set out as a note under section 1361 of        section (a)(1) only to the extent such amount
+this title.                                                       is included in the shareholder’s gross income
+                                                                  on his return, increased or decreased by any
+APPLICABILITY OF CERTAIN AMENDMENTS BY PUB. L.                    adjustment of such amount in a redetermina-
+   99–514 IN RELATION TO TREATY OBLIGATIONS OF                    tion of the shareholder’s tax liability.
+   UNITED STATES
+                                                                  (2) Adjustments in basis of indebtedness
+   For applicability of amendment by section
+701(e)(4)(K) of Pub. L. 99–514 notwithstanding any trea-             (A) Reduction of basis
+ty obligation of the United States in effect on Oct. 22,
+1986, with provision that for such purposes any amend-                  If for any taxable year the amounts speci-
+ment by title I of Pub. L. 100–647 be treated as if it had           fied in subparagraphs (B), (C), (D), and (E) of
+been included in the provision of Pub. L. 99–514 to                  subsection (a)(2) exceed the amount which
+which such amendment relates, see section 1012(aa)(2),               reduces the shareholder’s basis to zero, such
+(4) of Pub. L. 100–647, set out as a note under section 861          excess shall be applied to reduce (but not
+of this title.                                                       below zero) the shareholder’s basis in any in-
+                                                                     debtedness of the S corporation to the share-
+§ 1367. Adjustments to basis of stock of share-                      holder.
+      holders, etc.
+                                                                     (B) Restoration of basis
+(a) General rule
+   (1) Increases in basis                                               If for any taxable year beginning after De-
+                                                                     cember 31, 1982, there is a reduction under
+      The basis of each shareholder’s stock in an S                  subparagraph (A) in the shareholder’s basis
+   corporation shall be increased for any period                     in the indebtedness of an S corporation to a
+   by the sum of the following items determined                      shareholder, any net increase (after the ap-
+   with respect to that shareholder for such pe-                     plication of paragraphs (1) and (2) of sub-
+   riod:                                                             section (a)) for any subsequent taxable year
+                                                                     shall be applied to restore such reduction in
+         (A) the items of income described in sub-                   basis before any of it may be used to in-
+      paragraph (A) of section 1366(a)(1),                           crease the shareholder’s basis in the stock of
+                                                                     the S corporation.
+         (B) any nonseparately computed income
+      determined under subparagraph (B) of sec-                   (3) Coordination with sections 165(g) and
+      tion 1366(a)(1), and                                              166(d)
+
+         (C) the excess of the deductions for deple-                 This section and section 1366 shall be applied
+      tion over the basis of the property subject to              before the application of sections 165(g) and
+      depletion.                                                  166(d) to any taxable year of the shareholder
+                                                                  or the corporation in which the security or
+   (2) Decreases in basis                                         debt becomes worthless.
+
+      The basis of each shareholder’s stock in an S               (4) Adjustments in case of inherited stock
+   corporation shall be decreased for any period
+   (but not below zero) by the sum of the fol-                       (A) In general
+   lowing items determined with respect to the
+   shareholder for such period:                                         If any person acquires stock in an S cor-
+                                                                     poration by reason of the death of a decedent
+         (A) distributions by the corporation which                  or by bequest, devise, or inheritance, section
+      were not includible in the income of the                       691 shall be applied with respect to any item
+      shareholder by reason of section 1368,                         of income of the S corporation in the same
+                                                                     manner as if the decedent had held directly
+         (B) the items of loss and deduction de-                     his pro rata share of such item.
+      scribed in subparagraph (A) of section
+      1366(a)(1),                                                    (B) Adjustments to basis
+
+         (C) any nonseparately computed loss de-                        The basis determined under section 1014 of
+      termined under subparagraph (B) of section                     any stock in an S corporation shall be re-
+      1366(a)(1),                                                    duced by the portion of the value of the
+                                                                     stock which is attributable to items consti-
+         (D) any expense of the corporation not de-                  tuting income in respect of the decedent.
+      ductible in computing its taxable income
+      and not properly chargeable to capital ac-               (Added Pub. L. 97–354, § 2, Oct. 19, 1982, 96 Stat.
+      count, and                                               1679; amended Pub. L. 98–369, div. A, title VII,
+                                                               §§ 721(d), (w), 722(e)(2), July 18, 1984, 98 Stat. 967,
+         (E) the amount of the shareholder’s deduc-            971, 974; Pub. L. 104–188, title I, §§ 1313(a),
+      tion for depletion for any oil and gas prop-             1702(h)(14), Aug. 20, 1996, 110 Stat. 1785, 1874; Pub.
+      erty held by the S corporation to the extent             L. 109–280, title XII, § 1203(a), Aug. 17, 2006, 120
+      such deduction does not exceed the propor-               Stat. 1066; Pub. L. 110–343, div. C, title III,
+      tionate share of the adjusted basis of such              § 307(a), Oct. 3, 2008, 122 Stat. 3869; Pub. L.
+      property allocated to such shareholder under             111–312, title VII, § 752(a), Dec. 17, 2010, 124 Stat.
+      section 613A(c)(11)(B).                                  3321; Pub. L. 112–240, title III, § 325(a), Jan. 2,
+                                                               2013, 126 Stat. 2333; Pub. L. 113–295, div. A, title
+   The decrease under subparagraph (B) by rea-
+   son of a charitable contribution (as defined in
+   section 170(c)) of property shall be the amount
+   equal to the shareholder’s pro rata share of
+   the adjusted basis of such property.
+

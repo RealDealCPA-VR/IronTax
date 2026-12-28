@@ -188,3 +188,47 @@ def test_a_partner_interest_changing_during_the_year_is_refused(kb):
     case["owners"][1]["holdings"] = [{"from": "2025-01-01", "to": "2025-12-31", "share": 40}]
     with pytest.raises(ValueError, match="section 706"):
         flowthrough.simulate(case, kb)
+
+
+ENPI = {"scorp_k_interest": 50000, "scorp_k_royalties": 30000, "scorp_aep_at_year_end": True,
+        "scorp_enpi_gross_receipts": 200000, "scorp_passive_investment_income": 80000, "scorp_passive_deductions": 10000,
+        "scorp_enpi_taxable_income": 60000, "scorp_estimated_payments": 4000, "scorp_form_7004_deposit": 1000}
+
+
+def test_excess_net_passive_income_tax_and_the_reduced_passive_items(kb):
+    # Worksheet: line 3 = 25% x 200,000 = 50,000; line 4 = 30,000; line 6 = 70,000; line 8 = 70,000 x 30,000 / 80,000
+    # = 26,250; line 10 = smaller of 26,250 or 60,000; tax = 21% = 5,512.50. Line 23c 5,512.50 - payments 5,000 = 512.50
+    # owed. Section 1366(f)(3): interest bears 5,512.50 x 50,000 / 80,000 = 3,445.31, royalties the other 2,067.19.
+    case = s_corporation()
+    case["facts"].update(ENPI)
+    r = flowthrough.simulate(case, kb)
+    values = r["entity"].calculation["values"]
+    assert D(str(values["scorp_enpi_tax"])) == D("5512.50") and D(str(values["scorp_line26"])) == D("512.50")
+    assert D(str(values["scorp_k_interest_passed"])) == D("46554.69")
+    assert D(str(values["scorp_k_royalties_passed"])) == D("27932.81")
+    carol, dan = r["owners"]
+    assert (carol["k1"]["box4"], dan["k1"]["box4"]) == (D("34916.02"), D("11638.67"))
+    assert (carol["k1"]["box6"], dan["k1"]["box6"]) == (D("20949.61"), D("6983.20"))
+
+
+@pytest.mark.parametrize("facts, owed, refund", [
+    ({"scorp_aep_at_year_end": False}, D(0), D("5000")),                        # no AE&P: no tax
+    ({"scorp_passive_investment_income": 50000, "scorp_k_royalties": 0}, D(0), D("5000")),   # not over 25%
+    ({"scorp_enpi_taxable_income": 10000}, D("0"), D("2900")),                  # line 10 is taxable income: 2,100 tax
+])
+def test_excess_net_passive_income_tax_limits(kb, facts, owed, refund):
+    wp = resolve({"tax_year": 2025, "return": "1120S", "facts": {**ENPI, **facts}}, kb)
+    values = wp.calculation["values"]
+    assert D(str(values["scorp_line26"])) == owed and D(str(values["scorp_line27"])) == refund
+
+
+def test_passive_items_other_than_schedule_k_interest_dividends_and_royalties_are_refused(kb):
+    wp = resolve({"tax_year": 2025, "return": "1120S", "facts": {**ENPI, "scorp_passive_investment_income": 90000}}, kb)
+    assert "scorp_k_interest_passed" in wp.calculation["abstained"]
+    wp = resolve({"tax_year": 2025, "return": "1120S", "facts": {**ENPI, "scorp_k_royalties": 0, "scorp_k_ordinary_dividends": 30000,
+                                                                "scorp_k_qualified_dividends": 1}}, kb)
+    assert "scorp_k_interest_passed" in wp.calculation["abstained"]
+    case = s_corporation()
+    case["facts"]["scorp_builtin_gains_tax"] = 100
+    with pytest.raises(ValueError, match="1366"):
+        flowthrough.simulate(case, kb)

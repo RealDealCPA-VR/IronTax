@@ -6533,5 +6533,54 @@
       "for Form 2290, line 5, for reference)."
     ],
     "notes": "The current revision, used for claims of any open year, 2025 included (CRN 475 only for remittance transfers after December 31, 2025); quoted as consecutive fragments where the text extraction interleaves the columns."
+  },
+  {
+    "id": "i1120s-2025-tax",
+    "citation": "Instructions for Form 1120-S (2025), lines 23a-23b and the Excess Net Passive Income Tax Worksheet",
+    "title": "S corporation excess net passive income tax, LIFO recapture installment and built-in gains tax (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1120s-2025",
+    "locator": "Line 23a, Excess Net Passive Income Tax Worksheet for Line 23a, Line 23b",
+    "verification": "verified",
+    "excerpts": [
+      "If the corporation has AE&P at the close of its tax year and has passive investment income for the tax year that is in excess of 25% of gross receipts, the corporation must figure its excess net passive income and pay tax on it.",
+      "Multiply line 1 by 25% (0.25).",
+      "Excess passive investment income—Subtract line 3 from line 2",
+      "Net passive income—Subtract line 5 from line 2",
+      "Divide amount on line 4 by amount on line 2",
+      "Excess net passive income—Multiply line 6 by line 7",
+      "Enter smaller of line 8 or line 9",
+      "Excess net passive income tax—Multiply line 10 by 21% (0.21).",
+      "Income and deductions on lines 1, 2, and 5 are from total operations for the tax year.",
+      "Reduce each item of passive investment income passed through to shareholders by its portion of any excess net passive income tax reported on line 23a.",
+      "Enter the built-in gains tax from line 23 of Part III of Schedule D.",
+      "Include this year’s installment in the total amount to be entered on line 23a."
+    ]
+  },
+  {
+    "id": "f1120s-2025-tax",
+    "citation": "Form 1120-S (2025), lines 23a-27",
+    "title": "S corporation tax and payments (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f1120s-2025",
+    "locator": "Page 1 lines 23a-27",
+    "verification": "verified",
+    "excerpts": [
+      "Excess net passive income or LIFO recapture tax (see instructions)",
+      "Tax from Schedule D (Form 1120-S)",
+      "Add lines 23a and 23b (see instructions for additional taxes)",
+      "Tax deposited with Form 7004",
+      "Credit for federal tax paid on fuels (attach Form 4136)",
+      "Elective payment election amount from Form 3800",
+      "Add lines 24a through 24d",
+      "Estimated tax penalty (see instructions)",
+      "Amount owed. If line 24z is smaller than the total of lines 23c and 25, enter amount owed",
+      "Overpayment. If line 24z is larger than the total of lines 23c and 25, enter amount overpaid",
+      "Current year’s estimated tax payments and preceding year’s overpayment credited to the current year"
+    ]
   }
 ]

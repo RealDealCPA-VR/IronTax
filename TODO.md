@@ -941,6 +941,16 @@ Global acceptance rules (apply to every task):
   elections. A partner's interest that changes during the year (section 706(d)) is refused by name. Still open:
   special allocations and section 704(c), section 706(d), the other Schedule K lines, worksheet line 1b, owners that
   are not individuals, the elections, and the entity-level taxes and payments.
+  Part 2 done 2026-12-28: Form 1120-S lines 23a-27 (new rule fed.scorp.tax_and_payments, 2024-2026): the Excess
+  Net Passive Income Tax Worksheet (IRC 1375, stored usc-26-1375-2023: with AE&P at year end, net passive income x
+  the passive investment income over 25% of gross receipts / passive investment income, at most taxable income, x
+  21%), the stated LIFO recapture installment, built-in gains tax and other line 23c taxes, payments 24a-24d, the
+  penalty, and the amount owed or overpaid. The tax reduces the Schedule K interest, ordinary dividends and royalties
+  passed to the K-1s in proportion (IRC 1366(f)(3), stored usc-26-1366-2023); other passive investment income or
+  qualified dividends with the tax are refused by name, and so is a built-in gains tax in irontax simulate (its
+  section 1366(f)(2) loss is not allocated). Still open: special allocations and section 704(c), section 706(d), the
+  other Schedule K lines, worksheet line 1b, owners that are not individuals, the elections, the built-in gains tax
+  pass-through, and Form 1065 lines 24-32.
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -1481,6 +1491,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Form 1120-S tax and payments, 13.19 part 2):** the excess net passive income tax and lines 23a-27.
+  Gate: 1,752 tests pass; bench 485/485 (99 source-proven, 386 hand-worked); 187 rules, 987 authorities, 557 snapshots.
 - **2026-12-28 (S corporation stock held for part of the year, 13.19 part 1):** daily-basis allocation in irontax
   simulate.
   Gate: 1,747 tests pass; bench 484/484 (99 source-proven, 385 hand-worked); 186 rules, 979 authorities, 555 snapshots.

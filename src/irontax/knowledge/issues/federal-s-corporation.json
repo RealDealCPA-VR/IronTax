@@ -14,6 +14,26 @@
         "S corporation",
         "1120-S"
       ]
+    },
+    {
+      "id": "fed.scorp.tax_and_payments",
+      "title": "S corporation tax and payments (Form 1120-S lines 23a-27)",
+      "trigger": "true",
+      "targets": [
+        "scorp_enpi_tax",
+        "scorp_line23a",
+        "scorp_line23c",
+        "scorp_line24z",
+        "scorp_line26",
+        "scorp_line27",
+        "scorp_k_interest_passed",
+        "scorp_k_ordinary_dividends_passed",
+        "scorp_k_royalties_passed"
+      ],
+      "keywords": [
+        "excess net passive income",
+        "1120-S"
+      ]
     }
   ],
   "conflicts": []

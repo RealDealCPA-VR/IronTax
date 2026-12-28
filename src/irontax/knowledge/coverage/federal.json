@@ -296,10 +296,11 @@
           ]
         },
         {
-          "form": "Partnership (Form 1065) and S corporation (Form 1120-S) returns at the entity level, 2024-2026: ordinary business income and the Schedule K items, split into each owner's Schedule K-1 (partnership guaranteed payments and self-employment earnings; S corporation pro rata shares) and carried into each owner's Form 1040 in one simulation",
+          "form": "Partnership (Form 1065) and S corporation (Form 1120-S) returns at the entity level, 2024-2026: ordinary business income and the Schedule K items, split into each owner's Schedule K-1 (partnership guaranteed payments and self-employment earnings; S corporation pro rata shares, weighted by day when stock changes hands) and carried into each owner's Form 1040 in one simulation; the S corporation's tax and payments (lines 23a-27) with the excess net passive income tax and its reduction of the passive items passed through",
           "rules": [
             "fed.pship.income",
-            "fed.scorp.income"
+            "fed.scorp.income",
+            "fed.scorp.tax_and_payments"
           ]
         }
       ],
