@@ -3168,7 +3168,8 @@
       "Noncash contributions",
       "Investment interest expense",
       "20a Investment income",
-      "Investment expenses"
+      "Investment expenses",
+      "21 Total foreign taxes paid or accrued"
     ],
     "verification": "verified"
   },
@@ -3216,7 +3217,8 @@
       "Noncash charitable contributions",
       "Investment interest expense",
       "17a Investment income",
-      "Investment expenses"
+      "Investment expenses",
+      "f Foreign taxes paid or accrued"
     ],
     "verification": "verified"
   },

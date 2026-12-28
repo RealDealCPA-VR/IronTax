@@ -1353,6 +1353,85 @@
         "kind": "worked",
         "derivation": "Same partnership as partnership-general-and-limited-partner-flowthrough-2025 (line 23 = 160,000; Ann 60%, Bob 40%), plus Schedule K line 20a investment income 5,000 and line 20b investment expenses 1,000, reported in box 20 codes A and B (Partner's Instructions: Form 4952 lines 4a and 5). Ann: 3,000 and 600; Bob: 2,000 and 400. Line 23 is unchanged."
       }
+    },
+    {
+      "id": "partnership-schedule-k-foreign-taxes-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "return": "1065",
+      "entity_name": "ABC LLC",
+      "facts": {
+        "pship_gross_receipts": 500000,
+        "pship_cost_of_goods_sold": 200000,
+        "pship_deductions": 100000,
+        "pship_k_interest": 3000,
+        "pship_k_long_term": 10000,
+        "pship_k_foreign_taxes": 1000
+      },
+      "owners": [
+        {
+          "name": "Ann",
+          "share": 60,
+          "general_partner": true,
+          "guaranteed_payments_services": 40000,
+          "distributions": 50000,
+          "k1": {
+            "beginning_basis": 100000,
+            "material_participation": true,
+            "trading_business": false,
+            "all_at_risk": true,
+            "foreign_taxes_from_k3_given": true
+          },
+          "case": {
+            "facts": {
+              "filing_status": "single",
+              "federal_withholding": 20000
+            }
+          }
+        },
+        {
+          "name": "Bob",
+          "share": 40,
+          "general_partner": false,
+          "distributions": 20000,
+          "k1": {
+            "beginning_basis": 60000,
+            "material_participation": false,
+            "trading_business": false,
+            "all_at_risk": true,
+            "foreign_taxes_from_k3_given": true
+          },
+          "case": {
+            "facts": {
+              "filing_status": "single",
+              "wages": 80000
+            }
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "pship_line23": 160000
+        },
+        "owners": {
+          "Ann": {
+            "k1": {
+              "box1": 96000,
+              "box21": 600
+            }
+          },
+          "Bob": {
+            "k1": {
+              "box1": 64000,
+              "box21": 400
+            }
+          }
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Same partnership as partnership-general-and-limited-partner-flowthrough-2025 (line 23 = 160,000; Ann 60%, Bob 40%), plus Schedule K line 21 total foreign taxes paid or accrued 1,000, a separately stated item reported in box 21 (Partner's Instructions: it reduces basis; the credit is figured from Schedule K-3). Ann 600, Bob 400. Line 23 is unchanged."
+      }
     }
   ]
 }

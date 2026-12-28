@@ -548,3 +548,19 @@ def test_schedule_k_investment_income_and_expenses_reach_each_owner(kb):
     case["facts"].update(scorp_k_investment_income=4000, scorp_k_investment_expenses=800)
     carol, dan = flowthrough.simulate(case, kb)["owners"]
     assert (carol["k1"]["box17a"], carol["k1"]["box17b"], dan["k1"]["box17b"]) == (D("3000.00"), D("600.00"), D("200.00"))
+
+
+def test_schedule_k_foreign_taxes_reach_each_owners_basis(kb):
+    # Line 21 1,000: Ann (60%) 600 and Bob (40%) 400 in box 21; line 16f 800: Carol (75%) 600, Dan 200.
+    case = partnership()
+    case["facts"]["pship_k_foreign_taxes"] = 1000
+    for o in case["owners"]:
+        o["k1"]["foreign_taxes_from_k3_given"] = True
+    ann, bob = flowthrough.simulate(case, kb)["owners"]
+    assert (ann["k1"]["box21"], bob["k1"]["box21"]) == (D("600.00"), D("400.00"))
+    case = s_corporation()
+    case["facts"]["scorp_k_foreign_taxes"] = 800
+    for o in case["owners"]:
+        o["k1"]["foreign_taxes_from_k3_given"] = True
+    carol, dan = flowthrough.simulate(case, kb)["owners"]
+    assert (carol["k1"]["box16f"], dan["k1"]["box16f"]) == (D("600.00"), D("200.00"))

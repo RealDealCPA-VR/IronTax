@@ -1054,6 +1054,10 @@ Global acceptance rules (apply to every task):
   17a-17b; pship_k_investment_income/_expenses, scorp_k_investment_income/_expenses; fed.pship.income 1.5.0,
   fed.scorp.income 1.4.0) split into each owner's box 20 or box 17 codes A and B, which go to Form 4952 (13.16 part
   25). Guards fed.pship.guard.other_items 1.8.0 and fed.scorp.guard.other_items 1.6.0 updated.
+  Part 14 done 2026-12-28: foreign taxes paid or accrued on Schedule K (Form 1065 line 21, Form 1120-S line 16f;
+  pship_k_foreign_taxes, scorp_k_foreign_taxes; fed.pship.income 1.6.0, fed.scorp.income 1.5.0) split into each
+  owner's box 21 or box 16 code F, which reduce the owner's basis (13.16 part 26). Guards fed.pship.guard.other_items
+  1.9.0 and fed.scorp.guard.other_items 1.7.0 no longer name them. Schedules K-2 and K-3 are not prepared.
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -1594,6 +1598,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Schedule K foreign taxes, 13.19 part 14):** entity foreign taxes to each owner's K-1.
+  Gate: 1,829 tests pass; bench 503/503 (99 source-proven, 404 hand-worked); 189 rules, 1,000 authorities, 564 snapshots.
 - **2026-12-28 (K-1 foreign taxes, 13.16 part 26):** box 21 / box 16 code F through the basis limit; credit from K-3.
   Gate: 1,828 tests pass; bench 502/502 (99 source-proven, 403 hand-worked); 189 rules, 1,000 authorities, 564 snapshots.
 - **2026-12-28 (Schedule K investment income, 13.19 part 13):** entity investment income and expenses to each owner.
