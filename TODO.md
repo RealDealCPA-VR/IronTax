@@ -1090,6 +1090,9 @@ Global acceptance rules (apply to every task):
   scorp_k_section_1256; fed.pship.income 1.8.0, fed.scorp.income 1.7.0) split into each owner's box 11 or box 10
   code C, which go on the owner's Form 6781 (13.16 part 29). Guards fed.pship.guard.other_items 1.11.0 and
   fed.scorp.guard.other_items 1.9.0 updated.
+  Part 17 done 2026-12-28: a partnership's cancellation of debt reported on Form 1099-C (Schedule K line 11,
+  pship_k_cancellation_of_debt; fed.pship.income 1.9.0) split into each partner's box 11 code E, which goes on the
+  partner's Schedule 1 line 8c (13.16 part 30). Guard fed.pship.guard.other_items 1.12.0 updated.
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -1630,6 +1633,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Schedule K cancellation of debt, 13.19 part 17):** a partnership's COD to each partner's K-1.
+  Gate: 1,847 tests pass; bench 510/510 (99 source-proven, 411 hand-worked); 190 rules, 1,003 authorities, 567 snapshots.
 - **2026-12-28 (K-1 cancellation of debt, 13.16 part 30):** box 11 code E to Schedule 1 line 8c.
   Gate: 1,846 tests pass; bench 509/509 (99 source-proven, 410 hand-worked); 190 rules, 1,003 authorities, 567 snapshots.
 - **2026-12-28 (Schedule K section 1256 contracts, 13.19 part 16):** entity section 1256 net to each owner's K-1.

@@ -590,3 +590,13 @@ def test_schedule_k_section_1256_contracts_reach_each_owner(kb):
     case["facts"]["scorp_k_section_1256"] = -4000
     carol, dan = flowthrough.simulate(case, kb)["owners"]
     assert (carol["k1"]["box10c"], dan["k1"]["box10c"]) == (D("-3000.00"), D("-1000.00"))
+
+
+def test_schedule_k_cancellation_of_debt_reaches_each_partner(kb):
+    # Line 11 (cancellation of debt) 10,000: Ann (60%) 6,000 and Bob (40%) 4,000 in box 11 code E.
+    case = partnership()
+    case["facts"]["pship_k_cancellation_of_debt"] = 10000
+    for o in case["owners"]:
+        o["k1"].update(cod_excluded_under_section_108=False, cod_debt_allocable_to_passive=False)
+    ann, bob = flowthrough.simulate(case, kb)["owners"]
+    assert (ann["k1"]["box11e"], bob["k1"]["box11e"]) == (D("6000.00"), D("4000.00"))

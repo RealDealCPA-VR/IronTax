@@ -60,7 +60,7 @@ PARTNERSHIP_BOXES = {"box1": "pship_line23", "box2": "pship_k_rental_real_estate
                      **{f"box13{c}": f"pship_k_contributions_{c}" for c in "abcdefg"}, "box13h": "pship_k_investment_interest",
                      "box20a": "pship_k_investment_income", "box20b": "pship_k_investment_expenses",
                      "box21": "pship_k_foreign_taxes", "box13i": "pship_k_royalty_deductions",
-                     "box11c": "pship_k_section_1256"}
+                     "box11c": "pship_k_section_1256", "box11e": "pship_k_cancellation_of_debt"}
 S_CORPORATION_BOXES = {"box1": "scorp_line22", "box2": "scorp_k_rental_real_estate", "box3": "scorp_k_other_rental",
                        "box4": "scorp_k_interest_passed", "box5a": "scorp_k_ordinary_dividends_passed",
                        "box5b": "scorp_k_qualified_dividends", "box6": "scorp_k_royalties_passed", "box7": "scorp_k_short_term_passed",

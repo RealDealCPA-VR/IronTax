@@ -1589,6 +1589,87 @@
         "kind": "worked",
         "derivation": "Same partnership as partnership-general-and-limited-partner-flowthrough-2025 (line 23 = 160,000; Ann 60%, Bob 40%), plus a net gain of 5,000 from section 1256 contracts, which Form 6781's instructions put on Schedule K line 11 (other income) for a partnership, reported in box 11 code C. Ann 3,000, Bob 2,000. Line 23 is unchanged."
       }
+    },
+    {
+      "id": "partnership-schedule-k-cancellation-of-debt-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "return": "1065",
+      "entity_name": "ABC LLC",
+      "facts": {
+        "pship_gross_receipts": 500000,
+        "pship_cost_of_goods_sold": 200000,
+        "pship_deductions": 100000,
+        "pship_k_interest": 3000,
+        "pship_k_long_term": 10000,
+        "pship_k_cancellation_of_debt": 10000
+      },
+      "owners": [
+        {
+          "name": "Ann",
+          "share": 60,
+          "general_partner": true,
+          "guaranteed_payments_services": 40000,
+          "distributions": 50000,
+          "k1": {
+            "beginning_basis": 100000,
+            "material_participation": true,
+            "trading_business": false,
+            "all_at_risk": true,
+            "cod_excluded_under_section_108": false,
+            "cod_debt_allocable_to_passive": false
+          },
+          "case": {
+            "facts": {
+              "filing_status": "single",
+              "federal_withholding": 20000
+            }
+          }
+        },
+        {
+          "name": "Bob",
+          "share": 40,
+          "general_partner": false,
+          "distributions": 20000,
+          "k1": {
+            "beginning_basis": 60000,
+            "material_participation": false,
+            "trading_business": false,
+            "all_at_risk": true,
+            "cod_excluded_under_section_108": false,
+            "cod_debt_allocable_to_passive": false
+          },
+          "case": {
+            "facts": {
+              "filing_status": "single",
+              "wages": 80000
+            }
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "pship_line23": 160000
+        },
+        "owners": {
+          "Ann": {
+            "k1": {
+              "box1": 96000,
+              "box11e": 6000
+            }
+          },
+          "Bob": {
+            "k1": {
+              "box1": 64000,
+              "box11e": 4000
+            }
+          }
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Same partnership as partnership-general-and-limited-partner-flowthrough-2025 (line 23 = 160,000; Ann 60%, Bob 40%), plus 10,000 of cancellation of debt reported to the partnership on Form 1099-C, which the Instructions for Form 1065 put in box 11 code E (Schedule K line 11). Ann 6,000, Bob 4,000. Line 23 is unchanged."
+      }
     }
   ]
 }
