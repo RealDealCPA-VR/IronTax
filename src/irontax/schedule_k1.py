@@ -9,6 +9,18 @@ boxes 6a-6b on lines 3b and 3a, box 7 on Schedule E line 4, box 8 on Schedule D 
 on the 28% Rate Gain Worksheet line 4, box 9c on the Unrecaptured Section 1250 Gain Worksheet line 5, box 10 on
 Form 4797 line 2 and box 14 code A on Schedule SE.
 
+Box 13 codes A-G (box13a ... box13g, positive amounts), charitable contributions, are deductions on worksheet line
+15j, limited by basis with the other losses and deductions; what basis allows goes to Pub. 526 Worksheet 2 by its
+AGI limit: code A (cash, 60%) on line 10, codes B and D (cash and noncash, 30%) on line 7, code C (noncash, 50%) on
+line 9, code E (capital gain property to a 50% organization, 30%) on line 8, code F (capital gain property, 20%) on
+line 6, and code G (qualified conservation contributions of property used in agriculture or livestock production)
+on line 1 for a qualified farmer or rancher (asked: qualified_farmer), else line 2 (the 50% limit). They are not
+passive activity deductions (Form 8582). Line 15j takes the K-1 amounts, as the worksheet directs; for property
+(codes C-G) asked: property_basis_equals_amount (the partnership's statement shows the property's adjusted basis
+equal to the amount deducted). Refused by name: property whose adjusted basis differs (the basis reduction then
+follows the property's adjusted basis, which is not figured), and a basis limit that reduces contributions under
+more than one code (worksheet line 15j is one line; how its allowed part divides among the codes is not given).
+
 A foreign partnership's Schedule K-1 (Form 8865) is given the same way with "form": "8865": the Instructions for
 Form 8865 place its boxes and codes as on Schedule K-1 (Form 1065) (international items on Schedules K-2 and K-3
 are not figured).
@@ -51,14 +63,21 @@ from __future__ import annotations
 from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
-         "box9c", "box10", "box14a", "box18a", "box18b", "box18c", "box19a", "contributions", "liabilities_begin",
+         "box9c", "box10", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box14a",
+         "box18a", "box18b", "box18c", "box19a", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
-         "active_participation", "interest_held_over_one_year", "unrealized_receivables_or_inventory")
+         "active_participation", "interest_held_over_one_year", "unrealized_receivables_or_inventory",
+         "qualified_farmer", "property_basis_equals_amount")
 OTHER = ("partnership", "form", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive")
 # Worksheet Part II line 15 loss classes this module carries, with the box that feeds each.
 CLASSES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3", "short_term": "box8",
            "long_term": "box9a", "section_1231": "box10"}
+# Worksheet line 15j, charitable contributions, one class per box 13 code, and the Pub. 526 Worksheet 2 input of each.
+CONTRIBUTIONS = {f"contributions_{c}": f"box13{c}" for c in "abcdefg"}
+CHARITY = {"box13a": "charity_cash_50pct_org", "box13b": "charity_other_non_50pct_org",
+           "box13c": "charity_noncash_50pct_org", "box13d": "charity_other_non_50pct_org",
+           "box13e": "charity_cg_property_50pct_org_fmv", "box13f": "charity_cg_property_non_50pct_org"}
 QBI_KEYS = ("amount", "w2_wages", "ubia", "sstb")
 TODO = "TODO 13.16"
 
@@ -82,12 +101,12 @@ def basis(k1: dict, what: str = "K-1") -> dict:
     a = {k: _d(k1.get(k, 0)) for k in MONEY}
     prior = {k: _d(v) for k, v in (k1.get("prior_suspended") or {}).items()}
     for k, v in prior.items():
-        if k not in CLASSES and k != "nondeductible":
+        if k not in CLASSES and k not in CONTRIBUTIONS and k != "nondeductible":
             raise ValueError(f"{what}: prior_suspended {k} is not supported ({TODO})")
         if v < 0:
             raise ValueError(f"{what}: prior_suspended {k} must be a positive amount")
     for k in ("beginning_basis", "contributions", "liabilities_begin", "liabilities_end", "box5", "box6a",
-              "box6b", "box7", "box18a", "box18b", "box18c", "box19a", "box4a", "box4b"):
+              "box6b", "box7", "box18a", "box18b", "box18c", "box19a", "box4a", "box4b", *CONTRIBUTIONS.values()):
         if a[k] < 0:
             raise ValueError(f"{what}: {k} can't be negative")
     line3c = a["liabilities_end"] - a["liabilities_begin"]
@@ -109,6 +128,10 @@ def basis(k1: dict, what: str = "K-1") -> dict:
     line14 = line11a - line12d
     # Lines 15a-15t: each loss class, current year (column A) plus suspended (column B), allowed pro rata (column D).
     col_c = {c: max(Decimal(0), -a[box]) + prior.get(c, Decimal(0)) for c, box in CLASSES.items()}
+    col_c.update({c: a[box] + prior.get(c, Decimal(0)) for c, box in CONTRIBUTIONS.items()})
+    if any(a[f"box13{c}"] for c in "cdefg") and not _flag(k1, "property_basis_equals_amount", what):
+        raise ValueError(f"{what}: a contribution of property (box 13 codes C-G) whose adjusted basis differs from the "
+                         f"amount deducted reduces basis by the adjusted basis, which is not supported ({TODO})")
     total = sum(col_c.values(), Decimal(0))
     if total <= line14:
         allowed = dict(col_c)
@@ -124,7 +147,9 @@ def basis(k1: dict, what: str = "K-1") -> dict:
             "line11b": line11b,
             "line12d": line12d, "line14": line14, "line15c": col_c, "line15d": allowed, "line16": line16,
             "line18": line14 - line16,
-            "suspended": {**{c: col_c[c] - allowed[c] for c in CLASSES}, "nondeductible": line12c - line12d}}
+            "line15j": sum((allowed[c] for c in CONTRIBUTIONS), Decimal(0)),
+            "suspended": {**{c: col_c[c] - allowed[c] for c in (*CLASSES, *CONTRIBUTIONS)},
+                          "nondeductible": line12c - line12d}}
 
 
 def excess_distribution_sale(k1: dict, w: dict, year: int, what: str) -> dict | None:
@@ -188,7 +213,7 @@ def form_6198(k1: dict, a: dict, ordinary: Decimal, what: str) -> dict:
     if not isinstance(at, dict) or set(at) - {"nonrecourse_begin", "nonrecourse_end", "part_iii"}:
         raise ValueError(f"{what}: at_risk must give nonrecourse_begin and nonrecourse_end, the partner's share of "
                          "nonrecourse liabilities other than qualified nonrecourse financing (item K1)")
-    for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box2", "box3"):
+    for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box2", "box3", *CONTRIBUTIONS.values()):
         if a[key]:
             raise ValueError(f"{what}: Form 6198 with amounts other than box 1 ({key}) is not supported ({TODO})")
     nr_begin, nr_end = _d(at.get("nonrecourse_begin", 0)), _d(at.get("nonrecourse_end", 0))
@@ -236,7 +261,9 @@ FACTS = ("k1_nonpassive_income", "k1_royalties", "k1_business_losses", "k1_se_ea
          "taxable_interest", "tax_exempt_interest", "ordinary_dividends", "qualified_dividends", "schedule_d_line5",
          "schedule_d_line12", "collectibles_gain_reported", "unrecaptured_1250_k1", "f4797_section_1231",
          "f4797_ordinary", "f8960_line5b", "eic_ws1_royalty_rental_income", "f8582_line1a", "f8582_line1b", "f8582_line1c",
-         "f8582_line2a", "f8582_line2b", "f8582_line2c")
+         "f8582_line2a", "f8582_line2b", "f8582_line2c", "charity_cash_50pct_org", "charity_other_non_50pct_org",
+         "charity_noncash_50pct_org", "charity_cg_property_50pct_org_fmv", "charity_cg_property_non_50pct_org",
+         "charity_qcc_farmer_100pct", "charity_qcc_other")
 
 
 def new_totals() -> dict:
@@ -260,7 +287,7 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
     mp = _flag(k1, "material_participation", what) if (a["box1"] or a["box10"] or allowed["ordinary"]
                                                         or allowed["section_1231"]
                                                         or prior_passive.get("ordinary")) else None
-    at_risk = at_risk_rule(net, sum(allowed.values(), Decimal(0)))
+    at_risk = at_risk_rule(net, sum((allowed[c] for c in CLASSES), Decimal(0)))
     if at_risk:
         net["ordinary"] = at_risk["line21"]
     # Passive activities (section 469, Form 8582): box 1 without material participation, and the rental boxes.
@@ -306,6 +333,16 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
     f["collectibles_gain_reported"] += a["box9b"]
     f["unrecaptured_1250_k1"] += a["box9c"]
     f["f4797_section_1231"] += net["section_1231"]
+    # Charitable contributions (box 13 codes A-G) after the basis limit, to Pub. 526 Worksheet 2.
+    given = [c for c in CONTRIBUTIONS if col_c.get(c)]
+    if len(given) > 1 and any(allowed[c] < col_c[c] for c in given):
+        raise ValueError(f"{what}: the basis limit reduces charitable contributions under more than one box 13 code; "
+                         f"how worksheet line 15j divides among them is not supported ({TODO})")
+    for c in given:
+        box = CONTRIBUTIONS[c]
+        name = CHARITY.get(box) or ("charity_qcc_farmer_100pct" if _flag(k1, "qualified_farmer", what)
+                                    else "charity_qcc_other")
+        f[name] += allowed[c]
     # Form 8960: Schedule 1 line 5 is line 4a; nonpassive, non-trading business income comes out on line 4b,
     # and a nonpassive section 1231 amount comes out of line 5a on line 5b. The passive amounts Form 8582 allows
     # are added by rule fed.ind.form_8960 (k1_passive_reported).

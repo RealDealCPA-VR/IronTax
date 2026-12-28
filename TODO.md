@@ -619,7 +619,16 @@ Global acceptance rules (apply to every task):
   the deductible loss on Schedule E line 21 and the rest carried forward by `irontax carryforward`). Part 19 done
   2026-12-27: Form 6198 for S corporation shareholders (box 1 after the basis limit, the shareholder's lines 6, 7
   and 9, the loss carried forward). Part 20 done 2026-12-27: Form 6198 Part III (lines 15-19b, line 20 the larger
-  of line 10b or line 19b) for rentals, partners and shareholders. K-1 amounts other than box 1 stay refused by name.)
+  of line 10b or line 19b) for rentals, partners and shareholders. K-1 amounts other than box 1 stay refused by name.
+  Part 21 done 2026-12-28: partnership box 13 codes A-G, charitable contributions (Partner's Instructions for
+  Schedule K-1 (Form 1065), 2024-2026): deductions on basis worksheet line 15j, limited by basis with the other losses
+  (suspended per code and carried forward as prior_suspended contributions_a ... contributions_g), then to Pub. 526
+  Worksheet 2 by AGI limit: A line 10, B and D line 7, C line 9, E line 8, F line 6, G (agricultural qualified
+  conservation contributions) line 1 for a qualified farmer or rancher, else line 2. Not passive activity deductions.
+  Refused by name: property (codes C-G) whose adjusted basis differs from the amount deducted (asked:
+  property_basis_equals_amount), a basis limit that reduces contributions under more than one code, and Form 6198
+  with them.
+  Still open: the S corporation side (box 12 codes A-G) and the other K-1 boxes.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -1545,6 +1554,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (partnership K-1 charitable contributions, 13.16 part 21):** box 13 codes A-G to Pub. 526 Worksheet 2.
+  Gate: 1,798 tests pass; bench 494/494 (99 source-proven, 395 hand-worked); 188 rules, 997 authorities, 561 snapshots.
 - **2026-12-28 (built-in gains tax pass-through, 13.19 part 10):** the tax as a deemed loss by character.
   Gate: 1,785 tests pass; bench 493/493 (99 source-proven, 394 hand-worked); 188 rules, 997 authorities, 561 snapshots.
 - **2026-12-28 (interim closing method, 13.19 part 9):** one variation, two segments.

@@ -237,3 +237,57 @@ def test_form_6198_part_iii_for_a_partner():
                     "part_iii": {"line15": 15000, "line16": 4000, "line18": 1000}})
     f6198 = schedule_k1.prepare([a], 2025)["rows"][0]["form_6198"]
     assert (f6198["line10b"], f6198["line19b"], f6198["line20"], f6198["line21"]) == (10000, 18000, 18000, -18000)
+
+
+def test_box_13_contributions_reduce_basis_and_go_to_pub_526_worksheet_2():
+    # Line 7 = 10,000 + 20,000 = 30,000; line 15j = 6,000 + 1,000 = 7,000 allowed; line 18 = 23,000.
+    r = schedule_k1.prepare([k1(box1=20000, box13a=6000, box13c=1000, property_basis_equals_amount=True)], 2025)
+    w, f = r["rows"][0]["worksheet"], r["facts"]
+    assert (w["line15j"], w["line18"]) == (7000, 23000)
+    assert (f["charity_cash_50pct_org"], f["charity_noncash_50pct_org"]) == (6000, 1000)
+    assert f["k1_nonpassive_income"] == 20000 and not r["passive"]
+
+
+def test_box_13_contributions_limited_by_basis_carry_forward():
+    # Line 14 = 4,000 for 6,000 + 2,000: ordinary 3,000 and contributions 1,000 allowed; 3,000 and 1,000 suspended.
+    r = schedule_k1.prepare([k1(beginning_basis=4000, box1=-6000, box13b=2000)], 2025)
+    w, f = r["rows"][0]["worksheet"], r["facts"]
+    assert (w["line15j"], w["suspended"]["contributions_b"], w["suspended"]["ordinary"]) == (1000, 1000, 3000)
+    assert f["charity_other_non_50pct_org"] == 1000 and f["k1_business_losses"] == 3000
+    f = schedule_k1.prepare([k1(box1=5000, prior_suspended={"contributions_b": 1000})], 2026)["facts"]
+    assert f["charity_other_non_50pct_org"] == 1000
+
+
+@pytest.mark.parametrize("kw, name", [
+    ({"box13d": 100}, "charity_other_non_50pct_org"), ({"box13e": 100}, "charity_cg_property_50pct_org_fmv"),
+    ({"box13f": 100}, "charity_cg_property_non_50pct_org"),
+    ({"box13g": 100, "qualified_farmer": True}, "charity_qcc_farmer_100pct"),
+    ({"box13g": 100, "qualified_farmer": False}, "charity_qcc_other"),
+])
+def test_each_box_13_code_has_its_worksheet_2_line(kw, name):
+    assert schedule_k1.prepare([k1(property_basis_equals_amount=True, **kw)], 2025)["facts"][name] == 100
+
+
+@pytest.mark.parametrize("kw, message", [
+    ({"beginning_basis": 1000, "box13a": 1000, "box13b": 1000}, "more than one box 13 code"),
+    ({"box13g": 100, "property_basis_equals_amount": True}, "qualified_farmer"),
+    ({"box13c": 100}, "property_basis_equals_amount"),
+    ({"box13e": 100, "property_basis_equals_amount": False}, "adjusted basis differs"),
+    ({"box13a": -5}, "box13a can't be negative"),
+])
+def test_box_13_refusals(kw, message):
+    with pytest.raises(ValueError, match=message):
+        schedule_k1.prepare([k1(**kw)], 2025)
+
+
+def test_box_13_contributions_on_the_return(kb):
+    # AGI = 100,000 + 20,000 = 120,000. Pub. 526 Worksheet 2: line 13 (cash, 60%) 6,000; line 24 (30%) = smaller of
+    # 60,000 - 6,000, 36,000 and 40,000 = 36,000; deduction 42,000, carryover 4,000. Schedule A = 10,000 (SALT) +
+    # 9,000 + 42,000 = 61,000.
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000, "salt_income_or_sales_taxes": 10000,
+                                        "mortgage_interest_form_1098": 9000},
+            "partnership_k1s": [k1(beginning_basis=50000, box1=20000, box13a=6000, box13d=40000,
+                                   property_basis_equals_amount=True)]}
+    v = values(resolve(case, kb))
+    assert (v["agi"], v["charitable_ws2_deduction"], v["charitable_ws2_carryover"]) == (120000, 42000, 4000)
+    assert v["schedule_a_total"] == 61000 and v["uses_itemized"] is True

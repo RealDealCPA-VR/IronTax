@@ -2540,7 +2540,16 @@
       "If the amount is either (a) a loss that isn’t from a passive activity, or (b) a gain, report it in column (g) of Form 4797, Part I, line 2.",
       "Individual partners include this amount on Form 1040 or 1040-SR, line 2a. Increase the adjusted basis of your interest in the partnership by this amount.",
       "Code A. Net earnings (loss) from self-employment.",
-      "Code Z. Section 199A information."
+      "Code Z. Section 199A information.",
+      "Code A. Cash contributions (60%). Report this amount, subject to the 60% AGI limitation, on Schedule A (Form 1040), line 11.",
+      "Code B. Cash contributions (30%). Report this amount, subject to the 30% AGI limitation, on Schedule A (Form 1040), line 11.",
+      "Code C. Noncash contributions (50%).",
+      "Code D. Noncash contributions (30%). Report this amount, subject to the 30% AGI limitation, on Schedule A (Form 1040), line 12.",
+      "Report this amount, subject to the 30% AGI limitation, on Schedule A (Form 1040), line 12. See Worksheet 2 in Pub. 526.",
+      "Code F. Capital gain property (20%). Report this amount, subject to the 20% AGI limitation, on Schedule A (Form 1040), line 12.",
+      "Code G. Contributions (100%).",
+      "or rancher, you qualify for a 100% AGI limitation for this contribution. Otherwise, your deduction for this contribution is subject to a 50% AGI limitation.",
+      "15j. Charitable contributions"
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."

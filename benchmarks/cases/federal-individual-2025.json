@@ -3305,6 +3305,42 @@
         "kind": "worked",
         "derivation": "Form 8824 (2025): line 15 50,000 cash; line 16 250,000; line 17 300,000; line 18 100,000; line 19 200,000; line 20 50,000 (the smaller of line 15 or line 19). Line 21, section 1250 property (Instructions for Form 8824): the smaller of (1) the ordinary income a sale would have had because of additional depreciation, the smaller of the 200,000 gain or the 30,000 additional depreciation (Form 4797 line 26), 30,000, or (2) the larger of line 20 (50,000) or 30,000 less the 150,000 FMV of the section 1250 property received (0): 30,000, to Form 4797 line 16. Line 22 50,000 - 30,000 = 20,000, a section 1231 gain (Form 4797 line 5) that goes to Schedule D line 11; it is all unrecaptured section 1250 gain. Line 25 100,000 + 50,000 - 50,000 = 100,000."
       }
+    },
+    {
+      "id": "partnership-k1-charitable-contributions-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 100000,
+        "salt_income_or_sales_taxes": 10000,
+        "mortgage_interest_form_1098": 9000
+      },
+      "partnership_k1s": [
+        {
+          "partnership": "P",
+          "material_participation": true,
+          "trading_business": false,
+          "all_at_risk": true,
+          "beginning_basis": 50000,
+          "box1": 20000,
+          "box13a": 6000,
+          "box13d": 40000,
+          "property_basis_equals_amount": true
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 120000,
+          "charitable_ws2_deduction": 42000,
+          "charitable_ws2_carryover": 4000,
+          "schedule_a_total": 61000
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Partner's Instructions for Schedule K-1 (Form 1065) (2025), box 13: code A cash contributions (60%) and code D noncash contributions (30%), reported on Schedule A subject to those AGI limitations (Worksheet 2 in Pub. 526); worksheet line 15j: basis 50,000 + 20,000 = 70,000 covers the 46,000 of contributions (the noncash property's adjusted basis equals its deducted amount). AGI = 100,000 + 20,000 = 120,000. Pub. 526 Worksheet 2: line 10 (cash to 50% organizations) 6,000, line 13 = smaller of 6,000 and 60% of AGI (72,000) = 6,000; line 7 (other contributions, 30%) 40,000, line 24 = smallest of 50% of AGI less lines 8-10 (60,000 - 6,000 = 54,000), 30% of AGI (36,000) and 40,000 = 36,000. Deduction 42,000; carryover 4,000. Schedule A: taxes 10,000 + mortgage interest 9,000 + gifts 42,000 = 61,000."
+      }
     }
   ]
 }
