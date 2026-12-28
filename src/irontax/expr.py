@@ -120,6 +120,18 @@ def ca_tax(amount: Decimal, rows: list[dict]) -> Decimal:
     return round_half_up(round_half_up(base_tax(point, rows), 2), 0)
 
 
+def ca_eitc_table(amount: Decimal, column: list) -> Decimal:
+    """California EITC Table credit (FTB 3514 booklet): $50 rows from $1, one column per number of children.
+
+    ``column`` holds the printed credits row by row; past the last row there is no credit.
+    """
+    amount = _num(amount, "ca_eitc_table")
+    if amount < 1:
+        return ZERO
+    index = int(ceil_to_multiple(amount, Decimal(50)) / 50) - 1
+    return Decimal(str(column[index])) if index < len(column) else ZERO
+
+
 def eic_table(amount: Decimal, rates: dict, amounts: dict, limits: dict) -> Decimal:
     """Earned Income Credit Table amount for one column (filing status x number of children).
 
@@ -181,6 +193,7 @@ FUNCTIONS: dict[str, Callable[..., Any]] = {
     "worksheet_tax": worksheet_tax,
     "base_tax": base_tax,
     "ca_tax": ca_tax,
+    "ca_eitc_table": ca_eitc_table,
     "eic_table": eic_table,
     "every": every,
     "unsupported": unsupported,

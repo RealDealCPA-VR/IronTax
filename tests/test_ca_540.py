@@ -236,3 +236,44 @@ def test_form_ftb_3506_limits():
     assert v["ca_line40"] == Decimal("298.00")
     _, v, wp = _run(2025, **{**CARE, "ca_care_outside_california_3506": True})
     assert "ca_line40" not in v
+
+
+@pytest.mark.parametrize("year", [2024, 2025])
+def test_caleitc_table_parameter_is_the_published_table(year):
+    import json, re
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1] / "src" / "irontax" / "knowledge"
+    rule = json.loads((root / "rules" / "state" / "ca" / "form_540.json").read_text(encoding="utf-8"))[0]
+    table = rule["params"]["ca_eitc"]["by_year"][str(year)]
+    text = re.sub(r"\s+", " ", (root / "sources" / f"ftb-3514-booklet-{year}.txt").read_text(encoding="utf-8"))
+    pos = text.index("Earned Income Tax Credit Table")
+    for i in range(len(table["c0"])):
+        low = 50 * i + 1
+        m = re.compile(rf" {low:,} {low + 49:,} ([\d,]+) ([\d,]+) ([\d,]+) ([\d,]+) ").search(text, pos)
+        assert m, (year, low)
+        printed = [int(g.replace(",", "")) for g in m.groups()]
+        assert printed == [table[c][i] for c in ("c0", "c1", "c2", "c3")], (year, low)
+        pos = m.end() - 1
+    assert 50 * len(table["c0"]) + 1 == table["limit"]
+
+
+EITC = {"filing_status": "single", "ca_eitc_qualifies": True, "ca_eitc_qualifying_children": 0}
+
+
+def test_caleitc_uses_the_smaller_credit_when_agi_differs():
+    _, v, _ = _run(2025, wages=8000, taxable_interest=3000, **EITC)
+    assert v["ca_line75"] == 202              # rows 7,951-8,000 (229) and 10,951-11,000 (202), no children
+    _, v, _ = _run(2025, wages=8000, taxable_interest=4815, **EITC)
+    assert v["ca_line75"] == 0                # investment income over $4,814
+
+
+def test_foster_youth_tax_credit_for_both_spouses():
+    _, v, _ = _run(2025, filing_status="mfj", wages=28000, ca_eitc_qualifies=True, ca_eitc_qualifying_children=0,
+                   ca_fytc_claimants=2)
+    assert v["ca_line77"] == 2128             # 2,378 - (5.75 x 43.42 = 249.66), rounded
+    assert v["ca_line78"] == v["ca_line75"] + 2128
+
+
+def test_yctc_with_no_earned_income_is_refused():
+    _, v, _ = _run(2025, wages=0, taxable_interest=500, ca_yctc_zero_earned_income_claim=True)
+    assert "ca_line76" not in v and "ca_line78" not in v

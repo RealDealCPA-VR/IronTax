@@ -681,6 +681,12 @@
           "rules": [
             "ca.ind.form_540"
           ]
+        },
+        {
+          "form": "Form FTB 3514 (California EITC from the published EITC Table, Young Child Tax Credit, Foster Youth Tax Credit; Form 540 lines 75-77)",
+          "rules": [
+            "ca.ind.form_540"
+          ]
         }
       ],
       "guarded": [

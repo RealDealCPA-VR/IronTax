@@ -6088,5 +6088,53 @@
   "text_sha256": "40556486ca020f98bb3b4ed412e9a26ee516a64224322ea71d56b95f47e00aad",
   "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
   "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-3514-2024",
+  "title": "2024 Form FTB 3514, California Earned Income Tax Credit",
+  "url": "https://www.ftb.ca.gov/forms/2024/2024-3514.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "595f4dd8ff35a6fdc1238c0f98ed8aca4a7f0ae1ccb168ff63b78f842f95368b",
+  "original_bytes": 167207,
+  "file": "ftb-3514-2024.txt",
+  "text_sha256": "9c24b950e7535dfefd8c3c4576f81555ad9b93e245e8c15e96932be9e0e9a537",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-3514-booklet-2024",
+  "title": "2024 FTB 3514 Booklet, California Earned Income Tax Credit",
+  "url": "https://www.ftb.ca.gov/forms/2024/2024-3514-booklet.html",
+  "retrieved": "2026-12-27",
+  "original_sha256": "4adb8ecf02bea2b0c5af0f53876259ed2a36241321b60f119e32a741ce0eea2d",
+  "original_bytes": 263798,
+  "file": "ftb-3514-booklet-2024.txt",
+  "text_sha256": "a3a178645559172387836d7dcbbe0fa76070001894a758a77b5deace9d067a82",
+  "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-3514-2025",
+  "title": "2025 Form FTB 3514, California Earned Income Tax Credit",
+  "url": "https://www.ftb.ca.gov/forms/2025/2025-3514.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "6aebc0e26320bd3cf06b601b6437a29f63237b14ac86ab1b1406bf292e0e37a4",
+  "original_bytes": 163602,
+  "file": "ftb-3514-2025.txt",
+  "text_sha256": "ae597e4f31cc372a826f7818f7550ebe3369eb23f206b959cdfae110a6d84590",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-3514-booklet-2025",
+  "title": "2025 FTB 3514 Booklet, California Earned Income Tax Credit",
+  "url": "https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html",
+  "retrieved": "2026-12-27",
+  "original_sha256": "df903140f6d9567dc2d5b9ca397ade67e039418977e9cc51d5538326518ea1b1",
+  "original_bytes": 369283,
+  "file": "ftb-3514-booklet-2025.txt",
+  "text_sha256": "6e48c9fb7bdb8865c61a313c0c22e1f0df5b1438e2d515c9f43a78c7836e4fc8",
+  "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
+  "publisher": "Franchise Tax Board (California)"
  }
 ]

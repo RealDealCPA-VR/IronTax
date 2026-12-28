@@ -874,6 +874,13 @@ Global acceptance rules (apply to every task):
   fed.ind.form_2441 output) times the line 7 decimal (.35 down to .20 by federal AGI) times the line 9 decimal (.50,
   .43, .34; no credit over $100,000), plus a stated line 11. Married filing separately takes it only under the
   Section E exception. Care outside California is refused. ca_nonrefundable_credits now means lines 43-45.
+  Part 8 done 2026-12-27: ca.ind.form_540 1.7.0 figures lines 75-77 from form FTB 3514. California earned income
+  (line 19) is wages and net self-employment earnings plus a stated adjustment; investment income follows Worksheet 1
+  (limit $4,674/$4,814). The EITC is read from the published EITC Table (639/658 rows, carried in the ca_eitc
+  parameter and checked cell by cell against the booklet), with the worksheet's smaller-of test when federal AGI
+  differs. YCTC ($1,154/$1,189) and FYTC (one or both spouses) apply the $100 reductions as the form truncates and
+  rounds them. The eligibility tests other than income are one stated answer (ca_eitc_qualifies), asked only when
+  the income tests pass. The YCTC with zero or negative earned income and the part-year credits (540NR) stay out.
 - [ ] 14.3 Multistate apportionment / credits for taxes paid to other states
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
@@ -1062,6 +1069,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Form FTB 3514, 14.2 part 8):** CalEITC, the Young Child Tax Credit and the Foster Youth Tax Credit.
+  Gate: 1,513 tests pass; bench 438/438 (92 source-proven, 346 hand-worked); 170 rules, 821 authorities, 504 snapshots.
 - **2026-12-27 (Form FTB 3506, 14.2 part 7):** the California child and dependent care credit on Form 540 line 40.
   Gate: 1,508 tests pass; bench 436/436 (92 source-proven, 344 hand-worked); 170 rules, 817 authorities, 500 snapshots.
 - **2026-12-27 (Form FTB 3800, 14.2 part 6):** a child's net unearned income at the parent's California rate.
