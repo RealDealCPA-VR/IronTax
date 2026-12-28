@@ -96,3 +96,34 @@ def test_floor_stocks_with_one_kind_below_its_amount_is_refused():
 def test_bad_odc_entries_are_refused(kind, bad, msg):
     with pytest.raises(Exception, match=msg):
         excise(lists={kind: [bad]})
+
+
+def test_imported_substances_three_methods():
+    # Part III (IRS No. 17). Conversion factor: 50 tons x .65 x $9.74 (Part II line 8) = 316.55 and
+    # 50 x .35 x $0.48 (line 29) = 8.40. IRS-provided rate (stated): 10 tons x $20.06 = 200.60.
+    # Entry value: $12,000 x 10% = 1,200.00.
+    subs = [{"substance": "Cumene", "tons": 50, "chemicals": [{"line": 8, "conversion_factor": 0.65},
+                                                              {"line": 29, "conversion_factor": 0.35}]},
+            {"substance": "Acetone", "tons": 10, "irs_rate": 20.06},
+            {"substance": "Other", "entry_value": 12000}]
+    wp = excise(year=2026, lists={"imported_substances": subs})
+    assert value(wp, "ex_line1") == Decimal("316.55") + Decimal("8.40") + Decimal("200.60") + Decimal("1200.00")
+    fact = wp.facts["provided"]["ex_imported_substances_tax"]
+    assert Decimal(str(fact["value"])) == Decimal("1725.55") and "as stated for Acetone" in fact["ref"]
+
+
+@pytest.mark.parametrize("bad, msg", [
+    ({"substance": "X", "tons": 1, "irs_rate": 5, "entry_value": 9}, "give one of"),
+    ({"substance": "X", "tons": 1}, "give one of"),
+    ({"substance": "X", "tons": 1, "entry_value": 9}, "not the tons"),
+    ({"substance": "X", "irs_rate": 5}, "needs tons"),
+    ({"substance": "X", "tons": 1, "chemicals": [{"line": 43, "conversion_factor": 0.5}]}, "1 to 42"),
+    ({"substance": "X", "tons": 1, "chemicals": [{"line": 8, "conversion_factor": 1.5}]}, "at most 1"),
+    ({"substance": "X", "tons": 1, "chemicals": [{"line": 8}]}, "needs conversion_factor"),
+    ({"substance": "X", "tons": 1, "chemicals": []}, "non-empty"),
+])
+def test_bad_imported_substances_are_refused(bad, msg):
+    with pytest.raises(ValueError, match=msg):
+        excise(lists={"imported_substances": [bad]})
+    with pytest.raises(ValueError, match="return"):
+        resolve({"tax_year": 2025, "imported_substances": [{"entry_value": 1}]}, KB)

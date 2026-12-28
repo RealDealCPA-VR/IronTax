@@ -12,6 +12,7 @@
         "ex_chemical_tax >= 0",
         "ex_odc_tax >= 0",
         "ex_odc_products_tax >= 0",
+        "ex_imported_substances_tax >= 0",
         "ex_odc_floor_tax >= 0",
         "ex_communications_paid >= 0",
         "ex_air_persons_paid >= 0",

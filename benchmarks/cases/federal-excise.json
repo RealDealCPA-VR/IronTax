@@ -506,6 +506,38 @@
         ],
         "derivation": "Schedule 1 (Form 8849) instructions, line 6, Type of use 5 example: LPG used in certain intercity and local buses, 10,000 gallons / 1.353 = 7,391 gasoline gallon equivalents at the type of use 5 credit rate for line 6a, $.109: 7,391 x 0.109 = $805.62. It is the only claim, so the Schedule 1 total refund and Form 8849 line 1a are $805.62 (at least the $750 minimum)."
       }
+    },
+    {
+      "id": "form-6627-imported-substances-2025",
+      "category": "complex",
+      "tax_year": 2025,
+      "return": "720",
+      "imported_substances": [
+        {
+          "substance": "Cumene",
+          "tons": 100,
+          "chemicals": [
+            {
+              "line": 8,
+              "conversion_factor": 0.65
+            }
+          ]
+        },
+        {
+          "substance": "Substance with no conversion factor or IRS rate",
+          "entry_value": 25000
+        }
+      ],
+      "expect": {
+        "values": {
+          "ex_line1": 3133.1,
+          "ex_line10": 3133.1
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Form 6627 (Rev. January 2024) Part III and its instructions (Rev. December 2024), used for 2025: 'Multiply the number of tons in column (b) by the conversion factor in column (d) by the rate in column (e) for each taxable chemical listed' and, with no conversion factor or IRS-provided rate, 'multiply the appraised entry value in column (d) by the rate (10%) in column (e).' Cumene: 100 tons x conversion factor 0.65 for benzene x $9.74 a ton (Part II line 8, benzene (C6H6)) = $633.10. The second substance: $25,000 entry value x 10% = $2,500. Part III line 4 (IRS No. 17): 633.10 + 2,500 = $3,133.10. Form 720 Part I line 1: $3,133.10; no deposits, so line 10 is $3,133.10."
+      }
     }
   ]
 }

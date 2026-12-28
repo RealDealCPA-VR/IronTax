@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.excise.form_720",
-    "version": "1.10.0",
+    "version": "1.11.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Form 720 quarterly federal excise tax return: common abstracts and Part III",
@@ -299,6 +299,12 @@
         "assumption": "No ODC tax on imported products",
         "description": "IRS No. 19: ODC tax on imported products (Form 6627 Part V line 4; figured from the case's odc_products)"
       },
+      "ex_imported_substances_tax": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No tax on imported chemical substances",
+        "description": "IRS No. 17: tax on imported chemical substances (Form 6627 Part III line 4; figured from the case's imported_substances)"
+      },
       "ex_communications_paid": {
         "type": "money",
         "default": 0,
@@ -591,7 +597,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No other Part I taxes",
-        "description": "Part I: the tax on every other Part I abstract, as figured on the form (including Forms 6197 and 6627)"
+        "description": "Part I: the tax on every other Part I abstract, as figured on the form (including Form 6197)"
       },
       "ex_sport_fishing_sales": {
         "type": "money",
@@ -922,7 +928,7 @@
       },
       {
         "name": "ex_line1",
-        "expr": "env_line5 + env_line6 + env_line7 + env_line8 + ex_chemical_tax + ex_odc_tax + ex_odc_products_tax + ex_tax_22 + ex_tax_26 + ex_tax_28 + ex_tax_27 + ex_tax_29 + ex_tax_33 + ex_tax_60 + ex_tax_62 + ex_gas_guzzler_tax + ex_tax_fuels + ex_tax_31 + ex_tax_30 + ex_tax_coal + ex_tax_tires + ex_tax_97 + ex_tax_155 + ex_tax_79 + ex_other_part1",
+        "expr": "env_line5 + env_line6 + env_line7 + env_line8 + ex_chemical_tax + ex_imported_substances_tax + ex_odc_tax + ex_odc_products_tax + ex_tax_22 + ex_tax_26 + ex_tax_28 + ex_tax_27 + ex_tax_29 + ex_tax_33 + ex_tax_60 + ex_tax_62 + ex_gas_guzzler_tax + ex_tax_fuels + ex_tax_31 + ex_tax_30 + ex_tax_coal + ex_tax_tires + ex_tax_97 + ex_tax_155 + ex_tax_79 + ex_other_part1",
         "line": "Part I line 1: total",
         "authority": [
           "f6197-2024",

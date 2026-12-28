@@ -5268,7 +5268,8 @@
       "43 Total Chemical Tax (add lines 1–42, column (c)). Enter here and on Form 720 on the line for IRS No. 54",
       "4 Total ozone-depleting chemicals tax. Add all amounts in column (d). Include amounts from any additional sheets. Enter the total here and on Form 720 on the line for IRS No. 98",
       "4 Total ODC tax on imported products. Add all amounts in column (f). Include amounts from any additional sheets. Enter the total here and on Form 720 on the line for IRS No. 19",
-      "4 Total floor stocks tax. Add all amounts in column (d). Include amounts from any additional sheets. Enter the total here and on Form 720 on the line for IRS No. 20"
+      "4 Total floor stocks tax. Add all amounts in column (d). Include amounts from any additional sheets. Enter the total here and on Form 720 on the line for IRS No. 20",
+      "Total imported chemical substances tax. Add all amounts in column (f). Include amounts from any additional sheets. Enter here and on Form 720 on the line for IRS No. 17"
     ]
   },
   {
@@ -5279,7 +5280,7 @@
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
     "source_id": "irs-i6627-2026-01",
-    "locator": "Specific Instructions, Part I. Tax on Petroleum; Parts IV-VI (ozone-depleting chemicals, imported products, floor stocks)",
+    "locator": "Specific Instructions, Part I. Tax on Petroleum; Part III. Tax on Imported Chemical Substances; Parts IV-VI (ozone-depleting chemicals, imported products, floor stocks)",
     "verification": "verified",
     "notes": "The revision in use for 2026 returns.",
     "excerpts": [
@@ -5290,7 +5291,10 @@
       "The tax per pound rates above are figured using the ozone-depletion factor. Do not multiply the tax per pound by the ozone-depletion factor.",
       "If the weight can’t be determined under the exact method or table method (see below), the tax is 1% of the entry value of the product (value method).",
       "Column (f). Figure the tax due by multiplying the number of products in column (b) by the ODC weight in column (c) by the tax per pound in column (d). If you are using the value method, multiply the 1% (0.01) rate in column (d) by the entry value in column (e).",
-      "For 2026. You’re liable for the floor stocks tax if, on January 1, you hold any of the following. 1. At least 400 pounds of ODCs, other than halons or methyl chloroform, subject to the floor stocks tax. 2. At least 50 pounds of halons. 3. At least 1,000 pounds of methyl chloroform. Report the tax on Form 6627 and Form 720 for the second calendar quarter of 2026."
+      "For 2026. You’re liable for the floor stocks tax if, on January 1, you hold any of the following. 1. At least 400 pounds of ODCs, other than halons or methyl chloroform, subject to the floor stocks tax. 2. At least 50 pounds of halons. 3. At least 1,000 pounds of methyl chloroform. Report the tax on Form 6627 and Form 720 for the second calendar quarter of 2026.",
+      "The imported chemical substance tax is equal to the chemical tax that would have been imposed on the taxable chemicals (listed in Part II of Form 6627) used as materials in the manufacture of the substance if such substance had been manufactured in the United States.",
+      "If you don’t have enough information to determine the conversion factor and the IRS has provided a tax rate for the substance, either online or in Table of Taxable Imported Chemical Substances, then that tax rate applies. If you don’t have enough information to determine the conversion factor and the IRS hasn’t provided a tax rate for the substance, then the tax is 10% of the appraised entry value of the substance.",
+      "Column (f). Multiply the number of tons in column (b) by the conversion factor in column (d) by the rate in column (e) for each taxable chemical listed. If you don’t have enough information to determine the conversion factor and the IRS has provided a tax rate, multiply column (b) by column (e). If you don’t have enough information to determine the conversion factor and the IRS hasn’t provided a tax rate, you must use the appraised entry value to figure the tax. To figure the tax using the appraised entry value, multiply the appraised entry value in column (d) by the rate (10%) in column (e)."
     ]
   },
   {

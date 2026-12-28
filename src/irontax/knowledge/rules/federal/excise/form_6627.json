@@ -1344,5 +1344,96 @@
       "odcf_liable",
       "odcf_line4"
     ]
+  },
+  {
+    "id": "fed.excise.imported_substance",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Form 6627 Part III: tax on one imported chemical substance (Form 720 IRS No. 17)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f6627-2024",
+      "f6627-2025",
+      "f6627-2026",
+      "i6627-2024",
+      "i6627-2025",
+      "i6627-2026"
+    ],
+    "forms": [
+      "Form 6627 Part III lines 1-4"
+    ],
+    "notes": "Runs once for each row of a Form 720 case's imported_substances list (irontax.form6627). With the conversion factor, each taxable chemical used to make the substance is a row: tons times the conversion factor times the chemical's Part II rate (read from rule fed.excise.chemical's table). Without one, the IRS-provided rate per ton (from IRS.gov/Form6627 or the instructions' Table of Taxable Imported Chemical Substances) is stated by the claimant and multiplied by the tons; with neither, the tax is 10% of the appraised entry value. The table's rates are not held: its text does not keep each rate beside its substance.",
+    "inputs": {
+      "imps_method": {
+        "type": "enum",
+        "values": [
+          "conversion_factor",
+          "irs_rate",
+          "entry_value"
+        ],
+        "description": "How the tax is figured: by the conversion factor, by an IRS-provided rate, or on the appraised entry value"
+      },
+      "imps_tons": {
+        "type": "number",
+        "default": 0,
+        "assumption": "No tons (entry value method)",
+        "description": "Column (b): tons of the substance imported and sold or used"
+      },
+      "imps_factor": {
+        "type": "number",
+        "default": 0,
+        "assumption": "No conversion factor",
+        "description": "Column (d): the conversion factor for the taxable chemical (its weight used to make the substance over the substance's weight)"
+      },
+      "imps_rate": {
+        "type": "number",
+        "default": 0,
+        "assumption": "No rate",
+        "description": "Column (e): the taxable chemical's Part II rate (conversion factor method) or the IRS-provided rate per ton (stated)"
+      },
+      "imps_entry_value": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No entry value",
+        "description": "Column (d): the appraised entry value of the substance (entry value method)"
+      }
+    },
+    "steps": [
+      {
+        "name": "imps_tax",
+        "expr": "round_cents(imps_tons * imps_factor * imps_rate) if imps_method == 'conversion_factor' else round_cents(imps_tons * imps_rate) if imps_method == 'irs_rate' else round_cents(imps_entry_value * imps_value_rate)",
+        "line": "Part III column (f): tons x conversion factor x rate; tons x IRS-provided rate; or entry value x 10%",
+        "authority": [
+          "f6627-2024",
+          "f6627-2025",
+          "f6627-2026",
+          "i6627-2024",
+          "i6627-2025",
+          "i6627-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "imps_tax"
+    ],
+    "params": {
+      "imps_value_rate": {
+        "authority": [
+          "i6627-2024",
+          "i6627-2025",
+          "i6627-2026"
+        ],
+        "by_year": {
+          "2024": 0.1,
+          "2025": 0.1,
+          "2026": 0.1
+        }
+      }
+    }
   }
 ]

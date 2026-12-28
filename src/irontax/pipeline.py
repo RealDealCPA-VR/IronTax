@@ -151,7 +151,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     if return_type not in ("720", "8849") and case.get("fuel_claims"):
         raise ValueError('fuel_claims are Schedule C claims on a quarterly excise tax return ("return": "720") or '
                          'Schedule 1 claims on a claim for refund of excise taxes ("return": "8849")')
-    if return_type != "720" and any(case.get(k) for k in ("chemicals", "odcs", "odc_products", "odc_floor_stocks")):
+    if return_type != "720" and any(case.get(k) for k in ("chemicals", "imported_substances", "odcs", "odc_products",
+                                                           "odc_floor_stocks")):
         raise ValueError('chemicals and ODCs are for the environmental taxes on a quarterly excise tax return: give the case "return": "720"')
 
     # 1 ── facts
@@ -262,11 +263,13 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         for name, value in autos["facts"].items():
             facts[name] = Fact(value, "computed", f"Form 6197 line 13 from {len(autos['rows'])} model types")
     chemicals = {}
-    if any(case.get(k) is not None for k in ("chemicals", "odcs", "odc_products", "odc_floor_stocks")):
+    if any(case.get(k) is not None for k in ("chemicals", "imported_substances", "odcs", "odc_products",
+                                             "odc_floor_stocks")):
         from . import form6627
         chemicals = form6627.prepare(case, year, reg)
         for name, value in chemicals["facts"].items():
-            facts[name] = Fact(value, "computed", "Form 6627 from the case's " + ", ".join(chemicals["rows"]))
+            facts[name] = Fact(value, "computed", "Form 6627 from the case's " + ", ".join(chemicals["rows"])
+                               + (chemicals["note"] if name == "ex_imported_substances_tax" else ""))
     fuel_claims = {}
     if case.get("fuel_claims") is not None:
         from . import excise_claims

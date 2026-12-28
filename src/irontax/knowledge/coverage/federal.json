@@ -537,7 +537,7 @@
       "returns": "Forms 720, 2290 and 8849",
       "out_of_scope": [
         {
-          "form": "Form 720 IRS No. 117 for 2026 (the rate used to figure the credit), Form 7208 for an applicable specified affiliate or stock of an applicable foreign corporation or covered surrogate foreign corporation, Schedule A (the semimonthly liability record), Schedule C claims on the lines whose printed rate is marked to see the instructions and on lines 12-14 (stated), Schedule T (two-party exchange gallons), Form 6627 Part III (imported chemical substances), floor stocks of more than one kind of ODC when one is held below its amount, and Form 8849 Schedules 3, 5 and 6",
+          "form": "Form 720 IRS No. 117 for 2026 (the rate used to figure the credit), Form 7208 for an applicable specified affiliate or stock of an applicable foreign corporation or covered surrogate foreign corporation, Schedule A (the semimonthly liability record), Schedule C claims on the lines whose printed rate is marked to see the instructions and on lines 12-14 (stated), Schedule T (two-party exchange gallons), floor stocks of more than one kind of ODC when one is held below its amount, and Form 8849 Schedules 3, 5 and 6",
           "todo": "13.29"
         }
       ],
@@ -552,9 +552,10 @@
           ]
         },
         {
-          "form": "Form 6627 Parts I, II and IV-VI: the petroleum superfund and oil spill taxes by the barrel, chemicals other than ODCs by the ton, ozone-depleting chemicals by the pound, the ODC tax on imported products and the floor stocks tax (Form 720 IRS Nos. 16, 18, 19, 20, 21, 53, 54 and 98)",
+          "form": "Form 6627 Parts I-VI: the petroleum superfund and oil spill taxes by the barrel, chemicals other than ODCs by the ton, imported chemical substances (by conversion factor, a stated IRS-provided rate or 10% of entry value), ozone-depleting chemicals by the pound, the ODC tax on imported products and the floor stocks tax (Form 720 IRS Nos. 16, 17, 18, 19, 20, 21, 53, 54 and 98)",
           "rules": [
             "fed.excise.form_6627_petroleum",
+            "fed.excise.imported_substance",
             "fed.excise.chemical",
             "fed.excise.odc",
             "fed.excise.odc_product",

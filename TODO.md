@@ -955,6 +955,15 @@ Global acceptance rules (apply to every task):
   $200. Form 8849 line 1a takes the one schedule attached; more than one is refused, since each is filed with its own
   Form 8849. Still open: Schedules A and T, Form 6627 Part III, the mixed floor stocks case, Form 7208's special
   rules, No. 117 for 2026 and Form 8849 Schedules 3, 5 and 6.
+  Part 7 done 2026-12-28: Form 6627 Part III (imported chemical substances, IRS No. 17) from an imported_substances
+  list (irontax.form6627, rule fed.excise.imported_substance). A substance is figured in one of three ways:
+  tons x conversion factor x the Part II rate for each taxable chemical used to make it; tons x the IRS-provided
+  rate per ton, which the claimant states and the fact's source names as stated; or 10% of the appraised entry
+  value. The IRS-provided rates in the instructions' Table of Taxable Imported Chemical Substances are not held: the
+  stored text lists the substances, rates and dates as separate columns, so no excerpt can tie a rate to its
+  substance. Form 720 Part I line 1 now adds IRS No. 17 (ex_imported_substances_tax), which before was stated in
+  ex_other_part1. Still open: Schedules A and T, the mixed floor stocks case, Form 7208's special rules, No. 117 for
+  2026 and Form 8849 Schedules 3, 5 and 6.
 - [ ] 13.30 What 13.15 still refuses by name: section 453A interest on section 1250 property (the 25% rate on
   unrecaptured gain) and for 2026 (waits on the December 2026 underpayment rate, 12.19); several section 197
   intangibles disposed of in one transaction and a loss on one while others from the same transaction are kept
@@ -1342,6 +1351,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Form 6627 Part III, 13.29 part 7):** imported chemical substances (IRS No. 17).
+  Gate: 1,679 tests pass; bench 466/466 (97 source-proven, 369 hand-worked); 183 rules, 953 authorities, 545 snapshots.
 - **2026-12-28 (Form 8849 Schedules 2 and 8, 13.29 part 6):** registered ultimate vendors and credit card issuers.
   Gate: 1,670 tests pass; bench 465/465 (97 source-proven, 368 hand-worked); 182 rules, 953 authorities, 545 snapshots.
 - **2026-12-28 (Form 8849 Schedule 1, 13.29 part 5):** refund claims for nontaxable use of fuels.
