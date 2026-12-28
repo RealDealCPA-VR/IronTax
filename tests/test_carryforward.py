@@ -73,7 +73,35 @@ def test_nol_fully_used_and_no_atnold_needed_below_the_exemption(kb):
 
 def test_atnold_asked_when_the_amt_could_apply(kb):
     wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000, "nol_carryover": 70000}}, kb)
-    assert wp.calculation["missing_facts"] == ["amt_atnold"]
+    assert wp.calculation["missing_facts"] == ["amt_atnol_carryover"]
+
+
+def atnold_trace(wp):
+    return {e["step"]: e["result"] for e in wp.calculation["trace"] if e["rule"] == "fed.ind.form_6251"}
+
+
+def test_atnold_is_the_atnol_carryover_at_most_90_percent_of_amti(kb):
+    # Instructions for Form 6251, line 2f: AMTI without the ATNOLD is taxable income 16,850 + line 2a 15,750 + the NOL
+    # deduction 67,400 added back (line 2e) = 100,000; the ATNOLD is at most 90% of it, 90,000.
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000, "nol_carryover": 70000,
+                                        "amt_atnol_carryover": 95000}}
+    t = atnold_trace(resolve(case, kb))
+    assert (t["amt_rest_before_atnold"], t["amt_atnold_line2a"], t["amt_line2f"]) == (84250, 15750, 90000)
+    # 60,000 is under 90% of AMTI even before line 2a (75,825), so line 2a is not needed for the limit.
+    case["facts"]["amt_atnol_carryover"] = 60000
+    t = atnold_trace(resolve(case, kb))
+    assert t["amt_line2f"] == 60000 and "amt_atnold_line2a" not in t
+    # A stated ATNOLD is taken as it is, and the carryover is not asked.
+    del case["facts"]["amt_atnol_carryover"]
+    case["facts"]["amt_atnold"] = 67400
+    wp = resolve(case, kb)
+    assert atnold_trace(wp)["amt_line2f"] == 67400 and wp.calculation["missing_facts"] == []
+
+
+def test_atnol_from_losses_outside_the_90_percent_limit_is_refused(kb):
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000, "nol_carryover": 70000,
+                                              "amt_atnol_carryover": 95000, "amt_atnol_special_losses": True}}, kb)
+    assert "not limited to 90% of AMTI" in str(wp.calculation["abstained"])
 
 
 def test_carryover_with_a_capital_loss_deduction_uses_modified_taxable_income(kb):

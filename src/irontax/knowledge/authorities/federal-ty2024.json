@@ -6333,5 +6333,22 @@
       "You must report all of your 2024 QTP contributions for any single person that exceed $90,000 (in addition to any other gifts you made to that person).",
       "If you are electing gift splitting, apply the gift-splitting rules before applying the QTP rules. Each spouse would then decide individually whether to make this QTP election."
     ]
+  },
+  {
+    "id": "i6251-2024-atnold",
+    "citation": "Instructions for Form 6251 (2024), line 2f",
+    "title": "The alternative tax net operating loss deduction and its 90% limit (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i6251-2024",
+    "locator": "Line 2f—Alternative Tax Net Operating Loss Deduction (ATNOLD)",
+    "url": "https://www.irs.gov/pub/irs-prior/i6251--2024.pdf",
+    "excerpts": [
+      "The ATNOLD is the sum of the alternative tax net operating loss (ATNOL) carrybacks and carryforwards to the tax year subject to the limitation explained later.",
+      "To figure the ATNOLD limitation, you must first figure your AMTI without regard to the ATNOLD. To do this, first figure a tentative amount for line 2d by treating line 2f as if it were zero. Next, figure a tentative total of lines 1 through 3 using the tentative line 2d amount and treating line 2f as if it were zero. This is your AMTI figured without regard to the ATNOLD. Your ATNOLD is limited to 90% of the result.",
+      "However, the 90% limit doesn’t apply to an ATNOL that is attributable to qualified disaster losses before December 19, 2004"
+    ],
+    "verification": "verified"
   }
 ]

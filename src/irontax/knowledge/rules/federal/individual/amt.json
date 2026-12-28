@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_6251",
-    "version": "1.9.0",
+    "version": "1.10.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Alternative minimum tax (Form 6251; Schedule 2 line 2)",
@@ -33,7 +33,17 @@
     "inputs": {
       "amt_atnold": {
         "type": "money",
-        "description": "Form 6251 line 2f: alternative tax net operating loss deduction (ATNOLD), as a positive amount, figured by the preparer from the ATNOL carryovers; asked only when there is an NOL deduction"
+        "description": "Form 6251 line 2f: the alternative tax net operating loss deduction (ATNOLD) itself, as a positive amount, when the preparer figured it; otherwise it is figured from amt_atnol_carryover"
+      },
+      "amt_atnol_carryover": {
+        "type": "money",
+        "description": "Form 6251 line 2f: the alternative tax net operating loss (ATNOL) carryovers and carrybacks to the year, before the 90% limit (each loss year's ATNOL is figured with the AMT adjustments and preferences); asked only when there is an NOL deduction and the AMT could apply, and not when amt_atnold is stated"
+      },
+      "amt_atnol_special_losses": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No ATNOL from qualified disaster losses before December 19, 2004, Gulf Opportunity Zone or recovery assistance losses, or a 2008 or 2009 loss carried back more than 2 years",
+        "description": "Part of the ATNOL carried to the year comes from a loss the 90% limit does not apply to (Instructions for Form 6251, line 2f)"
       },
       "amt_tax_refund": {
         "type": "money",
@@ -342,9 +352,29 @@
         ]
       },
       {
+        "name": "amt_atnold_line2a",
+        "expr": "(schedule_a_line7 if schedule_a_from_lines else itemized_taxes_line7) if uses_itemized else deduction - f4684_line15",
+        "line": "Line 2a for the ATNOLD limit (asked only when the ATNOL carryover is more than 90% of AMTI figured without line 2a)",
+        "authority": [
+          "f6251-2024",
+          "f6251-2025",
+          "f6251-2026"
+        ]
+      },
+      {
+        "name": "amt_atnold_figured",
+        "expr": "unsupported('an ATNOL from qualified disaster, Gulf Opportunity Zone or recovery assistance losses or a 2008 or 2009 loss carried back more than 2 years is not limited to 90% of AMTI, which is not figured (TODO 13.20)') if amt_atnol_special_losses else (amt_atnol_carryover if amt_atnol_carryover <= round_cents(0.9 * max(0, amt_rest_before_atnold)) else min(amt_atnol_carryover, round_cents(0.9 * max(0, amt_rest_before_atnold + amt_atnold_line2a))))",
+        "line": "Line 2f: the ATNOL carryovers to the year, at most 90% of AMTI figured without the ATNOLD (lines 1-3 with line 2f as zero)",
+        "authority": [
+          "i6251-2024-atnold",
+          "i6251-2025-atnold",
+          "i6251-2026-atnold"
+        ]
+      },
+      {
         "name": "amt_line2f",
-        "expr": "0 if nol_deduction <= 0 or amt_rest_before_atnold + deduction <= amt_exemption[amt_bucket] else amt_atnold",
-        "line": "Line 2f (asked only when the AMT could apply: line 2a is at most the Form 1040 line 12 deduction, and the ATNOLD only lowers AMTI)",
+        "expr": "0 if nol_deduction <= 0 or amt_rest_before_atnold + deduction <= amt_exemption[amt_bucket] else (amt_atnold if supplied(amt_atnold) else amt_atnold_figured)",
+        "line": "Line 2f, the stated ATNOLD or the one figured from the ATNOL carryovers (asked only when the AMT could apply: line 2a is at most the Form 1040 line 12 deduction, and the ATNOLD only lowers AMTI)",
         "authority": [
           "f6251-2024-nol",
           "f6251-2025-nol",
