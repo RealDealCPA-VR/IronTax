@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540",
-    "version": "1.8.0",
+    "version": "2.0.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California resident income tax (Form 540 lines 7-115)",
@@ -34,7 +34,11 @@
       "ftb-540-ca-instructions-2024",
       "ftb-540-ca-2024",
       "ftb-540-ca-instructions-2025",
-      "ftb-540-ca-2025"
+      "ftb-540-ca-2025",
+      "ftb-540-p-instructions-2024",
+      "ftb-540-p-2024",
+      "ftb-540-p-instructions-2025",
+      "ftb-540-p-2025"
     ],
     "forms": [
       "California Form 540, lines 7-115",
@@ -44,9 +48,10 @@
       "Form FTB 3800 (Tax Computation for Certain Children with Unearned Income)",
       "Form FTB 3506 (Child and Dependent Care Expenses Credit)",
       "Form FTB 3514 (California Earned Income Tax Credit, Young Child Tax Credit, Foster Youth Tax Credit)",
-      "Schedule CA (540) Part II (Adjustments to Federal Itemized Deductions)"
+      "Schedule CA (540) Part II (Adjustments to Federal Itemized Deductions)",
+      "Schedule P (540) (Alternative Minimum Tax and Credit Limitations - Residents)"
     ],
-    "notes": "Starts from federal AGI (Form 1040 line 11, rule fed.ind.agi) on line 13. Schedule CA (540) Part I column B takes taxable social security from the federal return (line 6, rule fed.ind.social_security) and the state income tax refund (line 1) and unemployment compensation (line 7) as stated; the rest of Schedule CA is not prepared: its other subtractions, its additions (line 16), Part II itemized deductions (line 18), the line 40-45 credits, the refundable credits on lines 74-77 (CalEITC, YCTC, FYTC, motion picture), use tax, the individual shared responsibility penalty, contributions, penalties and interest, Schedule P (540) alternative minimum tax (line 61) and line 63 other taxes are taken as stated. Line 31 uses the Tax Table at $100,000 or less (each $100 row valued at its centre, as the bench checks against every published row) and the Tax Rate Schedules above it. Line 32 applies the AGI Limitation Worksheet. Line 46 is the nonrefundable renter's credit when the filer answers the Qualification Record's other questions favorably: the California AGI test (question 2) and the amount by filing status (question 11) are figured. Lines 93-115 carry payments to the refund or the amount due. A filer someone else can claim as a dependent (line 6) gets no personal, blind or senior credit and the California Standard Deduction Worksheet for Dependents, whose line 1 is line 2 of the federal worksheet (earned income plus $450). Line 40 is form FTB 3506: federal Form 2441 line 6 times the line 7 decimal (by federal AGI) times the line 9 decimal (50%, 43% or 34%; none over $100,000), plus a stated line 11. When the federal Schedule A is given line by line, Schedule CA (540) Part II is figured from it: state and local income or sales taxes come out, the federal SALT limit is undone, the 2% miscellaneous deductions come back, and the line 29 worksheet reduces the total over the AGI threshold. Lines 75-77 come from form FTB 3514: the California EITC from the published EITC Table (California earned income, and federal AGI when it differs and is over the line 5 amount), the YCTC and the FYTC with their $100 reductions. A child who files federal Form 8615 files form FTB 3800: the child's unearned income is California AGI less earned income, the parent's tax comes from the parent's stated California taxable income, and line 18 replaces line 31. A parent who files federal Form 8814 makes the same election on form FTB 3803: its line 9 tax is added to line 31, and a line 6 that differs from the federal one (interest taxable by only one of the two) goes to Schedule CA (540) line 8z. Refused: registered domestic partners (a pro forma federal AGI), a California filing status different from the federal one, a joint return with a spouse someone else can claim,, FTB 3803 for more than one child, and form FTB 3800 for a child whose parent files Form 540NR.",
+    "notes": "Starts from federal AGI (Form 1040 line 11, rule fed.ind.agi) on line 13. Schedule CA (540) Part I column B takes taxable social security from the federal return (line 6, rule fed.ind.social_security) and the state income tax refund (line 1) and unemployment compensation (line 7) as stated; the rest of Schedule CA is not prepared: its other subtractions, its additions (line 16), Part II itemized deductions (line 18), the line 40-45 credits, the refundable credits on lines 74-77 (CalEITC, YCTC, FYTC, motion picture), use tax, the individual shared responsibility penalty, contributions, penalties and interest, Schedule P (540) alternative minimum tax (line 61) and line 63 other taxes are taken as stated. Line 31 uses the Tax Table at $100,000 or less (each $100 row valued at its centre, as the bench checks against every published row) and the Tax Rate Schedules above it. Line 32 applies the AGI Limitation Worksheet. Line 46 is the nonrefundable renter's credit when the filer answers the Qualification Record's other questions favorably: the California AGI test (question 2) and the amount by filing status (question 11) are figured. Lines 93-115 carry payments to the refund or the amount due. A filer someone else can claim as a dependent (line 6) gets no personal, blind or senior credit and the California Standard Deduction Worksheet for Dependents, whose line 1 is line 2 of the federal worksheet (earned income plus $450). Line 40 is form FTB 3506: federal Form 2441 line 6 times the line 7 decimal (by federal AGI) times the line 9 decimal (50%, 43% or 34%; none over $100,000), plus a stated line 11. Schedule CA (540) Part I also takes out interest on U.S. obligations, adds other states' municipal bond interest, employer HSA contributions and HSA earnings, and adds back the federal HSA and educator expense deductions. When the federal Schedule A is given line by line, Schedule CA (540) Part II is figured from it: state and local income or sales taxes come out, the federal SALT limit is undone, the 2% miscellaneous deductions come back, and the line 29 worksheet reduces the total over the AGI threshold. Line 61 is figured on Schedule P (540): AMTI adds back the standard deduction, or the medical (smaller of the deduction and 2.5% of federal AGI), tax and miscellaneous deductions and the line 29 limitation, plus stated other adjustments; the exemption phases out at 25%; the tentative minimum tax is 7%. The child and dependent care credit is limited to the excess of line 35 over the tentative minimum tax. Lines 75-77 come from form FTB 3514: the California EITC from the published EITC Table (California earned income, and federal AGI when it differs and is over the line 5 amount), the YCTC and the FYTC with their $100 reductions. A child who files federal Form 8615 files form FTB 3800: the child's unearned income is California AGI less earned income, the parent's tax comes from the parent's stated California taxable income, and line 18 replaces line 31. A parent who files federal Form 8814 makes the same election on form FTB 3803: its line 9 tax is added to line 31, and a line 6 that differs from the federal one (interest taxable by only one of the two) goes to Schedule CA (540) line 8z. Refused: registered domestic partners (a pro forma federal AGI), a California filing status different from the federal one, a joint return with a spouse someone else can claim,, FTB 3803 for more than one child, and form FTB 3800 for a child whose parent files Form 540NR.",
     "inputs": {
       "ca_resident": {
         "type": "bool",
@@ -68,7 +73,7 @@
       },
       "ca_line16_additions": {
         "type": "money",
-        "description": "Form 540 line 16: Schedule CA (540) Part I line 27 column C additions, as figured (enter 0 if none); IronTax does not figure column C"
+        "description": "Form 540 line 16: Schedule CA (540) Part I line 27 column C additions, as figured (enter 0 if none); IronTax does not figure column C (other than other states' municipal interest, employer HSA contributions and HSA earnings, figured here)"
       },
       "ca_itemized_deductions": {
         "type": "money",
@@ -99,10 +104,6 @@
         "description": "Form 540 lines 43-45: the special credits, as figured (line 40 is figured from form FTB 3506 and line 46 from the renter's credit record)",
         "default": 0,
         "assumption": "No California special credits on lines 43-45"
-      },
-      "ca_amt": {
-        "type": "money",
-        "description": "Form 540 line 61: alternative minimum tax from Schedule P (540), as figured (enter 0 if none); IronTax does not figure Schedule P"
       },
       "ca_other_taxes": {
         "type": "money",
@@ -190,7 +191,7 @@
       },
       "ca_other_subtractions": {
         "type": "money",
-        "description": "Schedule CA (540) Part I column B subtractions other than lines 1, 6 and 7 (the state income tax refund, social security and unemployment compensation, which IronTax enters), as figured (enter 0 if none)"
+        "description": "Schedule CA (540) Part I column B subtractions other than lines 1, 6 and 7 (the state income tax refund, social security and unemployment compensation, which IronTax enters), as figured (enter 0 if none) (other than the named lines figured here: state tax refund, social security, unemployment, U.S. obligation interest, HSA and educator expenses)"
       },
       "ca_state_tax_refund": {
         "type": "money",
@@ -356,7 +357,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No Schedule CA (540) Part II column B subtractions other than state and local income or sales taxes",
-        "description": "Schedule CA (540) Part II lines 1-16, column B, other than line 5a: foreign income taxes and generation-skipping tax in line 6, investment interest (form FTB 3526), the College Access Tax Credit contribution, the 30% conservation easement limit, California lottery losses, federal estate tax on income in respect of a decedent, social security repayments"
+        "description": "Schedule CA (540) Part II lines 1-16, column B, other than lines 5a and 6: investment interest (form FTB 3526), the College Access Tax Credit contribution, the 30% conservation easement limit, California lottery losses, federal estate tax on income in respect of a decedent, social security repayments"
       },
       "ca_part2_column_c": {
         "type": "money",
@@ -393,6 +394,57 @@
         "default": 0,
         "assumption": "No gambling losses on Schedule A line 16",
         "description": "Gambling losses included on federal Schedule A line 16 (Itemized Deductions Worksheet line 2)"
+      },
+      "other_adjustments": {
+        "type": "money",
+        "default": 0,
+        "description": "Schedule 1 Part II adjustments other than lines 15, 16, 20 and 21"
+      },
+      "ca_us_obligation_interest": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No interest from U.S. savings bonds, Treasury bills, notes or bonds, or other U.S. obligations",
+        "description": "Schedule CA (540) Part I line 2, column B: interest in federal taxable interest from U.S. savings bonds, Treasury bills, notes and bonds, and other obligations of the United States and its territories"
+      },
+      "ca_non_california_exempt_interest": {
+        "type": "money",
+        "description": "Schedule CA (540) Part I line 2, column C: the part of federal tax-exempt interest (Form 1040 line 2a) from non-California state or municipal bonds, or from mutual funds that do not meet the 50% rule"
+      },
+      "ca_nonconforming_adjustments": {
+        "type": "money",
+        "description": "Schedule CA (540) Part I lines 11 and 13, column B: the part of the federal Schedule 1 other adjustments that California does not allow, the educator expense deduction and the HSA deduction"
+      },
+      "ca_employer_hsa_contributions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No employer HSA contributions (W-2 box 12, code W)",
+        "description": "Schedule CA (540) Part I line 1h, column C: employer HSA contributions from W-2 box 12, code W"
+      },
+      "ca_hsa_earnings": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No HSA interest or earnings",
+        "description": "Schedule CA (540) Part I line 2 or 3, column C: interest and other earnings in an HSA during the year"
+      },
+      "ca_amt_adjustments": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other California AMT adjustments or preferences, AMTI exclusion or AMT NOL deduction",
+        "description": "Schedule P (540) Part I lines 4, 6-13, 16, 17 and 20, net, as figured: home equity interest not used for the home, refunds of property taxes (negative), investment interest, depreciation, adjusted gain or loss, ISOs and CQSOs, passive activities, estate and trust items, other preferences, the NOL add-back, less the AMTI exclusion and the AMT NOL deduction"
+      },
+      "ca_amt_itemized_addbacks": {
+        "type": "money",
+        "description": "Schedule P (540) lines 2, 3, 5 and 18 when the California itemized deductions are stated as a total: the medical deduction up to 2.5% of federal AGI, personal and real property taxes, Schedule CA (540) Part II line 25, and the line 29 worksheet reduction (negative)"
+      },
+      "ca_amt_certain_child": {
+        "type": "bool",
+        "description": "You were under 18 at year end, or 18 (or a full-time student 18-23) whose earned income was not more than half of your support (Schedule P (540) line 22, certain children under age 24)"
+      },
+      "ca_part2_line6_column_b": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No foreign income taxes or generation-skipping tax on Schedule A line 6",
+        "description": "Schedule CA (540) Part II line 6, column B: foreign income taxes and generation-skipping transfer tax in federal Schedule A line 6"
       }
     },
     "params": {
@@ -6213,6 +6265,50 @@
             "charity_limit": 0.5
           }
         }
+      },
+      "ca_amt": {
+        "authority": [
+          "ftb-540-p-instructions-2024",
+          "ftb-540-p-2024",
+          "ftb-540-p-instructions-2025",
+          "ftb-540-p-2025"
+        ],
+        "by_year": {
+          "2024": {
+            "exemption": {
+              "single": 90048,
+              "joint": 120065,
+              "mfs": 60029
+            },
+            "phaseout": {
+              "single": 337678,
+              "joint": 450238,
+              "mfs": 225115
+            },
+            "phaseout_rate": 0.25,
+            "rate": 0.07,
+            "medical_rate": 0.025,
+            "child_minimum": 9450,
+            "mfs_max": 465231
+          },
+          "2025": {
+            "exemption": {
+              "single": 92749,
+              "joint": 123667,
+              "mfs": 61830
+            },
+            "phaseout": {
+              "single": 347808,
+              "joint": 463745,
+              "mfs": 231868
+            },
+            "phaseout_rate": 0.25,
+            "rate": 0.07,
+            "medical_rate": 0.025,
+            "child_minimum": 9750,
+            "mfs_max": 479188
+          }
+        }
       }
     },
     "steps": [
@@ -6278,8 +6374,8 @@
       {
         "name": "ca_line14",
         "line": "Form 540 line 14 (Schedule CA (540) Part I line 27, column B)",
-        "expr": "ca_state_tax_refund + taxable_social_security + ca_unemployment_compensation + max(0, ca_3803_federal_line6 - ca_3803_line6) + ca_other_subtractions",
-        "note": "Column B line 1 (state refund), line 6 (taxable social security from Form 1040 line 6b) and line 7 (unemployment compensation), plus the other subtractions as stated. Line 8z: the amount by which federal Form 8814 line 6 exceeds form FTB 3803 line 6."
+        "expr": "ca_state_tax_refund + taxable_social_security + ca_unemployment_compensation + max(0, ca_3803_federal_line6 - ca_3803_line6) + ca_us_obligation_interest - (0 if other_adjustments <= 0 else (unsupported('the California nonconforming adjustments are more than the federal other adjustments') if ca_nonconforming_adjustments > other_adjustments else ca_nonconforming_adjustments)) + ca_other_subtractions",
+        "note": "Column B line 1 (state refund), line 6 (taxable social security from Form 1040 line 6b) and line 7 (unemployment compensation), plus the other subtractions as stated. Line 8z: the amount by which federal Form 8814 line 6 exceeds form FTB 3803 line 6. Line 2 column B: U.S. obligation interest; lines 11 and 13 column B: the federal educator expense and HSA deductions, which lower the subtractions."
       },
       {
         "name": "ca_line15",
@@ -6289,8 +6385,8 @@
       {
         "name": "ca_line16",
         "line": "Form 540 line 16 (Schedule CA (540) Part I line 27, column C)",
-        "expr": "ca_line16_additions + max(0, ca_3803_line6 - ca_3803_federal_line6)",
-        "note": "Line 8z: the amount by which form FTB 3803 line 6 exceeds federal Form 8814 line 6, plus the other additions as stated."
+        "expr": "ca_line16_additions + (0 if tax_exempt_interest <= 0 else (unsupported('the non-California exempt interest is more than the federal tax-exempt interest') if ca_non_california_exempt_interest > tax_exempt_interest else ca_non_california_exempt_interest)) + ca_employer_hsa_contributions + ca_hsa_earnings + max(0, ca_3803_line6 - ca_3803_federal_line6)",
+        "note": "Line 8z: the amount by which form FTB 3803 line 6 exceeds federal Form 8814 line 6, plus the other additions as stated. Line 1h column C: employer HSA contributions; line 2 column C: other states' municipal bond interest and HSA earnings."
       },
       {
         "name": "ca_line17",
@@ -6305,7 +6401,7 @@
       {
         "name": "ca_part2_line18",
         "line": "Schedule CA (540) Part II line 18",
-        "expr": "unsupported('the California charitable contribution limit (50% of federal AGI) is not figured: gifts to charity are more than half of federal AGI (TODO 14.2)') if gifts_by_cash_or_check + gifts_other_than_cash + charitable_carryover > agi * ca_part2['charity_limit'] else schedule_a_before_overall_limit - schedule_a_line7 + salt_real_estate_taxes + salt_personal_property_taxes + other_deductible_taxes - ca_part2_column_b + ca_part2_column_c",
+        "expr": "unsupported('the California charitable contribution limit (50% of federal AGI) is not figured: gifts to charity are more than half of federal AGI (TODO 14.2)') if gifts_by_cash_or_check + gifts_other_than_cash + charitable_carryover > agi * ca_part2['charity_limit'] else schedule_a_before_overall_limit - schedule_a_line7 + salt_real_estate_taxes + salt_personal_property_taxes + other_deductible_taxes - ca_part2_line6_column_b - ca_part2_column_b + ca_part2_column_c",
         "note": "Column A less column B plus column C. Taxes: line 5a (state and local income or sales taxes) is subtracted in column B and the amount over the federal SALT limit is added back in column C, leaving lines 5b, 5c and 6."
       },
       {
@@ -6471,10 +6567,54 @@
         "expr": "ca_3506['line9_low_rate'] if agi <= ca_3506['line9_low'] else (ca_3506['line9_mid_rate'] if agi <= ca_3506['line9_mid'] else (ca_3506['line9_high_rate'] if agi <= ca_3506['line9_high'] else 0))"
       },
       {
-        "name": "ca_line40",
-        "line": "Form 540 line 40 (form FTB 3506 line 12)",
+        "name": "ca_3506_line12",
+        "line": "Form FTB 3506 line 12",
         "expr": "0 if ca_3506_line9 == 0 or (filing_status == 'mfs' and not dependent_care_mfs_lived_apart) else ((0 if dependent_care_expenses == 0 else (unsupported('form FTB 3506 with care provided outside California is not figured (TODO 14.2)') if ca_care_outside_california_3506 else round_cents(round_cents(dc_line6 * ca_3506_line7) * ca_3506_line9))) + ca_prior_year_care_credit_3506)",
         "note": "Line 6 is federal Form 2441 line 6 (the same expense limit, Part IV benefits and earned incomes); lines 8 and 10 are rounded to cents."
+      },
+      {
+        "name": "ca_itemizing",
+        "line": "Form 540 line 18 (itemized or standard)",
+        "expr": "ca_spouse_itemizes if filing_status == 'mfs' else ca_itemized > (ca_dependent_standard if can_be_claimed_as_dependent else ca_standard_deduction)"
+      },
+      {
+        "name": "ca_p_line14",
+        "line": "Schedule P (540) Part I lines 1-14",
+        "expr": "(((ca_dependent_standard if can_be_claimed_as_dependent else ca_standard_deduction) if not ca_itemizing else (min(ca_part2_line4, round_cents(agi * ca_amt['medical_rate'])) + salt_real_estate_taxes + salt_personal_property_taxes + other_deductible_taxes - ca_part2_line6_column_b + ca_part2_line25 if schedule_a_from_lines else (0 if ca_line17 <= ca_amt['exemption'][('joint' if ca_joint else ('mfs' if filing_status == 'mfs' else 'single'))] else ca_amt_itemized_addbacks)))) + ca_amt_adjustments",
+        "note": "Line 1 (standard deduction), or lines 2, 3 and 5; plus lines 4 and 6-13 as stated. A stated itemized total asks for its add-backs only when line 17 is over the exemption amount."
+      },
+      {
+        "name": "ca_p_line21",
+        "line": "Schedule P (540) Part I line 21",
+        "expr": "(ca_line19 if ca_line19 > 0 else ca_line17 - ca_line18) + ca_p_line14 + ((ca_part2_line29 - ca_part2_line28) if ca_itemizing and schedule_a_from_lines else 0)",
+        "note": "Line 15 plus line 14 plus line 18 (the line 29 worksheet reduction, as a negative amount added back)."
+      },
+      {
+        "name": "ca_p_amti",
+        "line": "Schedule P (540) line 21 (married/RDP filing separately worksheet)",
+        "expr": "ca_p_line21 + (min(round_cents((ca_p_line21 - ca_amt['mfs_max']) * ca_amt['phaseout_rate']), ca_amt['exemption']['mfs']) if filing_status == 'mfs' and ca_p_line21 > ca_amt['mfs_max'] else 0)"
+      },
+      {
+        "name": "ca_p_line22",
+        "line": "Schedule P (540) line 22",
+        "expr": "(min(max(0, ca_amt['exemption'][('joint' if ca_joint else ('mfs' if filing_status == 'mfs' else 'single'))] - round_cents(max(0, ca_p_amti - ca_amt['phaseout'][('joint' if ca_joint else ('mfs' if filing_status == 'mfs' else 'single'))]) * ca_amt['phaseout_rate'])), earned_income + ca_amt['child_minimum']) if can_be_claimed_as_dependent and ca_p_amti > earned_income + ca_amt['child_minimum'] and ca_amt_certain_child else max(0, ca_amt['exemption'][('joint' if ca_joint else ('mfs' if filing_status == 'mfs' else 'single'))] - round_cents(max(0, ca_p_amti - ca_amt['phaseout'][('joint' if ca_joint else ('mfs' if filing_status == 'mfs' else 'single'))]) * ca_amt['phaseout_rate'])))",
+        "note": "Exemption Worksheet lines 1-10: 25% of AMTI over the phase-out amount comes off; certain children under 24 are limited to earned income plus the minimum. Asked only of a dependent whose AMTI is over that limit."
+      },
+      {
+        "name": "ca_p_line24",
+        "line": "Schedule P (540) line 24",
+        "expr": "round_cents(max(0, ca_p_amti - ca_p_line22) * ca_amt['rate'])"
+      },
+      {
+        "name": "ca_line61",
+        "line": "Form 540 line 61 (Schedule P (540) line 26)",
+        "expr": "max(0, ca_p_line24 - ca_line31)"
+      },
+      {
+        "name": "ca_line40",
+        "line": "Form 540 line 40 (Schedule P (540) Part III line 5, column b)",
+        "expr": "ca_3506_line12 if ca_p_line24 <= 0 else (unsupported('the Schedule P (540) Part III credit limitation for the stated special credits is not figured: the credits are more than line 35 less the tentative minimum tax (TODO 14.2)') if ca_nonrefundable_credits > 0 and ca_3506_line12 + ca_nonrefundable_credits > max(0, ca_line35 - ca_p_line24) else min(ca_3506_line12, max(0, ca_line35 - ca_p_line24)))",
+        "note": "With a tentative minimum tax, Section A1: the credit offsets only the excess of line 35 over it. With none, credits are not limited (Form 540 booklet, Box C)."
       },
       {
         "name": "ca_line46",
@@ -6500,7 +6640,7 @@
       {
         "name": "ca_line64",
         "line": "Form 540 line 64",
-        "expr": "ca_line48 + ca_amt + ca_line62 + ca_other_taxes"
+        "expr": "ca_line48 + ca_line61 + ca_line62 + ca_other_taxes"
       },
       {
         "name": "ca_3514_line19",
@@ -6603,6 +6743,9 @@
       "ca_line32",
       "ca_line35",
       "ca_line48",
+      "ca_p_line22",
+      "ca_p_line24",
+      "ca_line61",
       "ca_line62",
       "ca_line64",
       "ca_line40",

@@ -6,8 +6,7 @@ import pytest
 from irontax.bench import ca_tax_table_benchmark
 from irontax.pipeline import resolve
 
-BASE = {"filing_status": "mfj", "ca_resident": True, "ca_other_subtractions": 0, "ca_line16_additions": 0,
-        "ca_amt": 0}
+BASE = {"filing_status": "mfj", "ca_resident": True, "ca_other_subtractions": 0, "ca_line16_additions": 0}
 
 
 def _run(year, **facts):
@@ -59,16 +58,17 @@ def test_married_filing_separately_follows_the_spouse_choice():
 
 
 def test_behavioral_health_services_tax_and_total():
-    _, v, _ = _run(2025, wages=1600000, ca_amt=250, ca_other_taxes=40)
+    _, v, _ = _run(2025, wages=1600000, ca_other_taxes=40)
     assert v["ca_line62"] == Decimal("5885.88")      # (1,588,588 - 1,000,000) x 1%
     assert v["ca_line32"] == 0
-    assert v["ca_line64"] == v["ca_line48"] + 250 + Decimal("5885.88") + 40
+    assert v["ca_line61"] == 0                       # tentative minimum tax 112,000 is under the regular tax
+    assert v["ca_line64"] == v["ca_line48"] + Decimal("5885.88") + 40
 
 
-def test_schedule_ca_amounts_and_schedule_p_must_be_stated():
+def test_schedule_ca_amounts_must_be_stated():
     wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 50000, "ca_resident": True}})
     missing = set(wp.calculation["missing_facts"])
-    assert {"ca_other_subtractions", "ca_line16_additions", "ca_amt"} <= missing
+    assert {"ca_other_subtractions", "ca_line16_additions"} <= missing
 
 
 @pytest.mark.parametrize("facts, words", [
@@ -191,7 +191,8 @@ def test_form_ftb_3803_small_amount_is_taxed_at_one_percent():
 
 CHILD = {"filing_status": "single", "taxable_interest": 20000, "can_be_claimed_as_dependent": True,
          "files_form_8615": True, "child_unearned_income_8615": 20000, "parent_filing_status_8615": "mfj",
-         "parent_taxable_income_8615": 200000, "parent_qualified_dividends_8615": 0, "parent_net_capital_gain_8615": 0}
+         "parent_taxable_income_8615": 200000, "parent_qualified_dividends_8615": 0, "parent_net_capital_gain_8615": 0,
+         "ca_amt_certain_child": True}
 
 
 def test_form_ftb_3800_taxes_net_unearned_income_at_the_parent_rate():
@@ -301,3 +302,57 @@ def test_schedule_ca_line_29_worksheet():
 def test_schedule_ca_refuses_gifts_over_half_of_agi():
     _, v, _ = _run(2025, **{**ITEMIZER, "gifts_by_cash_or_check": 80000})
     assert "ca_line18" not in v
+
+
+def test_schedule_ca_part_i_named_differences():
+    _, plain, _ = _run(2025, wages=60000, taxable_interest=2000, tax_exempt_interest=1000, other_adjustments=3000,
+                       ca_non_california_exempt_interest=0, ca_nonconforming_adjustments=0)
+    _, v, _ = _run(2025, wages=60000, taxable_interest=2000, tax_exempt_interest=1000, other_adjustments=3000,
+                   ca_us_obligation_interest=1500, ca_non_california_exempt_interest=400, ca_nonconforming_adjustments=3000,
+                   ca_employer_hsa_contributions=1000)
+    assert v["ca_line13"] == plain["ca_line13"] == 59000
+    assert v["ca_line14"] == 1500 - 3000 and v["ca_line16"] == 400 + 1000
+    assert v["ca_line17"] == 59000 + 1500 + 1400
+
+
+def test_schedule_ca_part_i_asks_only_when_the_federal_amounts_exist():
+    wp, v, _ = _run(2025, wages=60000, tax_exempt_interest=1000)
+    assert "ca_non_california_exempt_interest" in wp.calculation["missing_facts"]
+    wp, v, _ = _run(2025, wages=60000)
+    assert "ca_non_california_exempt_interest" not in wp.calculation["missing_facts"] and v["ca_line17"] == 60000
+
+
+AMT = {"filing_status": "single", "wages": 250000, "salt_real_estate_taxes": 30000, "salt_personal_property_taxes": 2000,
+       "mortgage_interest_form_1098": 40000, "ca_other_miscellaneous_expenses": 60000}
+
+
+def test_schedule_p_alternative_minimum_tax():
+    _, v, _ = _run(2025, **AMT)
+    assert v["ca_line19"] == 123000                     # itemized 32,000 + 40,000 + (60,000 - 5,000)
+    assert v["ca_line31"] == Decimal("7877.64")         # 3,201.97 + 9.3% of 50,276
+    assert v["ca_p_line24"] == Decimal("8207.57")       # (123,000 + 32,000 + 55,000 - 92,749) x 7%
+    assert v["ca_line61"] == Decimal("329.93")
+    assert v["ca_line64"] == v["ca_line48"] + Decimal("329.93")
+
+
+def test_schedule_p_exemption_phases_out():
+    _, v, _ = _run(2025, filing_status="single", wages=400000)
+    # AMTI 400,000 (394,294 + 5,706); exemption 92,749 - 25% of (400,000 - 347,808) = 79,701
+    assert v["ca_p_line22"] == 79701
+    assert v["ca_p_line24"] == Decimal("22420.93")
+    assert v["ca_line61"] == 0
+
+
+def test_child_care_credit_is_limited_to_tax_over_the_tentative_minimum_tax():
+    _, v, _ = _run(2025, **{**CARE, "wages": 90000, "ca_amt_adjustments": 150000})     # e.g. an ISO exercise
+    # AMTI 78,588 + 11,412 + 150,000 = 240,000; TMT (240,000 - 123,667) x 7% = 8,143.31, over line 35 (1,091)
+    assert v["ca_p_line24"] == Decimal("8143.31")
+    assert v["ca_line40"] == 0
+    assert v["ca_line61"] == Decimal("8143.31") - 1872
+
+
+def test_stated_itemized_total_asks_for_amt_addbacks_only_above_the_exemption():
+    wp, _, _ = _run(2025, filing_status="single", wages=60000, ca_itemized_deductions=9000)
+    assert "ca_amt_itemized_addbacks" not in wp.calculation["missing_facts"]
+    wp, _, _ = _run(2025, filing_status="single", wages=160000, ca_itemized_deductions=30000)
+    assert "ca_amt_itemized_addbacks" in wp.calculation["missing_facts"]

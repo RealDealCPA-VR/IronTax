@@ -693,6 +693,18 @@
           "rules": [
             "ca.ind.form_540"
           ]
+        },
+        {
+          "form": "Schedule CA (540) Part I lines 1h, 2, 11 and 13 (U.S. obligation interest, other states' municipal interest, HSA and educator expenses)",
+          "rules": [
+            "ca.ind.form_540"
+          ]
+        },
+        {
+          "form": "Schedule P (540) Parts I and II (California AMT, Form 540 line 61) and the Part III limit on the child and dependent care credit",
+          "rules": [
+            "ca.ind.form_540"
+          ]
         }
       ],
       "guarded": [

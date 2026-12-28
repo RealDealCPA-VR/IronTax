@@ -10,7 +10,6 @@
         "ca_resident": true,
         "ca_other_subtractions": 0,
         "ca_line16_additions": 0,
-        "ca_amt": 0,
         "wages": 136412
       },
       "expect": {
@@ -38,7 +37,6 @@
         "ca_resident": true,
         "ca_other_subtractions": 0,
         "ca_line16_additions": 0,
-        "ca_amt": 0,
         "wages": 136080
       },
       "expect": {
@@ -66,7 +64,6 @@
         "ca_resident": true,
         "ca_other_subtractions": 1200,
         "ca_line16_additions": 500,
-        "ca_amt": 0,
         "wages": 262204,
         "ca_dependents": 1,
         "other_dependents": 1,
@@ -98,7 +95,6 @@
         "ca_resident": true,
         "ca_other_subtractions": 0,
         "ca_line16_additions": 0,
-        "ca_amt": 500,
         "wages": 1250000,
         "ca_dependents": 2,
         "qualifying_children_under_17": 2
@@ -110,12 +106,12 @@
           "ca_line31": 126359.61,
           "ca_line32": 0,
           "ca_line62": 2389.2,
-          "ca_line64": 129248.81
+          "ca_line64": 128748.81
         }
       },
       "evidence": {
         "kind": "worked",
-        "derivation": "2024 Form 540 booklet (FTB): line 7 1 x $149, line 10 2 x $461, line 11 1,071. Line 18 head of household standard deduction $11,080; line 19 1,250,000 - 11,080 = 1,238,920. Line 31, Schedule Z over 980,987: 1,238,920 - 980,987 = 257,933 x 12.30% = 31,725.759, rounded 31,725.76, plus 94,633.85 = 126,359.61. AGI Limitation Worksheet: c 1,250,000 - 367,291 = 882,709; d 882,709 / 2,500 = 353.08, rounded up 354; e 2,124, more than each credit, so i and m are 0 and line 32 is 0. Line 62 Mental Health Services Tax: 1,238,920 - 1,000,000 = 238,920 x 1% = 2,389.20. Line 64 126,359.61 + 500 (Schedule P, stated) + 2,389.20 = 129,248.81."
+        "derivation": "2024 Form 540 booklet (FTB): line 7 1 x $149, line 10 2 x $461, line 11 1,071. Line 18 head of household standard deduction $11,080; line 19 1,250,000 - 11,080 = 1,238,920. Line 31, Schedule Z over 980,987: 1,238,920 - 980,987 = 257,933 x 12.30% = 31,725.759, rounded 31,725.76, plus 94,633.85 = 126,359.61. AGI Limitation Worksheet: c 1,250,000 - 367,291 = 882,709; d 882,709 / 2,500 = 353.08, rounded up 354; e 2,124, more than each credit, so i and m are 0 and line 32 is 0. Line 62 Mental Health Services Tax: 1,238,920 - 1,000,000 = 238,920 x 1% = 2,389.20. Schedule P (540) (2024): AMTI 1,238,920 + 11,080 (standard deduction) = 1,250,000, at or over $697,870, so the exemption is 0; tentative minimum tax 7% x 1,250,000 = 87,500, less than line 31, so line 61 is 0. Line 64 126,359.61 + 0 + 2,389.20 = 128,748.81."
       }
     },
     {
@@ -128,7 +124,6 @@
         "ca_resident": true,
         "ca_other_subtractions": 0,
         "ca_line16_additions": 0,
-        "ca_amt": 0,
         "ca_renter_qualifies": true,
         "ca_withholding": 1200,
         "ca_use_tax": 30,
@@ -163,7 +158,6 @@
         "ca_resident": true,
         "ca_other_subtractions": 0,
         "ca_line16_additions": 0,
-        "ca_amt": 0,
         "ca_withholding": 1000,
         "ca_isr_penalty": 800,
         "ca_estimated_tax_penalty": 12
@@ -197,8 +191,7 @@
         "social_security_benefits": 24000,
         "ca_resident": true,
         "ca_other_subtractions": 0,
-        "ca_line16_additions": 0,
-        "ca_amt": 0
+        "ca_line16_additions": 0
       },
       "expect": {
         "values": {
@@ -228,7 +221,6 @@
         "ca_resident": true,
         "ca_other_subtractions": 0,
         "ca_line16_additions": 0,
-        "ca_amt": 0,
         "ca_eitc_qualifies": false
       },
       "expect": {
@@ -259,8 +251,7 @@
         "child_qualified_dividends_8814": 0,
         "ca_resident": true,
         "ca_other_subtractions": 0,
-        "ca_line16_additions": 0,
-        "ca_amt": 0
+        "ca_line16_additions": 0
       },
       "expect": {
         "values": {
@@ -297,7 +288,7 @@
         "ca_resident": true,
         "ca_other_subtractions": 0,
         "ca_line16_additions": 0,
-        "ca_amt": 0
+        "ca_amt_certain_child": true
       },
       "expect": {
         "values": {
@@ -311,7 +302,7 @@
       },
       "evidence": {
         "kind": "worked",
-        "derivation": "Form 540 (2025): line 17 20,000 (interest only); line 18 from the Standard Deduction Worksheet for Dependents, the larger of $450 (no earned income) and $1,350; line 19 18,650. Form FTB 3800 (2025): line 1 20,000 (AGI less no earned income); line 2 $2,700; line 3 17,300; line 4 18,650; line 5 17,300; line 6 200,000 (parent's taxable income); line 8 217,300; line 9 Schedule Y: 6,403.94 + 9.30% of (217,300 - 145,448) = 13,086.18; line 10 6,403.94 + 9.30% of (200,000 - 145,448) = 11,477.28; line 11 and 13 1,608.90; line 14 1,350, taxed at 13 (Tax Table row 1,251-1,350, column 1); line 16 1,621.90; line 17 261 (row 18,551-18,650, column 1); line 18 1,621.90 on Form 540 line 31. Line 32 is 0 (no personal credit for a dependent), so line 64 is 1,621.90."
+        "derivation": "Form 540 (2025): line 17 20,000 (interest only); line 18 from the Standard Deduction Worksheet for Dependents, the larger of $450 (no earned income) and $1,350; line 19 18,650. Form FTB 3800 (2025): line 1 20,000 (AGI less no earned income); line 2 $2,700; line 3 17,300; line 4 18,650; line 5 17,300; line 6 200,000 (parent's taxable income); line 8 217,300; line 9 Schedule Y: 6,403.94 + 9.30% of (217,300 - 145,448) = 13,086.18; line 10 6,403.94 + 9.30% of (200,000 - 145,448) = 11,477.28; line 11 and 13 1,608.90; line 14 1,350, taxed at 13 (Tax Table row 1,251-1,350, column 1); line 16 1,621.90; line 17 261 (row 18,551-18,650, column 1); line 18 1,621.90 on Form 540 line 31. Line 32 is 0 (no personal credit for a dependent), so line 64 is 1,621.90. Schedule P (540): AMTI 18,650 + 1,350 = 20,000; the child is under 18, so the exemption is limited to earned income (0) plus $9,750; 7% of 10,250 is 717.50, less than line 31, so there is no AMT."
       }
     },
     {
@@ -328,8 +319,7 @@
         "other_dependents": 1,
         "ca_resident": true,
         "ca_other_subtractions": 0,
-        "ca_line16_additions": 0,
-        "ca_amt": 0
+        "ca_line16_additions": 0
       },
       "expect": {
         "values": {
@@ -357,7 +347,6 @@
         "ca_resident": true,
         "ca_other_subtractions": 0,
         "ca_line16_additions": 0,
-        "ca_amt": 0,
         "filing_status": "hoh",
         "ca_dependents": 1,
         "ca_eitc_qualifies": true,
@@ -395,7 +384,6 @@
         "ca_resident": true,
         "ca_other_subtractions": 0,
         "ca_line16_additions": 0,
-        "ca_amt": 0,
         "filing_status": "hoh",
         "ca_dependents": 1,
         "ca_eitc_qualifies": true,
@@ -438,8 +426,7 @@
         "ca_tax_preparation_fees": 4500,
         "ca_resident": true,
         "ca_other_subtractions": 0,
-        "ca_line16_additions": 0,
-        "ca_amt": 0
+        "ca_line16_additions": 0
       },
       "expect": {
         "values": {
@@ -454,6 +441,72 @@
       "evidence": {
         "kind": "worked",
         "derivation": "A couple with wages of 150,000 itemize: state income tax 9,000, real estate tax 7,000, mortgage interest 12,000 (Form 1098), cash gifts 2,000, and 4,500 of tax preparation and investment fees. Schedule CA (540) Part II (2025): line 5a column B takes out the 9,000 state income tax, leaving taxes of 7,000 (no federal SALT limit at 16,000); line 10 12,000; line 14 2,000 (under 50% of federal AGI); line 18 21,000; lines 22-25: 4,500 - 2% of 150,000 (3,000) = 1,500; line 28 and 29 22,500 (federal AGI is under $504,411); line 30 22,500, larger than $11,412. Form 540: line 19 150,000 - 22,500 = 127,500; line 31, Schedule Y over 115,084: 3,974.82 + 8% of 12,416 (993.28) = 4,968.10; line 32 2 x $153 = 306; line 64 4,662.10."
+      }
+    },
+    {
+      "id": "ca-540-schedule-ca-part-i-hsa-and-bond-interest-single-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "ca_resident": true,
+        "ca_other_subtractions": 0,
+        "ca_line16_additions": 0,
+        "filing_status": "single",
+        "wages": 60000,
+        "taxable_interest": 2000,
+        "tax_exempt_interest": 1000,
+        "other_adjustments": 3000,
+        "ca_us_obligation_interest": 1500,
+        "ca_non_california_exempt_interest": 400,
+        "ca_nonconforming_adjustments": 3000,
+        "ca_employer_hsa_contributions": 1000
+      },
+      "expect": {
+        "values": {
+          "agi": 59000,
+          "ca_line14": -1500,
+          "ca_line16": 1400,
+          "ca_line17": 61900,
+          "ca_line19": 56194,
+          "ca_line31": 1907,
+          "ca_line61": 0,
+          "ca_line64": 1754
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "A single filer: wages 60,000 (with 1,000 of employer HSA contributions, W-2 code W), taxable interest 2,000 of which 1,500 is from Treasury notes, tax-exempt interest 1,000 of which 400 is from Texas municipal bonds, and a 3,000 HSA deduction. Federal AGI 60,000 + 2,000 - 3,000 = 59,000. Schedule CA (540) (2025): line 2 column B 1,500 (U.S. obligations); line 13 column B 3,000 (HSA deduction, not allowed), which reduces the column B total to -1,500 (Form 540 line 14); line 1h column C 1,000 and line 2 column C 400 (line 16 1,400). Line 17 59,000 + 1,500 + 1,400 = 61,900; line 18 $5,706; line 19 56,194; line 31 1,907 (Tax Table row 56,151-56,250, column 1); line 32 153; line 64 1,754. Schedule P: AMTI 56,194 + 5,706 = 61,900, under the $92,749 exemption, so no AMT."
+      }
+    },
+    {
+      "id": "ca-540-schedule-p-amt-single-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "ca_resident": true,
+        "ca_other_subtractions": 0,
+        "ca_line16_additions": 0,
+        "filing_status": "single",
+        "wages": 250000,
+        "salt_real_estate_taxes": 30000,
+        "salt_personal_property_taxes": 2000,
+        "mortgage_interest_form_1098": 40000,
+        "ca_other_miscellaneous_expenses": 60000
+      },
+      "expect": {
+        "values": {
+          "ca_line18": 127000,
+          "ca_line19": 123000,
+          "ca_line31": 7877.64,
+          "ca_p_line22": 92749,
+          "ca_p_line24": 8207.57,
+          "ca_line61": 329.93,
+          "ca_line64": 8054.57
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "A single filer with wages of 250,000 itemizes: real estate tax 30,000, personal property tax 2,000, mortgage interest 40,000 and 60,000 of investment and other miscellaneous expenses. Schedule CA (540) Part II (2025): taxes 32,000; interest 40,000; line 25 60,000 - 2% of 250,000 (5,000) = 55,000; line 28 and 29 127,000 (AGI under $252,203). Form 540: line 19 250,000 - 127,000 = 123,000; line 31, Schedule X over 72,724: 3,201.97 + 9.30% of 50,276 (4,675.67) = 7,877.64; line 32 $153; line 48 7,724.64. Schedule P (540) (2025): line 3 32,000; line 5 55,000; line 15 123,000; AMTI 210,000; line 22 $92,749 (under $347,808); line 23 117,251; line 24 7% = 8,207.57; line 26 8,207.57 - 7,877.64 = 329.93 (Form 540 line 61). Line 64 7,724.64 + 329.93 = 8,054.57."
       }
     }
   ]

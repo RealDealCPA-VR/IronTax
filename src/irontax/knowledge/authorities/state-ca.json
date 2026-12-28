@@ -624,13 +624,13 @@
   {
     "id": "ftb-540-ca-instructions-2024",
     "citation": "FTB, 2024 Instructions for Schedule CA (540)",
-    "title": "Schedule CA (540) Part II: California differences in itemized deductions and the line 29 worksheet, tax year 2024",
+    "title": "Schedule CA (540): Part I lines 1h, 2, 11 and 13 and Part II differences from federal law, and the line 29 worksheet, tax year 2024",
     "type": "ftb_form_instructions",
     "jurisdiction": "US-CA",
     "effective_from": "2024-01-01",
     "effective_to": "2024-12-31",
     "source_id": "ftb-540-ca-instructions-2024",
-    "locator": "Specific Line Instructions, Part II, lines 5a, 5e, 6, 11, 19-22 and 29",
+    "locator": "Specific Line Instructions, Part I lines 1h, 2, 11 and 13; Part II lines 5a, 5e, 6, 11, 19-22 and 29",
     "url": "https://www.ftb.ca.gov/forms/2024/2024-540-ca-instructions.html",
     "excerpts": [
       "California does not allow a deduction for state and local income tax (including limited partnership tax and income or franchise tax paid by corporations) and State Disability Insurance (SDI) or state and local general sales tax. Enter that amount on line 5a, column B.",
@@ -639,7 +639,13 @@
       "California limits the amount of your deduction to 50% of your federal AGI.",
       "Under federal law, the deduction for miscellaneous itemized deductions subject to the 2% floor is suspended. California law does not conform.",
       "Is the amount on Form 540, line 13 more than the amount shown below for your filing status? Single or married/RDP filing separately $244,857 Head of Household $367,291 Married/RDP filing jointly or qualifying surviving spouse/RDP $489,719 NO Transfer the amount from line 28 to line 29.",
-      "Itemized Deductions Worksheet Amount from Schedule CA (540), Part II, line 28. Add the amounts on federal Schedule A (Form 1040), line 4, line 9, and line 15 plus any gambling losses included on line 16, if applicable. Subtract line 2 from line 1. If the result is zero, STOP. Enter the amount from line 1 on Schedule CA (540), Part II, line 29. Multiply line 3 by 80% (.80). Amount from Form 540, line 13. Enter the amount from line 29 instructions for your filing status. Subtract line 6 from line 5. If the result is zero or less, STOP. Enter the amount from line 1 on Schedule CA (540), Part II, line 29. Multiply line 7 by 6% (.06). Compare line 4 and line 8. Enter the smaller amount here. Total itemized deductions. Subtract line 9 from line 1."
+      "Itemized Deductions Worksheet Amount from Schedule CA (540), Part II, line 28. Add the amounts on federal Schedule A (Form 1040), line 4, line 9, and line 15 plus any gambling losses included on line 16, if applicable. Subtract line 2 from line 1. If the result is zero, STOP. Enter the amount from line 1 on Schedule CA (540), Part II, line 29. Multiply line 3 by 80% (.80). Amount from Form 540, line 13. Enter the amount from line 29 instructions for your filing status. Subtract line 6 from line 5. If the result is zero or less, STOP. Enter the amount from line 1 on Schedule CA (540), Part II, line 29. Multiply line 7 by 6% (.06). Compare line 4 and line 8. Enter the smaller amount here. Total itemized deductions. Subtract line 9 from line 1.",
+      "Enter in column B the interest you received from: U.S. savings bonds (except for interest from series EE U.S. savings bonds issued after 1989 that qualified for the Education Savings Bond Program exclusion). U.S. Treasury bills, notes, and bonds. Any other bonds or obligations of the United States and its territories.",
+      "Enter in column C the interest you identified as tax-exempt interest on your federal Form 1040 or 1040-SR, line 2a, and which you received from: The federally exempt interest dividends from other states, or their municipal obligations and/or from mutual funds that do not meet the 50% rule as previously discussed. Non-California state bonds. Non-California municipal bonds issued by a county, city, town, or other local government unit.",
+      "Interest or other earnings earned from an HSA are not treated as tax deferred. Interest or earnings in an HSA are taxable in the year earned.",
+      "Employer health savings account (HSA) contribution – Enter the amount of any employer HSA contribution from federal Form W-2, Wage and Tax Statement, box 12, code W on line 1h, column C.",
+      "Educator Expenses – California law does not conform to federal law regarding educator expenses. Enter the amount from line 11, column A on line 11, column B.",
+      "Health Savings Account Deduction – Federal law allows a deduction for contributions to an HSA account. California law does not conform. Enter the amount from line 13, column A, on line 13, column B."
     ],
     "verification": "verified"
   },
@@ -666,13 +672,13 @@
   {
     "id": "ftb-540-ca-instructions-2025",
     "citation": "FTB, 2025 Instructions for Schedule CA (540)",
-    "title": "Schedule CA (540) Part II: California differences in itemized deductions and the line 29 worksheet, tax year 2025",
+    "title": "Schedule CA (540): Part I lines 1h, 2, 11 and 13 and Part II differences from federal law, and the line 29 worksheet, tax year 2025",
     "type": "ftb_form_instructions",
     "jurisdiction": "US-CA",
     "effective_from": "2025-01-01",
     "effective_to": "2025-12-31",
     "source_id": "ftb-540-ca-instructions-2025",
-    "locator": "Specific Line Instructions, Part II, lines 5a, 5e, 6, 11, 19-22 and 29",
+    "locator": "Specific Line Instructions, Part I lines 1h, 2, 11 and 13; Part II lines 5a, 5e, 6, 11, 19-22 and 29",
     "url": "https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html",
     "excerpts": [
       "California does not allow a deduction for state and local income tax (including limited partnership tax and income or franchise tax paid by corporations) and State Disability Insurance (SDI) or state and local general sales tax. Enter that amount on line 5a, column B.",
@@ -681,7 +687,13 @@
       "California limits the amount of your deduction to 50% of your federal AGI.",
       "Under federal law, the deduction for miscellaneous itemized deductions subject to the 2% floor is suspended. California law does not conform.",
       "Is the amount on Form 540, line 13 more than the amount shown below for your filing status? Single or married/RDP filing separately $252,203 Head of Household $378,310 Married/RDP filing jointly or qualifying surviving spouse/RDP $504,411 NO Transfer the amount from line 28 to line 29.",
-      "Itemized Deductions Worksheet Amount from Schedule CA (540), Part II, line 28. Add the amounts on federal Schedule A (Form 1040), line 4, line 9, and line 15 plus any gambling losses included on line 16, if applicable. Subtract line 2 from line 1. If the result is zero, STOP. Enter the amount from line 1 on Schedule CA (540), Part II, line 29. Multiply line 3 by 80% (.80). Amount from Form 540, line 13. Enter the amount from line 29 instructions for your filing status. Subtract line 6 from line 5. If the result is zero or less, STOP. Enter the amount from line 1 on Schedule CA (540), Part II, line 29. Multiply line 7 by 6% (.06). Compare line 4 and line 8. Enter the smaller amount here. Total itemized deductions. Subtract line 9 from line 1."
+      "Itemized Deductions Worksheet Amount from Schedule CA (540), Part II, line 28. Add the amounts on federal Schedule A (Form 1040), line 4, line 9, and line 15 plus any gambling losses included on line 16, if applicable. Subtract line 2 from line 1. If the result is zero, STOP. Enter the amount from line 1 on Schedule CA (540), Part II, line 29. Multiply line 3 by 80% (.80). Amount from Form 540, line 13. Enter the amount from line 29 instructions for your filing status. Subtract line 6 from line 5. If the result is zero or less, STOP. Enter the amount from line 1 on Schedule CA (540), Part II, line 29. Multiply line 7 by 6% (.06). Compare line 4 and line 8. Enter the smaller amount here. Total itemized deductions. Subtract line 9 from line 1.",
+      "Enter in column B the interest you received from: U.S. savings bonds (except for interest from series EE U.S. savings bonds issued after 1989 that qualified for the Education Savings Bond Program exclusion). U.S. Treasury bills, notes, and bonds. Any other bonds or obligations of the United States and its territories.",
+      "Enter in column C the interest you identified as tax-exempt interest on your federal Form 1040 or 1040-SR, line 2a, and which you received from: The federally exempt interest dividends from other states, or their municipal obligations and/or from mutual funds that do not meet the 50% rule as previously discussed. Non-California state bonds. Non-California municipal bonds issued by a county, city, town, or other local government unit.",
+      "Interest or other earnings earned from an HSA are not treated as tax deferred. Interest or earnings in an HSA are taxable in the year earned.",
+      "Employer health savings account (HSA) contribution – Enter the amount of any employer HSA contribution from federal Form W-2, Wage and Tax Statement, box 12, code W on line 1h, column C.",
+      "Educator Expenses – California law does not conform to federal law regarding educator expenses. Enter the amount from line 11, column A on line 11, column B.",
+      "Health Savings Account Deduction – Federal law allows a deduction for contributions to an HSA account. California law does not conform. Enter the amount from line 13, column A, on line 13, column B."
     ],
     "verification": "verified"
   },
@@ -702,6 +714,96 @@
       "Subtract line 24 from line 22. If line 24 is more than line 22, enter 0.",
       "Total Itemized Deductions. Add line 18 and line 25",
       "Combine line 26 and line 27"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540-p-instructions-2024",
+    "citation": "FTB, 2024 Instructions for Schedule P (540)",
+    "title": "Schedule P (540) lines 3, 5, 15, 18, 21 and 22 (exemption worksheets), tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-540-p-instructions-2024",
+    "locator": "Specific Line Instructions, Parts I and II",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-540-p-instructions.html",
+    "excerpts": [
+      "Exemption Worksheet If line 21 (AMTI) is equal to or more than $697,870 if single or head of household; $930,498 if married/RDP filing jointly or qualifying surviving spouse/RDP; $465,231 if married/RDP filing separately, your exemption amount is zero. Do not complete this worksheet; instead, enter -0- on line 22. Enter $90,048 if single or head of household; $120,065 if married/RDP filing jointly or qualifying surviving spouse/RDP; $60,029 if married/RDP filing separately Enter your AMTI from Schedule P (540), Part I, line 21 Enter $337,678 if single or head of household; $450,238 if married/RDP filing jointly or qualifying surviving spouse/RDP; $225,115 if married/RDP filing separately Subtract line 3 from line 2. If zero or less, enter -0- Multiply line 4 by 25% (.25) Subtract line 5 from line 1. If zero or less, enter -0-.",
+      "Minimum exemption amount for certain children under age 24 $9,450. Enter your earned income*, if any. Add line 7 and line 8. Enter the smaller of line 6 or line 9",
+      "Married/RDP taxpayers filing separate returns complete the following worksheet if line 21 is more than $465,231. Enter the amount from Schedule P (540), Part I, line 21. Maximum exemption amount $465,231. Subtract line 2 from line 1. Multiply line 3 by 25% (.25). Enter the smaller of line 4 or $60,029. Add line 1 and line 5.",
+      "Line 3 – Personal property taxes and real property taxes Enter on this line any of the following from Schedule CA (540), Part II, lines 5b and 5c, column A and line 6 (column A minus column B).",
+      "Line 5 – Miscellaneous itemized deductions Enter on this line the amount from Schedule CA (540), Part II, line 25.",
+      "Line 15 – Taxable income Enter on this line the amount from Form 540, line 19. If Form 540, line 19 is zero, subtract Form 540, line 18 from Form 540, line 17 and enter the result as a negative amount.",
+      "If you itemized deductions for California purposes and your federal AGI is more than the amount shown on line 18, your California itemized deductions were limited for regular tax. For AMT, this limitation does not apply. Enter the amount from line 9 of the Itemized Deductions Worksheet in the instructions for Schedule CA (540), Part II, line 29.",
+      "You were under age 18 at the end of 2024."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540-p-2024",
+    "citation": "FTB, 2024 Schedule P (540), Alternative Minimum Tax and Credit Limitations - Residents",
+    "title": "Schedule P (540) Parts I-III, tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-540-p-2024",
+    "locator": "Schedule P (540), lines 1-2, 24-26 and Part III lines 3 and 5",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-540-p.pdf",
+    "excerpts": [
+      "If you did not itemize deductions, enter your standard",
+      "Enter the smaller of federal Schedule A (Form 1040), line 4, or 2½% (.025)",
+      "Tentative Minimum Tax. Multiply line 23 by 7.0% (.07)",
+      "Regular tax before credits from Form 540, line 31",
+      "Alternative Minimum Tax. Subtract line 25 from line 24. If zero or less, enter -0- here and on Form 540, line 61.",
+      "If zero or less enter -0- and see instructions. This is your excess tax which may be offset by credits.",
+      "Section A – Credits that reduce excess tax"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540-p-instructions-2025",
+    "citation": "FTB, 2025 Instructions for Schedule P (540)",
+    "title": "Schedule P (540) lines 3, 5, 15, 18, 21 and 22 (exemption worksheets), tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-540-p-instructions-2025",
+    "locator": "Specific Line Instructions, Parts I and II",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-540-p-instructions.html",
+    "excerpts": [
+      "Exemption Worksheet If line 21 (AMTI) is equal to or more than $718,804 if single or head of household; $958,413 if married/RDP filing jointly or qualifying surviving spouse/RDP; $479,188 if married/RDP filing separately, your exemption amount is zero. Do not complete this worksheet; instead, enter -0- on line 22. Enter $92,749 if single or head of household; $123,667 if married/RDP filing jointly or qualifying surviving spouse/RDP; $61,830 if married/RDP filing separately Enter your AMTI from Schedule P (540), Part I, line 21 Enter $347,808 if single or head of household; $463,745 if married/RDP filing jointly or qualifying surviving spouse/RDP; $231,868 if married/RDP filing separately Subtract line 3 from line 2. If zero or less, enter -0- Multiply line 4 by 25% (.25) Subtract line 5 from line 1. If zero or less, enter -0-.",
+      "Minimum exemption amount for certain children under age 24 $9,750. Enter your earned income*, if any. Add line 7 and line 8. Enter the smaller of line 6 or line 9",
+      "Married/RDP taxpayers filing separate returns complete the following worksheet if line 21 is more than $479,188. Enter the amount from Schedule P (540), Part I, line 21. Maximum exemption amount $479,188. Subtract line 2 from line 1. Multiply line 3 by 25% (.25). Enter the smaller of line 4 or $61,830. Add line 1 and line 5.",
+      "Line 3 – Personal property taxes and real property taxes Enter on this line any of the following from Schedule CA (540), Part II, lines 5b and 5c, column A and line 6 (column A minus column B).",
+      "Line 5 – Miscellaneous itemized deductions Enter on this line the amount from Schedule CA (540), Part II, line 25.",
+      "Line 15 – Taxable income Enter on this line the amount from Form 540, line 19. If Form 540, line 19 is zero, subtract Form 540, line 18 from Form 540, line 17 and enter the result as a negative amount.",
+      "If you itemized deductions for California purposes and your federal AGI is more than the amount shown on line 18, your California itemized deductions were limited for regular tax. For AMT, this limitation does not apply. Enter the amount from line 9 of the Itemized Deductions Worksheet in the instructions for Schedule CA (540), Part II, line 29.",
+      "You were under age 18 at the end of 2025."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540-p-2025",
+    "citation": "FTB, 2025 Schedule P (540), Alternative Minimum Tax and Credit Limitations - Residents",
+    "title": "Schedule P (540) Parts I-III, tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-540-p-2025",
+    "locator": "Schedule P (540), lines 1-2, 24-26 and Part III lines 3 and 5",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-540-p.pdf",
+    "excerpts": [
+      "If you did not itemize deductions, enter your standard",
+      "Enter the smaller of federal Schedule A (Form 1040), line 4, or 2½% (.025)",
+      "Tentative Minimum Tax. Multiply line 23 by 7.0% (.07)",
+      "Regular tax before credits from Form 540, line 31",
+      "Alternative Minimum Tax. Subtract line 25 from line 24. If zero or less, enter -0- here and on Form 540, line 61.",
+      "If zero or less enter -0- and see instructions. This is your excess tax which may be offset by credits.",
+      "Section A – Credits that reduce excess tax"
     ],
     "verification": "verified"
   }

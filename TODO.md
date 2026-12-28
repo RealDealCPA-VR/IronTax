@@ -887,6 +887,17 @@ Global acceptance rules (apply to every task):
   and the line 29 Itemized Deductions Worksheet applies 6% of AGI over the threshold, at most 80%. Other column B
   and C differences are two stated amounts. Gifts over 50% of federal AGI are refused. A stated Schedule A total
   still uses the stated California total.
+  Part 10 done 2026-12-27: ca.ind.form_540 1.9.0 figures Schedule CA (540) Part I line 2 (U.S. obligation interest
+  out, other states' municipal interest in, asked only when federal tax-exempt interest exists), line 1h (employer
+  HSA contributions), HSA earnings, and lines 11 and 13 (the educator expense and HSA deductions California does not
+  allow, asked only when the federal return has other adjustments).
+  Part 11 done 2026-12-27: ca.ind.form_540 2.0.0 figures Schedule P (540) Parts I and II and Form 540 line 61 (the
+  stated ca_amt is gone). AMTI adds back the standard deduction, or line 2 (the smaller of the medical deduction and
+  2.5% of federal AGI), line 3 (property and other taxes), line 5 (Part II line 25) and line 18 (the line 29
+  reduction), plus stated lines 4, 6-13, 16, 17 and 20. The exemption phases out at 25% (the married filing
+  separately worksheet included) and is limited for certain children under 24; the tentative minimum tax is 7%.
+  When there is a tentative minimum tax, the child and dependent care credit offsets only the excess of line 35 over
+  it (Part III Section A1); stated special credits that would need the rest of Part III are refused.
 - [ ] 14.3 Multistate apportionment / credits for taxes paid to other states
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
@@ -1075,6 +1086,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-27 (Schedule CA (540) Part I and Schedule P (540), 14.2 parts 10-11):** named Part I differences and the California AMT.
+  Gate: 1,522 tests pass; bench 441/441 (92 source-proven, 349 hand-worked); 170 rules, 829 authorities, 512 snapshots.
 - **2026-12-27 (Schedule CA (540) Part II, 14.2 part 9):** California itemized deductions from the federal Schedule A.
   Gate: 1,516 tests pass; bench 439/439 (92 source-proven, 347 hand-worked); 170 rules, 825 authorities, 508 snapshots.
 - **2026-12-27 (Form FTB 3514, 14.2 part 8):** CalEITC, the Young Child Tax Credit and the Foster Youth Tax Credit.

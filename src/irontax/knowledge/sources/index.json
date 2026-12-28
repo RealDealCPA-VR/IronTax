@@ -6184,5 +6184,53 @@
   "text_sha256": "b7888dd77c412f980d91da7f9d63fb16acd1df6f377988cdf7c50ae2eb7ec643",
   "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
   "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-540-p-2024",
+  "title": "2024 Schedule P (540), Alternative Minimum Tax and Credit Limitations - Residents",
+  "url": "https://www.ftb.ca.gov/forms/2024/2024-540-p.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "6ee39a5527888843e45b3b402267c4bb69208cc1d3e9c9a93784d77939e8f260",
+  "original_bytes": 159681,
+  "file": "ftb-540-p-2024.txt",
+  "text_sha256": "ccc255b5a3256927a3a74bd92a3790de322ca26c2509927bda5d80cfe71526ba",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-540-p-instructions-2024",
+  "title": "2024 Instructions for Schedule P (540)",
+  "url": "https://www.ftb.ca.gov/forms/2024/2024-540-p-instructions.html",
+  "retrieved": "2026-12-27",
+  "original_sha256": "60793d2a84e12af1167245c7aaa2224d87e64cb4e7afaf33e8b9f4cc00a50380",
+  "original_bytes": 90893,
+  "file": "ftb-540-p-instructions-2024.txt",
+  "text_sha256": "777a1572644e973abe541e92bb425291b8394316a57ec9f6c4bb3eabce932d23",
+  "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-540-p-2025",
+  "title": "2025 Schedule P (540), Alternative Minimum Tax and Credit Limitations - Residents",
+  "url": "https://www.ftb.ca.gov/forms/2025/2025-540-p.pdf",
+  "retrieved": "2026-12-27",
+  "original_sha256": "87b27d1611d4085da26b9f68e4957f9cbe08592c14eefc4b7ff35d12de0475ef",
+  "original_bytes": 155241,
+  "file": "ftb-540-p-2025.txt",
+  "text_sha256": "34180f1d4d181e8f7a8225c5d265e1d13496dc05376d2d3631013c765159f6c6",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Franchise Tax Board (California)"
+ },
+ {
+  "id": "ftb-540-p-instructions-2025",
+  "title": "2025 Instructions for Schedule P (540)",
+  "url": "https://www.ftb.ca.gov/forms/2025/2025-540-p-instructions.html",
+  "retrieved": "2026-12-27",
+  "original_sha256": "7402087c682c3bd0f6a8fcdc554f4888ae8b09708a8b307a31febb7913f9b40f",
+  "original_bytes": 104982,
+  "file": "ftb-540-p-instructions-2025.txt",
+  "text_sha256": "d58727a161ce1cb874b8edf07c76e738f0c60fba49bdc0697fc9d5d72ecdd9cf",
+  "extracted_with": "HTML text (html.parser: script and style dropped, block tags as line breaks)",
+  "publisher": "Franchise Tax Board (California)"
  }
 ]
