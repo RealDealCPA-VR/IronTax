@@ -477,7 +477,7 @@ def test_form_540nr_dependent_care_credit_needs_california_earned_income():
 @pytest.mark.parametrize("extra, words", [
     ({"ca_resident": True}, "not both"),
     ({"ca_nr_credits_limited_by_tmt": True}, "Schedule P (540NR)"),
-    ({"ca_5805_short_method": True}, "FTB 5805"),
+    ({"ca_5805_short_method": True, "ca_prior_year_tax": 3000, "ca_prior_year_ca_agi": 80000, "ca_5805_annualized": True}, "annualized"),
 ])
 def test_form_540nr_refusals(extra, words):
     _, _, abstained = _nr(2025, **extra)
@@ -513,3 +513,10 @@ def test_form_540nr_special_credits_are_prorated():
     _, v, _ = _nr(2024, ca_senior_hoh=True)
     line53 = min(round(v["ca_line19"] * Decimal("0.02")), 1806)
     assert v["ca_nr_line53"] == line53 and v["ca_nr_line55"] == round(line53 * v["ca_nr_line38"])
+
+
+def test_form_540nr_ftb_5805_short_method():
+    _, v, _ = _nr(2025, ca_5805_short_method=True, ca_prior_year_tax=3000, ca_prior_year_ca_agi=80000)
+    assert v["ca_nr_line123"] == Decimal("16.03") and v["ca_nr_line124"] == Decimal("536.84")
+    wp, v, _ = _nr(2025, ca_5805_short_method=True, ca_withholding=1700)            # line 4 320.81: under $500
+    assert v["ca_nr_line123"] == 0 and "ca_prior_year_tax" not in wp.calculation["missing_facts"]

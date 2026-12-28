@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540nr",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California nonresident or part-year resident income tax return (Form 540NR)",
@@ -20,13 +20,20 @@
       "ftb-540-2024",
       "ftb-540-2025",
       "ftb-540nr-special-credits-2024",
-      "ftb-540nr-special-credits-2025"
+      "ftb-540nr-special-credits-2025",
+      "ftb-5805-2024",
+      "ftb-5805-2025",
+      "ftb-5805-instructions-2024",
+      "ftb-5805-instructions-2025",
+      "ftb-5805-540nr-2024",
+      "ftb-5805-540nr-2025"
     ],
     "forms": [
       "Form 540NR (California Nonresident or Part-Year Resident Income Tax Return)",
-      "Schedule CA (540NR) Part IV (California taxable income)"
+      "Schedule CA (540NR) Part IV (California taxable income)",
+      "Form FTB 5805 (Underpayment of Estimated Tax), Part II short method"
     ],
-    "notes": "Lines 7-31 are the Form 540 computation on income from all sources (ca.ind.form_540: Schedule CA columns B and C, the deduction, line 19 and the line 31 tax). California AGI (Schedule CA (540NR) Part II line 27 column E) is stated. Part IV prorates the deduction by California AGI over AGI from all sources; line 36 is the tax rate on all income, rounded to four places as the FTB does, and lines 38-39 prorate the exemption credits (after the AGI Limitation Worksheet). Line 50 is the FTB 3506 credit (not prorated; a nonresident needs California-source earned income) and line 61 the renter's credit by full months of residence (6-11). Lines 51-55 figure the joint custody head of household or dependent parent credit (30% of line 31 less line 11, or line n, plus line 41) and the senior head of household credit (2% of line 19), each prorated by line 38 and capped. The other special credits (lines 58-60), Schedule P (540NR) AMT and the refundable credits are stated; Schedule P (540NR) Part III and form FTB 5805 are refused.",
+    "notes": "Lines 7-31 are the Form 540 computation on income from all sources (ca.ind.form_540: Schedule CA columns B and C, the deduction, line 19 and the line 31 tax). California AGI (Schedule CA (540NR) Part II line 27 column E) is stated. Part IV prorates the deduction by California AGI over AGI from all sources; line 36 is the tax rate on all income, rounded to four places as the FTB does, and lines 38-39 prorate the exemption credits (after the AGI Limitation Worksheet). Line 50 is the FTB 3506 credit (not prorated; a nonresident needs California-source earned income) and line 61 the renter's credit by full months of residence (6-11). Lines 51-55 figure the joint custody head of household or dependent parent credit (30% of line 31 less line 11, or line n, plus line 41) and the senior head of household credit (2% of line 19), each prorated by line 38 and capped. The other special credits (lines 58-60), Schedule P (540NR) AMT and the refundable credits are stated; Schedule P (540NR) Part III is refused. Line 123 is the stated penalty unless the form FTB 5805 short method is chosen (line 1 is lines 63, 71 and 72 plus section 453A interest; line 3 lines 81 and 83; the $1,000,000 test uses California AGI, line 32).",
     "inputs": {
       "ca_withholding": {
         "type": "money",
@@ -163,6 +170,54 @@
         "default": false,
         "assumption": "No credit for senior head of household",
         "description": "Credit for senior head of household (code 163): 65 or older at year end, a head of household in either of the two prior years for a qualifying individual who died during those years, and AGI not over the booklet's limit"
+      },
+      "ca_5805_annualized": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The annualized income installment method is not used",
+        "description": "Form FTB 5805 Part I question 2: the annualized income installment method (Part III) is used"
+      },
+      "ca_5805_uneven_withholding": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Withholding is treated as paid in equal installments",
+        "description": "Form FTB 5805 Part I question 3: the actual uneven withholding amounts and dates are used"
+      },
+      "ca_5805_payments_on_time": {
+        "type": "bool",
+        "description": "Every California estimated tax payment was made by its due date (the short method cannot be used when any was late)"
+      },
+      "ca_453a_interest": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No IRC section 453A interest in Form 540 line 63",
+        "description": "Section 453A interest included in Form 540 line 63 or Form 540NR line 73 (form FTB 5805 Part II line 1)"
+      },
+      "ca_extension_payment": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Form 540 line 72 holds only estimated tax payments",
+        "description": "The part of Form 540 line 72 or Form 540NR line 82 that is not an estimated tax payment (a payment made with the extension)"
+      },
+      "ca_prior_year_return_filed": {
+        "type": "bool",
+        "default": true,
+        "assumption": "A 12-month California return was filed for the prior year",
+        "description": "A California return covering all 12 months of the prior year was filed (if not, form FTB 5805 line 6 is 90% of this year's tax)"
+      },
+      "ca_prior_year_tax": {
+        "type": "money",
+        "description": "Form FTB 5805 Part II line 5: the prior year's tax (Form 540 lines 48, 61 and 62 plus section 453A interest)"
+      },
+      "ca_prior_year_ca_agi": {
+        "type": "money",
+        "description": "The California AGI shown on the prior year's return (110% of the prior year's tax applies above $150,000, or $75,000 if married/RDP filing separately this year)"
+      },
+      "ca_5805_days_paid_early": {
+        "type": "count",
+        "default": 0,
+        "assumption": "The underpayment was paid on or after April 15 of the following year",
+        "description": "Form FTB 5805 Part II line 12: the number of days before April 15 of the following year on which the line 10 underpayment was paid"
       }
     },
     "params": {
@@ -207,6 +262,54 @@
             "custody_cap": 610,
             "senior_rate": 0.02,
             "senior_cap": 1860
+          }
+        }
+      },
+      "ca_nr_5805": {
+        "authority": [
+          "ftb-5805-2024",
+          "ftb-5805-2025",
+          "ftb-5805-instructions-2024",
+          "ftb-5805-instructions-2025",
+          "ftb-5805-540nr-2024",
+          "ftb-5805-540nr-2025"
+        ],
+        "by_year": {
+          "2024": {
+            "threshold": {
+              "other": 500,
+              "mfs": 250
+            },
+            "current_rate": 0.9,
+            "prior_rate": 1.1,
+            "prior_agi": {
+              "other": 150000,
+              "mfs": 75000
+            },
+            "high_agi": {
+              "other": 1000000,
+              "mfs": 500000
+            },
+            "factor": 0.05576573,
+            "daily": 0.00022
+          },
+          "2025": {
+            "threshold": {
+              "other": 500,
+              "mfs": 250
+            },
+            "current_rate": 0.9,
+            "prior_rate": 1.1,
+            "prior_agi": {
+              "other": 150000,
+              "mfs": 75000
+            },
+            "high_agi": {
+              "other": 1000000,
+              "mfs": 500000
+            },
+            "factor": 0.05028767,
+            "daily": 0.00019
           }
         }
       }
@@ -338,9 +441,29 @@
         "expr": "max(0, ca_nr_line74 - ca_nr_line92)"
       },
       {
+        "name": "ca_nr_5805_line1",
+        "line": "Form FTB 5805 Part II line 1 (Form 540NR)",
+        "expr": "ca_nr_line63 + ca_nr_amt + ca_nr_line72 + ca_453a_interest"
+      },
+      {
+        "name": "ca_nr_5805_line4",
+        "line": "Form FTB 5805 Part II line 4 (Form 540NR)",
+        "expr": "ca_nr_5805_line1 - ca_withholding - ca_withholding_592b_593"
+      },
+      {
+        "name": "ca_nr_5805_line6",
+        "line": "Form FTB 5805 Part II line 6 (Form 540NR)",
+        "expr": "0 if not (ca_5805_short_method and ca_nr_5805_line4 >= ca_nr_5805['threshold'][('mfs' if filing_status == 'mfs' else 'other')]) else (round_cents(ca_nr_5805_line1 * ca_nr_5805['current_rate']) if ca_nr_line32 >= ca_nr_5805['high_agi'][('mfs' if filing_status == 'mfs' else 'other')] or not ca_prior_year_return_filed else min(round_cents(ca_nr_5805_line1 * ca_nr_5805['current_rate']), round_cents(ca_prior_year_tax * (ca_nr_5805['prior_rate'] if ca_prior_year_ca_agi > ca_nr_5805['prior_agi'][('mfs' if filing_status == 'mfs' else 'other')] else 1))))"
+      },
+      {
+        "name": "ca_nr_5805_line10",
+        "line": "Form FTB 5805 Part II line 10 (Form 540NR)",
+        "expr": "0 if not (ca_5805_short_method and ca_nr_5805_line4 >= ca_nr_5805['threshold'][('mfs' if filing_status == 'mfs' else 'other')]) else max(0, ca_nr_5805_line6 - ca_withholding - ca_withholding_592b_593 - (ca_estimated_payments - ca_extension_payment))"
+      },
+      {
         "name": "ca_nr_line123",
-        "line": "Form 540NR line 123",
-        "expr": "unsupported('form FTB 5805 is not figured for Form 540NR (TODO 14.3)') if ca_5805_short_method else ca_estimated_tax_penalty"
+        "line": "Form 540NR line 123 (form FTB 5805 Part II line 13)",
+        "expr": "ca_estimated_tax_penalty if not ca_5805_short_method else (unsupported('form FTB 5805 Part III (annualized income installment method) is not figured (TODO 14.4)') if ca_5805_annualized else (unsupported('form FTB 5805 with actual uneven withholding dates needs the regular method (Worksheet II), which is not figured (TODO 14.4)') if ca_5805_uneven_withholding else (0 if ca_nr_5805_line10 <= 0 else (unsupported('the form FTB 5805 short method cannot be used when an estimated payment was late; the regular method (Worksheet II) is not figured (TODO 14.4)') if ca_estimated_payments - ca_extension_payment > 0 and not ca_5805_payments_on_time else max(0, round_cents(ca_nr_5805_line10 * ca_nr_5805['factor']) - round_cents(ca_nr_5805_line10 * ca_5805_days_paid_early * ca_nr_5805['daily']))))))"
       },
       {
         "name": "ca_nr_line121",
@@ -380,6 +503,7 @@
       "ca_nr_line101",
       "ca_nr_line104",
       "ca_nr_line121",
+      "ca_nr_line123",
       "ca_nr_line124",
       "ca_nr_line125"
     ]

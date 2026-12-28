@@ -671,6 +671,37 @@
         "kind": "worked",
         "derivation": "The nonresident of ca-540nr-nonresident-single-2025 (wages 100,000, 40,000 from California, 1,500 withheld) also qualifies for the credit for joint custody head of household (code 170). Form 540NR (2025): line 31 5,209; line 11 $153; line 38 .4000; line 42 2,020.81. Line 51 worksheet: line 1 5,209 - 153 = 5,056; line 2 (line 41) 0; line 3 5,056; 30% = 1,516.80, more than $610, so line 51 is 610. Lines 54-55 worksheet: line 54 .4000; 610 x .4000 = 244, less than $610, so line 55 is 244. Line 62 244; line 63 2,020.81 - 244 = 1,776.81; line 74 1,776.81; line 92 1,500; line 104 276.81."
       }
+    },
+    {
+      "id": "ca-540nr-ftb-5805-short-method-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "ca_part_year_or_nonresident": true,
+        "ca_other_subtractions": 0,
+        "ca_line16_additions": 0,
+        "wages": 100000,
+        "ca_nr_ca_agi": 40000,
+        "ca_nr_amt": 0,
+        "ca_withholding": 1500,
+        "ca_5805_short_method": true,
+        "ca_prior_year_tax": 3000,
+        "ca_prior_year_ca_agi": 80000
+      },
+      "expect": {
+        "values": {
+          "ca_nr_line74": 2020.81,
+          "ca_nr_line104": 520.81,
+          "ca_nr_line121": 520.81,
+          "ca_nr_line123": 16.03,
+          "ca_nr_line124": 536.84
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "The nonresident of ca-540nr-nonresident-single-2025 (Form 540NR line 63 2,020.81, lines 71 and 72 0, 1,500 withheld, no estimated payments), whose 2024 California tax was 3,000 on a California AGI of 80,000. Form FTB 5805 (2025) Part II, short method: line 1 2,020.81; line 2 90% = 1,818.73; line 3 (Form 540NR lines 81 and 83) 1,500; line 4 520.81 (not under $500); line 5 3,000; line 6 1,818.73; lines 8-9 1,500; line 10 318.73; line 11 318.73 x .05028767 = 16.03; line 12 0; line 13 16.03 (Form 540NR line 123). Line 121 520.81; line 124 520.81 + 16.03 = 536.84."
+      }
     }
   ]
 }

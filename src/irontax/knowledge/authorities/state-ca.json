@@ -1230,5 +1230,39 @@
       "Add line 4, line 8, and line 12. Enter the result here and on Form 540NR, line 55."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "ftb-5805-540nr-2024",
+    "citation": "FTB, 2024 Instructions for Form FTB 5805",
+    "title": "Form FTB 5805 Part II lines 1 and 3 for Form 540NR, tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-5805-instructions-2024",
+    "locator": "Specific Line Instructions, Part II, lines 1 and 3",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-5805-instructions.html",
+    "excerpts": [
+      "Form 540NR, add line 63, line 71, line 72, and any IRC Section 453A interest from line 73.",
+      "Form 540NR, line 81 and line 83."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-5805-540nr-2025",
+    "citation": "FTB, 2025 Instructions for Form FTB 5805",
+    "title": "Form FTB 5805 Part II lines 1 and 3 for Form 540NR, tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-5805-instructions-2025",
+    "locator": "Specific Line Instructions, Part II, lines 1 and 3",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-5805-instructions.html",
+    "excerpts": [
+      "Form 540NR, add line 63, line 71, line 72, and any IRC Section 453A interest from line 73.",
+      "Form 540NR, line 81 and line 83."
+    ],
+    "verification": "verified"
   }
 ]
