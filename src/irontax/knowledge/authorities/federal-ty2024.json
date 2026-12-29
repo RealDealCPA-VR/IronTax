@@ -2501,7 +2501,8 @@
       "The special depreciation allowance applies only for the first year the property is placed in service. The allowance is an additional deduction you can take after any section 179 expense deduction and before you figure regular depreciation under MACRS.",
       "Use line 26 to figure depreciation for property used more than 50% in a qualified business use. Use line 27 to figure the depreciation for property used 50% or less in a qualified business use.",
       "The following intangibles must be amortized over 15 years (180 months) starting with the later of (a) the month the intangibles were acquired, or (b) the month the trade or business or activity engaged in for the production of income begins.",
-      "Certain qualified property (other than property with a long production period and certain aircraft) placed in service after December 31, 2023, and before January 1, 2025, is limited to a special allowance of 60% of the depreciable basis of the property."
+      "Certain qualified property (other than property with a long production period and certain aircraft) placed in service after December 31, 2023, and before January 1, 2025, is limited to a special allowance of 60% of the depreciable basis of the property.",
+      "To report your share of a section 179 expense deduction from a partnership or an S corporation, enter"
     ],
     "verification": "verified"
   },
@@ -2798,7 +2799,11 @@
       "Code C. Depletion (other than oil & gas). This amount is your share of the partnership's depletion adjustment. If you're an individual partner, report this amount on Form 6251, Part I, line 2d.",
       "Code C. Other property. Code C shows the partnership's adjusted basis of property other than money immediately before the property was distributed to you",
       "Your basis in the distributed property (other than in liquidation of your interest) is the smaller of: • The partnership's adjusted basis immediately before the distribution, or • The adjusted basis of your partnership interest reduced by any cash distributed in the same transaction.",
-      "This information is necessary if your losses are limited under section 704(d). Deductible BIE is reported elsewhere on Schedule K-1 and the total amount is reported here for information only and was already included as a deduction on another line of your Schedule K-1."
+      "This information is necessary if your losses are limited under section 704(d). Deductible BIE is reported elsewhere on Schedule K-1 and the total amount is reported here for information only and was already included as a deduction on another line of your Schedule K-1.",
+      "Use this amount, along with the total cost of section 179 property placed in service during the year from other sources, to complete Part I of Form 4562",
+      "If you're a general partner, reduce this amount before entering it on Schedule SE (Form 1040) by any section 179 expense deduction claimed",
+      "Line 15i, column A. Include your share of the partnership's section 179 expense deduction for the year even if you can’t deduct all of it due to limitations.",
+      "If the amount isn't a passive activity deduction, report it on Schedule E (Form 1040), line 28, column (j)."
     ],
     "verification": "verified"
   },

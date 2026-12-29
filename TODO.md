@@ -762,6 +762,12 @@ Global acceptance rules (apply to every task):
   Part 39 done 2026-12-28: partnership box 20 code N, business interest expense (box20n): information only, since it
   was already deducted on another line of the K-1 (Partner's Instructions, code N, 2024-2026); when basis limits the
   losses it is a separate loss class (section 704(d), Regulations section 1.163(j)-6(h)) and is refused by name.)
+  Part 40 done 2026-12-29: partnership box 12, the section 179 deduction (box12, 2024-2025): worksheet line 15i with
+  the other losses ("even if you can't deduct all of it"), Form 4562 Part I line 6 ("from Schedule K-1 (Form 1065)",
+  fed.ind.form_4562 1.4.0) and Schedule E line 28 column (j) for a nonpassive activity; general_partner is asked with
+  box 14 code A (Schedule SE takes it less the deduction). Refused by name: 2026 (no 2026 Instructions for Form
+  4562 stored), a deduction basis limits or suspended earlier, a passive activity, amounts not at risk, alongside
+  your own section 179 property or carryover, and a Form 4562 line 12 that does not allow it in full.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -1831,6 +1837,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (partnership section 179, 13.16 part 40):** box 12 through Form 4562 to Schedule E.
+  Gate: 1,929 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 191 rules, 1,016 authorities, 586 snapshots.
 - **2026-12-29 (an estate's or trust's NOL, 13.20 part 6):** Form 172 Part I for Form 1041.
   Gate: 1,923 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 191 rules, 1,016 authorities, 586 snapshots.
 - **2026-12-29 (Schedule A medical deduction with AGI below zero):** line 4 is at most line 1 (IRC 213(a)); before, a

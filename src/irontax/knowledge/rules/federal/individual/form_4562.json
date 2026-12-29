@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_4562",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Depreciation and amortization (Form 4562): the section 179 deduction (Part I) and the total on line 22",
@@ -13,6 +13,8 @@
     "authorities": [
       "i4562-2024",
       "i4562-2025",
+      "i1065sk1-2024",
+      "i1065sk1-2025",
       "p946-2024-gds",
       "p946-2025-gds",
       "p946-2024-tables",
@@ -42,7 +44,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No section 179 election this year",
-        "description": "Form 4562 line 8: total elected cost of section 179 property (lines 6 and 7)"
+        "description": "Form 4562 line 8: total elected cost of section 179 property (lines 6 and 7; a partnership K-1 box 12 deduction is filled in from the K-1s)"
       },
       "f4562_line10": {
         "type": "money",

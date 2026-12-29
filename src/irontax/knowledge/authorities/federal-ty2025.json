@@ -2320,7 +2320,8 @@
       "The following intangibles must be amortized over 15 years (180 months) starting with the later of (a) the month the intangibles were acquired, or (b) the month the trade or business or activity engaged in for the production of income begins.",
       "Certain qualified property (other than property with a long production period and certain aircraft) placed in service after December 31, 2024, and before January 1, 2026, is limited to a special allowance of 40% of the depreciable basis of the property.",
       "Certain qualified property (defined below) acquired after January 19, 2025, is eligible for a 100% special depreciation allowance.",
-      "However, you can elect to take a 40% special depreciation allowance (60% for long production period property and certain aircraft) for this property during first tax year ending after January 19, 2025, instead of taking the 100% special depreciation allowance."
+      "However, you can elect to take a 40% special depreciation allowance (60% for long production period property and certain aircraft) for this property during first tax year ending after January 19, 2025, instead of taking the 100% special depreciation allowance.",
+      "To report your share of a section 179 expense deduction from a partnership or an S corporation, enter"
     ],
     "verification": "verified"
   },
@@ -2603,7 +2604,11 @@
       "Code C. Other property. Code C is used to report the partnership’s adjusted basis in property other than money immediately before the property was distributed to you",
       "Line 8c. Enter the partnership’s adjusted basis in the property distributed or, if less, your remaining outside basis assigned to the property.",
       "Code D is used to report any deemed distributions of money to you resulting from a net decrease in your share of partnership liabilities",
-      "This information is necessary if your losses are limited under section 704(d). Deductible BIE is reported elsewhere on Schedule K-1 and the total amount is reported here for information only and was already included as a deduction on another line of your Schedule K-1."
+      "This information is necessary if your losses are limited under section 704(d). Deductible BIE is reported elsewhere on Schedule K-1 and the total amount is reported here for information only and was already included as a deduction on another line of your Schedule K-1.",
+      "Line 15i, column A. Include your share of the partnership’s section 179 expense deduction for the year even if you can’t deduct all of it due to limitations.",
+      "Use this amount, along with the total cost of section 179 property placed in service during the year from other sources, to complete Part I of Form 4562",
+      "If the amount isn’t a passive activity deduction, report it in column (j) of Schedule E (Form 1040), line 28.",
+      "If you’re a general partner, reduce this amount before entering it on Schedule SE (Form 1040) by any section 179 expense deduction claimed"
     ],
     "verification": "verified"
   },

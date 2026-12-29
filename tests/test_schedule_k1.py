@@ -518,3 +518,36 @@ def test_box_20_code_n_is_information_unless_basis_limits_the_losses():
         schedule_k1.prepare([k1(box1=-12000, box20n=1500)], 2025)
     with pytest.raises(ValueError, match="box20n can't be negative"):
         schedule_k1.prepare([k1(box20n=-1)], 2025)
+
+
+def test_section_179_deduction_from_box_12(kb):
+    # 2025 single, wages 60,000; box 1 20,000 and box 12 5,000 (nonpassive). Form 4562: line 6 5,000; line 11 is the
+    # smaller of line 5 (2,500,000) or business income 20,000 + wages 60,000; line 12 = 5,000. Schedule E line 28:
+    # 20,000 - 5,000 (column (j)) = 15,000; AGI 75,000.
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000, "f4562_business_income": 20000},
+                  "partnership_k1s": [k1(box1=20000, box12=5000)]}, kb)
+    v = values(wp)
+    assert (v["agi"], v["form_4562_line12"]) == (75000, 5000), wp.calculation["missing_facts"]
+    # A general partner's box 14 code A is reduced by the deduction on Schedule SE.
+    f = schedule_k1.prepare([k1(box1=20000, box12=5000, box14a=20000, general_partner=True)], 2025)["facts"]
+    assert (f["k1_nonpassive_income"], f["k1_se_earnings"]) == (15000, 15000)
+    f = schedule_k1.prepare([k1(box1=20000, box12=5000, box14a=20000, general_partner=False)], 2025)["facts"]
+    assert f["k1_se_earnings"] == 20000
+
+
+@pytest.mark.parametrize("extra, message", [
+    ({"material_participation": False}, "passive activity"),
+    ({"all_at_risk": False, "at_risk": {}}, "not at risk"),
+    ({"beginning_basis": 1000, "box1": -2000}, "basis limits"),
+    ({"prior_suspended": {"section_179": 100}}, "basis limits or that was suspended"),
+])
+def test_section_179_deduction_refused_by_name(extra, message):
+    with pytest.raises(ValueError, match=message):
+        schedule_k1.prepare([k1(**{"box1": 20000, "box12": 5000, **extra})], 2025)
+
+
+def test_section_179_with_your_own_section_179_property_is_refused(kb):
+    with pytest.raises(ValueError, match="divided among them"):
+        resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000, "f4562_line8": 1000,
+                                             "f4562_line2": 1000, "f4562_business_income": 20000},
+                 "partnership_k1s": [k1(box1=20000, box12=5000)]}, kb)

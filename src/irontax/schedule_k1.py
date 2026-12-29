@@ -134,6 +134,15 @@ interest_held_over_one_year. Asked then: unrealized_receivables_or_inventory (tr
 is refused by name) and material_participation (true is refused by name: the Form 8960 line 5c adjustment for the
 disposition of an interest in a nonpassive trade or business is not figured).
 
+Box 12 (box12), the section 179 deduction, is worksheet line 15i ("Include your share of the partnership's section
+179 expense deduction for the year even if you can't deduct all of it"), limited by basis with the other losses.
+It goes to Form 4562 Part I line 6 ("from Schedule K-1 (Form 1065)", fed.ind.form_4562, which asks line 11's
+business income) and then to Schedule E line 28 column (j) as a nonpassive deduction; with box 14 code A it asks
+general_partner (true: Schedule SE takes box 14 code A less the deduction). Refused by name: a section 179 deduction
+that basis limits or that was suspended in an earlier year, from a passive activity or with amounts not at risk, one
+alongside your own section 179 property or carryover (Form 4562 line 12 would be divided among them), and one Form
+4562 line 12 does not allow in full (the carryover on line 13).
+
 Not computed and refused by name: real estate professionals, a passive box 10 amount alongside passive losses
 (Form 8582 Part IX), Form 6198 for amounts other than box 1, any other box or code, and the QBI or
 self-employment loss of a K-1 whose losses are limited.
@@ -144,14 +153,14 @@ from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
          "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box14a", "box17a", "box17b", "box17c",
-         "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box20a", "box20b", "box20n", "box21", "contributions", "liabilities_begin",
+         "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box20a", "box20b", "box20n", "box21", "box12", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
          "active_participation", "interest_held_over_one_year", "unrealized_receivables_or_inventory",
          "qualified_farmer", "property_basis_equals_amount", "foreign_taxes_from_k3_given",
          "cod_debt_allocable_to_passive", "cod_excluded_under_section_108", "gambling_trade_or_business",
          "involuntary_conversion_passive", "involuntary_conversion_gain_from_income_producing_property",
-         "box17b_capital_or_section_1231", "liquidating_distribution")
+         "box17b_capital_or_section_1231", "liquidating_distribution", "general_partner")
 OTHER = ("partnership", "form", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive")
 # Worksheet Part II line 15 loss classes this module carries, with the box that feeds each.
 CLASSES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3", "short_term": "box8",
@@ -168,7 +177,7 @@ INVESTMENT_INTEREST = {"investment_interest": "box13h"}
 # Line 15h (with the box 11 losses): gambling losses (box 11 code K), to Schedule A.
 DEDUCTIONS = {**CONTRIBUTIONS, **INVESTMENT_INTEREST, "foreign_taxes": "box21", "royalty_deductions": "box13i",
               "gambling_losses": "box11k_losses", "casualty_business_loss": "box11b_business_loss",
-              "casualty_income_loss": "box11b_income_producing_loss"}
+              "casualty_income_loss": "box11b_income_producing_loss", "section_179": "box12"}
 QBI_KEYS = ("amount", "w2_wages", "ubia", "sstb")
 TODO = "TODO 13.16"
 
@@ -380,7 +389,8 @@ FACTS = ("k1_nonpassive_income", "k1_royalties", "k1_business_losses", "k1_se_ea
 def new_totals() -> dict:
     """What prepare() and irontax.schedule_k1s.prepare() add up: the facts, the QBI entries and the passive
     activities of every K-1 (partnership and S corporation), so one Form 8582 covers them all."""
-    return {"facts": {k: Decimal(0) for k in FACTS}, "qbi": [], "passive": [], "passive_box10": []}
+    return {"facts": {k: Decimal(0) for k in FACTS}, "qbi": [], "passive": [], "passive_box10": [],
+            "section_179": Decimal(0)}
 
 
 def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_risk_rule) -> dict:
@@ -395,7 +405,8 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
             raise ValueError(f"{what}: prior_passive {k} must be ordinary, rental_real_estate or other_rental, "
                              "as a positive amount")
     net = {c: max(Decimal(0), a[box]) - allowed[c] for c, box in CLASSES.items()}
-    mp = _flag(k1, "material_participation", what) if (a["box1"] or a["box10"] or allowed["ordinary"]
+    s179 = col_c.get("section_179", Decimal(0))
+    mp = _flag(k1, "material_participation", what) if (a["box1"] or a["box10"] or allowed["ordinary"] or s179
                                                         or allowed["section_1231"]
                                                         or prior_passive.get("ordinary")) else None
     at_risk = at_risk_rule(net, sum((allowed[c] for c in CLASSES), Decimal(0)))
@@ -437,6 +448,21 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
     f["k1_business_losses"] += allowed["ordinary"] + allowed["rental_real_estate"] + allowed["other_rental"] \
         + allowed["section_1231"]
     f["k1_se_earnings"] += a["box14a"]
+    if s179:   # box 12: worksheet line 15i, Form 4562 line 6, Schedule E line 28 column (j)
+        if allowed["section_179"] < s179 or s179 != a["box12"]:
+            raise ValueError(f"{what}: a section 179 deduction (box 12) that basis limits or that was suspended in an "
+                             f"earlier year is not supported ({TODO})")
+        if not mp:
+            raise ValueError(f"{what}: a section 179 deduction (box 12) from a passive activity goes on Form 8582, "
+                             f"which is not supported ({TODO})")
+        if not _flag(k1, "all_at_risk", what):
+            raise ValueError(f"{what}: a section 179 deduction (box 12) with amounts not at risk goes on Form 6198, "
+                             f"which is not supported ({TODO})")
+        f["k1_nonpassive_income"] -= s179
+        f["k1_business_losses"] += s179
+        t["section_179"] += s179
+        if a["box14a"] and _flag(k1, "general_partner", what):
+            f["k1_se_earnings"] -= s179
     f["taxable_interest"] += a["box5"]
     f["tax_exempt_interest"] += a["box18a"]
     f["ordinary_dividends"] += a["box6a"]
@@ -518,7 +544,7 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
     # Form 8960: Schedule 1 line 5 is line 4a; nonpassive, non-trading business income comes out on line 4b,
     # and a nonpassive section 1231 amount comes out of line 5a on line 5b. The passive amounts Form 8582 allows
     # are added by rule fed.ind.form_8960 (k1_passive_reported).
-    nii = a["box7"] - royalty_deductions + (net["ordinary"] if trading else 0)
+    nii = a["box7"] - royalty_deductions + (net["ordinary"] - s179 if trading else 0)
     if a["box4b"] and _flag(k1, "box4b_net_investment_income", what):
         nii += a["box4b"]
     f["f8960_line4_k1"] += nii
@@ -572,7 +598,8 @@ def finish(t: dict, rows: list) -> dict:
     if t["passive_box10"] and any(x["loss"] or x["prior"] for x in t["passive"]):
         raise ValueError(f"{', '.join(t['passive_box10'])}: a passive section 1231 amount with passive losses needs "
                          f"Form 8582 Part IX (losses on more than one form), which is not supported ({TODO})")
-    return {"rows": rows, "facts": t["facts"], "qbi": t["qbi"], "passive": t["passive"]}
+    return {"rows": rows, "facts": t["facts"], "qbi": t["qbi"], "passive": t["passive"],
+            "section_179": t["section_179"]}
 
 
 def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:

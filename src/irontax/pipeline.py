@@ -193,7 +193,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
             facts[name] = Fact(value, "computed", f"Form 8863 Part III from {len(students['rows'])} students")
     # Form 4562 from the case's assets; with the business's profit before depreciation, Schedule C net profit too.
     depreciation = _prepare_form_4562(case, year, kb, facts, sale_conflicts)
-    partners = _prepare_k1s(case, year, facts, sale_conflicts, s_corps)
+    partners = _prepare_k1s(case, year, facts, sale_conflicts, s_corps, kb)
     beneficiary = _prepare_estate_trust_k1s(case, year, facts, partners, sale_conflicts)
     rentals = _prepare_rentals(case, year, facts, sale_conflicts)
     casualties = {}
@@ -722,7 +722,8 @@ def _prepare_estate_trust_k1s(case: dict, year: int, facts: dict, partners: dict
     return prepared
 
 
-def _prepare_k1s(case: dict, year: int, facts: dict, conflicts: list, s_corps: dict | None = None) -> dict:
+def _prepare_k1s(case: dict, year: int, facts: dict, conflicts: list, s_corps: dict | None = None,
+                 kb: KnowledgeBase | None = None) -> dict:
     """Schedule K-1 (Form 1065) from case["partnership_k1s"] and Schedule K-1 (Form 1120-S) from
     case["s_corporation_k1s"] (already through Form 7203 in ``s_corps``): each K-1's basis limit, then its amounts as
     facts. A K-1 amount for a Form 1040 or Schedule D line is added to the stated line, which must leave it out; the
@@ -759,6 +760,22 @@ def _prepare_k1s(case: dict, year: int, facts: dict, conflicts: list, s_corps: d
     if found["eic_ws1_royalty_rental_income"] or prepared["passive"]:
         if "eic_worksheet1_items" not in facts:
             facts["eic_worksheet1_items"] = Fact(True, "computed", f"{ref}: royalties or passive activities")
+    # Partnership box 12: the section 179 deduction, on Form 4562 line 6 ("from Schedule K-1 (Form 1065)").
+    if prepared["section_179"]:
+        if year > 2025:
+            raise ValueError("a section 179 deduction from a partnership K-1 (box 12) goes on Form 4562, which is "
+                             "figured for 2024 and 2025 only (the 2026 Instructions for Form 4562 are not stored; "
+                             "TODO 13.16)")
+        if "f4562_line8" in facts or "f4562_line10" in facts or "f4562_line2" in facts:
+            raise ValueError("a section 179 deduction from a partnership K-1 (box 12) alongside your own section 179 "
+                             "property or carryover is not supported: Form 4562 line 12 would be divided among them "
+                             "(TODO 13.16)")
+        facts["f4562_line8"] = Fact(prepared["section_179"], "computed", f"{ref}: box 12, Form 4562 line 6")
+        r = Evaluation(kb.registry, year, facts).run(["form_4562_line12"]) if kb else None
+        if r is not None and "form_4562_line12" in r.values and r.values["form_4562_line12"] < prepared["section_179"]:
+            raise ValueError(f"Form 4562 line 12 allows {r.values['form_4562_line12']} of the {prepared['section_179']} "
+                             f"section 179 deduction from the partnership K-1s (box 12): the carryover of the rest "
+                             f"(line 13) is not supported (TODO 13.16)")
     qbi = prepared["qbi"]
     if qbi:
         businesses = len(qbi) + (1 if "schedule_c_net_profit" in facts and facts["schedule_c_net_profit"].value else 0)
