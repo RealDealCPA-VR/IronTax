@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.estate.form_706",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "United States estate tax (Form 706 Part II, Recapitulation and the DSUE amount)",
@@ -1007,7 +1007,7 @@
       },
       "estate_gifts_tax_paid_value": {
         "type": "money",
-        "description": "Part VI Section C line 2 (2019 revision: line 3): value of cumulative lifetime gifts on which gift tax was paid or payable (Line 7 Worksheet Part B line 6)",
+        "description": "Part VI Section C line 2 (2019 revision: line 3): value of cumulative lifetime gifts on which gift tax was paid or payable (Line 7 Worksheet Part B line 6) (or figured from the case's lifetime_gifts)",
         "default": 0,
         "assumption": "No lifetime gifts on which gift tax was paid or payable"
       }

@@ -1092,6 +1092,12 @@ Global acceptance rules (apply to every task):
   o = 0 and 40,000 on gifts of 800,000 (2004) and 300,000 (2007); with pre-1977 gifts and the split-gift columns,
   Part B line 5 74,700 and Line 4 line 5 730,100; the figured lines give the same Part II as the stated facts.
   Still open: ETIPs, Part B line 6, Form 706 Schedule R and the rest of the heading.
+  Part 8 done 2026-12-29: Line 7 Worksheet rows (p)-(r) and Part B line 6: row (p) is row (f) less row (o); row (q)
+  the taxable amount whose Table A tax is row (p) (the Taxable Gift Amount Table, Table A read backward); row (r) row
+  (d) less row (q) when row (o) is positive. Line 6 feeds estate_gifts_tax_paid_value (Part VI Section C line 2, the
+  DSUE computation; fed.estate.form_706 1.2.0). Hand-worked tests: 100,000 of gifts taxed when 40,000 is payable at
+  40%; 51,891.89 and 152,564.10 across the 37%/39% brackets (line 6 204,455.99); the inverse table matches the
+  instructions' columns A and C. Still open: ETIPs, Form 706 Schedule R and the rest of the heading.
 - [ ] 13.24 What 13.12 refuses or takes as stated: charitable contributions with an NOL carryover, a 2024 trust's
   contribution limit (the 2024 Instructions for Form 990-T have no readable text layer), the 2026 corporate limit until
   the final instructions settle the 1% floor, pre-2018 NOLs alongside post-2017 carryovers, Schedule D (Form 1041)
@@ -1994,6 +2000,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (Line 7 Worksheet Part B line 6, 13.23 part 8):** gifts on which tax was paid, for the DSUE.
+  Gate: 2,026 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 193 rules, 1,042 authorities, 612 snapshots.
 - **2026-12-29 (Form 706 Line 4 and Line 7 Worksheets, 13.23 part 7):** gift tax payable at date-of-death rates.
   Gate: 2,025 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 193 rules, 1,042 authorities, 612 snapshots.
 - **2026-12-29 (Worksheet for Schedule B, 13.23 part 6):** prior-period credit recalculated row by row.

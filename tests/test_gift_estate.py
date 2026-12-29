@@ -365,7 +365,10 @@ def test_line_7_worksheet_gift_tax_payable_at_date_of_death_rates():
                                      {"period": "2007", "taxable_gifts": 300000, "in_gross_estate": 300000}])
     w = wp.gift_schedule["estate_worksheets"]
     assert [r["O"] for r in w["rows"]] == [0, 40000]
-    assert w["facts"] == {"estate_adjusted_taxable_gifts": 800000, "estate_gift_tax_payable": 40000}
+    assert w["facts"] == {"estate_adjusted_taxable_gifts": 800000, "estate_gift_tax_payable": 40000,
+                          "estate_gifts_tax_paid_value": 100000}
+    # 2007: p = 385,800 - 40,000 = 345,800, q = 1,000,000 (Taxable Gift Amount Table), r = 1,100,000 - q.
+    assert [(r["P"], r["Q"], r["R"]) for r in w["rows"]] == [(267800, 800000, 0), (345800, 1000000, 100000)]
 
 
 def test_line_7_worksheet_with_pre_1977_gifts_and_split_gift_adjustments():
@@ -380,6 +383,20 @@ def test_line_7_worksheet_with_pre_1977_gifts_and_split_gift_adjustments():
     assert [r.get("O") for r in w["rows"]] == [None, 20200, 59500, 0]
     assert (w["part_b"]["line1"], w["part_b"]["line3"], w["part_b"]["line5"]) == (79700, 69700, 74700)
     assert (w["line4"]["line1"], w["line4"]["line4"], w["line4"]["line5"]) == (800100, 70000, 730100)
+    # Row (q): 1987 p 247,600 -> 500,000 + 91,800 / 37% = 748,108.11, r 51,891.89; 1999 p 286,300 ->
+    # 750,000 + 38,000 / 39% = 847,435.90, r 152,564.10. Part B line 6 204,455.99.
+    assert [r.get("R") for r in w["rows"]] == [None, Decimal("51891.89"), Decimal("152564.10"), 0]
+    assert w["part_b"]["line6"] == Decimal("204455.99")
+
+
+def test_taxable_gift_amount_table_reads_table_a_backward():
+    from irontax.gifts import _taxable_gift_amount
+    rates = KB.registry.rules["fed.estate.form_706"].params["estate_rate_schedule"].by_year[2025]
+    # The table's columns A and C (Instructions for Form 706): 1,800 -> 10,000 ... 345,800 -> 1,000,000.
+    pairs = [(0, 0), (1800, 10000), (3800, 20000), (8200, 40000), (13000, 60000), (18200, 80000), (23800, 100000),
+             (38800, 150000), (70800, 250000), (155800, 500000), (248300, 750000), (345800, 1000000)]
+    assert all(_taxable_gift_amount(Decimal(a), rates) == c for a, c in pairs)
+    assert _taxable_gift_amount(Decimal(385800), rates) == 1100000
 
 
 def test_line_7_worksheet_feeds_part_ii():

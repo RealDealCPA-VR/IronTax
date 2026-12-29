@@ -360,6 +360,18 @@ def schedule_b(case: dict, year: int, registry) -> dict:
             "authorities": [f"i709-{year}"]}
 
 
+def _taxable_gift_amount(tax: Decimal, rates: list) -> Decimal:
+    """The Taxable Gift Amount Table: the taxable amount whose Table A tax is ``tax`` (column C plus the excess over
+    column A divided by column D)."""
+    start, found = Decimal(0), (Decimal(0), Decimal(0), Decimal(str(rates[0]["rate"])))
+    for row in rates:
+        at = bracket_tax(Decimal(row["over"]), rates)
+        if at <= tax:
+            found = (Decimal(row["over"]), at, Decimal(str(row["rate"])))
+    over, at, rate = found
+    return (over + (tax - at) / rate).quantize(Decimal("0.01"))
+
+
 def estate_worksheets(case: dict, year: int, registry) -> dict:
     """Form 706 Part II lines 4 and 7 from the case's "lifetime_gifts", by Worksheet TG, the Line 4 Worksheet and the
     Line 7 Worksheet in the Instructions for Form 706.
@@ -369,13 +381,16 @@ def estate_worksheets(case: dict, year: int, registry) -> dict:
     column c), those that qualify for the special treatment of split gifts ("special_treatment", column d), the gift
     tax the decedent paid on those ("special_treatment_tax_paid", column e) and the gift tax the decedent's spouse paid
     on gifts in column c ("spouse_tax_paid", column f). Part A row (o) is each period's tax payable at date-of-death
-    rates (row (g) less row (n)); rows (q) and (r) (Part B line 6, for Part VI Section C) are not figured."""
-    clash = {"estate_adjusted_taxable_gifts", "estate_gift_tax_payable"} & set(case.get("facts") or {})
+    rates (row (g) less row (n)); row (q) is the cumulative taxable gifts that row (p) (row (f) less row (o)) is the
+    tax on, by the Taxable Gift Amount Table (Table A read backward), and row (r), the gifts on which tax was paid or
+    payable, totals to Part B line 6 (Part VI Section C line 2)."""
+    clash = ({"estate_adjusted_taxable_gifts", "estate_gift_tax_payable", "estate_gifts_tax_paid_value"}
+             & set(case.get("facts") or {}))
     if clash:
         raise ValueError(f"{sorted(clash)} are figured from lifetime_gifts; leave them out of the facts")
     rule = registry.rules["fed.estate.form_706"]
-    rows = _credit_worksheet(case["lifetime_gifts"], "lifetime_gifts", ESTATE_KEYS, year,
-                             rule.params["estate_rate_schedule"].by_year[year],
+    rates = rule.params["estate_rate_schedule"].by_year[year]
+    rows = _credit_worksheet(case["lifetime_gifts"], "lifetime_gifts", ESTATE_KEYS, year, rates,
                              rule.params["prior_exclusion_table"].by_year[year])
     after = [r for r in rows if r["key"] != (0, 0)]
     for r in after:
@@ -383,6 +398,9 @@ def estate_worksheets(case: dict, year: int, registry) -> dict:
             raise ValueError(f"prior period {r['period']}: in_gross_estate and special_treatment are parts of its "
                              "taxable_gifts")
         r["O"] = r["G"] - r["N"]
+        r["P"] = r["F"] - r["O"]
+        r["Q"] = _taxable_gift_amount(r["P"], rates)
+        r["R"] = r["D"] - r["Q"] if r["O"] > 0 else Decimal(0)
     total = lambda k: sum((r[k] for r in after), Decimal(0))
     line4 = {"line1": total("B"), "line2": total("in_gross_estate"), "line3": total("special_treatment")}
     line4["line4"] = line4["line2"] + line4["line3"]
@@ -391,7 +409,9 @@ def estate_worksheets(case: dict, year: int, registry) -> dict:
     part_b["line3"] = part_b["line1"] - part_b["line2"]
     part_b["line4"] = total("spouse_tax_paid")
     part_b["line5"] = part_b["line3"] + part_b["line4"]
-    return {"facts": {"estate_adjusted_taxable_gifts": line4["line5"], "estate_gift_tax_payable": part_b["line5"]},
+    part_b["line6"] = total("R")
+    return {"facts": {"estate_adjusted_taxable_gifts": line4["line5"], "estate_gift_tax_payable": part_b["line5"],
+                      "estate_gifts_tax_paid_value": part_b["line6"]},
             "rows": [{k: v for k, v in r.items() if k != "key"} for r in rows], "line4": line4, "part_b": part_b,
             "authorities": [f"i706-{year}"]}
 

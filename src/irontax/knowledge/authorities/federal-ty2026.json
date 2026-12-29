@@ -3786,7 +3786,11 @@
       "Subtract the amount in Row (n) from the amount in Row (g) for the current column.",
       "Total gift taxes payable on gifts after 1976",
       "Adjusted taxable gifts. Subtract line 4 from line 1.",
-      "In figuring the line 7 amount, do not include any tax paid or payable on gifts made before 1977."
+      "In figuring the line 7 amount, do not include any tax paid or payable on gifts made before 1977.",
+      "Row (p). Subtract the amount in Row (o) from the amount in Row (f) for the current column.",
+      "Row (q). Enter the Cumulative Taxable Gift amount based on the amount in Row (p) using the Taxable Gift Amount Table.",
+      "If Row (o) is greater than zero in the applicable period, subtract Row (q) from Row (d). If Row (o) is not greater than zero, enter -0-.",
+      "Cumulative lifetime gifts on which tax was paid or payable."
     ]
   },
   {

@@ -1189,14 +1189,16 @@ def render_markdown(wp: WorkProduct) -> str:
         lines += ["", "## Form 706 Line 7 Worksheet, Part A (tax at date-of-death rates on gifts after 1976)", "",
                   "| (a) Period | (b) Taxable gifts | (c) Prior | (d) Cumulative | (e) Tax on (c) | (f) Tax on (d) | (g) | "
                   "(h) DSUE and restored | (i) Basic exclusion | (j) | (k) Credit on (j) | (l) Used before | "
-                  "(m) Available | (n) Allowable | (o) Tax payable |", "|" + "---|" * 15]
+                  "(m) Available | (n) Allowable | (o) Tax payable | (p) | (q) Taxable gift amount | (r) Gifts taxed |",
+                  "|" + "---|" * 18]
         for r in w["rows"]:
-            lines.append("| " + " | ".join([r["period"]] + [_fmt(r[c]) if c in r else "" for c in "BCDEFGHIJKLMNO"])
+            lines.append("| " + " | ".join([r["period"]] + [_fmt(r[c]) if c in r else "" for c in "BCDEFGHIJKLMNOPQR"])
                          + " |")
         l4, pb = w["line4"], w["part_b"]
         lines += ["", "Line 4 Worksheet: " + "; ".join(f"line {n} {_fmt(l4[f'line{n}'])}" for n in range(1, 6))
                   + " (Part II line 4). Line 7 Worksheet Part B: "
-                  + "; ".join(f"line {n} {_fmt(pb[f'line{n}'])}" for n in range(1, 6)) + " (Part II line 7)."]
+                  + "; ".join(f"line {n} {_fmt(pb[f'line{n}'])}" for n in range(1, 7))
+                  + " (line 5 to Part II line 7; line 6 to Part VI Section C line 2)."]
     if wp.form_720_claims:
         lines += ["", f"## Schedule {wp.form_720_claims[0].get('schedule', 1)} (Form 8849): claims (line 1a)"
                   if wp.meta.get("return") == "8849" else
