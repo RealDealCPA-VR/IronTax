@@ -1067,6 +1067,12 @@ Global acceptance rules (apply to every task):
   automatically to a 1,000,000 gift; 200,000 stated plus 50,000 late allocations; a January indirect skip taking
   50,000 before a March direct skip's 10,000. Still open: a 5-year election on a direct skip, mixed gifts to one skip
   person, ETIPs, Form 706 Schedule R and the rest of the heading.
+  Part 5 done 2026-12-29: a section 529 5-year election on a direct skip: this year's gift (the donor's share less the
+  amount elected plus one-fifth of it) is the direct skip on Schedule D, with the annual exclusion as its nontaxable
+  portion; each later year's fifth is that year's direct skip (Instructions for Form 709, Line B: report the fifth in
+  Part 2 of Schedule A for gifts to skip persons). Hand-worked test: 100,000, 95,000 elected: 24,000 this year, net
+  transfer 5,000 (GST tax 0 with the automatic allocation, 2,000 elected out). Still open: ETIPs, Form 706 Schedule R
+  and the rest of the heading.
 - [ ] 13.24 What 13.12 refuses or takes as stated: charitable contributions with an NOL carryover, a 2024 trust's
   contribution limit (the 2024 Instructions for Form 990-T have no readable text layer), the 2026 corporate limit until
   the final instructions settle the 1% floor, pre-2018 NOLs alongside post-2017 carryovers, Schedule D (Form 1041)
@@ -1969,6 +1975,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (529 election on a direct skip, 13.23 part 5):** this year's fifth is the direct skip.
+  Gate: 2,003 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 193 rules, 1,042 authorities, 612 snapshots.
 - **2026-12-29 (indirect skips, 13.23 part 4):** Schedule D Part 2 lines 5-6 with the section 2632(c) allocation.
   Gate: 2,001 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 193 rules, 1,042 authorities, 612 snapshots.
 - **2026-12-29 (direct skips to a trust, 13.23 part 3):** section 2642(c)(2) decides the nontaxable portion.

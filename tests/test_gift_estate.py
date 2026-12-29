@@ -275,3 +275,19 @@ def test_indirect_and_direct_skips_share_the_exemption_in_date_order():
     d = wp.gift_schedule["schedule_d"]
     assert d["indirect_skips"][0]["exemption"] == 50000 and d["items"][0]["exemption"] == 10000
     assert (d["part2"]["line4"], d["part2"]["line5"], d["part2"]["line8"]) == (10000, 50000, 0)
+
+
+# TODO 13.23 part 5: a section 529 5-year election on a direct skip, hand-worked for 2025 from the Instructions for
+# Form 709, Line B (the Pat example's figures, for a skip person): 100,000 contributed, 95,000 elected; this year's
+# gift is 5,000 + 19,000 = 24,000, a direct skip whose nontaxable portion is the 19,000 exclusion (net transfer 5,000).
+@pytest.mark.parametrize("extra, exemption, tax", [
+    ({}, 5000, 0),                              # the automatic allocation covers the 5,000
+    ({"gst_election_out": True}, 0, 2000),      # elected out: 40% of 5,000
+])
+def test_qtp_election_on_a_direct_skip(extra, exemption, tax):
+    wp = gift(gst_exemption_used=0, gifts=[{"donee": "Grandchild", "value": 100000, "qtp_election": 95000,
+                                            "direct_skip": True, "date": "2025-08-01", **extra}])
+    item = wp.gift_schedule["schedule_d"]["items"][0]
+    assert (item["value"], item["nontaxable"], item["net_transfer"], item["exemption"], item["tax"]) == (
+        24000, 19000, 5000, exemption, tax)
+    assert wp.gift_schedule["qtp_elections"][0]["qtp_later_years"] == 19000

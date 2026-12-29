@@ -21,7 +21,10 @@ A contribution to a qualified tuition program (529 plan) of more than the annual
 exclusion. As the Instructions for Form 709 direct, gift splitting comes first: the election applies to the donor's
 share, and each spouse decides on their own share. This year's gift is the share less the amount elected plus
 one-fifth of it. The row reports the fifth to enter as a gift to the same donee on each of the next four years'
-Forms 709 ("qtp_later_years").
+Forms 709 ("qtp_later_years"). On a direct skip (a contribution for a grandchild, say), this year's gift is the
+direct skip on Schedule D, its nontaxable portion the annual exclusion; each later year's fifth is reported that
+year as a direct skip to the same skip person (Instructions for Form 709, Line B: "in Part 2 of Schedule A for gifts
+to skip persons").
 
 A gift outright to a skip person (a grandchild, say) is a direct skip: give "direct_skip": true and its "date"
 (YYYY-MM-DD), and the case's "gst_exemption_used" (Schedule D Part 2 line 2, the GST exemption allocated on earlier
@@ -138,9 +141,6 @@ def _gifts(rows: Any, whose: str) -> list[dict]:
                                          "beneficiary during the beneficiary's life and the trust would be in the "
                                          "beneficiary's gross estate (section 2642(c)(2)), else false")
                     row["trust_2642c2"] = g["trust_2642c2"]
-            if "qtp_election" in row:
-                raise ValueError(f"{where} ({g['donee']}): a section 529 5-year election on a direct skip is not "
-                                 f"figured ({TODO})")
             try:
                 row["date"] = date.fromisoformat(str(g.get("date")))
             except ValueError:
