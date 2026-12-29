@@ -107,7 +107,7 @@ from .schedule_k1 import ccf, CREDITS, MONEY as K1065_MONEY, _cents, _d, _flag, 
 
 TODO = "TODO 13.16"
 MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8a", "box8b", "box8c", "box9", "box10b_business_loss", "box10b_income_producing_loss",
-         "box10b_gain", "box10c", "box10e", "box10f", "box10k_gains", "box10s_short_term", "box10s_long_term", "box10k_losses", "box11", "box12a", "box12b", "box12c", "box12d", "box12e", "box12f", "box12g", "box12h", "box12i", "box15a", "box15b", "box15c", "box17a", "box17b",
+         "box10b_gain", "box10c", "box10e", "box10f", "box10k_gains", "box10s_short_term", "box10s_long_term", "box10k_losses", "box11", "box12a", "box12b", "box12c", "box12d", "box12e", "box12f", "box12g", "box12h", "box12i", "box12ab", "box15a", "box15b", "box15c", "box17a", "box17b",
          "box16a", "box16b", "box16c", "box16d", "box16e", "box16f", "beginning_stock_basis", "contributions",
          "wages_from_corporation", "box17aa", "box17ab", "box17ac", "box17an", "box17aj",
          "box17q", "ccf_tax_and_interest")
@@ -124,7 +124,7 @@ LOAN_KEYS = ("balance_begin", "debt_basis_begin", "advances", "repayment", "form
 BOXES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3", "short_term": "box7",
          "long_term": "box8a", "section_1231": "box9", "other_loss": "box10c"}
 # Schedule K-1 (Form 1120-S) box -> the Schedule K-1 (Form 1065) box with the same line on the return.
-AS_1065 = {"box1": "box1", "box2": "box2", "box3": "box3", "box4": "box5", "box5a": "box6a", "box5b": "box6b",
+AS_1065 = {"box12ab": "box13ab", "box1": "box1", "box2": "box2", "box3": "box3", "box4": "box5", "box5a": "box6a", "box5b": "box6b",
            "box6": "box7", "box7": "box8", "box8a": "box9a", "box8b": "box9b", "box8c": "box9c", "box9": "box10", "box10c": "box11c",
            "box10k_gains": "box11k_gains", "box10k_losses": "box11k_losses", "box10b_gain": "box11b_gain",
            "box10b_business_loss": "box11b_business_loss", "box10b_income_producing_loss": "box11b_income_producing_loss",
@@ -139,9 +139,11 @@ AS_1065.update(SCORP_CREDITS)
 CONTRIBUTIONS = {f"contributions_{c}": f"box12{c}" for c in "abcdefg"}
 # Form 7203 line 43, investment interest expense (box 12 code H).
 # Form 7203 line 46, foreign taxes paid or accrued (box 16 code F).
-# Form 7203 line 45, other deductions: deductions allocable to royalty income (box 12 code I).
+# Form 7203 line 45, other deductions: deductions allocable to royalty income (box 12 code I) and the penalty on
+# early withdrawal of savings (box 12 code AB, to Schedule 1 line 18).
 # Form 7203 line 40, with the box 10 losses: gambling losses (box 10 code K).
 DEDUCTIONS = {**CONTRIBUTIONS, "investment_interest": "box12h", "foreign_taxes": "box16f", "royalty_deductions": "box12i",
+              "early_withdrawal_penalty": "box12ab",
               "gambling_losses": "box10k_losses", "casualty_business_loss": "box10b_business_loss",
               "casualty_income_loss": "box10b_income_producing_loss", "section_179": "box11"}
 
@@ -320,8 +322,8 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
             "line40": {k: col["other_loss"] + col["gambling_losses"] + col["casualty_business_loss"]
                        + col["casualty_income_loss"] for k, col in (("a", col_a), ("c", col_c), ("d", col_d))},
             "line41": {"a": col_a["section_179"], "c": col_c["section_179"], "d": col_d["section_179"]},
-            "line45": {"a": col_a["royalty_deductions"], "c": col_c["royalty_deductions"],
-                       "d": col_d["royalty_deductions"]},
+            "line45": {k: col["royalty_deductions"] + col["early_withdrawal_penalty"]
+                       for k, col in (("a", col_a), ("c", col_c), ("d", col_d))},
             "line46": {"a": col_a["foreign_taxes"], "c": col_c["foreign_taxes"], "d": col_d["foreign_taxes"]},
             "allowed": {c: col_c[c] + col_d[c] for c in wanted}, "wanted": wanted}
 

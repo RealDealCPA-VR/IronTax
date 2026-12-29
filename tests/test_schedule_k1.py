@@ -676,3 +676,17 @@ def test_box_20_code_s_ccf_withdrawals(kb):
     assert v["total_tax"] == base["total_tax"] + 3950
     with pytest.raises(ValueError, match="ccf_tax_and_interest"):
         schedule_k1.prepare([k1(box1=20000, box20s=10000)], 2025)
+
+
+# TODO 13.16 part 54: box 13 code AB, the penalty on early withdrawal of savings (worksheet line 15p, Schedule 1
+# line 18), limited by basis.
+def test_box_13_code_ab_early_withdrawal_penalty(kb):
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+            "partnership_k1s": [k1(box1=20000)]}
+    base = values(resolve(case, kb))
+    case["partnership_k1s"] = [k1(box1=20000, box13ab=300)]
+    assert values(resolve(case, kb))["agi"] == base["agi"] - 300
+    # Basis of 100 (no income): the 300 is limited to 100 and 200 is suspended.
+    r = schedule_k1.prepare([k1(beginning_basis=100, box13ab=300)], 2025)
+    assert r["facts"]["other_adjustments"] == 100
+    assert r["rows"][0]["worksheet"]["suspended"]["early_withdrawal_penalty"] == 200

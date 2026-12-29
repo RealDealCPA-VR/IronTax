@@ -451,3 +451,13 @@ def test_box_17_code_q_ccf_withdrawals(kb):
     assert values(resolve(case, kb))["total_tax"] == base["total_tax"] + 3950
     with pytest.raises(ValueError, match="ccf_tax_and_interest"):
         schedule_k1s.prepare([k1(box1=20000, box17q=10000)], 2025)
+
+
+# TODO 13.16 part 54: box 12 code AB, the penalty on early withdrawal of savings (Form 7203 line 45, Schedule 1
+# line 18).
+def test_box_12_code_ab_early_withdrawal_penalty(kb):
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+            "s_corporation_k1s": [k1(box1=20000)]}
+    base = values(resolve(case, kb))
+    case["s_corporation_k1s"] = [k1(box1=20000, box12ab=300)]
+    assert values(resolve(case, kb))["agi"] == base["agi"] - 300

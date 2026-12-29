@@ -2677,7 +2677,9 @@
       "Code AJ. Excess business loss limitation. If the partnership has deductions attributable to a business activity, it’ll provide a statement",
       "See section 461(l) and Form 461 and its instructions for details.",
       "These withdrawals are taxed separately from your other gross income at the highest marginal ordinary income or capital gains tax rate. Attach a statement to your federal income tax return to show your computation of both the tax and interest for a nonqualified withdrawal.",
-      "Include the tax and interest on Schedule 2 (Form 1040), Part II, line 17z."
+      "Include the tax and interest on Schedule 2 (Form 1040), Part II, line 17z.",
+      "Code AB. Penalty on early withdrawal of savings. Report this amount on Schedule 1 (Form 1040), Part II, line 18.",
+      "15o. Deductions—portfolio (other) . . . . . . . . . . . . . . . . . . . . . . . 15p. All other"
     ],
     "verification": "verified"
   },
@@ -2943,7 +2945,8 @@
       "Code AJ. Excess business loss limitation. If the corporation has deductions attributable to a business activity, it’ll provide a statement",
       "See section 461(l) and the Instructions for Form 461 for details.",
       "These withdrawals are taxed separately from your other gross income at the highest marginal ordinary income or capital gains tax rate. Attach a statement to your federal income tax return to show your computation of both the tax and interest for a nonqualified withdrawal.",
-      "Include the tax and interest on Schedule 2 (Form 1040), line 17z."
+      "Include the tax and interest on Schedule 2 (Form 1040), line 17z.",
+      "Code AB. Penalty on early withdrawal of savings. Report this amount on Schedule 1 (Form 1040), line 18."
     ],
     "verification": "verified"
   },

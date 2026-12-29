@@ -31,6 +31,9 @@ Box 13 code I (box13i), deductions allocable to royalty income, is a deduction o
 (suspended as royalty_deductions); what basis allows goes on Schedule E line 19 against the box 7 royalties, outside
 Form 8582 (Partner's Instructions, code I), and reduces the royalties in net investment income (Form 8960). With
 amounts not at risk it is refused by name (Form 6198).
+Box 13 code AB (box13ab), the penalty on early withdrawal of savings, is a deduction on worksheet line 15p (all other),
+limited by basis (suspended as early_withdrawal_penalty); what basis allows goes on Schedule 1 line 18 (added to
+other_adjustments).
 
 Box 11 code C (box11c), the net gain or (loss) from section 1256 contracts, goes on Form 6781 line 1 (Partner's
 Instructions, code C; rule fed.ind.form_6781 splits it 40% short-term, 60% long-term): a gain increases basis
@@ -183,7 +186,7 @@ from __future__ import annotations
 from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
-         "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box14a", "box14b", "box14c", "box17a", "box17b", "box17c",
+         "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box13ab", "box14a", "box14b", "box14c", "box17a", "box17b", "box17c",
          "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box20a", "box20b", "box20n", "box20v", "box20ae",
          "box20af", "box20ag", "box20ay", "box20an", "box20ao", "box20aq",
          "box20x", "box20aa", "box20ax", "box20ai", "box20aj",
@@ -212,7 +215,9 @@ INVESTMENT_INTEREST = {"investment_interest": "box13h"}
 # Worksheet line 15d: foreign taxes paid or accrued (box 21), which reduce basis and are limited to it; line 15l:
 # deductions allocable to royalty income (box 13 code I), to Schedule E line 19.
 # Line 15h (with the box 11 losses): gambling losses (box 11 code K), to Schedule A.
+# Line 15p, all other: the penalty on early withdrawal of savings (box 13 code AB), to Schedule 1 line 18.
 DEDUCTIONS = {**CONTRIBUTIONS, **INVESTMENT_INTEREST, "foreign_taxes": "box21", "royalty_deductions": "box13i",
+              "early_withdrawal_penalty": "box13ab",
               "gambling_losses": "box11k_losses", "casualty_business_loss": "box11b_business_loss",
               "casualty_income_loss": "box11b_income_producing_loss", "section_179": "box12"}
 QBI_KEYS = ("amount", "w2_wages", "ubia", "sstb")
@@ -311,6 +316,7 @@ def basis(k1: dict, what: str = "K-1") -> dict:
             "line18": line14 - line16,
             "line15j": sum((allowed[c] for c in CONTRIBUTIONS), Decimal(0)), "line15k": allowed["investment_interest"],
             "foreign_taxes_allowed": allowed["foreign_taxes"], "line15l": allowed["royalty_deductions"],
+            "line15p": allowed["early_withdrawal_penalty"],
             "suspended": {**{c: col_c[c] - allowed[c] for c in (*CLASSES, *DEDUCTIONS)},
                           "nondeductible": line12c - line12d}}
 
@@ -431,7 +437,7 @@ FACTS = ("k1_nonpassive_income", "k1_royalties", "k1_business_losses", "k1_se_ea
          "f4952_k1_line4a", "f4952_k1_line5", "f6781_k1_line1", "other_income", "section_951a_inclusion",
          "section_951_inclusion", "gambling_winnings", "gambling_losses", "f4684_k1_business_loss",
          "f4684_k1_income_loss", "f4684_k1_gain", "amt_other_adjustments", "gbc_current_nonpassive",
-         "gbc_specified_current", "federal_withholding", "ez_passthrough", "other_taxes")
+         "gbc_specified_current", "federal_withholding", "ez_passthrough", "other_taxes", "other_adjustments")
 
 
 def ccf(t: dict, k1: dict, withdrawals: Decimal, tax: Decimal, code: str, what: str) -> None:
@@ -504,6 +510,8 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
     f["k1_nonpassive_income"] += a["box4a"] + a["box4b"]
     # Box 7 royalties less the royalty deductions (box 13 code I) basis allows: Schedule E lines 4 and 19.
     royalty_deductions = allowed.get("royalty_deductions", Decimal(0))
+    # Box 13 code AB (S corporation box 12 code AB): the penalty on early withdrawal of savings, Schedule 1 line 18.
+    f["other_adjustments"] += allowed.get("early_withdrawal_penalty", Decimal(0))
     f["k1_royalties"] += a["box7"] - royalty_deductions
     f["k1_business_losses"] += allowed["ordinary"] + allowed["rental_real_estate"] + allowed["other_rental"] \
         + allowed["section_1231"]
