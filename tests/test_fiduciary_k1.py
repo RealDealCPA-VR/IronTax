@@ -159,3 +159,51 @@ def test_depletion_and_amortization_join_box9(kb):
     # A depletion reserve of 3,000 (income set aside, Treas. Reg. 1.611-1(c)(4)(ii)) takes the whole deduction first.
     case["depletion"] = {**case["depletion"], "reserve": 3000, "accounting_income": 23000}
     assert [o["k1"]["box9"] for o in simulate(case, kb)["owners"]] == [{"box7": 3000}, {"box7": 3000}]
+
+
+# Treas. Reg. 1.642(h)-5(b), Example 2: the estate's final year; dividends 3,000, interest 500, rent 2,000 less 2,000
+# of rental expenses, capital gain 1,000; section 67(e) deductions 12,000, personal property taxes 3,500. E has 75% of
+# the residue, F 25% (taken here as trusts, so no Form 1040 is run). The excess deductions are $11,000.
+ESTATE_FINAL = {"id": "reg-1.642h-5-ex2", "tax_year": 2025, "return": "1041", "entity_name": "Estate of D",
+                "governing_instrument_allocates_classes": False,
+                "facts": {"fid_entity": "estate", "fid_ordinary_dividends": 3000, "fid_interest": 500,
+                          "fid_capital_gain": 1000, "fid_professional_fees": 12000, "fid_taxes": 3500,
+                          "fid_f172_nonbusiness_income": 3500, "fid_f172_nonbusiness_capital_gains": 1000,
+                          "fid_f172_nonbusiness_capital_losses": 0, "fid_f172_nonbusiness_deductions": 15500,
+                          "fid_f172_business_capital_losses": 0, "fid_f172_business_capital_gains": 0},
+                "beneficiaries": [{"name": "E", "owner_type": "trust", "succeeding_share": 0.75},
+                                  {"name": "F", "owner_type": "trust", "succeeding_share": 0.25}]}
+
+
+def test_final_year_box11_regulation_example(kb):
+    # (b)(3): all section 67(e) deductions: "E's share of the excess deductions is $8,250" and F's "$2,750".
+    case = {**ESTATE_FINAL, "final_year": {"box11a": 11000}}
+    assert [o["k1"].get("box11a") for o in simulate(case, kb)["owners"]] == [8250, 2750]
+    # (b)(4): allocating 4,500 of section 67(e) deductions to income instead leaves 7,500 of them and the 3,500 of
+    # personal property taxes, separately stated (box 11 code B, Schedule A line 5c).
+    case = {**ESTATE_FINAL, "final_year": {"box11a": 7500, "box11b": {"salt_personal_property_taxes": 3500}}}
+    k1s = [o["k1"] for o in simulate(case, kb)["owners"]]
+    assert [(k["box11a"], k["box11b"]) for k in k1s] == [(5625, {"salt_personal_property_taxes": 2625}),
+                                                          (1875, {"salt_personal_property_taxes": 875})]
+
+
+def test_final_year_nol_carryover_regulation_example():
+    # Treas. Reg. 1.642(h)-5(a), Example 1: gross income 5,500, deductions 14,800, an NOL of 2,000 and 7,300 of section
+    # 67(e) excess deductions, B and the trust for C each succeeding to half: 1,000 of NOL and 3,650 each.
+    from irontax.fiduciary_k1 import allocate
+    case = {"governing_instrument_allocates_classes": False, "final_year": {"box11a": 7300, "box11e": 2000},
+            "beneficiaries": [{"name": "B", "succeeding_share": 0.5}, {"name": "Trust", "succeeding_share": 0.5}]}
+    rows = allocate(case, {"fid_sch_b_line7": 0, "fid_line17": -9300, "fid_sch_a_line7": 0, "fid_nol_generated": 2000})
+    assert [r["k1"] for r in rows] == [{"box11a": 3650, "box11e": 1000}, {"box11a": 3650, "box11e": 1000}]
+
+
+@pytest.mark.parametrize("change, message", [
+    ({"final_year": {"box11a": 10000}}, "excess deductions on termination are 11000"),
+    ({"final_year": {"box11a": 11000}, "beneficiaries": [{"name": "E", "owner_type": "trust"}]}, "succeeding_share"),
+    ({"final_year": {"box11a": 11000}, "beneficiaries": [{"name": "E", "owner_type": "trust", "succeeding_share": 0.5}]},
+     "add up to 1"),
+    ({"final_year": {"box11g": 1}}, "final_year is an object"),
+])
+def test_final_year_refusals(kb, change, message):
+    with pytest.raises(ValueError, match=message):
+        simulate({**ESTATE_FINAL, **change}, kb)

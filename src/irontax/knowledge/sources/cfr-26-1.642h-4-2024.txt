@@ -1,0 +1,33 @@
+§ 1.642(h)–4
+
+26 CFR Ch. I (4–1–24 Edition)
+
+(1) A beneficiary of a fraction of a decedent’s net estate after payment of debts, expenses, etc.;
+(2) A nonresiduary legatee or devisee, to the extent of any deficiency in his legacy or devise resulting from the insufficiency of the estate to satisfy it in full;
+(3) A surviving spouse receiving a fractional share of an estate in fee under a statutory right of election, to the extent that the loss or deductions are taken into account in determining the share. However, the phrase does not include a recipient of dower or curtesy, or any income beneficiary of the estate or trust from which the loss or excess deduction is carried over.
+(d) The principles discussed in paragraph (c) of this section are equally applicable to trust beneficiaries. A remainderman who receives all or a fractional share of the property of a trust as a result of the final termination of the trust is a beneficiary succeeding to the property of the trust. For example, if property is transferred to pay the income to A for life and then to pay $10,000 to B and distribute the balance of the trust corpus to C, C and not B is considered to be the succeeding beneficiary except to the extent that the trust corpus is insufficient to pay B $10,000.
+§ 1.642(h)–4 Allocation.
+The carryovers and excess deductions to which section 642(h) applies are allocated among the beneficiaries succeeding to the property of an estate or trust (see § 1.642(h)–3) proportionately according to the share of each in the burden of the loss or deductions. A person who qualified as a beneficiary suc-
+
+ceeding to the property of an estate or trust with respect to one amount and does not qualify with respect to another amount is a beneficiary succeeding to the property of the estate or trust as to the amount with respect to which he qualifies. The application of this section may be illustrated by the following example:
+Example. A decedent’s will leaves $100,000 to A, and the residue of his estate equally to B and C. His estate is sufficient to pay only $90,000 to A, and nothing to B and C. There is an excess of deductions over gross income for the last taxable year of the estate or trust of $5,000, and a capital loss carryover of $15,000, to both of which section 642(h) applies. A is a beneficiary succeeding to the property of the estate to the extent of $10,000, and since the total of the excess of deductions and the loss carryover is $20,000, A is entitled to the benefit of one half of each item, and the remaining half is divided equally between B and C.
+§ 1.642(h)–5 Examples.
+Paragraphs (a) and (b) of this section (Examples 1 and 2) illustrate the application of section 642(h).
+(a) Example 1: Computations under section 642(h) when an estate has a net operating loss—(1) Facts. On January 31, 2020, A dies leaving a will that provides for the distribution of all of A’s estate equally to B and an existing trust for C. The period of administration of the estate terminates on December 31, 2020, at which time all the property of the estate is distributed to B and the trust. For tax purposes, B and the trust report income on a calendar year basis. During the period of administration, the estate has the following items of income and deductions:
+
+TABLE 1 TO PARAGRAPH (a)(1)
+
+Income: Taxable interest ................................................................................... Business income .................................................................................
+Total income .........................................................................
+
+$2,500 3,000
+5,500
+
+TABLE 2 TO PARAGRAPH (a)(1)
+Deductions: Business expenses (including administrative expense allocable to business income) .............................................................................
+
+5,000
+
+46
+
+

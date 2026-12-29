@@ -929,6 +929,15 @@ Global acceptance rules (apply to every task):
   1.642(f)-1, stored). Each beneficiary's shares are added by the box of their activity. Still open from the heading:
   grantor trusts and the other special filers, the separate share rule, Schedule J, tax-exempt income other than
   interest, the ESBT's S portion with qualified dividends or capital gain, and the final year's box 11.
+  Part 26 done 2026-12-29: box 11 on the trust side, the final year (section 642(h)): the case's final_year gives the
+  excess deductions on termination by character as the fiduciary allocated deductions to income (box11a section 67(e)
+  expenses, box11b non-miscellaneous itemized deductions by Schedule A fact) and the capital loss, NOL and ATNOL
+  carryovers (box11c-box11f); the excess deductions are checked against the return (deductions other than the
+  exemption, the charitable deduction and an NOL carryover deduction, less gross income, less the year's own NOL), and
+  every amount is allocated on each beneficiary's succeeding_share (Treas. Reg. 1.642(h)-1, -2, -4, stored). Tests:
+  the regulation's examples (1.642(h)-5: E $8,250 and F $2,750; B and the trust $3,650 and $1,000 of NOL each).
+  Refused by name: a final year with a section 691(c) deduction, and an NOL carryover in the last year of its
+  carryover period.
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -1923,6 +1932,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (final-year box 11, 13.18 part 26):** excess deductions and carryovers go to the succeeding beneficiaries.
+  Gate: 1,981 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 193 rules, 1,039 authorities, 609 snapshots.
 - **2026-12-29 (box 9 codes B and C, 13.18 part 25):** depletion and amortization are shared with beneficiaries.
   Gate: 1,975 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 193 rules, 1,035 authorities, 605 snapshots.
 - **2026-12-29 (ESBTs, 13.18 part 24):** an ESBT's S portion is taxed at 37% on the ESBT Tax Worksheet.

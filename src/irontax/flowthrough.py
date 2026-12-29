@@ -342,17 +342,19 @@ def _simulate_1041(case: dict, kb: KnowledgeBase) -> dict:
     facts["fid_income_required"] = sum((b["income_required"] for b in bens), Decimal(0))
     facts["fid_other_distributions"] = sum((b["other_amounts"] for b in bens), Decimal(0))
     entity_case = {k: v for k, v in case.items() if k not in ("beneficiaries", "dni_classes", "depreciation",
-                                                              "depletion", "amortization",
+                                                              "depletion", "amortization", "final_year",
                                                               "governing_instrument_allocates_classes")}
     entity_case["facts"] = facts
     entity = resolve(entity_case, kb)
-    wanted = ["fid_sch_b_line7", "fid_sch_a_line7"]
+    wanted = ["fid_sch_b_line7", "fid_sch_a_line7"] + (["fid_line17", "fid_nol_generated"] if case.get("final_year")
+                                                        is not None else [])
     v = Evaluation(kb.registry, year, {k: Fact.of(x) for k, x in facts.items()}).run(wanted, guards=False).values
     missing = sorted(n for n in wanted if n not in v)
     out = {"entity": entity, "owners": [], "missing": missing}
     if missing:
         return out
-    v = {**v, "fid_adjusted_tax_exempt_interest": facts.get("fid_adjusted_tax_exempt_interest", 0)}
+    v = {**v, **{k: facts.get(k, 0) for k in ("fid_adjusted_tax_exempt_interest", "fid_estate_tax_deduction",
+                                              "fid_nol_deduction")}}
     rows = fiduciary_k1.allocate(case, v)
     dni = Decimal(str(v["fid_sch_b_line7"]))
     entity.owner_k1s = []

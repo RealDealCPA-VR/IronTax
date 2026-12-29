@@ -40,8 +40,22 @@ Box 9, the directly apportioned deductions, each {amount, box, accounting_income
 Each beneficiary's shares are added by the box of their activity. The trustee's share is part of the return's own
 stated amounts.
 
+Box 11, the final year (section 642(h)): the case's "final_year" gives what the fiduciary figured for the beneficiaries
+succeeding to the property: box11a, the excess deductions on termination allowed in arriving at AGI (section 67(e)
+expenses); box11b, those that are non-miscellaneous itemized deductions, an object by the Schedule A fact each goes to;
+box11c and box11d, the short-term and long-term capital loss carryovers; box11e and box11f, the NOL and ATNOL
+carryovers. The character of the excess deductions follows the fiduciary's allocation of deductions to income (Treas.
+Reg. 1.642(h)-2(b)(2), 1.652(b)-3), which is given, as dni_classes are; their total is checked against the return:
+deductions other than the exemption, the charitable deduction and an NOL carryover deduction, less gross income, less
+the year's own NOL (Treas. Reg. 1.642(h)-2(a) and (d)). Each amount is allocated on each beneficiary's
+succeeding_share, its share of the burden of the loss or deductions (Treas. Reg. 1.642(h)-4); a beneficiary without
+one succeeds to none. Authorities: reg-1.642h-1, reg-1.642h-2, reg-1.642h-4 and the examples in reg-1.642h-5,
+which are the tests.
+
 Refused by name: a first tier larger than DNI when there is a charitable deduction (the first tier is measured against
-DNI figured without it), the separate share rule (guarded on the return), amounts in the final year (box 11) and a negative class.
+DNI figured without it), the separate share rule (guarded on the return), a final year with a section 691(c)
+deduction or an NOL carryover in the last year of its carryover period (whose unabsorbed part is an excess deduction),
+and a negative class.
 """
 from __future__ import annotations
 
@@ -73,7 +87,8 @@ def beneficiaries(case: dict) -> list[dict]:
         if name in names:
             raise ValueError(f"two beneficiaries are named {name!r}")
         names.add(name)
-        extra = set(b) - {"name", "income_required", "other_amounts", "case", "owner_type", "k1", "accounting_income"}
+        extra = set(b) - {"name", "income_required", "other_amounts", "case", "owner_type", "k1", "accounting_income",
+                          "succeeding_share"}
         if extra:
             raise ValueError(f"beneficiary {name}: unknown keys {sorted(extra)}")
         req, other = _d(b.get("income_required", 0), "income_required"), _d(b.get("other_amounts", 0), "other_amounts")
@@ -85,6 +100,8 @@ def beneficiaries(case: dict) -> list[dict]:
 
 def _classes(case: dict) -> dict[str, Decimal]:
     raw = case.get("dni_classes")
+    if raw is None and case.get("final_year") is not None:
+        raw = {"box1": 0}
     if not isinstance(raw, dict) or not raw:
         raise ValueError("a Form 1041 simulation needs dni_classes: DNI by Schedule K-1 box after the deductions are "
                          "allocated among the classes of income")
@@ -159,7 +176,68 @@ def allocate(case: dict, values: dict) -> list[dict]:
             if share:
                 box9 = r["k1"].setdefault("box9", {})
                 box9[case[kind]["box"]] = box9.get(case[kind]["box"], Decimal(0)) + share
+    if case.get("final_year") is not None:
+        for r, box11 in zip(rows, _final_year(case["final_year"], bens, values)):
+            r["k1"].update(box11)
     return rows
+
+
+FINAL = ("box11a", "box11b", "box11c", "box11d", "box11e", "box11f")
+
+
+def _share_out(amount: Decimal, shares: list[Decimal]) -> list[Decimal]:
+    """amount on the shares, to the cent, the remainder to the largest share."""
+    parts = [_cents(amount * x) for x in shares]
+    if amount and parts:
+        i = max(range(len(shares)), key=lambda j: (shares[j], -j))
+        parts[i] += _cents(amount) - sum(parts, Decimal(0))
+    return parts
+
+
+def _final_year(final: dict, bens: list[dict], values: dict) -> list[dict]:
+    """Box 11 for each beneficiary succeeding to the property (section 642(h); Treas. Reg. 1.642(h)-1 to -4)."""
+    if not isinstance(final, dict) or set(final) - set(FINAL):
+        raise ValueError(f"final_year is an object of {', '.join(FINAL)} (box11b by Schedule A fact)")
+    money = {k: _d(final.get(k, 0), f"final_year {k}") for k in FINAL if k != "box11b"}
+    b11b = final.get("box11b") or {}
+    if not isinstance(b11b, dict):
+        raise ValueError("final_year box11b is an object by the Schedule A fact each non-miscellaneous itemized "
+                         "deduction goes to")
+    b11b = {k: _d(x, f"final_year box11b {k}") for k, x in b11b.items()}
+    if any(x < 0 for x in list(money.values()) + list(b11b.values())):
+        raise ValueError("final_year amounts cannot be negative")
+    if _d(values.get("fid_estate_tax_deduction", 0), "fid_estate_tax_deduction"):
+        raise ValueError("box 11 in a final year with a section 691(c) deduction (Form 1041 line 19) is not figured")
+    for k in ("fid_line17", "fid_sch_a_line7", "fid_nol_generated"):
+        if k not in values:
+            raise ValueError(f"box 11 needs the return's {k}")
+    line17, charity, nol = (Decimal(str(values[k])) for k in ("fid_line17", "fid_sch_a_line7", "fid_nol_generated"))
+    nol_deduction = _d(values.get("fid_nol_deduction", 0), "fid_nol_deduction")
+    excess = max(Decimal(0), -line17 - charity - nol_deduction) - nol
+    stated = money["box11a"] + sum(b11b.values(), Decimal(0))
+    if stated != max(Decimal(0), excess):
+        raise ValueError(f"final_year box11a and box11b add up to {stated}, but the excess deductions on termination "
+                         f"are {max(Decimal(0), excess)}: deductions other than the exemption, the charitable deduction "
+                         "and an NOL carryover deduction, less gross income, less the year's own NOL (Treas. Reg. "
+                         "1.642(h)-2(a) and (d)); an NOL carryover in the last year of its carryover period is not "
+                         "figured")
+    raw = [b.get("succeeding_share") for b in bens]
+    if all(x is None for x in raw):
+        raise ValueError("with final_year, give each beneficiary succeeding to the property its succeeding_share: its "
+                         "share of the burden of the loss or deductions, as a fraction (Treas. Reg. 1.642(h)-4)")
+    shares = [_d(x if x is not None else 0, "succeeding_share") for x in raw]
+    if any(x < 0 for x in shares) or sum(shares, Decimal(0)) != 1:
+        raise ValueError("the beneficiaries' succeeding_share fractions cannot be negative and must add up to 1")
+    out = [dict() for _ in bens]
+    for k, amount in money.items():
+        for o, part in zip(out, _share_out(amount, shares)):
+            if part:
+                o[k] = part
+    for fact, amount in b11b.items():
+        for o, part in zip(out, _share_out(amount, shares)):
+            if part:
+                o.setdefault("box11b", {})[fact] = part
+    return out
 
 
 # Box 9 codes A-C and the regulation that apportions each.

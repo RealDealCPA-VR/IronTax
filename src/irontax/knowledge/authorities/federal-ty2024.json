@@ -8288,5 +8288,64 @@
     "excerpts": [
       "the principles governing the apportionment of the deductions for depreciation and depletion between fiduciaries and the beneficiaries of an estate or trust (see sections 167(h) and 611(b) and the regulations thereunder) shall be applicable with respect to such amortization deductions."
     ]
+  },
+  {
+    "id": "reg-1.642h-1",
+    "citation": "Treas. Reg. 1.642(h)-1",
+    "title": "Unused loss carryovers on termination of an estate or trust",
+    "type": "regulation_final",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-642h-1.pdf",
+    "source_id": "cfr-26-1.642h-1-2024",
+    "locator": "Section 1.642(h)-1",
+    "verification": "verified",
+    "notes": "Quoted from the Code of Federal Regulations, 2024 edition (govinfo); used by irontax.fiduciary_k1 for Schedule K-1 (Form 1041) box 11.",
+    "excerpts": [
+      "the carryover or carryovers are allowed under section 642(h)(1) to the beneficiaries succeeding to the property of the estate or trust."
+    ]
+  },
+  {
+    "id": "reg-1.642h-2",
+    "citation": "Treas. Reg. 1.642(h)-2",
+    "title": "Excess deductions on termination of an estate or trust",
+    "type": "regulation_final",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-642h-2.pdf",
+    "source_id": "cfr-26-1.642h-2-2024",
+    "locator": "Section 1.642(h)-2",
+    "verification": "verified",
+    "notes": "Quoted from the Code of Federal Regulations, 2024 edition (govinfo); used by irontax.fiduciary_k1 for Schedule K-1 (Form 1041) box 11.",
+    "excerpts": [
+      "Each deduction comprising the excess deductions under section 642(h)(2) retains, in the hands of the beneficiary, its character",
+      "A deduction based upon a net operating loss carryover will never be allowed to beneficiaries under both paragraphs (1) and (2) of section 642(h)."
+    ]
+  },
+  {
+    "id": "reg-1.642h-4",
+    "citation": "Treas. Reg. 1.642(h)-4",
+    "title": "Allocation of carryovers and excess deductions",
+    "type": "regulation_final",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-642h-4.pdf",
+    "source_id": "cfr-26-1.642h-4-2024",
+    "locator": "Section 1.642(h)-4",
+    "verification": "verified",
+    "notes": "Quoted from the Code of Federal Regulations, 2024 edition (govinfo); used by irontax.fiduciary_k1 for Schedule K-1 (Form 1041) box 11.",
+    "excerpts": [
+      "are allocated among the beneficiaries succeeding to the property of an estate or trust (see § 1.642(h)–3) proportionately according to the share of each in the burden of the loss or deductions."
+    ]
+  },
+  {
+    "id": "reg-1.642h-5",
+    "citation": "Treas. Reg. 1.642(h)-5",
+    "title": "Examples",
+    "type": "regulation_final",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-642h-5.pdf",
+    "source_id": "cfr-26-1.642h-5-2024",
+    "locator": "Section 1.642(h)-5",
+    "verification": "verified",
+    "notes": "Quoted from the Code of Federal Regulations, 2024 edition (govinfo); used by irontax.fiduciary_k1 for Schedule K-1 (Form 1041) box 11.",
+    "excerpts": [
+      "As a result, the excess deductions on termination of the estate are $11,000, all consisting of section 67(e) deductions.",
+      "E’s share of the excess deductions is $8,250, all consisting of section 67(e) deductions.",
+      "B and the trust each are allocated $3,650 of excess deductions"
+    ]
   }
 ]
