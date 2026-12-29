@@ -28,7 +28,9 @@ A case's ``s_corporation_k1s`` is a list, one entry per K-1:
     box10b_business_loss,    box 10 code B, involuntary conversions due to casualty or theft: the corporation's
     box10b_income_producing_loss, statement amounts for Form 4684 line 34 columns (b)(i), (b)(ii) and (c), as
     box10b_gain              positive amounts: the gain on Form 7203 line 3i, the losses on line 40 (suspended as
-                             casualty_business_loss and casualty_income_loss); then as for partnership box 11 code B
+                             casualty_business_loss and casualty_income_loss); then as for partnership box 11 code B.
+                             Code B is a net loss (a net gain is on Form 4797 line 3 of the corporation, so in
+                             box 9): box10b_gain must be less than the losses
     box10k_gains,            box 10 code K, gambling gains and losses (positive amounts, from the corporation's
     box10k_losses            statement): gains on Form 7203 line 3i, losses on line 40 (suspended as gambling_losses);
                              then Schedule 1 line 8b and Schedule A, as for partnership box 11 code K (asked:
@@ -207,6 +209,9 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
               "box16c", "box16d", "wages_from_corporation", "box17a", "box17b", "box10b_gain", "box10e", "box10f", "box10k_gains", *DEDUCTIONS.values()):
         if a[k] < 0:
             raise ValueError(f"{what}: {k} can't be negative")
+    if a["box10b_gain"] and a["box10b_gain"] >= a["box10b_business_loss"] + a["box10b_income_producing_loss"]:
+        raise ValueError(f"{what}: box 10 code B is a net loss from involuntary conversions (a net gain is on the "
+                         f"corporation's Form 4797 line 3, so in box 9): box10b_gain must be less than the losses")
     prior = {k: _d(v) for k, v in (k1.get("prior_suspended") or {}).items()}
     for k, v in prior.items():
         if (k not in BOXES and k not in DEDUCTIONS) or v < 0:

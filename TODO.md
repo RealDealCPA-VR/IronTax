@@ -1153,6 +1153,12 @@ Global acceptance rules (apply to every task):
   statement on whether the entity is in the trade or business of gambling is asked of each owner
   (gambling_trade_or_business). Guards fed.pship.guard.other_items 1.13.0 and fed.scorp.guard.other_items 1.11.0
   updated.
+  Part 20 done 2026-12-28: involuntary conversions due to casualty or theft (Form 1065 line 11 and Form 1120-S line
+  10, code B), given as the Form 4684 line 34 columns (pship_k_casualty_business_loss, _income_producing_loss and
+  _gain in fed.pship.income 1.11.0; scorp_k_casualty_* in fed.scorp.income 1.10.0), split into each owner's box 11 or
+  box 10 code B, which go on the owner's Form 4684 line 34 (13.16 part 33). An S corporation's code B is a net loss
+  (a net gain is on its Form 4797 line 3): a shareholder K-1 whose gain is not less than its losses is refused.
+  Guards fed.pship.guard.other_items 1.14.0 and fed.scorp.guard.other_items 1.12.0 updated.
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -1693,6 +1699,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Schedule K involuntary conversions, 13.19 part 20):** code B split to each owner; S corporation net-loss check.
+  Gate: 1,862 tests pass; bench 519/519 (99 source-proven, 420 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (K-1 involuntary conversions, 13.16 part 33):** box 11 / box 10 code B on Form 4684 line 34.
   Gate: 1,860 tests pass; bench 518/518 (99 source-proven, 419 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (Schedule K gambling gains and losses, 13.19 part 19):** Form 1065 line 11 and Form 1120-S line 10 code K split to each owner.

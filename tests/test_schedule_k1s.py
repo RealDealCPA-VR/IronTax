@@ -362,3 +362,10 @@ def test_box_10_code_b_involuntary_conversions():
                                  involuntary_conversion_gain_from_income_producing_property=False)], 2025)
     w, f = r["rows"][0]["form_7203"], r["totals"]["facts"]
     assert (w["line3"]["3i"], w["line40"]["c"], f["f4684_k1_income_loss"], f["f4684_k1_gain"]) == (1000, 4000, 4000, 1000)
+
+
+def test_box_10_code_b_is_a_net_loss():
+    with pytest.raises(ValueError, match="net loss from involuntary conversions"):
+        schedule_k1s.prepare([k1(beginning_stock_basis=10000, box10b_gain=5000, box10b_business_loss=3000,
+                                 involuntary_conversion_passive=False,
+                                 involuntary_conversion_gain_from_income_producing_property=False)], 2025)

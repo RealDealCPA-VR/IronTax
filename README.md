@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-518%2F518-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-519%2F519-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -33,10 +33,10 @@ can't do something, it says so. It does not guess.
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
 | California Tax Table values reproduced exactly | **6,006 / 6,006** (1,001 rows × 3 columns × 2024, 2025) |
-| Benchmark cases (expected values from outside the engine) | **518 / 518**, false certification **0.0** |
+| Benchmark cases (expected values from outside the engine) | **519 / 519**, false certification **0.0** |
 | Authority excerpts verified against stored sources | **1,013 / 1,013**, 0 unverified |
 | Official source snapshots, hash-checked | **583** |
-| Tests | **1,860** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **1,862** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
