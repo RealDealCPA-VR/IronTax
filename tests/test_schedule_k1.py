@@ -745,3 +745,14 @@ def test_box_11_code_r_specially_allocated_ordinary_gain(kb):
         schedule_k1.prepare([k1(box1=20000, box11r=5000, material_participation=False)], 2025)
     with pytest.raises(ValueError, match="limited by basis"):
         schedule_k1.prepare([k1(box1=20000, box11r=-5000)], 2025)
+
+
+# TODO 13.16 part 59: box 11 code Q, Fannie Mae or Freddie Mac qualified preferred stock, on Schedule D line 5 or 12.
+def test_box_11_code_q_fannie_freddie_preferred_stock():
+    r = schedule_k1.prepare([k1(box1=20000, box9a=1000, box11q_short_term=-300, box11q_long_term=2000,
+                                financial_institution=False)], 2025)
+    assert (r["facts"]["schedule_d_line5"], r["facts"]["schedule_d_line12"]) == (-300, 3000)
+    with pytest.raises(ValueError, match="Rev. Proc. 2008-64"):
+        schedule_k1.prepare([k1(box1=20000, box11q_long_term=2000, financial_institution=True)], 2025)
+    with pytest.raises(ValueError, match="financial_institution"):
+        schedule_k1.prepare([k1(box1=20000, box11q_long_term=2000)], 2025)

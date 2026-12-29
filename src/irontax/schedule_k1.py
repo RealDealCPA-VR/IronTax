@@ -57,6 +57,11 @@ line 11; added to f4797_ordinary), and it increases basis (worksheet line 4k). W
 nonpassive, and outside a trading business it comes out of net investment income on Form 8960 line 5b; a passive gain
 (Form 8582) and a loss (limited by basis) are refused by name.
 
+Box 11 code Q (box11q_short_term, box11q_long_term), gain or loss on Fannie Mae or Freddie Mac qualified preferred
+stock: "If the partner isn't a financial institution, report the gain or loss on Schedule D (Form 1040), line 5 or 12"
+(the statement gives the dates, so the term), so it is added to box 8 or box 9a (asked: financial_institution; true,
+Form 4797 under Rev. Proc. 2008-64, is refused by name).
+
 Box 11 code E (box11e), cancellation of debt, is included in gross income on Schedule 1 line 8c (Partner's
 Instructions, code E; added to other_income) and increases basis (worksheet line 4k). It is nonpassive income when
 the debt was not allocable to passive activities when discharged (Instructions for Form 8582): asked
@@ -203,7 +208,8 @@ from __future__ import annotations
 from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
-         "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box11r", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box13ab", "box13ae", "box13ac", "box13ad", "box14a", "box14b", "box14c", "box17a", "box17b", "box17c",
+         "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box11r",
+         "box11q_short_term", "box11q_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box13ab", "box13ae", "box13ac", "box13ad", "box14a", "box14b", "box14c", "box17a", "box17b", "box17c",
          "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box20a", "box20b", "box20n", "box20v", "box20ae",
          "box20af", "box20ag", "box20ay", "box20an", "box20ao", "box20aq",
          "box20x", "box20aa", "box20ax", "box20ai", "box20aj",
@@ -217,7 +223,7 @@ BOOLS = ("material_participation", "trading_business", "box4b_net_investment_inc
          "involuntary_conversion_passive", "involuntary_conversion_gain_from_income_producing_property",
          "box17b_capital_or_section_1231", "liquidating_distribution", "general_partner",
          "se_optional_method", "credits_from_passive_activity", "research_credit_eligible_small_business",
-         "form_8990_required", "farm_income_averaging", "social_security_benefits_received")
+         "form_8990_required", "farm_income_averaging", "social_security_benefits_received", "financial_institution")
 OTHER = ("partnership", "form", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive",
          "debt_financed_distribution_use")
 # Worksheet Part II line 15 loss classes this module carries, with the box that feeds each.
@@ -699,6 +705,25 @@ def fold_debt_financed_interest(k1: dict, what: str, code: str, investment_box: 
     return folded
 
 
+def fold_code_q(k1: dict, what: str) -> dict:
+    """Box 11 code Q, Fannie Mae or Freddie Mac qualified preferred stock: Schedule D line 5 or 12, as boxes 8 and 9a."""
+    st, lt = _d(k1.get("box11q_short_term", 0)), _d(k1.get("box11q_long_term", 0))
+    if not (st or lt):
+        return k1
+    if _flag(k1, "financial_institution", what):
+        raise ValueError(f"{what}: a financial institution reports box 11 code Q under the Instructions for Form 4797 "
+                         f"and Rev. Proc. 2008-64, which is not supported ({TODO})")
+    for amount, box in ((st, "box8"), (lt, "box9a")):
+        other = _d(k1.get(box, 0))
+        if amount and other and (amount > 0) != (other > 0):
+            raise ValueError(f"{what}: box 11 code Q of the opposite sign to {box} is not supported: how basis limits "
+                             f"the netted amount is not given ({TODO})")
+    folded = {k: v for k, v in k1.items() if k not in ("box11q_short_term", "box11q_long_term")}
+    folded["box8"] = _d(k1.get("box8", 0)) + st
+    folded["box9a"] = _d(k1.get("box9a", 0)) + lt
+    return folded
+
+
 def fold_code_s(k1: dict, what: str, boxes: tuple) -> tuple:
     """Partnership box 11 code S or S corporation box 10 code S, non-portfolio capital gain (loss): the short-term and
     long-term totals go on Schedule D lines 5 and 12, as boxes 8 and 9a (S corporation 7 and 8a) do, so they are added
@@ -773,6 +798,7 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
                              "is required")
         k1, code_s_nii = fold_code_s(k1, what, ("box11s_short_term", "box11s_long_term", "box8", "box9a"))
         k1 = fold_debt_financed_interest(k1, what, "box13ac", "box13h")
+        k1 = fold_code_q(k1, what)
         if _d(k1.get("box13ad", 0)):   # box 13 code AD: oil and gas working interest interest
             if _d(k1["box13ad"]) < 0:
                 raise ValueError(f"{what}: box13ad (interest on a working interest in oil or gas) can't be negative")
