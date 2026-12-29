@@ -134,7 +134,7 @@ Anything not listed here is **not supported**: IronTax abstains or flags it.
 | `fed.ind.pub526_worksheet2` | Pub. 526 Worksheet 2: applying the percentage limits to charitable contributions | 2024–2025 | validated | 3 / 0 |
 | `fed.ind.pub936_table1` | Pub. 936 Table 1: qualified loan limit and the deductible share of home mortgage interest | 2024–2025 | validated | 2 / 0 |
 | `fed.ind.qbi_deduction` | Qualified business income deduction (Form 8995 line 15 / 17, Form 8995-A line 39 / 41) | 2024–2026 | validated | 8 / 0 |
-| `fed.ind.qbi_form_8995` | Qualified business income deduction before the 2026 minimum: Form 8995, or Form 8995-A for one trade or business above the threshold | 2024–2026 | validated | 20 / 0 |
+| `fed.ind.qbi_form_8995` | Qualified business income deduction before the 2026 minimum: Form 8995, or Form 8995-A for one trade or business above the threshold | 2024–2026 | validated | 23 / 0 |
 | `fed.ind.qbi_minimum_deduction` | Minimum QBI deduction for active qualified business income (from 2026) | 2026–2026 | validated | 3 / 0 |
 | `fed.ind.rate_28_gain_worksheet` | 28% Rate Gain Worksheet (Schedule D line 18) | 2024–2026 | validated | 7 / 0 |
 | `fed.ind.regular_tax` | Regular income tax on taxable income (Form 1040 line 16) | 2024–2026 | validated | 47 / 0 |

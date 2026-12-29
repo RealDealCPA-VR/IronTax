@@ -826,8 +826,12 @@ Global acceptance rules (apply to every task):
   participation is nonpassive (k1_nonpassive_income, not net investment income). Asked: material_participation,
   trading_business, active_participation, real_estate_professional; a trading business and a real estate
   professional's rental are refused by name, as are negative amounts (a trust passes losses only in its final
-  year, box 11). Still open in 13.18: box 9, 11 codes A and B, 12 codes B-J, 13 credits and 14 other than code H,
-  and the items listed in the heading.
+  year, box 11).
+  Part 10 done 2026-12-29: box 14 code I, section 199A information, as a box14i object: amount joins k1_qbi,
+  section_199a_dividends joins qualified_reit_ptp_income (Form 8995 line 6), and w2_wages, ubia and sstb fill the
+  Form 8995-A facts when the trust's business is the return's only one; with partnership QBI or a Schedule C it
+  sets qbi_multiple_businesses (rule fed.ind.qbi_form_8995 1.4.0). Still open in 13.18: box 9, 11 codes A and B,
+  12 codes B-J, 13 credits and 14 other than codes H and I, and the items listed in the heading.
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -1785,6 +1789,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (estate and trust K-1 section 199A information, 13.18 part 10):** box 14 code I to the QBI deduction.
+  Gate: 1,907 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 190 rules, 1,016 authorities, 586 snapshots.
 - **2026-12-29 (estate and trust K-1 business and rental income, 13.18 part 9):** boxes 6-8 on Schedule E line 33 and Form 8582.
   Gate: 1,905 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 190 rules, 1,016 authorities, 586 snapshots.
 - **2026-12-29 (estate and trust K-1 portfolio income, 13.18 part 8):** box 5 on Schedule E line 33 and Form 8960.

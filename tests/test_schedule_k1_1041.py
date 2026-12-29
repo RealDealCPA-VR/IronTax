@@ -34,7 +34,7 @@ def test_boxes_are_added_to_their_lines():
     ({"box12b": 100}, "box 12 other than code A"),
     ({"box11a": 100}, "box 11 codes A and B"),
     ({"box13c": 100}, "box 13 \\(credits other than codes A and B"),
-    ({"box14a": 100}, "box 14 other than code H"),
+    ({"box14a": 100}, "box 14 other than codes H and I"),
     ({"box2": 100}, "unknown key 'box2'"),
     ({"box1": -1}, "box1 can't be negative"),
     ({"box2a": 100, "box2b": 200}, "qualified dividends"),
@@ -228,3 +228,31 @@ def test_passive_income_asks_eic_worksheet_1():
     facts = {}
     _prepare_estate_trust_k1s({"estate_trust_k1s": [_k1(box8=700)]}, 2025, facts)
     assert facts["eic_worksheet1_items"].value is True and facts["f8582_line2a"].value == 700
+
+
+def test_section_199a_information_gives_the_qbi_deduction(kb):
+    # Single, 2025: wages 60,000; box 6 20,000 nonpassive with box 14 code I QBI 20,000; box 2a 1,000 of which
+    # 1,000 is section 199A dividends. AGI 81,000; taxable income before the QBI deduction 65,250 (less 15,750).
+    # Form 8995: 20% of 20,000 = 4,000, plus 20% of 1,000 = 200; limit 20% of 65,250 less 0 net capital gain =
+    # 13,050. Deduction 4,200; taxable income 61,050.
+    k1 = _k1(box6=20000, material_participation=True, trading_business=False, box2a=1000,
+             box14i={"amount": 20000, "section_199a_dividends": 1000})
+    v = values(resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+                        "estate_trust_k1s": [k1]}, kb))
+    assert (v["agi"], v["taxable_income"]) == (81000, 61050)
+
+
+def test_section_199a_information_counts_the_businesses():
+    from irontax.pipeline import _prepare_estate_trust_k1s
+    one = {"estate_trust_k1s": [_k1(box14i={"amount": 500, "w2_wages": 300, "ubia": 0, "sstb": False})]}
+    facts = {}
+    _prepare_estate_trust_k1s(one, 2025, facts)
+    assert facts["k1_qbi"].value == 500 and facts["qbi_w2_wages"].value == 300 and facts["qbi_is_sstb"].value is False
+    assert "qbi_multiple_businesses" not in facts
+    facts = {}
+    _prepare_estate_trust_k1s(one, 2025, facts, {"qbi": [{"amount": 100}]})
+    assert facts["qbi_multiple_businesses"].value is True and "qbi_w2_wages" not in facts
+    with pytest.raises(ValueError, match="box14i patron is not supported"):
+        schedule_k1_1041.prepare([_k1(box14i={"patron": 1})], 2025)
+    with pytest.raises(ValueError, match="box14i w2_wages can't be negative"):
+        schedule_k1_1041.prepare([_k1(box14i={"w2_wages": -1})], 2025)

@@ -40,11 +40,14 @@ the Instructions for Schedule K-1 (Form 1041) (2024-2026), the amounts are added
     box13a   credit for estimated taxes: a payment of estimated tax (Form 1040 line 26) made on January 15 of the next
              year, the fourth Form 2210 due date, so it joins estimated_payments and est_payment_q4
     box13b   backup withholding: Form 1040 line 25c, with the federal income tax withheld
+    box14i   section 199A information, an object: amount (the qualified business income or loss, signed), w2_wages,
+             ubia and sstb for the trade or business (used when it is the return's only one), and
+             section_199a_dividends (Form 8995 line 6, with the qualified REIT dividends); amount joins k1_qbi
     box14h   net investment income tax adjustment, when positive: Form 8960 line 7, which also increases MAGI on
              line 13 (a negative amount, with its MAGI adjustment from the trust's statement, is refused by name)
 
 The amounts are positive (box 12 code A is signed). Every other box is refused by name: 9 (directly apportioned
-deductions), 11 codes A and B (excess deductions on termination), 12 other than code A, 13 other than codes A and B, and 14 other than code H.
+deductions), 11 codes A and B (excess deductions on termination), 12 other than code A, 13 other than codes A and B, and 14 other than codes H and I.
 """
 
 from __future__ import annotations
@@ -63,7 +66,7 @@ LOSSES = ("box11c", "box11d")
 REFUSED = {
     "box9": "box 9 (directly apportioned deductions)",
     "box11": "box 11 codes A and B (excess deductions on termination)", "box12": "box 12 other than code A (alternative minimum tax items: codes B-F refigure Form 6251 Part III)",
-    "box13": "box 13 (credits other than codes A and B, estimated taxes and backup withholding)", "box14": "box 14 other than code H (other information)",
+    "box13": "box 13 (credits other than codes A and B, estimated taxes and backup withholding)", "box14": "box 14 other than codes H and I (other information)",
 }
 # Boxes 6-8: business and rental income, placed by whether it is passive.
 ACTIVITY = ("box6", "box7", "box8")
@@ -75,7 +78,9 @@ ASK = {"material_participation": "you materially participated in the trade or bu
        "real_estate_professional": "you qualified as a real estate professional and materially participated in the "
                                    "rental real estate in box 7"}
 FACTS = tuple(dict.fromkeys(BOXES.values())) + ("beneficiary_lt_loss_carryover", "est_payment_q4",
-                                                "k1_nonpassive_income", "f8582_line1a", "f8582_line2a")
+                                                "k1_nonpassive_income", "f8582_line1a", "f8582_line2a", "k1_qbi",
+                                                "qualified_reit_ptp_income")
+QBI_KEYS = ("amount", "w2_wages", "ubia", "sstb", "section_199a_dividends")
 
 
 def _flag(k1: dict, key: str, what: str) -> bool:
@@ -101,7 +106,7 @@ def prepare(k1s: list, year: int) -> dict:
     if not 2024 <= int(year) <= 2026:
         raise ValueError(f"Schedule K-1 (Form 1041) is supported for 2024-2026, not {year}")
     facts = {name: Decimal(0) for name in FACTS}
-    rows, passive = [], Decimal(0)
+    rows, passive, qbi = [], Decimal(0), []
     for n, k1 in enumerate(k1s, 1):
         if not isinstance(k1, dict):
             raise ValueError(f"estate_trust_k1s entry {n} must be an object")
@@ -110,7 +115,7 @@ def prepare(k1s: list, year: int) -> dict:
             raise ValueError(f"estate_trust_k1s entry {n} needs estate_or_trust, the name of the estate or trust")
         what = f"Schedule K-1 (Form 1041) {n} ({name})"
         for key in k1:
-            if key == "estate_or_trust" or key in FLAGS or key in BOXES or key in ACTIVITY:
+            if key in ("estate_or_trust", "box14i") or key in FLAGS or key in BOXES or key in ACTIVITY:
                 continue
             # box11a, box13a, box14 ... : the longest refused box the key starts with
             base = next((b for b in sorted(REFUSED, key=len, reverse=True) if key.startswith(b)), None)
@@ -163,9 +168,26 @@ def prepare(k1s: list, year: int) -> dict:
         facts["f8582_line2a"] += act["box8"]
         passive += act["box8"]
         a.update(act)
+        q = k1.get("box14i")
+        if q is not None:
+            if not isinstance(q, dict):
+                raise ValueError(f"{what}: box14i (section 199A information) must be an object with amount, w2_wages, "
+                                 "ubia, sstb and section_199a_dividends")
+            for key in q:
+                if key not in QBI_KEYS:
+                    raise ValueError(f"{what}: box14i {key} is not supported; give {', '.join(QBI_KEYS)} ({TODO})")
+            for key in ("w2_wages", "ubia", "section_199a_dividends"):
+                if key in q and _d(q[key], f"{what} box14i {key}") < 0:
+                    raise ValueError(f"{what}: box14i {key} can't be negative")
+            if "sstb" in q and not isinstance(q["sstb"], bool):
+                raise ValueError(f"{what}: box14i sstb must be true or false")
+            facts["k1_qbi"] += _d(q.get("amount", 0), f"{what} box14i amount")
+            facts["qualified_reit_ptp_income"] += _d(q.get("section_199a_dividends", 0), f"{what} box14i section_199a_dividends")
+            if "amount" in q or any(k in q for k in ("w2_wages", "ubia", "sstb")):
+                qbi.append(q)
         for box, fact in BOXES.items():
             facts[fact] += -a[box] if box in LOSSES else a[box]
         facts["beneficiary_lt_loss_carryover"] += a["box11d"]
         facts["est_payment_q4"] += a["box13a"]
         rows.append({"estate_or_trust": name, **{box: value for box, value in a.items() if value}})
-    return {"facts": facts, "rows": rows, "passive": passive}
+    return {"facts": facts, "rows": rows, "passive": passive, "qbi": qbi}

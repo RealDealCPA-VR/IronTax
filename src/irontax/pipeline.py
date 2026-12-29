@@ -194,7 +194,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     # Form 4562 from the case's assets; with the business's profit before depreciation, Schedule C net profit too.
     depreciation = _prepare_form_4562(case, year, kb, facts, sale_conflicts)
     partners = _prepare_k1s(case, year, facts, sale_conflicts, s_corps)
-    beneficiary = _prepare_estate_trust_k1s(case, year, facts)
+    beneficiary = _prepare_estate_trust_k1s(case, year, facts, partners, sale_conflicts)
     rentals = _prepare_rentals(case, year, facts, sale_conflicts)
     casualties = {}
     k1_line34 = {k: (partners or {}).get("facts", {}).get(f"f4684_k1_{k}", Decimal(0))
@@ -674,7 +674,8 @@ _K1_COMPUTED = ("k1_nonpassive_income", "k1_royalties", "k1_business_losses", "k
                 "f8582_line2c")
 
 
-def _prepare_estate_trust_k1s(case: dict, year: int, facts: dict) -> dict:
+def _prepare_estate_trust_k1s(case: dict, year: int, facts: dict, partners: dict | None = None,
+                              conflicts: list | None = None) -> dict:
     """Schedule K-1 (Form 1041) from case["estate_trust_k1s"]: each box's amount is added to its line, which the stated
     amount must leave out (Instructions for Schedule K-1 (Form 1041), boxes 1-4c, 10 and 13 code B). Box 5 goes on
     Schedule E line 33 column (f); boxes 6-8 go on column (d), with Form 8582, or (f)."""
@@ -692,6 +693,19 @@ def _prepare_estate_trust_k1s(case: dict, year: int, facts: dict) -> dict:
     if (prepared["facts"]["estate_trust_income"] or prepared["passive"]) and "eic_worksheet1_items" not in facts:
         # Box 5 can include royalties (Pub. 596 Worksheet 1 line 8): the worksheet is asked, not assumed away.
         facts["eic_worksheet1_items"] = Fact(True, "computed", f"{ref}: box 5 portfolio income, which can include royalties")
+    qbi = prepared["qbi"]
+    if qbi:   # box 14 code I: one more trade or business for each K-1 that gives QBI
+        businesses = len(qbi) + len((partners or {}).get("qbi") or []) + (
+            1 if "schedule_c_net_profit" in facts and facts["schedule_c_net_profit"].value else 0)
+        if businesses > 1:
+            if "qbi_multiple_businesses" not in facts:
+                facts["qbi_multiple_businesses"] = Fact(True, "computed", f"{ref}: {businesses} trades or businesses")
+        else:
+            for key, name in (("w2_wages", "qbi_w2_wages"), ("ubia", "qbi_ubia"), ("sstb", "qbi_is_sstb")):
+                if key in qbi[0]:
+                    value = qbi[0][key] if key == "sstb" else Decimal(str(qbi[0][key]))
+                    _computed(facts, conflicts if conflicts is not None else [], name, value,
+                              f"{ref}: box 14 code I, section 199A information", "estate-trust-k1s-and-return-lines")
     for name, value in prepared["facts"].items():
         if value:
             if name in facts:
