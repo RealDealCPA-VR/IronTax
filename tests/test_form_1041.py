@@ -196,6 +196,10 @@ def test_schedule_i_part_ii_and_the_exemption(kb):
     assert (t["fid_si_line52"], r.values["fid_amt"]) == (18018, 0)
     # 2026: the exemption (31,400) phases out at 50% above 104,800: line 27 = 110,000 gives 31,400 - 2,600 = 28,800
     # and line 50 = 26% x 81,200 = 21,112.
+    # A 100 foreign tax credit: line 53 = 31,249.50 - 100 = 31,149.50 is more than line 50 (18,018), so no AMT and no
+    # AMT Form 1116 is needed (Instructions for Schedule I, line 51).
+    r = calc(kb, 2025, {**facts, "fid_foreign_tax_credit": 100, "fid_credits": 100}, ["fid_amt"])
+    assert r.values["fid_amt"] == 0 and {e.step: e.result for e in r.trace}["fid_si_line53"] == D("31149.50")
     r = calc(kb, 2026, {**facts, "fid_si_other_adjustments": 10000}, ["fid_amt"])
     assert {e.step: e.result for e in r.trace}["fid_si_line52"] == 21112
 
@@ -204,7 +208,8 @@ def test_schedule_i_part_ii_and_the_exemption(kb):
     ({"fid_qualified_dividends_estate": 1000, "fid_ordinary_dividends": 1000, "fid_si_capital_gains_differ": True},
      "AMT Schedule D"),
     ({"fid_si_atnol_carryovers": 5000, "fid_si_atnol_disaster": True}, "qualified disaster"),
-    ({"fid_foreign_tax_credit": 100}, "foreign tax credit"),
+    ({"fid_foreign_tax_credit": 100, "fid_credits": 100}, "AMT foreign tax credit"),
+    ({"fid_foreign_tax_credit": 100}, "part of fid_credits"),
 ])
 def test_schedule_i_refusals(kb, extra, message):
     r = calc(kb, 2025, {**AMT_2025, **extra}, ["fid_amt"])

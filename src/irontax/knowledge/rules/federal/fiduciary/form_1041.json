@@ -430,7 +430,7 @@
   },
   {
     "id": "fed.fid.tax",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule G: the tax on taxable income (rate schedule and Schedule D Part V), the net investment income tax, payments, and the amount owed or overpaid (Form 1041 lines 24-29)",
@@ -1139,8 +1139,8 @@
       },
       {
         "name": "fid_si_line52",
-        "expr": "0 if fid_si_line27 <= fid_si_line43 else (unsupported('Schedule I line 51: the AMT foreign tax credit (an AMT Form 1116) is not figured') if fid_foreign_tax_credit > 0 else fid_si_line50)",
-        "line": "Schedule I lines 51-52: tentative minimum tax (no AMT when line 27 is not more than the exemption)",
+        "expr": "0 if fid_si_line27 <= fid_si_line43 else fid_si_line50",
+        "line": "Schedule I line 50 when line 27 is more than the exemption (no AMT otherwise); line 52 is line 50 less the AMT foreign tax credit (line 51)",
         "authority": [
           "f1041si-2024",
           "f1041si-2025",
@@ -1151,13 +1151,26 @@
         ]
       },
       {
-        "name": "fid_amt",
-        "expr": "max(0, fid_si_line52 - fid_sch_g_line1a)",
-        "line": "Schedule I lines 53-54 and Schedule G line 1c: alternative minimum tax, the tentative minimum tax less the Schedule G line 1a tax",
+        "name": "fid_si_line53",
+        "expr": "unsupported('Schedule G line 2a, the foreign tax credit, is part of fid_credits and cannot be more') if fid_foreign_tax_credit > fid_credits else fid_sch_g_line1a - fid_foreign_tax_credit",
+        "line": "Schedule I line 53: Schedule G line 1a less the foreign tax credit (line 2a)",
         "authority": [
           "f1041si-2024",
           "f1041si-2025",
           "f1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_amt",
+        "expr": "max(0, fid_si_line52 - fid_si_line53) if fid_foreign_tax_credit == 0 or fid_si_line52 <= fid_si_line53 else unsupported('Schedule I line 51: the AMT foreign tax credit (an AMT Form 1116 for each category) is not figured; it is needed because line 50 is more than line 53')",
+        "line": "Schedule I line 54 and Schedule G line 1c: line 52 less line 53 (no AMT when line 50 is not more than line 53, whatever the AMT foreign tax credit)",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026",
+          "i1041si-2024",
+          "i1041si-2025",
+          "i1041si-2026"
         ]
       },
       {

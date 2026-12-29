@@ -892,6 +892,10 @@ Global acceptance rules (apply to every task):
   (fid_si_atnol_carryovers), limited to 90% of lines 1-21 combined, as the 2024-2026 instructions direct. Refused by
   name: an ATNOL attributable to qualified disaster or similar losses (not subject to the 90% limit). Still open:
   the AMT foreign tax credit.
+  Part 21 done 2026-12-29: Schedule I line 53 is Schedule G line 1a less the foreign tax credit (line 2a); when line
+  50 is not more than line 53 the estate or trust owes no AMT whatever its AMT foreign tax credit (Instructions for
+  Schedule I, line 51), so a foreign tax credit is refused only when line 50 is more than line 53. Still open: the
+  AMT foreign tax credit itself (an AMT Form 1116 for each category; Form 1041's own Form 1116 is stated today).
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -1886,6 +1890,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (Schedule I line 53, 13.18 part 21):** a foreign tax credit no longer blocks a trust with no AMT.
+  Gate: 1,955 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 192 rules, 1,025 authorities, 595 snapshots.
 - **2026-12-29 (Schedule I ATNOLD, 13.18 part 20):** an estate's or trust's ATNOLD is limited to 90% of AMTI.
   Gate: 1,954 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 192 rules, 1,025 authorities, 595 snapshots.
 - **2026-12-29 (Schedule I, 13.18 part 19):** an estate's or trust's AMT is figured on Schedule I Parts I-IV.
