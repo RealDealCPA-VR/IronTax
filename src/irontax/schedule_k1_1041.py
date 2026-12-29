@@ -59,11 +59,18 @@ the Instructions for Schedule K-1 (Form 1041) (2024-2026), the amounts are added
              ubia and sstb for the trade or business (used when it is the return's only one), and
              section_199a_dividends (Form 8995 line 6, with the qualified REIT dividends); amount joins k1_qbi
     box14a   tax-exempt interest: Form 1040 line 2a (page 2 of the K-1), with the other tax-exempt interest
+    box14b   foreign taxes: Schedule 3 line 1 (the foreign tax credit) or Schedule A line 6. The credit needs Form
+             1116's categories of income, which the K-1 does not give, so box14b is accepted only with
+             foreign_taxes_given_on_return: true, saying the taxes are on the return's Form 1116 lines
+             (ftc_passive_taxes, ftc_general_taxes), in the credit taken without Form 1116 or with the deducted
+             taxes; shown on the K-1's row
     box14e   net investment income: Form 4952 line 4a, with the K-1 investment income
+    box14f   gross farming and fishing income (part of box 6): Schedule E line 42, information for the Form 2210
+             farmer or fisherman test (farmer_or_fisherman_2210f); shown on the K-1's row
     box14h   net investment income tax adjustment, when positive: Form 8960 line 7, which also increases MAGI on
              line 13 (a negative amount, with its MAGI adjustment from the trust's statement, is refused by name)
 
-The amounts are positive (box 12 codes A and G-I are signed). Every other box is refused by name: 11 code B (excess deductions on termination), 12 codes other than A-J, 13 other than codes A and B, and 14 other than codes A, E, H and I.
+The amounts are positive (box 12 codes A and G-I are signed). Every other box is refused by name: 11 code B (excess deductions on termination), 12 codes other than A-J, 13 other than codes A and B, and 14 other than codes A, B, E, F, H and I.
 """
 
 from __future__ import annotations
@@ -84,19 +91,22 @@ LOSSES = ("box11c", "box11d")
 REFUSED = {
     "box9": "box 9 by code (give box9 as an object of the deductions by the box of their activity, box5-box8)",
     "box11": "box 11 code B (excess deductions on termination: the non-miscellaneous itemized deductions the trust's statement places on Schedule A lines)", "box12": "box 12 codes other than A-J",
-    "box13": "box 13 (credits other than codes A and B, estimated taxes and backup withholding)", "box14": "box 14 other than codes A, E, H and I (other information)",
+    "box13": "box 13 (credits other than codes A and B, estimated taxes and backup withholding)", "box14": "box 14 other than codes A, B, E, F, H and I (other information)",
 }
 # Box 12 codes B-F: the capital gain parts of code A (Form 6251 Part III refigured).
 AMT_GAIN_PARTS = ("box12b", "box12c", "box12d", "box12e", "box12f")
 # Boxes 6-8: business and rental income, placed by whether it is passive.
 ACTIVITY = ("box6", "box7", "box8")
 FLAGS = ("nol_from_years_after_2017", "material_participation", "trading_business", "active_participation",
-         "real_estate_professional")
+         "real_estate_professional", "foreign_taxes_given_on_return")
 ASK = {"material_participation": "you materially participated in the trade or business in box 6",
        "trading_business": "the box 6 trade or business is trading in financial instruments or commodities",
        "active_participation": "you actively participated in the rental real estate in box 7",
        "real_estate_professional": "you qualified as a real estate professional and materially participated in the "
-                                   "rental real estate in box 7"}
+                                   "rental real estate in box 7",
+       "foreign_taxes_given_on_return": "the box 14 code B foreign taxes are given on the return's Form 1116 lines "
+                                        "(ftc_passive_taxes, ftc_general_taxes), in the credit taken without Form 1116 "
+                                        "or with the deducted taxes"}
 FACTS = tuple(dict.fromkeys(BOXES.values())) + ("beneficiary_lt_loss_carryover", "est_payment_q4",
                                                 "k1_nonpassive_income", "f8582_line1a", "f8582_line2a", "k1_qbi",
                                                 "qualified_reit_ptp_income")
@@ -135,7 +145,7 @@ def prepare(k1s: list, year: int) -> dict:
             raise ValueError(f"estate_trust_k1s entry {n} needs estate_or_trust, the name of the estate or trust")
         what = f"Schedule K-1 (Form 1041) {n} ({name})"
         for key in k1:
-            if key in ("estate_or_trust", "box9", "box12j", "box14i") or key in AMT_GAIN_PARTS or key in FLAGS or key in BOXES or key in ACTIVITY:
+            if key in ("estate_or_trust", "box9", "box12j", "box14b", "box14f", "box14i") or key in AMT_GAIN_PARTS or key in FLAGS or key in BOXES or key in ACTIVITY:
                 continue
             # box11a, box13a, box14 ... : the longest refused box the key starts with
             base = next((b for b in sorted(REFUSED, key=len, reverse=True) if key.startswith(b)), None)
@@ -235,6 +245,18 @@ def prepare(k1s: list, year: int) -> dict:
             if j < 0:
                 raise ValueError(f"{what}: box12j can't be negative")
             row["box12j"] = j   # exclusion items: for next year's Form 8801
+        for box in ("box14b", "box14f"):
+            if k1.get(box) is not None:
+                amount = _d(k1[box], f"{what} {box}")
+                if amount < 0:
+                    raise ValueError(f"{what}: {box} can't be negative")
+                if amount and box == "box14b" and not _flag(k1, "foreign_taxes_given_on_return", what):
+                    raise ValueError(f"{what}: the box 14 code B foreign taxes are credited on Form 1116 by category of "
+                                     f"income, which the K-1 does not give: put them on the return's Form 1116 lines "
+                                     f"(ftc_passive_taxes, ftc_general_taxes), in the credit taken without Form 1116, "
+                                     f"or with the deducted taxes, and say so (foreign_taxes_given_on_return: true)")
+                if amount:
+                    row[box] = amount
         for box in AMT_GAIN_PARTS:
             if box in k1:
                 part = _d(k1[box], f"{what} {box}")

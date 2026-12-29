@@ -33,7 +33,7 @@ def test_boxes_are_added_to_their_lines():
     ({"box12k": 100}, "box 12 codes other than A-J"),
     ({"box11b": 100}, "box 11 code B \\(excess deductions on termination"),
     ({"box13c": 100}, "box 13 \\(credits other than codes A and B"),
-    ({"box14c": 100}, "box 14 other than codes A, E, H and I"),
+    ({"box14c": 100}, "box 14 other than codes A, B, E, F, H and I"),
     ({"box2": 100}, "unknown key 'box2'"),
     ({"box1": -1}, "box1 can't be negative"),
     ({"box2a": 100, "box2b": 200}, "qualified dividends"),
@@ -319,3 +319,14 @@ def test_tax_exempt_interest_and_net_investment_income(kb):
     v = values(resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
                         "estate_trust_k1s": [_k1(box14a=700)]}, kb))
     assert (v["agi"], v["taxable_income"]) == (60000, 44250)
+
+
+def test_foreign_taxes_and_farming_income_are_shown(kb):
+    p = schedule_k1_1041.prepare([_k1(box14b=80, foreign_taxes_given_on_return=True, box6=900,
+                                      material_participation=True, trading_business=False, box14f=900)], 2025)
+    assert p["rows"][0]["box14b"] == 80 and p["rows"][0]["box14f"] == 900
+    assert p["facts"]["k1_nonpassive_income"] == 900   # code F is part of box 6, not added again
+    with pytest.raises(ValueError, match="foreign_taxes_given_on_return: true"):
+        schedule_k1_1041.prepare([_k1(box14b=80)], 2025)
+    with pytest.raises(ValueError, match="box14f can't be negative"):
+        schedule_k1_1041.prepare([_k1(box14f=-1)], 2025)

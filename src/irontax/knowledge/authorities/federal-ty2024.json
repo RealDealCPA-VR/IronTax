@@ -3119,7 +3119,8 @@
       "you may deduct the excess deductions shown in box 11, code A, as an adjustment to income. Report this amount on Schedule 1 (Form 1040), Part II, line 24k.",
       "The fiduciary must attach a statement showing depreciation, depletion, and amortization directly apportioned to you, if any, for each activity reported in boxes 5 through 8.",
       "Codes G through I. Include the amount with any of these codes on the applicable line of Form 6251.",
-      "Code J. Exclusion items. If you pay AMT in 2024, the amount in box 12, code J, will help you figure any minimum tax credit for 2025."
+      "Code J. Exclusion items. If you pay AMT in 2024, the amount in box 12, code J, will help you figure any minimum tax credit for 2025.",
+      "The amount of farming and fishing income is included in box 6. This income is separately stated to help determine if you are subject to a penalty for underpayment of estimated tax."
     ],
     "verification": "verified"
   },
@@ -7990,7 +7991,10 @@
       "9. Directly apportioned deductions Form 8582; or Schedule E, line",
       "E Net investment income Form 4952, line 4a",
       "A Tax-exempt interest",
-      "ZZ Other credits Form 1040 or 1040-SR, line 2a 14. Other information"
+      "ZZ Other credits Form 1040 or 1040-SR, line 2a 14. Other information",
+      "Schedule 3 (Form 1040), line 1; or",
+      "B Foreign taxes",
+      "F Gross farm and fishing income Schedule E, line 42"
     ],
     "verification": "verified"
   }
