@@ -836,6 +836,10 @@ Global acceptance rules (apply to every task):
   Part 57 done 2026-12-29: partnership box 13 code AD, interest on a working interest in oil or gas: without material
   participation it "is investment interest expense and should be reported on Form 4952", so it joins code H (line 15k,
   Form 4952 line 1); with material participation (Schedule E line 28, column (i)) it is refused by name. 2024-2026.
+  Part 58 done 2026-12-29: partnership box 11 code R, specially allocated ordinary gain ("Report this amount on Form
+  4797, Part II, line 10"; 2026 draft: line 11): added to f4797_ordinary and to basis (worksheet line 4k); with
+  material participation outside a trading business it comes out of net investment income on Form 8960 line 5b. A
+  passive gain (Form 8582) and a loss (limited by basis) are refused by name. 2024-2026.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2119,6 +2123,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (partnership box 11 code R, 13.16 part 58):** specially allocated ordinary gain to Form 4797 line 10.
+  Gate: 2,071 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,049 authorities, 617 snapshots.
 - **2026-12-29 (partnership box 13 code AD, 13.16 part 57):** oil and gas working interest interest to Form 4952.
   Gate: 2,070 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,049 authorities, 617 snapshots.
 - **2026-12-29 (K-1 code AC, 13.16 part 56):** debt-financed distribution interest by the use of the proceeds.

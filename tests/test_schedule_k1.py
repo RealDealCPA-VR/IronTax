@@ -729,3 +729,19 @@ def test_box_13_code_ad_oil_gas_interest():
     assert r["rows"][0]["worksheet"]["line15k"] == 250
     with pytest.raises(ValueError, match="Schedule E line 28"):
         schedule_k1.prepare([k1(box1=20000, box13ad=250)], 2025)
+
+
+# TODO 13.16 part 58: box 11 code R, specially allocated ordinary gain, on Form 4797 Part II line 10.
+def test_box_11_code_r_specially_allocated_ordinary_gain(kb):
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+            "partnership_k1s": [k1(box1=20000)]}
+    base = values(resolve(case, kb))
+    case["partnership_k1s"] = [k1(box1=20000, box11r=5000)]
+    assert values(resolve(case, kb))["agi"] == base["agi"] + 5000
+    r = schedule_k1.prepare([k1(box1=20000, box11r=5000)], 2025)
+    assert (r["facts"]["f4797_ordinary"], r["facts"]["f8960_line5b"]) == (5000, -5000)
+    assert r["rows"][0]["worksheet"]["line18"] == 10000 + 20000 + 5000
+    with pytest.raises(ValueError, match="Form 8582"):
+        schedule_k1.prepare([k1(box1=20000, box11r=5000, material_participation=False)], 2025)
+    with pytest.raises(ValueError, match="limited by basis"):
+        schedule_k1.prepare([k1(box1=20000, box11r=-5000)], 2025)
