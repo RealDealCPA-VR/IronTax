@@ -3703,6 +3703,36 @@
         "kind": "worked",
         "derivation": "Partner's Instructions for Schedule K-1 (Form 1065) 2025, box 11 code B: the statement amounts go on Form 4684 Part II line 34, column (b)(i) 8,000 (trade or business property loss) and column (c) 3,000 (gain). Form 4684 line 36 gains 3,000, line 37 losses 8,000; the losses are more, so line 38a = 3,000 - 8,000 = (5,000) goes to Form 4797 line 14 and Schedule 1 line 4. Basis 100,000 + 50,000 + 3,000 covers the loss. AGI 60,000 + 50,000 - 5,000 = 105,000; standard deduction 15,750; QBI deduction 20% of the 45,000 QBI on the partnership's statement = 9,000 (under 20% of 89,250); taxable income 80,250; 2025 Tax Table (80,250-80,300, midpoint 80,275): 5,578.50 + 22% x 31,800 = 12,574.50, 12,575. No self-employment income (no box 14), no NIIT, no AMT."
       }
+    },
+    {
+      "id": "partnership-k1-non-portfolio-capital-gain-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 250000
+      },
+      "partnership_k1s": [
+        {
+          "partnership": "P",
+          "beginning_basis": 20000,
+          "box11s_long_term": 10000,
+          "material_participation": true,
+          "trading_business": false,
+          "all_at_risk": true
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 260000,
+          "niit": 0,
+          "total_tax": 53973
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Partner's Instructions for Schedule K-1 (Form 1065) 2025, box 11 code S: the 10,000 net long-term non-portfolio capital gain goes on Schedule D line 12. Instructions for Form 8960, line 5b: gain from property held in a nonpassive trade or business that is not trading is not net investment income, so NII is 0 and there is no NIIT. AGI 250,000 + 10,000 = 260,000; taxable income 260,000 - 15,750 = 244,250, of which 10,000 is net capital gain. Tax (Rev. Proc. 2024-40 Table 3 and the Qualified Dividends and Capital Gain Tax Worksheet): on 234,250, 1,192.50 + 4,386 + 12,072.50 + 22,548 + 32% x 36,950 = 11,824, total 52,023; plus 15% x 10,000 = 1,500; 53,523. Additional Medicare Tax 0.9% x (250,000 - 200,000) = 450. AMT: AMTI 260,000 - 88,100 = 171,900, 26% x 161,900 + 1,500 = 43,594, under the regular tax. Total 53,973."
+      }
     }
   ]
 }

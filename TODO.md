@@ -727,7 +727,15 @@ Global acceptance rules (apply to every task):
   a passive owner (involuntary_conversion_passive), a column (c) gain from income-producing property
   (involuntary_conversion_gain_from_income_producing_property) and amounts not at risk. Still open: partnership 11
   (other than codes B, C, E and K), 12, 13 codes J-ZZ, 15-17, 20 other than A, B and Z; S corporation 10 (other than
-  codes B, C, E, F and K), 11, 12 codes J-ZZ, 13-15, 16E, 17 other than A, B and V; Form 1116 from Schedule K-3.)
+  codes B, C, E, F and K), 11, 12 codes J-ZZ, 13-15, 16E, 17 other than A, B and V; Form 1116 from Schedule K-3.
+  Part 34 done 2026-12-28: partnership box 11 code S and S corporation box 10 code S, non-portfolio capital gain
+  (loss) (box11s_short_term/box11s_long_term, box10s_*): added to box 8 and box 9a (S corporation 7 and 8a), so on
+  Schedule D lines 5 and 12 and limited by basis with them (irontax.schedule_k1.fold_code_s). Asked
+  material_participation (a passive activity is refused by name) and trading_business; a non-trading owner's gain
+  comes out of Form 8960 on line 5b. Refused by name: an amount of the opposite sign to box 8 or 9a, and a
+  non-trading owner's loss (the line 5b adjustment with the capital loss limit). Still open: partnership 11 (other
+  than codes B, C, E, K and S), 12, 13 codes J-ZZ, 15-17, 20 other than A, B and Z; S corporation 10 (other than
+  codes B, C, E, F, K and S), 11, 12 codes J-ZZ, 13-15, 16E, 17 other than A, B and V; Form 1116 from Schedule K-3.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -1699,6 +1707,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (K-1 non-portfolio capital gain, 13.16 part 34):** box 11 / box 10 code S on Schedule D lines 5 and 12.
+  Gate: 1,865 tests pass; bench 520/520 (99 source-proven, 421 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (Schedule K involuntary conversions, 13.19 part 20):** code B split to each owner; S corporation net-loss check.
   Gate: 1,862 tests pass; bench 519/519 (99 source-proven, 420 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (K-1 involuntary conversions, 13.16 part 33):** box 11 / box 10 code B on Form 4684 line 34.

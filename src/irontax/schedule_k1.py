@@ -63,6 +63,13 @@ involuntary_conversion_gain_from_income_producing_property (true is refused by n
 investment income on Form 8960 line 5b. With amounts not at risk it is refused by name (Form 6198). The
 information a partnership gives for personal-use property goes in the case's casualties.
 
+Box 11 code S, non-portfolio capital gain (loss), is given as box11s_short_term and box11s_long_term (signed): the
+totals go on Schedule D lines 5 and 12 (Partner's Instructions, code S), so they are added to box 8 and box 9a and
+limited by basis with them (worksheet lines 4h-4i and 15e-15f). The owner is asked material_participation (false,
+a passive activity, is refused by name) and trading_business; a non-trading owner's gains come out of net
+investment income on Form 8960 line 5b. Refused by name: an amount of the opposite sign to box 8 or 9a, and a
+non-trading owner's loss (its Form 8960 line 5b adjustment with the capital loss limit is not figured).
+
 Box 21 (box21), foreign taxes paid or accrued, reduces basis and is limited to it (worksheet line 15d, suspended as
 foreign_taxes). The credit is figured from Schedule K-3, not from box 21 (Partner's Instructions, box 21), so
 when box 21 is allowed the return asks foreign_taxes_from_k3_given: the K-3 amounts are in the Form 1116 lines (or
@@ -76,7 +83,7 @@ are not figured).
 
 A K-1 is a dict. Money keys (default 0): box1, box2, box3, box4a, box4b, box5, box6a, box6b, box7, box8, box9a,
 box9b, box9c, box10, box11b_business_loss, box11b_income_producing_loss, box11b_gain, box11c (signed), box11e, box11k_gains,
-box11k_losses, box14a, box18a, box18b, box18c (as a positive amount), box19a, box21, contributions,
+box11k_losses, box11s_short_term, box11s_long_term, box14a, box18a, box18b, box18c (as a positive amount), box19a, box21, contributions,
 liabilities_begin, liabilities_end. beginning_basis is required. prior_suspended may give the losses suspended by
 basis in earlier years (positive amounts) under ordinary, rental_real_estate, other_rental, short_term, long_term,
 section_1231 and nondeductible. qbi (box 20 code Z) may give amount, w2_wages, ubia and sstb.
@@ -113,7 +120,7 @@ from __future__ import annotations
 from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
-         "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box14a",
+         "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box14a",
          "box18a", "box18b", "box18c", "box19a", "box20a", "box20b", "box21", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
@@ -481,6 +488,33 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
             "at_risk_carryforward": at_risk["carryforward"] if at_risk else Decimal(0)}
 
 
+def fold_code_s(k1: dict, what: str, boxes: tuple) -> tuple:
+    """Partnership box 11 code S or S corporation box 10 code S, non-portfolio capital gain (loss): the short-term and
+    long-term totals go on Schedule D lines 5 and 12, as boxes 8 and 9a (S corporation 7 and 8a) do, so they are added
+    to those boxes. ``boxes`` is (code S short-term key, code S long-term key, short-term box, long-term box). Returns
+    the K-1 with them added and the amount Form 8960 line 5b takes out of net investment income."""
+    s_st, s_lt, st_box, lt_box = boxes
+    st, lt = _d(k1.get(s_st, 0)), _d(k1.get(s_lt, 0))
+    if not (st or lt):
+        return k1, Decimal(0)
+    for amount, box in ((st, st_box), (lt, lt_box)):
+        other = _d(k1.get(box, 0))
+        if amount and other and (amount > 0) != (other > 0):
+            raise ValueError(f"{what}: a non-portfolio capital gain (loss) (code S) of the opposite sign to {box} is "
+                             f"not supported: how basis limits the netted amount is not given ({TODO})")
+    if not _flag(k1, "material_participation", what):
+        raise ValueError(f"{what}: a non-portfolio capital gain (loss) (code S) from a passive activity goes through "
+                         f"Form 8582, which is not supported ({TODO})")
+    trading = _flag(k1, "trading_business", what)
+    if not trading and (st < 0 or lt < 0):
+        raise ValueError(f"{what}: a non-portfolio capital loss (code S) from a trade or business that is not trading "
+                         f"comes out of Form 8960 on line 5b with the capital loss limit, which is not supported ({TODO})")
+    folded = {k: v for k, v in k1.items() if k not in (s_st, s_lt)}
+    folded[st_box] = _d(k1.get(st_box, 0)) + st
+    folded[lt_box] = _d(k1.get(lt_box, 0)) + lt
+    return folded, (Decimal(0) if trading else st + lt)
+
+
 def finish(t: dict, rows: list) -> dict:
     if t["passive_box10"] and any(x["loss"] or x["prior"] for x in t["passive"]):
         raise ValueError(f"{', '.join(t['passive_box10'])}: a passive section 1231 amount with passive losses needs "
@@ -505,6 +539,7 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
         if "beginning_basis" not in k1:
             raise ValueError(f"{what}: beginning_basis (worksheet line 1, the basis at the end of the prior year) "
                              "is required")
+        k1, code_s_nii = fold_code_s(k1, what, ("box11s_short_term", "box11s_long_term", "box8", "box9a"))
         a = {k: _d(k1.get(k, 0)) for k in MONEY}
         if a["box6b"] > a["box6a"]:
             raise ValueError(f"{what}: box6b (qualified dividends) can't exceed box6a")
@@ -522,6 +557,7 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
                     raise ValueError(f"{what}: all_at_risk is true, so at_risk and prior_at_risk can't be given")
             return None
         placed = place(t, k1, what, a, w["line15d"], w["line15c"], at_risk_rule)
+        t["facts"]["f8960_line5b"] -= code_s_nii   # code S gains of a nonpassive, non-trading business
         rows.append({"partnership": k1.get("partnership"), "form": form, "worksheet": w, **placed,
                      "ending_basis": w["line18"], "suspended": w["suspended"]})
     return {**finish(t, rows), "sales": sales}

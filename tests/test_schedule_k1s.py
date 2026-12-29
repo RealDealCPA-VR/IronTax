@@ -369,3 +369,10 @@ def test_box_10_code_b_is_a_net_loss():
         schedule_k1s.prepare([k1(beginning_stock_basis=10000, box10b_gain=5000, box10b_business_loss=3000,
                                  involuntary_conversion_passive=False,
                                  involuntary_conversion_gain_from_income_producing_property=False)], 2025)
+
+
+def test_box_10_code_s_non_portfolio_capital_gain():
+    # Added to box 8a: Form 7203 line 3g and Schedule D line 12; out of net investment income (line 5b).
+    r = schedule_k1s.prepare([k1(beginning_stock_basis=1000, box10s_long_term=3000)], 2025)
+    f = r["totals"]["facts"]
+    assert (f["schedule_d_line12"], f["f8960_line5b"]) == (3000, -3000)

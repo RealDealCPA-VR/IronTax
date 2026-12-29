@@ -439,3 +439,32 @@ def test_box_11_code_b_involuntary_conversions_on_form_4684_line_34(kb):
                                    **flags)]}
     v = values(resolve(case, kb))
     assert (v["agi"], v["form_4797_ordinary_gain"]) == (105000, -5000)
+
+
+def test_box_11_code_s_non_portfolio_capital_gain(kb):
+    r = schedule_k1.prepare([k1(box9a=1000, box11s_long_term=4000, box11s_short_term=500)], 2025)
+    f = r["facts"]
+    assert (f["schedule_d_line5"], f["schedule_d_line12"], f["f8960_line5b"]) == (500, 5000, -4500)
+    # A trading business keeps the gain in net investment income, and may report a loss.
+    r = schedule_k1.prepare([k1(box11s_short_term=-2000, trading_business=True)], 2025)
+    assert (r["facts"]["schedule_d_line5"], r["facts"]["f8960_line5b"]) == (-2000, 0)
+    for kw, match in ((dict(box9a=1000, box11s_long_term=-500, trading_business=True), "opposite sign"),
+                      (dict(box11s_long_term=500, material_participation=False), "passive activity"),
+                      (dict(box11s_long_term=-500), "capital loss limit")):
+        with pytest.raises(ValueError, match=match):
+            schedule_k1.prepare([k1(**kw)], 2025)
+    # NIIT: 250,000 wages; the 10,000 code S gain is not net investment income, the same gain in box 9a is.
+    def niit(**boxes):
+        case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 250000},
+                "partnership_k1s": [k1(beginning_basis=20000, **boxes)]}
+        return values(resolve(case, kb))["niit"]
+    assert (niit(box11s_long_term=10000), niit(box9a=10000)) == (0, 380)
+
+
+def test_box_11_code_s_on_the_return(kb):
+    # Wages 80,000 + 10,000 long-term (Schedule D line 12): taxable 74,250, 64,250 ordinary (Tax Table 9,055)
+    # plus 15% of 10,000.
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 80000},
+            "partnership_k1s": [k1(beginning_basis=20000, box11s_long_term=10000)]}
+    v = values(resolve(case, kb))
+    assert (v["agi"], v["total_tax"]) == (90000, 10555)
