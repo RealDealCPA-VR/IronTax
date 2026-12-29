@@ -600,3 +600,12 @@ def test_schedule_k_cancellation_of_debt_reaches_each_partner(kb):
         o["k1"].update(cod_excluded_under_section_108=False, cod_debt_allocable_to_passive=False)
     ann, bob = flowthrough.simulate(case, kb)["owners"]
     assert (ann["k1"]["box11e"], bob["k1"]["box11e"]) == (D("6000.00"), D("4000.00"))
+
+
+def test_schedule_k_gilti_and_subpart_f_reach_each_shareholder(kb):
+    # Line 10 codes E 8,000 and F 4,000: Carol (75%) 6,000 and 3,000, Dan (25%) 2,000 and 1,000.
+    case = s_corporation()
+    case["facts"].update(scorp_k_section_951a_inclusion=8000, scorp_k_subpart_f_inclusion=4000)
+    carol, dan = flowthrough.simulate(case, kb)["owners"]
+    assert (carol["k1"]["box10e"], carol["k1"]["box10f"], dan["k1"]["box10e"], dan["k1"]["box10f"]) == \
+        (D("6000.00"), D("3000.00"), D("2000.00"), D("1000.00"))

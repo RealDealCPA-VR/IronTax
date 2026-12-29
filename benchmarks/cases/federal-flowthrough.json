@@ -1670,6 +1670,91 @@
         "kind": "worked",
         "derivation": "Same partnership as partnership-general-and-limited-partner-flowthrough-2025 (line 23 = 160,000; Ann 60%, Bob 40%), plus 10,000 of cancellation of debt reported to the partnership on Form 1099-C, which the Instructions for Form 1065 put in box 11 code E (Schedule K line 11). Ann 6,000, Bob 4,000. Line 23 is unchanged."
       }
+    },
+    {
+      "id": "s-corporation-schedule-k-gilti-and-subpart-f-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "return": "1120S",
+      "entity_name": "Widget Inc",
+      "facts": {
+        "scorp_gross_receipts": 400000,
+        "scorp_cost_of_goods_sold": 100000,
+        "scorp_officer_compensation": 80000,
+        "scorp_salaries": 50000,
+        "scorp_deductions": 70000,
+        "scorp_k_interest": 2000,
+        "scorp_k_distributions": 40000,
+        "scorp_k_section_951a_inclusion": 8000,
+        "scorp_k_subpart_f_inclusion": 4000
+      },
+      "owners": [
+        {
+          "name": "Carol",
+          "share": 75,
+          "k1": {
+            "beginning_stock_basis": 50000,
+            "material_participation": true,
+            "officer_services": true,
+            "wages_from_corporation": 80000,
+            "trading_business": false,
+            "all_at_risk": true
+          },
+          "case": {
+            "facts": {
+              "filing_status": "single",
+              "wages": 80000
+            }
+          }
+        },
+        {
+          "name": "Dan",
+          "share": 25,
+          "k1": {
+            "beginning_stock_basis": 20000,
+            "material_participation": false,
+            "officer_services": false,
+            "trading_business": false,
+            "all_at_risk": true
+          },
+          "case": {
+            "facts": {
+              "filing_status": "single"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "scorp_line22": 100000
+        },
+        "owners": {
+          "Carol": {
+            "k1": {
+              "box1": 75000,
+              "box10e": 6000,
+              "box10f": 3000
+            },
+            "values": {
+              "total_income": 165500
+            }
+          },
+          "Dan": {
+            "k1": {
+              "box1": 25000,
+              "box10e": 2000,
+              "box10f": 1000
+            },
+            "values": {
+              "total_income": 28500
+            }
+          }
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Same corporation as s-corporation-pro-rata-flowthrough-2026 (line 22 = 100,000; Carol 75%, Dan 25%), plus Schedule K line 10 code E 8,000 (net CFC tested income; the corporation elected under Proposed Regulations section 1.958-1(e)) and code F 4,000 (subpart F income inclusions), Instructions for Form 1120-S. Box 10 code E: Carol 6,000, Dan 2,000; code F: Carol 3,000, Dan 1,000. The Shareholder's Instructions put code E on Schedule 1 line 8o and code F on the return (line 8n). Total income: Carol 156,500 + 9,000 = 165,500; Dan 25,500 + 3,000 = 28,500."
+      }
     }
   ]
 }

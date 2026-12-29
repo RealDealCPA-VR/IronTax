@@ -438,7 +438,7 @@
   },
   {
     "id": "fed.scorp.income",
-    "version": "1.7.0",
+    "version": "1.8.0",
     "status": "validated",
     "kind": "calculation",
     "title": "S corporation ordinary business income and Schedule K (Form 1120-S)",
@@ -679,6 +679,18 @@
         "default": 0,
         "assumption": "No section 1256 contracts",
         "description": "Schedule K line 10, other income (loss) of the type section 1256 contracts: the Form 6781 line 5 net gain or (loss) (Schedule K-1 box 10 code C)"
+      },
+      "scorp_k_section_951a_inclusion": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No section 951A(a) inclusion",
+        "description": "Schedule K line 10, other income of the type section 951A(a) income inclusions (GILTI; net CFC tested income from 2026), when the corporation elected under Proposed Regulations section 1.958-1(e) to be treated as owning CFC stock (Schedule K-1 box 10 code E)"
+      },
+      "scorp_k_subpart_f_inclusion": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No subpart F inclusion",
+        "description": "Schedule K line 10, other income of the type inclusions of subpart F income (Schedule K-1 box 10 code F)"
       }
     },
     "steps": [
@@ -1165,7 +1177,7 @@
   },
   {
     "id": "fed.scorp.guard.other_items",
-    "version": "1.9.0",
+    "version": "1.10.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -1186,8 +1198,8 @@
       "scorp_has_other_items": {
         "type": "bool",
         "default": false,
-        "assumption": "No Schedule K items other than lines 1-9, 12a-12c, 16a-16d, 16f and 17a-17b (and line 10 section 1256 contracts and line 12e deductions related to royalty income)",
-        "description": "Any of: Schedule K lines 10, 11, 12d, 12e, 13-15, 16e, 17c or 17d (other income other than section 1256 contracts, section 179, section 59(e)(2) expenditures, other deductions other than those related to royalty income, credits, international and AMT items, loan repayments)"
+        "assumption": "No Schedule K items other than lines 1-9, 12a-12c, 16a-16d, 16f and 17a-17b (and line 10 section 1256 contracts and section 951A(a) and subpart F inclusions, and line 12e deductions related to royalty income)",
+        "description": "Any of: Schedule K lines 10, 11, 12d, 12e, 13-15, 16e, 17c or 17d (other income other than section 1256 contracts and section 951A(a) and subpart F inclusions, section 179, section 59(e)(2) expenditures, other deductions other than those related to royalty income, credits, international and AMT items, loan repayments)"
       }
     },
     "condition": "scorp_has_other_items",

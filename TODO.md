@@ -1115,6 +1115,10 @@ Global acceptance rules (apply to every task):
   Part 17 done 2026-12-28: a partnership's cancellation of debt reported on Form 1099-C (Schedule K line 11,
   pship_k_cancellation_of_debt; fed.pship.income 1.9.0) split into each partner's box 11 code E, which goes on the
   partner's Schedule 1 line 8c (13.16 part 30). Guard fed.pship.guard.other_items 1.12.0 updated.
+  Part 18 done 2026-12-28: an S corporation's section 951A(a) and subpart F inclusions (Schedule K line 10 codes E
+  and F, Instructions for Form 1120-S; scorp_k_section_951a_inclusion, scorp_k_subpart_f_inclusion; fed.scorp.income
+  1.8.0) split into each shareholder's box 10 codes E and F, which go on Schedule 1 lines 8o and 8n (13.16 part 31).
+  Guard fed.scorp.guard.other_items 1.10.0 updated.
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -1655,6 +1659,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Schedule K GILTI and subpart F, 13.19 part 18):** an S corporation's inclusions to each shareholder's K-1.
+  Gate: 1,849 tests pass; bench 513/513 (99 source-proven, 414 hand-worked); 190 rules, 1,003 authorities, 583 snapshots.
 - **2026-12-28 (S corporation GILTI and subpart F inclusions, 13.16 part 31):** box 10 codes E and F to lines 8o and 8n.
   Gate: 1,848 tests pass; bench 512/512 (99 source-proven, 413 hand-worked); 190 rules, 1,003 authorities, 583 snapshots.
 - **2026-12-28 (15 more final 2026 releases, 12.19 part 2):** drafts replaced; Form 5329 line 61 capped by the account value.

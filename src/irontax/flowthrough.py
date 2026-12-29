@@ -70,7 +70,8 @@ S_CORPORATION_BOXES = {"box1": "scorp_line22", "box2": "scorp_k_rental_real_esta
                        "box16d": "scorp_k_distributions", **{f"box12{c}": f"scorp_k_contributions_{c}" for c in "abcdefg"},
                        "box12h": "scorp_k_investment_interest", "box17a": "scorp_k_investment_income",
                        "box17b": "scorp_k_investment_expenses", "box16f": "scorp_k_foreign_taxes",
-                       "box12i": "scorp_k_royalty_deductions", "box10c": "scorp_k_section_1256"}
+                       "box12i": "scorp_k_royalty_deductions", "box10c": "scorp_k_section_1256",
+                       "box10e": "scorp_k_section_951a_inclusion", "box10f": "scorp_k_subpart_f_inclusion"}
 
 
 def _d(value, what: str) -> Decimal:
