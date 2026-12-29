@@ -66,7 +66,9 @@ PARTNERSHIP_BOXES = {"box1": "pship_line23", "box2": "pship_k_rental_real_estate
                      "box11b_income_producing_loss": "pship_k_casualty_income_producing_loss",
                      "box11b_gain": "pship_k_casualty_gain",
                      "box11s_short_term": "pship_k_nonportfolio_short_term",
-                     "box11s_long_term": "pship_k_nonportfolio_long_term"}
+                     "box11s_long_term": "pship_k_nonportfolio_long_term",
+                     "box17a": "pship_k_amt_depreciation", "box17b": "pship_k_amt_adjusted_gain",
+                     "box17c": "pship_k_amt_depletion"}
 S_CORPORATION_BOXES = {"box1": "scorp_line22", "box2": "scorp_k_rental_real_estate", "box3": "scorp_k_other_rental",
                        "box4": "scorp_k_interest_passed", "box5a": "scorp_k_ordinary_dividends_passed",
                        "box5b": "scorp_k_qualified_dividends", "box6": "scorp_k_royalties_passed", "box7": "scorp_k_short_term_passed",
@@ -81,7 +83,9 @@ S_CORPORATION_BOXES = {"box1": "scorp_line22", "box2": "scorp_k_rental_real_esta
                        "box10k_gains": "scorp_k_gambling_gains", "box10k_losses": "scorp_k_gambling_losses",
                        "box10b_business_loss": "scorp_k_casualty_business_loss",
                        "box10b_income_producing_loss": "scorp_k_casualty_income_producing_loss",
-                       "box10b_gain": "scorp_k_casualty_gain"}
+                       "box10b_gain": "scorp_k_casualty_gain",
+                       "box15a": "scorp_k_amt_depreciation", "box15b": "scorp_k_amt_adjusted_gain",
+                       "box15c": "scorp_k_amt_depletion"}
 
 
 def _d(value, what: str) -> Decimal:

@@ -1915,6 +1915,86 @@
       }
     },
     {
+      "id": "partnership-schedule-k-amt-items-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "return": "1065",
+      "entity_name": "ABC LLC",
+      "facts": {
+        "pship_gross_receipts": 500000,
+        "pship_cost_of_goods_sold": 200000,
+        "pship_deductions": 100000,
+        "pship_k_interest": 3000,
+        "pship_k_long_term": 10000,
+        "pship_k_amt_depreciation": 10000,
+        "pship_k_amt_depletion": 2000
+      },
+      "owners": [
+        {
+          "name": "Ann",
+          "share": 60,
+          "general_partner": true,
+          "guaranteed_payments_services": 40000,
+          "distributions": 50000,
+          "k1": {
+            "beginning_basis": 100000,
+            "material_participation": true,
+            "trading_business": false,
+            "all_at_risk": true
+          },
+          "case": {
+            "facts": {
+              "filing_status": "single",
+              "federal_withholding": 20000
+            }
+          }
+        },
+        {
+          "name": "Bob",
+          "share": 40,
+          "general_partner": false,
+          "distributions": 20000,
+          "k1": {
+            "beginning_basis": 60000,
+            "material_participation": true,
+            "trading_business": false,
+            "all_at_risk": true
+          },
+          "case": {
+            "facts": {
+              "filing_status": "single",
+              "wages": 80000
+            }
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "pship_line23": 160000
+        },
+        "owners": {
+          "Ann": {
+            "k1": {
+              "box1": 96000,
+              "box17a": 6000,
+              "box17c": 1200
+            }
+          },
+          "Bob": {
+            "k1": {
+              "box1": 64000,
+              "box17a": 4000,
+              "box17c": 800
+            }
+          }
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Same partnership as partnership-general-and-limited-partner-flowthrough-2025 (line 23 = 160,000; Ann 60%, Bob 40%; here both partners materially participate), plus a 10,000 post-1986 depreciation adjustment (Schedule K line 17a) and a 2,000 depletion adjustment other than oil and gas (line 17c), which the Instructions for Form 1065 report in box 17 codes A and C. Ann 6,000 and 1,200, Bob 4,000 and 800. Line 23 is unchanged (AMT adjustments do not change ordinary income)."
+      }
+    },
+    {
       "id": "s-corporation-schedule-k-gilti-and-subpart-f-2026",
       "category": "edge",
       "tax_year": 2026,

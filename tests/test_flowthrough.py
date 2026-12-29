@@ -657,3 +657,19 @@ def test_schedule_k_non_portfolio_capital_gain_reaches_each_partner(kb):
     case["owners"][1]["k1"]["material_participation"] = True   # code S from a passive activity is refused by name
     ann, bob = flowthrough.simulate(case, kb)["owners"]
     assert (ann["k1"]["box11s_long_term"], bob["k1"]["box11s_long_term"]) == (D("3000.00"), D("2000.00"))
+
+
+def test_schedule_k_amt_items_reach_each_owner(kb):
+    # Form 1065 line 17a 10,000 and 17c 2,000 -> Ann (60%) 6,000 and 1,200, Bob (40%) 4,000 and 800.
+    case = partnership()
+    case["facts"].update(pship_k_amt_depreciation=10000, pship_k_amt_depletion=2000)
+    case["owners"][1]["k1"]["material_participation"] = True   # AMT items of a passive activity are refused by name
+    ann, bob = flowthrough.simulate(case, kb)["owners"]
+    assert (ann["k1"]["box17a"], ann["k1"]["box17c"], bob["k1"]["box17a"], bob["k1"]["box17c"]) == \
+        (D("6000.00"), D("1200.00"), D("4000.00"), D("800.00"))
+    # Form 1120-S line 15a -4,000: Carol (75%) -3,000, Dan (25%) -1,000.
+    case = s_corporation()
+    case["facts"]["scorp_k_amt_depreciation"] = -4000
+    case["owners"][1]["k1"]["material_participation"] = True
+    carol, dan = flowthrough.simulate(case, kb)["owners"]
+    assert (carol["k1"]["box15a"], dan["k1"]["box15a"]) == (D("-3000.00"), D("-1000.00"))

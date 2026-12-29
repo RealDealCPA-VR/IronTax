@@ -1180,6 +1180,12 @@ Global acceptance rules (apply to every task):
   code S, which goes on Schedule D lines 5 and 12 (13.16 part 34). Guard fed.pship.guard.other_items 1.15.0 updated.
   An S corporation's code S stays under fed.scorp.guard.other_items: with a built-in gains tax, which of its capital
   gains the deemed loss reduces (lines 7, 8a or code S) is not settled by the stored instructions.
+  Part 22 done 2026-12-28: AMT items, Form 1065 Schedule K lines 17a-17c and Form 1120-S lines 15a-15c (the
+  post-1986 depreciation adjustment, adjusted gain or loss and depletion other than oil and gas; pship_k_amt_* in
+  fed.pship.income 1.13.0, scorp_k_amt_* in fed.scorp.income 1.11.0, signed, stated as the entity figures them), split
+  into each owner's box 17 or box 15 codes A-C, which go on Form 6251 (13.16 part 35). Guards
+  fed.pship.guard.other_items 1.16.0 and fed.scorp.guard.other_items 1.13.0 updated (lines 17d-17f and 15d-15f stay
+  guarded).
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -1720,6 +1726,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Schedule K AMT items, 13.19 part 22):** Form 1065 lines 17a-17c and Form 1120-S lines 15a-15c split to each owner.
+  Gate: 1,869 tests pass; bench 523/523 (99 source-proven, 424 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (K-1 AMT items, 13.16 part 35):** box 17 / box 15 codes A-C on Form 6251 lines 2l, 2k and 2d.
   Gate: 1,868 tests pass; bench 522/522 (99 source-proven, 423 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (Schedule K non-portfolio capital gain, 13.19 part 21):** Form 1065 line 11 code S split to each partner.

@@ -3424,7 +3424,10 @@
       "If cancellation of debt is reported to the partnership on Form 1099-C, report each partner",
       "Indicate on an attached statement whether or not the partnership is in the trade or business of gambling.",
       "Give each partner a schedule that shows the amounts to be reported on the partner's Form 4684, Section B, Part II, line 34, columns (b)(i), (b)(ii), and (c).",
-      "Any gain or loss from Schedule D (Form 1065), line 7 or 15, that isn't portfolio income (for example, gain or loss from the disposition of nondepreciable personal property used in a trade or business)."
+      "Any gain or loss from Schedule D (Form 1065), line 7 or 15, that isn't portfolio income (for example, gain or loss from the disposition of nondepreciable personal property used in a trade or business).",
+      "Line 17a. Post-1986 Depreciation Adjustment",
+      "Line 17b. Adjusted Gain or Loss",
+      "Line 17c. Depletion (Other Than Oil and Gas)"
     ],
     "verification": "verified"
   },
@@ -3475,7 +3478,10 @@
       "Section 951A(a) income inclusions (code E). If the S corporation elected to be treated as owning stock of a CFC within the meaning of section 958(a) under Proposed Regulations section 1.958-1(e)",
       "Inclusions of subpart F income (code F). The S corporation should report its subpart F income inclusions and its shareholders’ pro rata shares of its subpart F income inclusions.",
       "Indicate on an attached statement whether or not the corporation is in the trade or business of gambling.",
-      "Involuntary conversions (code B). Report net loss from involuntary conversions due to casualty or theft. The amount for this item is shown on Form 4684, Casualties and Thefts, line 38a or 38b."
+      "Involuntary conversions (code B). Report net loss from involuntary conversions due to casualty or theft. The amount for this item is shown on Form 4684, Casualties and Thefts, line 38a or 38b.",
+      "Line 15a. Post-1986 Depreciation Adjustment",
+      "Line 15b. Adjusted Gain or Loss",
+      "Line 15c. Depletion (Other Than Oil and Gas)"
     ],
     "verification": "verified"
   },
