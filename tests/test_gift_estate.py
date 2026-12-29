@@ -291,3 +291,61 @@ def test_qtp_election_on_a_direct_skip(extra, exemption, tax):
     assert (item["value"], item["nontaxable"], item["net_transfer"], item["exemption"], item["tax"]) == (
         24000, 19000, 5000, exemption, tax)
     assert wp.gift_schedule["qtp_elections"][0]["qtp_later_years"] == 19000
+
+
+# TODO 13.23 part 6: the Worksheet for Schedule B, Column (c), from the Instructions for Form 709 (2025) Examples 1-4.
+@pytest.mark.parametrize("periods, credit, taxable", [
+    ([{"period": "2004", "taxable_gifts": 800000}, {"period": "2007", "taxable_gifts": 300000},
+      {"period": "2009", "taxable_gifts": 200000}], 345800, 1300000),                                   # Example 1
+    ([{"period": "pre-1977", "taxable_gifts": 200000}, {"period": "1987", "taxable_gifts": 600000},
+      {"period": "1999", "taxable_gifts": 200000}, {"period": "2002", "taxable_gifts": 100}], 211340, 1000100),  # Ex 2
+    ([{"period": "2011", "taxable_gifts": 10000000, "dsue_restored": 4000000}], 3545800, 10000000),         # Example 3
+    ([{"period": "2002", "taxable_gifts": 4000000},
+      {"period": "2011", "taxable_gifts": 4000000, "dsue_restored": 4000000}], 1945800, 8000000),           # Example 4
+])
+def test_worksheet_for_schedule_b_column_c(periods, credit, taxable):
+    wp = gift(prior_periods=periods, gifts=[{"donee": "A", "value": 19000}])
+    b = wp.gift_schedule["schedule_b"]
+    assert b["facts"] == {"gift_prior_credit": credit, "gift_prior_taxable_gifts": taxable}
+    assert value(wp, "gift_line3") == taxable   # Part II line 3: line 1 (0) plus Schedule B line 3
+    assert value(wp, "gift_credit_remaining") == 5541800 - credit   # line 7 (credit on 13,990,000) less line 8
+
+
+def test_worksheet_rows_match_example_4():
+    b = gift(prior_periods=[{"period": "2011", "taxable_gifts": 4000000, "dsue_restored": 4000000},
+                            {"period": "2002", "taxable_gifts": 4000000}],
+             gifts=[{"donee": "A", "value": 19000}]).gift_schedule["schedule_b"]
+    row = b["rows"][1]   # sorted: 2002 first
+    assert [row[c] for c in "BCDEFGHIJKLMN"] == [4000000, 4000000, 8000000, 1545800, 3145800, 1600000, 4000000,
+                                                5000000, 9000000, 3545800, 345800, 3200000, 1600000]
+
+
+def test_exclusion_table_credits_are_the_tax_on_each_exclusion():
+    sched = KB.registry.rules["fed.gift.form_709"].params["gift_rate_schedule"].by_year[2026]
+    table = KB.registry.rules["fed.gift.form_709"].params["prior_exclusion_table"].by_year[2026]
+    assert table[-1] == {"first": 2026, "last": 2026, "exclusion": 15000000, "credit": 5945800}
+    assert all(round(bracket_tax(Decimal(t["exclusion"]), sched)) == t["credit"] for t in table)
+
+
+def test_worksheet_uses_the_1977_half_year_credit_and_the_late_1976_exemption():
+    # 1977 Q3: exclusion 120,667, credit 30,000 less 20% of a 10,000 late-1976 specific exemption = 28,000.
+    b = gift(prior_periods=[{"period": "pre-1977", "taxable_gifts": 400000, "specific_exemption": 30000,
+                             "late_1976_specific_exemption": 10000},
+                            {"period": "1977-Q3", "taxable_gifts": 200000}],
+             gifts=[{"donee": "A", "value": 19000}]).gift_schedule["schedule_b"]
+    assert (b["rows"][1]["K"], b["rows"][1]["N"]) == (28000, 28000)
+
+
+@pytest.mark.parametrize("periods, facts, message", [
+    ([{"period": "2004", "taxable_gifts": 500000}], {}, "500,000 or less"),
+    ([{"period": "1977", "taxable_gifts": 600000}], {}, "its quarter"),
+    ([{"period": "1990-Q2", "taxable_gifts": 600000}], {}, "1977-1981"),
+    ([{"period": "2009", "taxable_gifts": 600000, "dsue_restored": 1}], {}, "after 2010"),
+    ([{"period": "2025", "taxable_gifts": 600000}], {}, "before 2025"),
+    ([{"period": "2004", "taxable_gifts": 600000}], {"gift_prior_credit": 1}, "leave them out"),
+    ([{"period": "pre-1977", "taxable_gifts": 600000, "specific_exemption": 40000}], {}, "line 2"),
+    ([{"period": "2004", "taxable_gifts": 600000}, {"period": "2004", "taxable_gifts": 1}], {}, "twice"),
+])
+def test_worksheet_refusals(periods, facts, message):
+    with pytest.raises(ValueError, match=message):
+        gift(prior_periods=periods, facts=facts, gifts=[{"donee": "A", "value": 19000}])

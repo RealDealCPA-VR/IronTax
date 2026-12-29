@@ -241,6 +241,16 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         gift_schedule = gifts.prepare(case, year, reg)
         for name, value in gift_schedule["facts"].items():
             facts[name] = Fact(value, "computed", f"Form 709 Schedule A from {len(gift_schedule['rows'])} donees")
+    if case.get("prior_periods") is not None:
+        from . import gifts
+        if case.get("return") != "709":
+            raise ValueError("prior_periods is Form 709 Schedule B (give \"return\": \"709\")")
+        prior = gifts.schedule_b(case, year, reg)
+        for name, value in prior["facts"].items():
+            facts[name] = Fact(value, "computed", f"Form 709 Schedule B from {len(prior['rows'])} prior periods "
+                               "(Worksheet for Schedule B, Column (c))")
+        gift_schedule = ({**gift_schedule, "schedule_b": prior} if gift_schedule
+                         else {"schedule_b": prior, "authorities": prior["authorities"]})
     trades = {}
     if case.get("unrelated_trades"):
         from . import ubit
@@ -317,7 +327,10 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                       if partners.get("s_corporations") else "")
                    + (f"; Schedule K-1 (Form 1041) from {len(beneficiary['rows'])} estates or trusts" if beneficiary else "")
                    + (f"; Form 5452 from {len(distributions['rows'])} distributions" if distributions else "")
-                   + (f"; Form 709 Schedule A for {len(gift_schedule['rows'])} donees" if gift_schedule else "")
+                   + (f"; Form 709 Schedule A for {len(gift_schedule['rows'])} donees"
+                      if gift_schedule.get("rows") is not None else "")
+                   + (f"; Form 709 Schedule B from {len(gift_schedule['schedule_b']['rows'])} prior periods"
+                      if gift_schedule.get("schedule_b") else "")
                    + (f"; {len(trades['rows'])} Schedules A (Form 990-T)" if trades else "")})
 
     # 2 ── issues
@@ -1113,7 +1126,7 @@ def render_markdown(wp: WorkProduct) -> str:
         lines += ["", f"Form 8992: net CFC tested income {_fmt(f['f8992_line3'])}, deemed tangible income return "
                   f"{_fmt(f['f8992_dtir'])}, specified interest expense {_fmt(f['f8992_line3c'])}, net DTIR {_fmt(f['f8992_line4'])}; "
                   f"Schedule 1 line 8o {_fmt(f['f8992_inclusion'])}."]
-    if wp.gift_schedule:
+    if wp.gift_schedule and wp.gift_schedule.get("rows") is not None:
         g = wp.gift_schedule
         lines += ["", "## Form 709 Schedule A: gifts by donee" + (" (gift splitting: the donor's half)" if g["split"] else ""), "",
                   "| Donee | Kind | Gifts | Present interests | Annual exclusion | Charitable deduction | Taxable |",
@@ -1151,6 +1164,17 @@ def render_markdown(wp: WorkProduct) -> str:
                                  f"{_fmt(i['exemption'])} | {i['allocation']} |")
             lines += ["", "Part 2: " + "; ".join(f"line {n} {_fmt(p2[f'line{n}'])}" for n in range(1, 9))
                       + f". Total GST tax {_fmt(d['tax'])} (Schedule A Part 4 line 10 and Part II line 16)."]
+    if wp.gift_schedule and wp.gift_schedule.get("schedule_b"):
+        b = wp.gift_schedule["schedule_b"]
+        lines += ["", "## Form 709 Schedule B: Worksheet for Schedule B, Column (c) (credit allowable for prior periods)",
+                  "", "| A Period | B Taxable gifts | C Prior | D Cumulative | E Tax on C | F Tax on D | G | H DSUE and "
+                  "restored | I Basic exclusion | J | K Credit on J | L Used before | M Available | N Allowable |",
+                  "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+        for r in b["rows"]:
+            lines.append("| " + " | ".join([r["period"]] + [_fmt(r[c]) if c in r else "" for c in "BCDEFGHIJKLMN"])
+                         + " |")
+        lines += ["", f"Schedule B line 1 column (c) {_fmt(b['facts']['gift_prior_credit'])}; line 3 "
+                      f"{_fmt(b['facts']['gift_prior_taxable_gifts'])}."]
     if wp.form_720_claims:
         lines += ["", f"## Schedule {wp.form_720_claims[0].get('schedule', 1)} (Form 8849): claims (line 1a)"
                   if wp.meta.get("return") == "8849" else

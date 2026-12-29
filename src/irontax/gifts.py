@@ -49,11 +49,13 @@ transfers not on this return) also go on line 6. Transfers subject to an ETIP ar
 """
 from __future__ import annotations
 
+import re
 from datetime import date
 from decimal import Decimal
 from typing import Any
 
 from .engine import Evaluation, Fact
+from .expr import bracket_tax
 
 TODO = "TODO 13.23"
 KINDS = ("individual", "charity", "spouse", "noncitizen_spouse")
@@ -238,6 +240,109 @@ def prepare(case: dict, year: int, registry) -> dict:
             "authorities": [f"i709-{year}"] + ([f"i709-{year}-qtp"] if qtp else [])
             + ([f"f709-{year}-schd", f"i709-{year}-gst"] if schedule_d else [])
             + (["irc-2632-b-1", "reg-26.2632-1-b-1"] if schedule_d and schedule_d["automatic"] else [])}
+
+
+PRIOR_KEYS = {"period", "taxable_gifts", "dsue_restored", "specific_exemption", "late_1976_specific_exemption"}
+
+
+def _period(value: Any, year: int) -> tuple[int, int]:
+    """(year, quarter) of a Schedule B period: "pre-1977", "YYYY", or "YYYY-Qn" for 1977-1981 (quarterly returns)."""
+    text = str(value)
+    if text == "pre-1977":
+        return (0, 0)
+    m = re.fullmatch(r"(\d{4})(?:-Q([1-4]))?", text)
+    if not m:
+        raise ValueError(f"prior period {text!r}: give \"pre-1977\", a year (YYYY) or a 1977-1981 quarter (YYYY-Qn)")
+    y, q = int(m.group(1)), int(m.group(2) or 0)
+    if not 1977 <= y < year:
+        raise ValueError(f"prior period {text!r}: a year after 1976 and before {year} (gifts before 1977 go in "
+                         "\"pre-1977\")")
+    if y == 1977 and not q:
+        raise ValueError("prior period 1977: give its quarter (1977-Qn); the credit differs for quarters 1-2 and 3-4")
+    if q and y > 1981:
+        raise ValueError(f"prior period {text!r}: returns were filed by quarter only for 1977-1981")
+    return (y, q)
+
+
+def schedule_b(case: dict, year: int, registry) -> dict:
+    """Schedule B line 3 and line 1 column (c) from the case's "prior_periods", by the Worksheet for Schedule B,
+    Column (c) (Credit Allowable for Prior Periods) in the Instructions for Form 709.
+
+    Each period gives its "period", its "taxable_gifts" (column (e), the amount finally determined) and, after 2010,
+    its "dsue_restored" (worksheet column H: DSUE used and restored exclusion; default 0). All pre-1977 gifts are one
+    "pre-1977" row, with its "specific_exemption" (column (d)) and the part of it allowed for gifts made after
+    September 8, 1976 ("late_1976_specific_exemption"), 20% of which comes off each row's column K. When the prior
+    gifts total $500,000 or less the instructions want the credit actually applied: state the facts instead."""
+    periods = case["prior_periods"]
+    if not isinstance(periods, list) or not periods:
+        raise ValueError("prior_periods is a list of Schedule B periods")
+    clash = {"gift_prior_taxable_gifts", "gift_prior_credit"} & set(case.get("facts") or {})
+    if clash:
+        raise ValueError(f"{sorted(clash)} are figured from prior_periods; leave them out of the facts")
+    rule = registry.rules["fed.gift.form_709"]
+    rates = rule.params["gift_rate_schedule"].by_year[year]
+    table = rule.params["prior_exclusion_table"].by_year[year]
+    rows, seen, late = [], set(), Decimal(0)
+    for p in periods:
+        if not isinstance(p, dict) or "period" not in p or "taxable_gifts" not in p:
+            raise ValueError("each prior period gives its period and taxable_gifts")
+        unknown = set(p) - PRIOR_KEYS
+        if unknown:
+            raise ValueError(f"prior period {p['period']}: unknown keys {sorted(unknown)}")
+        key = _period(p["period"], year)
+        if key in seen:
+            raise ValueError(f"prior period {p['period']} is given twice")
+        seen.add(key)
+        b = _d(p["taxable_gifts"], f"prior period {p['period']} taxable_gifts")
+        h = _d(p.get("dsue_restored", 0), f"prior period {p['period']} dsue_restored")
+        if b < 0 or h < 0:
+            raise ValueError(f"prior period {p['period']}: amounts cannot be negative")
+        if h and key[0] < 2011:
+            raise ValueError(f"prior period {p['period']}: a DSUE amount arises only from a decedent dying after 2010")
+        if key == (0, 0):
+            spec = _d(p.get("specific_exemption", 0), "pre-1977 specific_exemption")
+            late = _d(p.get("late_1976_specific_exemption", 0), "pre-1977 late_1976_specific_exemption")
+            if not 0 <= late <= spec:
+                raise ValueError("late_1976_specific_exemption is the part of the pre-1977 specific_exemption allowed "
+                                 "for gifts made after September 8, 1976")
+            if spec > 30000:
+                raise ValueError(f"a total specific exemption over $30,000 (Schedule B line 2) is not figured ({TODO})")
+        elif {"specific_exemption", "late_1976_specific_exemption"} & set(p):
+            raise ValueError(f"prior period {p['period']}: the specific exemption is for gifts before 1977 "
+                             "(the \"pre-1977\" row)")
+        rows.append({"key": key, "period": str(p["period"]), "B": b, "H": h})
+    rows.sort(key=lambda r: r["key"])
+    total = sum((r["B"] for r in rows), Decimal(0))
+    if total <= 500000:
+        raise ValueError("prior gifts totaling $500,000 or less: the instructions want the applicable credit actually "
+                         "applied in each prior period; state gift_prior_taxable_gifts and gift_prior_credit in the facts")
+
+    def tax(amount: Decimal) -> Decimal:
+        return bracket_tax(amount, rates).quantize(Decimal("0.01"))
+
+    prior_d = prior_f = used = Decimal(0)
+    for r in rows:
+        r["C"], r["E"] = prior_d, prior_f
+        r["D"] = r["B"] + r["C"]
+        r["F"] = tax(r["D"])
+        prior_d, prior_f = r["D"], r["F"]
+        if r["key"] == (0, 0):
+            continue
+        y, q = r["key"]
+        entry = next(t for t in table if t["first"] <= y <= t["last"] and (not t.get("quarters") or q in t["quarters"]))
+        r["G"] = r["F"] - r["E"]
+        r["I"] = Decimal(entry["exclusion"])
+        r["J"] = r["H"] + r["I"]
+        credit = Decimal(entry["credit"]) if not r["H"] else tax(r["J"])
+        r["K"] = max(Decimal(0), credit - late * Decimal("0.2"))
+        r["L"] = used
+        r["M"] = max(Decimal(0), r["K"] - r["L"])
+        r["N"] = min(r["G"], r["M"])
+        used = r["L"] + r["N"]
+    credit_used = sum((r["N"] for r in rows if "N" in r), Decimal(0))
+    return {"facts": {"gift_prior_taxable_gifts": total, "gift_prior_credit": credit_used},
+            "rows": [{k: v for k, v in r.items() if k != "key"} for r in rows],
+            "authorities": [f"i709-{year}"]}
 
 
 def _schedule_d(case: dict, year: int, registry, shares: list[dict], rows: list[dict]) -> dict | None:

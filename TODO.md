@@ -1073,6 +1073,15 @@ Global acceptance rules (apply to every task):
   Part 2 of Schedule A for gifts to skip persons). Hand-worked test: 100,000, 95,000 elected: 24,000 this year, net
   transfer 5,000 (GST tax 0 with the automatic allocation, 2,000 elected out). Still open: ETIPs, Form 706 Schedule R
   and the rest of the heading.
+  Part 6 done 2026-12-29: the Worksheet for Schedule B, Column (c) from the case's prior_periods (period, taxable
+  gifts, DSUE and restored exclusion; one pre-1977 row with its specific exemption and the late-1976 part, 20% of
+  which comes off column K): Schedule B line 3 and line 1 column (c) are figured row by row (columns B-N) with the
+  Table of Basic Exclusion and Credit Amounts stored as fed.gift.form_709 1.1.0 param prior_exclusion_table (parsed
+  from each year's instructions), and the work paper shows the worksheet. Prior gifts of $500,000 or less (the credit
+  actually applied), a specific exemption over $30,000 (line 2), DSUE before 2011 and quarters outside 1977-1981 are
+  refused by name. Source-proven tests: the instructions' Examples 1-4 (345,800; 211,340; 3,545,800; 1,945,800, with
+  Example 4's row figures). Still open: ETIPs, the Form 706 Line 7 Worksheet, Form 706 Schedule R and the rest of
+  the heading.
 - [ ] 13.24 What 13.12 refuses or takes as stated: charitable contributions with an NOL carryover, a 2024 trust's
   contribution limit (the 2024 Instructions for Form 990-T have no readable text layer), the 2026 corporate limit until
   the final instructions settle the 1% floor, pre-2018 NOLs alongside post-2017 carryovers, Schedule D (Form 1041)
@@ -1975,6 +1984,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (Worksheet for Schedule B, 13.23 part 6):** prior-period credit recalculated row by row.
+  Gate: 2,018 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 193 rules, 1,042 authorities, 612 snapshots.
 - **2026-12-29 (529 election on a direct skip, 13.23 part 5):** this year's fifth is the direct skip.
   Gate: 2,003 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 193 rules, 1,042 authorities, 612 snapshots.
 - **2026-12-29 (indirect skips, 13.23 part 4):** Schedule D Part 2 lines 5-6 with the section 2632(c) allocation.
