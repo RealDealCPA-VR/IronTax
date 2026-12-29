@@ -735,7 +735,15 @@ Global acceptance rules (apply to every task):
   comes out of Form 8960 on line 5b. Refused by name: an amount of the opposite sign to box 8 or 9a, and a
   non-trading owner's loss (the line 5b adjustment with the capital loss limit). Still open: partnership 11 (other
   than codes B, C, E, K and S), 12, 13 codes J-ZZ, 15-17, 20 other than A, B and Z; S corporation 10 (other than
-  codes B, C, E, F, K and S), 11, 12 codes J-ZZ, 13-15, 16E, 17 other than A, B and V; Form 1116 from Schedule K-3.)
+  codes B, C, E, F, K and S), 11, 12 codes J-ZZ, 13-15, 16E, 17 other than A, B and V; Form 1116 from Schedule K-3.
+  Part 35 done 2026-12-28: partnership box 17 codes A-C and S corporation box 15 codes A-C, the AMT post-1986
+  depreciation adjustment, adjusted gain or loss and depletion (other than oil and gas): Form 6251 lines 2l, 2k and
+  2d (added to amt_other_adjustments). Refused by name, since they then go on line 2m or 2n (Instructions for Form
+  6251, line 2l): a K-1 with a passive activity, losses basis limits or amounts not at risk; and code B on capital or
+  section 1231 property (box17b_capital_or_section_1231; Form 6251 Part III). Still open: partnership 11 (other than
+  codes B, C, E, K and S), 12, 13 codes J-ZZ, 15, 16, 17 codes D-F, 20 other than A, B and Z; S corporation 10 (other
+  than codes B, C, E, F, K and S), 11, 12 codes J-ZZ, 13, 14, 15 codes D-F, 16E, 17 other than A, B and V; Form 1116
+  from Schedule K-3.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -1712,6 +1720,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (K-1 AMT items, 13.16 part 35):** box 17 / box 15 codes A-C on Form 6251 lines 2l, 2k and 2d.
+  Gate: 1,868 tests pass; bench 522/522 (99 source-proven, 423 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (Schedule K non-portfolio capital gain, 13.19 part 21):** Form 1065 line 11 code S split to each partner.
   Gate: 1,866 tests pass; bench 521/521 (99 source-proven, 422 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (K-1 non-portfolio capital gain, 13.16 part 34):** box 11 / box 10 code S on Schedule D lines 5 and 12.

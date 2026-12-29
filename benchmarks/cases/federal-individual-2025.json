@@ -3733,6 +3733,44 @@
         "kind": "worked",
         "derivation": "Partner's Instructions for Schedule K-1 (Form 1065) 2025, box 11 code S: the 10,000 net long-term non-portfolio capital gain goes on Schedule D line 12. Instructions for Form 8960, line 5b: gain from property held in a nonpassive trade or business that is not trading is not net investment income, so NII is 0 and there is no NIIT. AGI 250,000 + 10,000 = 260,000; taxable income 260,000 - 15,750 = 244,250, of which 10,000 is net capital gain. Tax (Rev. Proc. 2024-40 Table 3 and the Qualified Dividends and Capital Gain Tax Worksheet): on 234,250, 1,192.50 + 4,386 + 12,072.50 + 22,548 + 32% x 36,950 = 11,824, total 52,023; plus 15% x 10,000 = 1,500; 53,523. Additional Medicare Tax 0.9% x (250,000 - 200,000) = 450. AMT: AMTI 260,000 - 88,100 = 171,900, 26% x 161,900 + 1,500 = 43,594, under the regular tax. Total 53,973."
       }
+    },
+    {
+      "id": "partnership-k1-amt-depreciation-adjustment-2025",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 200000
+      },
+      "partnership_k1s": [
+        {
+          "partnership": "P",
+          "beginning_basis": 10000,
+          "box1": 10000,
+          "box17a": 100000,
+          "material_participation": true,
+          "trading_business": false,
+          "all_at_risk": true,
+          "qbi": {
+            "amount": 10000,
+            "w2_wages": 0,
+            "ubia": 0,
+            "sstb": false
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 210000,
+          "regular_tax": 38987,
+          "amt": 18187,
+          "total_tax": 57174
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Partner's Instructions for Schedule K-1 (Form 1065) 2025, box 17 code A: the 100,000 post-1986 depreciation adjustment goes on Form 6251 line 2l (a nonpassive activity, all at risk, no basis limit, so not line 2m or 2n). AGI 200,000 + 10,000 = 210,000; standard deduction 15,750; QBI deduction 20% x 10,000 = 2,000 (taxable income before it, 194,250, is under the 197,300 threshold); taxable income 192,250. Regular tax (Rev. Proc. 2024-40 Table 3): 17,651 + 24% x (192,250 - 103,350) = 21,336, total 38,987. Form 6251: line 1 192,250 + line 2a 15,750 + line 2l 100,000 = AMTI 308,000; exemption 88,100 (no phase-out below 626,350); line 6 219,900; tentative minimum tax 26% x 219,900 = 57,174 (under the 239,100 28% threshold); AMT 57,174 - 38,987 = 18,187. Additional Medicare Tax 0 (wages not over 200,000). Total tax 57,174."
+      }
     }
   ]
 }

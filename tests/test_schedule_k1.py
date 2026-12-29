@@ -468,3 +468,21 @@ def test_box_11_code_s_on_the_return(kb):
             "partnership_k1s": [k1(beginning_basis=20000, box11s_long_term=10000)]}
     v = values(resolve(case, kb))
     assert (v["agi"], v["total_tax"]) == (90000, 10555)
+
+
+def test_box_17_amt_items_on_form_6251(kb):
+    r = schedule_k1.prepare([k1(box1=20000, box17a=5000, box17b=-300, box17c=1000,
+                                box17b_capital_or_section_1231=False)], 2025)
+    assert r["facts"]["amt_other_adjustments"] == 5700
+    for kw, match in ((dict(box1=1000, box17a=500, material_participation=False), "line 2m or 2n"),
+                      (dict(beginning_basis=1000, box1=-5000, box17a=500), "line 2m or 2n"),
+                      (dict(box2=1000, box17a=500, active_participation=True), "line 2m or 2n"),
+                      (dict(box17b=500, box17b_capital_or_section_1231=True), "Part III")):
+        with pytest.raises(ValueError, match=match):
+            schedule_k1.prepare([k1(**kw)], 2025)
+    # On the return: AMTI = taxable income 192,250 + standard deduction 15,750 + 100,000 (line 2l) = 308,000;
+    # tentative minimum tax 26% x (308,000 - 88,100) = 57,174 less the regular tax 38,987.
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 200000},
+            "partnership_k1s": [k1(box1=10000, box17a=100000,
+                                   qbi={"amount": 10000, "w2_wages": 0, "ubia": 0, "sstb": False})]}
+    assert values(resolve(case, kb))["amt"] == 18187

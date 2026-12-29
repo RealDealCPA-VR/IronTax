@@ -37,6 +37,8 @@ A case's ``s_corporation_k1s`` is a list, one entry per K-1:
     box10k_losses            statement): gains on Form 7203 line 3i, losses on line 40 (suspended as gambling_losses);
                              then Schedule 1 line 8b and Schedule A, as for partnership box 11 code K (asked:
                              gambling_trade_or_business; true is refused by name)
+    box15a, box15b, box15c   box 15 codes A-C, AMT items (signed): Form 6251 lines 2l, 2k and 2d, as for partnership
+                             box 17 codes A-C (box17b_capital_or_section_1231 asked for code B)
     box16f                   box 16 code F, foreign taxes paid or accrued: Form 7203 line 46 (suspended as
                              foreign_taxes); the credit comes from Schedule K-3 (asked: foreign_taxes_from_k3_given,
                              as for partnership box 21)
@@ -88,7 +90,8 @@ at_risk may add part_iii (Form 6198 Part III, as for partnerships). As for partn
 is refused by name.
 
 Not computed and refused by name: the Regulations section 1.1367-1(g) election, a basis limit that reduces
-contributions under more than one box 12 code, and boxes 10 (other than codes B, C, E, F, K and S), 11, 12 (other than codes A-I), 13-15, 17 (other than codes
+contributions under more than one box 12 code, and boxes 10 (other than codes B, C, E, F, K and S), 11, 12 (other than codes A-I), 13, 14, 15 (other than codes
+A-C), 17 (other than codes
 A, B and V) and 16 code E.
 """
 from __future__ import annotations
@@ -99,14 +102,14 @@ from .schedule_k1 import MONEY as K1065_MONEY, _cents, _d, _flag, fold_code_s, n
 
 TODO = "TODO 13.16"
 MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8a", "box8b", "box8c", "box9", "box10b_business_loss", "box10b_income_producing_loss",
-         "box10b_gain", "box10c", "box10e", "box10f", "box10k_gains", "box10s_short_term", "box10s_long_term", "box10k_losses", "box12a", "box12b", "box12c", "box12d", "box12e", "box12f", "box12g", "box12h", "box12i", "box17a", "box17b",
+         "box10b_gain", "box10c", "box10e", "box10f", "box10k_gains", "box10s_short_term", "box10s_long_term", "box10k_losses", "box12a", "box12b", "box12c", "box12d", "box12e", "box12f", "box12g", "box12h", "box12i", "box15a", "box15b", "box15c", "box17a", "box17b",
          "box16a", "box16b", "box16c", "box16d", "box16f", "beginning_stock_basis", "contributions",
          "wages_from_corporation")
 BOOLS = ("material_participation", "trading_business", "active_participation", "all_at_risk", "officer_services",
          "qualified_farmer", "property_basis_equals_amount", "foreign_taxes_from_k3_given",
          "stock_held_over_one_year", "note_held_over_one_year", "section_1367_1g_election",
          "gambling_trade_or_business", "involuntary_conversion_passive",
-         "involuntary_conversion_gain_from_income_producing_property")
+         "involuntary_conversion_gain_from_income_producing_property", "box17b_capital_or_section_1231")
 OTHER = ("corporation", "loan", "prior_suspended", "prior_passive", "qbi", "at_risk", "prior_at_risk")
 AT_RISK = ("adjusted_basis_begin", "increases", "decreases", "part_iii")
 LOAN_KEYS = ("balance_begin", "debt_basis_begin", "advances", "repayment", "formal_note", "held_over_one_year")
@@ -119,6 +122,7 @@ AS_1065 = {"box1": "box1", "box2": "box2", "box3": "box3", "box4": "box5", "box5
            "box10k_gains": "box11k_gains", "box10k_losses": "box11k_losses", "box10b_gain": "box11b_gain",
            "box10b_business_loss": "box11b_business_loss", "box10b_income_producing_loss": "box11b_income_producing_loss",
            "box16a": "box18a", "box16f": "box21", "box17a": "box20a", "box17b": "box20b",
+           "box15a": "box17a", "box15b": "box17b", "box15c": "box17c",
            **{f"box12{c}": f"box13{c}" for c in "abcdefghi"}}
 # Form 7203 line 42, charitable contributions: one class per box 12 code (named as for partnership box 13).
 CONTRIBUTIONS = {f"contributions_{c}": f"box12{c}" for c in "abcdefg"}

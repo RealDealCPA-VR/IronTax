@@ -376,3 +376,8 @@ def test_box_10_code_s_non_portfolio_capital_gain():
     r = schedule_k1s.prepare([k1(beginning_stock_basis=1000, box10s_long_term=3000)], 2025)
     f = r["totals"]["facts"]
     assert (f["schedule_d_line12"], f["f8960_line5b"]) == (3000, -3000)
+
+
+def test_box_15_amt_items():
+    r = schedule_k1s.prepare([k1(beginning_stock_basis=10000, box1=5000, box15a=2000, box15c=-500)], 2025)
+    assert r["totals"]["facts"]["amt_other_adjustments"] == 1500

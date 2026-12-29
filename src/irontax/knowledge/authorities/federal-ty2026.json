@@ -1680,7 +1680,8 @@
       "5. Multiply line 4 by 50% (0.50)",
       "more than $640,200, you must include an additional amount",
       "on line 4. If line 4 is $780,400 or more, include an additional",
-      "$70,100. Otherwise, include 50% of the excess of the"
+      "$70,100. Otherwise, include 50% of the excess of the",
+      "Don’t use line 2l for depreciation related to the following. • Passive activities. Take this adjustment into account on line 2m. • An activity for which you aren’t at risk. Take this adjustment into account on line 2n. • Income or loss from a partnership or an S corporation if the basis limitations apply. Take this adjustment into account on line 2n."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
@@ -2566,7 +2567,10 @@
       "Code K. Gambling gains and losses.",
       "Code B. Involuntary conversions. This is your net gain (loss) from involuntary conversions due to casualty or theft. The partnership will give you a statement that shows the amounts to be reported in columns (b)(i), (b)(ii), and (c) of Form 4684, Casualties and Thefts, Part II, line 34.",
       "Code S. Non-portfolio capital gain (loss).",
-      "Report total net short-term gain (loss) on Schedule D (Form 1040), line 5. Report the total net long-term gain (loss) on Schedule D (Form 1040), line 12."
+      "Report total net short-term gain (loss) on Schedule D (Form 1040), line 5. Report the total net long-term gain (loss) on Schedule D (Form 1040), line 12.",
+      "Code A. Post-1986 depreciation adjustment. This amount is your share of the partnership’s post-1986 depreciation adjustment. If you’re an individual partner, report this amount on Form 6251, Part I, line 2l.",
+      "Code B. Adjusted gain or loss. This amount is your share of the partnership’s adjusted gain or loss. If you’re an individual partner, report this amount on Form 6251, Part I, line 2k.",
+      "Code C. Depletion (other than oil & gas). This amount is your share of the partnership’s depletion adjustment. If you’re an individual partner, report this amount on Form 6251, Part I, line 2d."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
@@ -2784,7 +2788,10 @@
       "Code K. Gambling gains and losses.",
       "Code B. Involuntary conversions. This is your net loss from involuntary conversions due to casualty or theft. The corporation will give you a statement that shows the amounts to be reported in columns (b)(i), (b)(ii), and (c) of Form 4684, Casualties and Thefts, line 34.",
       "Code S. Nonportfolio capital gain (loss).",
-      "Report total net short-term gain (loss) on Schedule D (Form 1040), line 5. Report the total net long-term gain (loss) on Schedule D (Form 1040), line 12."
+      "Report total net short-term gain (loss) on Schedule D (Form 1040), line 5. Report the total net long-term gain (loss) on Schedule D (Form 1040), line 12.",
+      "Code A. Post-1986 depreciation adjustment. This amount is your share of the corporation’s post-1986 depreciation adjustment. If you are an individual shareholder, report this amount on Form 6251, line 2l.",
+      "Code B. Adjusted gain or loss. This amount is your share of the corporation’s adjusted gain or loss. If you are an individual shareholder, report this amount on Form 6251, line 2k.",
+      "Code C. Depletion (other than oil & gas). This amount is your share of the corporation’s depletion adjustment. If you are an individual shareholder, report this amount on Form 6251, line 2d."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."

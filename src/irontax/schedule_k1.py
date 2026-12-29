@@ -70,6 +70,14 @@ a passive activity, is refused by name) and trading_business; a non-trading owne
 investment income on Form 8960 line 5b. Refused by name: an amount of the opposite sign to box 8 or 9a, and a
 non-trading owner's loss (its Form 8960 line 5b adjustment with the capital loss limit is not figured).
 
+Box 17 codes A, B and C (box17a, box17b, box17c; signed), the post-1986 depreciation adjustment, the adjusted gain
+or loss and the depletion adjustment (other than oil and gas), go on Form 6251 lines 2l, 2k and 2d (Partner's
+Instructions, box 17): they are added to amt_other_adjustments and do not change basis. Refused by name, since the
+adjustment then belongs on line 2m or 2n (Instructions for Form 6251, line 2l): a K-1 with a passive activity, one
+whose losses basis limits or with amounts not at risk. Code B asks box17b_capital_or_section_1231 (the adjusted gain
+or loss is on property whose gain or loss is capital or section 1231, which refigures Form 6251 Part III): true is
+refused by name.
+
 Box 21 (box21), foreign taxes paid or accrued, reduces basis and is limited to it (worksheet line 15d, suspended as
 foreign_taxes). The credit is figured from Schedule K-3, not from box 21 (Partner's Instructions, box 21), so
 when box 21 is allowed the return asks foreign_taxes_from_k3_given: the K-3 amounts are in the Form 1116 lines (or
@@ -83,7 +91,7 @@ are not figured).
 
 A K-1 is a dict. Money keys (default 0): box1, box2, box3, box4a, box4b, box5, box6a, box6b, box7, box8, box9a,
 box9b, box9c, box10, box11b_business_loss, box11b_income_producing_loss, box11b_gain, box11c (signed), box11e, box11k_gains,
-box11k_losses, box11s_short_term, box11s_long_term, box14a, box18a, box18b, box18c (as a positive amount), box19a, box21, contributions,
+box11k_losses, box11s_short_term, box11s_long_term, box14a, box17a, box17b, box17c (signed), box18a, box18b, box18c (as a positive amount), box19a, box21, contributions,
 liabilities_begin, liabilities_end. beginning_basis is required. prior_suspended may give the losses suspended by
 basis in earlier years (positive amounts) under ordinary, rental_real_estate, other_rental, short_term, long_term,
 section_1231 and nondeductible. qbi (box 20 code Z) may give amount, w2_wages, ubia and sstb.
@@ -120,14 +128,15 @@ from __future__ import annotations
 from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
-         "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box14a",
+         "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box14a", "box17a", "box17b", "box17c",
          "box18a", "box18b", "box18c", "box19a", "box20a", "box20b", "box21", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
          "active_participation", "interest_held_over_one_year", "unrealized_receivables_or_inventory",
          "qualified_farmer", "property_basis_equals_amount", "foreign_taxes_from_k3_given",
          "cod_debt_allocable_to_passive", "cod_excluded_under_section_108", "gambling_trade_or_business",
-         "involuntary_conversion_passive", "involuntary_conversion_gain_from_income_producing_property")
+         "involuntary_conversion_passive", "involuntary_conversion_gain_from_income_producing_property",
+         "box17b_capital_or_section_1231")
 OTHER = ("partnership", "form", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive")
 # Worksheet Part II line 15 loss classes this module carries, with the box that feeds each.
 CLASSES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3", "short_term": "box8",
@@ -335,7 +344,7 @@ FACTS = ("k1_nonpassive_income", "k1_royalties", "k1_business_losses", "k1_se_ea
          "charity_qcc_farmer_100pct", "charity_qcc_other", "f4952_line1",
          "f4952_k1_line4a", "f4952_k1_line5", "f6781_k1_line1", "other_income", "section_951a_inclusion",
          "section_951_inclusion", "gambling_winnings", "gambling_losses", "f4684_k1_business_loss",
-         "f4684_k1_income_loss", "f4684_k1_gain")
+         "f4684_k1_income_loss", "f4684_k1_gain", "amt_other_adjustments")
 
 
 def new_totals() -> dict:
@@ -437,6 +446,16 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
         f["f4684_k1_gain"] += a["box11b_gain"]
         if not _flag(k1, "trading_business", what):   # Form 8960 line 5b: nonpassive, non-trading business property
             f["f8960_line5b"] -= a["box11b_gain"] - allowed["casualty_business_loss"]
+    amt = a["box17a"] + a["box17b"] + a["box17c"]
+    if a["box17a"] or a["box17b"] or a["box17c"]:   # box 17 codes A-C (S corporation box 15): Form 6251
+        if passive or mp is False or limited or at_risk:
+            raise ValueError(f"{what}: AMT items (partnership box 17, S corporation box 15, codes A-C) from a passive "
+                             f"activity, or with losses that basis or the at-risk rules limit, go on Form 6251 line 2m "
+                             f"or 2n, which is not supported ({TODO})")
+        if a["box17b"] and _flag(k1, "box17b_capital_or_section_1231", what):
+            raise ValueError(f"{what}: an adjusted gain or loss (box 17 code B, S corporation box 15 code B) on capital "
+                             f"or section 1231 property refigures Form 6251 Part III, which is not supported ({TODO})")
+        f["amt_other_adjustments"] += amt
     f["f6781_k1_line1"] += net["other_loss"]   # box 11 code C (S corporation box 10 code C) to Form 6781 line 1
     # Charitable contributions (box 13 codes A-G) after the basis limit, to Pub. 526 Worksheet 2.
     given = [c for c in CONTRIBUTIONS if col_c.get(c)]
