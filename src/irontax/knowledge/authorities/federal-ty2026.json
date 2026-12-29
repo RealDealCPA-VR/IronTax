@@ -242,7 +242,8 @@
       "3 Business income or (loss). Attach Schedule C",
       "10 Combine lines 1 through 7 and 9. This is your additional income.",
       "15 Deductible part of self-employment tax. Attach Schedule SE",
-      "26 Add lines 11 through 23 and 25. These are your adjustments to income."
+      "26 Add lines 11 through 23 and 25. These are your adjustments to income.",
+      "Excess deductions of section 67(e) expenses from Schedule K-1 (Form 1041)"
     ],
     "verification": "verified"
   },
@@ -2901,7 +2902,8 @@
       "Code I. Section 199A information.",
       "The amounts reported reflect your apportioned pro rata share of the trust’s or estate’s W-2 wages allocable to the QBI of each qualified trade or business, or aggregation.",
       "The amounts reported reflect your apportioned pro rata share of the trust’s or estate’s unadjusted basis immediately after acquisition (UBIA) of qualified property of each qualified trade or business, or aggregation.",
-      "The amount reported reflects your apportioned pro rata share of the trust’s or estate’s net section 199A dividends."
+      "The amount reported reflects your apportioned pro rata share of the trust’s or estate’s net section 199A dividends.",
+      "you may deduct the excess deductions shown in box 11, code A, as an adjustment to income. Report this amount on Schedule 1 (Form 1040), Part II, line 24k."
     ],
     "verification": "verified",
     "notes": "The sentence continues on the next page after the page footer (\"trust.\"); the excerpt stops at the page break."

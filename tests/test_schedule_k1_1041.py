@@ -32,7 +32,7 @@ def test_boxes_are_added_to_their_lines():
 @pytest.mark.parametrize("k1, message", [
     ({"box9a": 100}, "box 9 \\(directly apportioned deductions\\)"),
     ({"box12b": 100}, "box 12 other than code A"),
-    ({"box11a": 100}, "box 11 codes A and B"),
+    ({"box11b": 100}, "box 11 code B \\(excess deductions on termination"),
     ({"box13c": 100}, "box 13 \\(credits other than codes A and B"),
     ({"box14a": 100}, "box 14 other than codes H and I"),
     ({"box2": 100}, "unknown key 'box2'"),
@@ -82,7 +82,7 @@ def test_capital_loss_carryovers_on_termination():
     assert (f["schedule_d_line5"], f["schedule_d_line12"], f["beneficiary_lt_loss_carryover"]) == (-2000, -1500, 2000)
     with pytest.raises(ValueError, match="box11d can't be negative"):
         schedule_k1_1041.prepare([{"estate_or_trust": "T", "box11d": -5}], 2025)
-    with pytest.raises(ValueError, match="box 11 codes A and B"):
+    with pytest.raises(ValueError, match="box 11 code B"):
         schedule_k1_1041.prepare([{"estate_or_trust": "T", "box11b": 5}], 2025)
 
 
@@ -256,3 +256,12 @@ def test_section_199a_information_counts_the_businesses():
         schedule_k1_1041.prepare([_k1(box14i={"patron": 1})], 2025)
     with pytest.raises(ValueError, match="box14i w2_wages can't be negative"):
         schedule_k1_1041.prepare([_k1(box14i={"w2_wages": -1})], 2025)
+
+
+def test_excess_deductions_on_termination_are_an_adjustment(kb):
+    # Single, 2025: wages 60,000, box 11 code A 5,000 (Schedule 1 line 24k): AGI 55,000, taxable income 39,250.
+    v = values(resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000, "other_adjustments": 1000},
+                        "estate_trust_k1s": [_k1(box11a=5000)]}, kb))
+    assert (v["agi"], v["taxable_income"]) == (54000, 38250)   # with 1,000 of other stated adjustments
+    with pytest.raises(ValueError, match="box11a can't be negative"):
+        schedule_k1_1041.prepare([_k1(box11a=-5)], 2025)
