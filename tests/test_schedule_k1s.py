@@ -461,3 +461,13 @@ def test_box_12_code_ab_early_withdrawal_penalty(kb):
     base = values(resolve(case, kb))
     case["s_corporation_k1s"] = [k1(box1=20000, box12ab=300)]
     assert values(resolve(case, kb))["agi"] == base["agi"] - 300
+
+
+# TODO 13.16 part 56: box 12 code AC, interest expense allocated to debt-financed distributions.
+def test_box_12_code_ac_by_use_of_proceeds(kb):
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+            "s_corporation_k1s": [k1(box1=20000, box12ac=400, debt_financed_distribution_use="personal")]}
+    base = values(resolve({**case, "s_corporation_k1s": [k1(box1=20000)]}, kb))
+    assert values(resolve(case, kb))["agi"] == base["agi"]
+    w = schedule_k1s.prepare([k1(box1=20000, box12ac=400, debt_financed_distribution_use="personal")], 2025)
+    assert w["rows"][0]["form_7203"]["line45"]["a"] == 400

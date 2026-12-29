@@ -703,3 +703,21 @@ def test_box_13_code_ae_reduces_basis_only(kb):
     assert (v["agi"], v["total_tax"]) == (base["agi"], base["total_tax"])
     w = schedule_k1.prepare([k1(beginning_basis=1000, box1=0, box13ae=700)], 2025)["rows"][0]["worksheet"]
     assert (w["line15o"], w["line18"]) == (700, 300)
+
+
+# TODO 13.16 part 56: box 13 code AC, interest expense allocated to debt-financed distributions, by the use of the
+# proceeds.
+def test_box_13_code_ac_by_use_of_proceeds():
+    inv = schedule_k1.prepare([k1(box1=20000, box13h=100, box13ac=400,
+                                  debt_financed_distribution_use="investment")], 2025)
+    assert inv["rows"][0]["worksheet"]["line15k"] == 500
+    personal = schedule_k1.prepare([k1(box1=20000, box13ac=400, debt_financed_distribution_use="personal")], 2025)
+    w = personal["rows"][0]["worksheet"]
+    assert (w["line15d"]["personal_interest"], w["line18"]) == (400, 10000 + 20000 - 400)
+    assert personal["facts"]["f4952_line1"] == 0 and personal["facts"]["other_adjustments"] == 0
+    with pytest.raises(ValueError, match="debt_financed_distribution_use"):
+        schedule_k1.prepare([k1(box1=20000, box13ac=400)], 2025)
+    with pytest.raises(ValueError, match="Schedule E line 28"):
+        schedule_k1.prepare([k1(box1=20000, box13ac=400, debt_financed_distribution_use="business")], 2025)
+    with pytest.raises(ValueError, match="box13ac_personal"):
+        schedule_k1.prepare([k1(box1=20000, box13ac_personal=1)], 2025)

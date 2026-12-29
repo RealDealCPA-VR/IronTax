@@ -828,6 +828,11 @@ Global acceptance rules (apply to every task):
   deductible by individuals under section 67 subject to the 2% AGI floor" (2026: "For taxpayers other than
   individuals, deduct..."): they reduce basis on worksheet line 15o, limited by it (suspended as
   portfolio_deductions), and are deducted nowhere. 2024-2026.
+  Part 56 done 2026-12-29: partnership box 13 code AC and S corporation box 12 code AC, interest expense allocated to
+  debt-financed distributions, by the use of the proceeds (asked: debt_financed_distribution_use): investment use
+  joins code H (worksheet line 15k / Form 7203 line 43, then Form 4952 line 1); personal use "is generally not
+  deductible" and only reduces basis (line 15p / Form 7203 line 45, suspended as personal_interest); business use
+  (Schedule E line 28 with the material participation and Form 8582 rules) is refused by name. 2024-2026.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2111,6 +2116,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (K-1 code AC, 13.16 part 56):** debt-financed distribution interest by the use of the proceeds.
+  Gate: 2,069 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,049 authorities, 617 snapshots.
 - **2026-12-29 (partnership box 13 code AE, 13.16 part 55):** portfolio deductions reduce basis only.
   Gate: 2,067 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,049 authorities, 617 snapshots.
 - **2026-12-29 (K-1 code AB, 13.16 part 54):** the early withdrawal penalty to Schedule 1 line 18, limited by basis.

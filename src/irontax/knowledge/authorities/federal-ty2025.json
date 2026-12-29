@@ -2680,7 +2680,9 @@
       "Include the tax and interest on Schedule 2 (Form 1040), Part II, line 17z.",
       "Code AB. Penalty on early withdrawal of savings. Report this amount on Schedule 1 (Form 1040), Part II, line 18.",
       "15o. Deductions—portfolio (other) . . . . . . . . . . . . . . . . . . . . . . . 15p. All other",
-      "Code AE. Deductions—portfolio income. These were formerly deductible by individuals under section 67 subject to the 2% AGI floor. For taxpayers other than individuals, deduct amounts that are clearly and directly allocable to portfolio income"
+      "Code AE. Deductions—portfolio income. These were formerly deductible by individuals under section 67 subject to the 2% AGI floor. For taxpayers other than individuals, deduct amounts that are clearly and directly allocable to portfolio income",
+      "Code AC. Interest expense allocated to debt-financed distributions. The manner in which you report such interest expense depends on your use of the distributed debt proceeds.",
+      "If the proceeds were used in an investment activity, report the interest on Form 4952. If the proceeds are used for personal purposes, the interest is generally not deductible."
     ],
     "verification": "verified"
   },
@@ -2947,7 +2949,9 @@
       "See section 461(l) and the Instructions for Form 461 for details.",
       "These withdrawals are taxed separately from your other gross income at the highest marginal ordinary income or capital gains tax rate. Attach a statement to your federal income tax return to show your computation of both the tax and interest for a nonqualified withdrawal.",
       "Include the tax and interest on Schedule 2 (Form 1040), line 17z.",
-      "Code AB. Penalty on early withdrawal of savings. Report this amount on Schedule 1 (Form 1040), line 18."
+      "Code AB. Penalty on early withdrawal of savings. Report this amount on Schedule 1 (Form 1040), line 18.",
+      "Code AC. Interest expense allocated to debt-financed distributions. The manner in which you report such interest expense depends on your use of the distributed debt proceeds.",
+      "If the proceeds were used in an investment activity, report the interest on Form 4952. If the proceeds are used for personal purposes, the interest is generally not deductible."
     ],
     "verification": "verified"
   },

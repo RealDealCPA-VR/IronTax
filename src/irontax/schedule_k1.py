@@ -38,6 +38,12 @@ individuals under section 67 subject to the 2% AGI floor" (the 2026 instructions
 individuals, deduct..."): they reduce basis on worksheet line 15o (suspended as portfolio_deductions) and are deducted
 nowhere.
 
+Box 13 code AC (box13ac), interest expense allocated to debt-financed distributions, "depends on your use of the
+distributed debt proceeds" (asked: debt_financed_distribution_use). Used in an investment activity, it is reported on
+Form 4952, so it joins box 13 code H (worksheet line 15k, Form 4952 line 1); used for personal purposes it "is
+generally not deductible", so it only reduces basis (worksheet line 15p, suspended as personal_interest); used in a
+trade or business (Schedule E line 28, with the material participation and Form 8582 rules) it is refused by name.
+
 Box 11 code C (box11c), the net gain or (loss) from section 1256 contracts, goes on Form 6781 line 1 (Partner's
 Instructions, code C; rule fed.ind.form_6781 splits it 40% short-term, 60% long-term): a gain increases basis
 (worksheet line 4k), a loss is limited by basis with the other losses (line 15h, suspended as other_loss). It is not a
@@ -189,7 +195,7 @@ from __future__ import annotations
 from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
-         "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box13ab", "box13ae", "box14a", "box14b", "box14c", "box17a", "box17b", "box17c",
+         "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box13ab", "box13ae", "box13ac", "box14a", "box14b", "box14c", "box17a", "box17b", "box17c",
          "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box20a", "box20b", "box20n", "box20v", "box20ae",
          "box20af", "box20ag", "box20ay", "box20an", "box20ao", "box20aq",
          "box20x", "box20aa", "box20ax", "box20ai", "box20aj",
@@ -204,7 +210,8 @@ BOOLS = ("material_participation", "trading_business", "box4b_net_investment_inc
          "box17b_capital_or_section_1231", "liquidating_distribution", "general_partner",
          "se_optional_method", "credits_from_passive_activity", "research_credit_eligible_small_business",
          "form_8990_required", "farm_income_averaging", "social_security_benefits_received")
-OTHER = ("partnership", "form", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive")
+OTHER = ("partnership", "form", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive",
+         "debt_financed_distribution_use")
 # Worksheet Part II line 15 loss classes this module carries, with the box that feeds each.
 CLASSES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3", "short_term": "box8",
            "long_term": "box9a", "section_1231": "box10", "other_loss": "box11c"}
@@ -222,6 +229,7 @@ INVESTMENT_INTEREST = {"investment_interest": "box13h"}
 # portfolio deductions (box 13 code AE), which reduce basis but which an individual can't deduct.
 DEDUCTIONS = {**CONTRIBUTIONS, **INVESTMENT_INTEREST, "foreign_taxes": "box21", "royalty_deductions": "box13i",
               "early_withdrawal_penalty": "box13ab", "portfolio_deductions": "box13ae",
+              "personal_interest": "box13ac_personal",
               "gambling_losses": "box11k_losses", "casualty_business_loss": "box11b_business_loss",
               "casualty_income_loss": "box11b_income_producing_loss", "section_179": "box12"}
 QBI_KEYS = ("amount", "w2_wages", "ubia", "sstb")
@@ -235,6 +243,7 @@ CREDITS = {"box15a": "gbc_current_nonpassive", "box15b": "gbc_current_nonpassive
            "box15aj": "gbc_specified_current", "box15ba": "gbc_specified_current", "box15bb": "gbc_specified_current",
            "box15v": "gbc_current_nonpassive", "box15w": "gbc_current_nonpassive", "box15x": "gbc_current_nonpassive", "box15y": "gbc_current_nonpassive", "box15z": "gbc_current_nonpassive", "box15aa": "gbc_current_nonpassive", "box15ab": "gbc_current_nonpassive", "box15ad": "gbc_current_nonpassive", "box15ae": "gbc_current_nonpassive", "box15af": "gbc_current_nonpassive", "box15ag": "gbc_current_nonpassive", "box15ah": "gbc_current_nonpassive", "box15ai": "gbc_current_nonpassive", "box15ak": "gbc_current_nonpassive", "box15al": "gbc_current_nonpassive", "box15am": "gbc_current_nonpassive", "box15ao": "gbc_current_nonpassive", "box15av": "gbc_current_nonpassive", "box15aw": "gbc_current_nonpassive", "box15ay": "gbc_current_nonpassive", "box15az": "gbc_current_nonpassive"}
 MONEY = MONEY + tuple(k for k in CREDITS if k not in MONEY)
+MONEY = MONEY + ("box13ac_personal",)   # box 13 code AC for personal purposes (fold_debt_financed_interest)
 TODO = "TODO 13.16"
 
 
@@ -648,6 +657,29 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
             "at_risk_carryforward": at_risk["carryforward"] if at_risk else Decimal(0)}
 
 
+def fold_debt_financed_interest(k1: dict, what: str, code: str, investment_box: str) -> dict:
+    """Box 13 code AC (S corporation box 12 code AC), interest expense allocated to debt-financed distributions, by the
+    use of the proceeds: investment interest (added to ``investment_box``) or personal interest (``code`` + "_personal",
+    which only reduces basis). Returns the K-1 with ``code`` folded in."""
+    amount = _d(k1.get(code, 0))
+    if not amount:
+        return k1
+    if amount < 0:
+        raise ValueError(f"{what}: {code} (interest expense allocated to debt-financed distributions) can't be negative")
+    use = k1.get("debt_financed_distribution_use")
+    if use not in ("investment", "personal", "business"):
+        raise ValueError(f"{what}: {code}, interest expense allocated to debt-financed distributions, depends on the use "
+                         f"of the distributed debt proceeds: give debt_financed_distribution_use as investment, "
+                         f"personal or business")
+    if use == "business":
+        raise ValueError(f"{what}: {code} for proceeds used in a trade or business goes on Schedule E line 28 with the "
+                         f"material participation and passive activity rules, which is not supported ({TODO})")
+    folded = {k: v for k, v in k1.items() if k != code}
+    key = investment_box if use == "investment" else code + "_personal"
+    folded[key] = _d(k1.get(key, 0)) + amount
+    return folded
+
+
 def fold_code_s(k1: dict, what: str, boxes: tuple) -> tuple:
     """Partnership box 11 code S or S corporation box 10 code S, non-portfolio capital gain (loss): the short-term and
     long-term totals go on Schedule D lines 5 and 12, as boxes 8 and 9a (S corporation 7 and 8a) do, so they are added
@@ -711,7 +743,7 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
     for i, k1 in enumerate(k1s, 1):
         what = f"K-1 {i} ({k1.get('partnership', 'partnership')})"
         for key in k1:
-            if key not in MONEY + BOOLS + OTHER:
+            if key not in MONEY + BOOLS + OTHER or key == "box13ac_personal":
                 raise ValueError(f"{what}: {key} is not supported ({TODO})")
         form = str(k1.get("form", "1065"))
         if form not in ("1065", "8865"):
@@ -721,6 +753,7 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
             raise ValueError(f"{what}: beginning_basis (worksheet line 1, the basis at the end of the prior year) "
                              "is required")
         k1, code_s_nii = fold_code_s(k1, what, ("box11s_short_term", "box11s_long_term", "box8", "box9a"))
+        k1 = fold_debt_financed_interest(k1, what, "box13ac", "box13h")
         a = {k: _d(k1.get(k, 0)) for k in MONEY}
         if a["box19d"] and year < 2025:
             raise ValueError(f"{what}: box 19 code D (deemed distributions of money) is on Schedule K-1 from 2025")
