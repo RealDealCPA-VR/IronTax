@@ -30,7 +30,7 @@ def test_boxes_are_added_to_their_lines():
 
 
 @pytest.mark.parametrize("k1, message", [
-    ({"box12b": 100}, "box 12 other than code A"),
+    ({"box12b": 100}, "box 12 codes B-F"),
     ({"box11b": 100}, "box 11 code B \\(excess deductions on termination"),
     ({"box13c": 100}, "box 13 \\(credits other than codes A and B"),
     ({"box14a": 100}, "box 14 other than codes H and I"),
@@ -281,3 +281,16 @@ def test_directly_apportioned_deductions_are_netted_with_their_activity(kb):
             schedule_k1_1041.prepare([_k1(box5=10, box9=bad)], 2025)
     with pytest.raises(ValueError, match="box 9 by code"):
         schedule_k1_1041.prepare([_k1(box9a=10)], 2025)
+
+
+def test_amt_codes_g_to_i_and_exclusion_items(kb):
+    # Codes G-I go on Form 6251 with code A: 40,000 + 30,000 + 20,000 + 10,000 = 100,000, so the AMT is the 18,027 of
+    # test_amt_adjustment_goes_to_form_6251_line_2j.
+    k1 = _k1(box12a=40000, box12g=30000, box12h=20000, box12i=10000, box12j=5000)
+    v = values(resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 200000},
+                        "estate_trust_k1s": [k1]}, kb))
+    assert (v["regular_tax"], v["amt"]) == (37067, 18027)
+    p = schedule_k1_1041.prepare([_k1(box12g=-300, box12j=5000)], 2025)
+    assert p["facts"]["amt_other_adjustments"] == -300 and p["rows"][0]["box12j"] == 5000
+    with pytest.raises(ValueError, match="box12j can't be negative"):
+        schedule_k1_1041.prepare([_k1(box12j=-1)], 2025)

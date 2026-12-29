@@ -43,8 +43,12 @@ the Instructions for Schedule K-1 (Form 1041) (2024-2026), the amounts are added
              refused by name)
     box11f   ATNOL carryover on termination (a positive amount): Form 6251 line 2f, with the ATNOL carryovers
     box12a   adjustment for minimum tax purposes (signed): Form 6251 line 2j, with the other AMT adjustments; codes B-F
-             (the parts of code A that are capital gain items) refigure Form 6251 Part III and are refused by name, as
-             are codes G-J
+             (the parts of code A that are capital gain items) refigure Form 6251 Part III and are refused by name
+    box12g   accelerated depreciation, box12h depletion, box12i amortization (signed): the applicable line of Form 6251
+             (lines 2d, 2l, 2o, 2q, 2r, 2t or 3), which IronTax takes with the other AMT adjustments; they are not part
+             of code A
+    box12j   exclusion items: information for next year's Form 8801 (asked there, with the other exclusion items),
+             shown on the K-1's row
     box13a   credit for estimated taxes: a payment of estimated tax (Form 1040 line 26) made on January 15 of the next
              year, the fourth Form 2210 due date, so it joins estimated_payments and est_payment_q4
     box13b   backup withholding: Form 1040 line 25c, with the federal income tax withheld
@@ -54,7 +58,7 @@ the Instructions for Schedule K-1 (Form 1041) (2024-2026), the amounts are added
     box14h   net investment income tax adjustment, when positive: Form 8960 line 7, which also increases MAGI on
              line 13 (a negative amount, with its MAGI adjustment from the trust's statement, is refused by name)
 
-The amounts are positive (box 12 code A is signed). Every other box is refused by name: 11 code B (excess deductions on termination), 12 other than code A, 13 other than codes A and B, and 14 other than codes H and I.
+The amounts are positive (box 12 codes A and G-I are signed). Every other box is refused by name: 11 code B (excess deductions on termination), 12 codes B-F, 13 other than codes A and B, and 14 other than codes H and I.
 """
 
 from __future__ import annotations
@@ -65,14 +69,15 @@ TODO = "TODO 13.18"
 # Box -> the fact its amount is added to.
 BOXES = {"box5": "estate_trust_income", "box1": "taxable_interest", "box2a": "ordinary_dividends", "box2b": "qualified_dividends",
          "box3": "schedule_d_line5", "box4a": "schedule_d_line12", "box4b": "collectibles_gain_reported",
-         "box4c": "unrecaptured_1250_reported", "box10": "other_itemized_deductions", "box12a": "amt_other_adjustments", "box13a": "estimated_payments", "box13b": "federal_withholding", "box14h": "f8960_k1_1041_adjustment",
+         "box4c": "unrecaptured_1250_reported", "box10": "other_itemized_deductions", "box12a": "amt_other_adjustments", "box12g": "amt_other_adjustments",
+         "box12h": "amt_other_adjustments", "box12i": "amt_other_adjustments", "box13a": "estimated_payments", "box13b": "federal_withholding", "box14h": "f8960_k1_1041_adjustment",
          "box11a": "other_adjustments", "box11c": "schedule_d_line5", "box11d": "schedule_d_line12", "box11e": "nol_carryover",
          "box11f": "amt_atnol_carryover"}
 # Boxes whose amount is a loss on its line.
 LOSSES = ("box11c", "box11d")
 REFUSED = {
     "box9": "box 9 by code (give box9 as an object of the deductions by the box of their activity, box5-box8)",
-    "box11": "box 11 code B (excess deductions on termination: the non-miscellaneous itemized deductions the trust's statement places on Schedule A lines)", "box12": "box 12 other than code A (alternative minimum tax items: codes B-F refigure Form 6251 Part III)",
+    "box11": "box 11 code B (excess deductions on termination: the non-miscellaneous itemized deductions the trust's statement places on Schedule A lines)", "box12": "box 12 codes B-F (the AMT capital gain parts of code A, which refigure Form 6251 Part III)",
     "box13": "box 13 (credits other than codes A and B, estimated taxes and backup withholding)", "box14": "box 14 other than codes H and I (other information)",
 }
 # Boxes 6-8: business and rental income, placed by whether it is passive.
@@ -122,7 +127,7 @@ def prepare(k1s: list, year: int) -> dict:
             raise ValueError(f"estate_trust_k1s entry {n} needs estate_or_trust, the name of the estate or trust")
         what = f"Schedule K-1 (Form 1041) {n} ({name})"
         for key in k1:
-            if key in ("estate_or_trust", "box9", "box14i") or key in FLAGS or key in BOXES or key in ACTIVITY:
+            if key in ("estate_or_trust", "box9", "box12j", "box14i") or key in FLAGS or key in BOXES or key in ACTIVITY:
                 continue
             # box11a, box13a, box14 ... : the longest refused box the key starts with
             base = next((b for b in sorted(REFUSED, key=len, reverse=True) if key.startswith(b)), None)
@@ -131,7 +136,7 @@ def prepare(k1s: list, year: int) -> dict:
             raise ValueError(f"{what}: unknown key {key!r}; the supported boxes are {', '.join(BOXES)}")
         a = {box: _d(k1.get(box, 0), f"{what} {box}") for box in BOXES}
         for box, value in a.items():
-            if box == "box12a":   # signed
+            if box in ("box12a", "box12g", "box12h", "box12i"):   # signed
                 continue
             if value < 0 and box == "box14h":
                 raise ValueError(f"{what}: a negative net investment income tax adjustment (box 14 code H) comes with the "
@@ -216,5 +221,11 @@ def prepare(k1s: list, year: int) -> dict:
             facts[fact] += -a[box] if box in LOSSES else a[box]
         facts["beneficiary_lt_loss_carryover"] += a["box11d"]
         facts["est_payment_q4"] += a["box13a"]
-        rows.append({"estate_or_trust": name, **{box: value for box, value in a.items() if value}})
+        row = {"estate_or_trust": name, **{box: value for box, value in a.items() if value}}
+        if k1.get("box12j") is not None:
+            j = _d(k1["box12j"], f"{what} box12j")
+            if j < 0:
+                raise ValueError(f"{what}: box12j can't be negative")
+            row["box12j"] = j   # exclusion items: for next year's Form 8801
+        rows.append(row)
     return {"facts": facts, "rows": rows, "passive": passive, "qbi": qbi}
