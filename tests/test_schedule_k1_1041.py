@@ -32,7 +32,7 @@ def test_boxes_are_added_to_their_lines():
 @pytest.mark.parametrize("k1, message", [
     ({"box5": 100}, "box 5 \\(other portfolio and nonbusiness income"),
     ({"box6": 100}, "box 6 \\(ordinary business income\\)"),
-    ({"box11a": 100}, "box 11 other than codes C and D"),
+    ({"box11a": 100}, "box 11 codes A and B"),
     ({"box13a": 100}, "box 13 \\(credits other than code B"),
     ({"box14a": 100}, "box 14 \\(other information\\)"),
     ({"box2": 100}, "unknown key 'box2'"),
@@ -82,8 +82,8 @@ def test_capital_loss_carryovers_on_termination():
     assert (f["schedule_d_line5"], f["schedule_d_line12"], f["beneficiary_lt_loss_carryover"]) == (-2000, -1500, 2000)
     with pytest.raises(ValueError, match="box11d can't be negative"):
         schedule_k1_1041.prepare([{"estate_or_trust": "T", "box11d": -5}], 2025)
-    with pytest.raises(ValueError, match="box 11 other than codes C and D"):
-        schedule_k1_1041.prepare([{"estate_or_trust": "T", "box11e": 5}], 2025)
+    with pytest.raises(ValueError, match="box 11 codes A and B"):
+        schedule_k1_1041.prepare([{"estate_or_trust": "T", "box11b": 5}], 2025)
 
 
 def test_long_term_carryover_reduces_the_28_percent_gain(kb):
@@ -95,3 +95,20 @@ def test_long_term_carryover_reduces_the_28_percent_gain(kb):
     wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 300000},
                   "estate_trust_k1s": [{"estate_or_trust": "T", "box4a": 10000, "box4b": 4000, "box11d": 4000}]}, kb)
     assert values(wp)["regular_tax"] == Decimal("69934.75")
+
+
+def test_nol_and_atnol_carryovers_on_termination(kb):
+    f = schedule_k1_1041.prepare([{"estate_or_trust": "T", "box11e": 30000, "box11f": 28000,
+                                   "nol_from_years_after_2017": True}], 2025)["facts"]
+    assert (f["nol_carryover"], f["amt_atnol_carryover"]) == (30000, 28000)
+    with pytest.raises(ValueError, match="nol_from_years_after_2017: true or false"):
+        schedule_k1_1041.prepare([{"estate_or_trust": "T", "box11e": 1}], 2025)
+    with pytest.raises(ValueError, match="before 2018"):
+        schedule_k1_1041.prepare([{"estate_or_trust": "T", "box11e": 1, "nol_from_years_after_2017": False}], 2025)
+    # Single, 2025: wages 100,000; box 11 code E 30,000 (after 2017). The 80% limit is 80% of 84,250 = 67,400, so the
+    # 30,000 is deducted on Schedule 1 line 8a: AGI 70,000, taxable income 54,250, Tax Table 6,855. Code F (the ATNOL,
+    # Form 6251 line 2f) is asked whenever there is an NOL deduction; AMTI is far below the 88,100 exemption.
+    v = values(resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000},
+                        "estate_trust_k1s": [{"estate_or_trust": "T", "box11e": 30000, "box11f": 30000,
+                                              "nol_from_years_after_2017": True}]}, kb))
+    assert (v["agi"], v["taxable_income"], v["total_tax"]) == (70000, 54250, 6855)

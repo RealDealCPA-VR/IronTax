@@ -16,11 +16,15 @@ the Instructions for Schedule K-1 (Form 1041) (2024-2026), the amounts are added
     box11c   short-term capital loss carryover on termination (a positive amount): Schedule D line 5, as a loss
     box11d   long-term capital loss carryover on termination (a positive amount): Schedule D line 12, as a loss, and
              line 5 of the 28% Rate Gain Worksheet and line 16 of the Unrecaptured Section 1250 Gain Worksheet
+    box11e   NOL carryover on termination (a positive amount): Schedule 1 line 8a, with the NOL carried to the year
+             (asked: nol_from_years_after_2017; false, a loss from before 2018 with its own 20-year period, is
+             refused by name)
+    box11f   ATNOL carryover on termination (a positive amount): Form 6251 line 2f, with the ATNOL carryovers
     box13b   backup withholding: Form 1040 line 25c, with the federal income tax withheld
 
 The amounts are positive. Every other box is refused by name: 5 (other portfolio and nonbusiness income, including
 income in respect of a decedent), 6-8 (business and rental income, which the passive activity rules may limit), 9,
-11 other than codes C and D (deductions and NOL carryovers on termination), 12 (AMT items), 13 other than code B, and 14.
+11 codes A and B (excess deductions on termination), 12 (AMT items), 13 other than code B, and 14.
 """
 
 from __future__ import annotations
@@ -32,14 +36,15 @@ TODO = "TODO 13.18"
 BOXES = {"box1": "taxable_interest", "box2a": "ordinary_dividends", "box2b": "qualified_dividends",
          "box3": "schedule_d_line5", "box4a": "schedule_d_line12", "box4b": "collectibles_gain_reported",
          "box4c": "unrecaptured_1250_reported", "box10": "other_itemized_deductions", "box13b": "federal_withholding",
-         "box11c": "schedule_d_line5", "box11d": "schedule_d_line12"}
+         "box11c": "schedule_d_line5", "box11d": "schedule_d_line12", "box11e": "nol_carryover",
+         "box11f": "amt_atnol_carryover"}
 # Boxes whose amount is a loss on its line.
 LOSSES = ("box11c", "box11d")
 REFUSED = {
     "box5": "box 5 (other portfolio and nonbusiness income, including income in respect of a decedent)",
     "box6": "box 6 (ordinary business income)", "box7": "box 7 (net rental real estate income)",
     "box8": "box 8 (other rental income)", "box9": "box 9 (directly apportioned deductions)",
-    "box11": "box 11 other than codes C and D (final year deductions and NOL carryovers)", "box12": "box 12 (alternative minimum tax items)",
+    "box11": "box 11 codes A and B (excess deductions on termination)", "box12": "box 12 (alternative minimum tax items)",
     "box13": "box 13 (credits other than code B, backup withholding)", "box14": "box 14 (other information)",
 }
 FACTS = tuple(dict.fromkeys(BOXES.values())) + ("beneficiary_lt_loss_carryover",)
@@ -71,7 +76,7 @@ def prepare(k1s: list, year: int) -> dict:
             raise ValueError(f"estate_trust_k1s entry {n} needs estate_or_trust, the name of the estate or trust")
         what = f"Schedule K-1 (Form 1041) {n} ({name})"
         for key in k1:
-            if key == "estate_or_trust" or key in BOXES:
+            if key in ("estate_or_trust", "nol_from_years_after_2017") or key in BOXES:
                 continue
             # box11a, box13a, box14 ... : the longest refused box the key starts with
             base = next((b for b in sorted(REFUSED, key=len, reverse=True) if key.startswith(b)), None)
@@ -87,6 +92,14 @@ def prepare(k1s: list, year: int) -> dict:
         if a["box4b"] + a["box4c"] > a["box4a"]:
             raise ValueError(f"{what}: the 28% rate gain (box 4b) and unrecaptured section 1250 gain (box 4c) are "
                              "part of the net long-term capital gain (box 4a)")
+        if a["box11e"]:
+            after_2017 = k1.get("nol_from_years_after_2017")
+            if not isinstance(after_2017, bool):
+                raise ValueError(f"{what}: say whether the NOL carryover (box 11 code E) arose in tax years beginning "
+                                 "after 2017 (nol_from_years_after_2017: true or false)")
+            if not after_2017:
+                raise ValueError(f"{what}: an NOL carryover (box 11 code E) from a tax year before 2018 has its own "
+                                 f"20-year period, which the K-1 does not give; it is not supported ({TODO})")
         for box, fact in BOXES.items():
             facts[fact] += -a[box] if box in LOSSES else a[box]
         facts["beneficiary_lt_loss_carryover"] += a["box11d"]

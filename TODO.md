@@ -800,6 +800,10 @@ Global acceptance rules (apply to every task):
   5 and code D on line 12 as losses, and code D also on line 5 of the 28% Rate Gain Worksheet and line 16 of the
   Unrecaptured Section 1250 Gain Worksheet (input beneficiary_lt_loss_carryover; rules fed.ind.rate_28_gain_worksheet
   and fed.ind.unrecaptured_1250_worksheet 1.1.0). Box 11 codes A, B, E and F stay refused by name.
+  Part 4 done 2026-12-28: box 11 codes E and F, the NOL and ATNOL carryovers on termination: code E joins the NOL
+  carried to the year (Schedule 1 line 8a, with the 80% limit; asked nol_from_years_after_2017, false refused by name
+  since the K-1 gives no 20-year period) and code F the ATNOL carryovers (Form 6251 line 2f). Box 11 codes A and B
+  (excess deductions on termination) stay refused by name.
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -1757,6 +1761,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (estate and trust K-1 NOL and ATNOL carryovers, 13.18 part 4):** box 11 codes E and F.
+  Gate: 1,890 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (estate and trust K-1 capital loss carryovers, 13.18 part 3):** box 11 codes C and D, with both worksheets.
   Gate: 1,889 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (estate and trust K-1s, 13.18 part 2):** the beneficiary's Schedule K-1 (Form 1041) boxes 1-4c, 10 and 13 code B.
