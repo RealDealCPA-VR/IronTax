@@ -848,6 +848,9 @@ Global acceptance rules (apply to every task):
   distribution under section 751(b)" ("Report this amount on Form 4797, Part II, line 10"; 2026 draft: line 11),
   treated as code R: f4797_ordinary, basis line 4k, out of net investment income with material participation outside
   a trading business; a passive gain and a loss are refused by name. 2024-2026.
+  Part 61 done 2026-12-29: S corporation box 10 code G, the section 951(a)(1)(B) inclusion ("Report this amount on
+  your Form 1040"): with code F on Schedule 1 line 8n, which takes a shareholder's "subpart F income and its amount
+  determined under section 956" (new records i1040gi-2024/2025/2026-8n), and on Form 7203 line 3i. 2024-2026.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2155,6 +2158,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (S corporation box 10 code G, 13.16 part 61):** the section 956 inclusion to Schedule 1 line 8n.
+  Gate: 2,084 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,058 authorities, 617 snapshots.
 - **2026-12-29 (partnership box 11 code L, 13.16 part 60):** section 751(b) distribution gain to Form 4797 line 10.
   Gate: 2,083 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,055 authorities, 617 snapshots.
 - **2026-12-29 (FTB 5805 return filed before February 1, 14.4 part 8):** tax paid with the return in column (d).

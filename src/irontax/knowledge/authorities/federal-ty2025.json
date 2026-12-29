@@ -2956,7 +2956,8 @@
       "Include the tax and interest on Schedule 2 (Form 1040), line 17z.",
       "Code AB. Penalty on early withdrawal of savings. Report this amount on Schedule 1 (Form 1040), line 18.",
       "Code AC. Interest expense allocated to debt-financed distributions. The manner in which you report such interest expense depends on your use of the distributed debt proceeds.",
-      "If the proceeds were used in an investment activity, report the interest on Form 4952. If the proceeds are used for personal purposes, the interest is generally not deductible."
+      "If the proceeds were used in an investment activity, report the interest on Form 4952. If the proceeds are used for personal purposes, the interest is generally not deductible.",
+      "Code G. Section 951(a)(1)(B) inclusions. The corporation will provide your share of its section 951(a)(1) (B) inclusions. Report this amount on your Form 1040, Form 1040-SR, or relevant income tax return."
     ],
     "verification": "verified"
   },
@@ -7204,5 +7205,19 @@
       "Subtract line 7 from line 6",
       "GST tax due from fiduciary. Divide line 8 by 3.5."
     ]
+  },
+  {
+    "id": "i1040gi-2025-8n",
+    "citation": "Form 1040 Instructions (2025), Line 16",
+    "title": "Instructions for Form 1040, Schedule 1 line 8n (section 951(a) inclusion), tax year 2025",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1040gi-2025-raw",
+    "locator": "Schedule 1, line 8n, Section 951(a) inclusion",
+    "excerpts": [
+      "Section 951 generally requires that a U.S. sharehold- er of a controlled foreign corporation in- clude in income its pro rata share of the corporation’s subpart F income and its amount determined under section 956."
+    ],
+    "verification": "verified"
   }
 ]

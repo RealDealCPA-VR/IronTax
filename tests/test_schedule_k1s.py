@@ -340,6 +340,20 @@ def test_box_10_codes_e_and_f_section_951a_and_subpart_f_inclusions(kb):
         resolve(case, kb)
 
 
+
+# TODO 13.16 part 61: box 10 code G, the section 951(a)(1)(B) inclusion (the section 956 amount), joins code F on
+# Schedule 1 line 8n and Form 7203 line 3i.
+def test_box_10_code_g_section_951a1b_inclusion(kb):
+    r = schedule_k1s.prepare([k1(beginning_stock_basis=1000, box10f=2000, box10g=1500)], 2025)
+    f = r["totals"]["facts"]
+    assert (r["rows"][0]["form_7203"]["line3"]["3i"], r["rows"][0]["form_7203"]["line15"],
+            f["section_951_inclusion"]) == (3500, 4500, 3500)
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000},
+            "s_corporation_k1s": [k1(beginning_stock_basis=1000, box10g=1500)]}
+    assert values(resolve(case, kb))["agi"] == 101500
+    with pytest.raises(ValueError, match="box10g can't be negative"):
+        schedule_k1s.prepare([k1(beginning_stock_basis=1000, box10g=-1)], 2025)
+
 def test_box_10_code_k_gambling_losses_limited_by_stock_basis():
     # Line 3i 2,000; stock basis 500 + 2,000 = 2,500 allows 2,500 of the 3,000 losses (line 40); 500 suspended.
     r = schedule_k1s.prepare([k1(beginning_stock_basis=500, box10k_gains=2000, box10k_losses=3000,

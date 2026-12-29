@@ -24,9 +24,11 @@ A case's ``s_corporation_k1s`` is a list, one entry per K-1:
                              expenses) and D (distributions)
     box10c                   box 10 code C, the net gain or (loss) from section 1256 contracts: a gain on Form 7203
                              line 3i, a loss on line 40 (suspended as other_loss); then Form 6781 line 1
-    box10e, box10f           box 10 codes E and F, the section 951A(a) inclusion (GILTI; net CFC tested income from
-                             2026) and the subpart F inclusion (section 951(a)(1)(A)): Form 7203 line 3i, then
-                             Schedule 1 lines 8o and 8n, added to any amount figured from the case's cfcs
+    box10e, box10f, box10g   box 10 codes E, F and G, the section 951A(a) inclusion (GILTI; net CFC tested income
+                             from 2026), the subpart F inclusion (section 951(a)(1)(A)) and the section 951(a)(1)(B)
+                             inclusion (the section 956 amount): Form 7203 line 3i, then Schedule 1 line 8o (E) or
+                             8n (F and G: "subpart F income and its amount determined under section 956"), added to
+                             any amount figured from the case's cfcs
     box10b_business_loss,    box 10 code B, involuntary conversions due to casualty or theft: the corporation's
     box10b_income_producing_loss, statement amounts for Form 4684 line 34 columns (b)(i), (b)(ii) and (c), as
     box10b_gain              positive amounts: the gain on Form 7203 line 3i, the losses on line 40 (suspended as
@@ -107,7 +109,7 @@ from .schedule_k1 import ccf, fold_debt_financed_interest, CREDITS, MONEY as K10
 
 TODO = "TODO 13.16"
 MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8a", "box8b", "box8c", "box9", "box10b_business_loss", "box10b_income_producing_loss",
-         "box10b_gain", "box10c", "box10e", "box10f", "box10k_gains", "box10s_short_term", "box10s_long_term", "box10k_losses", "box11", "box12a", "box12b", "box12c", "box12d", "box12e", "box12f", "box12g", "box12h", "box12i", "box12ab", "box12ac", "box12ac_personal", "box15a", "box15b", "box15c", "box17a", "box17b",
+         "box10b_gain", "box10c", "box10e", "box10f", "box10g", "box10k_gains", "box10s_short_term", "box10s_long_term", "box10k_losses", "box11", "box12a", "box12b", "box12c", "box12d", "box12e", "box12f", "box12g", "box12h", "box12i", "box12ab", "box12ac", "box12ac_personal", "box15a", "box15b", "box15c", "box17a", "box17b",
          "box16a", "box16b", "box16c", "box16d", "box16e", "box16f", "beginning_stock_basis", "contributions",
          "wages_from_corporation", "box17aa", "box17ab", "box17ac", "box17an", "box17aj",
          "box17q", "ccf_tax_and_interest")
@@ -227,7 +229,7 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
     """Form 7203 Parts I-III for one S corporation K-1."""
     a = {k: _d(k1.get(k, 0)) for k in MONEY}
     for k in ("beginning_stock_basis", "contributions", "box4", "box5a", "box5b", "box6", "box16a", "box16b",
-              "box16c", "box16d", "box16e", "wages_from_corporation", "box17a", "box17b", "box10b_gain", "box10e", "box10f", "box10k_gains", *DEDUCTIONS.values()):
+              "box16c", "box16d", "box16e", "wages_from_corporation", "box17a", "box17b", "box10b_gain", "box10e", "box10f", "box10g", "box10k_gains", *DEDUCTIONS.values()):
         if a[k] < 0:
             raise ValueError(f"{what}: {k} can't be negative")
     if a["box10b_gain"] and a["box10b_gain"] >= a["box10b_business_loss"] + a["box10b_income_producing_loss"]:
@@ -246,7 +248,7 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
     line3 = {"3a": max(Decimal(0), a["box1"]), "3b": max(Decimal(0), a["box2"]), "3c": max(Decimal(0), a["box3"]),
              "3d": a["box4"], "3e": a["box5a"], "3f": a["box6"],
              "3g": max(Decimal(0), a["box7"]) + max(Decimal(0), a["box8a"]), "3h": max(Decimal(0), a["box9"]),
-             "3i": max(Decimal(0), a["box10c"]) + a["box10b_gain"] + a["box10e"] + a["box10f"] + a["box10k_gains"], "3k": a["box16a"] + a["box16b"]}
+             "3i": max(Decimal(0), a["box10c"]) + a["box10b_gain"] + a["box10e"] + a["box10f"] + a["box10g"] + a["box10k_gains"], "3k": a["box16a"] + a["box16b"]}
     line4 = sum(line3.values(), Decimal(0))
     line5 = a["beginning_stock_basis"] + a["contributions"] + line4
     line6 = a["box16d"]
@@ -382,7 +384,7 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
             # At risk (section 465, Form 6198): applies to the losses the basis limit allows.
             if loss_allowed or _d(k1.get("prior_at_risk", 0)):
                 if not _flag(k1, "all_at_risk", what):
-                    for box in ("box10e", "box10f"):
+                    for box in ("box10e", "box10f", "box10g"):
                         if a7[box]:
                             raise ValueError(f"{what}: Form 6198 with amounts other than box 1 ({box}) is not "
                                              f"supported ({TODO})")
@@ -402,9 +404,10 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
             raise ValueError(f"{what}: box17an (farming and fishing income) can't be negative")
         t["gross_farming"] += a7["box17an"]
         t["facts"]["f8960_line5b"] -= code_s_nii   # code S gains of a nonpassive, non-trading business
-        # Box 10 codes E and F: the section 951A(a) and subpart F inclusions, Schedule 1 lines 8o and 8n.
+        # Box 10 codes E, F and G: the section 951A(a), subpart F and section 951(a)(1)(B) inclusions, Schedule 1
+        # lines 8o and 8n.
         t["facts"]["section_951a_inclusion"] += a7["box10e"]
-        t["facts"]["section_951_inclusion"] += a7["box10f"]
+        t["facts"]["section_951_inclusion"] += a7["box10f"] + a7["box10g"]
         if a7["box16d"] and _flag(k1, "officer_services", what) and a7["wages_from_corporation"] < a7["box16d"]:
             flags.append({"level": "review", "kind": "reasonable compensation",
                           "action": f"{name}: you received {a7['box16d']} of distributions and "
