@@ -255,7 +255,9 @@ def test_trust_qbi_loss_carryforward_and_refusals():
     wp = run(year=2025, eo_org_type="trust", eo_ubti_trades=50000, eo_gross_income=60000, eo_trust_qbi=5000,
              eo_trust_qbi_loss_carryforward=8000)
     assert value(wp, "eo_trust_199a_figured") == 0 and value(wp, "eo_trust_qbi_loss_carryforward_next_year") == 3000
-    for year, facts in [(2024, {"eo_trust_qbi": 5000}), (2025, {"eo_ubti_trades": 300000, "eo_gross_income": 300000}),
+    for year, facts in [(2024, {"eo_trust_qbi": 5000}),
+                        (2025, {"eo_ubti_trades": 300000, "eo_gross_income": 300000, "eo_trust_qbi_loss_carryforward": 1}),
+                        (2025, {"eo_ubti_trades": 300000, "eo_gross_income": 300000, "eo_trust_qbi_several_businesses": True}),
                         (2026, {"eo_trust_qbi": 1500, "eo_ubti_trades": 1500, "eo_gross_income": 1500})]:
         wp = run(year=year, **{"eo_org_type": "trust", "eo_ubti_trades": 50000, "eo_gross_income": 60000,
                                "eo_trust_qbi": 50000, **facts})
@@ -356,3 +358,20 @@ def test_schedule_a_part_vi_controlled_organizations():
     a = wp.unrelated_trades[0]["schedule_a"]
     assert (a["eosa_line13a"], a["eosa_line13b"]) == (64000, 10500)
     assert wp.unrelated_trades[0]["ut_line16"] == 53500
+
+
+# TODO 13.24 part 12: Form 8995-A for a trust over the threshold (2025: 197,300, phase-in range 50,000). Line 7
+# 231,000 less 1,000 = 230,000; phase-in 32,700 / 50,000 = 65.4%. QBI 200,000: line 3 40,000; W-2 wages 40,000: line
+# 10 20,000; line 12 = 40,000 - 20,000 x 65.4% = 26,920; line 15 26,920 (under 20% x 230,000 = 46,000).
+def test_trust_form_8995a_over_the_threshold():
+    base = {"eo_org_type": "trust", "eo_ubti_trades": 231000, "eo_gross_income": 231000, "eo_trust_qbi": 200000,
+            "eo_trust_w2_wages": 40000}
+    wp = run(year=2025, eo_trust_qbi_sstb=False, **base)
+    assert value(wp, "eo_trust_199a_figured") == Decimal("26920")
+    # A specified service business keeps 34.6%: QBI 69,200, line 3 13,840; wages 13,840, line 10 6,920; line 12 =
+    # 13,840 - 6,920 x 65.4% = 9,314.32.
+    wp = run(year=2025, eo_trust_qbi_sstb=True, **base)
+    assert value(wp, "eo_trust_199a_figured") == Decimal("9314.32")
+    # Past the phase-in (197,300 + 50,000): no deduction for a specified service business.
+    wp = run(year=2025, eo_trust_qbi_sstb=True, **{**base, "eo_ubti_trades": 300000, "eo_gross_income": 300000})
+    assert value(wp, "eo_trust_199a_figured") == 0

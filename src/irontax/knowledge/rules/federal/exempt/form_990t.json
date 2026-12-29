@@ -108,7 +108,7 @@
   },
   {
     "id": "fed.eo.form_990t",
-    "version": "1.7.0",
+    "version": "1.8.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Exempt organization business income tax (Form 990-T Parts I-III)",
@@ -136,14 +136,21 @@
       "irc-11-b",
       "f8995-2024",
       "f8995-2025",
-      "f8995-2026"
+      "f8995-2026",
+      "f8995a-2024",
+      "f8995a-2025",
+      "f8995a-2026",
+      "f8995aa-2024",
+      "f8995aa-2025",
+      "f8995aa-2026",
+      "pl-119-21-70105"
     ],
     "forms": [
       "Form 990-T Part I lines 1-11",
       "Form 990-T Part II lines 1-7",
       "Form 990-T Part III lines 1e-10"
     ],
-    "notes": "Part I line 1 is the sum of the positive Schedule A line 18 amounts (from the case's `unrelated_trades`, or stated). The charitable deduction is limited to 10% of UBTI for a corporation and to the 50%/30% limits for a trust, both figured on line 3; with an NOL carryover the limit applies to line 1 less the line 6 pre-2018 NOL deduction (post-2017 NOLs are already off line 1, trade by trade, and total UBTI is the trades' UBTI less the charitable deduction and the pre-2018 NOLs, Regulations section 1.512(a)-6(g)(1); IRC 170(b)(2)(D) and the 990-T instructions), it is refused for a 2026 corporation (the 2026 draft instructions state the 10% limit, while the 2026 Form 1120 instructions add a 1% floor: refused until the final 990-T instructions) and for a trust that claims the increased limit for cash contributions under section 170(b)(1)(G). Pre-2018 NOLs (line 6) alongside post-2017 carryovers are figured from the case's unrelated_trades (allocated among the trades first, Regulations section 1.512(a)-6(h)(2)) and refused when the totals are stated. A corporation pays 21% of line 11; a trust uses the Tax Rate Schedule for Trusts, or Schedule D (Form 1041) Part V when it has net capital gain or qualified dividends in Part I (line 21 is Part I line 11; the Schedule D Tax Worksheet, for 28% rate or unrecaptured section 1250 gain, is refused). The proxy tax is 21% of the dues not included in the notices (section 6033(e)(2)(A), at the section 11(b) rate), or stated as figured. Other taxes, credits, other amounts due, payments and the penalty are stated totals. A trust's section 199A deduction (line 9) is figured on Form 8995 for 2025 and 2026 from eo_trust_qbi: 20% of QBI less the loss carryforward, limited to 20% of line 7 less line 8 less net capital gain; above the threshold (Form 8995-A) it is refused by name, for 2024 (no readable instructions) it is taken as stated, and a 2026 result under the $400 minimum deduction (section 199A(i)) is refused by name.",
+    "notes": "Part I line 1 is the sum of the positive Schedule A line 18 amounts (from the case's `unrelated_trades`, or stated). The charitable deduction is limited to 10% of UBTI for a corporation and to the 50%/30% limits for a trust, both figured on line 3; with an NOL carryover the limit applies to line 1 less the line 6 pre-2018 NOL deduction (post-2017 NOLs are already off line 1, trade by trade, and total UBTI is the trades' UBTI less the charitable deduction and the pre-2018 NOLs, Regulations section 1.512(a)-6(g)(1); IRC 170(b)(2)(D) and the 990-T instructions), it is refused for a 2026 corporation (the 2026 draft instructions state the 10% limit, while the 2026 Form 1120 instructions add a 1% floor: refused until the final 990-T instructions) and for a trust that claims the increased limit for cash contributions under section 170(b)(1)(G). Pre-2018 NOLs (line 6) alongside post-2017 carryovers are figured from the case's unrelated_trades (allocated among the trades first, Regulations section 1.512(a)-6(h)(2)) and refused when the totals are stated. A corporation pays 21% of line 11; a trust uses the Tax Rate Schedule for Trusts, or Schedule D (Form 1041) Part V when it has net capital gain or qualified dividends in Part I (line 21 is Part I line 11; the Schedule D Tax Worksheet, for 28% rate or unrecaptured section 1250 gain, is refused). The proxy tax is 21% of the dues not included in the notices (section 6033(e)(2)(A), at the section 11(b) rate), or stated as figured. Other taxes, credits, other amounts due, payments and the penalty are stated totals. A trust's section 199A deduction (line 9) is figured on Form 8995 for 2025 and 2026 from eo_trust_qbi: 20% of QBI less the loss carryforward, limited to 20% of line 7 less line 8 less net capital gain; above the threshold it is figured on Form 8995-A for one trade or business (W-2 wages and UBIA limit, the phase-in by the 'other' range, the SSTB applicable percentage; several businesses or a loss carryforward are refused by name), for 2024 (no readable instructions) it is taken as stated, and a 2026 result under the $400 minimum deduction (section 199A(i)) is refused by name.",
     "params": {
       "trust_rate_schedule": {
         "authority": [
@@ -343,6 +350,22 @@
           "2025": 197300,
           "2026": 201750
         }
+      },
+      "eo_qbi_phase_in_range": {
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026",
+          "pl-119-21-70105"
+        ],
+        "by_year": {
+          "2024": 50000,
+          "2025": 50000,
+          "2026": 75000
+        }
       }
     },
     "inputs": {
@@ -505,6 +528,28 @@
         "default": 0,
         "assumption": "No net capital gain in line 7",
         "description": "2025 and 2026: net capital gain (and qualified dividends) included in Part I line 7 (Form 8995 line 12)"
+      },
+      "eo_trust_qbi_sstb": {
+        "type": "bool",
+        "description": "2025 and 2026, a trust over the Form 8995 threshold: the trade or business producing eo_trust_qbi is a specified service trade or business. Asked only above the threshold"
+      },
+      "eo_trust_w2_wages": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No W-2 wages paid by the trade or business",
+        "description": "Form 8995-A line 4 for a trust over the threshold: W-2 wages paid by the trade or business producing eo_trust_qbi"
+      },
+      "eo_trust_ubia": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified property",
+        "description": "Form 8995-A line 7 for a trust over the threshold: unadjusted basis immediately after acquisition of qualified property"
+      },
+      "eo_trust_qbi_several_businesses": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The trust's QBI is from one trade or business (or one aggregation)",
+        "description": "A trust over the threshold has QBI from more than one trade or business (Form 8995-A for several is refused)"
       }
     },
     "steps": [
@@ -635,7 +680,7 @@
       },
       {
         "name": "eo_qbi_minimum_check",
-        "expr": "unsupported('the 2026 minimum QBI deduction of $400 (section 199A(i)) may apply to this trust and is not figured for Form 990-T (TODO 13.24)') if eo_qbi_has_minimum == 1 and eo_qbi_line15 < 400 and eo_trust_qbi >= 1000 else True",
+        "expr": "unsupported('the 2026 minimum QBI deduction of $400 (section 199A(i)) may apply to this trust and is not figured for Form 990-T (TODO 13.24)') if eo_qbi_has_minimum == 1 and (eo_qbi_8995a if eo_qbi_ti > eo_qbi_threshold else eo_qbi_line15) < 400 and eo_trust_qbi >= 1000 else True",
         "line": "2026: the $400 minimum deduction for active QBI of at least $1,000",
         "authority": [
           "f8995-2026",
@@ -645,20 +690,123 @@
         ]
       },
       {
+        "name": "eo_qbi_ti",
+        "expr": "eo_line7 - specific_deduction",
+        "line": "Form 8995-A line 33: taxable income before the QBI deduction (Part I line 7 less line 8)",
+        "authority": [
+          "f990t-2024",
+          "i990t-2025",
+          "i990t-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_phase",
+        "expr": "min(1, max(0, (eo_qbi_ti - eo_qbi_threshold) / eo_qbi_phase_in_range))",
+        "line": "Form 8995-A Part III lines 21-24: phase-in percentage (not rounded)",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026",
+          "pl-119-21-70105"
+        ]
+      },
+      {
+        "name": "eo_qbi_applicable",
+        "expr": "1 - eo_qbi_phase if eo_trust_qbi_sstb else 1",
+        "line": "Schedule A (Form 8995-A): applicable percentage for a specified service trade or business",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_a_line2",
+        "expr": "0 if eo_trust_qbi <= 0 else round_cents(eo_trust_qbi * eo_qbi_applicable)",
+        "line": "Form 8995-A line 2: qualified business income",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_a_line3",
+        "expr": "round_cents(eo_qbi_a_line2 * 0.20)",
+        "line": "Form 8995-A line 3: 20% of line 2",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_a_line10",
+        "expr": "round_cents(max(round_cents(eo_trust_w2_wages * eo_qbi_applicable) * 0.50, round_cents(eo_trust_w2_wages * eo_qbi_applicable) * 0.25 + round_cents(eo_trust_ubia * eo_qbi_applicable) * 0.025))",
+        "line": "Form 8995-A lines 4-10: the greater of 50% of W-2 wages or 25% of W-2 wages plus 2.5% of UBIA",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_a_line12",
+        "expr": "round_cents(eo_qbi_a_line3 - (eo_qbi_a_line3 - eo_qbi_a_line10) * eo_qbi_phase) if eo_qbi_phase < 1 and eo_qbi_a_line10 < eo_qbi_a_line3 else 0",
+        "line": "Form 8995-A Part III line 26 / line 12: phased-in reduction",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_a_line15",
+        "expr": "0 if eo_qbi_a_line2 <= 0 else max(min(eo_qbi_a_line3, eo_qbi_a_line10), eo_qbi_a_line12)",
+        "line": "Form 8995-A line 15: qualified business income deduction component",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_8995a",
+        "expr": "unsupported('Form 8995-A for a trust with QBI from more than one trade or business is not figured; state eo_trust_199a (TODO 13.24)') if eo_trust_qbi_several_businesses else (unsupported('a qualified business loss carryforward above the threshold needs Schedule C (Form 8995-A) netting, which is not figured; state eo_trust_199a (TODO 13.24)') if eo_trust_qbi_loss_carryforward > 0 else min(eo_qbi_a_line15, round_cents(max(0, eo_qbi_ti - eo_trust_net_capital_gain) * 0.20)))",
+        "line": "Form 8995-A lines 33-39: the component, limited to 20% of taxable income less net capital gain",
+        "authority": [
+          "f990t-2024",
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "i990t-2025",
+          "i990t-2026"
+        ]
+      },
+      {
         "name": "eo_trust_199a_figured",
-        "expr": "0 if eo_trust_qbi == 0 and eo_trust_qbi_loss_carryforward == 0 else (unsupported('a trust section 199A deduction is not figured for 2024: the 2024 Instructions for Form 990-T have no readable text; state eo_trust_199a (TODO 13.24)') if eo_qbi_figured == 0 else (unsupported('eo_trust_qbi is for trusts') if eo_org_type != 'trust' else (unsupported('give eo_trust_qbi or eo_trust_199a, not both') if eo_trust_199a > 0 else (unsupported('a trust over the Form 8995 threshold (line 7 less line 8) needs Form 8995-A, which is not figured for Form 990-T (TODO 13.24)') if eo_line7 - specific_deduction > eo_qbi_threshold else (eo_qbi_line15 if eo_qbi_minimum_check else 0)))))",
+        "expr": "0 if eo_trust_qbi == 0 and eo_trust_qbi_loss_carryforward == 0 else (unsupported('a trust section 199A deduction is not figured for 2024: the 2024 Instructions for Form 990-T have no readable text; state eo_trust_199a (TODO 13.24)') if eo_qbi_figured == 0 else (unsupported('eo_trust_qbi is for trusts') if eo_org_type != 'trust' else (unsupported('give eo_trust_qbi or eo_trust_199a, not both') if eo_trust_199a > 0 else ((eo_qbi_8995a if eo_qbi_minimum_check else 0) if eo_qbi_ti > eo_qbi_threshold else (eo_qbi_line15 if eo_qbi_minimum_check else 0)))))",
         "line": "Part I line 9: Form 8995 lines 5 and 11-15, taxable income before the QBI deduction being line 7 less line 8 (2025 instructions)",
         "authority": [
           "i990t-2025",
           "i990t-2026",
           "f8995-2025",
           "f8995-2026",
-          "f8995-2024"
+          "f8995-2024",
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026"
         ]
       },
       {
         "name": "eo_trust_qbi_loss_carryforward_next_year",
-        "expr": "max(0, eo_trust_qbi_loss_carryforward - eo_trust_qbi) if eo_qbi_figured == 1 else 0",
+        "expr": "max(0, eo_trust_qbi_loss_carryforward - (eo_trust_qbi * eo_qbi_applicable if eo_qbi_ti > eo_qbi_threshold and eo_trust_qbi < 0 else eo_trust_qbi)) if eo_qbi_figured == 1 else 0",
         "line": "Form 8995 line 16: the qualified business net loss carried to next year",
         "authority": [
           "i990t-2025",
@@ -1029,7 +1177,9 @@
       "eo_p3_line10",
       "eo_990t_required",
       "eo_trust_199a_figured",
-      "eo_trust_qbi_loss_carryforward_next_year"
+      "eo_trust_qbi_loss_carryforward_next_year",
+      "eo_qbi_phase",
+      "eo_qbi_a_line15"
     ]
   },
   {

@@ -1188,6 +1188,14 @@ Global acceptance rules (apply to every task):
   account limit is not figured). Hand-worked tests: a social club's set-aside; a VEBA under clause (iii); the refusal.
   Still open: the section 419A account limit, the 2026 corporate limit, the 2026 section 170(b)(1)(G) limit, the 2026
   worksheet, Form 8995-A for a trust and the guarded organizations.
+  Part 12 done 2026-12-29: Form 8995-A for a trust over the threshold (2025 and 2026), for one trade or business:
+  taxable income is Part I line 7 less line 8; the phase-in uses the "other" range (50,000; 75,000 for 2026); a
+  specified service trade or business keeps its applicable percentage; the W-2 wages and UBIA limit and the
+  phased-in reduction follow Form 8995-A lines 2-15; the deduction is limited to 20% of taxable income less net
+  capital gain. Several businesses or a loss carryforward above the threshold are refused by name. Hand-worked tests:
+  a non-SSTB trust in the phase-in (26,920), an SSTB (9,314.32) and an SSTB past the phase-in (0). Still open: the
+  section 419A account limit, the 2026 corporate limit, the 2026 section 170(b)(1)(G) limit, the 2026 worksheet and
+  the guarded organizations.
 - [ ] 13.25 What 13.13 refuses or guards: foreign source losses on Form 1116 (separate limitation loss allocation and
   the overall foreign loss recapture), foreign qualified dividends and capital gains that need adjusting (the Worksheet
   for Line 18), the categories other than passive and general (section 951A, foreign branch, section 901(j), treaty
@@ -2050,6 +2058,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (Form 8995-A for a Form 990-T trust, 13.24 part 12):** over the threshold, one business.
+  Gate: 2,050 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,049 authorities, 617 snapshots.
 - **2026-12-29 (Schedule A (Form 990-T) Part VII set-asides, 13.24 part 11):** section 512(a)(3)(E).
   Gate: 2,049 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,049 authorities, 617 snapshots.
 - **2026-12-29 (Schedule A (Form 990-T) Part VI, 13.24 part 10):** controlled organizations.
