@@ -1052,7 +1052,7 @@
       },
       {
         "name": "ira_line5",
-        "expr": "income_before_ss - (se_tax_deduction + self_employed_plan_deduction + other_adjustments)",
+        "expr": "income_before_ss - (se_tax_deduction + self_employed_plan_deduction + other_adjustments + f7206_line14)",
         "line": "Lines 3-5 (no taxable social security: with benefits the covered case abstains)",
         "authority": [
           "i1040gi-2024-ira",

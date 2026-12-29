@@ -857,6 +857,16 @@ Global acceptance rules (apply to every task):
   45; suspended as portfolio_other), and what basis allows is added to other_itemized_deductions. The 2026
   partnership draft says the code "doesn't apply to Form 1040 filers", so a 2026 partnership amount is refused by
   name.
+  Part 63 done 2026-12-29: Form 7206, the self-employed health insurance deduction on Schedule 1 line 17 (rule
+  fed.ind.form_7206, 2024-2026; the first step towards box 13 code M). One plan and business: line 3 is the premiums
+  (f7206_premiums) plus qualified long-term care (f7206_ltc_premiums, stated after the age limits). Line 7 is the
+  deductible part of self-employment tax times line 4 over line 5. Line 9 is stated, and line 11 is the S corporation
+  Medicare wages for a more-than-2% shareholder (f7206_s_corporation). Line 14 joins the Schedule 1 adjustments:
+  AGI, the social security, IRA and Form 8582 modified AGI worksheets that subtract other_adjustments. It also
+  reduces qualified business income ("self-employment health insurance deduction", instructions for Form 8995).
+  Refused by name: marketplace coverage (Form 1095-A, Pub. 974), Form 2555 (line 12), a line 5 under line 4, and a
+  line 9 over Schedule 1 line 16. New sources irs-f7206 and irs-i7206 2024-2026. Box 13 code M itself (the partnership's
+  premiums as guaranteed payments) is still refused with the other unsupported boxes.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2164,6 +2174,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (Form 7206 self-employed health insurance, 13.16 part 63):** Schedule 1 line 17 figured.
+  Gate: 2,093 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,064 authorities, 623 snapshots.
 - **2026-12-29 (K-1 code L portfolio deductions, 13.16 part 62):** to Schedule A line 16 after the basis limit.
   Gate: 2,086 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,058 authorities, 617 snapshots.
 - **2026-12-29 (S corporation box 10 code G, 13.16 part 61):** the section 956 inclusion to Schedule 1 line 8n.

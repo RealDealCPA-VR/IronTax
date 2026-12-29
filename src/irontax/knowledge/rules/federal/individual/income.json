@@ -283,16 +283,68 @@
     "kind": "calculation",
     "title": "Schedule E lines 32 and 41 and Form 1040 income before social security, with the passive partnership amounts Form 8582 allows",
     "jurisdiction": "US",
-    "years": [2024, 2026],
-    "authorities": ["f1040s1-2024-5", "f1040s1-2025-5", "f1040s1-2026-5", "f8582-2024", "f8582-2025", "f8582-2026", "f1040se-2024", "f1040se-2025", "f1040se-2026", "i1065sk1-2024", "i1065sk1-2025", "i1065sk1-2026"],
-    "forms": ["Schedule E (Form 1040) lines 32 and 41", "Schedule 1 (Form 1040) lines 5 and 10", "Form 1040 line 8"],
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1040s1-2024-5",
+      "f1040s1-2025-5",
+      "f1040s1-2026-5",
+      "f8582-2024",
+      "f8582-2025",
+      "f8582-2026",
+      "f1040se-2024",
+      "f1040se-2025",
+      "f1040se-2026",
+      "i1065sk1-2024",
+      "i1065sk1-2025",
+      "i1065sk1-2026"
+    ],
+    "forms": [
+      "Schedule E (Form 1040) lines 32 and 41",
+      "Schedule 1 (Form 1040) lines 5 and 10",
+      "Form 1040 line 8"
+    ],
     "notes": "Kept apart from fed.ind.income because Form 8582 line 6 (modified adjusted gross income) starts from the income without the passive amounts, and the passive amounts allowed depend on it.",
     "steps": [
-      {"name": "schedule_e_line32", "expr": "schedule_e_nonpassive - schedule_e_line26 + k1_passive_reported", "line": "Schedule E lines 28-32 (partnerships; passive amounts as Form 8582 allows them)", "authority": ["i1065sk1-2024", "i1065sk1-2025", "i1065sk1-2026", "f1040se-2024", "f1040se-2025", "f1040se-2026"]},
-      {"name": "schedule_e_line41", "expr": "schedule_e_line26 + schedule_e_line32", "line": "Schedule E line 41; Schedule 1 line 5", "authority": ["f1040se-2024", "f1040se-2025", "f1040se-2026", "f1040s1-2024-5", "f1040s1-2025-5", "f1040s1-2026-5"]},
-      {"name": "income_before_ss", "expr": "income_before_passive + k1_passive_reported", "line": "Form 1040, lines 1z, 2b, 3b, 4b, 5b, 7(a) and 8 (Schedule 1 line 5 with the passive partnership amounts)"}
+      {
+        "name": "schedule_e_line32",
+        "expr": "schedule_e_nonpassive - schedule_e_line26 + k1_passive_reported",
+        "line": "Schedule E lines 28-32 (partnerships; passive amounts as Form 8582 allows them)",
+        "authority": [
+          "i1065sk1-2024",
+          "i1065sk1-2025",
+          "i1065sk1-2026",
+          "f1040se-2024",
+          "f1040se-2025",
+          "f1040se-2026"
+        ]
+      },
+      {
+        "name": "schedule_e_line41",
+        "expr": "schedule_e_line26 + schedule_e_line32",
+        "line": "Schedule E line 41; Schedule 1 line 5",
+        "authority": [
+          "f1040se-2024",
+          "f1040se-2025",
+          "f1040se-2026",
+          "f1040s1-2024-5",
+          "f1040s1-2025-5",
+          "f1040s1-2026-5"
+        ]
+      },
+      {
+        "name": "income_before_ss",
+        "expr": "income_before_passive + k1_passive_reported",
+        "line": "Form 1040, lines 1z, 2b, 3b, 4b, 5b, 7(a) and 8 (Schedule 1 line 5 with the passive partnership amounts)"
+      }
     ],
-    "outputs": ["income_before_ss", "schedule_e_line41", "schedule_e_line32"]
+    "outputs": [
+      "income_before_ss",
+      "schedule_e_line41",
+      "schedule_e_line32"
+    ]
   },
   {
     "id": "fed.ind.total_income",
@@ -439,13 +491,27 @@
         "name": "schedule_d_line7",
         "expr": "schedule_d_short_term_transactions + schedule_d_line4 + form_6781_line8 + schedule_d_line5 - schedule_d_line6",
         "line": "Schedule D, line 7 (line 4 includes Form 6781 line 8)",
-        "authority": ["f6781-2024", "f6781-2025", "f6781-2026"]
+        "authority": [
+          "f6781-2024",
+          "f6781-2025",
+          "f6781-2026"
+        ]
       },
       {
         "name": "schedule_d_line15",
         "expr": "schedule_d_long_term_transactions + schedule_d_line11 + form_6781_line9 + schedule_d_line12 + capital_gain_distributions + pfic_qef_capital_gain + form_8814_line10 - schedule_d_line14",
         "line": "Schedule D, line 15 (with Form 8621 line 7c in Part II; line 11 includes Form 6781 line 9)",
-        "authority": ["f8621-2024", "f8621-2025", "f8621-2026", "i8621-2024", "i8621-2025", "i8621-2026", "f6781-2024", "f6781-2025", "f6781-2026"]
+        "authority": [
+          "f8621-2024",
+          "f8621-2025",
+          "f8621-2026",
+          "i8621-2024",
+          "i8621-2025",
+          "i8621-2026",
+          "f6781-2024",
+          "f6781-2025",
+          "f6781-2026"
+        ]
       },
       {
         "name": "schedule_d_line16",
@@ -642,7 +708,7 @@
     "steps": [
       {
         "name": "adjustments",
-        "expr": "se_tax_deduction + self_employed_plan_deduction + ira_deduction + student_loan_interest_deduction + other_adjustments + (form_2555_line50 if files_form_2555 else 0)",
+        "expr": "se_tax_deduction + self_employed_plan_deduction + ira_deduction + student_loan_interest_deduction + other_adjustments + f7206_line14 + (form_2555_line50 if files_form_2555 else 0)",
         "line": "Schedule 1, line 26 (line 24j: the Form 2555 housing deduction; lines 15, 16, 20, 21 and the rest)",
         "authority": [
           "f1040s1-2024",
@@ -830,7 +896,7 @@
       },
       {
         "name": "ss_line7",
-        "expr": "max(0, ss_line2 + income_before_ss + tax_exempt_interest - (se_tax_deduction + self_employed_plan_deduction + ira_deduction + other_adjustments))",
+        "expr": "max(0, ss_line2 + income_before_ss + tax_exempt_interest - (se_tax_deduction + self_employed_plan_deduction + ira_deduction + other_adjustments + f7206_line14))",
         "line": "Lines 3-7",
         "authority": [
           "i1040gi-2024-ss",

@@ -436,7 +436,7 @@
       },
       {
         "name": "f8582_magi",
-        "expr": "income_before_passive - self_employed_plan_deduction - other_adjustments - (form_2555_line50 if files_form_2555 else 0) + f8582_magi_exclusions",
+        "expr": "income_before_passive - self_employed_plan_deduction - other_adjustments - f7206_line14 - (form_2555_line50 if files_form_2555 else 0) + f8582_magi_exclusions",
         "line": "Form 8582, line 6 (modified adjusted gross income)",
         "authority": [
           "i8582-2024",

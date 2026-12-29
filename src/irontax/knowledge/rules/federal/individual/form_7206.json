@@ -1,0 +1,147 @@
+[
+  {
+    "id": "fed.ind.form_7206",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Self-employed health insurance deduction (Form 7206) for Schedule 1 line 17",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f7206-2024",
+      "f7206-2025",
+      "f7206-2026",
+      "i7206-2024",
+      "i7206-2025",
+      "i7206-2026"
+    ],
+    "forms": [
+      "Form 7206",
+      "Schedule 1 (Form 1040), line 17"
+    ],
+    "notes": "One Form 7206, for the one business under which the insurance plan is established (a separate form for each plan and business is refused by giving one). Line 2 is stated after each person's age limit. Line 5 is the total of all net profits, which includes line 4. Line 7 is the deductible part of self-employment tax (Schedule 1 line 15, rule fed.ind.se_tax) times line 6; line 9 is stated and can't exceed the Schedule 1 line 16 deduction. An S corporation plan uses the more-than-2% shareholder's Medicare wages (line 11). Line 14 joins the Schedule 1 adjustments (AGI and the modified AGI worksheets that subtract them) and reduces qualified business income (instructions for Form 8995). Refused by name: marketplace coverage (Form 1095-A), where the deduction and the premium tax credit are figured together (Pub. 974), and Form 2555 (line 12).",
+    "inputs": {
+      "f7206_premiums": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No health insurance established under a business (Form 7206 line 1)",
+        "description": "Form 7206 line 1: the health insurance paid for the year under the business (or the S corporation in which you were a more-than-2% shareholder) for you, your spouse and dependents, leaving out months you were eligible for an employer-subsidized plan and long-term care insurance; not included in medical_dental_expenses"
+      },
+      "f7206_ltc_premiums": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified long-term care insurance (Form 7206 line 2)",
+        "description": "Form 7206 line 2: qualified long-term care insurance, for each person the smaller of the payments and the age limit printed on the form, totaled"
+      },
+      "f7206_s_corporation": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The plan is established under a business on Schedule C or F or a partnership",
+        "description": "The insurance plan is established under an S corporation in which you were a more-than-2% shareholder (Form 7206 line 11)"
+      },
+      "f7206_line4": {
+        "type": "money",
+        "description": "Form 7206 line 4: the net profit and any other earned income from the trade or business under which the plan is established (Schedule C line 31, Schedule F line 34 or Schedule K-1 (Form 1065) box 14 code A)"
+      },
+      "f7206_line5": {
+        "type": "money",
+        "description": "Form 7206 line 5: the total of all net profits from Schedule C line 31, Schedule F line 34 and Schedule K-1 (Form 1065) box 14 code A, plus other income allocable to the profitable businesses (no net losses); it includes line 4"
+      },
+      "f7206_line9": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No SEP, SIMPLE or qualified plan deduction attributable to the business",
+        "description": "Form 7206 line 9: the part of Schedule 1 line 16 (self-employed SEP, SIMPLE and qualified plans) attributable to the business under which the plan is established"
+      },
+      "f7206_medicare_wages": {
+        "type": "money",
+        "description": "Form 7206 line 11: Medicare wages (Form W-2 box 5) from the S corporation in which you are a more-than-2% shareholder and in which the plan is established"
+      }
+    },
+    "params": {},
+    "steps": [
+      {
+        "name": "f7206_line3",
+        "line": "Form 7206 line 3",
+        "expr": "f7206_premiums + f7206_ltc_premiums",
+        "authority": [
+          "f7206-2024",
+          "f7206-2025",
+          "f7206-2026"
+        ]
+      },
+      {
+        "name": "f7206_ok",
+        "line": "Form 7206 (refusals)",
+        "expr": "(unsupported('the self-employed health insurance deduction with marketplace coverage (Form 1095-A) is figured together with the premium tax credit (Pub. 974), which is not supported') if received_form_1095a else (unsupported('Form 7206 line 12 (Form 2555 foreign earned income) is not supported') if files_form_2555 else True)) if f7206_line3 > 0 else True",
+        "authority": [
+          "i7206-2024",
+          "i7206-2025",
+          "i7206-2026"
+        ]
+      },
+      {
+        "name": "f7206_line6",
+        "line": "Form 7206 line 6",
+        "expr": "(unsupported('Form 7206 line 5 (all net profits) includes line 4, so it can not be less') if f7206_line4 > f7206_line5 else (f7206_line4 / f7206_line5 if f7206_line5 > 0 else 0))",
+        "authority": [
+          "f7206-2024",
+          "f7206-2025",
+          "f7206-2026"
+        ]
+      },
+      {
+        "name": "f7206_line7",
+        "line": "Form 7206 line 7",
+        "expr": "round_cents(se_tax_deduction * f7206_line6)",
+        "authority": [
+          "f7206-2024",
+          "f7206-2025",
+          "f7206-2026"
+        ]
+      },
+      {
+        "name": "f7206_line10",
+        "line": "Form 7206 lines 8-10",
+        "expr": "f7206_line4 - f7206_line7 - (f7206_line9 if f7206_line9 <= self_employed_plan_deduction else unsupported('Form 7206 line 9 is part of Schedule 1 line 16, so it can not be more'))",
+        "authority": [
+          "f7206-2024",
+          "f7206-2025",
+          "f7206-2026"
+        ]
+      },
+      {
+        "name": "f7206_line13",
+        "line": "Form 7206 lines 11-13",
+        "expr": "f7206_medicare_wages if f7206_s_corporation else f7206_line10",
+        "authority": [
+          "f7206-2024",
+          "f7206-2025",
+          "f7206-2026"
+        ]
+      },
+      {
+        "name": "f7206_line14",
+        "line": "Form 7206 line 14 (Schedule 1 line 17)",
+        "expr": "0 if f7206_line3 <= 0 else (max(0, min(f7206_line3, f7206_line13)) if f7206_ok else 0)",
+        "authority": [
+          "f7206-2024",
+          "f7206-2025",
+          "f7206-2026",
+          "i7206-2024",
+          "i7206-2025",
+          "i7206-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "f7206_line3",
+      "f7206_line7",
+      "f7206_line13",
+      "f7206_line14"
+    ]
+  }
+]

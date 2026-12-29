@@ -30,6 +30,7 @@
             "fed.ind.schedule_1a",
             "fed.ind.ira_deduction",
             "fed.ind.self_employed_plan",
+            "fed.ind.form_7206",
             "fed.ind.charitable_nonitemizer"
           ]
         },

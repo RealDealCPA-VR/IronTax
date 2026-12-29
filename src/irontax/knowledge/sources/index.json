@@ -7492,5 +7492,77 @@
   "text_sha256": "81ccf3b1f793fda3e884df287061208ff75fc583e343c2c625a8e8980df8cdc5",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "irs-i7206-2024",
+  "title": "Instructions for Form 7206 (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i7206--2024.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "c84ba34c145bf0924f2c95af5ff388e7e87c44a3daba24e05098972919929d14",
+  "original_bytes": 141277,
+  "file": "irs-i7206-2024.txt",
+  "text_sha256": "7ce0bbeb4a81c5d8030dbd15230528a0bb3d2b37b9133b406c72ce8720a847cb",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-f7206-2024",
+  "title": "Form 7206 (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/f7206--2024.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "399b2495cee671f24f2508cfd4b6f76bb953c4c9f70c48278e8e0f0e5f182968",
+  "original_bytes": 66227,
+  "file": "irs-f7206-2024.txt",
+  "text_sha256": "bc7645635337c17fb6f33ac80aec57865c2917a1d66d90d16167f59ed014cc76",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i7206-2025",
+  "title": "Instructions for Form 7206 (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/i7206--2025.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "9cbf92b39c12a6a151665721faeb2f5836a72a53329de1543c7b020fff937f1a",
+  "original_bytes": 146551,
+  "file": "irs-i7206-2025.txt",
+  "text_sha256": "537f10a2d803605c03a781900c69cb5f0999921ca1e357e4f3e75962ddd2a083",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-f7206-2025",
+  "title": "Form 7206 (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/f7206--2025.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "822203c9bbd958e651e243bbf6353c4c8e78abbde412e06caf6db5f88fe68ee1",
+  "original_bytes": 66343,
+  "file": "irs-f7206-2025.txt",
+  "text_sha256": "4ab9b5472ce94e5757725452a61ba2a735fadb280dd9e1358f551f8c502e0106",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i7206-2026",
+  "title": "Instructions for Form 7206 (2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i7206.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "db62a53a54bd570d2aed76d9946e6ef885072503e952d93d7306db5db88bd9fd",
+  "original_bytes": 135415,
+  "file": "irs-i7206-2026.txt",
+  "text_sha256": "8b689e265ca404e51bc8b536d2d6c9d9a79a1a1bf374a9564cf6d48e3a63ec71",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-f7206-2026",
+  "title": "Form 7206 (2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f7206.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "863c82bd31b674d693653546a6479c34b8fa0b2e8a2a97a7a11d0d4f5030c9bb",
+  "original_bytes": 63429,
+  "file": "irs-f7206-2026.txt",
+  "text_sha256": "ddd43bbccef0a3c46a85a491ab7440dffee9bceda50c964d25421ebb5b83a3c0",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
  }
 ]

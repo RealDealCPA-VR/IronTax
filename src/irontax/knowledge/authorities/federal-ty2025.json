@@ -1125,7 +1125,8 @@
       "line 11a, minus lines 12e and 13b.",
       "Form 1040, 1040-SR, or 1040-NR, line 3a, plus your net",
       "your net capital gain is the smaller of Schedule D",
-      "Tip income under section 224 that is excluded from the net"
+      "Tip income under section 224 that is excluded from the net",
+      "This includes, but isn’t limited to, unreimbursed partnership expenses, business interest expense, deductible part of self-employment tax, self-employment health insurance deduction, and contributions to qualified retirement plans."
     ],
     "verification": "verified"
   },
@@ -7219,6 +7220,45 @@
     "locator": "Schedule 1, line 8n, Section 951(a) inclusion",
     "excerpts": [
       "Section 951 generally requires that a U.S. sharehold- er of a controlled foreign corporation in- clude in income its pro rata share of the corporation’s subpart F income and its amount determined under section 956."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f7206-2025",
+    "citation": "2025 Form 7206",
+    "title": "Self-employed health insurance deduction (Form 7206), 2025",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f7206-2025",
+    "locator": "Lines 1-14",
+    "excerpts": [
+      "Add lines 1 and 2",
+      "Enter your net profit* and any other earned income** from the trade or business under which the insurance plan is established.",
+      "Divide line 4 by line 5",
+      "Multiply Schedule 1 (Form 1040), line 15, deductible part of self-employment tax, by the percentage on line 6",
+      "Subtract line 7 from line 4",
+      "Subtract line 9 from line 8",
+      "Enter your Medicare wages (box 5 of Form W-2) from an S corporation in which you are a more- than-2% shareholder and in which the insurance plan is established",
+      "Subtract line 12 from line 10 or 11, whichever applies",
+      "Self-employed health insurance deduction. Enter the smaller of line 3 or line 13 here and on Schedule 1 (Form 1040), line 17."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i7206-2025",
+    "citation": "Instructions for Form 7206 (2025)",
+    "title": "Self-employed health insurance deduction: purpose, the premium tax credit, more than one plan, self-employment tax (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i7206-2025",
+    "locator": "Purpose of Form; How to figure the deduction; More than one health plan and business; Effect on self-employment tax",
+    "excerpts": [
+      "Use this form and its instructions to determine any amount of the self-employed health insurance deduction you may be able to claim and report on Schedule 1 (Form 1040), line 17.",
+      "See Pub. 974 if the insurance plan was considered to be ! established under your business and was obtained CAUTION through the Marketplace, and advance payments of the premium tax credit were made or you are claiming the premium tax credit.",
+      "If you have more than one health plan during the year and each plan is established under a different business, you must use a separate Form 7206 to figure each plan's net earnings limit.",
+      "You can’t subtract the self-employed health insurance deduction when figuring net earnings for your self-employment tax from the business under which the insurance plan is established"
     ],
     "verification": "verified"
   }
