@@ -143,6 +143,11 @@ that basis limits or that was suspended in an earlier year, from a passive activ
 alongside your own section 179 property or carryover (Form 4562 line 12 would be divided among them), and one Form
 4562 line 12 does not allow in full (the carryover on line 13).
 
+Box 14 codes B and C (box14b, box14c), gross farming or fishing income and gross nonfarm income, are information:
+code B goes on Schedule E line 42 (the return must then state farmer_or_fisherman_2210f, the two-thirds test for
+Form 2210-F), and both serve only the Schedule SE optional methods (asked: se_optional_method; true is refused by
+name).
+
 Not computed and refused by name: real estate professionals, a passive box 10 amount alongside passive losses
 (Form 8582 Part IX), Form 6198 for amounts other than box 1, any other box or code, and the QBI or
 self-employment loss of a K-1 whose losses are limited.
@@ -152,7 +157,7 @@ from __future__ import annotations
 from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
-         "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box14a", "box17a", "box17b", "box17c",
+         "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box14a", "box14b", "box14c", "box17a", "box17b", "box17c",
          "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box20a", "box20b", "box20n", "box21", "box12", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
@@ -160,7 +165,8 @@ BOOLS = ("material_participation", "trading_business", "box4b_net_investment_inc
          "qualified_farmer", "property_basis_equals_amount", "foreign_taxes_from_k3_given",
          "cod_debt_allocable_to_passive", "cod_excluded_under_section_108", "gambling_trade_or_business",
          "involuntary_conversion_passive", "involuntary_conversion_gain_from_income_producing_property",
-         "box17b_capital_or_section_1231", "liquidating_distribution", "general_partner")
+         "box17b_capital_or_section_1231", "liquidating_distribution", "general_partner",
+         "se_optional_method")
 OTHER = ("partnership", "form", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive")
 # Worksheet Part II line 15 loss classes this module carries, with the box that feeds each.
 CLASSES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3", "short_term": "box8",
@@ -390,7 +396,7 @@ def new_totals() -> dict:
     """What prepare() and irontax.schedule_k1s.prepare() add up: the facts, the QBI entries and the passive
     activities of every K-1 (partnership and S corporation), so one Form 8582 covers them all."""
     return {"facts": {k: Decimal(0) for k in FACTS}, "qbi": [], "passive": [], "passive_box10": [],
-            "section_179": Decimal(0)}
+            "section_179": Decimal(0), "gross_farming": Decimal(0)}
 
 
 def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_risk_rule) -> dict:
@@ -448,6 +454,14 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
     f["k1_business_losses"] += allowed["ordinary"] + allowed["rental_real_estate"] + allowed["other_rental"] \
         + allowed["section_1231"]
     f["k1_se_earnings"] += a["box14a"]
+    if a["box14b"] or a["box14c"]:   # box 14 codes B and C: Schedule E line 42 and the Schedule SE optional methods
+        if a["box14b"] < 0 or a["box14c"] < 0:
+            raise ValueError(f"{what}: box 14 codes B and C (gross farming or fishing income, gross nonfarm income) "
+                             "are gross income, zero or more")
+        if _flag(k1, "se_optional_method", what):
+            raise ValueError(f"{what}: the farm or nonfarm optional method (Schedule SE Part II) is not supported "
+                             f"({TODO})")
+        t["gross_farming"] += a["box14b"]
     if s179:   # box 12: worksheet line 15i, Form 4562 line 6, Schedule E line 28 column (j)
         box = "partnership box 12, S corporation box 11"
         if allowed["section_179"] < s179 or s179 != a["box12"]:
@@ -600,7 +614,7 @@ def finish(t: dict, rows: list) -> dict:
         raise ValueError(f"{', '.join(t['passive_box10'])}: a passive section 1231 amount with passive losses needs "
                          f"Form 8582 Part IX (losses on more than one form), which is not supported ({TODO})")
     return {"rows": rows, "facts": t["facts"], "qbi": t["qbi"], "passive": t["passive"],
-            "section_179": t["section_179"]}
+            "section_179": t["section_179"], "gross_farming": t["gross_farming"]}
 
 
 def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:

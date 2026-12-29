@@ -551,3 +551,16 @@ def test_section_179_with_your_own_section_179_property_is_refused(kb):
         resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000, "f4562_line8": 1000,
                                              "f4562_line2": 1000, "f4562_business_income": 20000},
                  "partnership_k1s": [k1(box1=20000, box12=5000)]}, kb)
+
+
+def test_box_14_codes_b_and_c_are_information(kb):
+    # Gross farming income (code B) goes on Schedule E line 42 as information: the return then states the Form 2210-F
+    # test; gross nonfarm income (code C) serves only the optional method. Neither changes AGI (60,000 + 20,000).
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+            "partnership_k1s": [k1(box1=20000, box14b=50000, box14c=30000, se_optional_method=False)]}
+    with pytest.raises(ValueError, match="farmer_or_fisherman_2210f"):
+        resolve(case, kb)
+    case["facts"]["farmer_or_fisherman_2210f"] = False
+    assert values(resolve(case, kb))["agi"] == 80000
+    with pytest.raises(ValueError, match="optional method"):
+        schedule_k1.prepare([k1(box1=20000, box14c=30000, se_optional_method=True)], 2025)

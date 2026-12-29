@@ -760,6 +760,11 @@ def _prepare_k1s(case: dict, year: int, facts: dict, conflicts: list, s_corps: d
     if found["eic_ws1_royalty_rental_income"] or prepared["passive"]:
         if "eic_worksheet1_items" not in facts:
             facts["eic_worksheet1_items"] = Fact(True, "computed", f"{ref}: royalties or passive activities")
+    # Partnership box 14 code B: gross farming or fishing income, Schedule E line 42 (the Form 2210-F test).
+    if prepared["gross_farming"] and "farmer_or_fisherman_2210f" not in facts:
+        raise ValueError(f"a partnership K-1 reports {prepared['gross_farming']} of gross farming or fishing income "
+                         "(box 14 code B, Schedule E line 42): state farmer_or_fisherman_2210f (whether at least "
+                         "two-thirds of your gross income is from farming or fishing)")
     # Partnership box 12 and S corporation box 11: the section 179 deduction, on Form 4562 line 6.
     if prepared["section_179"]:
         if year > 2025:
