@@ -2617,7 +2617,19 @@
       "If you’re a general partner, reduce this amount before entering it on Schedule SE (Form 1040) by any section 179 expense deduction claimed",
       "Code B. Gross farming or fishing income. If you’re an individual partner, enter the amount from this line, as an item of information, on Schedule E (Form 1040), line 42.",
       "Also use this amount to figure net earnings from self-employment under the farm optional method on Schedule SE (Form 1040), Part II.",
-      "Code C. Gross nonfarm income. If you’re an individual partner, use this amount to figure net earnings from self-employment under the nonfarm optional method on Schedule SE (Form 1040), Part II."
+      "Code C. Gross nonfarm income. If you’re an individual partner, use this amount to figure net earnings from self-employment under the nonfarm optional method on Schedule SE (Form 1040), Part II.",
+      "If you have credits that are passive activity credits to you, you must complete Form 8582-CR",
+      "Report this amount on Form 7213, Nuclear Power Production Credit, Part II; or Form 3800, Part III, line 1u.",
+      "Report this amount on Form 7213, Part I; or Form 3800, Part III, line 1cc.",
+      "Any allowable low-income housing credit reported using code C or D is reported on Form 8586, line 4; or Form 3800, Part III, line 4d.",
+      "Report this amount on Form 5884, Work Opportunity Credit, line 3; or Form 3800, Part III, line 4b",
+      "Report this amount on Form 8826, Disabled Access Credit, line 7; or Form 3800, Part III, line 1e",
+      "If you and the partnership are eligible small businesses, report the credit on line 4i.",
+      "All others, report the credit on line 1c.",
+      "Credit for Employer Social Security and Medicare Taxes Paid on Certain Employee Tips, line 5; or Form 3800, Part III, line 4f",
+      "Include this amount in the total you enter on Form 1040 or 1040-SR, line 25c",
+      "Instead, you can report this credit directly",
+      "Report this amount on Form 6478, Biofuel Producer Credit, line 3; or Form 3800, Part III, line 4c"
     ],
     "verification": "verified"
   },

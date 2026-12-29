@@ -564,3 +564,36 @@ def test_box_14_codes_b_and_c_are_information(kb):
     assert values(resolve(case, kb))["agi"] == 80000
     with pytest.raises(ValueError, match="optional method"):
         schedule_k1.prepare([k1(box1=20000, box14c=30000, se_optional_method=True)], 2025)
+
+
+# TODO 13.16 part 43: box 15 credits on the Form 3800 Part III lines the Partner's Instructions name.
+def test_box_15_credits_go_to_form_3800_part_iii():
+    f = schedule_k1.prepare([k1(box1=20000, box15a=100, box15c=1000, box15i=200, box15j=300, box15k=400, box15m=500,
+                                box15n=600, box15o=70, credits_from_passive_activity=False,
+                                research_credit_eligible_small_business=False)], 2025)["facts"]
+    assert (f["gbc_current_nonpassive"], f["gbc_specified_current"], f["federal_withholding"]) == (1000, 2100, 70)
+    f = schedule_k1.prepare([k1(box1=20000, box15m=500, credits_from_passive_activity=False,
+                                research_credit_eligible_small_business=True)], 2026)["facts"]
+    assert (f["gbc_current_nonpassive"], f["gbc_specified_current"]) == (0, 500)
+
+
+def test_box_15_credits_reach_the_return(kb):
+    # 2025 single, wages 60,000 and box 1 20,000; a 1,000 work opportunity credit (code J, a specified credit) and 50
+    # of backup withholding (code O).
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000, "federal_withholding": 5000},
+            "partnership_k1s": [k1(box1=20000, box15j=1000, box15o=50, credits_from_passive_activity=False)]}
+    base = values(resolve({**case, "partnership_k1s": [k1(box1=20000)]}, kb))
+    v = values(resolve(case, kb))
+    assert v["total_payments"] - base["total_payments"] == 50
+    assert (base.get("general_business_credit", 0), v["general_business_credit"]) == (0, 1000)
+
+
+@pytest.mark.parametrize("extra, message", [
+    ({"box15c": 100, "credits_from_passive_activity": True}, "Form 8582-CR"),
+    ({"box15j": -1, "credits_from_passive_activity": False}, "can't be negative"),
+    ({"box15h": 100}, "box15h is not supported"),
+    ({"box15l": 100}, "box15l is not supported"),
+])
+def test_box_15_refusals(extra, message):
+    with pytest.raises(ValueError, match=message):
+        schedule_k1.prepare([k1(**{"box1": 20000, **extra})], 2025)

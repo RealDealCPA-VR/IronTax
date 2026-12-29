@@ -158,7 +158,8 @@ from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
          "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box14a", "box14b", "box14c", "box17a", "box17b", "box17c",
-         "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box20a", "box20b", "box20n", "box21", "box12", "contributions", "liabilities_begin",
+         "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box20a", "box20b", "box20n", "box21", "box12", "box15a", "box15b", "box15c", "box15d", "box15i", "box15j",
+         "box15k", "box15m", "box15n", "box15o", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
          "active_participation", "interest_held_over_one_year", "unrealized_receivables_or_inventory",
@@ -166,7 +167,7 @@ BOOLS = ("material_participation", "trading_business", "box4b_net_investment_inc
          "cod_debt_allocable_to_passive", "cod_excluded_under_section_108", "gambling_trade_or_business",
          "involuntary_conversion_passive", "involuntary_conversion_gain_from_income_producing_property",
          "box17b_capital_or_section_1231", "liquidating_distribution", "general_partner",
-         "se_optional_method")
+         "se_optional_method", "credits_from_passive_activity", "research_credit_eligible_small_business")
 OTHER = ("partnership", "form", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive")
 # Worksheet Part II line 15 loss classes this module carries, with the box that feeds each.
 CLASSES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3", "short_term": "box8",
@@ -185,6 +186,12 @@ DEDUCTIONS = {**CONTRIBUTIONS, **INVESTMENT_INTEREST, "foreign_taxes": "box21", 
               "gambling_losses": "box11k_losses", "casualty_business_loss": "box11b_business_loss",
               "casualty_income_loss": "box11b_income_producing_loss", "section_179": "box12"}
 QBI_KEYS = ("amount", "w2_wages", "ubia", "sstb")
+# Box 15 credits whose Form 3800 Part III line the Partner's Instructions name ("you can report this credit directly
+# in Form 3800, Part III"): line 4 holds the specified credits (Part III line 5), lines 1a-1zz the others (line 2).
+# Code I is line 4c (2026: 4z); code M is line 4i when you and the partnership are eligible small businesses, else 1c.
+CREDITS = {"box15a": "gbc_current_nonpassive", "box15b": "gbc_current_nonpassive", "box15c": "gbc_specified_current",
+           "box15d": "gbc_specified_current", "box15i": "gbc_specified_current", "box15j": "gbc_specified_current",
+           "box15k": "gbc_current_nonpassive", "box15n": "gbc_specified_current"}
 TODO = "TODO 13.16"
 
 
@@ -389,7 +396,8 @@ FACTS = ("k1_nonpassive_income", "k1_royalties", "k1_business_losses", "k1_se_ea
          "charity_qcc_farmer_100pct", "charity_qcc_other", "f4952_line1",
          "f4952_k1_line4a", "f4952_k1_line5", "f6781_k1_line1", "other_income", "section_951a_inclusion",
          "section_951_inclusion", "gambling_winnings", "gambling_losses", "f4684_k1_business_loss",
-         "f4684_k1_income_loss", "f4684_k1_gain", "amt_other_adjustments")
+         "f4684_k1_income_loss", "f4684_k1_gain", "amt_other_adjustments", "gbc_current_nonpassive",
+         "gbc_specified_current", "federal_withholding")
 
 
 def new_totals() -> dict:
@@ -617,6 +625,27 @@ def finish(t: dict, rows: list) -> dict:
             "section_179": t["section_179"], "gross_farming": t["gross_farming"]}
 
 
+def credits(f: dict, k1: dict, a: dict, what: str) -> dict:
+    """Box 15 codes A-D, I-K, M and N onto Form 3800 Part III (CREDITS), code O (backup withholding) onto Form 1040
+    line 25c. Credits from a passive activity need Form 8582-CR, which is refused by name."""
+    amounts = {b: a[b] for b in (*CREDITS, "box15m", "box15o") if a[b]}
+    if not amounts:
+        return {}
+    if any(v < 0 for v in amounts.values()):
+        raise ValueError(f"{what}: box 15 credits can't be negative")
+    if set(amounts) - {"box15o"} and _flag(k1, "credits_from_passive_activity", what):
+        raise ValueError(f"{what}: credits from a passive activity are limited on Form 8582-CR, which is not figured: "
+                         f"state the allowed credit as gbc_passive_allowed or gbc_specified_passive_allowed and leave "
+                         f"it off the K-1 ({TODO})")
+    for box, fact in CREDITS.items():
+        f[fact] += a[box]
+    if a["box15m"]:
+        small = _flag(k1, "research_credit_eligible_small_business", what)
+        f["gbc_specified_current" if small else "gbc_current_nonpassive"] += a["box15m"]
+    f["federal_withholding"] += a["box15o"]
+    return amounts
+
+
 def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
     """Partner K-1s -> per-K-1 rows, the passive activities for Form 8582, and the facts they give the return.
     ``totals`` (from new_totals) lets S corporation K-1s already placed share the facts and Form 8582."""
@@ -654,6 +683,7 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
                     raise ValueError(f"{what}: all_at_risk is true, so at_risk and prior_at_risk can't be given")
             return None
         placed = place(t, k1, what, a, w["line15d"], w["line15c"], at_risk_rule)
+        placed["credits"] = credits(t["facts"], k1, a, what)
         t["facts"]["f8960_line5b"] -= code_s_nii   # code S gains of a nonpassive, non-trading business
         rows.append({"partnership": k1.get("partnership"), "form": form, "worksheet": w, **placed,
                      "ending_basis": w["line18"], "suspended": w["suspended"]})

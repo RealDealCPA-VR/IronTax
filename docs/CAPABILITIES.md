@@ -100,7 +100,7 @@ Anything not listed here is **not supported**: IronTax abstains or flags it.
 | `fed.ind.form_2441_benefits` | Dependent care benefits: excluded and taxable amounts (Form 2441 Part III, lines 12-26) | 2024–2026 | validated | 6 / 0 |
 | `fed.ind.form_3800` | General business credit allowed (Form 3800 Part II, Schedule 3 line 6a) | 2024–2026 | validated | 9 / 0 |
 | `fed.ind.form_3800_carryforward` | General business credit carryforward by year (Form 3800 Part IV, 20 years) | 2024–2026 | validated | 7 / 0 |
-| `fed.ind.form_3800_part1` | General business credits available this year (Form 3800 Part I line 6 and Part II line 36) | 2024–2026 | validated | 11 / 0 |
+| `fed.ind.form_3800_part1` | General business credits available this year (Form 3800 Part I line 6 and Part II line 36) | 2024–2026 | validated | 14 / 0 |
 | `fed.ind.form_4562` | Depreciation and amortization (Form 4562): the section 179 deduction (Part I) and the total on line 22 | 2024–2025 | validated | 21 / 0 |
 | `fed.ind.form_4684` | Form 4684 Section A lines 16-18: the casualty and theft loss deduction on Schedule A | 2024–2026 | validated | 9 / 0 |
 | `fed.ind.form_4684_b` | Form 4684 Section B Part II: the summary of gains and losses (lines 29-39) | 2024–2026 | validated | 6 / 0 |

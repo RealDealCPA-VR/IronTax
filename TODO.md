@@ -775,6 +775,13 @@ Global acceptance rules (apply to every task):
   Part 42 done 2026-12-29: partnership box 14 codes B and C (box14b, box14c) as information: code B on Schedule E
   line 42 (the return must state farmer_or_fisherman_2210f, the Form 2210-F two-thirds test), and both only for the
   Schedule SE optional methods (asked: se_optional_method; true is refused by name).
+  Part 43 done 2026-12-29: partnership box 15 credits on the Form 3800 Part III lines the Partner's Instructions
+  name ("you can report this credit directly in Form 3800, Part III"), 2024-2026: codes C and D (line 4d), I (4c;
+  2026: 4z), J (4b) and N (4f) are specified credits (gbc_specified_current); A (1u), B (1cc) and K (1e) are not
+  (gbc_current_nonpassive); M is line 4i when you and the partnership are eligible small businesses (asked:
+  research_credit_eligible_small_business) and 1c otherwise; code O, backup withholding, joins Form 1040 line 25c.
+  Asked: credits_from_passive_activity; true needs Form 8582-CR and is refused by name. Codes E-H, L and P-ZZ stay
+  refused by name with the other unsupported boxes.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2058,6 +2065,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (partnership box 15 credits, 13.16 part 43):** Form 3800 Part III and line 25c.
+  Gate: 2,056 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,049 authorities, 617 snapshots.
 - **2026-12-29 (Form 8995-A for a Form 990-T trust, 13.24 part 12):** over the threshold, one business.
   Gate: 2,050 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,049 authorities, 617 snapshots.
 - **2026-12-29 (Schedule A (Form 990-T) Part VII set-asides, 13.24 part 11):** section 512(a)(3)(E).
