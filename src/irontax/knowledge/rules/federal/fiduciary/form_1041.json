@@ -340,7 +340,7 @@
   },
   {
     "id": "fed.fid.taxable_income",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "The exemption and taxable income (Form 1041 lines 18-23)",
@@ -363,7 +363,7 @@
     "forms": [
       "Form 1041 lines 18-23"
     ],
-    "notes": "Exemption: $600 for a decedent's estate, $300 for a trust required to distribute all income currently, the section 642(b)(2)(C) amount for a qualified disability trust, and $100 for other trusts. For 2026 the qualified disability trust amount is Rev. Proc. 2025-32's $5,300 (the 2026 draft instructions still print 2025's $5,100). A net operating loss (line 23 figured without the charitable deduction, the distribution deduction and the exemption is a loss) is refused by name; a negative line 23 from the exemption alone is taxed at zero.",
+    "notes": "Exemption: $600 for a decedent's estate, $300 for a trust required to distribute all income currently, the section 642(b)(2)(C) amount for a qualified disability trust, and $100 for other trusts. For 2026 the qualified disability trust amount is Rev. Proc. 2025-32's $5,300 (the 2026 draft instructions still print 2025's $5,100). A negative line 23 is taxed at zero; the year's net operating loss is figured by rule fed.fid.form_172.",
     "inputs": {
       "fid_estate_tax_deduction": {
         "type": "money",
@@ -421,22 +421,11 @@
           "f1041-2025",
           "f1041-2026"
         ]
-      },
-      {
-        "name": "fid_nol_check",
-        "expr": "unsupported('the estate or trust has a net operating loss (line 23 figured without lines 13, 18 and 21 is a loss): it is not computed') if fid_line17 + fid_sch_a_line7 - fid_estate_tax_deduction - fid_qbi_deduction < 0 else 0",
-        "line": "Form 1041 line 23: a net operating loss (without lines 13, 18 and 21)",
-        "authority": [
-          "i1041-2024",
-          "i1041-2025",
-          "i1041-2026"
-        ]
       }
     ],
     "outputs": [
       "fid_line21",
-      "fid_line23",
-      "fid_nol_check"
+      "fid_line23"
     ]
   },
   {
@@ -1131,6 +1120,214 @@
     "affects": [
       "fid_line23",
       "fid_line24"
+    ]
+  },
+  {
+    "id": "fed.fid.form_172",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "An estate's or trust's net operating loss for the year (Form 172, Part I)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f172-2024",
+      "f172-2025",
+      "f172-2026",
+      "i172-2024",
+      "i172-2025",
+      "i172-2026",
+      "i1041-2024",
+      "i1041-2025",
+      "i1041-2026"
+    ],
+    "forms": [
+      "Form 172 Part I"
+    ],
+    "notes": "Figured only when Form 172 line 1 (taxable income increased by the charitable deduction, the income distribution deduction and the exemption: Form 1041 line 23 without lines 13, 18 and 21) is below zero; only then are the business and nonbusiness amounts asked for. The NOL deduction of a later year is taken as stated (fid_nol_deduction, line 15b). A loss passing to the beneficiaries in the final year is the beneficiary's Schedule K-1 box 11 code E.",
+    "inputs": {
+      "fid_f172_nonbusiness_capital_losses": {
+        "type": "money",
+        "description": "Form 172 line 2: nonbusiness capital losses before limitation, as a positive number"
+      },
+      "fid_f172_nonbusiness_capital_gains": {
+        "type": "money",
+        "description": "Form 172 line 3: nonbusiness capital gains (without regard to any section 1202 exclusion)"
+      },
+      "fid_f172_nonbusiness_deductions": {
+        "type": "money",
+        "description": "Form 172 line 6: nonbusiness deductions, deductions not connected with a trade or business, as a positive number"
+      },
+      "fid_f172_nonbusiness_income": {
+        "type": "money",
+        "description": "Form 172 line 7: nonbusiness income other than capital gains (interest, dividends, annuities)"
+      },
+      "fid_f172_business_capital_losses": {
+        "type": "money",
+        "description": "Form 172 line 11: business capital losses before limitation, as a positive number"
+      },
+      "fid_f172_business_capital_gains": {
+        "type": "money",
+        "description": "Form 172 line 12: business capital gains (without regard to any section 1202 exclusion)"
+      },
+      "fid_f172_schedule_d_loss": {
+        "type": "money",
+        "description": "Form 172 line 16: the total net short-term and long-term loss from Schedule D (Form 1041), before the $3,000 limit, as a positive number (asked only when Form 1041 line 4 is a loss)"
+      },
+      "fid_f172_section_1202_exclusion": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No section 1202 exclusion",
+        "description": "Form 172 line 17: gain excluded under section 1202 on qualified small business stock"
+      }
+    },
+    "params": {
+      "fid_f172_loss_limit": {
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ],
+        "by_year": {
+          "2024": 3000,
+          "2025": 3000,
+          "2026": 3000
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "fid_f172_line1",
+        "expr": "fid_line17 + fid_sch_a_line7 - fid_estate_tax_deduction - fid_qbi_deduction",
+        "line": "Form 172 line 1: taxable income increased by the charitable deduction, the income distribution deduction and the exemption (Form 1041 line 23 without lines 13, 18 and 21)",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026",
+          "i1041-2024",
+          "i1041-2025",
+          "i1041-2026"
+        ]
+      },
+      {
+        "name": "fid_f172_line4",
+        "expr": "max(0, fid_f172_nonbusiness_capital_losses - fid_f172_nonbusiness_capital_gains)",
+        "line": "Form 172 line 4",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "fid_f172_line5",
+        "expr": "max(0, fid_f172_nonbusiness_capital_gains - fid_f172_nonbusiness_capital_losses)",
+        "line": "Form 172 line 5",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "fid_f172_line8",
+        "expr": "fid_f172_line5 + fid_f172_nonbusiness_income",
+        "line": "Form 172 line 8",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "fid_f172_line9",
+        "expr": "max(0, fid_f172_nonbusiness_deductions - fid_f172_line8)",
+        "line": "Form 172 line 9",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "fid_f172_line10",
+        "expr": "min(max(0, fid_f172_line8 - fid_f172_nonbusiness_deductions), fid_f172_line5)",
+        "line": "Form 172 line 10",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "fid_f172_line15",
+        "expr": "fid_f172_line4 + max(0, fid_f172_business_capital_losses - (fid_f172_line10 + fid_f172_business_capital_gains))",
+        "line": "Form 172 lines 13-15",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "fid_f172_line16",
+        "expr": "fid_f172_schedule_d_loss if fid_capital_gain < 0 else 0",
+        "line": "Form 172 line 16: the Schedule D (Form 1041) net loss",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "fid_f172_line18",
+        "expr": "max(0, fid_f172_line16 - fid_f172_section_1202_exclusion)",
+        "line": "Form 172 line 18",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "fid_f172_line19",
+        "expr": "min(fid_f172_line16, fid_f172_loss_limit)",
+        "line": "Form 172 line 19: the smaller of the line 16 loss or $3,000",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "fid_f172_line22",
+        "expr": "max(0, fid_f172_line15 - max(0, fid_f172_line18 - fid_f172_line19))",
+        "line": "Form 172 lines 20 and 22",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "fid_nol_generated",
+        "expr": "0 if fid_f172_line1 >= 0 else max(0, -(fid_f172_line1 + fid_f172_line9 + fid_f172_section_1202_exclusion + max(0, fid_f172_line19 - fid_f172_line18) + fid_f172_line22 + fid_nol_deduction))",
+        "line": "Form 172 lines 21, 23 and 24: the year's NOL (lines 1, 9, 17 and 21 through 23 combined, when below zero)",
+        "authority": [
+          "f172-2024",
+          "f172-2025",
+          "f172-2026",
+          "i1041-2024",
+          "i1041-2025",
+          "i1041-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "fid_nol_generated"
     ]
   }
 ]

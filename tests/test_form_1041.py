@@ -63,7 +63,7 @@ def test_simple_trust_distributing_all_income_owes_nothing(kb):
              "fid_fiduciary_fees": 1200, "fid_income_required": 18000}
     _, v = fid(kb, 2026, facts)
     assert (v["fid_sch_b_line7"], v["fid_sch_b_line15"], v["fid_line21"]) == (18000, 10800, 300)
-    assert v["fid_line23"] == -300 and v["fid_nol_check"] == 0 and v["fid_line24"] == 0 and v["fid_niit"] == 0
+    assert v["fid_line23"] == -300 and v["fid_nol_generated"] == 0 and v["fid_line24"] == 0 and v["fid_niit"] == 0
 
 
 @pytest.mark.parametrize("year, entity, required_all, exemption", [
@@ -109,7 +109,6 @@ def test_schedule_d_tax_worksheet(kb):
     (2025, {"fid_entity": "estate", "fid_capital_gain": -4000}, "fid_line9", "$3,000"),
     (2025, {"fid_entity": "simple_trust", "fid_charity_paid": 100}, "fid_sch_a_line7", "simple trust"),
     (2025, {"fid_entity": "simple_trust", "fid_other_distributions": 100}, "fid_sch_b_line11", "simple trust"),
-    (2025, {"fid_entity": "estate", "fid_interest": 100, "fid_taxes": 500}, "fid_nol_check", "net operating loss"),
     (2026, {"fid_entity": "estate", "fid_interest": 50000, "fid_capital_gain": 1000, "fid_sch_d_line18a_col2": 1000,
             "fid_sch_d_line19_col2": 1000, "fid_sch_d_28_or_1250_col2": 10, "fid_sch_d_line18c_col2": 0},
      "fid_sch_g_line1a", "Schedule D Tax Worksheet"),
@@ -137,3 +136,33 @@ def test_a_fiduciary_case_runs_only_its_own_issues_and_guards(kb):
     assert "(Form 1041)" in render_markdown(wp).splitlines()[0]
     wp, _ = fid(kb, 2025, {"fid_interest": 1000})
     assert "fid_entity" in wp.calculation["missing_facts"]
+
+
+F172 = {"fid_f172_nonbusiness_capital_losses": 0, "fid_f172_nonbusiness_capital_gains": 0,
+        "fid_f172_nonbusiness_income": 2000, "fid_f172_business_capital_losses": 0, "fid_f172_business_capital_gains": 0}
+
+
+@pytest.mark.parametrize("fees, nol", [
+    # Line 9: 2,000 - 10,000 = -8,000; Form 172 line 1 = line 17 = -8,000 - fees (no charitable deduction).
+    # Fees 1,500 (nonbusiness): under the 2,000 of interest, so line 9 is 0 and the NOL is 9,500.
+    (1500, 9500),
+    # Fees 3,000: line 9 = 3,000 - 2,000 = 1,000 added back; -11,000 + 1,000: the NOL is 10,000, the business loss.
+    (3000, 10000),
+])
+def test_an_estates_net_operating_loss(kb, fees, nol):
+    facts = {"fid_entity": "estate", "fid_interest": 2000, "fid_business_income": -10000, "fid_fiduciary_fees": fees,
+             "fid_f172_nonbusiness_deductions": fees, **F172}
+    wp, v = fid(kb, 2025, facts)
+    assert (v["fid_nol_generated"], v["fid_line24"]) == (nol, 0), wp.calculation["missing_facts"]
+
+
+def test_a_loss_year_asks_for_the_form_172_amounts_and_a_capital_loss_is_added_back(kb):
+    wp, _ = fid(kb, 2025, {"fid_entity": "estate", "fid_interest": 100, "fid_taxes": 500})
+    assert set(wp.calculation["missing_facts"]) == set(F172) | {"fid_f172_nonbusiness_deductions"}
+    # Schedule D net loss 5,000 (nonbusiness), 3,000 on line 4: line 4 of Form 172 = 5,000, line 19 = 3,000, line 22 =
+    # 5,000 - 2,000 = 3,000 added back. Line 1: 100 - 3,000 - 500 = -3,400; line 9: 500 - 100 = 400; NOL 0.
+    facts = {"fid_entity": "estate", "fid_interest": 100, "fid_taxes": 500, "fid_capital_gain": -3000, **F172,
+             "fid_f172_nonbusiness_income": 100, "fid_f172_nonbusiness_deductions": 500,
+             "fid_f172_nonbusiness_capital_losses": 5000, "fid_f172_schedule_d_loss": 5000}
+    _, v = fid(kb, 2025, facts)
+    assert v["fid_nol_generated"] == 0

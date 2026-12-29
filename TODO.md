@@ -885,8 +885,13 @@ Global acceptance rules (apply to every task):
   modifications figured separately): AMTI without the ATNOLD plus Form 172 lines 9, 21 and 22 refigured for the AMT,
   from the new inputs amt_f172_nonbusiness_deductions and amt_f172_nonbusiness_income (asked only for the carryover);
   added to amt_atnol_carryover_next_year, which `irontax carryforward` rolls forward. A loss year with a section 1202
-  exclusion, and an AMT loss in a year with no regular NOL, are refused by name. Still open: carrybacks and estate and
-  trust NOLs.
+  exclusion, and an AMT loss in a year with no regular NOL, are refused by name.
+  Part 6 done 2026-12-29: an estate's or trust's NOL for a loss year (rule fed.fid.form_172, Form 172 Part I): line 1
+  is taxable income increased by the charitable deduction, the income distribution deduction and the exemption
+  (Form 1041 line 23 without lines 13, 18 and 21), with the nonbusiness and capital loss modifications (line 16 the
+  Schedule D (Form 1041) net loss before the $3,000 limit); it replaces the refusal by name. Still open: carrybacks,
+  an estate's or trust's NOL deduction in a later year (taken as stated, fid_nol_deduction, without the 80% limit)
+  and its carryover.
 - [x] 13.21 Credits that carry forward, with their carryforwards: general business credit (Form 3800), residential
   clean energy credit (Form 5695), prior-year minimum tax credit (Form 8801), adoption credit (Form 8839), mortgage
   interest credit (Form 8396) and the foreign tax credit carryover (Form 1116, with 13.13)
@@ -1826,6 +1831,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (an estate's or trust's NOL, 13.20 part 6):** Form 172 Part I for Form 1041.
+  Gate: 1,923 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 191 rules, 1,016 authorities, 586 snapshots.
 - **2026-12-29 (Schedule A medical deduction with AGI below zero):** line 4 is at most line 1 (IRC 213(a)); before, a
   negative line 3 added 7.5% of the loss to the deduction. Rule fed.ind.schedule_a 1.8.0.
   Gate: 1,921 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 190 rules, 1,016 authorities, 586 snapshots.

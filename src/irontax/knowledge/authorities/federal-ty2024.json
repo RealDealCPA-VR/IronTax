@@ -3324,7 +3324,8 @@
       "Line 9 is to be completed by all simple trusts as well as complex trusts and decedents’ estates that are required to distribute income currently, whether it is distributed or not.",
       "Line 10 is to be completed only by a decedent's estate or complex trust.",
       "2024 Tax Rate Schedule If taxable income is: Over— But not over — Its tax is: $0 3,100 11,150 15,200 $3,100 11,150 15,200 ----- 10% $310.00 + 24% $2,242.00 + 35% $3,659.50 + 37% Of the amount over — $0 3,100 11,150 15,200",
-      "Qualified disability trusts. A qualified disability trust is allowed a $5,000 exemption."
+      "Qualified disability trusts. A qualified disability trust is allowed a $5,000 exemption.",
+      "the estate or trust may have an NOL. Don't include the deductions claimed on lines 13, 18, and 21 when figuring the amount of the NOL."
     ],
     "verification": "verified"
   },
@@ -3547,7 +3548,9 @@
       "14 Subtract line 13 from line 11. If zero or less, enter -0-",
       "$3,000 (If filing Form 1040, $1,500 when married filing separately)",
       "23 NOL deduction for losses from other years. Enter as a positive number",
-      "24 NOL. Combine lines 1, 9, 17, and 21 through 23. If the result is less than zero, enter it here. If the result is zero or more, you don’t have an NOL"
+      "24 NOL. Combine lines 1, 9, 17, and 21 through 23. If the result is less than zero, enter it here. If the result is zero or more, you don’t have an NOL",
+      "For estates and trusts, enter taxable income increased by the total of the charitable deduction, income distribution deduction, and exemption amount",
+      "Estates and trusts, enter, if any, the total net short-term and long-term loss from Schedule D (Form 1041)."
     ],
     "verification": "verified",
     "notes": "A continuous-use form: the December 2024 revision is used for 2024 and later years until revised."

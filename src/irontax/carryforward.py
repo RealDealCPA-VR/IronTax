@@ -119,8 +119,8 @@ REVIEW = {
     "1040": ["A charitable contribution carryover is carried as one total: IronTax does not track the year each amount "
              "arose or its percentage-limit category, so check each amount's carryover period (Pub. 526). Next year "
              "the Schedule A charitable guard reports the carryover where the percentage limits apply.",
-             "The alternative tax NOL (ATNOL) carried to next year is not figured: with an NOL deduction next year, "
-             "state amt_atnold (Form 6251 line 2f).",
+             "The alternative tax NOL (ATNOL) is carried as one total, like the NOL: an ATNOL from a loss the 90% "
+             "limit does not apply to is reported next year by name.",
              "General business credit carryforwards (Form 3800) are carried by year, specified credits apart, but "
              "not by credit: list each credit on next year's Form 3800 Part IV. Passive activity credits not "
              "allowed stay suspended on Form 8582-CR and are not carried here (TODO 13.21).",
@@ -128,7 +128,9 @@ REVIEW = {
              "2g, 2h), line 10, and the tax worksheet lines for Part III: they are asked for, not carried."],
     "1120": ["NOLs from tax years before 2018 are carried as one total: check each year's carryover period.",
              "A charitable contribution carryover is carried as one total: check each year's carryover period."],
-    "1041": ["Form 1041 carryovers (capital loss, NOL) are not figured: the rules refuse them by name (TODO 13.18)."],
+    "1041": ["Form 1041 carryovers are not carried: a loss year's NOL is figured (fid_nol_generated, Form 172 Part I), "
+             "but next year's NOL deduction is stated as fid_nol_deduction, and capital loss carryovers are not "
+             "figured (TODO 13.20)."],
     "1065": ["A partnership's carryovers belong to its partners: run `irontax simulate` and roll each owner's return "
              "forward."],
     "1120S": ["An S corporation's carryovers belong to its shareholders: run `irontax simulate` and roll each "

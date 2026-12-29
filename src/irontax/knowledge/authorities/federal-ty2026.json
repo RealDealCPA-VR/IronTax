@@ -3117,7 +3117,8 @@
       "If tax-exempt interest is the only tax-exempt income included in the total distributions (line 11), and the DNI (line 7) is less than or equal to line 11, then enter on line 12 the amount from line 2.",
       "then figure the adjustment by multiplying line 2 by a fraction, the numerator of which is the total distributions (line 11), and the denominator of which is the DNI (line 7).",
       "Line 9 is to be completed by all simple trusts as well as complex trusts and decedents’ estates that are required to distribute income currently, whether it is distributed or not.",
-      "Line 10 is to be completed only by a decedent’s estate or complex trust."
+      "Line 10 is to be completed only by a decedent’s estate or complex trust.",
+      "the estate or trust may have an NOL. Don’t include the deductions claimed on lines 13, 18, and 21 when figuring the amount of the NOL."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19). The 2026 draft still prints the 2025 Tax Rate Schedule and the 2025 qualified disability trust exemption ($5,100); the 2026 amounts come from Rev. Proc. 2025-32 (Table 5 and section 4.35)."
@@ -3347,7 +3348,9 @@
       "14 Subtract line 13 from line 11. If zero or less, enter -0-",
       "$3,000 (If filing Form 1040, $1,500 when married filing separately)",
       "23 NOL deduction for losses from other years. Enter as a positive number",
-      "24 NOL. Combine lines 1, 9, 17, and 21 through 23. If the result is less than zero, enter it here. If the result is zero or more, you don’t have an NOL"
+      "24 NOL. Combine lines 1, 9, 17, and 21 through 23. If the result is less than zero, enter it here. If the result is zero or more, you don’t have an NOL",
+      "For estates and trusts, enter taxable income increased by the total of the charitable deduction, income distribution deduction, and exemption amount",
+      "Estates and trusts, enter, if any, the total net short-term and long-term loss from Schedule D (Form 1041)."
     ],
     "verification": "verified",
     "notes": "A continuous-use form: the December 2024 revision is used for 2024 and later years until revised."
