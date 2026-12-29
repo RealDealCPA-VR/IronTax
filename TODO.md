@@ -1951,6 +1951,13 @@ Global acceptance rules (apply to every task):
   underpayment (212 days in rate period 2, 122 of them to January 15). Refused by name: the itemized deduction limit
   when federal annualized income is over the threshold in a period, a child's FTB 3800 or 3803 tax, and the
   annualized method on Form 540NR (its proration worksheet, lines A-P).
+  Part 7 done 2026-12-29: the annualized method on Form 540NR line 123 (ca.ind.form_540nr 2.8.0). It uses Form
+  540's Part III lines 1-10 on total AGI from all sources, then Worksheet I, Prorated Tax for Form 540NR Filers, for
+  line 12. The tax rate on annualized total taxable income (line C) is applied to annualized California taxable income
+  (line K: annualized California AGI, ca_5805_ai_nr_ca_agi_a-c, less the deduction prorated by line H). The exemption
+  credits prorated by line N come off. Lines C, H and N are taken to four decimals, as Form 540NR lines 36 and 38.
+  Line 13 for columns (a)-(c) is stated; column (d) is line 62, and line 14b column (d) is lines 71 and 72. Worksheet
+  II on Form 540NR carries a column (c) underpayment too.
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
 
@@ -2138,6 +2145,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (FTB 5805 annualized method on Form 540NR, 14.4 part 7):** Worksheet I into Part III line 12.
+  Gate: 2,078 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,055 authorities, 617 snapshots.
 - **2026-12-29 (FTB 5805 annualized method, 14.4 part 6):** Part III into Worksheet II line 1 on Form 540.
   Gate: 2,076 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,053 authorities, 617 snapshots.
 - **2026-12-29 (partnership box 11 code Q, 13.16 part 59):** Fannie Mae and Freddie Mac preferred stock to Schedule D.

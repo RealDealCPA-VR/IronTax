@@ -1816,5 +1816,47 @@
       "Maximum days in a rate period per quarter: Installment Days in Rate Period 1 Period 2 1 76 289 2 15 289 3 212 4 90"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "ftb-5805-annualized-540nr-2024",
+    "citation": "FTB, 2024 Instructions for Form FTB 5805",
+    "title": "Form FTB 5805 Part III for Form 540NR filers (Worksheet I, Prorated Tax for Form 540NR Filers), tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-5805-instructions-2024",
+    "locator": "Form 540NR Instructions for Part III (lines 1, 11, 12 and 13); Worksheet I lines A-P; Part III line 14b",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-5805-instructions.html",
+    "excerpts": [
+      "Line 1 – Enter your total AGI for each period. Your total AGI is your AGI for the period from all sources.",
+      "Line 12 – Form 540NR filers. Complete Worksheet I, Prorated Tax for Form 540NR Filers, below.",
+      "Line 13 – Refigure Form 540NR, line 51 through line 62. Prorate the credits on line 51 through line 53 using the ratio from Worksheet I, line N.",
+      "If you filed Form 540NR, complete the AGI Limitation Worksheet found in your tax booklet and transfer the amount from line n to form FTB 5805, Part III, line 11.",
+      "A. Tax on annualized total taxable income from Part III, line 10 B. Annualized total taxable income from Part III, line 9 C. Annualized California tax rate: Divide line A by line B D. California AGI. Enter the amount from Schedule CA (540NR), Part IV, line 1 that is applicable for the period E. Annualization amounts 4 2.4 1.5 1 F. Annualized California AGI. Multiply line D by line E G. Annualized Total AGI. Enter the amount from Part III, line 3. H. Annualized itemized or standard deduction rate. Divide line F by line G. Do not enter more than 1.0000 I. Enter the amount from Part III, line 8 J. Prorated standard deduction or annualized itemized deductions. Multiply line I by line H K. Annualized California taxable income. Subtract line J from line F L. Annualized California prorated tax before exemption credit. Multiply line K by line C M. Exemption credits. Enter the amount from Part III, line 11 N. Annualized credit rate. Divide line K by line B O. Annualized prorated exemption credits. Multiply line M by line N P. Annualized California tax after exemption credits. Subtract line O from line L. Enter this amount here and on Part III, line 12",
+      "For column (d), enter the amounts from your 2024 Form 540, line 61 and line 62; 2024 Form 540NR, line 71 and line 72"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-5805-annualized-540nr-2025",
+    "citation": "FTB, 2025 Instructions for Form FTB 5805",
+    "title": "Form FTB 5805 Part III for Form 540NR filers (Worksheet I, Prorated Tax for Form 540NR Filers), tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-5805-instructions-2025",
+    "locator": "Form 540NR Instructions for Part III (lines 1, 11, 12 and 13); Worksheet I lines A-P; Part III line 14b",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-5805-instructions.html",
+    "excerpts": [
+      "Line 1 – Enter your total AGI for each period. Your total AGI is your AGI for the period from all sources.",
+      "Line 12 – Form 540NR filers. Complete Worksheet I, Prorated Tax for Form 540NR Filers, below.",
+      "Line 13 – Refigure Form 540NR, line 51 through line 62. Prorate the credits on line 51 through line 53 using the ratio from Worksheet I, line N.",
+      "If you filed Form 540NR, complete the AGI Limitation Worksheet found in your tax booklet and transfer the amount from line n to form FTB 5805, Part III, line 11.",
+      "A. Tax on annualized total taxable income from Part III, line 10 B. Annualized total taxable income from Part III, line 9 C. Annualized California tax rate: Divide line A by line B D. California AGI. Enter the amount from Schedule CA (540NR), Part IV, line 1 that is applicable for the period E. Annualization amounts 4 2.4 1.5 1 F. Annualized California AGI. Multiply line D by line E G. Annualized Total AGI. Enter the amount from Part III, line 3. H. Annualized itemized or standard deduction rate. Divide line F by line G. Do not enter more than 1.0000 I. Enter the amount from Part III, line 8 J. Prorated standard deduction or annualized itemized deductions. Multiply line I by line H K. Annualized California taxable income. Subtract line J from line F L. Annualized California prorated tax before exemption credit. Multiply line K by line C M. Exemption credits. Enter the amount from Part III, line 11 N. Annualized credit rate. Divide line K by line B O. Annualized prorated exemption credits. Multiply line M by line N P. Annualized California tax after exemption credits. Subtract line O from line L. Enter this amount here and on Part III, line 12",
+      "For column (d), enter the amounts from your 2025 Form 540, line 61 and line 62; 2025 Form 540NR, line 71 and line 72"
+    ],
+    "verification": "verified"
   }
 ]

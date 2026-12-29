@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540",
-    "version": "2.9.0",
+    "version": "2.10.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California resident income tax (Form 540 lines 7-115)",
@@ -761,7 +761,7 @@
       },
       "ca_5805_ai_agi_a": {
         "type": "money",
-        "description": "Form FTB 5805 Part III line 1, column (a): California AGI from January 1 through March 31 (total income less adjustments for the period, cumulative; column (d) is the year's California AGI)"
+        "description": "Form FTB 5805 Part III line 1, column (a): California AGI (Form 540NR: total AGI from all sources) from January 1 through March 31 (total income less adjustments for the period, cumulative; column (d) is the year's California AGI)"
       },
       "ca_5805_ai_itemized_a": {
         "type": "money",
@@ -775,17 +775,17 @@
         "type": "money",
         "default": 0,
         "assumption": "No special credits from events through the period",
-        "description": "Form FTB 5805 Part III line 13, column (a): the special credits from events that occurred January 1 through March 31 (column (d) is Form 540 line 47)"
+        "description": "Form FTB 5805 Part III line 13, column (a): the special credits from events that occurred January 1 through March 31 (column (d) is Form 540 line 47) (Form 540NR: Form 540NR lines 51-62 refigured, lines 51-53 prorated by Worksheet I line N; column (d) is line 62)"
       },
       "ca_5805_ai_other_tax_a": {
         "type": "money",
         "default": 0,
         "assumption": "No alternative minimum tax or behavioral health services tax on the income through the period",
-        "description": "Form FTB 5805 Part III line 14b, column (a): the alternative minimum tax and behavioral health services tax on the income earned January 1 through March 31 (column (d) is Form 540 lines 61 and 62)"
+        "description": "Form FTB 5805 Part III line 14b, column (a): the alternative minimum tax and behavioral health services tax on the income earned January 1 through March 31 (column (d) is Form 540 lines 61 and 62, or Form 540NR lines 71 and 72)"
       },
       "ca_5805_ai_agi_b": {
         "type": "money",
-        "description": "Form FTB 5805 Part III line 1, column (b): California AGI from January 1 through May 31 (total income less adjustments for the period, cumulative; column (d) is the year's California AGI)"
+        "description": "Form FTB 5805 Part III line 1, column (b): California AGI (Form 540NR: total AGI from all sources) from January 1 through May 31 (total income less adjustments for the period, cumulative; column (d) is the year's California AGI)"
       },
       "ca_5805_ai_itemized_b": {
         "type": "money",
@@ -799,17 +799,17 @@
         "type": "money",
         "default": 0,
         "assumption": "No special credits from events through the period",
-        "description": "Form FTB 5805 Part III line 13, column (b): the special credits from events that occurred January 1 through May 31 (column (d) is Form 540 line 47)"
+        "description": "Form FTB 5805 Part III line 13, column (b): the special credits from events that occurred January 1 through May 31 (column (d) is Form 540 line 47) (Form 540NR: Form 540NR lines 51-62 refigured, lines 51-53 prorated by Worksheet I line N; column (d) is line 62)"
       },
       "ca_5805_ai_other_tax_b": {
         "type": "money",
         "default": 0,
         "assumption": "No alternative minimum tax or behavioral health services tax on the income through the period",
-        "description": "Form FTB 5805 Part III line 14b, column (b): the alternative minimum tax and behavioral health services tax on the income earned January 1 through May 31 (column (d) is Form 540 lines 61 and 62)"
+        "description": "Form FTB 5805 Part III line 14b, column (b): the alternative minimum tax and behavioral health services tax on the income earned January 1 through May 31 (column (d) is Form 540 lines 61 and 62, or Form 540NR lines 71 and 72)"
       },
       "ca_5805_ai_agi_c": {
         "type": "money",
-        "description": "Form FTB 5805 Part III line 1, column (c): California AGI from January 1 through August 31 (total income less adjustments for the period, cumulative; column (d) is the year's California AGI)"
+        "description": "Form FTB 5805 Part III line 1, column (c): California AGI (Form 540NR: total AGI from all sources) from January 1 through August 31 (total income less adjustments for the period, cumulative; column (d) is the year's California AGI)"
       },
       "ca_5805_ai_itemized_c": {
         "type": "money",
@@ -823,13 +823,13 @@
         "type": "money",
         "default": 0,
         "assumption": "No special credits from events through the period",
-        "description": "Form FTB 5805 Part III line 13, column (c): the special credits from events that occurred January 1 through August 31 (column (d) is Form 540 line 47)"
+        "description": "Form FTB 5805 Part III line 13, column (c): the special credits from events that occurred January 1 through August 31 (column (d) is Form 540 line 47) (Form 540NR: Form 540NR lines 51-62 refigured, lines 51-53 prorated by Worksheet I line N; column (d) is line 62)"
       },
       "ca_5805_ai_other_tax_c": {
         "type": "money",
         "default": 0,
         "assumption": "No alternative minimum tax or behavioral health services tax on the income through the period",
-        "description": "Form FTB 5805 Part III line 14b, column (c): the alternative minimum tax and behavioral health services tax on the income earned January 1 through August 31 (column (d) is Form 540 lines 61 and 62)"
+        "description": "Form FTB 5805 Part III line 14b, column (c): the alternative minimum tax and behavioral health services tax on the income earned January 1 through August 31 (column (d) is Form 540 lines 61 and 62, or Form 540NR lines 71 and 72)"
       }
     },
     "params": {
@@ -7682,9 +7682,42 @@
         "expr": "unsupported('form FTB 5805 Part III line 10 with the FTB 3800 or FTB 3803 tax of a child is not figured (TODO 14.4)') if ca_3803_line9 > 0 or ca_3800_line5 > 0 else True"
       },
       {
+        "name": "ca_5805ai_3a",
+        "line": "Form FTB 5805 Part III lines 1-3, column (a) (Form 540NR: total AGI from all sources)",
+        "expr": "round_cents(ca_5805_ai_agi_a * ca_5805ai['annualize']['a'])",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_8a",
+        "line": "Form FTB 5805 Part III lines 4-8, column (a)",
+        "expr": "max(round_cents(ca_5805_ai_itemized_a * ca_5805ai['annualize']['a']) if ca_5805ai_itemizes and ca_5805ai_limit_ok else 0, ca_5805ai_line7)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
         "name": "ca_5805ai_9a",
-        "line": "Form FTB 5805 Part III lines 1-9, column (a)",
-        "expr": "max(0, round_cents(ca_5805_ai_agi_a * ca_5805ai['annualize']['a']) - max(round_cents(ca_5805_ai_itemized_a * ca_5805ai['annualize']['a']) if ca_5805ai_itemizes and ca_5805ai_limit_ok else 0, ca_5805ai_line7))",
+        "line": "Form FTB 5805 Part III line 9, column (a)",
+        "expr": "max(0, ca_5805ai_3a - ca_5805ai_8a)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_10a",
+        "line": "Form FTB 5805 Part III line 10, column (a)",
+        "expr": "ca_tax(ca_5805ai_9a, ca_rates[ca_schedule]) if ca_5805ai_tax_ok else 0",
         "authority": [
           "ftb-5805-annualized-2024",
           "ftb-5805-annualized-2025",
@@ -7694,8 +7727,8 @@
       },
       {
         "name": "ca_5805ai_14ca",
-        "line": "Form FTB 5805 Part III lines 10-14c, column (a)",
-        "expr": "max(0, ca_tax(ca_5805ai_9a, ca_rates[ca_schedule]) - ca_line32 - (ca_5805_ai_credits_a)) + ca_5805_ai_other_tax_a if ca_5805ai_tax_ok else 0",
+        "line": "Form FTB 5805 Part III lines 11-14c, column (a)",
+        "expr": "max(0, ca_5805ai_10a - ca_line32 - (ca_5805_ai_credits_a)) + ca_5805_ai_other_tax_a if ca_5805ai_tax_ok else 0",
         "authority": [
           "ftb-5805-annualized-2024",
           "ftb-5805-annualized-2025",
@@ -7748,9 +7781,42 @@
         ]
       },
       {
+        "name": "ca_5805ai_3b",
+        "line": "Form FTB 5805 Part III lines 1-3, column (b) (Form 540NR: total AGI from all sources)",
+        "expr": "round_cents(ca_5805_ai_agi_b * ca_5805ai['annualize']['b'])",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_8b",
+        "line": "Form FTB 5805 Part III lines 4-8, column (b)",
+        "expr": "max(round_cents(ca_5805_ai_itemized_b * ca_5805ai['annualize']['b']) if ca_5805ai_itemizes and ca_5805ai_limit_ok else 0, ca_5805ai_line7)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
         "name": "ca_5805ai_9b",
-        "line": "Form FTB 5805 Part III lines 1-9, column (b)",
-        "expr": "max(0, round_cents(ca_5805_ai_agi_b * ca_5805ai['annualize']['b']) - max(round_cents(ca_5805_ai_itemized_b * ca_5805ai['annualize']['b']) if ca_5805ai_itemizes and ca_5805ai_limit_ok else 0, ca_5805ai_line7))",
+        "line": "Form FTB 5805 Part III line 9, column (b)",
+        "expr": "max(0, ca_5805ai_3b - ca_5805ai_8b)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_10b",
+        "line": "Form FTB 5805 Part III line 10, column (b)",
+        "expr": "ca_tax(ca_5805ai_9b, ca_rates[ca_schedule]) if ca_5805ai_tax_ok else 0",
         "authority": [
           "ftb-5805-annualized-2024",
           "ftb-5805-annualized-2025",
@@ -7760,8 +7826,8 @@
       },
       {
         "name": "ca_5805ai_14cb",
-        "line": "Form FTB 5805 Part III lines 10-14c, column (b)",
-        "expr": "max(0, ca_tax(ca_5805ai_9b, ca_rates[ca_schedule]) - ca_line32 - (ca_5805_ai_credits_b)) + ca_5805_ai_other_tax_b if ca_5805ai_tax_ok else 0",
+        "line": "Form FTB 5805 Part III lines 11-14c, column (b)",
+        "expr": "max(0, ca_5805ai_10b - ca_line32 - (ca_5805_ai_credits_b)) + ca_5805_ai_other_tax_b if ca_5805ai_tax_ok else 0",
         "authority": [
           "ftb-5805-annualized-2024",
           "ftb-5805-annualized-2025",
@@ -7814,9 +7880,42 @@
         ]
       },
       {
+        "name": "ca_5805ai_3c",
+        "line": "Form FTB 5805 Part III lines 1-3, column (c) (Form 540NR: total AGI from all sources)",
+        "expr": "round_cents(ca_5805_ai_agi_c * ca_5805ai['annualize']['c'])",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_8c",
+        "line": "Form FTB 5805 Part III lines 4-8, column (c)",
+        "expr": "max(round_cents(ca_5805_ai_itemized_c * ca_5805ai['annualize']['c']) if ca_5805ai_itemizes and ca_5805ai_limit_ok else 0, ca_5805ai_line7)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
         "name": "ca_5805ai_9c",
-        "line": "Form FTB 5805 Part III lines 1-9, column (c)",
-        "expr": "max(0, round_cents(ca_5805_ai_agi_c * ca_5805ai['annualize']['c']) - max(round_cents(ca_5805_ai_itemized_c * ca_5805ai['annualize']['c']) if ca_5805ai_itemizes and ca_5805ai_limit_ok else 0, ca_5805ai_line7))",
+        "line": "Form FTB 5805 Part III line 9, column (c)",
+        "expr": "max(0, ca_5805ai_3c - ca_5805ai_8c)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_10c",
+        "line": "Form FTB 5805 Part III line 10, column (c)",
+        "expr": "ca_tax(ca_5805ai_9c, ca_rates[ca_schedule]) if ca_5805ai_tax_ok else 0",
         "authority": [
           "ftb-5805-annualized-2024",
           "ftb-5805-annualized-2025",
@@ -7826,8 +7925,8 @@
       },
       {
         "name": "ca_5805ai_14cc",
-        "line": "Form FTB 5805 Part III lines 10-14c, column (c)",
-        "expr": "max(0, ca_tax(ca_5805ai_9c, ca_rates[ca_schedule]) - ca_line32 - (ca_5805_ai_credits_c)) + ca_5805_ai_other_tax_c if ca_5805ai_tax_ok else 0",
+        "line": "Form FTB 5805 Part III lines 11-14c, column (c)",
+        "expr": "max(0, ca_5805ai_10c - ca_line32 - (ca_5805_ai_credits_c)) + ca_5805_ai_other_tax_c if ca_5805ai_tax_ok else 0",
         "authority": [
           "ftb-5805-annualized-2024",
           "ftb-5805-annualized-2025",
@@ -7880,9 +7979,42 @@
         ]
       },
       {
+        "name": "ca_5805ai_3d",
+        "line": "Form FTB 5805 Part III lines 1-3, column (d) (Form 540NR: total AGI from all sources)",
+        "expr": "round_cents(ca_line17 * ca_5805ai['annualize']['d'])",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_8d",
+        "line": "Form FTB 5805 Part III lines 4-8, column (d)",
+        "expr": "max(round_cents(ca_itemized * ca_5805ai['annualize']['d']) if ca_5805ai_itemizes and ca_5805ai_limit_ok else 0, ca_5805ai_line7)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
         "name": "ca_5805ai_9d",
-        "line": "Form FTB 5805 Part III lines 1-9, column (d)",
-        "expr": "max(0, round_cents(ca_line17 * ca_5805ai['annualize']['d']) - max(round_cents(ca_itemized * ca_5805ai['annualize']['d']) if ca_5805ai_itemizes and ca_5805ai_limit_ok else 0, ca_5805ai_line7))",
+        "line": "Form FTB 5805 Part III line 9, column (d)",
+        "expr": "max(0, ca_5805ai_3d - ca_5805ai_8d)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_10d",
+        "line": "Form FTB 5805 Part III line 10, column (d)",
+        "expr": "ca_tax(ca_5805ai_9d, ca_rates[ca_schedule]) if ca_5805ai_tax_ok else 0",
         "authority": [
           "ftb-5805-annualized-2024",
           "ftb-5805-annualized-2025",
@@ -7892,8 +8024,8 @@
       },
       {
         "name": "ca_5805ai_14cd",
-        "line": "Form FTB 5805 Part III lines 10-14c, column (d)",
-        "expr": "max(0, ca_tax(ca_5805ai_9d, ca_rates[ca_schedule]) - ca_line32 - (ca_line47)) + ca_line61 + ca_line62 if ca_5805ai_tax_ok else 0",
+        "line": "Form FTB 5805 Part III lines 11-14c, column (d)",
+        "expr": "max(0, ca_5805ai_10d - ca_line32 - (ca_line47)) + ca_line61 + ca_line62 if ca_5805ai_tax_ok else 0",
         "authority": [
           "ftb-5805-annualized-2024",
           "ftb-5805-annualized-2025",
@@ -8056,6 +8188,32 @@
       "ca_5805w_11b",
       "ca_5805w_13b",
       "ca_5805w_13d",
+      "ca_5805ai_3a",
+      "ca_5805ai_8a",
+      "ca_5805ai_9a",
+      "ca_5805ai_10a",
+      "ca_5805ai_23a",
+      "ca_5805ai_3b",
+      "ca_5805ai_8b",
+      "ca_5805ai_9b",
+      "ca_5805ai_10b",
+      "ca_5805ai_23b",
+      "ca_5805ai_3c",
+      "ca_5805ai_8c",
+      "ca_5805ai_9c",
+      "ca_5805ai_10c",
+      "ca_5805ai_23c",
+      "ca_5805ai_3d",
+      "ca_5805ai_8d",
+      "ca_5805ai_9d",
+      "ca_5805ai_10d",
+      "ca_5805ai_23d",
+      "ca_5805w_1c",
+      "ca_5805w_8c",
+      "ca_5805w_9c",
+      "ca_5805w_5d",
+      "ca_5805w_pcd",
+      "ca_5805w_13c",
       "ca_5805w_line14",
       "ca_line113",
       "ca_line114",

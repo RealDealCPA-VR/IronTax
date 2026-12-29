@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540nr",
-    "version": "2.7.0",
+    "version": "2.8.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California nonresident or part-year resident income tax return (Form 540NR)",
@@ -57,7 +57,7 @@
       "Schedule S (Other State Tax Credit) for a nonresident of California",
       "Form FTB 5805 Worksheet II (regular method)"
     ],
-    "notes": "Lines 7-31 are the Form 540 computation on income from all sources (ca.ind.form_540: Schedule CA columns B and C, the deduction, line 19 and the line 31 tax). California AGI (Schedule CA (540NR) Part II line 27 column E) is stated. Part IV prorates the deduction by California AGI over AGI from all sources; line 36 is the tax rate on all income, rounded to four places as the FTB does, and lines 38-39 prorate the exemption credits (after the AGI Limitation Worksheet). Line 50 is the FTB 3506 credit (not prorated; a nonresident needs California-source earned income) and line 61 the renter's credit by full months of residence (6-11). Lines 51-55 figure the joint custody head of household or dependent parent credit (30% of line 31 less line 11, or line n, plus line 41) and the senior head of household credit (2% of line 19), each prorated by line 38 and capped. The other special credits (lines 58-60), Schedule P (540NR) Part II is figured when there are no stated AMT adjustments: the total tentative minimum tax (Schedule P (540) Part I and lines 22-24 on income from all sources) gives the California AMT rate (line 42, four places), applied to California AMTI (California AGI less the AMT itemized deductions prorated by line 38); line 45 less line 37 is line 71. With stated adjustments the AMT is stated. With a tentative minimum tax the child and dependent care credit offsets only line 42 less it (Part III Section A1). The refundable credits on lines 85-87 are the form FTB 3514 CalEITC, YCTC and FYTC (figured as on Form 540: California earned income is wages subject to California withholding, through ca_eitc_earned_income_adjustment) times line 38, for filers who lived in California at least 183 days; Worksheet 4 (negative total taxable income) is refused. Line 84 (the motion picture credit) is stated. Line 123 is the stated penalty unless the form FTB 5805 short method is chosen (line 1 is lines 63, 71 and 72 plus section 453A interest; line 3 lines 81 and 83; the $1,000,000 test uses California AGI, line 32). Schedule S (credit code 187, lines 58-59) is figured for a nonresident all year whose state of residence is in General Information D (Arizona, Guam, Oregon or Virginia): line 2 is line 63 before the credit, line 4 California AGI (line 32), line 9 the total AGI taxed by the state of residence; the credit is not prorated by line 38 and, in Schedule P (540NR) Section B3, is not limited by the tentative minimum tax. Part-year residents, another state, more than one state and stated special credits beside it are refused. Form FTB 5805 Worksheet II (regular method): line 1 is Part II line 6 times 30%, 40%, 0% and 30%; line 2 the estimated payments made by each due date plus withholding (Part II line 3) in the same shares, or the actual uneven amounts. Lines 3-9 apply each payment to earlier underpayments first. The penalty runs on each underpayment from its due date to the due date of the payment that pays it, or to April 15 of the next year, at each period's rate (2024: 7% over 366 days to June 30, 8% over 365 after; 2025: 8% then 7%, over 365). Days are counted as the FTB's maximum-days table counts them (76 and 289 for the first installment, 15 and 289 for the second, 212 for the third, 90 for the fourth): after the due date through the day paid, so an underpayment paid on June 15 runs 61 days, and rate period 2 runs 77 days to September 15 and 199 to January 15. Each payment is taken as made on its due date; payments made on other dates and tax paid with a return filed before February 1 are refused.",
+    "notes": "Lines 7-31 are the Form 540 computation on income from all sources (ca.ind.form_540: Schedule CA columns B and C, the deduction, line 19 and the line 31 tax). California AGI (Schedule CA (540NR) Part II line 27 column E) is stated. Part IV prorates the deduction by California AGI over AGI from all sources; line 36 is the tax rate on all income, rounded to four places as the FTB does, and lines 38-39 prorate the exemption credits (after the AGI Limitation Worksheet). Line 50 is the FTB 3506 credit (not prorated; a nonresident needs California-source earned income) and line 61 the renter's credit by full months of residence (6-11). Lines 51-55 figure the joint custody head of household or dependent parent credit (30% of line 31 less line 11, or line n, plus line 41) and the senior head of household credit (2% of line 19), each prorated by line 38 and capped. The other special credits (lines 58-60), Schedule P (540NR) Part II is figured when there are no stated AMT adjustments: the total tentative minimum tax (Schedule P (540) Part I and lines 22-24 on income from all sources) gives the California AMT rate (line 42, four places), applied to California AMTI (California AGI less the AMT itemized deductions prorated by line 38); line 45 less line 37 is line 71. With stated adjustments the AMT is stated. With a tentative minimum tax the child and dependent care credit offsets only line 42 less it (Part III Section A1). The refundable credits on lines 85-87 are the form FTB 3514 CalEITC, YCTC and FYTC (figured as on Form 540: California earned income is wages subject to California withholding, through ca_eitc_earned_income_adjustment) times line 38, for filers who lived in California at least 183 days; Worksheet 4 (negative total taxable income) is refused. Line 84 (the motion picture credit) is stated. Line 123 is the stated penalty unless the form FTB 5805 short method is chosen (line 1 is lines 63, 71 and 72 plus section 453A interest; line 3 lines 81 and 83; the $1,000,000 test uses California AGI, line 32). Schedule S (credit code 187, lines 58-59) is figured for a nonresident all year whose state of residence is in General Information D (Arizona, Guam, Oregon or Virginia): line 2 is line 63 before the credit, line 4 California AGI (line 32), line 9 the total AGI taxed by the state of residence; the credit is not prorated by line 38 and, in Schedule P (540NR) Section B3, is not limited by the tentative minimum tax. Part-year residents, another state, more than one state and stated special credits beside it are refused. Form FTB 5805 Worksheet II (regular method): line 1 is Part II line 6 times 30%, 40%, 0% and 30%; line 2 the estimated payments made by each due date plus withholding (Part II line 3) in the same shares, or the actual uneven amounts. Lines 3-9 apply each payment to earlier underpayments first. The penalty runs on each underpayment from its due date to the due date of the payment that pays it, or to April 15 of the next year, at each period's rate (2024: 7% over 366 days to June 30, 8% over 365 after; 2025: 8% then 7%, over 365). Days are counted as the FTB's maximum-days table counts them (76 and 289 for the first installment, 15 and 289 for the second, 212 for the third, 90 for the fourth): after the due date through the day paid, so an underpayment paid on June 15 runs 61 days, and rate period 2 runs 77 days to September 15 and 199 to January 15. Each payment is taken as made on its due date; payments made on other dates and tax paid with a return filed before February 1 are refused. The annualized income installment method (form FTB 5805 Part III, 2024-2025) uses Form 540's Part III lines 1-10 on total AGI from all sources, then Worksheet I, Prorated Tax for Form 540NR Filers: the tax rate on annualized total taxable income (line C) applied to annualized California taxable income (line K: annualized California AGI less the deduction prorated by line H), less the exemption credits prorated by line N (lines C, H and N to four decimals, as Form 540NR lines 36 and 38). Line 13 for columns (a)-(c) is stated (Form 540NR lines 51-62 refigured); column (d) is line 62, and line 14b column (d) lines 71 and 72.",
     "inputs": {
       "ca_withholding": {
         "type": "money",
@@ -199,7 +199,7 @@
         "type": "bool",
         "default": false,
         "assumption": "The annualized income installment method is not used",
-        "description": "Form FTB 5805 Part I question 2: the annualized income installment method (Part III) is used"
+        "description": "Form FTB 5805 Part I question 2: the annualized income installment method (Part III, with Worksheet I for Form 540NR) is used; it works through Worksheet II (ca_5805_regular_method)"
       },
       "ca_5805_uneven_withholding": {
         "type": "bool",
@@ -304,6 +304,18 @@
         "default": false,
         "assumption": "The return was not filed, with the tax paid, before February 1 of the next year",
         "description": "The return was filed and the tax paid before February 1 of the next year (the tax paid then goes in Worksheet II column (d))"
+      },
+      "ca_5805_ai_nr_ca_agi_a": {
+        "type": "money",
+        "description": "Form FTB 5805 Worksheet I line D, column (a): California AGI (Schedule CA (540NR) Part IV line 1) for January 1 through March 31 (column (d) is line 32)"
+      },
+      "ca_5805_ai_nr_ca_agi_b": {
+        "type": "money",
+        "description": "Form FTB 5805 Worksheet I line D, column (b): California AGI (Schedule CA (540NR) Part IV line 1) for January 1 through May 31 (column (d) is line 32)"
+      },
+      "ca_5805_ai_nr_ca_agi_c": {
+        "type": "money",
+        "description": "Form FTB 5805 Worksheet I line D, column (c): California AGI (Schedule CA (540NR) Part IV line 1) for January 1 through August 31 (column (d) is line 32)"
       }
     },
     "params": {
@@ -441,7 +453,8 @@
             "d2": 90,
             "a_to_b": 61,
             "p2_to_c": 77,
-            "p2_to_d": 199
+            "p2_to_d": 199,
+            "c2": 212
           },
           "2025": {
             "share_a": 0.3,
@@ -459,7 +472,46 @@
             "d2": 90,
             "a_to_b": 61,
             "p2_to_c": 77,
-            "p2_to_d": 199
+            "p2_to_d": 199,
+            "c2": 212
+          }
+        }
+      },
+      "ca_5805ai": {
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ],
+        "by_year": {
+          "2024": {
+            "annualize": {
+              "a": 4,
+              "b": 2.4,
+              "c": 1.5,
+              "d": 1
+            },
+            "pct": {
+              "a": 0.27,
+              "b": 0.63,
+              "c": 0.63,
+              "d": 0.9
+            }
+          },
+          "2025": {
+            "annualize": {
+              "a": 4,
+              "b": 2.4,
+              "c": 1.5,
+              "d": 1
+            },
+            "pct": {
+              "a": 0.27,
+              "b": 0.63,
+              "c": 0.63,
+              "d": 0.9
+            }
           }
         }
       }
@@ -691,7 +743,7 @@
       {
         "name": "ca_nr_5805w_1a",
         "line": "Worksheet II line 1, column (a)",
-        "expr": "round_cents(ca_nr_5805_line6 * ca_nr_5805w['share_a'])"
+        "expr": "ca_nr_5805ai_23a if ca_5805_annualized else round_cents(ca_nr_5805_line6 * ca_nr_5805w['share_a'])"
       },
       {
         "name": "ca_nr_5805w_2a",
@@ -701,7 +753,7 @@
       {
         "name": "ca_nr_5805w_1b",
         "line": "Worksheet II line 1, column (b)",
-        "expr": "round_cents(ca_nr_5805_line6 * ca_nr_5805w['share_b'])"
+        "expr": "ca_nr_5805ai_23b if ca_5805_annualized else round_cents(ca_nr_5805_line6 * ca_nr_5805w['share_b'])"
       },
       {
         "name": "ca_nr_5805w_2b",
@@ -716,7 +768,7 @@
       {
         "name": "ca_nr_5805w_1d",
         "line": "Worksheet II line 1, column (d)",
-        "expr": "round_cents(ca_nr_5805_line6 * ca_nr_5805w['share_d'])"
+        "expr": "ca_nr_5805ai_23d if ca_5805_annualized else round_cents(ca_nr_5805_line6 * ca_nr_5805w['share_d'])"
       },
       {
         "name": "ca_nr_5805w_2d",
@@ -770,7 +822,7 @@
       },
       {
         "name": "ca_nr_5805w_6c",
-        "line": "Worksheet II line 6 and line 9, column (c) (line 1 is zero, so line 8 is zero)",
+        "line": "Worksheet II line 6, column (c)",
         "expr": "max(0, ca_nr_5805w_4c - ca_nr_5805w_5c)"
       },
       {
@@ -781,12 +833,12 @@
       {
         "name": "ca_nr_5805w_4d",
         "line": "Worksheet II line 4, column (d)",
-        "expr": "ca_nr_5805w_2d + ca_nr_5805w_6c"
+        "expr": "ca_nr_5805w_2d + ca_nr_5805w_9c"
       },
       {
         "name": "ca_nr_5805w_6d",
         "line": "Worksheet II line 6, column (d)",
-        "expr": "max(0, ca_nr_5805w_4d - ca_nr_5805w_7c)"
+        "expr": "max(0, ca_nr_5805w_4d - ca_nr_5805w_5d)"
       },
       {
         "name": "ca_nr_5805w_8d",
@@ -846,13 +898,13 @@
       {
         "name": "ca_nr_5805w_line14",
         "line": "Form FTB 5805 Worksheet II line 14 (Part II line 13)",
-        "expr": "0 if ca_nr_5805w_8a + ca_nr_5805w_8b + ca_nr_5805w_8d <= 0 else (unsupported('tax paid with a return filed before February 1 (form FTB 5805 Worksheet II column (d)) is not figured (TODO 14.4)') if ca_5805_paid_before_feb_1 else (unsupported('an estimated payment made before or after its due date needs the Worksheet II subsequent-payment computations, which are not figured (TODO 14.4)') if ca_nr_5805w_est > 0 and not ca_5805_paid_on_due_dates else ca_nr_5805w_11a + ca_nr_5805w_13a + ca_nr_5805w_11b + ca_nr_5805w_13b + ca_nr_5805w_13d))",
+        "expr": "0 if ca_nr_5805w_8a + ca_nr_5805w_8b + ca_nr_5805w_8c + ca_nr_5805w_8d <= 0 else (unsupported('tax paid with a return filed before February 1 (form FTB 5805 Worksheet II column (d)) is not figured (TODO 14.4)') if ca_5805_paid_before_feb_1 else (unsupported('an estimated payment made before or after its due date needs the Worksheet II subsequent-payment computations, which are not figured (TODO 14.4)') if ca_nr_5805w_est > 0 and not ca_5805_paid_on_due_dates else ca_nr_5805w_11a + ca_nr_5805w_13a + ca_nr_5805w_11b + ca_nr_5805w_13b + ca_nr_5805w_13c + ca_nr_5805w_13d))",
         "note": "Form FTB 5805 Worksheet II (regular method): line 1 is Part II line 6 times 30%, 40%, 0% and 30%; line 2 the estimated payments made by each due date plus withholding (Part II line 3) in the same shares, or the actual uneven amounts. Lines 3-9 apply each payment to earlier underpayments first. The penalty runs on each underpayment from its due date to the due date of the payment that pays it, or to April 15 of the next year, at each period's rate (2024: 7% over 366 days to June 30, 8% over 365 after; 2025: 8% then 7%, over 365). Days are counted as the FTB's maximum-days table counts them (76 and 289 for the first installment, 15 and 289 for the second, 212 for the third, 90 for the fourth): after the due date through the day paid, so an underpayment paid on June 15 runs 61 days, and rate period 2 runs 77 days to September 15 and 199 to January 15. Each payment is taken as made on its due date; payments made on other dates and tax paid with a return filed before February 1 are refused."
       },
       {
         "name": "ca_nr_line123",
         "line": "Form 540NR line 123 (form FTB 5805 Part II line 13)",
-        "expr": "ca_estimated_tax_penalty if not (ca_5805_short_method or ca_5805_regular_method) else (unsupported('choose the form FTB 5805 short method or the regular method, not both') if ca_5805_short_method and ca_5805_regular_method else (unsupported('form FTB 5805 Part III (annualized income installment method) is not figured (TODO 14.4)') if ca_5805_annualized else ((ca_nr_5805w_line14 if ca_5805_regular_method else (unsupported('the form FTB 5805 short method takes withholding as paid evenly: with actual uneven withholding use the regular method (ca_5805_regular_method)') if ca_5805_uneven_withholding else (0 if ca_nr_5805_line10 <= 0 else (unsupported('the form FTB 5805 short method cannot be used when an estimated payment was late, and a late payment needs the regular method subsequent-payment computations, which are not figured (TODO 14.4)') if ca_estimated_payments - ca_extension_payment > 0 and not ca_5805_payments_on_time else max(0, round_cents(ca_nr_5805_line10 * ca_nr_5805['factor']) - round_cents(ca_nr_5805_line10 * ca_5805_days_paid_early * ca_nr_5805['daily'])))))))))"
+        "expr": "unsupported('the annualized income installment method (form FTB 5805 Part III) works through Worksheet II: give ca_5805_regular_method true, not the short method') if ca_5805_annualized and (ca_5805_short_method or not ca_5805_regular_method) else (ca_estimated_tax_penalty if not (ca_5805_short_method or ca_5805_regular_method) else (unsupported('choose the form FTB 5805 short method or the regular method, not both') if ca_5805_short_method and ca_5805_regular_method else (ca_nr_5805w_line14 if ca_5805_regular_method else (unsupported('the form FTB 5805 short method takes withholding as paid evenly: with actual uneven withholding use the regular method (ca_5805_regular_method)') if ca_5805_uneven_withholding else (0 if ca_nr_5805_line10 <= 0 else (unsupported('the form FTB 5805 short method cannot be used when an estimated payment was late, and a late payment needs the regular method subsequent-payment computations, which are not figured (TODO 14.4)') if ca_estimated_payments - ca_extension_payment > 0 and not ca_5805_payments_on_time else max(0, round_cents(ca_nr_5805_line10 * ca_nr_5805['factor']) - round_cents(ca_nr_5805_line10 * ca_5805_days_paid_early * ca_nr_5805['daily']))))))))"
       },
       {
         "name": "ca_nr_line121",
@@ -868,6 +920,624 @@
         "name": "ca_nr_line125",
         "line": "Form 540NR line 125",
         "expr": "max(0, ca_nr_line103 - ca_contributions - ca_interest_penalties - ca_nr_line123)"
+      },
+      {
+        "name": "ca_nr_5805ai_Aa",
+        "line": "Form FTB 5805 Worksheet I line A, column (a) (Part III line 10)",
+        "expr": "ca_5805ai_10a",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_Ca",
+        "line": "Form FTB 5805 Worksheet I line C, column (a) (four decimals, as Form 540NR line 36)",
+        "expr": "round_to(ca_nr_5805ai_Aa / ca_5805ai_9a, 4) if ca_5805ai_9a > 0 else 0",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_Fa",
+        "line": "Form FTB 5805 Worksheet I lines D-F, column (a)",
+        "expr": "round_cents(ca_5805_ai_nr_ca_agi_a * ca_5805ai['annualize']['a'])",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_Ha",
+        "line": "Form FTB 5805 Worksheet I lines G-H, column (a)",
+        "expr": "min(1, max(0, round_to(ca_nr_5805ai_Fa / ca_5805ai_3a, 4))) if ca_5805ai_3a > 0 else (unsupported('form FTB 5805 Worksheet I line H divides by an annualized total AGI of zero or less') if ca_nr_5805ai_Fa != 0 else 0)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_Ka",
+        "line": "Form FTB 5805 Worksheet I lines I-K, column (a)",
+        "expr": "max(0, ca_nr_5805ai_Fa - round_cents(ca_5805ai_8a * ca_nr_5805ai_Ha))",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_Pa",
+        "line": "Form FTB 5805 Worksheet I lines L-P, column (a) (Part III line 12)",
+        "expr": "max(0, round_cents(ca_nr_5805ai_Ka * ca_nr_5805ai_Ca) - round_cents(ca_line32 * (round_to(ca_nr_5805ai_Ka / ca_5805ai_9a, 4) if ca_5805ai_9a > 0 else 0)))",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_14ca",
+        "line": "Form FTB 5805 Part III lines 13-14c, column (a) (Form 540NR)",
+        "expr": "max(0, ca_nr_5805ai_Pa - (ca_5805_ai_credits_a)) + ca_5805_ai_other_tax_a",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_18a",
+        "line": "Form FTB 5805 Part III lines 15-18, column (a) (Form 540NR)",
+        "expr": "max(0, round_cents(ca_nr_5805ai_14ca * ca_5805ai['pct']['a']) - (0))",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_21a",
+        "line": "Form FTB 5805 Part III lines 19-21, column (a) (Form 540NR)",
+        "expr": "round_cents(ca_nr_5805_line6 * ca_nr_5805w['share_a']) + 0",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_22a",
+        "line": "Form FTB 5805 Part III line 22, column (a) (Form 540NR)",
+        "expr": "max(0, ca_nr_5805ai_21a - ca_nr_5805ai_18a)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_23a",
+        "line": "Form FTB 5805 Part III line 23, column (a) (Form 540NR): the required installment",
+        "expr": "min(ca_nr_5805ai_18a, ca_nr_5805ai_21a)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_Ab",
+        "line": "Form FTB 5805 Worksheet I line A, column (b) (Part III line 10)",
+        "expr": "ca_5805ai_10b",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_Cb",
+        "line": "Form FTB 5805 Worksheet I line C, column (b) (four decimals, as Form 540NR line 36)",
+        "expr": "round_to(ca_nr_5805ai_Ab / ca_5805ai_9b, 4) if ca_5805ai_9b > 0 else 0",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_Fb",
+        "line": "Form FTB 5805 Worksheet I lines D-F, column (b)",
+        "expr": "round_cents(ca_5805_ai_nr_ca_agi_b * ca_5805ai['annualize']['b'])",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_Hb",
+        "line": "Form FTB 5805 Worksheet I lines G-H, column (b)",
+        "expr": "min(1, max(0, round_to(ca_nr_5805ai_Fb / ca_5805ai_3b, 4))) if ca_5805ai_3b > 0 else (unsupported('form FTB 5805 Worksheet I line H divides by an annualized total AGI of zero or less') if ca_nr_5805ai_Fb != 0 else 0)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_Kb",
+        "line": "Form FTB 5805 Worksheet I lines I-K, column (b)",
+        "expr": "max(0, ca_nr_5805ai_Fb - round_cents(ca_5805ai_8b * ca_nr_5805ai_Hb))",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_Pb",
+        "line": "Form FTB 5805 Worksheet I lines L-P, column (b) (Part III line 12)",
+        "expr": "max(0, round_cents(ca_nr_5805ai_Kb * ca_nr_5805ai_Cb) - round_cents(ca_line32 * (round_to(ca_nr_5805ai_Kb / ca_5805ai_9b, 4) if ca_5805ai_9b > 0 else 0)))",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_14cb",
+        "line": "Form FTB 5805 Part III lines 13-14c, column (b) (Form 540NR)",
+        "expr": "max(0, ca_nr_5805ai_Pb - (ca_5805_ai_credits_b)) + ca_5805_ai_other_tax_b",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_18b",
+        "line": "Form FTB 5805 Part III lines 15-18, column (b) (Form 540NR)",
+        "expr": "max(0, round_cents(ca_nr_5805ai_14cb * ca_5805ai['pct']['b']) - (ca_nr_5805ai_23a))",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_21b",
+        "line": "Form FTB 5805 Part III lines 19-21, column (b) (Form 540NR)",
+        "expr": "round_cents(ca_nr_5805_line6 * ca_nr_5805w['share_b']) + ca_nr_5805ai_22a",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_22b",
+        "line": "Form FTB 5805 Part III line 22, column (b) (Form 540NR)",
+        "expr": "max(0, ca_nr_5805ai_21b - ca_nr_5805ai_18b)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_23b",
+        "line": "Form FTB 5805 Part III line 23, column (b) (Form 540NR): the required installment",
+        "expr": "min(ca_nr_5805ai_18b, ca_nr_5805ai_21b)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_Ac",
+        "line": "Form FTB 5805 Worksheet I line A, column (c) (Part III line 10)",
+        "expr": "ca_5805ai_10c",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_Cc",
+        "line": "Form FTB 5805 Worksheet I line C, column (c) (four decimals, as Form 540NR line 36)",
+        "expr": "round_to(ca_nr_5805ai_Ac / ca_5805ai_9c, 4) if ca_5805ai_9c > 0 else 0",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_Fc",
+        "line": "Form FTB 5805 Worksheet I lines D-F, column (c)",
+        "expr": "round_cents(ca_5805_ai_nr_ca_agi_c * ca_5805ai['annualize']['c'])",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_Hc",
+        "line": "Form FTB 5805 Worksheet I lines G-H, column (c)",
+        "expr": "min(1, max(0, round_to(ca_nr_5805ai_Fc / ca_5805ai_3c, 4))) if ca_5805ai_3c > 0 else (unsupported('form FTB 5805 Worksheet I line H divides by an annualized total AGI of zero or less') if ca_nr_5805ai_Fc != 0 else 0)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_Kc",
+        "line": "Form FTB 5805 Worksheet I lines I-K, column (c)",
+        "expr": "max(0, ca_nr_5805ai_Fc - round_cents(ca_5805ai_8c * ca_nr_5805ai_Hc))",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_Pc",
+        "line": "Form FTB 5805 Worksheet I lines L-P, column (c) (Part III line 12)",
+        "expr": "max(0, round_cents(ca_nr_5805ai_Kc * ca_nr_5805ai_Cc) - round_cents(ca_line32 * (round_to(ca_nr_5805ai_Kc / ca_5805ai_9c, 4) if ca_5805ai_9c > 0 else 0)))",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_14cc",
+        "line": "Form FTB 5805 Part III lines 13-14c, column (c) (Form 540NR)",
+        "expr": "max(0, ca_nr_5805ai_Pc - (ca_5805_ai_credits_c)) + ca_5805_ai_other_tax_c",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_18c",
+        "line": "Form FTB 5805 Part III lines 15-18, column (c) (Form 540NR)",
+        "expr": "max(0, round_cents(ca_nr_5805ai_14cc * ca_5805ai['pct']['c']) - (ca_nr_5805ai_23a + ca_nr_5805ai_23b))",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_21c",
+        "line": "Form FTB 5805 Part III lines 19-21, column (c) (Form 540NR)",
+        "expr": "round_cents(ca_nr_5805_line6 * ca_nr_5805w['share_c']) + ca_nr_5805ai_22b",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_22c",
+        "line": "Form FTB 5805 Part III line 22, column (c) (Form 540NR)",
+        "expr": "max(0, ca_nr_5805ai_21c - ca_nr_5805ai_18c)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_23c",
+        "line": "Form FTB 5805 Part III line 23, column (c) (Form 540NR): the required installment",
+        "expr": "min(ca_nr_5805ai_18c, ca_nr_5805ai_21c)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_Ad",
+        "line": "Form FTB 5805 Worksheet I line A, column (d) (Part III line 10)",
+        "expr": "ca_5805ai_10d",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_Cd",
+        "line": "Form FTB 5805 Worksheet I line C, column (d) (four decimals, as Form 540NR line 36)",
+        "expr": "round_to(ca_nr_5805ai_Ad / ca_5805ai_9d, 4) if ca_5805ai_9d > 0 else 0",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_Fd",
+        "line": "Form FTB 5805 Worksheet I lines D-F, column (d)",
+        "expr": "round_cents(ca_nr_line32 * ca_5805ai['annualize']['d'])",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_Hd",
+        "line": "Form FTB 5805 Worksheet I lines G-H, column (d)",
+        "expr": "min(1, max(0, round_to(ca_nr_5805ai_Fd / ca_5805ai_3d, 4))) if ca_5805ai_3d > 0 else (unsupported('form FTB 5805 Worksheet I line H divides by an annualized total AGI of zero or less') if ca_nr_5805ai_Fd != 0 else 0)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_Kd",
+        "line": "Form FTB 5805 Worksheet I lines I-K, column (d)",
+        "expr": "max(0, ca_nr_5805ai_Fd - round_cents(ca_5805ai_8d * ca_nr_5805ai_Hd))",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_Pd",
+        "line": "Form FTB 5805 Worksheet I lines L-P, column (d) (Part III line 12)",
+        "expr": "max(0, round_cents(ca_nr_5805ai_Kd * ca_nr_5805ai_Cd) - round_cents(ca_line32 * (round_to(ca_nr_5805ai_Kd / ca_5805ai_9d, 4) if ca_5805ai_9d > 0 else 0)))",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_14cd",
+        "line": "Form FTB 5805 Part III lines 13-14c, column (d) (Form 540NR)",
+        "expr": "max(0, ca_nr_5805ai_Pd - (ca_nr_line62)) + ca_nr_line71 + ca_nr_line72",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_18d",
+        "line": "Form FTB 5805 Part III lines 15-18, column (d) (Form 540NR)",
+        "expr": "max(0, round_cents(ca_nr_5805ai_14cd * ca_5805ai['pct']['d']) - (ca_nr_5805ai_23a + ca_nr_5805ai_23b + ca_nr_5805ai_23c))",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_21d",
+        "line": "Form FTB 5805 Part III lines 19-21, column (d) (Form 540NR)",
+        "expr": "round_cents(ca_nr_5805_line6 * ca_nr_5805w['share_d']) + ca_nr_5805ai_22c",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_22d",
+        "line": "Form FTB 5805 Part III line 22, column (d) (Form 540NR)",
+        "expr": "max(0, ca_nr_5805ai_21d - ca_nr_5805ai_18d)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805ai_23d",
+        "line": "Form FTB 5805 Part III line 23, column (d) (Form 540NR): the required installment",
+        "expr": "min(ca_nr_5805ai_18d, ca_nr_5805ai_21d)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805w_1c",
+        "line": "Worksheet II line 1, column (c) (zero but with the annualized method)",
+        "expr": "ca_nr_5805ai_23c if ca_5805_annualized else 0",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_5805w_8c",
+        "line": "Worksheet II line 8, column (c)",
+        "expr": "max(0, ca_nr_5805w_1c - ca_nr_5805w_6c)"
+      },
+      {
+        "name": "ca_nr_5805w_9c",
+        "line": "Worksheet II line 9, column (c)",
+        "expr": "max(0, ca_nr_5805w_6c - ca_nr_5805w_1c)"
+      },
+      {
+        "name": "ca_nr_5805w_5d",
+        "line": "Worksheet II line 5, column (d)",
+        "expr": "ca_nr_5805w_7c + ca_nr_5805w_8c"
+      },
+      {
+        "name": "ca_nr_5805w_pcd",
+        "line": "Column (c) underpayment paid on January 15",
+        "expr": "min(ca_nr_5805w_8c, ca_nr_5805w_4d - ca_nr_5805w_pad - ca_nr_5805w_pbd)"
+      },
+      {
+        "name": "ca_nr_5805w_13c",
+        "line": "Worksheet II line 13, column (c) (rate period 2: 212 days from September 15)",
+        "expr": "round_cents((ca_nr_5805w_pcd * (ca_nr_5805w['c2'] - ca_nr_5805w['d2']) + (ca_nr_5805w_8c - ca_nr_5805w_pcd) * ca_nr_5805w['c2']) * ca_nr_5805w['r2'] / ca_nr_5805w['y2'])",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-annualized-540nr-2024",
+          "ftb-5805-annualized-540nr-2025"
+        ]
       }
     ],
     "outputs": [
@@ -935,6 +1605,20 @@
       "ca_nr_5805w_11b",
       "ca_nr_5805w_13b",
       "ca_nr_5805w_13d",
+      "ca_nr_5805ai_Pa",
+      "ca_nr_5805ai_23a",
+      "ca_nr_5805ai_Pb",
+      "ca_nr_5805ai_23b",
+      "ca_nr_5805ai_Pc",
+      "ca_nr_5805ai_23c",
+      "ca_nr_5805ai_Pd",
+      "ca_nr_5805ai_23d",
+      "ca_nr_5805w_1c",
+      "ca_nr_5805w_8c",
+      "ca_nr_5805w_9c",
+      "ca_nr_5805w_5d",
+      "ca_nr_5805w_pcd",
+      "ca_nr_5805w_13c",
       "ca_nr_5805w_line14",
       "ca_nr_line123",
       "ca_nr_line124",

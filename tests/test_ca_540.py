@@ -708,3 +708,29 @@ def test_form_ftb_5805_annualized_method_column_c_underpayment():
 def test_form_ftb_5805_annualized_refusals(extra, words):
     _, _, abstained = _run(2025, **{**ANNUAL, **extra})
     assert words in abstained["ca_line113"]
+
+
+# TODO 14.4 part 7: the annualized method on Form 540NR (2025), Worksheet I. Total AGI 20,000 / 40,000 / 70,000 /
+# 100,000 and California AGI 0 / 10,000 / 25,000 / 40,000. Column (b): annualized taxable income 90,294, tax 4,837,
+# rate .0536; annualized California AGI 24,000, deduction rate .2500, so 5,706 x .25 = 1,426.50 and K 22,573.50; L
+# 1,209.94 less 153 x .2500 = 38.25: P 1,171.69. Column (c): P 1,970.26. Column (d) is line 1, 2,020.81. Line 23:
+# 0 / 738.16 / 503.10 / 577.47 (the required annual payment 1,818.73).
+NR_ANNUAL = {"ca_5805_regular_method": True, "ca_5805_annualized": True, "ca_prior_year_tax": 3000,
+             "ca_prior_year_ca_agi": 80000, "ca_5805_ai_agi_a": 20000, "ca_5805_ai_agi_b": 40000,
+             "ca_5805_ai_agi_c": 70000, "ca_5805_ai_nr_ca_agi_a": 0, "ca_5805_ai_nr_ca_agi_b": 10000,
+             "ca_5805_ai_nr_ca_agi_c": 25000}
+
+
+def test_form_540nr_ftb_5805_annualized_method():
+    # Withholding 450 / 600 / 0 / 450: column (c) is 191.26 short, paid January 15 (122 days at 7% = 4.47); column (d)
+    # 318.73 short (90 days, 5.50). Total 9.97 (the regular method gives 16.02).
+    _, v, _ = _nr(2025, **NR_ANNUAL)
+    assert v["ca_nr_line123"] == Decimal("9.97")
+
+
+def test_form_540nr_ftb_5805_annualized_method_withheld_late():
+    # All 1,500 withheld in the last period, which pays the earlier shortfalls on January 15: column (b) 738.16 (15
+    # days at 8% 2.43, 199 days at 7% 28.17), column (c) 503.10 (122 days, 11.77), column (d) 318.73 unpaid (5.50).
+    _, v, _ = _nr(2025, **NR_ANNUAL, ca_5805_uneven_withholding=True, ca_5805_withheld_q1=0, ca_5805_withheld_q2=0,
+                  ca_5805_withheld_q3=0, ca_5805_withheld_q4=1500)
+    assert v["ca_nr_line123"] == Decimal("47.87")
