@@ -302,7 +302,9 @@ def test_schedule_a_lines_with_cost_of_goods_sold_rents_and_officers():
 
 
 @pytest.mark.parametrize("schedule_a, extra, message", [
-    ({"controlled_organizations": []}, {}, "Part VI"),
+    ({"controlled_organizations": [{"name": "Sub", "exempt": False, "specified_payments": 10, "included": 11}]}, {},
+     "part of specified_payments"),
+    ({"controlled_organizations": [{"name": "Sub", "included": 1}]}, {}, "exempt is true"),
     ({"investment_income": {"subsection": "501(c)(7)", "items": [{"income": 1, "set_asides": 1}]}}, {}, "512"),
     ({"investment_income": {"subsection": "501(c)(3)", "items": []}}, {}, "Part VII is for"),
     ({"gross_receipts": 1}, {"income": 1}, "not both"),
@@ -339,3 +341,15 @@ def test_schedule_a_part_vii_social_club():
         {"description": "Interest", "income": 20000, "deductions": 2000}]}})
     a = wp.unrelated_trades[0]["schedule_a"]
     assert (a["eosa_line13a"], a["eosa_line13b"]) == (20000, 2000)
+
+
+# TODO 13.24 part 10: Schedule A Part VI. Columns 5 + 10 go to Part I line 8 (A), 6 + 11 to (B).
+def test_schedule_a_part_vi_controlled_organizations():
+    wp = _trade(2024, {"controlled_organizations": [
+        {"name": "Sub Inc", "ein": "12-3456789", "exempt": False, "taxable_income": 500000,
+         "net_unrelated_income": 300000, "specified_payments": 80000, "included": 60000, "deductions": 10000},
+        {"name": "Foundation", "exempt": True, "net_unrelated_income": 5000, "specified_payments": 4000,
+         "included": 4000, "deductions": 500}]})
+    a = wp.unrelated_trades[0]["schedule_a"]
+    assert (a["eosa_line13a"], a["eosa_line13b"]) == (64000, 10500)
+    assert wp.unrelated_trades[0]["ut_line16"] == 53500

@@ -19,7 +19,10 @@ filing requirement uses the trades' gross income, and Part IV line 5 the carryov
 
 Instead of the three totals a trade may give its "schedule_a" lines: Part I ("gross_receipts", "returns",
 "capital_gain", "form_4797", "trust_capital_loss", "partnerships", "other_income"), Part III ("cost_of_goods_sold":
-beginning_inventory, purchases, labor, section_263a_costs, other_costs, ending_inventory), Part IV ("rents": each
+beginning_inventory, purchases, labor, section_263a_costs, other_costs, ending_inventory), Part VI
+("controlled_organizations": each one's name, ein, exempt (true or false), net_unrelated_income, taxable_income (a
+nonexempt one), specified_payments, included (the part of specified_payments that reduced its net unrelated income)
+and deductions), Part IV ("rents": each
 property's personal_property_rent (line 2a), real_and_personal_rent (2b) and deductions (4)), Part V
 ("debt_financed": each property's gross_income, depreciation, other_deductions, average_acquisition_debt and
 average_adjusted_basis, figured by rule fed.eo.debt_financed), Part X ("officers": name, title, time_percent,
@@ -29,7 +32,7 @@ compensation), Part VII ("investment_income": the organization's "subsection" ("
 each periodical's name, advertising_income, direct_costs, readership_costs and circulation_income, figured by rule
 fed.eo.periodical) and Part II ("salaries", "repairs", "bad_debts", "interest", "taxes", "depreciation",
 "depreciation_elsewhere", "depletion", "deferred_compensation", "employee_benefits", "other_deductions"). Rule
-fed.eo.schedule_a_lines totals them. Part VI (controlled organizations) is refused by name.
+fed.eo.schedule_a_lines totals them.
 """
 from __future__ import annotations
 
@@ -47,14 +50,16 @@ SA_LINES = {"gross_receipts": "eosa_line1a", "returns": "eosa_line1b", "capital_
             "other_deductions": "eosa_p2_line14"}
 COGS = {"beginning_inventory": "eosa_inv_begin", "purchases": "eosa_purchases", "labor": "eosa_labor",
         "section_263a_costs": "eosa_263a", "other_costs": "eosa_other_costs", "ending_inventory": "eosa_inv_end"}
-NOT_FIGURED = {"controlled_organizations": "Part VI (line 8)"}
+NOT_FIGURED: dict = {}
 EXPLOITED = {"description": None, "gross_income": "eosa_p8_line2", "expenses": "eosa_p8_line3",
              "exempt_income": "eosa_p8_line5", "exempt_expenses": "eosa_p8_line6"}
 LISTS = {"rents": {"property", "personal_property_rent", "real_and_personal_rent", "deductions"},
          "debt_financed": {"property", "gross_income", "depreciation", "other_deductions", "average_acquisition_debt",
                            "average_adjusted_basis"},
          "officers": {"name", "title", "time_percent", "compensation"},
-         "advertising": {"name", "advertising_income", "direct_costs", "readership_costs", "circulation_income"}}
+         "advertising": {"name", "advertising_income", "direct_costs", "readership_costs", "circulation_income"},
+         "controlled_organizations": {"name", "ein", "exempt", "net_unrelated_income", "taxable_income",
+                                      "specified_payments", "included", "deductions"}}
 FIGURED = {"eo_ubti_trades", "eo_gross_income", "eo_nol_post2017", "eo_nol_coordinated"}
 LINES = ["ut_line13c", "ut_line16", "ut_line17", "ut_line18"]
 
@@ -160,6 +165,23 @@ def _lines(registry, year: int, sa: Any, where: str) -> dict:
                                                                    ("dfp_line3c", "dfp_line6", "dfp_line7", "dfp_line9")}})
     facts["eosa_dfp_income"] = Fact.of(sum((p["dfp_line7"] for p in dfp), Decimal(0)))
     facts["eosa_dfp_deductions"] = Fact.of(sum((p["dfp_line9"] for p in dfp), Decimal(0)))
+    controlled = []
+    for x in lists["controlled_organizations"]:
+        what = f"controlled organization {x.get('name', '')}"
+        if not isinstance(x.get("exempt"), bool):
+            raise ValueError(f"{where}: {what}: exempt is true (columns 3-6) or false (columns 7-11)")
+        if x["exempt"] and "taxable_income" in x:
+            raise ValueError(f"{where}: {what}: taxable_income (column 7) is for a nonexempt controlled organization")
+        row = {"name": str(x.get("name", "")), "ein": str(x.get("ein", "")), "exempt": x["exempt"],
+               **{k: num(x, k, what) for k in ("net_unrelated_income", "taxable_income", "specified_payments",
+                                               "included", "deductions")}}
+        if row["included"] < 0 or row["specified_payments"] < 0 or row["deductions"] < 0:
+            raise ValueError(f"{where}: {what}: specified_payments, included and deductions are not negative")
+        if row["included"] > row["specified_payments"]:
+            raise ValueError(f"{where}: {what}: included (column 5 or 10) is part of specified_payments (column 4 or 9)")
+        controlled.append(row)
+    facts["eosa_p6_income"] = Fact.of(sum((c["included"] for c in controlled), Decimal(0)))
+    facts["eosa_p6_deductions"] = Fact.of(sum((c["deductions"] for c in controlled), Decimal(0)))
     periodicals = []
     for x in lists["advertising"]:
         what = f"periodical {x.get('name', '')}"
@@ -214,7 +236,7 @@ def _lines(registry, year: int, sa: Any, where: str) -> dict:
     if v.unresolved or v.abstained:
         raise ValueError(f"{where}: Schedule A lines: {v.abstained or v.missing}")
     return {**{k: v.values[k] for k in outs}, "rents": rents, "debt_financed": dfp, "officers": officers,
-            "periodicals": periodicals, "investment_income": p7_rows,
+            "periodicals": periodicals, "investment_income": p7_rows, "controlled_organizations": controlled,
             "rent_income": facts["eosa_rent_income"].value, "dfp_income": facts["eosa_dfp_income"].value,
             "dfp_deductions": facts["eosa_dfp_deductions"].value}
 

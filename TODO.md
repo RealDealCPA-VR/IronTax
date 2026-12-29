@@ -1175,6 +1175,12 @@ Global acceptance rules (apply to every task):
   club's investment income; refusals. Still open: Part VI (controlled organizations), Part VII set-asides, the 2026
   corporate limit, the 2026 section 170(b)(1)(G) limit, the 2026 worksheet, Form 8995-A for a trust and the guarded
   organizations.
+  Part 10 done 2026-12-29: Schedule A Part VI from its lines: each controlled organization (exempt: columns 3-6;
+  nonexempt: columns 7-11) gives its specified payments, the part included (which the preparer determines from the
+  controlled entity's net unrelated income) and the directly connected deductions; columns 5 + 10 go to Part I line 8
+  column (A) and 6 + 11 to column (B). Included above the specified payments is refused. Hand-worked test: two
+  controlled organizations. Still open: Part VII set-asides, the 2026 corporate limit, the 2026 section 170(b)(1)(G)
+  limit, the 2026 worksheet, Form 8995-A for a trust and the guarded organizations.
 - [ ] 13.25 What 13.13 refuses or guards: foreign source losses on Form 1116 (separate limitation loss allocation and
   the overall foreign loss recapture), foreign qualified dividends and capital gains that need adjusting (the Worksheet
   for Line 18), the categories other than passive and general (section 951A, foreign branch, section 901(j), treaty
@@ -2037,6 +2043,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (Schedule A (Form 990-T) Part VI, 13.24 part 10):** controlled organizations.
+  Gate: 2,049 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,048 authorities, 616 snapshots.
 - **2026-12-29 (Schedule A (Form 990-T) Parts VII-IX, 13.24 part 9):** investment income, exploited activities, advertising.
   Gate: 2,047 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,048 authorities, 616 snapshots.
 - **2026-12-29 (Schedule A (Form 990-T) lines, 13.24 part 8):** Parts I-V and X line by line.

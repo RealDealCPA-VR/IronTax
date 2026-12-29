@@ -3857,7 +3857,8 @@
       "Multiply line 3c by line 6",
       "Excess exempt expenses. Subtract line 5 from line 6, but do not enter more than the amount on line 4.",
       "Excess readership costs. If line 6 is less than line 5, subtract line 6 from line 5. If line 5 is less than line 6, enter -0-",
-      "For each column showing a gain on line 4, enter the lesser of line 4 or line 7"
+      "For each column showing a gain on line 4, enter the lesser of line 4 or line 7",
+      "Add columns 5 and 10. Add columns 6 and 11. Enter here and on Part I, Enter here and on Part I, line 8, column"
     ]
   },
   {
@@ -3916,7 +3917,9 @@
       "This percentage cannot be more than 100%.",
       "60% on Schedule A (Form 990-T), Part V, line 6; $12,000 on Schedule A (Form 990-T), Part V, line 7; and $3,600 on Schedule A (Form 990-T), Part V, line 9.",
       "If the income from the exempt activity exceeds the exempt activity expenses, don’t add that profit to the net income from the unrelated business activity.",
-      "The amount allowed as a set-aside may not exceed a limit determined using section 512(a)(3)(E)."
+      "The amount allowed as a set-aside may not exceed a limit determined using section 512(a)(3)(E).",
+      "For specified payments, enter the portion of column 4 or 9 to the extent that the payment reduced the net unrelated income (or increased the net unrelated loss) of the controlled entity.",
+      "Enter only those deductions directly connected with the income entered in column 5 or 10."
     ]
   },
   {

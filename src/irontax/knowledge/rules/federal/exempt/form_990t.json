@@ -1281,7 +1281,7 @@
   },
   {
     "id": "fed.eo.schedule_a_lines",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule A (Form 990-T) Parts I-III line by line for one trade",
@@ -1298,9 +1298,9 @@
       "i990t-2026"
     ],
     "forms": [
-      "Schedule A (Form 990-T) Parts I-V and VII-X"
+      "Schedule A (Form 990-T) Parts I-X"
     ],
-    "notes": "Runs once per trade that gives its schedule_a lines (irontax.ubit); its totals become the trade's income (line 13 column (A)), expenses (line 13 column (B)) and deductions (Part II line 15) for rule fed.eo.schedule_a. Parts IV and X are totaled from their lists, Part V through rule fed.eo.debt_financed. Part VII is totaled from its list (set-asides are refused: their section 512(a)(3)(E) limit is not figured), Part VIII is one exploited activity, Part IX each periodical through rule fed.eo.periodical. Part VI (controlled organizations, line 8) is refused by name in irontax.ubit.",
+    "notes": "Runs once per trade that gives its schedule_a lines (irontax.ubit); its totals become the trade's income (line 13 column (A)), expenses (line 13 column (B)) and deductions (Part II line 15) for rule fed.eo.schedule_a. Parts IV and X are totaled from their lists, Part V through rule fed.eo.debt_financed. Part VII is totaled from its list (set-asides are refused: their section 512(a)(3)(E) limit is not figured), Part VIII is one exploited activity, Part IX each periodical through rule fed.eo.periodical. Part VI totals each controlled organization's columns 5 and 10 (the part of its specified payments that reduced its net unrelated income, which the preparer determines) and 6 and 11.",
     "inputs": {
       "eosa_line1a": {
         "type": "money",
@@ -1529,6 +1529,18 @@
         "default": 0,
         "assumption": "None",
         "description": "Part IX line 8a: excess readership costs allowed, all periodicals"
+      },
+      "eosa_p6_income": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part VI columns 5 and 10 total (Part I line 8 column (A))"
+      },
+      "eosa_p6_deductions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part VI columns 6 and 11 total (Part I line 8 column (B))"
       }
     },
     "steps": [
@@ -1574,7 +1586,7 @@
       },
       {
         "name": "eosa_line13a",
-        "expr": "eosa_line3 + eosa_line4a + eosa_line4b + eosa_line4c + eosa_line5 + eosa_rent_income + eosa_dfp_income + eosa_line12 + eosa_p7_income + eosa_p8_line2 + eosa_p9_line2a",
+        "expr": "eosa_line3 + eosa_line4a + eosa_line4b + eosa_line4c + eosa_line5 + eosa_rent_income + eosa_dfp_income + eosa_line12 + eosa_p7_income + eosa_p8_line2 + eosa_p9_line2a + eosa_p6_income",
         "line": "Part I line 13 column (A)",
         "authority": [
           "f990tsa-2024",
@@ -1584,7 +1596,7 @@
       },
       {
         "name": "eosa_line13b",
-        "expr": "eosa_rent_deductions + eosa_dfp_deductions + eosa_p7_deductions + eosa_p8_line3 + eosa_p9_line3a",
+        "expr": "eosa_rent_deductions + eosa_dfp_deductions + eosa_p7_deductions + eosa_p8_line3 + eosa_p9_line3a + eosa_p6_deductions",
         "line": "Part I line 13 column (B)",
         "authority": [
           "f990tsa-2024",
