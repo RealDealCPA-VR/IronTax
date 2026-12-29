@@ -2862,7 +2862,10 @@
       "Code AY. Foreign partners, Form 8990, Schedule A. The partnership will provide the information needed to complete Form 8990, Schedule A, for foreign partners",
       "Code AN. Farming and fishing business. If the partnership is involved in a farming or fishing business, it will report your distributive share of gross income and gains, as well as the losses and deductions attributable to such business activities. See section 1301.",
       "Code AO. PTP information. The partnership will provide any information a PTP needs to determine whether it meets the 90% qualifying income test of section 7704(c) (2).",
-      "Individuals who received social security retirement or disability benefits, and are partners in farm partnerships that receive conservation reserve program payments, don't pay self-employment tax on their portion of the payments."
+      "Individuals who received social security retirement or disability benefits, and are partners in farm partnerships that receive conservation reserve program payments, don't pay self-employment tax on their portion of the payments.",
+      "this indicates that you or a person related to you has a payment obligation with respect to the partnership's liabilities.",
+      "Code AA. Section 704(c) information. The partnership will show the portion of income or deduction items allocated to you under section 704(c). These items are included elsewhere in other income or deduction items on Schedule K-1.",
+      "Code AX. Corporate alternative minimum tax (CAMT). A partnership that is furnishing information needed for a partner to determine its distributive share of the partnership's adjusted financial statement income, will use code AX."
     ],
     "verification": "verified"
   },

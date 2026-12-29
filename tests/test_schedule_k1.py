@@ -635,6 +635,10 @@ def test_box_20_information_codes(kb):
     assert (v["agi"], v["total_tax"]) == (base["agi"], base["total_tax"])
     with pytest.raises(ValueError, match="Schedule J"):
         schedule_k1.prepare([k1(box1=20000, box20an=30000, farm_income_averaging=True)], 2025)
+    # Codes X (payment obligations), AA (section 704(c) information) and AX (CAMT): information.
+    case["partnership_k1s"] = [k1(box1=20000, box20x=50000, box20aa=4000, box20ax=20000)]
+    v = values(resolve(case, kb))
+    assert (v["agi"], v["total_tax"]) == (base["agi"], base["total_tax"])
 
 
 # TODO 13.16 part 49: box 20 code AQ, conservation reserve program payments (Schedule SE line 1b).
