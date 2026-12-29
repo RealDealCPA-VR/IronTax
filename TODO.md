@@ -706,7 +706,17 @@ Global acceptance rules (apply to every task):
   case's cfcs. The CFC stock held through the corporation sets owns_cfc_or_pfic, so Form 8960 line 6 is raised, not
   assumed away. Still open: partnership 11 (other than codes C and E), 12, 13 codes J-ZZ, 15-17, 20 other than A, B
   and Z; S corporation 10 (other than codes C, E and F), 11, 12 codes J-ZZ, 13-15, 16E, 17 other than A, B and V;
-  Form 1116 from Schedule K-3.)
+  Form 1116 from Schedule K-3.
+  Part 32 done 2026-12-28: partnership box 11 code K and S corporation box 10 code K, gambling gains and losses
+  (box11k_gains/box11k_losses, box10k_gains/box10k_losses): when the entity was not in the trade or business of
+  gambling (asked gambling_trade_or_business; true is refused by name, Schedule E line 28), the gains go to
+  gambling_winnings (Schedule 1 line 8b) and the losses basis allows to gambling_losses (Schedule A, held to the
+  winnings and from 2026 to 90%, 12.24). Gains raise basis (worksheet line 4k, Form 7203 line 3i); losses are limited
+  with the box 11 or box 10 losses (worksheet line 15h, Form 7203 line 40). Gap closed: Form 6198 is now refused by
+  name when the K-1 also has box 11 code E (part 30) or S corporation box 10 codes E and F (part 31), which the
+  simplified amount at risk would leave out. Still open: partnership 11 (other than codes C, E and K), 12, 13 codes
+  J-ZZ, 15-17, 20 other than A, B and Z; S corporation 10 (other than codes C, E, F and K), 11, 12 codes J-ZZ, 13-15,
+  16E, 17 other than A, B and V; Form 1116 from Schedule K-3.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -1666,6 +1676,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (K-1 gambling gains and losses, 13.16 part 32):** box 11 / box 10 code K to lines 8b and Schedule A; Form 6198 gaps closed.
+  Gate: 1,857 tests pass; bench 516/516 (99 source-proven, 417 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (gambling winnings and losses, 12.24):** Schedule 1 line 8b; Schedule A line 16, 2026 line 17a at 90%.
   Gate: 1,853 tests pass; bench 515/515 (99 source-proven, 416 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (Schedule K GILTI and subpart F, 13.19 part 18):** an S corporation's inclusions to each shareholder's K-1.

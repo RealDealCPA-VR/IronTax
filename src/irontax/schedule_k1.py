@@ -43,6 +43,14 @@ the debt was not allocable to passive activities when discharged (Instructions f
 cod_debt_allocable_to_passive, and true is refused by name; asked cod_excluded_under_section_108, and an exclusion
 (Form 982) is refused by name.
 
+Box 11 code K, gambling gains and losses, is given as box11k_gains and box11k_losses (positive amounts, from the
+partnership's statement). When the partnership was not in the trade or business of gambling (asked:
+gambling_trade_or_business; true is refused by name, since the gains and losses then go on Schedule E line 28), the
+gains go on Schedule 1 line 8b and the losses on Schedule A (Partner's Instructions, code K; added to
+gambling_winnings and gambling_losses, which fed.ind.schedule_a holds to the winnings and, from 2026, to 90%). The
+gains increase basis (worksheet line 4k); the losses are limited by basis with the other box 11 losses (line 15h,
+suspended as gambling_losses).
+
 Box 21 (box21), foreign taxes paid or accrued, reduces basis and is limited to it (worksheet line 15d, suspended as
 foreign_taxes). The credit is figured from Schedule K-3, not from box 21 (Partner's Instructions, box 21), so
 when box 21 is allowed the return asks foreign_taxes_from_k3_given: the K-3 amounts are in the Form 1116 lines (or
@@ -55,7 +63,7 @@ Form 8865 place its boxes and codes as on Schedule K-1 (Form 1065) (internationa
 are not figured).
 
 A K-1 is a dict. Money keys (default 0): box1, box2, box3, box4a, box4b, box5, box6a, box6b, box7, box8, box9a,
-box9b, box9c, box10, box11c (signed), box11e, box14a, box18a, box18b, box18c (as a positive amount), box19a, box21, contributions,
+box9b, box9c, box10, box11c (signed), box11e, box11k_gains, box11k_losses, box14a, box18a, box18b, box18c (as a positive amount), box19a, box21, contributions,
 liabilities_begin, liabilities_end. beginning_basis is required. prior_suspended may give the losses suspended by
 basis in earlier years (positive amounts) under ordinary, rental_real_estate, other_rental, short_term, long_term,
 section_1231 and nondeductible. qbi (box 20 code Z) may give amount, w2_wages, ubia and sstb.
@@ -92,13 +100,13 @@ from __future__ import annotations
 from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
-         "box9c", "box10", "box11c", "box11e", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box14a",
+         "box9c", "box10", "box11c", "box11e", "box11k_gains", "box11k_losses", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box14a",
          "box18a", "box18b", "box18c", "box19a", "box20a", "box20b", "box21", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
          "active_participation", "interest_held_over_one_year", "unrealized_receivables_or_inventory",
          "qualified_farmer", "property_basis_equals_amount", "foreign_taxes_from_k3_given",
-         "cod_debt_allocable_to_passive", "cod_excluded_under_section_108")
+         "cod_debt_allocable_to_passive", "cod_excluded_under_section_108", "gambling_trade_or_business")
 OTHER = ("partnership", "form", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive")
 # Worksheet Part II line 15 loss classes this module carries, with the box that feeds each.
 CLASSES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3", "short_term": "box8",
@@ -112,7 +120,9 @@ CHARITY = {"box13a": "charity_cash_50pct_org", "box13b": "charity_other_non_50pc
 INVESTMENT_INTEREST = {"investment_interest": "box13h"}
 # Worksheet line 15d: foreign taxes paid or accrued (box 21), which reduce basis and are limited to it; line 15l:
 # deductions allocable to royalty income (box 13 code I), to Schedule E line 19.
-DEDUCTIONS = {**CONTRIBUTIONS, **INVESTMENT_INTEREST, "foreign_taxes": "box21", "royalty_deductions": "box13i"}
+# Line 15h (with the box 11 losses): gambling losses (box 11 code K), to Schedule A.
+DEDUCTIONS = {**CONTRIBUTIONS, **INVESTMENT_INTEREST, "foreign_taxes": "box21", "royalty_deductions": "box13i",
+              "gambling_losses": "box11k_losses"}
 QBI_KEYS = ("amount", "w2_wages", "ubia", "sstb")
 TODO = "TODO 13.16"
 
@@ -141,7 +151,7 @@ def basis(k1: dict, what: str = "K-1") -> dict:
         if v < 0:
             raise ValueError(f"{what}: prior_suspended {k} must be a positive amount")
     for k in ("beginning_basis", "contributions", "liabilities_begin", "liabilities_end", "box5", "box6a",
-              "box6b", "box7", "box18a", "box18b", "box18c", "box19a", "box4a", "box4b", "box11e", "box20a", "box20b", *DEDUCTIONS.values()):
+              "box6b", "box7", "box18a", "box18b", "box18c", "box19a", "box4a", "box4b", "box11e", "box11k_gains", "box20a", "box20b", *DEDUCTIONS.values()):
         if a[k] < 0:
             raise ValueError(f"{what}: {k} can't be negative")
     line3c = a["liabilities_end"] - a["liabilities_begin"]
@@ -149,7 +159,7 @@ def basis(k1: dict, what: str = "K-1") -> dict:
     increases = {"4a": max(Decimal(0), a["box1"]), "4b": max(Decimal(0), a["box2"]),
                  "4c": max(Decimal(0), a["box3"]), "4d": a["box5"], "4e": a["box6a"], "4g": a["box7"],
                  "4h": max(Decimal(0), a["box8"]), "4i": max(Decimal(0), a["box9a"]),
-                 "4j": max(Decimal(0), a["box10"]), "4k": max(Decimal(0), a["box11c"]) + a["box11e"], "4l": a["box18a"] + a["box18b"]}
+                 "4j": max(Decimal(0), a["box10"]), "4k": max(Decimal(0), a["box11c"]) + a["box11e"] + a["box11k_gains"], "4l": a["box18a"] + a["box18b"]}
     line4o = sum(increases.values(), Decimal(0))
     line7 = a["beginning_basis"] + a["contributions"] + line3e + line4o
     line8d = a["box19a"]
@@ -249,7 +259,8 @@ def form_6198(k1: dict, a: dict, ordinary: Decimal, what: str) -> dict:
     if not isinstance(at, dict) or set(at) - {"nonrecourse_begin", "nonrecourse_end", "part_iii"}:
         raise ValueError(f"{what}: at_risk must give nonrecourse_begin and nonrecourse_end, the partner's share of "
                          "nonrecourse liabilities other than qualified nonrecourse financing (item K1)")
-    for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box11c", "box2", "box3", *DEDUCTIONS.values()):
+    for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box11c", "box11e", "box11k_gains", "box2", "box3",
+                *DEDUCTIONS.values()):
         if a[key]:
             raise ValueError(f"{what}: Form 6198 with amounts other than box 1 ({key}) is not supported ({TODO})")
     nr_begin, nr_end = _d(at.get("nonrecourse_begin", 0)), _d(at.get("nonrecourse_end", 0))
@@ -301,7 +312,7 @@ FACTS = ("k1_nonpassive_income", "k1_royalties", "k1_business_losses", "k1_se_ea
          "charity_noncash_50pct_org", "charity_cg_property_50pct_org_fmv", "charity_cg_property_non_50pct_org",
          "charity_qcc_farmer_100pct", "charity_qcc_other", "f4952_line1",
          "f4952_k1_line4a", "f4952_k1_line5", "f6781_k1_line1", "other_income", "section_951a_inclusion",
-         "section_951_inclusion")
+         "section_951_inclusion", "gambling_winnings", "gambling_losses")
 
 
 def new_totals() -> dict:
@@ -381,6 +392,13 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
             raise ValueError(f"{what}: cancellation of debt (box 11 code E) on debt allocable to passive activities is "
                              f"passive activity income, which is not supported ({TODO})")
         f["other_income"] += a["box11e"]
+    if a["box11k_gains"] or col_c.get("gambling_losses"):   # box 11 code K: Schedule 1 line 8b and Schedule A
+        if _flag(k1, "gambling_trade_or_business", what):
+            raise ValueError(f"{what}: gambling gains and losses (partnership box 11 code K, S corporation box 10 code "
+                             f"K) of a partnership or corporation in the trade or business of gambling go on Schedule E "
+                             f"line 28, which is not supported ({TODO})")
+        f["gambling_winnings"] += a["box11k_gains"]
+        f["gambling_losses"] += allowed["gambling_losses"]
     f["f6781_k1_line1"] += net["other_loss"]   # box 11 code C (S corporation box 10 code C) to Form 6781 line 1
     # Charitable contributions (box 13 codes A-G) after the basis limit, to Pub. 526 Worksheet 2.
     given = [c for c in CONTRIBUTIONS if col_c.get(c)]

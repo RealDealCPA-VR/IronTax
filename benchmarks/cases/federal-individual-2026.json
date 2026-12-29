@@ -1985,6 +1985,35 @@
         "kind": "worked",
         "derivation": "P.L. 119-21 §70114 (IRC §165(d), taxable years after 2025) and the 2026 Instructions for Schedule A (draft), line 17a: the deduction is the lesser of 90% of the gambling losses or the winnings. AGI 150,000 + 10,000 (Schedule 1 line 8b) = 160,000. Itemized: real estate taxes 9,000 (under the 40,400 SALT limit) + the lesser of 90% x 8,000 = 7,200 or 10,000 = 16,200, more than the 16,100 standard deduction (Rev. Proc. 2025-32). Taxable income 143,800; tax by Rev. Proc. 2025-32 Table 3: 17,966 + 24% x (143,800 - 105,700) 9,144 = 27,110. No NIIT; no AMT (AMTI 152,800 less the 90,100 exemption, at 26% = 16,302, under the regular tax); no overall limitation (taxable income below the 37% bracket)."
       }
+    },
+    {
+      "id": "partnership-k1-gambling-gains-and-losses-2026",
+      "category": "edge",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 150000,
+        "salt_real_estate_taxes": 9000
+      },
+      "partnership_k1s": [
+        {
+          "partnership": "P",
+          "beginning_basis": 10000,
+          "box11k_gains": 10000,
+          "box11k_losses": 8000,
+          "gambling_trade_or_business": false
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 160000,
+          "total_tax": 27110
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Partner's Instructions for Schedule K-1 (Form 1065), box 11 code K: the partnership was not in the trade or business of gambling, so the 10,000 gambling winnings go on Schedule 1 line 8b and the 8,000 losses on Schedule A; basis 10,000 + 10,000 covers the losses. P.L. 119-21 §70114 and the 2026 Instructions for Schedule A (draft), line 17a: the lesser of 90% x 8,000 = 7,200 or 10,000. AGI 150,000 + 10,000 = 160,000; itemized 9,000 real estate taxes + 7,200 = 16,200 (more than the 16,100 standard deduction); taxable income 143,800; tax by Rev. Proc. 2025-32 Table 3: 17,966 + 24% x 38,100 = 27,110 (no NIIT, no AMT)."
+      }
     }
   ]
 }

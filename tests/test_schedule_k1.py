@@ -390,3 +390,28 @@ def test_box_11_code_e_cancellation_of_debt_on_schedule_1_line_8c(kb):
     case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000},
             "partnership_k1s": [k1(box11e=4000, **cod)]}
     assert values(resolve(case, kb))["agi"] == 104000
+
+
+def test_box_11_code_k_gambling_gains_and_losses(kb):
+    # Gains 5,000 raise basis (line 4k): 10,000 + 5,000 = 15,000; losses 7,000 allowed; line 18 8,000.
+    g = dict(gambling_trade_or_business=False)
+    r = schedule_k1.prepare([k1(box11k_gains=5000, box11k_losses=7000, **g)], 2025)
+    f = r["facts"]
+    assert (f["gambling_winnings"], f["gambling_losses"], r["rows"][0]["worksheet"]["line18"]) == (5000, 7000, 8000)
+    with pytest.raises(ValueError, match="gambling_trade_or_business must be given"):
+        schedule_k1.prepare([k1(box11k_gains=5000)], 2025)
+    with pytest.raises(ValueError, match="Schedule E"):
+        schedule_k1.prepare([k1(box11k_gains=5000, gambling_trade_or_business=True)], 2025)
+    # On the return: AGI 100,000 + 5,000; Schedule A 12,000 taxes + 5,000 losses (held to the winnings) = 17,000.
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000, "salt_real_estate_taxes": 12000},
+            "partnership_k1s": [k1(box11k_gains=5000, box11k_losses=7000, **g)]}
+    v = values(resolve(case, kb))
+    assert (v["agi"], v["deduction"]) == (105000, 17000)
+
+
+def test_form_6198_refuses_other_income_boxes():
+    # Box 11 code E income with amounts not at risk: Form 6198 would leave it out of the amount at risk.
+    a = k1(beginning_basis=30000, liabilities_begin=20000, liabilities_end=20000, box1=-25000, box11e=500,
+           all_at_risk=False, at_risk={"nonrecourse_begin": 20000, "nonrecourse_end": 20000})
+    with pytest.raises(ValueError, match=r"Form 6198 with amounts other than box 1 \(box11e\)"):
+        schedule_k1.prepare([a], 2025)

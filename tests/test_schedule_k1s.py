@@ -338,3 +338,18 @@ def test_box_10_codes_e_and_f_section_951a_and_subpart_f_inclusions(kb):
     case["facts"]["owns_cfc_or_pfic"] = False
     with pytest.raises(ValueError, match="owns_cfc_or_pfic is false"):
         resolve(case, kb)
+
+
+def test_box_10_code_k_gambling_losses_limited_by_stock_basis():
+    # Line 3i 2,000; stock basis 500 + 2,000 = 2,500 allows 2,500 of the 3,000 losses (line 40); 500 suspended.
+    r = schedule_k1s.prepare([k1(beginning_stock_basis=500, box10k_gains=2000, box10k_losses=3000,
+                                 gambling_trade_or_business=False)], 2025)
+    w, f = r["rows"][0]["form_7203"], r["totals"]["facts"]
+    assert (w["line3"]["3i"], w["line40"]["c"], f["gambling_winnings"], f["gambling_losses"]) == (2000, 2500, 2000, 2500)
+
+
+def test_form_6198_refuses_box_10_codes_e_and_f():
+    s = k1(beginning_stock_basis=30000, box1=-20000, box10e=1000, all_at_risk=False,
+           at_risk={"adjusted_basis_begin": 30000, "decreases": 18000})
+    with pytest.raises(ValueError, match=r"Form 6198 with amounts other than box 1 \(box10e\)"):
+        schedule_k1s.prepare([s], 2025)
