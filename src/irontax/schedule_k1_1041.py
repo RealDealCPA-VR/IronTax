@@ -25,6 +25,10 @@ the Instructions for Schedule K-1 (Form 1041) (2024-2026), the amounts are added
     box8     other rental income (a positive amount): Schedule E line 33 column (d), Form 8582 line 2a
              An estate or trust passes a loss to its beneficiaries only in its final year (box 11), so boxes 6-8 are
              income; their passive income also asks EIC Worksheet 1.
+    box9     directly apportioned deductions (depreciation, depletion and amortization, codes A-C), an object of the
+             trust's statement amounts by the box of the activity they belong to: {"box7": 1200}. Each is Schedule E
+             line 33 column (c) or (e) (Form 8582 for a passive activity) against that activity, so it is netted
+             with its box; more than the box's income would be a loss, which is refused by name
     box10    estate tax deduction on income in respect of a decedent: Schedule A line 16 (2026: line 17e), with the
              other itemized deductions
     box11a   excess deductions on termination, section 67(e) expenses (a positive amount): Schedule 1 line 24k, an
@@ -50,8 +54,7 @@ the Instructions for Schedule K-1 (Form 1041) (2024-2026), the amounts are added
     box14h   net investment income tax adjustment, when positive: Form 8960 line 7, which also increases MAGI on
              line 13 (a negative amount, with its MAGI adjustment from the trust's statement, is refused by name)
 
-The amounts are positive (box 12 code A is signed). Every other box is refused by name: 9 (directly apportioned
-deductions), 11 code B (excess deductions on termination), 12 other than code A, 13 other than codes A and B, and 14 other than codes H and I.
+The amounts are positive (box 12 code A is signed). Every other box is refused by name: 11 code B (excess deductions on termination), 12 other than code A, 13 other than codes A and B, and 14 other than codes H and I.
 """
 
 from __future__ import annotations
@@ -68,7 +71,7 @@ BOXES = {"box5": "estate_trust_income", "box1": "taxable_interest", "box2a": "or
 # Boxes whose amount is a loss on its line.
 LOSSES = ("box11c", "box11d")
 REFUSED = {
-    "box9": "box 9 (directly apportioned deductions)",
+    "box9": "box 9 by code (give box9 as an object of the deductions by the box of their activity, box5-box8)",
     "box11": "box 11 code B (excess deductions on termination: the non-miscellaneous itemized deductions the trust's statement places on Schedule A lines)", "box12": "box 12 other than code A (alternative minimum tax items: codes B-F refigure Form 6251 Part III)",
     "box13": "box 13 (credits other than codes A and B, estimated taxes and backup withholding)", "box14": "box 14 other than codes H and I (other information)",
 }
@@ -119,7 +122,7 @@ def prepare(k1s: list, year: int) -> dict:
             raise ValueError(f"estate_trust_k1s entry {n} needs estate_or_trust, the name of the estate or trust")
         what = f"Schedule K-1 (Form 1041) {n} ({name})"
         for key in k1:
-            if key in ("estate_or_trust", "box14i") or key in FLAGS or key in BOXES or key in ACTIVITY:
+            if key in ("estate_or_trust", "box9", "box14i") or key in FLAGS or key in BOXES or key in ACTIVITY:
                 continue
             # box11a, box13a, box14 ... : the longest refused box the key starts with
             base = next((b for b in sorted(REFUSED, key=len, reverse=True) if key.startswith(b)), None)
@@ -153,6 +156,26 @@ def prepare(k1s: list, year: int) -> dict:
             if value < 0:
                 raise ValueError(f"{what}: {box} can't be negative: an estate or trust passes a loss to its beneficiaries "
                                  "only in its final year (box 11)")
+        box9 = k1.get("box9")
+        if box9 is not None:
+            if not isinstance(box9, dict):
+                raise ValueError(f"{what}: box9 must be an object of the directly apportioned deductions by the box of "
+                                 "their activity (box5, box6, box7 or box8)")
+            for box, amount in box9.items():
+                if box not in ("box5",) + ACTIVITY:
+                    raise ValueError(f"{what}: box9 {box!r}: directly apportioned deductions belong to an activity in "
+                                     "box5, box6, box7 or box8")
+                d = _d(amount, f"{what} box9 {box}")
+                if d < 0:
+                    raise ValueError(f"{what}: box9 {box} can't be negative")
+                income = a["box5"] if box == "box5" else act[box]
+                if d > income:
+                    raise ValueError(f"{what}: the box 9 deductions for {box} are more than its income: the activity's "
+                                     f"loss (on Form 8582 when passive) is not supported ({TODO})")
+                if box == "box5":
+                    a["box5"] -= d
+                else:
+                    act[box] -= d
         if act["box6"]:
             if not _flag(k1, "material_participation", what):
                 facts["f8582_line2a"] += act["box6"]

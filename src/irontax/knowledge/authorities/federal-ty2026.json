@@ -2903,7 +2903,8 @@
       "The amounts reported reflect your apportioned pro rata share of the trust’s or estate’s W-2 wages allocable to the QBI of each qualified trade or business, or aggregation.",
       "The amounts reported reflect your apportioned pro rata share of the trust’s or estate’s unadjusted basis immediately after acquisition (UBIA) of qualified property of each qualified trade or business, or aggregation.",
       "The amount reported reflects your apportioned pro rata share of the trust’s or estate’s net section 199A dividends.",
-      "you may deduct the excess deductions shown in box 11, code A, as an adjustment to income. Report this amount on Schedule 1 (Form 1040), Part II, line 24k."
+      "you may deduct the excess deductions shown in box 11, code A, as an adjustment to income. Report this amount on Schedule 1 (Form 1040), Part II, line 24k.",
+      "The fiduciary must attach a statement showing depreciation, depletion, and amortization directly apportioned to you, if any, for each activity reported in boxes 5 through 8."
     ],
     "verification": "verified",
     "notes": "The sentence continues on the next page after the page footer (\"trust.\"); the excerpt stops at the page break."
@@ -6649,7 +6650,8 @@
     "excerpts": [
       "5. Other portfolio and nonbusiness Schedule E, line 33, column (f)",
       "6. Ordinary business income Schedule E, line 33, column (d) or (f)",
-      "7. Net rental real estate income Schedule E, line 33, column (d) or (f) 8. Other rental income"
+      "7. Net rental real estate income Schedule E, line 33, column (d) or (f) 8. Other rental income",
+      "9. Directly apportioned deductions Form 8582; or Schedule E, line"
     ],
     "verification": "verified"
   }

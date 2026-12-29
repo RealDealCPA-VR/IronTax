@@ -30,7 +30,6 @@ def test_boxes_are_added_to_their_lines():
 
 
 @pytest.mark.parametrize("k1, message", [
-    ({"box9a": 100}, "box 9 \\(directly apportioned deductions\\)"),
     ({"box12b": 100}, "box 12 other than code A"),
     ({"box11b": 100}, "box 11 code B \\(excess deductions on termination"),
     ({"box13c": 100}, "box 13 \\(credits other than codes A and B"),
@@ -265,3 +264,20 @@ def test_excess_deductions_on_termination_are_an_adjustment(kb):
     assert (v["agi"], v["taxable_income"]) == (54000, 38250)   # with 1,000 of other stated adjustments
     with pytest.raises(ValueError, match="box11a can't be negative"):
         schedule_k1_1041.prepare([_k1(box11a=-5)], 2025)
+
+
+def test_directly_apportioned_deductions_are_netted_with_their_activity(kb):
+    # Single, 2025: wages 60,000; box 5 3,000 less 500 of box 9 amortization (Schedule E line 33 column (f) 2,500);
+    # box 7 5,000 less 1,200 of box 9 depreciation (passive, Form 8582 line 2a 3,800). AGI 66,300.
+    k1 = _k1(box5=3000, box7=5000, box9={"box5": 500, "box7": 1200}, active_participation=False,
+             real_estate_professional=False)
+    v = values(resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+                        "estate_trust_k1s": [k1]}, kb))
+    assert v["agi"] == 66300
+    for bad, message in (({"box6": 100}, "box 9 deductions for box6 are more than its income"),
+                         ({"box1": 1}, "box9 'box1': directly apportioned deductions belong to an activity"),
+                         ({"box5": -1}, "box9 box5 can't be negative")):
+        with pytest.raises(ValueError, match=message):
+            schedule_k1_1041.prepare([_k1(box5=10, box9=bad)], 2025)
+    with pytest.raises(ValueError, match="box 9 by code"):
+        schedule_k1_1041.prepare([_k1(box9a=10)], 2025)
