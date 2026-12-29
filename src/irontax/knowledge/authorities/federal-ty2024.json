@@ -6576,7 +6576,10 @@
     "excerpts": [
       "The ATNOLD is the sum of the alternative tax net operating loss (ATNOL) carrybacks and carryforwards to the tax year subject to the limitation explained later.",
       "To figure the ATNOLD limitation, you must first figure your AMTI without regard to the ATNOLD. To do this, first figure a tentative amount for line 2d by treating line 2f as if it were zero. Next, figure a tentative total of lines 1 through 3 using the tentative line 2d amount and treating line 2f as if it were zero. This is your AMTI figured without regard to the ATNOLD. Your ATNOLD is limited to 90% of the result.",
-      "However, the 90% limit doesn’t apply to an ATNOL that is attributable to qualified disaster losses before December 19, 2004"
+      "However, the 90% limit doesn’t apply to an ATNOL that is attributable to qualified disaster losses before December 19, 2004",
+      "Your ATNOL for a loss year is the excess of the deductions allowed for figuring AMTI (excluding the ATNOLD) over the income included in AMTI.",
+      "the section 172(d) modifications must be separately figured for the ATNOL",
+      "the limitation of nonbusiness deductions to the amount of nonbusiness income must be separately figured for the ATNOL, using only nonbusiness income and deductions that are included in AMTI."
     ],
     "verification": "verified"
   },

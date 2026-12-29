@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_6251",
-    "version": "1.12.0",
+    "version": "1.13.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Alternative minimum tax (Form 6251; Schedule 2 line 2)",
@@ -38,6 +38,14 @@
       "amt_atnol_carryover": {
         "type": "money",
         "description": "Form 6251 line 2f: the alternative tax net operating loss (ATNOL) carryovers and carrybacks to the year, before the 90% limit (each loss year's ATNOL is figured with the AMT adjustments and preferences); asked only when there is an NOL deduction and the AMT could apply, and not when amt_atnold is stated"
+      },
+      "amt_f172_nonbusiness_deductions": {
+        "type": "money",
+        "description": "In a year with a net operating loss, for the year's ATNOL: the nonbusiness deductions allowed in figuring AMTI, as a positive number (Form 172 line 6 figured for the AMT: the standard deduction and the taxes Form 6251 line 2a adds back are not allowed)"
+      },
+      "amt_f172_nonbusiness_income": {
+        "type": "money",
+        "description": "In a year with a net operating loss, for the year's ATNOL: the nonbusiness income other than capital gains included in AMTI (Form 172 line 7 figured for the AMT, with any tax-exempt private activity bond interest on line 2g)"
       },
       "amt_atnol_special_losses": {
         "type": "bool",
@@ -390,9 +398,87 @@
         ]
       },
       {
+        "name": "amt_atnol_line1",
+        "expr": "amt_rest_before_atnold + amt_atnold_line2a",
+        "line": "The year's ATNOL, line 1: AMTI figured without the ATNOLD (lines 1-3 with line 2f as zero, line 2e adding back the NOL deduction)",
+        "authority": [
+          "i6251-2024-atnold",
+          "i6251-2025-atnold",
+          "i6251-2026-atnold",
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "amt_f172_line8",
+        "expr": "f172_line5 + amt_f172_nonbusiness_income",
+        "line": "The year's ATNOL, Form 172 line 8 figured for the AMT",
+        "authority": [
+          "i6251-2024-atnold",
+          "i6251-2025-atnold",
+          "i6251-2026-atnold",
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "amt_f172_line9",
+        "expr": "max(0, amt_f172_nonbusiness_deductions - amt_f172_line8)",
+        "line": "The year's ATNOL, Form 172 line 9 figured for the AMT: the nonbusiness deductions included in AMTI over the nonbusiness income included in AMTI",
+        "authority": [
+          "i6251-2024-atnold",
+          "i6251-2025-atnold",
+          "i6251-2026-atnold",
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "amt_f172_line10",
+        "expr": "min(max(0, amt_f172_line8 - amt_f172_nonbusiness_deductions), f172_line5)",
+        "line": "The year's ATNOL, Form 172 line 10 figured for the AMT",
+        "authority": [
+          "i6251-2024-atnold",
+          "i6251-2025-atnold",
+          "i6251-2026-atnold",
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "amt_f172_line22",
+        "expr": "max(0, f172_line4 + max(0, f172_business_capital_losses - (amt_f172_line10 + f172_business_capital_gains)) - f172_line20)",
+        "line": "The year's ATNOL, Form 172 lines 14, 15 and 22 figured for the AMT (the capital gains and losses as on Form 172)",
+        "authority": [
+          "i6251-2024-atnold",
+          "i6251-2025-atnold",
+          "i6251-2026-atnold",
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
+        "name": "amt_atnol_generated",
+        "expr": "0 if f172_line1 >= 0 and amt_tax_refund <= 0 and amt_iso_adjustment >= 0 and amt_other_adjustments >= 0 else (0 if amt_atnol_line1 >= 0 else (unsupported('an ATNOL in a year with no regular net operating loss (Form 172 line 1 is not below zero) is not figured (TODO 13.20)') if f172_line1 >= 0 else (unsupported('an ATNOL in a year with a section 1202 exclusion is not figured: the exclusion added back for the AMT is the part not already a Form 6251 line 2h preference (TODO 13.20)') if f172_section_1202_exclusion > 0 else max(0, -(amt_atnol_line1 + amt_f172_line9 + f172_line21 + amt_f172_line22)))))",
+        "line": "The year's ATNOL: the deductions allowed for AMTI (without the ATNOLD) over the income included in AMTI, with the section 172(d) modifications figured separately for the AMT (Form 172 lines 9, 21 and 22, line 24 without the NOL deduction, which line 2e adds back)",
+        "authority": [
+          "i6251-2024-atnold",
+          "i6251-2025-atnold",
+          "i6251-2026-atnold",
+          "f172-2024",
+          "f172-2025",
+          "f172-2026"
+        ]
+      },
+      {
         "name": "amt_atnol_carryover_next_year",
-        "expr": "0 if not supplied(amt_atnol_carryover) else amt_atnol_carryover - (amt_atnold if supplied(amt_atnold) else amt_atnold_figured)",
-        "line": "ATNOL carried to next year: the stated carryovers less the ATNOLD, which the ATNOL absorbs whether or not the AMT applies (0 when no ATNOL carryover is stated)",
+        "expr": "(0 if not supplied(amt_atnol_carryover) else amt_atnol_carryover - (amt_atnold if supplied(amt_atnold) else amt_atnold_figured)) + amt_atnol_generated",
+        "line": "ATNOL carried to next year: the stated carryovers less the ATNOLD, which the ATNOL absorbs whether or not the AMT applies, plus the year's ATNOL",
         "authority": [
           "i6251-2024-atnold",
           "i6251-2025-atnold",

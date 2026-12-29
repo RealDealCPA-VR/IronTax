@@ -16,7 +16,8 @@ def kb():
 
 
 F172 = {"f172_nonbusiness_capital_losses": 0, "f172_nonbusiness_capital_gains": 0, "f172_nonbusiness_deductions": 15750,
-        "f172_nonbusiness_income": 2000, "f172_business_capital_losses": 0, "f172_business_capital_gains": 0}
+        "f172_nonbusiness_income": 2000, "f172_business_capital_losses": 0, "f172_business_capital_gains": 0,
+        "amt_f172_nonbusiness_deductions": 0, "amt_f172_nonbusiness_income": 2000}
 
 
 def loss_year(**extra):
@@ -41,7 +42,8 @@ def test_a_loss_year_asks_for_the_business_and_nonbusiness_amounts(kb):
     for k in F172:
         case["facts"].pop(k)
     wp = resolve(case, kb)
-    assert set(wp.calculation["missing_facts"]) == set(F172)
+    # The AMT amounts are asked only for the ATNOL carried to next year (irontax carryforward).
+    assert set(wp.calculation["missing_facts"]) == {k for k in F172 if not k.startswith("amt_")}
 
 
 def test_no_loss_asks_for_nothing(kb):
@@ -155,7 +157,10 @@ def test_roll_forward_an_individual(kb):
     # Taxable income is below zero, so the Capital Loss Carryover Worksheet carries the whole loss.
     assert ny["tax_year"] == 2026
     assert ny["facts"] == {"schedule_d_line6": D("9000.00"), "schedule_d_line14": D("1000.00"),
-                           "qbi_loss_carryforward": D("80000.00"), "nol_carryover": D("70000.00")}
+                           "qbi_loss_carryforward": D("80000.00"), "nol_carryover": D("70000.00"),
+                           # The year's ATNOL: AMTI without the ATNOLD -71,000 (-86,750 + 15,750), with Form 172 line 22
+                           # (3,000) added back and no nonbusiness deductions for the AMT: 68,000.
+                           "amt_atnol_carryover": D("68000.00")}
     assert ny["partnership_k1s"] == [{"partnership": "Alpha LP", "beginning_basis": 0,
                                       "prior_suspended": {"ordinary": 20000}, "prior_passive": {"ordinary": 10000}}]
     assert r["not_figured"] == [] and any("TODO 13.21" in x for x in r["review"])
@@ -285,3 +290,15 @@ def test_a_pre2018_expiring_part_over_the_carryover_is_refused(kb):
     wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 30000, "nol_carryover_pre2018": 1000,
                                               "nol_carryover_pre2018_expiring": 2000}}, kb)
     assert "nol_pre2018_carryover_next_year" not in wp.calculation["values"]
+
+
+def test_the_years_atnol_is_carried_to_next_year(kb):
+    # AMTI without the ATNOLD: -83,750 + 15,750 (line 2a, the standard deduction) = -68,000. Form 172 line 9 for the
+    # AMT: no nonbusiness deductions are allowed, so the 2,000 of interest is kept: the ATNOL is 68,000 (the NOL 70,000).
+    ny = carryforward.roll_forward(loss_year(), kb)["next_year"]["facts"]
+    assert (ny["nol_carryover"], ny["amt_atnol_carryover"]) == (70000, 68000)
+
+
+def test_a_section_1202_exclusion_in_a_loss_year_refuses_the_atnol(kb):
+    r = carryforward.roll_forward(loss_year(f172_section_1202_exclusion=1000), kb)
+    assert "section 1202 exclusion is not figured" in json.dumps(r, default=str)

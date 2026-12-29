@@ -16,7 +16,8 @@ def kb():
 
 
 F172 = {"f172_nonbusiness_capital_losses": 0, "f172_nonbusiness_capital_gains": 0, "f172_nonbusiness_deductions": 14600,
-        "f172_nonbusiness_income": 2000, "f172_business_capital_losses": 0, "f172_business_capital_gains": 0}
+        "f172_nonbusiness_income": 2000, "f172_business_capital_losses": 0, "f172_business_capital_gains": 0,
+        "amt_f172_nonbusiness_deductions": 0, "amt_f172_nonbusiness_income": 2000}
 K1 = {"partnership": "Alpha LP", "material_participation": True, "trading_business": False, "all_at_risk": True}
 
 

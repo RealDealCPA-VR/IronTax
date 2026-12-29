@@ -879,8 +879,14 @@ Global acceptance rules (apply to every task):
   carrybacks, a loss year's ATNOL, the ATNOL carried to the next year, and estate and trust NOLs.
   Part 4 done 2026-12-28: the ATNOL carried to the next year (amt_atnol_carryover_next_year, rolled forward by
   `irontax carryforward` and multiyear runs): the stated carryovers less the ATNOLD, absorbed whether or not the AMT
-  applies; a stated ATNOL carryover is now deducted on line 2f in a year with no regular NOL deduction too. Still
-  open: carrybacks, a loss year's ATNOL, and estate and trust NOLs.
+  applies; a stated ATNOL carryover is now deducted on line 2f in a year with no regular NOL deduction too.
+  Part 5 done 2026-12-29: a loss year's ATNOL (Instructions for Form 6251, line 2f: "the excess of the deductions
+  allowed for figuring AMTI (excluding the ATNOLD) over the income included in AMTI", with the section 172(d)
+  modifications figured separately): AMTI without the ATNOLD plus Form 172 lines 9, 21 and 22 refigured for the AMT,
+  from the new inputs amt_f172_nonbusiness_deductions and amt_f172_nonbusiness_income (asked only for the carryover);
+  added to amt_atnol_carryover_next_year, which `irontax carryforward` rolls forward. A loss year with a section 1202
+  exclusion, and an AMT loss in a year with no regular NOL, are refused by name. Still open: carrybacks and estate and
+  trust NOLs.
 - [x] 13.21 Credits that carry forward, with their carryforwards: general business credit (Form 3800), residential
   clean energy credit (Form 5695), prior-year minimum tax credit (Form 8801), adoption credit (Form 8839), mortgage
   interest credit (Form 8396) and the foreign tax credit carryover (Form 1116, with 13.13)
@@ -1820,6 +1826,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (a loss year's ATNOL, 13.20 part 5):** the year's ATNOL carried to next year.
+  Gate: 1,918 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 190 rules, 1,016 authorities, 586 snapshots.
 - **2026-12-29 (estate and trust K-1 credits, 13.18 part 18):** box 13 codes C, D, E, H, L, S and T on Form 3800.
   Gate: 1,916 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 190 rules, 1,016 authorities, 586 snapshots.
 - **2026-12-29 (estate and trust K-1 itemized deductions on termination, 13.18 part 17):** box 11 code B on Schedule A.

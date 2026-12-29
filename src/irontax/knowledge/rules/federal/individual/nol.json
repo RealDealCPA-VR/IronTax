@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_172",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Net operating loss for the year (Form 172, Part I)",
@@ -244,6 +244,10 @@
     ],
     "outputs": [
       "f172_line1",
+      "f172_line4",
+      "f172_line5",
+      "f172_line20",
+      "f172_line21",
       "nol_generated"
     ]
   },

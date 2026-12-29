@@ -106,7 +106,7 @@ Anything not listed here is **not supported**: IronTax abstains or flags it.
 | `fed.ind.form_5329` | Additional taxes on IRAs and other tax-favored accounts (Form 5329 Parts I-XI) | 2024–2026 | validated | 14 / 0 |
 | `fed.ind.form_5695` | Residential clean energy credit before the tax limit (Form 5695 Part I lines 6a-13, fuel cell property included; 2026: line 1) | 2024–2026 | validated | 10 / 0 |
 | `fed.ind.form_5695_limit` | Residential clean energy credit limited by tax, and its carryforward (Form 5695 lines 14-16; 2026: lines 2-4) | 2024–2026 | validated | 12 / 0 |
-| `fed.ind.form_6251` | Alternative minimum tax (Form 6251; Schedule 2 line 2) | 2024–2026 | validated | 28 / 0 |
+| `fed.ind.form_6251` | Alternative minimum tax (Form 6251; Schedule 2 line 2) | 2024–2026 | validated | 31 / 0 |
 | `fed.ind.form_6781` | Section 1256 contracts marked to market (Form 6781 Part I) for Schedule D lines 4 and 11 | 2024–2026 | validated | 3 / 0 |
 | `fed.ind.form_8396` | Mortgage interest credit limited by tax, and its carryforward (Form 8396 lines 8-17) | 2024–2026 | validated | 6 / 0 |
 | `fed.ind.form_8396_part1` | Mortgage interest credit before the tax limit (Form 8396 lines 1-7) | 2024–2026 | validated | 3 / 0 |
