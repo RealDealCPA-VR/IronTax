@@ -94,6 +94,101 @@
       }
     },
     {
+      "id": "partnership-property-distribution-to-a-partner-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "return": "1065",
+      "entity_name": "ABC LLC",
+      "facts": {
+        "pship_gross_receipts": 500000,
+        "pship_cost_of_goods_sold": 200000,
+        "pship_deductions": 100000,
+        "pship_k_interest": 3000,
+        "pship_k_long_term": 10000
+      },
+      "owners": [
+        {
+          "name": "Ann",
+          "share": 60,
+          "general_partner": true,
+          "guaranteed_payments_services": 40000,
+          "distributions": 50000,
+          "k1": {
+            "beginning_basis": 100000,
+            "material_participation": true,
+            "trading_business": false,
+            "all_at_risk": true,
+            "liquidating_distribution": false
+          },
+          "case": {
+            "facts": {
+              "filing_status": "single",
+              "federal_withholding": 20000
+            }
+          },
+          "property_distributions": 15000
+        },
+        {
+          "name": "Bob",
+          "share": 40,
+          "general_partner": false,
+          "distributions": 20000,
+          "k1": {
+            "beginning_basis": 60000,
+            "material_participation": false,
+            "trading_business": false,
+            "all_at_risk": true
+          },
+          "case": {
+            "facts": {
+              "filing_status": "single",
+              "wages": 80000
+            }
+          }
+        }
+      ],
+      "expect": {
+        "values": {
+          "pship_line8": 300000,
+          "pship_line22": 140000,
+          "pship_line23": 160000,
+          "pship_se_base": 160000,
+          "pship_net_income": 213000
+        },
+        "owners": {
+          "Ann": {
+            "k1": {
+              "box1": 96000,
+              "box4a": 40000,
+              "box5": 1800,
+              "box9a": 6000,
+              "box14a": 136000,
+              "box19a": 50000,
+              "box19c": 15000
+            },
+            "values": {
+              "total_income": 143800
+            }
+          },
+          "Bob": {
+            "k1": {
+              "box1": 64000,
+              "box5": 1200,
+              "box9a": 4000,
+              "box19a": 20000
+            },
+            "values": {
+              "total_income": 149200
+            }
+          }
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Same partnership as partnership-general-and-limited-partner-flowthrough-2025, plus a nonliquidating distribution to Ann of property whose adjusted basis to the partnership is 15,000 (Form 1065 Schedule K line 19b, her own). Partner's Instructions, box 19 code C: the partnership's adjusted basis in the property, which reduces her basis on worksheet line 8c and is her basis in the property, because it is less than her outside basis after the 50,000 cash (100,000 beginning basis plus 103,800 of income items less 50,000 leaves 153,800). No gain is recognized on a distribution of property other than money (section 731(a)), so both partners' Schedule K-1 amounts and total income are unchanged: Ann 143,800, Bob 149,200."
+      }
+    },
+    {
       "id": "s-corporation-pro-rata-flowthrough-2026",
       "category": "routine",
       "tax_year": 2026,

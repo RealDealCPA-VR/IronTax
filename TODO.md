@@ -1201,6 +1201,10 @@ Global acceptance rules (apply to every task):
   into each owner's box 17 or box 15 codes A-C, which go on Form 6251 (13.16 part 35). Guards
   fed.pship.guard.other_items 1.16.0 and fed.scorp.guard.other_items 1.13.0 updated (lines 17d-17f and 15d-15f stay
   guarded).
+  Part 23 done 2026-12-28: a partner's distributions of other property (Form 1065 Schedule K line 19b, each
+  partner's own, at the partnership's adjusted basis): the owner's property_distributions is box 19 code C, which
+  reduces basis on worksheet line 8c (13.16 part 37); an S corporation owner is refused (its distributions are
+  scorp_k_distributions).
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -1741,6 +1745,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (partner property distributions, 13.19 part 23):** Schedule K line 19b to each partner's box 19 code C.
+  Gate: 1,873 tests pass; bench 524/524 (99 source-proven, 425 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (partnership box 19 code D, 13.16 part 38):** deemed distributions checked against worksheet line 9c.
   Gate: 1,872 tests pass; bench 523/523 (99 source-proven, 424 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (partnership box 19 code C, 13.16 part 37):** property distributions on worksheet line 8c.

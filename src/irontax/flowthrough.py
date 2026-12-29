@@ -3,7 +3,8 @@
 A Form 1065 or Form 1120-S case lists its owners. The entity's page 1 and Schedule K come from rules fed.pship.income or
 fed.scorp.income; each Schedule K line is split by the owner's share (Form 1065 instructions, How Income Is Shared
 Among Partners; Form 1120-S instructions, item G), the partnership's guaranteed payments go to the partner they were
-paid to, and box 14 code A follows the Worksheet for Figuring Net Earnings (Loss) From Self-Employment. Each owner's
+paid to, as do its distributions of money (distributions, box 19 code A) and of other property at its adjusted basis
+(property_distributions, box 19 code C), and box 14 code A follows the Worksheet for Figuring Net Earnings (Loss) From Self-Employment. Each owner's
 Schedule K-1 then joins that owner's Form 1040 case (partnership_k1s or s_corporation_k1s), which is resolved as usual.
 
 An S corporation shareholder whose stock changed during the year gives "holdings" instead of "share": periods of the
@@ -49,7 +50,7 @@ OWNER_TYPES = ("individual", "estate", "trust", "corporation", "exempt_organizat
 ALLOCABLE = ("box1", "box2", "box3", "box5", "box6a", "box7", "box8", "box9a", "box10", "box18a", "box18b", "box18c")
 FOLLOWS = {"box6b": "box6a", "box9b": "box9a", "box9c": "box9a", "se_base": "box1"}
 OWNER_KEYS = {"name", "share", "holdings", "owner_type", "allocations", "general_partner", "guaranteed_payments_services", "guaranteed_payments_capital",
-              "distributions", "k1", "case"}
+              "distributions", "property_distributions", "k1", "case"}
 # Schedule K-1 box -> the entity's Schedule K amount it shares in.
 PARTNERSHIP_BOXES = {"box1": "pship_line23", "box2": "pship_k_rental_real_estate", "box3": "pship_k_other_rental",
                      "box5": "pship_k_interest", "box6a": "pship_k_ordinary_dividends",
@@ -211,7 +212,8 @@ def _owners(case: dict) -> list[dict]:
             if not 0 < share <= 100:
                 raise ValueError(f"owner {o['name']}: share must be a percentage above 0 and at most 100")
         if case["return"] == "1120S" and {"general_partner", "guaranteed_payments_services",
-                                          "guaranteed_payments_capital", "distributions"} & set(o):
+                                          "guaranteed_payments_capital", "distributions",
+                                          "property_distributions"} & set(o):
             raise ValueError(f"owner {o['name']}: general partners, guaranteed payments and per-owner distributions "
                              "are for partnerships; an S corporation's distributions are scorp_k_distributions, "
                              "shared pro rata")
@@ -285,7 +287,10 @@ def simulate(case: dict, kb: KnowledgeBase | None = None) -> dict:
         if rt == "1065":
             services = _d(o.get("guaranteed_payments_services", 0), "guaranteed payments")
             capital = _d(o.get("guaranteed_payments_capital", 0), "guaranteed payments")
-            k1.update(box4a=services, box4b=capital, box19a=_d(o.get("distributions", 0), "distributions"))
+            # Schedule K line 19a (money) and 19b (other property, at the partnership's adjusted basis) are each
+            # partner's own; they go to box 19 codes A and C.
+            k1.update(box4a=services, box4b=capital, box19a=_d(o.get("distributions", 0), "distributions"),
+                      box19c=_d(o.get("property_distributions", 0), "property_distributions"))
             # Worksheet lines 3c and 4c: a general partner's share of line 3a and guaranteed payments; a limited
             # partner's guaranteed payments for services only.
             # Not for a partner that is an estate, a trust, a corporation, an exempt organization or an IRA.

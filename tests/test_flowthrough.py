@@ -673,3 +673,15 @@ def test_schedule_k_amt_items_reach_each_owner(kb):
     case["owners"][1]["k1"]["material_participation"] = True
     carol, dan = flowthrough.simulate(case, kb)["owners"]
     assert (carol["k1"]["box15a"], dan["k1"]["box15a"]) == (D("-3000.00"), D("-1000.00"))
+
+
+def test_a_partners_property_distribution_is_box_19_code_c(kb):
+    case = partnership()
+    case["owners"][0]["property_distributions"] = 15000
+    case["owners"][0]["k1"]["liquidating_distribution"] = False
+    ann, bob = flowthrough.simulate(case, kb)["owners"]
+    assert (ann["k1"]["box19a"], ann["k1"]["box19c"], "box19c" in bob["k1"]) == (D("50000"), D("15000"), False)
+    s = s_corporation()
+    s["owners"][0]["property_distributions"] = 1000
+    with pytest.raises(ValueError, match="per-owner distributions"):
+        flowthrough.simulate(s, kb)
