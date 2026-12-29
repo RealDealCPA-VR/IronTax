@@ -1638,7 +1638,8 @@
       "more than $900,350, see instructions.",
       "8 Alternative minimum tax foreign tax credit (see instructions)",
       "9 Tentative minimum tax. Subtract line 8 from line 7",
-      "11 AMT. Subtract line 10 from line 9. If zero or less, enter -0-."
+      "11 AMT. Subtract line 10 from line 9. If zero or less, enter -0-.",
+      "Estates and trusts (amount from Schedule K-1 (Form 1041), box 12, code A)"
     ],
     "verification": "verified"
   },
@@ -2905,7 +2906,8 @@
       "A short-term capital loss carryover, reported as code C, is reported on Schedule D (Form 1040), line 5. A long-term capital loss carryover, reported as code D, is reported, as appropriate, on Schedule D (Form 1040), line 12; line 5 of the 28% Rate Gain Worksheet—Line 18 in the Schedule D (Form 1040) instructions; and line 16 of the Unrecaptured Section 1250 Gain Worksheet—Line 19 in the Schedule D (Form 1040) instructions.",
       "The deduction for regular tax purposes, reported as code E, is reported on Schedule 1 (Form 1040), line 8a. A deduction for an Alternative Tax NOL (ATNOL) carryover for alternative minimum tax (AMT) purposes, reported as code F, is reported on Form 6251, line 2f.",
       "Code A. Credit for estimated taxes. The beneficiary treats this amount as a payment of estimated tax. To figure any underpayment and penalty on Form 2210, Underpayment of Estimated Tax by Individuals, Estates, and Trusts, treat the amount entered in box 13, code A, as an estimated tax payment made on January 15, 2026.",
-      "Code H. Net investment income tax. This amount is the beneficiary's adjustment for section 1411 net investment income or deductions. Enter this amount on line 7 of Form 8960, as applicable."
+      "Code H. Net investment income tax. This amount is the beneficiary's adjustment for section 1411 net investment income or deductions. Enter this amount on line 7 of Form 8960, as applicable.",
+      "Code A, Adjustment for minimum tax purposes, is the total amount reported on Form 6251, line 2j. Codes B through F represent the portion, if any, of the amount included in code A."
     ],
     "verification": "verified"
   },

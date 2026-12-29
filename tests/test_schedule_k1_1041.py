@@ -32,6 +32,7 @@ def test_boxes_are_added_to_their_lines():
 @pytest.mark.parametrize("k1, message", [
     ({"box5": 100}, "box 5 \\(other portfolio and nonbusiness income"),
     ({"box6": 100}, "box 6 \\(ordinary business income\\)"),
+    ({"box12b": 100}, "box 12 other than code A"),
     ({"box11a": 100}, "box 11 codes A and B"),
     ({"box13c": 100}, "box 13 \\(credits other than codes A and B"),
     ({"box14a": 100}, "box 14 other than code H"),
@@ -151,3 +152,13 @@ def test_niit_adjustment_goes_to_form_8960_line_7_and_magi(kb):
     assert niit(250000, 1000, 2000) == 114
     with pytest.raises(ValueError, match="negative net investment income tax adjustment"):
         schedule_k1_1041.prepare([{"estate_or_trust": "T", "box14h": -10}], 2025)
+
+
+def test_amt_adjustment_goes_to_form_6251_line_2j(kb):
+    assert schedule_k1_1041.prepare([{"estate_or_trust": "T", "box12a": -500}], 2025)["facts"]["amt_other_adjustments"] == -500
+    # Single, 2025: wages 200,000, box 12 code A 100,000. Taxable income 184,250: regular tax 1,192.50 + 4,386 +
+    # 12,072.50 + 24% of 80,900 (19,416) = 37,067. AMTI 184,250 + 15,750 (line 2a) + 100,000 (line 2j) = 300,000; less
+    # the 88,100 exemption = 211,900 x 26% = 55,094 tentative minimum tax; AMT 18,027.
+    v = values(resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 200000},
+                        "estate_trust_k1s": [{"estate_or_trust": "T", "box12a": 100000}]}, kb))
+    assert (v["regular_tax"], v["amt"], v["total_tax"]) == (37067, 18027, 55094)

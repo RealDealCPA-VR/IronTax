@@ -20,6 +20,9 @@ the Instructions for Schedule K-1 (Form 1041) (2024-2026), the amounts are added
              (asked: nol_from_years_after_2017; false, a loss from before 2018 with its own 20-year period, is
              refused by name)
     box11f   ATNOL carryover on termination (a positive amount): Form 6251 line 2f, with the ATNOL carryovers
+    box12a   adjustment for minimum tax purposes (signed): Form 6251 line 2j, with the other AMT adjustments; codes B-F
+             (the parts of code A that are capital gain items) refigure Form 6251 Part III and are refused by name, as
+             are codes G-J
     box13a   credit for estimated taxes: a payment of estimated tax (Form 1040 line 26) made on January 15 of the next
              year, the fourth Form 2210 due date, so it joins estimated_payments and est_payment_q4
     box13b   backup withholding: Form 1040 line 25c, with the federal income tax withheld
@@ -28,7 +31,7 @@ the Instructions for Schedule K-1 (Form 1041) (2024-2026), the amounts are added
 
 The amounts are positive. Every other box is refused by name: 5 (other portfolio and nonbusiness income, including
 income in respect of a decedent), 6-8 (business and rental income, which the passive activity rules may limit), 9,
-11 codes A and B (excess deductions on termination), 12 (AMT items), 13 other than codes A and B, and 14 other than code H.
+11 codes A and B (excess deductions on termination), 12 other than code A, 13 other than codes A and B, and 14 other than code H.
 """
 
 from __future__ import annotations
@@ -39,7 +42,7 @@ TODO = "TODO 13.18"
 # Box -> the fact its amount is added to.
 BOXES = {"box1": "taxable_interest", "box2a": "ordinary_dividends", "box2b": "qualified_dividends",
          "box3": "schedule_d_line5", "box4a": "schedule_d_line12", "box4b": "collectibles_gain_reported",
-         "box4c": "unrecaptured_1250_reported", "box10": "other_itemized_deductions", "box13a": "estimated_payments", "box13b": "federal_withholding", "box14h": "f8960_k1_1041_adjustment",
+         "box4c": "unrecaptured_1250_reported", "box10": "other_itemized_deductions", "box12a": "amt_other_adjustments", "box13a": "estimated_payments", "box13b": "federal_withholding", "box14h": "f8960_k1_1041_adjustment",
          "box11c": "schedule_d_line5", "box11d": "schedule_d_line12", "box11e": "nol_carryover",
          "box11f": "amt_atnol_carryover"}
 # Boxes whose amount is a loss on its line.
@@ -48,7 +51,7 @@ REFUSED = {
     "box5": "box 5 (other portfolio and nonbusiness income, including income in respect of a decedent)",
     "box6": "box 6 (ordinary business income)", "box7": "box 7 (net rental real estate income)",
     "box8": "box 8 (other rental income)", "box9": "box 9 (directly apportioned deductions)",
-    "box11": "box 11 codes A and B (excess deductions on termination)", "box12": "box 12 (alternative minimum tax items)",
+    "box11": "box 11 codes A and B (excess deductions on termination)", "box12": "box 12 other than code A (alternative minimum tax items: codes B-F refigure Form 6251 Part III)",
     "box13": "box 13 (credits other than codes A and B, estimated taxes and backup withholding)", "box14": "box 14 other than code H (other information)",
 }
 FACTS = tuple(dict.fromkeys(BOXES.values())) + ("beneficiary_lt_loss_carryover", "est_payment_q4")
@@ -89,6 +92,8 @@ def prepare(k1s: list, year: int) -> dict:
             raise ValueError(f"{what}: unknown key {key!r}; the supported boxes are {', '.join(BOXES)}")
         a = {box: _d(k1.get(box, 0), f"{what} {box}") for box in BOXES}
         for box, value in a.items():
+            if box == "box12a":   # signed
+                continue
             if value < 0 and box == "box14h":
                 raise ValueError(f"{what}: a negative net investment income tax adjustment (box 14 code H) comes with the "
                                  f"trust's statement of the MAGI adjustment it needs, which is not supported ({TODO})")
