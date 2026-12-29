@@ -1,0 +1,76 @@
+"""Schedule K-1 (Form 1041) on the beneficiary's Form 1040: boxes 1-4c, 10 and 13 code B; the rest refused by name."""
+from decimal import Decimal
+
+import pytest
+
+from irontax import schedule_k1_1041
+from irontax.knowledge import KnowledgeBase
+from irontax.pipeline import resolve
+
+
+@pytest.fixture(scope="module")
+def kb():
+    return KnowledgeBase.load()
+
+
+def values(wp):
+    return {**wp.calculation["values"], **{c.name: c.value for c in wp.conclusions}}
+
+
+def test_boxes_are_added_to_their_lines():
+    r = schedule_k1_1041.prepare([
+        {"estate_or_trust": "Smith Trust", "box1": 2000, "box2a": 3000, "box2b": 2000, "box3": 400, "box4a": 5000,
+         "box4b": 1000, "box4c": 1500, "box10": 700, "box13b": 100},
+        {"estate_or_trust": "Estate of Jones", "box1": 500, "box4a": 1000}], 2025)
+    f = r["facts"]
+    assert (f["taxable_interest"], f["ordinary_dividends"], f["qualified_dividends"], f["schedule_d_line5"],
+            f["schedule_d_line12"], f["collectibles_gain_reported"], f["unrecaptured_1250_reported"],
+            f["other_itemized_deductions"], f["federal_withholding"]) == (2500, 3000, 2000, 400, 6000, 1000, 1500, 700, 100)
+    assert [row["estate_or_trust"] for row in r["rows"]] == ["Smith Trust", "Estate of Jones"]
+
+
+@pytest.mark.parametrize("k1, message", [
+    ({"box5": 100}, "box 5 \\(other portfolio and nonbusiness income"),
+    ({"box6": 100}, "box 6 \\(ordinary business income\\)"),
+    ({"box11a": 100}, "box 11 \\(final year deductions"),
+    ({"box13a": 100}, "box 13 \\(credits other than code B"),
+    ({"box14a": 100}, "box 14 \\(other information\\)"),
+    ({"box2": 100}, "unknown key 'box2'"),
+    ({"box1": -1}, "box1 can't be negative"),
+    ({"box2a": 100, "box2b": 200}, "qualified dividends"),
+    ({"box4a": 100, "box4b": 60, "box4c": 50}, "28% rate gain"),
+])
+def test_refusals(k1, message):
+    with pytest.raises(ValueError, match=message):
+        schedule_k1_1041.prepare([{"estate_or_trust": "T", **k1}], 2025)
+    with pytest.raises(ValueError, match="estate_or_trust"):
+        schedule_k1_1041.prepare([{"box1": 1}], 2025)
+
+
+def test_beneficiary_return_end_to_end(kb):
+    # Single, 2025: wages 60,000 + K-1 interest 2,000, dividends 3,000 (2,000 qualified), long-term gain 5,000.
+    # AGI 70,000; taxable income 70,000 - 15,750 = 54,250. Qualified Dividends and Capital Gain Tax Worksheet:
+    # ordinary 47,250 -> Tax Table 5,435; 1,100 at 0% (to 48,350) and 5,900 at 15% = 885; total 6,320 (less than the
+    # Tax Table on 54,250, 6,855). Payments: 5,000 withheld + 100 backup withholding (box 13 code B).
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000, "federal_withholding": 5000},
+                  "estate_trust_k1s": [{"estate_or_trust": "Smith Trust", "box1": 2000, "box2a": 3000, "box2b": 2000,
+                                        "box4a": 5000, "box13b": 100}]}, kb)
+    v = values(wp)
+    assert (v["agi"], v["taxable_income"], v["total_tax"], v["total_payments"]) == (70000, 54250, 6320, 5100)
+    assert "i1041sk1-2025" in [a["id"] for a in wp.authorities]
+
+
+def test_the_guard_still_reports_other_boxes(kb):
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000, "has_k1_income": True}}, kb)
+    assert any(g["rule"] == "fed.ind.guard.k1" for g in wp.calculation["guards_fired"])
+
+
+def test_unrecaptured_1250_gain_goes_to_worksheet_line_11(kb):
+    # Box 4c is line 11 of the Unrecaptured Section 1250 Gain Worksheet, not line 5 (which is held to the Form 4797
+    # gain). Single, 2025: wages 100,000 + 5,000 long-term gain, all unrecaptured section 1250 gain; taxable income
+    # 105,000 - 15,750 = 89,250. The Schedule D Tax Worksheet taxes the 5,000 at up to 25%, so line 45 is the Tax Table
+    # on 89,250 (89,250-89,300 row: 1,192.50 + 4,386 + 22% of 40,800 = 14,554.50), 14,555. (At 15%, as an ordinary
+    # long-term gain, it would be 13,455 + 750 = 14,205.)
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000},
+                  "estate_trust_k1s": [{"estate_or_trust": "T", "box4a": 5000, "box4c": 5000}]}, kb)
+    assert values(wp)["total_tax"] == 14555

@@ -3771,6 +3771,39 @@
         "kind": "worked",
         "derivation": "Partner's Instructions for Schedule K-1 (Form 1065) 2025, box 17 code A: the 100,000 post-1986 depreciation adjustment goes on Form 6251 line 2l (a nonpassive activity, all at risk, no basis limit, so not line 2m or 2n). AGI 200,000 + 10,000 = 210,000; standard deduction 15,750; QBI deduction 20% x 10,000 = 2,000 (taxable income before it, 194,250, is under the 197,300 threshold); taxable income 192,250. Regular tax (Rev. Proc. 2024-40 Table 3): 17,651 + 24% x (192,250 - 103,350) = 21,336, total 38,987. Form 6251: line 1 192,250 + line 2a 15,750 + line 2l 100,000 = AMTI 308,000; exemption 88,100 (no phase-out below 626,350); line 6 219,900; tentative minimum tax 26% x 219,900 = 57,174 (under the 239,100 28% threshold); AMT 57,174 - 38,987 = 18,187. Additional Medicare Tax 0 (wages not over 200,000). Total tax 57,174."
       }
+    },
+    {
+      "id": "estate-trust-k1-beneficiary-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 80000,
+        "federal_withholding": 9000
+      },
+      "estate_trust_k1s": [
+        {
+          "estate_or_trust": "Smith Family Trust",
+          "box1": 1500,
+          "box2a": 4000,
+          "box2b": 3000,
+          "box3": 1000,
+          "box4a": 6000,
+          "box13b": 200
+        }
+      ],
+      "expect": {
+        "values": {
+          "agi": 92500,
+          "taxable_income": 76750,
+          "total_tax": 11175,
+          "total_payments": 9200
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "Instructions for Schedule K-1 (Form 1041) (2025): box 1 to Form 1040 line 2b, box 2a to line 3b, box 2b to line 3a, box 3 to Schedule D line 5, box 4a to Schedule D line 12, box 13 code B to line 25c. AGI 80,000 + 1,500 + 4,000 + 1,000 + 6,000 = 92,500; taxable income 92,500 - 15,750 (2025 single standard deduction) = 76,750. Qualified Dividends and Capital Gain Tax Worksheet: line 2 3,000, line 3 the smaller of Schedule D lines 15 (6,000) and 16 (7,000) = 6,000, line 4 9,000, line 5 67,750; no 0% amount (line 5 exceeds 48,350); 15% of 9,000 = 1,350; Tax Table on 67,750 (67,750-67,800 row: 1,192.50 + 4,386 + 22% of 19,300 = 9,824.50) = 9,825; total 11,175, less than the Tax Table on 76,750 (11,805). Net investment income tax: MAGI under 200,000. Payments 9,000 + 200 = 9,200."
+      }
     }
   ]
 }

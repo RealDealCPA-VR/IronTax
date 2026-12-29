@@ -791,6 +791,11 @@ Global acceptance rules (apply to every task):
   4952 line 4g are, or Form 4952 lines 4e and 4g are, except when line 18a or 19, column (2), or line 23 is zero or
   less. Line 18c is asked when lines 18b and 18c are given, and Form 4952 line 4e when line 4g is. 2026 is refused
   by name until the 2026 instructions are published.
+  Part 2 done 2026-12-28: the beneficiary side of Schedule K-1 (Form 1041), 2024-2026: a case's estate_trust_k1s
+  (schedule_k1_1041.py). Boxes 1, 2a, 2b, 3, 4a, 4b, 4c, 10 and 13 code B go to Form 1040 lines 2b, 3b and 3a,
+  Schedule D lines 5 and 12, the 28% Rate Gain and Unrecaptured Section 1250 Gain Worksheets, Schedule A line 16
+  (2026: line 17e) and line 25c, as the Instructions for Schedule K-1 (Form 1041) say. Boxes 5-9, 11, 12, 13 other
+  than code B, and 14 are refused by name; guard fed.ind.guard.k1 1.4.0 reports them when they are only stated.
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -1748,6 +1753,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (estate and trust K-1s, 13.18 part 2):** the beneficiary's Schedule K-1 (Form 1041) boxes 1-4c, 10 and 13 code B.
+  Gate: 1,887 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (partnership box 20 code N, 13.16 part 39):** business interest expense accepted as information.
   Gate: 1,874 tests pass; bench 524/524 (99 source-proven, 425 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (partner property distributions, 13.19 part 23):** Schedule K line 19b to each partner's box 19 code C.

@@ -125,7 +125,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         raise ValueError(f"return {return_type!r} is not supported: give one of {', '.join(RETURNS)}")
     if return_type != "1040":
         for key in ("transactions", "students", "assets", "property_sales", "installment_sales", "like_kind_exchanges",
-                    "partnership_k1s", "s_corporation_k1s", "pfics", "cfcs", "casualties", "rentals"):
+                    "partnership_k1s", "s_corporation_k1s", "estate_trust_k1s", "pfics", "cfcs", "casualties", "rentals"):
             if case.get(key):
                 raise ValueError(f"{key} is for an individual return (Form 1040), not Form {return_type}")
     if case.get("owners"):
@@ -194,6 +194,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     # Form 4562 from the case's assets; with the business's profit before depreciation, Schedule C net profit too.
     depreciation = _prepare_form_4562(case, year, kb, facts, sale_conflicts)
     partners = _prepare_k1s(case, year, facts, sale_conflicts, s_corps)
+    beneficiary = _prepare_estate_trust_k1s(case, year, facts)
     rentals = _prepare_rentals(case, year, facts, sale_conflicts)
     casualties = {}
     k1_line34 = {k: (partners or {}).get("facts", {}).get(f"f4684_k1_{k}", Decimal(0))
@@ -314,6 +315,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                    + (f"; Schedule K-1 (Form 1065) from {len(partners['rows'])} partnerships" if partners.get("rows") else "")
                    + (f"; Schedule K-1 (Form 1120-S) from {len(partners['s_corporations'])} S corporations"
                       if partners.get("s_corporations") else "")
+                   + (f"; Schedule K-1 (Form 1041) from {len(beneficiary['rows'])} estates or trusts" if beneficiary else "")
                    + (f"; Form 5452 from {len(distributions['rows'])} distributions" if distributions else "")
                    + (f"; Form 709 Schedule A for {len(gift_schedule['rows'])} donees" if gift_schedule else "")
                    + (f"; {len(trades['rows'])} Schedules A (Form 990-T)" if trades else "")})
@@ -347,7 +349,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                        + prepared.get("authorities", []) + gift_schedule.get("authorities", [])
                        + trades.get("authorities", []) + pfics.get("authorities", []) + cfcs.get("authorities", [])
                        + vehicles.get("authorities", []) + autos.get("authorities", []) + chemicals.get("authorities", []) + casualties.get("authorities", []) + fuel_claims.get("authorities", [])
-                       + ([f"i8865-{year}"] if any(r.get("form") == "8865" for r in (partners or {}).get("rows", [])) else []))
+                       + ([f"i8865-{year}"] if any(r.get("form") == "8865" for r in (partners or {}).get("rows", [])) else [])
+                       + ([f"i1041sk1-{year}"] if beneficiary else []))
     authorities = [kb.store.get(a).to_dict() for a in auth_ids if a in kb.store.authorities]
     stages.append({"stage": "authority", "detail": f"{len(authorities)} authorities, "
                    f"{sum(1 for a in authorities if a['verification'] == 'verified')} verified"})
@@ -669,6 +672,24 @@ _K1_ADDED = ("taxable_interest", "tax_exempt_interest", "ordinary_dividends", "q
 _K1_COMPUTED = ("k1_nonpassive_income", "k1_royalties", "k1_business_losses", "k1_se_earnings", "k1_qbi",
                 "f8960_line4_k1", "f8582_line1a", "f8582_line1b", "f8582_line1c", "f8582_line2a", "f8582_line2b",
                 "f8582_line2c")
+
+
+def _prepare_estate_trust_k1s(case: dict, year: int, facts: dict) -> dict:
+    """Schedule K-1 (Form 1041) from case["estate_trust_k1s"]: each box's amount is added to its line, which the stated
+    amount must leave out (Instructions for Schedule K-1 (Form 1041), boxes 1-4c, 10 and 13 code B)."""
+    if not case.get("estate_trust_k1s"):
+        return {}
+    from . import schedule_k1_1041
+    prepared = schedule_k1_1041.prepare(case["estate_trust_k1s"], year)
+    ref = f"Schedule K-1 (Form 1041) from {len(prepared['rows'])} estates or trusts"
+    for name, value in prepared["facts"].items():
+        if value:
+            if name in facts:
+                stated = facts[name].value
+                facts[name] = Fact(Decimal(str(stated)) + value, "computed", f"stated {stated} plus {value} from the {ref}")
+            else:
+                facts[name] = Fact(value, "computed", ref)
+    return prepared
 
 
 def _prepare_k1s(case: dict, year: int, facts: dict, conflicts: list, s_corps: dict | None = None) -> dict:
