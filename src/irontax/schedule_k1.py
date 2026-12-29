@@ -43,6 +43,9 @@ distributed debt proceeds" (asked: debt_financed_distribution_use). Used in an i
 Form 4952, so it joins box 13 code H (worksheet line 15k, Form 4952 line 1); used for personal purposes it "is
 generally not deductible", so it only reduces basis (worksheet line 15p, suspended as personal_interest); used in a
 trade or business (Schedule E line 28, with the material participation and Form 8582 rules) it is refused by name.
+Box 13 code AD (box13ad), interest expense on a working interest in oil or gas: without material participation it
+"is investment interest expense and should be reported on Form 4952", so it joins code H; with material
+participation (Schedule E line 28, column (i)) it is refused by name.
 
 Box 11 code C (box11c), the net gain or (loss) from section 1256 contracts, goes on Form 6781 line 1 (Partner's
 Instructions, code C; rule fed.ind.form_6781 splits it 40% short-term, 60% long-term): a gain increases basis
@@ -195,7 +198,7 @@ from __future__ import annotations
 from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
-         "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box13ab", "box13ae", "box13ac", "box14a", "box14b", "box14c", "box17a", "box17b", "box17c",
+         "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box13ab", "box13ae", "box13ac", "box13ad", "box14a", "box14b", "box14c", "box17a", "box17b", "box17c",
          "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box20a", "box20b", "box20n", "box20v", "box20ae",
          "box20af", "box20ag", "box20ay", "box20an", "box20ao", "box20aq",
          "box20x", "box20aa", "box20ax", "box20ai", "box20aj",
@@ -754,6 +757,14 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
                              "is required")
         k1, code_s_nii = fold_code_s(k1, what, ("box11s_short_term", "box11s_long_term", "box8", "box9a"))
         k1 = fold_debt_financed_interest(k1, what, "box13ac", "box13h")
+        if _d(k1.get("box13ad", 0)):   # box 13 code AD: oil and gas working interest interest
+            if _d(k1["box13ad"]) < 0:
+                raise ValueError(f"{what}: box13ad (interest on a working interest in oil or gas) can't be negative")
+            if _flag(k1, "material_participation", what):
+                raise ValueError(f"{what}: box 13 code AD with material participation is trade or business interest "
+                                 f"on Schedule E line 28, which is not supported ({TODO})")
+            k1 = {**{k: v for k, v in k1.items() if k != "box13ad"},
+                  "box13h": _d(k1.get("box13h", 0)) + _d(k1["box13ad"])}
         a = {k: _d(k1.get(k, 0)) for k in MONEY}
         if a["box19d"] and year < 2025:
             raise ValueError(f"{what}: box 19 code D (deemed distributions of money) is on Schedule K-1 from 2025")

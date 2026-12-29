@@ -721,3 +721,11 @@ def test_box_13_code_ac_by_use_of_proceeds():
         schedule_k1.prepare([k1(box1=20000, box13ac=400, debt_financed_distribution_use="business")], 2025)
     with pytest.raises(ValueError, match="box13ac_personal"):
         schedule_k1.prepare([k1(box1=20000, box13ac_personal=1)], 2025)
+
+
+# TODO 13.16 part 57: box 13 code AD, interest on a working interest in oil or gas.
+def test_box_13_code_ad_oil_gas_interest():
+    r = schedule_k1.prepare([k1(box1=20000, box13ad=250, material_participation=False)], 2025)
+    assert r["rows"][0]["worksheet"]["line15k"] == 250
+    with pytest.raises(ValueError, match="Schedule E line 28"):
+        schedule_k1.prepare([k1(box1=20000, box13ad=250)], 2025)
