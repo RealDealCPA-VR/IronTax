@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.guard.k1",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -20,12 +20,12 @@
         "type": "bool",
         "default": false,
         "assumption": "No Schedule K-1 (Form 1041) amounts from estates or trusts other than those given in the case's estate_trust_k1s",
-        "description": "Any Schedule K-1 (Form 1041) amount from an estate or trust that is not computed: boxes 5-9, 11, 12, 13 other than code B, and 14. Boxes 1-4c, 10 and 13 code B are computed: give them in the case's estate_trust_k1s. Partnership K-1s (Form 1065) and S corporation K-1s (Form 1120-S) are computed too: give them in the case's partnership_k1s and s_corporation_k1s"
+        "description": "Any Schedule K-1 (Form 1041) amount from an estate or trust that is not computed: boxes 5-9, 11 codes A and B, 12, 13 other than codes A and B, and 14. Boxes 1-4c, 10, 11 codes C-F and 13 codes A and B are computed: give them in the case's estate_trust_k1s. Partnership K-1s (Form 1065) and S corporation K-1s (Form 1120-S) are computed too: give them in the case's partnership_k1s and s_corporation_k1s"
       }
     },
     "condition": "has_k1_income",
     "provision": "Flow-through income from estates and trusts (Schedule E Part III, K-1 QBI items)",
-    "message": "These estate and trust K-1 items (other portfolio and nonbusiness income, business and rental income, deductions on termination, AMT items, credits other than backup withholding, QBI) are not computed.",
+    "message": "These estate and trust K-1 items (other portfolio and nonbusiness income, business and rental income, deductions on termination, AMT items, credits other than estimated taxes and backup withholding, QBI) are not computed.",
     "todo": "13.18",
     "affects": [
       "total_income",

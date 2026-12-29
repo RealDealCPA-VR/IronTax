@@ -33,7 +33,7 @@ def test_boxes_are_added_to_their_lines():
     ({"box5": 100}, "box 5 \\(other portfolio and nonbusiness income"),
     ({"box6": 100}, "box 6 \\(ordinary business income\\)"),
     ({"box11a": 100}, "box 11 codes A and B"),
-    ({"box13a": 100}, "box 13 \\(credits other than code B"),
+    ({"box13c": 100}, "box 13 \\(credits other than codes A and B"),
     ({"box14a": 100}, "box 14 \\(other information\\)"),
     ({"box2": 100}, "unknown key 'box2'"),
     ({"box1": -1}, "box1 can't be negative"),
@@ -112,3 +112,29 @@ def test_nol_and_atnol_carryovers_on_termination(kb):
                         "estate_trust_k1s": [{"estate_or_trust": "T", "box11e": 30000, "box11f": 30000,
                                               "nol_from_years_after_2017": True}]}, kb))
     assert (v["agi"], v["taxable_income"], v["total_tax"]) == (70000, 54250, 6855)
+
+
+def test_estimated_tax_credit_is_a_january_15_payment(kb):
+    f = schedule_k1_1041.prepare([{"estate_or_trust": "T", "box13a": 1000}], 2025)["facts"]
+    assert (f["estimated_payments"], f["est_payment_q4"]) == (1000, 1000)
+    # Form 1040 line 26: 9,000 withheld + 1,000 from box 13 code A.
+    v = values(resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000, "federal_withholding": 9000},
+                        "estate_trust_k1s": [{"estate_or_trust": "T", "box13a": 1000}]}, kb))
+    assert v["total_payments"] == 10000
+
+
+def test_estimated_tax_credit_counts_as_the_fourth_installment(kb):
+    # Single, 2025: wages 60,000, 1,000 withheld, box 13 code A 2,000, no other estimated tax (so installments 1-3 are
+    # zero). Total tax 5,075 (Tax Table on 44,250); required annual payment 90% = 4,567.50, 1,141.875 a quarter.
+    # Withholding is 250 a quarter; the 2,000 is paid January 15, 2026. Underpayments at 7%, payments to the earliest:
+    # 891.875 x 61 days, 641.875 x 92, 391.875 x 122 (Q1); 1,141.875 x 214 (Q2); 1,141.875 x 122 and 425.625 x 90
+    # (Q3); 1,141.875 x 90 (Q4): 686,015.50 dollar-days x 7% / 365 = 131.56 (rounded by rate period on Form 2210:
+    # within a few cents).
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000, "federal_withholding": 1000,
+                                              "prior_year_tax_2210": 6000, "prior_year_return_12_months": True,
+                                              "prior_year_agi_over_150k": False},
+                  "estate_trust_k1s": [{"estate_or_trust": "T", "box13a": 2000}]}, kb)
+    assert not wp.missing_facts
+    v = values(wp)
+    assert (v["total_tax"], v["total_payments"]) == (5075, 3000)
+    assert float(v["estimated_tax_penalty"]) == pytest.approx(131.56, abs=0.10)

@@ -682,6 +682,12 @@ def _prepare_estate_trust_k1s(case: dict, year: int, facts: dict) -> dict:
     from . import schedule_k1_1041
     prepared = schedule_k1_1041.prepare(case["estate_trust_k1s"], year)
     ref = f"Schedule K-1 (Form 1041) from {len(prepared['rows'])} estates or trusts"
+    if prepared["facts"]["est_payment_q4"] and "estimated_payments" not in facts:
+        # Box 13 code A is the only estimated tax: Form 2210's first three installments are zero.
+        for name in ("est_payment_q1", "est_payment_q2", "est_payment_q3"):
+            if name not in facts:
+                facts[name] = Fact(Decimal(0), "computed", f"no estimated tax payments stated; the {ref} box 13 code "
+                                                           "A payment is treated as made on January 15 (fourth installment)")
     for name, value in prepared["facts"].items():
         if value:
             if name in facts:

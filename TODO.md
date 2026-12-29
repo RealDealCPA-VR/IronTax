@@ -804,6 +804,10 @@ Global acceptance rules (apply to every task):
   carried to the year (Schedule 1 line 8a, with the 80% limit; asked nol_from_years_after_2017, false refused by name
   since the K-1 gives no 20-year period) and code F the ATNOL carryovers (Form 6251 line 2f). Box 11 codes A and B
   (excess deductions on termination) stay refused by name.
+  Part 5 done 2026-12-29: box 13 code A, the credit for estimated taxes: an estimated tax payment (Form 1040 line 26)
+  made on January 15 of the next year, so it joins estimated_payments and Form 2210's fourth installment; with no
+  other estimated tax stated, installments 1-3 are zero. Guard fed.ind.guard.k1 1.5.0 lists only the boxes still
+  not computed: 5-9, 11 codes A and B, 12, 13 other than codes A and B, and 14.
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -1761,6 +1765,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (estate and trust K-1 estimated taxes, 13.18 part 5):** box 13 code A as a January 15 payment.
+  Gate: 1,892 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (estate and trust K-1 NOL and ATNOL carryovers, 13.18 part 4):** box 11 codes E and F.
   Gate: 1,890 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (estate and trust K-1 capital loss carryovers, 13.18 part 3):** box 11 codes C and D, with both worksheets.

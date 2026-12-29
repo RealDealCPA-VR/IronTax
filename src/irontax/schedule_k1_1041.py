@@ -20,11 +20,13 @@ the Instructions for Schedule K-1 (Form 1041) (2024-2026), the amounts are added
              (asked: nol_from_years_after_2017; false, a loss from before 2018 with its own 20-year period, is
              refused by name)
     box11f   ATNOL carryover on termination (a positive amount): Form 6251 line 2f, with the ATNOL carryovers
+    box13a   credit for estimated taxes: a payment of estimated tax (Form 1040 line 26) made on January 15 of the next
+             year, the fourth Form 2210 due date, so it joins estimated_payments and est_payment_q4
     box13b   backup withholding: Form 1040 line 25c, with the federal income tax withheld
 
 The amounts are positive. Every other box is refused by name: 5 (other portfolio and nonbusiness income, including
 income in respect of a decedent), 6-8 (business and rental income, which the passive activity rules may limit), 9,
-11 codes A and B (excess deductions on termination), 12 (AMT items), 13 other than code B, and 14.
+11 codes A and B (excess deductions on termination), 12 (AMT items), 13 other than codes A and B, and 14.
 """
 
 from __future__ import annotations
@@ -35,7 +37,7 @@ TODO = "TODO 13.18"
 # Box -> the fact its amount is added to.
 BOXES = {"box1": "taxable_interest", "box2a": "ordinary_dividends", "box2b": "qualified_dividends",
          "box3": "schedule_d_line5", "box4a": "schedule_d_line12", "box4b": "collectibles_gain_reported",
-         "box4c": "unrecaptured_1250_reported", "box10": "other_itemized_deductions", "box13b": "federal_withholding",
+         "box4c": "unrecaptured_1250_reported", "box10": "other_itemized_deductions", "box13a": "estimated_payments", "box13b": "federal_withholding",
          "box11c": "schedule_d_line5", "box11d": "schedule_d_line12", "box11e": "nol_carryover",
          "box11f": "amt_atnol_carryover"}
 # Boxes whose amount is a loss on its line.
@@ -45,9 +47,9 @@ REFUSED = {
     "box6": "box 6 (ordinary business income)", "box7": "box 7 (net rental real estate income)",
     "box8": "box 8 (other rental income)", "box9": "box 9 (directly apportioned deductions)",
     "box11": "box 11 codes A and B (excess deductions on termination)", "box12": "box 12 (alternative minimum tax items)",
-    "box13": "box 13 (credits other than code B, backup withholding)", "box14": "box 14 (other information)",
+    "box13": "box 13 (credits other than codes A and B, estimated taxes and backup withholding)", "box14": "box 14 (other information)",
 }
-FACTS = tuple(dict.fromkeys(BOXES.values())) + ("beneficiary_lt_loss_carryover",)
+FACTS = tuple(dict.fromkeys(BOXES.values())) + ("beneficiary_lt_loss_carryover", "est_payment_q4")
 
 
 def _d(value, what: str) -> Decimal:
@@ -103,5 +105,6 @@ def prepare(k1s: list, year: int) -> dict:
         for box, fact in BOXES.items():
             facts[fact] += -a[box] if box in LOSSES else a[box]
         facts["beneficiary_lt_loss_carryover"] += a["box11d"]
+        facts["est_payment_q4"] += a["box13a"]
         rows.append({"estate_or_trust": name, **{box: value for box, value in a.items() if value}})
     return {"facts": facts, "rows": rows}
