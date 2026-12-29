@@ -430,7 +430,7 @@
   },
   {
     "id": "fed.fid.tax",
-    "version": "1.1.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule G: the tax on taxable income (rate schedule and Schedule D Part V), the net investment income tax, payments, and the amount owed or overpaid (Form 1041 lines 24-29)",
@@ -457,14 +457,21 @@
       "rp-2025-32-4.01-t5",
       "rp-2023-34-3.03-estates",
       "rp-2024-40-3.03-estates",
-      "rp-2025-32-4.03-estates"
+      "rp-2025-32-4.03-estates",
+      "f1041si-2024",
+      "f1041si-2025",
+      "f1041si-2026",
+      "i1041si-2024",
+      "i1041si-2025",
+      "i1041si-2026"
     ],
     "forms": [
       "Schedule G (Form 1041) Parts I-II",
       "Schedule D (Form 1041) Part V",
       "Qualified Dividends Tax Worksheet",
       "Form 8960 Part III",
-      "Form 1041 lines 24-29"
+      "Form 1041 lines 24-29",
+      "Schedule I (Form 1041) lines 50-83"
     ],
     "notes": "Line 1a uses Schedule D Part V (the Qualified Dividends Tax Worksheet is the same computation without capital gains) and is refused when the Schedule D Tax Worksheet is required (28% rate or unrecaptured section 1250 gain in column (2), or both line 2b(1) and Form 4952 line 4g). The 2026 rate schedule is Rev. Proc. 2025-32 Table 5. The net investment income tax is zero when total income less the distribution deduction and exemption (an upper bound on adjusted gross income) is no more than the start of the top bracket; otherwise Form 8960 lines 18a, 18b and 19a are needed. Alternative minimum tax (Schedule I), credits and other Schedule G amounts are stated. Lines 25b and 18c (section 1062) begin with 2025.",
     "inputs": {
@@ -505,12 +512,6 @@
         "description": "Schedule G line 1b: tax on lump-sum distributions (Form 4972)",
         "default": 0,
         "assumption": "No lump-sum distribution tax"
-      },
-      "fid_amt": {
-        "type": "money",
-        "description": "Schedule G line 1c: alternative minimum tax from Schedule I (Form 1041), line 54",
-        "default": 0,
-        "assumption": "No alternative minimum tax (Schedule I (Form 1041), line 54)"
       },
       "fid_recapture_1d": {
         "type": "money",
@@ -583,6 +584,12 @@
         "description": "Form 1041 line 27: estimated tax penalty (Form 2210)",
         "default": 0,
         "assumption": "No estimated tax penalty"
+      },
+      "fid_foreign_tax_credit": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No foreign tax credit (Schedule G line 2a)",
+        "description": "Schedule G line 2a: foreign tax credit (part of fid_credits)"
       }
     },
     "params": {
@@ -658,7 +665,10 @@
           "f1041sd-2026",
           "rp-2023-34-3.03-estates",
           "rp-2024-40-3.03-estates",
-          "rp-2025-32-4.03-estates"
+          "rp-2025-32-4.03-estates",
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
         ],
         "by_year": {
           "2024": 3150,
@@ -685,7 +695,10 @@
           "f1041sd-2026",
           "rp-2023-34-3.03-estates",
           "rp-2024-40-3.03-estates",
-          "rp-2025-32-4.03-estates"
+          "rp-2025-32-4.03-estates",
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
         ],
         "by_year": {
           "2024": 15450,
@@ -718,6 +731,30 @@
           "2024": false,
           "2025": true,
           "2026": true
+        }
+      },
+      "fid_si_bracket": {
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
+        ],
+        "by_year": {
+          "2024": 232600,
+          "2025": 239100,
+          "2026": 244500
+        }
+      },
+      "fid_si_bracket_sub": {
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
+        ],
+        "by_year": {
+          "2024": 4652,
+          "2025": 4782,
+          "2026": 4890
         }
       }
     },
@@ -968,6 +1005,162 @@
         ]
       },
       {
+        "name": "fid_si_sdtw",
+        "expr": "1 if ((fid_sch_d_28_or_1250_col2 > 0 or (fid_qualified_dividends_beneficiaries > 0 and fid_form4952_line4g > 0) or (fid_form4952_line4g > 0 and fid_sdtw_line4 > 0)) and min(fid_sch_d_line18a_col2, fid_sch_d_line19_col2) > 0) else 0",
+        "line": "Schedule I lines 56-70: whether the Schedule D Tax Worksheet (rather than Schedule D Part V) was completed for the regular tax",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_si_line56",
+        "expr": "unsupported('Schedule I lines 56-58: a capital gain or loss differs for the AMT, so an AMT Schedule D (Form 1041) and worksheet must be refigured, which is not figured') if fid_si_capital_gains_differ else (unsupported('Schedule I lines 56-58: Form 1041 line 23 is zero or less, so Schedule D Part V or the worksheet was not completed and must be refigured for the AMT, which is not figured') if fid_line23 <= 0 else (fid_sdtw_line13 if fid_si_sdtw == 1 else fid_pv_line26))",
+        "line": "Schedule I line 56: Schedule D line 26 or Schedule D Tax Worksheet line 13",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026",
+          "i1041si-2024",
+          "i1041si-2025",
+          "i1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_si_line57",
+        "expr": "max(0, fid_sch_d_28_or_1250_col2 - fid_sdtw_line18c)",
+        "line": "Schedule I line 57: Schedule D line 18b, column (2)",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_si_line58",
+        "expr": "min(fid_si_line56 + fid_si_line57, fid_sdtw_line6 + fid_sdtw_line9) if fid_si_sdtw == 1 else fid_si_line56",
+        "line": "Schedule I line 58: line 56, or with the Schedule D Tax Worksheet the smaller of lines 56 plus 57 or worksheet line 10",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_si_line60",
+        "expr": "fid_si_line49 - min(fid_si_line49, fid_si_line58)",
+        "line": "Schedule I lines 55, 59 and 60",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_si_line61",
+        "expr": "(round_cents(fid_si_line60 * 0.26) if fid_si_line60 <= fid_si_bracket else round_cents(fid_si_line60 * 0.28) - fid_si_bracket_sub)",
+        "line": "Schedule I line 61",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_si_line64",
+        "expr": "max(0, cg_zero_max - (fid_sdtw_line14 if fid_si_sdtw == 1 else fid_pv_line27))",
+        "line": "Schedule I lines 62-64: the 0% amount less Schedule D line 27 or worksheet line 14",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_si_line65",
+        "expr": "min(fid_si_line49, fid_si_line56)",
+        "line": "Schedule I line 65",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_si_line66",
+        "expr": "min(fid_si_line64, fid_si_line65)",
+        "line": "Schedule I line 66: taxed at 0%",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_si_line73",
+        "expr": "min(fid_si_line65 - fid_si_line66, max(0, cg_15_max - (fid_si_line64 + (fid_sdtw_line18 if fid_si_sdtw == 1 else fid_pv_line27))))",
+        "line": "Schedule I lines 67-73: taxed at 15% (line 70 is Schedule D line 27 or worksheet line 18)",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_si_line76",
+        "expr": "0 if fid_si_line66 + fid_si_line73 == fid_si_line49 else fid_si_line65 - (fid_si_line66 + fid_si_line73)",
+        "line": "Schedule I lines 75-76: taxed at 20% (skipped when lines 75 and 55 are the same)",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_si_line79",
+        "expr": "0 if fid_si_line66 + fid_si_line73 == fid_si_line49 or fid_si_line57 == 0 else fid_si_line49 - (fid_si_line60 + fid_si_line66 + fid_si_line73 + fid_si_line76)",
+        "line": "Schedule I lines 78-79: taxed at 25% (skipped when line 57 is zero)",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_si_line50",
+        "expr": "min(fid_si_line61 + round_cents(fid_si_line73 * 0.15) + round_cents(fid_si_line76 * 0.20) + round_cents(fid_si_line79 * 0.25), (round_cents(fid_si_line49 * 0.26) if fid_si_line49 <= fid_si_bracket else round_cents(fid_si_line49 * 0.28) - fid_si_bracket_sub)) if fid_qualified_dividends_estate > 0 or min(fid_sch_d_line18a_col2, fid_sch_d_line19_col2) > 0 else (round_cents(fid_si_line49 * 0.26) if fid_si_line49 <= fid_si_bracket else round_cents(fid_si_line49 * 0.28) - fid_si_bracket_sub)",
+        "line": "Schedule I line 50: Part IV line 83 (the smaller of lines 81 and 82) with qualified dividends or a gain on Schedule D lines 18a and 19, column (2); otherwise 26% of line 49 up to the bracket and 28% less the subtraction above it",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_si_line52",
+        "expr": "0 if fid_si_line27 <= fid_si_line43 else (unsupported('Schedule I line 51: the AMT foreign tax credit (an AMT Form 1116) is not figured') if fid_foreign_tax_credit > 0 else fid_si_line50)",
+        "line": "Schedule I lines 51-52: tentative minimum tax (no AMT when line 27 is not more than the exemption)",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026",
+          "i1041si-2024",
+          "i1041si-2025",
+          "i1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_amt",
+        "expr": "max(0, fid_si_line52 - fid_sch_g_line1a)",
+        "line": "Schedule I lines 53-54 and Schedule G line 1c: alternative minimum tax, the tentative minimum tax less the Schedule G line 1a tax",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
+        ]
+      },
+      {
         "name": "fid_sch_g_line3",
         "expr": "max(0, fid_sch_g_line1a + fid_lump_sum_tax + fid_amt + fid_recapture_1d - fid_credits)",
         "line": "Schedule G lines 1e-3",
@@ -1043,6 +1236,7 @@
     ],
     "outputs": [
       "fid_sch_g_line1a",
+      "fid_amt",
       "fid_niit",
       "fid_line24",
       "fid_line26",
@@ -1328,6 +1522,308 @@
     ],
     "outputs": [
       "fid_nol_generated"
+    ]
+  },
+  {
+    "id": "fed.fid.schedule_i",
+    "version": "1.1.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Alternative minimum taxable income of an estate or trust (Schedule I (Form 1041), Parts I-III through line 49)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1041si-2024",
+      "f1041si-2025",
+      "f1041si-2026",
+      "i1041si-2024",
+      "i1041si-2025",
+      "i1041si-2026"
+    ],
+    "forms": [
+      "Schedule I (Form 1041) Parts I-III"
+    ],
+    "notes": "Part I takes the adjustments and preferences as stated (each defaults to zero with an assumption); line 1 is Form 1041 line 17, line 6 the NOL deduction (line 15b) and line 21 includes the section 199A deduction as a negative amount. Part II is the income distribution deduction on a minimum tax basis; lines 33 and 34 are the Form 1041 line 4 gain or loss. Lines 50-54 (with Part IV) are in fed.fid.tax, which they share with Schedule D Part V and the Schedule D Tax Worksheet. Refused by name: the ATNOLD (line 22), a capital gain or loss that differs for the AMT (an AMT Schedule D), and ESBTs (guarded).",
+    "inputs": {
+      "fid_si_interest": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No interest adjustment (Schedule I line 2)",
+        "description": "Schedule I line 2: interest adjustment (qualified residence interest not allowed; the AMT Form 4952 refigured), signed"
+      },
+      "fid_si_taxes": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No taxes added back (Schedule I line 3)",
+        "description": "Schedule I line 3: state, local and foreign income, real property, personal property and sales taxes included on Form 1041 line 11"
+      },
+      "fid_si_tax_refunds": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No tax refunds (Schedule I line 4)",
+        "description": "Schedule I line 4: refunds of those taxes included in income, as a positive amount (subtracted)"
+      },
+      "fid_si_depletion": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No depletion adjustment (Schedule I line 5)",
+        "description": "Schedule I line 5: depletion, difference between regular tax and AMT (signed)"
+      },
+      "fid_si_pab_interest": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No private activity bond interest (Schedule I line 7)",
+        "description": "Schedule I line 7: interest from specified private activity bonds exempt from the regular tax (Form 1099-INT box 9), less deductions allocable to it"
+      },
+      "fid_si_qsbs": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified small business stock preference (Schedule I line 8)",
+        "description": "Schedule I line 8: qualified small business stock (7% of the section 1202 exclusion)"
+      },
+      "fid_si_iso": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No incentive stock options (Schedule I line 9)",
+        "description": "Schedule I line 9: exercise of incentive stock options (excess of AMT income over regular tax income)"
+      },
+      "fid_si_other_estates": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No AMT adjustment from other estates or trusts (Schedule I line 10)",
+        "description": "Schedule I line 10: other estates and trusts (Schedule K-1 (Form 1041) box 12 code A), signed"
+      },
+      "fid_si_disposition": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No disposition adjustment (Schedule I line 11)",
+        "description": "Schedule I line 11: disposition of property, difference between AMT and regular tax gain or loss (signed)"
+      },
+      "fid_si_depreciation": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No depreciation adjustment (Schedule I line 12)",
+        "description": "Schedule I line 12: depreciation on assets placed in service after 1986, difference between regular tax and AMT (signed)"
+      },
+      "fid_si_passive": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No passive activity adjustment (Schedule I line 13)",
+        "description": "Schedule I line 13: passive activities, difference between AMT and regular tax income or loss (signed)"
+      },
+      "fid_si_loss_limitations": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No loss limitation adjustment (Schedule I line 14)",
+        "description": "Schedule I line 14: loss limitations, difference between AMT and regular tax income or loss (signed)"
+      },
+      "fid_si_other_items": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No adjustments on Schedule I lines 15-18 and 20",
+        "description": "Schedule I lines 15-18 and 20: circulation costs, long-term contracts, mining costs, research and experimental costs and the intangible drilling costs preference (signed total)"
+      },
+      "fid_si_pre1987_installment": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No pre-1987 installment sale income (Schedule I line 19)",
+        "description": "Schedule I line 19: income from certain installment sales before January 1, 1987, as a positive amount (subtracted)"
+      },
+      "fid_si_other_adjustments": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other adjustments (Schedule I line 21)",
+        "description": "Schedule I line 21: other adjustments, including income-based related adjustments (signed), without the section 199A deduction, which is added from Form 1041 line 20"
+      },
+      "fid_si_atnold": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No ATNOLD (Schedule I line 22)",
+        "description": "Schedule I line 22: alternative tax net operating loss deduction, as a positive amount"
+      },
+      "fid_si_tax_exempt_interest_differs": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Adjusted tax-exempt interest for the AMT (Schedule I line 29) is the same as Schedule B line 2",
+        "description": "Schedule I line 29 differs from Schedule B line 2 (the tax-exempt interest or the allocable section 212 expenses differ for the AMT); if true, state fid_si_adjusted_tax_exempt_interest"
+      },
+      "fid_si_adjusted_tax_exempt_interest": {
+        "type": "money",
+        "description": "Schedule I line 29: adjusted tax-exempt interest for the AMT (tax-exempt interest less the part on Schedule A line 2 figured for the AMT and the section 212 expenses allowable for the AMT allocable to it; not the deductions on lines 2 and 3), other than amounts on line 7"
+      },
+      "fid_si_capital_gains_differ": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Capital gains and losses are the same for the AMT as for the regular tax (no AMT Schedule D or worksheet)",
+        "description": "A gain or loss reported on Form 8949 or Schedule D (Form 1041) is different for the AMT, or the estate or trust received a Schedule K-1 (Form 1041) with box 12 codes B-F (an AMT Schedule D must be refigured)"
+      }
+    },
+    "params": {
+      "fid_si_exemption": {
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
+        ],
+        "by_year": {
+          "2024": 29900,
+          "2025": 30700,
+          "2026": 31400
+        }
+      },
+      "fid_si_phaseout": {
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
+        ],
+        "by_year": {
+          "2024": 99700,
+          "2025": 102500,
+          "2026": 104800
+        }
+      },
+      "fid_si_phaseout_rate": {
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
+        ],
+        "by_year": {
+          "2024": 0.25,
+          "2025": 0.25,
+          "2026": 0.5
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "fid_si_line23",
+        "expr": "fid_line17 + fid_si_interest + fid_si_taxes - fid_si_tax_refunds + fid_si_depletion + fid_nol_deduction + fid_si_pab_interest + fid_si_qsbs + fid_si_iso + fid_si_other_estates + fid_si_disposition + fid_si_depreciation + fid_si_passive + fid_si_loss_limitations + fid_si_other_items - fid_si_pre1987_installment + fid_si_other_adjustments - fid_qbi_deduction - (unsupported('Schedule I line 22: the ATNOLD of an estate or trust (and its 90% limit) is not figured') if fid_si_atnold > 0 else 0)",
+        "line": "Schedule I lines 1-23: adjusted alternative minimum taxable income (line 1 is Form 1041 line 17, line 6 the NOL deduction, line 21 includes the section 199A deduction as a negative amount)",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026",
+          "i1041si-2024",
+          "i1041si-2025",
+          "i1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_si_line28",
+        "expr": "(max(fid_si_line23 + fid_qbi_deduction, fid_capital_gain) if fid_capital_gain < 0 else 0) if fid_si_line23 + fid_qbi_deduction < 0 else fid_si_line23 + fid_qbi_deduction",
+        "line": "Schedule I line 28: line 23 plus the section 199A deduction; if it and Form 1041 line 4 are losses, the smaller loss; zero if only it is a loss",
+        "authority": [
+          "i1041si-2024",
+          "i1041si-2025",
+          "i1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_si_line29",
+        "expr": "fid_si_adjusted_tax_exempt_interest if fid_si_tax_exempt_interest_differs else fid_adjusted_tax_exempt_interest",
+        "line": "Schedule I line 29: adjusted tax-exempt interest (other than line 7)",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026",
+          "i1041si-2024",
+          "i1041si-2025",
+          "i1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_si_line35",
+        "expr": "max(0, fid_si_line28 + fid_si_line29 + max(0, fid_sch_d_line19_col1) + fid_charity_corpus_gains - fid_charity_1202 - fid_sch_b_line5 - (unsupported('Schedule I lines 33-34 must take the line 11 disposition adjustment or other AMT differences into account for capital gains and losses (an AMT Schedule D), which is not figured') if (fid_si_disposition != 0 or fid_si_capital_gains_differ) and fid_capital_gain != 0 else max(0, fid_capital_gain)) + max(0, -fid_capital_gain))",
+        "line": "Schedule I lines 30-35: distributable net alternative minimum taxable income (line 30 the Schedule D line 19 column (1) gain, line 31 Schedule A line 4 less the section 1202 exclusion, line 32 the capital gains in Schedule A line 1, lines 33-34 the Form 1041 line 4 gain or loss)",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026",
+          "i1041si-2024",
+          "i1041si-2025",
+          "i1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_si_line38",
+        "expr": "fid_income_required + fid_other_distributions",
+        "line": "Schedule I lines 36-38: total distributions (Schedule B lines 9 and 10)",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_si_line39",
+        "expr": "fid_si_line29 if fid_si_line35 <= fid_si_line38 else fid_si_line29 * fid_si_line38 / fid_si_line35",
+        "line": "Schedule I line 39: tax-exempt income included on line 38 (all of line 29 when DNAMTI is not more than the distributions, else in proportion)",
+        "authority": [
+          "i1041si-2024",
+          "i1041si-2025",
+          "i1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_si_line42",
+        "expr": "min(fid_si_line38 - fid_si_line39, max(0, fid_si_line35 - fid_si_line29))",
+        "line": "Schedule I lines 40-42: income distribution deduction on a minimum tax basis",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_si_line27",
+        "expr": "fid_si_line23 - (fid_si_line42 + fid_estate_tax_deduction)",
+        "line": "Schedule I lines 24-27: the estate's or trust's share of alternative minimum taxable income",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_si_line43",
+        "expr": "fid_si_exemption",
+        "line": "Schedule I line 43: exemption amount",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_si_line48",
+        "expr": "max(0, fid_si_exemption - round_cents(max(0, fid_si_line27 - fid_si_phaseout) * fid_si_phaseout_rate))",
+        "line": "Schedule I lines 43-48: exemption less its phase-out",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
+        ]
+      },
+      {
+        "name": "fid_si_line49",
+        "expr": "max(0, fid_si_line27 - fid_si_line48)",
+        "line": "Schedule I line 49",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "fid_si_line27",
+      "fid_si_line43",
+      "fid_si_line49"
     ]
   }
 ]

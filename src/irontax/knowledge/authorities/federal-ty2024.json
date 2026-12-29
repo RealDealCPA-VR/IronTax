@@ -8076,5 +8076,62 @@
       "When interest is stated in the contingent price sale agreement at a rate equal to or greater than the applicable prescribed test rate referred to in § 1.483–1(d)(1)(ii) and such stated interest is payable in addition to the amounts otherwise payable under the agreement, such stated interest is not considered a part of the selling price.",
       "Accordingly, selling price is $2,100,000 and contract price is $2,000,000 (selling price of $2,100,000 less the $100,000 mortgage). The gross profit ratio is 9/10 (gross profit of $1,800,000 divided by $2,000,000 contract price)."
     ]
+  },
+  {
+    "id": "f1041si-2024",
+    "citation": "Schedule I (Form 1041) (2024)",
+    "title": "Alternative Minimum Tax—Estates and Trusts",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "url": "https://www.irs.gov/pub/irs-prior/f1041si--2024.pdf",
+    "source_id": "irs-f1041si-2024",
+    "locator": "Parts I-IV, lines 1-83",
+    "excerpts": [
+      "$29,900 or less, stop here and enter -0- on Form 1041, Schedule G, line 1c.",
+      "Multiply line 46 by 25% (0.25)",
+      "multiply line 49 by 28% (0.28) and subtract $4,652 from the result",
+      "$232,600 or less, multiply line 49 by 26% (0.26).",
+      "Income distribution deduction on a minimum tax basis. Enter the smaller of line 40 or line 41.",
+      "Distributable net alternative minimum taxable income (DNAMTI). Combine lines 28 through 34.",
+      "$99,700",
+      "Enter the tax from Form 1041, Schedule G, line 1a (minus any foreign tax credit from Schedule G, line 2a)",
+      "Go to Part IV of Schedule I to figure line 50 if the estate or trust has qualified dividends or has a gain on lines 18a and 19 of column (2) of Schedule D (Form 1041)",
+      "Enter the amount from line 26 of Schedule D (Form 1041), line 13 of the Schedule D Tax Worksheet, or line 4 of the Qualified Dividends Tax Worksheet",
+      "Enter the amount from Schedule D (Form 1041), line 18b, column (2)",
+      "If you didn’t complete a Schedule D Tax Worksheet for the regular tax or the AMT, enter the amount from line 56. Otherwise, add lines 56 and 57 and enter the smaller of that result or the amount from line 10 of the Schedule D Tax Worksheet",
+      "Maximum amount subject to the 0% rate",
+      "Enter the amount from line 27 of Schedule D (Form 1041), line 14 of the Schedule D Tax Worksheet, or line 5 of the Qualified Dividends Tax Worksheet",
+      "Maximum amount subject to rates below 20%",
+      "Enter the amount from line 27 of Schedule D (Form 1041), line 18 of the Schedule D Tax Worksheet, or line 5 of the Qualified Dividends Tax Worksheet",
+      "If lines 75 and 55 are the same, skip lines 76 through 80 and go to line 81.",
+      "If line 57 is zero or blank, skip lines 78 through 80 and go to line 81.",
+      "Enter the smaller of line 81 or line 82 here and on line 50"
+    ],
+    "verification": "verified",
+    "notes": "The 2024 Schedule I amounts: exemption $29,900, phase-out from $99,700 at 25% (0.25), the 26% rate up to $232,600."
+  },
+  {
+    "id": "i1041si-2024",
+    "citation": "Instructions for Schedule I (Form 1041) (2024)",
+    "title": "Instructions for Schedule I (Form 1041)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "url": "https://www.irs.gov/pub/irs-prior/i1041si--2024.pdf",
+    "source_id": "irs-i1041si-2024",
+    "locator": "Lines 1, 6, 21, 28, 33-34, 39 and 56-58",
+    "excerpts": [
+      "Include as a negative amount on line 21 the section 199A deduction shown on Form 1041, line 20.",
+      "Generally, enter on line 28, Schedule I, the amount from line 23, Schedule I, plus the amount of the section 199A deduction, if any.",
+      "If Form 1041, line 4, is zero or a gain and line 23, Schedule I, is a loss (after adding back the section 199A deduction), enter zero on line 28.",
+      "If tax-exempt interest is the only tax-exempt income included in the total distributions (line 38), and the DNAMTI (line 35) is less than or equal to line 38, then enter on line 39 the amount from line 29.",
+      "Enter any NOLD from line 15b of page 1 of the Form 1041 as a positive amount.",
+      "Capital gains and losses must take into account any basis adjustments from Schedule I (Form 1041), Part I, line 11.",
+      "The gain or loss from any transaction reported on Form 8949 or Schedule D (Form 1041) is different for the AMT",
+      "You didn't complete Part V of Schedule D (Form 1041), the Schedule D Tax Worksheet in the Instructions for Schedule D (Form 1041), or the Qualified Dividends Tax Worksheet in the Instructions for Form 1041 because Form 1041, line 23,"
+    ],
+    "verification": "verified",
+    "notes": ""
   }
 ]

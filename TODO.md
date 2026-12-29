@@ -876,6 +876,18 @@ Global acceptance rules (apply to every task):
   Form 8582-CR and is refused by name. Still open in 13.18: box 13 codes F, G, I-K, M-R and ZZ (the line depends
   on the credit's source form or the trust's statement; R is recapture), box 14 codes C, D, G and J-ZZ (credit
   information), and the items listed in the heading.
+  Part 19 done 2026-12-29: Schedule I (Form 1041) Parts I-IV, 2024-2026 (rule fed.fid.schedule_i through line 49,
+  and lines 50-83 in fed.fid.tax, from the stored 2024, 2025 and 2026 Schedules I and their instructions), replacing
+  the stated fid_amt: Part I's adjustments and
+  preferences (each stated, default zero), with line 1 from Form 1041 line 17, line 6 the NOL deduction and the
+  section 199A deduction as a negative line 21; Part II's income distribution deduction on a minimum tax basis
+  (lines 28-42, line 29 taken from Schedule B line 2 unless stated as different); the exemption with its phase-out
+  (25% in 2024-2025, 50% in 2026); the 26%/28% tax on line 50, or Part IV's maximum capital gains rates (0%, 15%,
+  20% and 25%, reusing Schedule D Part V or the Schedule D Tax Worksheet lines the form names) when there are
+  qualified dividends or a gain on Schedule D lines 18a and 19; and line 54 = line 52 less Schedule G line 1a, on
+  Schedule G line 1c. Refused by name: the ATNOLD (line 22), the AMT foreign tax credit (line 51), capital gains
+  that differ for the AMT (an AMT Schedule D, including a line 11 disposition adjustment with a capital gain or
+  loss), and Part IV when Form 1041 line 23 is zero or less. Still open: the ATNOLD and the AMT foreign tax credit.
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -1870,6 +1882,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (Schedule I, 13.18 part 19):** an estate's or trust's AMT is figured on Schedule I Parts I-IV.
+  Gate: 1,953 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 192 rules, 1,025 authorities, 595 snapshots.
 - **2026-12-29 (contingent payment sales, 13.30 part 9):** a stated maximum selling price is the selling price.
   Gate: 1,945 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 191 rules, 1,019 authorities, 589 snapshots.
 - **2026-12-29 (Form 8824 installment notes, 13.30 part 8):** an exchange with a note reports its gain on Form 6252 (section 453(f)(6)).

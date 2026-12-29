@@ -295,6 +295,7 @@
             "fed.fid.distribution_deduction",
             "fed.fid.taxable_income",
             "fed.fid.form_172",
+            "fed.fid.schedule_i",
             "fed.fid.tax"
           ]
         },

@@ -166,3 +166,87 @@ def test_a_loss_year_asks_for_the_form_172_amounts_and_a_capital_loss_is_added_b
              "fid_f172_nonbusiness_capital_losses": 5000, "fid_f172_schedule_d_loss": 5000}
     _, v = fid(kb, 2025, facts)
     assert v["fid_nol_generated"] == 0
+
+
+AMT_2025 = {"fid_entity": "complex_trust", "fid_interest": 300000, "fid_taxes": 20000, "fid_si_taxes": 20000,
+            "fid_si_iso": 200000, "fid_nii": 280000, "fid_nii_deductions": 0, "fid_agi": 280000}
+
+
+def test_schedule_i_alternative_minimum_tax(kb):
+    # Line 17 = 300,000 - 20,000 = 280,000; taxable income 279,900; Schedule G line 1a = 3,777 + 37% x (279,900 -
+    # 15,650) = 101,549.50. Schedule I: line 23 = 280,000 + 20,000 (line 3) + 200,000 (line 9) = 500,000; no
+    # distributions, so line 27 = 500,000; the exemption phases out entirely (30,700 - 25% x 397,500 < 0); line 50 =
+    # 28% x 500,000 - 4,782 = 135,218; line 54 = 135,218 - 101,549.50 = 33,668.50.
+    r = calc(kb, 2025, AMT_2025, ["fid_sch_g_line1a", "fid_amt"])
+    assert (r.values["fid_sch_g_line1a"], r.values["fid_amt"]) == (D("101549.50"), D("33668.50"))
+    _, v = fid(kb, 2025, AMT_2025)
+    assert v["fid_line24"] == D("145263.30")              # 101,549.50 + 33,668.50 + NIIT 3.8% x 264,350 = 10,045.30
+
+
+def test_schedule_i_part_ii_and_the_exemption(kb):
+    # Interest 200,000, taxes 10,000 (added back on line 3), income required 100,000. Line 23 = 200,000 = line 28 =
+    # DNAMTI (line 35); line 42 = min(100,000, 200,000) = 100,000; line 27 = 100,000, under the 102,500 phase-out, so
+    # the exemption is 30,700; line 50 = 26% x 69,300 = 18,018, less than the regular tax (3,777 + 37% x (89,900 -
+    # 15,650) = 31,249.50): no AMT.
+    facts = {"fid_entity": "complex_trust", "fid_interest": 200000, "fid_taxes": 10000, "fid_si_taxes": 10000,
+             "fid_income_required": 100000, "fid_nii": 190000, "fid_nii_deductions": 100000, "fid_agi": 90000}
+    r = calc(kb, 2025, facts, ["fid_amt"])
+    t = {e.step: e.result for e in r.trace}
+    assert (t["fid_si_line42"], t["fid_si_line27"], t["fid_si_line48"]) == (100000, 100000, 30700)
+    assert (t["fid_si_line52"], r.values["fid_amt"]) == (18018, 0)
+    # 2026: the exemption (31,400) phases out at 50% above 104,800: line 27 = 110,000 gives 31,400 - 2,600 = 28,800
+    # and line 50 = 26% x 81,200 = 21,112.
+    r = calc(kb, 2026, {**facts, "fid_si_other_adjustments": 10000}, ["fid_amt"])
+    assert {e.step: e.result for e in r.trace}["fid_si_line52"] == 21112
+
+
+@pytest.mark.parametrize("extra, message", [
+    ({"fid_qualified_dividends_estate": 1000, "fid_ordinary_dividends": 1000, "fid_si_capital_gains_differ": True},
+     "AMT Schedule D"),
+    ({"fid_si_atnold": 5000}, "ATNOLD"),
+    ({"fid_foreign_tax_credit": 100}, "foreign tax credit"),
+])
+def test_schedule_i_refusals(kb, extra, message):
+    r = calc(kb, 2025, {**AMT_2025, **extra}, ["fid_amt"])
+    assert "fid_amt" in r.abstained and message in r.abstained["fid_amt"], r.abstained
+
+
+def test_schedule_i_part_iv_with_qualified_dividends(kb):
+    # 2025. Interest 100,000, qualified dividends 50,000, ISO adjustment 300,000. Regular tax (Schedule D Part V):
+    # line 21 = 149,900, line 26 = 50,000, line 27 = 99,900, all 50,000 at 20% = 10,000, plus the tax on 99,900
+    # (3,777 + 37% x 84,250 = 34,949.50) = 44,949.50. Schedule I: line 27 = line 49 = 450,000 (the exemption phases
+    # out); Part IV: line 60 = 400,000, line 61 = 28% x 400,000 - 4,782 = 107,218; lines 64 and 72 are zero (line 63
+    # and line 70 = 99,900), so line 76 = 50,000 at 20% = 10,000; line 81 = 117,218 < line 82 (121,218).
+    facts = {"fid_entity": "complex_trust", "fid_interest": 100000, "fid_ordinary_dividends": 50000,
+             "fid_qualified_dividends_estate": 50000, "fid_si_iso": 300000}
+    r = calc(kb, 2025, facts, ["fid_sch_g_line1a", "fid_amt"])
+    assert (r.values["fid_sch_g_line1a"], r.values["fid_amt"]) == (D("44949.50"), D("72268.50"))
+
+
+def test_schedule_i_part_iv_zero_and_fifteen_percent_bands(kb):
+    # 2025. Qualified dividends 10,000, ISO adjustment 40,000. Regular tax: Part V line 21 = 9,900, line 27 = 0;
+    # 3,250 at 0% and 6,650 at 15% = 997.50. Schedule I line 27 = 50,000, exemption 30,700 (below the phase-out),
+    # line 49 = 19,300; line 60 = 9,300 at 26% = 2,418; line 66 = 3,250 at 0%; line 73 = 6,750 at 15% = 1,012.50;
+    # line 76 = 0; line 81 = 3,430.50 < line 82 (5,018). AMT = 3,430.50 - 997.50 = 2,433.
+    facts = {"fid_entity": "complex_trust", "fid_ordinary_dividends": 10000, "fid_qualified_dividends_estate": 10000,
+             "fid_si_iso": 40000}
+    r = calc(kb, 2025, facts, ["fid_sch_g_line1a", "fid_amt"])
+    t = {e.step: e.result for e in r.trace}
+    assert (t["fid_si_line66"], t["fid_si_line73"], t["fid_si_line50"]) == (3250, 6750, D("3430.50"))
+    assert (r.values["fid_sch_g_line1a"], r.values["fid_amt"]) == (D("997.50"), 2433)
+
+
+def test_schedule_i_part_iv_with_unrecaptured_section_1250_gain(kb):
+    # 2025. Interest 30,000 and a 20,000 long-term gain, all unrecaptured section 1250 gain (Schedule D lines 18a, 19
+    # and 18b, column (2)); ISO adjustment 100,000. Regular tax (Schedule D Tax Worksheet): line 13 = 0, line 14 =
+    # 49,900, line 18 = 29,900; 20,000 at 25% = 5,000 plus the tax on 29,900 (3,777 + 37% x 14,250 = 9,049.50) =
+    # 14,049.50. Schedule I line 27 = 150,000; exemption 30,700 - 25% x 47,500 = 18,825; line 49 = 131,175. Part IV:
+    # line 56 = 0, line 57 = 20,000, line 58 = min(20,000, worksheet line 10 = 20,000); line 60 = 111,175 at 26% =
+    # 28,905.50; line 79 = 20,000 at 25% = 5,000; line 81 = 33,905.50 < line 82 (34,105.50). AMT = 19,856.
+    facts = {"fid_entity": "complex_trust", "fid_interest": 30000, "fid_capital_gain": 20000,
+             "fid_sch_d_line18a_col2": 20000, "fid_sch_d_line19_col2": 20000, "fid_sch_d_28_or_1250_col2": 20000,
+             "fid_sch_d_line18c_col2": 0, "fid_si_iso": 100000}
+    r = calc(kb, 2025, facts, ["fid_sch_g_line1a", "fid_amt"])
+    t = {e.step: e.result for e in r.trace}
+    assert (t["fid_si_line58"], t["fid_si_line79"], t["fid_si_line50"]) == (20000, 20000, D("33905.50"))
+    assert (r.values["fid_sch_g_line1a"], r.values["fid_amt"]) == (D("14049.50"), 19856)

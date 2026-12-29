@@ -7156,5 +7156,77 @@
   "text_sha256": "7b7d5ae4dc7878180b8ad31f05c93e4c0679e98c10ea122885212b397dbe5035",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "irs-f1041si-2024",
+  "title": "Schedule I (Form 1041) 2024, Alternative Minimum Tax—Estates and Trusts",
+  "url": "https://www.irs.gov/pub/irs-prior/f1041si--2024.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "9f107de18be10d5d759fbe7f1ba442736bbfb3ac13e0f33e6d01f3205d605ca9",
+  "original_bytes": 109037,
+  "file": "irs-f1041si-2024.txt",
+  "text_sha256": "638532c0f2630fced110c11b2625a3f3c5bbfb4b3c959aa10624aa398da7bf00",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1041si-2025",
+  "title": "Schedule I (Form 1041) 2025, Alternative Minimum Tax—Estates and Trusts",
+  "url": "https://www.irs.gov/pub/irs-prior/f1041si--2025.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "08711c261dfcfd16c707ff729de971629e25fa08878d16bc8383267db134d563",
+  "original_bytes": 109244,
+  "file": "irs-f1041si-2025.txt",
+  "text_sha256": "f2a38a30e208f74f59cc00d7040876a163992bfb7b244352051c665e3b4c7b6d",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1041si-2026",
+  "title": "Schedule I (Form 1041) 2026, Alternative Minimum Tax—Estates and Trusts",
+  "url": "https://www.irs.gov/pub/irs-pdf/f1041si.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "f1780ed32185b5b0d23392596ee0a79c9110e6ff42b1d6ba32828591802cddab",
+  "original_bytes": 101791,
+  "file": "irs-f1041si-2026.txt",
+  "text_sha256": "39600a43fb99a5b84dbc0360f37821f335265fdaa5315fb9683203b6790946b9",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i1041si-2024",
+  "title": "2024 Instructions for Schedule I (Form 1041)",
+  "url": "https://www.irs.gov/pub/irs-prior/i1041si--2024.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "7bf9250ae3f6b755ce558022cce3c0b0ce3eb2d81bfebf19f7d0385a33cd9ac0",
+  "original_bytes": 219853,
+  "file": "irs-i1041si-2024.txt",
+  "text_sha256": "d90050cd5dd53632f7091167dda8a94df336b86946452edc403bb6fc22f2c8ca",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i1041si-2025",
+  "title": "2025 Instructions for Schedule I (Form 1041)",
+  "url": "https://www.irs.gov/pub/irs-prior/i1041si--2025.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "abc69a28a49f3c7555c565c025c7c6b6d75bbbce710a1d1e726595e8fc68e1aa",
+  "original_bytes": 219490,
+  "file": "irs-i1041si-2025.txt",
+  "text_sha256": "48fcf55c70a12f29ff38e16f817a4ab2f137ebae2f009c5db2fccaeba7ee1629",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i1041si-2026",
+  "title": "2026 Instructions for Schedule I (Form 1041)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i1041si.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "bd08c8324a65268fab5fee76b293c821c9284f0d77843f19114d5e966bff3049",
+  "original_bytes": 222929,
+  "file": "irs-i1041si-2026.txt",
+  "text_sha256": "fc1f859acde8b16b9be32253a1693cf9c42a5883fc141afd40f7cf5aa0c5cbba",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]
