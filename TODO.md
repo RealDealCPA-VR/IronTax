@@ -1166,6 +1166,15 @@ Global acceptance rules (apply to every task):
   COGS, rents, officers and Part II lines; the 100% cap. Still open: the 2026 corporate limit, the 2026 section
   170(b)(1)(G) limit, the 2026 worksheet, Form 8995-A for a trust, Schedule A Parts VI-IX and the guarded
   organizations.
+  Part 9 done 2026-12-29: Schedule A Parts VII-IX from lines. Part VII totals a section 501(c)(7), (9) or (17)
+  organization's investment income and deductions (set-asides refused: their section 512(a)(3)(E) limit is not
+  figured); Part VIII figures one exploited activity's excess exempt expenses (line 6 less line 5, at most line 4,
+  only for a gain) for Part II line 12; Part IX figures each periodical's excess readership costs allowed (new rule
+  fed.eo.periodical: the lesser of the advertising gain and readership costs over circulation income) for Part II
+  line 13. Hand-worked tests: exploited activity capped at its gain, two periodicals (one with a loss), a social
+  club's investment income; refusals. Still open: Part VI (controlled organizations), Part VII set-asides, the 2026
+  corporate limit, the 2026 section 170(b)(1)(G) limit, the 2026 worksheet, Form 8995-A for a trust and the guarded
+  organizations.
 - [ ] 13.25 What 13.13 refuses or guards: foreign source losses on Form 1116 (separate limitation loss allocation and
   the overall foreign loss recapture), foreign qualified dividends and capital gains that need adjusting (the Worksheet
   for Line 18), the categories other than passive and general (section 951A, foreign branch, section 901(j), treaty
@@ -2028,6 +2037,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (Schedule A (Form 990-T) Parts VII-IX, 13.24 part 9):** investment income, exploited activities, advertising.
+  Gate: 2,047 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,048 authorities, 616 snapshots.
 - **2026-12-29 (Schedule A (Form 990-T) lines, 13.24 part 8):** Parts I-V and X line by line.
   Gate: 2,043 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 197 rules, 1,048 authorities, 616 snapshots.
 - **2026-12-29 (Schedule R-1 (Form 706), 13.23 part 10):** the trustee's GST tax on direct skips from trusts.

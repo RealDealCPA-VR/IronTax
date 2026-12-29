@@ -302,7 +302,9 @@ def test_schedule_a_lines_with_cost_of_goods_sold_rents_and_officers():
 
 
 @pytest.mark.parametrize("schedule_a, extra, message", [
-    ({"advertising": {}}, {}, "Part IX"),
+    ({"controlled_organizations": []}, {}, "Part VI"),
+    ({"investment_income": {"subsection": "501(c)(7)", "items": [{"income": 1, "set_asides": 1}]}}, {}, "512"),
+    ({"investment_income": {"subsection": "501(c)(3)", "items": []}}, {}, "Part VII is for"),
     ({"gross_receipts": 1}, {"income": 1}, "not both"),
     ({"debt_financed": [{"property": "X", "gross_income": 1, "average_acquisition_debt": 1,
                          "average_adjusted_basis": 0}]}, {}, "more than zero"),
@@ -312,3 +314,28 @@ def test_schedule_a_lines_refusals(schedule_a, extra, message):
     with pytest.raises(ValueError, match=message):
         resolve({"tax_year": 2025, "return": "990T", "facts": {"eo_org_type": "corporation"},
                  "unrelated_trades": [{"activity": "T", "schedule_a": schedule_a, **extra}]}, KB)
+
+
+# TODO 13.24 part 9: Schedule A Parts VII-IX, hand-worked from the form's lines.
+def test_schedule_a_exploited_activity_and_advertising():
+    # Part VIII: 50,000 - 30,000 = 20,000; exempt expenses 40,000 - 10,000 = 30,000, capped at 20,000.
+    # Part IX: periodical A gains 40,000, readership 80,000 - 30,000 = 50,000, allowed 40,000; B loses 5,000.
+    # Line 13: (A) 50,000 + 110,000, (B) 30,000 + 75,000; Part II 20,000 + 40,000; line 16 = 55,000 - 60,000.
+    wp = _trade(2025, {"exploited_activity": {"description": "Concerts", "gross_income": 50000, "expenses": 30000,
+                                              "exempt_income": 10000, "exempt_expenses": 40000},
+                       "advertising": [{"name": "A", "advertising_income": 100000, "direct_costs": 60000,
+                                        "readership_costs": 80000, "circulation_income": 30000},
+                                       {"name": "B", "advertising_income": 10000, "direct_costs": 15000,
+                                        "readership_costs": 9000, "circulation_income": 1000}]})
+    a = wp.unrelated_trades[0]["schedule_a"]
+    assert (a["eosa_p8_line7"], a["eosa_p2_line13"]) == (20000, 40000)
+    assert [p["per_line8"] for p in a["periodicals"]] == [40000, 0]
+    assert (a["eosa_line13a"], a["eosa_line13b"], a["eosa_p2_line15"]) == (160000, 105000, 60000)
+    assert wp.unrelated_trades[0]["ut_line16"] == -5000
+
+
+def test_schedule_a_part_vii_social_club():
+    wp = _trade(2026, {"investment_income": {"subsection": "501(c)(7)", "items": [
+        {"description": "Interest", "income": 20000, "deductions": 2000}]}})
+    a = wp.unrelated_trades[0]["schedule_a"]
+    assert (a["eosa_line13a"], a["eosa_line13b"]) == (20000, 2000)

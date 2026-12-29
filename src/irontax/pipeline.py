@@ -1109,8 +1109,16 @@ def render_markdown(wp: WorkProduct) -> str:
             lines += ["", f"{r['activity']}: Part I line 1c {_fmt(a['eosa_line1c'])}, cost of goods sold (Part III line 8) "
                       f"{_fmt(a['eosa_line2'])}, gross profit {_fmt(a['eosa_line3'])}, rents (Part IV) "
                       f"{_fmt(a['rent_income'])}, debt-financed income (Part V) {_fmt(a['dfp_income'])} less "
-                      f"{_fmt(a['dfp_deductions'])}; line 13 {_fmt(a['eosa_line13a'])} / {_fmt(a['eosa_line13b'])}; Part II "
-                      f"line 15 {_fmt(a['eosa_p2_line15'])}."]
+                      f"{_fmt(a['dfp_deductions'])}; line 13 {_fmt(a['eosa_line13a'])} / {_fmt(a['eosa_line13b'])}; excess exempt expenses (Part VIII) "
+                      f"{_fmt(a['eosa_p8_line7'])}, excess readership costs (Part IX) {_fmt(a['eosa_p2_line13'])}; "
+                      f"Part II line 15 {_fmt(a['eosa_p2_line15'])}."]
+            if a["periodicals"]:
+                lines += ["", "| Periodical | Advertising income | Direct costs | Gain (loss) | Readership costs | "
+                          "Circulation income | Excess readership costs | Allowed (line 8) |", "|---|---|---|---|---|---|---|---|"]
+                for p in a["periodicals"]:
+                    lines.append(f"| {p['name']} | {_fmt(p['per_ad_income'])} | {_fmt(p['per_direct_costs'])} | "
+                                 f"{_fmt(p['per_line4'])} | {_fmt(p['per_readership_costs'])} | "
+                                 f"{_fmt(p['per_circulation_income'])} | {_fmt(p['per_line7'])} | {_fmt(p['per_line8'])} |")
             if a["debt_financed"]:
                 lines += ["", "| Debt-financed property | Gross income | Deductions (3c) | Average debt | Average basis | "
                           "Percentage | Income (line 7) | Deductions (line 9) |", "|---|---|---|---|---|---|---|---|"]

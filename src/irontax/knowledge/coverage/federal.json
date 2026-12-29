@@ -626,6 +626,7 @@
             "fed.eo.schedule_a",
             "fed.eo.schedule_a_lines",
             "fed.eo.debt_financed",
+            "fed.eo.periodical",
             "fed.eo.form_990t"
           ]
         },

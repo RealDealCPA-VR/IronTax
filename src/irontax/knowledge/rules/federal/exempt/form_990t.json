@@ -1281,7 +1281,7 @@
   },
   {
     "id": "fed.eo.schedule_a_lines",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule A (Form 990-T) Parts I-III line by line for one trade",
@@ -1293,12 +1293,14 @@
     "authorities": [
       "f990tsa-2024",
       "f990tsa-2025",
-      "f990tsa-2026"
+      "f990tsa-2026",
+      "i990t-2025",
+      "i990t-2026"
     ],
     "forms": [
-      "Schedule A (Form 990-T) Parts I-IV and X"
+      "Schedule A (Form 990-T) Parts I-V and VII-X"
     ],
-    "notes": "Runs once per trade that gives its schedule_a lines (irontax.ubit); its totals become the trade's income (line 13 column (A)), expenses (line 13 column (B)) and deductions (Part II line 15) for rule fed.eo.schedule_a. Parts IV and X are totaled from their lists, Part V through rule fed.eo.debt_financed. Parts VI-IX (lines 8-11 and Part II lines 12-13) are refused by name in irontax.ubit.",
+    "notes": "Runs once per trade that gives its schedule_a lines (irontax.ubit); its totals become the trade's income (line 13 column (A)), expenses (line 13 column (B)) and deductions (Part II line 15) for rule fed.eo.schedule_a. Parts IV and X are totaled from their lists, Part V through rule fed.eo.debt_financed. Part VII is totaled from its list (set-asides are refused: their section 512(a)(3)(E) limit is not figured), Part VIII is one exploited activity, Part IX each periodical through rule fed.eo.periodical. Part VI (controlled organizations, line 8) is refused by name in irontax.ubit.",
     "inputs": {
       "eosa_line1a": {
         "type": "money",
@@ -1473,6 +1475,60 @@
         "default": 0,
         "assumption": "None",
         "description": "Part II line 14: other deductions"
+      },
+      "eosa_p7_income": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part VII column 2 total (Part I line 9 column (A))"
+      },
+      "eosa_p7_deductions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part VII column 5 total: deductions and set-asides (Part I line 9 column (B))"
+      },
+      "eosa_p8_line2": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part VIII line 2: gross unrelated business income from the exploited activity (Part I line 10 column (A))"
+      },
+      "eosa_p8_line3": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part VIII line 3: expenses directly connected (Part I line 10 column (B))"
+      },
+      "eosa_p8_line5": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part VIII line 5: gross income from the activity that is not unrelated business income"
+      },
+      "eosa_p8_line6": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part VIII line 6: expenses attributable to the line 5 income"
+      },
+      "eosa_p9_line2a": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part IX line 2a: gross advertising income, all periodicals (Part I line 11 column (A))"
+      },
+      "eosa_p9_line3a": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part IX line 3a: direct advertising costs, all periodicals (Part I line 11 column (B))"
+      },
+      "eosa_p9_line8a": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part IX line 8a: excess readership costs allowed, all periodicals"
       }
     },
     "steps": [
@@ -1518,7 +1574,7 @@
       },
       {
         "name": "eosa_line13a",
-        "expr": "eosa_line3 + eosa_line4a + eosa_line4b + eosa_line4c + eosa_line5 + eosa_rent_income + eosa_dfp_income + eosa_line12",
+        "expr": "eosa_line3 + eosa_line4a + eosa_line4b + eosa_line4c + eosa_line5 + eosa_rent_income + eosa_dfp_income + eosa_line12 + eosa_p7_income + eosa_p8_line2 + eosa_p9_line2a",
         "line": "Part I line 13 column (A)",
         "authority": [
           "f990tsa-2024",
@@ -1528,7 +1584,7 @@
       },
       {
         "name": "eosa_line13b",
-        "expr": "eosa_rent_deductions + eosa_dfp_deductions",
+        "expr": "eosa_rent_deductions + eosa_dfp_deductions + eosa_p7_deductions + eosa_p8_line3 + eosa_p9_line3a",
         "line": "Part I line 13 column (B)",
         "authority": [
           "f990tsa-2024",
@@ -1547,8 +1603,40 @@
         ]
       },
       {
+        "name": "eosa_p8_line4",
+        "expr": "eosa_p8_line2 - eosa_p8_line3",
+        "line": "Part VIII line 4: net income (loss) from the unrelated trade or business",
+        "authority": [
+          "f990tsa-2024",
+          "f990tsa-2025",
+          "f990tsa-2026"
+        ]
+      },
+      {
+        "name": "eosa_p8_line7",
+        "expr": "min(max(0, eosa_p8_line6 - eosa_p8_line5), eosa_p8_line4) if eosa_p8_line4 > 0 else 0",
+        "line": "Part VIII line 7 and Part II line 12: excess exempt expenses (line 6 less line 5, at most line 4)",
+        "authority": [
+          "f990tsa-2024",
+          "f990tsa-2025",
+          "f990tsa-2026",
+          "i990t-2025",
+          "i990t-2026"
+        ]
+      },
+      {
+        "name": "eosa_p2_line13",
+        "expr": "max(0, eosa_p9_line8a)",
+        "line": "Part II line 13: excess readership costs (Part IX line 8a, at least zero)",
+        "authority": [
+          "f990tsa-2024",
+          "f990tsa-2025",
+          "f990tsa-2026"
+        ]
+      },
+      {
         "name": "eosa_p2_line15",
-        "expr": "eosa_officers + eosa_p2_line2 + eosa_p2_line3 + eosa_p2_line4 + eosa_p2_line5 + eosa_p2_line6 + eosa_p2_line8b + eosa_p2_line9 + eosa_p2_line10 + eosa_p2_line11 + eosa_p2_line14",
+        "expr": "eosa_officers + eosa_p2_line2 + eosa_p2_line3 + eosa_p2_line4 + eosa_p2_line5 + eosa_p2_line6 + eosa_p2_line8b + eosa_p2_line9 + eosa_p2_line10 + eosa_p2_line11 + eosa_p2_line14 + eosa_p8_line7 + eosa_p2_line13",
         "line": "Part II line 15: total deductions",
         "authority": [
           "f990tsa-2024",
@@ -1564,7 +1652,94 @@
       "eosa_line13a",
       "eosa_line13b",
       "eosa_p2_line8b",
-      "eosa_p2_line15"
+      "eosa_p2_line15",
+      "eosa_p8_line4",
+      "eosa_p8_line7",
+      "eosa_p2_line13"
+    ]
+  },
+  {
+    "id": "fed.eo.periodical",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Advertising income of one periodical (Schedule A (Form 990-T) Part IX)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f990tsa-2024",
+      "f990tsa-2025",
+      "f990tsa-2026",
+      "i990t-2025",
+      "i990t-2026"
+    ],
+    "forms": [
+      "Schedule A (Form 990-T) Part IX"
+    ],
+    "notes": "Runs once per periodical (column) in a trade's schedule_a advertising (irontax.ubit). Excess readership costs are allowed only up to the periodical's advertising gain; a periodical with an advertising loss allows none, and its loss stays in Part I line 11.",
+    "inputs": {
+      "per_ad_income": {
+        "type": "money",
+        "description": "Part IX line 2: gross advertising income"
+      },
+      "per_direct_costs": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part IX line 3: direct advertising costs"
+      },
+      "per_readership_costs": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part IX line 5: readership costs"
+      },
+      "per_circulation_income": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part IX line 6: circulation income"
+      }
+    },
+    "steps": [
+      {
+        "name": "per_line4",
+        "expr": "per_ad_income - per_direct_costs",
+        "line": "Part IX line 4: advertising gain (loss)",
+        "authority": [
+          "f990tsa-2024",
+          "f990tsa-2025",
+          "f990tsa-2026"
+        ]
+      },
+      {
+        "name": "per_line7",
+        "expr": "0 if per_line4 <= 0 else max(0, per_readership_costs - per_circulation_income)",
+        "line": "Part IX line 7: excess readership costs (lines 5-7 only for a gain)",
+        "authority": [
+          "f990tsa-2024",
+          "f990tsa-2025",
+          "f990tsa-2026"
+        ]
+      },
+      {
+        "name": "per_line8",
+        "expr": "min(per_line4, per_line7) if per_line4 > 0 else 0",
+        "line": "Part IX line 8: excess readership costs allowed (the lesser of line 4 or line 7)",
+        "authority": [
+          "f990tsa-2024",
+          "f990tsa-2025",
+          "f990tsa-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "per_line4",
+      "per_line7",
+      "per_line8"
     ]
   }
 ]

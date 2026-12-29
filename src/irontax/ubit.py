@@ -23,9 +23,13 @@ beginning_inventory, purchases, labor, section_263a_costs, other_costs, ending_i
 property's personal_property_rent (line 2a), real_and_personal_rent (2b) and deductions (4)), Part V
 ("debt_financed": each property's gross_income, depreciation, other_deductions, average_acquisition_debt and
 average_adjusted_basis, figured by rule fed.eo.debt_financed), Part X ("officers": name, title, time_percent,
-compensation) and Part II ("salaries", "repairs", "bad_debts", "interest", "taxes", "depreciation",
+compensation), Part VII ("investment_income": the organization's "subsection" ("501(c)(7)", "501(c)(9)" or
+"501(c)(17)") and its "items", each with description, income, deductions and set_asides), Part VIII
+("exploited_activity": description, gross_income, expenses, exempt_income, exempt_expenses), Part IX ("advertising":
+each periodical's name, advertising_income, direct_costs, readership_costs and circulation_income, figured by rule
+fed.eo.periodical) and Part II ("salaries", "repairs", "bad_debts", "interest", "taxes", "depreciation",
 "depreciation_elsewhere", "depletion", "deferred_compensation", "employee_benefits", "other_deductions"). Rule
-fed.eo.schedule_a_lines totals them. Parts VI-IX are refused by name.
+fed.eo.schedule_a_lines totals them. Part VI (controlled organizations) is refused by name.
 """
 from __future__ import annotations
 
@@ -43,13 +47,14 @@ SA_LINES = {"gross_receipts": "eosa_line1a", "returns": "eosa_line1b", "capital_
             "other_deductions": "eosa_p2_line14"}
 COGS = {"beginning_inventory": "eosa_inv_begin", "purchases": "eosa_purchases", "labor": "eosa_labor",
         "section_263a_costs": "eosa_263a", "other_costs": "eosa_other_costs", "ending_inventory": "eosa_inv_end"}
-NOT_FIGURED = {"controlled_organizations": "Part VI (line 8)", "investment_income": "Part VII (line 9)",
-               "exploited_activities": "Part VIII (line 10 and Part II line 12)",
-               "advertising": "Part IX (line 11 and Part II line 13)"}
+NOT_FIGURED = {"controlled_organizations": "Part VI (line 8)"}
+EXPLOITED = {"description": None, "gross_income": "eosa_p8_line2", "expenses": "eosa_p8_line3",
+             "exempt_income": "eosa_p8_line5", "exempt_expenses": "eosa_p8_line6"}
 LISTS = {"rents": {"property", "personal_property_rent", "real_and_personal_rent", "deductions"},
          "debt_financed": {"property", "gross_income", "depreciation", "other_deductions", "average_acquisition_debt",
                            "average_adjusted_basis"},
-         "officers": {"name", "title", "time_percent", "compensation"}}
+         "officers": {"name", "title", "time_percent", "compensation"},
+         "advertising": {"name", "advertising_income", "direct_costs", "readership_costs", "circulation_income"}}
 FIGURED = {"eo_ubti_trades", "eo_gross_income", "eo_nol_post2017", "eo_nol_coordinated"}
 LINES = ["ut_line13c", "ut_line16", "ut_line17", "ut_line18"]
 
@@ -119,7 +124,7 @@ def _lines(registry, year: int, sa: Any, where: str) -> dict:
     if refused:
         raise ValueError(f"{where}: Schedule A {NOT_FIGURED[refused[0]]} is not figured from its lines; give the "
                          "trade's totals (income, expenses, deductions) instead (TODO 13.24)")
-    unknown = set(sa) - set(SA_LINES) - set(LISTS) - {"cost_of_goods_sold"}
+    unknown = set(sa) - set(SA_LINES) - set(LISTS) - {"cost_of_goods_sold", "investment_income", "exploited_activity"}
     if unknown:
         raise ValueError(f"{where}: unknown schedule_a keys {sorted(unknown)}")
     facts = {SA_LINES[k]: Fact.of(_d(v, f"{where} {k}")) for k, v in sa.items() if k in SA_LINES}
@@ -155,14 +160,61 @@ def _lines(registry, year: int, sa: Any, where: str) -> dict:
                                                                    ("dfp_line3c", "dfp_line6", "dfp_line7", "dfp_line9")}})
     facts["eosa_dfp_income"] = Fact.of(sum((p["dfp_line7"] for p in dfp), Decimal(0)))
     facts["eosa_dfp_deductions"] = Fact.of(sum((p["dfp_line9"] for p in dfp), Decimal(0)))
+    periodicals = []
+    for x in lists["advertising"]:
+        what = f"periodical {x.get('name', '')}"
+        f = {"per_ad_income": num(x, "advertising_income", what), "per_direct_costs": num(x, "direct_costs", what),
+             "per_readership_costs": num(x, "readership_costs", what),
+             "per_circulation_income": num(x, "circulation_income", what)}
+        v = Evaluation(registry, year, {k: Fact.of(a) for k, a in f.items()}).run(
+            ["per_line4", "per_line7", "per_line8"], guards=False)
+        if v.unresolved or v.abstained:
+            raise ValueError(f"{where}: {what}: {v.abstained or v.missing}")
+        periodicals.append({"name": str(x.get("name", "")), **f, **{k: v.values[k] for k in
+                                                                   ("per_line4", "per_line7", "per_line8")}})
+    if len(periodicals) > 4:
+        raise ValueError(f"{where}: Part IX has four columns; consolidate periodicals as the instructions allow")
+    facts["eosa_p9_line2a"] = Fact.of(sum((p["per_ad_income"] for p in periodicals), Decimal(0)))
+    facts["eosa_p9_line3a"] = Fact.of(sum((p["per_direct_costs"] for p in periodicals), Decimal(0)))
+    facts["eosa_p9_line8a"] = Fact.of(sum((p["per_line8"] for p in periodicals), Decimal(0)))
+    exploited = sa.get("exploited_activity")
+    if exploited is not None:
+        if not isinstance(exploited, dict) or set(exploited) - set(EXPLOITED):
+            raise ValueError(f"{where}: exploited_activity gives {sorted(EXPLOITED)}")
+        facts.update({k: Fact.of(_d(exploited.get(n, 0), f"{where} exploited_activity {n}"))
+                      for n, k in EXPLOITED.items() if k})
+    p7 = sa.get("investment_income")
+    p7_rows = []
+    if p7 is not None:
+        if not isinstance(p7, dict) or set(p7) - {"subsection", "items"} or not isinstance(p7.get("items"), list):
+            raise ValueError(f"{where}: investment_income gives the organization's subsection and its items")
+        sub = p7.get("subsection")
+        if sub not in ("501(c)(7)", "501(c)(9)", "501(c)(17)"):
+            raise ValueError(f"{where}: Part VII is for a section 501(c)(7), (9) or (17) organization (subsection)")
+        for x in p7["items"]:
+            if not isinstance(x, dict) or set(x) - {"description", "income", "deductions", "set_asides"}:
+                raise ValueError(f"{where}: each investment_income item gives description, income, deductions and "
+                                 "set_asides")
+            row = {"description": str(x.get("description", "")), "income": num(x, "income", "investment income"),
+                   "deductions": num(x, "deductions", "investment income"),
+                   "set_asides": num(x, "set_asides", "investment income")}
+            row["total"] = row["deductions"] + row["set_asides"]
+            p7_rows.append(row)
+        if any(r["set_asides"] for r in p7_rows):
+            raise ValueError(f"{where}: Part VII set-asides are limited under section 512(a)(3)(E), which is not "
+                             "figured; give the trade's totals instead (TODO 13.24)")
+    facts["eosa_p7_income"] = Fact.of(sum((r["income"] for r in p7_rows), Decimal(0)))
+    facts["eosa_p7_deductions"] = Fact.of(sum((r["total"] for r in p7_rows), Decimal(0)))
     officers = [{"name": str(x.get("name", "")), "title": str(x.get("title", "")), "time_percent": x.get("time_percent"),
                  "compensation": num(x, "compensation", "officer")} for x in lists["officers"]]
     facts["eosa_officers"] = Fact.of(sum((o["compensation"] for o in officers), Decimal(0)))
-    outs = ["eosa_line1c", "eosa_line2", "eosa_line3", "eosa_line13a", "eosa_line13b", "eosa_p2_line8b", "eosa_p2_line15"]
+    outs = ["eosa_line1c", "eosa_line2", "eosa_line3", "eosa_line13a", "eosa_line13b", "eosa_p2_line8b", "eosa_p2_line15",
+            "eosa_p8_line4", "eosa_p8_line7", "eosa_p2_line13"]
     v = Evaluation(registry, year, facts).run(outs, guards=False)
     if v.unresolved or v.abstained:
         raise ValueError(f"{where}: Schedule A lines: {v.abstained or v.missing}")
     return {**{k: v.values[k] for k in outs}, "rents": rents, "debt_financed": dfp, "officers": officers,
+            "periodicals": periodicals, "investment_income": p7_rows,
             "rent_income": facts["eosa_rent_income"].value, "dfp_income": facts["eosa_dfp_income"].value,
             "dfp_deductions": facts["eosa_dfp_deductions"].value}
 

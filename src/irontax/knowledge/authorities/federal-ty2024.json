@@ -4097,7 +4097,10 @@
       "Cost of goods sold. Subtract line 7 from line 6",
       "Divide line 4 by line 5",
       "Multiply line 2 by line 6",
-      "Multiply line 3c by line 6"
+      "Multiply line 3c by line 6",
+      "Excess exempt expenses. Subtract line 5 from line 6, but do not enter more than the amount on line 4.",
+      "Excess readership costs. If line 6 is less than line 5, subtract line 6 from line 5. If line 5 is less than line 6, enter -0-",
+      "For each column showing a gain on line 4, enter the lesser of line 4 or line 7"
     ]
   },
   {
