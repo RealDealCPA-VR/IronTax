@@ -798,6 +798,10 @@ Global acceptance rules (apply to every task):
   codes AE-AG, with the same question) and AN (farming and fishing income: "as an item of information, on Schedule E
   (Form 1040), Part V, line 42. Don't report this income elsewhere", so the return states the Form 2210-F test, as
   for partnership box 14 code B). 2024-2026.
+  Part 48 done 2026-12-29: partnership box 20 code AN (the farming or fishing business's income and deductions, "See
+  section 1301": information for farm income averaging; asked farm_income_averaging, true refused by name since
+  Schedule J is not figured) and code AO (information a partner that is a PTP needs for the section 7704(c)(2)
+  test). 2024-2026.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2081,6 +2085,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (partnership box 20 codes AN and AO, 13.16 part 48):** information codes.
+  Gate: 2,060 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,049 authorities, 617 snapshots.
 - **2026-12-29 (S corporation box 17 codes AA-AC and AN, 13.16 part 47):** information codes.
   Gate: 2,060 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,049 authorities, 617 snapshots.
 - **2026-12-29 (partnership box 20 codes V, AE-AG and AY, 13.16 part 46):** information codes.

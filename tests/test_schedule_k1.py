@@ -629,3 +629,9 @@ def test_box_20_information_codes(kb):
         schedule_k1.prepare([k1(box1=20000, box20ag=6000000, form_8990_required=True)], 2025)
     with pytest.raises(ValueError, match="form_8990_required"):
         schedule_k1.prepare([k1(box1=20000, box20ae=1)], 2025)
+    # Codes AN (farm income averaging information) and AO (PTP information).
+    case["partnership_k1s"] = [k1(box1=20000, box20an=30000, box20ao=5, farm_income_averaging=False)]
+    v = values(resolve(case, kb))
+    assert (v["agi"], v["total_tax"]) == (base["agi"], base["total_tax"])
+    with pytest.raises(ValueError, match="Schedule J"):
+        schedule_k1.prepare([k1(box1=20000, box20an=30000, farm_income_averaging=True)], 2025)

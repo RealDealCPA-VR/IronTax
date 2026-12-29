@@ -2637,7 +2637,9 @@
       "Report the amount of excess taxable income in column (f) of Form 8990, Schedule A, line 47, if you’re required to file Form 8990.",
       "Enter the amount of excess business interest income in column (g) of Form 8990, Schedule A, line 47, if you’re required to file Form 8990.",
       "Code AG. Gross receipts for section 448(c).",
-      "Code AY. Foreign partners, Form 8990, Schedule A. The partnership will provide the information needed to complete Form 8990, Schedule A, for foreign partners"
+      "Code AY. Foreign partners, Form 8990, Schedule A. The partnership will provide the information needed to complete Form 8990, Schedule A, for foreign partners",
+      "Code AN. Farming and fishing business. If the partnership is involved in a farming or fishing business, it will report your distributive share of gross income and gains, as well as the losses and deductions attributable to such business activities. See section 1301.",
+      "Code AO. PTP information. The partnership will provide any information a PTP needs to determine whether it meets the 90% qualifying income test of section 7704(c) (2)."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
