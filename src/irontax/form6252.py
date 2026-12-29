@@ -25,6 +25,10 @@ An installment sale is a dict (Form 6252 line numbers in brackets):
     depreciation          allowed or allowable, including section 179 [9] (0)
     expenses              commissions and other expenses of sale [11] (0)
     excluded_home_gain    for a main home, the gain excluded under section 121 [15] (0)
+    like_kind_fmv         for a like-kind exchange with an installment note (filled in from Form 8824): the FMV of the
+                          like-kind property received, in the selling price but taken out of the contract price and
+                          not a payment (section 453(f)(6); Pub. 537, Like-Kind Exchange) (0)
+    like_kind_deferred_gain the gain the exchange postpones (Form 8824 line 24), taken out of the gross profit (0)
     payments              principal received this year, without interest [21] (0)
     prior_payments        principal received in prior years, including the year-of-sale excess of debt over basis
                           (line 20 of the year of sale) [23] (0; must be 0 in the year of sale)
@@ -124,11 +128,21 @@ def prepare(sales: list[dict], year: int) -> dict:
             raise ValueError(f"{what}: sold in {sold.year}, after {year}")
         term = holding_term(str(s.get("date_acquired")), sold)
         amt = {k: _d(s.get(k, 0), f"{what} {k}") for k in ("debt_assumed", "depreciation", "expenses",
-                                                           "excluded_home_gain", "payments", "prior_payments")}
+                                                           "excluded_home_gain", "payments", "prior_payments",
+                                                           "like_kind_fmv", "like_kind_deferred_gain")}
         price, cost = _d(s.get("selling_price"), f"{what} selling_price"), _d(s.get("cost"), f"{what} cost")
         dep = amt["depreciation"]
         if kind in ("capital", "nondepreciable") and dep:
             raise ValueError(f"{what}: {kind} property has no depreciation")
+        if amt["like_kind_fmv"] or amt["like_kind_deferred_gain"]:   # section 453(f)(6)
+            if kind not in ("capital", "nondepreciable") or amt["debt_assumed"] or amt["excluded_home_gain"] \
+                    or s.get("reduced_selling_price") is not None or s.get("line_25_recapture"):
+                raise ValueError(f"{what}: a like-kind exchange with an installment note is figured for capital or "
+                                 "nondepreciable property without debt assumed, a home exclusion, a reduced price or "
+                                 "line 25 recapture (TODO 13.30)")
+            if not ZERO < amt["like_kind_fmv"] < price or amt["like_kind_deferred_gain"] < 0:
+                raise ValueError(f"{what}: like_kind_fmv must be more than 0 and less than selling_price, and "
+                                 "like_kind_deferred_gain not below zero")
         if amt["excluded_home_gain"] and kind != "capital":
             raise ValueError(f"{what}: a main home exclusion needs property_type capital")
         if kind == "1250" and not s.get("macrs_real_property"):
@@ -186,9 +200,11 @@ def prepare(sales: list[dict], year: int) -> dict:
             raise ValueError(f"{what}: line 14 is zero or less; the installment method is only for a gain, so report "
                              "the sale on Form 4797 or Form 8949 instead")
         line[15] = amt["excluded_home_gain"]
-        line[16] = line[14] - line[15]
+        line[16] = line[14] - line[15] - amt["like_kind_deferred_gain"]   # Pub. 537: "The gross profit is reduced"
+        if line[16] <= 0:
+            raise ValueError(f"{what}: the gross profit is zero or less after the gain the exchange postpones")
         line[17] = max(ZERO, line[6] - line[13])
-        line[18] = line[7] + line[17]
+        line[18] = line[7] + line[17] - amt["like_kind_fmv"]   # "The contract price is reduced by the FMV"
         line[19] = (line[16] / line[18]).quantize(Decimal("0.0001"), ROUND_HALF_UP)
         contract = line[18]
         worksheet_b = None

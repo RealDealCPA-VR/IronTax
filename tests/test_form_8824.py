@@ -134,3 +134,56 @@ def test_additional_depreciation_follows_the_section_1250_rule_on_line_21():
     small = form8824.prepare([ex(**dict(bldg, cash_received=10000, like_kind_received_fmv=290000))], 2025)["rows"][0]
     assert small["lines"][21] == 10000 and small["lines"][22] == 0          # limited by line 20 (the boot)
     assert small["additional_depreciation_carried"] == 20000
+
+
+def _note_exchange(**kw):
+    x = {"description": "Real property", "real_property": True, "property_use": "investment", "related_party": False,
+         "date_acquired": "2015-01-01", "date_transferred": "2025-03-01", "date_identified": "2025-03-20",
+         "date_received": "2025-05-01", "adjusted_basis": 400000, "like_kind_received_fmv": 200000,
+         "installment_note": {"face": 800000, "payments": 0, "pledged": False, "section_453a_interest": False}}
+    x.update(kw)
+    return x
+
+
+def test_installment_note_publication_537_example():
+    # Pub. 537 (2025), Like-Kind Exchange: real property with an installment sale basis of 400,000 traded for like-kind
+    # property worth 200,000 and an 800,000 note (100,000 due in 2026, 700,000 in 2027). Selling price 1,000,000,
+    # gross profit 600,000, contract price 800,000, gross profit percentage 75%; no gain in 2025, 75,000 in 2026 and
+    # 525,000 in 2027.
+    from irontax import form6252
+    r = form8824.prepare([_note_exchange()], 2025)
+    line = r["rows"][0]["lines"]
+    assert (line[15], line[19], line[20], line[24], line[25]) == (800000, 600000, 600000, 0, 200000)
+    assert r["rows"][0]["to"] == "Form 6252" and r["facts"]["f8824_schedule_d_long"] == 0
+    sales = r["installment_sales"]
+    six = form6252.prepare(sales, 2025)["rows"][0]["lines"]
+    assert (six[5], six[16], six[18], six[19], six[24]) == (1000000, 600000, 800000, Decimal("0.75"), 0)
+    carried, _ = form6252.next_year(sales, form6252.prepare(sales, 2025))
+    assert form6252.prepare([{**carried[0], "payments": 100000}], 2026)["rows"][0]["lines"][24] == 75000
+    assert form6252.prepare([{**carried[0], "payments": 700000, "prior_payments": 100000}], 2026
+                            )["rows"][0]["lines"][24] == 525000   # the 2027 payment, figured with the 2026 form
+
+
+def test_installment_note_with_postponed_gain(kb):
+    # Basis 500,000 for like-kind property worth 600,000 and a 200,000 note: realized 300,000, recognized (line 20)
+    # 200,000, postponed (line 24) 100,000. Form 6252: selling price 800,000, gross profit 300,000 - 100,000 = 200,000,
+    # contract price 800,000 - 600,000 = 200,000, so 100%: the 50,000 of principal received in 2025 is all gain.
+    x = _note_exchange(adjusted_basis=500000, like_kind_received_fmv=600000,
+                       installment_note={"face": 200000, "payments": 50000, "pledged": False,
+                                         "section_453a_interest": False})
+    r = form8824.prepare([x], 2025)
+    assert (r["rows"][0]["lines"][20], r["rows"][0]["lines"][24], r["rows"][0]["lines"][25]) == (200000, 100000, 500000)
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 50000}, "like_kind_exchanges": [x]}, kb)
+    v = {**wp.calculation["values"], **{c.name: c.value for c in wp.conclusions}}
+    assert v["agi"] == 100000, wp.calculation["missing_facts"]
+
+
+@pytest.mark.parametrize("bad, message", [
+    ({"installment_note": {"face": 1000, "rate": 5}}, "installment_note is"),
+    ({"installment_note": {"face": 0}}, "more than 0"),
+    ({"installment_note": {"face": 1000}, "property_use": "business", "net_investment_income": True,
+      "depreciation": 5000}, "installment note with"),
+])
+def test_installment_note_refusals(bad, message):
+    with pytest.raises(ValueError, match=message):
+        form8824.prepare([_note_exchange(**bad)], 2025)

@@ -2652,7 +2652,11 @@
     "excerpts": [
       "Gross profit percentage. A certain percentage of each payment (after subtracting interest) is reported as installment sale income.",
       "you must report any depreciation recapture income in the year of sale, whether or not an installment payment was received that year.",
-      "The recapture income reported in the year of sale is included in your installment sale basis in determining your gross profit on the installment sale."
+      "The recapture income reported in the year of sale is included in your installment sale basis in determining your gross profit on the installment sale.",
+      "If, in addition to like-kind property, you receive an installment obligation in the exchange,",
+      "The contract price is reduced by the FMV of the like-kind property received in the trade.",
+      "The gross profit is reduced by any gain on the trade that can be postponed.",
+      "Like-kind property received in the trade isn’t consid- ered payment on the installment obligation."
     ],
     "verification": "verified"
   },
@@ -2673,7 +2677,8 @@
       "Section 1250 property. Enter the smaller of: 1. The gain you would have had to report as ordinary income because of additional depreciation if you had sold the property (see the Form 4797 instructions for line 26); or 2. The larger of: a. The gain shown on line 20, if any; or b. The excess, if any, of the gain in (1) above over the FMV of the section 1250 property received.",
       "Report a gain from the exchange of property used in a trade or business (and other noncapital assets) on Form 4797, line 5 or line 16. Report a gain from the exchange of capital assets according to the Schedule D (Form 1040) instructions for your tax return.",
       "Taylor enters $35,000 on line 21",
-      "Finley enters $30,000 on line 20, the lesser of line 15 or line 19."
+      "Finley enters $30,000 on line 20, the lesser of line 15 or line 19.",
+      "If the installment method applies to this exchange, see section 453(f)(6) to determine the installment sale income taxable for this year and report it on Form 6252."
     ],
     "verification": "verified"
   },
@@ -8037,6 +8042,20 @@
       "the adjusted basis of each of the retained intangibles is increased by the product of— (1) The loss that is not recognized solely by reason of this rule; and (2) A fraction, the numerator of which is the adjusted basis of the retained intangible on the date of the disposition and the denominator of which is the total adjusted bases of all the retained intangibles on that date.",
       "(iii) Property is not eligible for amortization in the month of disposition.",
       "Any amount that is properly included in the basis of an amortizable section 197 intangible after the first month of the 15-year period described in paragraph (f)(1)(i) of this section and before the expiration of that period is amortized ratably over the remainder of the 15-year period. For this purpose, the remainder of the 15-year period begins on the first day of the month in which the basis increase occurs."
+    ]
+  },
+  {
+    "id": "irc-453-f-6",
+    "citation": "IRC §453(f)(6)",
+    "title": "Installment method for a like-kind exchange with boot: contract price, gross profit and payments",
+    "type": "statute",
+    "source_id": "usc-26-453-2023",
+    "locator": "26 U.S.C. §453(f)(6)",
+    "url": "https://www.govinfo.gov/link/uscode/26/453?link-type=pdf&year=2023",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo). The Instructions for Form 8824 (line 22) point here when the installment method applies to an exchange.",
+    "verification": "verified",
+    "excerpts": [
+      "(6) Like-kind exchanges In the case of any exchange described in section 1031(b)— (A) the total contract price shall be reduced to take into account the amount of any property permitted to be received in such exchange without recognition of gain, (B) the gross profit from such exchange shall be reduced to take into account any amount not recognized by reason of section 1031(b), and (C) the term ‘‘payment’’, when used in any provision of this section other than subsection (b)(1), shall not include any property permitted to be received in such exchange without recognition of gain."
     ]
   }
 ]

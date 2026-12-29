@@ -950,6 +950,13 @@ def _prepare_form_4797(case: dict, year: int, kb: KnowledgeBase, facts: dict, co
         for name, value in casualty.items():
             totals[name] = totals.get(name, Decimal(0)) + value
         parts.append("Form 4684 Section B")
+    if exchanges:
+        prepared["exchanges"] = form8824.prepare(exchanges, year)
+        for name, value in prepared["exchanges"]["facts"].items():
+            totals[name] = totals.get(name, Decimal(0)) + value
+        parts.append(f"Form 8824 from {len(exchanges)} like-kind exchanges")
+        # An exchange with an installment note reports its recognized gain on Form 6252 (section 453(f)(6)).
+        installments = list(installments) + prepared["exchanges"]["installment_sales"]
     if installments:
         prepared["installments"] = form6252.prepare(installments, year)
         interest = Decimal(0)
@@ -967,11 +974,6 @@ def _prepare_form_4797(case: dict, year: int, kb: KnowledgeBase, facts: dict, co
         for name, value in prepared["installments"]["facts"].items():
             totals[name] = totals.get(name, Decimal(0)) + value
         parts.append(f"Form 6252 from {len(installments)} installment sales")
-    if exchanges:
-        prepared["exchanges"] = form8824.prepare(exchanges, year)
-        for name, value in prepared["exchanges"]["facts"].items():
-            totals[name] = totals.get(name, Decimal(0)) + value
-        parts.append(f"Form 8824 from {len(exchanges)} like-kind exchanges")
     ref = " and ".join(parts)
     for name, value in totals.items():
         if value or name.startswith("f4797_"):

@@ -7132,5 +7132,17 @@
   "text_sha256": "5a6635691831183303a73f94a3937a906b6e3ee6e2e01e66ca3c0f81872ce51e",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "usc-26-453-2023",
+  "title": "26 U.S.C. 453 (2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/453?link-type=pdf&year=2023",
+  "retrieved": "2026-12-29",
+  "original_sha256": "e09b949453c9c05b3a0e57b9e923910fe5604e405d672ba678190a993f5a1c6d",
+  "original_bytes": 169061,
+  "file": "usc-26-453-2023.txt",
+  "text_sha256": "41a1660dd8c413b7147010b45db1445247da53cb107c8349be1e47f9bb72e987",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

@@ -1504,6 +1504,14 @@ Global acceptance rules (apply to every task):
   used partly as a home: the Form 8824 worksheet steps for the home part do not reproduce its replacement-residence
   basis (Example 6), so that stays refused. Still open: Form 6252 contingent payments, Form 8824 installment notes and
   a property used partly as a home.
+  Part 8 done 2026-12-29: Form 8824 with an installment note (2024-2026): the note's face is other property on line
+  15, and the recognized gain goes to Form 6252 instead of line 22's form (Instructions for Form 8824, line 22: "see
+  section 453(f)(6)"; IRC 453(f)(6) stored as usc-26-453-2023; Pub. 537, Like-Kind Exchange): the selling price
+  includes the like-kind FMV, the contract price is reduced by it, the gross profit by the postponed gain (line 24),
+  and the like-kind property is not a payment. The sale carries to next year on Form 6252. Pub. 537's 2025 example is
+  a test (75%; 75,000 and 525,000 later). Refused by name: with a related party, a section 121 exclusion, several
+  properties received, other property given, liabilities, cash paid, exchange expenses or depreciation. Still open:
+  Form 6252 contingent payments and a property used partly as a home.
 
 ## Phase 14 — State and local
 
@@ -1855,6 +1863,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (Form 8824 installment notes, 13.30 part 8):** an exchange with a note reports its gain on Form 6252 (section 453(f)(6)).
+  Gate: 1,939 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 191 rules, 1,018 authorities, 588 snapshots.
 - **2026-12-29 (section 197(f)(1), 13.30 part 7):** a disallowed intangible loss raises the retained intangibles' bases.
   Gate: 1,934 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 191 rules, 1,017 authorities, 587 snapshots.
 - **2026-12-29 (partnership box 14 codes B and C, 13.16 part 42):** gross farming and nonfarm income as information.

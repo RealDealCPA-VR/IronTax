@@ -2471,7 +2471,11 @@
     "excerpts": [
       "Gross profit percentage. A certain percentage of each payment (after subtracting interest) is reported as installment sale income.",
       "you must report any depreciation recapture income in the year of sale, whether or not an installment payment was received that year.",
-      "The recapture income reported in the year of sale is included in your installment sale basis in determining your gross profit on the installment sale."
+      "The recapture income reported in the year of sale is included in your installment sale basis in determining your gross profit on the installment sale.",
+      "If, in addition to like-kind property, you receive an installment obligation in the exchange,",
+      "The contract price is reduced by the FMV of the like-kind property received in the trade.",
+      "The gross profit is reduced by any gain on the trade that can be postponed.",
+      "Like-kind property received in the trade isn’t consid- ered payment on the installment obligation."
     ],
     "verification": "verified"
   },
@@ -2492,7 +2496,8 @@
       "Section 1250 property. Enter the smaller of: 1. The gain you would have had to report as ordinary income because of additional depreciation if you had sold the property (see the Form 4797 instructions for line 26); or 2. The larger of: a. The gain shown on line 20, if any; or b. The excess, if any, of the gain in (1) above over the FMV of the section 1250 property received.",
       "Report a gain from the exchange of property used in a trade or business (and other noncapital assets) on Form 4797, line 5 or line 16. Report a gain from the exchange of capital assets according to the Schedule D (Form 1040) instructions for your tax return.",
       "Taylor enters $35,000 on line 21",
-      "Finley enters $30,000 on line 20, the lesser of line 15 or line 19."
+      "Finley enters $30,000 on line 20, the lesser of line 15 or line 19.",
+      "If the installment method applies to this exchange, see section 453(f)(6) to determine the installment sale income taxable for this year and report it on Form 6252."
     ],
     "verification": "verified"
   },

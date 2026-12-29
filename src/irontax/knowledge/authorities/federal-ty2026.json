@@ -2488,7 +2488,8 @@
       "Section 1250 property. Enter the smaller of: 1. The gain you would have had to report as ordinary income because of additional depreciation if you had sold the property (see the Form 4797 instructions for line 28); or 2. The larger of: a. The gain shown on line 20, if any; or b. The excess, if any, of the gain in (1) above over the FMV of the section 1250 property received.",
       "Report a gain from the exchange of property used in a trade or business (and other noncapital assets) on Form 4797, line 5 or line 17. Report a gain from the exchange of capital assets according to the Schedule D (Form 1040) instructions for your tax return.",
       "Taylor enters $35,000 on line 21",
-      "Finley enters $30,000 on line 20, the lesser of line 15 or line 19."
+      "Finley enters $30,000 on line 20, the lesser of line 15 or line 19.",
+      "If the installment method applies to this exchange, see section 453(f)(6) to determine the installment sale income taxable for this year and report it on Form 6252."
     ],
     "verification": "verified"
   },

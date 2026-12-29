@@ -34,6 +34,16 @@ An exchange is a dict (Form 8824 line numbers in brackets):
                                 line 15 less the exclusion or line 19, and line 25 adds the exclusion back. Refused with
                                 a related party, other property given, section 1245 depreciation, or depreciation when
                                 line 20 is more than zero; a property used partly as a home (partly_home) is refused
+    installment_note            the buyer's installment note received with the like-kind property: {"face" (its face
+                                amount, without interest), "payments" (principal received this year, 0), and for a
+                                selling price over $150,000 "pledged" and "section_453a_interest" (and any
+                                "section_453a_exception") as for Form 6252}. The note is other property on line 15,
+                                and the recognized gain is reported on Form 6252 (section 453(f)(6); Pub. 537,
+                                Like-Kind Exchange: the like-kind FMV is taken out of the contract price and is not a
+                                payment, and the postponed gain out of the gross profit) instead of line 22's form; the
+                                sale is returned in "installment_sales". Refused with a related party, a section 121
+                                exclusion, received_properties, other property given, liabilities, cash paid,
+                                exchange expenses or depreciation
     liabilities_relieved        liabilities the other party assumed [15] (0)
     liabilities_assumed         liabilities you assumed [18] (0)
     cash_paid                   cash you paid [18] (0)
@@ -70,7 +80,7 @@ gain) or the line 20 gain plus the FMV of the non-section 1245 property received
 (business, held more than 1 year), Form 4797 line 16 (2026: 17; held 1 year or less) or Schedule D. The Schedule D
 worksheet has no Form 8824 line, so the unrecaptured section 1250 gain in line 22 is figured from section
 1(h)(6)(A): the gain that would be ordinary under the line 21 section 1250 rule if all depreciation counted.
-Multi-asset exchanges, a property used partly as a home, installment notes, additional
+Multi-asset exchanges, a property used partly as a home, additional
 depreciation with section 1245 depreciation, a section 121 exclusion or a holding of 1 year or less, the 45- and 180-day limits being missed are refused by name.
 """
 from __future__ import annotations
@@ -102,7 +112,7 @@ def prepare(exchanges: list[dict], year: int) -> dict:
     """Lines 15-25 per exchange, and the totals for Form 4797, Schedule D, the section 1250 amounts and Form 8960."""
     totals = {"f4797_section_1231": ZERO, "f4797_ordinary": ZERO, "f8824_schedule_d_short": ZERO,
               "f8824_schedule_d_long": ZERO, "f8824_unrecaptured_1250": ZERO, "f8960_line5b": ZERO}
-    rows = []
+    rows, installment_sales = [], []
     for n, x in enumerate(exchanges, 1):
         what = f"exchange {n} ({x.get('description', '')})"
         if x.get("related_party_disposition"):
@@ -127,7 +137,7 @@ def prepare(exchanges: list[dict], year: int) -> dict:
                 raise ValueError(f"{what}: with a disposition within 2 years (or replacement property a related party "
                                  "sold into the exchange) and no line 11 exception, report the property given up as if "
                                  "the exchange had been a sale (property_sales or transactions)")
-        for key in ("multi_asset", "partly_home", "installment_note"):
+        for key in ("multi_asset", "partly_home"):
             if x.get(key):
                 raise ValueError(f"{what}: {key.replace('_', ' ')} is not supported (TODO 13.30)")
         transferred = _date(x.get("date_transferred"), f"{what} date_transferred")
@@ -143,6 +153,22 @@ def prepare(exchanges: list[dict], year: int) -> dict:
             "cash_received", "liabilities_relieved", "liabilities_assumed", "cash_paid", "exchange_expenses",
             "section_1245_depreciation")}
         basis = _d(x.get("adjusted_basis"), f"{what} adjusted_basis")
+        note = x.get("installment_note")
+        if note is not None:
+            if not isinstance(note, dict) or "face" not in note or set(note) - {
+                    "face", "payments", "pledged", "section_453a_interest", "section_453a_exception"}:
+                raise ValueError(f"{what}: installment_note is {{face, payments, pledged, section_453a_interest, "
+                                 "section_453a_exception}")
+            if related or x.get("section_121_exclusion") or x.get("received_properties") \
+                    or x.get("other_property_given") or any(_d(x.get(k, 0), f"{what} {k}") for k in (
+                        "liabilities_relieved", "liabilities_assumed", "cash_paid", "exchange_expenses",
+                        "depreciation", "section_1245_depreciation", "additional_depreciation")):
+                raise ValueError(f"{what}: an installment note with a related party, a section 121 exclusion, several "
+                                 "properties received, other property given, liabilities, cash paid, exchange "
+                                 "expenses or depreciation is not supported (TODO 13.30)")
+            face = _d(note["face"], f"{what} installment_note face")
+            if face <= 0:
+                raise ValueError(f"{what}: installment_note face must be more than 0")
         props = _received(x, what)
         if props:
             received_fmv = sum((q["fmv"] for q in props if q["like_kind"]), ZERO)
@@ -162,7 +188,7 @@ def prepare(exchanges: list[dict], year: int) -> dict:
         other = _other_given(x.get("other_property_given"), what, transferred, totals)
         net_relief = a["liabilities_relieved"] - a["liabilities_assumed"] - a["cash_paid"] - other.get(12, ZERO)
         line = {16: received_fmv, **other}
-        before_expenses = a["cash_received"] + max(ZERO, net_relief)
+        before_expenses = a["cash_received"] + max(ZERO, net_relief) + (face if note is not None else ZERO)
         used = min(a["exchange_expenses"], before_expenses)
         line[15] = before_expenses - used
         line[17] = line[15] + line[16]
@@ -209,6 +235,22 @@ def prepare(exchanges: list[dict], year: int) -> dict:
             row["section_121_exclusion"] = excluded
         if props:
             row["received_bases"] = _allocate(props, line[25])
+        if note is not None:   # section 453(f)(6): the recognized gain is installment sale income on Form 6252
+            if line[22] > 0:
+                sale = {"description": row["description"], "property_type": "capital" if use == "investment"
+                        else "nondepreciable", "date_acquired": str(x.get("date_acquired")),
+                        "date_sold": str(transferred), "related_party": False, "selling_price": line[17],
+                        "cost": basis, "payments": a["cash_received"] + _d(note.get("payments", 0),
+                                                                            f"{what} installment_note payments"),
+                        "like_kind_fmv": line[16], "like_kind_deferred_gain": line[24],
+                        **{k: note[k] for k in ("pledged", "section_453a_interest", "section_453a_exception")
+                           if k in note}}
+                if use == "business":
+                    sale["net_investment_income"] = x["net_investment_income"]
+                installment_sales.append(sale)
+                row["to"] = "Form 6252"
+            rows.append(row)
+            continue
         totals["f4797_ordinary"] += line[21]                     # Form 4797 line 16 (2026: 17)
         if use == "investment":
             row["to"] = "Schedule D line 4" if term == "short" else "Schedule D line 11"
@@ -234,7 +276,7 @@ def prepare(exchanges: list[dict], year: int) -> dict:
         if use == "business" and not x["net_investment_income"]:
             totals["f8960_line5b"] -= line[21] + line[22]
         rows.append(row)
-    return {"rows": rows, "facts": totals}
+    return {"rows": rows, "facts": totals, "installment_sales": installment_sales}
 
 
 def _received(x: dict, what: str) -> list:

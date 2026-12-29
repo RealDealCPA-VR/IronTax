@@ -13,7 +13,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any
 
-from . import form4562, form6252
+from . import form4562, form6252, form8824
 from .engine import Evaluation, Fact
 from .knowledge import KnowledgeBase, load_knowledge
 from .money import to_jsonable
@@ -272,9 +272,11 @@ def roll_forward(case: dict, kb: KnowledgeBase | None = None) -> dict[str, Any]:
         assets, done = form4562.next_year(case["assets"], prepared, year, kb.registry)
         finished += [{"kind": "asset", **d} for d in done]
     installments = []
-    if case.get("installment_sales"):
-        installments, done = form6252.next_year(case["installment_sales"],
-                                                form6252.prepare(case["installment_sales"], year))
+    sales_6252 = list(case.get("installment_sales") or [])
+    if case.get("like_kind_exchanges"):   # an exchange with an installment note continues on Form 6252
+        sales_6252 += form8824.prepare(case["like_kind_exchanges"], year)["installment_sales"]
+    if sales_6252:
+        installments, done = form6252.next_year(sales_6252, form6252.prepare(sales_6252, year))
         finished += [{"kind": "installment sale", **d} for d in done]
     next_year = {"tax_year": year + 1, **({"return": return_type} if return_type != "1040" else {}), "facts": next_facts,
                  **({"partnership_k1s": partnerships} if partnerships else {}),
