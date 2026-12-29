@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.guard.k1",
-    "version": "1.8.0",
+    "version": "1.9.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -20,12 +20,12 @@
         "type": "bool",
         "default": false,
         "assumption": "No Schedule K-1 (Form 1041) amounts from estates or trusts other than those given in the case's estate_trust_k1s",
-        "description": "Any Schedule K-1 (Form 1041) amount from an estate or trust that is not computed: boxes 6-9, 11 codes A and B, 12 other than code A, 13 other than codes A and B, and 14 other than code H. Boxes 1-5, 10, 11 codes C-F, 12 code A, 13 codes A and B and 14 code H (when positive) are computed: give them in the case's estate_trust_k1s. Partnership K-1s (Form 1065) and S corporation K-1s (Form 1120-S) are computed too: give them in the case's partnership_k1s and s_corporation_k1s"
+        "description": "Any Schedule K-1 (Form 1041) amount from an estate or trust that is not computed: box 9, box 11 codes A and B, 12 other than code A, 13 other than codes A and B, and 14 other than code H. Boxes 1-8, 10, 11 codes C-F, 12 code A, 13 codes A and B and 14 code H (when positive) are computed: give them in the case's estate_trust_k1s. Partnership K-1s (Form 1065) and S corporation K-1s (Form 1120-S) are computed too: give them in the case's partnership_k1s and s_corporation_k1s"
       }
     },
     "condition": "has_k1_income",
     "provision": "Flow-through income from estates and trusts (Schedule E Part III, K-1 QBI items)",
-    "message": "These estate and trust K-1 items (business and rental income, deductions on termination, AMT items other than code A, credits other than estimated taxes and backup withholding, QBI) are not computed.",
+    "message": "These estate and trust K-1 items (directly apportioned deductions, deductions on termination, AMT items other than code A, credits other than estimated taxes and backup withholding, QBI) are not computed.",
     "todo": "13.18",
     "affects": [
       "total_income",

@@ -14,6 +14,17 @@ the Instructions for Schedule K-1 (Form 1041) (2024-2026), the amounts are added
     box5     other portfolio and nonbusiness income (royalties, annuities, income in respect of a decedent):
              Schedule E line 33 column (f), nonpassive, and so on Form 8960 line 4a (box 14 code H adjusts any part
              that is not net investment income); it also asks EIC Worksheet 1, since it can include royalties
+    box6     ordinary business income (a positive amount): Schedule E line 33 column (d) when passive, (f) when not
+             (asked: material_participation). Passive income goes on Form 8582 line 2a (Part V), where it is net
+             investment income and frees other passive losses; nonpassive income is not net investment income
+             (asked: trading_business; true, a business of trading financial instruments or commodities, is refused
+             by name)
+    box7     net rental real estate income (a positive amount): Schedule E line 33 column (d), a rental activity and so
+             passive: Form 8582 line 1a with active participation (Part IV), else line 2a (asked:
+             active_participation, real_estate_professional; true, a nonpassive rental, is refused by name)
+    box8     other rental income (a positive amount): Schedule E line 33 column (d), Form 8582 line 2a
+             An estate or trust passes a loss to its beneficiaries only in its final year (box 11), so boxes 6-8 are
+             income; their passive income also asks EIC Worksheet 1.
     box10    estate tax deduction on income in respect of a decedent: Schedule A line 16 (2026: line 17e), with the
              other itemized deductions
     box11c   short-term capital loss carryover on termination (a positive amount): Schedule D line 5, as a loss
@@ -32,8 +43,8 @@ the Instructions for Schedule K-1 (Form 1041) (2024-2026), the amounts are added
     box14h   net investment income tax adjustment, when positive: Form 8960 line 7, which also increases MAGI on
              line 13 (a negative amount, with its MAGI adjustment from the trust's statement, is refused by name)
 
-The amounts are positive (box 12 code A is signed). Every other box is refused by name: 6-8 (business and rental income, which the passive activity rules may limit), 9,
-11 codes A and B (excess deductions on termination), 12 other than code A, 13 other than codes A and B, and 14 other than code H.
+The amounts are positive (box 12 code A is signed). Every other box is refused by name: 9 (directly apportioned
+deductions), 11 codes A and B (excess deductions on termination), 12 other than code A, 13 other than codes A and B, and 14 other than code H.
 """
 
 from __future__ import annotations
@@ -50,12 +61,27 @@ BOXES = {"box5": "estate_trust_income", "box1": "taxable_interest", "box2a": "or
 # Boxes whose amount is a loss on its line.
 LOSSES = ("box11c", "box11d")
 REFUSED = {
-    "box6": "box 6 (ordinary business income)", "box7": "box 7 (net rental real estate income)",
-    "box8": "box 8 (other rental income)", "box9": "box 9 (directly apportioned deductions)",
+    "box9": "box 9 (directly apportioned deductions)",
     "box11": "box 11 codes A and B (excess deductions on termination)", "box12": "box 12 other than code A (alternative minimum tax items: codes B-F refigure Form 6251 Part III)",
     "box13": "box 13 (credits other than codes A and B, estimated taxes and backup withholding)", "box14": "box 14 other than code H (other information)",
 }
-FACTS = tuple(dict.fromkeys(BOXES.values())) + ("beneficiary_lt_loss_carryover", "est_payment_q4")
+# Boxes 6-8: business and rental income, placed by whether it is passive.
+ACTIVITY = ("box6", "box7", "box8")
+FLAGS = ("nol_from_years_after_2017", "material_participation", "trading_business", "active_participation",
+         "real_estate_professional")
+ASK = {"material_participation": "you materially participated in the trade or business in box 6",
+       "trading_business": "the box 6 trade or business is trading in financial instruments or commodities",
+       "active_participation": "you actively participated in the rental real estate in box 7",
+       "real_estate_professional": "you qualified as a real estate professional and materially participated in the "
+                                   "rental real estate in box 7"}
+FACTS = tuple(dict.fromkeys(BOXES.values())) + ("beneficiary_lt_loss_carryover", "est_payment_q4",
+                                                "k1_nonpassive_income", "f8582_line1a", "f8582_line2a")
+
+
+def _flag(k1: dict, key: str, what: str) -> bool:
+    if not isinstance(k1.get(key), bool):
+        raise ValueError(f"{what}: say whether {ASK[key]} ({key}: true or false)")
+    return k1[key]
 
 
 def _d(value, what: str) -> Decimal:
@@ -75,7 +101,7 @@ def prepare(k1s: list, year: int) -> dict:
     if not 2024 <= int(year) <= 2026:
         raise ValueError(f"Schedule K-1 (Form 1041) is supported for 2024-2026, not {year}")
     facts = {name: Decimal(0) for name in FACTS}
-    rows = []
+    rows, passive = [], Decimal(0)
     for n, k1 in enumerate(k1s, 1):
         if not isinstance(k1, dict):
             raise ValueError(f"estate_trust_k1s entry {n} must be an object")
@@ -84,7 +110,7 @@ def prepare(k1s: list, year: int) -> dict:
             raise ValueError(f"estate_trust_k1s entry {n} needs estate_or_trust, the name of the estate or trust")
         what = f"Schedule K-1 (Form 1041) {n} ({name})"
         for key in k1:
-            if key in ("estate_or_trust", "nol_from_years_after_2017") or key in BOXES:
+            if key == "estate_or_trust" or key in FLAGS or key in BOXES or key in ACTIVITY:
                 continue
             # box11a, box13a, box14 ... : the longest refused box the key starts with
             base = next((b for b in sorted(REFUSED, key=len, reverse=True) if key.startswith(b)), None)
@@ -113,9 +139,33 @@ def prepare(k1s: list, year: int) -> dict:
             if not after_2017:
                 raise ValueError(f"{what}: an NOL carryover (box 11 code E) from a tax year before 2018 has its own "
                                  f"20-year period, which the K-1 does not give; it is not supported ({TODO})")
+        act = {box: _d(k1.get(box, 0), f"{what} {box}") for box in ACTIVITY}
+        for box, value in act.items():
+            if value < 0:
+                raise ValueError(f"{what}: {box} can't be negative: an estate or trust passes a loss to its beneficiaries "
+                                 "only in its final year (box 11)")
+        if act["box6"]:
+            if not _flag(k1, "material_participation", what):
+                facts["f8582_line2a"] += act["box6"]
+                passive += act["box6"]
+            elif _flag(k1, "trading_business", what):
+                raise ValueError(f"{what}: nonpassive income from a business of trading financial instruments or "
+                                 f"commodities (box 6) is net investment income on Form 8960 line 4c, which is not "
+                                 f"figured for a trust's K-1 ({TODO})")
+            else:
+                facts["k1_nonpassive_income"] += act["box6"]
+        if act["box7"]:
+            if _flag(k1, "real_estate_professional", what):
+                raise ValueError(f"{what}: a real estate professional's nonpassive rental real estate income (box 7) "
+                                 f"is not supported ({TODO})")
+            facts["f8582_line1a" if _flag(k1, "active_participation", what) else "f8582_line2a"] += act["box7"]
+            passive += act["box7"]
+        facts["f8582_line2a"] += act["box8"]
+        passive += act["box8"]
+        a.update(act)
         for box, fact in BOXES.items():
             facts[fact] += -a[box] if box in LOSSES else a[box]
         facts["beneficiary_lt_loss_carryover"] += a["box11d"]
         facts["est_payment_q4"] += a["box13a"]
         rows.append({"estate_or_trust": name, **{box: value for box, value in a.items() if value}})
-    return {"facts": facts, "rows": rows}
+    return {"facts": facts, "rows": rows, "passive": passive}

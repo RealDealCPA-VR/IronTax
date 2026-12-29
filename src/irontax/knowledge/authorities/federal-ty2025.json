@@ -2617,7 +2617,10 @@
     "excerpts": [
       "4 Royalties received",
       "32 Total partnership and S corporation income or (loss). Combine lines 30 and 31",
-      "41 Total income or (loss). Combine lines 26, 32, 37, 39, and 40. Enter the result here and on Schedule"
+      "41 Total income or (loss). Combine lines 26, 32, 37, 39, and 40. Enter the result here and on Schedule",
+      "(d) Passive income",
+      "Add columns (d) and (f) of line 34a",
+      "37 Total estate and trust income or (loss). Combine lines 35 and 36"
     ],
     "verification": "verified"
   },
@@ -2909,7 +2912,9 @@
       "The deduction for regular tax purposes, reported as code E, is reported on Schedule 1 (Form 1040), line 8a. A deduction for an Alternative Tax NOL (ATNOL) carryover for alternative minimum tax (AMT) purposes, reported as code F, is reported on Form 6251, line 2f.",
       "Code A. Credit for estimated taxes. The beneficiary treats this amount as a payment of estimated tax. To figure any underpayment and penalty on Form 2210, Underpayment of Estimated Tax by Individuals, Estates, and Trusts, treat the amount entered in box 13, code A, as an estimated tax payment made on January 15, 2026.",
       "Code H. Net investment income tax. This amount is the beneficiary's adjustment for section 1411 net investment income or deductions. Enter this amount on line 7 of Form 8960, as applicable.",
-      "Code A, Adjustment for minimum tax purposes, is the total amount reported on Form 6251, line 2j. Codes B through F represent the portion, if any, of the amount included in code A."
+      "Code A, Adjustment for minimum tax purposes, is the total amount reported on Form 6251, line 2j. Codes B through F represent the portion, if any, of the amount included in code A.",
+      "The fiduciary will provide you with a separate schedule showing your distributive share of income from each trade or business, net rental real estate, or other rental activity.",
+      "Any losses reported in boxes 6 through 8 may be subject to the passive loss limitations of section 469"
     ],
     "verification": "verified"
   },
@@ -6880,7 +6885,9 @@
     "source_id": "irs-f1041sk1-2025",
     "locator": "Page 2, where each box goes on Form 1040",
     "excerpts": [
-      "5. Other portfolio and nonbusiness Schedule E, line 33, column (f)"
+      "5. Other portfolio and nonbusiness Schedule E, line 33, column (f)",
+      "6. Ordinary business income Schedule E, line 33, column (d) or (f)",
+      "7. Net rental real estate income Schedule E, line 33, column (d) or (f) 8. Other rental income"
     ],
     "verification": "verified"
   }

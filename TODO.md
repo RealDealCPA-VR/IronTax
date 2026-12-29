@@ -819,8 +819,15 @@ Global acceptance rules (apply to every task):
   K-1 (Form 1041) page 2, 2024-2026, now stored as sources), nonpassive, so on Schedule 1 line 5 and Form 8960 line
   4a (input estate_trust_income; rules fed.ind.schedule_e_partnerships 1.13.0 and fed.ind.form_8960 1.9.0). It
   asks EIC Worksheet 1, since box 5 can include royalties. The NIIT issue now triggers on box 5 and box 14 code H,
-  so the NIIT is shown for them. Still open in 13.18: boxes 6-9, 11 codes A and B, 12 codes B-J, 13 credits and 14
-  other than code H, and the items listed in the heading.
+  so the NIIT is shown for them.
+  Part 9 done 2026-12-29: boxes 6-8, business and rental income: Schedule E line 33 column (d) or (f) (Schedule
+  K-1 (Form 1041) page 2). Passive income goes on Form 8582 (box 7 on line 1a with active participation, the rest
+  on line 2a), where it is net investment income and frees other passive losses; box 6 with material
+  participation is nonpassive (k1_nonpassive_income, not net investment income). Asked: material_participation,
+  trading_business, active_participation, real_estate_professional; a trading business and a real estate
+  professional's rental are refused by name, as are negative amounts (a trust passes losses only in its final
+  year, box 11). Still open in 13.18: box 9, 11 codes A and B, 12 codes B-J, 13 credits and 14 other than code H,
+  and the items listed in the heading.
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -1778,6 +1785,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (estate and trust K-1 business and rental income, 13.18 part 9):** boxes 6-8 on Schedule E line 33 and Form 8582.
+  Gate: 1,905 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 190 rules, 1,016 authorities, 586 snapshots.
 - **2026-12-29 (estate and trust K-1 portfolio income, 13.18 part 8):** box 5 on Schedule E line 33 and Form 8960.
   Gate: 1,896 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 190 rules, 1,016 authorities, 586 snapshots.
 - **2026-12-29 (estate and trust K-1 AMT adjustment, 13.18 part 7):** box 12 code A on Form 6251 line 2j.

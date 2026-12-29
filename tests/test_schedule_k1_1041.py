@@ -30,7 +30,7 @@ def test_boxes_are_added_to_their_lines():
 
 
 @pytest.mark.parametrize("k1, message", [
-    ({"box6": 100}, "box 6 \\(ordinary business income\\)"),
+    ({"box9a": 100}, "box 9 \\(directly apportioned deductions\\)"),
     ({"box12b": 100}, "box 12 other than code A"),
     ({"box11a": 100}, "box 11 codes A and B"),
     ({"box13c": 100}, "box 13 \\(credits other than codes A and B"),
@@ -183,3 +183,48 @@ def test_portfolio_income_asks_eic_worksheet_1():
     facts = {}
     _prepare_estate_trust_k1s({"estate_trust_k1s": [{"estate_or_trust": "T", "box5": 500}]}, 2025, facts)
     assert facts["eic_worksheet1_items"].value is True and facts["estate_trust_income"].value == 500
+
+
+def _k1(**boxes):
+    return {"estate_or_trust": "T", **boxes}
+
+
+def test_business_and_rental_income_passive_and_nonpassive(kb):
+    def run(wages, k1, **facts):
+        return values(resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": wages, **facts},
+                               "estate_trust_k1s": [k1]}, kb))
+    # Passive: box 6 5,000 (no material participation), box 7 3,000 (active participation), box 8 2,000: Form 8582
+    # lines 1a 3,000 and 2a 7,000, line 10 10,000, nothing disallowed. AGI 70,000, taxable income 54,250, tax 6,855.
+    v = run(60000, _k1(box6=5000, box7=3000, box8=2000, material_participation=False, active_participation=True,
+                       real_estate_professional=False))
+    assert (v["agi"], v["taxable_income"], v["total_tax"]) == (70000, 54250, 6855)
+    # The passive income frees a 4,000 passive loss stated on Form 8582 line 2b: line 3 is 6,000, so the whole loss
+    # is allowed (line 11) and 6,000 is reported. Without the trust income the loss is suspended (line 3 -4,000).
+    assert run(60000, _k1(box8=10000), f8582_line2b=4000)["agi"] == 66000
+    assert run(60000, _k1(box1=0), f8582_line2b=4000)["agi"] == 60000
+    # Wages 200,000 and box 6 10,000: regular tax 39,467 (taxable income 194,250). Passive income is net investment
+    # income (NIIT 3.8% of 10,000 = 380, total 39,847); a materially participating, non-trading beneficiary's is not.
+    assert run(200000, _k1(box6=10000, material_participation=False))["total_tax"] == 39847
+    v = run(200000, _k1(box6=10000, material_participation=True, trading_business=False))
+    assert (v["agi"], v["total_tax"]) == (210000, 39467)
+
+
+@pytest.mark.parametrize("k1, message", [
+    (_k1(box6=100), r"material_participation: true or false"),
+    (_k1(box6=100, material_participation=True), r"trading_business: true or false"),
+    (_k1(box6=100, material_participation=True, trading_business=True), "trading financial instruments"),
+    (_k1(box7=100), r"real_estate_professional: true or false"),
+    (_k1(box7=100, real_estate_professional=True), "real estate professional's nonpassive rental"),
+    (_k1(box7=100, real_estate_professional=False), r"active_participation: true or false"),
+    (_k1(box8=-100), "box8 can't be negative: an estate or trust passes a loss"),
+])
+def test_business_and_rental_questions_and_refusals(k1, message):
+    with pytest.raises(ValueError, match=message):
+        schedule_k1_1041.prepare([k1], 2025)
+
+
+def test_passive_income_asks_eic_worksheet_1():
+    from irontax.pipeline import _prepare_estate_trust_k1s
+    facts = {}
+    _prepare_estate_trust_k1s({"estate_trust_k1s": [_k1(box8=700)]}, 2025, facts)
+    assert facts["eic_worksheet1_items"].value is True and facts["f8582_line2a"].value == 700
