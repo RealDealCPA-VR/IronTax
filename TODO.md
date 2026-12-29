@@ -1181,6 +1181,13 @@ Global acceptance rules (apply to every task):
   column (A) and 6 + 11 to column (B). Included above the specified payments is refused. Hand-worked test: two
   controlled organizations. Still open: Part VII set-asides, the 2026 corporate limit, the 2026 section 170(b)(1)(G)
   limit, the 2026 worksheet, Form 8995-A for a trust and the guarded organizations.
+  Part 11 done 2026-12-29: Part VII set-asides. A section 501(c)(7) organization's are taken as stated (section
+  512(a)(3)(E)(i) limits only (9) and (17) organizations; 26 U.S.C. 512, 2023 text, added as usc-26-512-2023); a (9)
+  or (17) organization's are taken as stated when substantially all of its contributions are made by tax-exempt
+  employers (exempt_employers: true, section 512(a)(3)(E)(iii)), and otherwise refused by name (the section 419A
+  account limit is not figured). Hand-worked tests: a social club's set-aside; a VEBA under clause (iii); the refusal.
+  Still open: the section 419A account limit, the 2026 corporate limit, the 2026 section 170(b)(1)(G) limit, the 2026
+  worksheet, Form 8995-A for a trust and the guarded organizations.
 - [ ] 13.25 What 13.13 refuses or guards: foreign source losses on Form 1116 (separate limitation loss allocation and
   the overall foreign loss recapture), foreign qualified dividends and capital gains that need adjusting (the Worksheet
   for Line 18), the categories other than passive and general (section 951A, foreign branch, section 901(j), treaty
@@ -2043,6 +2050,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (Schedule A (Form 990-T) Part VII set-asides, 13.24 part 11):** section 512(a)(3)(E).
+  Gate: 2,049 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,049 authorities, 617 snapshots.
 - **2026-12-29 (Schedule A (Form 990-T) Part VI, 13.24 part 10):** controlled organizations.
   Gate: 2,049 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,048 authorities, 616 snapshots.
 - **2026-12-29 (Schedule A (Form 990-T) Parts VII-IX, 13.24 part 9):** investment income, exploited activities, advertising.

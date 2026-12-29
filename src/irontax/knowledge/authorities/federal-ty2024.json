@@ -8478,5 +8478,20 @@
     "excerpts": [
       "an amount which is the same percentage (but not in excess of 100 percent) of the total gross income derived during the taxable year from or on account of such property"
     ]
+  },
+  {
+    "id": "irc-512-a-3-e",
+    "citation": "IRC §512(a)(3)(E)",
+    "title": "Limit on the set-asides of a section 501(c)(9) or (17) organization",
+    "type": "statute",
+    "source_id": "usc-26-512-2023",
+    "locator": "26 U.S.C. §512(a)(3)(E)(i) and (iii)",
+    "url": "https://www.govinfo.gov/link/uscode/26/512?link-type=pdf&year=2023",
+    "verification": "verified",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo). The source text runs 'the 5taxable year period' together (a footnote marker in the printed Code).",
+    "excerpts": [
+      "In the case of any organization described in paragraph (9) or (17) of section 501(c), a set-aside for any purpose specified in clause (ii) of subparagraph (B) may be taken into account under subparagraph (B) only to the extent that such set-aside does not result in an amount of assets set aside for such purpose in excess of the account limit determined under section 419A",
+      "This subparagraph shall not apply to any organization if substantially all of the contributions to such organization are made by employers who were exempt from tax under this chapter throughout the 5taxable year period ending with the taxable year in which the contributions are made."
+    ]
   }
 ]

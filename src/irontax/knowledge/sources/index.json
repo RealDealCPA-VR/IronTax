@@ -7480,5 +7480,17 @@
   "text_sha256": "f95b69c4e7dc9f304af145874ba30c0918ba4e8f5453594bafca78bc2611efb3",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "usc-26-512-2023",
+  "title": "26 U.S.C. 512, Unrelated business taxable income (2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/512?link-type=pdf&year=2023",
+  "retrieved": "2026-12-29",
+  "original_sha256": "f6d02a5f8c1390b53104b753434211f01d48449a2dda88ef13ad63b557df8630",
+  "original_bytes": 187180,
+  "file": "usc-26-512-2023.txt",
+  "text_sha256": "81ccf3b1f793fda3e884df287061208ff75fc583e343c2c625a8e8980df8cdc5",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

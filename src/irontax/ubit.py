@@ -27,7 +27,9 @@ property's personal_property_rent (line 2a), real_and_personal_rent (2b) and ded
 ("debt_financed": each property's gross_income, depreciation, other_deductions, average_acquisition_debt and
 average_adjusted_basis, figured by rule fed.eo.debt_financed), Part X ("officers": name, title, time_percent,
 compensation), Part VII ("investment_income": the organization's "subsection" ("501(c)(7)", "501(c)(9)" or
-"501(c)(17)") and its "items", each with description, income, deductions and set_asides), Part VIII
+"501(c)(17)"), its "items", each with description, income, deductions and set_asides, and for a (9) or (17)
+organization with set-asides "exempt_employers": true when substantially all of its contributions are made by
+tax-exempt employers (section 512(a)(3)(E)(iii); otherwise its section 419A account limit is refused)), Part VIII
 ("exploited_activity": description, gross_income, expenses, exempt_income, exempt_expenses), Part IX ("advertising":
 each periodical's name, advertising_income, direct_costs, readership_costs and circulation_income, figured by rule
 fed.eo.periodical) and Part II ("salaries", "repairs", "bad_debts", "interest", "taxes", "depreciation",
@@ -208,7 +210,8 @@ def _lines(registry, year: int, sa: Any, where: str) -> dict:
     p7 = sa.get("investment_income")
     p7_rows = []
     if p7 is not None:
-        if not isinstance(p7, dict) or set(p7) - {"subsection", "items"} or not isinstance(p7.get("items"), list):
+        if (not isinstance(p7, dict) or set(p7) - {"subsection", "items", "exempt_employers"}
+                or not isinstance(p7.get("items"), list)):
             raise ValueError(f"{where}: investment_income gives the organization's subsection and its items")
         sub = p7.get("subsection")
         if sub not in ("501(c)(7)", "501(c)(9)", "501(c)(17)"):
@@ -222,9 +225,11 @@ def _lines(registry, year: int, sa: Any, where: str) -> dict:
                    "set_asides": num(x, "set_asides", "investment income")}
             row["total"] = row["deductions"] + row["set_asides"]
             p7_rows.append(row)
-        if any(r["set_asides"] for r in p7_rows):
-            raise ValueError(f"{where}: Part VII set-asides are limited under section 512(a)(3)(E), which is not "
-                             "figured; give the trade's totals instead (TODO 13.24)")
+        if sub != "501(c)(7)" and any(r["set_asides"] for r in p7_rows) and p7.get("exempt_employers") is not True:
+            raise ValueError(f"{where}: the set-asides of a section {sub} organization are limited to its section 419A "
+                             "account limit (section 512(a)(3)(E)), which is not figured; give the trade's totals "
+                             "instead, or exempt_employers: true if substantially all of its contributions are made "
+                             "by tax-exempt employers (TODO 13.24)")
     facts["eosa_p7_income"] = Fact.of(sum((r["income"] for r in p7_rows), Decimal(0)))
     facts["eosa_p7_deductions"] = Fact.of(sum((r["total"] for r in p7_rows), Decimal(0)))
     officers = [{"name": str(x.get("name", "")), "title": str(x.get("title", "")), "time_percent": x.get("time_percent"),

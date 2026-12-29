@@ -305,7 +305,7 @@ def test_schedule_a_lines_with_cost_of_goods_sold_rents_and_officers():
     ({"controlled_organizations": [{"name": "Sub", "exempt": False, "specified_payments": 10, "included": 11}]}, {},
      "part of specified_payments"),
     ({"controlled_organizations": [{"name": "Sub", "included": 1}]}, {}, "exempt is true"),
-    ({"investment_income": {"subsection": "501(c)(7)", "items": [{"income": 1, "set_asides": 1}]}}, {}, "512"),
+    ({"investment_income": {"subsection": "501(c)(9)", "items": [{"income": 1, "set_asides": 1}]}}, {}, "419A"),
     ({"investment_income": {"subsection": "501(c)(3)", "items": []}}, {}, "Part VII is for"),
     ({"gross_receipts": 1}, {"income": 1}, "not both"),
     ({"debt_financed": [{"property": "X", "gross_income": 1, "average_acquisition_debt": 1,
@@ -338,9 +338,12 @@ def test_schedule_a_exploited_activity_and_advertising():
 
 def test_schedule_a_part_vii_social_club():
     wp = _trade(2026, {"investment_income": {"subsection": "501(c)(7)", "items": [
-        {"description": "Interest", "income": 20000, "deductions": 2000}]}})
+        {"description": "Interest", "income": 20000, "deductions": 2000, "set_asides": 5000}]}})
     a = wp.unrelated_trades[0]["schedule_a"]
-    assert (a["eosa_line13a"], a["eosa_line13b"]) == (20000, 2000)
+    assert (a["eosa_line13a"], a["eosa_line13b"]) == (20000, 7000)
+    veba = _trade(2025, {"investment_income": {"subsection": "501(c)(9)", "exempt_employers": True, "items": [
+        {"description": "Dividends", "income": 9000, "set_asides": 9000}]}})
+    assert veba.unrelated_trades[0]["ut_line13c"] == 0
 
 
 # TODO 13.24 part 10: Schedule A Part VI. Columns 5 + 10 go to Part I line 8 (A), 6 + 11 to (B).
