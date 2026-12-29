@@ -78,6 +78,13 @@ whose losses basis limits or with amounts not at risk. Code B asks box17b_capita
 or loss is on property whose gain or loss is capital or section 1231, which refigures Form 6251 Part III): true is
 refused by name.
 
+Box 19 code C (box19c), the partnership's adjusted basis in property other than money distributed to you, reduces
+basis on worksheet line 8c (the partnership's adjusted basis, or if less your remaining outside basis); your basis in
+the property is that amount (Partner's Instructions, code C; report the distribution on Form 7217). Asked:
+liquidating_distribution (true is refused by name: the basis then follows the partnership interest). Refused by name:
+property whose basis is more than the outside basis left after the cash and deemed distributions (lines 8a and 9c),
+which section 732(c) allocates among the properties.
+
 Box 21 (box21), foreign taxes paid or accrued, reduces basis and is limited to it (worksheet line 15d, suspended as
 foreign_taxes). The credit is figured from Schedule K-3, not from box 21 (Partner's Instructions, box 21), so
 when box 21 is allowed the return asks foreign_taxes_from_k3_given: the K-3 amounts are in the Form 1116 lines (or
@@ -129,14 +136,14 @@ from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
          "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box14a", "box17a", "box17b", "box17c",
-         "box18a", "box18b", "box18c", "box19a", "box20a", "box20b", "box21", "contributions", "liabilities_begin",
+         "box18a", "box18b", "box18c", "box19a", "box19c", "box20a", "box20b", "box21", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
          "active_participation", "interest_held_over_one_year", "unrealized_receivables_or_inventory",
          "qualified_farmer", "property_basis_equals_amount", "foreign_taxes_from_k3_given",
          "cod_debt_allocable_to_passive", "cod_excluded_under_section_108", "gambling_trade_or_business",
          "involuntary_conversion_passive", "involuntary_conversion_gain_from_income_producing_property",
-         "box17b_capital_or_section_1231")
+         "box17b_capital_or_section_1231", "liquidating_distribution")
 OTHER = ("partnership", "form", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive")
 # Worksheet Part II line 15 loss classes this module carries, with the box that feeds each.
 CLASSES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3", "short_term": "box8",
@@ -182,7 +189,7 @@ def basis(k1: dict, what: str = "K-1") -> dict:
         if v < 0:
             raise ValueError(f"{what}: prior_suspended {k} must be a positive amount")
     for k in ("beginning_basis", "contributions", "liabilities_begin", "liabilities_end", "box5", "box6a",
-              "box6b", "box7", "box18a", "box18b", "box18c", "box19a", "box4a", "box4b", "box11b_gain", "box11e", "box11k_gains", "box20a", "box20b", *DEDUCTIONS.values()):
+              "box6b", "box7", "box18a", "box18b", "box18c", "box19a", "box19c", "box4a", "box4b", "box11b_gain", "box11e", "box11k_gains", "box20a", "box20b", *DEDUCTIONS.values()):
         if a[k] < 0:
             raise ValueError(f"{what}: {k} can't be negative")
     line3c = a["liabilities_end"] - a["liabilities_begin"]
@@ -193,8 +200,19 @@ def basis(k1: dict, what: str = "K-1") -> dict:
                  "4j": max(Decimal(0), a["box10"]), "4k": max(Decimal(0), a["box11c"]) + a["box11b_gain"] + a["box11e"] + a["box11k_gains"], "4l": a["box18a"] + a["box18b"]}
     line4o = sum(increases.values(), Decimal(0))
     line7 = a["beginning_basis"] + a["contributions"] + line3e + line4o
-    line8d = a["box19a"]
     line9c = max(Decimal(0), -line3c)
+    # Line 8c: other property (box 19 code C), at the partnership's adjusted basis when the outside basis left after
+    # the cash and deemed distributions covers it; otherwise section 732(c) allocates the basis.
+    line8c = a["box19c"]
+    if line8c:
+        if _flag(k1, "liquidating_distribution", what):
+            raise ValueError(f"{what}: a distribution of property in liquidation of the partnership interest (box 19 "
+                             f"code C) takes the basis of the interest, which is not supported ({TODO})")
+        if line8c > line7 - a["box19a"] - line9c:
+            raise ValueError(f"{what}: property distributed (box 19 code C) whose basis is more than the outside basis "
+                             f"left after the cash and deemed distributions takes a basis allocated under section "
+                             f"732(c), which is not supported ({TODO})")
+    line8d = a["box19a"] + line8c
     line10 = line8d + line9c
     line11a = max(Decimal(0), line7 - line10)
     line11b = max(Decimal(0), line10 - line7)
@@ -219,7 +237,7 @@ def basis(k1: dict, what: str = "K-1") -> dict:
             allowed[big] += diff
     line16 = sum(allowed.values(), Decimal(0))
     return {"line1": a["beginning_basis"], "line2": a["contributions"], "line3e": line3e, "line4o": line4o,
-            "line7": line7, "line8d": line8d, "line9c": line9c, "line10": line10, "line11a": line11a,
+            "line7": line7, "line8c": line8c, "line8d": line8d, "line9c": line9c, "line10": line10, "line11a": line11a,
             "line11b": line11b,
             "line12d": line12d, "line14": line14, "line15c": col_c, "line15d": allowed, "line16": line16,
             "line18": line14 - line16,

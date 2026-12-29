@@ -486,3 +486,14 @@ def test_box_17_amt_items_on_form_6251(kb):
             "partnership_k1s": [k1(box1=10000, box17a=100000,
                                    qbi={"amount": 10000, "w2_wages": 0, "ubia": 0, "sstb": False})]}
     assert values(resolve(case, kb))["amt"] == 18187
+
+
+def test_box_19_code_c_property_distribution_reduces_basis_at_line_8c():
+    # Basis 10,000 + 5,000 (box 1) = 15,000; cash 3,000 (line 8a) and property 4,000 (line 8c): line 18 8,000.
+    r = schedule_k1.prepare([k1(box1=5000, box19a=3000, box19c=4000, liquidating_distribution=False)], 2025)
+    w = r["rows"][0]["worksheet"]
+    assert (w["line8c"], w["line8d"], w["line18"], r["sales"]) == (4000, 7000, 8000, [])
+    with pytest.raises(ValueError, match="liquidation"):
+        schedule_k1.prepare([k1(box19c=1000, liquidating_distribution=True)], 2025)
+    with pytest.raises(ValueError, match="section 732"):   # 15,000 - 3,000 cash leaves 12,000 for 13,000 of property
+        schedule_k1.prepare([k1(box1=5000, box19a=3000, box19c=13000, liquidating_distribution=False)], 2025)

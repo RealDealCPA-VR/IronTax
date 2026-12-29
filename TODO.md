@@ -749,7 +749,12 @@ Global acceptance rules (apply to every task):
   box16e is accepted and must equal their total; without the loans it is refused with that request. Still open:
   partnership 11 (other than codes B, C, E, K and S), 12, 13 codes J-ZZ, 15, 16, 17 codes D-F, 20 other than A, B
   and Z; S corporation 10 (other than codes B, C, E, F, K and S), 11, 12 codes J-ZZ, 13, 14, 15 codes D-F, 17 other
-  than A, B and V; Form 1116 from Schedule K-3.)
+  than A, B and V; Form 1116 from Schedule K-3.
+  Part 37 done 2026-12-28: partnership box 19 code C, a nonliquidating distribution of other property (box19c):
+  worksheet line 8c reduces basis by the partnership's adjusted basis in the property, which is then the partner's
+  basis in it. Asked liquidating_distribution (true is refused by name); property whose basis is more than the outside
+  basis left after the cash and deemed distributions (section 732(c) allocation) is refused by name. Box 19 codes B
+  and D-G stay refused by name with the other unsupported boxes.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -1732,6 +1737,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (partnership box 19 code C, 13.16 part 37):** property distributions on worksheet line 8c.
+  Gate: 1,871 tests pass; bench 523/523 (99 source-proven, 424 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (S corporation box 16 code E, 13.16 part 36):** loan repayments checked against Form 7203 line 19.
   Gate: 1,870 tests pass; bench 523/523 (99 source-proven, 424 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (Schedule K AMT items, 13.19 part 22):** Form 1065 lines 17a-17c and Form 1120-S lines 15a-15c split to each owner.
