@@ -2302,7 +2302,7 @@
   },
   {
     "id": "fed.ind.form_3800_part1",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "status": "validated",
     "kind": "calculation",
     "title": "General business credits available this year (Form 3800 Part I line 6 and Part II line 36)",
@@ -2319,7 +2319,10 @@
       "i3800-2025",
       "i3800-2026",
       "f8844",
-      "i8844"
+      "i8844",
+      "i1041sk1-2024",
+      "i1041sk1-2025",
+      "i1041sk1-2026"
     ],
     "forms": [
       "Form 3800, Parts I-II",
@@ -2334,7 +2337,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No current-year general business credits",
-        "description": "Form 3800 Part III line 2, column (e): this year's general business credits other than specified credits that are not subject to the passive activity limit, before any credits sold under section 6418, after any credit-specific limits"
+        "description": "Form 3800 Part III line 2, column (e): this year's general business credits other than specified credits that are not subject to the passive activity limit, before any credits sold under section 6418, after any credit-specific limits (with the estate and trust K-1 box 13 codes D, E, L, S and T, filled from the K-1s)"
       },
       "gbc_passive_allowed": {
         "type": "money",
@@ -2346,7 +2349,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No current-year specified credits",
-        "description": "Form 3800 Part III line 5, column (e): this year's specified credits not subject to the passive activity limit, before any credits sold under section 6418"
+        "description": "Form 3800 Part III line 5, column (e): this year's specified credits not subject to the passive activity limit, before any credits sold under section 6418 (with the estate and trust K-1 box 13 codes C and H, filled from the K-1s)"
       },
       "gbc_specified_passive_allowed": {
         "type": "money",

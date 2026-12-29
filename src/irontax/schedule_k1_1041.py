@@ -62,6 +62,13 @@ the Instructions for Schedule K-1 (Form 1041) (2024-2026), the amounts are added
     box14i   section 199A information, an object: amount (the qualified business income or loss, signed), w2_wages,
              ubia and sstb for the trade or business (used when it is the return's only one), and
              section_199a_dividends (Form 8995 line 6, with the qualified REIT dividends); amount joins k1_qbi
+    box13c-t credits whose Form 3800 Part III line the instructions name ("If your only source for the credit is a
+             pass-through entity, such as an estate or trust, you can report the amount directly on Form 3800, Part
+             III, line ..."): codes C (line 4d) and H (4c; 2026: 4z) are specified credits (gbc_specified_current);
+             D (1b), E (1gg), L (1q), S (1cc) and T (1u) are not (gbc_current_nonpassive). Asked:
+             credits_from_passive_activity; true needs Form 8582-CR, which is refused by name (state the allowed
+             credit as gbc_passive_allowed or gbc_specified_passive_allowed). Codes F, G, I-K, M-R and ZZ, whose line
+             depends on their source form or the trust's statement, are refused by name
     box14a   tax-exempt interest: Form 1040 line 2a (page 2 of the K-1), with the other tax-exempt interest
     box14b   foreign taxes: Schedule 3 line 1 (the foreign tax credit) or Schedule A line 6. The credit needs Form
              1116's categories of income, which the K-1 does not give, so box14b is accepted only with
@@ -74,7 +81,7 @@ the Instructions for Schedule K-1 (Form 1041) (2024-2026), the amounts are added
     box14h   net investment income tax adjustment, when positive: Form 8960 line 7, which also increases MAGI on
              line 13 (a negative amount, with its MAGI adjustment from the trust's statement, is refused by name)
 
-The amounts are positive (box 12 codes A and G-I are signed). Every other box is refused by name: 11 codes other than A-F, 12 codes other than A-J, 13 other than codes A and B, and 14 other than codes A, B, E, F, H and I.
+The amounts are positive (box 12 codes A and G-I are signed). Every other box is refused by name: 11 codes other than A-F, 12 codes other than A-J, 13 codes F, G, I-K, M-R and ZZ, and 14 other than codes A, B, E, F, H and I.
 """
 
 from __future__ import annotations
@@ -95,28 +102,34 @@ LOSSES = ("box11c", "box11d")
 REFUSED = {
     "box9": "box 9 by code (give box9 as an object of the deductions by the box of their activity, box5-box8)",
     "box11": "box 11 codes other than A-F", "box12": "box 12 codes other than A-J",
-    "box13": "box 13 (credits other than codes A and B, estimated taxes and backup withholding)", "box14": "box 14 other than codes A, B, E, F, H and I (other information)",
+    "box13": "box 13 codes F, G, I-K, M-R and ZZ (credits whose Form 3800 line depends on their source form or the trust's statement)", "box14": "box 14 other than codes A, B, E, F, H and I (other information)",
 }
 # Box 11 code B: the Schedule A lines the trust's statement can name.
 SCHEDULE_A = ("salt_income_or_sales_taxes", "salt_real_estate_taxes", "salt_personal_property_taxes",
               "other_deductible_taxes", "other_itemized_deductions")
+# Box 13: credits by the Form 3800 Part III line the beneficiary instructions give (line 4: specified credits).
+CREDITS = {"box13c": "gbc_specified_current", "box13h": "gbc_specified_current", "box13d": "gbc_current_nonpassive",
+           "box13e": "gbc_current_nonpassive", "box13l": "gbc_current_nonpassive", "box13s": "gbc_current_nonpassive",
+           "box13t": "gbc_current_nonpassive"}
 # Box 12 codes B-F: the capital gain parts of code A (Form 6251 Part III refigured).
 AMT_GAIN_PARTS = ("box12b", "box12c", "box12d", "box12e", "box12f")
 # Boxes 6-8: business and rental income, placed by whether it is passive.
 ACTIVITY = ("box6", "box7", "box8")
 FLAGS = ("nol_from_years_after_2017", "material_participation", "trading_business", "active_participation",
-         "real_estate_professional", "foreign_taxes_given_on_return")
+         "real_estate_professional", "foreign_taxes_given_on_return", "credits_from_passive_activity")
 ASK = {"material_participation": "you materially participated in the trade or business in box 6",
        "trading_business": "the box 6 trade or business is trading in financial instruments or commodities",
        "active_participation": "you actively participated in the rental real estate in box 7",
        "real_estate_professional": "you qualified as a real estate professional and materially participated in the "
                                    "rental real estate in box 7",
+       "credits_from_passive_activity": "the box 13 credits come from a passive activity of yours",
        "foreign_taxes_given_on_return": "the box 14 code B foreign taxes are given on the return's Form 1116 lines "
                                         "(ftc_passive_taxes, ftc_general_taxes), in the credit taken without Form 1116 "
                                         "or with the deducted taxes"}
 FACTS = tuple(dict.fromkeys(BOXES.values())) + ("beneficiary_lt_loss_carryover", "est_payment_q4",
                                                 "k1_nonpassive_income", "f8582_line1a", "f8582_line2a", "k1_qbi",
-                                                "qualified_reit_ptp_income") + SCHEDULE_A[:4]
+                                                "qualified_reit_ptp_income", "gbc_specified_current",
+                                                "gbc_current_nonpassive") + SCHEDULE_A[:4]
 QBI_KEYS = ("amount", "w2_wages", "ubia", "sstb", "section_199a_dividends")
 
 
@@ -152,7 +165,7 @@ def prepare(k1s: list, year: int) -> dict:
             raise ValueError(f"estate_trust_k1s entry {n} needs estate_or_trust, the name of the estate or trust")
         what = f"Schedule K-1 (Form 1041) {n} ({name})"
         for key in k1:
-            if key in ("estate_or_trust", "box9", "box11b", "box12j", "box14b", "box14f", "box14i") or key in AMT_GAIN_PARTS or key in FLAGS or key in BOXES or key in ACTIVITY:
+            if key in ("estate_or_trust", "box9", "box11b", "box12j", "box14b", "box14f", "box14i") or key in AMT_GAIN_PARTS or key in CREDITS or key in FLAGS or key in BOXES or key in ACTIVITY:
                 continue
             # box11a, box13a, box14 ... : the longest refused box the key starts with
             base = next((b for b in sorted(REFUSED, key=len, reverse=True) if key.startswith(b)), None)
@@ -225,6 +238,17 @@ def prepare(k1s: list, year: int) -> dict:
         facts["f8582_line2a"] += act["box8"]
         passive += act["box8"]
         a.update(act)
+        credits = {box: _d(k1.get(box, 0), f"{what} {box}") for box in CREDITS}
+        if any(v < 0 for v in credits.values()):
+            raise ValueError(f"{what}: box 13 credits can't be negative (recapture is code R)")
+        if any(credits.values()):
+            if _flag(k1, "credits_from_passive_activity", what):
+                raise ValueError(f"{what}: credits from a passive activity are limited on Form 8582-CR, which is not "
+                                 f"figured: state the allowed credit as gbc_passive_allowed or "
+                                 f"gbc_specified_passive_allowed and leave it off the K-1 ({TODO})")
+            for box, value in credits.items():
+                facts[CREDITS[box]] += value
+            a.update({box: value for box, value in credits.items() if value})
         b11 = k1.get("box11b")
         if b11 is not None:
             if not isinstance(b11, dict):

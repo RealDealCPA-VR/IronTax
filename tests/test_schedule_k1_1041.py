@@ -32,7 +32,7 @@ def test_boxes_are_added_to_their_lines():
 @pytest.mark.parametrize("k1, message", [
     ({"box12k": 100}, "box 12 codes other than A-J"),
     ({"box11g": 100}, "box 11 codes other than A-F"),
-    ({"box13c": 100}, "box 13 \\(credits other than codes A and B"),
+    ({"box13f": 100}, "box 13 codes F, G, I-K, M-R and ZZ"),
     ({"box14c": 100}, "box 14 other than codes A, B, E, F, H and I"),
     ({"box2": 100}, "unknown key 'box2'"),
     ({"box1": -1}, "box1 can't be negative"),
@@ -344,3 +344,26 @@ def test_itemized_deductions_on_termination_go_to_their_schedule_a_lines(kb):
         schedule_k1_1041.prepare([_k1(box11b={"medical_dental_expenses": 1})], 2025)
     with pytest.raises(ValueError, match="box11b must be an object"):
         schedule_k1_1041.prepare([_k1(box11b=5)], 2025)
+
+
+@pytest.mark.parametrize("box, allowed, carried, tax", [
+    # 2025 single, wages 200,000 (tests/test_form_3800.py): credits other than specified credits are limited to
+    # 7,973; specified credits (Form 3800 Part III line 4) to 34,050.25, so all 9,000 are allowed: 37,067 - 9,000.
+    ("box13d", 7973, 1027, 29094),
+    ("box13c", 9000, 0, 28067),
+])
+def test_credits_go_to_their_form_3800_lines(kb, box, allowed, carried, tax):
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 200000},
+                  "estate_trust_k1s": [_k1(**{box: 9000}, credits_from_passive_activity=False)]}, kb)
+    v = wp.calculation["values"]
+    assert (v["general_business_credit"], v["gbc_carryforward_next_year"], v["total_tax"]) == (allowed, carried, tax)
+    assert schedule_k1_1041.prepare([_k1(**{box: 9000}, credits_from_passive_activity=False)], 2025)["rows"][0][box] == 9000
+
+
+def test_passive_and_unmapped_credits_are_refused():
+    with pytest.raises(ValueError, match="Form 8582-CR"):
+        schedule_k1_1041.prepare([_k1(box13e=10, credits_from_passive_activity=True)], 2025)
+    with pytest.raises(ValueError, match="credits_from_passive_activity"):
+        schedule_k1_1041.prepare([_k1(box13e=10)], 2025)
+    with pytest.raises(ValueError, match="box 13 codes F, G, I-K, M-R and ZZ"):
+        schedule_k1_1041.prepare([_k1(box13f=10)], 2025)

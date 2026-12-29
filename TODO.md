@@ -855,8 +855,14 @@ Global acceptance rules (apply to every task):
   deductions ("the applicable line of Schedule A"), as an object of the trust's statement by Schedule A fact (lines
   5a, 5b, 5c, 6 and 16/17z), each added to its line so the SALT cap and the other limits apply; other lines are
   refused by name. Also corrects guard fed.ind.guard.k1 (1.17.0) and the module docstring, where earlier edits had
-  left box 9, box 11 code B and the AMT capital gain items listed as not computed. Still open in 13.18: box 13
-  credits and 14 codes C, D, G and J-ZZ (credit information), and the items listed in the heading.
+  left box 9, box 11 code B and the AMT capital gain items listed as not computed.
+  Part 18 done 2026-12-29: box 13 credits whose Form 3800 Part III line the Instructions for Schedule K-1 (Form
+  1041) name for a credit whose only source is a pass-through entity: codes C (line 4d) and H (4c; 2026: 4z) are
+  specified credits (gbc_specified_current), D (1b), E (1gg), L (1q), S (1cc) and T (1u) are not
+  (gbc_current_nonpassive); rule fed.ind.form_3800_part1 1.5.0. credits_from_passive_activity is asked; true needs
+  Form 8582-CR and is refused by name. Still open in 13.18: box 13 codes F, G, I-K, M-R and ZZ (the line depends
+  on the credit's source form or the trust's statement; R is recapture), box 14 codes C, D, G and J-ZZ (credit
+  information), and the items listed in the heading.
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -1814,6 +1820,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (estate and trust K-1 credits, 13.18 part 18):** box 13 codes C, D, E, H, L, S and T on Form 3800.
+  Gate: 1,916 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 190 rules, 1,016 authorities, 586 snapshots.
 - **2026-12-29 (estate and trust K-1 itemized deductions on termination, 13.18 part 17):** box 11 code B on Schedule A.
   Gate: 1,913 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 190 rules, 1,016 authorities, 586 snapshots.
 - **2026-12-29 (estate and trust K-1 foreign taxes and farming income, 13.18 part 16):** box 14 codes B and F.
