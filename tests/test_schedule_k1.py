@@ -614,3 +614,18 @@ def test_box_15_code_l_reaches_form_3800(kb):
             "partnership_k1s": [k1(box1=20000, box15l=900, credits_from_passive_activity=False)]}
     v = values(resolve(case, kb))
     assert (v["general_business_credit"], v["total_tax"]) == (900, 8155)
+
+
+# TODO 13.16 part 46: box 20 codes V, AE, AF, AG and AY as information.
+def test_box_20_information_codes(kb):
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+            "partnership_k1s": [k1(box1=20000)]}
+    base = values(resolve(case, kb))
+    case["partnership_k1s"] = [k1(box1=20000, box20v=5000, box20ae=3000, box20af=100, box20ag=6000000,
+                                  box20ay=10, form_8990_required=False)]
+    v = values(resolve(case, kb))
+    assert (v["agi"], v["total_tax"]) == (base["agi"], base["total_tax"])
+    with pytest.raises(ValueError, match="Form 8990"):
+        schedule_k1.prepare([k1(box1=20000, box20ag=6000000, form_8990_required=True)], 2025)
+    with pytest.raises(ValueError, match="form_8990_required"):
+        schedule_k1.prepare([k1(box1=20000, box20ae=1)], 2025)

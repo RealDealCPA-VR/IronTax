@@ -2659,7 +2659,12 @@
       "Code AZ. Credit for qualified commercial clean vehicles. Report this amount on Form 8936, Part V; or Form 3800, Part III, line 1aa",
       "Code BA. Credit for small employer health insurance premiums. Report this amount on Form 8941; or Form 3800, Part III, line 4h",
       "Code BB. Employer credit for paid family and medical leave. Report this amount on Form 8994; or Form 3800, Part III, line 4j",
-      "Code L. Empowerment zone employment credit. Report this amount on Form 8844, Empowerment Zone Employment Credit, line 3; or Form 3800, Part III, line 3"
+      "Code L. Empowerment zone employment credit. Report this amount on Form 8844, Empowerment Zone Employment Credit, line 3; or Form 3800, Part III, line 3",
+      "for a partner that’s a tax-exempt organization.",
+      "Report the amount of excess taxable income in column (f) of Form 8990, Schedule A, line 43, if you’re required to file Form 8990.",
+      "Enter the amount of excess business interest income in column (g) of Form 8990, Schedule A, line 43, if you’re required to file Form 8990.",
+      "Code AG. Gross receipts for section 448(c).",
+      "Code AY. Foreign partners, Form 8990, Schedule A. The partnership will provide the information needed to complete Form 8990, Schedule A, for foreign partners"
     ],
     "verification": "verified"
   },

@@ -93,6 +93,13 @@ Box 20 code N (box20n), business interest expense, is information only: it was a
 the K-1 and is needed only when basis limits the losses (section 704(d)), where it is a separate loss class
 (Regulations section 1.163(j)-6(h)); with basis-limited losses it is refused by name.
 
+Box 20 codes V (box20v), unrelated business taxable income, and AY (box20ay), Form 8990 Schedule A for foreign
+partners, are information for other partners: code V is "for a partner that's a tax-exempt organization", code AY for
+partners that are foreign corporations or nonresident aliens. Codes AE (box20ae) and AF (box20af), excess taxable
+income and excess business interest income, go on Form 8990 "if you're required to file Form 8990", and AG (box20ag),
+gross receipts for section 448(c), serves its small business test: they are accepted as information when
+form_8990_required is false, and refused by name when it is true (Form 8990 is not figured).
+
 Box 21 (box21), foreign taxes paid or accrued, reduces basis and is limited to it (worksheet line 15d, suspended as
 foreign_taxes). The credit is figured from Schedule K-3, not from box 21 (Partner's Instructions, box 21), so
 when box 21 is allowed the return asks foreign_taxes_from_k3_given: the K-3 amounts are in the Form 1116 lines (or
@@ -158,7 +165,8 @@ from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
          "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box14a", "box14b", "box14c", "box17a", "box17b", "box17c",
-         "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box20a", "box20b", "box20n", "box21", "box12", "box15a", "box15b", "box15c", "box15d", "box15i", "box15j",
+         "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box20a", "box20b", "box20n", "box20v", "box20ae",
+         "box20af", "box20ag", "box20ay", "box21", "box12", "box15a", "box15b", "box15c", "box15d", "box15i", "box15j",
          "box15k", "box15m", "box15n", "box15o", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
@@ -167,7 +175,8 @@ BOOLS = ("material_participation", "trading_business", "box4b_net_investment_inc
          "cod_debt_allocable_to_passive", "cod_excluded_under_section_108", "gambling_trade_or_business",
          "involuntary_conversion_passive", "involuntary_conversion_gain_from_income_producing_property",
          "box17b_capital_or_section_1231", "liquidating_distribution", "general_partner",
-         "se_optional_method", "credits_from_passive_activity", "research_credit_eligible_small_business")
+         "se_optional_method", "credits_from_passive_activity", "research_credit_eligible_small_business",
+         "form_8990_required")
 OTHER = ("partnership", "form", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive")
 # Worksheet Part II line 15 loss classes this module carries, with the box that feeds each.
 CLASSES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3", "short_term": "box8",
@@ -687,6 +696,9 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
             return None
         placed = place(t, k1, what, a, w["line15d"], w["line15c"], at_risk_rule)
         placed["credits"] = credits(t["facts"], k1, a, what)
+        if (a["box20ae"] or a["box20af"] or a["box20ag"]) and _flag(k1, "form_8990_required", what):
+            raise ValueError(f"{what}: box 20 codes AE, AF and AG are for Form 8990 (the business interest expense "
+                             f"limit), which is not figured ({TODO})")
         t["facts"]["f8960_line5b"] -= code_s_nii   # code S gains of a nonpassive, non-trading business
         rows.append({"partnership": k1.get("partnership"), "form": form, "worksheet": w, **placed,
                      "ending_basis": w["line18"], "suspended": w["suspended"]})
