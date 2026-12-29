@@ -1493,6 +1493,17 @@ Global acceptance rules (apply to every task):
   rest at 20% (IRC 453A(c)(3), with the section 1(h) rates for gain that will be long-term capital gain;
   fed.ind.section_453a_interest 1.2.0). Still open: section 197(f)(1), Form 6252 contingent payments, and Form 8824
   installment notes and a property used partly as a home.
+  Part 7 done 2026-12-29: section 197(f)(1) (2024-2025): a loss on an intangible sold while others from the same
+  transaction (asset key transaction) are kept is not recognized (row loss_not_recognized, no Form 4797 sale); it
+  increases each retained intangible's basis by the loss times its adjusted basis over theirs (Regulations section
+  1.197-2(g)(1)(i)(A), stored as cfr-26-1.197-2-2024), amortized ratably over the rest of the 15-year period from the
+  month of the sale (1.197-2(f)(2)(i), whose text covers any amount added to basis; it is headed contingent amounts),
+  carried to next year as basis_increases. Refused by name: retained intangibles not given, with different
+  amortization periods or earlier increases (their adjusted bases on the date are not figured), fully amortized, and
+  the later sale of an intangible with a basis increase. Rev. Proc. 2005-14 (IRB 2005-7) was read for the property
+  used partly as a home: the Form 8824 worksheet steps for the home part do not reproduce its replacement-residence
+  basis (Example 6), so that stays refused. Still open: Form 6252 contingent payments, Form 8824 installment notes and
+  a property used partly as a home.
 
 ## Phase 14 — State and local
 
@@ -1844,6 +1855,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (section 197(f)(1), 13.30 part 7):** a disallowed intangible loss raises the retained intangibles' bases.
+  Gate: 1,934 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 191 rules, 1,017 authorities, 587 snapshots.
 - **2026-12-29 (partnership box 14 codes B and C, 13.16 part 42):** gross farming and nonfarm income as information.
   Gate: 1,932 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 191 rules, 1,016 authorities, 586 snapshots.
 - **2026-12-29 (S corporation section 179, 13.16 part 41):** box 11 through Form 7203 line 41 and Form 4562.

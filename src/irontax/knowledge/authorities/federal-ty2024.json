@@ -8021,5 +8021,22 @@
       "F Gross farm and fishing income Schedule E, line 42"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "reg-1.197-2",
+    "citation": "26 CFR 1.197-2(f)(1)(iii), (f)(2)(i), (g)(1)(i)(A)",
+    "title": "Section 197 intangibles: no amortization in the month of disposition; a loss with retained intangibles increases their bases, amortized over the rest of the 15-year period",
+    "type": "regulation_final",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol4/pdf/CFR-2024-title26-vol4-sec1-197-2.pdf",
+    "source_id": "cfr-26-1.197-2-2024",
+    "locator": "Section 1.197-2(f)(1)(iii), (f)(2)(i), (g)(1)(i)(A)",
+    "verification": "verified",
+    "notes": "Quoted from the Code of Federal Regulations, 2024 edition (govinfo). Paragraph (f)(2)(i) is headed 'Treatment of contingent amounts'; IronTax applies its text ('Any amount that is properly included in the basis ...') to the paragraph (g)(1) basis increase, for which the regulation gives no other period.",
+    "excerpts": [
+      "No loss is recognized on the disposition of an amortizable section 197 intangible if the taxpayer has any retained intangibles.",
+      "the adjusted basis of each of the retained intangibles is increased by the product of— (1) The loss that is not recognized solely by reason of this rule; and (2) A fraction, the numerator of which is the adjusted basis of the retained intangible on the date of the disposition and the denominator of which is the total adjusted bases of all the retained intangibles on that date.",
+      "(iii) Property is not eligible for amortization in the month of disposition.",
+      "Any amount that is properly included in the basis of an amortizable section 197 intangible after the first month of the 15-year period described in paragraph (f)(1)(i) of this section and before the expiration of that period is amortized ratably over the remainder of the 15-year period. For this purpose, the remainder of the 15-year period begins on the first day of the month in which the basis increase occurs."
+    ]
   }
 ]

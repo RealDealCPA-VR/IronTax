@@ -26,7 +26,7 @@ def test_amortization_is_recaptured_as_section_1245(kb):
     assert r["lines"]["43"] == 400
 
 
-def test_loss_with_retained_intangibles_is_refused(kb):
+def test_loss_with_retained_intangibles_not_given_is_refused(kb):
     with pytest.raises(ValueError, match="197\\(f\\)\\(1\\)"):
         form4562.prepare([goodwill(5000, retained_same_transaction=True)], 2025, kb.registry)
     assert form4562.prepare([goodwill(5000)], 2025, kb.registry)["sales"][0]["gross_sales_price"] == 5000
@@ -54,3 +54,33 @@ def test_amortization_must_be_stated(kb):
 def test_two_intangibles_sold_together_are_refused(kb):
     with pytest.raises(ValueError, match="single asset"):
         form4562.prepare([goodwill(20000), {**goodwill(1000), "description": "Trade name"}], 2025, kb.registry)
+
+
+def test_loss_with_retained_intangibles_increases_their_bases(kb):
+    # Customer list: 18,000 placed July 2023, sold April 15, 2025 for 5,000; amortization 1,800 before 2025 and 300
+    # stated for January-March (none in the month of disposition, Regulations section 1.197-2(f)(1)(iii)). Adjusted
+    # basis 15,900, so the loss not recognized is 10,900. The retained trade name (36,000) and covenant (9,000), from
+    # the same transaction and placed in service the same month, take it by their adjusted bases (4:1): 8,720 and
+    # 2,180, each amortized over the rest of the 15-year period from April 2025: 180 - 21 = 159 months, 9 in 2025:
+    # 8,720 x 9 / 159 = 493.58 and 2,180 x 9 / 159 = 123.40. Line 43: 300 + 2,400 + 493.58 + 600 + 123.40 = 3,916.98.
+    sold = {**goodwill(5000, retained_same_transaction=True, amortization=300), "transaction": "A"}
+    kept = [{"description": d, "property_class": "197", "cost": c, "placed_in_service": "2023-07-01", "transaction": "A"}
+            for d, c in (("Trade name", 36000), ("Covenant not to compete", 9000))]
+    r = form4562.prepare([sold, *kept], 2025, kb.registry)
+    assert r["sales"] == [] and r["rows"][0]["loss_not_recognized"] == 10900
+    assert [x["basis_increase"]["amount"] for x in r["rows"][1:]] == [8720, 2180]
+    assert [x["amortization"] for x in r["rows"]] == [300, Decimal("2893.58"), Decimal("723.40")]
+    assert r["lines"]["43"] == Decimal("3916.98")
+    carried, finished = form4562.next_year([sold, *kept], r, 2025, kb.registry)
+    assert carried[0]["basis_increases"] == [{"amount": "8720.00", "month": "2025-04", "months": 159}]
+    # A carried increase: 1,710 from April 2024 over 171 months is 120 a year.
+    a = {**kept[0], "basis_increases": [{"amount": "1710", "month": "2024-04", "months": 171}]}
+    assert form4562.prepare([a], 2025, kb.registry)["lines"]["43"] == 2520
+
+
+def test_retained_intangibles_with_different_periods_are_refused(kb):
+    sold = {**goodwill(5000, retained_same_transaction=True, amortization=300), "transaction": "A"}
+    kept = [{"description": d, "property_class": "197", "cost": 9000, "placed_in_service": p, "transaction": "A"}
+            for d, p in (("Trade name", "2023-07-01"), ("Covenant", "2023-09-01"))]
+    with pytest.raises(ValueError, match="different amortization periods"):
+        form4562.prepare([sold, *kept], 2025, kb.registry)

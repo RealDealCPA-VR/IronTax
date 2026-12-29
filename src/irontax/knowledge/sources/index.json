@@ -7120,5 +7120,17 @@
   "text_sha256": "a2f4f8493a70627a4c0543089448cbe442458513da0f5d5d379c183006e70355",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "cfr-26-1.197-2-2024",
+  "title": "26 CFR 1.197-2, Amortization of goodwill and certain other intangibles (April 1, 2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol4/pdf/CFR-2024-title26-vol4-sec1-197-2.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "91749846dd52bbf4a3c0379749f2a1d200c82a9f2a8273cddbce9dc4604d3b28",
+  "original_bytes": 351782,
+  "file": "cfr-26-1.197-2-2024.txt",
+  "text_sha256": "5a6635691831183303a73f94a3937a906b6e3ee6e2e01e66ca3c0f81872ce51e",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

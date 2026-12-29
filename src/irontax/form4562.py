@@ -37,8 +37,11 @@ included) is sold in two parts (Pub. 544, Property Used Partly for Business or R
 expense of sale are allocated by business_use, the business part goes to Form 4797, and the personal part is
 returned in "personal" with its gain (a capital gain) or its loss (not deductible). What it does not compute raises
 ValueError naming the gap: short tax years, recapture of listed property, the ADS mid-quarter tables, passenger
-automobiles with section 179, a 100% allowance or past the recovery period, a loss on a section 197 intangible
-while others from the same transaction are kept, and an asset placed in service the same year. A passenger
+automobiles with section 179, a 100% allowance or past the recovery period, and an asset placed in service the same
+year. A loss on a section 197 intangible sold while others from the same transaction (asset key transaction, a
+label) are kept is not recognized: it increases their bases by their adjusted bases (Regulations section
+1.197-2(g)(1)(i)(A)), amortized over the rest of the 15-year period from the month of the sale (basis_increases,
+carried to next year). A passenger
 automobile sold this year takes its depreciation allowed before this year as stated (disposed.prior_depreciation,
 after the limits), and this year's reduced amount is capped by the limit (Pub. 463, Depreciation deduction for the
 year of disposition).
@@ -178,13 +181,17 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
         if cls == "197":
             months_before = (year - i["placed"].year) * 12 - (i["placed"].month - 1)
             months = max(0, min(12 if months_before > 0 else 13 - i["placed"].month, 180 - max(0, months_before)))
-            row["amortization"] = _cents(basis * months / 180)
+            row["amortization"] = _cents(basis * months / 180) + _increases_this_year(i, year)
             if sold:   # the stated amortization up to the disposition, no more than a full year's
                 stated = _d(sold["amortization"], f"{i['what']} disposed.amortization")
                 if not 0 <= stated <= row["amortization"]:
                     raise ValueError(f"{i['what']}: disposed.amortization must be from 0 to {row['amortization']}")
                 row["amortization"] = stated
-                sales.append(_sale_197(i, a, sold, basis, row["amortization"], year))
+                sale = _sale_197(i, a, sold, basis, row["amortization"], year)
+                if "loss_not_recognized" in sale:
+                    row["loss_not_recognized"] = sale["loss_not_recognized"]
+                else:
+                    sales.append(sale)
             row["form_line"] = "42" if i["current"] else "43"
             lines[row["form_line"]] += row["amortization"]
             rows.append(row)
@@ -314,6 +321,7 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
                 row["additional_depreciation"] = max(Decimal(0), row["depreciation_to_date"] - straight)
                 sale["additional_depreciation"] = row["additional_depreciation"]
             sales.append(sale)
+    _retained_197(items, rows, lines)
     other = lines["14"] + lines["17"] + lines["19"] + lines["21"]
     amortization = lines["42"] + lines["43"]
     facts = {"f4562_line2": lines["2"], "f4562_line8": lines["8"], "f4562_other_depreciation": other}
@@ -339,10 +347,68 @@ def _straight_line(basis: Decimal, period: int, convention: str, r: int, when, p
     return min(total, basis)
 
 
+def _months(d: date) -> int:
+    return d.year * 12 + d.month - 1
+
+
+def _increases_this_year(i: dict, year: int) -> Decimal:
+    """This year's amortization of the basis increases (asset key basis_increases: {"amount", "month" "YYYY-MM",
+    "months"}): each amortized ratably over the rest of the 15-year period from the first day of its month
+    (Regulations section 1.197-2(f)(2)(i))."""
+    total = Decimal(0)
+    for n, inc in enumerate(i["a"].get("basis_increases") or [], 1):
+        what = f"{i['what']} basis_increases {n}"
+        if not isinstance(inc, dict) or set(inc) != {"amount", "month", "months"}:
+            raise ValueError(f"{what}: give amount, month (YYYY-MM) and months (the rest of the 15-year period)")
+        start = _months(_date(f"{inc['month']}-01", f"{what} month"))
+        months = int(inc["months"])
+        if i["cls"] != "197" or not 0 < months <= 180 or start + months != _months(i["placed"]) + 180:
+            raise ValueError(f"{what}: a basis increase of a section 197 intangible runs to the end of its 180 months")
+        used = max(0, min(start + months, year * 12 + 12) - max(start, year * 12))
+        total += _cents(_d(inc["amount"], f"{what} amount") * used / months)
+    if total and i["disposed"]:
+        raise ValueError(f"{i['what']}: the sale of a section 197 intangible whose basis was increased under section "
+                         "197(f)(1) is not supported (TODO 13.30)")
+    return total
+
+
+def _retained_197(items: list, rows: list, lines: dict) -> None:
+    """Section 197(f)(1): a loss on an intangible sold while others from the same transaction are kept is not
+    recognized; it increases the adjusted basis of each retained intangible (the assets with the same transaction)
+    by the loss times its adjusted basis on the date of the disposition over the total of theirs (Regulations section
+    1.197-2(g)(1)(i)(A)), amortized ratably over the rest of its 15-year period from the first day of the month of
+    the increase (1.197-2(f)(2)(i))."""
+    for i, row in zip(items, rows):
+        loss = row.get("loss_not_recognized")
+        if loss is None:
+            continue
+        label, when = i["a"].get("transaction"), i["disposed"]["when"]
+        kept = [(j, r) for j, r in zip(items, rows) if j is not i and j["cls"] == "197" and not j["disposed"]
+                and label is not None and j["a"].get("transaction") == label]
+        if not kept:
+            raise ValueError(f"{i['what']}: the loss on a section 197 intangible sold while others from the same "
+                             "transaction are kept increases their bases (section 197(f)(1)): give each retained "
+                             "intangible in assets, with the same transaction as this one")
+        if len({j["placed"].replace(day=1) for j, _ in kept}) > 1 or any(j["a"].get("basis_increases") for j, _ in kept):
+            raise ValueError(f"{i['what']}: retained intangibles with different amortization periods or earlier basis "
+                             "increases: their adjusted bases on the date of the disposition are not figured (TODO 13.30)")
+        months = _months(kept[0][0]["placed"]) + 180 - _months(when)
+        if months <= 0:
+            raise ValueError(f"{i['what']}: the retained intangibles are fully amortized (TODO 13.30)")
+        total = sum((j["basis"] for j, _ in kept), Decimal(0))
+        shares = [_cents(loss * j["basis"] / total) for j, _ in kept]
+        shares[max(range(len(kept)), key=lambda n: kept[n][0]["basis"])] += loss - sum(shares, Decimal(0))
+        for (j, r), share in zip(kept, shares):
+            this_year = _cents(share * min(months, 12 - when.month + 1) / months)
+            r["basis_increase"] = {"amount": share, "month": f"{when.year}-{when.month:02d}", "months": months}
+            r["amortization"] += this_year
+            lines[r["form_line"]] += this_year
+
+
 def _sale_197(i: dict, a: dict, sold: dict, basis: Decimal, this_year: Decimal, year: int) -> dict:
     """A section 197 intangible sold this year: section 1245 property for Form 4797 (Instructions for Form 4562: gain up
     to the allowable amortization is ordinary income). A loss while other intangibles from the same transaction are kept
-    is not recognized (section 197(f)(1)) and is refused, since their bases must be increased."""
+    is not recognized (section 197(f)(1)): it is returned as loss_not_recognized for _retained_197."""
     placed = i["placed"]
     months_before = (year - placed.year) * 12 - (placed.month - 1)
     prior = _d(sold["prior_amortization"], f"{i['what']} prior_amortization") if "prior_amortization" in sold else \
@@ -350,10 +416,8 @@ def _sale_197(i: dict, a: dict, sold: dict, basis: Decimal, this_year: Decimal, 
     price = _d(sold.get("gross_sales_price"), f"{i['what']} gross_sales_price")
     cost = basis + _d(sold.get("expense_of_sale", 0), f"{i['what']} expense_of_sale")
     total = prior + this_year
-    if sold["retained_same_transaction"] and price < cost - total:
-        raise ValueError(f"{i['what']}: a loss on a section 197 intangible is not recognized while you keep other "
-                         "intangibles from the same transaction; their bases increase instead (section 197(f)(1)). "
-                         "This is not figured (TODO 13.30)")
+    if sold["retained_same_transaction"] and price < cost - total:   # section 197(f)(1)(A)
+        return {"loss_not_recognized": cost - total - price}
     return {"description": a.get("description", ""), "property_type": "1245",
             "date_acquired": str(a.get("acquired", a["placed_in_service"])), "date_sold": str(sold["when"]),
             "gross_sales_price": price, "cost": cost, "depreciation": total,
@@ -375,6 +439,9 @@ def next_year(assets: list[dict], prepared: dict, year: int, registry) -> tuple[
             continue
         cls, placed = str(a["property_class"]), _date(a["placed_in_service"], what)
         nxt = dict(a)
+        if row.get("basis_increase"):
+            nxt["basis_increases"] = list(a.get("basis_increases") or []) + [
+                {k: str(v) if k == "amount" else v for k, v in row["basis_increase"].items()}]
         r = year + 1 - placed.year + 1          # next year's recovery year
         if cls == "197":
             used = (year + 1 - placed.year) * 12 - (placed.month - 1)
