@@ -353,3 +353,12 @@ def test_form_6198_refuses_box_10_codes_e_and_f():
            at_risk={"adjusted_basis_begin": 30000, "decreases": 18000})
     with pytest.raises(ValueError, match=r"Form 6198 with amounts other than box 1 \(box10e\)"):
         schedule_k1s.prepare([s], 2025)
+
+
+def test_box_10_code_b_involuntary_conversions():
+    # Line 3i 1,000 gain; line 40 the 4,000 income-producing loss, all allowed by stock basis 10,000 + 1,000.
+    r = schedule_k1s.prepare([k1(beginning_stock_basis=10000, box10b_gain=1000, box10b_income_producing_loss=4000,
+                                 involuntary_conversion_passive=False,
+                                 involuntary_conversion_gain_from_income_producing_property=False)], 2025)
+    w, f = r["rows"][0]["form_7203"], r["totals"]["facts"]
+    assert (w["line3"]["3i"], w["line40"]["c"], f["f4684_k1_income_loss"], f["f4684_k1_gain"]) == (1000, 4000, 4000, 1000)

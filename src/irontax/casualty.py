@@ -84,17 +84,22 @@ def _run(registry, year, facts, targets, where):
     return r.values
 
 
-def prepare(case: dict, year: int, registry) -> dict:
+def prepare(case: dict, year: int, registry, k1: dict | None = None) -> dict:
     """Lines 2-14 from the case's events; the net gain by holding period when gains exceed losses. With replacement
     property bought from a related person, the section 1033(i) test first adds up the realized gain on every
     involuntary conversion with a gain (these properties before any postponement, and the condemnations in
-    property_sales)."""
+    property_sales). ``k1`` gives the Schedule K-1 amounts for line 34 (partnership box 11 code B, S corporation box
+    10 code B, after the basis limit): business_loss (column (b)(i)), income_loss ((b)(ii)) and gain ((c))."""
+    k1 = {k: v for k, v in (k1 or {}).items() if v}
+    if not case.get("casualties") and k1:
+        return _with_section_b(registry, year, {"facts": {}, "schedule_d": {}, "rows": [], "summary": {},
+                                                "authorities": []}, [], case.get("facts") or {}, k1)
     involuntary = Decimal(0)
     if _any_related(case.get("casualties")):
         from . import form4797
         involuntary = (_prepare(_strip(case), year, registry, Decimal(0))["realized_gains"] +
                        form4797.condemned_gains(case.get("property_sales") or [], year))
-    return _prepare(case, year, registry, involuntary)
+    return _prepare(case, year, registry, involuntary, k1)
 
 
 def _properties(events):
@@ -118,7 +123,7 @@ def _strip(case: dict) -> dict:
     return {**case, "casualties": [bare(e) for e in case["casualties"]]}
 
 
-def _prepare(case: dict, year: int, registry, involuntary: Decimal) -> dict:
+def _prepare(case: dict, year: int, registry, involuntary: Decimal, k1: dict | None = None) -> dict:
     events = case.get("casualties")
     if not isinstance(events, list) or not events:
         raise ValueError("casualties is a list of casualty or theft events of personal-use property")
@@ -190,7 +195,7 @@ def _prepare(case: dict, year: int, registry, involuntary: Decimal) -> dict:
         r["qualified_disaster"] = r["qualified_disaster"] and r["line10"] > gains_all
     if not rows:
         return _with_section_b(registry, year, {"facts": {}, "schedule_d": {}, "rows": [], "summary": {},
-                                                "authorities": []}, business, given)
+                                                "authorities": []}, business, given, k1)
     line13 = sum((r["line4"] for r in rows), Decimal(0))
     ws1 = sum((r["line12"] for r in rows if not r["declared_disaster"]), Decimal(0))
     ws2 = sum((r["line12"] for r in rows if r["declared_disaster"]), Decimal(0))
@@ -220,7 +225,7 @@ def _prepare(case: dict, year: int, registry, involuntary: Decimal) -> dict:
         "authorities": [f"f4684-{year}", f"i4684-{year}"] +
                        ([f"i4684-{year}-qualified"] if facts["f4684_qualified_line12"] else []) +
                        ([f"i1040sd-{year}-28-4684"] if by_term.get("collectibles_gain_other_forms") else [])},
-        business, given)
+        business, given, k1)
 
 
 def _section_c(registry, year, e, where) -> dict:
@@ -338,8 +343,10 @@ def _additional(p: dict, pw: str, dep: Decimal) -> Decimal:
     return additional
 
 
-def _with_section_b(registry, year, out: dict, business: list, given: dict) -> dict:
-    """Section B Part II, and the Form 4797, Schedule A and Form 8960 amounts it feeds."""
+def _with_section_b(registry, year, out: dict, business: list, given: dict, k1: dict | None = None) -> dict:
+    """Section B Part II (with the Schedule K-1 amounts for line 34), and the Form 4797, Schedule A and Form 8960
+    amounts it feeds."""
+    k1 = k1 or {}
     out["form_4797"], out["section_b"] = {}, {}
     properties = [x for r in out["rows"] for x in r["properties"]]
     out["realized_gains"] = sum((g for g in [x.get("realized_gain", x["line4"]) for x in properties] +
@@ -356,7 +363,7 @@ def _with_section_b(registry, year, out: dict, business: list, given: dict) -> d
     business = [b for b in business if b.get("deductible") is not False]   # a gain on employee property is netted
     if out["employee_property"]:
         out["authorities"] = _unique_list(out["authorities"] + [f"i4684-{year}-employee"])
-    if not business:
+    if not business and not k1:
         return out
     def total(term, use, col):
         return sum((b[col] for b in business if b["long_term"] is term and (use is None or b["use"] == use)), Decimal(0))
@@ -364,9 +371,13 @@ def _with_section_b(registry, year, out: dict, business: list, given: dict) -> d
              "cb_st_gain": total(False, None, "line22"), "cb_lt_business_loss": total(True, "business", "line27"),
              "cb_lt_income_loss": total(True, "income_producing", "line27"),
              "cb_lt_gain": sum((b.get("line33", b["line22"]) for b in business if b["long_term"]), Decimal(0))}
+    # Line 34: the K-1 statement amounts, columns (b)(i), (b)(ii) and (c).
+    facts["cb_lt_business_loss"] += k1.get("business_loss", Decimal(0))
+    facts["cb_lt_income_loss"] += k1.get("income_loss", Decimal(0))
+    facts["cb_lt_gain"] += k1.get("gain", Decimal(0))
     names = ["f4684_line31", "f4684_line32", "f4684_line38a", "f4684_line38b", "f4684_line39"]
     v = _run(registry, year, facts, names, "Form 4684 Section B Part II")
-    out["section_b"] = {"properties": business, **{n[6:]: v[n] for n in names}}
+    out["section_b"] = {"properties": business, **({"k1_line34": k1} if k1 else {}), **{n[6:]: v[n] for n in names}}
     out["form_4797"] = {"f4797_ordinary": v["f4684_line31"] + v["f4684_line38a"] +
                                           sum((b.get("recapture", Decimal(0)) for b in business), Decimal(0)),
                         "f4797_unrecaptured_1250_property": sum((b.get("unrecaptured_1250", Decimal(0)) for b in business),

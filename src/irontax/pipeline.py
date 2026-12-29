@@ -196,10 +196,14 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     partners = _prepare_k1s(case, year, facts, sale_conflicts, s_corps)
     rentals = _prepare_rentals(case, year, facts, sale_conflicts)
     casualties = {}
-    if case.get("casualties"):
+    k1_line34 = {k: (partners or {}).get("facts", {}).get(f"f4684_k1_{k}", Decimal(0))
+                 for k in ("business_loss", "income_loss", "gain")}   # K-1 box 11 (S corporation box 10) code B
+    if case.get("casualties") or any(k1_line34.values()):
         from . import casualty
-        casualties = casualty.prepare(case, year, reg)
-        ref = f"Form 4684 from {len(case['casualties'])} casualty or theft events"
+        casualties = casualty.prepare(case, year, reg, k1_line34)
+        ref = " and ".join(x for x in (
+            f"Form 4684 from {len(case['casualties'])} casualty or theft events" if case.get("casualties") else "",
+            "Schedule K-1 involuntary conversions (Form 4684 line 34)" if any(k1_line34.values()) else "") if x)
         for name, value in casualties["facts"].items():
             facts[name] = Fact(value, "computed", ref)
         for name, value in casualties["schedule_d"].items():
@@ -1010,6 +1014,10 @@ def render_markdown(wp: WorkProduct) -> str:
             lines += ["", "### Section B: business and income-producing property", "", "| Event | Property | Use | Held | Line 22 gain | Line 27 loss |", "|---|---|---|---|---|---|"]
             for p in b["properties"]:
                 lines.append(f"| {p['event']} | {p['description']} | {p['use'].replace('_', ' ')} | {'over 1 year' if p['long_term'] else '1 year or less'} | {_fmt(p['line22'])} | {_fmt(p['line27'])} |")
+            if b.get("k1_line34"):
+                k = b["k1_line34"]
+                lines.append(f"\nLine 34 from Schedule K-1 (code B): (b)(i) {_fmt(k.get('business_loss', 0))}, "
+                             f"(b)(ii) {_fmt(k.get('income_loss', 0))}, (c) {_fmt(k.get('gain', 0))}.")
             lines.append(f"\nLine 31 {_fmt(b['line31'])}; line 32 {_fmt(b['line32'])}; line 38a {_fmt(b['line38a'])}; line 38b {_fmt(b['line38b'])}; line 39 {_fmt(b['line39'])}.")
     if wp.form_2290:
         lines += ["", "## Form 2290 Schedule 1: vehicles", "", "| VIN | Taxable gross weight | Category | First used | Tax |", "|---|---|---|---|---|"]

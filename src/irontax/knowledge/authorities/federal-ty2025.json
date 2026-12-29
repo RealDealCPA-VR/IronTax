@@ -2585,7 +2585,8 @@
       "15h. Other losses",
       "4k. Other income",
       "Code E. Cancellation of debt. Generally, this cancellation of debt (COD) amount is included in your gross income (Schedule 1 (Form 1040), line 8c).",
-      "Code K. Gambling gains and losses."
+      "Code K. Gambling gains and losses.",
+      "Code B. Involuntary conversions. This is your net gain (loss) from involuntary conversions due to casualty or theft. The partnership will give you a statement that shows the amounts to be reported in columns (b)(i), (b)(ii), and (c) of Form 4684, Casualties and Thefts, Part II, line 34."
     ],
     "verification": "verified"
   },
@@ -2797,7 +2798,8 @@
       "Code C. Section 1256 contracts and straddles. The corporation will report any net gain or loss from section 1256 contracts",
       "Report this amount on Schedule 1 (Form 1040), Additional Income and Adjustments to Income, line 8o",
       "Code F. Inclusions of subpart F income. The corporation will provide your share of its section 951(a)(1)",
-      "Code K. Gambling gains and losses."
+      "Code K. Gambling gains and losses.",
+      "Code B. Involuntary conversions. This is your net loss from involuntary conversions due to casualty or theft. The corporation will give you a statement that shows the amounts to be reported in columns (b)(i), (b)(ii), and (c) of Form 4684, Casualties and Thefts, line 34."
     ],
     "verification": "verified"
   },

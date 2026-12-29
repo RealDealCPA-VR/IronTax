@@ -51,6 +51,18 @@ gambling_winnings and gambling_losses, which fed.ind.schedule_a holds to the win
 gains increase basis (worksheet line 4k); the losses are limited by basis with the other box 11 losses (line 15h,
 suspended as gambling_losses).
 
+Box 11 code B, involuntary conversions due to casualty or theft, is given as the partnership statement's amounts for
+Form 4684 Part II line 34 (Partner's Instructions, code B): box11b_business_loss (column (b)(i), trade or business,
+rental or royalty property), box11b_income_producing_loss (column (b)(ii)) and box11b_gain (column (c)), as positive
+amounts. The gain increases basis (worksheet line 4k); the losses are limited by basis with the other box 11 losses
+(line 15h, suspended as casualty_business_loss and casualty_income_loss). What basis allows joins the case's own
+Section B on Form 4684 line 34 (irontax.casualty): lines 38a and 39 go to Form 4797, line 38b to Schedule A. Asked:
+involuntary_conversion_passive (true is refused by name: Form 8582) and, with a gain,
+involuntary_conversion_gain_from_income_producing_property (true is refused by name: the Form 8960 split of column
+(c) is not given). A nonpassive, non-trading partner's line 34 gain and trade or business loss come out of net
+investment income on Form 8960 line 5b. With amounts not at risk it is refused by name (Form 6198). The
+information a partnership gives for personal-use property goes in the case's casualties.
+
 Box 21 (box21), foreign taxes paid or accrued, reduces basis and is limited to it (worksheet line 15d, suspended as
 foreign_taxes). The credit is figured from Schedule K-3, not from box 21 (Partner's Instructions, box 21), so
 when box 21 is allowed the return asks foreign_taxes_from_k3_given: the K-3 amounts are in the Form 1116 lines (or
@@ -63,7 +75,8 @@ Form 8865 place its boxes and codes as on Schedule K-1 (Form 1065) (internationa
 are not figured).
 
 A K-1 is a dict. Money keys (default 0): box1, box2, box3, box4a, box4b, box5, box6a, box6b, box7, box8, box9a,
-box9b, box9c, box10, box11c (signed), box11e, box11k_gains, box11k_losses, box14a, box18a, box18b, box18c (as a positive amount), box19a, box21, contributions,
+box9b, box9c, box10, box11b_business_loss, box11b_income_producing_loss, box11b_gain, box11c (signed), box11e, box11k_gains,
+box11k_losses, box14a, box18a, box18b, box18c (as a positive amount), box19a, box21, contributions,
 liabilities_begin, liabilities_end. beginning_basis is required. prior_suspended may give the losses suspended by
 basis in earlier years (positive amounts) under ordinary, rental_real_estate, other_rental, short_term, long_term,
 section_1231 and nondeductible. qbi (box 20 code Z) may give amount, w2_wages, ubia and sstb.
@@ -100,13 +113,14 @@ from __future__ import annotations
 from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
-         "box9c", "box10", "box11c", "box11e", "box11k_gains", "box11k_losses", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box14a",
+         "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box14a",
          "box18a", "box18b", "box18c", "box19a", "box20a", "box20b", "box21", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
          "active_participation", "interest_held_over_one_year", "unrealized_receivables_or_inventory",
          "qualified_farmer", "property_basis_equals_amount", "foreign_taxes_from_k3_given",
-         "cod_debt_allocable_to_passive", "cod_excluded_under_section_108", "gambling_trade_or_business")
+         "cod_debt_allocable_to_passive", "cod_excluded_under_section_108", "gambling_trade_or_business",
+         "involuntary_conversion_passive", "involuntary_conversion_gain_from_income_producing_property")
 OTHER = ("partnership", "form", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive")
 # Worksheet Part II line 15 loss classes this module carries, with the box that feeds each.
 CLASSES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3", "short_term": "box8",
@@ -122,7 +136,8 @@ INVESTMENT_INTEREST = {"investment_interest": "box13h"}
 # deductions allocable to royalty income (box 13 code I), to Schedule E line 19.
 # Line 15h (with the box 11 losses): gambling losses (box 11 code K), to Schedule A.
 DEDUCTIONS = {**CONTRIBUTIONS, **INVESTMENT_INTEREST, "foreign_taxes": "box21", "royalty_deductions": "box13i",
-              "gambling_losses": "box11k_losses"}
+              "gambling_losses": "box11k_losses", "casualty_business_loss": "box11b_business_loss",
+              "casualty_income_loss": "box11b_income_producing_loss"}
 QBI_KEYS = ("amount", "w2_wages", "ubia", "sstb")
 TODO = "TODO 13.16"
 
@@ -151,7 +166,7 @@ def basis(k1: dict, what: str = "K-1") -> dict:
         if v < 0:
             raise ValueError(f"{what}: prior_suspended {k} must be a positive amount")
     for k in ("beginning_basis", "contributions", "liabilities_begin", "liabilities_end", "box5", "box6a",
-              "box6b", "box7", "box18a", "box18b", "box18c", "box19a", "box4a", "box4b", "box11e", "box11k_gains", "box20a", "box20b", *DEDUCTIONS.values()):
+              "box6b", "box7", "box18a", "box18b", "box18c", "box19a", "box4a", "box4b", "box11b_gain", "box11e", "box11k_gains", "box20a", "box20b", *DEDUCTIONS.values()):
         if a[k] < 0:
             raise ValueError(f"{what}: {k} can't be negative")
     line3c = a["liabilities_end"] - a["liabilities_begin"]
@@ -159,7 +174,7 @@ def basis(k1: dict, what: str = "K-1") -> dict:
     increases = {"4a": max(Decimal(0), a["box1"]), "4b": max(Decimal(0), a["box2"]),
                  "4c": max(Decimal(0), a["box3"]), "4d": a["box5"], "4e": a["box6a"], "4g": a["box7"],
                  "4h": max(Decimal(0), a["box8"]), "4i": max(Decimal(0), a["box9a"]),
-                 "4j": max(Decimal(0), a["box10"]), "4k": max(Decimal(0), a["box11c"]) + a["box11e"] + a["box11k_gains"], "4l": a["box18a"] + a["box18b"]}
+                 "4j": max(Decimal(0), a["box10"]), "4k": max(Decimal(0), a["box11c"]) + a["box11b_gain"] + a["box11e"] + a["box11k_gains"], "4l": a["box18a"] + a["box18b"]}
     line4o = sum(increases.values(), Decimal(0))
     line7 = a["beginning_basis"] + a["contributions"] + line3e + line4o
     line8d = a["box19a"]
@@ -259,8 +274,8 @@ def form_6198(k1: dict, a: dict, ordinary: Decimal, what: str) -> dict:
     if not isinstance(at, dict) or set(at) - {"nonrecourse_begin", "nonrecourse_end", "part_iii"}:
         raise ValueError(f"{what}: at_risk must give nonrecourse_begin and nonrecourse_end, the partner's share of "
                          "nonrecourse liabilities other than qualified nonrecourse financing (item K1)")
-    for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box11c", "box11e", "box11k_gains", "box2", "box3",
-                *DEDUCTIONS.values()):
+    for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box11b_gain", "box11c", "box11e", "box11k_gains", "box2",
+                "box3", *DEDUCTIONS.values()):
         if a[key]:
             raise ValueError(f"{what}: Form 6198 with amounts other than box 1 ({key}) is not supported ({TODO})")
     nr_begin, nr_end = _d(at.get("nonrecourse_begin", 0)), _d(at.get("nonrecourse_end", 0))
@@ -312,7 +327,8 @@ FACTS = ("k1_nonpassive_income", "k1_royalties", "k1_business_losses", "k1_se_ea
          "charity_noncash_50pct_org", "charity_cg_property_50pct_org_fmv", "charity_cg_property_non_50pct_org",
          "charity_qcc_farmer_100pct", "charity_qcc_other", "f4952_line1",
          "f4952_k1_line4a", "f4952_k1_line5", "f6781_k1_line1", "other_income", "section_951a_inclusion",
-         "section_951_inclusion", "gambling_winnings", "gambling_losses")
+         "section_951_inclusion", "gambling_winnings", "gambling_losses", "f4684_k1_business_loss",
+         "f4684_k1_income_loss", "f4684_k1_gain")
 
 
 def new_totals() -> dict:
@@ -399,6 +415,21 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
                              f"line 28, which is not supported ({TODO})")
         f["gambling_winnings"] += a["box11k_gains"]
         f["gambling_losses"] += allowed["gambling_losses"]
+    casualty_losses = col_c.get("casualty_business_loss", Decimal(0)) + col_c.get("casualty_income_loss", Decimal(0))
+    if a["box11b_gain"] or casualty_losses:   # box 11 code B (S corporation box 10 code B): Form 4684 line 34
+        if _flag(k1, "involuntary_conversion_passive", what):
+            raise ValueError(f"{what}: involuntary conversions (partnership box 11 code B, S corporation box 10 code B) "
+                             f"of property used in a passive activity go through Form 8582, which is not supported "
+                             f"({TODO})")
+        if a["box11b_gain"] and _flag(k1, "involuntary_conversion_gain_from_income_producing_property", what):
+            raise ValueError(f"{what}: an involuntary conversion gain (Form 4684 line 34, column (c)) from "
+                             f"income-producing property is net investment income while one from trade or business "
+                             f"property may not be; that split is not supported ({TODO})")
+        f["f4684_k1_business_loss"] += allowed["casualty_business_loss"]
+        f["f4684_k1_income_loss"] += allowed["casualty_income_loss"]
+        f["f4684_k1_gain"] += a["box11b_gain"]
+        if not _flag(k1, "trading_business", what):   # Form 8960 line 5b: nonpassive, non-trading business property
+            f["f8960_line5b"] -= a["box11b_gain"] - allowed["casualty_business_loss"]
     f["f6781_k1_line1"] += net["other_loss"]   # box 11 code C (S corporation box 10 code C) to Form 6781 line 1
     # Charitable contributions (box 13 codes A-G) after the basis limit, to Pub. 526 Worksheet 2.
     given = [c for c in CONTRIBUTIONS if col_c.get(c)]

@@ -716,7 +716,18 @@ Global acceptance rules (apply to every task):
   name when the K-1 also has box 11 code E (part 30) or S corporation box 10 codes E and F (part 31), which the
   simplified amount at risk would leave out. Still open: partnership 11 (other than codes C, E and K), 12, 13 codes
   J-ZZ, 15-17, 20 other than A, B and Z; S corporation 10 (other than codes C, E, F and K), 11, 12 codes J-ZZ, 13-15,
-  16E, 17 other than A, B and V; Form 1116 from Schedule K-3.)
+  16E, 17 other than A, B and V; Form 1116 from Schedule K-3.
+  Part 33 done 2026-12-28: partnership box 11 code B and S corporation box 10 code B, involuntary conversions due
+  to casualty or theft, given as the statement's Form 4684 line 34 amounts (box11b_business_loss, column (b)(i);
+  box11b_income_producing_loss, (b)(ii); box11b_gain, (c); S corporation box10b_*). The gain raises basis (worksheet
+  line 4k, Form 7203 line 3i); the losses are limited by basis (line 15h, Form 7203 line 40; suspended as
+  casualty_business_loss and casualty_income_loss). What basis allows joins the case's own Form 4684 Section B on
+  line 34 (irontax.casualty, which now runs from K-1 amounts alone): lines 38a and 39 to Form 4797, 38b to Schedule
+  A. A nonpassive, non-trading owner's line 34 business amounts come out of Form 8960 on line 5b. Refused by name:
+  a passive owner (involuntary_conversion_passive), a column (c) gain from income-producing property
+  (involuntary_conversion_gain_from_income_producing_property) and amounts not at risk. Still open: partnership 11
+  (other than codes B, C, E and K), 12, 13 codes J-ZZ, 15-17, 20 other than A, B and Z; S corporation 10 (other than
+  codes B, C, E, F and K), 11, 12 codes J-ZZ, 13-15, 16E, 17 other than A, B and V; Form 1116 from Schedule K-3.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -1682,6 +1693,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (K-1 involuntary conversions, 13.16 part 33):** box 11 / box 10 code B on Form 4684 line 34.
+  Gate: 1,860 tests pass; bench 518/518 (99 source-proven, 419 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (Schedule K gambling gains and losses, 13.19 part 19):** Form 1065 line 11 and Form 1120-S line 10 code K split to each owner.
   Gate: 1,858 tests pass; bench 517/517 (99 source-proven, 418 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (K-1 gambling gains and losses, 13.16 part 32):** box 11 / box 10 code K to lines 8b and Schedule A; Form 6198 gaps closed.

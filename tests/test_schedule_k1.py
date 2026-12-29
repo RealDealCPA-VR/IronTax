@@ -415,3 +415,27 @@ def test_form_6198_refuses_other_income_boxes():
            all_at_risk=False, at_risk={"nonrecourse_begin": 20000, "nonrecourse_end": 20000})
     with pytest.raises(ValueError, match=r"Form 6198 with amounts other than box 1 \(box11e\)"):
         schedule_k1.prepare([a], 2025)
+
+
+def test_box_11_code_b_involuntary_conversions_on_form_4684_line_34(kb):
+    flags = dict(involuntary_conversion_passive=False, involuntary_conversion_gain_from_income_producing_property=False)
+    r = schedule_k1.prepare([k1(box1=50000, box11b_business_loss=8000, box11b_gain=3000, **flags)], 2025)
+    f = r["facts"]
+    # Basis 10,000 + 50,000 + 3,000 (line 4k) = 63,000 less the 8,000 loss (line 15h) = 55,000.
+    assert (f["f4684_k1_business_loss"], f["f4684_k1_gain"], r["rows"][0]["worksheet"]["line18"]) == (8000, 3000, 55000)
+    assert f["f8960_line5b"] == 5000   # nonpassive, non-trading: the net line 34 loss comes back out of Form 8960
+    # Basis 2,000 + 1,000 gain allows 3,000 of the 6,000 loss; 3,000 suspended as casualty_business_loss.
+    r = schedule_k1.prepare([k1(beginning_basis=2000, box11b_business_loss=6000, box11b_gain=1000, **flags)], 2025)
+    assert (r["facts"]["f4684_k1_business_loss"], r["rows"][0]["suspended"]["casualty_business_loss"]) == (3000, 3000)
+    for key, match in (("involuntary_conversion_passive", "Form 8582"),
+                       ("involuntary_conversion_gain_from_income_producing_property", "split")):
+        with pytest.raises(ValueError, match=match):
+            schedule_k1.prepare([k1(box11b_gain=1000, **{**flags, key: True})], 2025)
+    with pytest.raises(ValueError, match="involuntary_conversion_passive must be given"):
+        schedule_k1.prepare([k1(box11b_business_loss=1000)], 2025)
+    # On the return: line 38a -5,000 to Form 4797 line 14; AGI 60,000 + 50,000 - 5,000.
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+            "partnership_k1s": [k1(beginning_basis=100000, box1=50000, box11b_business_loss=8000, box11b_gain=3000,
+                                   **flags)]}
+    v = values(resolve(case, kb))
+    assert (v["agi"], v["form_4797_ordinary_gain"]) == (105000, -5000)
