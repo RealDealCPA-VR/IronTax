@@ -676,7 +676,8 @@ _K1_COMPUTED = ("k1_nonpassive_income", "k1_royalties", "k1_business_losses", "k
 
 def _prepare_estate_trust_k1s(case: dict, year: int, facts: dict) -> dict:
     """Schedule K-1 (Form 1041) from case["estate_trust_k1s"]: each box's amount is added to its line, which the stated
-    amount must leave out (Instructions for Schedule K-1 (Form 1041), boxes 1-4c, 10 and 13 code B)."""
+    amount must leave out (Instructions for Schedule K-1 (Form 1041), boxes 1-4c, 10 and 13 code B). Box 5 goes on
+    Schedule E line 33 column (f)."""
     if not case.get("estate_trust_k1s"):
         return {}
     from . import schedule_k1_1041
@@ -688,6 +689,9 @@ def _prepare_estate_trust_k1s(case: dict, year: int, facts: dict) -> dict:
             if name not in facts:
                 facts[name] = Fact(Decimal(0), "computed", f"no estimated tax payments stated; the {ref} box 13 code "
                                                            "A payment is treated as made on January 15 (fourth installment)")
+    if prepared["facts"]["estate_trust_income"] and "eic_worksheet1_items" not in facts:
+        # Box 5 can include royalties (Pub. 596 Worksheet 1 line 8): the worksheet is asked, not assumed away.
+        facts["eic_worksheet1_items"] = Fact(True, "computed", f"{ref}: box 5 portfolio income, which can include royalties")
     for name, value in prepared["facts"].items():
         if value:
             if name in facts:

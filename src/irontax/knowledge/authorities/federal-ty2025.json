@@ -1206,7 +1206,9 @@
       "Enter your adjusted gross income",
       "MAGI is your AGI as reported on Form 1040 or 1040-SR.",
       "Note: If the amount reported in box 14, code H, of",
-      "Schedule K-1 (Form 1041) is a positive number, enter it on Form 8960, line 7, and increase your MAGI on Form 8960,"
+      "Schedule K-1 (Form 1041) is a positive number, enter it on Form 8960, line 7, and increase your MAGI on Form 8960,",
+      "Line 4a—Income From Trades/Businesses/",
+      "Schedule 1 (Form 1040), line 5."
     ],
     "verification": "verified"
   },
@@ -6865,6 +6867,20 @@
     "excerpts": [
       "Gambling losses (gambling losses include, but aren't limited",
       "only to the extent of gambling winnings reported on Schedule 1 (Form 1040), line 8b."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f1041sk1-2025",
+    "citation": "Schedule K-1 (Form 1041) (2025)",
+    "title": "Beneficiary's Share of Income, Deductions, Credits, etc. (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f1041sk1-2025",
+    "locator": "Page 2, where each box goes on Form 1040",
+    "excerpts": [
+      "5. Other portfolio and nonbusiness Schedule E, line 33, column (f)"
     ],
     "verification": "verified"
   }

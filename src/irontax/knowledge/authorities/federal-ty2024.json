@@ -1365,7 +1365,9 @@
       "Single or Head of Household is $200,000.",
       "MAGI is your AGI as reported on Form 1040 or 1040-SR.",
       "box 14, code H, of Schedule K-1 (Form 1041), Beneficiary's Share of Income, Deductions, Credits, etc.",
-      "(Form 1041) is a positive number, enter it on Form 8960, line 7, and increase your MAGI on Form 8960, line 13 (or Form 8960,"
+      "(Form 1041) is a positive number, enter it on Form 8960, line 7, and increase your MAGI on Form 8960, line 13 (or Form 8960,",
+      "Line 4a—Income From Trades/Businesses, Rental Real Estate, Royalties, Partnerships, S",
+      "Schedule 1 (Form 1040), line 5."
     ],
     "verification": "verified"
   },
@@ -7956,5 +7958,19 @@
     ],
     "verification": "verified",
     "notes": "The two-column page interleaves the sentence; the first fragment ends 'limited to, the cost of non-winning bingo, lottery, and raffle tickets), but' and the second continues '(Form 1040), line 8b.'"
+  },
+  {
+    "id": "f1041sk1-2024",
+    "citation": "Schedule K-1 (Form 1041) (2024)",
+    "title": "Beneficiary's Share of Income, Deductions, Credits, etc. (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f1041sk1-2024",
+    "locator": "Page 2, where each box goes on Form 1040",
+    "excerpts": [
+      "5. Other portfolio and nonbusiness Schedule E, line 33, column (f)"
+    ],
+    "verification": "verified"
   }
 ]

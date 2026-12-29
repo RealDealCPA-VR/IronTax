@@ -7084,5 +7084,41 @@
   "text_sha256": "d17aa8b040e7ed07b3bc28cfe74ab080f165d6a41c385a68cc1ac44d90d67b1d",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "IRS"
+ },
+ {
+  "id": "irs-f1041sk1-2024",
+  "title": "Schedule K-1 (Form 1041), Beneficiary's Share of Income, Deductions, Credits, etc. (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/f1041sk1--2024.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "d51dbf3fcd422a135f82fda854ac68a68c3780ad96bcbef039029a82ba59efd3",
+  "original_bytes": 94073,
+  "file": "irs-f1041sk1-2024.txt",
+  "text_sha256": "e8c7349b0f942e092a193544a67131835bd9d6a1d37a6fb052485bfa8146616e",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1041sk1-2025",
+  "title": "Schedule K-1 (Form 1041), Beneficiary's Share of Income, Deductions, Credits, etc. (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/f1041sk1--2025.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "d8d7b6eacabdf145474aee8385fcfeafe68bd2f69baaef52d9a8227ebcd45fc3",
+  "original_bytes": 108800,
+  "file": "irs-f1041sk1-2025.txt",
+  "text_sha256": "f6623889c6fa7aabd58f34ece9c14a661eb549d8ab9ee37d97c012e0f0a0080e",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f1041sk1-2026",
+  "title": "Schedule K-1 (Form 1041), Beneficiary's Share of Income, Deductions, Credits, etc. (2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f1041sk1.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "1fff3be843556c396f41374c4da81786ffeb9f2d9ccaf55676bbac95224c040e",
+  "original_bytes": 90255,
+  "file": "irs-f1041sk1-2026.txt",
+  "text_sha256": "a2f4f8493a70627a4c0543089448cbe442458513da0f5d5d379c183006e70355",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

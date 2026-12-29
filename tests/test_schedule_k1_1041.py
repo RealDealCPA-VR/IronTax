@@ -1,4 +1,4 @@
-"""Schedule K-1 (Form 1041) on the beneficiary's Form 1040: boxes 1-4c, 10 and 13 code B; the rest refused by name."""
+"""Schedule K-1 (Form 1041) on the beneficiary's Form 1040: the computed boxes; the rest refused by name."""
 from decimal import Decimal
 
 import pytest
@@ -30,7 +30,6 @@ def test_boxes_are_added_to_their_lines():
 
 
 @pytest.mark.parametrize("k1, message", [
-    ({"box5": 100}, "box 5 \\(other portfolio and nonbusiness income"),
     ({"box6": 100}, "box 6 \\(ordinary business income\\)"),
     ({"box12b": 100}, "box 12 other than code A"),
     ({"box11a": 100}, "box 11 codes A and B"),
@@ -162,3 +161,25 @@ def test_amt_adjustment_goes_to_form_6251_line_2j(kb):
     v = values(resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 200000},
                         "estate_trust_k1s": [{"estate_or_trust": "T", "box12a": 100000}]}, kb))
     assert (v["regular_tax"], v["amt"], v["total_tax"]) == (37067, 18027, 55094)
+
+
+def test_portfolio_income_goes_on_schedule_e_line_33(kb):
+    # Single, 2025: wages 60,000 and box 5 10,000 (Schedule E line 33 column (f) -> Schedule 1 line 5): AGI 70,000,
+    # taxable income 54,250 (less the 15,750 standard deduction), tax from the Tax Table 6,855.
+    v = values(resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+                        "estate_trust_k1s": [{"estate_or_trust": "T", "box5": 10000}]}, kb))
+    assert (v["agi"], v["taxable_income"], v["total_tax"]) == (70000, 54250, 6855)
+    # Wages 200,000 and box 5 10,000: MAGI 210,000, 10,000 over the 200,000 threshold; NII 10,000 (Form 8960 line
+    # 4a); NIIT 3.8% of 10,000 = 380.
+    v = values(resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 200000},
+                        "estate_trust_k1s": [{"estate_or_trust": "T", "box5": 10000}]}, kb))
+    assert v["niit"] == 380
+    with pytest.raises(ValueError, match="box5 can't be negative"):
+        schedule_k1_1041.prepare([{"estate_or_trust": "T", "box5": -1}], 2025)
+
+
+def test_portfolio_income_asks_eic_worksheet_1():
+    from irontax.pipeline import _prepare_estate_trust_k1s
+    facts = {}
+    _prepare_estate_trust_k1s({"estate_trust_k1s": [{"estate_or_trust": "T", "box5": 500}]}, 2025, facts)
+    assert facts["eic_worksheet1_items"].value is True and facts["estate_trust_income"].value == 500

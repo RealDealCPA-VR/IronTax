@@ -1196,7 +1196,9 @@
       "Married filing separately is $125,000.",
       "Enter your adjusted gross income",
       "Note: If the amount reported in box 14, code H, of",
-      "Schedule K-1 (Form 1041) is positive, enter it on Form 8960, line 7. Increase your MAGI on Form 8960, line 13"
+      "Schedule K-1 (Form 1041) is positive, enter it on Form 8960, line 7. Increase your MAGI on Form 8960, line 13",
+      "Line 4a—Income From Trades, Businesses,",
+      "Schedule 1 (Form 1040), line 5."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
@@ -6621,6 +6623,20 @@
       "shall be equal to 90 percent of the amount of such losses during such taxable year, and",
       "shall be allowed only to the extent of the gains from such transactions during such taxable year.",
       "the term ‘losses from wagering transactions’ includes any deduction otherwise allowable under this chapter incurred in carrying on any wagering transaction."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f1041sk1-2026",
+    "citation": "Schedule K-1 (Form 1041) (2026)",
+    "title": "Beneficiary's Share of Income, Deductions, Credits, etc. (2026)",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f1041sk1-2026",
+    "locator": "Page 2, where each box goes on Form 1040",
+    "excerpts": [
+      "5. Other portfolio and nonbusiness Schedule E, line 33, column (f)"
     ],
     "verification": "verified"
   }

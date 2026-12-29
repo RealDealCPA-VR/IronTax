@@ -391,6 +391,8 @@
         "ordinary_dividends > 0",
         "other_income > 0",
         "f8960_line4_k1 > 0",
+        "estate_trust_income > 0",
+        "f8960_k1_1041_adjustment > 0",
         "rental_royalty_income > 0",
         "rental_nonpassive_nii > 0",
         "f8582_line1a > 0",
