@@ -187,11 +187,15 @@ DEDUCTIONS = {**CONTRIBUTIONS, **INVESTMENT_INTEREST, "foreign_taxes": "box21", 
               "casualty_income_loss": "box11b_income_producing_loss", "section_179": "box12"}
 QBI_KEYS = ("amount", "w2_wages", "ubia", "sstb")
 # Box 15 credits whose Form 3800 Part III line the Partner's Instructions name ("you can report this credit directly
-# in Form 3800, Part III"): line 4 holds the specified credits (Part III line 5), lines 1a-1zz the others (line 2).
-# Code I is line 4c (2026: 4z); code M is line 4i when you and the partnership are eligible small businesses, else 1c.
+# in Form 3800, Part III"; the same letters and lines as S corporation box 13): line 4 holds the specified credits
+# (Part III line 5), lines 1a-1zz the others (line 2). Code I is line 4c (2026: 4z); code M is line 4i when you and the
+# partnership are eligible small businesses, else 1c. V 1b, W 1gg, X 1q, Y 1g, Z 1h, AA 1t, AB 1f, AD 1i, AE 1j, AF 1dd, AG 1ee, AH 1k, AI 1m, AJ 4g, AK 1bb, AL 1n, AM 1p, AO 1s, AV 1w, AW 1x, AY 1y, AZ 1aa, BA 4h, BB 4j.
 CREDITS = {"box15a": "gbc_current_nonpassive", "box15b": "gbc_current_nonpassive", "box15c": "gbc_specified_current",
            "box15d": "gbc_specified_current", "box15i": "gbc_specified_current", "box15j": "gbc_specified_current",
-           "box15k": "gbc_current_nonpassive", "box15n": "gbc_specified_current"}
+           "box15k": "gbc_current_nonpassive", "box15n": "gbc_specified_current",
+           "box15aj": "gbc_specified_current", "box15ba": "gbc_specified_current", "box15bb": "gbc_specified_current",
+           "box15v": "gbc_current_nonpassive", "box15w": "gbc_current_nonpassive", "box15x": "gbc_current_nonpassive", "box15y": "gbc_current_nonpassive", "box15z": "gbc_current_nonpassive", "box15aa": "gbc_current_nonpassive", "box15ab": "gbc_current_nonpassive", "box15ad": "gbc_current_nonpassive", "box15ae": "gbc_current_nonpassive", "box15af": "gbc_current_nonpassive", "box15ag": "gbc_current_nonpassive", "box15ah": "gbc_current_nonpassive", "box15ai": "gbc_current_nonpassive", "box15ak": "gbc_current_nonpassive", "box15al": "gbc_current_nonpassive", "box15am": "gbc_current_nonpassive", "box15ao": "gbc_current_nonpassive", "box15av": "gbc_current_nonpassive", "box15aw": "gbc_current_nonpassive", "box15ay": "gbc_current_nonpassive", "box15az": "gbc_current_nonpassive"}
+MONEY = MONEY + tuple(k for k in CREDITS if k not in MONEY)
 TODO = "TODO 13.16"
 
 
@@ -626,8 +630,7 @@ def finish(t: dict, rows: list) -> dict:
 
 
 def credits(f: dict, k1: dict, a: dict, what: str) -> dict:
-    """Box 15 codes A-D, I-K, M and N onto Form 3800 Part III (CREDITS), code O (backup withholding) onto Form 1040
-    line 25c. Credits from a passive activity need Form 8582-CR, which is refused by name."""
+    """Box 15 codes on Form 3800 Part III (CREDITS, and code M), code O (backup withholding) on Form 1040 line 25c. Credits from a passive activity need Form 8582-CR, which is refused by name."""
     amounts = {b: a[b] for b in (*CREDITS, "box15m", "box15o") if a[b]}
     if not amounts:
         return {}

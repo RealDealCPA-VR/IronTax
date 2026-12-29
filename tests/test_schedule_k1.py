@@ -597,3 +597,10 @@ def test_box_15_credits_reach_the_return(kb):
 def test_box_15_refusals(extra, message):
     with pytest.raises(ValueError, match=message):
         schedule_k1.prepare([k1(**{"box1": 20000, **extra})], 2025)
+
+
+# TODO 13.16 part 44: the other credit codes whose Form 3800 Part III line the Partner's Instructions name.
+def test_box_15_production_and_employer_credits():
+    f = schedule_k1.prepare([k1(box1=20000, box15v=100, box15aa=200, box15bb=300, box15aj=400, box15w=50,
+                                credits_from_passive_activity=False)], 2024)["facts"]
+    assert (f["gbc_current_nonpassive"], f["gbc_specified_current"]) == (350, 700)

@@ -782,6 +782,11 @@ Global acceptance rules (apply to every task):
   research_credit_eligible_small_business) and 1c otherwise; code O, backup withholding, joins Form 1040 line 25c.
   Asked: credits_from_passive_activity; true needs Form 8582-CR and is refused by name. Codes E-H, L and P-ZZ stay
   refused by name with the other unsupported boxes.
+  Part 44 done 2026-12-29: the other credit codes whose Form 3800 Part III line the K-1 instructions name in all of
+  2024-2026 (V 1b, W 1gg, X 1q, Y 1g, Z 1h, AA 1t, AB 1f, AD 1i, AE 1j, AF 1dd, AG 1ee, AH 1k, AI 1m, AJ 4g, AK 1bb,
+  AL 1n, AM 1p, AO 1s, AV 1w, AW 1x, AY 1y, AZ 1aa, BA 4h, BB 4j; line 4 is a specified credit), for partnership box
+  15 and S corporation box 13 (the same letters and lines: box 13 codes A-D, I-K, M-O and these, with the same
+  questions). Still refused by name: codes E-H, L, P-U, AC, AN, AP-AU, AX, BC and ZZ.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2065,6 +2070,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (K-1 credit codes, 13.16 part 44):** S corporation box 13 and the production and employer credits.
+  Gate: 2,058 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,049 authorities, 617 snapshots.
 - **2026-12-29 (partnership box 15 credits, 13.16 part 43):** Form 3800 Part III and line 25c.
   Gate: 2,056 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,049 authorities, 617 snapshots.
 - **2026-12-29 (Form 8995-A for a Form 990-T trust, 13.24 part 12):** over the threshold, one business.

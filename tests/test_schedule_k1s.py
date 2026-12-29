@@ -409,3 +409,15 @@ def test_section_179_deduction_that_basis_limits_is_refused():
     # Stock basis 0 + box 1 2,000 against box 11 5,000: line 41 column (c) is 2,000, the rest suspended.
     with pytest.raises(ValueError, match="basis limits"):
         schedule_k1s.prepare([k1(box1=2000, box11=5000)], 2025)
+
+
+# TODO 13.16 part 44: box 13 credits, with the same codes and Form 3800 lines as partnership box 15.
+def test_box_13_credits_go_to_form_3800_part_iii():
+    f = schedule_k1s.prepare([k1(box1=20000, box13c=1000, box13k=400, box13m=500, box13o=25, box13y=60,
+                                 credits_from_passive_activity=False,
+                                 research_credit_eligible_small_business=True)], 2025)["totals"]["facts"]
+    assert (f["gbc_current_nonpassive"], f["gbc_specified_current"], f["federal_withholding"]) == (460, 1500, 25)
+    with pytest.raises(ValueError, match="Form 8582-CR"):
+        schedule_k1s.prepare([k1(box1=20000, box13j=1, credits_from_passive_activity=True)], 2025)
+    with pytest.raises(ValueError, match="box13h"):
+        schedule_k1s.prepare([k1(box1=20000, box13h=1)], 2025)

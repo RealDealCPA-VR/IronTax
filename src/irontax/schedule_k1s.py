@@ -103,7 +103,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from .schedule_k1 import MONEY as K1065_MONEY, _cents, _d, _flag, fold_code_s, new_totals, part_iii, place
+from .schedule_k1 import CREDITS, MONEY as K1065_MONEY, _cents, _d, _flag, credits, fold_code_s, new_totals, part_iii, place
 
 TODO = "TODO 13.16"
 MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8a", "box8b", "box8c", "box9", "box10b_business_loss", "box10b_income_producing_loss",
@@ -114,7 +114,8 @@ BOOLS = ("material_participation", "trading_business", "active_participation", "
          "qualified_farmer", "property_basis_equals_amount", "foreign_taxes_from_k3_given",
          "stock_held_over_one_year", "note_held_over_one_year", "section_1367_1g_election",
          "gambling_trade_or_business", "involuntary_conversion_passive",
-         "involuntary_conversion_gain_from_income_producing_property", "box17b_capital_or_section_1231")
+         "involuntary_conversion_gain_from_income_producing_property", "box17b_capital_or_section_1231",
+         "credits_from_passive_activity", "research_credit_eligible_small_business")
 OTHER = ("corporation", "loan", "prior_suspended", "prior_passive", "qbi", "at_risk", "prior_at_risk")
 AT_RISK = ("adjusted_basis_begin", "increases", "decreases", "part_iii")
 LOAN_KEYS = ("balance_begin", "debt_basis_begin", "advances", "repayment", "formal_note", "held_over_one_year")
@@ -129,6 +130,10 @@ AS_1065 = {"box1": "box1", "box2": "box2", "box3": "box3", "box4": "box5", "box5
            "box16a": "box18a", "box16f": "box21", "box17a": "box20a", "box17b": "box20b",
            "box15a": "box17a", "box15b": "box17b", "box15c": "box17c", "box11": "box12",
            **{f"box12{c}": f"box13{c}" for c in "abcdefghi"}}
+# Box 13 credits: the same codes and Form 3800 lines as partnership box 15 (Instructions for Schedule K-1 (Form 1120-S)).
+SCORP_CREDITS = {"box13" + box[5:]: box for box in (*CREDITS, "box15m", "box15o")}
+MONEY = MONEY + tuple(SCORP_CREDITS)
+AS_1065.update(SCORP_CREDITS)
 # Form 7203 line 42, charitable contributions: one class per box 12 code (named as for partnership box 13).
 CONTRIBUTIONS = {f"contributions_{c}": f"box12{c}" for c in "abcdefg"}
 # Form 7203 line 43, investment interest expense (box 12 code H).
@@ -380,6 +385,7 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
                     raise ValueError(f"{what}: all_at_risk is true, so at_risk and prior_at_risk can't be given")
             return None
         placed = place(t, k1, what, a, w["allowed"], w["wanted"], at_risk_rule)
+        placed["credits"] = {"box13" + b[5:]: v for b, v in credits(t["facts"], k1, a, what).items()}
         t["facts"]["f8960_line5b"] -= code_s_nii   # code S gains of a nonpassive, non-trading business
         # Box 10 codes E and F: the section 951A(a) and subpart F inclusions, Schedule 1 lines 8o and 8n.
         t["facts"]["section_951a_inclusion"] += a7["box10e"]
