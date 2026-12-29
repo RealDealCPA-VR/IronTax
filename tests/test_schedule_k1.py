@@ -690,3 +690,16 @@ def test_box_13_code_ab_early_withdrawal_penalty(kb):
     r = schedule_k1.prepare([k1(beginning_basis=100, box13ab=300)], 2025)
     assert r["facts"]["other_adjustments"] == 100
     assert r["rows"][0]["worksheet"]["suspended"]["early_withdrawal_penalty"] == 200
+
+
+# TODO 13.16 part 55: box 13 code AE, portfolio deductions: they reduce basis (worksheet line 15o) but an individual
+# can't deduct them.
+def test_box_13_code_ae_reduces_basis_only(kb):
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+            "partnership_k1s": [k1(box1=20000)]}
+    base = values(resolve(case, kb))
+    case["partnership_k1s"] = [k1(box1=20000, box13ae=700)]
+    v = values(resolve(case, kb))
+    assert (v["agi"], v["total_tax"]) == (base["agi"], base["total_tax"])
+    w = schedule_k1.prepare([k1(beginning_basis=1000, box1=0, box13ae=700)], 2025)["rows"][0]["worksheet"]
+    assert (w["line15o"], w["line18"]) == (700, 300)

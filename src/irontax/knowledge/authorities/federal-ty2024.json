@@ -2873,7 +2873,8 @@
       "These withdrawals are taxed separately from your other gross income at the highest marginal ordinary income or capital gains tax rate. Attach a statement to your federal income tax return to show your computation of both the tax and interest for a nonqualified withdrawal.",
       "Include the tax and interest on Schedule 2 (Form 1040), Part II, line 17z.",
       "Code AB. Penalty on early withdrawal of savings. Report this amount on Schedule 1 (Form 1040), Part II, line 18.",
-      "15o. Deductions—portfolio (other) . . . . . . . . . . . . . . . . . . . . . . . 15p. All other"
+      "15o. Deductions—portfolio (other) . . . . . . . . . . . . . . . . . . . . . . . 15p. All other",
+      "Code AE. Deductions—portfolio income. These were formerly deductible by individuals under section 67 subject to the 2% AGI floor. For taxpayers other than individuals, deduct amounts that are clearly and directly allocable to portfolio income"
     ],
     "verification": "verified"
   },
