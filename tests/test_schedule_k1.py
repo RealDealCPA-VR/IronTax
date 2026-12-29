@@ -497,3 +497,14 @@ def test_box_19_code_c_property_distribution_reduces_basis_at_line_8c():
         schedule_k1.prepare([k1(box19c=1000, liquidating_distribution=True)], 2025)
     with pytest.raises(ValueError, match="section 732"):   # 15,000 - 3,000 cash leaves 12,000 for 13,000 of property
         schedule_k1.prepare([k1(box1=5000, box19a=3000, box19c=13000, liquidating_distribution=False)], 2025)
+
+
+def test_box_19_code_d_matches_worksheet_line_9c():
+    # Share of liabilities 20,000 -> 15,000: a 5,000 deemed distribution (line 9a, 9c).
+    kw = dict(box1=5000, liabilities_begin=20000, liabilities_end=15000)
+    r = schedule_k1.prepare([k1(box19d=5000, **kw)], 2025)
+    assert (r["rows"][0]["worksheet"]["line9c"], r["rows"][0]["worksheet"]["line18"]) == (5000, 10000)
+    with pytest.raises(ValueError, match="worksheet line 9c"):
+        schedule_k1.prepare([k1(box19d=4000, **kw)], 2025)
+    with pytest.raises(ValueError, match="from 2025"):
+        schedule_k1.prepare([k1(box19d=5000, **kw)], 2024)

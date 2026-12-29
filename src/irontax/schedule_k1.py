@@ -85,6 +85,10 @@ liquidating_distribution (true is refused by name: the basis then follows the pa
 property whose basis is more than the outside basis left after the cash and deemed distributions (lines 8a and 9c),
 which section 732(c) allocates among the properties.
 
+Box 19 code D (box19d; 2025 and later), deemed distributions of money from a net decrease in the partner's share of
+liabilities, is worksheet line 9c, which is figured from item K1 (liabilities_begin, liabilities_end; lines 3d and 9b
+are not given): box19d is accepted when it equals line 9c and refused otherwise, asking for the liabilities.
+
 Box 21 (box21), foreign taxes paid or accrued, reduces basis and is limited to it (worksheet line 15d, suspended as
 foreign_taxes). The credit is figured from Schedule K-3, not from box 21 (Partner's Instructions, box 21), so
 when box 21 is allowed the return asks foreign_taxes_from_k3_given: the K-3 amounts are in the Form 1116 lines (or
@@ -136,7 +140,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
          "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box14a", "box17a", "box17b", "box17c",
-         "box18a", "box18b", "box18c", "box19a", "box19c", "box20a", "box20b", "box21", "contributions", "liabilities_begin",
+         "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box20a", "box20b", "box21", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
          "active_participation", "interest_held_over_one_year", "unrealized_receivables_or_inventory",
@@ -189,7 +193,7 @@ def basis(k1: dict, what: str = "K-1") -> dict:
         if v < 0:
             raise ValueError(f"{what}: prior_suspended {k} must be a positive amount")
     for k in ("beginning_basis", "contributions", "liabilities_begin", "liabilities_end", "box5", "box6a",
-              "box6b", "box7", "box18a", "box18b", "box18c", "box19a", "box19c", "box4a", "box4b", "box11b_gain", "box11e", "box11k_gains", "box20a", "box20b", *DEDUCTIONS.values()):
+              "box6b", "box7", "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box4a", "box4b", "box11b_gain", "box11e", "box11k_gains", "box20a", "box20b", *DEDUCTIONS.values()):
         if a[k] < 0:
             raise ValueError(f"{what}: {k} can't be negative")
     line3c = a["liabilities_end"] - a["liabilities_begin"]
@@ -213,6 +217,10 @@ def basis(k1: dict, what: str = "K-1") -> dict:
                              f"left after the cash and deemed distributions takes a basis allocated under section "
                              f"732(c), which is not supported ({TODO})")
     line8d = a["box19a"] + line8c
+    if a["box19d"] and a["box19d"] != line9c:
+        raise ValueError(f"{what}: box 19 code D (deemed distributions of money, {a['box19d']}) is worksheet line 9c, "
+                         f"figured as {line9c} from item K1: give liabilities_begin and liabilities_end (individual "
+                         f"liabilities the partnership assumed, line 9b, are not supported; {TODO})")
     line10 = line8d + line9c
     line11a = max(Decimal(0), line7 - line10)
     line11b = max(Decimal(0), line10 - line7)
@@ -578,6 +586,8 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
                              "is required")
         k1, code_s_nii = fold_code_s(k1, what, ("box11s_short_term", "box11s_long_term", "box8", "box9a"))
         a = {k: _d(k1.get(k, 0)) for k in MONEY}
+        if a["box19d"] and year < 2025:
+            raise ValueError(f"{what}: box 19 code D (deemed distributions of money) is on Schedule K-1 from 2025")
         if a["box6b"] > a["box6a"]:
             raise ValueError(f"{what}: box6b (qualified dividends) can't exceed box6a")
         w = basis(k1, what)

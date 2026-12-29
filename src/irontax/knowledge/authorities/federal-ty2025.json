@@ -2594,7 +2594,8 @@
       "Code B. Adjusted gain or loss. This amount is your share of the partnership’s adjusted gain or loss. If you’re an individual partner, report this amount on Form 6251, Part I, line 2k.",
       "Code C. Depletion (other than oil & gas). This amount is your share of the partnership’s depletion adjustment. If you’re an individual partner, report this amount on Form 6251, Part I, line 2d.",
       "Code C. Other property. Code C is used to report the partnership’s adjusted basis in property other than money immediately before the property was distributed to you",
-      "Line 8c. Enter the partnership’s adjusted basis in the property distributed or, if less, your remaining outside basis assigned to the property."
+      "Line 8c. Enter the partnership’s adjusted basis in the property distributed or, if less, your remaining outside basis assigned to the property.",
+      "Code D is used to report any deemed distributions of money to you resulting from a net decrease in your share of partnership liabilities"
     ],
     "verification": "verified"
   },

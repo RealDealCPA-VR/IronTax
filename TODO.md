@@ -754,7 +754,11 @@ Global acceptance rules (apply to every task):
   worksheet line 8c reduces basis by the partnership's adjusted basis in the property, which is then the partner's
   basis in it. Asked liquidating_distribution (true is refused by name); property whose basis is more than the outside
   basis left after the cash and deemed distributions (section 732(c) allocation) is refused by name. Box 19 codes B
-  and D-G stay refused by name with the other unsupported boxes.)
+  and D-G stay refused by name with the other unsupported boxes.
+  Part 38 done 2026-12-28: partnership box 19 code D (2025 and later), deemed distributions of money from a net
+  decrease in the share of liabilities (box19d): worksheet line 9c is figured from item K1, so box19d is accepted when
+  it equals line 9c and refused otherwise, asking for the liabilities (line 9b, individual liabilities the partnership
+  assumed, is not supported); a 2024 K-1 has no code D. Box 19 codes B and E-G stay refused by name.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -1737,6 +1741,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (partnership box 19 code D, 13.16 part 38):** deemed distributions checked against worksheet line 9c.
+  Gate: 1,872 tests pass; bench 523/523 (99 source-proven, 424 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (partnership box 19 code C, 13.16 part 37):** property distributions on worksheet line 8c.
   Gate: 1,871 tests pass; bench 523/523 (99 source-proven, 424 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (S corporation box 16 code E, 13.16 part 36):** loan repayments checked against Form 7203 line 19.
