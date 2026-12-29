@@ -758,7 +758,10 @@ Global acceptance rules (apply to every task):
   Part 38 done 2026-12-28: partnership box 19 code D (2025 and later), deemed distributions of money from a net
   decrease in the share of liabilities (box19d): worksheet line 9c is figured from item K1, so box19d is accepted when
   it equals line 9c and refused otherwise, asking for the liabilities (line 9b, individual liabilities the partnership
-  assumed, is not supported); a 2024 K-1 has no code D. Box 19 codes B and E-G stay refused by name.)
+  assumed, is not supported); a 2024 K-1 has no code D. Box 19 codes B and E-G stay refused by name.
+  Part 39 done 2026-12-28: partnership box 20 code N, business interest expense (box20n): information only, since it
+  was already deducted on another line of the K-1 (Partner's Instructions, code N, 2024-2026); when basis limits the
+  losses it is a separate loss class (section 704(d), Regulations section 1.163(j)-6(h)) and is refused by name.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -1745,6 +1748,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (partnership box 20 code N, 13.16 part 39):** business interest expense accepted as information.
+  Gate: 1,874 tests pass; bench 524/524 (99 source-proven, 425 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (partner property distributions, 13.19 part 23):** Schedule K line 19b to each partner's box 19 code C.
   Gate: 1,873 tests pass; bench 524/524 (99 source-proven, 425 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (partnership box 19 code D, 13.16 part 38):** deemed distributions checked against worksheet line 9c.

@@ -2790,7 +2790,8 @@
       "Code B. Adjusted gain or loss. This amount is your share of the partnership's adjusted gain or loss. If you're an individual partner, report this amount on Form 6251, Part I, line 2k.",
       "Code C. Depletion (other than oil & gas). This amount is your share of the partnership's depletion adjustment. If you're an individual partner, report this amount on Form 6251, Part I, line 2d.",
       "Code C. Other property. Code C shows the partnership's adjusted basis of property other than money immediately before the property was distributed to you",
-      "Your basis in the distributed property (other than in liquidation of your interest) is the smaller of: • The partnership's adjusted basis immediately before the distribution, or • The adjusted basis of your partnership interest reduced by any cash distributed in the same transaction."
+      "Your basis in the distributed property (other than in liquidation of your interest) is the smaller of: • The partnership's adjusted basis immediately before the distribution, or • The adjusted basis of your partnership interest reduced by any cash distributed in the same transaction.",
+      "This information is necessary if your losses are limited under section 704(d). Deductible BIE is reported elsewhere on Schedule K-1 and the total amount is reported here for information only and was already included as a deduction on another line of your Schedule K-1."
     ],
     "verification": "verified"
   },

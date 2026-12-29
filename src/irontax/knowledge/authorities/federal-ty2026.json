@@ -2573,7 +2573,8 @@
       "Code C. Depletion (other than oil & gas). This amount is your share of the partnership’s depletion adjustment. If you’re an individual partner, report this amount on Form 6251, Part I, line 2d.",
       "Code C. Other property. Code C is used to report the partnership’s adjusted basis in property other than money immediately before the property was distributed to you",
       "Line 8c. Enter the partnership’s adjusted basis in the property distributed or, if less, your remaining outside basis assigned to the property.",
-      "Code D is used to report any deemed distributions of money to you resulting from a net decrease in your share of partnership liabilities"
+      "Code D is used to report any deemed distributions of money to you resulting from a net decrease in your share of partnership liabilities",
+      "This information is necessary if your losses are limited under section 704(d). Deductible BIE is reported elsewhere on Schedule K-1, and the total amount is reported here for information only and was already included as a deduction on another line of your Schedule K-1."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."

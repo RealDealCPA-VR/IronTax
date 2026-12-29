@@ -89,6 +89,10 @@ Box 19 code D (box19d; 2025 and later), deemed distributions of money from a net
 liabilities, is worksheet line 9c, which is figured from item K1 (liabilities_begin, liabilities_end; lines 3d and 9b
 are not given): box19d is accepted when it equals line 9c and refused otherwise, asking for the liabilities.
 
+Box 20 code N (box20n), business interest expense, is information only: it was already deducted on another line of
+the K-1 and is needed only when basis limits the losses (section 704(d)), where it is a separate loss class
+(Regulations section 1.163(j)-6(h)); with basis-limited losses it is refused by name.
+
 Box 21 (box21), foreign taxes paid or accrued, reduces basis and is limited to it (worksheet line 15d, suspended as
 foreign_taxes). The credit is figured from Schedule K-3, not from box 21 (Partner's Instructions, box 21), so
 when box 21 is allowed the return asks foreign_taxes_from_k3_given: the K-3 amounts are in the Form 1116 lines (or
@@ -140,7 +144,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
          "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box14a", "box17a", "box17b", "box17c",
-         "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box20a", "box20b", "box21", "contributions", "liabilities_begin",
+         "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box20a", "box20b", "box20n", "box21", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
          "active_participation", "interest_held_over_one_year", "unrealized_receivables_or_inventory",
@@ -193,7 +197,7 @@ def basis(k1: dict, what: str = "K-1") -> dict:
         if v < 0:
             raise ValueError(f"{what}: prior_suspended {k} must be a positive amount")
     for k in ("beginning_basis", "contributions", "liabilities_begin", "liabilities_end", "box5", "box6a",
-              "box6b", "box7", "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box4a", "box4b", "box11b_gain", "box11e", "box11k_gains", "box20a", "box20b", *DEDUCTIONS.values()):
+              "box6b", "box7", "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box4a", "box4b", "box11b_gain", "box11e", "box11k_gains", "box20a", "box20b", "box20n", *DEDUCTIONS.values()):
         if a[k] < 0:
             raise ValueError(f"{what}: {k} can't be negative")
     line3c = a["liabilities_end"] - a["liabilities_begin"]
@@ -472,6 +476,10 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
         f["f4684_k1_gain"] += a["box11b_gain"]
         if not _flag(k1, "trading_business", what):   # Form 8960 line 5b: nonpassive, non-trading business property
             f["f8960_line5b"] -= a["box11b_gain"] - allowed["casualty_business_loss"]
+    if a.get("box20n") and limited:   # box 20 code N: information only, unless basis limits the losses
+        raise ValueError(f"{what}: business interest expense (box 20 code N) is a separate loss class when basis limits "
+                         f"the losses (section 704(d); Regulations section 1.163(j)-6(h)), which is not supported "
+                         f"({TODO})")
     amt = a["box17a"] + a["box17b"] + a["box17c"]
     if a["box17a"] or a["box17b"] or a["box17c"]:   # box 17 codes A-C (S corporation box 15): Form 6251
         if passive or mp is False or limited or at_risk:

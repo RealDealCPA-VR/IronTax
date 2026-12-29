@@ -508,3 +508,13 @@ def test_box_19_code_d_matches_worksheet_line_9c():
         schedule_k1.prepare([k1(box19d=4000, **kw)], 2025)
     with pytest.raises(ValueError, match="from 2025"):
         schedule_k1.prepare([k1(box19d=5000, **kw)], 2024)
+
+
+def test_box_20_code_n_is_information_unless_basis_limits_the_losses():
+    with_n = schedule_k1.prepare([k1(box1=-4000, box20n=1500)], 2025)
+    without = schedule_k1.prepare([k1(box1=-4000)], 2025)
+    assert with_n["facts"] == without["facts"]   # already deducted in box 1
+    with pytest.raises(ValueError, match="separate loss class"):   # basis 10,000 limits a 12,000 loss
+        schedule_k1.prepare([k1(box1=-12000, box20n=1500)], 2025)
+    with pytest.raises(ValueError, match="box20n can't be negative"):
+        schedule_k1.prepare([k1(box20n=-1)], 2025)
