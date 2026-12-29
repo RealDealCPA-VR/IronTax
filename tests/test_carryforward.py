@@ -302,3 +302,13 @@ def test_the_years_atnol_is_carried_to_next_year(kb):
 def test_a_section_1202_exclusion_in_a_loss_year_refuses_the_atnol(kb):
     r = carryforward.roll_forward(loss_year(f172_section_1202_exclusion=1000), kb)
     assert "section 1202 exclusion is not figured" in json.dumps(r, default=str)
+
+
+def test_the_years_atnol_with_itemized_taxes(kb):
+    # Itemized: taxes 8,000 + mortgage interest 12,000 = 20,000 (no medical deduction: line 3 is below zero).
+    # Line 1: -68,000 - 20,000 = -88,000; line 9: 20,000 - 2,000 = 18,000; NOL 70,000. AMT: -88,000 + 8,000 (line 2a,
+    # the taxes) = -80,000; line 9: 12,000 - 2,000 = 10,000; ATNOL 70,000.
+    ny = carryforward.roll_forward(loss_year(salt_income_or_sales_taxes=8000, mortgage_interest_form_1098=12000,
+                                             f172_nonbusiness_deductions=20000, amt_f172_nonbusiness_deductions=12000),
+                                   kb)["next_year"]["facts"]
+    assert (ny["nol_carryover"], ny["amt_atnol_carryover"]) == (70000, 70000)

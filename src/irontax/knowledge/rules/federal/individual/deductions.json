@@ -1101,7 +1101,7 @@
   },
   {
     "id": "fed.ind.schedule_a",
-    "version": "1.7.0",
+    "version": "1.8.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule A itemized deductions computed from its lines (before the 2026 overall limitation)",
@@ -1356,8 +1356,8 @@
       },
       {
         "name": "medical_deduction",
-        "expr": "max(0, medical_dental_expenses - medical_floor)",
-        "line": "Schedule A, line 4",
+        "expr": "min(medical_dental_expenses, max(0, medical_dental_expenses - medical_floor))",
+        "line": "Schedule A, line 4 (at most line 1: IRC 213(a) allows the expenses paid to the extent they exceed 7.5% of AGI, so a negative line 3 adds nothing)",
         "authority": [
           "f1040sa-2024",
           "f1040sa-2025",

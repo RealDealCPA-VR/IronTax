@@ -1826,6 +1826,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (Schedule A medical deduction with AGI below zero):** line 4 is at most line 1 (IRC 213(a)); before, a
+  negative line 3 added 7.5% of the loss to the deduction. Rule fed.ind.schedule_a 1.8.0.
+  Gate: 1,921 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 190 rules, 1,016 authorities, 586 snapshots.
 - **2026-12-29 (a loss year's ATNOL, 13.20 part 5):** the year's ATNOL carried to next year.
   Gate: 1,918 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 190 rules, 1,016 authorities, 586 snapshots.
 - **2026-12-29 (estate and trust K-1 credits, 13.18 part 18):** box 13 codes C, D, E, H, L, S and T on Form 3800.

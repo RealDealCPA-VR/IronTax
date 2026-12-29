@@ -203,3 +203,13 @@ def test_charitable_lines_and_categories_conflict(kb):
     wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 50000, "gifts_by_cash_or_check": 500,
                                               "charity_cash_50pct_org": 2000}}, kb)
     assert [c["id"] for c in wp.conflicts] == ["charitable-lines-and-categories"]
+
+
+@pytest.mark.parametrize("medical, want", [(0, 20000), (1000, 21000)])
+def test_a_negative_agi_adds_nothing_to_the_medical_deduction(kb, medical, want):
+    # AGI -68,000: line 3 = 7.5% x -68,000 = -5,100. IRC 213(a) allows the expenses paid to the extent they exceed
+    # 7.5% of AGI, so line 4 is at most line 1: 0 or 1,000, not 5,100 or 6,100. Taxes 8,000 + interest 12,000.
+    r = run(kb, 2025, {"filing_status": "single", "wages": 10000, "taxable_interest": 2000, "schedule_c_net_profit": -80000,
+                       "medical_dental_expenses": medical, "salt_income_or_sales_taxes": 8000,
+                       "mortgage_interest_form_1098": 12000}, ["schedule_a_total", "agi"])
+    assert (r.values["agi"], r.values["schedule_a_total"]) == (-68000, want)
