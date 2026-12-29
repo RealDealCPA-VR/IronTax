@@ -341,7 +341,7 @@ def test_worksheet_uses_the_1977_half_year_credit_and_the_late_1976_exemption():
     ([{"period": "1977", "taxable_gifts": 600000}], {}, "its quarter"),
     ([{"period": "1990-Q2", "taxable_gifts": 600000}], {}, "1977-1981"),
     ([{"period": "2009", "taxable_gifts": 600000, "dsue_restored": 1}], {}, "after 2010"),
-    ([{"period": "2025", "taxable_gifts": 600000}], {}, "before 2025"),
+    ([{"period": "2025", "taxable_gifts": 600000}], {}, "not after 2024"),
     ([{"period": "2004", "taxable_gifts": 600000}], {"gift_prior_credit": 1}, "leave them out"),
     ([{"period": "pre-1977", "taxable_gifts": 600000, "specific_exemption": 40000}], {}, "line 2"),
     ([{"period": "2004", "taxable_gifts": 600000}, {"period": "2004", "taxable_gifts": 1}], {}, "twice"),
@@ -349,3 +349,56 @@ def test_worksheet_uses_the_1977_half_year_credit_and_the_late_1976_exemption():
 def test_worksheet_refusals(periods, facts, message):
     with pytest.raises(ValueError, match=message):
         gift(prior_periods=periods, facts=facts, gifts=[{"donee": "A", "value": 19000}])
+
+
+# TODO 13.23 part 7: the Form 706 Line 4 and Line 7 Worksheets, hand-worked for a 2025 death from the Instructions for
+# Form 706 (rows (b)-(o); Part B lines 1-5).
+def estate_case(year=2025, **case):
+    facts = {"estate_sch_a": 8000000, "estate_sch_b": 12000000, "estate_debts": 200000, "estate_charitable": 1000000}
+    return resolve({"tax_year": year, "return": "706", "facts": facts, **case}, KB)
+
+
+def test_line_7_worksheet_gift_tax_payable_at_date_of_death_rates():
+    # 2004: tax 267,800, all covered by the credit (o = 0). 2007: tax 118,000, credit 345,800 - 267,800 = 78,000,
+    # o = 40,000. Line 4: 1,100,000 less the 300,000 included in the gross estate.
+    wp = estate_case(lifetime_gifts=[{"period": "2004", "taxable_gifts": 800000},
+                                     {"period": "2007", "taxable_gifts": 300000, "in_gross_estate": 300000}])
+    w = wp.gift_schedule["estate_worksheets"]
+    assert [r["O"] for r in w["rows"]] == [0, 40000]
+    assert w["facts"] == {"estate_adjusted_taxable_gifts": 800000, "estate_gift_tax_payable": 40000}
+
+
+def test_line_7_worksheet_with_pre_1977_gifts_and_split_gift_adjustments():
+    # Pre-1977 200,000 (no tax counted); 1987 600,000: g 213,000, n 192,800, o 20,200; 1999 200,000: g 78,000,
+    # m 211,300 - 192,800 = 18,500, o 59,500; 2002 100: g 40, n 40, o 0. Part B line 1 79,700, less 10,000 paid on
+    # special-treatment gifts, plus 5,000 the spouse paid: line 5 74,700.
+    w = estate_case(lifetime_gifts=[
+        {"period": "pre-1977", "taxable_gifts": 200000},
+        {"period": "1987", "taxable_gifts": 600000, "special_treatment": 50000, "special_treatment_tax_paid": 10000},
+        {"period": "1999", "taxable_gifts": 200000, "in_gross_estate": 20000, "spouse_tax_paid": 5000},
+        {"period": "2002", "taxable_gifts": 100}]).gift_schedule["estate_worksheets"]
+    assert [r.get("O") for r in w["rows"]] == [None, 20200, 59500, 0]
+    assert (w["part_b"]["line1"], w["part_b"]["line3"], w["part_b"]["line5"]) == (79700, 69700, 74700)
+    assert (w["line4"]["line1"], w["line4"]["line4"], w["line4"]["line5"]) == (800100, 70000, 730100)
+
+
+def test_line_7_worksheet_feeds_part_ii():
+    wp = estate_case(lifetime_gifts=[{"period": "2004", "taxable_gifts": 800000},
+                                     {"period": "2007", "taxable_gifts": 300000}])
+    ref = resolve({"tax_year": 2025, "return": "706", "facts": {
+        "estate_sch_a": 8000000, "estate_sch_b": 12000000, "estate_debts": 200000, "estate_charitable": 1000000,
+        "estate_adjusted_taxable_gifts": 1100000, "estate_gift_tax_payable": 40000}}, KB)
+    assert value(wp, "estate_line9e") == value(ref, "estate_line9e")
+    assert wp.calculation["values"] == ref.calculation["values"]
+
+
+@pytest.mark.parametrize("gifts_, facts, message", [
+    ([{"period": "2007", "taxable_gifts": 300000, "in_gross_estate": 400000}], {}, "parts of its taxable_gifts"),
+    ([{"period": "pre-1977", "taxable_gifts": 1, "in_gross_estate": 1}], {}, "pre-1977 row"),
+    ([{"period": "2026", "taxable_gifts": 1}], {}, "not after 2025"),
+    ([{"period": "2007", "taxable_gifts": 1}], {"estate_gift_tax_payable": 0}, "leave them out"),
+])
+def test_line_7_worksheet_refusals(gifts_, facts, message):
+    with pytest.raises(ValueError, match=message):
+        resolve({"tax_year": 2025, "return": "706", "lifetime_gifts": gifts_,
+                 "facts": {"estate_sch_a": 1, **facts}}, KB)

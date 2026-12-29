@@ -3778,7 +3778,15 @@
       "Rate of tax on excess over amount in column A 18% 20% 22% 24% 26% 28% 30% 32% 34% 37% 39% 40%",
       "If item 17 is less than or equal to the value (at the time of the decedent’s death) of the property subject to claims, enter the amount from item 17 on item 18.",
       "If the amount on item 17 is more than the value of the property subject to claims, enter the greater of: • The value of the property subject to claims, or • The amount actually paid at the time the return is filed. In no event should you enter more on item 18 than the amount on item 17.",
-      "The applicable exclusion amount is the sum of the basic exclusion amount for the year of death, any DSUE amount received from a predeceased spouse, if applicable, and any Restored Exclusion Amount."
+      "The applicable exclusion amount is the sum of the basic exclusion amount for the year of death, any DSUE amount received from a predeceased spouse, if applicable, and any Restored Exclusion Amount.",
+      "Table of Basic Exclusion Amounts",
+      "Basic Exclusion Amount $30,000 $120,667 $134,000 $147,333 $161,563 $175,625 $225,000 $275,000 $325,000 $400,000 $500,000 $600,000 $625,000 $650,000 $675,000 $1,000,000 $5,000,000 $5,120,000 $5,250,000 $5,340,000 $5,430,000 $5,450,000 $5,490,000 $11,180,000 $11,400,000 $11,580,000 $11,700,000 $12,060,000 $12,920,000 $13,610,000 $13,990,000 $15,000,000",
+      "Credit Equivalent at 2026 Rates $6,000 $30,000 $34,000 $38,000 $42,500 $47,000 $62,800 $79,300 $96,300 $121,800 $155,800 $192,800 $202,050 $211,300 $220,550 $345,800 $1,945,800 $1,993,800 $2,045,800 $2,081,800 $2,117,800 $2,125,800 $2,141,800 $4,417,800 $4,505,800 $4,577,800 $4,625,800 $4,769,800 $5,113,800 $5,389,800 $5,541,800 $5,945,800",
+      "Row (n). Enter the lesser of the amounts in Row (g) or Row (m).",
+      "Subtract the amount in Row (n) from the amount in Row (g) for the current column.",
+      "Total gift taxes payable on gifts after 1976",
+      "Adjusted taxable gifts. Subtract line 4 from line 1.",
+      "In figuring the line 7 amount, do not include any tax paid or payable on gifts made before 1977."
     ]
   },
   {

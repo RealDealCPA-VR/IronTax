@@ -251,6 +251,15 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                                "(Worksheet for Schedule B, Column (c))")
         gift_schedule = ({**gift_schedule, "schedule_b": prior} if gift_schedule
                          else {"schedule_b": prior, "authorities": prior["authorities"]})
+    if case.get("lifetime_gifts") is not None:
+        from . import gifts
+        if case.get("return") != "706":
+            raise ValueError("lifetime_gifts is the Form 706 Line 4 and Line 7 Worksheets (give \"return\": \"706\")")
+        worksheets = gifts.estate_worksheets(case, year, reg)
+        for name, value in worksheets["facts"].items():
+            facts[name] = Fact(value, "computed", f"Form 706 Line 4 and Line 7 Worksheets from "
+                               f"{len(worksheets['rows'])} gift periods")
+        gift_schedule = {"estate_worksheets": worksheets, "authorities": worksheets["authorities"]}
     trades = {}
     if case.get("unrelated_trades"):
         from . import ubit
@@ -1175,6 +1184,19 @@ def render_markdown(wp: WorkProduct) -> str:
                          + " |")
         lines += ["", f"Schedule B line 1 column (c) {_fmt(b['facts']['gift_prior_credit'])}; line 3 "
                       f"{_fmt(b['facts']['gift_prior_taxable_gifts'])}."]
+    if wp.gift_schedule and wp.gift_schedule.get("estate_worksheets"):
+        w = wp.gift_schedule["estate_worksheets"]
+        lines += ["", "## Form 706 Line 7 Worksheet, Part A (tax at date-of-death rates on gifts after 1976)", "",
+                  "| (a) Period | (b) Taxable gifts | (c) Prior | (d) Cumulative | (e) Tax on (c) | (f) Tax on (d) | (g) | "
+                  "(h) DSUE and restored | (i) Basic exclusion | (j) | (k) Credit on (j) | (l) Used before | "
+                  "(m) Available | (n) Allowable | (o) Tax payable |", "|" + "---|" * 15]
+        for r in w["rows"]:
+            lines.append("| " + " | ".join([r["period"]] + [_fmt(r[c]) if c in r else "" for c in "BCDEFGHIJKLMNO"])
+                         + " |")
+        l4, pb = w["line4"], w["part_b"]
+        lines += ["", "Line 4 Worksheet: " + "; ".join(f"line {n} {_fmt(l4[f'line{n}'])}" for n in range(1, 6))
+                  + " (Part II line 4). Line 7 Worksheet Part B: "
+                  + "; ".join(f"line {n} {_fmt(pb[f'line{n}'])}" for n in range(1, 6)) + " (Part II line 7)."]
     if wp.form_720_claims:
         lines += ["", f"## Schedule {wp.form_720_claims[0].get('schedule', 1)} (Form 8849): claims (line 1a)"
                   if wp.meta.get("return") == "8849" else

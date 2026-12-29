@@ -1082,6 +1082,16 @@ Global acceptance rules (apply to every task):
   refused by name. Source-proven tests: the instructions' Examples 1-4 (345,800; 211,340; 3,545,800; 1,945,800, with
   Example 4's row figures). Still open: ETIPs, the Form 706 Line 7 Worksheet, Form 706 Schedule R and the rest of
   the heading.
+  Part 7 done 2026-12-29: the Form 706 Line 4 and Line 7 Worksheets from the case's lifetime_gifts (the Form 709
+  worksheet's periods plus Worksheet TG columns c-f: gifts included in the gross estate, special-treatment split gifts,
+  the gift tax paid on those, and the spouse's gift tax on gifts in column c): Part A rows (b)-(n) at date-of-death
+  rates (the same worksheet code as Schedule B, now shared) and row (o) = (g) - (n) for gifts after 1976; Part B lines
+  1-5 give Part II line 7, and the Line 4 Worksheet gives Part II line 4. The Table of Basic Exclusion Amounts is
+  stored as fed.estate.form_706 1.1.0 param prior_exclusion_table, parsed from each year's i706 and checked equal to
+  the Form 709 table. Rows (q) and (r) (Part B line 6, Part VI Section C line 2) are not figured. Hand-worked tests:
+  o = 0 and 40,000 on gifts of 800,000 (2004) and 300,000 (2007); with pre-1977 gifts and the split-gift columns,
+  Part B line 5 74,700 and Line 4 line 5 730,100; the figured lines give the same Part II as the stated facts.
+  Still open: ETIPs, Part B line 6, Form 706 Schedule R and the rest of the heading.
 - [ ] 13.24 What 13.12 refuses or takes as stated: charitable contributions with an NOL carryover, a 2024 trust's
   contribution limit (the 2024 Instructions for Form 990-T have no readable text layer), the 2026 corporate limit until
   the final instructions settle the 1% floor, pre-2018 NOLs alongside post-2017 carryovers, Schedule D (Form 1041)
@@ -1984,6 +1994,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (Form 706 Line 4 and Line 7 Worksheets, 13.23 part 7):** gift tax payable at date-of-death rates.
+  Gate: 2,025 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 193 rules, 1,042 authorities, 612 snapshots.
 - **2026-12-29 (Worksheet for Schedule B, 13.23 part 6):** prior-period credit recalculated row by row.
   Gate: 2,018 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 193 rules, 1,042 authorities, 612 snapshots.
 - **2026-12-29 (529 election on a direct skip, 13.23 part 5):** this year's fifth is the direct skip.

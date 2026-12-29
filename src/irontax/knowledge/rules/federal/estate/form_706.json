@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.estate.form_706",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "United States estate tax (Form 706 Part II, Recapitulation and the DSUE amount)",
@@ -195,6 +195,603 @@
           "2025": 13990000,
           "2026": 15000000
         }
+      },
+      "prior_exclusion_table": {
+        "authority": [
+          "i706-2024",
+          "i706-2025",
+          "i706-2026"
+        ],
+        "by_year": {
+          "2024": [
+            {
+              "first": 1977,
+              "last": 1977,
+              "exclusion": 30000,
+              "credit": 6000,
+              "quarters": [
+                1,
+                2
+              ]
+            },
+            {
+              "first": 1977,
+              "last": 1977,
+              "exclusion": 120667,
+              "credit": 30000,
+              "quarters": [
+                3,
+                4
+              ]
+            },
+            {
+              "first": 1978,
+              "last": 1978,
+              "exclusion": 134000,
+              "credit": 34000
+            },
+            {
+              "first": 1979,
+              "last": 1979,
+              "exclusion": 147333,
+              "credit": 38000
+            },
+            {
+              "first": 1980,
+              "last": 1980,
+              "exclusion": 161563,
+              "credit": 42500
+            },
+            {
+              "first": 1981,
+              "last": 1981,
+              "exclusion": 175625,
+              "credit": 47000
+            },
+            {
+              "first": 1982,
+              "last": 1982,
+              "exclusion": 225000,
+              "credit": 62800
+            },
+            {
+              "first": 1983,
+              "last": 1983,
+              "exclusion": 275000,
+              "credit": 79300
+            },
+            {
+              "first": 1984,
+              "last": 1984,
+              "exclusion": 325000,
+              "credit": 96300
+            },
+            {
+              "first": 1985,
+              "last": 1985,
+              "exclusion": 400000,
+              "credit": 121800
+            },
+            {
+              "first": 1986,
+              "last": 1986,
+              "exclusion": 500000,
+              "credit": 155800
+            },
+            {
+              "first": 1987,
+              "last": 1997,
+              "exclusion": 600000,
+              "credit": 192800
+            },
+            {
+              "first": 1998,
+              "last": 1998,
+              "exclusion": 625000,
+              "credit": 202050
+            },
+            {
+              "first": 1999,
+              "last": 1999,
+              "exclusion": 650000,
+              "credit": 211300
+            },
+            {
+              "first": 2000,
+              "last": 2001,
+              "exclusion": 675000,
+              "credit": 220550
+            },
+            {
+              "first": 2002,
+              "last": 2010,
+              "exclusion": 1000000,
+              "credit": 345800
+            },
+            {
+              "first": 2011,
+              "last": 2011,
+              "exclusion": 5000000,
+              "credit": 1945800
+            },
+            {
+              "first": 2012,
+              "last": 2012,
+              "exclusion": 5120000,
+              "credit": 1993800
+            },
+            {
+              "first": 2013,
+              "last": 2013,
+              "exclusion": 5250000,
+              "credit": 2045800
+            },
+            {
+              "first": 2014,
+              "last": 2014,
+              "exclusion": 5340000,
+              "credit": 2081800
+            },
+            {
+              "first": 2015,
+              "last": 2015,
+              "exclusion": 5430000,
+              "credit": 2117800
+            },
+            {
+              "first": 2016,
+              "last": 2016,
+              "exclusion": 5450000,
+              "credit": 2125800
+            },
+            {
+              "first": 2017,
+              "last": 2017,
+              "exclusion": 5490000,
+              "credit": 2141800
+            },
+            {
+              "first": 2018,
+              "last": 2018,
+              "exclusion": 11180000,
+              "credit": 4417800
+            },
+            {
+              "first": 2019,
+              "last": 2019,
+              "exclusion": 11400000,
+              "credit": 4505800
+            },
+            {
+              "first": 2020,
+              "last": 2020,
+              "exclusion": 11580000,
+              "credit": 4577800
+            },
+            {
+              "first": 2021,
+              "last": 2021,
+              "exclusion": 11700000,
+              "credit": 4625800
+            },
+            {
+              "first": 2022,
+              "last": 2022,
+              "exclusion": 12060000,
+              "credit": 4769800
+            },
+            {
+              "first": 2023,
+              "last": 2023,
+              "exclusion": 12920000,
+              "credit": 5113800
+            },
+            {
+              "first": 2024,
+              "last": 2024,
+              "exclusion": 13610000,
+              "credit": 5389800
+            }
+          ],
+          "2025": [
+            {
+              "first": 1977,
+              "last": 1977,
+              "exclusion": 30000,
+              "credit": 6000,
+              "quarters": [
+                1,
+                2
+              ]
+            },
+            {
+              "first": 1977,
+              "last": 1977,
+              "exclusion": 120667,
+              "credit": 30000,
+              "quarters": [
+                3,
+                4
+              ]
+            },
+            {
+              "first": 1978,
+              "last": 1978,
+              "exclusion": 134000,
+              "credit": 34000
+            },
+            {
+              "first": 1979,
+              "last": 1979,
+              "exclusion": 147333,
+              "credit": 38000
+            },
+            {
+              "first": 1980,
+              "last": 1980,
+              "exclusion": 161563,
+              "credit": 42500
+            },
+            {
+              "first": 1981,
+              "last": 1981,
+              "exclusion": 175625,
+              "credit": 47000
+            },
+            {
+              "first": 1982,
+              "last": 1982,
+              "exclusion": 225000,
+              "credit": 62800
+            },
+            {
+              "first": 1983,
+              "last": 1983,
+              "exclusion": 275000,
+              "credit": 79300
+            },
+            {
+              "first": 1984,
+              "last": 1984,
+              "exclusion": 325000,
+              "credit": 96300
+            },
+            {
+              "first": 1985,
+              "last": 1985,
+              "exclusion": 400000,
+              "credit": 121800
+            },
+            {
+              "first": 1986,
+              "last": 1986,
+              "exclusion": 500000,
+              "credit": 155800
+            },
+            {
+              "first": 1987,
+              "last": 1997,
+              "exclusion": 600000,
+              "credit": 192800
+            },
+            {
+              "first": 1998,
+              "last": 1998,
+              "exclusion": 625000,
+              "credit": 202050
+            },
+            {
+              "first": 1999,
+              "last": 1999,
+              "exclusion": 650000,
+              "credit": 211300
+            },
+            {
+              "first": 2000,
+              "last": 2001,
+              "exclusion": 675000,
+              "credit": 220550
+            },
+            {
+              "first": 2002,
+              "last": 2010,
+              "exclusion": 1000000,
+              "credit": 345800
+            },
+            {
+              "first": 2011,
+              "last": 2011,
+              "exclusion": 5000000,
+              "credit": 1945800
+            },
+            {
+              "first": 2012,
+              "last": 2012,
+              "exclusion": 5120000,
+              "credit": 1993800
+            },
+            {
+              "first": 2013,
+              "last": 2013,
+              "exclusion": 5250000,
+              "credit": 2045800
+            },
+            {
+              "first": 2014,
+              "last": 2014,
+              "exclusion": 5340000,
+              "credit": 2081800
+            },
+            {
+              "first": 2015,
+              "last": 2015,
+              "exclusion": 5430000,
+              "credit": 2117800
+            },
+            {
+              "first": 2016,
+              "last": 2016,
+              "exclusion": 5450000,
+              "credit": 2125800
+            },
+            {
+              "first": 2017,
+              "last": 2017,
+              "exclusion": 5490000,
+              "credit": 2141800
+            },
+            {
+              "first": 2018,
+              "last": 2018,
+              "exclusion": 11180000,
+              "credit": 4417800
+            },
+            {
+              "first": 2019,
+              "last": 2019,
+              "exclusion": 11400000,
+              "credit": 4505800
+            },
+            {
+              "first": 2020,
+              "last": 2020,
+              "exclusion": 11580000,
+              "credit": 4577800
+            },
+            {
+              "first": 2021,
+              "last": 2021,
+              "exclusion": 11700000,
+              "credit": 4625800
+            },
+            {
+              "first": 2022,
+              "last": 2022,
+              "exclusion": 12060000,
+              "credit": 4769800
+            },
+            {
+              "first": 2023,
+              "last": 2023,
+              "exclusion": 12920000,
+              "credit": 5113800
+            },
+            {
+              "first": 2024,
+              "last": 2024,
+              "exclusion": 13610000,
+              "credit": 5389800
+            },
+            {
+              "first": 2025,
+              "last": 2025,
+              "exclusion": 13990000,
+              "credit": 5541800
+            }
+          ],
+          "2026": [
+            {
+              "first": 1977,
+              "last": 1977,
+              "exclusion": 30000,
+              "credit": 6000,
+              "quarters": [
+                1,
+                2
+              ]
+            },
+            {
+              "first": 1977,
+              "last": 1977,
+              "exclusion": 120667,
+              "credit": 30000,
+              "quarters": [
+                3,
+                4
+              ]
+            },
+            {
+              "first": 1978,
+              "last": 1978,
+              "exclusion": 134000,
+              "credit": 34000
+            },
+            {
+              "first": 1979,
+              "last": 1979,
+              "exclusion": 147333,
+              "credit": 38000
+            },
+            {
+              "first": 1980,
+              "last": 1980,
+              "exclusion": 161563,
+              "credit": 42500
+            },
+            {
+              "first": 1981,
+              "last": 1981,
+              "exclusion": 175625,
+              "credit": 47000
+            },
+            {
+              "first": 1982,
+              "last": 1982,
+              "exclusion": 225000,
+              "credit": 62800
+            },
+            {
+              "first": 1983,
+              "last": 1983,
+              "exclusion": 275000,
+              "credit": 79300
+            },
+            {
+              "first": 1984,
+              "last": 1984,
+              "exclusion": 325000,
+              "credit": 96300
+            },
+            {
+              "first": 1985,
+              "last": 1985,
+              "exclusion": 400000,
+              "credit": 121800
+            },
+            {
+              "first": 1986,
+              "last": 1986,
+              "exclusion": 500000,
+              "credit": 155800
+            },
+            {
+              "first": 1987,
+              "last": 1997,
+              "exclusion": 600000,
+              "credit": 192800
+            },
+            {
+              "first": 1998,
+              "last": 1998,
+              "exclusion": 625000,
+              "credit": 202050
+            },
+            {
+              "first": 1999,
+              "last": 1999,
+              "exclusion": 650000,
+              "credit": 211300
+            },
+            {
+              "first": 2000,
+              "last": 2001,
+              "exclusion": 675000,
+              "credit": 220550
+            },
+            {
+              "first": 2002,
+              "last": 2010,
+              "exclusion": 1000000,
+              "credit": 345800
+            },
+            {
+              "first": 2011,
+              "last": 2011,
+              "exclusion": 5000000,
+              "credit": 1945800
+            },
+            {
+              "first": 2012,
+              "last": 2012,
+              "exclusion": 5120000,
+              "credit": 1993800
+            },
+            {
+              "first": 2013,
+              "last": 2013,
+              "exclusion": 5250000,
+              "credit": 2045800
+            },
+            {
+              "first": 2014,
+              "last": 2014,
+              "exclusion": 5340000,
+              "credit": 2081800
+            },
+            {
+              "first": 2015,
+              "last": 2015,
+              "exclusion": 5430000,
+              "credit": 2117800
+            },
+            {
+              "first": 2016,
+              "last": 2016,
+              "exclusion": 5450000,
+              "credit": 2125800
+            },
+            {
+              "first": 2017,
+              "last": 2017,
+              "exclusion": 5490000,
+              "credit": 2141800
+            },
+            {
+              "first": 2018,
+              "last": 2018,
+              "exclusion": 11180000,
+              "credit": 4417800
+            },
+            {
+              "first": 2019,
+              "last": 2019,
+              "exclusion": 11400000,
+              "credit": 4505800
+            },
+            {
+              "first": 2020,
+              "last": 2020,
+              "exclusion": 11580000,
+              "credit": 4577800
+            },
+            {
+              "first": 2021,
+              "last": 2021,
+              "exclusion": 11700000,
+              "credit": 4625800
+            },
+            {
+              "first": 2022,
+              "last": 2022,
+              "exclusion": 12060000,
+              "credit": 4769800
+            },
+            {
+              "first": 2023,
+              "last": 2023,
+              "exclusion": 12920000,
+              "credit": 5113800
+            },
+            {
+              "first": 2024,
+              "last": 2024,
+              "exclusion": 13610000,
+              "credit": 5389800
+            },
+            {
+              "first": 2025,
+              "last": 2025,
+              "exclusion": 13990000,
+              "credit": 5541800
+            },
+            {
+              "first": 2026,
+              "last": 2026,
+              "exclusion": 15000000,
+              "credit": 5945800
+            }
+          ]
+        }
       }
     },
     "inputs": {
@@ -334,13 +931,13 @@
       },
       "estate_adjusted_taxable_gifts": {
         "type": "money",
-        "description": "Part II line 4: adjusted taxable gifts (taxable gifts made after 1976 not included in the gross estate)",
+        "description": "Part II line 4: adjusted taxable gifts (taxable gifts made after 1976 not included in the gross estate) (or figured from the case's lifetime_gifts by the Line 4 Worksheet)",
         "default": 0,
         "assumption": "No taxable gifts made after 1976"
       },
       "estate_gift_tax_payable": {
         "type": "money",
-        "description": "Part II line 7: total gift tax paid or payable on gifts after 1976, from the Line 7 Worksheet"
+        "description": "Part II line 7: total gift tax paid or payable on gifts after 1976, from the Line 7 Worksheet (or figured from the case's lifetime_gifts, irontax.gifts.estate_worksheets)"
       },
       "estate_specific_exemption": {
         "type": "money",
