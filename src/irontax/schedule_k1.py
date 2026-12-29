@@ -101,7 +101,10 @@ gross receipts for section 448(c), serves its small business test: they are acce
 form_8990_required is false, and refused by name when it is true (Form 8990 is not figured). Code AN (box20an), the
 farming or fishing business's income and deductions, serves section 1301 farm income averaging (Schedule J): it is
 information when farm_income_averaging is false and refused by name when it is true (Schedule J is not figured); code
-AO (box20ao) is information a partner that is a PTP needs for the section 7704(c)(2) test.
+AO (box20ao) is information a partner that is a PTP needs for the section 7704(c)(2) test. Code AQ (box20aq),
+conservation reserve program payments: a partner who received social security retirement or disability benefits
+(asked: social_security_benefits_received) subtracts them on Schedule SE line 1b, so they come off k1_se_earnings;
+otherwise they are information.
 
 Box 21 (box21), foreign taxes paid or accrued, reduces basis and is limited to it (worksheet line 15d, suspended as
 foreign_taxes). The credit is figured from Schedule K-3, not from box 21 (Partner's Instructions, box 21), so
@@ -169,7 +172,7 @@ from decimal import ROUND_HALF_UP, Decimal
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
          "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box14a", "box14b", "box14c", "box17a", "box17b", "box17c",
          "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box20a", "box20b", "box20n", "box20v", "box20ae",
-         "box20af", "box20ag", "box20ay", "box20an", "box20ao", "box21", "box12", "box15a", "box15b", "box15c", "box15d", "box15i", "box15j",
+         "box20af", "box20ag", "box20ay", "box20an", "box20ao", "box20aq", "box21", "box12", "box15a", "box15b", "box15c", "box15d", "box15i", "box15j",
          "box15k", "box15m", "box15n", "box15o", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
@@ -179,7 +182,7 @@ BOOLS = ("material_participation", "trading_business", "box4b_net_investment_inc
          "involuntary_conversion_passive", "involuntary_conversion_gain_from_income_producing_property",
          "box17b_capital_or_section_1231", "liquidating_distribution", "general_partner",
          "se_optional_method", "credits_from_passive_activity", "research_credit_eligible_small_business",
-         "form_8990_required", "farm_income_averaging")
+         "form_8990_required", "farm_income_averaging", "social_security_benefits_received")
 OTHER = ("partnership", "form", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive")
 # Worksheet Part II line 15 loss classes this module carries, with the box that feeds each.
 CLASSES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3", "short_term": "box8",
@@ -699,6 +702,11 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
             return None
         placed = place(t, k1, what, a, w["line15d"], w["line15c"], at_risk_rule)
         placed["credits"] = credits(t["facts"], k1, a, what)
+        if a["box20aq"]:   # box 20 code AQ: Schedule SE line 1b
+            if a["box20aq"] < 0:
+                raise ValueError(f"{what}: box20aq (conservation reserve program payments) can't be negative")
+            if _flag(k1, "social_security_benefits_received", what):
+                t["facts"]["k1_se_earnings"] -= a["box20aq"]
         if a["box20an"] and _flag(k1, "farm_income_averaging", what):
             raise ValueError(f"{what}: box 20 code AN serves farm income averaging (section 1301, Schedule J), which is "
                              f"not figured ({TODO})")

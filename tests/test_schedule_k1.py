@@ -635,3 +635,13 @@ def test_box_20_information_codes(kb):
     assert (v["agi"], v["total_tax"]) == (base["agi"], base["total_tax"])
     with pytest.raises(ValueError, match="Schedule J"):
         schedule_k1.prepare([k1(box1=20000, box20an=30000, farm_income_averaging=True)], 2025)
+
+
+# TODO 13.16 part 49: box 20 code AQ, conservation reserve program payments (Schedule SE line 1b).
+def test_box_20_code_aq_comes_off_self_employment_earnings():
+    f = schedule_k1.prepare([k1(box1=30000, box14a=30000, box20aq=8000, social_security_benefits_received=True)],
+                            2025)["facts"]
+    assert f["k1_se_earnings"] == 22000
+    f = schedule_k1.prepare([k1(box1=30000, box14a=30000, box20aq=8000, social_security_benefits_received=False)],
+                            2025)["facts"]
+    assert f["k1_se_earnings"] == 30000

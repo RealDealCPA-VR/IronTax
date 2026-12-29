@@ -402,7 +402,8 @@
       "10 Multiply the smaller of line 6 or line 9 by 12.4% (0.124)",
       "11 Multiply line 6 by 2.9% (0.029)",
       "12 Self-employment tax. Add lines 10 and 11.",
-      "Multiply line 12 by 50% (0.50). Enter here and on Schedule 1 (Form 1040),"
+      "Multiply line 12 by 50% (0.50). Enter here and on Schedule 1 (Form 1040),",
+      "If you received social security retirement or disability benefits, enter the amount of Conservation Reserve Program payments included on Schedule F, line 4b, or listed on Schedule K-1 (Form 1065), box 20, code AQ"
     ],
     "verification": "verified"
   },
@@ -2666,7 +2667,8 @@
       "Code AG. Gross receipts for section 448(c).",
       "Code AY. Foreign partners, Form 8990, Schedule A. The partnership will provide the information needed to complete Form 8990, Schedule A, for foreign partners",
       "Code AN. Farming and fishing business. If the partnership is involved in a farming or fishing business, it will report your distributive share of gross income and gains, as well as the losses and deductions attributable to such business activities. See section 1301.",
-      "Code AO. PTP information. The partnership will provide any information a PTP needs to determine whether it meets the 90% qualifying income test of section 7704(c) (2)."
+      "Code AO. PTP information. The partnership will provide any information a PTP needs to determine whether it meets the 90% qualifying income test of section 7704(c) (2).",
+      "Individuals who received social security retirement or disability benefits, and are partners in farm partnerships that receive conservation reserve program payments, don’t pay self-employment tax on their portion of the payments."
     ],
     "verification": "verified"
   },
