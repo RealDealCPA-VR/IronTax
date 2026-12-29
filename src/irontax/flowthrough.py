@@ -60,7 +60,8 @@ PARTNERSHIP_BOXES = {"box1": "pship_line23", "box2": "pship_k_rental_real_estate
                      **{f"box13{c}": f"pship_k_contributions_{c}" for c in "abcdefg"}, "box13h": "pship_k_investment_interest",
                      "box20a": "pship_k_investment_income", "box20b": "pship_k_investment_expenses",
                      "box21": "pship_k_foreign_taxes", "box13i": "pship_k_royalty_deductions",
-                     "box11c": "pship_k_section_1256", "box11e": "pship_k_cancellation_of_debt"}
+                     "box11c": "pship_k_section_1256", "box11e": "pship_k_cancellation_of_debt",
+                     "box11k_gains": "pship_k_gambling_gains", "box11k_losses": "pship_k_gambling_losses"}
 S_CORPORATION_BOXES = {"box1": "scorp_line22", "box2": "scorp_k_rental_real_estate", "box3": "scorp_k_other_rental",
                        "box4": "scorp_k_interest_passed", "box5a": "scorp_k_ordinary_dividends_passed",
                        "box5b": "scorp_k_qualified_dividends", "box6": "scorp_k_royalties_passed", "box7": "scorp_k_short_term_passed",
@@ -71,7 +72,8 @@ S_CORPORATION_BOXES = {"box1": "scorp_line22", "box2": "scorp_k_rental_real_esta
                        "box12h": "scorp_k_investment_interest", "box17a": "scorp_k_investment_income",
                        "box17b": "scorp_k_investment_expenses", "box16f": "scorp_k_foreign_taxes",
                        "box12i": "scorp_k_royalty_deductions", "box10c": "scorp_k_section_1256",
-                       "box10e": "scorp_k_section_951a_inclusion", "box10f": "scorp_k_subpart_f_inclusion"}
+                       "box10e": "scorp_k_section_951a_inclusion", "box10f": "scorp_k_subpart_f_inclusion",
+                       "box10k_gains": "scorp_k_gambling_gains", "box10k_losses": "scorp_k_gambling_losses"}
 
 
 def _d(value, what: str) -> Decimal:

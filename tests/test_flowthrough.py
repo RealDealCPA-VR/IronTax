@@ -609,3 +609,22 @@ def test_schedule_k_gilti_and_subpart_f_reach_each_shareholder(kb):
     carol, dan = flowthrough.simulate(case, kb)["owners"]
     assert (carol["k1"]["box10e"], carol["k1"]["box10f"], dan["k1"]["box10e"], dan["k1"]["box10f"]) == \
         (D("6000.00"), D("3000.00"), D("2000.00"), D("1000.00"))
+
+
+def test_schedule_k_gambling_gains_and_losses_reach_each_owner(kb):
+    # Form 1065 line 11 code K: gains 5,000, losses 2,000 -> Ann (60%) 3,000/1,200, Bob (40%) 2,000/800.
+    case = partnership()
+    case["facts"].update(pship_k_gambling_gains=5000, pship_k_gambling_losses=2000)
+    for o in case["owners"]:
+        o["k1"]["gambling_trade_or_business"] = False
+    ann, bob = flowthrough.simulate(case, kb)["owners"]
+    assert (ann["k1"]["box11k_gains"], ann["k1"]["box11k_losses"], bob["k1"]["box11k_gains"],
+            bob["k1"]["box11k_losses"]) == (D("3000.00"), D("1200.00"), D("2000.00"), D("800.00"))
+    # Form 1120-S line 10 code K: Carol (75%) and Dan (25%).
+    case = s_corporation()
+    case["facts"].update(scorp_k_gambling_gains=4000, scorp_k_gambling_losses=1000)
+    for o in case["owners"]:
+        o["k1"]["gambling_trade_or_business"] = False
+    carol, dan = flowthrough.simulate(case, kb)["owners"]
+    assert (carol["k1"]["box10k_gains"], carol["k1"]["box10k_losses"], dan["k1"]["box10k_gains"],
+            dan["k1"]["box10k_losses"]) == (D("3000.00"), D("750.00"), D("1000.00"), D("250.00"))

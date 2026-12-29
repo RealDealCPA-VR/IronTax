@@ -1136,6 +1136,12 @@ Global acceptance rules (apply to every task):
   and F, Instructions for Form 1120-S; scorp_k_section_951a_inclusion, scorp_k_subpart_f_inclusion; fed.scorp.income
   1.8.0) split into each shareholder's box 10 codes E and F, which go on Schedule 1 lines 8o and 8n (13.16 part 31).
   Guard fed.scorp.guard.other_items 1.10.0 updated.
+  Part 19 done 2026-12-28: gambling gains and losses (Form 1065 line 11 and Form 1120-S line 10, code K;
+  pship_k_gambling_gains/losses in fed.pship.income 1.10.0, scorp_k_gambling_gains/losses in fed.scorp.income 1.9.0)
+  split into each owner's box 11 or box 10 code K, which go on Schedule 1 line 8b and Schedule A (13.16 part 32). The
+  statement on whether the entity is in the trade or business of gambling is asked of each owner
+  (gambling_trade_or_business). Guards fed.pship.guard.other_items 1.13.0 and fed.scorp.guard.other_items 1.11.0
+  updated.
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -1676,6 +1682,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Schedule K gambling gains and losses, 13.19 part 19):** Form 1065 line 11 and Form 1120-S line 10 code K split to each owner.
+  Gate: 1,858 tests pass; bench 517/517 (99 source-proven, 418 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (K-1 gambling gains and losses, 13.16 part 32):** box 11 / box 10 code K to lines 8b and Schedule A; Form 6198 gaps closed.
   Gate: 1,857 tests pass; bench 516/516 (99 source-proven, 417 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (gambling winnings and losses, 12.24):** Schedule 1 line 8b; Schedule A line 16, 2026 line 17a at 90%.
