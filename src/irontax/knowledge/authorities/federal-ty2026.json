@@ -3793,7 +3793,8 @@
       "Cumulative lifetime gifts on which tax was paid or payable.",
       "The current GST exemption is $15,000,000.",
       "The exemption will first be allocated to property that is the subject of a direct skip occurring at the decedent’s death, and then to trusts as to which the decedent is the transferor.",
-      "Part II, line 7. Do not enter more than the amount on line 6."
+      "Part II, line 7. Do not enter more than the amount on line 6.",
+      "the GST tax on direct skips from a trust (as defined for GST tax purposes) is to be paid by the trustee and not by the estate."
     ]
   },
   {
@@ -6806,6 +6807,22 @@
       "GST tax due. Divide line 8 by 3.5",
       "GST tax due. Multiply line 8 by 40% (0.40). Enter here and on Part II, line 10",
       "Total GST taxes payable by the estate. Add lines 9 and 10."
+    ]
+  },
+  {
+    "id": "f706sr1-2026",
+    "citation": "Schedule R-1 (Form 706) (Rev. August 2025), for decedents dying in 2026",
+    "title": "GST tax on a direct skip from a trust, paid by the trustee (2026)",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f706sr1-2025-08",
+    "locator": "Part II lines 4-9",
+    "verification": "verified",
+    "excerpts": [
+      "Tentative maximum direct skip from trust (subtract line 5 from line 4)",
+      "Subtract line 7 from line 6",
+      "GST tax due from fiduciary. Divide line 8 by 3.5."
     ]
   }
 ]

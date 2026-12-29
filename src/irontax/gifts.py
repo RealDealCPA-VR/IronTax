@@ -416,6 +416,48 @@ def estate_worksheets(case: dict, year: int, registry) -> dict:
             "authorities": [f"i706-{year}"]}
 
 
+R1_KEYS = {"trust", "value", "charges", "exemption", "bears_tax"}
+
+
+def schedule_r1(case: dict, year: int, registry) -> dict:
+    """Each trust's Schedule R-1 (Form 706) from the case's "schedule_r1": the trust's name, the estate tax "value" of
+    the property interests subject to the direct skip, the "charges" borne by them and the GST "exemption" allocated.
+    The trustee pays the tax (rule fed.estate.schedule_r1); the exemption goes to Schedule R Part I line 6 and the
+    direct skips still taxed to the section 2632(e) check. Property that will not bear the GST tax ("bears_tax":
+    false) is refused: the instructions say to "multiply line 9 by 40%", which does not say how line 9 is figured."""
+    trusts = case["schedule_r1"]
+    if not isinstance(trusts, list) or not trusts:
+        raise ValueError("schedule_r1 is a list of trusts, one Schedule R-1 each")
+    clash = {"estate_sr_r1_allocated", "estate_sr_r1_taxed"} & set(case.get("facts") or {})
+    if clash:
+        raise ValueError(f"{sorted(clash)} are figured from schedule_r1; leave them out of the facts")
+    rows = []
+    for t in trusts:
+        if not isinstance(t, dict) or "trust" not in t or "value" not in t:
+            raise ValueError("each Schedule R-1 gives its trust and value")
+        unknown = set(t) - R1_KEYS
+        if unknown:
+            raise ValueError(f"Schedule R-1 for {t['trust']}: unknown keys {sorted(unknown)}")
+        if not isinstance(t.get("bears_tax", True), bool):
+            raise ValueError(f"Schedule R-1 for {t['trust']}: bears_tax is true or false")
+        if not t.get("bears_tax", True):
+            raise ValueError(f"Schedule R-1 for {t['trust']}: property that will not bear the GST tax is not figured "
+                             f"(the instructions say to multiply line 9 by 40%) ({TODO})")
+        facts = {f"sr1_{k}": Fact.of(_d(t.get(k, 0), f"Schedule R-1 for {t['trust']} {k}"))
+                 for k in ("value", "charges", "exemption")}
+        if any(f.value < 0 for f in facts.values()):
+            raise ValueError(f"Schedule R-1 for {t['trust']}: amounts cannot be negative")
+        v = Evaluation(registry, year, facts).run(["sr1_line6", "sr1_line8", "sr1_line9"], guards=False)
+        if v.unresolved or v.abstained:
+            raise ValueError(f"Schedule R-1 for {t['trust']}: {v.abstained or v.missing}")
+        rows.append({"trust": str(t["trust"]), "value": facts["sr1_value"].value, "charges": facts["sr1_charges"].value,
+                     "line6": v.values["sr1_line6"], "exemption": facts["sr1_exemption"].value,
+                     "line8": v.values["sr1_line8"], "tax": v.values["sr1_line9"]})
+    return {"facts": {"estate_sr_r1_allocated": sum((r["exemption"] for r in rows), Decimal(0)),
+                      "estate_sr_r1_taxed": sum((r["line8"] for r in rows), Decimal(0))},
+            "rows": rows, "authorities": [f"f706sr1-{year}"]}
+
+
 def _schedule_d(case: dict, year: int, registry, shares: list[dict], rows: list[dict]) -> dict | None:
     """Schedule D Parts 1-3 for the direct skips (IRC 2632(b); Instructions for Form 709, Schedule D)."""
     skips = sorted((s for s in shares if s.get("direct_skip")), key=lambda s: (s["date"], s["made_by"] != "donor"))

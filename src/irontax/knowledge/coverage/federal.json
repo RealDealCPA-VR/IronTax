@@ -523,9 +523,10 @@
           ]
         },
         {
-          "form": "Form 706 Schedule R: the GST tax on direct skips at death (Part II, tax-inclusive, and Part III, tax-exclusive) and the GST exemption reconciliation (Part I)",
+          "form": "Form 706 Schedule R: the GST tax on direct skips at death (Part II, tax-inclusive, and Part III, tax-exclusive) and the GST exemption reconciliation (Part I), with each trust's Schedule R-1 (the trustee's GST tax on a direct skip from the trust)",
           "rules": [
-            "fed.estate.schedule_r"
+            "fed.estate.schedule_r",
+            "fed.estate.schedule_r1"
           ]
         }
       ],
@@ -540,7 +541,7 @@
       ],
       "out_of_scope": [
         {
-          "form": "ETIP transfers, Schedule R-1 (GST tax paid by a trustee), QTIP and QDOT elections, sections 2701-2702 and 2032A valuations, Form 706-NA, and the schedules behind each Form 706 total",
+          "form": "ETIP transfers, Schedule R-1 property that does not bear the GST tax, QTIP and QDOT elections, sections 2701-2702 and 2032A valuations, Form 706-NA, and the schedules behind each Form 706 total",
           "todo": "13.23"
         }
       ]

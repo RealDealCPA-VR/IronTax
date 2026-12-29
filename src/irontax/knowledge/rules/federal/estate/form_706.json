@@ -1267,7 +1267,7 @@
   },
   {
     "id": "fed.estate.schedule_r",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Generation-skipping transfer tax on direct skips at death (Schedule R (Form 706) Parts I-III)",
@@ -1398,6 +1398,12 @@
         "default": 0,
         "assumption": "None",
         "description": "Schedule R Part I line 10 (2019 revision: line 9D): additional GST exemption allocated to trusts on line 9, column D"
+      },
+      "estate_sr_r1_taxed": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Schedules R-1",
+        "description": "The total of Schedules R-1 line 8 (2019 revision: line 5): direct skips from trusts at death still taxed after the exemption allocated (figured from the case's schedule_r1)"
       }
     },
     "steps": [
@@ -1520,7 +1526,7 @@
       },
       {
         "name": "estate_gst_tax",
-        "expr": "unsupported('Schedule R: unused GST exemption is deemed allocated first to property that is the subject of a direct skip at death (section 2632(e)); allocate it on Part II or Part III line 7') if estate_sr_line8 - estate_sr_trust_allocations > 0 and estate_sr_p2_line8 + estate_sr_p3_line8 > 0 else estate_sr_p2_line9 + estate_sr_p3_line9",
+        "expr": "unsupported('Schedule R: unused GST exemption is deemed allocated first to property that is the subject of a direct skip at death (section 2632(e)); allocate it on Part II or Part III line 7 or Schedule R-1 line 7') if estate_sr_line8 - estate_sr_trust_allocations > 0 and estate_sr_p2_line8 + estate_sr_p3_line8 + estate_sr_r1_taxed > 0 else estate_sr_p2_line9 + estate_sr_p3_line9",
         "line": "Schedule R Part II line 11 (2019 revision: Part 2 line 10): total GST taxes payable by the estate, to Form 706 Part II",
         "authority": [
           "f706sr-2025",
@@ -1541,6 +1547,108 @@
       "estate_sr_line7",
       "estate_sr_line8",
       "estate_sr_line11"
+    ]
+  },
+  {
+    "id": "fed.estate.schedule_r1",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "GST tax on a direct skip from a trust, paid by the trustee (Schedule R-1 (Form 706))",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f706sr1-2024",
+      "f706sr1-2025",
+      "f706sr1-2026",
+      "i706-2024",
+      "i706-2025",
+      "i706-2026"
+    ],
+    "forms": [
+      "Schedule R-1 (Form 706) Part II"
+    ],
+    "notes": "Runs once per trust in the case's schedule_r1 (irontax.gifts.schedule_r1). The trustee pays this tax, not the estate (section 2603(a)(2)): it stays off Form 706 Part II; the exemption allocated (line 7) goes to Schedule R Part I line 6. Decedents dying in 2024 use the September 2019 revision (lines 1-6), later ones the August 2025 revision (lines 4-9). Property that will not bear the GST tax is refused by name in irontax.gifts.",
+    "params": {
+      "sr1_divisor": {
+        "authority": [
+          "f706sr1-2024",
+          "f706sr1-2025",
+          "f706sr1-2026"
+        ],
+        "by_year": {
+          "2024": 3.5,
+          "2025": 3.5,
+          "2026": 3.5
+        }
+      }
+    },
+    "inputs": {
+      "sr1_value": {
+        "type": "money",
+        "description": "Schedule R-1 Part II line 4 (2019 revision: line 1): total estate tax value of the property interests subject to the direct skip"
+      },
+      "sr1_charges": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Schedule R-1 Part II line 5 (2019 revision: line 2): estate taxes, state death taxes and other charges borne by those property interests"
+      },
+      "sr1_exemption": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Schedule R-1 Part II line 7 (2019 revision: line 4): GST exemption allocated (a Notice of Allocation to the trust)"
+      }
+    },
+    "steps": [
+      {
+        "name": "sr1_line6",
+        "expr": "unsupported('Schedule R-1: the charges borne (line 5) are more than the estate tax value (line 4)') if sr1_charges > sr1_value else sr1_value - sr1_charges",
+        "line": "Schedule R-1 Part II line 6 (2019 revision: line 3): tentative maximum direct skip from trust",
+        "authority": [
+          "f706sr1-2024",
+          "f706sr1-2025",
+          "f706sr1-2026",
+          "i706-2024",
+          "i706-2025",
+          "i706-2026"
+        ]
+      },
+      {
+        "name": "sr1_line8",
+        "expr": "unsupported('Schedule R-1 line 7: the GST exemption allocated may not be more than line 6') if sr1_exemption > sr1_line6 else sr1_line6 - sr1_exemption",
+        "line": "Schedule R-1 Part II line 8 (2019 revision: line 5)",
+        "authority": [
+          "f706sr1-2024",
+          "f706sr1-2025",
+          "f706sr1-2026",
+          "i706-2024",
+          "i706-2025",
+          "i706-2026"
+        ]
+      },
+      {
+        "name": "sr1_line9",
+        "expr": "round_cents(sr1_line8 / sr1_divisor)",
+        "line": "Schedule R-1 Part II line 9 (2019 revision: line 6): GST tax due from the fiduciary (line 8 divided by 3.5)",
+        "authority": [
+          "f706sr1-2024",
+          "f706sr1-2025",
+          "f706sr1-2026",
+          "i706-2024",
+          "i706-2025",
+          "i706-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "sr1_line6",
+      "sr1_line8",
+      "sr1_line9"
     ]
   }
 ]

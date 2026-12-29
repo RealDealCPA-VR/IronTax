@@ -7444,5 +7444,29 @@
   "text_sha256": "ea7a3d462c59f908a0e66b4054b682cc4b84bbdd5ca0d8467957006d8786e2b4",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f706sr1-2025-08",
+  "title": "Schedule R-1 (Form 706) (Rev. August 2025), Generation-Skipping Transfer Tax Payment Voucher for Direct Skips From a Trust",
+  "url": "https://www.irs.gov/pub/irs-pdf/f706sr1.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "4b89ceb794693f5c35f2a55eb499da3935b99d4d183f298a3d4581364ad93509",
+  "original_bytes": 87489,
+  "file": "irs-f706sr1-2025-08.txt",
+  "text_sha256": "afbffca0d01347258ee2b5cb0154526f4c34463e4fc3cc2a674732029426d574",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f706sr1-2019-09",
+  "title": "Schedule R-1 (Form 706) (September 2019), Generation-Skipping Transfer Tax, Direct Skips From a Trust, Payment Voucher",
+  "url": "https://www.irs.gov/pub/irs-prior/f706sr1--2019.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "13518958c6b1f0f4b763a8d65d03ba6501469b64d39aebf111f7cdb9db4e1185",
+  "original_bytes": 65176,
+  "file": "irs-f706sr1-2019-09.txt",
+  "text_sha256": "893fea5d343e7c5afe55f5392805584eea4144fbab715ca99152d60ba7fd8a2f",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

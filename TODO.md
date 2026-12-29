@@ -1107,6 +1107,15 @@ Global acceptance rules (apply to every task):
   longer covers Schedule R; coverage updated for parts 3-9. Hand-worked tests: 200,000 (Part II) + 40,000 (Part III)
   for 2025; 40,000 for 2024. Still open: ETIPs, Schedule R-1 (the trustee's GST tax), QTIP and QDOT elections,
   sections 2701-2702 and 2032A, Form 706-NA and the schedules behind each Form 706 total.
+  Part 10 done 2026-12-29: Schedule R-1 (Form 706), one per trust in the case's schedule_r1 (new rule
+  fed.estate.schedule_r1, run per trust; sources Schedule R-1 (Rev. August 2025) and (September 2019) added): line 9,
+  the trustee's GST tax, is line 8 divided by 3.5 and stays off Form 706 Part II (section 2603(a)(2)); the exemption
+  allocated goes to Schedule R Part I line 6 and the direct skips still taxed to the section 2632(e) check
+  (fed.estate.schedule_r 1.1.0). Property that will not bear the GST tax is refused by name: the instructions' "multiply
+  line 9 by 40%" does not say how line 9 is then figured. Hand-worked tests: 750,000 less 50,000 of charges and
+  350,000 allocated leaves a trustee's tax of 100,000; exemption left over is refused. Still open: ETIPs, R-1 property
+  not bearing the tax, QTIP and QDOT elections, sections 2701-2702 and 2032A, Form 706-NA and the schedules behind
+  each Form 706 total.
 - [ ] 13.24 What 13.12 refuses or takes as stated: charitable contributions with an NOL carryover, a 2024 trust's
   contribution limit (the 2024 Instructions for Form 990-T have no readable text layer), the 2026 corporate limit until
   the final instructions settle the 1% floor, pre-2018 NOLs alongside post-2017 carryovers, Schedule D (Form 1041)
@@ -2009,6 +2018,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (Schedule R-1 (Form 706), 13.23 part 10):** the trustee's GST tax on direct skips from trusts.
+  Gate: 2,037 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 195 rules, 1,047 authorities, 615 snapshots.
 - **2026-12-29 (Schedule R (Form 706), 13.23 part 9):** GST tax on direct skips at death.
   Gate: 2,032 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 194 rules, 1,044 authorities, 613 snapshots.
 - **2026-12-29 (Line 7 Worksheet Part B line 6, 13.23 part 8):** gifts on which tax was paid, for the DSUE.

@@ -260,6 +260,15 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
             facts[name] = Fact(value, "computed", f"Form 706 Line 4 and Line 7 Worksheets from "
                                f"{len(worksheets['rows'])} gift periods")
         gift_schedule = {"estate_worksheets": worksheets, "authorities": worksheets["authorities"]}
+    if case.get("schedule_r1") is not None:
+        from . import gifts
+        if case.get("return") != "706":
+            raise ValueError("schedule_r1 is Form 706 Schedule R-1 (give \"return\": \"706\")")
+        r1 = gifts.schedule_r1(case, year, reg)
+        for name, value in r1["facts"].items():
+            facts[name] = Fact(value, "computed", f"Schedule R-1 (Form 706) for {len(r1['rows'])} trusts")
+        gift_schedule = {**gift_schedule, "schedule_r1": r1,
+                         "authorities": gift_schedule.get("authorities", []) + r1["authorities"]}
     trades = {}
     if case.get("unrelated_trades"):
         from . import ubit
@@ -1199,6 +1208,13 @@ def render_markdown(wp: WorkProduct) -> str:
                   + " (Part II line 4). Line 7 Worksheet Part B: "
                   + "; ".join(f"line {n} {_fmt(pb[f'line{n}'])}" for n in range(1, 7))
                   + " (line 5 to Part II line 7; line 6 to Part VI Section C line 2)."]
+    if wp.gift_schedule and wp.gift_schedule.get("schedule_r1"):
+        lines += ["", "## Schedule R-1 (Form 706): GST tax on direct skips from trusts (paid by each trustee)", "",
+                  "| Trust | Estate tax value | Charges borne | Tentative maximum direct skip | GST exemption allocated | "
+                  "Line 8 | GST tax due from fiduciary |", "|---|---|---|---|---|---|---|"]
+        for r in wp.gift_schedule["schedule_r1"]["rows"]:
+            lines.append(f"| {r['trust']} | {_fmt(r['value'])} | {_fmt(r['charges'])} | {_fmt(r['line6'])} | "
+                         f"{_fmt(r['exemption'])} | {_fmt(r['line8'])} | {_fmt(r['tax'])} |")
     if wp.form_720_claims:
         lines += ["", f"## Schedule {wp.form_720_claims[0].get('schedule', 1)} (Form 8849): claims (line 1a)"
                   if wp.meta.get("return") == "8849" else

@@ -453,3 +453,30 @@ def test_schedule_r_2024_uses_the_2024_exemption():
 def test_schedule_r_refusals(facts, message):
     wp = resolve({"tax_year": 2025, "return": "706", "facts": {**SCHED_R, **facts}}, KB)
     assert any(message in str(a) for a in wp.calculation.get("abstained", [])) or message in repr(wp.to_dict())
+
+
+# TODO 13.23 part 10: Schedule R-1 (Form 706), hand-worked from its lines (line 9 = line 8 / 3.5).
+def test_schedule_r1_trustee_tax_and_the_exemption_it_uses():
+    # 750,000 less 50,000 of charges = 700,000; 350,000 allocated; 350,000 / 3.5 = 100,000 owed by the trustee.
+    # Part I: 13,640,000 + 350,000 = 13,990,000, nothing left, so no deemed-allocation refusal.
+    wp = resolve({"tax_year": 2025, "return": "706", "facts": {**SCHED_R, "estate_sr_decedent_allocated": 13640000},
+                  "schedule_r1": [{"trust": "Family trust", "value": 750000, "charges": 50000, "exemption": 350000}]}, KB)
+    row = wp.gift_schedule["schedule_r1"]["rows"][0]
+    assert (row["line6"], row["line8"], row["tax"]) == (700000, 350000, 100000)
+    assert value(wp, "estate_sr_line7") == 13990000 and value(wp, "estate_gst_tax") == 0
+
+
+def test_schedule_r1_with_exemption_left_is_refused():
+    wp = resolve({"tax_year": 2025, "return": "706", "facts": dict(SCHED_R),
+                  "schedule_r1": [{"trust": "T", "value": 700000}]}, KB)
+    assert "Schedule R-1 line 7" in str(wp.calculation.get("abstained", {}).get("estate_gst_tax"))
+
+
+@pytest.mark.parametrize("trust, message", [
+    ({"trust": "T", "value": 100, "bears_tax": False}, "will not bear"),
+    ({"trust": "T", "value": 100, "exemption": 200}, "may not be more than line 6"),
+    ({"trust": "T", "value": 100, "rate": 1}, "unknown keys"),
+])
+def test_schedule_r1_refusals(trust, message):
+    with pytest.raises(ValueError, match=message):
+        resolve({"tax_year": 2024, "return": "706", "facts": dict(SCHED_R), "schedule_r1": [trust]}, KB)

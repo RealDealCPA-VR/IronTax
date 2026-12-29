@@ -36,7 +36,8 @@
         "estate_sr_decedent_allocated > 0",
         "estate_sr_executor_709_allocated > 0",
         "estate_sr_r1_allocated > 0",
-        "estate_sr_trust_allocations > 0"
+        "estate_sr_trust_allocations > 0",
+        "estate_sr_r1_taxed > 0"
       ],
       "targets": [
         "estate_sr_p2_line6",
