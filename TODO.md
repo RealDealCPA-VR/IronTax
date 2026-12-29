@@ -896,6 +896,19 @@ Global acceptance rules (apply to every task):
   50 is not more than line 53 the estate or trust owes no AMT whatever its AMT foreign tax credit (Instructions for
   Schedule I, line 51), so a foreign tax credit is refused only when line 50 is more than line 53. Still open: the
   AMT foreign tax credit itself (an AMT Form 1116 for each category; Form 1041's own Form 1116 is stated today).
+  Part 22 done 2026-12-29: Schedule K-1 (Form 1041) for each beneficiary, the trust side (irontax.fiduciary_k1 through
+  `irontax simulate` with "return": "1041"): the case's beneficiaries give the income required to be distributed
+  currently (first tier) and the other amounts (second tier), which become Schedule B lines 9 and 10; its dni_classes
+  give DNI by K-1 box after the fiduciary allocates the deductions (checked against Schedule B lines 7 and 2, no
+  negative class). Each first-tier beneficiary includes its share of DNI, each second-tier beneficiary its share of
+  DNI less the first tier, and each amount has DNI's proportion of every class (sections 652 and 662; Treas. Reg.
+  1.652(b)-2, 1.662(a)-2, 1.662(a)-3, 1.662(b)-1, stored from the 2024 CFR). Each individual beneficiary's Form 1040
+  case then takes the K-1 through estate_trust_k1s. The tests are the regulation's examples (1.652(c)-4: 8,537.50,
+  25,000 and 12,012.50 each; 1.662(c)-4: W 13,882, 26,515, 5,303 and 10,200, D 6,668, 12,735, 2,547 and 4,900).
+  Refused by name: classes allocated to particular beneficiaries by the instrument or local law, a first tier larger
+  than DNI with a charitable deduction, box 9 (directly apportioned deductions) and box 11 (final year). Still open
+  from the heading: grantor trusts, ESBTs and other special filers, the separate share rule, Schedule J and
+  tax-exempt income other than interest; box 9 and the final year's box 11 on the trust side.
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -1890,6 +1903,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (beneficiaries' K-1s, 13.18 part 22):** a trust's DNI goes to its beneficiaries by tier and class.
+  Gate: 1,968 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 192 rules, 1,031 authorities, 601 snapshots.
 - **2026-12-29 (Schedule I line 53, 13.18 part 21):** a foreign tax credit no longer blocks a trust with no AMT.
   Gate: 1,955 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 192 rules, 1,025 authorities, 595 snapshots.
 - **2026-12-29 (Schedule I ATNOLD, 13.18 part 20):** an estate's or trust's ATNOLD is limited to 90% of AMTI.

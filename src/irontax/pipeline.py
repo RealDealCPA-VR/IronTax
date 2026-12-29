@@ -1058,7 +1058,8 @@ def render_markdown(wp: WorkProduct) -> str:
             lines.append(f"| {r['name']} | {r['credit'] or '-'} | {_fmt(r['expenses'])} | {_fmt(r['line30'])} | "
                          f"{_fmt(r['line31'])} | {r['note']} |")
     if wp.owner_k1s:
-        lines += ["", "## Schedule K-1s to the owners", "", "| Owner | Share | Schedule K-1 boxes |", "|---|---|---|"]
+        who = ("beneficiaries", "Beneficiary", "Share of DNI") if wp.meta.get("return") == "1041" else ("owners", "Owner", "Share")
+        lines += ["", f"## Schedule K-1s to the {who[0]}", "", f"| {who[1]} | {who[2]} | Schedule K-1 boxes |", "|---|---|---|"]
         for o in wp.owner_k1s:
             boxes = ", ".join(f"{k} {_fmt(v)}" for k, v in o["k1"].items() if k.startswith("box"))
             lines.append(f"| {o['name']} | {o['share']}% | {boxes} |")

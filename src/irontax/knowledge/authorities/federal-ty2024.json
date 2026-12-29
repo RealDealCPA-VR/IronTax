@@ -8136,5 +8136,90 @@
     ],
     "verification": "verified",
     "notes": ""
+  },
+  {
+    "id": "reg-1.662a-2",
+    "citation": "26 CFR 1.662(a)-2(c)",
+    "title": "Second-tier amounts are included only to the extent of DNI over the income required to be distributed currently, shared in proportion",
+    "type": "regulation_final",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-662a-2.pdf",
+    "source_id": "cfr-26-1.662a-2-2024",
+    "locator": "Section 1.662(a)-2(c)",
+    "verification": "verified",
+    "notes": "Quoted from the Code of Federal Regulations, 2024 edition (govinfo); used by irontax.fiduciary_k1 (beneficiaries' Schedules K-1 in irontax simulate).",
+    "excerpts": [
+      "are included in gross income of the beneficiary but only to the extent of the excess of such distributable net income over the amounts of income required to be distributed currently.",
+      "The proportionate share is an amount which bears the same ratio to distributable net income (reduced by amounts of income required to be distributed currently) as the other amounts"
+    ]
+  },
+  {
+    "id": "reg-1.662a-3",
+    "citation": "26 CFR 1.662(a)-3(a)",
+    "title": "Other amounts distributed (the second tier)",
+    "type": "regulation_final",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-662a-3.pdf",
+    "source_id": "cfr-26-1.662a-3-2024",
+    "locator": "Section 1.662(a)-3(a)",
+    "verification": "verified",
+    "notes": "Quoted from the Code of Federal Regulations, 2024 edition (govinfo); used by irontax.fiduciary_k1 (beneficiaries' Schedules K-1 in irontax simulate).",
+    "excerpts": [
+      "There is included in the gross income of a beneficiary under section 662(a)(2) any amount properly paid, credited, or required to be distributed to the beneficiary for the taxable year, other than (1) income required to be distributed currently"
+    ]
+  },
+  {
+    "id": "reg-1.662b-1",
+    "citation": "26 CFR 1.662(b)-1",
+    "title": "Character of amounts: the same proportion of each class as the class bears to DNI",
+    "type": "regulation_final",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-662b-1.pdf",
+    "source_id": "cfr-26-1.662b-1-2024",
+    "locator": "Section 1.662(b)-1",
+    "verification": "verified",
+    "notes": "Quoted from the Code of Federal Regulations, 2024 edition (govinfo); used by irontax.fiduciary_k1 (beneficiaries' Schedules K-1 in irontax simulate).",
+    "excerpts": [
+      "The amounts are treated as consisting of the same proportion of each class of items entering into the computation of distributable net income as the total of each class bears to the total distributable net income of the estate or trust unless the terms of the governing instrument specifically allocate different classes of income to different beneficiaries, or unless local law requires such an allocation."
+    ]
+  },
+  {
+    "id": "reg-1.652b-2",
+    "citation": "26 CFR 1.652(b)-2(a)",
+    "title": "Allocation of income items of a simple trust by class",
+    "type": "regulation_final",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-652b-2.pdf",
+    "source_id": "cfr-26-1.652b-2-2024",
+    "locator": "Section 1.652(b)-2(a)",
+    "verification": "verified",
+    "notes": "Quoted from the Code of Federal Regulations, 2024 edition (govinfo); used by irontax.fiduciary_k1 (beneficiaries' Schedules K-1 in irontax simulate).",
+    "excerpts": [
+      "are treated as consisting of the same proportion of each class of items entering into distributable net income of the trust (as defined in section 643(a)) as the total of each class bears to such distributable net income"
+    ]
+  },
+  {
+    "id": "reg-1.652c-4",
+    "citation": "26 CFR 1.652(c)-4, Example",
+    "title": "Illustration for a simple trust (the source of the test's expected amounts)",
+    "type": "regulation_final",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-652c-4.pdf",
+    "source_id": "cfr-26-1.652c-4-2024",
+    "locator": "Section 1.652(c)-4, Example",
+    "verification": "verified",
+    "notes": "Quoted from the Code of Federal Regulations, 2024 edition (govinfo); used by irontax.fiduciary_k1 (beneficiaries' Schedules K-1 in irontax simulate).",
+    "excerpts": [
+      "each is deemed to have received one-half of each item of income; that is, rents of $8,537.50, dividends of $25,000, and tax-exempt interest of $12,012.50."
+    ]
+  },
+  {
+    "id": "reg-1.662c-4",
+    "citation": "26 CFR 1.662(c)-4, Example",
+    "title": "Illustration for a complex trust with two tiers (the source of the test's expected amounts)",
+    "type": "regulation_final",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-662c-4.pdf",
+    "source_id": "cfr-26-1.662c-4-2024",
+    "locator": "Section 1.662(c)-4, Example",
+    "verification": "verified",
+    "notes": "Quoted from the Code of Federal Regulations, 2024 edition (govinfo); used by irontax.fiduciary_k1 (beneficiaries' Schedules K-1 in irontax simulate).",
+    "excerpts": [
+      "D is deemed to have received $26,850 ($82,750 less $55,900) for income tax purposes."
+    ]
   }
 ]

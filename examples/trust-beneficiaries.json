@@ -1,0 +1,45 @@
+{
+  "id": "trust-beneficiaries",
+  "question": "A testamentary trust's return and its beneficiaries' Schedules K-1 (Treas. Reg. 1.662(c)-4)",
+  "tax_year": 2025,
+  "return": "1041",
+  "entity_name": "Testamentary trust",
+  "governing_instrument_allocates_classes": false,
+  "facts": {
+    "fid_entity": "complex_trust",
+    "fid_interest": 10000,
+    "fid_ordinary_dividends": 50000,
+    "fid_rents_royalties": 34600,
+    "fid_capital_gain": 20000,
+    "fid_fiduciary_fees": 3300,
+    "fid_charity_paid": 27950,
+    "fid_charity_tax_exempt": 4300,
+    "fid_adjusted_tax_exempt_interest": 15100
+  },
+  "dni_classes": {
+    "box1": 7850,
+    "box2a": 39250,
+    "box7": 20550,
+    "box14a": 15100
+  },
+  "beneficiaries": [
+    {
+      "name": "W",
+      "income_required": 55900,
+      "k1": {
+        "real_estate_professional": false,
+        "active_participation": false
+      },
+      "case": {
+        "facts": {
+          "filing_status": "single"
+        }
+      }
+    },
+    {
+      "name": "D",
+      "other_amounts": 27950,
+      "owner_type": "trust"
+    }
+  ]
+}

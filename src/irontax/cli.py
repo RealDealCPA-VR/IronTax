@@ -477,7 +477,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("case", help="case JSON file for this year")
     sp.add_argument("--out", help="write next year's case skeleton (facts and K-1 carry keys) to this file")
 
-    sp = add("simulate", cmd_simulate, "partnership or S corporation return with its owners' K-1s and Forms 1040")
+    sp = add("simulate", cmd_simulate, "partnership, S corporation, estate or trust return with its owners' or beneficiaries' K-1s and Forms 1040")
     sp.add_argument("case", help='case JSON file: {tax_year, "return": "1065" or "1120S", facts, owners: [...]}')
     sp.add_argument("--year", type=int)
     sp.add_argument("--out")

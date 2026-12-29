@@ -238,9 +238,11 @@ def simulate(case: dict, kb: KnowledgeBase | None = None) -> dict:
 
     kb = kb or load_knowledge()
     rt = str(case.get("return", ""))
+    if rt == "1041":
+        return _simulate_1041(case, kb)
     if rt not in ("1065", "1120S"):
-        raise ValueError('a flow-through simulation is for a partnership ("return": "1065") or an S corporation '
-                         '("return": "1120S")')
+        raise ValueError('a flow-through simulation is for a partnership ("return": "1065"), an S corporation '
+                         '("return": "1120S") or an estate or trust ("return": "1041")')
     owners = _owners(case)
     year = int(case["tax_year"])
     entity_name = case.get("entity_name") or case.get("id") or ("partnership" if rt == "1065" else "S corporation")
@@ -324,6 +326,63 @@ def simulate(case: dict, kb: KnowledgeBase | None = None) -> dict:
     return out
 
 
+def _simulate_1041(case: dict, kb: KnowledgeBase) -> dict:
+    """An estate's or trust's return, each beneficiary's Schedule K-1 (Form 1041) by tier and class of income
+    (fiduciary_k1), and each individual beneficiary's Form 1040 case with it in estate_trust_k1s."""
+    from . import fiduciary_k1
+    from .pipeline import resolve
+
+    bens = fiduciary_k1.beneficiaries(case)
+    year = int(case["tax_year"])
+    name = case.get("entity_name") or case.get("id") or "estate or trust"
+    facts = dict(case.get("facts") or {})
+    if "fid_income_required" in facts or "fid_other_distributions" in facts:
+        raise ValueError("give the distributions on the beneficiaries (income_required and other_amounts), not as "
+                         "fid_income_required or fid_other_distributions")
+    facts["fid_income_required"] = sum((b["income_required"] for b in bens), Decimal(0))
+    facts["fid_other_distributions"] = sum((b["other_amounts"] for b in bens), Decimal(0))
+    entity_case = {k: v for k, v in case.items() if k not in ("beneficiaries", "dni_classes")}
+    entity_case["facts"] = facts
+    entity = resolve(entity_case, kb)
+    wanted = ["fid_sch_b_line7", "fid_sch_a_line7"]
+    v = Evaluation(kb.registry, year, {k: Fact.of(x) for k, x in facts.items()}).run(wanted, guards=False).values
+    missing = sorted(n for n in wanted if n not in v)
+    out = {"entity": entity, "owners": [], "missing": missing}
+    if missing:
+        return out
+    v = {**v, "fid_adjusted_tax_exempt_interest": facts.get("fid_adjusted_tax_exempt_interest", 0)}
+    rows = fiduciary_k1.allocate(case, v)
+    dni = Decimal(str(v["fid_sch_b_line7"]))
+    entity.owner_k1s = []
+    for b, r in zip(bens, rows):
+        share = (r["included"] * 100 / dni).quantize(Decimal("0.01"), ROUND_HALF_UP) if dni > 0 else Decimal(0)
+        k1 = {"estate_or_trust": name, **{k: x for k, x in r["k1"].items() if x}}
+        extra = dict(b.get("k1") or {})
+        clash = set(extra) & (set(k1) | {"estate_or_trust"})
+        if clash:
+            raise ValueError(f"beneficiary {b['name']}: {sorted(clash)} come from the return, not the beneficiary's k1")
+        k1.update(extra)
+        entity.owner_k1s.append({"name": b["name"], "share": share, "k1": k1, "first_tier": r["first"],
+                                 "second_tier": r["second"]})
+        if b.get("owner_type", "individual") != "individual":
+            out["owners"].append({"name": b["name"], "share": share, "k1": k1, "work_product": None,
+                                  "owner_type": b["owner_type"]})
+            continue
+        own = copy.deepcopy(b.get("case") or {})
+        if own.get("tax_year", year) != year:
+            raise ValueError(f"beneficiary {b['name']}: the beneficiary's case is for {own['tax_year']}, the "
+                             f"return's for {year}")
+        own["tax_year"] = year
+        own.setdefault("id", f"{case.get('id', name)}:{b['name']}")
+        own["estate_trust_k1s"] = list(own.get("estate_trust_k1s") or []) + [k1]
+        try:
+            wp = resolve(own, kb)
+        except ValueError as exc:
+            raise ValueError(f"beneficiary {b['name']}: {exc}") from None
+        out["owners"].append({"name": b["name"], "share": share, "k1": k1, "work_product": wp})
+    return out
+
+
 def _closed_parts(case: dict, owners: list[dict], facts: dict, v: dict, boxes: dict, kb: KnowledgeBase,
                   year: int) -> dict:
     """Each box split as two tax years: the first part's amount from first_part_facts, the second the rest, each by
@@ -400,13 +459,14 @@ def _item_g(owner: dict) -> Decimal:
 
 def render_markdown(result: dict) -> str:
     parts = [result["entity"].to_markdown()]
+    who = "Beneficiary" if result["entity"].meta.get("return") == "1041" else "Owner"
     for o in result["owners"]:
         if o["work_product"] is None:
             boxes = ", ".join(f"{k} {v}" for k, v in o["k1"].items() if k.startswith("box"))
-            parts.append(f"\n\n---\n\n# Owner: {o['name']} ({o['share']}%, {o['owner_type'].replace('_', ' ')})\n\n"
-                         f"Schedule K-1: {boxes}. The owner's own return is not figured here.")
+            parts.append(f"\n\n---\n\n# {who}: {o['name']} ({o['share']}%, {o['owner_type'].replace('_', ' ')})\n\n"
+                         f"Schedule K-1: {boxes}. The {who.lower()}'s own return is not figured here.")
             continue
-        parts.append(f"\n\n---\n\n# Owner: {o['name']} ({o['share']}%)\n\n" + o["work_product"].to_markdown())
+        parts.append(f"\n\n---\n\n# {who}: {o['name']} ({o['share']}%)\n\n" + o["work_product"].to_markdown())
     return "".join(parts)
 
 

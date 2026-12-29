@@ -7228,5 +7228,77 @@
   "text_sha256": "fc1f859acde8b16b9be32253a1693cf9c42a5883fc141afd40f7cf5aa0c5cbba",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "cfr-26-1.652c-4-2024",
+  "title": "26 CFR 1.652(c)-4, Illustration of the provisions of sections 651 and 652 (April 1, 2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-652c-4.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "205bb85cac36aa45cdfe3eef94bb5c89e77e95dd8d6cc318b41b6f31ea8639ea",
+  "original_bytes": 165401,
+  "file": "cfr-26-1.652c-4-2024.txt",
+  "text_sha256": "a35f4c0bbfd2fa13321ecf9ae4394eef99b67d993e9d3b93465604e56c1891a0",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Office of the Federal Register (govinfo)"
+ },
+ {
+  "id": "cfr-26-1.662c-4-2024",
+  "title": "26 CFR 1.662(c)-4, Illustration of the provisions of sections 661 and 662 (April 1, 2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-662c-4.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "ba0469319c98dc57202b927301e7ba07a1f559ada02a93cbbfb8a604a73381fc",
+  "original_bytes": 169523,
+  "file": "cfr-26-1.662c-4-2024.txt",
+  "text_sha256": "aecef463fc967a6fde31699198226b8de84ec7580f4726ef36a8acf1bbe0b1d6",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Office of the Federal Register (govinfo)"
+ },
+ {
+  "id": "cfr-26-1.662a-2-2024",
+  "title": "26 CFR 1.662(a)-2, Currently distributable income (April 1, 2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-662a-2.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "f4f3d78cf9dcf03fc95c2f18d5317e6594c7a80e348f612fcf576510922b3fc2",
+  "original_bytes": 168789,
+  "file": "cfr-26-1.662a-2-2024.txt",
+  "text_sha256": "2e1455f6f6d44bab3dd7be830531d04a145d6ce3afcbf1c1bf9ec2726c0a42c7",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Office of the Federal Register (govinfo)"
+ },
+ {
+  "id": "cfr-26-1.662a-3-2024",
+  "title": "26 CFR 1.662(a)-3, Other amounts distributed (April 1, 2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-662a-3.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "c1405f051bf876dd9e89642865ff76b838a5071259275d1d8e1b59cd164179fa",
+  "original_bytes": 160835,
+  "file": "cfr-26-1.662a-3-2024.txt",
+  "text_sha256": "60779ead9339bace3d5dd3a23393986bbe28f18668f2e9afcf207d9221faf317",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Office of the Federal Register (govinfo)"
+ },
+ {
+  "id": "cfr-26-1.662b-1-2024",
+  "title": "26 CFR 1.662(b)-1, Character of amounts; when no charitable contributions are made (April 1, 2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-662b-1.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "42e2c78d1ff1a510dd2c2a12bf0f515119ae7ee07f9ba0e539c1a697737ffb48",
+  "original_bytes": 160618,
+  "file": "cfr-26-1.662b-1-2024.txt",
+  "text_sha256": "8adfca55848c72edb8f7c0b5b08ecf305fdfca592494a9021fc19422e834f5e5",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Office of the Federal Register (govinfo)"
+ },
+ {
+  "id": "cfr-26-1.652b-2-2024",
+  "title": "26 CFR 1.652(b)-2, Character of amounts (April 1, 2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-652b-2.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "c9bec814ffaa07e5991d440fc48ae7843bf3819c0ed9cf247fcb33b4ef155ff6",
+  "original_bytes": 144996,
+  "file": "cfr-26-1.652b-2-2024.txt",
+  "text_sha256": "260bb6e66e3c06481357c0c05f424cea3ae6c9386d60fbb6e7261f4d23239cbf",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Office of the Federal Register (govinfo)"
  }
 ]

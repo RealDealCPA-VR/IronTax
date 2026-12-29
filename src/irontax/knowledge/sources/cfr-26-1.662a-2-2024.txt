@@ -1,0 +1,168 @@
+§ 1.662(a)–1
+
+26 CFR Ch. I (4–1–24 Edition)
+
+rental income except for the amount required to be allocated to tax-exempt interest):
+
+Rental income
+
+Taxable dividends
+
+Excluded dividends
+
+Partially taxexempt inter-
+est
+
+Tax-exempt interest
+
+Trust income ................................. Less:
+Charitable contributions ......... Rental expenses .................... Depreciation ........................... Trustee’s commissions ..........
+
+$20,000
+4,000 2,000 3,000 4,000
+
+$9,950
+
+$50
+
+$10,000
+
+$10,000
+
+2,000 .................... .................... ....................
+
+.................... .................... .................... ....................
+
+2,000 ........................ ........................ ........................
+
+2,000 ........................ ........................
+1,000
+
+Total deductions .............
+
+13,000
+
+2,000
+
+0
+
+Distributable net income ...............
+
+7,000
+
+7,950
+
+50
+
+Amounts deemed distributed
+
+under section 661(a) before ap-
+
+plying the limitation of section
+
+661(c) .........................................
+
+3,500
+
+3,975
+
+25
+
+2,000 8,000
+4,000
+
+3,000 7,000
+3,500
+
+Total
+$50,000 10,000 2,000 3,000 5,000 20,000 30,000
+15,000
+
+In the absence of specific provisions in the trust instrument for the allocation of different classes of income, the charitable contribution is deemed to consist of a pro rata portion of the gross amount of each items of income of the trust (except dividends excluded under section 116) and the trust is deemed to have distributed to A a pro rata portion (one-half) of each item of income included in distributable net income.
+(e) The taxable income of the trust is $11,375 computed as follows:
+
+Rental income ........................................................ Dividends ($10,000 less $50 exclusion) ................ Partially tax-exempt interest ..................................
+
+$20,000 9,950
+10,000
+
+Gross income ..........................................
+
+Deductions:
+
+Rental expenses ......................... $2,000
+
+Depreciation of rental property ...
+
+3,000
+
+Trustee’s commissions ...............
+
+4,000
+
+Charitable contributions ..............
+
+8,000
+
+Distributions to A ........................ 11,475
+
+Personal exemption ....................
+
+100
+
+39,950
+
+28,575
+
+Taxable income ....................................... 11,375
+In computing the taxable income of the trust no deduction is allowable for the portions of the charitable contributions deduction ($2,000) and trustee’s commissions ($1,000) which are treated under section 661(b) as attributable to the tax-exempt interest excludable from gross income. Also, of the dividends of $4,000 deemed to have been distributed to A under section 661(a), $25 (25/50ths of $50) is deemed to have been distributed from the excluded dividends and is not an allowable deduction to the trust. Accordingly, the deduction allowable under section 661 is deemed to be composed of $3,500 rental income, $3,975 of dividends, and $4,000 partially tax-exempt interest. No deduction is allowable for the portion of tax-exempt interest or for the portion of the excluded dividends
+
+deemed to have been distributed to the beneficiary.
+(f) The trust is entitled to the credit allowed by section 34 with respect to dividends of $5,975 ($9,950 less $3,975 distributed to A) included in gross income. Also, the trust is allowed the credit provided by section 35 with respect to partially tax-exempt interest of $6,000 ($10,000 less $4,000 deemed distributed to A) included in gross income.
+(g) Dividends of $4,000 allocable to A are to be aggregated with his other dividends (if any) for purposes of the dividend exclusion under section 116 and the dividend received credit under section 84.
+§ 1.662(a)–1 Inclusion of amounts in gross income of beneficiaries of estates and complex trusts; general.
+There is included in the gross income of a beneficiary of an estate or complex trust the sum of:
+(a) Amounts of income required to be distributed currently to him, and
+(b) All other amounts properly paid, credited, or required to be distributed to him
+by the estate or trust. The preceding sentence is subject to the rules contained in § 1.662(a)–2 (relating to currently distributable income), § 1.662(a)– 3 (relating to other amounts distributed), and §§ 1.662(b)–1 and 1.662(b)–2 (relating to character of amounts). Section 662 has no application to amounts excluded under section 663(a).
+§ 1.662(a)–2 Currently distributable income.
+(a) There is first included in the gross income of each beneficiary under section 662(a)(1) the amount of income for
+
+136
+
+Internal Revenue Service, Treasury
+
+§ 1.662(a)–2
+
+the taxable year of the estate or trust required to be distributed currently to him, subject to the provisions of paragraph (b) of this section. Such amount is included in the beneficiary’s gross income whether or not it is actually distributed.
+(b) If the amount of income required to be distributed currently to all beneficiaries exceeds the distributable net income (as defined in section 643(a) but computed without taking into account the payment, crediting, or setting aside of an amount for which a charitable contributions deduction is allowable under section 642(c)) of the estate or trust, then there is included in the gross income of each beneficiary an amount which bears the same ratio to distributable net income (as so computed) as the amount of income required to be distributed currently to the beneficiary bears to the amount required to be distributed currently to all beneficiaries.
+(c) The phrase the amount of income for the taxable year required to be distributed currently includes any amount required to be paid out of income or corpus to the extent the amount is satisfied out of income for the taxable year. Thus, an annuity required to be paid in all events (either out of income or corpus) would qualify as income required to be distributed currently to the extent there is income (as defined in section 643(b)) not paid, credited, or required to be distributed to other beneficiaries for the taxable year. If an annuity or a portion of an annuity is deemed under this paragraph to be income required to be distributed currently, it is treated in all respects in the same manner as an amount of income actually required to be distributed currently. The phrase the amount of income for the taxable year required to be distributed currently also includes any amount required to be paid during the taxable year in all events (either out of income or corpus) pursuant to a court order or decree or under local law, by a decedent’s estate as an allowance or award for the support of the decedent’s widow or other dependent for a limited period during the administration of the estate to the extent there is income (as defined in section 643(b)) of the estate for the taxable year not
+
+paid, credited, or required to be distributed to other beneficiaries.
+(d) If an annuity is paid, credited, or required to be distributed tax free, that is, under a provision whereby the executor or trustee will pay the income tax of the annuitant resulting from the receipt of the annuity, the payment of or for the tax by the executor or trustee will be treated as income paid, credited, or required to be distributed currently to the extent it is made out of income.
+(e) The application of the rules stated in this section may be illustrated by the following examples:
+Example 1. (1) Assume that under the terms of the trust instrument $5,000 is to be paid to X charity out of income each year; that $20,000 of income is currently distributable to A; and that an annuity of $12,000 is to be paid to B out of income or corpus. All expenses are charges against income and capital gains are allocable to corpus. During the taxable year the trust had income of $30,000 (after the payment of expenses) derived from taxable interest and made the payments to X charity and distributions to A and B as required by the governing instrument.
+(2) The amounts treated as distributed currently under section 662(a)(1) total $25,000 ($20,000 to A and $5,000 to B). Since the charitable contribution is out of income the amount of income available for B’s annuity is only $5,000. The distributable net income of the trust computed under section 643(a) without taking into consideration the charitable contributions deduction of $5,000 as provided by section 661(a)(1), is $30,000. Since the amounts treated as distributed currently of $25,000 do not exceed the distributable net income (as modified) of $30,000, A is required to include $20,000 in his gross income and B is required to include $5,000 in his gross income under section 662(a)(1).
+Example 2. Assume the same facts as in paragraph (1) of example 1, except that the trust has, in addition, $10,000 of administration expenses, commissions, etc., chargeable to corpus. The amounts treated as distributed currently under section 662(a)(1) total $25,000 ($20,000 to A and $5,000 to B), since trust income under section 643(b) remains the same as in example 1. Distributable net income of the trust computed under section 643(a) but without taking into account the charitable contributions deduction of $5,000 as provided by section 662(a)(1) is only $20,000. Since the amounts treated as distributed currently of $25,000 exceed the distributable net income (as so computed) of $20,000, A is required to include $16,000 (20,000/25,000 of $20,000) in his gross income and B is required to include $4,000 (5,000/25,000 of $20,000)
+
+137
+
+§ 1.662(a)–3
+
+26 CFR Ch. I (4–1–24 Edition)
+
+in his gross income under section 662(a)(1). Because A and B are beneficiaries of amounts of income required to be distributed currently, they do not benefit from the reduction of distributable net income by the charitable contributions deduction.
+[T.D. 6500, 25 FR 11814, Nov. 26, 1960; 25 FR 14021, Dec. 31, 1960, as amended by T.D. 7287, 38 FR 26912, Sept. 27, 1973]
+§ 1.662(a)–3 Other amounts distributed.
+(a) There is included in the gross income of a beneficiary under section 662(a)(2) any amount properly paid, credited, or required to be distributed to the beneficiary for the taxable year, other than (1) income required to be distributed currently, as determined under § 1.662(a)–2, (2) amounts excluded under section 663(a) and the regulations thereunder, and (3) amounts in excess of distributable net income (see paragraph (c) of this section). An amount which is credited or required to be distributed is included in the gross income of a beneficiary whether or not it is actually distributed.
+(b) Some of the payments to be included under paragraph (a) of this section are: (1) A distribution made to a beneficiary in the discretion of the fiduciary; (2) a distribution required by the terms of the governing instrument upon the happening of a specified event; (3) an annuity which is required to be paid in all events but which is payable only out of corpus; (4) a distribution of property in kind (see paragraph (f) of § 1.661(a)–2); (5) an amount applied or distributed for the support of a dependent of a grantor or a trustee or cotrustee under the circumstances specified in section 677(b) or section 678(c) out of corpus or out of other than income for the taxable year; and (6) an amount required to be paid during the taxable year pursuant to a court order or decree or under local law, by a decedent’s estate as an allowance or award for the support of the decedent’s widow or other dependent for a limited period during the administration of the estate which is payable only out of corpus of the estate under the order or decree or local law.
+(c) If the sum of the amounts of income required to be distributed currently (as determined under § 1.662(a)–2) and other amounts properly paid, cred-
+
+ited, or required to be distributed (as determined under paragraph (a) of this section) exceeds distributable net income (as defined in section 643(a)), then such other amounts properly paid, credited, or required to be distributed are included in gross income of the beneficiary but only to the extent of the excess of such distributable net income over the amounts of income required to be distributed currently. If the other amounts are paid, credited, or required to be distributed to more than one beneficiary, each beneficiary includes in gross income his proportionate share of the amount includible in gross income pursuant to the preceding sentence. The proportionate share is an amount which bears the same ratio to distributable net income (reduced by amounts of income required to be distributed currently) as the other amounts (as determined under paragraphs (a) and (d) of this section) distributed to the beneficiary bear to the other amounts distributed to all beneficiaries. For treatment of excess distributions by trusts, see sections 665 to 668, inclusive, and the regulations thereunder.
+(d) The application of the rules stated in this section may be illustrated by the following example:
+Example. The terms of a trust require the distribution annually of $10,000 of income to A. If any income remains, it may be accumulated or distributed to B, C, and D in amounts in the trustee’s discretion. He may also invade corpus for the benefit of A, B, C, or D. In the taxable year, the trust has $20,000 of income after the deduction of all expenses. Distributable net income is $20,000. The trustee distributes $10,000 of income to A. Of the remaining $10,000 of income, he distributes $3,000 each to B, C, and D, and also distributes an additional $5,000 to A. A includes $10,000 in income under section 662(a)(1). The ‘‘other amounts distributed’’ amount of $14,000, includible in the income of the recipients to the extent of $10,000, distributable net income less the income currently distributable to A. A will include an additional $3,571 (5,000/14,000 × $10,000) in income under this section, and B, C, and D will each include $2,143 (3,000/14,000 × $10,000).
+[T.D. 6500, 25 FR 11814, Nov. 26, 1960; 25 FR 14021, Dec. 31, 1960, as amended by T.D. 7287, 38 FR 26913, Sept. 27, 1973]
+
+138
+
+

@@ -1,0 +1,112 @@
+"""Schedule K-1 (Form 1041) for each beneficiary: DNI by tier and class (irontax.fiduciary_k1 via flowthrough.simulate).
+
+Expected amounts come from the examples in Treas. Reg. 1.652(c)-4 and 1.662(c)-4 (26 CFR, 2024 edition), restated for
+today's law: the old dividend exclusion and 50% capital gain deduction do not change DNI's classes, which are the
+regulation's own figures."""
+from decimal import Decimal as D
+
+import pytest
+
+from irontax.flowthrough import render_markdown, simulate
+from irontax.knowledge import load_knowledge
+
+
+@pytest.fixture(scope="module")
+def kb():
+    return load_knowledge()
+
+
+# Treas. Reg. 1.652(c)-4: a simple trust; rents 25,000 less 5,000 of rental expenses, dividends 50,000, tax-exempt
+# interest 25,000 less 975 of commissions, capital gains of 15,000 to corpus, commissions of 3,900 of which 2,925 are
+# allocated to rents. DNI 91,100: rents 17,075, dividends 50,000, tax-exempt interest 24,025. Each of A and B is owed
+# half the accounting income (46,200), more than half of DNI, so each includes 45,550: rents 8,537.50, dividends
+# 25,000 and tax-exempt interest 12,012.50.
+SIMPLE = {"id": "reg-1.652c-4", "tax_year": 2025, "return": "1041", "entity_name": "Trust",
+          "governing_instrument_allocates_classes": False,
+          "facts": {"fid_entity": "simple_trust", "fid_rents_royalties": 20000, "fid_ordinary_dividends": 50000,
+                    "fid_capital_gain": 15000, "fid_fiduciary_fees": 2925, "fid_adjusted_tax_exempt_interest": 24025},
+          "dni_classes": {"box7": 17075, "box2a": 50000, "box14a": 24025},
+          "beneficiaries": [{"name": "A", "income_required": 46200, "owner_type": "trust"},
+                            {"name": "B", "income_required": 46200, "owner_type": "trust"}]}
+
+
+def test_simple_trust_regulation_example(kb):
+    r = simulate(SIMPLE, kb)
+    assert r["missing"] == []
+    for o in r["owners"]:
+        assert o["k1"] == {"estate_or_trust": "Trust", "box7": D("8537.50"), "box2a": 25000, "box14a": D("12012.50")}
+        assert o["share"] == 50
+    assert r["entity"].calculation["values"]["fid_sch_b_line15"] == 67075       # 91,100 - 24,025
+
+
+# Treas. Reg. 1.662(c)-4: rents 50,000 (expenses 15,400), dividends 50,000, partially tax-exempt (taxable) interest
+# 10,000, tax-exempt interest 20,000, capital gains of 20,000 to corpus; commissions 3,900 (600 allocated to tax-exempt
+# interest, the rest to rents); a charitable contribution of 27,950 (4,300 attributable to tax-exempt interest). DNI
+# 82,750: rents 20,550, dividends 39,250, taxable interest 7,850, tax-exempt interest 15,100. W is owed 55,900 (first
+# tier); D is paid 27,950 (second tier) but includes only 26,850, the DNI left. The regulation's rounded amounts: W
+# rents 13,882, dividends 26,515, interest 5,303, tax-exempt interest 10,200; D 6,668, 12,735, 2,547 and 4,900.
+COMPLEX = {"id": "reg-1.662c-4", "tax_year": 2025, "return": "1041", "entity_name": "Testamentary trust",
+          "governing_instrument_allocates_classes": False,
+           "facts": {"fid_entity": "complex_trust", "fid_interest": 10000, "fid_ordinary_dividends": 50000,
+                     "fid_rents_royalties": 34600, "fid_capital_gain": 20000, "fid_fiduciary_fees": 3300,
+                     "fid_charity_paid": 27950, "fid_charity_tax_exempt": 4300,
+                     "fid_adjusted_tax_exempt_interest": 15100},
+           "dni_classes": {"box7": 20550, "box2a": 39250, "box1": 7850, "box14a": 15100},
+           "beneficiaries": [{"name": "W", "income_required": 55900, "owner_type": "trust"},
+                             {"name": "D", "other_amounts": 27950, "owner_type": "trust"}]}
+
+
+def test_complex_trust_two_tiers_regulation_example(kb):
+    r = simulate(COMPLEX, kb)
+    v = r["entity"].calculation["values"]
+    assert (v["fid_sch_b_line7"], v["fid_sch_b_line15"]) == (82750, 67650)    # 82,750 - 15,100
+    rows = {o["name"]: o for o in r["entity"].owner_k1s}
+    assert (rows["W"]["first_tier"], rows["D"]["second_tier"]) == (55900, 26850)
+    dollars = {n: {k: round(x) for k, x in o["k1"].items() if k.startswith("box")} for n, o in rows.items()}
+    assert dollars["W"] == {"box7": 13882, "box2a": 26515, "box1": 5303, "box14a": 10200}
+    assert dollars["D"] == {"box7": 6668, "box2a": 12735, "box1": 2547, "box14a": 4900}
+    assert sum(x for k, x in rows["W"]["k1"].items() if k.startswith("box")) == 55900
+    assert sum(x for k, x in rows["D"]["k1"].items() if k.startswith("box")) == 26850
+
+
+def test_beneficiary_form_1040_takes_the_k1(kb):
+    case = {**COMPLEX, "beneficiaries": [
+        {"name": "W", "income_required": 55900, "case": {"facts": {"filing_status": "single"}},
+         "k1": {"real_estate_professional": False, "active_participation": False}},
+        {"name": "D", "other_amounts": 27950, "owner_type": "trust"}]}
+    r = simulate(case, kb)
+    w = next(o for o in r["owners"] if o["name"] == "W")
+    # W's Form 1040: the 55,900 less the tax-exempt interest is in AGI (interest, dividends and passive rents).
+    assert w["work_product"].calculation["values"]["agi"] == float(D(55900) - w["k1"]["box14a"])
+    assert w["work_product"].facts["provided"]["tax_exempt_interest"]["value"] == float(w["k1"]["box14a"])
+    assert "# Beneficiary: W (67.55%)" in render_markdown(r)
+
+
+@pytest.mark.parametrize("change, message", [
+    ({"dni_classes": {"box7": 20550, "box2a": 39250, "box1": 7000, "box14a": 15100}}, "add up to"),
+    ({"dni_classes": {"box7": 20550, "box2a": 39250, "box1": 8850, "box14a": 14100}}, "Schedule B line 2"),
+    ({"dni_classes": {"box7": -1000, "box2a": 60800, "box1": 7850, "box14a": 15100}}, "negative"),
+    ({"dni_classes": {"box9": 100}}, "unknown boxes"),
+    ({"facts": {**COMPLEX["facts"], "fid_income_required": 1}}, "on the beneficiaries"),
+    ({"beneficiaries": []}, "beneficiaries list"),
+    ({"governing_instrument_allocates_classes": None}, "allocates different classes"),
+    ({"governing_instrument_allocates_classes": True}, "not figured"),
+])
+def test_refusals(kb, change, message):
+    with pytest.raises(ValueError, match=message):
+        simulate({**COMPLEX, **change}, kb)
+
+
+def test_first_tier_over_dni_with_a_charitable_deduction_is_refused(kb):
+    case = {**COMPLEX, "beneficiaries": [{"name": "W", "income_required": 90000, "owner_type": "trust"}]}
+    with pytest.raises(ValueError, match="without the charitable deduction"):
+        simulate(case, kb)
+
+
+def test_example_case_runs(kb):
+    import json
+    from pathlib import Path
+    case = json.loads(Path(__file__).resolve().parent.parent.joinpath("examples", "trust-beneficiaries.json")
+                      .read_text(encoding="utf-8"))
+    r = simulate(case, kb)
+    assert [o["name"] for o in r["owners"]] == ["W", "D"] and r["owners"][0]["work_product"] is not None
