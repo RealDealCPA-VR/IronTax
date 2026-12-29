@@ -342,6 +342,7 @@ def _simulate_1041(case: dict, kb: KnowledgeBase) -> dict:
     facts["fid_income_required"] = sum((b["income_required"] for b in bens), Decimal(0))
     facts["fid_other_distributions"] = sum((b["other_amounts"] for b in bens), Decimal(0))
     entity_case = {k: v for k, v in case.items() if k not in ("beneficiaries", "dni_classes", "depreciation",
+                                                              "depletion", "amortization",
                                                               "governing_instrument_allocates_classes")}
     entity_case["facts"] = facts
     entity = resolve(entity_case, kb)

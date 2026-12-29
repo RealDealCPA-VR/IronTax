@@ -923,6 +923,12 @@ Global acceptance rules (apply to every task):
   dividends or a capital gain in the S portion (the section 1(h) maximum tax) and an ESBT with net investment income
   (Form 8960's ESBT rules); line 14b (the S portion's AMT) is stated. Guard fed.fid.guard.special_entities 1.1.0 no
   longer covers ESBTs.
+  Part 25 done 2026-12-29: box 9 codes B and C on the trust side: the case's depletion is apportioned on the trust
+  income from the mineral or timber property allocable to each beneficiary (its allocable, by name), after any
+  depletion reserve (Treas. Reg. 1.611-1(c)(4), stored); amortization on the depreciation principles (Treas. Reg.
+  1.642(f)-1, stored). Each beneficiary's shares are added by the box of their activity. Still open from the heading:
+  grantor trusts and the other special filers, the separate share rule, Schedule J, tax-exempt income other than
+  interest, the ESBT's S portion with qualified dividends or capital gain, and the final year's box 11.
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -1917,6 +1923,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (box 9 codes B and C, 13.18 part 25):** depletion and amortization are shared with beneficiaries.
+  Gate: 1,975 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 193 rules, 1,035 authorities, 605 snapshots.
 - **2026-12-29 (ESBTs, 13.18 part 24):** an ESBT's S portion is taxed at 37% on the ESBT Tax Worksheet.
   Gate: 1,974 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 193 rules, 1,033 authorities, 603 snapshots.
 - **2026-12-29 (box 9 depreciation, 13.18 part 23):** beneficiaries share depreciation on the income allocable to each.

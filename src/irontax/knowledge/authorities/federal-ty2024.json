@@ -8259,5 +8259,34 @@
       "(B) The exemption amount under section 55(d) shall be zero.",
       "(D) No amount shall be allowed under paragraph (1) or (2) of section 1211(b)."
     ]
+  },
+  {
+    "type": "regulation_final",
+    "verification": "verified",
+    "id": "reg-1.611-1",
+    "citation": "Treas. Reg. 1.611-1(c)(4)",
+    "title": "Depletion of mineral or timber property held in trust",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol9/pdf/CFR-2024-title26-vol9-sec1-611-1.pdf",
+    "source_id": "cfr-26-1.611-1-2024",
+    "locator": "Section 1.611-1(c)(4)",
+    "notes": "26 CFR, April 1, 2024 edition (govinfo).",
+    "excerpts": [
+      "If a mineral property or timber property is held in trust, the allowable deduction for depletion is to be apportioned between the income beneficiaries and the trustee on the basis of the trust income from such property allocable to each,",
+      "In the latter case, the deduction is first allocated to the trustee to the extent that income is set aside for a depletion reserve,"
+    ]
+  },
+  {
+    "type": "regulation_final",
+    "verification": "verified",
+    "id": "reg-1.642f-1",
+    "citation": "Treas. Reg. 1.642(f)-1",
+    "title": "Amortization deductions of estates and trusts",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-642f-1.pdf",
+    "source_id": "cfr-26-1.642f-1-2024",
+    "locator": "Section 1.642(f)-1",
+    "notes": "26 CFR, April 1, 2024 edition (govinfo).",
+    "excerpts": [
+      "the principles governing the apportionment of the deductions for depreciation and depletion between fiduciaries and the beneficiaries of an estate or trust (see sections 167(h) and 611(b) and the regulations thereunder) shall be applicable with respect to such amortization deductions."
+    ]
   }
 ]

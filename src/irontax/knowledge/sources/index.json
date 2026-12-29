@@ -7324,5 +7324,29 @@
   "text_sha256": "fd78274d9abec26ad4b2f4dcc60c7b9415a95cb7df9b5a1d954898add7a83cd9",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Office of the Law Revision Counsel (govinfo)"
+ },
+ {
+  "id": "cfr-26-1.611-1-2024",
+  "title": "26 CFR 1.611-1, Allowance of deduction for depletion (April 1, 2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol9/pdf/CFR-2024-title26-vol9-sec1-611-1.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "0c608ec0821ba156f2e6f55e385ccbe3dfdd26a7fb59846b80ca14fcc3d6102c",
+  "original_bytes": 156692,
+  "file": "cfr-26-1.611-1-2024.txt",
+  "text_sha256": "e2a323c464e896f5218b2453225e62ebe07f8e2a5dd7b12eb97c7a68243a14f9",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Office of the Federal Register (govinfo)"
+ },
+ {
+  "id": "cfr-26-1.642f-1-2024",
+  "title": "26 CFR 1.642(f)-1, Amortization deductions (April 1, 2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-642f-1.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "1f5c6276f2a47c462540807132abeb55441c4bbe5fbbf4a755482770916eee42",
+  "original_bytes": 160514,
+  "file": "cfr-26-1.642f-1-2024.txt",
+  "text_sha256": "4f3bca287a1ba4cd4886bd240a1a746a45abb39102301ecd4df8c11269a29a23",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Office of the Federal Register (govinfo)"
  }
 ]

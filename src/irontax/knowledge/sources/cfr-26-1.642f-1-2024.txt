@@ -1,0 +1,24 @@
+§ 1.642(d)–1
+
+26 CFR Ch. I (4–1–24 Edition)
+
+(3) Property transferred to a fund before its amendment pursuant to paragraph (c) of this section, or before its severance under paragraph (a)(2) of this section, shall be treated as property received from transfers which meet the requirements of section 642(c)(5).
+[T.D. 7105, 36 FR 6486, Apr. 6, 1971, as amended by T.D. 7125, 36 FR 11032, June 8, 1971; T.D. 8540, 59 FR 30102, June 10, 1994]
+§ 1.642(d)–1 Net operating loss deduction.
+The net operating loss deduction allowed by section 172 is available to estates and trusts generally, with the following exceptions and limitations:
+(a) In computing gross income and deductions for the purposes of section 172, a trust shall exclude that portion of the income and deductions attributable to the grantor or another person under sections 671 through 678 (relating to grantors and others treated as substantial owners).
+(b) An estate or trust shall not, for the purposes of section 172, avail itself of the deductions allowed by section 642(c) (relating to charitable contributions deductions) and sections 651 and 661 (relating to deductions for distributions).
+§ 1.642(e)–1 Depreciation and depletion.
+An estate or trust is allowed the deductions for depreciation and depletion, but only to the extent the deductions are not apportioned to beneficiaries under sections 167(h) and 611(b). For purposes of sections 167(h) and 611(b), the term beneficiaries includes charitable beneficiaries. See the regulations under those sections.
+[T.D. 6712, 29 FR 3655, Mar. 24, 1964]
+§ 1.642(f)–1 Amortization deductions.
+An estate or trust is allowed amortization deductions with respect to an emergency facility as defined in section 168(d), with respect to a certified pollution control facility as defined in section 169(d), with respect to qualified railroad rolling stock as defined in section 184(d), with respect to certified coal mine safety equipment as defined in section 187(d), with respect to onthe-job training and child-care facili-
+
+ties as defined in section 188(b), and with respect to certain rehabilitations of certified historic structures as defined in section 191, in the same manner and to the same extent as in the case of an individual. However, the principles governing the apportionment of the deductions for depreciation and depletion between fiduciaries and the beneficiaries of an estate or trust (see sections 167(h) and 611(b) and the regulations thereunder) shall be applicable with respect to such amortization deductions.
+[T.D. 7700, 45 FR 38055, June 6, 1980]
+§ 1.642(g)–1 Disallowance of double deductions; in general.
+Amounts allowable under section 2053(a)(2) (relating to administration expenses) or under section 2054 (relating to losses during administration) as deductions in computing the taxable estate of a decedent are not allowed as deductions in computing the taxable income of the estate unless there is filed a statement, in duplicate, to the effect that the items have not been allowed as deductions from the gross estate of the decedent under section 2053 or 2054 and that all rights to have such items allowed at any time as deductions under section 2053 or 2054 are waived. The statement should be filed with the return for the year for which the items are claimed as deductions or with the district director for the internal revenue district in which the return was filed, for association with the return. The statement may be filed at any time before the expiration of the statutory period of limitation applicable to the taxable year for which the deduction is sought. Allowance of a deduction in computing an estate’s taxable income is not precluded by claiming a deduction in the estate tax return, so long as the estate tax deduction is not finally allowed and the statement is filed. However, after a statement is filed under section 642(g) with respect to a particular item or portion of an item, the item cannot thereafter be allowed as a deduction for estate tax purposes since the waiver operates as a relinquishment of the right to have the deduction allowed at any time under section 2053 or 2054.
+
+42
+
+

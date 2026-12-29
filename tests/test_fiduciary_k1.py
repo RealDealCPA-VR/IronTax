@@ -134,5 +134,28 @@ def test_depreciation_refusals(kb, dep, message):
         simulate({**SIMPLE, "depreciation": dep,
                   "beneficiaries": [{**b, "accounting_income": 46200} for b in SIMPLE["beneficiaries"]]}, kb)
     with pytest.raises(ValueError, match="every beneficiary gives accounting_income"):
+        simulate({**SIMPLE, "amortization": {"amount": 500, "box": "box7", "accounting_income": 92400, "reserve": 0}},
+                 kb)
+    with pytest.raises(ValueError, match="allocable must be an object by beneficiary name"):
+        simulate({**SIMPLE, "depletion": {"amount": 500, "box": "box7", "accounting_income": 20000, "reserve": 0,
+                                          "allocable": {"C": 10000}}}, kb)
+    with pytest.raises(ValueError, match="every beneficiary gives accounting_income"):
         simulate({**SIMPLE, "depreciation": {"amount": 5000, "box": "box7", "accounting_income": 92400, "reserve": 0}},
                  kb)
+
+
+def test_depletion_and_amortization_join_box9(kb):
+    # Hand-worked from Treas. Reg. 1.611-1(c)(4) and 1.642(f)-1 (restated on the 1.652(c)-4 facts). Depletion of 3,000
+    # on property whose trust income of 20,000 is all owed to A and B, 10,000 each, with no reserve: 1,500 each.
+    # Amortization of 1,000 follows the depreciation rule: on the accounting income of 92,400, half to each: 500 each.
+    # Added to the 2,500 of depreciation by the box of the activity (box7): 2,500 + 1,500 + 500 = 4,500 each.
+    bens = [{**b, "accounting_income": 46200} for b in SIMPLE["beneficiaries"]]
+    case = {**SIMPLE, "beneficiaries": bens,
+            "depreciation": {"amount": 5000, "box": "box7", "accounting_income": 92400, "reserve": 0},
+            "depletion": {"amount": 3000, "box": "box7", "accounting_income": 20000, "reserve": 0,
+                          "allocable": {"A": 10000, "B": 10000}},
+            "amortization": {"amount": 1000, "box": "box7", "accounting_income": 92400, "reserve": 0}}
+    assert [o["k1"]["box9"] for o in simulate(case, kb)["owners"]] == [{"box7": 4500}, {"box7": 4500}]
+    # A depletion reserve of 3,000 (income set aside, Treas. Reg. 1.611-1(c)(4)(ii)) takes the whole deduction first.
+    case["depletion"] = {**case["depletion"], "reserve": 3000, "accounting_income": 23000}
+    assert [o["k1"]["box9"] for o in simulate(case, kb)["owners"]] == [{"box7": 3000}, {"box7": 3000}]
