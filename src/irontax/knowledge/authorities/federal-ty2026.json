@@ -3134,7 +3134,8 @@
       "The tax is 37% of the S portion",
       "taxable income except in figuring the maximum tax on qualified dividends and capital gains.",
       "Don’t claim a deduction for capital losses in excess of capital gains;",
-      "Line 4—Tax on the ESBT Portion of the Trust"
+      "Line 4—Tax on the ESBT Portion of the Trust",
+      "their shares are treated as separate trusts or estates for the sole purpose of determining the DNI allocable to the respective beneficiaries."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19). The 2026 draft still prints the 2025 Tax Rate Schedule and the 2025 qualified disability trust exemption ($5,100); the 2026 amounts come from Rev. Proc. 2025-32 (Table 5 and section 4.35)."

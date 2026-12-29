@@ -207,3 +207,53 @@ def test_final_year_nol_carryover_regulation_example():
 def test_final_year_refusals(kb, change, message):
     with pytest.raises(ValueError, match=message):
         simulate({**ESTATE_FINAL, **change}, kb)
+
+
+def test_separate_shares_regulation_example_1(kb):
+    # Treas. Reg. 1.663(c)-5, Example 1: royalties 20,000, expenses 5,000, three equal shares for A, B and C; the trustee
+    # distributes 12,000 to A. "The distributable net income of each share of the trust is $5,000", so A includes 5,000
+    # and "the trust is allowed a deduction of $5,000"; taxable income 9,900 (with the $100 exemption).
+    share = {"box5": 5000}
+    case = {"id": "reg-1.663c-5-ex1", "tax_year": 2025, "return": "1041", "entity_name": "Trust",
+            "governing_instrument_allocates_classes": False,
+            "facts": {"fid_entity": "complex_trust", "fid_other_income": 20000, "fid_other_deductions": 5000},
+            "separate_shares": [{"name": n, "beneficiaries": [n], "dni_classes": share} for n in ("A", "B", "C")],
+            "beneficiaries": [{"name": "A", "other_amounts": 12000, "owner_type": "trust"},
+                              {"name": "B", "owner_type": "trust"}, {"name": "C", "owner_type": "trust"}]}
+    r = simulate(case, kb)
+    assert [o["k1"].get("box5") for o in r["owners"]] == [5000, None, None]
+    values = r["entity"].calculation["values"]
+    assert (values["fid_sch_b_line15"], values["fid_line23"]) == (5000, 9900)
+
+
+def test_separate_shares_regulation_example_2(kb):
+    # Example 2: an estate; dividends 20,000, expenses 8,000, a 60% marital share and a 40% share for the children's
+    # trust, 600,000 and 400,000 distributed: DNI 7,200 and 4,800, "a distribution deduction of $12,000".
+    case = {"id": "reg-1.663c-5-ex2", "tax_year": 2025, "return": "1041", "entity_name": "Estate",
+            "governing_instrument_allocates_classes": False,
+            "facts": {"fid_entity": "estate", "fid_ordinary_dividends": 20000, "fid_other_deductions": 8000},
+            "separate_shares": [{"name": "marital", "beneficiaries": ["Spouse"], "dni_classes": {"box2a": 7200}},
+                                {"name": "trust", "beneficiaries": ["Trust"], "dni_classes": {"box2a": 4800}}],
+            "beneficiaries": [{"name": "Spouse", "other_amounts": 600000, "owner_type": "trust"},
+                              {"name": "Trust", "other_amounts": 400000, "owner_type": "trust"}]}
+    r = simulate(case, kb)
+    assert [o["k1"]["box2a"] for o in r["owners"]] == [7200, 4800]
+    assert r["entity"].calculation["values"]["fid_sch_b_line15"] == 12000
+
+
+@pytest.mark.parametrize("shares, message", [
+    ([{"name": "x", "beneficiaries": ["A", "B", "C"], "dni_classes": {"box5": 15000}}], "at least two"),
+    ([{"name": "x", "beneficiaries": ["A"], "dni_classes": {"box5": 5000}},
+      {"name": "y", "beneficiaries": ["B"], "dni_classes": {"box5": 10000}}], "in no share"),
+    ([{"name": "x", "beneficiaries": ["A", "B"], "dni_classes": {"box5": 5000}},
+      {"name": "y", "beneficiaries": ["B", "C"], "dni_classes": {"box5": 10000}}], "more than one separate share"),
+    ([{"name": "x", "beneficiaries": ["A"], "dni_classes": {"box5": 5000}},
+      {"name": "y", "beneficiaries": ["B", "C"], "dni_classes": {"box5": 5000}}], "add up to"),
+])
+def test_separate_share_refusals(kb, shares, message):
+    case = {"id": "x", "tax_year": 2025, "return": "1041", "governing_instrument_allocates_classes": False,
+            "facts": {"fid_entity": "complex_trust", "fid_other_income": 20000, "fid_other_deductions": 5000},
+            "separate_shares": shares,
+            "beneficiaries": [{"name": n, "other_amounts": 1000, "owner_type": "trust"} for n in ("A", "B", "C")]}
+    with pytest.raises(ValueError, match=message):
+        simulate(case, kb)

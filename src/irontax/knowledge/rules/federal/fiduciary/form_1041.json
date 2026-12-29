@@ -208,7 +208,7 @@
   },
   {
     "id": "fed.fid.distribution_deduction",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Distributable net income and the income distribution deduction (Schedule B (Form 1041))",
@@ -272,6 +272,16 @@
         "description": "Schedule B line 10: other amounts paid, credited or required to be distributed (second-tier distributions)",
         "default": 0,
         "assumption": "No other amounts distributed"
+      },
+      "fid_separate_shares": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No separate shares (section 663(c))",
+        "description": "Different beneficiaries have substantially separate and independent shares (section 663(c)): DNI is figured for each share on a separate sheet"
+      },
+      "fid_separate_share_idd": {
+        "type": "money",
+        "description": "With separate shares: the income distribution deduction, the total over the shares of each share's Schedule B line 15 figured with its own DNI (irontax simulate figures it from the shares)"
       }
     },
     "steps": [
@@ -323,12 +333,16 @@
       },
       {
         "name": "fid_sch_b_line15",
-        "expr": "min(max(0, fid_sch_b_line11 - fid_sch_b_line12), max(0, fid_sch_b_line7 - fid_adjusted_tax_exempt_interest))",
+        "expr": "(min(max(0, fid_sch_b_line11 - fid_sch_b_line12), max(0, fid_sch_b_line7 - fid_adjusted_tax_exempt_interest)) if not fid_separate_shares else (fid_separate_share_idd if 0 <= fid_separate_share_idd <= min(max(0, fid_sch_b_line11 - fid_sch_b_line12), max(0, fid_sch_b_line7 - fid_adjusted_tax_exempt_interest)) else unsupported('the separate-share income distribution deduction must be from zero to the deduction figured for the whole trust or estate')))",
         "line": "Schedule B lines 13-15; Form 1041 line 18",
         "authority": [
           "f1041-2024",
           "f1041-2025",
-          "f1041-2026"
+          "f1041-2026",
+          "i1041-2024",
+          "i1041-2025",
+          "i1041-2026",
+          "reg-1.663c-1"
         ]
       }
     ],
@@ -1295,7 +1309,7 @@
   },
   {
     "id": "fed.fid.guard.distribution_rules",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -1303,7 +1317,7 @@
       2024,
       2026
     ],
-    "title": "The separate share rule, accumulation distributions and other special distribution rules",
+    "title": "Accumulation distributions and tax-exempt income other than interest",
     "authorities": [
       "f1041-2024",
       "f1041-2025",
@@ -1316,12 +1330,12 @@
       "fid_special_distribution_rules": {
         "type": "bool",
         "default": false,
-        "assumption": "No separate shares, accumulation distribution or tax-exempt income other than interest in the distributions",
-        "description": "The separate share rule (section 663(c)) applies, a complex trust's distributions exceed accounting income and it has accumulated income from earlier years (Schedule J), or the distributions include tax-exempt income other than tax-exempt interest"
+        "assumption": "No accumulation distribution or tax-exempt income other than interest in the distributions",
+        "description": "A complex trust's distributions exceed accounting income and it has accumulated income from earlier years (Schedule J), or the distributions include tax-exempt income other than tax-exempt interest (separate shares are fid_separate_shares)"
       }
     },
     "condition": "fid_special_distribution_rules",
-    "provision": "The separate share rule, Schedule J accumulation distributions and tax-exempt income other than interest",
+    "provision": "Schedule J accumulation distributions and tax-exempt income other than interest",
     "message": "These distribution rules are not computed.",
     "todo": "13.18",
     "affects": [

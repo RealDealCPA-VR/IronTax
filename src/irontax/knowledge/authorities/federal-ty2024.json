@@ -3345,7 +3345,8 @@
       "The tax is 37% of the S portion",
       "taxable income except in figuring the maximum tax on qualified dividends and capital gains.",
       "Don't claim a deduction for capital losses in excess of capital gains;",
-      "Line 4—Tax on the ESBT Portion of the Trust"
+      "Line 4—Tax on the ESBT Portion of the Trust",
+      "their shares are treated as separate trusts or estates for the sole purpose of determining the DNI allocable to the respective beneficiaries."
     ],
     "verification": "verified"
   },
@@ -8350,6 +8351,51 @@
       "As a result, the excess deductions on termination of the estate are $11,000, all consisting of section 67(e) deductions.",
       "E’s share of the excess deductions is $8,250, all consisting of section 67(e) deductions.",
       "B and the trust each are allocated $3,650 of excess deductions"
+    ]
+  },
+  {
+    "id": "reg-1.663c-1",
+    "citation": "Treas. Reg. 1.663(c)-1",
+    "title": "Separate shares treated as separate trusts or estates",
+    "type": "regulation_final",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-663c-1.pdf",
+    "source_id": "cfr-26-1.663c-1-2024",
+    "locator": "Section 1.663(c)-1",
+    "verification": "verified",
+    "notes": "Quoted from the Code of Federal Regulations, 2024 edition (govinfo); the separate share rule on Schedule B and in irontax.fiduciary_k1.",
+    "excerpts": [
+      "their shares are treated as separate trusts (or estates) for the sole purpose of determining the amount of distributable net income allocable to the respective beneficiaries under sections 661 and 662.",
+      "Separate share treatment is not elective."
+    ]
+  },
+  {
+    "id": "reg-1.663c-2",
+    "citation": "Treas. Reg. 1.663(c)-2",
+    "title": "Rules of administration (separate shares)",
+    "type": "regulation_final",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-663c-2.pdf",
+    "source_id": "cfr-26-1.663c-2-2024",
+    "locator": "Section 1.663(c)-2",
+    "verification": "verified",
+    "notes": "Quoted from the Code of Federal Regulations, 2024 edition (govinfo); the separate share rule on Schedule B and in irontax.fiduciary_k1.",
+    "excerpts": [
+      "The amount of distributable net income for any share under section 663(c) is computed as if each share constituted a separate trust or estate."
+    ]
+  },
+  {
+    "id": "reg-1.663c-5",
+    "citation": "Treas. Reg. 1.663(c)-5",
+    "title": "Examples (separate shares)",
+    "type": "regulation_final",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-663c-5.pdf",
+    "source_id": "cfr-26-1.663c-5-2024",
+    "locator": "Section 1.663(c)-5",
+    "verification": "verified",
+    "notes": "Quoted from the Code of Federal Regulations, 2024 edition (govinfo); the separate share rule on Schedule B and in irontax.fiduciary_k1.",
+    "excerpts": [
+      "The distributable net income of each share of the trust is $5,000 ($6,667 less $1,667).",
+      "Accordingly, the trust is allowed a deduction of $5,000 under section 661.",
+      "The estate is allowed a distribution deduction of $12,000 ($7,200 for the marital share and $4,800 for the trust’s share)."
     ]
   }
 ]

@@ -7396,5 +7396,41 @@
   "text_sha256": "53c1f27de2154449ee66ab0afae5dee897d1665f170eacdcc0114840098dc035",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Office of the Federal Register (govinfo)"
+ },
+ {
+  "id": "cfr-26-1.663c-1-2024",
+  "title": "26 CFR 1.663(c)-1 (April 1, 2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-663c-1.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "4d6c788298317502c24064a3ce8e4106bb3b8b02fd6ada2ea587d2283bea5f95",
+  "original_bytes": 160594,
+  "file": "cfr-26-1.663c-1-2024.txt",
+  "text_sha256": "fd23f7d6d2e8a1fee04330940db9262a8dcb783d7483a4f1f41b015f7c476aab",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Office of the Federal Register (govinfo)"
+ },
+ {
+  "id": "cfr-26-1.663c-2-2024",
+  "title": "26 CFR 1.663(c)-2 (April 1, 2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-663c-2.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "0dfc43761ba1a437e400f02b12ffbdae7af9e065946241d190ce2287507a8395",
+  "original_bytes": 164178,
+  "file": "cfr-26-1.663c-2-2024.txt",
+  "text_sha256": "889bf7a79dd51759cc424e29e3cd6364629f9efa9e2226f3bf5cfe8214a944df",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Office of the Federal Register (govinfo)"
+ },
+ {
+  "id": "cfr-26-1.663c-5-2024",
+  "title": "26 CFR 1.663(c)-5 (April 1, 2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol10/pdf/CFR-2024-title26-vol10-sec1-663c-5.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "47ec7bb08b83dc8e70cff01067ae0c2497cc4a691be5aa4f340a8aaa46830a88",
+  "original_bytes": 169288,
+  "file": "cfr-26-1.663c-5-2024.txt",
+  "text_sha256": "392a573034e3044ac807b222856fff243c0cbae9a94d7eb7591408733d54523c",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Office of the Federal Register (govinfo)"
  }
 ]

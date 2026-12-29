@@ -343,19 +343,26 @@ def _simulate_1041(case: dict, kb: KnowledgeBase) -> dict:
     facts["fid_other_distributions"] = sum((b["other_amounts"] for b in bens), Decimal(0))
     entity_case = {k: v for k, v in case.items() if k not in ("beneficiaries", "dni_classes", "depreciation",
                                                               "depletion", "amortization", "final_year",
+                                                              "separate_shares",
                                                               "governing_instrument_allocates_classes")}
     entity_case["facts"] = facts
-    entity = resolve(entity_case, kb)
     wanted = ["fid_sch_b_line7", "fid_sch_a_line7"] + (["fid_line17", "fid_nol_generated"] if case.get("final_year")
                                                         is not None else [])
     v = Evaluation(kb.registry, year, {k: Fact.of(x) for k, x in facts.items()}).run(wanted, guards=False).values
     missing = sorted(n for n in wanted if n not in v)
-    out = {"entity": entity, "owners": [], "missing": missing}
     if missing:
-        return out
+        return {"entity": resolve(entity_case, kb), "owners": [], "missing": missing}
     v = {**v, **{k: facts.get(k, 0) for k in ("fid_adjusted_tax_exempt_interest", "fid_estate_tax_deduction",
                                               "fid_nol_deduction")}}
     rows = fiduciary_k1.allocate(case, v)
+    if case.get("separate_shares") is not None:   # section 663(c): the deduction is figured share by share
+        if "fid_separate_shares" in facts or "fid_separate_share_idd" in facts:
+            raise ValueError("with separate_shares, the separate-share deduction is figured from the shares: don't "
+                             "give fid_separate_shares or fid_separate_share_idd")
+        facts["fid_separate_shares"] = True
+        facts["fid_separate_share_idd"] = fiduciary_k1.separate_share_idd(case, v)
+    entity = resolve(entity_case, kb)
+    out = {"entity": entity, "owners": [], "missing": missing}
     dni = Decimal(str(v["fid_sch_b_line7"]))
     entity.owner_k1s = []
     for b, r in zip(bens, rows):

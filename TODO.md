@@ -938,6 +938,17 @@ Global acceptance rules (apply to every task):
   the regulation's examples (1.642(h)-5: E $8,250 and F $2,750; B and the trust $3,650 and $1,000 of NOL each).
   Refused by name: a final year with a section 691(c) deduction, and an NOL carryover in the last year of its
   carryover period.
+  Part 27 done 2026-12-29: the separate share rule (section 663(c)): a simulation's separate_shares give each share's
+  beneficiaries and DNI classes; each share is a separate trust or estate for DNI only (Treas. Reg. 1.663(c)-1, -2,
+  stored), so its beneficiaries' tiers and classes are figured against its own DNI, and the return's income
+  distribution deduction is the total of each share's Schedule B line 15 (fid_separate_shares with
+  fid_separate_share_idd, the "separate sheet"; fed.fid.distribution_deduction 1.1.0, at most the deduction for the
+  whole). The guard fed.fid.guard.distribution_rules 1.1.0 no longer covers separate shares. Tests: Treas. Reg.
+  1.663(c)-5 Examples 1 (A includes 5,000 of the 12,000; deduction 5,000, taxable income 9,900) and 2 (7,200 and
+  4,800; deduction 12,000). Refused by name: separate shares with a charitable deduction and a beneficiary in more
+  than one share. Still open from the heading: grantor trusts and the other special filers, Schedule J, tax-exempt
+  income other than interest, the ESBT's S portion with qualified dividends or capital gain, and the AMT foreign tax
+  credit.
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -1942,6 +1953,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (separate shares, 13.18 part 27):** DNI and the distribution deduction are figured share by share.
+  Gate: 1,993 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 193 rules, 1,042 authorities, 612 snapshots.
 - **2026-12-29 (contingent sales with no stated maximum, 13.30 part 10):** basis is recovered over the fixed period or 15 years.
   Gate: 1,987 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 193 rules, 1,039 authorities, 609 snapshots.
 - **2026-12-29 (final-year box 11, 13.18 part 26):** excess deductions and carryovers go to the succeeding beneficiaries.

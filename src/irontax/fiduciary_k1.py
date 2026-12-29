@@ -52,8 +52,15 @@ succeeding_share, its share of the burden of the loss or deductions (Treas. Reg.
 one succeeds to none. Authorities: reg-1.642h-1, reg-1.642h-2, reg-1.642h-4 and the examples in reg-1.642h-5,
 which are the tests.
 
+Separate shares (section 663(c)): the case's "separate_shares" is a list of {name, beneficiaries (their names),
+dni_classes}, each share's DNI by K-1 box as the fiduciary allocated income and deductions to it. Each share is a
+separate trust or estate for DNI only (Treas. Reg. 1.663(c)-1, -2): its beneficiaries' tiers and classes are figured
+against its own DNI, and the return's income distribution deduction is the total of each share's Schedule B line 15
+(fid_separate_share_idd, with fid_separate_shares). The shares' DNI must add up to Schedule B line 7 and their box14a
+to line 2. Tests: the examples in reg-1.663c-5.
+
 Refused by name: a first tier larger than DNI when there is a charitable deduction (the first tier is measured against
-DNI figured without it), the separate share rule (guarded on the return), a final year with a section 691(c)
+DNI figured without it), separate shares with a charitable deduction or a beneficiary in more than one share, a final year with a section 691(c)
 deduction or an NOL carryover in the last year of its carryover period (whose unabsorbed part is an excess deduction),
 and a negative class.
 """
@@ -100,6 +107,12 @@ def beneficiaries(case: dict) -> list[dict]:
 
 def _classes(case: dict) -> dict[str, Decimal]:
     raw = case.get("dni_classes")
+    if raw is None and case.get("separate_shares") is not None:
+        raw = {}
+        for share in case["separate_shares"]:
+            for k, x in (share.get("dni_classes") or {}).items():
+                raw[k] = _d(raw.get(k, 0), k) + _d(x, k)
+        raw = raw or {"box1": 0}
     if raw is None and case.get("final_year") is not None:
         raw = {"box1": 0}
     if not isinstance(raw, dict) or not raw:
@@ -152,23 +165,31 @@ def allocate(case: dict, values: dict) -> list[dict]:
     if classes["box14a"] != tei:
         raise ValueError(f"dni_classes box14a ({classes['box14a']}) must be the adjusted tax-exempt interest on "
                          f"Schedule B line 2 ({tei})")
-    tier1 = sum((b["income_required"] for b in bens), Decimal(0))
-    tier2 = sum((b["other_amounts"] for b in bens), Decimal(0))
     charity = Decimal(str(values.get("fid_sch_a_line7", 0)))
-    if charity > 0 and tier1 > dni:
-        raise ValueError("the income required to be distributed currently is more than DNI and there is a charitable "
-                         "deduction: the first tier is measured against DNI figured without the charitable deduction "
-                         "(section 662(a)(1)), which is not figured")
-    rows = []
-    for b in bens:
-        first = b["income_required"] if tier1 <= dni or not tier1 else b["income_required"] * dni / tier1
-        rows.append({"name": b["name"], "first": first})
-    left = max(Decimal(0), dni - sum((r["first"] for r in rows), Decimal(0)))
-    for b, r in zip(bens, rows):
-        r["second"] = b["other_amounts"] if tier2 <= left or not tier2 else b["other_amounts"] * left / tier2
-        r["included"] = _cents(r["first"] + r["second"])
-        r["first"], r["second"] = _cents(r["first"]), _cents(r["second"])
-        r["k1"] = _split(r["first"] + r["second"], classes, dni) if dni > 0 else {}
+    groups = [(bens, classes, dni)]
+    if case.get("separate_shares") is not None:
+        if charity > 0:
+            raise ValueError("separate shares with a charitable deduction (Treas. Reg. 1.663(c)-2(b)(4)) are not figured")
+        groups = _shares(case["separate_shares"], bens)
+    rows = {}
+    for members, cls, share_dni in groups:
+        tier1 = sum((b["income_required"] for b in members), Decimal(0))
+        tier2 = sum((b["other_amounts"] for b in members), Decimal(0))
+        if charity > 0 and tier1 > share_dni:
+            raise ValueError("the income required to be distributed currently is more than DNI and there is a "
+                             "charitable deduction: the first tier is measured against DNI figured without the "
+                             "charitable deduction (section 662(a)(1)), which is not figured")
+        for b in members:
+            first = b["income_required"] if tier1 <= share_dni or not tier1 else b["income_required"] * share_dni / tier1
+            rows[b["name"]] = {"name": b["name"], "first": first}
+        left = max(Decimal(0), share_dni - sum((rows[b["name"]]["first"] for b in members), Decimal(0)))
+        for b in members:
+            r = rows[b["name"]]
+            r["second"] = b["other_amounts"] if tier2 <= left or not tier2 else b["other_amounts"] * left / tier2
+            r["included"] = _cents(r["first"] + r["second"])
+            r["first"], r["second"] = _cents(r["first"]), _cents(r["second"])
+            r["k1"] = _split(r["first"] + r["second"], cls, share_dni) if share_dni > 0 else {}
+    rows = [rows[b["name"]] for b in bens]
     for kind in APPORTIONED:
         if case.get(kind) is None:
             continue
@@ -180,6 +201,43 @@ def allocate(case: dict, values: dict) -> list[dict]:
         for r, box11 in zip(rows, _final_year(case["final_year"], bens, values)):
             r["k1"].update(box11)
     return rows
+
+
+def _shares(shares, bens: list[dict]) -> list[tuple]:
+    """Each separate share's beneficiaries, DNI classes and DNI (Treas. Reg. 1.663(c)-2(b)(1))."""
+    if not isinstance(shares, list) or len(shares) < 2:
+        raise ValueError("separate_shares is a list of at least two shares, each {name, beneficiaries, dni_classes}")
+    by_name = {b["name"]: b for b in bens}
+    seen, out = set(), []
+    for i, share in enumerate(shares, 1):
+        if not isinstance(share, dict) or set(share) - {"name", "beneficiaries", "dni_classes"}:
+            raise ValueError(f"separate share {i}: give name, beneficiaries (their names) and dni_classes")
+        names = share.get("beneficiaries") or []
+        unknown = [n for n in names if n not in by_name]
+        if unknown:
+            raise ValueError(f"separate share {share.get('name', i)}: {unknown} are not among the beneficiaries")
+        if set(names) & seen:
+            raise ValueError("a beneficiary of more than one separate share (Treas. Reg. 1.663(c)-4(a)) is not "
+                             "figured")
+        seen |= set(names)
+        cls = _classes({"dni_classes": share.get("dni_classes") or {"box1": 0}})
+        out.append(([by_name[n] for n in names], cls, sum((cls[k] for k in CLASSES), Decimal(0))))
+    missing = [b["name"] for b in bens if b["name"] not in seen]
+    if missing:
+        raise ValueError(f"separate shares: {missing} are in no share")
+    return out
+
+
+def separate_share_idd(case: dict, values: dict) -> Decimal:
+    """The income distribution deduction with separate shares: each share's Schedule B lines 11-15 with its own DNI and
+    tax-exempt interest, added up (section 663(c); Instructions for Form 1041, Separate share rule)."""
+    total = Decimal(0)
+    for members, cls, dni in _shares(case["separate_shares"], beneficiaries(case)):
+        paid = sum((b["income_required"] + b["other_amounts"] for b in members), Decimal(0))
+        tei = cls["box14a"]
+        line12 = tei if dni <= paid else (tei * paid / dni if dni else Decimal(0))
+        total += min(max(Decimal(0), paid - line12), max(Decimal(0), dni - tei))
+    return _cents(total)
 
 
 FINAL = ("box11a", "box11b", "box11c", "box11d", "box11e", "box11f")
