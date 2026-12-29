@@ -915,6 +915,14 @@ Global acceptance rules (apply to every task):
   deduction first (Treas. Reg. 1.167(h)-1(b) and (c), stored). The beneficiary's Form 1040 nets it with its box.
   Tests: the regulation examples' $2,500 each (1.652(c)-4) and W's $5,000 (1.662(c)-4). Still open on the trust
   side: box 9 codes B and C (depletion and amortization) and the final year's box 11.
+  Part 24 done 2026-12-29: ESBTs (rule fed.fid.esbt, 2024-2026): with fid_esbt, the S portion is a separate trust
+  figured on the ESBT Tax Worksheet (Instructions for Form 1041; section 641(c), stored): the S corporation items, the
+  allocated administrative expenses and state and local taxes, interest to acquire the stock and the charitable
+  deduction; no exemption or distribution deduction, no capital loss beyond capital gains; 37% of taxable income on
+  Schedule G line 4, added to line 24. The return's other items are the non-S portion. Refused by name: qualified
+  dividends or a capital gain in the S portion (the section 1(h) maximum tax) and an ESBT with net investment income
+  (Form 8960's ESBT rules); line 14b (the S portion's AMT) is stated. Guard fed.fid.guard.special_entities 1.1.0 no
+  longer covers ESBTs.
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -1909,6 +1917,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (ESBTs, 13.18 part 24):** an ESBT's S portion is taxed at 37% on the ESBT Tax Worksheet.
+  Gate: 1,974 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 193 rules, 1,033 authorities, 603 snapshots.
 - **2026-12-29 (box 9 depreciation, 13.18 part 23):** beneficiaries share depreciation on the income allocable to each.
   Gate: 1,971 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 192 rules, 1,032 authorities, 602 snapshots.
 - **2026-12-29 (beneficiaries' K-1s, 13.18 part 22):** a trust's DNI goes to its beneficiaries by tier and class.

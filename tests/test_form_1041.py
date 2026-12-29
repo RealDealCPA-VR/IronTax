@@ -267,3 +267,27 @@ def test_schedule_i_atnold_and_its_90_percent_limit(kb):
     assert (t["fid_si_line21_total"], t["fid_si_line23"], t["fid_si_line52"], r.values["fid_amt"]) == (500000, 50000, 5018, 0)
     r = calc(kb, 2025, {**AMT_2025, "fid_si_atnol_carryovers": 100000}, ["fid_amt"])
     assert r.values["fid_amt"] == D("5668.50")
+
+
+ESBT_2025 = {"fid_entity": "complex_trust", "fid_interest": 10000, "fid_esbt": True, "esbt_line1": 100000,
+             "esbt_line7": 2000, "esbt_line8": 3000, "fid_nii": 0, "fid_nii_deductions": 0, "fid_agi": 10000}
+
+
+def test_esbt_s_portion(kb):
+    # 2025. Non-S portion: interest 10,000, exemption 100, taxable income 9,900: 315 + 24% x 6,750 = 1,935.
+    # S portion (ESBT Tax Worksheet): 100,000 - 2,000 - 3,000 = 95,000 at 37% = 35,150 on Schedule G line 4.
+    _, v = fid(kb, 2025, ESBT_2025)
+    assert (v["fid_sch_g_line1a"], v["fid_line24"]) == (1935, 37085)
+    # A capital loss in the S portion is not allowed beyond capital gains: line 3 counts as zero.
+    r = calc(kb, 2025, {**ESBT_2025, "esbt_line1": 10000, "esbt_line7": 0, "esbt_line8": 0, "esbt_line3": -5000},
+             ["fid_esbt_tax"])
+    assert r.values["fid_esbt_tax"] == 3700
+
+
+@pytest.mark.parametrize("extra, message", [
+    ({"esbt_line2a": 100, "esbt_line2b": 100}, "maximum tax"),
+    ({"fid_nii": 1000}, "Form 8960"),
+])
+def test_esbt_refusals(kb, extra, message):
+    r = calc(kb, 2025, {**ESBT_2025, **extra}, ["fid_esbt_tax"])
+    assert "fid_esbt_tax" in r.abstained and message in r.abstained["fid_esbt_tax"], r.abstained

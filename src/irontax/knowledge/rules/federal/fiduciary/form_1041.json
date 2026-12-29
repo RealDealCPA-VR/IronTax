@@ -430,7 +430,7 @@
   },
   {
     "id": "fed.fid.tax",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule G: the tax on taxable income (rate schedule and Schedule D Part V), the net investment income tax, payments, and the amount owed or overpaid (Form 1041 lines 24-29)",
@@ -1198,8 +1198,8 @@
       },
       {
         "name": "fid_line24",
-        "expr": "fid_sch_g_line3 + fid_niit + fid_other_taxes",
-        "line": "Schedule G line 9; Form 1041 line 24",
+        "expr": "fid_sch_g_line3 + fid_esbt_tax + fid_niit + fid_other_taxes",
+        "line": "Schedule G line 9; Form 1041 line 24 (with Schedule G line 4, the ESBT tax)",
         "authority": [
           "f1041-2024",
           "f1041-2025",
@@ -1259,7 +1259,7 @@
   },
   {
     "id": "fed.fid.guard.special_entities",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -1267,7 +1267,7 @@
       2024,
       2026
     ],
-    "title": "Grantor trusts, ESBTs, pooled income funds, bankruptcy estates and other special Form 1041 filers",
+    "title": "Grantor trusts, QSSTs, pooled income funds, bankruptcy estates and other special Form 1041 filers",
     "authorities": [
       "f1041-2024",
       "f1041-2025",
@@ -1280,12 +1280,12 @@
       "fid_special_entity": {
         "type": "bool",
         "default": false,
-        "assumption": "Not a grantor trust, ESBT, QSST, pooled income fund, charitable trust, funeral trust, bankruptcy estate, section 645 election or foreign trust",
-        "description": "The filer is a grantor trust, an electing small business trust (ESBT), a qualified subchapter S trust, a pooled income fund, a charitable remainder or split-interest trust, a qualified funeral trust, a bankruptcy estate, a section 645 electing trust filing with an estate, or a foreign or nonresident trust"
+        "assumption": "Not a grantor trust, QSST, pooled income fund, charitable trust, funeral trust, bankruptcy estate, section 645 election or foreign trust",
+        "description": "The filer is a grantor trust (or an ESBT with a grantor portion), a qualified subchapter S trust, a pooled income fund, a charitable remainder or split-interest trust, a qualified funeral trust, a bankruptcy estate, a section 645 electing trust filing with an estate, or a foreign or nonresident trust (an ESBT is fid_esbt)"
       }
     },
     "condition": "fid_special_entity",
-    "provision": "Grantor trusts, ESBTs, QSSTs, pooled income funds, charitable and funeral trusts, bankruptcy estates and foreign trusts",
+    "provision": "Grantor trusts, QSSTs, pooled income funds, charitable and funeral trusts, bankruptcy estates and foreign trusts",
     "message": "These filers' special computations are not implemented.",
     "todo": "13.18",
     "affects": [
@@ -1856,6 +1856,172 @@
       "fid_si_line27",
       "fid_si_line43",
       "fid_si_line49"
+    ]
+  },
+  {
+    "id": "fed.fid.esbt",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Tax on the S portion of an electing small business trust (ESBT Tax Worksheet; Schedule G line 4)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "i1041-2024",
+      "i1041-2025",
+      "i1041-2026",
+      "usc-26-641-2023"
+    ],
+    "forms": [
+      "ESBT Tax Worksheet (Instructions for Form 1041)"
+    ],
+    "notes": "The S portion is a separate trust (section 641(c)): only the S corporation items, gain or loss on its stock, allocated state and local taxes and administrative expenses, interest to acquire the stock and the charitable deduction; no exemption, no income distribution deduction and no capital loss beyond capital gains (line 3 is taken as at least zero). The tax is 37% of taxable income (the highest rate in section 1(e)). The return's other items are the non-S portion, figured as usual. Refused by name: qualified dividends or a capital gain in the S portion (the maximum tax under section 1(h)) and an ESBT with net investment income (the ESBT computation of Form 8960). Line 14b, the S portion's AMT, is stated.",
+    "inputs": {
+      "fid_esbt": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Not an electing small business trust (ESBT)",
+        "description": "The trust is an electing small business trust (ESBT): its S portion's tax is figured on the ESBT Tax Worksheet (Schedule G line 4)"
+      },
+      "esbt_line1": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No S corporation ordinary income (ESBT worksheet line 1)",
+        "description": "ESBT Tax Worksheet line 1: ordinary income (loss) from Schedule K-1 (Form 1120-S)"
+      },
+      "esbt_line2a": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No dividends in the S portion (ESBT worksheet line 2a)",
+        "description": "ESBT Tax Worksheet line 2a: total ordinary dividends from Schedule K-1 (Form 1120-S)"
+      },
+      "esbt_line2b": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified dividends in the S portion (ESBT worksheet line 2b)",
+        "description": "ESBT Tax Worksheet line 2b: qualified dividends from Schedule K-1 (Form 1120-S)"
+      },
+      "esbt_line3": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No capital gain or loss in the S portion (ESBT worksheet line 3)",
+        "description": "ESBT Tax Worksheet line 3: capital gain or (loss) of the S portion (Schedule D (Form 1041)), including gain or loss on dispositions of S corporation stock"
+      },
+      "esbt_line4": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other S corporation income (ESBT worksheet line 4)",
+        "description": "ESBT Tax Worksheet line 4: other income (loss) reported on Schedule K-1 (Form 1120-S)"
+      },
+      "esbt_line6": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other S corporation deductions (ESBT worksheet line 6)",
+        "description": "ESBT Tax Worksheet line 6: other allowable deductions from Schedule K-1 (Form 1120-S)"
+      },
+      "esbt_line7": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No administrative expenses allocated to the S portion (ESBT worksheet line 7)",
+        "description": "ESBT Tax Worksheet line 7: administrative expenses allocated to the S portion"
+      },
+      "esbt_line8": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No state or local income taxes allocated to the S portion (ESBT worksheet line 8)",
+        "description": "ESBT Tax Worksheet line 8: state and local income taxes allocated to the S portion"
+      },
+      "esbt_line9": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No interest on debt to acquire S corporation stock (ESBT worksheet line 9)",
+        "description": "ESBT Tax Worksheet line 9: interest expense on indebtedness to acquire S corporation stock"
+      },
+      "esbt_line10": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No charitable deduction in the S portion (ESBT worksheet line 10)",
+        "description": "ESBT Tax Worksheet line 10: charitable contribution deduction of the S portion"
+      },
+      "esbt_line11": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No QBI deduction in the S portion (ESBT worksheet line 11)",
+        "description": "ESBT Tax Worksheet line 11: qualified business income deduction (S portion), Form 8995 or 8995-A"
+      },
+      "esbt_line14b": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No alternative minimum tax on the S portion (ESBT worksheet line 14b)",
+        "description": "ESBT Tax Worksheet line 14b: alternative minimum tax of the S portion (its own Schedule I with no exemption), stated"
+      },
+      "esbt_line15e": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No credits in the S portion (ESBT worksheet line 15e)",
+        "description": "ESBT Tax Worksheet lines 15a-15e: credits of the S portion (foreign tax, general business, prior-year minimum tax, bond credits)"
+      },
+      "esbt_line16": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No recapture taxes in the S portion (ESBT worksheet line 16)",
+        "description": "ESBT Tax Worksheet line 16: recapture taxes of the S portion (Form 4255 or 8611)"
+      }
+    },
+    "params": {
+      "esbt_rate": {
+        "authority": [
+          "i1041-2024",
+          "i1041-2025",
+          "usc-26-641-2023",
+          "rp-2025-32-4.01-t5"
+        ],
+        "by_year": {
+          "2024": 0.37,
+          "2025": 0.37,
+          "2026": 0.37
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "esbt_line13",
+        "expr": "esbt_line1 + esbt_line2a + max(0, esbt_line3) + esbt_line4 - (esbt_line6 + esbt_line7 + esbt_line8 + esbt_line9 + esbt_line10 + esbt_line11)",
+        "line": "ESBT Tax Worksheet lines 1-13: taxable income of the S portion (no capital loss beyond capital gains, no exemption, no distribution deduction)",
+        "authority": [
+          "i1041-2024",
+          "i1041-2025",
+          "i1041-2026",
+          "usc-26-641-2023"
+        ]
+      },
+      {
+        "name": "esbt_line14a",
+        "expr": "unsupported('ESBT Tax Worksheet line 14a: qualified dividends or a capital gain in the S portion take the maximum tax on qualified dividends and capital gains (section 1(h)), which is not figured') if (esbt_line2b > 0 or esbt_line3 > 0) and esbt_line13 > 0 else round_cents(max(0, esbt_line13) * esbt_rate)",
+        "line": "ESBT Tax Worksheet line 14a: 37% of the S portion's taxable income",
+        "authority": [
+          "i1041-2024",
+          "i1041-2025",
+          "i1041-2026",
+          "usc-26-641-2023"
+        ]
+      },
+      {
+        "name": "fid_esbt_tax",
+        "expr": "0 if not fid_esbt else (unsupported('an ESBT with net investment income figures Form 8960 with the ESBT rules (Instructions for Form 8960), which are not figured') if fid_nii > 0 else max(0, esbt_line14a + esbt_line14b - esbt_line15e) + esbt_line16)",
+        "line": "ESBT Tax Worksheet line 17 and Schedule G line 4: total ESBT tax",
+        "authority": [
+          "i1041-2024",
+          "i1041-2025",
+          "i1041-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "fid_esbt_tax"
     ]
   }
 ]

@@ -7312,5 +7312,17 @@
   "text_sha256": "9f2e69493fb11b7a4274b4f9a5a410b597759d5e163dc53cba2bccdd28335a6d",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Office of the Federal Register (govinfo)"
+ },
+ {
+  "id": "usc-26-641-2023",
+  "title": "26 U.S.C. 641, Imposition of tax (2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/641?link-type=pdf&year=2023",
+  "retrieved": "2026-12-29",
+  "original_sha256": "e5023cf1685a0d6dc453af9b44713f73bafe024fcb30fddeb8f4d035ef8763fe",
+  "original_bytes": 129993,
+  "file": "usc-26-641-2023.txt",
+  "text_sha256": "fd78274d9abec26ad4b2f4dcc60c7b9415a95cb7df9b5a1d954898add7a83cd9",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Office of the Law Revision Counsel (govinfo)"
  }
 ]

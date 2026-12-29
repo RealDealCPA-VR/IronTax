@@ -3149,7 +3149,11 @@
       "Line 10 is to be completed only by a decedent’s estate or complex trust.",
       "2025 Tax Rate Schedule If taxable income is: Over— But not over — Its tax is: $0 3,150 11,450 15,650 $3,150 11,450 15,650 ----- 10% $315.00 + 24% $2,307.00 + 35% $3,777.00 + 37% Of the amount over — $0 3,150 11,450 15,650",
       "Qualified disability trusts. A qualified disability trust is allowed a $5,100 exemption.",
-      "the estate or trust may have an NOL. Don’t include the deductions claimed on lines 13, 18, and 21 when figuring the amount of the NOL."
+      "the estate or trust may have an NOL. Don’t include the deductions claimed on lines 13, 18, and 21 when figuring the amount of the NOL.",
+      "The tax is 37% of the S portion",
+      "taxable income except in figuring the maximum tax on qualified dividends and capital gains.",
+      "Don’t claim a deduction for capital losses in excess of capital gains;",
+      "Line 4—Tax on the ESBT Portion of the Trust"
     ],
     "verification": "verified"
   },

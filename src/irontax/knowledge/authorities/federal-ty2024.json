@@ -3341,7 +3341,11 @@
       "Line 10 is to be completed only by a decedent's estate or complex trust.",
       "2024 Tax Rate Schedule If taxable income is: Over— But not over — Its tax is: $0 3,100 11,150 15,200 $3,100 11,150 15,200 ----- 10% $310.00 + 24% $2,242.00 + 35% $3,659.50 + 37% Of the amount over — $0 3,100 11,150 15,200",
       "Qualified disability trusts. A qualified disability trust is allowed a $5,000 exemption.",
-      "the estate or trust may have an NOL. Don't include the deductions claimed on lines 13, 18, and 21 when figuring the amount of the NOL."
+      "the estate or trust may have an NOL. Don't include the deductions claimed on lines 13, 18, and 21 when figuring the amount of the NOL.",
+      "The tax is 37% of the S portion",
+      "taxable income except in figuring the maximum tax on qualified dividends and capital gains.",
+      "Don't claim a deduction for capital losses in excess of capital gains;",
+      "Line 4—Tax on the ESBT Portion of the Trust"
     ],
     "verification": "verified"
   },
@@ -8238,6 +8242,22 @@
       "If property is held in trust, the allowable deduction is to be apportioned between the income beneficiaries and the trustee on the basis of the trust income allocable to each, unless the governing instrument (or local law) requires or permits the trustee to maintain a reserve for depreciation in any amount.",
       "In the latter case, the deduction is first allocated to the trustee to the extent that income is set aside for a depreciation reserve",
       "In the case of an estate the allowable deduction shall be apportioned between the estate and the heirs legatees, and devisees on the basis of income of the estate which is allocable to each."
+    ]
+  },
+  {
+    "id": "usc-26-641-2023",
+    "citation": "26 U.S.C. 641(c)",
+    "title": "Special rules for taxation of electing small business trusts",
+    "type": "statute",
+    "url": "https://www.govinfo.gov/link/uscode/26/641?link-type=pdf&year=2023",
+    "source_id": "usc-26-641-2023",
+    "locator": "Section 641(c)(2)",
+    "verification": "verified",
+    "notes": "United States Code, 2023 edition (govinfo).",
+    "excerpts": [
+      "(A) Except as provided in section 1(h), the amount of the tax imposed by section 1(e) shall be determined by using the highest rate of tax set forth in section 1(e).",
+      "(B) The exemption amount under section 55(d) shall be zero.",
+      "(D) No amount shall be allowed under paragraph (1) or (2) of section 1211(b)."
     ]
   }
 ]
