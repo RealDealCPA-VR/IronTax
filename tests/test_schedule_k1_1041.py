@@ -32,7 +32,7 @@ def test_boxes_are_added_to_their_lines():
 @pytest.mark.parametrize("k1, message", [
     ({"box5": 100}, "box 5 \\(other portfolio and nonbusiness income"),
     ({"box6": 100}, "box 6 \\(ordinary business income\\)"),
-    ({"box11a": 100}, "box 11 \\(final year deductions"),
+    ({"box11a": 100}, "box 11 other than codes C and D"),
     ({"box13a": 100}, "box 13 \\(credits other than code B"),
     ({"box14a": 100}, "box 14 \\(other information\\)"),
     ({"box2": 100}, "unknown key 'box2'"),
@@ -74,3 +74,24 @@ def test_unrecaptured_1250_gain_goes_to_worksheet_line_11(kb):
     wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000},
                   "estate_trust_k1s": [{"estate_or_trust": "T", "box4a": 5000, "box4c": 5000}]}, kb)
     assert values(wp)["total_tax"] == 14555
+
+
+def test_capital_loss_carryovers_on_termination():
+    f = schedule_k1_1041.prepare([{"estate_or_trust": "T", "box3": 1000, "box4a": 500, "box11c": 3000,
+                                   "box11d": 2000}], 2025)["facts"]
+    assert (f["schedule_d_line5"], f["schedule_d_line12"], f["beneficiary_lt_loss_carryover"]) == (-2000, -1500, 2000)
+    with pytest.raises(ValueError, match="box11d can't be negative"):
+        schedule_k1_1041.prepare([{"estate_or_trust": "T", "box11d": -5}], 2025)
+    with pytest.raises(ValueError, match="box 11 other than codes C and D"):
+        schedule_k1_1041.prepare([{"estate_or_trust": "T", "box11e": 5}], 2025)
+
+
+def test_long_term_carryover_reduces_the_28_percent_gain(kb):
+    # Single, 2025: wages 300,000; K-1 box 4a 10,000 (4,000 of it 28% rate gain, box 4b) and box 11 code D 4,000.
+    # Schedule D line 15 = 6,000. 28% Rate Gain Worksheet: 4,000 - 4,000 (line 5, the code D carryover) = 0, so the
+    # 6,000 is taxed at 15%. Taxable income 306,000 - 15,750 = 290,250; ordinary 284,250: 1,192.50 + 4,386 + 12,072.50
+    # + 22,548 + 17,032 + 35% of 33,725 (11,803.75) = 69,034.75; plus 15% of 6,000 = 900: 69,934.75. (Leaving code D
+    # out of line 5 would tax 4,000 at 28%: 70,454.75.)
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 300000},
+                  "estate_trust_k1s": [{"estate_or_trust": "T", "box4a": 10000, "box4b": 4000, "box11d": 4000}]}, kb)
+    assert values(wp)["regular_tax"] == Decimal("69934.75")

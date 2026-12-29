@@ -13,11 +13,14 @@ the Instructions for Schedule K-1 (Form 1041) (2024-2026), the amounts are added
              line 11 is for estates and trusts, line 5 for partnerships and S corporations)
     box10    estate tax deduction on income in respect of a decedent: Schedule A line 16 (2026: line 17e), with the
              other itemized deductions
+    box11c   short-term capital loss carryover on termination (a positive amount): Schedule D line 5, as a loss
+    box11d   long-term capital loss carryover on termination (a positive amount): Schedule D line 12, as a loss, and
+             line 5 of the 28% Rate Gain Worksheet and line 16 of the Unrecaptured Section 1250 Gain Worksheet
     box13b   backup withholding: Form 1040 line 25c, with the federal income tax withheld
 
 The amounts are positive. Every other box is refused by name: 5 (other portfolio and nonbusiness income, including
 income in respect of a decedent), 6-8 (business and rental income, which the passive activity rules may limit), 9,
-11 (deductions and carryovers on termination), 12 (AMT items), 13 other than code B, and 14.
+11 other than codes C and D (deductions and NOL carryovers on termination), 12 (AMT items), 13 other than code B, and 14.
 """
 
 from __future__ import annotations
@@ -28,15 +31,18 @@ TODO = "TODO 13.18"
 # Box -> the fact its amount is added to.
 BOXES = {"box1": "taxable_interest", "box2a": "ordinary_dividends", "box2b": "qualified_dividends",
          "box3": "schedule_d_line5", "box4a": "schedule_d_line12", "box4b": "collectibles_gain_reported",
-         "box4c": "unrecaptured_1250_reported", "box10": "other_itemized_deductions", "box13b": "federal_withholding"}
+         "box4c": "unrecaptured_1250_reported", "box10": "other_itemized_deductions", "box13b": "federal_withholding",
+         "box11c": "schedule_d_line5", "box11d": "schedule_d_line12"}
+# Boxes whose amount is a loss on its line.
+LOSSES = ("box11c", "box11d")
 REFUSED = {
     "box5": "box 5 (other portfolio and nonbusiness income, including income in respect of a decedent)",
     "box6": "box 6 (ordinary business income)", "box7": "box 7 (net rental real estate income)",
     "box8": "box 8 (other rental income)", "box9": "box 9 (directly apportioned deductions)",
-    "box11": "box 11 (final year deductions and carryovers)", "box12": "box 12 (alternative minimum tax items)",
+    "box11": "box 11 other than codes C and D (final year deductions and NOL carryovers)", "box12": "box 12 (alternative minimum tax items)",
     "box13": "box 13 (credits other than code B, backup withholding)", "box14": "box 14 (other information)",
 }
-FACTS = tuple(dict.fromkeys(BOXES.values()))
+FACTS = tuple(dict.fromkeys(BOXES.values())) + ("beneficiary_lt_loss_carryover",)
 
 
 def _d(value, what: str) -> Decimal:
@@ -82,6 +88,7 @@ def prepare(k1s: list, year: int) -> dict:
             raise ValueError(f"{what}: the 28% rate gain (box 4b) and unrecaptured section 1250 gain (box 4c) are "
                              "part of the net long-term capital gain (box 4a)")
         for box, fact in BOXES.items():
-            facts[fact] += a[box]
+            facts[fact] += -a[box] if box in LOSSES else a[box]
+        facts["beneficiary_lt_loss_carryover"] += a["box11d"]
         rows.append({"estate_or_trust": name, **{box: value for box, value in a.items() if value}})
     return {"facts": facts, "rows": rows}

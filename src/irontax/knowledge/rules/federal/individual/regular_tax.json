@@ -2933,7 +2933,7 @@
   },
   {
     "id": "fed.ind.rate_28_gain_worksheet",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "28% Rate Gain Worksheet (Schedule D line 18)",
@@ -2946,13 +2946,22 @@
       "i1040sd-2024-sdtw",
       "i1040sd-2025-sdtw",
       "i1040sd-2026-sdtw",
-      "irc-1-h-rate-groups"
+      "irc-1-h-rate-groups",
+      "i1041sk1-2024",
+      "i1041sk1-2025",
+      "i1041sk1-2026"
     ],
     "forms": [
       "Schedule D (Form 1040), line 18"
     ],
-    "notes": "Used only with Schedule D computed from its lines. Line 5 uses Schedule D line 14, which includes any Schedule K-1 (Form 1041) box 11 code D carryover entered there.",
+    "notes": "Used only with Schedule D computed from its lines. Line 5 is Schedule D line 14 plus the Schedule K-1 (Form 1041) box 11 code D carryover.",
     "inputs": {
+      "beneficiary_lt_loss_carryover": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No long-term capital loss carryover from a terminated estate or trust",
+        "description": "28% Rate Gain Worksheet line 5 and Unrecaptured Section 1250 Gain Worksheet line 16, as a positive amount: the long-term capital loss carryover from Schedule K-1 (Form 1041) box 11 code D (figured from the case's estate_trust_k1s, which also put it on Schedule D line 12)"
+      },
       "collectibles_gain_8949": {
         "type": "money",
         "default": 0,
@@ -2986,7 +2995,7 @@
       },
       {
         "name": "schedule_d_line18",
-        "expr": "max(0, rate28_lines_1_to_4 - schedule_d_line14 + (schedule_d_line7 if schedule_d_line7 < 0 else 0))",
+        "expr": "max(0, rate28_lines_1_to_4 - schedule_d_line14 - beneficiary_lt_loss_carryover + (schedule_d_line7 if schedule_d_line7 < 0 else 0))",
         "line": "28% Rate Gain Worksheet, lines 5-7 (Schedule D, line 18)"
       }
     ],
@@ -2997,7 +3006,7 @@
   },
   {
     "id": "fed.ind.unrecaptured_1250_worksheet",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Unrecaptured Section 1250 Gain Worksheet (Schedule D line 19)",
@@ -3010,13 +3019,22 @@
       "i1040sd-2024-sdtw",
       "i1040sd-2025-sdtw",
       "i1040sd-2026-sdtw",
-      "irc-1-h-rate-groups"
+      "irc-1-h-rate-groups",
+      "i1041sk1-2024",
+      "i1041sk1-2025",
+      "i1041sk1-2026"
     ],
     "forms": [
       "Schedule D (Form 1040), line 19"
     ],
     "notes": "Lines 1-9 come from Form 4797 and Form 6252, which IronTax does not prepare (13.2): their result (line 9) is an input. Used only with Schedule D computed from its lines.",
     "inputs": {
+      "beneficiary_lt_loss_carryover": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No long-term capital loss carryover from a terminated estate or trust",
+        "description": "28% Rate Gain Worksheet line 5 and Unrecaptured Section 1250 Gain Worksheet line 16, as a positive amount: the long-term capital loss carryover from Schedule K-1 (Form 1041) box 11 code D (figured from the case's estate_trust_k1s, which also put it on Schedule D line 12)"
+      },
       "unrecaptured_1250_form_4797": {
         "type": "money",
         "default": 0,
@@ -3050,7 +3068,7 @@
       },
       {
         "name": "u1250_line17",
-        "expr": "max(0, -(rate28_lines_1_to_4 + (schedule_d_line7 if schedule_d_line7 < 0 else 0) - schedule_d_line14))",
+        "expr": "max(0, -(rate28_lines_1_to_4 + (schedule_d_line7 if schedule_d_line7 < 0 else 0) - schedule_d_line14 - beneficiary_lt_loss_carryover))",
         "line": "Unrecaptured Section 1250 Gain Worksheet, lines 14-17"
       },
       {
