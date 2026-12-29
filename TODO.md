@@ -794,6 +794,10 @@ Global acceptance rules (apply to every task):
   tax-exempt organization") and AY (Form 8990 Schedule A for foreign partners) as information for other partners;
   codes AE and AF (go on Form 8990 "if you're required to file Form 8990") and AG (gross receipts for its section
   448(c) test) as information when form_8990_required is false, refused by name when it is true. 2024-2026.
+  Part 47 done 2026-12-29: S corporation box 17 codes AA, AB and AC (the same Form 8990 information as partnership
+  codes AE-AG, with the same question) and AN (farming and fishing income: "as an item of information, on Schedule E
+  (Form 1040), Part V, line 42. Don't report this income elsewhere", so the return states the Form 2210-F test, as
+  for partnership box 14 code B). 2024-2026.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2077,6 +2081,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (S corporation box 17 codes AA-AC and AN, 13.16 part 47):** information codes.
+  Gate: 2,060 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,049 authorities, 617 snapshots.
 - **2026-12-29 (partnership box 20 codes V, AE-AG and AY, 13.16 part 46):** information codes.
   Gate: 2,059 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,049 authorities, 617 snapshots.
 - **2026-12-29 (K-1 code L, 13.16 part 45):** the empowerment zone employment credit on Form 8844 line 3.

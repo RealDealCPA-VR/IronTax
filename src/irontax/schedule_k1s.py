@@ -109,13 +109,13 @@ TODO = "TODO 13.16"
 MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8a", "box8b", "box8c", "box9", "box10b_business_loss", "box10b_income_producing_loss",
          "box10b_gain", "box10c", "box10e", "box10f", "box10k_gains", "box10s_short_term", "box10s_long_term", "box10k_losses", "box11", "box12a", "box12b", "box12c", "box12d", "box12e", "box12f", "box12g", "box12h", "box12i", "box15a", "box15b", "box15c", "box17a", "box17b",
          "box16a", "box16b", "box16c", "box16d", "box16e", "box16f", "beginning_stock_basis", "contributions",
-         "wages_from_corporation")
+         "wages_from_corporation", "box17aa", "box17ab", "box17ac", "box17an")
 BOOLS = ("material_participation", "trading_business", "active_participation", "all_at_risk", "officer_services",
          "qualified_farmer", "property_basis_equals_amount", "foreign_taxes_from_k3_given",
          "stock_held_over_one_year", "note_held_over_one_year", "section_1367_1g_election",
          "gambling_trade_or_business", "involuntary_conversion_passive",
          "involuntary_conversion_gain_from_income_producing_property", "box17b_capital_or_section_1231",
-         "credits_from_passive_activity", "research_credit_eligible_small_business")
+         "credits_from_passive_activity", "research_credit_eligible_small_business", "form_8990_required")
 OTHER = ("corporation", "loan", "prior_suspended", "prior_passive", "qbi", "at_risk", "prior_at_risk")
 AT_RISK = ("adjusted_basis_begin", "increases", "decreases", "part_iii")
 LOAN_KEYS = ("balance_begin", "debt_basis_begin", "advances", "repayment", "formal_note", "held_over_one_year")
@@ -386,6 +386,14 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
             return None
         placed = place(t, k1, what, a, w["allowed"], w["wanted"], at_risk_rule)
         placed["credits"] = {"box13" + b[5:]: v for b, v in credits(t["facts"], k1, a, what).items()}
+        # Box 17 codes AA-AC: Form 8990 "if you are required to file Form 8990" (and its section 448(c) test).
+        if (a7["box17aa"] or a7["box17ab"] or a7["box17ac"]) and _flag(k1, "form_8990_required", what):
+            raise ValueError(f"{what}: box 17 codes AA, AB and AC are for Form 8990 (the business interest expense "
+                             f"limit), which is not figured ({TODO})")
+        # Box 17 code AN: farming and fishing income, information on Schedule E line 42 (the Form 2210-F test).
+        if a7["box17an"] < 0:
+            raise ValueError(f"{what}: box17an (farming and fishing income) can't be negative")
+        t["gross_farming"] += a7["box17an"]
         t["facts"]["f8960_line5b"] -= code_s_nii   # code S gains of a nonpassive, non-trading business
         # Box 10 codes E and F: the section 951A(a) and subpart F inclusions, Schedule 1 lines 8o and 8n.
         t["facts"]["section_951a_inclusion"] += a7["box10e"]

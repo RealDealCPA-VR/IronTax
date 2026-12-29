@@ -421,3 +421,21 @@ def test_box_13_credits_go_to_form_3800_part_iii():
         schedule_k1s.prepare([k1(box1=20000, box13j=1, credits_from_passive_activity=True)], 2025)
     with pytest.raises(ValueError, match="box13h"):
         schedule_k1s.prepare([k1(box1=20000, box13h=1)], 2025)
+
+
+# TODO 13.16 part 47: box 17 codes AA-AC (Form 8990 information) and AN (farming and fishing income, Schedule E line 42).
+def test_box_17_information_codes(kb):
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+            "s_corporation_k1s": [k1(box1=20000)]}
+    base = values(resolve(case, kb))
+    case["s_corporation_k1s"] = [k1(box1=20000, box17aa=3000, box17ab=100, box17ac=6000000, form_8990_required=False)]
+    v = values(resolve(case, kb))
+    assert (v["agi"], v["total_tax"]) == (base["agi"], base["total_tax"])
+    with pytest.raises(ValueError, match="Form 8990"):
+        schedule_k1s.prepare([k1(box1=20000, box17ac=1, form_8990_required=True)], 2025)
+    # Code AN: information only, but the return must then state the Form 2210-F test.
+    case["s_corporation_k1s"] = [k1(box1=20000, box17an=50000)]
+    with pytest.raises(ValueError, match="farmer_or_fisherman_2210f"):
+        resolve(case, kb)
+    case["facts"]["farmer_or_fisherman_2210f"] = False
+    assert values(resolve(case, kb))["agi"] == base["agi"]

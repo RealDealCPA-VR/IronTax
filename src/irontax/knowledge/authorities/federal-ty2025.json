@@ -2922,7 +2922,11 @@
       "If you and the S corporation are eligible small businesses, report the credit on line 4i.",
       "All others, report the credit on line 1c.",
       "Include this amount in the total you enter on Form 1040 or 1040-SR, line 25c",
-      "Code L. Empowerment zone employment credit. Report this amount on line 3 of Form 8844, Empowerment Zone Employment Credit, or Form 3800, Part III, line 3"
+      "Code L. Empowerment zone employment credit. Report this amount on line 3 of Form 8844, Empowerment Zone Employment Credit, or Form 3800, Part III, line 3",
+      "Report this amount of excess taxable income in column (c) of Form 8990, Schedule B, line 45, if you are required to file Form 8990.",
+      "Report this amount of excess business interest income in column (d) of Form 8990, Schedule B, line 45, if you are required to file Form 8990.",
+      "Code AC. Gross receipts for section 448(c). Use the gross receipts amount to figure the business interest expense you can deduct, if applicable.",
+      "Code AN. Farming and fishing income. If you are an individual shareholder, report this income, as an item of information, on Schedule E (Form 1040), Part V, line 42. Don’t report this income elsewhere on Form 1040 or 1040-SR."
     ],
     "verification": "verified"
   },
