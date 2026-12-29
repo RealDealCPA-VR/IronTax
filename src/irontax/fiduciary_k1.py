@@ -28,9 +28,14 @@ The case says whether the governing instrument or local law allocates different 
 is refused by name. Authorities: reg-1.652b-2, reg-1.662a-2, reg-1.662a-3, reg-1.662b-1, and the examples in
 reg-1.652c-4 and reg-1.662c-4, which are the tests.
 
+Box 9 code A: the case's "depreciation" {amount, box, accounting_income, reserve} is apportioned between the income
+beneficiaries and the trustee on the trust income allocable to each (each beneficiary's accounting_income), after the
+income set aside for a depreciation reserve, which takes the deduction first (Treas. Reg. 1.167(h)-1(b); estates,
+(c)). The trustee's share is part of the return's own stated amounts.
+
 Refused by name: a first tier larger than DNI when there is a charitable deduction (the first tier is measured against
-DNI figured without it), the separate share rule (guarded on the return), directly apportioned deductions (box 9),
-amounts in the final year (box 11) and a negative class.
+DNI figured without it), the separate share rule (guarded on the return), depletion and amortization (box 9 codes B
+and C), amounts in the final year (box 11) and a negative class.
 """
 from __future__ import annotations
 
@@ -62,7 +67,7 @@ def beneficiaries(case: dict) -> list[dict]:
         if name in names:
             raise ValueError(f"two beneficiaries are named {name!r}")
         names.add(name)
-        extra = set(b) - {"name", "income_required", "other_amounts", "case", "owner_type", "k1"}
+        extra = set(b) - {"name", "income_required", "other_amounts", "case", "owner_type", "k1", "accounting_income"}
         if extra:
             raise ValueError(f"beneficiary {name}: unknown keys {sorted(extra)}")
         req, other = _d(b.get("income_required", 0), "income_required"), _d(b.get("other_amounts", 0), "other_amounts")
@@ -79,8 +84,8 @@ def _classes(case: dict) -> dict[str, Decimal]:
                          "allocated among the classes of income")
     unknown = set(raw) - set(CLASSES) - {"box2b"}
     if unknown:
-        raise ValueError(f"dni_classes: unknown boxes {sorted(unknown)} (box 9 directly apportioned deductions and box "
-                         f"11 final-year items are not figured)")
+        raise ValueError(f"dni_classes: unknown boxes {sorted(unknown)} (box 9 depreciation is given as the case's "
+                         f"depreciation; box 11 final-year items are not figured)")
     out = {k: _d(raw.get(k, 0), k) for k in CLASSES + ("box2b",)}
     negative = [k for k in CLASSES if k != "box14a" and out[k] < 0]
     if negative:
@@ -141,4 +146,36 @@ def allocate(case: dict, values: dict) -> list[dict]:
         r["included"] = _cents(r["first"] + r["second"])
         r["first"], r["second"] = _cents(r["first"]), _cents(r["second"])
         r["k1"] = _split(r["first"] + r["second"], classes, dni) if dni > 0 else {}
+    if case.get("depreciation") is not None:
+        for b, r, share in zip(bens, rows, _depreciation(case["depreciation"], bens)):
+            if share:
+                r["k1"]["box9"] = {case["depreciation"]["box"]: share}
     return rows
+
+
+def _depreciation(dep: dict, bens: list[dict]) -> list[Decimal]:
+    """Box 9 code A: each beneficiary's share of the depreciation, apportioned on the trust (or estate) income allocable
+    to it after any income set aside for a depreciation reserve, which takes the deduction first (Treas. Reg.
+    1.167(h)-1(b) and (c))."""
+    if not isinstance(dep, dict) or set(dep) - {"amount", "box", "accounting_income", "reserve"}:
+        raise ValueError("depreciation is {amount, box (box5-box8, the activity it belongs to), accounting_income (the "
+                         "trust's income for the year), reserve (income set aside for a depreciation reserve)}")
+    missing = [k for k in ("amount", "box", "accounting_income", "reserve") if k not in dep]
+    if missing:
+        raise ValueError(f"depreciation: give {missing} (reserve is 0 when the governing instrument and local law "
+                         "provide for no depreciation reserve)")
+    if dep["box"] not in ("box5", "box6", "box7", "box8"):
+        raise ValueError("depreciation box must be box5, box6, box7 or box8, the box of the activity it belongs to")
+    amount, fai, reserve = (_d(dep[k], k) for k in ("amount", "accounting_income", "reserve"))
+    if amount < 0 or reserve < 0 or fai <= reserve:
+        raise ValueError("depreciation: amount and reserve cannot be negative, and accounting_income must be more than "
+                         "the reserve")
+    if any("accounting_income" not in b for b in bens):
+        raise ValueError("with depreciation, every beneficiary gives accounting_income: the trust income allocable to "
+                         "it, on which the deduction is apportioned (Treas. Reg. 1.167(h)-1(b))")
+    allocable = [_d(b["accounting_income"], "accounting_income") for b in bens]
+    if any(x < 0 for x in allocable) or sum(allocable, Decimal(0)) > fai - reserve:
+        raise ValueError("the beneficiaries' accounting_income cannot be negative or add up to more than the "
+                         "accounting income less the reserve")
+    rest = max(Decimal(0), amount - reserve)
+    return [_cents(rest * x / (fai - reserve)) for x in allocable]

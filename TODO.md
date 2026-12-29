@@ -909,6 +909,12 @@ Global acceptance rules (apply to every task):
   than DNI with a charitable deduction, box 9 (directly apportioned deductions) and box 11 (final year). Still open
   from the heading: grantor trusts, ESBTs and other special filers, the separate share rule, Schedule J and
   tax-exempt income other than interest; box 9 and the final year's box 11 on the trust side.
+  Part 23 done 2026-12-29: box 9 code A on the trust side: the case's depreciation {amount, box, accounting_income,
+  reserve} is apportioned between the income beneficiaries and the trustee on the trust (or estate) income allocable
+  to each (each beneficiary's accounting_income), after income set aside for a depreciation reserve, which takes the
+  deduction first (Treas. Reg. 1.167(h)-1(b) and (c), stored). The beneficiary's Form 1040 nets it with its box.
+  Tests: the regulation examples' $2,500 each (1.652(c)-4) and W's $5,000 (1.662(c)-4). Still open on the trust
+  side: box 9 codes B and C (depletion and amortization) and the final year's box 11.
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -1903,6 +1909,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (box 9 depreciation, 13.18 part 23):** beneficiaries share depreciation on the income allocable to each.
+  Gate: 1,971 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 192 rules, 1,032 authorities, 602 snapshots.
 - **2026-12-29 (beneficiaries' K-1s, 13.18 part 22):** a trust's DNI goes to its beneficiaries by tier and class.
   Gate: 1,968 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 192 rules, 1,031 authorities, 601 snapshots.
 - **2026-12-29 (Schedule I line 53, 13.18 part 21):** a foreign tax credit no longer blocks a trust with no AMT.

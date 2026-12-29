@@ -8205,7 +8205,8 @@
     "verification": "verified",
     "notes": "Quoted from the Code of Federal Regulations, 2024 edition (govinfo); used by irontax.fiduciary_k1 (beneficiaries' Schedules K-1 in irontax simulate).",
     "excerpts": [
-      "each is deemed to have received one-half of each item of income; that is, rents of $8,537.50, dividends of $25,000, and tax-exempt interest of $12,012.50."
+      "each is deemed to have received one-half of each item of income; that is, rents of $8,537.50, dividends of $25,000, and tax-exempt interest of $12,012.50.",
+      "each beneficiary is allowed a deduction of $2,500 for depreciation of rental property attributable to the portion (one-half) of the income of the trust distributed to him."
     ]
   },
   {
@@ -8219,7 +8220,24 @@
     "verification": "verified",
     "notes": "Quoted from the Code of Federal Regulations, 2024 edition (govinfo); used by irontax.fiduciary_k1 (beneficiaries' Schedules K-1 in irontax simulate).",
     "excerpts": [
-      "D is deemed to have received $26,850 ($82,750 less $55,900) for income tax purposes."
+      "D is deemed to have received $26,850 ($82,750 less $55,900) for income tax purposes.",
+      "one-half of the total depreciation deduction, or $5,000."
+    ]
+  },
+  {
+    "id": "reg-1.167h-1",
+    "citation": "26 CFR 1.167(h)-1(b), (c)",
+    "title": "Depreciation of property held in trust or by an estate: apportioned on the income allocable to each",
+    "type": "regulation_final",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol3/pdf/CFR-2024-title26-vol3-sec1-167h-1.pdf",
+    "source_id": "cfr-26-1.167h-1-2024",
+    "locator": "Section 1.167(h)-1(b) and (c)",
+    "verification": "verified",
+    "notes": "Quoted from the Code of Federal Regulations, 2024 edition (govinfo); used by irontax.fiduciary_k1 for Schedule K-1 (Form 1041) box 9 code A.",
+    "excerpts": [
+      "If property is held in trust, the allowable deduction is to be apportioned between the income beneficiaries and the trustee on the basis of the trust income allocable to each, unless the governing instrument (or local law) requires or permits the trustee to maintain a reserve for depreciation in any amount.",
+      "In the latter case, the deduction is first allocated to the trustee to the extent that income is set aside for a depreciation reserve",
+      "In the case of an estate the allowable deduction shall be apportioned between the estate and the heirs legatees, and devisees on the basis of income of the estate which is allocable to each."
     ]
   }
 ]

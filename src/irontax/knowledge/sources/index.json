@@ -7300,5 +7300,17 @@
   "text_sha256": "260bb6e66e3c06481357c0c05f424cea3ae6c9386d60fbb6e7261f4d23239cbf",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Office of the Federal Register (govinfo)"
+ },
+ {
+  "id": "cfr-26-1.167h-1-2024",
+  "title": "26 CFR 1.167(h)-1, Life tenants and beneficiaries of trusts and estates (April 1, 2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol3/pdf/CFR-2024-title26-vol3-sec1-167h-1.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "7d5c56db7d68b900b0ce9c4eb80ae0ba238c602dbf2d419fdb8c89c463f297b2",
+  "original_bytes": 196617,
+  "file": "cfr-26-1.167h-1-2024.txt",
+  "text_sha256": "9f2e69493fb11b7a4274b4f9a5a410b597759d5e163dc53cba2bccdd28335a6d",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Office of the Federal Register (govinfo)"
  }
 ]

@@ -341,7 +341,8 @@ def _simulate_1041(case: dict, kb: KnowledgeBase) -> dict:
                          "fid_income_required or fid_other_distributions")
     facts["fid_income_required"] = sum((b["income_required"] for b in bens), Decimal(0))
     facts["fid_other_distributions"] = sum((b["other_amounts"] for b in bens), Decimal(0))
-    entity_case = {k: v for k, v in case.items() if k not in ("beneficiaries", "dni_classes")}
+    entity_case = {k: v for k, v in case.items() if k not in ("beneficiaries", "dni_classes", "depreciation",
+                                                              "governing_instrument_allocates_classes")}
     entity_case["facts"] = facts
     entity = resolve(entity_case, kb)
     wanted = ["fid_sch_b_line7", "fid_sch_a_line7"]

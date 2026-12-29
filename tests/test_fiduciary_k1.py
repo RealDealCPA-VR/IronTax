@@ -110,3 +110,29 @@ def test_example_case_runs(kb):
                       .read_text(encoding="utf-8"))
     r = simulate(case, kb)
     assert [o["name"] for o in r["owners"]] == ["W", "D"] and r["owners"][0]["work_product"] is not None
+
+
+def test_depreciation_apportioned_on_trust_income(kb):
+    # Treas. Reg. 1.652(c)-4: depreciation of 5,000, accounting income 92,400, half to each of A and B: "each
+    # beneficiary is allowed a deduction of $2,500". Treas. Reg. 1.662(c)-4: depreciation of 10,000, accounting income
+    # 111,800, W's 55,900 is half: "one-half of the total depreciation deduction, or $5,000".
+    case = {**SIMPLE, "depreciation": {"amount": 5000, "box": "box7", "accounting_income": 92400, "reserve": 0},
+            "beneficiaries": [{**b, "accounting_income": 46200} for b in SIMPLE["beneficiaries"]]}
+    assert [o["k1"]["box9"] for o in simulate(case, kb)["owners"]] == [{"box7": 2500}, {"box7": 2500}]
+    case = {**COMPLEX, "depreciation": {"amount": 10000, "box": "box7", "accounting_income": 111800, "reserve": 0},
+            "beneficiaries": [{**COMPLEX["beneficiaries"][0], "accounting_income": 55900},
+                              {**COMPLEX["beneficiaries"][1], "accounting_income": 27950}]}
+    assert simulate(case, kb)["owners"][0]["k1"]["box9"] == {"box7": 5000}
+
+
+@pytest.mark.parametrize("dep, message", [
+    ({"amount": 5000, "box": "box7", "accounting_income": 92400}, "reserve"),
+    ({"amount": 5000, "box": "box2a", "accounting_income": 92400, "reserve": 0}, "box of the activity"),
+])
+def test_depreciation_refusals(kb, dep, message):
+    with pytest.raises(ValueError, match=message):
+        simulate({**SIMPLE, "depreciation": dep,
+                  "beneficiaries": [{**b, "accounting_income": 46200} for b in SIMPLE["beneficiaries"]]}, kb)
+    with pytest.raises(ValueError, match="every beneficiary gives accounting_income"):
+        simulate({**SIMPLE, "depreciation": {"amount": 5000, "box": "box7", "accounting_income": 92400, "reserve": 0}},
+                 kb)
