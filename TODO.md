@@ -816,6 +816,10 @@ Global acceptance rules (apply to every task):
   Part 52 done 2026-12-29: partnership box 20 code AJ and S corporation box 17 code AJ, the statement of aggregate
   business income and deductions for the excess business loss limitation ("See section 461(l)"), as information: the
   Form 461 screen already counts every business loss the K-1s pass through and refuses by name above the threshold.
+  Part 53 done 2026-12-29: partnership box 20 code S and S corporation box 17 code Q, capital construction fund
+  nonqualified withdrawals ("taxed separately from your other gross income", with the tax and interest on Schedule 2
+  line 17z; 2026 draft: line 13z): the tax and interest figured per Pub. 595 are stated on the K-1 as
+  ccf_tax_and_interest and added to other_taxes; a withdrawal without it is refused by name. 2024-2026.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2099,6 +2103,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (K-1 CCF withdrawals, 13.16 part 53):** Schedule 2 line 17z from the stated tax and interest.
+  Gate: 2,064 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,049 authorities, 617 snapshots.
 - **2026-12-29 (K-1 code AJ, 13.16 part 52):** the excess business loss statement as information.
   Gate: 2,062 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,049 authorities, 617 snapshots.
 - **2026-12-29 (partnership box 20 code AI, 13.16 part 51):** section 409A tax to Schedule 2 line 17h.

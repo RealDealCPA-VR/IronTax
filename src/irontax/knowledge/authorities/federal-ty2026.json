@@ -2648,7 +2648,9 @@
       "The partnership will provide your share of interest and additional tax on compensation deferred under a section 409A nonqualified deferred compensation plan that doesn’t meet the requirements of section 409A.",
       "Report this interest and tax on Schedule 2 (Form 1040), Part II, line 13h. This income is included in the amount in either box 4a or 4b of Schedule K-1.",
       "Code AJ. Excess business loss limitation. If the partnership has deductions attributable to a business activity, it’ll provide a statement",
-      "See section 461(l) and Form 461 and its instructions for details."
+      "See section 461(l) and Form 461 and its instructions for details.",
+      "These withdrawals are taxed separately from your other gross income at the highest marginal ordinary income or capital gains tax rate. Attach a statement to your federal income tax return to show your computation of both the tax and interest for a nonqualified withdrawal.",
+      "Include the tax and interest on Schedule 2 (Form 1040), Part II, line 13z."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
@@ -2915,7 +2917,9 @@
       "Code AC. Gross receipts for section 448(c). Use the gross receipts amount to figure the business interest expense you can deduct, if applicable.",
       "Code AN. Farming and fishing income. If you are an individual shareholder, report this income, as an item of information, on Schedule E (Form 1040), Part V, line 42. Don’t report this income elsewhere on Form 1040 or 1040-SR.",
       "Code AJ. Excess business loss limitation. If the corporation has deductions attributable to a business activity, it’ll provide a statement",
-      "See section 461(l) and the Instructions for Form 461 for details."
+      "See section 461(l) and the Instructions for Form 461 for details.",
+      "These withdrawals are taxed separately from your other gross income at the highest marginal ordinary income or capital gains tax rate. Attach a statement to your federal income tax return to show your computation of both the tax and interest for a nonqualified withdrawal.",
+      "Include the tax and interest on Schedule 2 (Form 1040), line 13z."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."

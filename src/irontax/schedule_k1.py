@@ -113,7 +113,11 @@ additional tax on deferred compensation that fails section 409A, is reported "on
 line 17h" (2026: line 13h); the income itself is already in box 4a or 4b. It is added to other_taxes. Code AJ
 (box20aj), the statement of aggregate business income and deductions for the excess business loss limitation
 (section 461(l), Form 461), is information: the Form 461 screen (fed.ind.schedule_e) already counts every business loss
-the K-1s pass through and refuses by name when they could exceed the threshold.
+the K-1s pass through and refuses by name when they could exceed the threshold. Code S (box20s; S corporation box
+17 code Q), capital construction fund nonqualified withdrawals, is "taxed separately from your other gross income" with
+interest, figured on an attached statement (Pub. 595) and included "on Schedule 2 (Form 1040), Part II, line 17z"
+(2026: line 13z): the K-1 states that figure as ccf_tax_and_interest, which is added to other_taxes; without it the
+withdrawal is refused by name.
 
 Box 21 (box21), foreign taxes paid or accrued, reduces basis and is limited to it (worksheet line 15d, suspended as
 foreign_taxes). The credit is figured from Schedule K-3, not from box 21 (Partner's Instructions, box 21), so
@@ -182,7 +186,8 @@ MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "bo
          "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box14a", "box14b", "box14c", "box17a", "box17b", "box17c",
          "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box20a", "box20b", "box20n", "box20v", "box20ae",
          "box20af", "box20ag", "box20ay", "box20an", "box20ao", "box20aq",
-         "box20x", "box20aa", "box20ax", "box20ai", "box20aj", "box21", "box12", "box15a", "box15b", "box15c", "box15d", "box15i", "box15j",
+         "box20x", "box20aa", "box20ax", "box20ai", "box20aj",
+         "box20s", "ccf_tax_and_interest", "box21", "box12", "box15a", "box15b", "box15c", "box15d", "box15i", "box15j",
          "box15k", "box15m", "box15n", "box15o", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
@@ -427,6 +432,18 @@ FACTS = ("k1_nonpassive_income", "k1_royalties", "k1_business_losses", "k1_se_ea
          "section_951_inclusion", "gambling_winnings", "gambling_losses", "f4684_k1_business_loss",
          "f4684_k1_income_loss", "f4684_k1_gain", "amt_other_adjustments", "gbc_current_nonpassive",
          "gbc_specified_current", "federal_withholding", "ez_passthrough", "other_taxes")
+
+
+def ccf(t: dict, k1: dict, withdrawals: Decimal, tax: Decimal, code: str, what: str) -> None:
+    """Capital construction fund nonqualified withdrawals: the stated tax and interest go on Schedule 2 line 17z."""
+    if withdrawals < 0 or tax < 0:
+        raise ValueError(f"{what}: {code} withdrawals and ccf_tax_and_interest can't be negative")
+    if withdrawals and "ccf_tax_and_interest" not in k1:
+        raise ValueError(f"{what}: {code}, capital construction fund nonqualified withdrawals, is taxed separately "
+                         f"with interest (Pub. 595), which is not figured: state ccf_tax_and_interest ({TODO})")
+    if tax and not withdrawals:
+        raise ValueError(f"{what}: ccf_tax_and_interest is given without {code} withdrawals")
+    t["facts"]["other_taxes"] += tax
 
 
 def new_totals() -> dict:
@@ -712,6 +729,7 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
             return None
         placed = place(t, k1, what, a, w["line15d"], w["line15c"], at_risk_rule)
         placed["credits"] = credits(t["facts"], k1, a, what)
+        ccf(t, k1, a["box20s"], a["ccf_tax_and_interest"], "box 20 code S", what)
         if a["box20ai"]:   # box 20 code AI: section 409A interest and additional tax, Schedule 2 line 17h
             if a["box20ai"] < 0:
                 raise ValueError(f"{what}: box20ai (section 409A interest and additional tax) can't be negative")

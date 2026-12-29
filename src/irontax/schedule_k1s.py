@@ -103,13 +103,14 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from .schedule_k1 import CREDITS, MONEY as K1065_MONEY, _cents, _d, _flag, credits, fold_code_s, new_totals, part_iii, place
+from .schedule_k1 import ccf, CREDITS, MONEY as K1065_MONEY, _cents, _d, _flag, credits, fold_code_s, new_totals, part_iii, place
 
 TODO = "TODO 13.16"
 MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8a", "box8b", "box8c", "box9", "box10b_business_loss", "box10b_income_producing_loss",
          "box10b_gain", "box10c", "box10e", "box10f", "box10k_gains", "box10s_short_term", "box10s_long_term", "box10k_losses", "box11", "box12a", "box12b", "box12c", "box12d", "box12e", "box12f", "box12g", "box12h", "box12i", "box15a", "box15b", "box15c", "box17a", "box17b",
          "box16a", "box16b", "box16c", "box16d", "box16e", "box16f", "beginning_stock_basis", "contributions",
-         "wages_from_corporation", "box17aa", "box17ab", "box17ac", "box17an", "box17aj")
+         "wages_from_corporation", "box17aa", "box17ab", "box17ac", "box17an", "box17aj",
+         "box17q", "ccf_tax_and_interest")
 BOOLS = ("material_participation", "trading_business", "active_participation", "all_at_risk", "officer_services",
          "qualified_farmer", "property_basis_equals_amount", "foreign_taxes_from_k3_given",
          "stock_held_over_one_year", "note_held_over_one_year", "section_1367_1g_election",
@@ -390,6 +391,7 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
         if (a7["box17aa"] or a7["box17ab"] or a7["box17ac"]) and _flag(k1, "form_8990_required", what):
             raise ValueError(f"{what}: box 17 codes AA, AB and AC are for Form 8990 (the business interest expense "
                              f"limit), which is not figured ({TODO})")
+        ccf(t, k1, a7["box17q"], a7["ccf_tax_and_interest"], "box 17 code Q", what)
         # Box 17 code AN: farming and fishing income, information on Schedule E line 42 (the Form 2210-F test).
         if a7["box17an"] < 0:
             raise ValueError(f"{what}: box17an (farming and fishing income) can't be negative")

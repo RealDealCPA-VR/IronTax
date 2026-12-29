@@ -440,3 +440,14 @@ def test_box_17_information_codes(kb):
         resolve(case, kb)
     case["facts"]["farmer_or_fisherman_2210f"] = False
     assert values(resolve(case, kb))["agi"] == base["agi"]
+
+
+# TODO 13.16 part 53: box 17 code Q, capital construction fund nonqualified withdrawals (Schedule 2 line 17z).
+def test_box_17_code_q_ccf_withdrawals(kb):
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+            "s_corporation_k1s": [k1(box1=20000)]}
+    base = values(resolve(case, kb))
+    case["s_corporation_k1s"] = [k1(box1=20000, box17q=10000, ccf_tax_and_interest=3950)]
+    assert values(resolve(case, kb))["total_tax"] == base["total_tax"] + 3950
+    with pytest.raises(ValueError, match="ccf_tax_and_interest"):
+        schedule_k1s.prepare([k1(box1=20000, box17q=10000)], 2025)

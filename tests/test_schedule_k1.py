@@ -663,3 +663,16 @@ def test_box_20_code_ai_is_an_other_tax(kb):
     assert v["total_tax"] == base["total_tax"] + 1234
     case["facts"]["other_taxes"] = 100   # a stated Schedule 2 tax is kept and the K-1's is added
     assert values(resolve(case, kb))["total_tax"] == base["total_tax"] + 1334
+
+
+# TODO 13.16 part 53: box 20 code S, capital construction fund nonqualified withdrawals (Schedule 2 line 17z).
+def test_box_20_code_s_ccf_withdrawals(kb):
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+            "partnership_k1s": [k1(box1=20000)]}
+    base = values(resolve(case, kb))
+    case["partnership_k1s"] = [k1(box1=20000, box20s=10000, ccf_tax_and_interest=3950)]
+    v = values(resolve(case, kb))
+    assert v["agi"] == base["agi"]
+    assert v["total_tax"] == base["total_tax"] + 3950
+    with pytest.raises(ValueError, match="ccf_tax_and_interest"):
+        schedule_k1.prepare([k1(box1=20000, box20s=10000)], 2025)
