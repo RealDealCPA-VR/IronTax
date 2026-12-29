@@ -743,7 +743,13 @@ Global acceptance rules (apply to every task):
   section 1231 property (box17b_capital_or_section_1231; Form 6251 Part III). Still open: partnership 11 (other than
   codes B, C, E, K and S), 12, 13 codes J-ZZ, 15, 16, 17 codes D-F, 20 other than A, B and Z; S corporation 10 (other
   than codes B, C, E, F, K and S), 11, 12 codes J-ZZ, 13, 14, 15 codes D-F, 16E, 17 other than A, B and V; Form 1116
-  from Schedule K-3.)
+  from Schedule K-3.
+  Part 36 done 2026-12-28: S corporation box 16 code E, repayment of loans from shareholders (box16e): the
+  repayments are figured from the K-1's loans (Form 7203 line 19, with the reduced-basis gain already figured), so
+  box16e is accepted and must equal their total; without the loans it is refused with that request. Still open:
+  partnership 11 (other than codes B, C, E, K and S), 12, 13 codes J-ZZ, 15, 16, 17 codes D-F, 20 other than A, B
+  and Z; S corporation 10 (other than codes B, C, E, F, K and S), 11, 12 codes J-ZZ, 13, 14, 15 codes D-F, 17 other
+  than A, B and V; Form 1116 from Schedule K-3.)
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -1726,6 +1732,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (S corporation box 16 code E, 13.16 part 36):** loan repayments checked against Form 7203 line 19.
+  Gate: 1,870 tests pass; bench 523/523 (99 source-proven, 424 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (Schedule K AMT items, 13.19 part 22):** Form 1065 lines 17a-17c and Form 1120-S lines 15a-15c split to each owner.
   Gate: 1,869 tests pass; bench 523/523 (99 source-proven, 424 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (K-1 AMT items, 13.16 part 35):** box 17 / box 15 codes A-C on Form 6251 lines 2l, 2k and 2d.

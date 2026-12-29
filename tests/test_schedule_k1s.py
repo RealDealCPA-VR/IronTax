@@ -381,3 +381,13 @@ def test_box_10_code_s_non_portfolio_capital_gain():
 def test_box_15_amt_items():
     r = schedule_k1s.prepare([k1(beginning_stock_basis=10000, box1=5000, box15a=2000, box15c=-500)], 2025)
     assert r["totals"]["facts"]["amt_other_adjustments"] == 1500
+
+
+def test_box_16_code_e_matches_the_loan_repayments():
+    loan = {"balance_begin": 20000, "debt_basis_begin": 5000, "repayment": 10000, "formal_note": True}
+    w = schedule_k1s.form_7203(k1(box1=30000, box16d=20000, box16e=10000, loan=loan))
+    assert (w["line26"], w["line34"]) == (7500, 2500)   # the same figures as without box16e
+    with pytest.raises(ValueError, match="box 16 code E"):
+        schedule_k1s.form_7203(k1(box1=30000, box16d=20000, box16e=8000, loan=loan))
+    with pytest.raises(ValueError, match="give each loan with its repayment"):
+        schedule_k1s.form_7203(k1(box1=30000, box16e=8000))

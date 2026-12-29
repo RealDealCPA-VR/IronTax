@@ -2810,7 +2810,8 @@
       "Report total net short-term gain (loss) on Schedule D (Form 1040), line 5. Report the total net long-term gain (loss) on Schedule D (Form 1040), line 12.",
       "Code A. Post-1986 depreciation adjustment. This amount is your share of the corporation’s post-1986 depreciation adjustment. If you are an individual shareholder, report this amount on Form 6251, line 2l.",
       "Code B. Adjusted gain or loss. This amount is your share of the corporation’s adjusted gain or loss. If you are an individual shareholder, report this amount on Form 6251, line 2k.",
-      "Code C. Depletion (other than oil & gas). This amount is your share of the corporation’s depletion adjustment. If you are an individual shareholder, report this amount on Form 6251, line 2d."
+      "Code C. Depletion (other than oil & gas). This amount is your share of the corporation’s depletion adjustment. If you are an individual shareholder, report this amount on Form 6251, line 2d.",
+      "Code E. Repayment of loans from shareholders. If these payments are made on a loan with a reduced basis, the repayments must be allocated in part to a return of your basis in the loan and in part to the receipt of income."
     ],
     "verification": "verified"
   },

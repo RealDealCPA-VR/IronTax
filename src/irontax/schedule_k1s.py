@@ -39,6 +39,9 @@ A case's ``s_corporation_k1s`` is a list, one entry per K-1:
                              gambling_trade_or_business; true is refused by name)
     box15a, box15b, box15c   box 15 codes A-C, AMT items (signed): Form 6251 lines 2l, 2k and 2d, as for partnership
                              box 17 codes A-C (box17b_capital_or_section_1231 asked for code B)
+    box16e                   box 16 code E, repayment of loans from shareholders: the repayments are figured from
+                             the loans (Form 7203 line 19), so box16e must equal their total; a repayment of a
+                             loan with reduced basis is then partly a return of basis and partly income
     box16f                   box 16 code F, foreign taxes paid or accrued: Form 7203 line 46 (suspended as
                              foreign_taxes); the credit comes from Schedule K-3 (asked: foreign_taxes_from_k3_given,
                              as for partnership box 21)
@@ -92,7 +95,7 @@ is refused by name.
 Not computed and refused by name: the Regulations section 1.1367-1(g) election, a basis limit that reduces
 contributions under more than one box 12 code, and boxes 10 (other than codes B, C, E, F, K and S), 11, 12 (other than codes A-I), 13, 14, 15 (other than codes
 A-C), 17 (other than codes
-A, B and V) and 16 code E.
+A, B and V).
 """
 from __future__ import annotations
 
@@ -103,7 +106,7 @@ from .schedule_k1 import MONEY as K1065_MONEY, _cents, _d, _flag, fold_code_s, n
 TODO = "TODO 13.16"
 MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8a", "box8b", "box8c", "box9", "box10b_business_loss", "box10b_income_producing_loss",
          "box10b_gain", "box10c", "box10e", "box10f", "box10k_gains", "box10s_short_term", "box10s_long_term", "box10k_losses", "box12a", "box12b", "box12c", "box12d", "box12e", "box12f", "box12g", "box12h", "box12i", "box15a", "box15b", "box15c", "box17a", "box17b",
-         "box16a", "box16b", "box16c", "box16d", "box16f", "beginning_stock_basis", "contributions",
+         "box16a", "box16b", "box16c", "box16d", "box16e", "box16f", "beginning_stock_basis", "contributions",
          "wages_from_corporation")
 BOOLS = ("material_participation", "trading_business", "active_participation", "all_at_risk", "officer_services",
          "qualified_farmer", "property_basis_equals_amount", "foreign_taxes_from_k3_given",
@@ -212,7 +215,7 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
     """Form 7203 Parts I-III for one S corporation K-1."""
     a = {k: _d(k1.get(k, 0)) for k in MONEY}
     for k in ("beginning_stock_basis", "contributions", "box4", "box5a", "box5b", "box6", "box16a", "box16b",
-              "box16c", "box16d", "wages_from_corporation", "box17a", "box17b", "box10b_gain", "box10e", "box10f", "box10k_gains", *DEDUCTIONS.values()):
+              "box16c", "box16d", "box16e", "wages_from_corporation", "box17a", "box17b", "box10b_gain", "box10e", "box10f", "box10k_gains", *DEDUCTIONS.values()):
         if a[k] < 0:
             raise ValueError(f"{what}: {k} can't be negative")
     if a["box10b_gain"] and a["box10b_gain"] >= a["box10b_business_loss"] + a["box10b_income_producing_loss"]:
@@ -257,6 +260,10 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
             raise ValueError(f"{what}: loan {n}: the amounts must be zero or more, debt_basis_begin at most "
                              "balance_begin, and the repayment at most the balance plus advances")
         cols.append(c)
+    repaid = sum((c["line19"] for c in cols), Decimal(0))
+    if a["box16e"] and a["box16e"] != repaid:
+        raise ValueError(f"{what}: box 16 code E (repayment of loans from shareholders) is {a['box16e']}, but the "
+                         f"loans' repayments (Form 7203 line 19) total {repaid}: give each loan with its repayment")
     net_increase = line4 - line6 - line9 - sum(col_a.values(), Decimal(0)) - sum(col_b.values(), Decimal(0))
     _restore(cols, max(Decimal(0), net_increase), what)
     for c in cols:
