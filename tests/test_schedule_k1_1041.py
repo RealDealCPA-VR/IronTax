@@ -31,7 +31,7 @@ def test_boxes_are_added_to_their_lines():
 
 @pytest.mark.parametrize("k1, message", [
     ({"box12k": 100}, "box 12 codes other than A-J"),
-    ({"box11b": 100}, "box 11 code B \\(excess deductions on termination"),
+    ({"box11g": 100}, "box 11 codes other than A-F"),
     ({"box13c": 100}, "box 13 \\(credits other than codes A and B"),
     ({"box14c": 100}, "box 14 other than codes A, B, E, F, H and I"),
     ({"box2": 100}, "unknown key 'box2'"),
@@ -81,8 +81,8 @@ def test_capital_loss_carryovers_on_termination():
     assert (f["schedule_d_line5"], f["schedule_d_line12"], f["beneficiary_lt_loss_carryover"]) == (-2000, -1500, 2000)
     with pytest.raises(ValueError, match="box11d can't be negative"):
         schedule_k1_1041.prepare([{"estate_or_trust": "T", "box11d": -5}], 2025)
-    with pytest.raises(ValueError, match="box 11 code B"):
-        schedule_k1_1041.prepare([{"estate_or_trust": "T", "box11b": 5}], 2025)
+    with pytest.raises(ValueError, match="box 11 codes other than A-F"):
+        schedule_k1_1041.prepare([{"estate_or_trust": "T", "box11g": 5}], 2025)
 
 
 def test_long_term_carryover_reduces_the_28_percent_gain(kb):
@@ -330,3 +330,17 @@ def test_foreign_taxes_and_farming_income_are_shown(kb):
         schedule_k1_1041.prepare([_k1(box14b=80)], 2025)
     with pytest.raises(ValueError, match="box14f can't be negative"):
         schedule_k1_1041.prepare([_k1(box14f=-1)], 2025)
+
+
+def test_itemized_deductions_on_termination_go_to_their_schedule_a_lines(kb):
+    # Single, 2025: wages 100,000; stated state income tax 10,000; box 11 code B: real estate taxes 5,000 (line 5b)
+    # and 20,000 on line 16. Taxes 15,000 (under the 2025 SALT cap) + 20,000 = 35,000 itemized; taxable income 65,000.
+    k1 = _k1(box11b={"salt_real_estate_taxes": 5000, "other_itemized_deductions": 20000})
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000,
+                                              "salt_income_or_sales_taxes": 10000},
+                  "estate_trust_k1s": [k1]}, kb)
+    assert values(wp)["taxable_income"] == 65000, wp.missing_facts
+    with pytest.raises(ValueError, match="box11b 'medical_dental_expenses'"):
+        schedule_k1_1041.prepare([_k1(box11b={"medical_dental_expenses": 1})], 2025)
+    with pytest.raises(ValueError, match="box11b must be an object"):
+        schedule_k1_1041.prepare([_k1(box11b=5)], 2025)

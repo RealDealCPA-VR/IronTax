@@ -33,8 +33,12 @@ the Instructions for Schedule K-1 (Form 1041) (2024-2026), the amounts are added
              other itemized deductions
     box11a   excess deductions on termination, section 67(e) expenses (a positive amount): Schedule 1 line 24k, an
              adjustment to income, with the other adjustments (Form 8960 takes none of it unless stated as
-             niit_investment_expenses); code B, non-miscellaneous itemized deductions the trust's statement places on
-             Schedule A lines, is refused by name
+             niit_investment_expenses)
+    box11b   excess deductions on termination that are non-miscellaneous itemized deductions: "the applicable line
+             of Schedule A", from the trust's statement, as an object by the Schedule A fact the line is:
+             salt_income_or_sales_taxes (line 5a), salt_real_estate_taxes (5b), salt_personal_property_taxes (5c),
+             other_deductible_taxes (6) or other_itemized_deductions (16; 2026: 17z); each is added to that line, where
+             the SALT cap and the other limits apply (any other line is refused by name)
     box11c   short-term capital loss carryover on termination (a positive amount): Schedule D line 5, as a loss
     box11d   long-term capital loss carryover on termination (a positive amount): Schedule D line 12, as a loss, and
              line 5 of the 28% Rate Gain Worksheet and line 16 of the Unrecaptured Section 1250 Gain Worksheet
@@ -70,7 +74,7 @@ the Instructions for Schedule K-1 (Form 1041) (2024-2026), the amounts are added
     box14h   net investment income tax adjustment, when positive: Form 8960 line 7, which also increases MAGI on
              line 13 (a negative amount, with its MAGI adjustment from the trust's statement, is refused by name)
 
-The amounts are positive (box 12 codes A and G-I are signed). Every other box is refused by name: 11 code B (excess deductions on termination), 12 codes other than A-J, 13 other than codes A and B, and 14 other than codes A, B, E, F, H and I.
+The amounts are positive (box 12 codes A and G-I are signed). Every other box is refused by name: 11 codes other than A-F, 12 codes other than A-J, 13 other than codes A and B, and 14 other than codes A, B, E, F, H and I.
 """
 
 from __future__ import annotations
@@ -90,9 +94,12 @@ BOXES = {"box5": "estate_trust_income", "box1": "taxable_interest", "box2a": "or
 LOSSES = ("box11c", "box11d")
 REFUSED = {
     "box9": "box 9 by code (give box9 as an object of the deductions by the box of their activity, box5-box8)",
-    "box11": "box 11 code B (excess deductions on termination: the non-miscellaneous itemized deductions the trust's statement places on Schedule A lines)", "box12": "box 12 codes other than A-J",
+    "box11": "box 11 codes other than A-F", "box12": "box 12 codes other than A-J",
     "box13": "box 13 (credits other than codes A and B, estimated taxes and backup withholding)", "box14": "box 14 other than codes A, B, E, F, H and I (other information)",
 }
+# Box 11 code B: the Schedule A lines the trust's statement can name.
+SCHEDULE_A = ("salt_income_or_sales_taxes", "salt_real_estate_taxes", "salt_personal_property_taxes",
+              "other_deductible_taxes", "other_itemized_deductions")
 # Box 12 codes B-F: the capital gain parts of code A (Form 6251 Part III refigured).
 AMT_GAIN_PARTS = ("box12b", "box12c", "box12d", "box12e", "box12f")
 # Boxes 6-8: business and rental income, placed by whether it is passive.
@@ -109,7 +116,7 @@ ASK = {"material_participation": "you materially participated in the trade or bu
                                         "or with the deducted taxes"}
 FACTS = tuple(dict.fromkeys(BOXES.values())) + ("beneficiary_lt_loss_carryover", "est_payment_q4",
                                                 "k1_nonpassive_income", "f8582_line1a", "f8582_line2a", "k1_qbi",
-                                                "qualified_reit_ptp_income")
+                                                "qualified_reit_ptp_income") + SCHEDULE_A[:4]
 QBI_KEYS = ("amount", "w2_wages", "ubia", "sstb", "section_199a_dividends")
 
 
@@ -145,7 +152,7 @@ def prepare(k1s: list, year: int) -> dict:
             raise ValueError(f"estate_trust_k1s entry {n} needs estate_or_trust, the name of the estate or trust")
         what = f"Schedule K-1 (Form 1041) {n} ({name})"
         for key in k1:
-            if key in ("estate_or_trust", "box9", "box12j", "box14b", "box14f", "box14i") or key in AMT_GAIN_PARTS or key in FLAGS or key in BOXES or key in ACTIVITY:
+            if key in ("estate_or_trust", "box9", "box11b", "box12j", "box14b", "box14f", "box14i") or key in AMT_GAIN_PARTS or key in FLAGS or key in BOXES or key in ACTIVITY:
                 continue
             # box11a, box13a, box14 ... : the longest refused box the key starts with
             base = next((b for b in sorted(REFUSED, key=len, reverse=True) if key.startswith(b)), None)
@@ -218,6 +225,19 @@ def prepare(k1s: list, year: int) -> dict:
         facts["f8582_line2a"] += act["box8"]
         passive += act["box8"]
         a.update(act)
+        b11 = k1.get("box11b")
+        if b11 is not None:
+            if not isinstance(b11, dict):
+                raise ValueError(f"{what}: box11b must be an object of the trust's statement amounts by Schedule A line: "
+                                 f"{', '.join(SCHEDULE_A)}")
+            for line, amount in b11.items():
+                if line not in SCHEDULE_A:
+                    raise ValueError(f"{what}: box11b {line!r}: excess deductions on termination on a Schedule A line other "
+                                     f"than {', '.join(SCHEDULE_A)} are not supported ({TODO})")
+                d = _d(amount, f"{what} box11b {line}")
+                if d < 0:
+                    raise ValueError(f"{what}: box11b {line} can't be negative")
+                facts[line] += d
         q = k1.get("box14i")
         if q is not None:
             if not isinstance(q, dict):

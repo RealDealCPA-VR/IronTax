@@ -850,8 +850,13 @@ Global acceptance rules (apply to every task):
   give, so it is accepted only with foreign_taxes_given_on_return: true (the taxes are on the return's Form 1116
   lines, the credit without Form 1116 or the deducted taxes), as partnership foreign taxes need the K-3 given;
   code F, gross farming and fishing income (part of box 6), is information for the Form 2210 farmer test. Both are
-  shown on the K-1's row. Still open in 13.18: box 11 code B, 13 credits and 14 codes C, D, G and J-ZZ, and the
-  items listed in the heading.
+  shown on the K-1's row.
+  Part 17 done 2026-12-29: box 11 code B, excess deductions on termination that are non-miscellaneous itemized
+  deductions ("the applicable line of Schedule A"), as an object of the trust's statement by Schedule A fact (lines
+  5a, 5b, 5c, 6 and 16/17z), each added to its line so the SALT cap and the other limits apply; other lines are
+  refused by name. Also corrects guard fed.ind.guard.k1 (1.17.0) and the module docstring, where earlier edits had
+  left box 9, box 11 code B and the AMT capital gain items listed as not computed. Still open in 13.18: box 13
+  credits and 14 codes C, D, G and J-ZZ (credit information), and the items listed in the heading.
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -1809,6 +1814,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (estate and trust K-1 itemized deductions on termination, 13.18 part 17):** box 11 code B on Schedule A.
+  Gate: 1,913 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 190 rules, 1,016 authorities, 586 snapshots.
 - **2026-12-29 (estate and trust K-1 foreign taxes and farming income, 13.18 part 16):** box 14 codes B and F.
   Gate: 1,912 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 190 rules, 1,016 authorities, 586 snapshots.
 - **2026-12-29 (estate and trust K-1 tax-exempt interest and investment income, 13.18 part 15):** box 14 codes A and E.
