@@ -844,6 +844,10 @@ Global acceptance rules (apply to every task):
   stock ("If the partner isn't a financial institution, report the gain or loss on Schedule D (Form 1040), line 5 or
   12"): box11q_short_term and box11q_long_term are added to boxes 8 and 9a (asked: financial_institution; true, Form
   4797 under Rev. Proc. 2008-64, and an amount of the opposite sign to the box are refused by name). 2024-2026.
+  Part 60 done 2026-12-29: partnership box 11 code L, "Any income, gain, or loss to the partnership from a
+  distribution under section 751(b)" ("Report this amount on Form 4797, Part II, line 10"; 2026 draft: line 11),
+  treated as code R: f4797_ordinary, basis line 4k, out of net investment income with material participation outside
+  a trading business; a passive gain and a loss are refused by name. 2024-2026.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2151,6 +2155,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (partnership box 11 code L, 13.16 part 60):** section 751(b) distribution gain to Form 4797 line 10.
+  Gate: 2,083 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,055 authorities, 617 snapshots.
 - **2026-12-29 (FTB 5805 return filed before February 1, 14.4 part 8):** tax paid with the return in column (d).
   Gate: 2,082 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,055 authorities, 617 snapshots.
 - **2026-12-29 (FTB 5805 annualized method on Form 540NR, 14.4 part 7):** Worksheet I into Part III line 12.

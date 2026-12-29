@@ -747,6 +747,22 @@ def test_box_11_code_r_specially_allocated_ordinary_gain(kb):
         schedule_k1.prepare([k1(box1=20000, box11r=-5000)], 2025)
 
 
+
+# TODO 13.16 part 60: box 11 code L, income or gain from a section 751(b) distribution, on Form 4797 line 10 as code R.
+def test_box_11_code_l_section_751b_distribution_gain(kb):
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+            "partnership_k1s": [k1(box1=20000)]}
+    base = values(resolve(case, kb))
+    case["partnership_k1s"] = [k1(box1=20000, box11l=3000)]
+    assert values(resolve(case, kb))["agi"] == base["agi"] + 3000
+    r = schedule_k1.prepare([k1(box1=20000, box11l=3000, box11r=1000)], 2025)
+    assert (r["facts"]["f4797_ordinary"], r["facts"]["f8960_line5b"]) == (4000, -4000)
+    assert r["rows"][0]["worksheet"]["line18"] == 10000 + 20000 + 4000
+    with pytest.raises(ValueError, match="code L.*Form 8582"):
+        schedule_k1.prepare([k1(box1=20000, box11l=3000, material_participation=False)], 2025)
+    with pytest.raises(ValueError, match="section 751.b. distribution loss"):
+        schedule_k1.prepare([k1(box1=20000, box11l=-3000)], 2025)
+
 # TODO 13.16 part 59: box 11 code Q, Fannie Mae or Freddie Mac qualified preferred stock, on Schedule D line 5 or 12.
 def test_box_11_code_q_fannie_freddie_preferred_stock():
     r = schedule_k1.prepare([k1(box1=20000, box9a=1000, box11q_short_term=-300, box11q_long_term=2000,

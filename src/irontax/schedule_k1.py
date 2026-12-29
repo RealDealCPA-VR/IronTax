@@ -55,7 +55,8 @@ passive activity amount. With amounts not at risk it is refused by name (Form 61
 Box 11 code R (box11r), specially allocated ordinary gain: "Report this amount on Form 4797, Part II, line 10" (2026:
 line 11; added to f4797_ordinary), and it increases basis (worksheet line 4k). With material participation it is
 nonpassive, and outside a trading business it comes out of net investment income on Form 8960 line 5b; a passive gain
-(Form 8582) and a loss (limited by basis) are refused by name.
+(Form 8582) and a loss (limited by basis) are refused by name. Box 11 code L (box11l), "Any income, gain, or loss to the
+partnership from a distribution under section 751(b)", goes to the same line and is treated the same way.
 
 Box 11 code Q (box11q_short_term, box11q_long_term), gain or loss on Fannie Mae or Freddie Mac qualified preferred
 stock: "If the partner isn't a financial institution, report the gain or loss on Schedule D (Form 1040), line 5 or 12"
@@ -208,7 +209,7 @@ from __future__ import annotations
 from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
-         "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box11r",
+         "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box11r", "box11l",
          "box11q_short_term", "box11q_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box13ab", "box13ae", "box13ac", "box13ad", "box14a", "box14b", "box14c", "box17a", "box17b", "box17c",
          "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box20a", "box20b", "box20n", "box20v", "box20ae",
          "box20af", "box20ag", "box20ay", "box20an", "box20ao", "box20aq",
@@ -293,7 +294,7 @@ def basis(k1: dict, what: str = "K-1") -> dict:
     increases = {"4a": max(Decimal(0), a["box1"]), "4b": max(Decimal(0), a["box2"]),
                  "4c": max(Decimal(0), a["box3"]), "4d": a["box5"], "4e": a["box6a"], "4g": a["box7"],
                  "4h": max(Decimal(0), a["box8"]), "4i": max(Decimal(0), a["box9a"]),
-                 "4j": max(Decimal(0), a["box10"]), "4k": max(Decimal(0), a["box11c"]) + a["box11b_gain"] + a["box11e"] + a["box11k_gains"] + a["box11r"], "4l": a["box18a"] + a["box18b"]}
+                 "4j": max(Decimal(0), a["box10"]), "4k": max(Decimal(0), a["box11c"]) + a["box11b_gain"] + a["box11e"] + a["box11k_gains"] + a["box11r"] + a["box11l"], "4l": a["box18a"] + a["box18b"]}
     line4o = sum(increases.values(), Decimal(0))
     line7 = a["beginning_basis"] + a["contributions"] + line3e + line4o
     line9c = max(Decimal(0), -line3c)
@@ -410,7 +411,7 @@ def form_6198(k1: dict, a: dict, ordinary: Decimal, what: str) -> dict:
         raise ValueError(f"{what}: at_risk must give nonrecourse_begin and nonrecourse_end, the partner's share of "
                          "nonrecourse liabilities other than qualified nonrecourse financing (item K1)")
     for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box11b_gain", "box11c", "box11e", "box11k_gains",
-                "box11r", "box2",
+                "box11r", "box11l", "box2",
                 "box3", *DEDUCTIONS.values()):
         if a[key]:
             raise ValueError(f"{what}: Form 6198 with amounts other than box 1 ({key}) is not supported ({TODO})")
@@ -577,16 +578,18 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
     f["collectibles_gain_reported"] += a["box9b"]
     f["unrecaptured_1250_k1"] += a["box9c"]
     f["f4797_section_1231"] += net["section_1231"]
-    if a["box11r"]:   # box 11 code R: specially allocated ordinary gain, Form 4797 Part II line 10 (2026: 11)
-        if a["box11r"] < 0:
-            raise ValueError(f"{what}: a specially allocated ordinary loss (box 11 code R) is limited by basis with the "
-                             f"other losses, which is not supported ({TODO})")
+    for key, code, name in (("box11r", "R", "specially allocated ordinary"), ("box11l", "L", "section 751(b) distribution")):
+        if not a[key]:   # codes R and L: Form 4797 Part II line 10 (2026: 11)
+            continue
+        if a[key] < 0:
+            raise ValueError(f"{what}: a {name} loss (box 11 code {code}) is limited by basis with the other losses, "
+                             f"which is not supported ({TODO})")
         if not _flag(k1, "material_participation", what):
-            raise ValueError(f"{what}: a specially allocated ordinary gain (box 11 code R) from a passive activity goes "
-                             f"through Form 8582, which is not supported ({TODO})")
-        f["f4797_ordinary"] += a["box11r"]
+            raise ValueError(f"{what}: a {name} gain (box 11 code {code}) from a passive activity goes through Form "
+                             f"8582, which is not supported ({TODO})")
+        f["f4797_ordinary"] += a[key]
         if not _flag(k1, "trading_business", what):   # a nonpassive trade or business gain is not NII (line 5b)
-            f["f8960_line5b"] -= a["box11r"]
+            f["f8960_line5b"] -= a[key]
     if a["box11e"]:   # box 11 code E: cancellation of debt, Schedule 1 line 8c
         if _flag(k1, "cod_excluded_under_section_108", what):
             raise ValueError(f"{what}: cancellation of debt (box 11 code E) excluded from income under section 108 "
