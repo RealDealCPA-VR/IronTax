@@ -428,7 +428,8 @@ def test_box_17_information_codes(kb):
     case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
             "s_corporation_k1s": [k1(box1=20000)]}
     base = values(resolve(case, kb))
-    case["s_corporation_k1s"] = [k1(box1=20000, box17aa=3000, box17ab=100, box17ac=6000000, form_8990_required=False)]
+    case["s_corporation_k1s"] = [k1(box1=20000, box17aa=3000, box17ab=100, box17ac=6000000, box17aj=50000,
+                                    form_8990_required=False)]
     v = values(resolve(case, kb))
     assert (v["agi"], v["total_tax"]) == (base["agi"], base["total_tax"])
     with pytest.raises(ValueError, match="Form 8990"):

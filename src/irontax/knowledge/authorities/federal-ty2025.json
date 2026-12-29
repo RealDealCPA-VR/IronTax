@@ -2673,7 +2673,9 @@
       "Code AA. Section 704(c) information. The partnership will show the portion of income or deduction items allocated to you under section 704(c). These items are included elsewhere in other income or deduction items on Schedule K-1.",
       "Code AX. Corporate alternative minimum tax (CAMT). A partnership that is furnishing information needed for a partner to determine its distributive share of the partnership’s adjusted financial statement income will use code AX.",
       "The partnership will provide your share of interest and additional tax on compensation deferred under a section 409A nonqualified deferred compensation plan that doesn’t meet the requirements of section 409A.",
-      "Report this interest and tax on Schedule 2 (Form 1040), Part II, line 17h. This income is included in the amount in either box 4a or 4b of Schedule K-1."
+      "Report this interest and tax on Schedule 2 (Form 1040), Part II, line 17h. This income is included in the amount in either box 4a or 4b of Schedule K-1.",
+      "Code AJ. Excess business loss limitation. If the partnership has deductions attributable to a business activity, it’ll provide a statement",
+      "See section 461(l) and Form 461 and its instructions for details."
     ],
     "verification": "verified"
   },
@@ -2935,7 +2937,9 @@
       "Report this amount of excess taxable income in column (c) of Form 8990, Schedule B, line 45, if you are required to file Form 8990.",
       "Report this amount of excess business interest income in column (d) of Form 8990, Schedule B, line 45, if you are required to file Form 8990.",
       "Code AC. Gross receipts for section 448(c). Use the gross receipts amount to figure the business interest expense you can deduct, if applicable.",
-      "Code AN. Farming and fishing income. If you are an individual shareholder, report this income, as an item of information, on Schedule E (Form 1040), Part V, line 42. Don’t report this income elsewhere on Form 1040 or 1040-SR."
+      "Code AN. Farming and fishing income. If you are an individual shareholder, report this income, as an item of information, on Schedule E (Form 1040), Part V, line 42. Don’t report this income elsewhere on Form 1040 or 1040-SR.",
+      "Code AJ. Excess business loss limitation. If the corporation has deductions attributable to a business activity, it’ll provide a statement",
+      "See section 461(l) and the Instructions for Form 461 for details."
     ],
     "verification": "verified"
   },

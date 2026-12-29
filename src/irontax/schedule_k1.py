@@ -110,7 +110,10 @@ K); code AA (box20aa), section 704(c) information, covers items "included elsewh
 on Schedule K-1"; code AX (box20ax), corporate alternative minimum tax, is for a corporate partner's adjusted
 financial statement income. All three are information on an individual's return. Code AI (box20ai), interest and
 additional tax on deferred compensation that fails section 409A, is reported "on Schedule 2 (Form 1040), Part II,
-line 17h" (2026: line 13h); the income itself is already in box 4a or 4b. It is added to other_taxes.
+line 17h" (2026: line 13h); the income itself is already in box 4a or 4b. It is added to other_taxes. Code AJ
+(box20aj), the statement of aggregate business income and deductions for the excess business loss limitation
+(section 461(l), Form 461), is information: the Form 461 screen (fed.ind.schedule_e) already counts every business loss
+the K-1s pass through and refuses by name when they could exceed the threshold.
 
 Box 21 (box21), foreign taxes paid or accrued, reduces basis and is limited to it (worksheet line 15d, suspended as
 foreign_taxes). The credit is figured from Schedule K-3, not from box 21 (Partner's Instructions, box 21), so
@@ -179,7 +182,7 @@ MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "bo
          "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box14a", "box14b", "box14c", "box17a", "box17b", "box17c",
          "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box20a", "box20b", "box20n", "box20v", "box20ae",
          "box20af", "box20ag", "box20ay", "box20an", "box20ao", "box20aq",
-         "box20x", "box20aa", "box20ax", "box20ai", "box21", "box12", "box15a", "box15b", "box15c", "box15d", "box15i", "box15j",
+         "box20x", "box20aa", "box20ax", "box20ai", "box20aj", "box21", "box12", "box15a", "box15b", "box15c", "box15d", "box15i", "box15j",
          "box15k", "box15m", "box15n", "box15o", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",

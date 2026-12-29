@@ -109,7 +109,7 @@ TODO = "TODO 13.16"
 MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8a", "box8b", "box8c", "box9", "box10b_business_loss", "box10b_income_producing_loss",
          "box10b_gain", "box10c", "box10e", "box10f", "box10k_gains", "box10s_short_term", "box10s_long_term", "box10k_losses", "box11", "box12a", "box12b", "box12c", "box12d", "box12e", "box12f", "box12g", "box12h", "box12i", "box15a", "box15b", "box15c", "box17a", "box17b",
          "box16a", "box16b", "box16c", "box16d", "box16e", "box16f", "beginning_stock_basis", "contributions",
-         "wages_from_corporation", "box17aa", "box17ab", "box17ac", "box17an")
+         "wages_from_corporation", "box17aa", "box17ab", "box17ac", "box17an", "box17aj")
 BOOLS = ("material_participation", "trading_business", "active_participation", "all_at_risk", "officer_services",
          "qualified_farmer", "property_basis_equals_amount", "foreign_taxes_from_k3_given",
          "stock_held_over_one_year", "note_held_over_one_year", "section_1367_1g_election",
