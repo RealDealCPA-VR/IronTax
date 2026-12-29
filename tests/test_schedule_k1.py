@@ -772,3 +772,23 @@ def test_box_11_code_q_fannie_freddie_preferred_stock():
         schedule_k1.prepare([k1(box1=20000, box11q_long_term=2000, financial_institution=True)], 2025)
     with pytest.raises(ValueError, match="financial_institution"):
         schedule_k1.prepare([k1(box1=20000, box11q_long_term=2000)], 2025)
+
+
+# TODO 13.16 part 62: box 13 code L, deductions allocable to portfolio income (other), on Schedule A line 16 after the
+# basis limit (worksheet line 15o); not for Form 1040 filers from 2026.
+def test_box_13_code_l_portfolio_deductions_other(kb):
+    r = schedule_k1.prepare([k1(box1=20000, box13l=1500)], 2025)
+    assert r["facts"]["other_itemized_deductions"] == 1500
+    assert r["rows"][0]["worksheet"]["line15o"] == 1500
+    assert r["rows"][0]["worksheet"]["line18"] == 10000 + 20000 - 1500
+    # Limited by basis: 1,000 of basis against a 3,000 ordinary loss and the 1,500 (pro rata 2/3 and 1/3).
+    r = schedule_k1.prepare([k1(beginning_basis=1000, box1=-3000, box13l=1500)], 2025)
+    assert (r["facts"]["other_itemized_deductions"], r["rows"][0]["worksheet"]["suspended"]["portfolio_other"]) == \
+        (Decimal("333.33"), Decimal("1166.67"))
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000, "mortgage_interest_form_1098": 20000},
+            "partnership_k1s": [k1(box1=20000)]}
+    base = values(resolve(case, kb))
+    case["partnership_k1s"] = [k1(box1=20000, box13l=1500)]
+    assert values(resolve(case, kb))["schedule_a_total"] == base["schedule_a_total"] + 1500
+    with pytest.raises(ValueError, match="doesn't apply to Form 1040"):
+        schedule_k1.prepare([k1(box1=20000, box13l=1500)], 2026)

@@ -485,3 +485,11 @@ def test_box_12_code_ac_by_use_of_proceeds(kb):
     assert values(resolve(case, kb))["agi"] == base["agi"]
     w = schedule_k1s.prepare([k1(box1=20000, box12ac=400, debt_financed_distribution_use="personal")], 2025)
     assert w["rows"][0]["form_7203"]["line45"]["a"] == 400
+
+
+# TODO 13.16 part 62: S corporation box 12 code L on Form 7203 line 45, then Schedule A line 16 (2026: line 17).
+def test_box_12_code_l_portfolio_deductions_other():
+    for year in (2025, 2026):
+        r = schedule_k1s.prepare([k1(beginning_stock_basis=5000, box12l=800)], year)
+        assert r["rows"][0]["form_7203"]["line45"]["c"] == 800
+        assert r["totals"]["facts"]["other_itemized_deductions"] == 800
