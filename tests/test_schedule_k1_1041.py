@@ -34,7 +34,7 @@ def test_boxes_are_added_to_their_lines():
     ({"box6": 100}, "box 6 \\(ordinary business income\\)"),
     ({"box11a": 100}, "box 11 codes A and B"),
     ({"box13c": 100}, "box 13 \\(credits other than codes A and B"),
-    ({"box14a": 100}, "box 14 \\(other information\\)"),
+    ({"box14a": 100}, "box 14 other than code H"),
     ({"box2": 100}, "unknown key 'box2'"),
     ({"box1": -1}, "box1 can't be negative"),
     ({"box2a": 100, "box2b": 200}, "qualified dividends"),
@@ -138,3 +138,16 @@ def test_estimated_tax_credit_counts_as_the_fourth_installment(kb):
     v = values(wp)
     assert (v["total_tax"], v["total_payments"]) == (5075, 3000)
     assert float(v["estimated_tax_penalty"]) == pytest.approx(131.56, abs=0.10)
+
+
+def test_niit_adjustment_goes_to_form_8960_line_7_and_magi(kb):
+    # Single, 2025 (threshold 200,000). Wages 195,000, K-1 interest 3,000, box 14 code H 4,000: MAGI 198,000 + 4,000 =
+    # 202,000, 2,000 over; NII 3,000 + 4,000 = 7,000; NIIT 3.8% of 2,000 = 76 (0 without the MAGI increase).
+    def niit(wages, box1, box14h):
+        return values(resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": wages},
+                               "estate_trust_k1s": [{"estate_or_trust": "T", "box1": box1, "box14h": box14h}]}, kb))["niit"]
+    assert niit(195000, 3000, 4000) == 76
+    # Wages 250,000, interest 1,000, code H 2,000: NII 3,000 (1,000 without line 7), all over the threshold: 114.
+    assert niit(250000, 1000, 2000) == 114
+    with pytest.raises(ValueError, match="negative net investment income tax adjustment"):
+        schedule_k1_1041.prepare([{"estate_or_trust": "T", "box14h": -10}], 2025)

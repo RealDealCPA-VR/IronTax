@@ -808,6 +808,11 @@ Global acceptance rules (apply to every task):
   made on January 15 of the next year, so it joins estimated_payments and Form 2210's fourth installment; with no
   other estimated tax stated, installments 1-3 are zero. Guard fed.ind.guard.k1 1.5.0 lists only the boxes still
   not computed: 5-9, 11 codes A and B, 12, 13 other than codes A and B, and 14.
+  Part 6 done 2026-12-29: box 14 code H, the net investment income tax adjustment, when positive: Form 8960 line 7,
+  and MAGI on line 13 increased by the same amount (Instructions for Form 8960, line 7, 2024-2026; input
+  f8960_k1_1041_adjustment, rule fed.ind.form_8960 1.8.0). A negative amount, whose MAGI adjustment the trust's
+  statement gives, is refused by name. Still open in 13.18: boxes 5-9, 11 codes A and B, 12, 13 credits and 14
+  other than code H, and the items listed in the heading.
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -1765,6 +1770,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (estate and trust K-1 NIIT adjustment, 13.18 part 6):** box 14 code H on Form 8960 line 7 and MAGI.
+  Gate: 1,893 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-29 (estate and trust K-1 estimated taxes, 13.18 part 5):** box 13 code A as a January 15 payment.
   Gate: 1,892 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (estate and trust K-1 NOL and ATNOL carryovers, 13.18 part 4):** box 11 codes E and F.

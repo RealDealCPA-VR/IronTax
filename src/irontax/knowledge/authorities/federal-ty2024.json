@@ -1363,7 +1363,9 @@
       "Married Filing Jointly or Qualifying Surviving Spouse is",
       "Married Filing Separately is $125,000.",
       "Single or Head of Household is $200,000.",
-      "MAGI is your AGI as reported on Form 1040 or 1040-SR."
+      "MAGI is your AGI as reported on Form 1040 or 1040-SR.",
+      "box 14, code H, of Schedule K-1 (Form 1041), Beneficiary's Share of Income, Deductions, Credits, etc.",
+      "(Form 1041) is a positive number, enter it on Form 8960, line 7, and increase your MAGI on Form 8960, line 13 (or Form 8960,"
     ],
     "verification": "verified"
   },
@@ -3097,7 +3099,8 @@
       "Code B. Credit for backup withholding. Include this amount on line 25c of your Form 1040 or 1040-SR",
       "A short-term capital loss carryover, reported as code C, is reported on Schedule D (Form 1040), line 5. A long-term capital loss carryover, reported as code D, is reported, as appropriate, on Schedule D (Form 1040), line 12; line 5 of the 28% Rate Gain Worksheet—Line 18 in the Schedule D (Form 1040) instructions; and line 16 of the Unrecaptured Section 1250 Gain Worksheet—Line 19 in the Schedule D (Form 1040) instructions.",
       "The deduction for regular tax purposes, reported as code E, is reported on Schedule 1 (Form 1040), line 8a. A deduction for an Alternative Tax NOL (ATNOL) carryover for alternative minimum tax (AMT) purposes, reported as code F, is reported on Form 6251, line 2f.",
-      "Code A. Credit for estimated taxes. The beneficiary treats this amount as a payment of estimated tax. To figure any underpayment and penalty on Form 2210, Underpayment of Estimated Tax by Individuals, Estates, and Trusts, treat the amount entered in box 13, code A, as an estimated tax payment made on January 15, 2025."
+      "Code A. Credit for estimated taxes. The beneficiary treats this amount as a payment of estimated tax. To figure any underpayment and penalty on Form 2210, Underpayment of Estimated Tax by Individuals, Estates, and Trusts, treat the amount entered in box 13, code A, as an estimated tax payment made on January 15, 2025.",
+      "Code H. Net investment income tax. This amount is the beneficiary's adjustment for section 1411 net investment income or deductions. Enter this amount on line 7 of Form 8960, as applicable."
     ],
     "verification": "verified"
   },
