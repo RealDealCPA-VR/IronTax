@@ -6777,5 +6777,49 @@
       "5 on Form 1065, Schedule K, line 11."
     ],
     "notes": "The instruction pages print columns that the text extraction interleaves, so some sentences are quoted as consecutive fragments."
+  },
+  {
+    "id": "f1040s1-2025-8b",
+    "citation": "2025 Schedule 1 (Form 1040)",
+    "title": "Schedule 1 line 8b: gambling",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f1040s1-2025",
+    "locator": "Part I line 8b",
+    "excerpts": [
+      "b Gambling",
+      "9 Total other income. Add lines 8a through 8z"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1040gi-2025-8b",
+    "citation": "2025 Instructions for Form 1040, Schedule 1 line 8b",
+    "title": "Gambling winnings (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1040gi-2025",
+    "locator": "Schedule 1, Line 8b",
+    "excerpts": [
+      "Gambling. Enter gambling winnings not attributable to a trade or business."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1040sca-2025-16-gambling",
+    "citation": "2025 Instructions for Schedule A (Form 1040), line 16",
+    "title": "Gambling losses only to the extent of gambling winnings (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1040sca-2025",
+    "locator": "Line 16, Other Itemized Deductions",
+    "excerpts": [
+      "Gambling losses (gambling losses include, but aren't limited",
+      "only to the extent of gambling winnings reported on Schedule 1 (Form 1040), line 8b."
+    ],
+    "verification": "verified"
   }
 ]

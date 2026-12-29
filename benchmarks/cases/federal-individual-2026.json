@@ -1963,6 +1963,28 @@
         "kind": "worked",
         "derivation": "Form 7203 (Rev. December 2022): line 1 1,000; line 3a 4,000 and line 3d 500, line 4 4,500; line 5 5,500; line 6 9,000 is larger than line 5, so 9,000 - 5,500 = 3,500 is a capital gain on Form 8949 and Schedule D (stock held more than a year: long-term); line 7 0. Return: interest 500 (Form 1040 line 2b), Schedule E line 28 4,000, capital gain 3,500. Total income 40,000 + 500 + 4,000 + 3,500 = 48,000."
       }
+    },
+    {
+      "id": "gambling-winnings-and-losses-itemized-2026",
+      "category": "routine",
+      "tax_year": 2026,
+      "facts": {
+        "filing_status": "single",
+        "wages": 150000,
+        "gambling_winnings": 10000,
+        "gambling_losses": 8000,
+        "salt_real_estate_taxes": 9000
+      },
+      "expect": {
+        "values": {
+          "agi": 160000,
+          "total_tax": 27110
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "P.L. 119-21 §70114 (IRC §165(d), taxable years after 2025) and the 2026 Instructions for Schedule A (draft), line 17a: the deduction is the lesser of 90% of the gambling losses or the winnings. AGI 150,000 + 10,000 (Schedule 1 line 8b) = 160,000. Itemized: real estate taxes 9,000 (under the 40,400 SALT limit) + the lesser of 90% x 8,000 = 7,200 or 10,000 = 16,200, more than the 16,100 standard deduction (Rev. Proc. 2025-32). Taxable income 143,800; tax by Rev. Proc. 2025-32 Table 3: 17,966 + 24% x (143,800 - 105,700) 9,144 = 27,110. No NIIT; no AMT (AMTI 152,800 less the 90,100 exemption, at 26% = 16,302, under the regular tax); no overall limitation (taxable income below the 37% bracket)."
+      }
     }
   ]
 }

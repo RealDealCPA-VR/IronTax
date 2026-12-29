@@ -372,7 +372,7 @@
   },
   {
     "id": "fed.ind.schedule_a_selection",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Whether Schedule A is computed from its lines or taken as a stated total",
@@ -392,7 +392,7 @@
     "steps": [
       {
         "name": "schedule_a_from_lines",
-        "expr": "supplied(medical_dental_expenses, salt_income_or_sales_taxes, salt_real_estate_taxes, salt_personal_property_taxes, other_deductible_taxes, mortgage_interest_form_1098, mortgage_interest_not_on_1098, points_not_on_1098, mortgage_insurance_premiums, investment_interest, f4952_line1, f4952_line2, gifts_by_cash_or_check, gifts_other_than_cash, charitable_carryover, casualty_theft_losses, f4684_line14, other_itemized_deductions, mortgage_grandfathered_debt_average, mortgage_pre_2018_debt_average, mortgage_post_2017_debt_average, charity_qcc_farmer_100pct, charity_qcc_other, charity_cg_property_for_use_of, charity_other_for_use_of, charity_cg_property_non_50pct_org, charity_other_non_50pct_org, charity_cg_property_50pct_org_fmv, charity_noncash_50pct_org, charity_cash_50pct_org)",
+        "expr": "supplied(medical_dental_expenses, salt_income_or_sales_taxes, salt_real_estate_taxes, salt_personal_property_taxes, other_deductible_taxes, mortgage_interest_form_1098, mortgage_interest_not_on_1098, points_not_on_1098, mortgage_insurance_premiums, investment_interest, f4952_line1, f4952_line2, gifts_by_cash_or_check, gifts_other_than_cash, charitable_carryover, casualty_theft_losses, f4684_line14, other_itemized_deductions, mortgage_grandfathered_debt_average, mortgage_pre_2018_debt_average, mortgage_post_2017_debt_average, charity_qcc_farmer_100pct, charity_qcc_other, charity_cg_property_for_use_of, charity_other_for_use_of, charity_cg_property_non_50pct_org, charity_other_non_50pct_org, charity_cg_property_50pct_org_fmv, charity_noncash_50pct_org, charity_cash_50pct_org, gambling_losses)",
         "note": "True when any Schedule A line fact was stated; Schedule A is then computed from its lines"
       }
     ],
@@ -1098,7 +1098,7 @@
   },
   {
     "id": "fed.ind.schedule_a",
-    "version": "1.6.0",
+    "version": "1.7.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule A itemized deductions computed from its lines (before the 2026 overall limitation)",
@@ -1220,10 +1220,35 @@
         "type": "money",
         "default": 0,
         "assumption": "No other itemized deductions",
-        "description": "Schedule A line 16 (2026: line 17z): other itemized deductions from the list in the instructions, including a net qualified disaster loss of an itemizer"
+        "description": "Schedule A line 16 (2026: line 17z): other itemized deductions from the list in the instructions, including a net qualified disaster loss of an itemizer, other than gambling losses (gambling_losses)"
+      },
+      "gambling_winnings": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No gambling winnings",
+        "description": "Schedule 1 line 8b: gambling winnings not attributable to a trade or business, including lotteries, raffles and the amounts on Forms W-2G"
+      },
+      "gambling_losses": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No gambling losses",
+        "description": "Gambling losses not from a trade or business, including the cost of nonwinning bingo, lottery and raffle tickets (from 2026 also any other deduction incurred in carrying on a wagering transaction): Schedule A line 16 (2026: line 17a) allows them only to the extent of gambling_winnings, and from 2026 only 90% of them"
       }
     },
     "params": {
+      "gambling_loss_rate": {
+        "authority": [
+          "i1040sca-2024-16-gambling",
+          "i1040sca-2025-16-gambling",
+          "i1040sca-2026-17a",
+          "pl-119-21-70114"
+        ],
+        "by_year": {
+          "2024": 1,
+          "2025": 1,
+          "2026": 0.9
+        }
+      },
       "medical_floor_rate": {
         "authority": [
           "f1040sa-2024",
@@ -1451,8 +1476,20 @@
         "note": "From 2026 only the contributions above 0.5% of AGI"
       },
       {
+        "name": "gambling_loss_deduction",
+        "expr": "round_cents(min(max(0, gambling_losses) * gambling_loss_rate, max(0, gambling_winnings)))",
+        "line": "Schedule A, line 16 (2026: line 17a): gambling losses only to the extent of gambling winnings (2026: the lesser of 90% of the losses or the winnings)",
+        "authority": [
+          "i1040sca-2024-16-gambling",
+          "i1040sca-2025-16-gambling",
+          "i1040sca-2026-17a",
+          "f1040sa-2026-17a",
+          "pl-119-21-70114"
+        ]
+      },
+      {
         "name": "schedule_a_before_overall_limit",
-        "expr": "medical_deduction + taxes_paid + interest_paid + gifts_deduction + casualty_theft_losses + f4684_line15 + f4684_line18 + other_itemized_deductions",
+        "expr": "medical_deduction + taxes_paid + interest_paid + gifts_deduction + casualty_theft_losses + f4684_line15 + f4684_line18 + gambling_loss_deduction + other_itemized_deductions",
         "line": "Schedule A, line 17 (2026: Itemized Deduction Worksheet, line 1)"
       }
     ],

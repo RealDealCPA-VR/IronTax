@@ -375,6 +375,13 @@ Global acceptance rules (apply to every task):
   period — a guard flags it
   (computed from the 2026 draft with Part XI, the 100% tax on distributed earnings; Part XI makes the 2026 Form 2210
   abstain until its instructions are published; the guard is removed)
+- [x] 12.24 Gambling winnings and losses: Schedule 1 line 8b, and Schedule A line 16 (2026: line 17a) only to the
+  extent of the winnings, with the 2026 limit to 90% of the losses (P.L. 119-21 §70114, IRC §165(d))
+  (done 2026-12-28 for 2024-2026: gambling_winnings in fed.ind.income 1.13.0; gambling_losses in fed.ind.schedule_a
+  1.7.0, step gambling_loss_deduction with param gambling_loss_rate 1, 1 and 0.9; a stated gambling_losses chooses
+  the Schedule A path (fed.ind.schedule_a_selection 1.2.0). Before this, winnings could only go in other_income and
+  losses in other_itemized_deductions, which for 2026 would have allowed all of the losses on line 17z. Winnings
+  and losses of a gambling trade or business stay on Schedule C as stated.)
 
 ## Phase 13 — Business, entity, and property coverage
 
@@ -1659,6 +1666,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (gambling winnings and losses, 12.24):** Schedule 1 line 8b; Schedule A line 16, 2026 line 17a at 90%.
+  Gate: 1,853 tests pass; bench 515/515 (99 source-proven, 416 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (Schedule K GILTI and subpart F, 13.19 part 18):** an S corporation's inclusions to each shareholder's K-1.
   Gate: 1,849 tests pass; bench 513/513 (99 source-proven, 414 hand-worked); 190 rules, 1,003 authorities, 583 snapshots.
 - **2026-12-28 (S corporation GILTI and subpart F inclusions, 13.16 part 31):** box 10 codes E and F to lines 8o and 8n.

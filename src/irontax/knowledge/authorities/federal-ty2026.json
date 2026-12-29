@@ -6497,5 +6497,85 @@
       "5 on Form 1065, Schedule K, line 11."
     ],
     "notes": "The instruction pages print columns that the text extraction interleaves, so some sentences are quoted as consecutive fragments."
+  },
+  {
+    "id": "f1040s1-2026-8b",
+    "citation": "2026 Schedule 1 (Form 1040)",
+    "title": "Schedule 1 line 8b: gambling",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f1040s1-2026",
+    "locator": "Part I line 8b",
+    "excerpts": [
+      "8b Gambling",
+      "9 Total other income. Add lines 8a through 8z"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1040gi-2026-8b",
+    "citation": "2026 Instructions for Form 1040 (draft), Schedule 1 line 8b",
+    "title": "Gambling winnings (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040gi-2026-draft",
+    "locator": "Schedule 1, Line 8b",
+    "excerpts": [
+      "Gambling. Enter gambling winnings",
+      "not attributable to a trade or business."
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i1040sca-2026-17a",
+    "citation": "2026 Instructions for Schedule A (Form 1040) (draft), line 17a",
+    "title": "Deductible gambling losses: the lesser of 90% of the losses or the winnings (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040sca-2026-draft",
+    "locator": "Line 17a",
+    "excerpts": [
+      "Line 17a. Deductible gambling losses. Your gambling loss",
+      "deduction is now limited to the lesser of (1) 90% of your",
+      "gambling losses or (2) your gambling winnings."
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19). The page interleaves two columns, so the sentence is quoted as consecutive fragments."
+  },
+  {
+    "id": "f1040sa-2026-17a",
+    "citation": "2026 Schedule A (Form 1040) (draft), line 17a",
+    "title": "Schedule A line 17a: deductible gambling losses",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f1040sa-2026-draft",
+    "locator": "Line 17a",
+    "excerpts": [
+      "17a Deductible gambling losses",
+      "If you have gambling winnings that you reported on Schedule C or Schedule E, check here"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "pl-119-21-70114",
+    "citation": "Pub. L. 119-21, §70114 (IRC §165(d))",
+    "title": "Wagering losses: 90% of the losses, only to the extent of the gains (taxable years after 2025)",
+    "type": "statute",
+    "effective_from": "2026-01-01",
+    "source_id": "pl-119-21",
+    "locator": "Sec. 70114",
+    "excerpts": [
+      "SEC. 70114. EXTENSION AND MODIFICATION OF LIMITATION ON WAGERING LOSSES.",
+      "shall be equal to 90 percent of the amount of such losses during such taxable year, and",
+      "shall be allowed only to the extent of the gains from such transactions during such taxable year.",
+      "the term ‘losses from wagering transactions’ includes any deduction otherwise allowable under this chapter incurred in carrying on any wagering transaction."
+    ],
+    "verification": "verified"
   }
 ]

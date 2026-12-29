@@ -3642,6 +3642,28 @@
         "kind": "worked",
         "derivation": "Shareholder's Instructions for Schedule K-1 (Form 1120-S) (2025), box 10 code E: the 3,000 GILTI amount (the corporation elected entity treatment under Proposed Regulations section 1.958-1(e)(2)) goes on Schedule 1 line 8o; code F: the 2,000 subpart F inclusion is reported on Form 1040 (Schedule 1 line 8n, section 951(a) inclusion). 2025 single: AGI 120,000 + 5,000 = 125,000; taxable income 125,000 - 15,750 = 109,250; tax by the rate schedule 1,192.50 + 4,386 + 12,072.50 + 24% x 5,900 = 19,067 (no NIIT: modified AGI under 200,000)."
       }
+    },
+    {
+      "id": "gambling-winnings-and-losses-itemized-2025",
+      "category": "routine",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 150000,
+        "gambling_winnings": 10000,
+        "gambling_losses": 8000,
+        "salt_real_estate_taxes": 9000
+      },
+      "expect": {
+        "values": {
+          "agi": 160000,
+          "total_tax": 27167
+        }
+      },
+      "evidence": {
+        "kind": "worked",
+        "derivation": "2025 Instructions for Form 1040 (Schedule 1 line 8b: gambling winnings not attributable to a trade or business) and for Schedule A (line 16: gambling losses only to the extent of the winnings on line 8b). AGI 150,000 + 10,000 = 160,000. Itemized: real estate taxes 9,000 (under the 40,000 SALT limit; MAGI under 500,000) + gambling losses 8,000 (all of them: within the 10,000 winnings) = 17,000, more than the 15,750 standard deduction. Taxable income 143,000; tax by the rate schedule 1,192.50 + 4,386 + 12,072.50 + 24% x (143,000 - 103,350) 9,516 = 27,167. No NIIT (modified AGI under 200,000); no AMT (AMTI 152,000 less the 88,100 exemption, at 26% = 16,614, under the regular tax)."
+      }
     }
   ]
 }

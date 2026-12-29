@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.income",
-    "version": "1.12.0",
+    "version": "1.13.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total income (Form 1040 line 9) for the supported income types",
@@ -100,11 +100,17 @@
         "assumption": "No QEF net capital gain (Form 8621 line 7c)",
         "description": "Form 8621 line 7c: net capital gain of qualified electing funds, a long-term gain in Part II of Schedule D (figured from the case's pfics list)"
       },
+      "gambling_winnings": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No gambling winnings",
+        "description": "Schedule 1 line 8b: gambling winnings not attributable to a trade or business, including lotteries, raffles and the amounts on Forms W-2G"
+      },
       "other_income": {
         "type": "money",
         "default": 0,
         "assumption": "No other Schedule 1 income",
-        "description": "Other Schedule 1 additional income already determined by the preparer (e.g. unemployment compensation)"
+        "description": "Other Schedule 1 additional income already determined by the preparer (e.g. unemployment compensation), other than gambling winnings (gambling_winnings, line 8b)"
       },
       "qualified_dividends": {
         "type": "money",
@@ -171,12 +177,17 @@
       },
       {
         "name": "additional_income_before_passive",
-        "expr": "schedule_c_net_profit + form_4797_other_gains + schedule_e_nonpassive + other_income + pfic_ordinary_income + section_951_inclusion + section_951a_inclusion + form_8814_line12 - (form_2555_line45 if files_form_2555 else 0) - nol_deduction",
-        "line": "Schedule 1, line 10 (line 8n: section 951(a) inclusions from Form 5471 Schedule I; line 8o: the section 951A(a) inclusion from Form 8992; line 8z with the Form 8621 ordinary amounts; line 8a: the NOL deduction, and line 8d: the Form 2555 exclusions, as negative amounts)",
+        "expr": "schedule_c_net_profit + form_4797_other_gains + schedule_e_nonpassive + other_income + gambling_winnings + pfic_ordinary_income + section_951_inclusion + section_951a_inclusion + form_8814_line12 - (form_2555_line45 if files_form_2555 else 0) - nol_deduction",
+        "line": "Schedule 1, line 10 (line 8b: gambling winnings; line 8n: section 951(a) inclusions from Form 5471 Schedule I; line 8o: the section 951A(a) inclusion from Form 8992; line 8z with the Form 8621 ordinary amounts; line 8a: the NOL deduction, and line 8d: the Form 2555 exclusions, as negative amounts)",
         "authority": [
           "f1040s1-2024-8a",
           "f1040s1-2025-8a",
           "f1040s1-2026-8a",
+          "f1040s1-2024-8b",
+          "f1040s1-2025-8b",
+          "f1040s1-2026-8b",
+          "i1040gi-2025-8b",
+          "i1040gi-2026-8b",
           "f1040s1-2024",
           "f1040s1-2024-2555",
           "f1040s1-2025",
