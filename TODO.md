@@ -1958,6 +1958,12 @@ Global acceptance rules (apply to every task):
   credits prorated by line N come off. Lines C, H and N are taken to four decimals, as Form 540NR lines 36 and 38.
   Line 13 for columns (a)-(c) is stated; column (d) is line 62, and line 14b column (d) is lines 71 and 72. Worksheet
   II on Form 540NR carries a column (c) underpayment too.
+  Part 8 done 2026-12-29: a return filed with its tax paid before February 1 (ca.ind.form_540 2.11.0, form_540nr
+  2.9.0; ca_5805_paid_before_feb_1 with ca_5805_return_payment and ca_5805_return_days after January 15). That tax
+  goes in Worksheet II line 2 column (d). It pays earlier underpayments after the January 15 payments, for 199 days
+  plus the days after January 15 in rate period 2, and the January 15 installment carries no penalty. Refused by
+  name: a return payment that leaves column (d) short, and a day count outside 0-16. Still refused: estimated
+  payments made off their due dates (the subsequent-payment computations need each payment's date).
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
 
@@ -2145,6 +2151,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (FTB 5805 return filed before February 1, 14.4 part 8):** tax paid with the return in column (d).
+  Gate: 2,082 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,055 authorities, 617 snapshots.
 - **2026-12-29 (FTB 5805 annualized method on Form 540NR, 14.4 part 7):** Worksheet I into Part III line 12.
   Gate: 2,078 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,055 authorities, 617 snapshots.
 - **2026-12-29 (FTB 5805 annualized method, 14.4 part 6):** Part III into Worksheet II line 1 on Form 540.

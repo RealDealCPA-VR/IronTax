@@ -661,7 +661,7 @@ def test_form_540nr_ftb_5805_regular_method():
 @pytest.mark.parametrize("extra, words", [
     ({"ca_5805_short_method": True}, "not both"),
     ({"ca_5805_paid_on_due_dates": False}, "subsequent-payment"),
-    ({"ca_5805_paid_before_feb_1": True}, "February 1"),
+    ({"ca_5805_paid_before_feb_1": True, "ca_5805_return_payment": 0, "ca_5805_return_days": 5}, "February 1"),
     ({"ca_5805_est_q4": 900}, "must add up"),
 ])
 def test_form_ftb_5805_regular_method_refusals(extra, words):
@@ -734,3 +734,37 @@ def test_form_540nr_ftb_5805_annualized_method_withheld_late():
     _, v, _ = _nr(2025, **NR_ANNUAL, ca_5805_uneven_withholding=True, ca_5805_withheld_q1=0, ca_5805_withheld_q2=0,
                   ca_5805_withheld_q3=0, ca_5805_withheld_q4=1500)
     assert v["ca_nr_line123"] == Decimal("47.87")
+
+
+# TODO 14.4 part 8: tax paid with a return filed before February 1 (2025 Worksheet II). Withholding 4,000 as 2,000 /
+# 2,000 / 0 / 0, no estimates, and the 2,914.98 balance paid with a return filed January 26 (11 days after January 15).
+# Column (a) is over by 132.96; column (b) 356.43 short, paid with the return: 15 days at 8% (1.17) and 199 + 11 = 210
+# days at 7% (14.35). Column (d) is covered and the January 15 installment carries no penalty. Total 15.52.
+FEB1 = {**REG, "ca_withholding": 4000, "ca_estimated_payments": 0, "ca_5805_uneven_withholding": True,
+        "ca_5805_withheld_q1": 2000, "ca_5805_withheld_q2": 2000, "ca_5805_withheld_q3": 0, "ca_5805_withheld_q4": 0,
+        "ca_5805_paid_before_feb_1": True, "ca_5805_return_payment": 2914.98, "ca_5805_return_days": 11}
+
+
+def test_form_ftb_5805_return_filed_before_february_1():
+    _, v, _ = _run(2025, **FEB1)
+    assert v["ca_line113"] == Decimal("15.52")
+
+
+@pytest.mark.parametrize("extra, words", [
+    ({"ca_5805_return_payment": 100}, "must pay the balance"),
+    ({"ca_5805_return_days": 20}, "0 to 16"),
+])
+def test_form_ftb_5805_return_filed_before_february_1_refusals(extra, words):
+    _, _, abstained = _run(2025, **{**FEB1, **extra})
+    assert words in abstained["ca_line113"]
+
+
+def test_form_540nr_ftb_5805_return_filed_before_february_1():
+    # Form 540NR (2025): installments 545.62 / 727.49 / 0 / 545.62 against withholding 500 / 1,000 / 0 / 0 and 400 paid
+    # with a return filed January 20. Column (a) is 45.62 short, paid June 15 (61 days at 8% = 0.61); column (b) is
+    # over, and the 226.89 carried plus the 400 cover column (d), which carries no penalty.
+    _, v, _ = _nr(2025, ca_5805_regular_method=True, ca_prior_year_tax=3000, ca_prior_year_ca_agi=80000,
+                  ca_5805_uneven_withholding=True, ca_5805_withheld_q1=500, ca_5805_withheld_q2=1000,
+                  ca_5805_withheld_q3=0, ca_5805_withheld_q4=0, ca_5805_paid_before_feb_1=True,
+                  ca_5805_return_payment=400, ca_5805_return_days=5)
+    assert v["ca_nr_line123"] == Decimal("0.61")

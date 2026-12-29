@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540nr",
-    "version": "2.8.0",
+    "version": "2.9.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California nonresident or part-year resident income tax return (Form 540NR)",
@@ -57,7 +57,7 @@
       "Schedule S (Other State Tax Credit) for a nonresident of California",
       "Form FTB 5805 Worksheet II (regular method)"
     ],
-    "notes": "Lines 7-31 are the Form 540 computation on income from all sources (ca.ind.form_540: Schedule CA columns B and C, the deduction, line 19 and the line 31 tax). California AGI (Schedule CA (540NR) Part II line 27 column E) is stated. Part IV prorates the deduction by California AGI over AGI from all sources; line 36 is the tax rate on all income, rounded to four places as the FTB does, and lines 38-39 prorate the exemption credits (after the AGI Limitation Worksheet). Line 50 is the FTB 3506 credit (not prorated; a nonresident needs California-source earned income) and line 61 the renter's credit by full months of residence (6-11). Lines 51-55 figure the joint custody head of household or dependent parent credit (30% of line 31 less line 11, or line n, plus line 41) and the senior head of household credit (2% of line 19), each prorated by line 38 and capped. The other special credits (lines 58-60), Schedule P (540NR) Part II is figured when there are no stated AMT adjustments: the total tentative minimum tax (Schedule P (540) Part I and lines 22-24 on income from all sources) gives the California AMT rate (line 42, four places), applied to California AMTI (California AGI less the AMT itemized deductions prorated by line 38); line 45 less line 37 is line 71. With stated adjustments the AMT is stated. With a tentative minimum tax the child and dependent care credit offsets only line 42 less it (Part III Section A1). The refundable credits on lines 85-87 are the form FTB 3514 CalEITC, YCTC and FYTC (figured as on Form 540: California earned income is wages subject to California withholding, through ca_eitc_earned_income_adjustment) times line 38, for filers who lived in California at least 183 days; Worksheet 4 (negative total taxable income) is refused. Line 84 (the motion picture credit) is stated. Line 123 is the stated penalty unless the form FTB 5805 short method is chosen (line 1 is lines 63, 71 and 72 plus section 453A interest; line 3 lines 81 and 83; the $1,000,000 test uses California AGI, line 32). Schedule S (credit code 187, lines 58-59) is figured for a nonresident all year whose state of residence is in General Information D (Arizona, Guam, Oregon or Virginia): line 2 is line 63 before the credit, line 4 California AGI (line 32), line 9 the total AGI taxed by the state of residence; the credit is not prorated by line 38 and, in Schedule P (540NR) Section B3, is not limited by the tentative minimum tax. Part-year residents, another state, more than one state and stated special credits beside it are refused. Form FTB 5805 Worksheet II (regular method): line 1 is Part II line 6 times 30%, 40%, 0% and 30%; line 2 the estimated payments made by each due date plus withholding (Part II line 3) in the same shares, or the actual uneven amounts. Lines 3-9 apply each payment to earlier underpayments first. The penalty runs on each underpayment from its due date to the due date of the payment that pays it, or to April 15 of the next year, at each period's rate (2024: 7% over 366 days to June 30, 8% over 365 after; 2025: 8% then 7%, over 365). Days are counted as the FTB's maximum-days table counts them (76 and 289 for the first installment, 15 and 289 for the second, 212 for the third, 90 for the fourth): after the due date through the day paid, so an underpayment paid on June 15 runs 61 days, and rate period 2 runs 77 days to September 15 and 199 to January 15. Each payment is taken as made on its due date; payments made on other dates and tax paid with a return filed before February 1 are refused. The annualized income installment method (form FTB 5805 Part III, 2024-2025) uses Form 540's Part III lines 1-10 on total AGI from all sources, then Worksheet I, Prorated Tax for Form 540NR Filers: the tax rate on annualized total taxable income (line C) applied to annualized California taxable income (line K: annualized California AGI less the deduction prorated by line H), less the exemption credits prorated by line N (lines C, H and N to four decimals, as Form 540NR lines 36 and 38). Line 13 for columns (a)-(c) is stated (Form 540NR lines 51-62 refigured); column (d) is line 62, and line 14b column (d) lines 71 and 72.",
+    "notes": "Lines 7-31 are the Form 540 computation on income from all sources (ca.ind.form_540: Schedule CA columns B and C, the deduction, line 19 and the line 31 tax). California AGI (Schedule CA (540NR) Part II line 27 column E) is stated. Part IV prorates the deduction by California AGI over AGI from all sources; line 36 is the tax rate on all income, rounded to four places as the FTB does, and lines 38-39 prorate the exemption credits (after the AGI Limitation Worksheet). Line 50 is the FTB 3506 credit (not prorated; a nonresident needs California-source earned income) and line 61 the renter's credit by full months of residence (6-11). Lines 51-55 figure the joint custody head of household or dependent parent credit (30% of line 31 less line 11, or line n, plus line 41) and the senior head of household credit (2% of line 19), each prorated by line 38 and capped. The other special credits (lines 58-60), Schedule P (540NR) Part II is figured when there are no stated AMT adjustments: the total tentative minimum tax (Schedule P (540) Part I and lines 22-24 on income from all sources) gives the California AMT rate (line 42, four places), applied to California AMTI (California AGI less the AMT itemized deductions prorated by line 38); line 45 less line 37 is line 71. With stated adjustments the AMT is stated. With a tentative minimum tax the child and dependent care credit offsets only line 42 less it (Part III Section A1). The refundable credits on lines 85-87 are the form FTB 3514 CalEITC, YCTC and FYTC (figured as on Form 540: California earned income is wages subject to California withholding, through ca_eitc_earned_income_adjustment) times line 38, for filers who lived in California at least 183 days; Worksheet 4 (negative total taxable income) is refused. Line 84 (the motion picture credit) is stated. Line 123 is the stated penalty unless the form FTB 5805 short method is chosen (line 1 is lines 63, 71 and 72 plus section 453A interest; line 3 lines 81 and 83; the $1,000,000 test uses California AGI, line 32). Schedule S (credit code 187, lines 58-59) is figured for a nonresident all year whose state of residence is in General Information D (Arizona, Guam, Oregon or Virginia): line 2 is line 63 before the credit, line 4 California AGI (line 32), line 9 the total AGI taxed by the state of residence; the credit is not prorated by line 38 and, in Schedule P (540NR) Section B3, is not limited by the tentative minimum tax. Part-year residents, another state, more than one state and stated special credits beside it are refused. Form FTB 5805 Worksheet II (regular method): line 1 is Part II line 6 times 30%, 40%, 0% and 30%; line 2 the estimated payments made by each due date plus withholding (Part II line 3) in the same shares, or the actual uneven amounts. Lines 3-9 apply each payment to earlier underpayments first. The penalty runs on each underpayment from its due date to the due date of the payment that pays it, or to April 15 of the next year, at each period's rate (2024: 7% over 366 days to June 30, 8% over 365 after; 2025: 8% then 7%, over 365). Days are counted as the FTB's maximum-days table counts them (76 and 289 for the first installment, 15 and 289 for the second, 212 for the third, 90 for the fourth): after the due date through the day paid, so an underpayment paid on June 15 runs 61 days, and rate period 2 runs 77 days to September 15 and 199 to January 15. Each payment is taken as made on its due date; payments made on other dates and tax paid with a return filed before February 1 are refused. The annualized income installment method (form FTB 5805 Part III, 2024-2025) uses Form 540's Part III lines 1-10 on total AGI from all sources, then Worksheet I, Prorated Tax for Form 540NR Filers: the tax rate on annualized total taxable income (line C) applied to annualized California taxable income (line K: annualized California AGI less the deduction prorated by line H), less the exemption credits prorated by line N (lines C, H and N to four decimals, as Form 540NR lines 36 and 38). Line 13 for columns (a)-(c) is stated (Form 540NR lines 51-62 refigured); column (d) is line 62, and line 14b column (d) lines 71 and 72. A return filed with its tax paid before February 1 (ca_5805_paid_before_feb_1; ca_5805_return_payment, ca_5805_return_days after January 15) puts that tax in Worksheet II column (d); it pays earlier underpayments after the January 15 payments, for 199 days plus the days after January 15 in rate period 2, and the January 15 installment carries no penalty (refused when column (d) is still short).",
     "inputs": {
       "ca_withholding": {
         "type": "money",
@@ -316,6 +316,14 @@
       "ca_5805_ai_nr_ca_agi_c": {
         "type": "money",
         "description": "Form FTB 5805 Worksheet I line D, column (c): California AGI (Schedule CA (540NR) Part IV line 1) for January 1 through August 31 (column (d) is line 32)"
+      },
+      "ca_5805_return_payment": {
+        "type": "money",
+        "description": "Form FTB 5805 Worksheet II line 2, column (d): the tax paid with a return filed before February 1 (asked only when ca_5805_paid_before_feb_1)"
+      },
+      "ca_5805_return_days": {
+        "type": "number",
+        "description": "The number of days after January 15 that the return was filed and its tax paid: 0 to 16, before February 1 (asked only when ca_5805_paid_before_feb_1)"
       }
     },
     "params": {
@@ -833,7 +841,7 @@
       {
         "name": "ca_nr_5805w_4d",
         "line": "Worksheet II line 4, column (d)",
-        "expr": "ca_nr_5805w_2d + ca_nr_5805w_9c"
+        "expr": "ca_nr_5805w_2d + ca_nr_5805w_ret + ca_nr_5805w_9c"
       },
       {
         "name": "ca_nr_5805w_6d",
@@ -863,12 +871,12 @@
       {
         "name": "ca_nr_5805w_pad",
         "line": "Column (a) underpayment paid on January 15",
-        "expr": "min(ca_nr_5805w_8a - ca_nr_5805w_pab - ca_nr_5805w_pac, ca_nr_5805w_4d)"
+        "expr": "min(ca_nr_5805w_8a - ca_nr_5805w_pab - ca_nr_5805w_pac, ca_nr_5805w_4d - ca_nr_5805w_ret)"
       },
       {
         "name": "ca_nr_5805w_pbd",
         "line": "Column (b) underpayment paid on January 15",
-        "expr": "min(ca_nr_5805w_8b - ca_nr_5805w_pbc, ca_nr_5805w_4d - ca_nr_5805w_pad)"
+        "expr": "min(ca_nr_5805w_8b - ca_nr_5805w_pbc, ca_nr_5805w_4d - ca_nr_5805w_ret - ca_nr_5805w_pad)"
       },
       {
         "name": "ca_nr_5805w_11a",
@@ -878,7 +886,7 @@
       {
         "name": "ca_nr_5805w_13a",
         "line": "Worksheet II line 13, column (a) (rate period 2)",
-        "expr": "round_cents((ca_nr_5805w_pac * ca_nr_5805w['p2_to_c'] + ca_nr_5805w_pad * ca_nr_5805w['p2_to_d'] + (ca_nr_5805w_8a - ca_nr_5805w_pab - ca_nr_5805w_pac - ca_nr_5805w_pad) * ca_nr_5805w['a2']) * ca_nr_5805w['r2'] / ca_nr_5805w['y2'])"
+        "expr": "round_cents((ca_nr_5805w_pac * ca_nr_5805w['p2_to_c'] + ca_nr_5805w_pad * ca_nr_5805w['p2_to_d'] + ca_nr_5805w_rad * (ca_nr_5805w['p2_to_d'] + ca_nr_5805w_retdays) + (ca_nr_5805w_8a - ca_nr_5805w_pab - ca_nr_5805w_pac - ca_nr_5805w_pad - ca_nr_5805w_rad) * ca_nr_5805w['a2']) * ca_nr_5805w['r2'] / ca_nr_5805w['y2'])"
       },
       {
         "name": "ca_nr_5805w_11b",
@@ -888,17 +896,17 @@
       {
         "name": "ca_nr_5805w_13b",
         "line": "Worksheet II line 13, column (b) (rate period 2)",
-        "expr": "round_cents((ca_nr_5805w_pbc * ca_nr_5805w['p2_to_c'] + ca_nr_5805w_pbd * ca_nr_5805w['p2_to_d'] + (ca_nr_5805w_8b - ca_nr_5805w_pbc - ca_nr_5805w_pbd) * ca_nr_5805w['b2']) * ca_nr_5805w['r2'] / ca_nr_5805w['y2'])"
+        "expr": "round_cents((ca_nr_5805w_pbc * ca_nr_5805w['p2_to_c'] + ca_nr_5805w_pbd * ca_nr_5805w['p2_to_d'] + ca_nr_5805w_rbd * (ca_nr_5805w['p2_to_d'] + ca_nr_5805w_retdays) + (ca_nr_5805w_8b - ca_nr_5805w_pbc - ca_nr_5805w_pbd - ca_nr_5805w_rbd) * ca_nr_5805w['b2']) * ca_nr_5805w['r2'] / ca_nr_5805w['y2'])"
       },
       {
         "name": "ca_nr_5805w_13d",
         "line": "Worksheet II line 13, column (d) (rate period 2)",
-        "expr": "round_cents(ca_nr_5805w_8d * ca_nr_5805w['d2'] * ca_nr_5805w['r2'] / ca_nr_5805w['y2'])"
+        "expr": "0 if ca_5805_paid_before_feb_1 else round_cents(ca_nr_5805w_8d * ca_nr_5805w['d2'] * ca_nr_5805w['r2'] / ca_nr_5805w['y2'])"
       },
       {
         "name": "ca_nr_5805w_line14",
         "line": "Form FTB 5805 Worksheet II line 14 (Part II line 13)",
-        "expr": "0 if ca_nr_5805w_8a + ca_nr_5805w_8b + ca_nr_5805w_8c + ca_nr_5805w_8d <= 0 else (unsupported('tax paid with a return filed before February 1 (form FTB 5805 Worksheet II column (d)) is not figured (TODO 14.4)') if ca_5805_paid_before_feb_1 else (unsupported('an estimated payment made before or after its due date needs the Worksheet II subsequent-payment computations, which are not figured (TODO 14.4)') if ca_nr_5805w_est > 0 and not ca_5805_paid_on_due_dates else ca_nr_5805w_11a + ca_nr_5805w_13a + ca_nr_5805w_11b + ca_nr_5805w_13b + ca_nr_5805w_13c + ca_nr_5805w_13d))",
+        "expr": "0 if ca_nr_5805w_8a + ca_nr_5805w_8b + ca_nr_5805w_8c + ca_nr_5805w_8d <= 0 else (unsupported('with a return filed before February 1 the tax paid with it must pay the balance: Worksheet II line 8 column (d) is still short') if ca_5805_paid_before_feb_1 and ca_nr_5805w_8d > 0 else (unsupported('an estimated payment made before or after its due date needs the Worksheet II subsequent-payment computations, which are not figured (TODO 14.4)') if ca_nr_5805w_est > 0 and not ca_5805_paid_on_due_dates else ca_nr_5805w_11a + ca_nr_5805w_13a + ca_nr_5805w_11b + ca_nr_5805w_13b + ca_nr_5805w_13c + ca_nr_5805w_13d))",
         "note": "Form FTB 5805 Worksheet II (regular method): line 1 is Part II line 6 times 30%, 40%, 0% and 30%; line 2 the estimated payments made by each due date plus withholding (Part II line 3) in the same shares, or the actual uneven amounts. Lines 3-9 apply each payment to earlier underpayments first. The penalty runs on each underpayment from its due date to the due date of the payment that pays it, or to April 15 of the next year, at each period's rate (2024: 7% over 366 days to June 30, 8% over 365 after; 2025: 8% then 7%, over 365). Days are counted as the FTB's maximum-days table counts them (76 and 289 for the first installment, 15 and 289 for the second, 212 for the third, 90 for the fourth): after the due date through the day paid, so an underpayment paid on June 15 runs 61 days, and rate period 2 runs 77 days to September 15 and 199 to January 15. Each payment is taken as made on its due date; payments made on other dates and tax paid with a return filed before February 1 are refused."
       },
       {
@@ -1524,12 +1532,37 @@
       {
         "name": "ca_nr_5805w_pcd",
         "line": "Column (c) underpayment paid on January 15",
-        "expr": "min(ca_nr_5805w_8c, ca_nr_5805w_4d - ca_nr_5805w_pad - ca_nr_5805w_pbd)"
+        "expr": "min(ca_nr_5805w_8c, ca_nr_5805w_4d - ca_nr_5805w_ret - ca_nr_5805w_pad - ca_nr_5805w_pbd)"
+      },
+      {
+        "name": "ca_nr_5805w_ret",
+        "line": "Worksheet II line 2, column (d): tax paid with a return filed before February 1",
+        "expr": "(ca_5805_return_payment if 0 <= ca_5805_return_days <= 16 else unsupported('ca_5805_return_days counts the days after January 15 to a filing before February 1: 0 to 16')) if ca_5805_paid_before_feb_1 else 0"
+      },
+      {
+        "name": "ca_nr_5805w_retdays",
+        "line": "Days after January 15 that the return was filed and its tax paid",
+        "expr": "ca_5805_return_days if ca_5805_paid_before_feb_1 else 0"
+      },
+      {
+        "name": "ca_nr_5805w_rad",
+        "line": "Column (a) underpayment paid with the return",
+        "expr": "min(ca_nr_5805w_8a - ca_nr_5805w_pab - ca_nr_5805w_pac - ca_nr_5805w_pad, ca_nr_5805w_ret)"
+      },
+      {
+        "name": "ca_nr_5805w_rbd",
+        "line": "Column (b) underpayment paid with the return",
+        "expr": "min(ca_nr_5805w_8b - ca_nr_5805w_pbc - ca_nr_5805w_pbd, ca_nr_5805w_ret - ca_nr_5805w_rad)"
+      },
+      {
+        "name": "ca_nr_5805w_rcd",
+        "line": "Column (c) underpayment paid with the return",
+        "expr": "min(ca_nr_5805w_8c - ca_nr_5805w_pcd, ca_nr_5805w_ret - ca_nr_5805w_rad - ca_nr_5805w_rbd)"
       },
       {
         "name": "ca_nr_5805w_13c",
         "line": "Worksheet II line 13, column (c) (rate period 2: 212 days from September 15)",
-        "expr": "round_cents((ca_nr_5805w_pcd * (ca_nr_5805w['c2'] - ca_nr_5805w['d2']) + (ca_nr_5805w_8c - ca_nr_5805w_pcd) * ca_nr_5805w['c2']) * ca_nr_5805w['r2'] / ca_nr_5805w['y2'])",
+        "expr": "round_cents((ca_nr_5805w_pcd * (ca_nr_5805w['c2'] - ca_nr_5805w['d2']) + ca_nr_5805w_rcd * (ca_nr_5805w['c2'] - ca_nr_5805w['d2'] + ca_nr_5805w_retdays) + (ca_nr_5805w_8c - ca_nr_5805w_pcd - ca_nr_5805w_rcd) * ca_nr_5805w['c2']) * ca_nr_5805w['r2'] / ca_nr_5805w['y2'])",
         "authority": [
           "ftb-5805-annualized-2024",
           "ftb-5805-annualized-2025",
@@ -1619,6 +1652,11 @@
       "ca_nr_5805w_5d",
       "ca_nr_5805w_pcd",
       "ca_nr_5805w_13c",
+      "ca_nr_5805w_ret",
+      "ca_nr_5805w_retdays",
+      "ca_nr_5805w_rad",
+      "ca_nr_5805w_rbd",
+      "ca_nr_5805w_rcd",
       "ca_nr_5805w_line14",
       "ca_nr_line123",
       "ca_nr_line124",

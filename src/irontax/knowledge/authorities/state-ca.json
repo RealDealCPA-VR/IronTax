@@ -1674,7 +1674,7 @@
     "effective_from": "2024-01-01",
     "effective_to": "2024-12-31",
     "source_id": "ftb-5805-instructions-2024",
-    "locator": "Instructions for Worksheet II (lines 1, 2 and 8; Payment Application; maximum days); Worksheet II Parts I and II",
+    "locator": "Instructions for Worksheet II (lines 1, 2 and 8; Payment Application; Subsequent Payments; maximum days); Worksheet II Parts I and II",
     "url": "https://www.ftb.ca.gov/forms/2024/2024-5805-instructions.html",
     "excerpts": [
       "For most taxpayers, this is the amount shown on form FTB 5805, Side 2, Part II, line 6 multiplied by 30% for column (a) and column (d), enter -0- in column (c), and 40% for column (b).",
@@ -1685,7 +1685,9 @@
       "Underpayment on line 8 (see instructions) × (Number of days on line 10 ÷ 366) × .07",
       "Rate Period 2: July 1, 2024 – April 15, 2025",
       "Underpayment on line 8 (see instructions) × (Number of days on line 12 ÷ 365) × .08",
-      "If you file your tax return and pay the tax due before February 1, 2025, enter the amount of tax paid with your tax return in column (d)."
+      "If you file your tax return and pay the tax due before February 1, 2025, enter the amount of tax paid with your tax return in column (d).",
+      "In this case, you will not owe a penalty for the estimate payment due by January 15, 2025.",
+      "However, if the payment reduced the underpayment to zero, there are no further computations to make for that column. In that case, you count the number of days from the installment due date to the date paid."
     ],
     "verification": "verified"
   },
@@ -1698,7 +1700,7 @@
     "effective_from": "2025-01-01",
     "effective_to": "2025-12-31",
     "source_id": "ftb-5805-instructions-2025",
-    "locator": "Instructions for Worksheet II (lines 1, 2 and 8; Payment Application; maximum days); Worksheet II Parts I and II",
+    "locator": "Instructions for Worksheet II (lines 1, 2 and 8; Payment Application; Subsequent Payments; maximum days); Worksheet II Parts I and II",
     "url": "https://www.ftb.ca.gov/forms/2025/2025-5805-instructions.html",
     "excerpts": [
       "For most taxpayers, this is the amount shown on form FTB 5805, Side 2, Part II, line 6 multiplied by 30% for column (a) and column (d), enter -0- in column (c), and 40% for column (b).",
@@ -1709,7 +1711,9 @@
       "Underpayment on line 8 (see instructions) × (Number of days on line 10 ÷ 365) × .08",
       "Rate Period 2: July 1, 2025 – April 15, 2026",
       "Underpayment on line 8 (see instructions) × (Number of days on line 12 ÷ 365) × .07",
-      "If you file your tax return and pay the tax due before February 1, 2026, enter the amount of tax paid with your tax return in column (d)."
+      "If you file your tax return and pay the tax due before February 1, 2026, enter the amount of tax paid with your tax return in column (d).",
+      "In this case, you will not owe a penalty for the estimate payment due by January 15, 2026.",
+      "However, if the payment reduced the underpayment to zero, there are no further computations to make for that column. In that case, you count the number of days from the installment due date to the date paid."
     ],
     "verification": "verified"
   },
