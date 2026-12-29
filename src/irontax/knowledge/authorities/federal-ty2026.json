@@ -2644,7 +2644,9 @@
       "Individuals who received social security retirement or disability benefits, and are partners in farm partnerships that receive conservation reserve program payments, don’t pay self-employment tax on their portion of the payments.",
       "this indicates that you or a person related to you has a payment obligation with respect to the partnership’s liabilities.",
       "Code AA. Section 704(c) information. The partnership will show the portion of income or deduction items allocated to you under section 704(c). These items are included elsewhere in other income or deduction items on Schedule K-1.",
-      "Code AX. Corporate alternative minimum tax (CAMT). A partnership that is furnishing information needed for a partner to determine its distributive share of the partnership’s adjusted financial statement income will use code AX."
+      "Code AX. Corporate alternative minimum tax (CAMT). A partnership that is furnishing information needed for a partner to determine its distributive share of the partnership’s adjusted financial statement income will use code AX.",
+      "The partnership will provide your share of interest and additional tax on compensation deferred under a section 409A nonqualified deferred compensation plan that doesn’t meet the requirements of section 409A.",
+      "Report this interest and tax on Schedule 2 (Form 1040), Part II, line 13h. This income is included in the amount in either box 4a or 4b of Schedule K-1."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."

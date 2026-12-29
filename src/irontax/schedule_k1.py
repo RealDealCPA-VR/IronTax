@@ -108,7 +108,9 @@ otherwise they are information. Code X (box20x), payment obligations such as gua
 obligations, shows "a payment obligation with respect to the partnership's liabilities" (the liability share is item
 K); code AA (box20aa), section 704(c) information, covers items "included elsewhere in other income or deduction items
 on Schedule K-1"; code AX (box20ax), corporate alternative minimum tax, is for a corporate partner's adjusted
-financial statement income. All three are information on an individual's return.
+financial statement income. All three are information on an individual's return. Code AI (box20ai), interest and
+additional tax on deferred compensation that fails section 409A, is reported "on Schedule 2 (Form 1040), Part II,
+line 17h" (2026: line 13h); the income itself is already in box 4a or 4b. It is added to other_taxes.
 
 Box 21 (box21), foreign taxes paid or accrued, reduces basis and is limited to it (worksheet line 15d, suspended as
 foreign_taxes). The credit is figured from Schedule K-3, not from box 21 (Partner's Instructions, box 21), so
@@ -177,7 +179,7 @@ MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "bo
          "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box14a", "box14b", "box14c", "box17a", "box17b", "box17c",
          "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box20a", "box20b", "box20n", "box20v", "box20ae",
          "box20af", "box20ag", "box20ay", "box20an", "box20ao", "box20aq",
-         "box20x", "box20aa", "box20ax", "box21", "box12", "box15a", "box15b", "box15c", "box15d", "box15i", "box15j",
+         "box20x", "box20aa", "box20ax", "box20ai", "box21", "box12", "box15a", "box15b", "box15c", "box15d", "box15i", "box15j",
          "box15k", "box15m", "box15n", "box15o", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
@@ -421,7 +423,7 @@ FACTS = ("k1_nonpassive_income", "k1_royalties", "k1_business_losses", "k1_se_ea
          "f4952_k1_line4a", "f4952_k1_line5", "f6781_k1_line1", "other_income", "section_951a_inclusion",
          "section_951_inclusion", "gambling_winnings", "gambling_losses", "f4684_k1_business_loss",
          "f4684_k1_income_loss", "f4684_k1_gain", "amt_other_adjustments", "gbc_current_nonpassive",
-         "gbc_specified_current", "federal_withholding", "ez_passthrough")
+         "gbc_specified_current", "federal_withholding", "ez_passthrough", "other_taxes")
 
 
 def new_totals() -> dict:
@@ -707,6 +709,10 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
             return None
         placed = place(t, k1, what, a, w["line15d"], w["line15c"], at_risk_rule)
         placed["credits"] = credits(t["facts"], k1, a, what)
+        if a["box20ai"]:   # box 20 code AI: section 409A interest and additional tax, Schedule 2 line 17h
+            if a["box20ai"] < 0:
+                raise ValueError(f"{what}: box20ai (section 409A interest and additional tax) can't be negative")
+            t["facts"]["other_taxes"] += a["box20ai"]
         if a["box20aq"]:   # box 20 code AQ: Schedule SE line 1b
             if a["box20aq"] < 0:
                 raise ValueError(f"{what}: box20aq (conservation reserve program payments) can't be negative")

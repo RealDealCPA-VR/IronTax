@@ -649,3 +649,16 @@ def test_box_20_code_aq_comes_off_self_employment_earnings():
     f = schedule_k1.prepare([k1(box1=30000, box14a=30000, box20aq=8000, social_security_benefits_received=False)],
                             2025)["facts"]
     assert f["k1_se_earnings"] == 30000
+
+
+# TODO 13.16 part 51: box 20 code AI, section 409A interest and additional tax (Schedule 2 line 17h).
+def test_box_20_code_ai_is_an_other_tax(kb):
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+            "partnership_k1s": [k1(box1=20000)]}
+    base = values(resolve(case, kb))
+    case["partnership_k1s"] = [k1(box1=20000, box20ai=1234)]
+    v = values(resolve(case, kb))
+    assert v["agi"] == base["agi"]
+    assert v["total_tax"] == base["total_tax"] + 1234
+    case["facts"]["other_taxes"] = 100   # a stated Schedule 2 tax is kept and the K-1's is added
+    assert values(resolve(case, kb))["total_tax"] == base["total_tax"] + 1334
