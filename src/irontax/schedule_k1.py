@@ -189,10 +189,10 @@ QBI_KEYS = ("amount", "w2_wages", "ubia", "sstb")
 # Box 15 credits whose Form 3800 Part III line the Partner's Instructions name ("you can report this credit directly
 # in Form 3800, Part III"; the same letters and lines as S corporation box 13): line 4 holds the specified credits
 # (Part III line 5), lines 1a-1zz the others (line 2). Code I is line 4c (2026: 4z); code M is line 4i when you and the
-# partnership are eligible small businesses, else 1c. V 1b, W 1gg, X 1q, Y 1g, Z 1h, AA 1t, AB 1f, AD 1i, AE 1j, AF 1dd, AG 1ee, AH 1k, AI 1m, AJ 4g, AK 1bb, AL 1n, AM 1p, AO 1s, AV 1w, AW 1x, AY 1y, AZ 1aa, BA 4h, BB 4j.
+# partnership are eligible small businesses, else 1c; code L is Form 8844 line 3 (Form 3800 Part III line 3). V 1b, W 1gg, X 1q, Y 1g, Z 1h, AA 1t, AB 1f, AD 1i, AE 1j, AF 1dd, AG 1ee, AH 1k, AI 1m, AJ 4g, AK 1bb, AL 1n, AM 1p, AO 1s, AV 1w, AW 1x, AY 1y, AZ 1aa, BA 4h, BB 4j.
 CREDITS = {"box15a": "gbc_current_nonpassive", "box15b": "gbc_current_nonpassive", "box15c": "gbc_specified_current",
            "box15d": "gbc_specified_current", "box15i": "gbc_specified_current", "box15j": "gbc_specified_current",
-           "box15k": "gbc_current_nonpassive", "box15n": "gbc_specified_current",
+           "box15k": "gbc_current_nonpassive", "box15n": "gbc_specified_current", "box15l": "ez_passthrough",
            "box15aj": "gbc_specified_current", "box15ba": "gbc_specified_current", "box15bb": "gbc_specified_current",
            "box15v": "gbc_current_nonpassive", "box15w": "gbc_current_nonpassive", "box15x": "gbc_current_nonpassive", "box15y": "gbc_current_nonpassive", "box15z": "gbc_current_nonpassive", "box15aa": "gbc_current_nonpassive", "box15ab": "gbc_current_nonpassive", "box15ad": "gbc_current_nonpassive", "box15ae": "gbc_current_nonpassive", "box15af": "gbc_current_nonpassive", "box15ag": "gbc_current_nonpassive", "box15ah": "gbc_current_nonpassive", "box15ai": "gbc_current_nonpassive", "box15ak": "gbc_current_nonpassive", "box15al": "gbc_current_nonpassive", "box15am": "gbc_current_nonpassive", "box15ao": "gbc_current_nonpassive", "box15av": "gbc_current_nonpassive", "box15aw": "gbc_current_nonpassive", "box15ay": "gbc_current_nonpassive", "box15az": "gbc_current_nonpassive"}
 MONEY = MONEY + tuple(k for k in CREDITS if k not in MONEY)
@@ -401,7 +401,7 @@ FACTS = ("k1_nonpassive_income", "k1_royalties", "k1_business_losses", "k1_se_ea
          "f4952_k1_line4a", "f4952_k1_line5", "f6781_k1_line1", "other_income", "section_951a_inclusion",
          "section_951_inclusion", "gambling_winnings", "gambling_losses", "f4684_k1_business_loss",
          "f4684_k1_income_loss", "f4684_k1_gain", "amt_other_adjustments", "gbc_current_nonpassive",
-         "gbc_specified_current", "federal_withholding")
+         "gbc_specified_current", "federal_withholding", "ez_passthrough")
 
 
 def new_totals() -> dict:

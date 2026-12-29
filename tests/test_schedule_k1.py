@@ -592,7 +592,6 @@ def test_box_15_credits_reach_the_return(kb):
     ({"box15c": 100, "credits_from_passive_activity": True}, "Form 8582-CR"),
     ({"box15j": -1, "credits_from_passive_activity": False}, "can't be negative"),
     ({"box15h": 100}, "box15h is not supported"),
-    ({"box15l": 100}, "box15l is not supported"),
 ])
 def test_box_15_refusals(extra, message):
     with pytest.raises(ValueError, match=message):
@@ -604,3 +603,14 @@ def test_box_15_production_and_employer_credits():
     f = schedule_k1.prepare([k1(box1=20000, box15v=100, box15aa=200, box15bb=300, box15aj=400, box15w=50,
                                 credits_from_passive_activity=False)], 2024)["facts"]
     assert (f["gbc_current_nonpassive"], f["gbc_specified_current"]) == (350, 700)
+    # Code L, the empowerment zone employment credit: Form 8844 line 3.
+    f = schedule_k1.prepare([k1(box1=20000, box15l=900, credits_from_passive_activity=False)], 2025)["facts"]
+    assert f["ez_passthrough"] == 900
+
+
+def test_box_15_code_l_reaches_form_3800(kb):
+    # 2025 single, wages 60,000 and box 1 20,000: total tax 9,055 less the 900 empowerment zone credit.
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+            "partnership_k1s": [k1(box1=20000, box15l=900, credits_from_passive_activity=False)]}
+    v = values(resolve(case, kb))
+    assert (v["general_business_credit"], v["total_tax"]) == (900, 8155)

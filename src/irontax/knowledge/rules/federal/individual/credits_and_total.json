@@ -2302,7 +2302,7 @@
   },
   {
     "id": "fed.ind.form_3800_part1",
-    "version": "1.7.0",
+    "version": "1.8.0",
     "status": "validated",
     "kind": "calculation",
     "title": "General business credits available this year (Form 3800 Part I line 6 and Part II line 36)",
@@ -2619,7 +2619,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No empowerment zone employment credit from partnerships, S corporations, cooperatives, estates or trusts",
-        "description": "Form 8844 line 3: the empowerment zone employment credit from partnerships, S corporations, cooperatives, estates and trusts (non-passive)"
+        "description": "Form 8844 line 3: the empowerment zone employment credit from partnerships, S corporations, cooperatives, estates and trusts (non-passive) (with partnership K-1 box 15 code L and S corporation K-1 box 13 code L, filled from the K-1s)"
       },
       "gbc_ez_passive_allowed": {
         "type": "money",

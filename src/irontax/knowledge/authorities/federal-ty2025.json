@@ -2658,7 +2658,8 @@
       "Code AY. New clean vehicle credit. Report this amount on Form 8936, Part II; or Form 3800, Part III, line 1y",
       "Code AZ. Credit for qualified commercial clean vehicles. Report this amount on Form 8936, Part V; or Form 3800, Part III, line 1aa",
       "Code BA. Credit for small employer health insurance premiums. Report this amount on Form 8941; or Form 3800, Part III, line 4h",
-      "Code BB. Employer credit for paid family and medical leave. Report this amount on Form 8994; or Form 3800, Part III, line 4j"
+      "Code BB. Employer credit for paid family and medical leave. Report this amount on Form 8994; or Form 3800, Part III, line 4j",
+      "Code L. Empowerment zone employment credit. Report this amount on Form 8844, Empowerment Zone Employment Credit, line 3; or Form 3800, Part III, line 3"
     ],
     "verification": "verified"
   },
@@ -2915,7 +2916,8 @@
       "If you have credits that are passive activity credits to you, you must complete Form 8582-CR",
       "If you and the S corporation are eligible small businesses, report the credit on line 4i.",
       "All others, report the credit on line 1c.",
-      "Include this amount in the total you enter on Form 1040 or 1040-SR, line 25c"
+      "Include this amount in the total you enter on Form 1040 or 1040-SR, line 25c",
+      "Code L. Empowerment zone employment credit. Report this amount on line 3 of Form 8844, Empowerment Zone Employment Credit, or Form 3800, Part III, line 3"
     ],
     "verification": "verified"
   },
