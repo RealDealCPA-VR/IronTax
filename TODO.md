@@ -1051,6 +1051,13 @@ Global acceptance rules (apply to every task):
   40% rate and tax (rule fed.gift.gst_direct_skip), totaled on Schedule A line 10 and Part II line 16. Direct skips
   to trusts, a 5-year election on a direct skip and mixed gifts to one skip person are refused by name; indirect
   skips, ETIPs, Part 2 lines 5-6 and Form 706 Schedule R stay with guard fed.gift.guard.other.
+  Part 3 done 2026-12-29: direct skips to a trust (in_trust). A future interest, as in a trust that is itself a skip
+  person, has no exclusion and so no nontaxable portion; a present interest in trust has its annual exclusion as the
+  nontaxable portion only when both section 2642(c)(2) conditions hold (trust_2642c2; Instructions for Form 709,
+  "subject to the GST tax unless"), else the whole gift is a net transfer. Hand-worked tests: 19,000 with an election
+  out, GST tax 7,600 or 0; 100,000 to a skip-person trust covered by the automatic allocation. Still open: a 5-year
+  election on a direct skip, mixed gifts to one skip person, indirect skips, ETIPs, Part 2 lines 5-6, Form 706
+  Schedule R and the rest of the heading.
 - [ ] 13.24 What 13.12 refuses or takes as stated: charitable contributions with an NOL carryover, a 2024 trust's
   contribution limit (the 2024 Instructions for Form 990-T have no readable text layer), the 2026 corporate limit until
   the final instructions settle the 1% floor, pre-2018 NOLs alongside post-2017 carryovers, Schedule D (Form 1041)
@@ -1953,6 +1960,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (direct skips to a trust, 13.23 part 3):** section 2642(c)(2) decides the nontaxable portion.
+  Gate: 1,998 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 193 rules, 1,042 authorities, 612 snapshots.
 - **2026-12-29 (separate shares, 13.18 part 27):** DNI and the distribution deduction are figured share by share.
   Gate: 1,993 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 193 rules, 1,042 authorities, 612 snapshots.
 - **2026-12-29 (contingent sales with no stated maximum, 13.30 part 10):** basis is recovered over the fixed period or 15 years.

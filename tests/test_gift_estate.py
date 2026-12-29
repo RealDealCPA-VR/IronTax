@@ -194,9 +194,36 @@ def test_split_direct_skips_in_date_order_with_an_election_out():
     assert wp.gift_schedule["facts"]["gift_gst_tax"] == 22398 and value(wp, "gift_line17") >= 22398
 
 
+# Hand-worked for 2025 from the Instructions for Form 709 (Gifts Subject to Both Gift and GST Taxes): a nontaxable gift
+# that is a direct skip to a trust is subject to the GST tax unless the two conditions of section 2642(c)(2) hold.
+@pytest.mark.parametrize("qualifies, nontaxable, tax", [
+    (False, 0, 7600),       # 19,000 present interest in trust; the exclusion is not a nontaxable portion: 40% of 19,000
+    (True, 19000, 0),       # both conditions hold: the 19,000 is nontaxable, net transfer 0
+])
+def test_direct_skip_to_a_trust_with_a_present_interest(qualifies, nontaxable, tax):
+    wp = gift(gst_exemption_used=0, gifts=[{"donee": "GC trust", "value": 19000, "direct_skip": True,
+                                            "date": "2025-06-01", "in_trust": True, "trust_2642c2": qualifies,
+                                            "gst_election_out": True}])
+    item = wp.gift_schedule["schedule_d"]["items"][0]
+    assert (item["nontaxable"], item["net_transfer"], item["tax"]) == (nontaxable, 19000 - nontaxable, tax)
+
+
+def test_direct_skip_to_a_trust_that_is_a_skip_person():
+    # Instructions for Form 709, Schedule A Part 2, Example 3: a trust whose only beneficiaries are skip persons is a
+    # skip person; 100,000 of future interests (no exclusion) is all net transfer, covered by the GST exemption
+    # allocated automatically (inclusion ratio 0, no GST tax).
+    wp = gift(gst_exemption_used=0, gifts=[{"donee": "GC trust", "value": 100000, "direct_skip": True,
+                                            "date": "2025-06-01", "in_trust": True, "future_interest": True}])
+    item = wp.gift_schedule["schedule_d"]["items"][0]
+    assert (item["nontaxable"], item["net_transfer"], item["exemption"], item["tax"]) == (0, 100000, 100000, 0)
+
+
 @pytest.mark.parametrize("case, message", [
     ({"gifts": [{"donee": "GC", "value": 50000, "direct_skip": True, "date": "2025-01-05", "future_interest": True}],
-      "gst_exemption_used": 0}, "direct skip to a trust"),
+      "gst_exemption_used": 0}, "transfer in trust"),
+    ({"gifts": [{"donee": "GC trust", "value": 19000, "direct_skip": True, "date": "2025-01-05", "in_trust": True}],
+      "gst_exemption_used": 0}, "trust_2642c2"),
+    ({"gifts": [{"donee": "Child trust", "value": 19000, "in_trust": True}]}, "for a direct skip"),
     ({"gifts": [{"donee": "GC", "value": 50000, "direct_skip": True}], "gst_exemption_used": 0}, "needs its date"),
     ({"gifts": [{"donee": "GC", "value": 50000, "direct_skip": True, "date": "2025-01-05"}]}, "gst_exemption_used"),
     ({"gifts": [{"donee": "GC", "value": 50000, "direct_skip": True, "date": "2025-01-05"},

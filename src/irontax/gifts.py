@@ -29,8 +29,15 @@ returns). Schedule D lists each direct skip (the donor's share, a consenting spo
 order: its nontaxable portion is the donee's annual exclusion, allocated gift by gift (Part 1); the GST exemption
 allocated is the gift's "gst_exemption" when given, none with "gst_election_out": true (section 2632(b)(3)), and
 otherwise the unused exemption allocated automatically to make its inclusion ratio zero (section 2632(b)(1)). The
-GST tax (fed.gift.gst_direct_skip) goes on Schedule A Part 4 line 10 and Part II line 16. A direct skip to a trust,
-indirect skips (Schedule A Part 3) and transfers subject to an ETIP are left to guard fed.gift.guard.other.
+GST tax (fed.gift.gst_direct_skip) goes on Schedule A Part 4 line 10 and Part II line 16.
+
+A direct skip to a trust gives "in_trust": true (the trust is the donee). A future interest, as in a trust that is
+itself a skip person, has no annual exclusion and so no nontaxable portion. A present interest in trust gives
+"trust_2642c2": true when, during the beneficiary's life, no corpus or income may go to anyone else and the trust's
+assets would be in the beneficiary's gross estate if the trust has not ended at the beneficiary's death; only then is
+its annual exclusion a nontaxable portion for the GST tax, and otherwise the whole gift is a net transfer (section
+2642(c)(2); Instructions for Form 709, Gifts Subject to Both Gift and GST Taxes). Indirect skips (Schedule A Part 3)
+and transfers subject to an ETIP are left to guard fed.gift.guard.other.
 """
 from __future__ import annotations
 
@@ -43,7 +50,7 @@ from .engine import Evaluation, Fact
 TODO = "TODO 13.23"
 KINDS = ("individual", "charity", "spouse", "noncitizen_spouse")
 GIFT_KEYS = {"donee", "value", "kind", "future_interest", "terminable", "description", "qtp_election", "direct_skip",
-             "date", "gst_exemption", "gst_election_out"}
+             "date", "gst_exemption", "gst_election_out", "in_trust", "trust_2642c2"}
 FIGURED = {"gift_sch_a_line1", "gift_sch_a_line2", "gift_charitable", "gift_marital_gifts", "gift_marital_exclusions"}
 
 
@@ -73,7 +80,7 @@ def _gifts(rows: Any, whose: str) -> list[dict]:
         value = _d(g.get("value"), f"{where} ({g['donee']}) value")
         if value <= 0:
             raise ValueError(f"{where} ({g['donee']}): value must be more than zero")
-        for flag in ("future_interest", "terminable", "direct_skip", "gst_election_out"):
+        for flag in ("future_interest", "terminable", "direct_skip", "gst_election_out", "in_trust", "trust_2642c2"):
             if flag in g and not isinstance(g[flag], bool):
                 raise ValueError(f"{where} ({g['donee']}): {flag} is true or false")
         if g.get("terminable"):
@@ -94,9 +101,18 @@ def _gifts(rows: Any, whose: str) -> list[dict]:
         if g.get("direct_skip"):
             if kind != "individual":
                 raise ValueError(f"{where} ({g['donee']}): a direct skip is a gift to an individual who is a skip person")
-            if row["future_interest"]:
-                raise ValueError(f"{where} ({g['donee']}): a direct skip to a trust (the nontaxable portion under "
-                                 f"section 2642(c)(2)) is not figured ({TODO})")
+            if row["future_interest"] and not g.get("in_trust"):
+                raise ValueError(f"{where} ({g['donee']}): a future interest given as a direct skip is a transfer in "
+                                 "trust: give in_trust true (the trust is the donee)")
+            if g.get("in_trust"):
+                row["in_trust"] = True
+                if not row["future_interest"]:
+                    if not isinstance(g.get("trust_2642c2"), bool):
+                        raise ValueError(f"{where} ({g['donee']}): a present-interest direct skip in trust: give "
+                                         "trust_2642c2 true when no corpus or income may go to anyone but the "
+                                         "beneficiary during the beneficiary's life and the trust would be in the "
+                                         "beneficiary's gross estate (section 2642(c)(2)), else false")
+                    row["trust_2642c2"] = g["trust_2642c2"]
             if "qtp_election" in row:
                 raise ValueError(f"{where} ({g['donee']}): a section 529 5-year election on a direct skip is not "
                                  f"figured ({TODO})")
@@ -113,9 +129,9 @@ def _gifts(rows: Any, whose: str) -> list[dict]:
                 if row["gst_exemption"] < 0:
                     raise ValueError(f"{where} ({g['donee']}): gst_exemption cannot be negative")
             row["gst_election_out"] = bool(g.get("gst_election_out"))
-        elif any(k in g for k in ("gst_exemption", "gst_election_out")):
-            raise ValueError(f"{where} ({g['donee']}): gst_exemption and gst_election_out are for a direct skip "
-                             "(give direct_skip: true)")
+        elif any(k in g for k in ("gst_exemption", "gst_election_out", "in_trust", "trust_2642c2")):
+            raise ValueError(f"{where} ({g['donee']}): gst_exemption, gst_election_out, in_trust and trust_2642c2 are "
+                             "for a direct skip (give direct_skip: true)")
         out.append(row)
     return out
 
@@ -222,8 +238,11 @@ def _schedule_d(case: dict, year: int, registry, shares: list[dict], rows: list[
     left = {r["donee"]: r["exclusion"] for r in rows}   # the donee's exclusion, allocated gift by gift in date order
     unused, items, automatic = line3, [], False
     for n, s in enumerate(skips, 1):
-        nontaxable = min(s["share"], left[s["donee"]])
-        left[s["donee"]] -= nontaxable
+        if s.get("in_trust") and not s.get("trust_2642c2"):   # section 2642(c)(2): not a nontaxable gift
+            nontaxable = Decimal(0)
+        else:
+            nontaxable = min(s["share"], left[s["donee"]])
+            left[s["donee"]] -= nontaxable
         net = s["share"] - nontaxable
         if "gst_exemption" in s:
             allocated = s["gst_exemption"]
