@@ -693,6 +693,12 @@ def _prepare_estate_trust_k1s(case: dict, year: int, facts: dict, partners: dict
     if (prepared["facts"]["estate_trust_income"] or prepared["passive"]) and "eic_worksheet1_items" not in facts:
         # Box 5 can include royalties (Pub. 596 Worksheet 1 line 8): the worksheet is asked, not assumed away.
         facts["eic_worksheet1_items"] = Fact(True, "computed", f"{ref}: box 5 portfolio income, which can include royalties")
+    if prepared["amt_gains_refigured"]:   # box 12 codes B-F: Form 6251 Part III with refigured capital gains
+        if "amt_gains_refigured" not in facts:
+            facts["amt_gains_refigured"] = Fact(True, "computed", f"{ref}: box 12 codes B-F")
+        elif facts["amt_gains_refigured"].value is False:
+            raise ValueError("amt_gains_refigured is false but a Schedule K-1 (Form 1041) shows box 12 codes B-F, the "
+                             "capital gain parts of the AMT adjustment (Instructions for Form 6251, lines 13-15)")
     qbi = prepared["qbi"]
     if qbi:   # box 14 code I: one more trade or business for each K-1 that gives QBI
         businesses = len(qbi) + len((partners or {}).get("qbi") or []) + (

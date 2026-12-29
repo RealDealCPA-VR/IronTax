@@ -42,8 +42,11 @@ the Instructions for Schedule K-1 (Form 1041) (2024-2026), the amounts are added
              (asked: nol_from_years_after_2017; false, a loss from before 2018 with its own 20-year period, is
              refused by name)
     box11f   ATNOL carryover on termination (a positive amount): Form 6251 line 2f, with the ATNOL carryovers
-    box12a   adjustment for minimum tax purposes (signed): Form 6251 line 2j, with the other AMT adjustments; codes B-F
-             (the parts of code A that are capital gain items) refigure Form 6251 Part III and are refused by name
+    box12a   adjustment for minimum tax purposes (signed): Form 6251 line 2j, with the other AMT adjustments
+    box12b-f the parts of code A attributable to qualified dividends, net short- and long-term capital gain,
+             unrecaptured section 1250 gain and 28% rate gain (signed): they refigure the capital gains for Form 6251
+             Part III (Instructions for Form 6251, lines 13-15, statement 3), so they set amt_gains_refigured, which
+             IronTax reports as not implemented when the AMT is figured; shown on the K-1's row
     box12g   accelerated depreciation, box12h depletion, box12i amortization (signed): the applicable line of Form 6251
              (lines 2d, 2l, 2o, 2q, 2r, 2t or 3), which IronTax takes with the other AMT adjustments; they are not part
              of code A
@@ -58,7 +61,7 @@ the Instructions for Schedule K-1 (Form 1041) (2024-2026), the amounts are added
     box14h   net investment income tax adjustment, when positive: Form 8960 line 7, which also increases MAGI on
              line 13 (a negative amount, with its MAGI adjustment from the trust's statement, is refused by name)
 
-The amounts are positive (box 12 codes A and G-I are signed). Every other box is refused by name: 11 code B (excess deductions on termination), 12 codes B-F, 13 other than codes A and B, and 14 other than codes H and I.
+The amounts are positive (box 12 codes A and G-I are signed). Every other box is refused by name: 11 code B (excess deductions on termination), 12 codes other than A-J, 13 other than codes A and B, and 14 other than codes H and I.
 """
 
 from __future__ import annotations
@@ -77,9 +80,11 @@ BOXES = {"box5": "estate_trust_income", "box1": "taxable_interest", "box2a": "or
 LOSSES = ("box11c", "box11d")
 REFUSED = {
     "box9": "box 9 by code (give box9 as an object of the deductions by the box of their activity, box5-box8)",
-    "box11": "box 11 code B (excess deductions on termination: the non-miscellaneous itemized deductions the trust's statement places on Schedule A lines)", "box12": "box 12 codes B-F (the AMT capital gain parts of code A, which refigure Form 6251 Part III)",
+    "box11": "box 11 code B (excess deductions on termination: the non-miscellaneous itemized deductions the trust's statement places on Schedule A lines)", "box12": "box 12 codes other than A-J",
     "box13": "box 13 (credits other than codes A and B, estimated taxes and backup withholding)", "box14": "box 14 other than codes H and I (other information)",
 }
+# Box 12 codes B-F: the capital gain parts of code A (Form 6251 Part III refigured).
+AMT_GAIN_PARTS = ("box12b", "box12c", "box12d", "box12e", "box12f")
 # Boxes 6-8: business and rental income, placed by whether it is passive.
 ACTIVITY = ("box6", "box7", "box8")
 FLAGS = ("nol_from_years_after_2017", "material_participation", "trading_business", "active_participation",
@@ -118,7 +123,7 @@ def prepare(k1s: list, year: int) -> dict:
     if not 2024 <= int(year) <= 2026:
         raise ValueError(f"Schedule K-1 (Form 1041) is supported for 2024-2026, not {year}")
     facts = {name: Decimal(0) for name in FACTS}
-    rows, passive, qbi = [], Decimal(0), []
+    rows, passive, qbi, gains_refigured = [], Decimal(0), [], False
     for n, k1 in enumerate(k1s, 1):
         if not isinstance(k1, dict):
             raise ValueError(f"estate_trust_k1s entry {n} must be an object")
@@ -127,7 +132,7 @@ def prepare(k1s: list, year: int) -> dict:
             raise ValueError(f"estate_trust_k1s entry {n} needs estate_or_trust, the name of the estate or trust")
         what = f"Schedule K-1 (Form 1041) {n} ({name})"
         for key in k1:
-            if key in ("estate_or_trust", "box9", "box12j", "box14i") or key in FLAGS or key in BOXES or key in ACTIVITY:
+            if key in ("estate_or_trust", "box9", "box12j", "box14i") or key in AMT_GAIN_PARTS or key in FLAGS or key in BOXES or key in ACTIVITY:
                 continue
             # box11a, box13a, box14 ... : the longest refused box the key starts with
             base = next((b for b in sorted(REFUSED, key=len, reverse=True) if key.startswith(b)), None)
@@ -227,5 +232,11 @@ def prepare(k1s: list, year: int) -> dict:
             if j < 0:
                 raise ValueError(f"{what}: box12j can't be negative")
             row["box12j"] = j   # exclusion items: for next year's Form 8801
+        for box in AMT_GAIN_PARTS:
+            if box in k1:
+                part = _d(k1[box], f"{what} {box}")
+                if part:
+                    row[box] = part
+                    gains_refigured = True
         rows.append(row)
-    return {"facts": facts, "rows": rows, "passive": passive, "qbi": qbi}
+    return {"facts": facts, "rows": rows, "passive": passive, "qbi": qbi, "amt_gains_refigured": gains_refigured}

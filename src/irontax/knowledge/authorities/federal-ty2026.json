@@ -1687,7 +1687,8 @@
       "more than $640,200, you must include an additional amount",
       "on line 4. If line 4 is $780,400 or more, include an additional",
       "$70,100. Otherwise, include 50% of the excess of the",
-      "Don’t use line 2l for depreciation related to the following. • Passive activities. Take this adjustment into account on line 2m. • An activity for which you aren’t at risk. Take this adjustment into account on line 2n. • Income or loss from a partnership or an S corporation if the basis limitations apply. Take this adjustment into account on line 2n."
+      "Don’t use line 2l for depreciation related to the following. • Passive activities. Take this adjustment into account on line 2m. • An activity for which you aren’t at risk. Take this adjustment into account on line 2n. • Income or loss from a partnership or an S corporation if the basis limitations apply. Take this adjustment into account on line 2n.",
+      "You received a Schedule K-1 (Form 1041) that shows an amount in box 12 with code B, C, D, E, or F."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."

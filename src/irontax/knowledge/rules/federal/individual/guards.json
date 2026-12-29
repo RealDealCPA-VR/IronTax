@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.guard.k1",
-    "version": "1.13.0",
+    "version": "1.14.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -20,7 +20,7 @@
         "type": "bool",
         "default": false,
         "assumption": "No Schedule K-1 (Form 1041) amounts from estates or trusts other than those given in the case's estate_trust_k1s",
-        "description": "Any Schedule K-1 (Form 1041) amount from an estate or trust that is not computed: box 9, box 11 code B, 12 codes B-F, 13 other than codes A and B, and 14 other than codes H and I. Boxes 1-10, 11 codes A and C-F, 12 codes A and G-J, 13 codes A and B 14 code H (when positive) and 14 code I are computed: give them in the case's estate_trust_k1s. Partnership K-1s (Form 1065) and S corporation K-1s (Form 1120-S) are computed too: give them in the case's partnership_k1s and s_corporation_k1s"
+        "description": "Any Schedule K-1 (Form 1041) amount from an estate or trust that is not computed: box 9, box 11 code B, 13 other than codes A and B, and 14 other than codes H and I. Boxes 1-10, 11 codes A and C-F, 12, 13 codes A and B 14 code H (when positive) and 14 code I are computed: give them in the case's estate_trust_k1s. Partnership K-1s (Form 1065) and S corporation K-1s (Form 1120-S) are computed too: give them in the case's partnership_k1s and s_corporation_k1s"
       }
     },
     "condition": "has_k1_income",

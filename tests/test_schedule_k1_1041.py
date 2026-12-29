@@ -30,7 +30,7 @@ def test_boxes_are_added_to_their_lines():
 
 
 @pytest.mark.parametrize("k1, message", [
-    ({"box12b": 100}, "box 12 codes B-F"),
+    ({"box12k": 100}, "box 12 codes other than A-J"),
     ({"box11b": 100}, "box 11 code B \\(excess deductions on termination"),
     ({"box13c": 100}, "box 13 \\(credits other than codes A and B"),
     ({"box14a": 100}, "box 14 other than codes H and I"),
@@ -294,3 +294,19 @@ def test_amt_codes_g_to_i_and_exclusion_items(kb):
     assert p["facts"]["amt_other_adjustments"] == -300 and p["rows"][0]["box12j"] == 5000
     with pytest.raises(ValueError, match="box12j can't be negative"):
         schedule_k1_1041.prepare([_k1(box12j=-1)], 2025)
+
+
+def test_amt_capital_gain_parts_refigure_part_iii(kb):
+    def run(wages, **boxes):
+        return resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": wages},
+                        "estate_trust_k1s": [_k1(**boxes)]}, kb)
+    # No AMT: the refigured capital gains do not matter, and the return is figured (taxable income 54,250, tax 6,855).
+    v = values(run(60000, box1=10000, box12a=500, box12d=500))
+    assert (v["taxable_income"], v["total_tax"]) == (54250, 6855)
+    # In AMT territory, Form 6251 Part III with refigured gains is reported as not implemented, not guessed.
+    v = values(run(200000, box4a=10000, box12a=100000, box12d=1000))
+    assert v.get("amt") is None and v.get("total_tax") is None
+    from irontax.pipeline import _prepare_estate_trust_k1s
+    facts = {}
+    _prepare_estate_trust_k1s({"estate_trust_k1s": [_k1(box12a=-200, box12c=-200)]}, 2025, facts)
+    assert facts["amt_gains_refigured"].value is True
