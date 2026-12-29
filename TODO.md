@@ -843,8 +843,10 @@ Global acceptance rules (apply to every task):
   whose parts are codes B-F). Code J, exclusion items, is shown on the K-1's row for next year's Form 8801.
   Part 14 done 2026-12-29: box 12 codes B-F, the capital gain parts of code A: the Instructions for Form 6251
   (lines 13-15, statement 3) refigure Part III's capital gains, so they set amt_gains_refigured, which the AMT rule
-  reports as not implemented when the AMT is figured (a return below the AMT is figured as usual). Still open in
-  13.18: box 11 code B, 13 credits and 14 other than codes H and I, and the items listed in the heading.
+  reports as not implemented when the AMT is figured (a return below the AMT is figured as usual).
+  Part 15 done 2026-12-29: box 14 code A, tax-exempt interest (Form 1040 line 2a), and code E, net investment
+  income (Form 4952 line 4a, rule fed.ind.form_4952 1.2.0), from page 2 of the K-1. Still open in 13.18: box 11
+  code B, 13 credits and 14 codes B-D, F, G and J-ZZ, and the items listed in the heading.
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -1802,6 +1804,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (estate and trust K-1 tax-exempt interest and investment income, 13.18 part 15):** box 14 codes A and E.
+  Gate: 1,911 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 190 rules, 1,016 authorities, 586 snapshots.
 - **2026-12-29 (estate and trust K-1 AMT capital gain parts, 13.18 part 14):** box 12 codes B-F set amt_gains_refigured.
   Gate: 1,910 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 190 rules, 1,016 authorities, 586 snapshots.
 - **2026-12-29 (estate and trust K-1 AMT codes G-J, 13.18 part 13):** box 12 codes G-I on Form 6251; code J for Form 8801.

@@ -58,10 +58,12 @@ the Instructions for Schedule K-1 (Form 1041) (2024-2026), the amounts are added
     box14i   section 199A information, an object: amount (the qualified business income or loss, signed), w2_wages,
              ubia and sstb for the trade or business (used when it is the return's only one), and
              section_199a_dividends (Form 8995 line 6, with the qualified REIT dividends); amount joins k1_qbi
+    box14a   tax-exempt interest: Form 1040 line 2a (page 2 of the K-1), with the other tax-exempt interest
+    box14e   net investment income: Form 4952 line 4a, with the K-1 investment income
     box14h   net investment income tax adjustment, when positive: Form 8960 line 7, which also increases MAGI on
              line 13 (a negative amount, with its MAGI adjustment from the trust's statement, is refused by name)
 
-The amounts are positive (box 12 codes A and G-I are signed). Every other box is refused by name: 11 code B (excess deductions on termination), 12 codes other than A-J, 13 other than codes A and B, and 14 other than codes H and I.
+The amounts are positive (box 12 codes A and G-I are signed). Every other box is refused by name: 11 code B (excess deductions on termination), 12 codes other than A-J, 13 other than codes A and B, and 14 other than codes A, E, H and I.
 """
 
 from __future__ import annotations
@@ -73,7 +75,8 @@ TODO = "TODO 13.18"
 BOXES = {"box5": "estate_trust_income", "box1": "taxable_interest", "box2a": "ordinary_dividends", "box2b": "qualified_dividends",
          "box3": "schedule_d_line5", "box4a": "schedule_d_line12", "box4b": "collectibles_gain_reported",
          "box4c": "unrecaptured_1250_reported", "box10": "other_itemized_deductions", "box12a": "amt_other_adjustments", "box12g": "amt_other_adjustments",
-         "box12h": "amt_other_adjustments", "box12i": "amt_other_adjustments", "box13a": "estimated_payments", "box13b": "federal_withholding", "box14h": "f8960_k1_1041_adjustment",
+         "box12h": "amt_other_adjustments", "box12i": "amt_other_adjustments", "box13a": "estimated_payments", "box13b": "federal_withholding", "box14a": "tax_exempt_interest",
+         "box14e": "f4952_k1_line4a", "box14h": "f8960_k1_1041_adjustment",
          "box11a": "other_adjustments", "box11c": "schedule_d_line5", "box11d": "schedule_d_line12", "box11e": "nol_carryover",
          "box11f": "amt_atnol_carryover"}
 # Boxes whose amount is a loss on its line.
@@ -81,7 +84,7 @@ LOSSES = ("box11c", "box11d")
 REFUSED = {
     "box9": "box 9 by code (give box9 as an object of the deductions by the box of their activity, box5-box8)",
     "box11": "box 11 code B (excess deductions on termination: the non-miscellaneous itemized deductions the trust's statement places on Schedule A lines)", "box12": "box 12 codes other than A-J",
-    "box13": "box 13 (credits other than codes A and B, estimated taxes and backup withholding)", "box14": "box 14 other than codes H and I (other information)",
+    "box13": "box 13 (credits other than codes A and B, estimated taxes and backup withholding)", "box14": "box 14 other than codes A, E, H and I (other information)",
 }
 # Box 12 codes B-F: the capital gain parts of code A (Form 6251 Part III refigured).
 AMT_GAIN_PARTS = ("box12b", "box12c", "box12d", "box12e", "box12f")

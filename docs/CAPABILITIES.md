@@ -101,7 +101,7 @@ Anything not listed here is **not supported**: IronTax abstains or flags it.
 | `fed.ind.form_4684_event` | Form 4684 Section A, one event: lines 10-12 and Worksheet 1-1 | 2024–2026 | validated | 9 / 0 |
 | `fed.ind.form_4684_property` | Form 4684 Section A, one property: gain (line 4) or loss (lines 5-9) | 2024–2026 | validated | 3 / 0 |
 | `fed.ind.form_4797` | Sales, installment sales and like-kind exchanges of business property (Forms 4797, 6252 and 8824): section 1231 netting with the 5-year lookback, ordinary gains and recapture, unrecaptured section 1250 gain | 2024–2026 | validated | 59 / 0 |
-| `fed.ind.form_4952` | Investment interest expense deduction (Form 4952) for Schedule A line 9 | 2024–2026 | validated | 3 / 0 |
+| `fed.ind.form_4952` | Investment interest expense deduction (Form 4952) for Schedule A line 9 | 2024–2026 | validated | 6 / 0 |
 | `fed.ind.form_4972` | Tax on a lump-sum distribution (Form 4972): the 20% capital gain election and the 10-year tax option | 2024–2026 | validated | 3 / 0 |
 | `fed.ind.form_5329` | Additional taxes on IRAs and other tax-favored accounts (Form 5329 Parts I-XI) | 2024–2026 | validated | 14 / 0 |
 | `fed.ind.form_5695` | Residential clean energy credit before the tax limit (Form 5695 Part I lines 6a-13, fuel cell property included; 2026: line 1) | 2024–2026 | validated | 10 / 0 |

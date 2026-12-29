@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_4952",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Investment interest expense deduction (Form 4952) for Schedule A line 9",
@@ -11,6 +11,9 @@
       2026
     ],
     "authorities": [
+      "f1041sk1-2024",
+      "f1041sk1-2025",
+      "f1041sk1-2026",
       "f4952-2024",
       "f4952-2025",
       "f4952-2026"
@@ -72,7 +75,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No Schedule K-1 investment income",
-        "description": "Form 4952 line 4a from Schedule K-1s: partnership box 20 code A and S corporation box 17 code A (filled from the K-1s)"
+        "description": "Form 4952 line 4a from Schedule K-1s: partnership box 20 code A, S corporation box 17 code A and estate or trust box 14 code E (filled from the K-1s)"
       },
       "f4952_k1_line5": {
         "type": "money",

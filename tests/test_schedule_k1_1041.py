@@ -33,7 +33,7 @@ def test_boxes_are_added_to_their_lines():
     ({"box12k": 100}, "box 12 codes other than A-J"),
     ({"box11b": 100}, "box 11 code B \\(excess deductions on termination"),
     ({"box13c": 100}, "box 13 \\(credits other than codes A and B"),
-    ({"box14a": 100}, "box 14 other than codes H and I"),
+    ({"box14c": 100}, "box 14 other than codes A, E, H and I"),
     ({"box2": 100}, "unknown key 'box2'"),
     ({"box1": -1}, "box1 can't be negative"),
     ({"box2a": 100, "box2b": 200}, "qualified dividends"),
@@ -310,3 +310,12 @@ def test_amt_capital_gain_parts_refigure_part_iii(kb):
     facts = {}
     _prepare_estate_trust_k1s({"estate_trust_k1s": [_k1(box12a=-200, box12c=-200)]}, 2025, facts)
     assert facts["amt_gains_refigured"].value is True
+
+
+def test_tax_exempt_interest_and_net_investment_income(kb):
+    p = schedule_k1_1041.prepare([_k1(box14a=700, box14e=1200)], 2025)
+    assert p["facts"]["tax_exempt_interest"] == 700 and p["facts"]["f4952_k1_line4a"] == 1200
+    # Tax-exempt interest is not in AGI (Form 1040 line 2a).
+    v = values(resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+                        "estate_trust_k1s": [_k1(box14a=700)]}, kb))
+    assert (v["agi"], v["taxable_income"]) == (60000, 44250)
