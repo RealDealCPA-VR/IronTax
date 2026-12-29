@@ -2620,7 +2620,8 @@
       "5 Selling price including mortgages and other debts.",
       "17 Subtract line 13 from line 6. If zero or less, enter -0-",
       "18 Contract price. Add line 7 and line 17",
-      "24 Installment sale income. Multiply line 22 by line 19."
+      "24 Installment sale income. Multiply line 22 by line 19.",
+      "If there is a contingent payment sale with a stated maximum selling price, the stated maximum sales price should be reported on line 5."
     ],
     "verification": "verified"
   },
@@ -8056,6 +8057,24 @@
     "verification": "verified",
     "excerpts": [
       "(6) Like-kind exchanges In the case of any exchange described in section 1031(b)— (A) the total contract price shall be reduced to take into account the amount of any property permitted to be received in such exchange without recognition of gain, (B) the gross profit from such exchange shall be reduced to take into account any amount not recognized by reason of section 1031(b), and (C) the term ‘‘payment’’, when used in any provision of this section other than subsection (b)(1), shall not include any property permitted to be received in such exchange without recognition of gain."
+    ]
+  },
+  {
+    "id": "reg-15a.453-1-c",
+    "citation": "26 CFR 15a.453-1(c)(2)(i)-(ii)",
+    "title": "Contingent payment sales with a stated maximum selling price",
+    "type": "regulation_temporary",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol16/pdf/CFR-2024-title26-vol16-sec15a-453-1.pdf",
+    "source_id": "cfr-26-15a.453-1-2024",
+    "locator": "Section 15a.453-1(c)(2)(i)-(ii) and Example (2)",
+    "verification": "verified",
+    "notes": "Quoted from the Code of Federal Regulations, 2024 edition (govinfo). The Form 6252 instructions (line 5) point here for contingent payment sales.",
+    "excerpts": [
+      "The stated maximum selling price shall be determined by assuming that all of the contingencies contemplated by the agreement are met or otherwise resolved in a manner that will maximize the selling price and accelerate payments to the earliest date or dates permitted under the agreement.",
+      "The stated maximum selling price, as initially determined, shall thereafter be treated as the selling price unless and until that maximum amount is reduced",
+      "When the maximum amount is subsequently reduced, the gross profit ratio will be recomputed with respect to payments received in or after the taxable year in which an event requiring reduction occurs.",
+      "When interest is stated in the contingent price sale agreement at a rate equal to or greater than the applicable prescribed test rate referred to in § 1.483–1(d)(1)(ii) and such stated interest is payable in addition to the amounts otherwise payable under the agreement, such stated interest is not considered a part of the selling price.",
+      "Accordingly, selling price is $2,100,000 and contract price is $2,000,000 (selling price of $2,100,000 less the $100,000 mortgage). The gross profit ratio is 9/10 (gross profit of $1,800,000 divided by $2,000,000 contract price)."
     ]
   }
 ]

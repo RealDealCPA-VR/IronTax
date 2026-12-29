@@ -2452,7 +2452,8 @@
       "5 Selling price including mortgages and other debts.",
       "17 Subtract line 13 from line 6. If zero or less, enter -0-",
       "18 Contract price. Add line 7 and line 17",
-      "24 Installment sale income. Multiply line 22 by line 19."
+      "24 Installment sale income. Multiply line 22 by line 19.",
+      "If there is a contingent payment sale with a stated maximum selling price, the stated maximum sales price should be reported on line 5."
     ],
     "verification": "verified"
   },

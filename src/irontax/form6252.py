@@ -25,6 +25,13 @@ An installment sale is a dict (Form 6252 line numbers in brackets):
     depreciation          allowed or allowable, including section 179 [9] (0)
     expenses              commissions and other expenses of sale [11] (0)
     excluded_home_gain    for a main home, the gain excluded under section 121 [15] (0)
+    contingent_payments   for a contingent payment sale (the selling price can't be determined by the end of the year
+                          of sale): {"stated_maximum": true when the agreement fixes the most you can receive, given
+                          as selling_price, "adequate_stated_interest": true when interest at or above the test rate
+                          is payable in addition to the price, "maximum_reduced": true once the maximum has been
+                          reduced}. The stated maximum is then the selling price (Temporary Regulations section
+                          15a.453-1(c)(2)(i)); without a stated maximum, with other interest or a reduced maximum it is
+                          refused by name. Line 4 is "No".
     like_kind_fmv         for a like-kind exchange with an installment note (filled in from Form 8824): the FMV of the
                           like-kind property received, in the selling price but taken out of the contract price and
                           not a payment (section 453(f)(6); Pub. 537, Like-Kind Exchange) (0)
@@ -59,7 +66,7 @@ profit percentage, rounded here to 4 decimals; line 24 is line 22 times line 19;
 (section 1231 property held more than 1 year), Form 4797 line 10 (held 1 year or less) or Schedule D lines 4 and 11
 (capital assets). For section 1250 property the unrecaptured section 1250 gain is reported first: the smaller of
 line 26 or the unrecaptured gain not yet reported (Instructions for Schedule D, Unrecaptured Section 1250 Gain
-Worksheet line 4). A loss and contingent payments are refused by name.
+Worksheet line 4). A loss is refused by name; a contingent payment sale only with a stated maximum selling price.
 Line 25 is the section 1252, 1254 or 1255 recapture not yet reported, at most line 24; it goes to Form 4797 line 15
 and the excess waits for later years (with a related party, section 1250 property, a reduced price or section 453A
 interest it is refused). A selling price reduced after the year of sale (Pub. 537, Selling Price Reduced)
@@ -117,9 +124,24 @@ def prepare(sales: list[dict], year: int) -> dict:
                 raise ValueError(f"{what}: a sale of depreciable property to a related person can't use the installment "
                                  "method: all payments to be received are considered received in the year of sale. "
                                  "Report it as a sale (property_sales or transactions), or give no_tax_avoidance true")
-        for key in ("contingent_payments",):
-            if s.get(key):
-                raise ValueError(f"{what}: {key.replace('_', ' ')} is not supported (TODO 13.30)")
+        contingent = s.get("contingent_payments")
+        if contingent:   # Temporary Regulations section 15a.453-1(c)
+            if not isinstance(contingent, dict) or set(contingent) != {"stated_maximum", "adequate_stated_interest",
+                                                                        "maximum_reduced"}:
+                raise ValueError(f"{what}: contingent_payments is {{stated_maximum, adequate_stated_interest, "
+                                 "maximum_reduced}, each true or false")
+            if contingent["stated_maximum"] is not True:
+                raise ValueError(f"{what}: a contingent payment sale without a stated maximum selling price (basis "
+                                 "recovered over a fixed period or 15 years, Temporary Regulations section "
+                                 "15a.453-1(c)(3) and (4)) is not supported (TODO 13.30)")
+            if contingent["adequate_stated_interest"] is not True or contingent["maximum_reduced"] is not False:
+                raise ValueError(f"{what}: a contingent payment sale whose interest is not stated at or above the "
+                                 "test rate in addition to the price (the payment recomputation of 15a.453-1(c)(2)(ii)), "
+                                 "or whose stated maximum was reduced (the gross profit ratio is recomputed), is not "
+                                 "supported (TODO 13.30)")
+            if related or s.get("reduced_selling_price") is not None:
+                raise ValueError(f"{what}: a contingent payment sale to a related party or with a reduced selling "
+                                 "price is not supported (TODO 13.30)")
         try:
             sold = date.fromisoformat(str(s.get("date_sold")))
         except ValueError:

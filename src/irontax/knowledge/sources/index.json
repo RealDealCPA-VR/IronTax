@@ -7144,5 +7144,17 @@
   "text_sha256": "41a1660dd8c413b7147010b45db1445247da53cb107c8349be1e47f9bb72e987",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "cfr-26-15a.453-1-2024",
+  "title": "26 CFR 15a.453-1, Installment method reporting for sales of real property and casual sales of personal property (April 1, 2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol16/pdf/CFR-2024-title26-vol16-sec15a-453-1.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "2dc80f0cc7c06b0c357515cac44ac47d6e5c9cae3825b709145f19f6a0bd9617",
+  "original_bytes": 293222,
+  "file": "cfr-26-15a.453-1-2024.txt",
+  "text_sha256": "7b7d5ae4dc7878180b8ad31f05c93e4c0679e98c10ea122885212b397dbe5035",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

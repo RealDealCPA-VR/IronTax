@@ -1512,6 +1512,13 @@ Global acceptance rules (apply to every task):
   a test (75%; 75,000 and 525,000 later). Refused by name: with a related party, a section 121 exclusion, several
   properties received, other property given, liabilities, cash paid, exchange expenses or depreciation. Still open:
   Form 6252 contingent payments and a property used partly as a home.
+  Part 9 done 2026-12-29: Form 6252 contingent payment sales with a stated maximum selling price (2024-2026): the
+  maximum is the selling price on line 5 (Form 6252 instructions, line 5; Temporary Regulations section
+  15a.453-1(c)(2)(i), stored as cfr-26-15a.453-1-2024), asked with adequate_stated_interest and maximum_reduced; the
+  regulation's Examples (1) and (2) are tests (gross profit ratio 9/10, 90,000 of 100,000). Refused by name: no stated
+  maximum (the fixed-period and 15-year basis recovery of (c)(3) and (c)(4)), interest not stated at or above the test
+  rate in addition to the price ((c)(2)(ii)), a reduced maximum (the recomputed ratio), a related party and a reduced
+  price. Still open: those contingent sales and a property used partly as a home.
 
 ## Phase 14 — State and local
 
@@ -1863,6 +1870,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (contingent payment sales, 13.30 part 9):** a stated maximum selling price is the selling price.
+  Gate: 1,945 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 191 rules, 1,019 authorities, 589 snapshots.
 - **2026-12-29 (Form 8824 installment notes, 13.30 part 8):** an exchange with a note reports its gain on Form 6252 (section 453(f)(6)).
   Gate: 1,939 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 191 rules, 1,018 authorities, 588 snapshots.
 - **2026-12-29 (section 197(f)(1), 13.30 part 7):** a disallowed intangible loss raises the retained intangibles' bases.

@@ -143,3 +143,37 @@ def test_line_25_recapture_is_capped_at_line_24_and_carried():
     assert carried[0]["line_25_recapture"] == Decimal("4999.0000")          # the excess waits for next year
     with pytest.raises(ValueError, match="line 25 recapture with a related party"):
         form6252.prepare([dict(farm, property_type="1250", macrs_real_property=True, depreciation=1000)], 2025)
+
+
+CONTINGENT = {"stated_maximum": True, "adequate_stated_interest": True, "maximum_reduced": False}
+
+
+@pytest.mark.parametrize("facts, gain", [
+    # Temporary Regulations section 15a.453-1(c)(2)(i), Example (1): stock sold for 100,000 at closing plus 5% of net
+    # profits for nine years, at most 2,000,000; basis with selling expenses 200,000; gross profit ratio 9/10, so
+    # 90,000 of the 100,000 received in the year of sale is gain.
+    ({"property_type": "capital", "selling_price": 2000000, "cost": 200000}, 90000),
+    # Example (2): Blackacre, a 100,000 mortgage assumed, at most 2,100,000; basis with selling expenses 300,000;
+    # contract price 2,000,000, gross profit 1,800,000, ratio 9/10: 90,000 of the 100,000 cash is gain.
+    ({"property_type": "nondepreciable", "net_investment_income": True, "selling_price": 2100000,
+      "debt_assumed": 100000, "cost": 300000}, 90000),
+])
+def test_contingent_payment_sale_with_a_stated_maximum(facts, gain):
+    s = {"description": "contingent sale", "date_acquired": "2010-01-01", "date_sold": "2025-01-15",
+         "related_party": False, "payments": 100000, "pledged": False, "section_453a_interest": False,
+         "contingent_payments": CONTINGENT, **facts}
+    line = form6252.prepare([s], 2025)["rows"][0]["lines"]
+    assert (line[19], line[24]) == (Decimal("0.9"), gain)
+
+
+@pytest.mark.parametrize("contingent, message", [
+    ({**CONTINGENT, "stated_maximum": False}, "without a stated maximum"),
+    ({**CONTINGENT, "maximum_reduced": True}, "reduced"),
+    ({**CONTINGENT, "adequate_stated_interest": False}, "test rate"),
+    (True, "contingent_payments is"),
+])
+def test_other_contingent_payment_sales_are_refused(contingent, message):
+    s = {"description": "x", "property_type": "capital", "date_acquired": "2010-01-01", "date_sold": "2025-01-15",
+         "related_party": False, "selling_price": 100000, "cost": 10000, "contingent_payments": contingent}
+    with pytest.raises(ValueError, match=message):
+        form6252.prepare([s], 2025)
