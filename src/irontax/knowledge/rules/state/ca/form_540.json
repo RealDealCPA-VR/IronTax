@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540",
-    "version": "2.8.0",
+    "version": "2.9.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California resident income tax (Form 540 lines 7-115)",
@@ -72,7 +72,7 @@
       "Schedule S (Other State Tax Credit), one state, residents",
       "Form FTB 5805 Worksheet II (regular method)"
     ],
-    "notes": "Starts from federal AGI (Form 1040 line 11, rule fed.ind.agi) on line 13. Schedule CA (540) Part I column B takes taxable social security from the federal return (line 6, rule fed.ind.social_security) and the state income tax refund (line 1) and unemployment compensation (line 7) as stated; the rest of Schedule CA is not prepared: its other subtractions, its additions (line 16), Part II itemized deductions (line 18), the line 40-45 credits, the refundable credits on lines 74-77 (CalEITC, YCTC, FYTC, motion picture), use tax, the individual shared responsibility penalty, contributions, penalties and interest, Schedule P (540) alternative minimum tax (line 61) and line 63 other taxes are taken as stated. Line 31 uses the Tax Table at $100,000 or less (each $100 row valued at its centre, as the bench checks against every published row) and the Tax Rate Schedules above it. Line 32 applies the AGI Limitation Worksheet. Line 46 is the nonrefundable renter's credit when the filer answers the Qualification Record's other questions favorably: the California AGI test (question 2) and the amount by filing status (question 11) are figured. Lines 93-115 carry payments to the refund or the amount due. A filer someone else can claim as a dependent (line 6) gets no personal, blind or senior credit and the California Standard Deduction Worksheet for Dependents, whose line 1 is line 2 of the federal worksheet (earned income plus $450). Line 40 is form FTB 3506: federal Form 2441 line 6 times the line 7 decimal (by federal AGI) times the line 9 decimal (50%, 43% or 34%; none over $100,000), plus a stated line 11. Schedule CA (540) Part I also takes out interest on U.S. obligations, adds other states' municipal bond interest, employer HSA contributions and HSA earnings, and adds back the federal HSA and educator expense deductions. When the federal Schedule A is given line by line, Schedule CA (540) Part II is figured from it: state and local income or sales taxes come out, the federal SALT limit is undone, the 2% miscellaneous deductions come back, and the line 29 worksheet reduces the total over the AGI threshold. Line 61 is figured on Schedule P (540): AMTI adds back the standard deduction, or the medical (smaller of the deduction and 2.5% of federal AGI), tax and miscellaneous deductions and the line 29 limitation, plus stated other adjustments; the exemption phases out at 25%; the tentative minimum tax is 7%. The child and dependent care credit is limited to the excess of line 35 over the tentative minimum tax. Lines 75-77 come from form FTB 3514: the California EITC from the published EITC Table (California earned income, and federal AGI when it differs and is over the line 5 amount), the YCTC and the FYTC with their $100 reductions. A child who files federal Form 8615 files form FTB 3800: the child's unearned income is California AGI less earned income, the parent's tax comes from the parent's stated California taxable income, and line 18 replaces line 31. A parent who files federal Form 8814 makes the same election on form FTB 3803: its line 9 tax is added to line 31, and a line 6 that differs from the federal one (interest taxable by only one of the two) goes to Schedule CA (540) line 8z. Refused: registered domestic partners (a pro forma federal AGI), a California filing status different from the federal one, a joint return with a spouse someone else can claim,, FTB 3803 for more than one child, and form FTB 3800 for a child whose parent files Form 540NR. Line 113 is the stated penalty unless the short method of form FTB 5805 Part II is chosen: then the required annual payment is the smaller of 90% of this year's tax and 100% (110% above the AGI limit) of last year's, and the underpayment is multiplied by the form's factor less the daily rate for days paid before April 15. The annualized method, uneven withholding and late estimated payments (the regular method) are refused. The other state tax credit is figured on Schedule S for one state listed in General Information C: the smaller of the California tax (line 48 before the credit) times double-taxed income over California AGI and the other state's net tax times double-taxed income over its AGI, each ratio at most 1.0000 to four places. The credits for joint custody head of household and dependent parent (30% of line 35, capped) and senior head of household (2% of line 19, capped) are figured in whole dollars when their stated qualifications are met; the other special credits on lines 43-45 are stated. Schedule S is figured for up to two states (a separate Schedule S for each, the line 12 amounts added); more than two are refused. Form FTB 5805 Worksheet II (regular method): line 1 is Part II line 6 times 30%, 40%, 0% and 30%; line 2 the estimated payments made by each due date plus withholding (Part II line 3) in the same shares, or the actual uneven amounts. Lines 3-9 apply each payment to earlier underpayments first. The penalty runs on each underpayment from its due date to the due date of the payment that pays it, or to April 15 of the next year, at each period's rate (2024: 7% over 366 days to June 30, 8% over 365 after; 2025: 8% then 7%, over 365). Days are counted as the FTB's maximum-days table counts them (76 and 289 for the first installment, 15 and 289 for the second, 212 for the third, 90 for the fourth): after the due date through the day paid, so an underpayment paid on June 15 runs 61 days, and rate period 2 runs 77 days to September 15 and 199 to January 15. Each payment is taken as made on its due date; payments made on other dates and tax paid with a return filed before February 1 are refused.",
+    "notes": "Starts from federal AGI (Form 1040 line 11, rule fed.ind.agi) on line 13. Schedule CA (540) Part I column B takes taxable social security from the federal return (line 6, rule fed.ind.social_security) and the state income tax refund (line 1) and unemployment compensation (line 7) as stated; the rest of Schedule CA is not prepared: its other subtractions, its additions (line 16), Part II itemized deductions (line 18), the line 40-45 credits, the refundable credits on lines 74-77 (CalEITC, YCTC, FYTC, motion picture), use tax, the individual shared responsibility penalty, contributions, penalties and interest, Schedule P (540) alternative minimum tax (line 61) and line 63 other taxes are taken as stated. Line 31 uses the Tax Table at $100,000 or less (each $100 row valued at its centre, as the bench checks against every published row) and the Tax Rate Schedules above it. Line 32 applies the AGI Limitation Worksheet. Line 46 is the nonrefundable renter's credit when the filer answers the Qualification Record's other questions favorably: the California AGI test (question 2) and the amount by filing status (question 11) are figured. Lines 93-115 carry payments to the refund or the amount due. A filer someone else can claim as a dependent (line 6) gets no personal, blind or senior credit and the California Standard Deduction Worksheet for Dependents, whose line 1 is line 2 of the federal worksheet (earned income plus $450). Line 40 is form FTB 3506: federal Form 2441 line 6 times the line 7 decimal (by federal AGI) times the line 9 decimal (50%, 43% or 34%; none over $100,000), plus a stated line 11. Schedule CA (540) Part I also takes out interest on U.S. obligations, adds other states' municipal bond interest, employer HSA contributions and HSA earnings, and adds back the federal HSA and educator expense deductions. When the federal Schedule A is given line by line, Schedule CA (540) Part II is figured from it: state and local income or sales taxes come out, the federal SALT limit is undone, the 2% miscellaneous deductions come back, and the line 29 worksheet reduces the total over the AGI threshold. Line 61 is figured on Schedule P (540): AMTI adds back the standard deduction, or the medical (smaller of the deduction and 2.5% of federal AGI), tax and miscellaneous deductions and the line 29 limitation, plus stated other adjustments; the exemption phases out at 25%; the tentative minimum tax is 7%. The child and dependent care credit is limited to the excess of line 35 over the tentative minimum tax. Lines 75-77 come from form FTB 3514: the California EITC from the published EITC Table (California earned income, and federal AGI when it differs and is over the line 5 amount), the YCTC and the FYTC with their $100 reductions. A child who files federal Form 8615 files form FTB 3800: the child's unearned income is California AGI less earned income, the parent's tax comes from the parent's stated California taxable income, and line 18 replaces line 31. A parent who files federal Form 8814 makes the same election on form FTB 3803: its line 9 tax is added to line 31, and a line 6 that differs from the federal one (interest taxable by only one of the two) goes to Schedule CA (540) line 8z. Refused: registered domestic partners (a pro forma federal AGI), a California filing status different from the federal one, a joint return with a spouse someone else can claim,, FTB 3803 for more than one child, and form FTB 3800 for a child whose parent files Form 540NR. Line 113 is the stated penalty unless the short method of form FTB 5805 Part II is chosen: then the required annual payment is the smaller of 90% of this year's tax and 100% (110% above the AGI limit) of last year's, and the underpayment is multiplied by the form's factor less the daily rate for days paid before April 15. The annualized method, uneven withholding and late estimated payments (the regular method) are refused. The other state tax credit is figured on Schedule S for one state listed in General Information C: the smaller of the California tax (line 48 before the credit) times double-taxed income over California AGI and the other state's net tax times double-taxed income over its AGI, each ratio at most 1.0000 to four places. The credits for joint custody head of household and dependent parent (30% of line 35, capped) and senior head of household (2% of line 19, capped) are figured in whole dollars when their stated qualifications are met; the other special credits on lines 43-45 are stated. Schedule S is figured for up to two states (a separate Schedule S for each, the line 12 amounts added); more than two are refused. Form FTB 5805 Worksheet II (regular method): line 1 is Part II line 6 times 30%, 40%, 0% and 30%; line 2 the estimated payments made by each due date plus withholding (Part II line 3) in the same shares, or the actual uneven amounts. Lines 3-9 apply each payment to earlier underpayments first. The penalty runs on each underpayment from its due date to the due date of the payment that pays it, or to April 15 of the next year, at each period's rate (2024: 7% over 366 days to June 30, 8% over 365 after; 2025: 8% then 7%, over 365). Days are counted as the FTB's maximum-days table counts them (76 and 289 for the first installment, 15 and 289 for the second, 212 for the third, 90 for the fourth): after the due date through the day paid, so an underpayment paid on June 15 runs 61 days, and rate period 2 runs 77 days to September 15 and 199 to January 15. Each payment is taken as made on its due date; payments made on other dates and tax paid with a return filed before February 1 are refused. With the annualized income installment method (Part III, ca_5805_annualized, 2024-2025) Worksheet II line 1 is Part III line 23 for each column, column (c) included: each period's California AGI (and itemized deductions, when the return itemizes) is annualized (x4, 2.4, 1.5, 1), less the larger of those deductions or the standard deduction, taxed with the tax table or rate schedule, less the year's exemption credits and the period's special credits, plus the period's AMT and behavioral health services tax (column (d): the return's), times 27%, 63%, 63% and 90%; lines 17-23 keep the smaller of that or the regular installment plus what earlier columns saved. A column (c) underpayment runs 212 days in rate period 2, 122 of them to January 15. Refused by name: the itemized deduction limit (federal annualized income over the threshold) and a child's FTB 3800 or 3803 tax.",
     "inputs": {
       "ca_resident": {
         "type": "bool",
@@ -477,7 +477,7 @@
         "type": "bool",
         "default": false,
         "assumption": "The annualized income installment method is not used",
-        "description": "Form FTB 5805 Part I question 2: the annualized income installment method (Part III) is used"
+        "description": "Form FTB 5805 Part I question 2: the annualized income installment method (Part III) is used; it works through Worksheet II (ca_5805_regular_method)"
       },
       "ca_5805_uneven_withholding": {
         "type": "bool",
@@ -758,6 +758,78 @@
         "default": false,
         "assumption": "The return was not filed, with the tax paid, before February 1 of the next year",
         "description": "The return was filed and the tax paid before February 1 of the next year (the tax paid then goes in Worksheet II column (d))"
+      },
+      "ca_5805_ai_agi_a": {
+        "type": "money",
+        "description": "Form FTB 5805 Part III line 1, column (a): California AGI from January 1 through March 31 (total income less adjustments for the period, cumulative; column (d) is the year's California AGI)"
+      },
+      "ca_5805_ai_itemized_a": {
+        "type": "money",
+        "description": "Form FTB 5805 Part III line 4, column (a): California itemized deductions for January 1 through March 31 (asked only when the return itemizes; column (d) is the year's)"
+      },
+      "ca_5805_ai_fed_agi_a": {
+        "type": "money",
+        "description": "Form FTB 5805 Federal Annualized Income Worksheet line 1, column (a): federal AGI from January 1 through March 31 (asked only when the return itemizes, for the annualized itemized deduction limit)"
+      },
+      "ca_5805_ai_credits_a": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No special credits from events through the period",
+        "description": "Form FTB 5805 Part III line 13, column (a): the special credits from events that occurred January 1 through March 31 (column (d) is Form 540 line 47)"
+      },
+      "ca_5805_ai_other_tax_a": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No alternative minimum tax or behavioral health services tax on the income through the period",
+        "description": "Form FTB 5805 Part III line 14b, column (a): the alternative minimum tax and behavioral health services tax on the income earned January 1 through March 31 (column (d) is Form 540 lines 61 and 62)"
+      },
+      "ca_5805_ai_agi_b": {
+        "type": "money",
+        "description": "Form FTB 5805 Part III line 1, column (b): California AGI from January 1 through May 31 (total income less adjustments for the period, cumulative; column (d) is the year's California AGI)"
+      },
+      "ca_5805_ai_itemized_b": {
+        "type": "money",
+        "description": "Form FTB 5805 Part III line 4, column (b): California itemized deductions for January 1 through May 31 (asked only when the return itemizes; column (d) is the year's)"
+      },
+      "ca_5805_ai_fed_agi_b": {
+        "type": "money",
+        "description": "Form FTB 5805 Federal Annualized Income Worksheet line 1, column (b): federal AGI from January 1 through May 31 (asked only when the return itemizes, for the annualized itemized deduction limit)"
+      },
+      "ca_5805_ai_credits_b": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No special credits from events through the period",
+        "description": "Form FTB 5805 Part III line 13, column (b): the special credits from events that occurred January 1 through May 31 (column (d) is Form 540 line 47)"
+      },
+      "ca_5805_ai_other_tax_b": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No alternative minimum tax or behavioral health services tax on the income through the period",
+        "description": "Form FTB 5805 Part III line 14b, column (b): the alternative minimum tax and behavioral health services tax on the income earned January 1 through May 31 (column (d) is Form 540 lines 61 and 62)"
+      },
+      "ca_5805_ai_agi_c": {
+        "type": "money",
+        "description": "Form FTB 5805 Part III line 1, column (c): California AGI from January 1 through August 31 (total income less adjustments for the period, cumulative; column (d) is the year's California AGI)"
+      },
+      "ca_5805_ai_itemized_c": {
+        "type": "money",
+        "description": "Form FTB 5805 Part III line 4, column (c): California itemized deductions for January 1 through August 31 (asked only when the return itemizes; column (d) is the year's)"
+      },
+      "ca_5805_ai_fed_agi_c": {
+        "type": "money",
+        "description": "Form FTB 5805 Federal Annualized Income Worksheet line 1, column (c): federal AGI from January 1 through August 31 (asked only when the return itemizes, for the annualized itemized deduction limit)"
+      },
+      "ca_5805_ai_credits_c": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No special credits from events through the period",
+        "description": "Form FTB 5805 Part III line 13, column (c): the special credits from events that occurred January 1 through August 31 (column (d) is Form 540 line 47)"
+      },
+      "ca_5805_ai_other_tax_c": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No alternative minimum tax or behavioral health services tax on the income through the period",
+        "description": "Form FTB 5805 Part III line 14b, column (c): the alternative minimum tax and behavioral health services tax on the income earned January 1 through August 31 (column (d) is Form 540 lines 61 and 62)"
       }
     },
     "params": {
@@ -6821,7 +6893,8 @@
             "d2": 90,
             "a_to_b": 61,
             "p2_to_c": 77,
-            "p2_to_d": 199
+            "p2_to_d": 199,
+            "c2": 212
           },
           "2025": {
             "share_a": 0.3,
@@ -6839,7 +6912,56 @@
             "d2": 90,
             "a_to_b": 61,
             "p2_to_c": 77,
-            "p2_to_d": 199
+            "p2_to_d": 199,
+            "c2": 212
+          }
+        }
+      },
+      "ca_5805ai": {
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ],
+        "by_year": {
+          "2024": {
+            "annualize": {
+              "a": 4,
+              "b": 2.4,
+              "c": 1.5,
+              "d": 1
+            },
+            "pct": {
+              "a": 0.27,
+              "b": 0.63,
+              "c": 0.63,
+              "d": 0.9
+            },
+            "itemized_limit": {
+              "joint": 489719,
+              "single": 244857,
+              "hoh": 367291
+            }
+          },
+          "2025": {
+            "annualize": {
+              "a": 4,
+              "b": 2.4,
+              "c": 1.5,
+              "d": 1
+            },
+            "pct": {
+              "a": 0.27,
+              "b": 0.63,
+              "c": 0.63,
+              "d": 0.9
+            },
+            "itemized_limit": {
+              "joint": 504411,
+              "single": 252203,
+              "hoh": 378310
+            }
           }
         }
       }
@@ -7342,7 +7464,7 @@
       {
         "name": "ca_5805w_1a",
         "line": "Worksheet II line 1, column (a)",
-        "expr": "round_cents(ca_5805_line6 * ca_5805w['share_a'])"
+        "expr": "ca_5805ai_23a if ca_5805_annualized else round_cents(ca_5805_line6 * ca_5805w['share_a'])"
       },
       {
         "name": "ca_5805w_2a",
@@ -7352,7 +7474,7 @@
       {
         "name": "ca_5805w_1b",
         "line": "Worksheet II line 1, column (b)",
-        "expr": "round_cents(ca_5805_line6 * ca_5805w['share_b'])"
+        "expr": "ca_5805ai_23b if ca_5805_annualized else round_cents(ca_5805_line6 * ca_5805w['share_b'])"
       },
       {
         "name": "ca_5805w_2b",
@@ -7367,7 +7489,7 @@
       {
         "name": "ca_5805w_1d",
         "line": "Worksheet II line 1, column (d)",
-        "expr": "round_cents(ca_5805_line6 * ca_5805w['share_d'])"
+        "expr": "ca_5805ai_23d if ca_5805_annualized else round_cents(ca_5805_line6 * ca_5805w['share_d'])"
       },
       {
         "name": "ca_5805w_2d",
@@ -7421,7 +7543,7 @@
       },
       {
         "name": "ca_5805w_6c",
-        "line": "Worksheet II line 6 and line 9, column (c) (line 1 is zero, so line 8 is zero)",
+        "line": "Worksheet II line 6, column (c)",
         "expr": "max(0, ca_5805w_4c - ca_5805w_5c)"
       },
       {
@@ -7432,12 +7554,12 @@
       {
         "name": "ca_5805w_4d",
         "line": "Worksheet II line 4, column (d)",
-        "expr": "ca_5805w_2d + ca_5805w_6c"
+        "expr": "ca_5805w_2d + ca_5805w_9c"
       },
       {
         "name": "ca_5805w_6d",
         "line": "Worksheet II line 6, column (d)",
-        "expr": "max(0, ca_5805w_4d - ca_5805w_7c)"
+        "expr": "max(0, ca_5805w_4d - ca_5805w_5d)"
       },
       {
         "name": "ca_5805w_8d",
@@ -7497,13 +7619,13 @@
       {
         "name": "ca_5805w_line14",
         "line": "Form FTB 5805 Worksheet II line 14 (Part II line 13)",
-        "expr": "0 if ca_5805w_8a + ca_5805w_8b + ca_5805w_8d <= 0 else (unsupported('tax paid with a return filed before February 1 (form FTB 5805 Worksheet II column (d)) is not figured (TODO 14.4)') if ca_5805_paid_before_feb_1 else (unsupported('an estimated payment made before or after its due date needs the Worksheet II subsequent-payment computations, which are not figured (TODO 14.4)') if ca_5805w_est > 0 and not ca_5805_paid_on_due_dates else ca_5805w_11a + ca_5805w_13a + ca_5805w_11b + ca_5805w_13b + ca_5805w_13d))",
+        "expr": "0 if ca_5805w_8a + ca_5805w_8b + ca_5805w_8c + ca_5805w_8d <= 0 else (unsupported('tax paid with a return filed before February 1 (form FTB 5805 Worksheet II column (d)) is not figured (TODO 14.4)') if ca_5805_paid_before_feb_1 else (unsupported('an estimated payment made before or after its due date needs the Worksheet II subsequent-payment computations, which are not figured (TODO 14.4)') if ca_5805w_est > 0 and not ca_5805_paid_on_due_dates else ca_5805w_11a + ca_5805w_13a + ca_5805w_11b + ca_5805w_13b + ca_5805w_13c + ca_5805w_13d))",
         "note": "Form FTB 5805 Worksheet II (regular method): line 1 is Part II line 6 times 30%, 40%, 0% and 30%; line 2 the estimated payments made by each due date plus withholding (Part II line 3) in the same shares, or the actual uneven amounts. Lines 3-9 apply each payment to earlier underpayments first. The penalty runs on each underpayment from its due date to the due date of the payment that pays it, or to April 15 of the next year, at each period's rate (2024: 7% over 366 days to June 30, 8% over 365 after; 2025: 8% then 7%, over 365). Days are counted as the FTB's maximum-days table counts them (76 and 289 for the first installment, 15 and 289 for the second, 212 for the third, 90 for the fourth): after the due date through the day paid, so an underpayment paid on June 15 runs 61 days, and rate period 2 runs 77 days to September 15 and 199 to January 15. Each payment is taken as made on its due date; payments made on other dates and tax paid with a return filed before February 1 are refused."
       },
       {
         "name": "ca_line113",
         "line": "Form 540 line 113 (form FTB 5805 Part II line 13)",
-        "expr": "ca_estimated_tax_penalty if not (ca_5805_short_method or ca_5805_regular_method) else (unsupported('choose the form FTB 5805 short method or the regular method, not both') if ca_5805_short_method and ca_5805_regular_method else (unsupported('form FTB 5805 Part III (annualized income installment method) is not figured (TODO 14.2)') if ca_5805_annualized else ((ca_5805w_line14 if ca_5805_regular_method else (unsupported('the form FTB 5805 short method takes withholding as paid evenly: with actual uneven withholding use the regular method (ca_5805_regular_method)') if ca_5805_uneven_withholding else (0 if ca_5805_line10 <= 0 else (unsupported('the form FTB 5805 short method cannot be used when an estimated payment was late, and a late payment needs the regular method subsequent-payment computations, which are not figured (TODO 14.4)') if ca_estimated_payments - ca_extension_payment > 0 and not ca_5805_payments_on_time else max(0, round_cents(ca_5805_line10 * ca_5805['factor']) - round_cents(ca_5805_line10 * ca_5805_days_paid_early * ca_5805['daily'])))))))))",
+        "expr": "unsupported('the annualized income installment method (form FTB 5805 Part III) works through Worksheet II: give ca_5805_regular_method true, not the short method') if ca_5805_annualized and (ca_5805_short_method or not ca_5805_regular_method) else (ca_estimated_tax_penalty if not (ca_5805_short_method or ca_5805_regular_method) else (unsupported('choose the form FTB 5805 short method or the regular method, not both') if ca_5805_short_method and ca_5805_regular_method else ((ca_5805w_line14 if ca_5805_regular_method else (unsupported('the form FTB 5805 short method takes withholding as paid evenly: with actual uneven withholding use the regular method (ca_5805_regular_method)') if ca_5805_uneven_withholding else (0 if ca_5805_line10 <= 0 else (unsupported('the form FTB 5805 short method cannot be used when an estimated payment was late, and a late payment needs the regular method subsequent-payment computations, which are not figured (TODO 14.4)') if ca_estimated_payments - ca_extension_payment > 0 and not ca_5805_payments_on_time else max(0, round_cents(ca_5805_line10 * ca_5805['factor']) - round_cents(ca_5805_line10 * ca_5805_days_paid_early * ca_5805['daily'])))))))))",
         "note": "Line 11 (line 10 times the factor) less line 12 (line 10 times the days paid before April 15 times the daily rate)."
       },
       {
@@ -7515,6 +7637,355 @@
         "name": "ca_line115",
         "line": "Form 540 line 115",
         "expr": "max(0, ca_line99 - ca_contributions - ca_interest_penalties - ca_line113)"
+      },
+      {
+        "name": "ca_5805ai_line7",
+        "line": "Form FTB 5805 Part III line 7 (the standard deduction for the filing status, in each column)",
+        "expr": "0 if filing_status == 'mfs' and ca_spouse_itemizes else (ca_dependent_standard if can_be_claimed_as_dependent else ca_standard_deduction)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_itemizes",
+        "line": "Form FTB 5805 Part III line 4 (zero when the return does not itemize)",
+        "expr": "ca_itemized > 0 and ca_line18 == ca_itemized"
+      },
+      {
+        "name": "ca_5805ai_limit",
+        "line": "Form FTB 5805 Part III line 6 instructions: the federal annualized income above which the annualized itemized deductions are limited",
+        "expr": "ca_5805ai['itemized_limit']['joint' if ca_joint or filing_status == 'qss' else ('hoh' if filing_status == 'hoh' else 'single')]",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_limit_ok",
+        "line": "Form FTB 5805 Federal Annualized Income Worksheet (lines 1-3)",
+        "expr": "(unsupported('form FTB 5805 Part III line 6: the annualized itemized deductions are limited when federal annualized income is over the threshold in a period, and that worksheet is not figured (TODO 14.4)') if max(round_cents(ca_5805_ai_fed_agi_a * ca_5805ai['annualize']['a']), round_cents(ca_5805_ai_fed_agi_b * ca_5805ai['annualize']['b']), round_cents(ca_5805_ai_fed_agi_c * ca_5805ai['annualize']['c']), agi) > ca_5805ai_limit else True) if ca_5805ai_itemizes else True",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_tax_ok",
+        "line": "Form FTB 5805 Part III line 10 (the tax from form FTB 3803)",
+        "expr": "unsupported('form FTB 5805 Part III line 10 with the FTB 3800 or FTB 3803 tax of a child is not figured (TODO 14.4)') if ca_3803_line9 > 0 or ca_3800_line5 > 0 else True"
+      },
+      {
+        "name": "ca_5805ai_9a",
+        "line": "Form FTB 5805 Part III lines 1-9, column (a)",
+        "expr": "max(0, round_cents(ca_5805_ai_agi_a * ca_5805ai['annualize']['a']) - max(round_cents(ca_5805_ai_itemized_a * ca_5805ai['annualize']['a']) if ca_5805ai_itemizes and ca_5805ai_limit_ok else 0, ca_5805ai_line7))",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_14ca",
+        "line": "Form FTB 5805 Part III lines 10-14c, column (a)",
+        "expr": "max(0, ca_tax(ca_5805ai_9a, ca_rates[ca_schedule]) - ca_line32 - (ca_5805_ai_credits_a)) + ca_5805_ai_other_tax_a if ca_5805ai_tax_ok else 0",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_18a",
+        "line": "Form FTB 5805 Part III lines 15-18, column (a)",
+        "expr": "max(0, round_cents(ca_5805ai_14ca * ca_5805ai['pct']['a']) - (0))",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_21a",
+        "line": "Form FTB 5805 Part III lines 19-21, column (a)",
+        "expr": "round_cents(ca_5805_line6 * ca_5805w['share_a']) + 0",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_22a",
+        "line": "Form FTB 5805 Part III line 22, column (a)",
+        "expr": "max(0, ca_5805ai_21a - ca_5805ai_18a)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_23a",
+        "line": "Form FTB 5805 Part III line 23, column (a): the required installment",
+        "expr": "min(ca_5805ai_18a, ca_5805ai_21a)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_9b",
+        "line": "Form FTB 5805 Part III lines 1-9, column (b)",
+        "expr": "max(0, round_cents(ca_5805_ai_agi_b * ca_5805ai['annualize']['b']) - max(round_cents(ca_5805_ai_itemized_b * ca_5805ai['annualize']['b']) if ca_5805ai_itemizes and ca_5805ai_limit_ok else 0, ca_5805ai_line7))",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_14cb",
+        "line": "Form FTB 5805 Part III lines 10-14c, column (b)",
+        "expr": "max(0, ca_tax(ca_5805ai_9b, ca_rates[ca_schedule]) - ca_line32 - (ca_5805_ai_credits_b)) + ca_5805_ai_other_tax_b if ca_5805ai_tax_ok else 0",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_18b",
+        "line": "Form FTB 5805 Part III lines 15-18, column (b)",
+        "expr": "max(0, round_cents(ca_5805ai_14cb * ca_5805ai['pct']['b']) - (ca_5805ai_23a))",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_21b",
+        "line": "Form FTB 5805 Part III lines 19-21, column (b)",
+        "expr": "round_cents(ca_5805_line6 * ca_5805w['share_b']) + ca_5805ai_22a",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_22b",
+        "line": "Form FTB 5805 Part III line 22, column (b)",
+        "expr": "max(0, ca_5805ai_21b - ca_5805ai_18b)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_23b",
+        "line": "Form FTB 5805 Part III line 23, column (b): the required installment",
+        "expr": "min(ca_5805ai_18b, ca_5805ai_21b)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_9c",
+        "line": "Form FTB 5805 Part III lines 1-9, column (c)",
+        "expr": "max(0, round_cents(ca_5805_ai_agi_c * ca_5805ai['annualize']['c']) - max(round_cents(ca_5805_ai_itemized_c * ca_5805ai['annualize']['c']) if ca_5805ai_itemizes and ca_5805ai_limit_ok else 0, ca_5805ai_line7))",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_14cc",
+        "line": "Form FTB 5805 Part III lines 10-14c, column (c)",
+        "expr": "max(0, ca_tax(ca_5805ai_9c, ca_rates[ca_schedule]) - ca_line32 - (ca_5805_ai_credits_c)) + ca_5805_ai_other_tax_c if ca_5805ai_tax_ok else 0",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_18c",
+        "line": "Form FTB 5805 Part III lines 15-18, column (c)",
+        "expr": "max(0, round_cents(ca_5805ai_14cc * ca_5805ai['pct']['c']) - (ca_5805ai_23a + ca_5805ai_23b))",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_21c",
+        "line": "Form FTB 5805 Part III lines 19-21, column (c)",
+        "expr": "round_cents(ca_5805_line6 * ca_5805w['share_c']) + ca_5805ai_22b",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_22c",
+        "line": "Form FTB 5805 Part III line 22, column (c)",
+        "expr": "max(0, ca_5805ai_21c - ca_5805ai_18c)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_23c",
+        "line": "Form FTB 5805 Part III line 23, column (c): the required installment",
+        "expr": "min(ca_5805ai_18c, ca_5805ai_21c)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_9d",
+        "line": "Form FTB 5805 Part III lines 1-9, column (d)",
+        "expr": "max(0, round_cents(ca_line17 * ca_5805ai['annualize']['d']) - max(round_cents(ca_itemized * ca_5805ai['annualize']['d']) if ca_5805ai_itemizes and ca_5805ai_limit_ok else 0, ca_5805ai_line7))",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_14cd",
+        "line": "Form FTB 5805 Part III lines 10-14c, column (d)",
+        "expr": "max(0, ca_tax(ca_5805ai_9d, ca_rates[ca_schedule]) - ca_line32 - (ca_line47)) + ca_line61 + ca_line62 if ca_5805ai_tax_ok else 0",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_18d",
+        "line": "Form FTB 5805 Part III lines 15-18, column (d)",
+        "expr": "max(0, round_cents(ca_5805ai_14cd * ca_5805ai['pct']['d']) - (ca_5805ai_23a + ca_5805ai_23b + ca_5805ai_23c))",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_21d",
+        "line": "Form FTB 5805 Part III lines 19-21, column (d)",
+        "expr": "round_cents(ca_5805_line6 * ca_5805w['share_d']) + ca_5805ai_22c",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_22d",
+        "line": "Form FTB 5805 Part III line 22, column (d)",
+        "expr": "max(0, ca_5805ai_21d - ca_5805ai_18d)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805ai_23d",
+        "line": "Form FTB 5805 Part III line 23, column (d): the required installment",
+        "expr": "min(ca_5805ai_18d, ca_5805ai_21d)",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805w_1c",
+        "line": "Worksheet II line 1, column (c) (zero but with the annualized method)",
+        "expr": "ca_5805ai_23c if ca_5805_annualized else 0",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_5805w_8c",
+        "line": "Worksheet II line 8, column (c)",
+        "expr": "max(0, ca_5805w_1c - ca_5805w_6c)"
+      },
+      {
+        "name": "ca_5805w_9c",
+        "line": "Worksheet II line 9, column (c)",
+        "expr": "max(0, ca_5805w_6c - ca_5805w_1c)"
+      },
+      {
+        "name": "ca_5805w_5d",
+        "line": "Worksheet II line 5, column (d)",
+        "expr": "ca_5805w_7c + ca_5805w_8c"
+      },
+      {
+        "name": "ca_5805w_pcd",
+        "line": "Column (c) underpayment paid on January 15",
+        "expr": "min(ca_5805w_8c, ca_5805w_4d - ca_5805w_pad - ca_5805w_pbd)"
+      },
+      {
+        "name": "ca_5805w_13c",
+        "line": "Worksheet II line 13, column (c) (rate period 2: 212 days from September 15)",
+        "expr": "round_cents((ca_5805w_pcd * (ca_5805w['c2'] - ca_5805w['d2']) + (ca_5805w_8c - ca_5805w_pcd) * ca_5805w['c2']) * ca_5805w['r2'] / ca_5805w['y2'])",
+        "authority": [
+          "ftb-5805-annualized-2024",
+          "ftb-5805-annualized-2025",
+          "ftb-5805-annualized-instructions-2024",
+          "ftb-5805-annualized-instructions-2025"
+        ]
       }
     ],
     "outputs": [

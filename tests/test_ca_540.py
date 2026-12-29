@@ -663,9 +663,48 @@ def test_form_540nr_ftb_5805_regular_method():
     ({"ca_5805_paid_on_due_dates": False}, "subsequent-payment"),
     ({"ca_5805_paid_before_feb_1": True}, "February 1"),
     ({"ca_5805_est_q4": 900}, "must add up"),
-    ({"ca_5805_annualized": True}, "annualized income installment method"),
 ])
 def test_form_ftb_5805_regular_method_refusals(extra, words):
     facts = {**REG, "ca_5805_est_q1": 0, "ca_5805_est_q2": 0, "ca_5805_est_q3": 0, "ca_5805_est_q4": 1000, **extra}
     _, _, abstained = _run(2025, **facts)
+    assert words in abstained["ca_line113"]
+
+
+# TODO 14.4 part 6: form FTB 5805 Part III, the annualized income installment method (2025). Single, California AGI
+# 10,000 / 20,000 / 60,000 / 120,000 by March 31, May 31, August 31 and December 31; standard deduction 5,706;
+# exemption credit 153; no special credits. Annualized taxable income 34,294 / 42,294 / 84,294 / 114,294; tax (table,
+# then schedule) 736 / 1,073 / 4,279 / 7,067.98; less 153; times 27% / 63% / 63% / 90%: 157.41 / 579.60 / 2,599.38 /
+# 6,223.48. Line 23: 157.41 / 422.19 / 2,019.78 / 3,624.09 (the regular installments 1,867.04 / 2,489.39 / 0 / 1,867.04
+# plus the savings carried on line 20).
+ANNUAL = {**REG, "ca_5805_annualized": True, "ca_5805_ai_agi_a": 10000, "ca_5805_ai_agi_b": 20000,
+          "ca_5805_ai_agi_c": 60000, "ca_5805_est_q1": 0, "ca_5805_est_q2": 0, "ca_5805_est_q3": 0, "ca_5805_est_q4": 1000}
+
+
+def test_form_ftb_5805_annualized_method():
+    # Withholding 1,500 / 2,000 / 0 / 1,500 and 1,000 on January 15 cover columns (a)-(c); column (d) is 223.47 short
+    # for 90 days at 7% = 3.86 (the regular method gives 44.28).
+    _, v, _ = _run(2025, **ANNUAL)
+    assert (v["ca_line32"], v["ca_line47"]) == (153, 0)
+    assert v["ca_line113"] == Decimal("3.86")
+
+
+def test_form_ftb_5805_annualized_method_column_c_underpayment():
+    # All 5,000 withheld in the last period: column (a) 157.41 short (76 days at 8% 2.62, 199 at 7% 6.01), column (b)
+    # 422.19 (15 days 1.39, 199 days 16.11), column (c) 2,019.78 paid January 15 (122 days at 7% 47.26), column (d)
+    # 223.47 (90 days 3.86). Total 77.25.
+    _, v, _ = _run(2025, **ANNUAL, ca_5805_uneven_withholding=True, ca_5805_withheld_q1=0, ca_5805_withheld_q2=0,
+                   ca_5805_withheld_q3=0, ca_5805_withheld_q4=5000)
+    assert v["ca_line113"] == Decimal("77.25")
+
+
+@pytest.mark.parametrize("extra, words", [
+    ({"ca_5805_regular_method": False, "ca_5805_short_method": True, "ca_5805_payments_on_time": True},
+     "works through Worksheet II"),
+    ({"ca_5805_regular_method": False}, "works through Worksheet II"),
+    ({"ca_itemized_deductions": 20000, "ca_5805_ai_itemized_a": 2000, "ca_5805_ai_itemized_b": 4000,
+      "ca_5805_ai_itemized_c": 9000, "ca_5805_ai_fed_agi_a": 70000, "ca_5805_ai_fed_agi_b": 80000,
+      "ca_5805_ai_fed_agi_c": 90000}, "itemized deductions are limited"),
+])
+def test_form_ftb_5805_annualized_refusals(extra, words):
+    _, _, abstained = _run(2025, **{**ANNUAL, **extra})
     assert words in abstained["ca_line113"]

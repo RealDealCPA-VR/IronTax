@@ -1940,6 +1940,17 @@ Global acceptance rules (apply to every task):
   2025: 8% then 7%/365), with days counted as the FTB maximum-days table counts them. Refused by name: payments made
   off their due dates (subsequent-payment computations), tax paid with a return filed before February 1, choosing
   both methods, and the annualized method (still open with the rest of this item).
+  Part 6 done 2026-12-29: form FTB 5805 Part III, the annualized income installment method, on Form 540 line 113
+  (ca.ind.form_540 2.9.0; ca_5805_annualized with ca_5805_regular_method). Worksheet II line 1 becomes Part III
+  line 23 in all four columns. Each period's California AGI (ca_5805_ai_agi_a-c; column (d) is line 17) and itemized
+  deductions (asked only when the return itemizes) are annualized x4, 2.4, 1.5 and 1, less the larger of those or the
+  standard deduction, and taxed with the tax table or rate schedule. The year's exemption credits come off, then the
+  period's special credits (column (d): line 47), and the period's AMT and behavioral health tax are added (column
+  (d): lines 61 and 62). The result times 27%, 63%, 63% and 90%, less earlier line 23 amounts, is compared with the
+  regular installment plus the savings carried forward; the smaller is used. Worksheet II now carries a column (c)
+  underpayment (212 days in rate period 2, 122 of them to January 15). Refused by name: the itemized deduction limit
+  when federal annualized income is over the threshold in a period, a child's FTB 3800 or 3803 tax, and the
+  annualized method on Form 540NR (its proration worksheet, lines A-P).
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
 
@@ -2127,6 +2138,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (FTB 5805 annualized method, 14.4 part 6):** Part III into Worksheet II line 1 on Form 540.
+  Gate: 2,076 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,053 authorities, 617 snapshots.
 - **2026-12-29 (partnership box 11 code Q, 13.16 part 59):** Fannie Mae and Freddie Mac preferred stock to Schedule D.
   Gate: 2,072 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 198 rules, 1,049 authorities, 617 snapshots.
 - **2026-12-29 (partnership box 11 code R, 13.16 part 58):** specially allocated ordinary gain to Form 4797 line 10.
