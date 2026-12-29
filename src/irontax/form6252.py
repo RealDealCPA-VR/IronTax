@@ -30,8 +30,19 @@ An installment sale is a dict (Form 6252 line numbers in brackets):
                           as selling_price, "adequate_stated_interest": true when interest at or above the test rate
                           is payable in addition to the price, "maximum_reduced": true once the maximum has been
                           reduced}. The stated maximum is then the selling price (Temporary Regulations section
-                          15a.453-1(c)(2)(i)); without a stated maximum, with other interest or a reduced maximum it is
-                          refused by name. Line 4 is "No".
+                          15a.453-1(c)(2)(i)); with other interest or a reduced maximum it is refused by name. Line 4 is
+                          "No". Without a stated maximum: {"stated_maximum": false, "fixed_period_years": the most years
+                          in which payments may be received, or null when the agreement fixes none, "basis_recovered":
+                          the basis recovered in earlier years (0 in the year of sale; next_year carries it)}, and no
+                          selling_price. The basis (with selling expenses) is recovered in equal annual increments over
+                          the fixed period, an unrecovered part carried to the next year (15a.453-1(c)(3)(i)), or with
+                          no fixed period over 15 years from the sale, an unrecovered part reallocated in level amounts
+                          over the rest of the 15 years and carried on after them ((c)(4)). The gain is the payment less
+                          the basis recovered, on line 24 with a schedule showing it (Form 6252 instructions, line 5).
+                          Capital or nondepreciable property only, without debt assumed, a home exclusion, a like-kind
+                          exchange, the pledge rule, section 453A interest or line 25 recapture; an allocation that
+                          follows a varying arithmetic component, a loss in the final payment year and payments after
+                          the fixed period are refused by name.
     like_kind_fmv         for a like-kind exchange with an installment note (filled in from Form 8824): the FMV of the
                           like-kind property received, in the selling price but taken out of the contract price and
                           not a payment (section 453(f)(6); Pub. 537, Like-Kind Exchange) (0)
@@ -125,15 +136,22 @@ def prepare(sales: list[dict], year: int) -> dict:
                                  "method: all payments to be received are considered received in the year of sale. "
                                  "Report it as a sale (property_sales or transactions), or give no_tax_avoidance true")
         contingent = s.get("contingent_payments")
-        if contingent:   # Temporary Regulations section 15a.453-1(c)
+        no_maximum = isinstance(contingent, dict) and contingent.get("stated_maximum") is False
+        if no_maximum:   # Temporary Regulations section 15a.453-1(c)(3) and (4)
+            if set(contingent) != {"stated_maximum", "fixed_period_years", "basis_recovered"}:
+                raise ValueError(f"{what}: a contingent payment sale without a stated maximum selling price: "
+                                 "contingent_payments is {stated_maximum: false, fixed_period_years (null when the "
+                                 "agreement fixes no period), basis_recovered (in earlier years)}")
+            if related or s.get("reduced_selling_price") is not None:
+                raise ValueError(f"{what}: a contingent payment sale to a related party or with a reduced selling "
+                                 "price is not supported (TODO 13.30)")
+        elif contingent:   # Temporary Regulations section 15a.453-1(c)
             if not isinstance(contingent, dict) or set(contingent) != {"stated_maximum", "adequate_stated_interest",
                                                                         "maximum_reduced"}:
                 raise ValueError(f"{what}: contingent_payments is {{stated_maximum, adequate_stated_interest, "
                                  "maximum_reduced}, each true or false")
             if contingent["stated_maximum"] is not True:
-                raise ValueError(f"{what}: a contingent payment sale without a stated maximum selling price (basis "
-                                 "recovered over a fixed period or 15 years, Temporary Regulations section "
-                                 "15a.453-1(c)(3) and (4)) is not supported (TODO 13.30)")
+                raise ValueError(f"{what}: contingent_payments stated_maximum is true or false")
             if contingent["adequate_stated_interest"] is not True or contingent["maximum_reduced"] is not False:
                 raise ValueError(f"{what}: a contingent payment sale whose interest is not stated at or above the "
                                  "test rate in addition to the price (the payment recomputation of 15a.453-1(c)(2)(ii)), "
@@ -152,6 +170,15 @@ def prepare(sales: list[dict], year: int) -> dict:
         amt = {k: _d(s.get(k, 0), f"{what} {k}") for k in ("debt_assumed", "depreciation", "expenses",
                                                            "excluded_home_gain", "payments", "prior_payments",
                                                            "like_kind_fmv", "like_kind_deferred_gain")}
+        if no_maximum:
+            row = _no_maximum(s, what, year, sold, kind, term, amt)
+            nii = s.get("net_investment_income")
+            if kind != "capital" and not isinstance(nii, bool):
+                raise ValueError(f"{what}: give net_investment_income true (passive or investment property) or false "
+                                 "(held in a nonpassive trade or business; Form 8960 line 5b)")
+            _place(totals, row, kind, term, row["lines"][26], ZERO, ZERO, ZERO, nii, ZERO)
+            rows.append(row)
+            continue
         price, cost = _d(s.get("selling_price"), f"{what} selling_price"), _d(s.get("cost"), f"{what} cost")
         dep = amt["depreciation"]
         if kind in ("capital", "nondepreciable") and dep:
@@ -311,29 +338,17 @@ def prepare(sales: list[dict], year: int) -> dict:
         if sold.year == year:
             totals["f4797_ordinary"] += recapture                              # Form 4797 line 13
         gain = line[26] + line[37]   # line 37 goes where line 26 goes
-        if kind == "capital":
-            row["to"] = "Schedule D line 4" if term == "short" else "Schedule D line 11"
-            totals["f6252_schedule_d_short" if term == "short" else "f6252_schedule_d_long"] += gain
-        elif term == "short":
-            row["to"] = "Form 4797 line 10"
-            totals["f4797_ordinary"] += gain
-        else:
-            row["to"] = "Form 4797 line 4"
-            totals["f4797_section_1231"] += gain
-            if kind == "1250":   # Unrecaptured Section 1250 Gain Worksheet line 4: reported first
-                unrecaptured = min(dep, total_gain) - recapture
-                reported = max(ZERO, line[23] * line[19])
-                row["unrecaptured_1250"] = max(ZERO, min(gain, unrecaptured - reported))
-                totals["f6252_unrecaptured_1250"] += row["unrecaptured_1250"]
-        if kind != "capital" and not nii:
-            totals["f8960_line5b"] -= gain + line[25] + (recapture if sold.year == year else ZERO)
+        reported = max(ZERO, line[23] * line[19]) if kind == "1250" else ZERO
+        _place(totals, row, kind, term, gain, dep, total_gain, recapture, nii,
+               line[25] + (recapture if sold.year == year else ZERO), reported)
         rows.append(row)
         if sold.year == year and price > PLEDGE_AND_453A_PRICE and not exception:
             arising += line[18] - line[22]
     owes = arising > OUTSTANDING_453A
     pct = ((arising - OUTSTANDING_453A) / arising).quantize(Decimal("0.000001"), ROUND_HALF_UP) if owes else ZERO
     for s, row in zip(sales, rows):
-        if row["year_of_sale"] and _d(s.get("selling_price"), "") > PLEDGE_AND_453A_PRICE \
+        if row["year_of_sale"] and "contingent_schedule" not in row \
+                and _d(s.get("selling_price"), "") > PLEDGE_AND_453A_PRICE \
                 and not s.get("section_453a_exception") and bool(s.get("section_453a_interest")) != owes:
             raise ValueError(f"installment sale {row['description']!r}: obligations over $150,000 arising in {year} and "
                              f"outstanding at its close total {arising}, {'more' if owes else 'not more'} than $5 million, "
@@ -341,6 +356,80 @@ def prepare(sales: list[dict], year: int) -> dict:
         if "section_453a" in row and row["section_453a"]["applicable_pct"] is None:
             row["section_453a"]["applicable_pct"] = pct
     return {"rows": rows, "facts": totals}
+
+
+def _place(totals: dict, row: dict, kind: str, term: str, gain: Decimal, dep: Decimal, total_gain: Decimal,
+           recapture: Decimal, nii, other_nii: Decimal, reported: Decimal = ZERO) -> None:
+    """Where the gain goes: Schedule D line 4 or 11 for a capital asset, else Form 4797 line 10 (held 1 year or less) or
+    line 4, with the unrecaptured section 1250 gain reported first, and Form 8960 line 5b for a nonpassive business."""
+    if kind == "capital":
+        row["to"] = "Schedule D line 4" if term == "short" else "Schedule D line 11"
+        totals["f6252_schedule_d_short" if term == "short" else "f6252_schedule_d_long"] += gain
+    elif term == "short":
+        row["to"] = "Form 4797 line 10"
+        totals["f4797_ordinary"] += gain
+    else:
+        row["to"] = "Form 4797 line 4"
+        totals["f4797_section_1231"] += gain
+        if kind == "1250":   # Unrecaptured Section 1250 Gain Worksheet line 4: reported first
+            unrecaptured = min(dep, total_gain) - recapture
+            row["unrecaptured_1250"] = max(ZERO, min(gain, unrecaptured - reported))
+            totals["f6252_unrecaptured_1250"] += row["unrecaptured_1250"]
+    if kind != "capital" and not nii:
+        totals["f8960_line5b"] -= gain + other_nii
+
+
+CENTS = Decimal("0.01")
+LEVEL_YEARS = 15   # Temporary Regulations section 15a.453-1(c)(4): "a period of 15 years commencing with the date of sale"
+
+
+def _no_maximum(s: dict, what: str, year: int, sold: date, kind: str, term: str, amt: dict) -> dict:
+    """A contingent payment sale with no stated maximum selling price: this year's basis recovered and gain
+    (Temporary Regulations section 15a.453-1(c)(3) and (4))."""
+    c = s["contingent_payments"]
+    if kind not in ("capital", "nondepreciable"):
+        raise ValueError(f"{what}: a contingent payment sale without a stated maximum selling price is figured for "
+                         "capital or nondepreciable property (depreciation recapture is not figured; TODO 13.30)")
+    if s.get("selling_price") is not None:
+        raise ValueError(f"{what}: without a stated maximum there is no selling_price: give the basis (cost, "
+                         "expenses) and this year's payments")
+    for key in ("debt_assumed", "excluded_home_gain", "like_kind_fmv", "like_kind_deferred_gain"):
+        if amt[key]:
+            raise ValueError(f"{what}: a contingent payment sale without a stated maximum with {key} is not supported "
+                             "(TODO 13.30)")
+    if s.get("pledged") or s.get("section_453a_interest") or s.get("line_25_recapture"):
+        raise ValueError(f"{what}: a contingent payment sale without a stated maximum with the pledge rule, section "
+                         "453A interest or line 25 recapture is not supported (TODO 13.30)")
+    period = c["fixed_period_years"]
+    if period is not None and (not isinstance(period, int) or isinstance(period, bool) or period < 1):
+        raise ValueError(f"{what}: fixed_period_years is a whole number of years, or null when the agreement fixes no "
+                         "period")
+    k = year - sold.year + 1                     # the year of the agreement this is, the year of sale being year 1
+    basis = _d(s.get("cost"), f"{what} cost") + amt["expenses"]   # "basis (inclusive of selling expenses)"
+    recovered = _d(c["basis_recovered"], f"{what} basis_recovered")
+    if k == 1 and (recovered or amt["prior_payments"]):
+        raise ValueError(f"{what}: basis_recovered and prior_payments are 0 in the year of sale")
+    if not ZERO <= recovered <= basis:
+        raise ValueError(f"{what}: basis_recovered must be from 0 to the basis with selling expenses ({basis})")
+    if period is not None:
+        if k > period:
+            raise ValueError(f"{what}: a payment after the {period}-year fixed period is not supported (TODO 13.30)")
+        allocated = basis * k / period - recovered          # equal increments, an unrecovered part carried forward
+    elif k <= LEVEL_YEARS:
+        allocated = (basis - recovered) / (LEVEL_YEARS + 1 - k)   # the excess reallocated over the rest of the term
+    else:
+        allocated = basis - recovered                       # carried forward after the 15th year
+    allocated = max(ZERO, allocated).quantize(CENTS, ROUND_HALF_UP)
+    pay = amt["payments"]
+    if period is not None and k == period and pay < allocated:
+        raise ValueError(f"{what}: a loss in the final payment year (basis not recovered) is not supported")
+    used = min(pay, allocated)
+    line = {13: basis, 21: pay, 22: pay, 23: amt["prior_payments"], 24: pay - used, 25: ZERO, 26: pay - used, 37: ZERO}
+    return {"description": s.get("description", ""), "property_type": kind, "term": term, "lines": line,
+            "year_of_sale": k == 1, "unrecaptured_1250": ZERO, "pledge_payment": ZERO,
+            "contingent_schedule": {"year": k, "period": period or LEVEL_YEARS, "fixed_period": period is not None,
+                                    "basis_allocated": allocated, "basis_recovered": used,
+                                    "basis_recovered_to_date": recovered + used}}
 
 
 def _pct(v, what: str) -> Decimal:
@@ -356,6 +445,17 @@ def next_year(sales: list[dict], prepared: dict) -> tuple[list[dict], list[dict]
     carried, finished = [], []
     for s, row in zip(sales, prepared["rows"]):
         line = row["lines"]
+        sched = row.get("contingent_schedule")
+        if sched:   # no stated maximum: the basis recovered so far goes on, until the fixed period ends
+            if sched["fixed_period"] and sched["year"] >= sched["period"]:
+                finished.append({"description": s.get("description", ""), "reason": "fixed payment period ended"})
+                continue
+            nxt = {k: v for k, v in s.items() if k != "payments"}
+            nxt["contingent_payments"] = {**s["contingent_payments"],
+                                          "basis_recovered": sched["basis_recovered_to_date"]}
+            nxt["prior_payments"] = line[22] + line[23]
+            carried.append(nxt)
+            continue
         paid = line[22] + line[23] + line.get(34, ZERO)   # line 34 is next year's line 23 (a deemed payment)
         if paid >= row.get("reduced_contract_price", line[18]):
             finished.append({"description": s.get("description", ""), "reason": "contract price received"})

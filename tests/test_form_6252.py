@@ -167,7 +167,7 @@ def test_contingent_payment_sale_with_a_stated_maximum(facts, gain):
 
 
 @pytest.mark.parametrize("contingent, message", [
-    ({**CONTINGENT, "stated_maximum": False}, "without a stated maximum"),
+    ({**CONTINGENT, "stated_maximum": False}, "fixed_period_years"),
     ({**CONTINGENT, "maximum_reduced": True}, "reduced"),
     ({**CONTINGENT, "adequate_stated_interest": False}, "test rate"),
     (True, "contingent_payments is"),
@@ -177,3 +177,49 @@ def test_other_contingent_payment_sales_are_refused(contingent, message):
          "related_party": False, "selling_price": 100000, "cost": 10000, "contingent_payments": contingent}
     with pytest.raises(ValueError, match=message):
         form6252.prepare([s], 2025)
+
+
+def _no_max(year, payment, recovered, period=5, cost=5000000, **kw):
+    return {"description": "Blackacre", "property_type": "capital", "date_acquired": "2010-01-01",
+            "date_sold": "2025-03-01", "related_party": False, "cost": cost, "payments": payment,
+            "prior_payments": 0 if year == 2025 else 1, **kw,
+            "contingent_payments": {"stated_maximum": False, "fixed_period_years": period,
+                                    "basis_recovered": recovered}}
+
+
+@pytest.mark.parametrize("year, payment, recovered, gain", [
+    # Temporary Regulations section 15a.453-1(c)(3)(ii), Example (1): 10% of gross yield for 5 years, basis $5 million
+    # recovered 1,000,000 a year: year 1 gain 300,000, year 5 1,100,000.
+    (2025, 1300000, 0, 300000),
+    (2029, 2100000, 4000000, 1100000),
+    # Example (2): year 1 pays only 900,000; the unrecovered 100,000 is carried to year 2: 1,100,000 recovered, gain
+    # 400,000.
+    (2025, 900000, 0, 0),
+    (2026, 1500000, 900000, 400000),
+])
+def test_contingent_payment_sale_over_a_fixed_period(year, payment, recovered, gain):
+    row = form6252.prepare([_no_max(year, payment, recovered)], year)["rows"][0]
+    assert row["lines"][24] == gain and row["to"] == "Schedule D line 11"
+
+
+def test_contingent_payment_sale_with_no_fixed_period_recovers_basis_over_15_years():
+    # Hand-worked from 15a.453-1(c)(4): basis 150,000, 10,000 a year; year 1 pays 4,000 (no gain, 6,000 unrecovered),
+    # so year 2 recovers (150,000 - 4,000) / 14 = 10,428.57 and a payment of 20,000 gives 9,571.43 of gain.
+    one = form6252.prepare([_no_max(2025, 4000, 0, period=None, cost=150000)], 2025)
+    assert one["rows"][0]["lines"][24] == 0
+    carried, done = form6252.next_year([_no_max(2025, 4000, 0, period=None, cost=150000)], one)
+    assert carried[0]["contingent_payments"]["basis_recovered"] == 4000 and carried[0]["prior_payments"] == 4000
+    two = form6252.prepare([{**carried[0], "payments": 20000}], 2026)["rows"][0]
+    assert two["lines"][24] == Decimal("9571.43")
+
+
+def test_fixed_period_ends_and_refusals():
+    s = _no_max(2029, 2100000, 4000000)
+    _, done = form6252.next_year([s], form6252.prepare([s], 2029))
+    assert done[0]["reason"] == "fixed payment period ended"
+    with pytest.raises(ValueError, match="loss in the final payment year"):
+        form6252.prepare([_no_max(2029, 500000, 4000000)], 2029)
+    with pytest.raises(ValueError, match="after the 5-year fixed period"):
+        form6252.prepare([_no_max(2030, 500000, 5000000)], 2030)
+    with pytest.raises(ValueError, match="no selling_price"):
+        form6252.prepare([_no_max(2025, 1, 0, selling_price=10)], 2025)

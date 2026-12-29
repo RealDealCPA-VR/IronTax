@@ -1581,6 +1581,16 @@ Global acceptance rules (apply to every task):
   maximum (the fixed-period and 15-year basis recovery of (c)(3) and (c)(4)), interest not stated at or above the test
   rate in addition to the price ((c)(2)(ii)), a reduced maximum (the recomputed ratio), a related party and a reduced
   price. Still open: those contingent sales and a property used partly as a home.
+  Part 10 done 2026-12-29: contingent payment sales with no stated maximum selling price (Form 6252 instructions, line
+  5: a schedule shows the gain, the taxable part on line 24): the basis with selling expenses is recovered in equal
+  annual increments over the fixed payment period, an unrecovered part carried to the next year (Temporary Regulations
+  section 15a.453-1(c)(3)), or with no fixed period over 15 years from the sale, the unrecovered part reallocated in
+  level amounts over the rest of the term and carried on after it ((c)(4)); the basis recovered rolls forward (next
+  year). The regulation's Examples (1) and (2) are tests (gain 300,000 and 1,100,000; 900,000 then 400,000). Refused by
+  name: depreciable property, debt assumed, a home exclusion, a like-kind exchange, the pledge rule, section 453A
+  interest, line 25 recapture, a related party, a varying arithmetic component, a loss in the final payment year and
+  payments after the fixed period. Still open: those, the other contingent sales and a property used partly as a
+  home.
 
 ## Phase 14 — State and local
 
@@ -1932,6 +1942,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (contingent sales with no stated maximum, 13.30 part 10):** basis is recovered over the fixed period or 15 years.
+  Gate: 1,987 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 193 rules, 1,039 authorities, 609 snapshots.
 - **2026-12-29 (final-year box 11, 13.18 part 26):** excess deductions and carryovers go to the succeeding beneficiaries.
   Gate: 1,981 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 193 rules, 1,039 authorities, 609 snapshots.
 - **2026-12-29 (box 9 codes B and C, 13.18 part 25):** depletion and amortization are shared with beneficiaries.
