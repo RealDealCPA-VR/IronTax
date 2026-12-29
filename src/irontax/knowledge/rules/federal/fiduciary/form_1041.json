@@ -1526,7 +1526,7 @@
   },
   {
     "id": "fed.fid.schedule_i",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Alternative minimum taxable income of an estate or trust (Schedule I (Form 1041), Parts I-III through line 49)",
@@ -1546,7 +1546,7 @@
     "forms": [
       "Schedule I (Form 1041) Parts I-III"
     ],
-    "notes": "Part I takes the adjustments and preferences as stated (each defaults to zero with an assumption); line 1 is Form 1041 line 17, line 6 the NOL deduction (line 15b) and line 21 includes the section 199A deduction as a negative amount. Part II is the income distribution deduction on a minimum tax basis; lines 33 and 34 are the Form 1041 line 4 gain or loss. Lines 50-54 (with Part IV) are in fed.fid.tax, which they share with Schedule D Part V and the Schedule D Tax Worksheet. Refused by name: the ATNOLD (line 22), a capital gain or loss that differs for the AMT (an AMT Schedule D), and ESBTs (guarded).",
+    "notes": "Part I takes the adjustments and preferences as stated (each defaults to zero with an assumption); line 1 is Form 1041 line 17, line 6 the NOL deduction (line 15b) and line 21 includes the section 199A deduction as a negative amount. Part II is the income distribution deduction on a minimum tax basis; lines 33 and 34 are the Form 1041 line 4 gain or loss. Lines 50-54 (with Part IV) are in fed.fid.tax, which they share with Schedule D Part V and the Schedule D Tax Worksheet. Line 22 is the ATNOL carryovers stated, limited to 90% of lines 1-21 (line 5 is taken as stated, so its tentative amount is the same). Refused by name: an ATNOL from qualified disaster or similar losses (no 90% limit), a capital gain or loss that differs for the AMT (an AMT Schedule D), and ESBTs (guarded).",
     "inputs": {
       "fid_si_interest": {
         "type": "money",
@@ -1638,12 +1638,6 @@
         "assumption": "No other adjustments (Schedule I line 21)",
         "description": "Schedule I line 21: other adjustments, including income-based related adjustments (signed), without the section 199A deduction, which is added from Form 1041 line 20"
       },
-      "fid_si_atnold": {
-        "type": "money",
-        "default": 0,
-        "assumption": "No ATNOLD (Schedule I line 22)",
-        "description": "Schedule I line 22: alternative tax net operating loss deduction, as a positive amount"
-      },
       "fid_si_tax_exempt_interest_differs": {
         "type": "bool",
         "default": false,
@@ -1659,6 +1653,18 @@
         "default": false,
         "assumption": "Capital gains and losses are the same for the AMT as for the regular tax (no AMT Schedule D or worksheet)",
         "description": "A gain or loss reported on Form 8949 or Schedule D (Form 1041) is different for the AMT, or the estate or trust received a Schedule K-1 (Form 1041) with box 12 codes B-F (an AMT Schedule D must be refigured)"
+      },
+      "fid_si_atnol_carryovers": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No ATNOL carryovers or carrybacks (Schedule I line 22)",
+        "description": "Schedule I line 22: the alternative tax net operating loss (ATNOL) carryovers and carrybacks to the year (including a terminated estate's or trust's Schedule K-1 (Form 1041) box 11 code F), before the 90% limit"
+      },
+      "fid_si_atnol_disaster": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No ATNOL attributable to qualified disaster, Gulf Opportunity Zone or recovery assistance losses or an extended 2008/2009 carryback",
+        "description": "Part of the ATNOL carried to the year is attributable to qualified disaster losses (section 172(j)), qualified Gulf Opportunity Zone losses, qualified (disaster) recovery assistance losses or a 2008 or 2009 loss carried back more than 2 years (the 90% limit does not apply to it)"
       }
     },
     "params": {
@@ -1701,9 +1707,22 @@
     },
     "steps": [
       {
+        "name": "fid_si_line21_total",
+        "expr": "fid_line17 + fid_si_interest + fid_si_taxes - fid_si_tax_refunds + fid_si_depletion + fid_nol_deduction + fid_si_pab_interest + fid_si_qsbs + fid_si_iso + fid_si_other_estates + fid_si_disposition + fid_si_depreciation + fid_si_passive + fid_si_loss_limitations + fid_si_other_items - fid_si_pre1987_installment + fid_si_other_adjustments - fid_qbi_deduction",
+        "line": "Schedule I lines 1-21 combined: AMTI before the ATNOLD (line 1 is Form 1041 line 17, line 6 the NOL deduction, line 21 includes the section 199A deduction as a negative amount)",
+        "authority": [
+          "f1041si-2024",
+          "f1041si-2025",
+          "f1041si-2026",
+          "i1041si-2024",
+          "i1041si-2025",
+          "i1041si-2026"
+        ]
+      },
+      {
         "name": "fid_si_line23",
-        "expr": "fid_line17 + fid_si_interest + fid_si_taxes - fid_si_tax_refunds + fid_si_depletion + fid_nol_deduction + fid_si_pab_interest + fid_si_qsbs + fid_si_iso + fid_si_other_estates + fid_si_disposition + fid_si_depreciation + fid_si_passive + fid_si_loss_limitations + fid_si_other_items - fid_si_pre1987_installment + fid_si_other_adjustments - fid_qbi_deduction - (unsupported('Schedule I line 22: the ATNOLD of an estate or trust (and its 90% limit) is not figured') if fid_si_atnold > 0 else 0)",
-        "line": "Schedule I lines 1-23: adjusted alternative minimum taxable income (line 1 is Form 1041 line 17, line 6 the NOL deduction, line 21 includes the section 199A deduction as a negative amount)",
+        "expr": "fid_si_line21_total - (0 if fid_si_atnol_carryovers == 0 else (unsupported('Schedule I line 22: an ATNOL attributable to qualified disaster or similar losses is not subject to the 90% limit, which is not figured') if fid_si_atnol_disaster else min(fid_si_atnol_carryovers, max(0, fid_si_line21_total * 0.9))))",
+        "line": "Schedule I lines 22-23: the ATNOLD (the ATNOL carryovers and carrybacks, limited to 90% of lines 1-21 combined) and adjusted alternative minimum taxable income",
         "authority": [
           "f1041si-2024",
           "f1041si-2025",

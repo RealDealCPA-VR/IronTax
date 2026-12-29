@@ -888,6 +888,10 @@ Global acceptance rules (apply to every task):
   Schedule G line 1c. Refused by name: the ATNOLD (line 22), the AMT foreign tax credit (line 51), capital gains
   that differ for the AMT (an AMT Schedule D, including a line 11 disposition adjustment with a capital gain or
   loss), and Part IV when Form 1041 line 23 is zero or less. Still open: the ATNOLD and the AMT foreign tax credit.
+  Part 20 done 2026-12-29: Schedule I line 22, the ATNOLD: the ATNOL carryovers and carrybacks stated
+  (fid_si_atnol_carryovers), limited to 90% of lines 1-21 combined, as the 2024-2026 instructions direct. Refused by
+  name: an ATNOL attributable to qualified disaster or similar losses (not subject to the 90% limit). Still open:
+  the AMT foreign tax credit.
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -1882,6 +1886,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (Schedule I ATNOLD, 13.18 part 20):** an estate's or trust's ATNOLD is limited to 90% of AMTI.
+  Gate: 1,954 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 192 rules, 1,025 authorities, 595 snapshots.
 - **2026-12-29 (Schedule I, 13.18 part 19):** an estate's or trust's AMT is figured on Schedule I Parts I-IV.
   Gate: 1,953 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 192 rules, 1,025 authorities, 595 snapshots.
 - **2026-12-29 (contingent payment sales, 13.30 part 9):** a stated maximum selling price is the selling price.

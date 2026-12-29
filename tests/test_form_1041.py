@@ -203,7 +203,7 @@ def test_schedule_i_part_ii_and_the_exemption(kb):
 @pytest.mark.parametrize("extra, message", [
     ({"fid_qualified_dividends_estate": 1000, "fid_ordinary_dividends": 1000, "fid_si_capital_gains_differ": True},
      "AMT Schedule D"),
-    ({"fid_si_atnold": 5000}, "ATNOLD"),
+    ({"fid_si_atnol_carryovers": 5000, "fid_si_atnol_disaster": True}, "qualified disaster"),
     ({"fid_foreign_tax_credit": 100}, "foreign tax credit"),
 ])
 def test_schedule_i_refusals(kb, extra, message):
@@ -250,3 +250,15 @@ def test_schedule_i_part_iv_with_unrecaptured_section_1250_gain(kb):
     t = {e.step: e.result for e in r.trace}
     assert (t["fid_si_line58"], t["fid_si_line79"], t["fid_si_line50"]) == (20000, 20000, D("33905.50"))
     assert (r.values["fid_sch_g_line1a"], r.values["fid_amt"]) == (D("14049.50"), 19856)
+
+
+def test_schedule_i_atnold_and_its_90_percent_limit(kb):
+    # 2025, the AMT_2025 trust: lines 1-21 combine to 500,000. An ATNOL carryover of 600,000 is limited to 90% =
+    # 450,000, so line 23 = line 27 = 50,000; exemption 30,700, line 49 = 19,300, line 50 = 26% = 5,018, less than
+    # the regular tax: no AMT. A carryover of 100,000 is used in full: line 27 = 400,000, the exemption phases out,
+    # line 50 = 28% x 400,000 - 4,782 = 107,218; AMT = 107,218 - 101,549.50 = 5,668.50.
+    r = calc(kb, 2025, {**AMT_2025, "fid_si_atnol_carryovers": 600000}, ["fid_amt"])
+    t = {e.step: e.result for e in r.trace}
+    assert (t["fid_si_line21_total"], t["fid_si_line23"], t["fid_si_line52"], r.values["fid_amt"]) == (500000, 50000, 5018, 0)
+    r = calc(kb, 2025, {**AMT_2025, "fid_si_atnol_carryovers": 100000}, ["fid_amt"])
+    assert r.values["fid_amt"] == D("5668.50")

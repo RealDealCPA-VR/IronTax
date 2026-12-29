@@ -8120,7 +8120,7 @@
     "effective_to": "2024-12-31",
     "url": "https://www.irs.gov/pub/irs-prior/i1041si--2024.pdf",
     "source_id": "irs-i1041si-2024",
-    "locator": "Lines 1, 6, 21, 28, 33-34, 39 and 56-58",
+    "locator": "Lines 1, 6, 21, 22, 28, 33-34, 39 and 56-58",
     "excerpts": [
       "Include as a negative amount on line 21 the section 199A deduction shown on Form 1041, line 20.",
       "Generally, enter on line 28, Schedule I, the amount from line 23, Schedule I, plus the amount of the section 199A deduction, if any.",
@@ -8129,7 +8129,9 @@
       "Enter any NOLD from line 15b of page 1 of the Form 1041 as a positive amount.",
       "Capital gains and losses must take into account any basis adjustments from Schedule I (Form 1041), Part I, line 11.",
       "The gain or loss from any transaction reported on Form 8949 or Schedule D (Form 1041) is different for the AMT",
-      "You didn't complete Part V of Schedule D (Form 1041), the Schedule D Tax Worksheet in the Instructions for Schedule D (Form 1041), or the Qualified Dividends Tax Worksheet in the Instructions for Form 1041 because Form 1041, line 23,"
+      "You didn't complete Part V of Schedule D (Form 1041), the Schedule D Tax Worksheet in the Instructions for Schedule D (Form 1041), or the Qualified Dividends Tax Worksheet in the Instructions for Form 1041 because Form 1041, line 23,",
+      "The ATNOLD is the sum of the alternative tax net operating loss (ATNOL) carryovers and carrybacks to the tax year, subject to the limitation explained below.",
+      "The ATNOLD limitation is 90% of the result."
     ],
     "verification": "verified",
     "notes": ""
