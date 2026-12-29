@@ -648,3 +648,12 @@ def test_schedule_k_involuntary_conversions_reach_each_owner(kb):
     carol, dan = flowthrough.simulate(case, kb)["owners"]
     assert (carol["k1"]["box10b_income_producing_loss"], dan["k1"]["box10b_income_producing_loss"]) == \
         (D("3000.00"), D("1000.00"))
+
+
+def test_schedule_k_non_portfolio_capital_gain_reaches_each_partner(kb):
+    # Form 1065 line 11 code S: long-term 5,000 -> Ann (60%) 3,000, Bob (40%) 2,000 in box 11 code S.
+    case = partnership()
+    case["facts"]["pship_k_nonportfolio_long_term"] = 5000
+    case["owners"][1]["k1"]["material_participation"] = True   # code S from a passive activity is refused by name
+    ann, bob = flowthrough.simulate(case, kb)["owners"]
+    assert (ann["k1"]["box11s_long_term"], bob["k1"]["box11s_long_term"]) == (D("3000.00"), D("2000.00"))

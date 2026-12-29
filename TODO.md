@@ -1167,6 +1167,11 @@ Global acceptance rules (apply to every task):
   box 10 code B, which go on the owner's Form 4684 line 34 (13.16 part 33). An S corporation's code B is a net loss
   (a net gain is on its Form 4797 line 3): a shareholder K-1 whose gain is not less than its losses is refused.
   Guards fed.pship.guard.other_items 1.14.0 and fed.scorp.guard.other_items 1.12.0 updated.
+  Part 21 done 2026-12-28: a partnership's non-portfolio capital gain (loss) (Form 1065 Schedule K line 11 code S;
+  pship_k_nonportfolio_short_term and _long_term, signed, in fed.pship.income 1.12.0) split into each partner's box 11
+  code S, which goes on Schedule D lines 5 and 12 (13.16 part 34). Guard fed.pship.guard.other_items 1.15.0 updated.
+  An S corporation's code S stays under fed.scorp.guard.other_items: with a built-in gains tax, which of its capital
+  gains the deemed loss reduces (lines 7, 8a or code S) is not settled by the stored instructions.
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -1707,6 +1712,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-28 (Schedule K non-portfolio capital gain, 13.19 part 21):** Form 1065 line 11 code S split to each partner.
+  Gate: 1,866 tests pass; bench 521/521 (99 source-proven, 422 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (K-1 non-portfolio capital gain, 13.16 part 34):** box 11 / box 10 code S on Schedule D lines 5 and 12.
   Gate: 1,865 tests pass; bench 520/520 (99 source-proven, 421 hand-worked); 190 rules, 1,013 authorities, 583 snapshots.
 - **2026-12-28 (Schedule K involuntary conversions, 13.19 part 20):** code B split to each owner; S corporation net-loss check.

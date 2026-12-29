@@ -3222,7 +3222,8 @@
       "Enter deductions related to royalty income.",
       "If cancellation of debt is reported to the partnership on Form 1099-C, report each partner",
       "Indicate on an attached statement whether or not the partnership is in the trade or business of gambling.",
-      "Give each partner a schedule that shows the amounts to be reported in the partner’s columns (b)(i), (b)(ii), and (c) of Form 4684, Section B, Part II, line 34."
+      "Give each partner a schedule that shows the amounts to be reported in the partner’s columns (b)(i), (b)(ii), and (c) of Form 4684, Section B, Part II, line 34.",
+      "Any gain or loss from Schedule D (Form 1065), line 7 or 15, that isn’t portfolio income (for example, gain or loss from the disposition of nondepreciable personal property used in a trade or business)."
     ],
     "verification": "verified"
   },

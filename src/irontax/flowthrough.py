@@ -64,7 +64,9 @@ PARTNERSHIP_BOXES = {"box1": "pship_line23", "box2": "pship_k_rental_real_estate
                      "box11k_gains": "pship_k_gambling_gains", "box11k_losses": "pship_k_gambling_losses",
                      "box11b_business_loss": "pship_k_casualty_business_loss",
                      "box11b_income_producing_loss": "pship_k_casualty_income_producing_loss",
-                     "box11b_gain": "pship_k_casualty_gain"}
+                     "box11b_gain": "pship_k_casualty_gain",
+                     "box11s_short_term": "pship_k_nonportfolio_short_term",
+                     "box11s_long_term": "pship_k_nonportfolio_long_term"}
 S_CORPORATION_BOXES = {"box1": "scorp_line22", "box2": "scorp_k_rental_real_estate", "box3": "scorp_k_other_rental",
                        "box4": "scorp_k_interest_passed", "box5a": "scorp_k_ordinary_dividends_passed",
                        "box5b": "scorp_k_qualified_dividends", "box6": "scorp_k_royalties_passed", "box7": "scorp_k_short_term_passed",
