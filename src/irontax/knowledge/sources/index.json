@@ -7432,5 +7432,17 @@
   "text_sha256": "392a573034e3044ac807b222856fff243c0cbae9a94d7eb7591408733d54523c",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Office of the Federal Register (govinfo)"
+ },
+ {
+  "id": "irs-f706sr-2025-08",
+  "title": "Schedule R (Form 706) (August 2025), Generation-Skipping Transfer Tax",
+  "url": "https://www.irs.gov/pub/irs-pdf/f706sr.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "a406ee6ea2b3c2d457251c85f42c14140a79b4bde434dfe9734a2a43c00e49e9",
+  "original_bytes": 101087,
+  "file": "irs-f706sr-2025-08.txt",
+  "text_sha256": "ea7a3d462c59f908a0e66b4054b682cc4b84bbdd5ca0d8467957006d8786e2b4",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

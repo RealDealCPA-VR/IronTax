@@ -26,6 +26,34 @@
         "portability",
         "dsue"
       ]
+    },
+    {
+      "id": "fed.estate.schedule_r",
+      "title": "Generation-skipping transfer tax on direct skips at death (Schedule R (Form 706))",
+      "trigger": [
+        "estate_sr_p2_value > 0",
+        "estate_sr_p3_value > 0",
+        "estate_sr_decedent_allocated > 0",
+        "estate_sr_executor_709_allocated > 0",
+        "estate_sr_r1_allocated > 0",
+        "estate_sr_trust_allocations > 0"
+      ],
+      "targets": [
+        "estate_sr_p2_line6",
+        "estate_sr_p2_line9",
+        "estate_sr_p3_line6",
+        "estate_sr_p3_line9",
+        "estate_gst_tax",
+        "estate_sr_line7",
+        "estate_sr_line8",
+        "estate_sr_line11"
+      ],
+      "keywords": [
+        "schedule r",
+        "generation-skipping",
+        "gst",
+        "direct skip"
+      ]
     }
   ],
   "conflicts": []

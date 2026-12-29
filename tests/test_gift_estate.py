@@ -419,3 +419,37 @@ def test_line_7_worksheet_refusals(gifts_, facts, message):
     with pytest.raises(ValueError, match=message):
         resolve({"tax_year": 2025, "return": "706", "lifetime_gifts": gifts_,
                  "facts": {"estate_sch_a": 1, **facts}}, KB)
+
+
+# TODO 13.23 part 9: Schedule R (Form 706), hand-worked from its lines: Part II tax = line 8 / 3.5, Part III tax = 40%
+# of line 8, Part I reconciliation against the GST exemption.
+SCHED_R = {"estate_sch_a": 8000000, "estate_sch_b": 12000000, "estate_debts": 200000, "estate_charitable": 1000000}
+
+
+def test_schedule_r_direct_skips_at_death():
+    # Part II: 1,000,000 less 300,000 allocated = 700,000 / 3.5 = 200,000 (40% of 700,000 - 200,000).
+    # Part III: 100,000 at 40% = 40,000. Part I: 13,690,000 + 300,000 = 13,990,000 allocated; line 8 = 0.
+    facts = {**SCHED_R, "estate_sr_p2_value": 1000000, "estate_sr_p2_exemption": 300000, "estate_sr_p3_value": 100000,
+             "estate_sr_decedent_allocated": 13690000}
+    wp = resolve({"tax_year": 2025, "return": "706", "facts": facts}, KB)
+    assert value(wp, "estate_sr_p2_line9") == 200000 and value(wp, "estate_sr_p3_line9") == 40000
+    assert value(wp, "estate_gst_tax") == 240000 and value(wp, "estate_sr_line8") == 0
+    assert value(wp, "estate_total_transfer_taxes") == value(wp, "estate_net_tax") + 240000
+
+
+def test_schedule_r_2024_uses_the_2024_exemption():
+    facts = {**SCHED_R, "estate_sr_p3_value": 500000, "estate_sr_p3_exemption": 400000,
+             "estate_sr_decedent_allocated": 13210000}
+    wp = resolve({"tax_year": 2024, "return": "706", "facts": facts}, KB)
+    assert value(wp, "estate_sr_p3_line9") == 40000 and value(wp, "estate_sr_line8") == 0
+
+
+@pytest.mark.parametrize("facts, message", [
+    ({"estate_sr_p2_value": 100, "estate_sr_p2_exemption": 200}, "may not be more than line 6"),
+    ({"estate_sr_p2_value": 1000000}, "deemed allocated"),
+    ({"estate_sr_decedent_allocated": 14000000}, "more than the maximum allowable"),
+    ({"estate_sr_p3_value": 100, "estate_sr_p3_charges": 200}, "more than the estate tax value"),
+])
+def test_schedule_r_refusals(facts, message):
+    wp = resolve({"tax_year": 2025, "return": "706", "facts": {**SCHED_R, **facts}}, KB)
+    assert any(message in str(a) for a in wp.calculation.get("abstained", [])) or message in repr(wp.to_dict())

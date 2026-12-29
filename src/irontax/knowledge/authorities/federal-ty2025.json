@@ -3803,7 +3803,10 @@
       "Row (p). Subtract the amount in Row (o) from the amount in Row (f) for the current column.",
       "Row (q). Enter the Cumulative Taxable Gift amount based on the amount in Row (p) using the Taxable Gift Amount Table.",
       "If Row (o) is greater than zero in the applicable period, subtract Row (q) from Row (d). If Row (o) is not greater than zero, enter -0-.",
-      "Cumulative lifetime gifts on which tax was paid or payable."
+      "Cumulative lifetime gifts on which tax was paid or payable.",
+      "The current GST exemption is $13,990,000.",
+      "The exemption will first be allocated to property that is the subject of a direct skip occurring at the decedent’s death, and then to trusts as to which the decedent is the transferor.",
+      "Part II, line 7. Do not enter more than the amount on line 6."
     ]
   },
   {
@@ -7030,5 +7033,27 @@
     ],
     "verification": "verified",
     "notes": ""
+  },
+  {
+    "id": "f706sr-2025",
+    "citation": "Schedule R (Form 706) (August 2025), for decedents dying in 2025",
+    "title": "Generation-skipping transfer tax on direct skips at death and the GST exemption reconciliation (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f706sr-2025-08",
+    "locator": "Part I lines 1-11; Part II lines 2-11; Part III lines 2-9",
+    "verification": "verified",
+    "excerpts": [
+      "Maximum allowable GST exemption",
+      "Total GST exemption allocated to inter vivos transfers and direct skips. Add lines 2, 3, 4, 5, and 6",
+      "GST exemption available to allocate to trusts and section 2032A interests. Subtract line 7 from line 1",
+      "Total additional GST exemption allocated. Add all amounts in column D. May not exceed line 8, above",
+      "Total fixed taxes and other charges. Add lines 3 and 4",
+      "Total tentative maximum direct skips. Subtract line 5 from line 2",
+      "GST tax due. Divide line 8 by 3.5",
+      "GST tax due. Multiply line 8 by 40% (0.40). Enter here and on Part II, line 10",
+      "Total GST taxes payable by the estate. Add lines 9 and 10."
+    ]
   }
 ]

@@ -1098,6 +1098,15 @@ Global acceptance rules (apply to every task):
   DSUE computation; fed.estate.form_706 1.2.0). Hand-worked tests: 100,000 of gifts taxed when 40,000 is payable at
   40%; 51,891.89 and 152,564.10 across the 37%/39% brackets (line 6 204,455.99); the inverse table matches the
   instructions' columns A and C. Still open: ETIPs, Form 706 Schedule R and the rest of the heading.
+  Part 9 done 2026-12-29: Schedule R (Form 706) Parts I-III (new rule fed.estate.schedule_r; source Schedule R (Form
+  706) (August 2025) added as irs-f706sr-2025-08, and the August 2019 revision's Schedule R for 2024): Part II's tax
+  is line 8 divided by 3.5 (property bears the tax), Part III's 40% of line 8; line 11 is estate_gst_tax (the input
+  left fed.estate.form_706 1.3.0; a stated value still wins). Part I reconciles lines 1-11 against the year's GST
+  exemption. Refused by name: an allocation over line 6 or line 1, charges over the value, and unused exemption left
+  while a direct skip at death is taxed (the section 2632(e) deemed allocation). Guard fed.estate.guard.other 1.1.0 no
+  longer covers Schedule R; coverage updated for parts 3-9. Hand-worked tests: 200,000 (Part II) + 40,000 (Part III)
+  for 2025; 40,000 for 2024. Still open: ETIPs, Schedule R-1 (the trustee's GST tax), QTIP and QDOT elections,
+  sections 2701-2702 and 2032A, Form 706-NA and the schedules behind each Form 706 total.
 - [ ] 13.24 What 13.12 refuses or takes as stated: charitable contributions with an NOL carryover, a 2024 trust's
   contribution limit (the 2024 Instructions for Form 990-T have no readable text layer), the 2026 corporate limit until
   the final instructions settle the 1% floor, pre-2018 NOLs alongside post-2017 carryovers, Schedule D (Form 1041)
@@ -2000,6 +2009,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (Schedule R (Form 706), 13.23 part 9):** GST tax on direct skips at death.
+  Gate: 2,032 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 194 rules, 1,044 authorities, 613 snapshots.
 - **2026-12-29 (Line 7 Worksheet Part B line 6, 13.23 part 8):** gifts on which tax was paid, for the DSUE.
   Gate: 2,026 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 193 rules, 1,042 authorities, 612 snapshots.
 - **2026-12-29 (Form 706 Line 4 and Line 7 Worksheets, 13.23 part 7):** gift tax payable at date-of-death rates.

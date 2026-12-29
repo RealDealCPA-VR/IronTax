@@ -509,7 +509,7 @@
       "returns": "Forms 706 and 709",
       "computed": [
         {
-          "form": "Form 709 gift tax: the annual exclusion by donee (including a spouse who is not a U.S. citizen), gift splitting, gifts to a spouse and to charity, the section 529(c)(2)(B) 5-year election for qualified tuition program contributions (Schedule A line B), the tax and applicable credit with prior gifts and DSUE, and the GST tax on outright direct skips (Schedule D with the annual exclusion allocated gift by gift and the GST exemption allocated as stated, by election out or automatically under section 2632(b))",
+          "form": "Form 709 gift tax: the annual exclusion by donee (including a spouse who is not a U.S. citizen), gift splitting, gifts to a spouse and to charity, the section 529(c)(2)(B) 5-year election for qualified tuition program contributions (Schedule A line B), the tax and applicable credit with prior gifts and DSUE (Schedule B column (c) by the instructions' worksheet), the GST tax on direct skips outright or to trusts (Schedule D with the annual exclusion allocated gift by gift and the GST exemption allocated as stated, by election out or automatically under section 2632(b)), and indirect skips with the section 2632(c) allocation (Schedule D Part 2 lines 5-6)",
           "rules": [
             "fed.gift.donee",
             "fed.gift.form_709",
@@ -517,15 +517,21 @@
           ]
         },
         {
-          "form": "Form 706 estate tax: gross estate and deductions from the Recapitulation, the tentative tax, the applicable credit with DSUE, credits, the filing requirement and the DSUE amount portable to a surviving spouse",
+          "form": "Form 706 estate tax: gross estate and deductions from the Recapitulation, adjusted taxable gifts and gift tax payable (the Line 4 and Line 7 Worksheets), the tentative tax, the applicable credit with DSUE, credits, the filing requirement and the DSUE amount portable to a surviving spouse",
           "rules": [
             "fed.estate.form_706"
+          ]
+        },
+        {
+          "form": "Form 706 Schedule R: the GST tax on direct skips at death (Part II, tax-inclusive, and Part III, tax-exclusive) and the GST exemption reconciliation (Part I)",
+          "rules": [
+            "fed.estate.schedule_r"
           ]
         }
       ],
       "guarded": [
         {
-          "form": "Generation-skipping transfers other than outright direct skips on Form 709 (indirect skips, direct skips to trusts, ETIP transfers, Form 706 Schedule R), QTIP and QDOT elections, special-use valuation and nonresident donors and decedents",
+          "form": "Transfers subject to an ETIP, QTIP and QDOT elections, special-use valuation and nonresident donors and decedents",
           "guards": [
             "fed.gift.guard.other",
             "fed.estate.guard.other"
@@ -534,7 +540,7 @@
       ],
       "out_of_scope": [
         {
-          "form": "Form 709 Schedule D beyond outright direct skips and Form 706 Schedule R (GST tax), QTIP and QDOT elections, sections 2701-2702 and 2032A valuations, Form 706-NA, the Schedule B column (c) and Form 706 line 7 worksheets (stated), and the schedules behind each Form 706 total",
+          "form": "ETIP transfers, Schedule R-1 (GST tax paid by a trustee), QTIP and QDOT elections, sections 2701-2702 and 2032A valuations, Form 706-NA, and the schedules behind each Form 706 total",
           "todo": "13.23"
         }
       ]
