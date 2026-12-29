@@ -4090,7 +4090,14 @@
       "15 Total deductions. Add lines 1 through 14",
       "16 Unrelated business income before net operating loss deduction. Subtract line 15 from Part I, line 13, column (C)",
       "17 Deduction for net operating loss. See instructions",
-      "18 Unrelated business taxable income. Subtract line 17 from line 16"
+      "18 Unrelated business taxable income. Subtract line 17 from line 16",
+      "Gross profit. Subtract line 2 from line 1c",
+      "Total. Combine lines 3 through 12",
+      "Total deductions. Add lines 1 through 14",
+      "Cost of goods sold. Subtract line 7 from line 6",
+      "Divide line 4 by line 5",
+      "Multiply line 2 by line 6",
+      "Multiply line 3c by line 6"
     ]
   },
   {
@@ -8452,6 +8459,20 @@
       "Tentative maximum direct skip from trust (subtract line 2 from line 1)",
       "Subtract line 4 from line 3",
       "GST tax due from fiduciary (divide line 5 by 3.5)."
+    ]
+  },
+  {
+    "id": "irc-514-a",
+    "citation": "IRC §514(a)(1)",
+    "title": "Unrelated debt-financed income: the debt/basis percentage, at most 100%",
+    "type": "statute",
+    "source_id": "usc-26-514-2023",
+    "locator": "26 U.S.C. §514(a)(1)",
+    "url": "https://www.govinfo.gov/link/uscode/26/514?link-type=pdf&year=2023",
+    "verification": "verified",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo).",
+    "excerpts": [
+      "an amount which is the same percentage (but not in excess of 100 percent) of the total gross income derived during the taxable year from or on account of such property"
     ]
   }
 ]

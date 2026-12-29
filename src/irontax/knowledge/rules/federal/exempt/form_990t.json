@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.eo.schedule_a",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Unrelated business taxable income of one unrelated trade or business (Schedule A (Form 990-T))",
@@ -24,7 +24,7 @@
       "Schedule A (Form 990-T) Part I line 13",
       "Schedule A (Form 990-T) Part II lines 15-18"
     ],
-    "notes": "A case's `unrelated_trades` list (irontax.ubit) runs this rule once per separate unrelated trade or business. Each trade's income, expenses and deductions are the preparer's totals of Schedule A Parts I-II (with Parts III-X behind them). The NOL deduction is the trade's own post-2017 carryover, limited to its line 16 and to 80% of it (section 172(a)(2)); a trade with a loss gives no deduction. Pre-2018 NOLs are deducted on Form 990-T Part I line 6; with post-2017 carryovers they come off total UBTI first (Regulations section 1.512(a)-6(h)(2)), so the 80% limit applies to line 16 less the pre-2018 NOLs allocated to the trade. irontax.ubit allocates them where they displace the least post-2017 NOL: first to the part of each trade's line 16 beyond its carryover divided by 0.80, then in list order.",
+    "notes": "A case's `unrelated_trades` list (irontax.ubit) runs this rule once per separate unrelated trade or business. Each trade's income, expenses and deductions are the preparer's totals of Schedule A Parts I-II, or are figured from the trade's lines (Parts I-V and X) by rules fed.eo.schedule_a_lines and fed.eo.debt_financed. The NOL deduction is the trade's own post-2017 carryover, limited to its line 16 and to 80% of it (section 172(a)(2)); a trade with a loss gives no deduction. Pre-2018 NOLs are deducted on Form 990-T Part I line 6; with post-2017 carryovers they come off total UBTI first (Regulations section 1.512(a)-6(h)(2)), so the 80% limit applies to line 16 less the pre-2018 NOLs allocated to the trade. irontax.ubit allocates them where they displace the least post-2017 NOL: first to the part of each trade's line 16 beyond its carryover divided by 0.80, then in list order.",
     "inputs": {
       "ut_income": {
         "type": "money",
@@ -1176,6 +1176,395 @@
       "eo_line10",
       "eo_p3_line4",
       "eo_990_series_return"
+    ]
+  },
+  {
+    "id": "fed.eo.debt_financed",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Unrelated debt-financed income of one property (Schedule A (Form 990-T) Part V)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f990tsa-2024",
+      "f990tsa-2025",
+      "f990tsa-2026",
+      "irc-514-a",
+      "i990t-2025",
+      "i990t-2026"
+    ],
+    "forms": [
+      "Schedule A (Form 990-T) Part V"
+    ],
+    "notes": "Runs once per debt-financed property in a trade's schedule_a (irontax.ubit). The debt/basis percentage is at most 100% (IRC 514(a)(1); Instructions for Form 990-T, Part V line 6).",
+    "inputs": {
+      "dfp_gross_income": {
+        "type": "money",
+        "description": "Part V line 2: gross income from or allocable to the debt-financed property"
+      },
+      "dfp_depreciation": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part V line 3a: straight line depreciation"
+      },
+      "dfp_other_deductions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part V line 3b: other deductions directly connected"
+      },
+      "dfp_debt": {
+        "type": "money",
+        "description": "Part V line 4: average acquisition debt on or allocable to the property"
+      },
+      "dfp_basis": {
+        "type": "money",
+        "description": "Part V line 5: average adjusted basis of or allocable to the property"
+      }
+    },
+    "steps": [
+      {
+        "name": "dfp_line3c",
+        "expr": "dfp_depreciation + dfp_other_deductions",
+        "line": "Part V line 3c",
+        "authority": [
+          "f990tsa-2024",
+          "f990tsa-2025",
+          "f990tsa-2026"
+        ]
+      },
+      {
+        "name": "dfp_line6",
+        "expr": "unsupported('Schedule A Part V line 5: the average adjusted basis must be more than zero') if dfp_basis <= 0 else min(1, dfp_debt / dfp_basis)",
+        "line": "Part V line 6: line 4 divided by line 5, at most 100%",
+        "authority": [
+          "f990tsa-2024",
+          "f990tsa-2025",
+          "f990tsa-2026",
+          "irc-514-a",
+          "i990t-2025",
+          "i990t-2026"
+        ]
+      },
+      {
+        "name": "dfp_line7",
+        "expr": "round_cents(dfp_gross_income * dfp_line6)",
+        "line": "Part V line 7: gross income reportable (line 2 times line 6)",
+        "authority": [
+          "f990tsa-2024",
+          "f990tsa-2025",
+          "f990tsa-2026"
+        ]
+      },
+      {
+        "name": "dfp_line9",
+        "expr": "round_cents(dfp_line3c * dfp_line6)",
+        "line": "Part V line 9: allocable deductions (line 3c times line 6)",
+        "authority": [
+          "f990tsa-2024",
+          "f990tsa-2025",
+          "f990tsa-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "dfp_line3c",
+      "dfp_line6",
+      "dfp_line7",
+      "dfp_line9"
+    ]
+  },
+  {
+    "id": "fed.eo.schedule_a_lines",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Schedule A (Form 990-T) Parts I-III line by line for one trade",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f990tsa-2024",
+      "f990tsa-2025",
+      "f990tsa-2026"
+    ],
+    "forms": [
+      "Schedule A (Form 990-T) Parts I-IV and X"
+    ],
+    "notes": "Runs once per trade that gives its schedule_a lines (irontax.ubit); its totals become the trade's income (line 13 column (A)), expenses (line 13 column (B)) and deductions (Part II line 15) for rule fed.eo.schedule_a. Parts IV and X are totaled from their lists, Part V through rule fed.eo.debt_financed. Parts VI-IX (lines 8-11 and Part II lines 12-13) are refused by name in irontax.ubit.",
+    "inputs": {
+      "eosa_line1a": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part I line 1a: gross receipts or sales"
+      },
+      "eosa_line1b": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part I line 1b: returns and allowances"
+      },
+      "eosa_inv_begin": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part III line 1: inventory at beginning of year"
+      },
+      "eosa_purchases": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part III line 2: purchases"
+      },
+      "eosa_labor": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part III line 3: cost of labor"
+      },
+      "eosa_263a": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part III line 4: additional section 263A costs"
+      },
+      "eosa_other_costs": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part III line 5: other costs"
+      },
+      "eosa_inv_end": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part III line 7: inventory at end of year"
+      },
+      "eosa_line4a": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part I line 4a: capital gain net income"
+      },
+      "eosa_line4b": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part I line 4b: net gain (loss) from Form 4797"
+      },
+      "eosa_line4c": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part I line 4c: capital loss deduction for trusts"
+      },
+      "eosa_line5": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part I line 5: income (loss) from a partnership or an S corporation"
+      },
+      "eosa_rent_income": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part IV line 3: total rents received or accrued (Part I line 6 column (A))"
+      },
+      "eosa_rent_deductions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part IV line 5: total deductions (Part I line 6 column (B))"
+      },
+      "eosa_dfp_income": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part V line 8: total gross income reportable (Part I line 7 column (A))"
+      },
+      "eosa_dfp_deductions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part V line 10: total allocable deductions (Part I line 7 column (B))"
+      },
+      "eosa_line12": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part I line 12: other income"
+      },
+      "eosa_officers": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part II line 1 (Part X): compensation of officers, directors and trustees"
+      },
+      "eosa_p2_line2": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part II line 2: salaries and wages"
+      },
+      "eosa_p2_line3": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part II line 3: repairs and maintenance"
+      },
+      "eosa_p2_line4": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part II line 4: bad debts"
+      },
+      "eosa_p2_line5": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part II line 5: interest"
+      },
+      "eosa_p2_line6": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part II line 6: taxes and licenses"
+      },
+      "eosa_p2_line7": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part II line 7: depreciation"
+      },
+      "eosa_p2_line8a": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part II line 8a: depreciation claimed in Part III and elsewhere on the return"
+      },
+      "eosa_p2_line9": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part II line 9: depletion"
+      },
+      "eosa_p2_line10": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part II line 10: contributions to deferred compensation plans"
+      },
+      "eosa_p2_line11": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part II line 11: employee benefit programs"
+      },
+      "eosa_p2_line14": {
+        "type": "money",
+        "default": 0,
+        "assumption": "None",
+        "description": "Part II line 14: other deductions"
+      }
+    },
+    "steps": [
+      {
+        "name": "eosa_line1c",
+        "expr": "eosa_line1a - eosa_line1b",
+        "line": "Part I line 1c",
+        "authority": [
+          "f990tsa-2024",
+          "f990tsa-2025",
+          "f990tsa-2026"
+        ]
+      },
+      {
+        "name": "eosa_p3_line6",
+        "expr": "eosa_inv_begin + eosa_purchases + eosa_labor + eosa_263a + eosa_other_costs",
+        "line": "Part III line 6",
+        "authority": [
+          "f990tsa-2024",
+          "f990tsa-2025",
+          "f990tsa-2026"
+        ]
+      },
+      {
+        "name": "eosa_line2",
+        "expr": "eosa_p3_line6 - eosa_inv_end",
+        "line": "Part III line 8 and Part I line 2: cost of goods sold",
+        "authority": [
+          "f990tsa-2024",
+          "f990tsa-2025",
+          "f990tsa-2026"
+        ]
+      },
+      {
+        "name": "eosa_line3",
+        "expr": "eosa_line1c - eosa_line2",
+        "line": "Part I line 3: gross profit",
+        "authority": [
+          "f990tsa-2024",
+          "f990tsa-2025",
+          "f990tsa-2026"
+        ]
+      },
+      {
+        "name": "eosa_line13a",
+        "expr": "eosa_line3 + eosa_line4a + eosa_line4b + eosa_line4c + eosa_line5 + eosa_rent_income + eosa_dfp_income + eosa_line12",
+        "line": "Part I line 13 column (A)",
+        "authority": [
+          "f990tsa-2024",
+          "f990tsa-2025",
+          "f990tsa-2026"
+        ]
+      },
+      {
+        "name": "eosa_line13b",
+        "expr": "eosa_rent_deductions + eosa_dfp_deductions",
+        "line": "Part I line 13 column (B)",
+        "authority": [
+          "f990tsa-2024",
+          "f990tsa-2025",
+          "f990tsa-2026"
+        ]
+      },
+      {
+        "name": "eosa_p2_line8b",
+        "expr": "eosa_p2_line7 - eosa_p2_line8a",
+        "line": "Part II line 8b",
+        "authority": [
+          "f990tsa-2024",
+          "f990tsa-2025",
+          "f990tsa-2026"
+        ]
+      },
+      {
+        "name": "eosa_p2_line15",
+        "expr": "eosa_officers + eosa_p2_line2 + eosa_p2_line3 + eosa_p2_line4 + eosa_p2_line5 + eosa_p2_line6 + eosa_p2_line8b + eosa_p2_line9 + eosa_p2_line10 + eosa_p2_line11 + eosa_p2_line14",
+        "line": "Part II line 15: total deductions",
+        "authority": [
+          "f990tsa-2024",
+          "f990tsa-2025",
+          "f990tsa-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "eosa_line1c",
+      "eosa_line2",
+      "eosa_line3",
+      "eosa_line13a",
+      "eosa_line13b",
+      "eosa_p2_line8b",
+      "eosa_p2_line15"
     ]
   }
 ]

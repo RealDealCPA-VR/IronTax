@@ -7468,5 +7468,17 @@
   "text_sha256": "893fea5d343e7c5afe55f5392805584eea4144fbab715ca99152d60ba7fd8a2f",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "usc-26-514-2023",
+  "title": "26 U.S.C. 514, Unrelated debt-financed income (2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/514?link-type=pdf&year=2023",
+  "retrieved": "2026-12-29",
+  "original_sha256": "97638fc6ce539cef206ab6fdea8bb297053656cf7dfed57f943a29374e157043",
+  "original_bytes": 164755,
+  "file": "usc-26-514-2023.txt",
+  "text_sha256": "f95b69c4e7dc9f304af145874ba30c0918ba4e8f5453594bafca78bc2611efb3",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

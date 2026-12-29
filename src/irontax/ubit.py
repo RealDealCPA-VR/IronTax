@@ -16,6 +16,16 @@ line 16 beyond its carryover divided by 0.80. Past that, every dollar costs 80 c
 allocation fills those parts first, then the trades in list order. fed.eo.schedule_a figures each trade's lines 16-18;
 Part I line 1 is the sum of the positive line 18 amounts (a loss in one trade does not offset another), the
 filing requirement uses the trades' gross income, and Part IV line 5 the carryovers.
+
+Instead of the three totals a trade may give its "schedule_a" lines: Part I ("gross_receipts", "returns",
+"capital_gain", "form_4797", "trust_capital_loss", "partnerships", "other_income"), Part III ("cost_of_goods_sold":
+beginning_inventory, purchases, labor, section_263a_costs, other_costs, ending_inventory), Part IV ("rents": each
+property's personal_property_rent (line 2a), real_and_personal_rent (2b) and deductions (4)), Part V
+("debt_financed": each property's gross_income, depreciation, other_deductions, average_acquisition_debt and
+average_adjusted_basis, figured by rule fed.eo.debt_financed), Part X ("officers": name, title, time_percent,
+compensation) and Part II ("salaries", "repairs", "bad_debts", "interest", "taxes", "depreciation",
+"depreciation_elsewhere", "depletion", "deferred_compensation", "employee_benefits", "other_deductions"). Rule
+fed.eo.schedule_a_lines totals them. Parts VI-IX are refused by name.
 """
 from __future__ import annotations
 
@@ -24,7 +34,22 @@ from typing import Any
 
 from .engine import Evaluation, Fact
 
-TRADE_KEYS = {"activity", "code", "income", "expenses", "deductions", "nol_carryover"}
+TRADE_KEYS = {"activity", "code", "income", "expenses", "deductions", "nol_carryover", "schedule_a"}
+SA_LINES = {"gross_receipts": "eosa_line1a", "returns": "eosa_line1b", "capital_gain": "eosa_line4a", "form_4797": "eosa_line4b",
+            "trust_capital_loss": "eosa_line4c", "partnerships": "eosa_line5", "other_income": "eosa_line12",
+            "salaries": "eosa_p2_line2", "repairs": "eosa_p2_line3", "bad_debts": "eosa_p2_line4", "interest": "eosa_p2_line5",
+            "taxes": "eosa_p2_line6", "depreciation": "eosa_p2_line7", "depreciation_elsewhere": "eosa_p2_line8a",
+            "depletion": "eosa_p2_line9", "deferred_compensation": "eosa_p2_line10", "employee_benefits": "eosa_p2_line11",
+            "other_deductions": "eosa_p2_line14"}
+COGS = {"beginning_inventory": "eosa_inv_begin", "purchases": "eosa_purchases", "labor": "eosa_labor",
+        "section_263a_costs": "eosa_263a", "other_costs": "eosa_other_costs", "ending_inventory": "eosa_inv_end"}
+NOT_FIGURED = {"controlled_organizations": "Part VI (line 8)", "investment_income": "Part VII (line 9)",
+               "exploited_activities": "Part VIII (line 10 and Part II line 12)",
+               "advertising": "Part IX (line 11 and Part II line 13)"}
+LISTS = {"rents": {"property", "personal_property_rent", "real_and_personal_rent", "deductions"},
+         "debt_financed": {"property", "gross_income", "depreciation", "other_deductions", "average_acquisition_debt",
+                           "average_adjusted_basis"},
+         "officers": {"name", "title", "time_percent", "compensation"}}
 FIGURED = {"eo_ubti_trades", "eo_gross_income", "eo_nol_post2017", "eo_nol_coordinated"}
 LINES = ["ut_line13c", "ut_line16", "ut_line17", "ut_line18"]
 
@@ -54,12 +79,21 @@ def prepare(case: dict, year: int, registry) -> dict:
         unknown = set(t) - TRADE_KEYS
         if unknown:
             raise ValueError(f"{where}: unknown keys {sorted(unknown)}")
+        detail = None
+        if "schedule_a" in t:
+            if {"income", "expenses", "deductions"} & set(t):
+                raise ValueError(f"{where}: give the schedule_a lines or the totals (income, expenses, deductions), "
+                                 "not both")
+            detail = _lines(registry, year, t["schedule_a"], where)
+            t = {**t, "income": detail["eosa_line13a"], "expenses": detail["eosa_line13b"],
+                 "deductions": detail["eosa_p2_line15"]}
         amounts = {k: _d(t.get(k, 0), f"{where} {k}") for k in ("income", "expenses", "deductions", "nol_carryover")}
         if "income" not in t:
             raise ValueError(f"{where} needs its income (Schedule A Part I line 13 column (A))")
         if amounts["nol_carryover"] < 0 or amounts["expenses"] < 0 or amounts["deductions"] < 0:
             raise ValueError(f"{where}: expenses, deductions and nol_carryover are not negative")
-        rows.append({"activity": str(t["activity"]), "code": str(t.get("code", "")), **amounts, "where": where})
+        rows.append({"activity": str(t["activity"]), "code": str(t.get("code", "")), **amounts, "where": where,
+                     **({"schedule_a": detail} if detail else {})})
     pre = _pre2018(case)
     for r in rows:
         r.update(_schedule_a(registry, year, r, Decimal(0)))
@@ -75,6 +109,62 @@ def prepare(case: dict, year: int, registry) -> dict:
              "eo_nol_coordinated": True}
     return {"facts": facts, "rows": rows,
             "authorities": ["p598" if year == 2024 else f"i990t-{year}"]}
+
+
+def _lines(registry, year: int, sa: Any, where: str) -> dict:
+    """A trade's Schedule A Parts I-V and X from its lines (rules fed.eo.debt_financed and fed.eo.schedule_a_lines)."""
+    if not isinstance(sa, dict):
+        raise ValueError(f"{where}: schedule_a is an object of Schedule A lines")
+    refused = sorted(set(sa) & set(NOT_FIGURED))
+    if refused:
+        raise ValueError(f"{where}: Schedule A {NOT_FIGURED[refused[0]]} is not figured from its lines; give the "
+                         "trade's totals (income, expenses, deductions) instead (TODO 13.24)")
+    unknown = set(sa) - set(SA_LINES) - set(LISTS) - {"cost_of_goods_sold"}
+    if unknown:
+        raise ValueError(f"{where}: unknown schedule_a keys {sorted(unknown)}")
+    facts = {SA_LINES[k]: Fact.of(_d(v, f"{where} {k}")) for k, v in sa.items() if k in SA_LINES}
+    cogs = sa.get("cost_of_goods_sold") or {}
+    if not isinstance(cogs, dict) or set(cogs) - set(COGS):
+        raise ValueError(f"{where}: cost_of_goods_sold gives {sorted(COGS)}")
+    facts.update({COGS[k]: Fact.of(_d(v, f"{where} {k}")) for k, v in cogs.items()})
+    lists = {}
+    for name, keys in LISTS.items():
+        items = sa.get(name) or []
+        if not isinstance(items, list) or any(not isinstance(x, dict) or set(x) - keys for x in items):
+            raise ValueError(f"{where}: {name} is a list of objects with {sorted(keys)}")
+        lists[name] = items
+    num = lambda x, k, w: _d(x.get(k, 0), f"{where} {w} {k}")
+    rents = [{"property": str(x.get("property", "")), "line2a": num(x, "personal_property_rent", "rent"),
+              "line2b": num(x, "real_and_personal_rent", "rent"), "line4": num(x, "deductions", "rent")}
+             for x in lists["rents"]]
+    facts["eosa_rent_income"] = Fact.of(sum((r["line2a"] + r["line2b"] for r in rents), Decimal(0)))
+    facts["eosa_rent_deductions"] = Fact.of(sum((r["line4"] for r in rents), Decimal(0)))
+    dfp = []
+    for x in lists["debt_financed"]:
+        what = f"debt-financed property {x.get('property', '')}"
+        if "average_adjusted_basis" not in x or "average_acquisition_debt" not in x or "gross_income" not in x:
+            raise ValueError(f"{where}: {what} needs gross_income, average_acquisition_debt and average_adjusted_basis")
+        f = {"dfp_gross_income": num(x, "gross_income", what), "dfp_depreciation": num(x, "depreciation", what),
+             "dfp_other_deductions": num(x, "other_deductions", what), "dfp_debt": num(x, "average_acquisition_debt", what),
+             "dfp_basis": num(x, "average_adjusted_basis", what)}
+        v = Evaluation(registry, year, {k: Fact.of(a) for k, a in f.items()}).run(
+            ["dfp_line3c", "dfp_line6", "dfp_line7", "dfp_line9"], guards=False)
+        if v.unresolved or v.abstained:
+            raise ValueError(f"{where}: {what}: {v.abstained or v.missing}")
+        dfp.append({"property": str(x.get("property", "")), **f, **{k: v.values[k] for k in
+                                                                   ("dfp_line3c", "dfp_line6", "dfp_line7", "dfp_line9")}})
+    facts["eosa_dfp_income"] = Fact.of(sum((p["dfp_line7"] for p in dfp), Decimal(0)))
+    facts["eosa_dfp_deductions"] = Fact.of(sum((p["dfp_line9"] for p in dfp), Decimal(0)))
+    officers = [{"name": str(x.get("name", "")), "title": str(x.get("title", "")), "time_percent": x.get("time_percent"),
+                 "compensation": num(x, "compensation", "officer")} for x in lists["officers"]]
+    facts["eosa_officers"] = Fact.of(sum((o["compensation"] for o in officers), Decimal(0)))
+    outs = ["eosa_line1c", "eosa_line2", "eosa_line3", "eosa_line13a", "eosa_line13b", "eosa_p2_line8b", "eosa_p2_line15"]
+    v = Evaluation(registry, year, facts).run(outs, guards=False)
+    if v.unresolved or v.abstained:
+        raise ValueError(f"{where}: Schedule A lines: {v.abstained or v.missing}")
+    return {**{k: v.values[k] for k in outs}, "rents": rents, "debt_financed": dfp, "officers": officers,
+            "rent_income": facts["eosa_rent_income"].value, "dfp_income": facts["eosa_dfp_income"].value,
+            "dfp_deductions": facts["eosa_dfp_deductions"].value}
 
 
 def _pre2018(case: dict) -> Decimal:

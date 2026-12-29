@@ -1102,6 +1102,22 @@ def render_markdown(wp: WorkProduct) -> str:
             lines.append(f"| {r['activity']}{' (' + r['code'] + ')' if r['code'] else ''} | {_fmt(r['ut_line13c'])} | "
                          f"{_fmt(r['deductions'])} | {_fmt(r['ut_line16'])} | {_fmt(r.get('pre2018_allocated', 0))} | "
                          f"{_fmt(r['ut_line17'])} | {_fmt(r['ut_line18'])} |")
+        for r in wp.unrelated_trades:
+            a = r.get("schedule_a")
+            if not a:
+                continue
+            lines += ["", f"{r['activity']}: Part I line 1c {_fmt(a['eosa_line1c'])}, cost of goods sold (Part III line 8) "
+                      f"{_fmt(a['eosa_line2'])}, gross profit {_fmt(a['eosa_line3'])}, rents (Part IV) "
+                      f"{_fmt(a['rent_income'])}, debt-financed income (Part V) {_fmt(a['dfp_income'])} less "
+                      f"{_fmt(a['dfp_deductions'])}; line 13 {_fmt(a['eosa_line13a'])} / {_fmt(a['eosa_line13b'])}; Part II "
+                      f"line 15 {_fmt(a['eosa_p2_line15'])}."]
+            if a["debt_financed"]:
+                lines += ["", "| Debt-financed property | Gross income | Deductions (3c) | Average debt | Average basis | "
+                          "Percentage | Income (line 7) | Deductions (line 9) |", "|---|---|---|---|---|---|---|---|"]
+                for p in a["debt_financed"]:
+                    lines.append(f"| {p['property']} | {_fmt(p['dfp_gross_income'])} | {_fmt(p['dfp_line3c'])} | "
+                                 f"{_fmt(p['dfp_debt'])} | {_fmt(p['dfp_basis'])} | {p['dfp_line6']:.2%} | "
+                                 f"{_fmt(p['dfp_line7'])} | {_fmt(p['dfp_line9'])} |")
     if wp.form_8621:
         lines += ["", "## Forms 8621: passive foreign investment companies", "",
                   "| PFIC | Election | Ordinary income or (loss) | QEF net capital gain (line 7c) |", "|---|---|---|---|"]

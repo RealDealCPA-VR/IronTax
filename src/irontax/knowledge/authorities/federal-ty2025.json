@@ -3858,7 +3858,14 @@
       "15 Total deductions. Add lines 1 through 14",
       "16 Unrelated business income before net operating loss deduction. Subtract line 15 from Part I, line 13, column (C)",
       "17 Deduction for net operating loss. See instructions",
-      "18 Unrelated business taxable income. Subtract line 17 from line 16"
+      "18 Unrelated business taxable income. Subtract line 17 from line 16",
+      "Gross profit. Subtract line 2 from line 1c",
+      "Total. Combine lines 3 through 12",
+      "Total deductions. Add lines 1 through 14",
+      "Cost of goods sold. Subtract line 7 from line 6",
+      "Divide line 4 by line 5",
+      "Multiply line 2 by line 6",
+      "Multiply line 3c by line 6"
     ]
   },
   {
@@ -3911,7 +3918,9 @@
       "Figure the proxy tax by multiplying the aggregate amount not included in the notices described earlier by 21%. No deductions are allowed.",
       "This tax isn’t applicable to section 501(c)(3) organizations.",
       "For trust filers only. If you are a trust filing Form 990-T and have unrelated business income, you may have qualified business income (QBI) and may be allowed a QBI deduction under section 199A.",
-      "Line 9. For purposes of calculating the QBI deduction, the taxable income before the QBI deduction is the amount reported on Part I, line 7, minus the amount reported on Part I, line 8."
+      "Line 9. For purposes of calculating the QBI deduction, the taxable income before the QBI deduction is the amount reported on Part I, line 7, minus the amount reported on Part I, line 8.",
+      "This percentage cannot be more than 100%.",
+      "60% on Schedule A (Form 990-T), Part V, line 6; $12,000 on Schedule A (Form 990-T), Part V, line 7; and $3,600 on Schedule A (Form 990-T), Part V, line 9."
     ]
   },
   {

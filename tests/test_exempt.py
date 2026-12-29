@@ -260,3 +260,55 @@ def test_trust_qbi_loss_carryforward_and_refusals():
         wp = run(year=year, **{"eo_org_type": "trust", "eo_ubti_trades": 50000, "eo_gross_income": 60000,
                                "eo_trust_qbi": 50000, **facts})
         assert refused(wp, "eo_trust_199a_figured"), (year, facts)
+
+
+# TODO 13.24 part 8: Schedule A (Form 990-T) from its lines. Part V Example 2 of the Instructions for Form 990-T (2025):
+# 20,000 of rent, 1,000 + 5,000 of deductions, 6,000 of debt on 10,000 of basis: 60%, 12,000 and 3,600.
+def _trade(year, schedule_a, **facts):
+    return resolve({"tax_year": year, "return": "990T", "facts": {"eo_org_type": "corporation", **facts},
+                    "unrelated_trades": [{"activity": "Building", "schedule_a": schedule_a}]}, KB)
+
+
+def test_schedule_a_part_v_example_2():
+    wp = _trade(2025, {"debt_financed": [{"property": "Four-story building", "gross_income": 20000,
+                                          "depreciation": 1000, "other_deductions": 5000,
+                                          "average_acquisition_debt": 6000, "average_adjusted_basis": 10000}]})
+    a = wp.unrelated_trades[0]["schedule_a"]
+    p = a["debt_financed"][0]
+    assert (p["dfp_line6"], p["dfp_line7"], p["dfp_line9"]) == (Decimal("0.6"), 12000, 3600)
+    assert wp.unrelated_trades[0]["ut_line13c"] == 8400
+
+
+def test_schedule_a_lines_with_cost_of_goods_sold_rents_and_officers():
+    # 1c 100,000 - 2,000 = 98,000; COGS 10,000 + 40,000 + 5,000 - 15,000 = 40,000; gross profit 58,000; rents
+    # 6,000 + 3,000 less 2,000; line 13 (A) 67,000, (B) 2,000. Part II: officers 12,000 + salaries 8,000 +
+    # depreciation 5,000 less 1,000 claimed in Part III + other 1,000 = 25,000. Line 16: 65,000 - 25,000 = 40,000.
+    # A debt-financed property with debt above basis is capped at 100%.
+    wp = _trade(2024, {"gross_receipts": 100000, "returns": 2000,
+                       "cost_of_goods_sold": {"beginning_inventory": 10000, "purchases": 40000, "labor": 5000,
+                                              "ending_inventory": 15000},
+                       "rents": [{"property": "Hall", "personal_property_rent": 6000, "real_and_personal_rent": 3000,
+                                  "deductions": 2000}],
+                       "officers": [{"name": "A", "title": "Director", "time_percent": 20, "compensation": 12000}],
+                       "salaries": 8000, "depreciation": 5000, "depreciation_elsewhere": 1000, "other_deductions": 1000})
+    r = wp.unrelated_trades[0]
+    a = r["schedule_a"]
+    assert (a["eosa_line2"], a["eosa_line3"], a["eosa_line13a"], a["eosa_line13b"], a["eosa_p2_line15"]) == (
+        40000, 58000, 67000, 2000, 25000)
+    assert r["ut_line16"] == 40000
+    capped = _trade(2026, {"debt_financed": [{"property": "Lot", "gross_income": 1000,
+                                               "average_acquisition_debt": 15000, "average_adjusted_basis": 10000}]})
+    assert capped.unrelated_trades[0]["schedule_a"]["debt_financed"][0]["dfp_line7"] == 1000
+
+
+@pytest.mark.parametrize("schedule_a, extra, message", [
+    ({"advertising": {}}, {}, "Part IX"),
+    ({"gross_receipts": 1}, {"income": 1}, "not both"),
+    ({"debt_financed": [{"property": "X", "gross_income": 1, "average_acquisition_debt": 1,
+                         "average_adjusted_basis": 0}]}, {}, "more than zero"),
+    ({"royalties": 1}, {}, "unknown schedule_a keys"),
+])
+def test_schedule_a_lines_refusals(schedule_a, extra, message):
+    with pytest.raises(ValueError, match=message):
+        resolve({"tax_year": 2025, "return": "990T", "facts": {"eo_org_type": "corporation"},
+                 "unrelated_trades": [{"activity": "T", "schedule_a": schedule_a, **extra}]}, KB)
