@@ -391,3 +391,21 @@ def test_box_16_code_e_matches_the_loan_repayments():
         schedule_k1s.form_7203(k1(box1=30000, box16d=20000, box16e=8000, loan=loan))
     with pytest.raises(ValueError, match="give each loan with its repayment"):
         schedule_k1s.form_7203(k1(box1=30000, box16e=8000))
+
+
+def test_section_179_deduction_from_box_11(kb):
+    # Stock basis 10,000 + box 1 20,000 = 30,000 covers box 11 5,000 (Form 7203 line 41); Form 4562 line 12 5,000
+    # (line 11: business income 20,000 + wages 60,000); Schedule E line 28: 20,000 - 5,000 = 15,000; AGI 75,000.
+    p = schedule_k1s.prepare([k1(beginning_stock_basis=10000, box1=20000, box11=5000)], 2025)
+    w = p["rows"][0]["form_7203"]
+    assert w["line41"] == {"a": 5000, "c": 5000, "d": 0} and w["line15"] == 25000
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000, "f4562_business_income": 20000},
+                  "s_corporation_k1s": [k1(beginning_stock_basis=10000, box1=20000, box11=5000)]}, kb)
+    v = values(wp)
+    assert (v["agi"], v["form_4562_line12"]) == (75000, 5000), wp.calculation["missing_facts"]
+
+
+def test_section_179_deduction_that_basis_limits_is_refused():
+    # Stock basis 0 + box 1 2,000 against box 11 5,000: line 41 column (c) is 2,000, the rest suspended.
+    with pytest.raises(ValueError, match="basis limits"):
+        schedule_k1s.prepare([k1(box1=2000, box11=5000)], 2025)

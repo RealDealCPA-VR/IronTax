@@ -3025,7 +3025,9 @@
       "Code A. Post-1986 depreciation adjustment. This amount is your share of the corporation's post-1986 depreciation adjustment. If you are an individual shareholder, report this amount on Form 6251, line 2l.",
       "Code B. Adjusted gain or loss. This amount is your share of the corporation's adjusted gain or loss. If you are an individual shareholder, report this amount on Form 6251, line 2k.",
       "Code C. Depletion (other than oil & gas). This amount is your share of the corporation's depletion adjustment. If you are an individual shareholder, report this amount on Form 6251, line 2d.",
-      "Code E. Repayment of loans from shareholders. If these payments are made on a loan with a reduced basis, the repayments must be allocated in part to a return of your basis in the loan and in part to the receipt of income."
+      "Code E. Repayment of loans from shareholders. If these payments are made on a loan with a reduced basis, the repayments must be allocated in part to a return of your basis in the loan and in part to the receipt of income.",
+      "Box 11. Section 179 Deduction Use this amount, along with the total cost of section 179 property placed in service during the year from other sources, to complete Part I of Form 4562",
+      "If the amount isn't a passive activity deduction, report it in Schedule E (Form 1040), line 28, column (j), after applying the basis and at-risk limitations on losses."
     ],
     "verification": "verified"
   },
@@ -3053,7 +3055,8 @@
       "46 Foreign taxes paid or accrued",
       "45 Other deductions",
       "i Other income (enter losses in Part III)",
-      "40 Other loss"
+      "40 Other loss",
+      "41 Section 179 deductions"
     ],
     "verification": "verified",
     "notes": "The December 2022 revision is the current revision of Form 7203 and is used for 2024 through 2026."

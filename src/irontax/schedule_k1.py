@@ -449,14 +449,15 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
         + allowed["section_1231"]
     f["k1_se_earnings"] += a["box14a"]
     if s179:   # box 12: worksheet line 15i, Form 4562 line 6, Schedule E line 28 column (j)
+        box = "partnership box 12, S corporation box 11"
         if allowed["section_179"] < s179 or s179 != a["box12"]:
-            raise ValueError(f"{what}: a section 179 deduction (box 12) that basis limits or that was suspended in an "
+            raise ValueError(f"{what}: a section 179 deduction ({box}) that basis limits or that was suspended in an "
                              f"earlier year is not supported ({TODO})")
         if not mp:
-            raise ValueError(f"{what}: a section 179 deduction (box 12) from a passive activity goes on Form 8582, "
+            raise ValueError(f"{what}: a section 179 deduction ({box}) from a passive activity goes on Form 8582, "
                              f"which is not supported ({TODO})")
         if not _flag(k1, "all_at_risk", what):
-            raise ValueError(f"{what}: a section 179 deduction (box 12) with amounts not at risk goes on Form 6198, "
+            raise ValueError(f"{what}: a section 179 deduction ({box}) with amounts not at risk goes on Form 6198, "
                              f"which is not supported ({TODO})")
         f["k1_nonpassive_income"] -= s179
         f["k1_business_losses"] += s179

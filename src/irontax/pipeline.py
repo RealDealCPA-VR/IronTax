@@ -760,21 +760,24 @@ def _prepare_k1s(case: dict, year: int, facts: dict, conflicts: list, s_corps: d
     if found["eic_ws1_royalty_rental_income"] or prepared["passive"]:
         if "eic_worksheet1_items" not in facts:
             facts["eic_worksheet1_items"] = Fact(True, "computed", f"{ref}: royalties or passive activities")
-    # Partnership box 12: the section 179 deduction, on Form 4562 line 6 ("from Schedule K-1 (Form 1065)").
+    # Partnership box 12 and S corporation box 11: the section 179 deduction, on Form 4562 line 6.
     if prepared["section_179"]:
         if year > 2025:
-            raise ValueError("a section 179 deduction from a partnership K-1 (box 12) goes on Form 4562, which is "
+            raise ValueError("a section 179 deduction from a K-1 (partnership box 12, S corporation box 11) goes on "
+                             "Form 4562, which is "
                              "figured for 2024 and 2025 only (the 2026 Instructions for Form 4562 are not stored; "
                              "TODO 13.16)")
         if "f4562_line8" in facts or "f4562_line10" in facts or "f4562_line2" in facts:
-            raise ValueError("a section 179 deduction from a partnership K-1 (box 12) alongside your own section 179 "
+            raise ValueError("a section 179 deduction from a K-1 (partnership box 12, S corporation box 11) alongside "
+                             "your own section 179 "
                              "property or carryover is not supported: Form 4562 line 12 would be divided among them "
                              "(TODO 13.16)")
-        facts["f4562_line8"] = Fact(prepared["section_179"], "computed", f"{ref}: box 12, Form 4562 line 6")
+        facts["f4562_line8"] = Fact(prepared["section_179"], "computed", f"{ref}: the section 179 deduction, Form 4562 line 6")
         r = Evaluation(kb.registry, year, facts).run(["form_4562_line12"]) if kb else None
         if r is not None and "form_4562_line12" in r.values and r.values["form_4562_line12"] < prepared["section_179"]:
             raise ValueError(f"Form 4562 line 12 allows {r.values['form_4562_line12']} of the {prepared['section_179']} "
-                             f"section 179 deduction from the partnership K-1s (box 12): the carryover of the rest "
+                             f"section 179 deduction from the K-1s (partnership box 12, S corporation box 11): the "
+                             f"carryover of the rest "
                              f"(line 13) is not supported (TODO 13.16)")
     qbi = prepared["qbi"]
     if qbi:

@@ -18,6 +18,8 @@ A case's ``s_corporation_k1s`` is a list, one entry per K-1:
     box12i                   box 12 code I, deductions allocable to royalty income: Form 7203 line 45 (suspended
                              as royalty_deductions), then Schedule E line 19, as for partnership box 13 code I
     box17a, box17b           box 17 codes A and B, investment income and expenses: Form 4952 lines 4a and 5
+    box11                    box 11, the section 179 deduction: Form 7203 line 41 (suspended as section_179), then
+                             Form 4562 Part I and Schedule E line 28 column (j), as for partnership box 12 (2024-2025)
     box16a ... box16d        box 16 codes A (tax-exempt interest), B (other tax-exempt income), C (nondeductible
                              expenses) and D (distributions)
     box10c                   box 10 code C, the net gain or (loss) from section 1256 contracts: a gain on Form 7203
@@ -93,7 +95,7 @@ at_risk may add part_iii (Form 6198 Part III, as for partnerships). As for partn
 is refused by name.
 
 Not computed and refused by name: the Regulations section 1.1367-1(g) election, a basis limit that reduces
-contributions under more than one box 12 code, and boxes 10 (other than codes B, C, E, F, K and S), 11, 12 (other than codes A-I), 13, 14, 15 (other than codes
+contributions under more than one box 12 code, and boxes 10 (other than codes B, C, E, F, K and S), 12 (other than codes A-I), 13, 14, 15 (other than codes
 A-C), 17 (other than codes
 A, B and V).
 """
@@ -105,7 +107,7 @@ from .schedule_k1 import MONEY as K1065_MONEY, _cents, _d, _flag, fold_code_s, n
 
 TODO = "TODO 13.16"
 MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8a", "box8b", "box8c", "box9", "box10b_business_loss", "box10b_income_producing_loss",
-         "box10b_gain", "box10c", "box10e", "box10f", "box10k_gains", "box10s_short_term", "box10s_long_term", "box10k_losses", "box12a", "box12b", "box12c", "box12d", "box12e", "box12f", "box12g", "box12h", "box12i", "box15a", "box15b", "box15c", "box17a", "box17b",
+         "box10b_gain", "box10c", "box10e", "box10f", "box10k_gains", "box10s_short_term", "box10s_long_term", "box10k_losses", "box11", "box12a", "box12b", "box12c", "box12d", "box12e", "box12f", "box12g", "box12h", "box12i", "box15a", "box15b", "box15c", "box17a", "box17b",
          "box16a", "box16b", "box16c", "box16d", "box16e", "box16f", "beginning_stock_basis", "contributions",
          "wages_from_corporation")
 BOOLS = ("material_participation", "trading_business", "active_participation", "all_at_risk", "officer_services",
@@ -125,7 +127,7 @@ AS_1065 = {"box1": "box1", "box2": "box2", "box3": "box3", "box4": "box5", "box5
            "box10k_gains": "box11k_gains", "box10k_losses": "box11k_losses", "box10b_gain": "box11b_gain",
            "box10b_business_loss": "box11b_business_loss", "box10b_income_producing_loss": "box11b_income_producing_loss",
            "box16a": "box18a", "box16f": "box21", "box17a": "box20a", "box17b": "box20b",
-           "box15a": "box17a", "box15b": "box17b", "box15c": "box17c",
+           "box15a": "box17a", "box15b": "box17b", "box15c": "box17c", "box11": "box12",
            **{f"box12{c}": f"box13{c}" for c in "abcdefghi"}}
 # Form 7203 line 42, charitable contributions: one class per box 12 code (named as for partnership box 13).
 CONTRIBUTIONS = {f"contributions_{c}": f"box12{c}" for c in "abcdefg"}
@@ -135,7 +137,7 @@ CONTRIBUTIONS = {f"contributions_{c}": f"box12{c}" for c in "abcdefg"}
 # Form 7203 line 40, with the box 10 losses: gambling losses (box 10 code K).
 DEDUCTIONS = {**CONTRIBUTIONS, "investment_interest": "box12h", "foreign_taxes": "box16f", "royalty_deductions": "box12i",
               "gambling_losses": "box10k_losses", "casualty_business_loss": "box10b_business_loss",
-              "casualty_income_loss": "box10b_income_producing_loss"}
+              "casualty_income_loss": "box10b_income_producing_loss", "section_179": "box11"}
 
 
 def _pro_rata(wanted: dict, limit: Decimal) -> dict:
@@ -311,6 +313,7 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
                        "d": col_d["investment_interest"]},
             "line40": {k: col["other_loss"] + col["gambling_losses"] + col["casualty_business_loss"]
                        + col["casualty_income_loss"] for k, col in (("a", col_a), ("c", col_c), ("d", col_d))},
+            "line41": {"a": col_a["section_179"], "c": col_c["section_179"], "d": col_d["section_179"]},
             "line45": {"a": col_a["royalty_deductions"], "c": col_c["royalty_deductions"],
                        "d": col_d["royalty_deductions"]},
             "line46": {"a": col_a["foreign_taxes"], "c": col_c["foreign_taxes"], "d": col_d["foreign_taxes"]},

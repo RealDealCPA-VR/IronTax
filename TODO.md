@@ -768,6 +768,10 @@ Global acceptance rules (apply to every task):
   box 14 code A (Schedule SE takes it less the deduction). Refused by name: 2026 (no 2026 Instructions for Form
   4562 stored), a deduction basis limits or suspended earlier, a passive activity, amounts not at risk, alongside
   your own section 179 property or carryover, and a Form 4562 line 12 that does not allow it in full.
+  Part 41 done 2026-12-29: S corporation box 11, the section 179 deduction (box11, 2024-2025): Form 7203 line 41
+  (its own Part III class, suspended as section_179), then the same Form 4562 line 6 and Schedule E line 28 column
+  (j) path and refusals as partnership box 12 (Shareholder's Instructions, box 11: "after applying the basis and
+  at-risk limitations on losses").
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -1837,6 +1841,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (S corporation section 179, 13.16 part 41):** box 11 through Form 7203 line 41 and Form 4562.
+  Gate: 1,931 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 191 rules, 1,016 authorities, 586 snapshots.
 - **2026-12-29 (partnership section 179, 13.16 part 40):** box 12 through Form 4562 to Schedule E.
   Gate: 1,929 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 191 rules, 1,016 authorities, 586 snapshots.
 - **2026-12-29 (an estate's or trust's NOL, 13.20 part 6):** Form 172 Part I for Form 1041.
