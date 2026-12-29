@@ -233,10 +233,45 @@ def test_direct_skip_to_a_trust_that_is_a_skip_person():
     ({"gifts": [{"donee": "GC", "value": 50000, "direct_skip": True, "date": "2025-01-05", "gst_exemption": 20000}],
       "gst_exemption_used": 13980000}, "more than the exemption available"),
     ({"gifts": [{"donee": "GC", "value": 50000, "gst_election_out": True}]}, "for a direct skip"),
-    ({"gifts": [{"donee": "Child", "value": 50000}], "gst_exemption_used": 0}, "for a return with direct skips"),
+    ({"gifts": [{"donee": "Child", "value": 50000}], "gst_exemption_used": 0}, "for a return with direct or indirect skips"),
     ({"gifts": [{"donee": "GC", "value": 50000, "direct_skip": True, "date": "2025-01-05"}], "gst_exemption_used": 0,
       "facts": {"gift_gst_tax": 100}}, "figured from the direct skips"),
 ])
 def test_direct_skip_refusals(case, message):
     with pytest.raises(ValueError, match=message):
         gift(**case)
+
+
+# TODO 13.23 part 4: indirect skips (Schedule A Part 3) and Schedule D Part 2 lines 5-6, hand-worked for 2025 from the
+# Instructions for Form 709 (Part 2, line 5: "allocated to indirect skips to the extent necessary to make the inclusion
+# ratio zero"; line 6: exemption applied to Part 3 transfers and Notices of Allocation).
+def test_indirect_skip_takes_the_unused_exemption_automatically():
+    wp = gift(gst_exemption_used=13500000,
+              gifts=[{"donee": "Dynasty trust", "value": 1000000, "future_interest": True, "indirect_skip": True,
+                      "date": "2025-04-01"}])
+    d = wp.gift_schedule["schedule_d"]
+    assert d["items"] == [] and d["indirect_skips"][0]["exemption"] == 490000
+    assert (d["part2"]["line5"], d["part2"]["line6"], d["part2"]["line8"]) == (490000, 0, 0)
+    assert wp.gift_schedule["facts"].get("gift_gst_tax", 0) == 0
+
+
+def test_indirect_skip_election_out_and_stated_allocations():
+    wp = gift(gst_exemption_used=0, gst_late_allocations=50000,
+              gifts=[{"donee": "Trust A", "value": 300000, "future_interest": True, "indirect_skip": True,
+                      "date": "2025-02-01", "gst_exemption": 200000},
+                     {"donee": "Trust B", "value": 100000, "future_interest": True, "indirect_skip": True,
+                      "date": "2025-03-01", "gst_election_out": True}])
+    p2 = wp.gift_schedule["schedule_d"]["part2"]
+    assert (p2["line5"], p2["line6"], p2["line7"], p2["line8"]) == (0, 250000, 250000, 13990000 - 250000)
+
+
+def test_indirect_and_direct_skips_share_the_exemption_in_date_order():
+    # 60,000 of exemption left: the January indirect skip of 50,000 takes 50,000; the March direct skip (net transfer
+    # 100,000 - 19,000 = 81,000) gets the 10,000 left.
+    wp = gift(gst_exemption_used=13930000,
+              gifts=[{"donee": "GC", "value": 100000, "direct_skip": True, "date": "2025-03-01"},
+                     {"donee": "Trust", "value": 50000, "future_interest": True, "indirect_skip": True,
+                      "date": "2025-01-15"}])
+    d = wp.gift_schedule["schedule_d"]
+    assert d["indirect_skips"][0]["exemption"] == 50000 and d["items"][0]["exemption"] == 10000
+    assert (d["part2"]["line4"], d["part2"]["line5"], d["part2"]["line8"]) == (10000, 50000, 0)

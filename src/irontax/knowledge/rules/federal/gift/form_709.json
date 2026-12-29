@@ -556,7 +556,7 @@
   },
   {
     "id": "fed.gift.guard.other",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -574,13 +574,13 @@
       "gift_other_situation": {
         "type": "bool",
         "default": false,
-        "assumption": "A U.S. citizen or resident donor with no generation-skipping transfers other than outright direct skips listed in the gifts (figured on Schedule D), no QTIP elections and no sections 2701-2702 valuations",
-        "description": "Any of: generation-skipping transfers other than outright direct skips given in the case's gifts (Schedule A Part 3 indirect skips and other transfers in trust, direct skips to trusts, transfers subject to an ETIP, Schedule D Part 2 line 5 or 6 allocations), a nonresident donor who is not a U.S. citizen, terminable interests given to a spouse (QTIP elections), or valuation under sections 2701 or 2702"
+        "assumption": "A U.S. citizen or resident donor with no generation-skipping transfers subject to an ETIP, no QTIP elections and no sections 2701-2702 valuations",
+        "description": "Any of: transfers subject to an estate tax inclusion period (ETIP), a nonresident donor who is not a U.S. citizen, terminable interests given to a spouse (QTIP elections), or valuation under sections 2701 or 2702 (direct and indirect skips are given in the case's gifts)"
       }
     },
     "condition": "gift_other_situation",
-    "provision": "Form 709 Schedule D (GST) beyond outright direct skips, Schedule A Part 3, QTIP elections, nonresident donors",
-    "message": "Generation-skipping transfers other than outright direct skips, QTIP elections, nonresident donors and sections 2701-2702 valuations are not figured.",
+    "provision": "Form 709 transfers subject to an ETIP, QTIP elections, nonresident donors, sections 2701-2702",
+    "message": "Transfers subject to an ETIP, QTIP elections, nonresident donors and sections 2701-2702 valuations are not figured.",
     "todo": "13.23",
     "affects": [
       "gift_line17"
@@ -635,9 +635,9 @@
           "i709-2026-gst"
         ],
         "by_year": {
-          "2024": 0.40,
-          "2025": 0.40,
-          "2026": 0.40
+          "2024": 0.4,
+          "2025": 0.4,
+          "2026": 0.4
         }
       }
     },

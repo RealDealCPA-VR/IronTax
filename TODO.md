@@ -1058,6 +1058,15 @@ Global acceptance rules (apply to every task):
   out, GST tax 7,600 or 0; 100,000 to a skip-person trust covered by the automatic allocation. Still open: a 5-year
   election on a direct skip, mixed gifts to one skip person, indirect skips, ETIPs, Part 2 lines 5-6, Form 706
   Schedule R and the rest of the heading.
+  Part 4 done 2026-12-29: indirect skips (Schedule A Part 3; indirect_skip with its date): no GST tax now; the unused
+  GST exemption is allocated automatically to make the inclusion ratio zero (section 2632(c); Schedule D Part 2 line
+  5), in date order with the direct skips, unless an election out (column (n), elections 1-2) or a stated gst_exemption
+  (line 6), with the case's gst_late_allocations (Notice of Allocation) also on line 6; line 7 is lines 4-6 and is
+  checked against line 3. The work paper lists the indirect skips. Guard fed.gift.guard.other 1.2.0 now covers only
+  ETIPs, QTIP elections, nonresident donors and sections 2701-2702. Hand-worked tests: 490,000 allocated
+  automatically to a 1,000,000 gift; 200,000 stated plus 50,000 late allocations; a January indirect skip taking
+  50,000 before a March direct skip's 10,000. Still open: a 5-year election on a direct skip, mixed gifts to one skip
+  person, ETIPs, Form 706 Schedule R and the rest of the heading.
 - [ ] 13.24 What 13.12 refuses or takes as stated: charitable contributions with an NOL carryover, a 2024 trust's
   contribution limit (the 2024 Instructions for Form 990-T have no readable text layer), the 2026 corporate limit until
   the final instructions settle the 1% floor, pre-2018 NOLs alongside post-2017 carryovers, Schedule D (Form 1041)
@@ -1960,6 +1969,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (indirect skips, 13.23 part 4):** Schedule D Part 2 lines 5-6 with the section 2632(c) allocation.
+  Gate: 2,001 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 193 rules, 1,042 authorities, 612 snapshots.
 - **2026-12-29 (direct skips to a trust, 13.23 part 3):** section 2642(c)(2) decides the nontaxable portion.
   Gate: 1,998 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 193 rules, 1,042 authorities, 612 snapshots.
 - **2026-12-29 (separate shares, 13.18 part 27):** DNI and the distribution deduction are figured share by share.

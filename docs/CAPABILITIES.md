@@ -190,7 +190,7 @@ Anything not listed here is **not supported**: IronTax abstains or flags it.
 | Form 944-X lines 9-10, 16-17, 23-40 | 2024–2026 | 13.28 (`fed.f944x.guard.other`) |
 | Schedule J accumulation distributions and tax-exempt income other than interest | 2024–2026 | 13.18 (`fed.fid.guard.distribution_rules`) |
 | Grantor trusts, QSSTs, pooled income funds, charitable and funeral trusts, bankruptcy estates and foreign trusts | 2024–2026 | 13.18 (`fed.fid.guard.special_entities`) |
-| Form 709 Schedule D (GST) beyond outright direct skips, Schedule A Part 3, QTIP elections, nonresident donors | 2024–2026 | 13.23 (`fed.gift.guard.other`) |
+| Form 709 transfers subject to an ETIP, QTIP elections, nonresident donors, sections 2701-2702 | 2024–2026 | 13.23 (`fed.gift.guard.other`) |
 | Employer-provided adoption benefits (Form W-2 box 12, code T): the Form 8839 Part III exclusion and the taxable benefits on Form 1040 line 1f | 2024–2026 | 13.27 (`fed.ind.guard.adoption_employer_benefits`) |
 | A casualty, theft or involuntary conversion of business or income-producing property stated without a casualties list (Form 4684 Section B, Form 4797) | 2024–2026 | 13.15 (`fed.ind.guard.business_casualty`) |
 | Prior-year unallowed commercial revitalization deductions (Form 8582 line 3 and the line 9 Worksheet for the special allowance, with a second Part VI) | 2024–2026 | 13.16 (`fed.ind.guard.crd`) |

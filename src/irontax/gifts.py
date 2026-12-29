@@ -36,8 +36,13 @@ itself a skip person, has no annual exclusion and so no nontaxable portion. A pr
 "trust_2642c2": true when, during the beneficiary's life, no corpus or income may go to anyone else and the trust's
 assets would be in the beneficiary's gross estate if the trust has not ended at the beneficiary's death; only then is
 its annual exclusion a nontaxable portion for the GST tax, and otherwise the whole gift is a net transfer (section
-2642(c)(2); Instructions for Form 709, Gifts Subject to Both Gift and GST Taxes). Indirect skips (Schedule A Part 3)
-and transfers subject to an ETIP are left to guard fed.gift.guard.other.
+2642(c)(2); Instructions for Form 709, Gifts Subject to Both Gift and GST Taxes).
+
+An indirect skip (Schedule A Part 3: a gift to a GST trust, section 2632(c)) gives "indirect_skip": true and its "date".
+It owes no GST tax now; the unused GST exemption is allocated to it automatically to make its inclusion ratio zero
+(Schedule D Part 2 line 5), in date order with the direct skips, unless "gst_election_out" (elections 1 or 2 in
+column (n)) or a stated "gst_exemption" (line 6). The case's "gst_late_allocations" (a Notice of Allocation to
+transfers not on this return) also go on line 6. Transfers subject to an ETIP are left to guard fed.gift.guard.other.
 """
 from __future__ import annotations
 
@@ -50,7 +55,7 @@ from .engine import Evaluation, Fact
 TODO = "TODO 13.23"
 KINDS = ("individual", "charity", "spouse", "noncitizen_spouse")
 GIFT_KEYS = {"donee", "value", "kind", "future_interest", "terminable", "description", "qtp_election", "direct_skip",
-             "date", "gst_exemption", "gst_election_out", "in_trust", "trust_2642c2"}
+             "date", "gst_exemption", "gst_election_out", "in_trust", "trust_2642c2", "indirect_skip"}
 FIGURED = {"gift_sch_a_line1", "gift_sch_a_line2", "gift_charitable", "gift_marital_gifts", "gift_marital_exclusions"}
 
 
@@ -80,7 +85,8 @@ def _gifts(rows: Any, whose: str) -> list[dict]:
         value = _d(g.get("value"), f"{where} ({g['donee']}) value")
         if value <= 0:
             raise ValueError(f"{where} ({g['donee']}): value must be more than zero")
-        for flag in ("future_interest", "terminable", "direct_skip", "gst_election_out", "in_trust", "trust_2642c2"):
+        for flag in ("future_interest", "terminable", "direct_skip", "gst_election_out", "in_trust", "trust_2642c2",
+                     "indirect_skip"):
             if flag in g and not isinstance(g[flag], bool):
                 raise ValueError(f"{where} ({g['donee']}): {flag} is true or false")
         if g.get("terminable"):
@@ -98,7 +104,26 @@ def _gifts(rows: Any, whose: str) -> list[dict]:
                 raise ValueError(f"{where} ({g['donee']}): qtp_election is for a contribution to a qualified tuition "
                                  "program for an individual (a present interest)")
             row["qtp_election"] = elected
-        if g.get("direct_skip"):
+        if g.get("indirect_skip"):   # Schedule A Part 3 (section 2632(c))
+            if g.get("direct_skip") or "in_trust" in g or "trust_2642c2" in g or "qtp_election" in g:
+                raise ValueError(f"{where} ({g['donee']}): an indirect skip is a gift to a GST trust that is not a "
+                                 "direct skip (no direct_skip, in_trust, trust_2642c2 or qtp_election)")
+            if kind != "individual":
+                raise ValueError(f"{where} ({g['donee']}): an indirect skip is a gift to a trust (kind individual)")
+            try:
+                row["date"] = date.fromisoformat(str(g.get("date")))
+            except ValueError:
+                raise ValueError(f"{where} ({g['donee']}): an indirect skip needs its date (YYYY-MM-DD): the GST "
+                                 "exemption is allocated in date order") from None
+            row["indirect_skip"] = True
+            if "gst_exemption" in g:
+                if g.get("gst_election_out"):
+                    raise ValueError(f"{where} ({g['donee']}): give gst_exemption or gst_election_out, not both")
+                row["gst_exemption"] = _d(g["gst_exemption"], f"{where} ({g['donee']}) gst_exemption")
+                if row["gst_exemption"] < 0:
+                    raise ValueError(f"{where} ({g['donee']}): gst_exemption cannot be negative")
+            row["gst_election_out"] = bool(g.get("gst_election_out"))
+        elif g.get("direct_skip"):
             if kind != "individual":
                 raise ValueError(f"{where} ({g['donee']}): a direct skip is a gift to an individual who is a skip person")
             if row["future_interest"] and not g.get("in_trust"):
@@ -131,7 +156,7 @@ def _gifts(rows: Any, whose: str) -> list[dict]:
             row["gst_election_out"] = bool(g.get("gst_election_out"))
         elif any(k in g for k in ("gst_exemption", "gst_election_out", "in_trust", "trust_2642c2")):
             raise ValueError(f"{where} ({g['donee']}): gst_exemption, gst_election_out, in_trust and trust_2642c2 are "
-                             "for a direct skip (give direct_skip: true)")
+                             "for a direct skip (give direct_skip: true) or an indirect skip (indirect_skip)")
         out.append(row)
     return out
 
@@ -204,7 +229,8 @@ def prepare(case: dict, year: int, registry) -> dict:
     if schedule_d:
         facts["gift_gst_tax"] = schedule_d["tax"]
     elif "gst_exemption_used" in case:
-        raise ValueError("gst_exemption_used is Schedule D Part 2 line 2, for a return with direct skips")
+        raise ValueError("gst_exemption_used is Schedule D Part 2 line 2, for a return with direct or indirect skips "
+                         "or GST allocations")
     return {"facts": facts, "rows": rows, "split": split,
             "not_reported": [{"donee": s["donee"], "value": s["value"]} for s in not_reported],
             **({"qtp_elections": qtp} if qtp else {}),
@@ -217,7 +243,11 @@ def prepare(case: dict, year: int, registry) -> dict:
 def _schedule_d(case: dict, year: int, registry, shares: list[dict], rows: list[dict]) -> dict | None:
     """Schedule D Parts 1-3 for the direct skips (IRC 2632(b); Instructions for Form 709, Schedule D)."""
     skips = sorted((s for s in shares if s.get("direct_skip")), key=lambda s: (s["date"], s["made_by"] != "donor"))
-    if not skips:
+    indirect = [s for s in shares if s.get("indirect_skip")]
+    late = _d(case.get("gst_late_allocations", 0), "gst_late_allocations")
+    if late < 0:
+        raise ValueError("gst_late_allocations cannot be negative")
+    if not skips and not indirect and not late:
         return None
     if "gift_gst_tax" in (case.get("facts") or {}):
         raise ValueError("gift_gst_tax is figured from the direct skips in the case's gifts; leave it out of the facts")
@@ -225,11 +255,11 @@ def _schedule_d(case: dict, year: int, registry, shares: list[dict], rows: list[
     if mixed:
         raise ValueError(f"donee {sorted(mixed)[0]!r} has gifts that are direct skips and gifts that are not; a gift "
                          "outright to a skip person is a direct skip (give direct_skip on each)")
-    if any(s["date"].year != year for s in skips):
-        raise ValueError(f"a direct skip's date is in {year}, the year of the return")
+    if any(s["date"].year != year for s in skips + indirect):
+        raise ValueError(f"a direct or indirect skip's date is in {year}, the year of the return")
     if "gst_exemption_used" not in case:
-        raise ValueError("a return with direct skips needs gst_exemption_used: the GST exemption allocated on earlier "
-                         "returns (Schedule D Part 2 line 2; 0 if none)")
+        raise ValueError("a return with direct skips, indirect skips or GST allocations needs gst_exemption_used: the "
+                         "GST exemption allocated on earlier returns (Schedule D Part 2 line 2; 0 if none)")
     line1 = registry.rules["fed.gift.gst_direct_skip"].params["gst_exemption"].by_year[year]
     line2 = _d(case["gst_exemption_used"], "gst_exemption_used")
     if line2 < 0 or line2 > line1:
@@ -237,7 +267,31 @@ def _schedule_d(case: dict, year: int, registry, shares: list[dict], rows: list[
     line3 = line1 - line2
     left = {r["donee"]: r["exclusion"] for r in rows}   # the donee's exclusion, allocated gift by gift in date order
     unused, items, automatic = line3, [], False
-    for n, s in enumerate(skips, 1):
+    line5 = line6 = Decimal(0)
+    parts3 = []
+    events = sorted(skips + indirect, key=lambda s: (s["date"], s["made_by"] != "donor", bool(s.get("indirect_skip"))))
+    n = 0
+    for s in events:
+        if s.get("indirect_skip"):   # Schedule A Part 3: no GST tax now; the exemption allocated to it
+            if "gst_exemption" in s:
+                allocated, how = s["gst_exemption"], "stated"
+                if allocated > s["share"]:
+                    raise ValueError(f"indirect skip to {s['donee']} on {s['date']}: gst_exemption ({allocated}) is "
+                                     f"more than the transfer ({s['share']})")
+                line6 += allocated
+            elif s["gst_election_out"]:
+                allocated, how = Decimal(0), "election out"
+            else:   # IRC 2632(c)(1): to the extent necessary to make the inclusion ratio zero
+                allocated, how, automatic = min(s["share"], unused), "automatic", True
+                line5 += allocated
+            if allocated > unused:
+                raise ValueError("the GST exemption allocated is more than the exemption available "
+                                 f"({line3}, Schedule D Part 2 line 3)")
+            unused -= allocated
+            parts3.append({"donee": s["donee"], "date": s["date"].isoformat(), "made_by": s["made_by"],
+                           "value": s["share"], "exemption": allocated, "allocation": how})
+            continue
+        n += 1
         if s.get("in_trust") and not s.get("trust_2642c2"):   # section 2642(c)(2): not a nontaxable gift
             nontaxable = Decimal(0)
         else:
@@ -268,6 +322,12 @@ def _schedule_d(case: dict, year: int, registry, shares: list[dict], rows: list[
                       "applicable_rate": v.values["gst_applicable_rate"], "tax": v.values["gst_tax"],
                       "election_out": s["gst_election_out"]})
     line4 = sum((i["exemption"] for i in items), Decimal(0))
-    return {"items": items, "automatic": automatic, "tax": sum((i["tax"] for i in items), Decimal(0)),
-            "part2": {"line1": line1, "line2": line2, "line3": line3, "line4": line4, "line5": Decimal(0),
-                      "line6": Decimal(0), "line7": line4, "line8": line3 - line4}}
+    line6 += late
+    line7 = line4 + line5 + line6
+    if line7 > line3:
+        raise ValueError(f"the GST exemption allocated on this return ({line7}) is more than the exemption available "
+                         f"({line3}, Schedule D Part 2 line 3)")
+    return {"items": items, "indirect_skips": parts3, "automatic": automatic,
+            "tax": sum((i["tax"] for i in items), Decimal(0)),
+            "part2": {"line1": line1, "line2": line2, "line3": line3, "line4": line4, "line5": line5,
+                      "line6": line6, "line7": line7, "line8": line3 - line7}}

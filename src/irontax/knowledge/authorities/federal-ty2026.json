@@ -5830,7 +5830,10 @@
       "The amount of the exemption for 2026 is $15,000,000.",
       "is subject to the GST tax unless:",
       "During the lifetime of the beneficiary, no corpus or income may be distributed to anyone other than the beneficiary; and",
-      "If the beneficiary dies before the termination of the trust, the assets of the trust will be included in the gross estate of the beneficiary."
+      "If the beneficiary dies before the termination of the trust, the assets of the trust will be included in the gross estate of the beneficiary.",
+      "Section 2632(c) provides an automatic allocation to indirect skips of any unused GST exemption.",
+      "The unused exemption is allocated to indirect skips to the extent necessary to make the inclusion ratio zero for the property transferred.",
+      "Enter the amount of GST exemption you are applying to transfers reported in Part 3 of Schedule A."
     ]
   },
   {
