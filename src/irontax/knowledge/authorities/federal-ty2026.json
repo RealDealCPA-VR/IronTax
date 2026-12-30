@@ -1885,7 +1885,10 @@
       "line 13; or Form 1040, 1040-SR, or 1040-NR, line 7a.",
       "All income reported on line 12 is included in the parents’",
       "All net investment income included on line 12 (except for",
-      "Alaska Permanent Fund dividends) is included in the"
+      "Alaska Permanent Fund dividends) is included in the",
+      "A separate Form 8814 must be filed for each child whose income you choose to report on your return.",
+      "Line 12. If you checked the box on line C, add the amounts from line 12 of all your Forms 8814.",
+      "Line 15. If you checked the box on line C, add the amounts from line 15 of all your Forms 8814."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."

@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_8814",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Parents' election to report a child's interest and dividends (Form 8814)",
@@ -22,7 +22,7 @@
     "forms": [
       "Form 8814"
     ],
-    "notes": "One Form 8814 is computed; with more than one child the engine abstains. Line 9 is added to Form 1040 lines 3a and 3b, line 10 to Form 1040 line 7 (Schedule D line 13), line 12 to Schedule 1 line 8z and line 15 to line 16, as the Form 8814 instructions direct. The lines 7 and 8 decimals are rounded to three places. Who may make the election (the child's age, income only from interest and dividends, no estimated payments or withholding, the parent whose return is used) is the preparer's determination; the engine refuses an election when line 4 reaches the gross income limit. The child's tax-exempt private activity bond interest (line 1b) belongs in amt_private_activity_bond_interest.",
+    "notes": "One Form 8814 for each child: the first child's lines are figured here from the child_*_8814 facts; when the case lists the children in form_8814_children, each other child's form is figured by this rule on its own and its lines 9, 10, 12, 15 and 1b are added (f8814_more_*), as the line 12 and line 15 instructions direct when line C is checked. Line C stated without the list is refused, and so are Alaska Permanent Fund dividends with more than one child. Line 9 is added to Form 1040 lines 3a and 3b, line 10 to Form 1040 line 7 (Schedule D line 13), line 12 to Schedule 1 line 8z and line 15 to line 16, as the Form 8814 instructions direct. The lines 7 and 8 decimals are rounded to three places. Who may make the election (the child's age, income only from interest and dividends, no estimated payments or withholding, the parent whose return is used) is the preparer's determination; the engine refuses an election when line 4 reaches the gross income limit. The child's tax-exempt private activity bond interest (line 1b) belongs in amt_private_activity_bond_interest.",
     "inputs": {
       "files_form_8814": {
         "type": "bool",
@@ -34,7 +34,7 @@
         "type": "bool",
         "default": false,
         "assumption": "One Form 8814 (one child)",
-        "description": "Form 8814 line C: more than one Form 8814 is attached"
+        "description": "Form 8814 line C: more than one Form 8814 is attached (set by IronTax when form_8814_children lists more than one child; stated alone it is refused)"
       },
       "child_taxable_interest_8814": {
         "type": "money",
@@ -65,6 +65,48 @@
         "default": 0,
         "assumption": "None of the child's dividends are Alaska Permanent Fund dividends",
         "description": "The Alaska Permanent Fund dividends included on Form 8814 line 2a (they are not net investment income)"
+      },
+      "f8814_listed": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The child's amounts are stated as facts, not listed",
+        "description": "Set by IronTax when the case lists the children in form_8814_children (one Form 8814 for each)"
+      },
+      "f8814_any_alaska": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No Alaska Permanent Fund dividends on more than one Form 8814",
+        "description": "Set by IronTax: form_8814_children lists more than one child and one has Alaska Permanent Fund dividends"
+      },
+      "f8814_more_line9": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other Form 8814",
+        "description": "Figured by IronTax from form_8814_children: the total of Form 8814 line 9 of the children after the first"
+      },
+      "f8814_more_line10": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other Form 8814",
+        "description": "Figured by IronTax from form_8814_children: the total of Form 8814 line 10 of the children after the first"
+      },
+      "f8814_more_line12": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other Form 8814",
+        "description": "Figured by IronTax from form_8814_children: the total of Form 8814 line 12 of the children after the first"
+      },
+      "f8814_more_tax": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other Form 8814",
+        "description": "Figured by IronTax from form_8814_children: the total of Form 8814 line 15 of the children after the first"
+      },
+      "f8814_more_tax_exempt": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other Form 8814",
+        "description": "Figured by IronTax from form_8814_children: the total of Form 8814 line 1b of the children after the first"
       }
     },
     "params": {
@@ -140,7 +182,7 @@
       },
       {
         "name": "f8814_supported",
-        "expr": "True if not files_form_8814 else (unsupported('More than one Form 8814 (Form 8814 line C) is not implemented') if form_8814_more_than_one else (unsupported('Form 8814 cannot be used: the child\\'s interest, dividends and capital gain distributions are at or above the gross income limit, so the child must file a return') if f8814_line4 >= f8814_limit else (unsupported('Form 8814 line 2b (qualified dividends) cannot exceed line 2a (ordinary dividends)') if f8814_line2b > child_ordinary_dividends_8814 else True)))",
+        "expr": "True if not files_form_8814 else (unsupported('More than one Form 8814 (Form 8814 line C): list each child in the case\\'s form_8814_children') if form_8814_more_than_one and not f8814_listed else (unsupported('Alaska Permanent Fund dividends with more than one Form 8814 (the earned income credit and net investment income parts) are not implemented') if f8814_any_alaska else (unsupported('Form 8814 cannot be used: the child\\'s interest, dividends and capital gain distributions are at or above the gross income limit, so the child must file a return') if f8814_line4 >= f8814_limit else (unsupported('Form 8814 line 2b (qualified dividends) cannot exceed line 2a (ordinary dividends)') if f8814_line2b > child_ordinary_dividends_8814 else True))))",
         "line": "Form 8814, line 4 and line C",
         "authority": [
           "f8814-2024",
@@ -182,9 +224,32 @@
         ]
       },
       {
-        "name": "form_8814_line9",
+        "name": "f8814_own_line9",
         "expr": "round_cents(f8814_line6 * f8814_line7)",
-        "line": "Form 8814, line 9 (Form 1040 lines 3a and 3b)",
+        "line": "Form 8814, line 9 (this child)",
+        "authority": [
+          "f8814-2024",
+          "f8814-2025",
+          "f8814-2026",
+          "i8814-2024",
+          "i8814-2025",
+          "i8814-2026"
+        ]
+      },
+      {
+        "name": "form_8814_line9",
+        "expr": "f8814_own_line9 + f8814_more_line9",
+        "line": "Form 8814 line 9, all Forms 8814 (Form 1040 lines 3a and 3b)",
+        "authority": [
+          "i8814-2024",
+          "i8814-2025",
+          "i8814-2026"
+        ]
+      },
+      {
+        "name": "f8814_own_line10",
+        "expr": "round_cents(f8814_line6 * f8814_line8)",
+        "line": "Form 8814, line 10 (this child)",
         "authority": [
           "f8814-2024",
           "f8814-2025",
@@ -196,25 +261,32 @@
       },
       {
         "name": "form_8814_line10",
-        "expr": "round_cents(f8814_line6 * f8814_line8)",
-        "line": "Form 8814, line 10 (Schedule D line 13 or Form 1040 line 7)",
+        "expr": "f8814_own_line10 + f8814_more_line10",
+        "line": "Form 8814 line 10, all Forms 8814 (Schedule D line 13 or Form 1040 line 7)",
         "authority": [
-          "f8814-2024",
-          "f8814-2025",
-          "f8814-2026",
           "i8814-2024",
           "i8814-2025",
           "i8814-2026"
         ]
       },
       {
-        "name": "form_8814_line12",
-        "expr": "f8814_line6 - (form_8814_line9 + form_8814_line10)",
-        "line": "Form 8814, lines 11-12 (Schedule 1 line 8z)",
+        "name": "f8814_own_line12",
+        "expr": "f8814_line6 - (f8814_own_line9 + f8814_own_line10)",
+        "line": "Form 8814, lines 11-12 (this child)",
         "authority": [
           "f8814-2024",
           "f8814-2025",
           "f8814-2026"
+        ]
+      },
+      {
+        "name": "form_8814_line12",
+        "expr": "f8814_own_line12 + f8814_more_line12",
+        "line": "Form 8814 line 12, all Forms 8814 (Schedule 1 line 8z)",
+        "authority": [
+          "i8814-2024",
+          "i8814-2025",
+          "i8814-2026"
         ]
       },
       {
@@ -228,9 +300,9 @@
         ]
       },
       {
-        "name": "form_8814_tax",
+        "name": "f8814_own_tax",
         "expr": "f8814_max_tax if f8814_line14 >= f8814_not_taxed else round_cents(f8814_line14 * 0.10)",
-        "line": "Form 8814, line 15 (Form 1040 line 16, box 1)",
+        "line": "Form 8814, line 15 (this child)",
         "authority": [
           "f8814-2024",
           "f8814-2025",
@@ -238,9 +310,29 @@
         ]
       },
       {
+        "name": "form_8814_tax",
+        "expr": "f8814_own_tax + f8814_more_tax",
+        "line": "Form 8814 line 15, all Forms 8814 (Form 1040 line 16, box 1)",
+        "authority": [
+          "i8814-2024",
+          "i8814-2025",
+          "i8814-2026"
+        ]
+      },
+      {
         "name": "form_8814_nii_ok",
-        "expr": "True if not files_form_8814 or child_alaska_pfd_8814 <= 0 or form_8814_line12 <= 0 else unsupported('Form 8814 line 12 with Alaska Permanent Fund dividends: the part that is not net investment income (Form 8960) is not implemented')",
+        "expr": "True if not files_form_8814 or child_alaska_pfd_8814 <= 0 or f8814_own_line12 <= 0 else unsupported('Form 8814 line 12 with Alaska Permanent Fund dividends: the part that is not net investment income (Form 8960) is not implemented')",
         "line": "Form 8814 instructions, Net Investment Income Tax",
+        "authority": [
+          "i8814-2024",
+          "i8814-2025",
+          "i8814-2026"
+        ]
+      },
+      {
+        "name": "form_8814_line1b",
+        "expr": "(child_tax_exempt_interest_8814 if files_form_8814 else 0) + f8814_more_tax_exempt",
+        "line": "Form 8814 line 1b, all Forms 8814 (EIC investment income)",
         "authority": [
           "i8814-2024",
           "i8814-2025",
@@ -253,7 +345,8 @@
       "form_8814_line10",
       "form_8814_line12",
       "form_8814_tax",
-      "form_8814_nii_ok"
+      "form_8814_nii_ok",
+      "form_8814_line1b"
     ]
   },
   {

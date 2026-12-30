@@ -1992,6 +1992,13 @@ Global acceptance rules (apply to every task):
   plus the days after January 15 in rate period 2, and the January 15 installment carries no penalty. Refused by
   name: a return payment that leaves column (d) short, and a day count outside 0-16. Still refused: estimated
   payments made off their due dates (the subsequent-payment computations need each payment's date).
+  Part 9 done 2026-12-29 (the federal step before FTB 3803 for more than one child): federal Form 8814 for each
+  child the case lists in form_8814_children ("A separate Form 8814 must be filed for each child"). The first child
+  is the child_*_8814 facts; each other child's form is figured by fed.ind.form_8814 (1.2.0) on its own (new module
+  irontax.form8814), and lines 9, 10, 12, 15 and 1b of all forms are added (the line 12 and line 15 instructions with
+  line C checked). Line 1b of all forms is EIC investment income and in the FTB 3514 line 4. Line C stated without
+  the list, Alaska Permanent Fund dividends with more than one child, and a second child at the gross income limit
+  are refused by name. California still refuses FTB 3803 for more than one child.
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
 
@@ -2179,6 +2186,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (Form 8814 for more than one child, 14.4 part 9):** form_8814_children, one form each, added.
+  Gate: 2,100 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,064 authorities, 623 snapshots.
 - **2026-12-29 (Schedule A line 3 in cents):** the 7.5% medical floor was carried unrounded (a medical deduction of
   2,071.91725 on the part 64 case); it is now rounded to cents like the other worksheet lines (fed.ind.schedule_a 1.8.1).
   Gate: 2,095 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,064 authorities, 623 snapshots.

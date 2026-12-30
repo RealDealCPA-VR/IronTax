@@ -125,7 +125,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         raise ValueError(f"return {return_type!r} is not supported: give one of {', '.join(RETURNS)}")
     if return_type != "1040":
         for key in ("transactions", "students", "assets", "property_sales", "installment_sales", "like_kind_exchanges",
-                    "partnership_k1s", "s_corporation_k1s", "estate_trust_k1s", "pfics", "cfcs", "casualties", "rentals"):
+                    "partnership_k1s", "s_corporation_k1s", "estate_trust_k1s", "pfics", "cfcs", "casualties", "rentals",
+                    "form_8814_children"):
             if case.get(key):
                 raise ValueError(f"{key} is for an individual return (Form 1040), not Form {return_type}")
     if case.get("owners"):
@@ -165,6 +166,15 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
             if name not in facts:
                 facts[name] = Fact(value, "assumption", "proposed by a language model from the case text; confirm")
                 model_facts[name] = value
+    # Form 8814 for each child the case lists (line C); the facts they replace can't also be stated.
+    if case.get("form_8814_children") is not None:
+        from . import form8814
+        stated = [n for n in form8814.STATED if n in facts]
+        if stated:
+            raise ValueError(f"form_8814_children replaces {', '.join(stated)}: give the children or the facts, not both")
+        children = form8814.prepare(case["form_8814_children"], year, reg)
+        for name, value in children["facts"].items():
+            facts[name] = Fact(value, "computed", f"Form 8814 for each of {children['children']} children")
     # Form 8949 from the case's sales, totaled into the Schedule D lines; a line also stated directly is a conflict.
     prepared, sale_conflicts = {}, []
     # S corporation K-1s first: Form 7203 sends distributions over stock basis and gains on loan repayments to

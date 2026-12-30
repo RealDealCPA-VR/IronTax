@@ -1,0 +1,69 @@
+"""Form 8814 for each child whose interest and dividends the parent reports (more than one Form 8814, line C).
+
+A case may list the children instead of stating the child_*_8814 facts:
+
+    {"tax_year": 2025, "facts": {...},
+     "form_8814_children": [{"name": "A", "taxable_interest": 1500, "ordinary_dividends": 3000,
+                             "qualified_dividends": 2000, "capital_gain_distributions": 500},
+                            {"name": "B", "taxable_interest": 4000}]}
+
+"A separate Form 8814 must be filed for each child whose income you choose to report on your return" (Instructions
+for Form 8814). Each child's form is figured by rule fed.ind.form_8814 on its own; with line C checked, lines 9, 10,
+12 and 15 of all the forms are added (the line 12 and line 15 instructions), and so is each child's line 1b
+tax-exempt interest (EIC investment income). The first child is the return's own child_*_8814 facts; the others are
+totaled into the f8814_more_* facts. Alaska Permanent Fund dividends with more than one child are refused by the rule.
+"""
+from __future__ import annotations
+
+from decimal import Decimal, InvalidOperation
+from typing import Any
+
+from .engine import Evaluation, Fact
+
+KEYS = {"name": None, "taxable_interest": "child_taxable_interest_8814",
+        "tax_exempt_interest": "child_tax_exempt_interest_8814", "ordinary_dividends": "child_ordinary_dividends_8814",
+        "qualified_dividends": "child_qualified_dividends_8814",
+        "capital_gain_distributions": "child_capital_gain_distributions_8814", "alaska_pfd": "child_alaska_pfd_8814"}
+STATED = ("files_form_8814", "form_8814_more_than_one", *[v for v in KEYS.values() if v])
+LINES = {"form_8814_line9": "f8814_more_line9", "form_8814_line10": "f8814_more_line10",
+         "form_8814_line12": "f8814_more_line12", "form_8814_tax": "f8814_more_tax"}
+
+
+def _d(value: Any, what: str) -> Decimal:
+    try:
+        d = Decimal(str(value))
+    except (InvalidOperation, ValueError):
+        raise ValueError(f"{what} must be an amount, not {value!r}") from None
+    if d < 0:
+        raise ValueError(f"{what} can't be negative")
+    return d
+
+
+def prepare(children: list, year: int, registry) -> dict:
+    """The facts for the return: the first child's lines and the other children's totals."""
+    if not isinstance(children, list) or not children:
+        raise ValueError("form_8814_children must be a list with one entry for each child")
+    rows = []
+    for i, child in enumerate(children, 1):
+        where = f"form_8814_children[{i}]"
+        if not isinstance(child, dict):
+            raise ValueError(f"{where} must be an object")
+        unknown = set(child) - set(KEYS)
+        if unknown:
+            raise ValueError(f"{where}: unknown {', '.join(sorted(unknown))} (give {', '.join(KEYS)})")
+        rows.append({**{v: Decimal(0) for v in KEYS.values() if v},   # an amount not given is 0
+                     **{KEYS[k]: _d(v, f"{where} {k}") for k, v in child.items() if KEYS[k]}})
+    more = len(rows) > 1
+    facts = {"files_form_8814": True, "form_8814_more_than_one": more, "f8814_listed": True,
+             "f8814_any_alaska": more and any(r["child_alaska_pfd_8814"] > 0 for r in rows),
+             **rows[0], **{v: Decimal(0) for v in LINES.values()}, "f8814_more_tax_exempt": Decimal(0)}
+    for i, row in enumerate(rows[1:], 2):
+        given = {"files_form_8814": True, **row}
+        r = Evaluation(registry, year, {k: Fact.of(v) for k, v in given.items()}).run(list(LINES), guards=False)
+        if r.abstained or r.unresolved:
+            raise ValueError(f"form_8814_children[{i}]: "
+                             f"{'; '.join(map(str, r.abstained.values())) if r.abstained else r.missing}")
+        for line, total in LINES.items():
+            facts[total] += Decimal(str(r.values[line]))
+        facts["f8814_more_tax_exempt"] += row["child_tax_exempt_interest_8814"]
+    return {"facts": facts, "children": len(rows)}

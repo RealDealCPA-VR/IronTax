@@ -2234,7 +2234,7 @@
       },
       {
         "name": "eic_investment_income",
-        "expr": "taxable_interest + tax_exempt_interest + (child_tax_exempt_interest_8814 if files_form_8814 else 0) + ordinary_dividends_line3b + eic_ws1_line4 + eic_ws1_line7 + eic_ws1_line10 + eic_ws1_line13",
+        "expr": "taxable_interest + tax_exempt_interest + form_8814_line1b + ordinary_dividends_line3b + eic_ws1_line4 + eic_ws1_line7 + eic_ws1_line10 + eic_ws1_line13",
         "line": "Step 2, question 1; Pub. 596 Worksheet 1, line 14",
         "authority": [
           "i1040gi-2024-eic",

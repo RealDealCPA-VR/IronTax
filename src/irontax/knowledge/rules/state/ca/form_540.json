@@ -7362,7 +7362,7 @@
       {
         "name": "ca_3514_line4",
         "line": "Form FTB 3514 line 4 (Worksheet 1)",
-        "expr": "taxable_interest + tax_exempt_interest + ((child_tax_exempt_interest_8814 + form_8814_line12) if files_form_8814 else 0) + ordinary_dividends_line3b + max(0, capital_gain_line7) + ca_eitc_other_investment_income"
+        "expr": "taxable_interest + tax_exempt_interest + ((form_8814_line1b + form_8814_line12) if files_form_8814 else 0) + ordinary_dividends_line3b + max(0, capital_gain_line7) + ca_eitc_other_investment_income"
       },
       {
         "name": "ca_eitc_allowed",
