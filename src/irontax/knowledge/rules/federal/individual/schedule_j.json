@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.schedule_j",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule J (Form 1040): income averaging for individuals with income from farming or fishing",
@@ -21,7 +21,7 @@
     "forms": [
       "Schedule J (Form 1040)"
     ],
-    "notes": "An election (schedule_j_elected). Lines 1-23 with the base-year taxable incomes and taxes stated as the lines say (lines 5, 9, 13 and 19-21, including the instructions' Taxable Income Worksheets for a base year at zero or less). Lines 8, 12 and 16 use the base years' Tax Rate Schedules printed in the instructions, for the filing status of each base year. Line 4 uses the Tax Table or Tax Computation Worksheet. Line 23 replaces the regular tax on Form 1040 line 16 (fed.ind.form_1040_line_16); Form 6251 line 10 uses the tax figured without Schedule J. Refused by name: elected farm income over taxable income or below zero, net capital gain in it (lines 2b-2c, the Schedule D Tax Worksheet for each year), this year's tax by the Qualified Dividends and Capital Gain Tax Worksheet, Schedule D Tax Worksheet, Foreign Earned Income Tax Worksheet or Form 8615, base years that used those worksheets, and Form 1062. The 2025 instructions print the 2023 married-filing-jointly base at $190,750 as 32,528.00; the brackets and rates give 32,580.00, as the 2024 and 2026 instructions print, and the rates are what is applied. Line 4 uses the Qualified Dividends and Capital Gain Tax Worksheet when the return does, with Schedule J line 3 on its line 1 (fed.ind.regular_tax, steps sjqd_*); the elected farm income then has no net capital gain (line 2b is refused), so the dividends and gains stay as the return reports them.",
+    "notes": "An election (schedule_j_elected). Lines 1-23 with the base-year taxable incomes and taxes stated as the lines say (lines 5, 9, 13 and 19-21, including the instructions' Taxable Income Worksheets for a base year at zero or less). Lines 8, 12 and 16 use the base years' Tax Rate Schedules printed in the instructions, for the filing status of each base year. Line 4 uses the Tax Table or Tax Computation Worksheet. Line 23 replaces the regular tax on Form 1040 line 16 (fed.ind.form_1040_line_16); Form 6251 line 10 uses the tax figured without Schedule J. Refused by name: elected farm income over taxable income or below zero, net capital gain in it (lines 2b-2c, the Schedule D Tax Worksheet for each year), this year's tax by the Foreign Earned Income Tax Worksheet or Form 8615, base years that used those worksheets, and Form 1062. The 2025 instructions print the 2023 married-filing-jointly base at $190,750 as 32,528.00; the brackets and rates give 32,580.00, as the 2024 and 2026 instructions print, and the rates are what is applied. Line 4 uses the Qualified Dividends and Capital Gain Tax Worksheet when the return does, with Schedule J line 3 on its line 1 (fed.ind.regular_tax, steps sjqd_*), and the Schedule D Tax Worksheet when the return does (steps sjsd_l14-l47); the elected farm income then has no net capital gain (line 2b is refused), so the dividends and gains stay as the return reports them.",
     "params": {
       "sj_base1_rates": {
         "authority": [
@@ -1233,7 +1233,7 @@
     "steps": [
       {
         "name": "sj_ok",
-        "expr": "unsupported('Schedule J line 2a (elected farm income) can\\'t be more than line 1 (taxable income) or less than zero') if sj_elected_farm_income > taxable_income or sj_elected_farm_income < 0 else (unsupported('Schedule J with net capital gain in the elected farm income (lines 2b-2c, which need the Schedule D Tax Worksheet for each year) is not figured') if sj_elected_net_capital_gain > 0 else (unsupported('Schedule J line 4 with the Schedule D Tax Worksheet, the Foreign Earned Income Tax Worksheet or Form 8615 is not figured') if tax_method not in ['Tax Table', 'Tax Computation Worksheet', 'Qualified Dividends and Capital Gain Tax Worksheet'] else (unsupported('Schedule J base years that used the Qualified Dividends and Capital Gain Tax Worksheet, the Schedule D Tax Worksheet or the Foreign Earned Income Tax Worksheet are not figured') if sj_base_years_preferential else True)))",
+        "expr": "unsupported('Schedule J line 2a (elected farm income) can\\'t be more than line 1 (taxable income) or less than zero') if sj_elected_farm_income > taxable_income or sj_elected_farm_income < 0 else (unsupported('Schedule J with net capital gain in the elected farm income (lines 2b-2c, which need the Schedule D Tax Worksheet for each year) is not figured') if sj_elected_net_capital_gain > 0 else (unsupported('Schedule J line 4 with the Foreign Earned Income Tax Worksheet or Form 8615 is not figured') if tax_method not in ['Tax Table', 'Tax Computation Worksheet', 'Qualified Dividends and Capital Gain Tax Worksheet', 'Schedule D Tax Worksheet'] else (unsupported('Schedule J base years that used the Qualified Dividends and Capital Gain Tax Worksheet, the Schedule D Tax Worksheet or the Foreign Earned Income Tax Worksheet are not figured') if sj_base_years_preferential else True)))",
         "line": "Schedule J, lines 2a-2c",
         "authority": [
           "i1040sj-2024",

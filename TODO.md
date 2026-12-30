@@ -2010,6 +2010,14 @@ Global acceptance rules (apply to every task):
   farm income has no net capital gain here (line 2b stays refused), so the dividends and gains are as reported. Still
   refused: line 2b, the Schedule D Tax Worksheet, the Foreign Earned Income Tax Worksheet, Form 8615 and Form 1062
   with Schedule J, and base years that used a preferential-rate worksheet.
+  Part 8 done 2026-12-30: Schedule J line 4 with this year's Schedule D Tax Worksheet ("The Schedule D Tax Worksheet
+  in the 2025 Instructions for Schedule D", 2024-2026): the worksheet runs with Schedule J line 3 on its line 1
+  (fed.ind.regular_tax 1.16.0, steps sjsd_l14-l47; fed.ind.schedule_j 1.2.0). Hand-worked test: line 4 6,500, line 23
+  10,061.50, 13,195 without Schedule J. Fixed with it: the Form 8582-CR copies of the worksheet (lines 6, 15 and 35,
+  13.16 part 75) used the return's own line 32 for lines 33, 39 and 42; each copy now has its own line 32, which
+  matters in the 20% bracket (new tests: line 6 = 8,000 at taxable income 555,250; line 35 = 8,792.50 at 535,250).
+  Still refused: line 2b, the Foreign Earned Income Tax Worksheet, Form 8615 and Form 1062 with Schedule J, and base
+  years that used a preferential-rate worksheet.
 
 ## Phase 14 — State and local
 
@@ -2442,6 +2450,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Schedule J with the Schedule D Tax Worksheet, 13.32 part 8):** also fixes line 32 in the Form 8582-CR worksheet copies.
+  Gate: 2,197 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,102 authorities, 654 snapshots.
 - **2026-12-30 (CLI interview, 7.7 part 4):** `irontax resolve --ask` asks for missing facts.
   Gate: 2,194 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,102 authorities, 654 snapshots.
 - **2026-12-30 (GUI questions and case lists, 7.7 part 3):** the GUI asks for missing facts and takes K-1s.

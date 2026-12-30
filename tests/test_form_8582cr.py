@@ -202,3 +202,37 @@ def test_line_15_with_the_schedule_d_tax_worksheet(kb):
     v = values(resolve(c, kb))
     assert v["taxable_income"] == 41250
     assert (v["f8582cr_line37"], v["f8582cr_unallowed_other_line1"]) == (2400, 600)
+
+
+# 20% bracket (2025 single: 0% to 48,350, 15% to 533,400; 24% bracket to 197,300; the 35% bracket starts at 250,525,
+# where the Tax Rate Schedule tax is 57,231). Wages 500,000, qualified dividends 50,000 and a 1,000 collectibles gain:
+# Schedule D Tax Worksheet lines 9 1,000, 10 51,000, 13 50,000. Each copy of the worksheet for another line 1 must
+# use its own line 32 (line 22 + line 30) for lines 33 and 42.
+HIGH = {"filing_status": "single", "wages": 500000, "ordinary_dividends": 50000, "qualified_dividends": 50000,
+        "schedule_d_long_term_transactions": 1000, "collectibles_gain_8949": 1000}
+
+
+def test_line_6_with_the_schedule_d_tax_worksheet_in_the_20_percent_bracket(kb):
+    # 20,000 of net passive income: taxable income 555,250. Worksheet on 555,250: line 21 504,250, line 30 = min(50,000,
+    # 533,400 - 504,250) = 29,150 (4,372.50), line 32 29,150, line 33 20,850 (4,170), line 42 1,000 (280), line 44 =
+    # 57,231 + 35% x 253,725 = 146,034.75; line 47 154,857.25 (line 46 163,884.75).
+    # Line D, worksheet on 535,250: line 21 484,250, line 30 = min(50,000, 49,150) = 49,150 (7,372.50), line 32 49,150,
+    # line 33 850 (170), line 42 1,000 (280), line 44 = 57,231 + 35% x 233,725 = 139,034.75; line 47 146,857.25.
+    # Line 6 = 8,000 of a 10,000 credit.
+    r = evaluate(kb.registry, 2025, {**HIGH, "f8582_line1a": 20000, "f8582cr_line4a_other": 10000},
+                 ["f8582cr_line37", "taxable_income", "tax_method", "regular_tax", "f8582cr_unallowed_other"])
+    v = r.values
+    assert (v["taxable_income"], v["tax_method"], v["regular_tax"]) == (555250, "Schedule D Tax Worksheet", 154857.25)
+    assert (v["f8582cr_line37"], v["f8582cr_unallowed_other"]) == (8000, 2000)
+
+
+def test_line_35_with_the_schedule_d_tax_worksheet_in_the_20_percent_bracket(kb):
+    # The housing K-1 (its 3,000 loss suspended) with a 40,000 credit: taxable income 535,250, worksheet line 47
+    # 146,857.25 (above). Part IV has no modified AGI test: line 35 E 25,000, F 510,250. Worksheet on 510,250: line 21
+    # 459,250, line 30 = min(50,000, 51,000) = 50,000 (7,500), line 32 50,000, line 33 0, line 42 1,000 (280), line 44 =
+    # 57,231 + 35% x 208,725 = 130,284.75; line 47 138,064.75. H = J = 8,792.50 = line 37; 31,207.50 carries to line 3b.
+    c = {"tax_year": 2025, "facts": dict(HIGH),
+         "partnership_k1s": [k1(partnership="H", **{**HOUSING, "box15c": 40000})]}
+    v = values(resolve(c, kb))
+    assert (v["taxable_income"], v["regular_tax"]) == (535250, 146857.25)
+    assert (v["f8582cr_line37"], v["f8582cr_unallowed_specified_line3"]) == (8792.5, 31207.5)

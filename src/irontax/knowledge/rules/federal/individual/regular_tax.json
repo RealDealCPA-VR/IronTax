@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.regular_tax",
-    "version": "1.15.0",
+    "version": "1.16.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Regular income tax on taxable income (Form 1040 line 16)",
@@ -2025,13 +2025,185 @@
         ]
       },
       {
+        "name": "sjsd_l14",
+        "expr": "max(0, sj_line3_for_line4 - sd_l13)",
+        "line": "Schedule J line 4: Schedule D Tax Worksheet line 14 on Schedule J line 3",
+        "authority": [
+          "i1040sd-2024-sdtw",
+          "i1040sd-2025-sdtw",
+          "i1040sd-2026-sdtw",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "sjsd_l16",
+        "expr": "min(sj_line3_for_line4, qd_zero_rate_max[table_status])",
+        "line": "Schedule J line 4: Schedule D Tax Worksheet line 16 on Schedule J line 3",
+        "authority": [
+          "i1040sd-2024-sdtw",
+          "i1040sd-2025-sdtw",
+          "i1040sd-2026-sdtw",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "sjsd_l17",
+        "expr": "min(sjsd_l14, sjsd_l16)",
+        "line": "Schedule J line 4: Schedule D Tax Worksheet line 17 on Schedule J line 3",
+        "authority": [
+          "i1040sd-2024-sdtw",
+          "i1040sd-2025-sdtw",
+          "i1040sd-2026-sdtw",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "sjsd_l21",
+        "expr": "max(max(0, sj_line3_for_line4 - sd_l10), min(sjsd_l14, min(sj_line3_for_line4, sdtw_below_25_rate_max[table_status])))",
+        "line": "Schedule J line 4: Schedule D Tax Worksheet line 21 on Schedule J line 3",
+        "authority": [
+          "i1040sd-2024-sdtw",
+          "i1040sd-2025-sdtw",
+          "i1040sd-2026-sdtw",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "sjsd_l22",
+        "expr": "sjsd_l16 - sjsd_l17",
+        "line": "Schedule J line 4: Schedule D Tax Worksheet line 22 on Schedule J line 3",
+        "authority": [
+          "i1040sd-2024-sdtw",
+          "i1040sd-2025-sdtw",
+          "i1040sd-2026-sdtw",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "sjsd_l23",
+        "expr": "min(sj_line3_for_line4, sd_l13)",
+        "line": "Schedule J line 4: Schedule D Tax Worksheet line 23 on Schedule J line 3",
+        "authority": [
+          "i1040sd-2024-sdtw",
+          "i1040sd-2025-sdtw",
+          "i1040sd-2026-sdtw",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "sjsd_l30",
+        "expr": "0 if sj_line3_for_line4 == sjsd_l16 else min(max(0, sjsd_l23 - sjsd_l22), max(0, min(sj_line3_for_line4, qd_fifteen_rate_max[table_status]) - (sjsd_l21 + sjsd_l22)))",
+        "line": "Schedule J line 4: Schedule D Tax Worksheet line 30 on Schedule J line 3",
+        "authority": [
+          "i1040sd-2024-sdtw",
+          "i1040sd-2025-sdtw",
+          "i1040sd-2026-sdtw",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "sjsd_l32",
+        "expr": "sjsd_l22 + sjsd_l30",
+        "line": "Schedule J line 4: Schedule D Tax Worksheet line 32 on Schedule J line 3",
+        "authority": [
+          "i1040sd-2024-sdtw",
+          "i1040sd-2025-sdtw",
+          "i1040sd-2026-sdtw",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "sjsd_l33",
+        "expr": "0 if sj_line3_for_line4 == sjsd_l16 or sj_line3_for_line4 == sjsd_l32 else sjsd_l23 - sjsd_l32",
+        "line": "Schedule J line 4: Schedule D Tax Worksheet line 33 on Schedule J line 3",
+        "authority": [
+          "i1040sd-2024-sdtw",
+          "i1040sd-2025-sdtw",
+          "i1040sd-2026-sdtw",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "sjsd_l39",
+        "expr": "0 if sj_line3_for_line4 == sjsd_l16 or sj_line3_for_line4 == sjsd_l32 or schedule_d_line19 <= 0 else max(0, min(sd_l9, schedule_d_line19) - max(0, sd_l10 + sjsd_l21 - sj_line3_for_line4))",
+        "line": "Schedule J line 4: Schedule D Tax Worksheet line 39 on Schedule J line 3",
+        "authority": [
+          "i1040sd-2024-sdtw",
+          "i1040sd-2025-sdtw",
+          "i1040sd-2026-sdtw",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "sjsd_l42",
+        "expr": "0 if sj_line3_for_line4 == sjsd_l16 or sj_line3_for_line4 == sjsd_l32 or schedule_d_line18 <= 0 else sj_line3_for_line4 - (sjsd_l21 + sjsd_l22 + sjsd_l30 + sjsd_l33 + sjsd_l39)",
+        "line": "Schedule J line 4: Schedule D Tax Worksheet line 42 on Schedule J line 3",
+        "authority": [
+          "i1040sd-2024-sdtw",
+          "i1040sd-2025-sdtw",
+          "i1040sd-2026-sdtw",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "sjsd_l44",
+        "expr": "(tax_table(sjsd_l21, rate_schedule[table_status]) if sjsd_l21 < 100000 else round_cents(bracket_tax(sjsd_l21, rate_schedule[table_status])))",
+        "line": "Schedule J line 4: Schedule D Tax Worksheet line 44 on Schedule J line 3",
+        "authority": [
+          "i1040sd-2024-sdtw",
+          "i1040sd-2025-sdtw",
+          "i1040sd-2026-sdtw",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "sjsd_l47",
+        "expr": "min(round_cents(sjsd_l30 * 0.15) + round_cents(sjsd_l33 * 0.20) + round_cents(sjsd_l39 * 0.25) + round_cents(sjsd_l42 * 0.28) + sjsd_l44, sj_line4_tax_table)",
+        "line": "Schedule J line 4: Schedule D Tax Worksheet line 47 on Schedule J line 3",
+        "authority": [
+          "i1040sd-2024-sdtw",
+          "i1040sd-2025-sdtw",
+          "i1040sd-2026-sdtw",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
         "name": "schedule_j_line4",
-        "expr": "(sjqd_line25 if sj_line3_for_line4 > 0 else 0) if schedule_j_elected and tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else sj_line4_tax_table",
+        "expr": "(sjqd_line25 if sj_line3_for_line4 > 0 else 0) if schedule_j_elected and tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else ((sjsd_l47 if sj_line3_for_line4 > 0 else 0) if schedule_j_elected and tax_method == 'Schedule D Tax Worksheet' else sj_line4_tax_table)",
         "line": "Schedule J line 4: the tax on line 3",
         "authority": [
           "f1040sj-2024",
           "f1040sj-2025",
-          "f1040sj-2026"
+          "f1040sj-2026",
+          "i1040sd-2024-sdtw",
+          "i1040sd-2025-sdtw",
+          "i1040sd-2026-sdtw"
         ]
       },
       {
@@ -2340,8 +2512,13 @@
         ]
       },
       {
+        "name": "crsd_l32",
+        "expr": "crsd_l22 + crsd_l30",
+        "line": "Schedule D Tax Worksheet, line 32"
+      },
+      {
         "name": "crsd_l33",
-        "expr": "0 if f8582cr_ti_without_npi == crsd_l16 or f8582cr_ti_without_npi == sd_l32 else crsd_l23 - sd_l32",
+        "expr": "0 if f8582cr_ti_without_npi == crsd_l16 or f8582cr_ti_without_npi == crsd_l32 else crsd_l23 - crsd_l32",
         "line": "Form 8582-CR line 6, line D: Schedule D Tax Worksheet line 33 on f8582cr_ti_without_npi",
         "authority": [
           "f8582cr-2024",
@@ -2354,7 +2531,7 @@
       },
       {
         "name": "crsd_l39",
-        "expr": "0 if f8582cr_ti_without_npi == crsd_l16 or f8582cr_ti_without_npi == sd_l32 or schedule_d_line19 <= 0 else max(0, min(sd_l9, schedule_d_line19) - max(0, sd_l10 + crsd_l21 - f8582cr_ti_without_npi))",
+        "expr": "0 if f8582cr_ti_without_npi == crsd_l16 or f8582cr_ti_without_npi == crsd_l32 or schedule_d_line19 <= 0 else max(0, min(sd_l9, schedule_d_line19) - max(0, sd_l10 + crsd_l21 - f8582cr_ti_without_npi))",
         "line": "Form 8582-CR line 6, line D: Schedule D Tax Worksheet line 39 on f8582cr_ti_without_npi",
         "authority": [
           "f8582cr-2024",
@@ -2367,7 +2544,7 @@
       },
       {
         "name": "crsd_l42",
-        "expr": "0 if f8582cr_ti_without_npi == crsd_l16 or f8582cr_ti_without_npi == sd_l32 or schedule_d_line18 <= 0 else f8582cr_ti_without_npi - (crsd_l21 + crsd_l22 + crsd_l30 + crsd_l33 + crsd_l39)",
+        "expr": "0 if f8582cr_ti_without_npi == crsd_l16 or f8582cr_ti_without_npi == crsd_l32 or schedule_d_line18 <= 0 else f8582cr_ti_without_npi - (crsd_l21 + crsd_l22 + crsd_l30 + crsd_l33 + crsd_l39)",
         "line": "Form 8582-CR line 6, line D: Schedule D Tax Worksheet line 42 on f8582cr_ti_without_npi",
         "authority": [
           "f8582cr-2024",
@@ -2749,8 +2926,13 @@
         ]
       },
       {
+        "name": "cr15sd_l32",
+        "expr": "cr15sd_l22 + cr15sd_l30",
+        "line": "Schedule D Tax Worksheet, line 32"
+      },
+      {
         "name": "cr15sd_l33",
-        "expr": "0 if f8582cr_ti_less_line14 == cr15sd_l16 or f8582cr_ti_less_line14 == sd_l32 else cr15sd_l23 - sd_l32",
+        "expr": "0 if f8582cr_ti_less_line14 == cr15sd_l16 or f8582cr_ti_less_line14 == cr15sd_l32 else cr15sd_l23 - cr15sd_l32",
         "line": "Form 8582-CR line 15, line E: Schedule D Tax Worksheet line 33 on f8582cr_ti_less_line14",
         "authority": [
           "f8582cr-2024",
@@ -2763,7 +2945,7 @@
       },
       {
         "name": "cr15sd_l39",
-        "expr": "0 if f8582cr_ti_less_line14 == cr15sd_l16 or f8582cr_ti_less_line14 == sd_l32 or schedule_d_line19 <= 0 else max(0, min(sd_l9, schedule_d_line19) - max(0, sd_l10 + cr15sd_l21 - f8582cr_ti_less_line14))",
+        "expr": "0 if f8582cr_ti_less_line14 == cr15sd_l16 or f8582cr_ti_less_line14 == cr15sd_l32 or schedule_d_line19 <= 0 else max(0, min(sd_l9, schedule_d_line19) - max(0, sd_l10 + cr15sd_l21 - f8582cr_ti_less_line14))",
         "line": "Form 8582-CR line 15, line E: Schedule D Tax Worksheet line 39 on f8582cr_ti_less_line14",
         "authority": [
           "f8582cr-2024",
@@ -2776,7 +2958,7 @@
       },
       {
         "name": "cr15sd_l42",
-        "expr": "0 if f8582cr_ti_less_line14 == cr15sd_l16 or f8582cr_ti_less_line14 == sd_l32 or schedule_d_line18 <= 0 else f8582cr_ti_less_line14 - (cr15sd_l21 + cr15sd_l22 + cr15sd_l30 + cr15sd_l33 + cr15sd_l39)",
+        "expr": "0 if f8582cr_ti_less_line14 == cr15sd_l16 or f8582cr_ti_less_line14 == cr15sd_l32 or schedule_d_line18 <= 0 else f8582cr_ti_less_line14 - (cr15sd_l21 + cr15sd_l22 + cr15sd_l30 + cr15sd_l33 + cr15sd_l39)",
         "line": "Form 8582-CR line 15, line E: Schedule D Tax Worksheet line 42 on f8582cr_ti_less_line14",
         "authority": [
           "f8582cr-2024",
@@ -3145,8 +3327,13 @@
         ]
       },
       {
+        "name": "cr35sd_l32",
+        "expr": "cr35sd_l22 + cr35sd_l30",
+        "line": "Schedule D Tax Worksheet, line 32"
+      },
+      {
         "name": "cr35sd_l33",
-        "expr": "0 if f8582cr_ti_less_line35e == cr35sd_l16 or f8582cr_ti_less_line35e == sd_l32 else cr35sd_l23 - sd_l32",
+        "expr": "0 if f8582cr_ti_less_line35e == cr35sd_l16 or f8582cr_ti_less_line35e == cr35sd_l32 else cr35sd_l23 - cr35sd_l32",
         "line": "Form 8582-CR line 35, line G: Schedule D Tax Worksheet line 33 on f8582cr_ti_less_line35e",
         "authority": [
           "f8582cr-2024",
@@ -3159,7 +3346,7 @@
       },
       {
         "name": "cr35sd_l39",
-        "expr": "0 if f8582cr_ti_less_line35e == cr35sd_l16 or f8582cr_ti_less_line35e == sd_l32 or schedule_d_line19 <= 0 else max(0, min(sd_l9, schedule_d_line19) - max(0, sd_l10 + cr35sd_l21 - f8582cr_ti_less_line35e))",
+        "expr": "0 if f8582cr_ti_less_line35e == cr35sd_l16 or f8582cr_ti_less_line35e == cr35sd_l32 or schedule_d_line19 <= 0 else max(0, min(sd_l9, schedule_d_line19) - max(0, sd_l10 + cr35sd_l21 - f8582cr_ti_less_line35e))",
         "line": "Form 8582-CR line 35, line G: Schedule D Tax Worksheet line 39 on f8582cr_ti_less_line35e",
         "authority": [
           "f8582cr-2024",
@@ -3172,7 +3359,7 @@
       },
       {
         "name": "cr35sd_l42",
-        "expr": "0 if f8582cr_ti_less_line35e == cr35sd_l16 or f8582cr_ti_less_line35e == sd_l32 or schedule_d_line18 <= 0 else f8582cr_ti_less_line35e - (cr35sd_l21 + cr35sd_l22 + cr35sd_l30 + cr35sd_l33 + cr35sd_l39)",
+        "expr": "0 if f8582cr_ti_less_line35e == cr35sd_l16 or f8582cr_ti_less_line35e == cr35sd_l32 or schedule_d_line18 <= 0 else f8582cr_ti_less_line35e - (cr35sd_l21 + cr35sd_l22 + cr35sd_l30 + cr35sd_l33 + cr35sd_l39)",
         "line": "Form 8582-CR line 35, line G: Schedule D Tax Worksheet line 42 on f8582cr_ti_less_line35e",
         "authority": [
           "f8582cr-2024",

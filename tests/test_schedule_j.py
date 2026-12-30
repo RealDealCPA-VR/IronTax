@@ -87,3 +87,23 @@ def test_schedule_j_line4_with_the_qualified_dividends_worksheet(kb):
     assert (v["sjqd_line9"], v["sjqd_line17"], v["sjqd_line22"]) == (Decimal("4100"), Decimal("5900"), Decimal("5075"))
     assert v["sj_line4"] == Decimal("5960") and v["sj_line23"] == Decimal("9521.5")
     assert v["tax_line16_without_schedule_j"] == Decimal("12755")
+
+
+def test_schedule_j_line4_with_the_schedule_d_tax_worksheet(kb):
+    # As the qualified dividends test with a 2,000 collectibles (28%) gain too: taxable income 86,250, line 3 56,250.
+    # Line 4 is the 2025 Schedule D Tax Worksheet with line 3 on its line 1 ("The Schedule D Tax Worksheet in the 2025
+    # Instructions for Schedule D"): line 9 2,000, line 10 12,000, line 13 10,000, line 14 46,250, line 16 48,350,
+    # line 17 46,250, line 21 = max(44,250, 46,250) = 46,250, line 22 2,100, line 23 10,000, line 30 = min(7,900,
+    # 56,250 - 48,350) = 7,900 (1,185.00), line 32 10,000, lines 33 and 42 0, line 44 (Tax Table on 46,250) 5,315;
+    # line 47 = min(6,500, Tax Table on 56,250 = 7,295) = 6,500. Line 17 = 6,500 + 8,342.50 = 14,842.50; line 23 =
+    # 14,842.50 - 4,781 = 10,061.50.
+    # Without Schedule J, the worksheet on 86,250: line 21 76,250, line 30 10,000 (1,500), line 44 (Tax Table on 76,250,
+    # midpoint 76,275: 5,578.50 + 22% x 27,800) 11,695; line 47 13,195.
+    wp, v = run(kb, wages=90000, ordinary_dividends=10000, qualified_dividends=10000,
+                schedule_d_long_term_transactions=2000, collectibles_gain_8949=2000, **BASE,
+                sj_elected_farm_income=30000, sj_base1_taxable_income=20000, sj_base2_taxable_income=15000,
+                sj_base3_taxable_income=10000, sj_base1_tax=2195, sj_base2_tax=1583, sj_base3_tax=1003)
+    assert v["taxable_income"] == Decimal("86250") and v["tax_method"] == "Schedule D Tax Worksheet"
+    assert (v["sjsd_l21"], v["sjsd_l22"], v["sjsd_l30"]) == (Decimal("46250"), Decimal("2100"), Decimal("7900"))
+    assert v["sj_line4"] == Decimal("6500") and v["sj_line23"] == Decimal("10061.5")
+    assert v["tax_line16_without_schedule_j"] == Decimal("13195")
