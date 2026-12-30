@@ -1,0 +1,158 @@
+"""Facts from fillable IRS forms (TODO 7.6). Each test fills the blank form the IRS publishes (tests/fixtures/irs-forms,
+see its README) with pypdf, as a payroll system or payer would, and reads it back: the amounts are the ones filled in,
+so nothing here depends on IronTax's tax figures."""
+import io
+from decimal import Decimal
+
+import pytest
+
+pypdf = pytest.importorskip("pypdf")
+
+from irontax import documents  # noqa: E402
+from irontax.knowledge import load_knowledge  # noqa: E402
+from irontax.pipeline import resolve  # noqa: E402
+
+FORMS = "tests/fixtures/irs-forms/"
+
+
+def fill(tmp_path, form, values, copy="CopyB", part="Top", name=None):
+    """Fill the fields of one copy whose caption starts with a key of ``values``."""
+    reader = pypdf.PdfReader(FORMS + form)
+    caps = documents.captions(reader)
+    writer = pypdf.PdfWriter(clone_from=reader)
+    done = set()
+    for page in writer.pages:
+        vals = {}
+        for annot in page.get("/Annots") or []:
+            o, names = annot.get_object(), []
+            x = o
+            while x is not None:
+                if x.get("/T") is not None:
+                    names.append(str(x["/T"]))
+                x = x.get("/Parent").get_object() if x.get("/Parent") is not None else None
+            full = ".".join(reversed(names))
+            if f"{copy}[0]" not in full or (part and f"{copy}_{part}" not in full):
+                continue
+            short = full.rsplit(".", 1)[-1].split("[")[0]
+            for key, value in values.items():
+                if caps.get(short, "").startswith(key):
+                    vals[full.rsplit(".", 1)[-1]] = value
+                    done.add(key)
+        if vals:
+            writer.update_page_form_field_values(page, vals, auto_regenerate=False)
+    assert done == set(values), set(values) - done
+    out = tmp_path / (name or form)
+    buf = io.BytesIO()
+    writer.write(buf)
+    out.write_bytes(buf.getvalue())
+    return out
+
+
+def test_w2_boxes_become_facts(tmp_path):
+    w2 = fill(tmp_path, "fw2.pdf", {"1.": "52,000.00", "2.": "4,100.00", "3.": "55,000.00", "4.": "3,410.00",
+                                    "5.": "55,000.00", "6.": "797.50", "12a. Amount": "3,000.00", "12b. Amount": "800",
+                                    "13. Retirement plan": "/1", "12a. Code": "D", "12b. Code": "T"})
+    r = documents.read_fields(w2)
+    assert r["form"] == "W-2" and r["boxes"]["1"] == Decimal("52000.00")
+    out = documents.facts_from([{"path": w2}])
+    f = {k: v.value for k, v in out["facts"].items()}
+    assert f == {"wages": Decimal("52000.00"), "federal_withholding": Decimal("4100.00"),
+                 "ss_wages": Decimal("55000.00"), "ss_tax_withheld": Decimal("3410.00"),
+                 "medicare_wages": Decimal("55000.00"), "medicare_tax_withheld": Decimal("797.50"),
+                 "adoption_employer_benefits": Decimal("800"), "ira_covered_you": True}
+    assert out["facts"]["wages"].source == "document" and "W-2 box 1, fw2.pdf" in out["facts"]["wages"].ref
+    # Box 12 code D (elective deferrals) is not a fact IronTax takes: listed, not dropped.
+    assert [(n["box"], n["amount"]) for n in out["not_placed"]] == [("12 code D", "3000.00")]
+
+
+def test_two_documents_add_up_and_a_spouse_keeps_their_own(tmp_path):
+    a = fill(tmp_path, "fw2.pdf", {"1.": "40000", "2.": "3000", "3.": "40000"}, name="a.pdf")
+    b = fill(tmp_path, "fw2.pdf", {"1.": "25000", "2.": "1500", "3.": "25000"}, name="b.pdf")
+    i = fill(tmp_path, "f1099int.pdf", {"1. Interest income": "1,234.56", "3.": "100", "8.": "50",
+                                        "4.": "10"}, part=None)
+    out = documents.facts_from([{"path": a}, {"path": b, "owner": "spouse"}, {"path": i}])
+    f = {k: v.value for k, v in out["facts"].items()}
+    assert f["wages"] == 65000 and f["federal_withholding"] == 4510
+    assert (f["ss_wages"], f["spouse_ss_wages"]) == (40000, 25000)
+    assert (f["taxable_interest"], f["tax_exempt_interest"]) == (Decimal("1334.56"), 50)
+    assert out["facts"]["wages"].ref == "W-2 box 1, a.pdf; W-2 box 1, b.pdf"
+
+
+def test_1099_div_and_r(tmp_path):
+    d = fill(tmp_path, "f1099div.pdf", {"1a.": "900", "1b.": "600", "2a.": "250", "5.": "40", "12.": "75",
+                                        "7.": "12"}, part=None)
+    r = fill(tmp_path, "f1099r.pdf", {"1.": "10000", "2a.": "10000", "4.": "1000"}, part=None)
+    out = documents.facts_from([{"path": d}, {"path": r, "ira": True}])
+    f = {k: v.value for k, v in out["facts"].items()}
+    assert (f["ordinary_dividends"], f["qualified_dividends"], f["capital_gain_distributions"]) == (900, 600, 250)
+    assert (f["qualified_reit_ptp_income"], f["tax_exempt_interest"], f["ira_distributions"]) == (40, 75, 10000)
+    assert f["federal_withholding"] == 1000
+    left = {(n["form"], n["box"]) for n in out["not_placed"]}
+    assert left == {("1099-DIV", "7"), ("1099-R", "2a")}      # foreign tax paid; the taxable amount needs rollovers
+    with pytest.raises(documents.DocumentError, match="from an IRA"):
+        documents.facts_from([{"path": r}])
+
+
+def test_refusals(tmp_path):
+    with pytest.raises(documents.DocumentError, match="no amounts filled in"):
+        documents.read_fields(FORMS + "fw2.pdf")
+    top = fill(tmp_path, "fw2.pdf", {"1.": "100"}, name="top.pdf")
+    both = fill(tmp_path, "fw2.pdf", {"1.": "200"}, part="Bottom", name="both.pdf")
+    assert documents.read_fields(both)["boxes"]["1"] == 200
+    two = pypdf.PdfWriter(clone_from=pypdf.PdfReader(str(top)))
+    for page in two.pages:   # a second W-2 on the same sheet with a different amount
+        two.update_page_form_field_values(page, {"f2_54[0]": "999"}, auto_regenerate=False)
+    path = tmp_path / "two.pdf"
+    two.write(str(path))
+    with pytest.raises(documents.DocumentError, match="different amounts"):
+        documents.read_fields(path)
+    with pytest.raises(documents.DocumentError, match="only PDFs"):
+        documents.document_text(tmp_path / "w2.png")
+
+
+def test_document_facts_resolve(tmp_path):
+    # The facts go into a case as they are: wages 52,000 and 4,100 withheld (single, 2025).
+    w2 = fill(tmp_path, "fw2.pdf", {"1.": "52000", "2.": "4100"})
+    facts = {k: v.to_dict() for k, v in documents.facts_from([{"path": w2}])["facts"].items()}
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", **facts}}, load_knowledge())
+    used = wp.calculation["facts_used"]
+    assert used["wages"]["value"] == 52000 and used["wages"]["source"] == "document"
+    # Taxable income 52,000 - 15,750 = 36,250; 2025 Tax Table 36,250-36,300 (at 36,275: 1,192.50 + 12% x 24,350 =
+    # 4,114.50): 4,115.
+    assert wp.calculation["values"]["total_tax"] == 4115
+
+
+def test_cli_extract_into_a_case(tmp_path, capsys):
+    from irontax.cli import main
+    w2 = fill(tmp_path, "fw2.pdf", {"1.": "52000", "2.": "4100", "12a. Code": "D", "12a. Amount": "3000"})
+    r = fill(tmp_path, "f1099r.pdf", {"1.": "10000", "4.": "1000"}, part=None)
+    case = tmp_path / "case.json"
+    case.write_text('{"tax_year": 2025, "facts": {"filing_status": "single"}}', encoding="utf-8")
+    assert main(["extract", str(w2), "--ira", str(r), "--case", str(case)]) == 0
+    out = capsys.readouterr().out
+    assert "wages: 52000  (W-2 box 1, fw2.pdf)" in out and "ira_distributions: 10000" in out
+    assert "not placed: W-2 box 12 code D 3000" in out
+    import json
+    facts = json.loads(case.read_text(encoding="utf-8"))["facts"]
+    assert facts["federal_withholding"] == {"value": 5100, "source": "document",
+                                            "ref": "W-2 box 2, fw2.pdf; 1099-R box 4, f1099r.pdf"}
+    # Again: the case states them now, so the documents would replace them.
+    assert main(["extract", str(w2), "--case", str(case)]) == 2
+
+
+def test_a_pdf_without_fields_is_read_by_a_model_only_with_its_quote(tmp_path, monkeypatch):
+    from irontax.llm import Assistant
+
+    class Model:
+        name, remote = "scripted", False
+
+        def complete_json(self, system, prompt, schema):
+            return {"facts": [{"name": "wages", "value": "61,250.00", "quote": "Wages, tips, other comp. 61,250.00"},
+                              {"name": "federal_withholding", "value": "9999", "quote": "Federal tax 9,999"}]}
+
+    text = "Form W-2 2025\n1 Wages, tips, other comp. 61,250.00\n2 Federal income tax withheld 5,600.00\n"
+    monkeypatch.setattr(documents, "document_text", lambda path: text)
+    found = documents.facts_by_model(tmp_path / "scan.pdf", Assistant(Model(), home=tmp_path), load_knowledge())
+    assert found["wages"].value == Decimal("61250.00") and found["wages"].source == "assumption"
+    assert "confirm" in found["wages"].ref
+    assert "federal_withholding" not in found      # its quote is not in the document's text

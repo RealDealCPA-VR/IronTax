@@ -114,6 +114,56 @@ def cmd_payroll(args) -> int:
     return 0 if all(wp.releasable for wp in payroll.work_products(result)) and payroll.reconciled(result) else 3
 
 
+def cmd_extract(args) -> int:
+    """Facts from Forms W-2, 1099-INT, 1099-DIV and 1099-R (fillable IRS PDFs; others through --model)."""
+    from . import documents
+    from .knowledge import load_knowledge
+    docs = [{"path": p} for p in args.documents] + [{"path": p, "owner": "spouse"} for p in args.spouse or []]
+    ira = {Path(p).resolve() for p in args.ira or []}
+    not_ira = {Path(p).resolve() for p in args.not_ira or []}
+    docs += [{"path": p} for p in (args.ira or []) + (args.not_ira or [])
+             if Path(p).resolve() not in {Path(d["path"]).resolve() for d in docs}]
+    for d in docs:
+        if Path(d["path"]).resolve() in ira | not_ira:
+            d["ira"] = Path(d["path"]).resolve() in ira
+    fielded, by_model, refused = [], {}, []
+    for d in docs:
+        try:
+            documents.read_fields(d["path"])
+            fielded.append(d)
+        except documents.DocumentError as e:
+            if args.model and "not a fillable IRS form" in str(e):
+                by_model.update(documents.facts_by_model(d["path"], _assistant(args), load_knowledge()))
+            else:
+                refused.append(str(e))
+    if refused:
+        print("\n".join(f"error: {r}" for r in refused), file=sys.stderr)
+        return 2
+    out = documents.facts_from(fielded) if fielded else {"facts": {}, "documents": [], "not_placed": []}
+    clash = sorted(set(out["facts"]) & set(by_model))
+    if clash:
+        print(f"error: {', '.join(clash)} come from both a fillable form and a model reading: give one", file=sys.stderr)
+        return 2
+    facts = {**out["facts"], **by_model}
+    data = {"facts": {k: v.to_dict() for k, v in facts.items()}, "documents": out["documents"],
+            "not_placed": out["not_placed"]}
+    if args.case:
+        case = _load_json_arg(args.case)
+        stated = sorted(set(case.get("facts") or {}) & set(facts))
+        if stated:
+            print(f"error: the case already states {', '.join(stated)}: the documents would replace it",
+                  file=sys.stderr)
+            return 2
+        case.setdefault("facts", {}).update(data["facts"])
+        Path(args.save_case or args.case).write_text(json.dumps(to_jsonable(case), indent=2) + "\n", encoding="utf-8")
+        print(f"wrote {args.save_case or args.case} ({len(facts)} facts from {len(docs)} documents)", file=sys.stderr)
+    lines = [f"{k}: {v.value}  ({v.ref})" for k, v in sorted(facts.items())]
+    lines += [f"not placed: {n['form']} box {n['box']} {n['amount']} ({n['document']}): {n['why']}"
+              for n in out["not_placed"]]
+    _out(data, args.json, "\n".join(lines) or "no facts")
+    return 0
+
+
 def _answer(spec: dict, raw: str) -> Any:
     """A typed fact value from what the user typed (the fact schema's type)."""
     kind = spec.get("type")
@@ -555,6 +605,16 @@ def build_parser() -> argparse.ArgumentParser:
                                  '"household": true for Schedule H')
     sp.add_argument("--year", type=int)
     sp.add_argument("--out")
+
+    sp = add("extract", cmd_extract, "facts from Forms W-2, 1099-INT, 1099-DIV and 1099-R (fillable IRS PDFs)")
+    sp.add_argument("documents", nargs="*", help="the taxpayer's PDFs")
+    sp.add_argument("--spouse", nargs="+", help="the spouse's PDFs")
+    sp.add_argument("--ira", nargs="+", help="Forms 1099-R from an IRA (box 7 IRA/SEP/SIMPLE checked)")
+    sp.add_argument("--not-ira", nargs="+", dest="not_ira", help="Forms 1099-R from a pension or annuity plan")
+    sp.add_argument("--case", help="add the facts to this case JSON file (refused if it states one already)")
+    sp.add_argument("--save-case", dest="save_case", help="write the case here instead of over --case")
+    sp.add_argument("--model", help="read a PDF without form fields with this LLM (as resolve --model); its facts "
+                                    "are proposals to confirm")
 
     sp = add("ask", cmd_ask, "ask a question (facts via --facts, or extracted by --model)")
     sp.add_argument("question")

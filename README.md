@@ -36,7 +36,7 @@ can't do something, it says so. It does not guess.
 | Benchmark cases (expected values from outside the engine) | **525 / 525**, false certification **0.0** |
 | Authority excerpts verified against stored sources | **1,142 / 1,142**, 0 unverified |
 | Official source snapshots, hash-checked | **659** |
-| Tests | **2,224** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **2,231** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -304,6 +304,7 @@ pip install -e .            # runtime: standard library only
 pip install -e ".[dev]"     # + pytest
 pip install -e ".[llm]"     # + the official anthropic SDK, only for the optional Claude provider
 pip install -e ".[crypto]"  # + cryptography, only to encrypt client workspaces at rest (IRONTAX_KEY)
+pip install -e ".[pdf]"     # + pypdf, only to read W-2 and 1099 PDFs (irontax extract)
 ```
 
 Python 3.11 or later. The tests also run without installing: `python -m pytest -q`.
@@ -314,6 +315,7 @@ Python 3.11 or later. The tests also run without installing: `python -m pytest -
 irontax resolve examples/single-w2.json           # ten-stage work product (Markdown; --json for JSON)
 irontax resolve examples/stock-sales.json         # Form 8949 from sales, Schedule D, the carryover to next year
 irontax resolve case.json --ask --save-case case.json   # asks for each missing fact, then resolves again
+irontax extract w2.pdf 1099-int.pdf --spouse w2-spouse.pdf --ira 1099-r.pdf --case case.json  # facts from forms
 irontax calc --year 2024 --facts '{"filing_status":"single","wages":50000}' --target total_tax --trace
 irontax plan examples/mfj-two-children.json       # ranked, proposed alternatives
 irontax rules list | show <id> | validate
@@ -342,6 +344,11 @@ irontax mcp                                       # MCP server over stdio
 Exit codes: `0` ok · `1` error · `2` validation problem or failed benchmark · `3` work product not releasable.
 
 Facts can be plain values or `{"value": ..., "source": "document|client_statement|assumption|computed|user", "ref": "..."}`.
+`irontax extract` reads Forms W-2, 1099-INT, 1099-DIV and 1099-R filled in on the IRS's own fillable PDFs. It takes each
+box from the caption the form itself carries, adds documents together, and gives every fact the source `document` with
+its form, box and file. It lists boxes it does not place (a W-2 box 12 code D, a 1099-R box 2a) rather than dropping
+them. A scan or flattened PDF has no fields: with `--model` its text is read by the language model, and a value is kept
+only when its quote is in the text, as a proposal to confirm. Images are not read.
 The `irontax_fact_schema` MCP tool (or `GET /api/facts`) lists every fact the rules understand. An omitted fact with a default is recorded as an **assumption**. Omitted facts without one are reported as
 missing, never guessed.
 

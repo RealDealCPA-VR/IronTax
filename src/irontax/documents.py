@@ -1,0 +1,246 @@
+"""Facts from tax documents: Forms W-2, 1099-INT, 1099-DIV and 1099-R (TODO 7.6).
+
+A fillable IRS PDF (the form the IRS publishes, filled in by a payroll system, a payer or by hand) is read without any
+guessing: each field's box comes from the form's own caption (the ``<speak>`` text of its XFA template, such as "1.
+Wages, tips, other compensation."), and its amount from the field's value. Every fact names its document and box
+(source "document"). Boxes with an amount that IronTax does not place are listed, never dropped. The PDF reading needs
+the optional ``pypdf`` package; the rest of IronTax does not.
+
+A document without fillable fields (a scan, a printed or flattened PDF) has no captions to read. With a model
+(``model=``) its text is given to ``Assistant.extract_facts``, which keeps a value only when its quote is in the text;
+those facts are proposals (source "assumption") to confirm against the document. Images are not read (there is no OCR here).
+"""
+from __future__ import annotations
+
+import re
+import shutil
+import subprocess
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+from typing import Any
+
+from .engine import Fact
+
+TODO = "TODO 7.6"
+
+# Each form: a caption that identifies it, and box -> fact. A box placed in a fact is added across documents.
+FORMS = {
+    "W-2": {"marker": "Wages, tips, other compensation", "boxes": {
+        "1": "wages", "2": "federal_withholding", "3": "ss_wages", "4": "ss_tax_withheld", "5": "medicare_wages",
+        "6": "medicare_tax_withheld", "7": "ss_wages", "10": "dependent_care_benefits"}},
+    "1099-INT": {"marker": "Interest income", "boxes": {
+        "1": "taxable_interest", "3": "taxable_interest", "4": "federal_withholding", "8": "tax_exempt_interest"}},
+    "1099-DIV": {"marker": "Total ordinary dividends", "boxes": {
+        "1a": "ordinary_dividends", "1b": "qualified_dividends", "2a": "capital_gain_distributions",
+        "2b": "unrecaptured_1250_reported", "2d": "collectibles_gain_reported", "4": "federal_withholding",
+        "5": "qualified_reit_ptp_income", "12": "tax_exempt_interest"}},
+    "1099-R": {"marker": "Gross distribution", "boxes": {"4": "federal_withholding"}},
+}
+# A spouse's own amounts go to the spouse's fact where the engine keeps one.
+SPOUSE = {"ss_wages": "spouse_ss_wages"}
+# W-2 box 12 codes placed (Instructions for Forms W-2 and W-3, box 12 codes): Q nontaxable combat pay, T adoption
+# benefits. Others are listed as not placed.
+BOX12 = {"Q": "nontaxable_combat_pay", "T": "adoption_employer_benefits"}
+# Why a box with an amount is left for the preparer.
+WHY = {("1099-R", "2a"): "the taxable amount (Form 1040 line 4b or 5b) is box 2a less rollovers and qualified "
+                         "charitable distributions: state ira_taxable_amount or pensions_taxable_amount",
+       ("W-2", "12"): "box 12 codes other than Q and T are not placed"}
+
+
+class DocumentError(ValueError):
+    pass
+
+
+def _pypdf():
+    try:
+        import pypdf  # optional dependency
+    except ImportError as e:  # pragma: no cover - depends on the environment
+        raise DocumentError("reading a PDF needs the optional pypdf package: pip install pypdf") from e
+    return pypdf
+
+
+def _amount(raw: str, where: str) -> Decimal:
+    text = raw.replace("$", "").replace(",", "").strip()
+    negative = text.startswith("(") and text.endswith(")")
+    try:
+        value = Decimal(text.strip("()"))
+    except InvalidOperation as e:
+        raise DocumentError(f"{where}: {raw!r} is not an amount") from e
+    return -value if negative else value
+
+
+def captions(reader) -> dict[str, str]:
+    """Field name -> caption, from the XFA template the IRS form carries."""
+    form = reader.trailer["/Root"].get("/AcroForm")
+    xfa = form.get_object().get("/XFA") if form is not None else None
+    if xfa is None:
+        return {}
+    xfa = xfa.get_object()
+    parts = {str(xfa[i]): xfa[i + 1].get_object().get_data().decode("utf-8", "replace")
+             for i in range(0, len(xfa) - 1, 2)}
+    template = parts.get("template", "")
+    out = {}
+    for m in re.finditer(r'<field\b[^>]*\bname="([^"]+)"', template):
+        end = template.find("</field>", m.end())
+        speak = re.search(r"<speak[^>]*>([^<]*)<", template[m.end(): end if end > 0 else m.end() + 2000])
+        if speak and m.group(1) not in out:
+            out[m.group(1)] = " ".join(speak.group(1).split())
+    return out
+
+
+def _box(caption: str) -> tuple[str, str] | None:
+    """'12a. Amount.' -> ('12a', 'Amount.'); '15. 1. State.' -> ('15', '1. State.'). None for a caption with no box."""
+    m = re.match(r"(\d{1,2}[a-g]?)\.\s*(.*)$", caption)
+    return (m.group(1), m.group(2)) if m else None
+
+
+def read_fields(path: str | Path) -> dict[str, Any]:
+    """The boxes of one fillable IRS form: {"form", "boxes": {box: value}, "box12": [(code, amount)], "checks": [...]}.
+    Copies filled with different amounts are refused; one filled copy (or several that agree) is the document."""
+    pypdf = _pypdf()
+    reader = pypdf.PdfReader(str(path))
+    caps = captions(reader)
+    fields = reader.get_fields() or {}
+    if not caps or not fields:
+        raise DocumentError(f"{path}: not a fillable IRS form (no form fields or captions); give a model to read its "
+                            "text, or state the amounts")
+    form = next((f for f, spec in FORMS.items() if any(spec["marker"] in c for c in caps.values())), None)
+    if form is None:
+        raise DocumentError(f"{path}: not a Form W-2, 1099-INT, 1099-DIV or 1099-R ({TODO})")
+    copies: dict[str, dict] = {}
+    for full, field in fields.items():
+        short = full.rsplit(".", 1)[-1].split("[")[0]
+        caption = caps.get(short)
+        value = field.get("/V")
+        if caption is None or value in (None, "", "/Off"):
+            continue
+        copy = _copy_key(full)
+        copies.setdefault(copy, {})[short] = (caption, str(value))
+    filled = {k: v for k, v in copies.items() if any(_box(c) for c, _ in v.values())}
+    if not filled:
+        raise DocumentError(f"{path}: the {form} has no amounts filled in")
+    results = [_copy(form, v, f"{path}") for v in filled.values()]
+    first = results[0]
+    for other in results[1:]:
+        if other != first:
+            raise DocumentError(f"{path}: the copies of the {form} (or two forms on one sheet) show different "
+                                "amounts; give one form per document")
+    return {"form": form, **first}
+
+
+def _copy_key(full: str) -> str:
+    """The copy a field belongs to: "CopyB", or "CopyB_Top" / "CopyB_Bottom" where a sheet holds two forms (W-2)."""
+    segs = full.split(".")
+    i = next((n for n, x in enumerate(segs) if x.startswith("Copy")), len(segs) - 1)
+    if i + 1 < len(segs) - 1 and re.match(r"Copy\w*_(Top|Bottom)\[", segs[i + 1]):
+        i += 1
+    return ".".join(segs[:i + 1])
+
+
+def _copy(form: str, fields: dict, where: str) -> dict:
+    boxes: dict[str, Decimal] = {}
+    box12: dict[str, list] = {}
+    checks: list[str] = []
+    for short, (caption, value) in sorted(fields.items()):
+        parsed = _box(caption)
+        if parsed is None:
+            continue
+        box, rest = parsed
+        if value.startswith("/"):   # a checkbox: on
+            checks.append(f"{box}. {rest}".strip())
+            continue
+        if form == "W-2" and box.startswith("12"):
+            slot = box12.setdefault(box, [None, None])
+            if rest.endswith("Code.") or "Code." in rest:
+                slot[0] = value.strip().upper()
+            else:
+                slot[1] = _amount(value, f"{where} box {box}")
+            continue
+        if not re.search(r"\$\.?$|Amount|wages|withheld|compensation|benefits|tips|plans|income|interest|"
+                         r"dividends|distribution|gain|penalty|expenses|paid|premium|discount|Allocated",
+                         rest, re.I):
+            continue   # names, numbers, codes and states are not amounts
+        key = box if not re.match(r"\d\.", rest) else f"{box}.{rest.split('.', 1)[0]}"   # 16. 1. -> 16.1
+        try:
+            boxes[key] = boxes.get(key, Decimal(0)) + _amount(value, f"{where} box {box}")
+        except DocumentError:
+            continue
+    return {"boxes": boxes, "box12": sorted((c, a) for c, a in box12.values() if c or a), "checks": sorted(checks)}
+
+
+def facts_from(documents: list[dict]) -> dict[str, Any]:
+    """[{"path", "owner": "taxpayer"|"spouse", "ira": bool (1099-R only)}] -> {"facts": {name: Fact}, "documents",
+    "not_placed"}. Amounts for the same fact are added; the ref lists each document and box."""
+    totals: dict[str, Decimal] = {}
+    refs: dict[str, list[str]] = {}
+    flags: dict[str, bool] = {}
+    read, not_placed = [], []
+
+    def put(fact: str, amount: Decimal, ref: str):
+        totals[fact] = totals.get(fact, Decimal(0)) + amount
+        refs.setdefault(fact, []).append(ref)
+
+    for doc in documents:
+        path, owner = str(doc["path"]), doc.get("owner", "taxpayer")
+        if owner not in ("taxpayer", "spouse"):
+            raise DocumentError(f"{path}: owner is 'taxpayer' or 'spouse'")
+        r = read_fields(path)
+        form, name = r["form"], Path(path).name
+        read.append({"path": path, "form": form, "owner": owner, "boxes": {k: str(v) for k, v in r["boxes"].items()},
+                     "box12": [[c, str(a)] for c, a in r["box12"]], "checks": r["checks"]})
+        mapping = dict(FORMS[form]["boxes"])
+        if form == "1099-R":
+            if "ira" not in doc:
+                raise DocumentError(f"{path}: say whether the Form 1099-R is from an IRA (box 7 'IRA/SEP/SIMPLE' "
+                                    "checked): ira true or false")
+            mapping["1"] = "ira_distributions" if doc["ira"] else "pensions_annuities"
+        for box, amount in r["boxes"].items():
+            fact = mapping.get(box)
+            if fact is None:
+                if amount:
+                    not_placed.append({"document": name, "form": form, "box": box, "amount": str(amount),
+                                       "why": WHY.get((form, box), "not a fact IronTax takes from this form")})
+                continue
+            fact = SPOUSE.get(fact, fact) if owner == "spouse" else fact
+            put(fact, amount, f"{form} box {box}, {name}")
+        for code, amount in r["box12"]:
+            fact = BOX12.get(code or "")
+            if fact is None or amount is None:
+                not_placed.append({"document": name, "form": form, "box": f"12 code {code}",
+                                   "amount": str(amount), "why": WHY[("W-2", "12")]})
+                continue
+            put(fact, amount, f"W-2 box 12 code {code}, {name}")
+        if form == "W-2" and any(c.startswith("13. Retirement plan") for c in r["checks"]):
+            flags["ira_covered_spouse" if owner == "spouse" else "ira_covered_you"] = True
+            refs.setdefault("ira_covered_spouse" if owner == "spouse" else "ira_covered_you", []).append(
+                f"W-2 box 13 'Retirement plan', {name}")
+    facts = {k: Fact(v, "document", "; ".join(refs[k])) for k, v in totals.items()}
+    facts.update({k: Fact(v, "document", "; ".join(refs[k])) for k, v in flags.items()})
+    return {"facts": facts, "documents": read, "not_placed": not_placed}
+
+
+def document_text(path: str | Path) -> str:
+    """The text layer of a PDF (pdftotext if installed, else pypdf). Images have none: refused."""
+    path = Path(path)
+    if path.suffix.lower() != ".pdf":
+        raise DocumentError(f"{path}: only PDFs are read (an image needs OCR, which IronTax does not do)")
+    if shutil.which("pdftotext"):
+        out = subprocess.run(["pdftotext", "-layout", str(path), "-"], capture_output=True, timeout=120)
+        if out.returncode == 0 and out.stdout.strip():
+            return out.stdout.decode("utf-8", "replace")
+    reader = _pypdf().PdfReader(str(path))
+    return "\n".join(page.extract_text() or "" for page in reader.pages)
+
+
+def facts_by_model(path: str | Path, assistant, kb) -> dict[str, Fact]:
+    """A document without fields: its text read by the model, each value kept only with its quote in the text."""
+    text = document_text(path)
+    if not text.strip():
+        raise DocumentError(f"{path}: the PDF has no text layer (a scan); IronTax does not do OCR")
+    wanted = {f for spec in FORMS.values() for f in spec["boxes"].values()} | set(BOX12.values()) | {
+        "ira_distributions", "pensions_annuities", "spouse_ss_wages"}
+    inputs = {n: spec for n, spec in kb.registry.inputs.items() if n in wanted}
+    found = assistant.extract_facts(text, inputs)
+    # As for a case's text: a model's reading is a proposal to confirm, not the document itself.
+    return {k: Fact(v, "assumption", f"proposed by a language model from {Path(path).name}; confirm against it")
+            for k, v in found.items()}

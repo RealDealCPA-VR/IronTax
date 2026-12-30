@@ -148,6 +148,15 @@ Global acceptance rules (apply to every task):
 - [x] 7.4 REST API (stdlib `http.server`, local-only bind)
 - [x] 7.5 Local-first GUI (single HTML page served by the REST server): ask a question / submit facts → work product
 - [ ] 7.6 Document upload: W-2 / 1099 PDF and image extraction into facts with provenance (optional `pypdf`; LLM-assisted for unstructured documents)
+  Part 1 done 2026-12-30: `irontax extract` and irontax.documents (optional pypdf). Forms W-2, 1099-INT, 1099-DIV
+  and 1099-R filled in on the IRS's fillable PDFs are read with no guessing: each box comes from the caption in the
+  form's XFA template ("1. Wages, tips, other compensation."), the copies must agree, documents add up, and each fact
+  is source "document" with form, box and file (--case adds them to a case and refuses one it already states). Boxes
+  not placed are listed (W-2 box 12 codes other than Q and T, 1099-R box 2a, which needs rollovers and QCDs). A PDF
+  without fields goes to the model with --model, kept only with its quote, as an assumption to confirm. Tests
+  tests/test_documents.py fill the blank IRS forms (tests/fixtures/irs-forms, with URLs and SHA-256). Still open:
+  images (OCR), other forms (1099-B, 1099-NEC, 1098, SSA-1099), substitute statements printed by payers, and the
+  MCP, REST and GUI routes.
 - [ ] 7.7 Package the MCP server for others to install: a one-command install (`pip install irontax` / `uvx irontax mcp`), a
   config snippet for Claude Desktop and Claude Code, tool descriptions that walk an agent through asking for missing
   facts, a listing in the MCP registry, and a test that drives the server over stdio exactly as a client would
@@ -2527,6 +2536,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (irontax extract, 7.6 part 1):** facts from fillable IRS Forms W-2, 1099-INT, 1099-DIV and 1099-R,
+  box by box from the forms' own captions, with document provenance.
+  Gate: 2,231 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,142 authorities, 659 snapshots.
 - **2026-12-30 (Form 540NR Schedule S for up to six states, 14.3 part 11):** a part-year resident's credits for
   taxes paid to three to six other states.
   Gate: 2,224 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,142 authorities, 659 snapshots.
