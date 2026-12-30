@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.schedule_e_partnerships",
-    "version": "1.13.0",
+    "version": "1.14.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Rental real estate, royalties, partnership and S corporation income on Schedule E (Parts I and II) and Schedule 1 line 5, with the Form 461 excess business loss screen",
@@ -151,6 +151,12 @@
         "default": 0,
         "assumption": "No loss on a real estate professional's rental",
         "description": "Schedule E line 21 losses on rentals of a real estate professional who materially participated, and on short-term rentals with material participation, as a positive amount (for the Form 461 screen)"
+      },
+      "k1_educational_assistance": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No educational assistance benefits on a partnership K-1 (box 13 code N)",
+        "description": "Partnership K-1 box 13 code N, educational assistance benefits, as basis allows (worksheet line 15p), from the case's partnership K-1s"
       }
     },
     "params": {
@@ -173,6 +179,18 @@
             "mfj": 512000,
             "other": 256000
           }
+        }
+      },
+      "k1_educational_assistance_limit": {
+        "authority": [
+          "i1065sk1-2024",
+          "i1065sk1-2025",
+          "i1065sk1-2026"
+        ],
+        "by_year": {
+          "2024": 5250,
+          "2025": 5250,
+          "2026": 5250
         }
       }
     },
@@ -233,8 +251,18 @@
         "line": "Form 461 lines 2-8: the most the business losses could be (Schedule 1 lines 3-5 and up to $3,000 on Form 1040 line 7)"
       },
       {
+        "name": "k1_educational_assistance_deduction",
+        "line": "Schedule E line 28 (a separate line): partnership K-1 box 13 code N, educational assistance benefits, up to $5,250",
+        "expr": "min(k1_educational_assistance, k1_educational_assistance_limit)",
+        "authority": [
+          "i1065sk1-2024",
+          "i1065sk1-2025",
+          "i1065sk1-2026"
+        ]
+      },
+      {
         "name": "schedule_e_nonpassive",
-        "expr": "k1_royalties + rental_royalty_income + rental_nonpassive_income + k1_nonpassive_income + estate_trust_income if f461_business_losses <= f461_line15 else unsupported('Form 461 (the excess business loss limitation, section 461(l)) is not implemented, and the business losses could exceed the Form 461 line 15 threshold')",
+        "expr": "k1_royalties + rental_royalty_income + rental_nonpassive_income + k1_nonpassive_income - k1_educational_assistance_deduction + estate_trust_income if f461_business_losses <= f461_line15 else unsupported('Form 461 (the excess business loss limitation, section 461(l)) is not implemented, and the business losses could exceed the Form 461 line 15 threshold')",
         "line": "Schedule E lines 26, 28 columns (i) and (k) and 33 column (f): the amounts that are not passive (royalties and nonpassive K-1 amounts)",
         "authority": [
           "i1065sk1-2024",
@@ -269,7 +297,8 @@
     ],
     "outputs": [
       "schedule_e_nonpassive",
-      "schedule_e_line26"
+      "schedule_e_line26",
+      "k1_educational_assistance_deduction"
     ]
   },
   {

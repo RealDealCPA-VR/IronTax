@@ -713,7 +713,7 @@ _K1_ADDED = ("taxable_interest", "tax_exempt_interest", "ordinary_dividends", "q
              "section_951_inclusion", "gambling_winnings", "gambling_losses", "amt_other_adjustments",
              "gbc_current_nonpassive", "gbc_specified_current", "federal_withholding", "ez_passthrough", "other_taxes",
              "other_adjustments", "other_itemized_deductions", "f7206_premiums")
-_K1_COMPUTED = ("k1_nonpassive_income", "k1_royalties", "k1_business_losses", "k1_se_earnings", "k1_qbi",
+_K1_COMPUTED = ("k1_nonpassive_income", "k1_educational_assistance", "k1_royalties", "k1_business_losses", "k1_se_earnings", "k1_qbi",
                 "f8960_line4_k1", "f8582_line1a", "f8582_line1b", "f8582_line1c", "f8582_line2a", "f8582_line2b",
                 "f8582_line2c")
 

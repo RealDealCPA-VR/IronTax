@@ -872,6 +872,11 @@ Global acceptance rules (apply to every task):
   effect. What line 14 leaves of line 3 is a medical expense on Schedule A line 1 ("If you do itemize deductions,
   enter on Schedule A (Form 1040), line 1, any amounts not deducted on Schedule 1 (Form 1040), line 17"; federal and
   California). fed.ind.form_7206 1.1.0. 2024-2026.
+  Part 65 done 2026-12-29: partnership box 13 code N, educational assistance benefits ("deduct your educational
+  assistance benefits on a separate line of Schedule E (Form 1040), line 28, up to the $5,250 limitation"), 2024-2026.
+  It reduces basis on worksheet line 15p (all other), and what basis allows is deducted from Schedule E nonpassive
+  income up to the limit (fed.ind.schedule_e_partnerships 1.14.0). From a passive activity it is refused by name; the
+  excess "you may be able to use ... on Form 8863" with the case's students.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2217,6 +2222,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (partnership box 13 code N, 13.16 part 65):** educational assistance on Schedule E line 28.
+  Gate: 2,105 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,064 authorities, 623 snapshots.
 - **2026-12-29 (RDPs from a pro forma federal return, 14.4 part 14):** the Form 540 line 13 route for RDPs.
   Gate: 2,104 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,064 authorities, 623 snapshots.
 - **2026-12-29 (Schedule P (540NR) Part III, 14.4 part 13):** the same credit limitation on Form 540NR.

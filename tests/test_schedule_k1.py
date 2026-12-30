@@ -805,3 +805,17 @@ def test_box_13_code_m_medical_insurance_on_form_7206(kb):
     assert values(resolve(case, kb))["agi"] == Decimal("31174.09")
     with pytest.raises(ValueError, match="box13m .* can't be negative"):
         schedule_k1.prepare([k1(box1=40000, box13m=-1)], 2025)
+
+
+# TODO 13.16 part 65: box 13 code N, educational assistance benefits, on Schedule E line 28 up to $5,250.
+def test_box_13_code_n_educational_assistance_on_schedule_e(kb):
+    r = schedule_k1.prepare([k1(box1=40000, box13n=6000, beginning_basis=50000)], 2025)
+    assert r["facts"]["k1_educational_assistance"] == 6000 and r["rows"][0]["worksheet"]["line15p"] == 6000
+    # Schedule E line 28: 40,000 - 5,250 (the limit; the other 750 may be Form 8863 expenses). No box 14: AGI 34,750.
+    case = {"tax_year": 2025, "facts": {"filing_status": "single"},
+            "partnership_k1s": [k1(box1=40000, box13n=6000, beginning_basis=50000)]}
+    assert values(resolve(case, kb))["agi"] == Decimal("34750")
+    with pytest.raises(ValueError, match="box 13 code N.*passive"):
+        schedule_k1.prepare([k1(box1=40000, box13n=6000, material_participation=False)], 2025)
+    with pytest.raises(ValueError, match="box13n .* can't be negative"):
+        schedule_k1.prepare([k1(box1=40000, box13n=-1)], 2025)
