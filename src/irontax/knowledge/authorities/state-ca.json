@@ -757,7 +757,10 @@
       "Line 15 – Taxable income Enter on this line the amount from Form 540, line 19. If Form 540, line 19 is zero, subtract Form 540, line 18 from Form 540, line 17 and enter the result as a negative amount.",
       "If you itemized deductions for California purposes and your federal AGI is more than the amount shown on line 18, your California itemized deductions were limited for regular tax. For AMT, this limitation does not apply. Enter the amount from line 9 of the Itemized Deductions Worksheet in the instructions for Schedule CA (540), Part II, line 29.",
       "You were under age 18 at the end of 2024.",
-      "For taxable years beginning on or after January 1, 2024, and before January 1, 2027, there is a $5,000,000 limitation on the application of business credits."
+      "For taxable years beginning on or after January 1, 2024, and before January 1, 2027, there is a $5,000,000 limitation on the application of business credits.",
+      "The credits listed above are required to be applied after any business credits are applied.",
+      "If a taxpayer does not choose to make the election outlined above, business credits disallowed due to the limitation may be carried over.",
+      "The election must be made annually by completing form FTB 3870"
     ],
     "verification": "verified"
   },
@@ -806,7 +809,10 @@
       "Line 15 – Taxable income Enter on this line the amount from Form 540, line 19. If Form 540, line 19 is zero, subtract Form 540, line 18 from Form 540, line 17 and enter the result as a negative amount.",
       "If you itemized deductions for California purposes and your federal AGI is more than the amount shown on line 18, your California itemized deductions were limited for regular tax. For AMT, this limitation does not apply. Enter the amount from line 9 of the Itemized Deductions Worksheet in the instructions for Schedule CA (540), Part II, line 29.",
       "You were under age 18 at the end of 2025.",
-      "For taxable years beginning on or after January 1, 2024, and before January 1, 2027, there is a $5,000,000 limitation on the application of business credits."
+      "For taxable years beginning on or after January 1, 2024, and before January 1, 2027, there is a $5,000,000 limitation on the application of business credits.",
+      "The credits listed above are required to be applied after any business credits are applied.",
+      "If a taxpayer does not choose to make the election outlined above, business credits disallowed due to the limitation may be carried over.",
+      "The election must be made annually by completing form FTB 3870"
     ],
     "verification": "verified"
   },
@@ -1341,7 +1347,10 @@
     "url": "https://www.ftb.ca.gov/forms/2024/2024-540nr-p-instructions.html",
     "excerpts": [
       "Certain Children Under Age 24 Your exemption amount is limited to the amount of your earned income plus $9,450 if condition 1, 2, or 3 below applies to you.",
-      "there is a $5,000,000 limitation on the application of business credits."
+      "there is a $5,000,000 limitation on the application of business credits.",
+      "The credits listed above are required to be applied after any business credits are applied.",
+      "If a taxpayer does not choose to make the election outlined above, business credits disallowed due to the limitation may be carried over.",
+      "The election must be made annually by completing form FTB 3870"
     ],
     "verification": "verified"
   },
@@ -1393,7 +1402,10 @@
     "url": "https://www.ftb.ca.gov/forms/2025/2025-540nr-p-instructions.html",
     "excerpts": [
       "Certain Children Under Age 24 Your exemption amount is limited to the amount of your earned income plus $9,750 if condition 1, 2, or 3 below applies to you.",
-      "there is a $5,000,000 limitation on the application of business credits."
+      "there is a $5,000,000 limitation on the application of business credits.",
+      "The credits listed above are required to be applied after any business credits are applied.",
+      "If a taxpayer does not choose to make the election outlined above, business credits disallowed due to the limitation may be carried over.",
+      "The election must be made annually by completing form FTB 3870"
     ],
     "verification": "verified"
   },

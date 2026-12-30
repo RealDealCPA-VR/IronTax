@@ -2407,6 +2407,16 @@ Global acceptance rules (apply to every task):
   return) with ca_pro_forma_federal true, and IronTax's federal figures are then that pro forma return, not the one
   filed with the IRS. An RDP case is asked ca_pro_forma_federal; false is refused by name. A California filing
   status different from the federal one for other reasons stays refused.
+  Part 15 done 2026-12-30: the $5,000,000 business credit limitation (Schedule P (540) and (540NR) Part III,
+  2024-2026; ca.ind.form_540 2.18.0, ca.ind.form_540nr 2.14.0). When the stated special credits are over the limit,
+  the business credits among them (carryovers included; not the credits the Schedule P instructions list as outside
+  it) are asked (ca_business_credits); those over $5,000,000 are disallowed, reported (ca_business_credit_disallowed,
+  ca_nr_business_credit_disallowed) to carry over, and the rest of the credits run through Part III as before.
+  Refused by name: the FTB 3870 election (a refundable credit in later years), business credits stated as more than
+  the total, and Section A credits with credits disallowed (which ones are disallowed is not figured). Hand-worked
+  tests in tests/test_ca_business_credit_limit.py (wages 100,000,000: line 35 12,260,269.54; 7,000,000 of 8,000,000
+  credits are business credits: 2,000,000 disallowed, line 47 6,000,000). Still refused by name in 14.4: the
+  limitation with a stated Schedule P (540NR) AMT.
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
 
@@ -2594,6 +2604,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (California business credit limitation, 14.4 part 15):** the $5,000,000 limit, the disallowed
+  credits reported for carryover.
+  Gate: 2,256 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,149 authorities, 662 snapshots.
 - **2026-12-30 (release check, 7.7 part 5):** the built wheel installs and runs on its own; packaging test.
   Gate: 2,252 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,149 authorities, 662 snapshots.
 - **2026-12-30 (K-1 code E, 13.16 part 80):** the rehabilitation credit from K-1s on Form 3468 Part VII.

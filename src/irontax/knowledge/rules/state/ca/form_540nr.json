@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540nr",
-    "version": "2.13.0",
+    "version": "2.14.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California nonresident or part-year resident income tax return (Form 540NR)",
@@ -380,6 +380,14 @@
           "nonresident"
         ],
         "description": "A part-year resident's sixth Schedule S: the sixth state taxed the double-taxed income for the part of the year you were a California resident (General Information C) or a nonresident (General Information D)"
+      },
+      "ca_business_credits": {
+        "type": "money",
+        "description": "Of Form 540NR lines 58-60 (ca_nr_special_credits), the business credits subject to the $5,000,000 business credit limitation, carryovers included: every credit except the credits Schedule P lists as outside the limitation: credit for household and dependent care, credit for elective tax under the Small Business Relief Act, credit for adoption costs, credit for low-income housing, the joint custody, dependent parent and senior head of household credits and excess contributions of unemployment compensation; and the credit for prior year AMT. Asked only when Form 540NR lines 58-60 are more than the limit"
+      },
+      "ca_ftb_3870_election": {
+        "type": "bool",
+        "description": "You elect on form FTB 3870 to receive an annual refundable credit in future years for the business credits disallowed by the $5,000,000 limitation (irrevocable; otherwise they carry over). Asked only when credits are disallowed"
       }
     },
     "params": {
@@ -815,7 +823,7 @@
       {
         "name": "ca_nr_s_line2",
         "line": "Schedule S line 2 (Form 540NR line 63 without the other state tax credit)",
-        "expr": "max(0, ca_nr_line42 - (ca_nr_line50 + ca_nr_line55 + ca_nr_special_credits + ca_nr_line61))"
+        "expr": "max(0, ca_nr_line42 - (ca_nr_line50 + ca_nr_line55 + ca_nr_credits_after_limit + ca_nr_line61))"
       },
       {
         "name": "ca_nr_s1_line12",
@@ -907,9 +915,28 @@
         ]
       },
       {
+        "name": "ca_nr_business_credit_disallowed",
+        "line": "Schedule P Part III: business credits over the $5,000,000 limitation (carried over)",
+        "expr": "0 if ca_nr_special_credits <= ca_business_credit_limit else (unsupported('ca_business_credits is part of ca_nr_special_credits, so it can not be more') if ca_business_credits > ca_nr_special_credits else (0 if ca_business_credits <= ca_business_credit_limit else (unsupported('the FTB 3870 election (an annual refundable credit in future years for business credits disallowed by the $5,000,000 limitation) is not figured') if ca_ftb_3870_election else ca_business_credits - ca_business_credit_limit)))",
+        "authority": [
+          "ftb-540nr-p-instructions-2024",
+          "ftb-540nr-p-instructions-2025"
+        ],
+        "note": "The business credits, carryovers included, may not reduce the net tax by more than $5,000,000; the credits outside the limitation are applied after them, so the disallowed part is the business credits over $5,000,000. It carries over (its carryover period extended); state it with next year's credits."
+      },
+      {
+        "name": "ca_nr_credits_after_limit",
+        "line": "Form 540NR lines 58-60 after the business credit limitation",
+        "expr": "ca_nr_special_credits - ca_nr_business_credit_disallowed",
+        "authority": [
+          "ftb-540nr-p-instructions-2024",
+          "ftb-540nr-p-instructions-2025"
+        ]
+      },
+      {
         "name": "ca_nr_p3_a2_used",
         "line": "Schedule P (540NR) Part III Section A2 and line 10, column (b)",
-        "expr": "min(ca_credits_section_a if ca_credits_section_a <= ca_nr_special_credits else unsupported('ca_credits_section_a is part of ca_nr_special_credits, so it can not be more'), ca_nr_p3_excess - ca_nr_line50)",
+        "expr": "unsupported('Schedule P Section A credits with business credits over the $5,000,000 limitation: which credits are disallowed is not figured') if ca_nr_business_credit_disallowed > 0 and ca_credits_section_a > 0 else min(ca_credits_section_a if ca_credits_section_a <= ca_nr_credits_after_limit else unsupported('ca_credits_section_a is part of ca_nr_special_credits, so it can not be more'), ca_nr_p3_excess - ca_nr_line50)",
         "authority": [
           "ftb-540nr-p-2024",
           "ftb-540nr-p-2025",
@@ -920,7 +947,7 @@
       {
         "name": "ca_nr_line62",
         "line": "Form 540NR line 62",
-        "expr": "unsupported('the Schedule P (540NR) Part III credit limitation with a stated alternative minimum tax is not figured') if ca_amt_adjustments != 0 and ca_nr_credits_limited_by_tmt else (unsupported('the business credit limitation (Schedule P (540NR) Part III, $5,000,000) is not figured') if ca_nr_special_credits > ca_business_credit_limit else ((ca_nr_line50 + ca_nr_line55 + ca_nr_special_credits + ca_nr_line61 + ca_nr_s_line12) if ca_amt_adjustments != 0 or ca_nr_p_line43 <= 0 or ca_nr_line50 + ca_nr_special_credits <= ca_nr_p3_excess else ca_nr_line50 + ca_nr_p3_a2_used + min(ca_nr_line55 + ca_nr_special_credits - ca_credits_section_a + ca_nr_line61 + ca_nr_s_line12, ca_nr_line42 - ca_nr_line50 - ca_nr_p3_a2_used)))",
+        "expr": "unsupported('the Schedule P (540NR) Part III credit limitation with a stated alternative minimum tax is not figured') if ca_amt_adjustments != 0 and ca_nr_credits_limited_by_tmt else (((ca_nr_line50 + ca_nr_line55 + ca_nr_credits_after_limit + ca_nr_line61 + ca_nr_s_line12) if ca_amt_adjustments != 0 or ca_nr_p_line43 <= 0 or ca_nr_line50 + ca_nr_credits_after_limit <= ca_nr_p3_excess else ca_nr_line50 + ca_nr_p3_a2_used + min(ca_nr_line55 + ca_nr_credits_after_limit - ca_credits_section_a + ca_nr_line61 + ca_nr_s_line12, ca_nr_line42 - ca_nr_line50 - ca_nr_p3_a2_used)))",
         "authority": [
           "ftb-540nr-p-2024",
           "ftb-540nr-p-2025",
@@ -1941,7 +1968,9 @@
       "ca_nr_5805w_line14",
       "ca_nr_line123",
       "ca_nr_line124",
-      "ca_nr_line125"
+      "ca_nr_line125",
+      "ca_nr_business_credit_disallowed",
+      "ca_nr_credits_after_limit"
     ]
   }
 ]
