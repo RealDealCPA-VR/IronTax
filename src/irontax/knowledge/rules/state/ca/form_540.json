@@ -7073,7 +7073,7 @@
       {
         "name": "ca_part2_line4",
         "line": "Schedule CA (540) Part II line 4",
-        "expr": "max(0, medical_dental_expenses - agi * ca_part2['medical_rate'])"
+        "expr": "max(0, medical_dental_expenses + f7206_to_schedule_a - agi * ca_part2['medical_rate'])"
       },
       {
         "name": "ca_part2_line18",

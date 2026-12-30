@@ -867,6 +867,11 @@ Global acceptance rules (apply to every task):
   Refused by name: marketplace coverage (Form 1095-A, Pub. 974), Form 2555 (line 12), a line 5 under line 4, and a
   line 9 over Schedule 1 line 16. New sources irs-f7206 and irs-i7206 2024-2026. Box 13 code M itself (the partnership's
   premiums as guaranteed payments) is still refused with the other unsupported boxes.
+  Part 64 done 2026-12-29: partnership box 13 code M, amounts paid for medical insurance ("On Schedule 1 (Form 1040),
+  line 17, you may be allowed to deduct such amounts"): added to f7206_premiums (Form 7206 line 1), with no basis
+  effect. What line 14 leaves of line 3 is a medical expense on Schedule A line 1 ("If you do itemize deductions,
+  enter on Schedule A (Form 1040), line 1, any amounts not deducted on Schedule 1 (Form 1040), line 17"; federal and
+  California). fed.ind.form_7206 1.1.0. 2024-2026.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2174,6 +2179,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (partnership box 13 code M, 13.16 part 64):** medical insurance to Form 7206, the rest to Schedule A.
+  Gate: 2,095 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,064 authorities, 623 snapshots.
 - **2026-12-29 (Form 7206 self-employed health insurance, 13.16 part 63):** Schedule 1 line 17 figured.
   Gate: 2,093 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,064 authorities, 623 snapshots.
 - **2026-12-29 (K-1 code L portfolio deductions, 13.16 part 62):** to Schedule A line 16 after the basis limit.

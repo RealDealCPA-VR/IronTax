@@ -2883,7 +2883,8 @@
       "If the partner isn’t a financial institution, report the gain or loss on Schedule D (Form 1040), line 5 or 12, in accordance with the Instructions for Schedule D (Form 1040) and the Instructions for Form 8949.",
       "The partnership will report on an attached statement the amount of gain or loss attributable to the sale or exchange of the qualified preferred stock, the date the stock was acquired by the partnership, and the date the stock was sold or exchanged by the partnership.",
       "Code L. Any income, gain, or loss to the partnership from a distribution under section 751(b) (certain distributions treated as sales or exchanges). Report this amount on Form 4797, Part II, line 10.",
-      "Code L. Deductions—portfolio income (other). Generally, you should report these amounts on Schedule A (Form 1040), line 16. See the instructions for Schedule A, line 16, for details."
+      "Code L. Deductions—portfolio income (other). Generally, you should report these amounts on Schedule A (Form 1040), line 16. See the instructions for Schedule A, line 16, for details.",
+      "On Schedule 1 (Form 1040), line 17, you may be allowed to deduct such amounts, even if you don't itemize deductions. If you do itemize deductions, enter on Schedule A (Form 1040), line 1, any amounts not deducted on Schedule 1 (Form 1040), line 17."
     ],
     "verification": "verified"
   },
@@ -8657,12 +8658,13 @@
     "effective_from": "2024-01-01",
     "effective_to": "2024-12-31",
     "source_id": "irs-i7206-2024",
-    "locator": "Purpose of Form; How to figure the deduction; More than one health plan and business; Effect on self-employment tax",
+    "locator": "Purpose of Form; How to figure the deduction; More than one health plan and business; Other coverage; Effect on self-employment tax",
     "excerpts": [
       "Use this form and its instructions to determine any amount of the self-employed health insurance deduction you may be able to claim and report on Schedule 1 (Form 1040), line 17.",
       "See Pub. 974 if the insurance plan was considered to be ! established under your business and was obtained CAUTION through the Marketplace, and advance payments of the premium tax credit were made or you are claiming the premium tax credit.",
       "If you have more than one health plan during the year and each plan is established under a different business, you must use a separate Form 7206 to figure each plan's net earnings limit.",
-      "You can’t subtract the self-employed health insurance deduction when figuring net earnings for your self-employment tax from the business under which the insurance plan is established"
+      "You can’t subtract the self-employed health insurance deduction when figuring net earnings for your self-employment tax from the business under which the insurance plan is established",
+      "However, any medical insurance payments not deductible on Schedule 1 (Form 1040), line 17, can be included as medical expenses on Schedule A (Form 1040) if you itemize deductions."
     ],
     "verification": "verified"
   }

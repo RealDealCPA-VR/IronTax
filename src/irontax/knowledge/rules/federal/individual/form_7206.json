@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_7206",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Self-employed health insurance deduction (Form 7206) for Schedule 1 line 17",
@@ -22,13 +22,13 @@
       "Form 7206",
       "Schedule 1 (Form 1040), line 17"
     ],
-    "notes": "One Form 7206, for the one business under which the insurance plan is established (a separate form for each plan and business is refused by giving one). Line 2 is stated after each person's age limit. Line 5 is the total of all net profits, which includes line 4. Line 7 is the deductible part of self-employment tax (Schedule 1 line 15, rule fed.ind.se_tax) times line 6; line 9 is stated and can't exceed the Schedule 1 line 16 deduction. An S corporation plan uses the more-than-2% shareholder's Medicare wages (line 11). Line 14 joins the Schedule 1 adjustments (AGI and the modified AGI worksheets that subtract them) and reduces qualified business income (instructions for Form 8995). Refused by name: marketplace coverage (Form 1095-A), where the deduction and the premium tax credit are figured together (Pub. 974), and Form 2555 (line 12).",
+    "notes": "One Form 7206, for the one business under which the insurance plan is established (a separate form for each plan and business is refused by giving one). Line 2 is stated after each person's age limit. Line 5 is the total of all net profits, which includes line 4. Line 7 is the deductible part of self-employment tax (Schedule 1 line 15, rule fed.ind.se_tax) times line 6; line 9 is stated and can't exceed the Schedule 1 line 16 deduction. An S corporation plan uses the more-than-2% shareholder's Medicare wages (line 11). Line 14 joins the Schedule 1 adjustments (AGI and the modified AGI worksheets that subtract them) and reduces qualified business income (instructions for Form 8995). Refused by name: marketplace coverage (Form 1095-A), where the deduction and the premium tax credit are figured together (Pub. 974), and Form 2555 (line 12). What line 14 leaves of line 3 is a medical expense on Schedule A line 1 (f7206_to_schedule_a).",
     "inputs": {
       "f7206_premiums": {
         "type": "money",
         "default": 0,
         "assumption": "No health insurance established under a business (Form 7206 line 1)",
-        "description": "Form 7206 line 1: the health insurance paid for the year under the business (or the S corporation in which you were a more-than-2% shareholder) for you, your spouse and dependents, leaving out months you were eligible for an employer-subsidized plan and long-term care insurance; not included in medical_dental_expenses"
+        "description": "Form 7206 line 1: the health insurance paid for the year under the business (or the S corporation in which you were a more-than-2% shareholder) for you, your spouse and dependents, leaving out months you were eligible for an employer-subsidized plan and long-term care insurance; not included in medical_dental_expenses. A partnership's Schedule K-1 box 13 code M (amounts paid for medical insurance) is added to it"
       },
       "f7206_ltc_premiums": {
         "type": "money",
@@ -135,13 +135,24 @@
           "i7206-2025",
           "i7206-2026"
         ]
+      },
+      {
+        "name": "f7206_to_schedule_a",
+        "line": "Form 7206 lines 3 less 14: medical insurance not deducted on Schedule 1 line 17, a medical expense on Schedule A line 1",
+        "expr": "max(0, f7206_line3 - f7206_line14)",
+        "authority": [
+          "i7206-2024",
+          "i7206-2025",
+          "i7206-2026"
+        ]
       }
     ],
     "outputs": [
       "f7206_line3",
       "f7206_line7",
       "f7206_line13",
-      "f7206_line14"
+      "f7206_line14",
+      "f7206_to_schedule_a"
     ]
   }
 ]

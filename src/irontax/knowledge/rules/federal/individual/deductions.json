@@ -1127,7 +1127,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No medical and dental expenses",
-        "description": "Schedule A line 1: medical and dental expenses paid, not reimbursed or paid by others"
+        "description": "Schedule A line 1: medical and dental expenses paid, not reimbursed or paid by others (health insurance on Form 7206, f7206_premiums, is left out: what Schedule 1 line 17 does not deduct is added)"
       },
       "salt_income_or_sales_taxes": {
         "type": "money",
@@ -1356,7 +1356,7 @@
       },
       {
         "name": "medical_deduction",
-        "expr": "min(medical_dental_expenses, max(0, medical_dental_expenses - medical_floor))",
+        "expr": "min(medical_dental_expenses + f7206_to_schedule_a, max(0, medical_dental_expenses + f7206_to_schedule_a - medical_floor))",
         "line": "Schedule A, line 4 (at most line 1: IRC 213(a) allows the expenses paid to the extent they exceed 7.5% of AGI, so a negative line 3 adds nothing)",
         "authority": [
           "f1040sa-2024",

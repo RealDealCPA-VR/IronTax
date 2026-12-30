@@ -60,3 +60,12 @@ def test_refusals(extra, words):
     facts = {"f7206_premiums": 9000, "f7206_line4": 50000, "f7206_line5": 50000, **extra}
     _, _, abstained = _run(**facts)
     assert words in str(abstained.get("f7206_line14", abstained))
+
+
+def test_premiums_over_the_limit_go_to_schedule_a():
+    # Part 64. Line 14 18,587.04 of the 25,000 (as above); the 6,412.96 left is a Schedule A line 1 medical expense.
+    # AGI 30,000 + 50,000 - 3,532.39 - 18,587.04 = 57,880.57; floor 7.5% = 4,341.04; medical deduction 2,071.92;
+    # Schedule A 20,000 of mortgage interest + 2,071.92.
+    _, v, _ = _run(f7206_premiums=25000, f7206_line4=20000, f7206_line5=50000, mortgage_interest_form_1098=20000)
+    assert v["f7206_to_schedule_a"] == Decimal("6412.96") and v["agi"] == Decimal("57880.57")
+    assert v["schedule_a_total"].quantize(Decimal("0.01")) == Decimal("22071.92")   # line 3 is carried unrounded

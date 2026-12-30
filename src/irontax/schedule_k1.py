@@ -55,6 +55,10 @@ Instructions, code C; rule fed.ind.form_6781 splits it 40% short-term, 60% long-
 (worksheet line 4k), a loss is limited by basis with the other losses (line 15h, suspended as other_loss). It is not a
 passive activity amount. With amounts not at risk it is refused by name (Form 6198).
 
+Box 13 code M (box13m), amounts paid for medical insurance: "On Schedule 1 (Form 1040), line 17, you may be allowed to
+deduct such amounts"; added to f7206_premiums (Form 7206 line 1), whose rule puts what line 14 does not deduct on
+Schedule A line 1. It does not change basis.
+
 Box 11 code R (box11r), specially allocated ordinary gain: "Report this amount on Form 4797, Part II, line 10" (2026:
 line 11; added to f4797_ordinary), and it increases basis (worksheet line 4k). With material participation it is
 nonpassive, and outside a trading business it comes out of net investment income on Form 8960 line 5b; a passive gain
@@ -213,7 +217,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
          "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box11r", "box11l",
-         "box11q_short_term", "box11q_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box13ab", "box13ae", "box13l", "box13ac", "box13ad", "box14a", "box14b", "box14c", "box17a", "box17b", "box17c",
+         "box11q_short_term", "box11q_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box13ab", "box13ae", "box13l", "box13m", "box13ac", "box13ad", "box14a", "box14b", "box14c", "box17a", "box17b", "box17c",
          "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box20a", "box20b", "box20n", "box20v", "box20ae",
          "box20af", "box20ag", "box20ay", "box20an", "box20ao", "box20aq",
          "box20x", "box20aa", "box20ax", "box20ai", "box20aj",
@@ -470,7 +474,7 @@ FACTS = ("k1_nonpassive_income", "k1_royalties", "k1_business_losses", "k1_se_ea
          "section_951_inclusion", "gambling_winnings", "gambling_losses", "f4684_k1_business_loss",
          "f4684_k1_income_loss", "f4684_k1_gain", "amt_other_adjustments", "gbc_current_nonpassive",
          "gbc_specified_current", "federal_withholding", "ez_passthrough", "other_taxes", "other_adjustments",
-         "other_itemized_deductions")
+         "other_itemized_deductions", "f7206_premiums")
 
 
 def ccf(t: dict, k1: dict, withdrawals: Decimal, tax: Decimal, code: str, what: str) -> None:
@@ -547,6 +551,7 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
     f["other_adjustments"] += allowed.get("early_withdrawal_penalty", Decimal(0))
     # Box 13 code L (S corporation box 12 code L): deductions allocable to portfolio income (other), Schedule A line 16.
     f["other_itemized_deductions"] += allowed.get("portfolio_other", Decimal(0))
+    f["f7206_premiums"] += a.get("box13m", Decimal(0))   # box 13 code M: Form 7206 line 1
     f["k1_royalties"] += a["box7"] - royalty_deductions
     f["k1_business_losses"] += allowed["ordinary"] + allowed["rental_real_estate"] + allowed["other_rental"] \
         + allowed["section_1231"]
@@ -817,6 +822,8 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
             k1 = {**{k: v for k, v in k1.items() if k != "box13ad"},
                   "box13h": _d(k1.get("box13h", 0)) + _d(k1["box13ad"])}
         a = {k: _d(k1.get(k, 0)) for k in MONEY}
+        if a["box13m"] < 0:
+            raise ValueError(f"{what}: box13m (amounts paid for medical insurance) can't be negative")
         if a["box13l"] and year >= 2026:
             raise ValueError(f"{what}: box 13 code L (deductions, portfolio income (other)) \"doesn't apply to Form 1040 "
                              f"filers\" from 2026 ({TODO})")

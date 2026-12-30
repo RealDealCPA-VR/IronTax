@@ -696,7 +696,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No other adjustments to income",
-        "description": "Schedule 1 Part II adjustments other than line 15 (deductible part of self-employment tax), line 16, line 20 (IRA deduction) and line 21, which IronTax computes or asks for separately; already determined by the preparer. Line 24k, the excess deductions of section 67(e) expenses from Schedule K-1 (Form 1041) box 11 code A, is added from the case's estate_trust_k1s"
+        "description": "Schedule 1 Part II adjustments other than line 15 (deductible part of self-employment tax), line 16, line 17 when Form 7206 is figured (f7206_premiums), line 20 (IRA deduction) and line 21, which IronTax computes or asks for separately; already determined by the preparer. Line 24k, the excess deductions of section 67(e) expenses from Schedule K-1 (Form 1041) box 11 code A, is added from the case's estate_trust_k1s"
       },
       "form_2555_line50": {
         "type": "money",

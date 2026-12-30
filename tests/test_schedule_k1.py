@@ -792,3 +792,16 @@ def test_box_13_code_l_portfolio_deductions_other(kb):
     assert values(resolve(case, kb))["schedule_a_total"] == base["schedule_a_total"] + 1500
     with pytest.raises(ValueError, match="doesn't apply to Form 1040"):
         schedule_k1.prepare([k1(box1=20000, box13l=1500)], 2026)
+
+
+# TODO 13.16 part 64: box 13 code M, medical insurance the partnership paid, on Form 7206 line 1.
+def test_box_13_code_m_medical_insurance_on_form_7206(kb):
+    r = schedule_k1.prepare([k1(box1=40000, box14a=40000, box13m=6000)], 2025)
+    assert r["facts"]["f7206_premiums"] == 6000 and r["rows"][0]["worksheet"]["line18"] == 10000 + 40000
+    # Schedule SE: 40,000 x .9235 = 36,940; tax 4,580.56 + 1,071.26 = 5,651.82, half 2,825.91. Form 7206 line 14 is
+    # the 6,000 (under 40,000 - 2,825.91). AGI 40,000 - 2,825.91 - 6,000 = 31,174.09.
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "f7206_line4": 40000, "f7206_line5": 40000},
+            "partnership_k1s": [k1(box1=40000, box14a=40000, box13m=6000)]}
+    assert values(resolve(case, kb))["agi"] == Decimal("31174.09")
+    with pytest.raises(ValueError, match="box13m .* can't be negative"):
+        schedule_k1.prepare([k1(box1=40000, box13m=-1)], 2025)
