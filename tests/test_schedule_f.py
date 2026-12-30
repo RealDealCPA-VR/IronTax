@@ -47,7 +47,6 @@ def test_farm_loss_reduces_income_and_is_asked_about_risk(kb):
     ({"schedule_f_material_participation": False}, "passive activity"),
     ({"schedule_f_material_participation": True, "schedule_f_net_profit": -5000, "schedule_f_all_at_risk": False},
      "Form 6198"),
-    ({"schedule_f_material_participation": True, "schedule_f_crp_with_social_security": True}, "line 1b"),
 ])
 def test_schedule_f_refusals_by_name(kb, facts, words):
     wp, _ = run(kb, **{"schedule_f_net_profit": 40000, **facts})
@@ -61,3 +60,20 @@ def test_both_spouses_farm_on_two_schedules_se(kb):
                 both_spouses_self_employed=True, spouse_schedule_f_net_profit=20000, spouse_schedule_c_net_profit=0,
                 spouse_k1_se_earnings=0)
     assert (v["own_line12"], v["sp_line12"], v["se_tax"]) == (Decimal("5651.82"), Decimal("2825.91"), Decimal("8477.73"))
+
+
+def test_crp_payments_with_social_security_on_schedule_se_line_1b(kb):
+    # 2025: line 1a 40,000 less line 1b 10,000 = 30,000; line 4a 27,705; 3,435.42 + 803.45 (803.445) = 4,238.87;
+    # line 13 2,119.44 (2,119.435). The CRP payments stay in income: AGI 40,000 - 2,119.44 = 37,880.56.
+    wp, v = run(kb, schedule_f_net_profit=40000, schedule_f_material_participation=True, se_crp_payments=10000)
+    assert (v["se_tax"], v["se_tax_deduction"], v["agi"]) == (Decimal("4238.87"), Decimal("2119.44"), Decimal("37880.56"))
+
+
+def test_church_employee_income_on_schedule_se_line_5a(kb):
+    # 2025: 20,000 of church employee wages (no social security wages, W-2 box 3 is 0) and no other self-employment:
+    # line 4c 0; line 5b 20,000 x 92.35% = 18,470; line 6 18,470; 2,290.28 + 535.63 = 2,825.91; line 13 1,412.96.
+    wp, v = run(kb, wages=20000, ss_wages=0, church_employee_income=20000)
+    assert (v["se_tax"], v["se_tax_deduction"]) == (Decimal("2825.91"), Decimal("1412.96"))
+    # Line 5b under $100 is 0: 100 x 92.35% = 92.35.
+    _, v = run(kb, wages=100, ss_wages=0, church_employee_income=100)
+    assert v["se_tax"] == 0

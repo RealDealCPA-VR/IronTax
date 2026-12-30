@@ -183,7 +183,12 @@
       "12 Self-employment tax. Add lines 10 and 11.",
       "Multiply line 12 by 50% (0.50). Enter here and on Schedule 1 (Form 1040),",
       "If you received social security retirement or disability benefits, enter the amount of Conservation Reserve Program payments included on Schedule F, line 4b, or listed on Schedule K-1 (Form 1065), box 20, code AQ",
-      "1a Net farm profit or (loss) from Schedule F, line 34, and farm partnerships, Schedule K-1 (Form 1065), box 14, code A"
+      "1a Net farm profit or (loss) from Schedule F, line 34, and farm partnerships, Schedule K-1 (Form 1065), box 14, code A",
+      "b If you received social security retirement or disability benefits, enter the amount of Conservation Reserve Program payments included on Schedule F, line 4b, or listed on Schedule K-1 (Form 1065), box 20, code AQ",
+      "5a Enter your church employee income from Form W-2.",
+      "Multiply line 5a by 92.35% (0.9235). If less than $100, enter -0-",
+      "Combine lines 4a and 4b. If less than $400, stop; you don’t owe self-employment tax. Exception: If less than $400 and you had church employee income, enter -0- and continue",
+      "6 Add lines 4c and 5b"
     ],
     "verification": "verified"
   },
@@ -8697,7 +8702,9 @@
     "excerpts": [
       "If both spouses have self-employment income, each must file a separate Schedule SE.",
       "If both spouses participate, the income and deductions are allocated to the spouses based on their distributive shares.",
-      "Each of you must file a separate Schedule SE and report the partnership income or loss on Schedule E (Form 1040), Part II, for income tax purposes."
+      "Each of you must file a separate Schedule SE and report the partnership income or loss on Schedule E (Form 1040), Part II, for income tax purposes.",
+      "If you were receiving social security retirement or social security disability benefits at the time you received your Conservation Reserve Program (CRP) payment(s), enter the amount of your taxable CRP payment(s) on line 1b.",
+      "If your only income subject to SE tax is church employee income (described earlier under Employees of Churches and Church Organizations), skip lines 1 through 4b. Enter -0- on line 4c and go to line 5a."
     ],
     "verification": "verified"
   },

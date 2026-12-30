@@ -103,7 +103,7 @@ Global acceptance rules (apply to every task):
   A and the spouse's own line 8a wages; the tax and the deduction add both schedules, and Form 8959 line 8 combines
   both lines 6. A deduction taken from one person's Schedule SE (Form 7206, the self-employed plan worksheet,
   SIMPLE compensation) is refused by name with two. Still not modeled: farm income and the optional methods (Part
-  II), church employee income and Forms 4137/8919 wages.
+  II), church employee income and Forms 4137/8919 wages (church employee income and CRP payments: 13.31 part 2).
 - [x] 4.3 Deduction for one-half of SE tax; AGI
 - [x] 4.4 Standard deduction incl. aged/blind additions, dependent limitation, MFS-spouse-itemizes exception
 - [x] 4.5 Itemized deductions accepted as a documented total (Schedule A itself is not computed — see 12.3)
@@ -1834,6 +1834,10 @@ Global acceptance rules (apply to every task):
   material participation (line E, Form 8582), a loss not all at risk (line 36b, Form 6198), CRP payments with social
   security benefits (Schedule SE line 1b) and the self-employed plan worksheet with farm earnings. Form 2210-F stays
   refused by name (farmer_or_fisherman_2210f). Still open: Schedule J, the optional method, line 1b and Form 2210-F.
+  Part 2 done 2026-12-29: Schedule SE line 1b, taxable CRP payments received while receiving social security
+  retirement or disability benefits (se_crp_payments, subtracted from line 1a), and lines 5a-5b, church employee
+  income (times 92.35%, 0 under $100, added to line 4c on line 6), 2024-2026 (fed.ind.se_tax 1.5.0). With two
+  Schedules SE either is refused by name. Still open: Schedule J, the optional methods and Form 2210-F.
 
 ## Phase 14 — State and local
 
@@ -2252,6 +2256,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (Schedule SE lines 1b and 5a, 13.31 part 2):** CRP payments and church employee income.
+  Gate: 2,119 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 200 rules, 1,073 authorities, 632 snapshots.
 - **2026-12-29 (Schedule F, 13.31 part 1):** net farm profit on Schedule 1 line 6 and Schedule SE line 1a.
   Gate: 2,118 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 200 rules, 1,073 authorities, 632 snapshots.
 - **2026-12-29 (two Schedules SE, gap closed under 4.2):** both spouses self-employed on a joint return.

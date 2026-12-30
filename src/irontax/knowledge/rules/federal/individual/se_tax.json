@@ -1,6 +1,6 @@
 {
   "id": "fed.ind.se_tax",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "status": "validated",
   "kind": "calculation",
   "title": "Self-employment tax and the deduction for one-half of it (Schedule SE Part I)",
@@ -28,7 +28,7 @@
     "Schedule 2 (Form 1040), line 4",
     "Schedule 1 (Form 1040), line 15"
   ],
-  "notes": "CRP payments (line 1b), optional methods (Part II), church employee income (line 5) and Forms 4137/8919 wages (lines 8b-8c) are not modeled. Cents are kept on each line. Both spouses self-employed on a joint return: a separate Schedule SE for each (spouse_schedule_c_net_profit and spouse_k1_se_earnings are the spouse's parts of the totals, spouse_ss_wages the spouse's line 8a); the self-employment tax and the deduction add the two schedules' lines 12 and 13. Schedule F line 34 is line 1a (farm_profit); with two Schedules SE, spouse_schedule_f_net_profit is the spouse's part.",
+  "notes": "Optional methods (Part II) and Forms 4137/8919 wages (lines 8b-8c) are not modeled. Cents are kept on each line. Both spouses self-employed on a joint return: a separate Schedule SE for each (spouse_schedule_c_net_profit and spouse_k1_se_earnings are the spouse's parts of the totals, spouse_ss_wages the spouse's line 8a); the self-employment tax and the deduction add the two schedules' lines 12 and 13. Schedule F line 34 is line 1a (farm_profit); with two Schedules SE, spouse_schedule_f_net_profit is the spouse's part. Line 1b (CRP payments while receiving social security benefits) and lines 5a-5b (church employee income) are figured; with two Schedules SE they are refused by name.",
   "inputs": {
     "k1_se_earnings": {
       "type": "money",
@@ -63,6 +63,18 @@
       "default": 0,
       "assumption": "None of the Schedule F farm profit is the spouse's",
       "description": "With both spouses self-employed on a joint return: the spouse's part of the Schedule F net farm profit or loss, for the spouse's Schedule SE line 1a"
+    },
+    "se_crp_payments": {
+      "type": "money",
+      "default": 0,
+      "assumption": "No Conservation Reserve Program payments received while receiving social security retirement or disability benefits",
+      "description": "Schedule SE line 1b, as a positive amount: taxable Conservation Reserve Program payments (Schedule F line 4b or K-1 box 20 code AQ) received while you were receiving social security retirement or disability benefits; subtracted from line 1a"
+    },
+    "church_employee_income": {
+      "type": "money",
+      "default": 0,
+      "assumption": "No church employee income (Form W-2 wages from a church that elected out of social security and Medicare taxes)",
+      "description": "Schedule SE line 5a: church employee income from Form W-2 (also in wages)"
     }
   },
   "params": {
@@ -92,8 +104,8 @@
     },
     {
       "name": "line3",
-      "expr": "(farm_profit + schedule_c_net_profit + k1_se_earnings) if not se_two_schedules else (farm_profit - spouse_schedule_f_net_profit + schedule_c_net_profit - spouse_schedule_c_net_profit + k1_se_earnings - spouse_k1_se_earnings)",
-      "line": "Schedule SE, lines 1a-3 (Schedule F line 34, Schedule C line 31 and Schedule K-1 (Form 1065) box 14 code A; with two Schedules SE, the taxpayer's)",
+      "expr": "(farm_profit - se_crp_payments + schedule_c_net_profit + k1_se_earnings) if not se_two_schedules else (unsupported('Schedule SE line 1b (CRP payments) or line 5a (church employee income) with two Schedules SE is not figured') if se_crp_payments > 0 or church_employee_income > 0 else farm_profit - spouse_schedule_f_net_profit + schedule_c_net_profit - spouse_schedule_c_net_profit + k1_se_earnings - spouse_k1_se_earnings)",
+      "line": "Schedule SE, lines 1a-3 (line 1b, CRP payments, subtracted) (Schedule F line 34, Schedule C line 31 and Schedule K-1 (Form 1065) box 14 code A; with two Schedules SE, the taxpayer's)",
       "authority": [
         "f1040sse-2024-k1",
         "f1040sse-2025-k1",
@@ -110,9 +122,17 @@
     },
     {
       "name": "line6",
-      "expr": "line4a if line4a >= 400 else 0",
-      "line": "Schedule SE, lines 4c and 6",
-      "note": "Below $400 no self-employment tax is owed"
+      "expr": "(line4a if line4a >= 400 else 0) + (round_cents(church_employee_income * 0.9235) if round_cents(church_employee_income * 0.9235) >= 100 else 0)",
+      "line": "Schedule SE lines 4c-6 (line 4c, 0 when under $400; line 5b, church employee income times 92.35%, 0 when under $100)",
+      "note": "Below $400 no self-employment tax is owed",
+      "authority": [
+        "f1040sse-2024",
+        "f1040sse-2025",
+        "f1040sse-2026",
+        "i1040sse-2024",
+        "i1040sse-2025",
+        "i1040sse-2026"
+      ]
     },
     {
       "name": "line8d",
