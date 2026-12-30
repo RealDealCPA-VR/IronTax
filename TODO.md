@@ -2018,7 +2018,12 @@ Global acceptance rules (apply to every task):
   dependent parent, senior head of household, renter's, the rest of the stated credits, the other state tax credit)
   offset the line 11 balance. The split is asked only when the credits are more than the excess tax. Refused by
   name: stated credits over the $5,000,000 business credit limitation (2024-2026), and Section C (the solar credit
-  carryovers against AMT) is not figured. Form 540NR's Schedule P Part III stays refused (TODO 14.3).
+  carryovers against AMT) is not figured.
+  Part 13 done 2026-12-29: the same Part III limitation on Form 540NR (ca.ind.form_540nr 2.10.0), from Schedule P
+  (540NR) Part III: line 1 is Form 540NR line 42 and line 2 the prorated tentative minimum tax (Part II line 43).
+  Section A (line 50, then ca_credits_section_a) offsets the excess, Section B (lines 51-55, the rest of the stated
+  credits, renter's, Schedule S) the line 11 balance. Still refused by name: the limitation with a stated Schedule P
+  (540NR) AMT, and credits over the $5,000,000 business credit limitation.
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
 
@@ -2206,6 +2211,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (Schedule P (540NR) Part III, 14.4 part 13):** the same credit limitation on Form 540NR.
+  Gate: 2,103 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,064 authorities, 623 snapshots.
 - **2026-12-29 (Schedule P Part III, 14.4 part 12):** special credits limited by the tentative minimum tax.
   Gate: 2,102 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,064 authorities, 623 snapshots.
 - **2026-12-29 (FTB 3800 with a Form 540NR parent, 14.4 part 11):** the two Form 540NR worksheets.

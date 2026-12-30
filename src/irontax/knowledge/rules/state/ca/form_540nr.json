@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540nr",
-    "version": "2.9.0",
+    "version": "2.10.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California nonresident or part-year resident income tax return (Form 540NR)",
@@ -324,6 +324,10 @@
       "ca_5805_return_days": {
         "type": "number",
         "description": "The number of days after January 15 that the return was filed and its tax paid: 0 to 16, before February 1 (asked only when ca_5805_paid_before_feb_1)"
+      },
+      "ca_credits_section_a": {
+        "type": "money",
+        "description": "Of ca_nr_special_credits, the credits in Schedule P (540NR) Part III Section A, which reduce only the excess of line 42 over the tentative minimum tax (Section A2, credits with carryover provisions, and code 188, the credit for prior year alternative minimum tax); the rest are Section B credits that may reduce tax below it. Asked only when a tentative minimum tax limits the credits"
       }
     },
     "params": {
@@ -522,6 +526,18 @@
             }
           }
         }
+      },
+      "ca_business_credit_limit": {
+        "authority": [
+          "ftb-540nr-p-2024",
+          "ftb-540nr-p-2025",
+          "ftb-540nr-p-instructions-2024",
+          "ftb-540nr-p-instructions-2025"
+        ],
+        "by_year": {
+          "2024": 5000000,
+          "2025": 5000000
+        }
       }
     },
     "steps": [
@@ -644,9 +660,38 @@
         "note": "Line 5 and line 10 are rounded to four places and at most 1.0000, as on Form 540. The credit is not multiplied by line 38."
       },
       {
+        "name": "ca_nr_p3_excess",
+        "line": "Schedule P (540NR) Part III lines 1-3 (excess tax)",
+        "expr": "max(0, ca_nr_line42 - ca_nr_p_line43)",
+        "authority": [
+          "ftb-540nr-p-2024",
+          "ftb-540nr-p-2025",
+          "ftb-540nr-p-instructions-2024",
+          "ftb-540nr-p-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_p3_a2_used",
+        "line": "Schedule P (540NR) Part III Section A2 and line 10, column (b)",
+        "expr": "min(ca_credits_section_a if ca_credits_section_a <= ca_nr_special_credits else unsupported('ca_credits_section_a is part of ca_nr_special_credits, so it can not be more'), ca_nr_p3_excess - ca_nr_line50)",
+        "authority": [
+          "ftb-540nr-p-2024",
+          "ftb-540nr-p-2025",
+          "ftb-540nr-p-instructions-2024",
+          "ftb-540nr-p-instructions-2025"
+        ]
+      },
+      {
         "name": "ca_nr_line62",
         "line": "Form 540NR line 62",
-        "expr": "unsupported('the Schedule P (540NR) Part III credit limitation is not figured (TODO 14.3)') if (ca_amt_adjustments != 0 and ca_nr_credits_limited_by_tmt) or (ca_amt_adjustments == 0 and ca_nr_special_credits > 0 and ca_nr_p_line43 > 0 and ca_nr_line50 + ca_nr_special_credits > max(0, ca_nr_line42 - ca_nr_p_line43)) else ca_nr_line50 + ca_nr_line55 + ca_nr_special_credits + ca_nr_line61 + ca_nr_s_line12"
+        "expr": "unsupported('the Schedule P (540NR) Part III credit limitation with a stated alternative minimum tax is not figured') if ca_amt_adjustments != 0 and ca_nr_credits_limited_by_tmt else (unsupported('the business credit limitation (Schedule P (540NR) Part III, $5,000,000) is not figured') if ca_nr_special_credits > ca_business_credit_limit else ((ca_nr_line50 + ca_nr_line55 + ca_nr_special_credits + ca_nr_line61 + ca_nr_s_line12) if ca_amt_adjustments != 0 or ca_nr_p_line43 <= 0 or ca_nr_line50 + ca_nr_special_credits <= ca_nr_p3_excess else ca_nr_line50 + ca_nr_p3_a2_used + min(ca_nr_line55 + ca_nr_special_credits - ca_credits_section_a + ca_nr_line61 + ca_nr_s_line12, ca_nr_line42 - ca_nr_line50 - ca_nr_p3_a2_used)))",
+        "authority": [
+          "ftb-540nr-p-2024",
+          "ftb-540nr-p-2025",
+          "ftb-540nr-p-instructions-2024",
+          "ftb-540nr-p-instructions-2025"
+        ],
+        "note": "Schedule P (540NR) Part III with a tentative minimum tax: Section A credits (FTB 3506 on line 50, then ca_credits_section_a) offset only the excess tax (line 3, line 42 less the TMT); Section B credits (lines 51-55, the rest of the stated credits, renter's, the other state tax credit) offset the line 11 balance. When the credits are not more than the excess tax nothing is limited."
       },
       {
         "name": "ca_nr_line63",

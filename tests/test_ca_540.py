@@ -805,3 +805,16 @@ def test_schedule_p_part_iii_limits_section_a_credits_to_the_excess_tax():
     assert "ca_credits_section_a" not in wp.calculation["missing_facts"] and v["ca_line47"] == 400
     _, _, abstained = _run(2025, **case, ca_credits_section_a=4000)
     assert "can not be more" in abstained["ca_line64"]
+
+
+def test_schedule_p_540nr_part_iii_limits_section_a_credits():
+    # TODO 14.4 part 13 (2025). Line 19 133,000; line 31 8,807.64; line 36 .0662; line 35 125,000 - 117,000 x .5 =
+    # 66,500; line 37 4,402.30; line 39 153 x .5 = 76.50; line 42 4,325.80. Schedule P (540NR): line 35 250,000 -
+    # 210,000 = 40,000; line 38 125,000 / 250,000 = .5; line 40 105,000; line 42 8,207.57 / 210,000 = .0391; TMT
+    # 4,105.50. Part III excess tax 220.30: 1,000 of Section A credits uses 220.30, and the 2,000 Section B credits
+    # are used in full against the 4,105.50 balance: line 62 2,220.30, line 63 2,105.50.
+    _, v, _ = _nr(2025, wages=250000, salt_real_estate_taxes=30000, salt_personal_property_taxes=2000,
+                  mortgage_interest_form_1098=40000, ca_other_miscellaneous_expenses=50000, ca_nr_ca_agi=125000,
+                  ca_withholding=0, ca_nr_special_credits=3000, ca_credits_section_a=1000)
+    assert (v["ca_nr_line42"], v["ca_nr_p_line43"]) == (Decimal("4325.8"), Decimal("4105.5"))
+    assert (v["ca_nr_line62"], v["ca_nr_line63"]) == (Decimal("2220.3"), Decimal("2105.5"))

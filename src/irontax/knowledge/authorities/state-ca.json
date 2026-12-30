@@ -1312,7 +1312,11 @@
       "Alternative Minimum Tax. Subtract line 44 from line 43. If zero or less, enter -0- here and on Form 540NR, line 71.",
       "Enter the amount from Form 540NR, line 42",
       "Enter the tentative minimum tax from Side 2, Part II, line 43.",
-      "This is your excess tax which may be offset by credits"
+      "This is your excess tax which may be offset by credits",
+      "Section A – Credits that reduce excess regular tax.",
+      "If zero or less enter -0- and see instructions. This is your excess tax which may be offset by credits",
+      "Section B – Credits that may reduce tax below tentative minimum tax.",
+      "If line 3 is more than zero, enter the total of line 2 and the last entry in column (c)"
     ],
     "verification": "verified"
   },
@@ -1328,7 +1332,8 @@
     "locator": "Specific Line Instructions, Line 22",
     "url": "https://www.ftb.ca.gov/forms/2024/2024-540nr-p-instructions.html",
     "excerpts": [
-      "Certain Children Under Age 24 Your exemption amount is limited to the amount of your earned income plus $9,450 if condition 1, 2, or 3 below applies to you."
+      "Certain Children Under Age 24 Your exemption amount is limited to the amount of your earned income plus $9,450 if condition 1, 2, or 3 below applies to you.",
+      "there is a $5,000,000 limitation on the application of business credits."
     ],
     "verification": "verified"
   },
@@ -1359,7 +1364,11 @@
       "Alternative Minimum Tax. Subtract line 44 from line 43. If zero or less, enter -0- here and on Form 540NR, line 71.",
       "Enter the amount from Form 540NR, line 42",
       "Enter the tentative minimum tax from Side 2, Part II, line 43.",
-      "This is your excess tax which may be offset by credits"
+      "This is your excess tax which may be offset by credits",
+      "Section A – Credits that reduce excess regular tax.",
+      "If zero or less enter -0- and see instructions. This is your excess tax which may be offset by credits",
+      "Section B – Credits that may reduce tax below tentative minimum tax.",
+      "If line 3 is more than zero, enter the total of line 2 and the last entry in column (c)"
     ],
     "verification": "verified"
   },
@@ -1375,7 +1384,8 @@
     "locator": "Specific Line Instructions, Line 22",
     "url": "https://www.ftb.ca.gov/forms/2025/2025-540nr-p-instructions.html",
     "excerpts": [
-      "Certain Children Under Age 24 Your exemption amount is limited to the amount of your earned income plus $9,750 if condition 1, 2, or 3 below applies to you."
+      "Certain Children Under Age 24 Your exemption amount is limited to the amount of your earned income plus $9,750 if condition 1, 2, or 3 below applies to you.",
+      "there is a $5,000,000 limitation on the application of business credits."
     ],
     "verification": "verified"
   },
