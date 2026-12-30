@@ -151,6 +151,13 @@ Global acceptance rules (apply to every task):
 - [ ] 7.7 Package the MCP server for others to install: a one-command install (`pip install irontax` / `uvx irontax mcp`), a
   config snippet for Claude Desktop and Claude Code, tool descriptions that walk an agent through asking for missing
   facts, a listing in the MCP registry, and a test that drives the server over stdio exactly as a client would
+  Part 1 done 2026-12-30: irontax_resolve takes the whole case over MCP (facts plus the case lists, such as
+  partnership_k1s, rentals and assets, which were dropped before) and irontax_plan takes as_of and calendar; the
+  initialize result carries instructions (ask the user for missing_facts, never assume one, a refusal is not to be
+  worked around) and the tool descriptions say the same. README: install from the repository with pip or uvx, the
+  Claude Code `claude mcp add` line and the Claude Desktop config. Test tests/test_mcp_cases.py drives `irontax mcp`
+  over stdio with a K-1 case (hand-worked: taxable income 64,250, credit 3,980). Still open: a PyPI release (`pip
+  install irontax`, `uvx irontax mcp`) and the MCP registry listing, which need the user's accounts.
 - [ ] 7.8 Serve MCP over the tailnet from the office AI server (Ubuntu Linux, local network, no VPS): the MCP streamable
   HTTP transport (stdlib only) bound to the Tailscale address, never 0.0.0.0. Access through `tailscale serve` with
   tailnet identity headers and Tailscale ACLs limiting which devices may connect, plus a token as a fallback. The
@@ -2417,6 +2424,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (MCP whole cases and agent instructions, 7.7 part 1):** K-1s and other case lists over MCP.
+  Gate: 2,188 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,102 authorities, 654 snapshots.
 - **2026-12-30 (Form 8582-CR with the Schedule D Tax Worksheet, 13.16 part 75):** lines 6, 15 and 35.
   Gate: 2,186 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,102 authorities, 654 snapshots.
 - **2026-12-30 (estate and trust passive credits, 13.16 part 74):** Form 1041 K-1 credits through Form 8582-CR.

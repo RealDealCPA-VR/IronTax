@@ -15,30 +15,56 @@ PROTOCOL = "2025-06-18"
 _FACTS = {"type": "object", "description": "Facts keyed by name (see irontax_fact_schema). A value may be "
           "plain or {value, source: document|client_statement|assumption|computed|user, ref}."}
 
+# The case lists irontax.pipeline.resolve prepares before the rules run (the same keys as a case file for
+# `irontax resolve`; see examples/*.json and the README). Each is a list of objects; IronTax asks for what one lacks.
+CASE_LISTS = ("partnership_k1s", "s_corporation_k1s", "estate_trust_k1s", "rentals", "assets", "casualties",
+              "property_sales", "installment_sales", "like_kind_exchanges", "form_8814_children", "students",
+              "vehicles", "automobiles", "pfics", "cfcs", "fuel_claims")
+
+INSTRUCTIONS = (
+    "IronTax computes tax returns from facts and never guesses. Work in this order: (1) call irontax_fact_schema "
+    "once to learn the fact names; (2) call irontax_resolve (or irontax_calculate) with the facts the user gave; "
+    "(3) when the result lists missing_facts, or a calculation abstains with a reason, ask the user for exactly those "
+    "facts in plain words, using each fact's description, and call again with the answers. Never fill a missing fact "
+    "with an assumption the user did not make. A reason that names a provision IronTax does not figure is a refusal: "
+    "tell the user, do not work around it. Report figures with the authorities IronTax cites.")
+
 TOOLS = {
     "irontax_fact_schema": {
         "description": "List every fact IronTax rules can use: type, description, default (assumed if omitted), elections.",
         "inputSchema": {"type": "object", "properties": {}}},
     "irontax_calculate": {
         "description": "Deterministic calculation for a tax year with a full mathematical trace. Missing facts are "
-                       "reported, never guessed; unsupported years abstain.",
+                       "reported in missing_facts, never guessed: ask the user for them and call again. Unsupported "
+                       "years and provisions abstain with a reason. Facts only; for K-1s, rentals and other lists use "
+                       "irontax_resolve.",
         "inputSchema": {"type": "object", "required": ["tax_year", "facts", "targets"], "properties": {
             "tax_year": {"type": "integer"}, "facts": _FACTS,
             "targets": {"type": "array", "items": {"type": "string"}},
             "include_trace": {"type": "boolean"}}}},
     "irontax_resolve": {
         "description": "Full ten-stage case resolution: issues, authorities, calculations, alternatives, independent "
-                       "challenge, validation, classified conclusions and escalations (a work product).",
+                       "challenge, validation, classified conclusions and escalations (a work product). Takes the "
+                       "whole case: facts plus any of the case lists (Schedule K-1s, rentals, assets, sales and the "
+                       "rest), each prepared before the rules run. When the work product lists missing facts or "
+                       "questions, ask the user for those and call again.",
         "inputSchema": {"type": "object", "required": ["tax_year", "facts"], "properties": {
             "tax_year": {"type": "integer"}, "facts": _FACTS, "question": {"type": "string"},
-            "format": {"type": "string", "enum": ["json", "markdown"]}}}},
+            "format": {"type": "string", "enum": ["json", "markdown"]},
+            **{name: {"type": "array", "items": {"type": "object"},
+                      "description": f"Case list {name}, as in a case file for `irontax resolve` (README)"}
+               for name in CASE_LISTS}},
+            "additionalProperties": True}},
     "irontax_plan": {
         "description": "Search lawful planning alternatives (elections and permitted actions) against an objective; "
                        "every step is reported as proposed, never as completed.",
         "inputSchema": {"type": "object", "required": ["tax_year", "facts"], "properties": {
             "tax_year": {"type": "integer"}, "facts": _FACTS,
             "objective": {"type": "string", "enum": ["minimize_total_tax", "maximize_refund"]},
-            "max_actions": {"type": "integer"}}}},
+            "max_actions": {"type": "integer"},
+            "as_of": {"type": "string", "description": "today's date (YYYY-MM-DD): actions past their deadline are "
+                                                       "rejected"},
+            "calendar": {"type": "object", "description": "due dates that differ from the defaults (an extension)"}}}},
     "irontax_rules": {
         "description": "List rules, or show one rule's inputs, steps, parameters and authorities.",
         "inputSchema": {"type": "object", "properties": {"rule_id": {"type": "string"}}}},
@@ -69,11 +95,13 @@ def call_tool(name: str, args: dict) -> dict:
         return d
     if name == "irontax_resolve":
         from .pipeline import resolve
-        wp = resolve({"tax_year": args["tax_year"], "facts": args["facts"], "question": args.get("question", "")}, kb)
+        case = {k: v for k, v in args.items() if k != "format"}
+        case.setdefault("question", "")
+        wp = resolve(case, kb)
         return {"markdown": wp.to_markdown()} if args.get("format") == "markdown" else wp.to_dict()
     if name == "irontax_plan":
         from .planner import plan
-        return plan({"tax_year": args["tax_year"], "facts": args["facts"]}, kb,
+        return plan({k: args[k] for k in ("tax_year", "facts", "as_of", "calendar") if k in args}, kb,
                     objective=args.get("objective", "minimize_total_tax"),
                     max_actions=int(args.get("max_actions", 2))).to_dict()
     if name == "irontax_rules":
@@ -98,7 +126,7 @@ def handle(msg: dict) -> dict | None:
     mid, method = msg.get("id"), msg.get("method")
     if method == "initialize":
         return _ok(mid, {"protocolVersion": PROTOCOL, "capabilities": {"tools": {}},
-                         "serverInfo": {"name": "irontax", "version": __version__}})
+                         "serverInfo": {"name": "irontax", "version": __version__}, "instructions": INSTRUCTIONS})
     if method in ("notifications/initialized", "notifications/cancelled"):
         return None
     if method == "ping":

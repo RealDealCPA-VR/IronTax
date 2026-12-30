@@ -1,0 +1,47 @@
+"""TODO 7.7: the MCP server as an installed client drives it over stdio, with whole cases and the instructions that
+tell an agent to ask for missing facts instead of guessing."""
+import json
+import os
+import subprocess
+import sys
+
+from irontax import mcp_server
+
+K1 = {"partnership": "P", "beginning_basis": 50000, "material_participation": False, "trading_business": False,
+      "all_at_risk": True, "credits_from_passive_activity": True, "box1": 20000, "box15j": 5000}
+
+
+def _drive(repo_root, msgs):
+    stdin = "\n".join(json.dumps(m) for m in msgs) + "\n"
+    proc = subprocess.run([sys.executable, "-m", "irontax", "mcp"], input=stdin, capture_output=True, text=True,
+                          cwd=repo_root, env={**os.environ, "PYTHONPATH": str(repo_root / "src")}, timeout=120)
+    return [json.loads(x) for x in proc.stdout.splitlines() if x.strip()]
+
+
+def test_resolve_takes_the_whole_case_over_stdio(repo_root):
+    # The Form 8582-CR case of tests/test_form_8582cr.py (hand-worked there): a passive K-1 with 20,000 of income and
+    # a 5,000 credit; taxable income 64,250 and 3,980 of the credit allowed. The K-1 only reaches the engine when the
+    # tool passes the case list through.
+    out = _drive(repo_root, [
+        {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
+        {"jsonrpc": "2.0", "method": "notifications/initialized"},
+        {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
+        {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "irontax_resolve", "arguments": {
+            "tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000}, "partnership_k1s": [K1]}}}])
+    assert [m["id"] for m in out] == [1, 2, 3]
+    assert "missing_facts" in out[0]["result"]["instructions"]
+    tools = {t["name"]: t for t in out[1]["result"]["tools"]}
+    assert "partnership_k1s" in tools["irontax_resolve"]["inputSchema"]["properties"]
+    assert "ask the user" in tools["irontax_calculate"]["description"]
+    result = out[2]["result"]
+    assert result["isError"] is False
+    values = result["structuredContent"]["calculation"]["values"]
+    assert values["taxable_income"] == 64250 and values["general_business_credit"] == 3980
+
+
+def test_a_missing_fact_comes_back_as_a_question():
+    # A K-1 that does not say whether its credits are passive: the tool reports it as an error naming the fact to ask.
+    r = mcp_server.handle({"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {
+        "name": "irontax_resolve", "arguments": {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 1},
+                                                 "partnership_k1s": [{**K1, "credits_from_passive_activity": None}]}}})
+    assert r["result"]["isError"] and "credits_from_passive_activity" in r["result"]["content"][0]["text"]

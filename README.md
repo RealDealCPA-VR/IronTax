@@ -36,7 +36,7 @@ can't do something, it says so. It does not guess.
 | Benchmark cases (expected values from outside the engine) | **525 / 525**, false certification **0.0** |
 | Authority excerpts verified against stored sources | **1,102 / 1,102**, 0 unverified |
 | Official source snapshots, hash-checked | **654** |
-| Tests | **2,186** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **2,188** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -361,12 +361,27 @@ p = irontax.plan({"tax_year": 2024, "facts": {...}}, objective="minimize_total_t
 
 ### MCP
 
+Install from the repository (no dependencies; Python 3.11 or later), then register the server:
+
+```
+pip install "git+https://github.com/RealDealCPA-VR/IronTax.git"
+claude mcp add irontax -- irontax mcp                     # Claude Code
+```
+
+Without installing, `uvx` runs it from the repository:
+`uvx --from "git+https://github.com/RealDealCPA-VR/IronTax.git" irontax mcp`.
+
+Claude Desktop (`claude_desktop_config.json`):
+
 ```json
 { "mcpServers": { "irontax": { "command": "irontax", "args": ["mcp"] } } }
 ```
 
 Tools: `irontax_fact_schema`, `irontax_calculate`, `irontax_resolve`, `irontax_plan`, `irontax_rules`,
 `irontax_authority`, `irontax_capabilities`. None of them writes files or reaches the network.
+`irontax_resolve` takes the whole case, the same JSON as a case file: facts plus lists such as `partnership_k1s`,
+`s_corporation_k1s`, `estate_trust_k1s`, `rentals` and `assets`. The server's instructions tell the agent to
+ask the user for every missing fact IronTax reports and never to guess one.
 
 ### REST and GUI
 
