@@ -816,7 +816,7 @@
   },
   {
     "id": "fed.ind.ira_deduction",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "IRA deduction (Schedule 1 line 20, IRA Deduction Worksheet)",
@@ -1129,7 +1129,7 @@
       },
       {
         "name": "ira_line10",
-        "expr": "max(0, wages + dc_wages_added + ira_alimony_compensation + nontaxable_combat_pay) + max(0, schedule_c_net_profit + k1_se_earnings - se_tax_deduction - self_employed_plan_deduction)",
+        "expr": "max(0, wages + dc_wages_added + ira_alimony_compensation + nontaxable_combat_pay) + max(0, schedule_c_net_profit + farm_profit + k1_se_earnings - se_tax_deduction - self_employed_plan_deduction)",
         "line": "Lines 8-10",
         "authority": [
           "i1040gi-2024-ira",
@@ -1187,7 +1187,7 @@
   },
   {
     "id": "fed.ind.self_employed_plan",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Self-employed SEP, SIMPLE and qualified plan deduction (Schedule 1 line 16)",
@@ -1375,7 +1375,7 @@
       },
       {
         "name": "sep_step3",
-        "expr": "schedule_c_net_profit - round_dollar(se_tax_deduction_one_schedule)",
+        "expr": "(unsupported('The self-employed retirement plan worksheet with Schedule F farm earnings is not figured') if farm_profit != 0 else schedule_c_net_profit - round_dollar(se_tax_deduction_one_schedule))",
         "line": "Deduction Worksheet steps 1-3 (net profit less Schedule 1 line 15)",
         "authority": [
           "p560-2024",

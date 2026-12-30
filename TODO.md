@@ -1825,6 +1825,15 @@ Global acceptance rules (apply to every task):
   interest, line 25 recapture, a related party, a varying arithmetic component, a loss in the final payment year and
   payments after the fixed period. Still open: those, the other contingent sales and a property used partly as a
   home.
+- [ ] 13.31 Farm income: Schedule F (Form 1040), Schedule J farm income averaging, the farm optional method (Schedule SE
+  Part II), CRP payments on Schedule SE line 1b and Form 2210-F (farmers and fishers)
+  Part 1 done 2026-12-29: Schedule F line 34 (stated, as Schedule C line 31 is) on Schedule 1 line 6 and Schedule SE
+  line 1a (Instructions for Schedule F, 2024-2026, stored), and with Schedule C wherever self-employment earnings
+  count: EIC, Form 2441 and IRA compensation, QBI, the Form 461 business losses, the California EITC, and with two
+  Schedules SE the spouse's part (spouse_schedule_f_net_profit). New rule fed.ind.schedule_f. Refused by name: no
+  material participation (line E, Form 8582), a loss not all at risk (line 36b, Form 6198), CRP payments with social
+  security benefits (Schedule SE line 1b) and the self-employed plan worksheet with farm earnings. Form 2210-F stays
+  refused by name (farmer_or_fisherman_2210f). Still open: Schedule J, the optional method, line 1b and Form 2210-F.
 
 ## Phase 14 — State and local
 
@@ -2243,6 +2252,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (Schedule F, 13.31 part 1):** net farm profit on Schedule 1 line 6 and Schedule SE line 1a.
+  Gate: 2,118 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 200 rules, 1,073 authorities, 632 snapshots.
 - **2026-12-29 (two Schedules SE, gap closed under 4.2):** both spouses self-employed on a joint return.
   Gate: 2,112 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,067 authorities, 626 snapshots.
 - **2026-12-29 (Schedule S for up to six states, 14.3 part 8):** a separate Schedule S for each state.

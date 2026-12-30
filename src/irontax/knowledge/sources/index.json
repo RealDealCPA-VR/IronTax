@@ -7600,5 +7600,77 @@
   "text_sha256": "ea3d53f9c2d92f115e9709416650983655a0bf553f36e24399c1dd12ec9fdbd2",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "IRS"
+ },
+ {
+  "id": "irs-f1040sf-2024",
+  "title": "2024 Schedule F (Form 1040)",
+  "url": "https://www.irs.gov/pub/irs-prior/f1040sf--2024.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "4ba210ab59eb6599663d8efe834a3b55240050268ba323c221ba4fec61a0e511",
+  "original_bytes": 119058,
+  "file": "irs-f1040sf-2024.txt",
+  "text_sha256": "2805d50b558aa88817caa6fc2644d65f051d8d9cac04b403484ee7ee25755cbc",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i1040sf-2024",
+  "title": "Instructions for Schedule F (Form 1040) (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i1040sf--2024.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "881a31e220101042a0b2c04a727aec7d246f5ea7404a4d232d3c82f7d978f486",
+  "original_bytes": 318369,
+  "file": "irs-i1040sf-2024.txt",
+  "text_sha256": "12a5566a9f045e867e40e9b2dec33b96b2a11a6ecc711a58c65849f8520ca8f5",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-f1040sf-2025",
+  "title": "2025 Schedule F (Form 1040)",
+  "url": "https://www.irs.gov/pub/irs-prior/f1040sf--2025.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "c6f7f19e1a4f5729515b2ac4604a06e0c2215043fdf94ad0f914f76396d7ec09",
+  "original_bytes": 119133,
+  "file": "irs-f1040sf-2025.txt",
+  "text_sha256": "6d52959b5e4c464e7cacb2ad8224b0d10cd8b157b201d030f2ad17aaf08637c9",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i1040sf-2025",
+  "title": "Instructions for Schedule F (Form 1040) (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/i1040sf--2025.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "857bfefc9895a944b2f0094f229a59ab49e8a7395b9fad18ce85387a2e65ece2",
+  "original_bytes": 233236,
+  "file": "irs-i1040sf-2025.txt",
+  "text_sha256": "abbe32c95f52f177ce138c7ed777d6c44b3aa506916631802bfc9470a3a12608",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-f1040sf-2026",
+  "title": "2026 Schedule F (Form 1040)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f1040sf.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "7f09a6b4d6bd6488a5be43a563cd22b7bbb9ac8f46211e5372521d5ac0a7ae47",
+  "original_bytes": 116024,
+  "file": "irs-f1040sf-2026.txt",
+  "text_sha256": "8dafb86f91c7e46f3013ee65c95f2fbc8b34b42bb6c42feffdc9893a2273e773",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i1040sf-2026",
+  "title": "Instructions for Schedule F (Form 1040) (2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i1040sf.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "4f1a636c7d132546e16fbf6257ae5224364832293b37bce186ca95875496bf4a",
+  "original_bytes": 274270,
+  "file": "irs-i1040sf-2026.txt",
+  "text_sha256": "b2da40ace17b934d124818511698c81a05b16041b1e7e99741d61852ff54184e",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
  }
 ]

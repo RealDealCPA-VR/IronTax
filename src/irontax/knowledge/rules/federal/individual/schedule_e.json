@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.schedule_e_partnerships",
-    "version": "1.14.0",
+    "version": "1.15.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Rental real estate, royalties, partnership and S corporation income on Schedule E (Parts I and II) and Schedule 1 line 5, with the Form 461 excess business loss screen",
@@ -247,7 +247,7 @@
       },
       {
         "name": "f461_business_losses",
-        "expr": "max(0, -schedule_c_net_profit) + k1_business_losses + rental_business_losses + max(0, -form_4797_other_gains) + 3000",
+        "expr": "max(0, -schedule_c_net_profit) + max(0, -farm_profit) + k1_business_losses + rental_business_losses + max(0, -form_4797_other_gains) + 3000",
         "line": "Form 461 lines 2-8: the most the business losses could be (Schedule 1 lines 3-5 and up to $3,000 on Form 1040 line 7)"
       },
       {

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "fed.ind.schedule_f",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Schedule F: net farm profit or loss to Schedule 1 line 6 and Schedule SE line 1a",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1040sf-2024",
+      "f1040sf-2025",
+      "f1040sf-2026",
+      "i1040sf-2024",
+      "i1040sf-2025",
+      "i1040sf-2026"
+    ],
+    "forms": [
+      "Schedule F (Form 1040)"
+    ],
+    "notes": "Line 34 is stated (schedule_f_net_profit), as Schedule C line 31 is. It goes on Schedule 1 line 6 and Schedule SE line 1a, and joins Schedule C profit wherever self-employment earnings count (earned income for the EIC, Form 2441 and IRA compensation; QBI; the Form 461 business losses). Refused by name: no material participation (line E; passive activity rules, Form 8582), a loss with investment not all at risk (line 36b; Form 6198), CRP payments with social security benefits (Schedule SE line 1b), the farm optional method, and the self-employed retirement plan worksheet with farm earnings. Farm income averaging (Schedule J) is an election and is not offered.",
+    "inputs": {
+      "schedule_f_net_profit": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Schedule F farming business",
+        "description": "Schedule F line 34: net farm profit or (loss), carried to Schedule 1 line 6 and Schedule SE line 1a"
+      },
+      "schedule_f_material_participation": {
+        "type": "bool",
+        "description": "Schedule F line E: you materially participated in the farming business this year. Asked only with Schedule F"
+      },
+      "schedule_f_all_at_risk": {
+        "type": "bool",
+        "description": "Schedule F line 36a: all investment in the farming activity is at risk. Asked only with a loss"
+      },
+      "schedule_f_crp_with_social_security": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No Conservation Reserve Program payments received while receiving social security retirement or disability benefits (Schedule SE line 1b)",
+        "description": "You received social security retirement or disability benefits and Conservation Reserve Program payments are included on Schedule F line 4b (Schedule SE line 1b)"
+      }
+    },
+    "params": {},
+    "steps": [
+      {
+        "name": "farm_profit",
+        "line": "Schedule F line 34; Schedule 1 line 6; Schedule SE line 1a",
+        "expr": "0 if schedule_f_net_profit == 0 else (unsupported('A farm without material participation (Schedule F line E) is a passive activity (Form 8582), which is not figured for Schedule F') if not schedule_f_material_participation else (unsupported('A farm loss with some investment not at risk (Schedule F line 36b) goes through Form 6198, which is not figured for Schedule F') if schedule_f_net_profit < 0 and not schedule_f_all_at_risk else (unsupported('Conservation Reserve Program payments with social security benefits are subtracted on Schedule SE line 1b, which is not figured') if schedule_f_crp_with_social_security else schedule_f_net_profit)))",
+        "authority": [
+          "f1040sf-2024",
+          "f1040sf-2025",
+          "f1040sf-2026",
+          "i1040sf-2024",
+          "i1040sf-2025",
+          "i1040sf-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "farm_profit"
+    ]
+  }
+]

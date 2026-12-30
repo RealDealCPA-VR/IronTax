@@ -243,7 +243,8 @@
       "10 Combine lines 1 through 7 and 9. This is your additional income.",
       "15 Deductible part of self-employment tax. Attach Schedule SE",
       "26 Add lines 11 through 23 and 25. These are your adjustments to income.",
-      "Excess deductions of section 67(e) expenses from Schedule K-1 (Form 1041)"
+      "Excess deductions of section 67(e) expenses from Schedule K-1 (Form 1041)",
+      "6 Farm income or (loss)"
     ],
     "verification": "verified"
   },
@@ -319,7 +320,8 @@
       "11 Multiply line 6 by 2.9% (0.029)",
       "12 Self-employment tax. Add lines 10 and 11.",
       "Multiply line 12 by 50% (0.50). Enter here and on Schedule 1 (Form 1040),",
-      "If you received social security retirement or disability benefits, enter the amount of Conservation Reserve Program payments included on Schedule F, line 4b, or listed on Schedule K-1 (Form 1065), box 20, code AQ"
+      "If you received social security retirement or disability benefits, enter the amount of Conservation Reserve Program payments included on Schedule F, line 4b, or listed on Schedule K-1 (Form 1065), box 20, code AQ",
+      "1a Net farm profit or (loss) from Schedule F, line 34; and farm partnerships, Schedule K-1 (Form 1065), box 14, code A"
     ],
     "verification": "verified",
     "notes": "Line 7 (maximum combined wages and self-employment earnings subject to social security tax) is $184,500 for 2026."
@@ -7045,6 +7047,39 @@
       "If both spouses have self-employment income, each must file a separate Schedule SE.",
       "If both spouses participate, the income and deductions are allocated to the spouses based on their distributive shares.",
       "Each of you must file a separate Schedule SE and report the partnership income or loss on Schedule E (Form 1040), Part II, for income tax purposes."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f1040sf-2026",
+    "citation": "2026 Schedule F (Form 1040)",
+    "title": "Profit or loss from farming, tax year 2026",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f1040sf-2026",
+    "locator": "Lines E, 34 and 36",
+    "excerpts": [
+      "34 Net farm profit or (loss). Subtract line 33 from line 9",
+      "Did you “materially participate” in the operation of this business during 2026? If “No,” see instructions for limit on passive losses",
+      "36a All investment is at risk. 36b Some investment is not at risk."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1040sf-2026",
+    "citation": "Instructions for Schedule F (Form 1040) (2026)",
+    "title": "Where to report the net farm profit or loss, tax year 2026",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040sf-2026",
+    "locator": "Line 34; Line 4",
+    "excerpts": [
+      "Individuals. Enter your net profit or loss on line 34 and on Schedule 1 (Form 1040), line 6; and Schedule SE (Form 1040), line 1a.",
+      "don’t enter your loss on line 34 until you have applied the at-risk rules and the passive activity loss rules.",
+      "You may also be required to file Form 461, which limits the allowable loss.",
+      "You will deduct these payments from your net farm profit or loss on Schedule SE (Form 1040), line 1b."
     ],
     "verification": "verified"
   }

@@ -35,7 +35,7 @@
   },
   {
     "id": "fed.ind.form_2441_benefits",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Dependent care benefits: excluded and taxable amounts (Form 2441 Part III, lines 12-26)",
@@ -57,7 +57,7 @@
       "dc_exclusion_limit": {"authority": ["f2441-2024", "f2441-2025", "f2441-2026"], "by_year": {"2024": 5000, "2025": 5000, "2026": 7500}}
     },
     "steps": [
-      {"name": "dc_earned_before_benefits", "expr": "wages + adoption_wages_added + schedule_c_net_profit + k1_se_earnings - se_tax_deduction", "line": "Form 2441, lines 18-19 earned income (instructions for lines 4-5, without line 12 benefits)", "authority": ["i2441-2024", "i2441-2025", "i2441-2026"]},
+      {"name": "dc_earned_before_benefits", "expr": "wages + adoption_wages_added + schedule_c_net_profit + farm_profit + k1_se_earnings - se_tax_deduction", "line": "Form 2441, lines 18-19 earned income (instructions for lines 4-5, without line 12 benefits)", "authority": ["i2441-2024", "i2441-2025", "i2441-2026"]},
       {"name": "dc_spouse_earned", "expr": "dependent_care_spouse_earned_income if filing_status == 'mfj' else 0", "line": "Form 2441, lines 5 and 19"},
       {"name": "dc_line15", "expr": "0 if dependent_care_benefits == 0 else dependent_care_benefits + dependent_care_benefits_carryover_in - dependent_care_benefits_forfeited", "line": "Form 2441, lines 12-15"},
       {"name": "dc_part3_supported", "expr": "unsupported('Form 2441 Part III for benefits from your own sole proprietorship or partnership (line 22) is not implemented') if dependent_care_benefits_from_own_business else (unsupported('Form 2441 Part III for married filing separately (line 19 and the $2,500 limit) is not implemented') if filing_status == 'mfs' else True)", "authority": ["f2441-2024", "f2441-2025", "f2441-2026"]},

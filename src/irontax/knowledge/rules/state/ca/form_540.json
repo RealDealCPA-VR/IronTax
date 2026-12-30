@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540",
-    "version": "2.16.0",
+    "version": "2.17.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California resident income tax (Form 540 lines 7-115)",
@@ -7882,7 +7882,7 @@
       {
         "name": "ca_3514_line19",
         "line": "Form FTB 3514 line 19",
-        "expr": "wages + dc_wages_added + schedule_c_net_profit + k1_se_earnings - se_tax_deduction + ca_eitc_earned_income_adjustment"
+        "expr": "wages + dc_wages_added + schedule_c_net_profit + farm_profit + k1_se_earnings - se_tax_deduction + ca_eitc_earned_income_adjustment"
       },
       {
         "name": "ca_3514_line4",
