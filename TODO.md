@@ -1047,6 +1047,16 @@ Global acceptance rules (apply to every task):
   (corp_s382_unused_limitation_out). Refused by name: the year that includes the change date (382(b)(3)), built-in
   gains or losses (382(h)), carryovers not all pre-change losses, and 382(c)(2). Guard fed.corp.guard.ownership_change
   became fed.corp.guard.section_384 (input corp_section_384_acquisition), still open.)
+  Part 9 done 2026-12-30: section 384 (26 U.S.C. 384, stored as usc-26-384-2023; records irc-384-a to -e): after an
+  acquisition of control or an A, C or D reorganization with a gain corporation, income attributable to recognized
+  built-in gains (the year's gains up to the net unrealized built-in gain less earlier years', 384(c)(1)(C)) is not
+  offset by preacquisition losses of the other corporation; those losses offset only the rest, with the 80% and
+  section 382 limits still applying, and the unused losses carry forward (384(e)(1)). Computed when every NOL
+  carryover is limited or none is (the gain corporation's own, or the 384(b) common-control exception). Refused by
+  name: some carryovers limited (the 384(e)(2) ordering by loss year), and excess credits, net capital losses or
+  recognized built-in losses (384(c)(3)(B), (d)). Guard fed.corp.guard.section_384 removed. Tests in
+  tests/test_section_384.py. Still open from the heading: consolidated returns, insurance companies, RICs, REITs and
+  the tonnage tax (fed.corp.guard.consolidated_return).
 - [ ] 13.18 What 13.6 refuses or guards: Schedule K-1 (Form 1041) for each beneficiary (DNI by class of income, and
   the beneficiary side, now guarded by fed.ind.guard.k1), the Schedule D Tax Worksheet, Schedule I alternative
   minimum tax (stated today), the net operating loss of an estate or trust, grantor trusts, ESBTs and other special
@@ -2560,6 +2570,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (section 384, 13.17 part 9):** preacquisition losses kept off recognized built-in gains.
+  Gate: 2,243 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,147 authorities, 660 snapshots.
 - **2026-12-30 (Form 1099-B sales, 7.6 part 5):** the sale on a 1099-B becomes a Form 8949 transaction.
   Gate: 2,236 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,142 authorities, 659 snapshots.
 - **2026-12-30 (Forms 1098, 1099-G and 1099-NEC, 7.6 part 4):** three more documents read box by box.

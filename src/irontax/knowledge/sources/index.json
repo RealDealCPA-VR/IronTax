@@ -7996,5 +7996,17 @@
   "text_sha256": "ae3dacfc6c19dd4b4f2784d28ad2ba7f13ff6ee9958b7bf2e64d1f4b40b30b00",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "usc-26-384-2023",
+  "title": "26 U.S.C. 384: Limitation on use of preacquisition losses to offset built-in gains (2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/384?link-type=pdf&year=2023",
+  "retrieved": "2026-12-30",
+  "original_sha256": "db5520645e1289ea0e78e1fac0fee6d60fa9b3054edc7c1b0f2d76197658c9d3",
+  "original_bytes": 129649,
+  "file": "usc-26-384-2023.txt",
+  "text_sha256": "5e4cf6ab608556d8d768a5696fd76b331a9af2499e4e59ea70445488753ea2f8",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

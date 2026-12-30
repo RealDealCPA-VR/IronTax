@@ -9361,5 +9361,79 @@
       "Form 8582-CR is filed by individuals, estates, and trusts with any of the following credits from passive activities. • General business credits. • Qualified plug-in electric and electric vehicle credit."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "irc-384-a",
+    "citation": "IRC §384(a)",
+    "title": "26 U.S.C. 384(a): preacquisition losses may not offset recognized built-in gains",
+    "type": "statute",
+    "source_id": "usc-26-384-2023",
+    "locator": "26 U.S.C. §384(a)",
+    "url": "https://www.govinfo.gov/link/uscode/26/384?link-type=pdf&year=2023",
+    "excerpts": [
+      "income for any recognition period taxable year (to the extent attributable to recognized built-in gains) shall not be offset by any preacquisition loss (other than a preacquisition loss of the gain corporation)."
+    ],
+    "verification": "verified",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo)."
+  },
+  {
+    "id": "irc-384-b",
+    "citation": "IRC §384(b)(1)",
+    "title": "26 U.S.C. 384(b)(1): the exception for corporations under common control",
+    "type": "statute",
+    "source_id": "usc-26-384-2023",
+    "locator": "26 U.S.C. §384(b)(1)",
+    "url": "https://www.govinfo.gov/link/uscode/26/384?link-type=pdf&year=2023",
+    "excerpts": [
+      "Subsection (a) shall not apply to the preacquisition loss of any corporation if such corporation and the gain corporation were members of the same controlled group at all times during the 5-year period ending on the acquisition date."
+    ],
+    "verification": "verified",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo)."
+  },
+  {
+    "id": "irc-384-c",
+    "citation": "IRC §384(c)(1), (3), (4)",
+    "title": "26 U.S.C. 384(c): recognized built-in gain, its limitation, preacquisition loss and gain corporation",
+    "type": "statute",
+    "source_id": "usc-26-384-2023",
+    "locator": "26 U.S.C. §384(c)",
+    "url": "https://www.govinfo.gov/link/uscode/26/384?link-type=pdf&year=2023",
+    "excerpts": [
+      "The term ‘‘recognized built-in gain’’ means any gain recognized during the recognition period on the disposition of any asset",
+      "The amount of the recognized built-in gains for any recognition period taxable year shall not exceed— (i) the net unrealized built-in gain, re- duced by",
+      "(ii) the recognized built-in gains for prior years ending in the recognition period which (but for this section) would have been offset by preacquisition losses.",
+      "The term ‘‘gain corporation’’ means any cor- poration with a net unrealized built-in gain."
+    ],
+    "verification": "verified",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo)."
+  },
+  {
+    "id": "irc-384-d",
+    "citation": "IRC §384(d)",
+    "title": "26 U.S.C. 384(d): the limitation also applies to excess credits and net capital losses",
+    "type": "statute",
+    "source_id": "usc-26-384-2023",
+    "locator": "26 U.S.C. §384(d)",
+    "url": "https://www.govinfo.gov/link/uscode/26/384?link-type=pdf&year=2023",
+    "excerpts": [
+      "Rules similar to the rules of subsection (a) shall also apply in the case of any excess credit"
+    ],
+    "verification": "verified",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo)."
+  },
+  {
+    "id": "irc-384-e",
+    "citation": "IRC §384(e)",
+    "title": "26 U.S.C. 384(e): ordering rules",
+    "type": "statute",
+    "source_id": "usc-26-384-2023",
+    "locator": "26 U.S.C. §384(e)",
+    "url": "https://www.govinfo.gov/link/uscode/26/384?link-type=pdf&year=2023",
+    "excerpts": [
+      "such gain shall not be taken into account in determining under section 172(b)(2) the amount of such loss which may be carried to other taxable years.",
+      "taxable income shall be treated as having been offset 1st by the loss subject to such limita- tion."
+    ],
+    "verification": "verified",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo)."
   }
 ]

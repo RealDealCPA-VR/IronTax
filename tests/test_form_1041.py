@@ -130,7 +130,7 @@ def test_niit_needs_form_8960_lines_only_above_the_top_bracket(kb):
 
 
 def test_a_fiduciary_case_runs_only_its_own_issues_and_guards(kb):
-    wp, v = fid(kb, 2025, {**COMPLEX_2025, "fid_special_entity": True, "corp_section_384_acquisition": True})
+    wp, v = fid(kb, 2025, {**COMPLEX_2025, "fid_special_entity": True, "corp_consolidated_or_special": True})
     assert [g["rule"] for g in wp.calculation["guards_fired"]] == ["fed.fid.guard.special_entities"]
     assert "corp_line31" not in v and "total_income" not in v
     assert "(Form 1041)" in render_markdown(wp).splitlines()[0]

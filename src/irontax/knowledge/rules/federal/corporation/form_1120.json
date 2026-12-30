@@ -927,7 +927,7 @@
   },
   {
     "id": "fed.corp.taxable_income",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "status": "validated",
     "kind": "calculation",
     "title": "The NOL deduction (80% limit for post-2017 NOLs) and taxable income (Form 1120 lines 29a-30)",
@@ -946,12 +946,17 @@
       "irc-382-a",
       "irc-382-b",
       "irc-382-c",
-      "irc-382-d"
+      "irc-382-d",
+      "irc-384-a",
+      "irc-384-b",
+      "irc-384-c",
+      "irc-384-d",
+      "irc-384-e"
     ],
     "forms": [
       "Form 1120 lines 29a, 29c and 30"
     ],
-    "notes": "NOLs arising in tax years beginning before 2018 are used first and in full against taxable income after special deductions; post-2017 NOLs are limited to 80% of the excess of that income, figured without the section 250 deduction, over the pre-2018 carryover. A negative line 30 is the year's NOL, carried forward with the unused post-2017 carryover. Pre-2018 NOLs expire after 20 years: the input must leave out expired amounts. After an ownership change (section 382), the taxable income pre-change losses may offset is limited to the value of the old loss corporation times the long-term tax-exempt rate, plus the unused limitation carried from the prior post-change year (section 382(a) and (b)(1)-(2)); all NOL carryovers must be pre-change losses, and a year that includes the change date, built-in gains or losses (section 382(h)) and a broken business continuity with a limitation carried in are refused by name. The section 384 limit is reported by guard fed.corp.guard.section_384. With charitable contributions, the 10% limit uses taxable income after the NOL deduction, so the carryovers must be used in full; when they are not, the remaining NOL carryover and the contributions carryover (sections 172(b)(2) and 170(d)(2)(B)) are refused by name.",
+    "notes": "NOLs arising in tax years beginning before 2018 are used first and in full against taxable income after special deductions; post-2017 NOLs are limited to 80% of the excess of that income, figured without the section 250 deduction, over the pre-2018 carryover. A negative line 30 is the year's NOL, carried forward with the unused post-2017 carryover. Pre-2018 NOLs expire after 20 years: the input must leave out expired amounts. After an ownership change (section 382), the taxable income pre-change losses may offset is limited to the value of the old loss corporation times the long-term tax-exempt rate, plus the unused limitation carried from the prior post-change year (section 382(a) and (b)(1)-(2)); all NOL carryovers must be pre-change losses, and a year that includes the change date, built-in gains or losses (section 382(h)) and a broken business continuity with a limitation carried in are refused by name. The section 384 limit is reported by guard fed.corp.guard.section_384. With charitable contributions, the 10% limit uses taxable income after the NOL deduction, so the carryovers must be used in full; when they are not, the remaining NOL carryover and the contributions carryover (sections 172(b)(2) and 170(d)(2)(B)) are refused by name. Section 384 (26 U.S.C. 384, usc-26-384-2023): after an acquisition of control or an A, C or D reorganization with a gain corporation, income attributable to recognized built-in gains (limited to the net unrealized built-in gain less earlier years') is not offset by preacquisition losses of the other corporation; the unused losses carry forward (384(e)(1)). Computed when every NOL carryover is limited or none is; some limited, or excess credits, net capital losses or recognized built-in losses, are refused by name.",
     "inputs": {
       "corp_nol_carryover_pre2018": {
         "type": "money",
@@ -1006,6 +1011,41 @@
       "corp_nol_all_pre_change": {
         "type": "bool",
         "description": "Every NOL carryover to the year is a pre-change loss (section 382(d)(1)): none arose after the change date"
+      },
+      "corp_section_384_acquisition": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No section 384 limit on using preacquisition losses",
+        "description": "Section 384(a): the corporation acquired control of another corporation, or the assets of a corporation in a reorganization described in section 368(a)(1)(A), (C) or (D), either was a gain corporation (a net unrealized built-in gain), and this is a recognition period taxable year"
+      },
+      "corp_s384_nol_carryovers": {
+        "type": "enum",
+        "values": [
+          "all_limited",
+          "none_limited",
+          "some_limited"
+        ],
+        "description": "Section 384(a)-(b): whether this year's NOL carryovers are preacquisition losses of a corporation other than the gain corporation that section 384 limits: all_limited, none_limited (the gain corporation's own losses, or excepted under 384(b) because both corporations were in the same controlled group for the 5 years ending on the acquisition date), or some_limited"
+      },
+      "corp_s384_recognized_builtin_gain": {
+        "type": "money",
+        "description": "Section 384(c)(1)(A)-(B): the gain corporation's gain recognized this year on assets it held on the acquisition date, up to each asset's built-in gain on that date, plus income items attributable to periods before the acquisition date"
+      },
+      "corp_s384_nubig": {
+        "type": "money",
+        "description": "Section 384(c)(8) and 382(h): the gain corporation's net unrealized built-in gain on the acquisition date"
+      },
+      "corp_s384_prior_rbig": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No recognized built-in gains in earlier recognition period years",
+        "description": "Section 384(c)(1)(C)(ii): recognized built-in gains of earlier years in the recognition period that (but for section 384) would have been offset by preacquisition losses"
+      },
+      "corp_s384_credits_or_capital_loss": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No excess credit or net capital loss carryover of a corporation other than the gain corporation",
+        "description": "Section 384(d): an excess credit or a net capital loss carryover of a corporation other than the gain corporation, or a recognized built-in loss of a corporation with a net unrealized built-in loss (section 384(c)(3)(B))"
       }
     },
     "steps": [
@@ -1031,9 +1071,28 @@
         ]
       },
       {
+        "name": "corp_s384_rbig",
+        "expr": "min(corp_s384_recognized_builtin_gain, max(0, corp_s384_nubig - corp_s384_prior_rbig))",
+        "line": "Section 384(c)(1): this year's recognized built-in gains, no more than the net unrealized built-in gain less earlier years' recognized built-in gains",
+        "authority": [
+          "irc-384-c"
+        ]
+      },
+      {
+        "name": "corp_s384_cap",
+        "expr": "unsupported('section 384 with an excess credit, a net capital loss or a recognized built-in loss of a corporation other than the gain corporation (section 384(c)(3)(B), (d))') if corp_s384_credits_or_capital_loss else unsupported('section 384 with only some NOL carryovers limited: which losses offset the recognized built-in gains depends on the loss years (section 384(e)(2))') if corp_s384_nol_carryovers == 'some_limited' else max(0, corp_ti_after_special - corp_s384_rbig) if corp_s384_nol_carryovers == 'all_limited' else max(0, corp_ti_after_special)",
+        "line": "Section 384(a): income attributable to recognized built-in gains is not offset by the limited preacquisition losses; they offset only the rest",
+        "authority": [
+          "irc-384-a",
+          "irc-384-b",
+          "irc-384-d",
+          "irc-384-e"
+        ]
+      },
+      {
         "name": "corp_nol_pre2018_used",
-        "expr": "min(corp_nol_carryover_pre2018, max(0, corp_ti_after_special), corp_s382_limitation if corp_section_382_ownership_change else corp_nol_carryover_pre2018)",
-        "line": "Line 29a: pre-2018 NOLs; after an ownership change, no more than the section 382 limitation",
+        "expr": "min(corp_nol_carryover_pre2018, max(0, corp_ti_after_special), corp_s382_limitation if corp_section_382_ownership_change else corp_nol_carryover_pre2018, corp_s384_cap if corp_section_384_acquisition else corp_nol_carryover_pre2018)",
+        "line": "Line 29a: pre-2018 NOLs; after an ownership change, no more than the section 382 limitation; after a section 384 acquisition, not against recognized built-in gains",
         "authority": [
           "i1120-2024",
           "i1120-2025",
@@ -1041,13 +1100,18 @@
           "irc-382-a",
           "irc-382-b",
           "irc-382-c",
-          "irc-382-d"
+          "irc-382-d",
+          "irc-384-a",
+          "irc-384-b",
+          "irc-384-c",
+          "irc-384-d",
+          "irc-384-e"
         ]
       },
       {
         "name": "corp_nol_post2017_used",
-        "expr": "min(corp_nol_carryover_post2017, max(0, corp_ti_after_special + corp_sch_c_line22c - corp_nol_carryover_pre2018) * 0.80, corp_s382_limitation - corp_nol_pre2018_used if corp_section_382_ownership_change else corp_nol_carryover_post2017)",
-        "line": "Line 29a: post-2017 NOLs (80% limit); after an ownership change, no more than the section 382 limitation left",
+        "expr": "min(corp_nol_carryover_post2017, max(0, corp_ti_after_special + corp_sch_c_line22c - corp_nol_carryover_pre2018) * 0.80, corp_s382_limitation - corp_nol_pre2018_used if corp_section_382_ownership_change else corp_nol_carryover_post2017, corp_s384_cap - corp_nol_pre2018_used if corp_section_384_acquisition else corp_nol_carryover_post2017)",
+        "line": "Line 29a: post-2017 NOLs (80% limit); after an ownership change, no more than the section 382 limitation left; after a section 384 acquisition, not against recognized built-in gains",
         "authority": [
           "i1120-2024",
           "i1120-2025",
@@ -1055,7 +1119,12 @@
           "irc-382-a",
           "irc-382-b",
           "irc-382-c",
-          "irc-382-d"
+          "irc-382-d",
+          "irc-384-a",
+          "irc-384-b",
+          "irc-384-c",
+          "irc-384-d",
+          "irc-384-e"
         ]
       },
       {
@@ -1120,7 +1189,8 @@
       "corp_nol_pre2018_used",
       "corp_nol_post2017_used",
       "corp_nol_carryover_out",
-      "corp_s382_unused_limitation_out"
+      "corp_s382_unused_limitation_out",
+      "corp_s384_rbig"
     ]
   },
   {
@@ -1323,39 +1393,6 @@
       "corp_line33",
       "corp_amount_owed",
       "corp_overpayment"
-    ]
-  },
-  {
-    "id": "fed.corp.guard.section_384",
-    "version": "2.0.0",
-    "status": "validated",
-    "kind": "guard",
-    "jurisdiction": "US",
-    "years": [
-      2024,
-      2026
-    ],
-    "title": "An acquisition limiting the use of preacquisition losses against recognized built-in gains (section 384)",
-    "authorities": [
-      "i1120-2024",
-      "i1120-2025",
-      "i1120-2026"
-    ],
-    "inputs": {
-      "corp_section_384_acquisition": {
-        "type": "bool",
-        "default": false,
-        "assumption": "No section 384 limit on using preacquisition losses",
-        "description": "The corporation acquired control of another corporation, or its assets in a reorganization, and either had a net unrealized built-in gain (section 384)"
-      }
-    },
-    "condition": "corp_section_384_acquisition",
-    "provision": "Section 384 limit on preacquisition losses",
-    "message": "The section 384 limit on offsetting recognized built-in gains with preacquisition losses is not computed.",
-    "todo": "13.17",
-    "affects": [
-      "corp_line30",
-      "corp_line31"
     ]
   },
   {

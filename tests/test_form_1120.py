@@ -157,15 +157,15 @@ def test_schedule_j_and_payments(kb):
 
 
 def test_a_corporation_case_runs_only_its_own_issues_and_guards(kb):
-    wp, v = corp(kb, 2026, {"corp_gross_receipts": 50000, "corp_section_384_acquisition": True})
+    wp, v = corp(kb, 2026, {"corp_gross_receipts": 50000, "corp_consolidated_or_special": True})
     assert v["corp_line31"] == 10500 and "total_income" not in v
-    assert [g["rule"] for g in wp.calculation["guards_fired"]] == ["fed.corp.guard.section_384"]
+    assert [g["rule"] for g in wp.calculation["guards_fired"]] == ["fed.corp.guard.consolidated_return"]
     assert not wp.calculation.get("guards_undetermined")
     assert "(Form 1120)" in render_markdown(wp).splitlines()[0]
 
 
 def test_an_individual_case_does_not_run_corporation_guards(kb):
-    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 1000, "corp_section_384_acquisition": True}}, kb)
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 1000, "corp_consolidated_or_special": True}}, kb)
     assert not [g for g in wp.calculation["guards_fired"] if g["rule"].startswith("fed.corp.")]
 
 
