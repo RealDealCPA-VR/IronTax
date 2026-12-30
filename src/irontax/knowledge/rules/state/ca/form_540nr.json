@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540nr",
-    "version": "2.14.0",
+    "version": "2.15.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California nonresident or part-year resident income tax return (Form 540NR)",
@@ -157,19 +157,9 @@
         "assumption": "No special credits on Form 540NR lines 58-60",
         "description": "Form 540NR lines 58-60: the other special credits, as figured (lines 50-55 and 61 are figured)"
       },
-      "ca_nr_credits_limited_by_tmt": {
-        "type": "bool",
-        "default": false,
-        "assumption": "Credits are not limited by the tentative minimum tax",
-        "description": "With a stated Schedule P (540NR) AMT: Part III limits the credits on Form 540NR lines 50-61 (the tentative minimum tax is more than line 42 less the credits)"
-      },
       "ca_nr_rental_months": {
         "type": "count",
         "description": "Nonrefundable Renter's Credit Qualification Record question 11 (Form 540NR): full months you were a California resident and rented your principal residence in California"
-      },
-      "ca_nr_amt": {
-        "type": "money",
-        "description": "Form 540NR line 71: alternative minimum tax from Schedule P (540NR), as figured, when Schedule P (540) Part I has stated adjustments or preferences (enter 0 if none)"
       },
       "ca_nr_refundable_credits": {
         "type": "money",
@@ -388,6 +378,14 @@
       "ca_ftb_3870_election": {
         "type": "bool",
         "description": "You elect on form FTB 3870 to receive an annual refundable credit in future years for the business credits disallowed by the $5,000,000 limitation (irrevocable; otherwise they carry over). Asked only when credits are disallowed"
+      },
+      "ca_nr_p_ca_adjustments": {
+        "type": "money",
+        "description": "Schedule P (540NR) Part II lines 26, 27, 29 and 31, net, as figured: the NOL adjustment from Schedule CA (540NR) column E, less the AMTI exclusion, plus the adjustments and preferences that relate to Schedule CA (540NR) column E income and deductions (California sources while a nonresident, all sources while a resident), less the California AMT NOL deduction (at most 90% of line 30). Asked only with stated Part I adjustments (ca_amt_adjustments)"
+      },
+      "ca_nr_p_itemized_adjustments": {
+        "type": "money",
+        "description": "The part of ca_amt_adjustments on Schedule P Part I lines 4 and 7 (home equity interest not used for the home, the investment interest expense adjustment), which Schedule P (540NR) line 34 takes out of the itemized deductions (lines 2, 3 and 5 are figured). Asked only with stated Part I adjustments"
       }
     },
     "params": {
@@ -761,21 +759,27 @@
         "expr": "ca_nr_line40 + ca_nr_line41"
       },
       {
+        "name": "ca_nr_p_line32",
+        "line": "Schedule P (540NR) line 32 (lines 25-31)",
+        "expr": "ca_nr_line32 + (ca_nr_p_ca_adjustments if ca_amt_adjustments != 0 else 0)",
+        "note": "Line 25 is Form 540NR line 32; lines 26, 27, 29 and 31 are stated net with stated Part I adjustments, else 0."
+      },
+      {
         "name": "ca_nr_p_line35",
         "line": "Schedule P (540NR) line 35",
-        "expr": "max(0, ca_line17 - ca_p_line21)",
-        "note": "Line 33 less the Part I itemized deductions (lines 2, 3, 5 and the line 18 reduction): with no stated adjustments, AGI less AMTI."
+        "expr": "max(0, ca_line17 - ca_p_line21 + (ca_amt_adjustments - ca_nr_p_itemized_adjustments if ca_amt_adjustments != 0 else 0))",
+        "note": "Line 33 plus line 34: the itemized deductions less Part I lines 2-5 and 7, which is line 17 less Part I line 21 with the other stated adjustments put back (0 with the standard deduction)."
       },
       {
         "name": "ca_nr_p_line38",
         "line": "Schedule P (540NR) line 38",
-        "expr": "0 if ca_nr_p_line35 + ca_p_amti <= 0 else min(1, max(0, round_to(ca_nr_line32 / (ca_nr_p_line35 + ca_p_amti), 4)))"
+        "expr": "0 if ca_nr_p_line35 + ca_p_amti <= 0 else min(1, max(0, round_to(ca_nr_p_line32 / (ca_nr_p_line35 + ca_p_amti), 4)))"
       },
       {
         "name": "ca_nr_p_line40",
         "line": "Schedule P (540NR) line 40",
-        "expr": "ca_nr_line32 - round_cents(ca_nr_p_line35 * ca_nr_p_line38)",
-        "note": "Line 32 is line 25 (lines 26-31 are 0 without stated adjustments)."
+        "expr": "ca_nr_p_line32 - round_cents(ca_nr_p_line35 * ca_nr_p_line38)",
+        "note": "Line 32 less line 39 (line 32 itself with the standard deduction, line 35 being 0)."
       },
       {
         "name": "ca_nr_p_line42",
@@ -785,17 +789,17 @@
       {
         "name": "ca_nr_p_line43",
         "line": "Schedule P (540NR) line 43",
-        "expr": "unsupported('Schedule P (540NR) with stated AMT adjustments or preferences is not figured') if ca_amt_adjustments != 0 else round_cents(max(0, ca_nr_p_line40) * ca_nr_p_line42)"
+        "expr": "round_cents(max(0, ca_nr_p_line40) * ca_nr_p_line42)"
       },
       {
         "name": "ca_nr_line71",
         "line": "Form 540NR line 71 (Schedule P (540NR) line 45)",
-        "expr": "ca_nr_amt if ca_amt_adjustments != 0 else max(0, ca_nr_p_line43 - ca_nr_line37)"
+        "expr": "max(0, ca_nr_p_line43 - ca_nr_line37)"
       },
       {
         "name": "ca_nr_line50",
         "line": "Form 540NR line 50 (form FTB 3506)",
-        "expr": "0 if ca_3506_line12 <= 0 else (0 if not ca_nr_ca_source_earned_income else (ca_3506_line12 if ca_amt_adjustments != 0 or ca_nr_p_line43 <= 0 else min(ca_3506_line12, max(0, ca_nr_line42 - ca_nr_p_line43))))",
+        "expr": "0 if ca_3506_line12 <= 0 else (0 if not ca_nr_ca_source_earned_income else (ca_3506_line12 if ca_nr_p_line43 <= 0 else min(ca_3506_line12, max(0, ca_nr_line42 - ca_nr_p_line43))))",
         "note": "The credit is not prorated; a nonresident needs California-source earned income. With a tentative minimum tax it offsets only line 42 less line 43 (Schedule P (540NR) Part III Section A1)."
       },
       {
@@ -947,7 +951,7 @@
       {
         "name": "ca_nr_line62",
         "line": "Form 540NR line 62",
-        "expr": "unsupported('the Schedule P (540NR) Part III credit limitation with a stated alternative minimum tax is not figured') if ca_amt_adjustments != 0 and ca_nr_credits_limited_by_tmt else (((ca_nr_line50 + ca_nr_line55 + ca_nr_credits_after_limit + ca_nr_line61 + ca_nr_s_line12) if ca_amt_adjustments != 0 or ca_nr_p_line43 <= 0 or ca_nr_line50 + ca_nr_credits_after_limit <= ca_nr_p3_excess else ca_nr_line50 + ca_nr_p3_a2_used + min(ca_nr_line55 + ca_nr_credits_after_limit - ca_credits_section_a + ca_nr_line61 + ca_nr_s_line12, ca_nr_line42 - ca_nr_line50 - ca_nr_p3_a2_used)))",
+        "expr": "((ca_nr_line50 + ca_nr_line55 + ca_nr_credits_after_limit + ca_nr_line61 + ca_nr_s_line12) if ca_nr_p_line43 <= 0 or ca_nr_line50 + ca_nr_credits_after_limit <= ca_nr_p3_excess else ca_nr_line50 + ca_nr_p3_a2_used + min(ca_nr_line55 + ca_nr_credits_after_limit - ca_credits_section_a + ca_nr_line61 + ca_nr_s_line12, ca_nr_line42 - ca_nr_line50 - ca_nr_p3_a2_used))",
         "authority": [
           "ftb-540nr-p-2024",
           "ftb-540nr-p-2025",
@@ -1899,6 +1903,7 @@
       "ca_nr_s_line12",
       "ca_nr_line62",
       "ca_nr_line63",
+      "ca_nr_p_line32",
       "ca_nr_p_line40",
       "ca_nr_p_line42",
       "ca_nr_p_line43",

@@ -478,7 +478,6 @@ def test_form_540nr_dependent_care_credit_needs_california_earned_income():
 
 @pytest.mark.parametrize("extra, words", [
     ({"ca_resident": True}, "not both"),
-    ({"ca_amt_adjustments": 5000, "ca_nr_amt": 0, "ca_nr_credits_limited_by_tmt": True}, "Schedule P (540NR)"),
     ({"ca_5805_short_method": True, "ca_prior_year_tax": 3000, "ca_prior_year_ca_agi": 80000, "ca_5805_annualized": True}, "annualized"),
 ])
 def test_form_540nr_refusals(extra, words):
@@ -531,11 +530,24 @@ def test_schedule_p_540nr_amt():
     assert v["ca_nr_line71"] == Decimal("169.5")                        # 4,105.50 - 3,936.00
 
 
-def test_schedule_p_540nr_with_stated_adjustments_asks_for_the_amt():
-    wp, _, _ = _nr(2025, ca_amt_adjustments=5000)
-    assert "ca_nr_amt" in wp.calculation["missing_facts"]
+def test_schedule_p_540nr_with_stated_adjustments():
+    # TODO 14.4 part 16. The case above (AMTI 210,000, line 35 40,000, regular tax 3,936.00) with 10,000 of stated
+    # Part I adjustments (none on lines 4 or 7), 4,000 of them in Schedule CA (540NR) column E: AMTI 220,000; TMT
+    # (220,000 - 92,749) x 7% = 8,907.57; line 42 8,907.57 / 220,000 = .0405. Line 32 125,000 + 4,000 = 129,000; line 35
+    # 250,000 - 220,000 + 10,000 = 40,000; line 37 260,000; line 38 .4962; line 39 19,848; line 40 109,152; line 43
+    # 4,420.66; line 45 (Form 540NR line 71) 484.66.
+    case = dict(wages=250000, salt_real_estate_taxes=30000, salt_personal_property_taxes=2000,
+                mortgage_interest_form_1098=40000, ca_other_miscellaneous_expenses=60000, ca_nr_ca_agi=125000,
+                ca_withholding=0, ca_amt_adjustments=10000)
+    wp, _, _ = _nr(2025, **case)
+    assert {"ca_nr_p_ca_adjustments", "ca_nr_p_itemized_adjustments"} <= set(wp.calculation["missing_facts"])
+    _, v, ab = _nr(2025, **case, ca_nr_p_ca_adjustments=4000, ca_nr_p_itemized_adjustments=0)
+    assert (v["ca_p_amti"], v["ca_p_line24"], v["ca_nr_p_line42"]) == (220000, Decimal("8907.57"), Decimal("0.0405")), ab
+    assert (v["ca_nr_p_line40"], v["ca_nr_p_line43"]) == (109152, Decimal("4420.66"))
+    assert v["ca_nr_line71"] == Decimal("484.66")
+    # Without stated adjustments nothing more is asked.
     wp, v, _ = _nr(2025)
-    assert "ca_nr_amt" not in wp.calculation["missing_facts"] and v["ca_nr_line71"] == 0
+    assert "ca_nr_p_ca_adjustments" not in wp.calculation["missing_facts"] and v["ca_nr_line71"] == 0
 
 
 def test_form_540nr_part_year_caleitc_is_prorated():

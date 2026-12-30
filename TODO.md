@@ -2427,6 +2427,15 @@ Global acceptance rules (apply to every task):
   tests in tests/test_ca_business_credit_limit.py (wages 100,000,000: line 35 12,260,269.54; 7,000,000 of 8,000,000
   credits are business credits: 2,000,000 disallowed, line 47 6,000,000). Still refused by name in 14.4: the
   limitation with a stated Schedule P (540NR) AMT.
+  Part 16 done 2026-12-30: Schedule P (540NR) Part II with stated Part I adjustments (ca.ind.form_540nr 2.15.0), so the
+  Part III credit limitation works for them too. Line 32 is California AGI plus lines 26, 27, 29 and 31 stated net
+  (ca_nr_p_ca_adjustments: the column E NOL adjustment, the AMTI exclusion, the column E adjustments and preferences,
+  the California AMT NOL deduction); line 35 is the itemized deductions less Part I lines 2-5 and 7, with the stated
+  lines 4 and 7 (ca_nr_p_itemized_adjustments) taken out; lines 38-45 follow. The stated AMT (ca_nr_amt) and
+  ca_nr_credits_limited_by_tmt are gone. Hand-worked test in tests/test_ca_540.py (10,000 of adjustments, 4,000 of
+  them California: line 40 109,152, line 43 4,420.66, Form 540NR line 71 484.66). Still open in 14.4: the other
+  refusals in the parts above (FTB 3803 for more than one child, a California filing status that differs from the
+  federal one for reasons other than registered domestic partnership, the FTB 3870 election and the rest).
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
 
@@ -2614,6 +2623,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Schedule P (540NR) with stated adjustments, 14.4 part 16):** the nonresident AMT and Part III
+  credit limit with stated AMT adjustments.
+  Gate: 2,261 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,152 authorities, 665 snapshots.
 - **2026-12-30 (installment sale of a home with a home office, 13.30 part 11):** the depreciation is not
   excluded and is reported first as unrecaptured section 1250 gain.
   Gate: 2,262 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,152 authorities, 665 snapshots.
