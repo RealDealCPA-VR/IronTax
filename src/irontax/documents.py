@@ -1,4 +1,4 @@
-"""Facts from tax documents: Forms W-2, 1099-INT, 1099-DIV and 1099-R (TODO 7.6).
+"""Facts from tax documents: Forms W-2, 1099-INT, 1099-DIV, 1099-R, 1099-G, 1099-NEC and 1098 (TODO 7.6).
 
 A fillable IRS PDF (the form the IRS publishes, filled in by a payroll system, a payer or by hand) is read without any
 guessing: each field's box comes from the form's own caption (the ``<speak>`` text of its XFA template, such as "1.
@@ -35,6 +35,12 @@ FORMS = {
         "2b": "unrecaptured_1250_reported", "2d": "collectibles_gain_reported", "4": "federal_withholding",
         "5": "qualified_reit_ptp_income", "12": "tax_exempt_interest"}},
     "1099-R": {"marker": "Gross distribution", "boxes": {"4": "federal_withholding"}},
+    # Unemployment compensation is Schedule 1 additional income, which other_income holds.
+    "1099-G": {"marker": "Unemployment compensation", "boxes": {"1": "other_income", "4": "federal_withholding"}},
+    "1099-NEC": {"marker": "Nonemployee compensation", "boxes": {"4": "federal_withholding"}},
+    # Schedule A line 8a: "home mortgage interest and points reported on Form 1098" (boxes 1 and 6).
+    "1098": {"marker": "Mortgage interest received from payer", "boxes": {
+        "1": "mortgage_interest_form_1098", "6": "mortgage_interest_form_1098"}},
 }
 # A spouse's own amounts go to the spouse's fact where the engine keeps one.
 SPOUSE = {"ss_wages": "spouse_ss_wages"}
@@ -44,7 +50,15 @@ BOX12 = {"Q": "nontaxable_combat_pay", "T": "adoption_employer_benefits"}
 # Why a box with an amount is left for the preparer.
 WHY = {("1099-R", "2a"): "the taxable amount (Form 1040 line 4b or 5b) is box 2a less rollovers and qualified "
                          "charitable distributions: state ira_taxable_amount or pensions_taxable_amount",
-       ("W-2", "12"): "box 12 codes other than Q and T are not placed"}
+       ("W-2", "12"): "box 12 codes other than Q and T are not placed",
+       ("1099-G", "2"): "a state or local refund is income only as far as the tax deducted earlier gave a benefit: "
+                        "state the Schedule 1 line 1 amount",
+       ("1099-NEC", "1a"): "nonemployee compensation is Schedule C income (with its expenses and self-employment tax) "
+                           "or other income: state schedule_c_net_profit or other_income",
+       ("1098", "4"): "a refund of mortgage interest deducted in an earlier year is income for that part: state it",
+       ("1098", "5"): "mortgage insurance premiums are deductible from 2026 only: state mortgage_insurance_premiums "
+                      "for a 2026 return",
+       ("1098", "2"): "the outstanding principal is for the Pub. 936 limits, which IronTax flags"}
 
 
 class DocumentError(ValueError):
@@ -109,7 +123,7 @@ def read_fields(path: str | Path) -> dict[str, Any]:
                             "text, or state the amounts")
     form = next((f for f, spec in FORMS.items() if any(spec["marker"] in c for c in caps.values())), None)
     if form is None:
-        raise DocumentError(f"{path}: not a Form W-2, 1099-INT, 1099-DIV or 1099-R ({TODO})")
+        raise DocumentError(f"{path}: not a Form W-2, 1099-INT, 1099-DIV, 1099-R, 1099-G, 1099-NEC or 1098 ({TODO})")
     copies: dict[str, dict] = {}
     for full, field in fields.items():
         short = full.rsplit(".", 1)[-1].split("[")[0]

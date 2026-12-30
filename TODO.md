@@ -167,6 +167,12 @@ Global acceptance rules (apply to every task):
   Test posts a filled W-2 over HTTP; checked in a browser (an uploaded W-2 with wages 52,000 and 4,100 withheld gives
   total tax 4,115 and 15 owed for 2025; box 12 code D listed as not placed). Still open: images (OCR), other forms
   (1099-B, 1099-NEC, 1098, SSA-1099) and substitute statements printed by payers.
+  Part 4 done 2026-12-30: Forms 1098 (boxes 1 and 6 on Schedule A line 8a), 1099-G (box 1 unemployment
+  compensation as other_income, box 4 withholding) and 1099-NEC (box 4 withholding), from the IRS's fillable PDFs
+  (fixtures with URLs and SHA-256). Listed as not placed, with why: 1098 box 2 (Pub. 936), box 4 (a refund of
+  interest deducted earlier) and box 5 (mortgage insurance premiums, deductible from 2026 only); 1099-G box 2 (the
+  tax benefit rule); 1099-NEC box 1a (Schedule C or other income). Still open: images (OCR), Form 1099-B (each sale
+  through Form 8949), SSA-1099 (not an IRS fillable form) and substitute statements printed by payers.
 - [ ] 7.7 Package the MCP server for others to install: a one-command install (`pip install irontax` / `uvx irontax mcp`), a
   config snippet for Claude Desktop and Claude Code, tool descriptions that walk an agent through asking for missing
   facts, a listing in the MCP registry, and a test that drives the server over stdio exactly as a client would
@@ -2546,6 +2552,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Forms 1098, 1099-G and 1099-NEC, 7.6 part 4):** three more documents read box by box.
+  Gate: 2,234 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,142 authorities, 659 snapshots.
 - **2026-12-30 (document upload in the GUI and REST, 7.6 part 3):** POST /api/extract and a document picker.
   Gate: 2,233 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,142 authorities, 659 snapshots.
 - **2026-12-30 (MCP irontax_extract, 7.6 part 2):** an agent turns the client's W-2 and 1099 PDFs into facts.

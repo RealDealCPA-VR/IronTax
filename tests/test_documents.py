@@ -193,3 +193,16 @@ def test_rest_extract_over_http(tmp_path):
     assert out["facts"]["wages"] == {"value": 52000, "source": "document", "ref": "W-2 box 1, Acme W-2.pdf"}
     assert out["facts"]["ira_covered_spouse"]["value"] is True
     assert out["documents"][0]["path"] == "Acme W-2.pdf"      # no server path comes back
+
+
+def test_1098_1099g_and_1099nec(tmp_path):
+    m = fill(tmp_path, "f1098.pdf", {"1.": "8,400.00", "6.": "1,200.00", "5.": "600", "2.": "300,000"}, part=None)
+    g = fill(tmp_path, "f1099g.pdf", {"1.": "5,000", "2.": "350", "4.": "500"}, part=None)
+    n = fill(tmp_path, "f1099nec.pdf", {"1a.": "12,000", "4.": "240"}, part=None)
+    out = documents.facts_from([{"path": m}, {"path": g}, {"path": n}])
+    f = {k: v.value for k, v in out["facts"].items()}
+    assert f == {"mortgage_interest_form_1098": Decimal("9600.00"), "other_income": 5000, "federal_withholding": 740}
+    assert out["facts"]["mortgage_interest_form_1098"].ref == "1098 box 1, f1098.pdf; 1098 box 6, f1098.pdf"
+    left = {(x["form"], x["box"]): x["why"] for x in out["not_placed"]}
+    assert set(left) == {("1098", "2"), ("1098", "5"), ("1099-G", "2"), ("1099-NEC", "1a")}
+    assert "from 2026 only" in left[("1098", "5")] and "Schedule C" in left[("1099-NEC", "1a")]

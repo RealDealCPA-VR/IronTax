@@ -115,7 +115,7 @@ def cmd_payroll(args) -> int:
 
 
 def cmd_extract(args) -> int:
-    """Facts from Forms W-2, 1099-INT, 1099-DIV and 1099-R (fillable IRS PDFs; others through --model)."""
+    """Facts from Forms W-2, 1098, 1099-INT, 1099-DIV, 1099-G, 1099-NEC and 1099-R (fillable IRS PDFs; others through --model)."""
     from . import documents
     from .knowledge import load_knowledge
     docs = [{"path": p} for p in args.documents] + [{"path": p, "owner": "spouse"} for p in args.spouse or []]
@@ -606,7 +606,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--year", type=int)
     sp.add_argument("--out")
 
-    sp = add("extract", cmd_extract, "facts from Forms W-2, 1099-INT, 1099-DIV and 1099-R (fillable IRS PDFs)")
+    sp = add("extract", cmd_extract, "facts from Forms W-2, 1098, 1099-INT, 1099-DIV, 1099-G, 1099-NEC and 1099-R (fillable IRS PDFs)")
     sp.add_argument("documents", nargs="*", help="the taxpayer's PDFs")
     sp.add_argument("--spouse", nargs="+", help="the spouse's PDFs")
     sp.add_argument("--ira", nargs="+", help="Forms 1099-R from an IRA (box 7 IRA/SEP/SIMPLE checked)")

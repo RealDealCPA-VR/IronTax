@@ -36,7 +36,7 @@ can't do something, it says so. It does not guess.
 | Benchmark cases (expected values from outside the engine) | **525 / 525**, false certification **0.0** |
 | Authority excerpts verified against stored sources | **1,142 / 1,142**, 0 unverified |
 | Official source snapshots, hash-checked | **659** |
-| Tests | **2,233** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **2,234** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -304,7 +304,7 @@ pip install -e .            # runtime: standard library only
 pip install -e ".[dev]"     # + pytest
 pip install -e ".[llm]"     # + the official anthropic SDK, only for the optional Claude provider
 pip install -e ".[crypto]"  # + cryptography, only to encrypt client workspaces at rest (IRONTAX_KEY)
-pip install -e ".[pdf]"     # + pypdf, only to read W-2 and 1099 PDFs (irontax extract)
+pip install -e ".[pdf]"     # + pypdf, only to read W-2, 1098 and 1099 PDFs (irontax extract)
 ```
 
 Python 3.11 or later. The tests also run without installing: `python -m pytest -q`.
@@ -344,7 +344,7 @@ irontax mcp                                       # MCP server over stdio
 Exit codes: `0` ok · `1` error · `2` validation problem or failed benchmark · `3` work product not releasable.
 
 Facts can be plain values or `{"value": ..., "source": "document|client_statement|assumption|computed|user", "ref": "..."}`.
-`irontax extract` reads Forms W-2, 1099-INT, 1099-DIV and 1099-R filled in on the IRS's own fillable PDFs. It takes each
+`irontax extract` reads Forms W-2, 1098, 1099-INT, 1099-DIV, 1099-G, 1099-NEC and 1099-R filled in on the IRS's own fillable PDFs. It takes each
 box from the caption the form itself carries, adds documents together, and gives every fact the source `document` with
 its form, box and file. It lists boxes it does not place (a W-2 box 12 code D, a 1099-R box 2a) rather than dropping
 them. A scan or flattened PDF has no fields: with `--model` its text is read by the language model, and a value is kept
