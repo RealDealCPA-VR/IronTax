@@ -36,7 +36,7 @@ can't do something, it says so. It does not guess.
 | Benchmark cases (expected values from outside the engine) | **525 / 525**, false certification **0.0** |
 | Authority excerpts verified against stored sources | **1,102 / 1,102**, 0 unverified |
 | Official source snapshots, hash-checked | **654** |
-| Tests | **2,191** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **2,192** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -387,7 +387,7 @@ ask the user for every missing fact IronTax reports and never to guess one.
 
 `irontax serve` binds to 127.0.0.1, refuses non-local `Host` headers (DNS rebinding), and serves a
 single-page GUI at `/`. Endpoints: `GET /api/health | capabilities | facts | rules | rules/<id> | authorities/<id>`,
-`POST /api/calculate | resolve | plan`. `POST /api/resolve` takes the whole case, the same JSON as a case file.
+`POST /api/calculate | resolve | plan`. `POST /api/resolve` takes the whole case, the same JSON as a case file. The GUI takes the case lists too (paste them or load a case file) and opens its work product with the questions IronTax needs answered, each with an input; answer them and resolve again.
 
 ## Optional language model
 

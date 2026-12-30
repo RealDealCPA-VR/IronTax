@@ -56,6 +56,10 @@
     </div>
     <label for="more">More facts (JSON) — see the fact list below</label>
     <textarea id="more" placeholder='{"ss_wages": 50000, "qbi_deduction": 4000}'></textarea>
+    <label for="lists">Case lists (JSON): K-1s, rentals, assets, sales…</label>
+    <textarea id="lists" placeholder='{"partnership_k1s": [{"partnership": "P", "beginning_basis": 50000, "box1": 20000}]}'></textarea>
+    <label for="casefile">Or load a case file (the JSON <code>irontax resolve</code> reads)</label>
+    <input id="casefile" type="file" accept=".json,application/json">
     <button id="resolve">Resolve</button>
     <button id="plan" class="secondary">Plan alternatives</button>
     <div id="status"></div>
@@ -76,6 +80,7 @@ const money = v => (typeof v === "number") ? v.toLocaleString("en-US", {style: "
 const LABELS = {established: "Established", conditional: "Conditional", uncertain: "Uncertain", unsupported: "Unsupported"};
 const badge = c => el("span", {class: "badge " + c}, LABELS[c] || c);
 
+let SCHEMA = {};
 function gatherFacts() {
   const facts = {filing_status: $("filing_status").value};
   for (const id of ["wages", "federal_withholding", "taxable_interest", "ordinary_dividends", "schedule_c_net_profit", "qualifying_children_under_17"]) {
@@ -86,6 +91,13 @@ function gatherFacts() {
   return facts;
 }
 
+function gatherLists() {
+  const lists = $("lists").value.trim();
+  if (!lists) return {};
+  const parsed = JSON.parse(lists);
+  for (const k of ["tax_year", "facts", "question"]) delete parsed[k];
+  return parsed;
+}
 async function post(path, body) {
   const r = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
   const data = await r.json();
@@ -102,6 +114,7 @@ function showWork(wp) {
   const out = $("out"); out.replaceChildren();
   out.append(el("h2", {}, "Work product · tax year " + wp.meta.tax_year, " "), badge(wp.classification),
     el("p", {class: "small muted"}, wp.releasable ? "Releasable under firm policy." : "Not releasable: blocked by firm policy until the escalations are resolved."));
+  askMissing(out, wp.missing_facts);   // first: what IronTax needs from you
   const t = el("table", {}, el("tr", {}, el("th", {}, "Conclusion"), el("th", {}, "Result"), el("th", {}, "Class"), el("th", {}, "Why")));
   for (const c of wp.conclusions)
     t.append(el("tr", {}, el("td", {}, c.name), el("td", {class: "num"}, money(c.value)), el("td", {}, badge(c.classification)),
@@ -120,6 +133,36 @@ function showWork(wp) {
     el("ul", {}, ...wp.authorities.map(a => el("li", {}, `${a.citation} — ${a.title} `, el("span", {class: "muted small"}, `(${a.type}, ${a.binding ? "binding" : "interpretive"}, ${a.verification})`))))));
 }
 
+// Facts IronTax needs and never assumes: one input per fact, typed from the fact schema, then resolve again.
+function askMissing(out, missing) {
+  if (!missing || !missing.length) return;
+  const box = el("div", {}, el("h2", {}, `Questions to answer (${missing.length})`),
+    el("p", {class: "small muted"}, "IronTax does not guess these. Answer them and resolve again."));
+  for (const m of missing) {
+    const spec = SCHEMA[m.name] || {};
+    let input;
+    if (spec.type === "bool") input = el("select", {"data-fact": m.name}, el("option", {value: ""}, "—"),
+      el("option", {value: "true"}, "Yes"), el("option", {value: "false"}, "No"));
+    else if (spec.values) input = el("select", {"data-fact": m.name}, el("option", {value: ""}, "—"),
+      ...spec.values.map(v => el("option", {value: v}, v)));
+    else input = el("input", {"data-fact": m.name, type: spec.type === "text" || spec.type === "date" ? "text" : "number", step: "0.01"});
+    box.append(el("label", {}, el("code", {}, m.name), " — ", m.description || spec.description || ""), input,
+      el("div", {class: "small muted"}, "Needed for: " + (m.needed_for || []).join(", ")));
+  }
+  const again = el("button", {}, "Add answers and resolve again");
+  again.onclick = () => {
+    const more = $("more").value.trim() ? JSON.parse($("more").value) : {};
+    for (const i of box.querySelectorAll("[data-fact]")) {
+      const v = i.value.trim(); if (v === "") continue;
+      const t = (SCHEMA[i.dataset.fact] || {}).type;
+      more[i.dataset.fact] = v === "true" ? true : v === "false" ? false : (t === "money" || t === "number" || t === "count" || t === "rate") ? Number(v) : v;
+    }
+    $("more").value = JSON.stringify(more, null, 1);
+    run("resolve");
+  };
+  box.append(again);
+  out.append(box);
+}
 function showPlan(p) {
   const out = $("out"); out.replaceChildren();
   out.append(el("h2", {}, "Planning alternatives · objective: " + p.objective),
@@ -136,14 +179,29 @@ function showPlan(p) {
 async function run(kind) {
   $("status").textContent = "Working…";
   try {
-    const body = {tax_year: Number($("year").value), facts: gatherFacts(), question: $("question").value};
+    const body = {...gatherLists(), tax_year: Number($("year").value), facts: gatherFacts(), question: $("question").value};
     if (kind === "plan") showPlan(await post("/api/plan", body)); else showWork(await post("/api/resolve", body));
     $("status").textContent = "";
   } catch (e) { $("status").textContent = "Error: " + e.message; }
 }
 $("resolve").onclick = () => run("resolve");
 $("plan").onclick = () => run("plan");
+$("casefile").onchange = async e => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    const c = JSON.parse(await file.text());
+    if (c.tax_year) $("year").value = c.tax_year;
+    if (c.question) $("question").value = c.question;
+    const facts = {...(c.facts || {})};
+    if (facts.filing_status) { $("filing_status").value = facts.filing_status; delete facts.filing_status; }
+    $("more").value = Object.keys(facts).length ? JSON.stringify(facts, null, 1) : "";
+    const rest = {...c}; for (const k of ["tax_year", "facts", "question", "expect", "id"]) delete rest[k];
+    $("lists").value = Object.keys(rest).length ? JSON.stringify(rest, null, 1) : "";
+    $("status").textContent = `Loaded ${file.name}.`;
+  } catch (err) { $("status").textContent = "Error: " + err.message; }
+};
 fetch("/api/facts").then(r => r.json()).then(schema => {
+  SCHEMA = schema;
   const t = el("table", {}, el("tr", {}, el("th", {}, "Fact"), el("th", {}, "Type"), el("th", {}, "Meaning")));
   for (const [k, v] of Object.entries(schema)) t.append(el("tr", {}, el("td", {}, el("code", {}, k)), el("td", {}, v.type), el("td", {}, v.description)));
   $("facts").replaceChildren(t);

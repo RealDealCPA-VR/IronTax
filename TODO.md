@@ -160,6 +160,11 @@ Global acceptance rules (apply to every task):
   install irontax`, `uvx irontax mcp`) and the MCP registry listing, which need the user's accounts.
   Part 2 done 2026-12-30: the REST API had the same gap: POST /api/resolve now takes the whole case and POST
   /api/plan as_of and calendar (tests/test_mcp_cases.py posts the K-1 case: 64,250 and 3,980).
+  Part 3 done 2026-12-30: the GUI (7.5) takes whole cases too: a "Case lists (JSON)" box and a case-file loader (the
+  JSON `irontax resolve` reads) send the K-1s, rentals and the rest with the facts, and the work product starts with
+  "Questions to answer": each missing fact with its description, what it is needed for and an input typed from the
+  fact schema, then "Add answers and resolve again". Checked in a browser (the K-1 case gives taxable income 64,250;
+  answering taxpayer_valid_ssn gives total tax 2,875 = 9,055 - 3,980 - 2,200).
 - [ ] 7.8 Serve MCP over the tailnet from the office AI server (Ubuntu Linux, local network, no VPS): the MCP streamable
   HTTP transport (stdlib only) bound to the Tailscale address, never 0.0.0.0. Access through `tailscale serve` with
   tailnet identity headers and Tailscale ACLs limiting which devices may connect, plus a token as a fallback. The
@@ -2432,6 +2437,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (GUI questions and case lists, 7.7 part 3):** the GUI asks for missing facts and takes K-1s.
+  Gate: 2,192 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,102 authorities, 654 snapshots.
 - **2026-12-30 (K-1 codes F and G, 13.16 part 76):** other rental credits on their stated Form 3800 line.
   Gate: 2,191 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,102 authorities, 654 snapshots.
 - **2026-12-30 (REST whole cases, 7.7 part 2):** POST /api/resolve takes the whole case.

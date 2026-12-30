@@ -63,3 +63,13 @@ def test_rest_resolve_takes_the_whole_case():
         assert values["taxable_income"] == 64250 and values["general_business_credit"] == 3980
     finally:
         srv.shutdown()
+
+
+def test_the_gui_asks_for_missing_facts_and_takes_case_lists():
+    # The page (checked by hand in a browser: a K-1 case list, a loaded case file, and a missing fact answered and
+    # resolved again) sends the case lists with the facts and lists the missing facts as questions.
+    from pathlib import Path
+    html = (Path(__file__).resolve().parents[1] / "src" / "irontax" / "ui" / "index.html").read_text(encoding="utf-8")
+    for needle in ('id="lists"', 'id="casefile"', "Questions to answer", "askMissing(out, wp.missing_facts)",
+                   "...gatherLists()"):
+        assert needle in html, needle
