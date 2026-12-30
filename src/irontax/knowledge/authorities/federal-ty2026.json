@@ -2500,7 +2500,8 @@
     "source_id": "irs-i1040sd-2026-draft",
     "locator": "Line 19, Unrecaptured Section 1250 Gain Worksheet, line 4 instructions",
     "excerpts": [
-      "Figure the amount of gain treated as unrecaptured section 1250 gain for installment payments received in 2026 as the smaller of (a) the amount from line 26 or line 37 of your 2026 Form 6252,"
+      "Figure the amount of gain treated as unrecaptured section 1250 gain for installment payments received in 2026 as the smaller of (a) the amount from line 26 or line 37 of your 2026 Form 6252,",
+      "Enter the total of any unrecaptured section 1250 gain from sales (including installment sales) or other dispositions of section 1250 property held more than 1 year for which you didn’t make an entry in Part I of Form 4797 for the year of sale."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
@@ -7664,6 +7665,22 @@
     "locator": "General Instructions, Who Must File",
     "excerpts": [
       "Form 8582-CR is filed by individuals, estates, and trusts with any of the following credits from passive activities. • General business credits. • Qualified plug-in electric and electric vehicle credit."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "p523-2026",
+    "citation": "Publication 523, Selling Your Home (2026)",
+    "title": "A home with business or rental use within the living area, sold on the installment method (2026)",
+    "type": "publication",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-p523-2026",
+    "locator": "Property Used Partly for Business or Rental (Space within the living area); Determine whether your home sale is an installment sale",
+    "url": "https://www.irs.gov/pub/irs-pdf/p523.pdf",
+    "excerpts": [
+      "you do not need to allocate gain on the sale of the property between the business part of the property and the part used as a home.",
+      "If you finance the buyer’s purchase of your home (you hold a note, mortgage, or other financial agreement), you probably have an installment sale."
     ],
     "verification": "verified"
   }

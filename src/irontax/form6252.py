@@ -25,6 +25,15 @@ An installment sale is a dict (Form 6252 line numbers in brackets):
     depreciation          allowed or allowable, including section 179 [9] (0)
     expenses              commissions and other expenses of sale [11] (0)
     excluded_home_gain    for a main home, the gain excluded under section 121 [15] (0)
+    home_office_within_dwelling for a "capital" main home: true when part of it was used for business or rental
+                          within the dwelling unit (a home office, a rented spare bedroom; Pub. 523, Property Used
+                          Partly for Business or Rental) and depreciation was claimed. The gain is not allocated, but
+                          the gain equal to the depreciation after May 6, 1997 can't be excluded: excluded_home_gain is
+                          at most line 14 less the depreciation, and the depreciation is unrecaptured section 1250 gain
+                          reported first from each payment (Instructions for Schedule D, Unrecaptured Section 1250 Gain
+                          Worksheet line 12, Installment sales). Straight-line depreciation only (macrs_real_property
+                          true). A separate part used for business or rental (a duplex's other unit, a farm) is a sale
+                          of its own: give it as another installment sale
     contingent_payments   for a contingent payment sale (the selling price can't be determined by the end of the year
                           of sale): {"stated_maximum": true when the agreement fixes the most you can receive, given
                           as selling_price, "adequate_stated_interest": true when interest at or above the test rate
@@ -117,7 +126,8 @@ def _d(v, what: str) -> Decimal:
 def prepare(sales: list[dict], year: int) -> dict:
     """Lines per sale, and the totals for Form 4797, Schedule D, the section 1250 worksheet and Form 8960."""
     totals = {"f4797_section_1231": ZERO, "f4797_ordinary": ZERO, "f6252_schedule_d_short": ZERO,
-              "f6252_schedule_d_long": ZERO, "f6252_unrecaptured_1250": ZERO, "f8960_line5b": ZERO}
+              "f6252_schedule_d_long": ZERO, "f6252_unrecaptured_1250": ZERO, "f8960_line5b": ZERO,
+              "unrecaptured_1250_other": ZERO}
     rows, arising = [], ZERO
     for n, s in enumerate(sales, 1):
         what = f"installment sale {n} ({s.get('description', '')})"
@@ -181,8 +191,20 @@ def prepare(sales: list[dict], year: int) -> dict:
             continue
         price, cost = _d(s.get("selling_price"), f"{what} selling_price"), _d(s.get("cost"), f"{what} cost")
         dep = amt["depreciation"]
-        if kind in ("capital", "nondepreciable") and dep:
-            raise ValueError(f"{what}: {kind} property has no depreciation")
+        home_office = s.get("home_office_within_dwelling")
+        if home_office not in (None, True, False):
+            raise ValueError(f"{what}: home_office_within_dwelling is true or false")
+        if home_office and (kind != "capital" or not amt["excluded_home_gain"] and not dep):
+            raise ValueError(f"{what}: home_office_within_dwelling is for a main home (property_type capital) with "
+                             "depreciation or an excluded gain")
+        if home_office and dep and not s.get("macrs_real_property"):
+            raise ValueError(f"{what}: depreciation of a home office other than straight-line (section 1250 ordinary "
+                             "income recapture) is not supported; give macrs_real_property true for 39- or 27.5-year "
+                             "straight-line MACRS (TODO 13.30)")
+        if kind in ("capital", "nondepreciable") and dep and not home_office:
+            raise ValueError(f"{what}: {kind} property has no depreciation (a main home with a business or rental part "
+                             "within the dwelling unit: give home_office_within_dwelling true; a separate part is a "
+                             "sale of its own)")
         if amt["like_kind_fmv"] or amt["like_kind_deferred_gain"]:   # section 453(f)(6)
             if kind not in ("capital", "nondepreciable") or amt["debt_assumed"] or amt["excluded_home_gain"] \
                     or s.get("reduced_selling_price") is not None or s.get("line_25_recapture"):
@@ -249,6 +271,9 @@ def prepare(sales: list[dict], year: int) -> dict:
             raise ValueError(f"{what}: line 14 is zero or less; the installment method is only for a gain, so report "
                              "the sale on Form 4797 or Form 8949 instead")
         line[15] = amt["excluded_home_gain"]
+        if home_office and line[15] > line[14] - min(dep, line[14]):
+            raise ValueError(f"{what}: the gain equal to the depreciation after May 6, 1997 can't be excluded (Pub. 523): "
+                             f"excluded_home_gain is at most line 14 less the depreciation, {line[14] - min(dep, line[14])}")
         line[16] = line[14] - line[15] - amt["like_kind_deferred_gain"]   # Pub. 537: "The gross profit is reduced"
         if line[16] <= 0:
             raise ValueError(f"{what}: the gross profit is zero or less after the gain the exchange postpones")
@@ -327,7 +352,7 @@ def prepare(sales: list[dict], year: int) -> dict:
             unpaid = max(ZERO, line[18] - line[22] - line[23] - line.get(34, ZERO))
             gain = unpaid * line[19]
             deferred_1250 = ZERO
-            if kind == "1250" and term != "short":   # IRC 453A(c)(3) and 1(h)(1)(E): unrecaptured gain still deferred
+            if (kind == "1250" or home_office and dep) and term != "short":   # IRC 453A(c)(3), 1(h)(1)(E)
                 reported = max(ZERO, line[23] * line[19]) + line[26] + line.get(37, ZERO)   # reported first
                 deferred_1250 = min(gain, max(ZERO, min(dep, total_gain) - recapture - reported))
             row["section_453a"] = {"gain_ordinary": gain if term == "short" else ZERO,
@@ -338,7 +363,7 @@ def prepare(sales: list[dict], year: int) -> dict:
         if sold.year == year:
             totals["f4797_ordinary"] += recapture                              # Form 4797 line 13
         gain = line[26] + line[37]   # line 37 goes where line 26 goes
-        reported = max(ZERO, line[23] * line[19]) if kind == "1250" else ZERO
+        reported = max(ZERO, line[23] * line[19]) if kind == "1250" or home_office else ZERO
         _place(totals, row, kind, term, gain, dep, total_gain, recapture, nii,
                line[25] + (recapture if sold.year == year else ZERO), reported)
         rows.append(row)
@@ -365,6 +390,9 @@ def _place(totals: dict, row: dict, kind: str, term: str, gain: Decimal, dep: De
     if kind == "capital":
         row["to"] = "Schedule D line 4" if term == "short" else "Schedule D line 11"
         totals["f6252_schedule_d_short" if term == "short" else "f6252_schedule_d_long"] += gain
+        if dep and term != "short":   # a home office: Unrecaptured Section 1250 Gain Worksheet line 12, reported first
+            row["unrecaptured_1250"] = max(ZERO, min(gain, min(dep, total_gain) - reported))
+            totals["unrecaptured_1250_other"] += row["unrecaptured_1250"]
     elif term == "short":
         row["to"] = "Form 4797 line 10"
         totals["f4797_ordinary"] += gain

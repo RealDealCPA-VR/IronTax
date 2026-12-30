@@ -8032,5 +8032,41 @@
   "text_sha256": "455a949c379866f26dda2c8116a9d85cdfe03dc3c3f2716e2f8a12eb6ca51c1b",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p523-2024",
+  "title": "Publication 523, Selling Your Home (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/p523--2024.pdf",
+  "retrieved": "2026-12-30",
+  "original_sha256": "60a6a94250b919dc259eef795e2fc348f3d49354146444be8ea3e288155bec95",
+  "original_bytes": 1316715,
+  "file": "irs-p523-2024.txt",
+  "text_sha256": "2a199d655e3d14fec399dc12eb9ed5d9b6cb2c7661d98f97496486818ba1ad9e",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p523-2025",
+  "title": "Publication 523, Selling Your Home (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/p523--2025.pdf",
+  "retrieved": "2026-12-30",
+  "original_sha256": "f11fca89408fa329fdbfec9b9bd0aa22f411f30704e805088076d89a754f736b",
+  "original_bytes": 1366676,
+  "file": "irs-p523-2025.txt",
+  "text_sha256": "07eca496d723685ee42f78544b3f0141309e454e3f780618b574fe693b73ca61",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p523-2026",
+  "title": "Publication 523, Selling Your Home (2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/p523.pdf",
+  "retrieved": "2026-12-30",
+  "original_sha256": "31c8fe628b1e610530cdc7041a0570daaf9e06159260a11481b5054715f22cfa",
+  "original_bytes": 1468955,
+  "file": "irs-p523-2026.txt",
+  "text_sha256": "28067a08b59867ac672c32dc248a125ffce48cc62fbaba6c9ac36d87251bb5c4",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

@@ -2003,6 +2003,16 @@ Global acceptance rules (apply to every task):
   interest, line 25 recapture, a related party, a varying arithmetic component, a loss in the final payment year and
   payments after the fixed period. Still open: those, the other contingent sales and a property used partly as a
   home.
+  Part 11 done 2026-12-30: a property used partly as a home. A main home with a business or rental part within the
+  dwelling unit (a home office, a rented spare bedroom) is one sale (home_office_within_dwelling, property_type
+  capital): the gain is not allocated, but the gain equal to the depreciation after May 6, 1997 can't be excluded
+  (excluded_home_gain at most line 14 less the depreciation), and that depreciation is unrecaptured section 1250 gain
+  reported first from each payment, on the Unrecaptured Section 1250 Gain Worksheet line 12 (Pub. 523 2024-2026
+  stored, records p523-YYYY; Instructions for Schedule D, line 12 installment sales). A separate business or rental
+  part (a duplex's other unit) is a sale of its own, given as another installment sale. Refused by name: home office
+  depreciation other than straight-line. Hand-worked tests in tests/test_form_6252_home_office.py (line 19 0.1154;
+  2025 6,000.80 all unrecaptured, regular tax 5,975; 2026 3,999.20 of 6,000.80). Still open: the contingent sales
+  and the other refusals listed above.
 - [x] 13.31 Farm income: Schedule F (Form 1040), Schedule J farm income averaging, the farm optional method (Schedule SE
   Part II), CRP payments on Schedule SE line 1b and Form 2210-F (farmers and fishers)
   Part 1 done 2026-12-29: Schedule F line 34 (stated, as Schedule C line 31 is) on Schedule 1 line 6 and Schedule SE
@@ -2604,6 +2614,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (installment sale of a home with a home office, 13.30 part 11):** the depreciation is not
+  excluded and is reported first as unrecaptured section 1250 gain.
+  Gate: 2,262 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,152 authorities, 665 snapshots.
 - **2026-12-30 (California business credit limitation, 14.4 part 15):** the $5,000,000 limit, the disallowed
   credits reported for carryover.
   Gate: 2,256 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,149 authorities, 662 snapshots.

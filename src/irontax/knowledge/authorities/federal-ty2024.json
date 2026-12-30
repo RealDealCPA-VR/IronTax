@@ -2673,7 +2673,8 @@
     "excerpts": [
       "Figure the amount of gain treated as unrecaptured section 1250 gain for installment payments re- ceived in 2024 as the smaller of (a) the amount from line 26 or line 37 of your 2024 Form 6252,",
       "your 2024 Form 6252, whichever applies;",
-      "all gain reported in prior years (excluding"
+      "all gain reported in prior years (excluding",
+      "Enter the total of any unrecaptured section 1250 gain from sales (including installment sales) or other dispositions of section 1250 property held more than 1 year for which you didn't make an entry in Part I of Form 4797 for the year of sale."
     ],
     "verification": "verified"
   },
@@ -9477,5 +9478,22 @@
     "verification": "verified",
     "effective_from": "2024-01-01",
     "effective_to": "2024-12-31"
+  },
+  {
+    "id": "p523-2024",
+    "citation": "Publication 523, Selling Your Home (2024)",
+    "title": "A home with business or rental use within the living area, sold on the installment method (2024)",
+    "type": "publication",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-p523-2024",
+    "locator": "Property Used Partly for Business or Rental (Space within the living area); Determine whether your home sale is an installment sale",
+    "url": "https://www.irs.gov/pub/irs-prior/p523--2024.pdf",
+    "excerpts": [
+      "you do not need to allocate gain on the sale of the property between the business part of the property and the part used as a home.",
+      "you can’t exclude the part of any gain equal to any depreciation allowed or allowable after May 6, 1997,",
+      "You may be able to report any non-excludable gain on an installment basis."
+    ],
+    "verification": "verified"
   }
 ]
