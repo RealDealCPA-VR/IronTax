@@ -8008,5 +8008,29 @@
   "text_sha256": "5e4cf6ab608556d8d768a5696fd76b331a9af2499e4e59ea70445488753ea2f8",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "irs-i3468-2025",
+  "title": "Instructions for Form 3468 (2025), Investment Credit",
+  "url": "https://www.irs.gov/pub/irs-pdf/i3468.pdf",
+  "retrieved": "2026-12-30",
+  "original_sha256": "8d6c5970a5eb16892e51c07a1a6b28d3333dc7e4c9a699426e0a17f06c87bfc1",
+  "original_bytes": 468579,
+  "file": "irs-i3468-2025.txt",
+  "text_sha256": "31ed8ea99893e0a795426d45b5efcfc3aea277c3a267a089a3f75819ca8dd688",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i3468-2024",
+  "title": "Instructions for Form 3468 (2024), Investment Credit",
+  "url": "https://www.irs.gov/pub/irs-prior/i3468--2024.pdf",
+  "retrieved": "2026-12-30",
+  "original_sha256": "3944b94776725243e595500adb6a75528a2e30ee818474030ce3c9d2a98ffb37",
+  "original_bytes": 391915,
+  "file": "irs-i3468-2024.txt",
+  "text_sha256": "455a949c379866f26dda2c8116a9d85cdfe03dc3c3f2716e2f8a12eb6ca51c1b",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

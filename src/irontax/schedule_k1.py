@@ -231,10 +231,11 @@ MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "bo
          "box20x", "box20aa", "box20ax", "box20ai", "box20aj",
          "box20s", "ccf_tax_and_interest", "box21", "box12", "box15a", "box15b", "box15c", "box15d", "box15i", "box15j",
          "box15k", "box15m", "box15n", "box15o", "box15h", "box15ac", "box15f", "box15g", "box15ap", "box15aq", "box15ar",
-         "box15as", "box15at", "box15au", "box15bc", "contributions",
+         "box15as", "box15at", "box15au", "box15bc", "box15e", "box20d", "contributions",
          "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
+         "rehabilitation_credit_period", "rehabilitation_transition_rule",
          "small_agri_biodiesel_statement", "passive_credits_from_rental_real_estate", "low_income_housing_before_1990",
          "active_participation", "interest_held_over_one_year", "unrealized_receivables_or_inventory",
          "qualified_farmer", "property_basis_equals_amount", "foreign_taxes_from_k3_given",
@@ -826,9 +827,14 @@ def credits(f: dict, k1: dict, a: dict, what: str, year: int) -> dict:
     active_participation is true), otherwise line 4a (all other passive activity credits); low-income housing credits
     (codes A-D) go to line 3a, for property placed in service and an interest acquired after 1989 (Part IV), or to
     line 2a before 1990 (Part III). The empowerment zone credit (code L) is refused by name. Codes AP-AU, bond
-    credits, go on Form 8912 (BOND_CREDITS; code AP with its interest's taxable income, creb_taxable_income)."""
+    credits, go on Form 8912 (BOND_CREDITS; code AP with its interest's taxable income, creb_taxable_income).
+    Code E and box 20 code D, qualified rehabilitation expenditures (rental real estate, and other), are combined on
+    Form 3468 Part VII line 1g; line 1j is 4% of them in each year of the 5-year period beginning with the year the
+    building was placed in service (rehabilitation_credit_period), a specified credit (line 3, Form 3800 Part III
+    line 4k). From a passive activity, code E goes to Form 8582-CR line 2a and code D to line 4a. The 2024
+    transition rule (lines 1h and 1i) is refused by name."""
     amounts = {b: a[b] for b in (*CREDITS, "box15m", "box15o", "box15h", "box15ac", "box15f", "box15g", "box15ap",
-                                 *BOND_CREDITS, "box15bc") if a[b]}
+                                 *BOND_CREDITS, "box15bc", "box15e", "box20d") if a[b]}
     if not amounts:
         return {}
     if any(v < 0 for v in amounts.values()):
@@ -869,6 +875,17 @@ def credits(f: dict, k1: dict, a: dict, what: str, year: int) -> dict:
         small = _flag(k1, "research_credit_eligible_small_business", what)
         fact = "gbc_specified_current" if small else "gbc_current_nonpassive"
         f[to.get(fact, fact)] += a["box15m"]
+    if a["box15e"] or a["box20d"]:
+        # Form 3468 Part VII: line 1g (code E and box 20 code D combined) x 4% on line 1j, "allowed ratably over a
+        # 5-year period beginning in the tax year that the qualified rehabilitated building is placed in service".
+        if year == 2024 and _flag(k1, "rehabilitation_transition_rule", what):
+            raise ValueError(f"{what}: qualified rehabilitation expenditures under the transition rule (Form 3468 "
+                             f"lines 1h and 1i, the 10% and 20% credits) are not figured ({TODO})")
+        if _flag(k1, "rehabilitation_credit_period", what):
+            for box, line in (("box15e", "2a"), ("box20d", "4a")):
+                if a[box]:
+                    fact = f"f8582cr_line{line}_specified" if passive else "gbc_specified_current"
+                    f[fact] += _cents(a[box] * Decimal("0.04"))
     f["federal_withholding"] += a["box15o"]
     f["other_refundable_credits"] += a["box15h"]   # Schedule 3 line 13a (Form 1040 line 31)
     if a["box15ac"]:

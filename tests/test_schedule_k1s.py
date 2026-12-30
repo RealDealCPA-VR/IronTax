@@ -443,8 +443,8 @@ def test_box_13_credits_go_to_form_3800_part_iii():
     # Code H: taxes paid on undistributed capital gains by a RIC or REIT, Schedule 3 line 13a.
     f = schedule_k1s.prepare([k1(box1=20000, box13h=75)], 2025)["totals"]["facts"]
     assert f["other_refundable_credits"] == 75
-    with pytest.raises(ValueError, match="box13e"):
-        schedule_k1s.prepare([k1(box1=20000, box13e=1)], 2025)
+    with pytest.raises(ValueError, match="rehabilitation_credit_period"):   # code E: Form 3468 Part VII
+        schedule_k1s.prepare([k1(box1=20000, box13e=1, credits_from_passive_activity=False)], 2025)
     f = schedule_k1s.prepare([k1(box1=20000, box13p=10, box13u=5, credits_from_passive_activity=False)],
                              2026)["totals"]["facts"]
     assert (f["gbc_current_nonpassive"], f["gbc_specified_current"]) == (10, 5)

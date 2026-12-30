@@ -2739,7 +2739,9 @@
       "Code AC. Biodiesel, renewable diesel, or sustainable aviation fuels credit. If this credit includes the small agri-biodiesel producer credit, the partnership will provide additional information on an attached statement.",
       "Code F. Other rental real estate credits. The partnership will identify the type of credit and any other information you need to figure these credits from rental real estate activities (other than the low-income housing credit and qualified rehabilitation expenditures).",
       "Code G. Other rental credits. The partnership will identify the type of credit and any other information you need to figure these rental credits.",
-      "Code BC. Eligible credits from transferor(s) under section 6418. Report this amount on Form 3800. See the instructions for Form 3800, Parts III and V, for additional information."
+      "Code BC. Eligible credits from transferor(s) under section 6418. Report this amount on Form 3800. See the instructions for Form 3800, Parts III and V, for additional information.",
+      "Code E. Qualified rehabilitation expenditures (rental real estate).",
+      "Combine the expenditures (for Form 3468 reporting) from box 15, code E, and box 20, code D."
     ],
     "verification": "verified"
   },
@@ -3021,7 +3023,9 @@
       "Code AC. Biodiesel, renewable diesel, or sustainable aviation fuels credit. If this credit includes the small agri-biodiesel producer credit or the sustainable aviation fuels credit, the corporation will provide additional information on an attached statement.",
       "Code F. Other rental real estate credits. The corporation will identify the type of credit and any other information you need to figure these credits from rental real estate activities (other than the low-income housing credit and qualified rehabilitation expenditures).",
       "Code G. Other rental credits. The corporation will identify the type of credit and any other information you need to figure these rental credits.",
-      "Code BC. Eligible credits from transferor(s) under section 6418. On a statement attached to Schedule K-1, the corporation will identify the type of transferred credits and any other information you need to file your tax returns. Report this amount on Form 3800."
+      "Code BC. Eligible credits from transferor(s) under section 6418. On a statement attached to Schedule K-1, the corporation will identify the type of transferred credits and any other information you need to file your tax returns. Report this amount on Form 3800.",
+      "Code E. Qualified rehabilitation expenditures (rental real estate).",
+      "Combine the expenditures (for Form 3468 reporting) from box 13, code E, and from box 17, code C."
     ],
     "verification": "verified"
   },
@@ -7497,7 +7501,9 @@
       "Report this amount on Form 3800, Part III, line 1v",
       "Report this amount on Form 3800, Part III, line 4a",
       "Report this amount on Form 3800, Part III, line 4k",
-      "Enter the applicable unused investment credit from cooperatives."
+      "Enter the applicable unused investment credit from cooperatives.",
+      "For certified historic structures with expenditures paid or incurred, multiply line 1g by 4% (0.04)",
+      "Note: This credit is allowed for a 5-year period beginning in the tax year that the qualified rehabilitated building is placed in service."
     ],
     "verification": "verified"
   },
@@ -7944,5 +7950,21 @@
       "Form 8582-CR is filed by individuals, estates, and trusts with any of the following credits from passive activities. • General business credits. • Qualified plug-in electric and electric vehicle credit."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i3468-2025",
+    "citation": "Instructions for Form 3468 (2025), Part VII",
+    "title": "Instructions for Form 3468 (2025): the rehabilitation credit",
+    "type": "form_instructions",
+    "source_id": "irs-i3468-2025",
+    "locator": "Part VII—Rehabilitation Credit Under Section 47",
+    "url": "https://www.irs.gov/pub/irs-pdf/i3468.pdf",
+    "excerpts": [
+      "a 20% credit is determined with respect to the qualified rehabilitation expenditures and allowed ratably over a 5-year period beginning in the tax year that the qualified rehabilitated building is placed in service.",
+      "Note: The amount reported on Line 1j represents the 4% credit. This amount is allowed ratably over a 5-year period."
+    ],
+    "verification": "verified",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31"
   }
 ]

@@ -1030,6 +1030,13 @@ Global acceptance rules (apply to every task):
   filing separately living together. Pre-1990 low-income housing credits from partnership, S corporation and
   estate or trust K-1s go to line 2a instead of being refused. Tests in tests/test_form_8582cr_part3.py (hand-worked:
   4,000 credit, taxable income 44,250 -> 3,000 allowed; modified AGI 210,000 -> 4,800 of 6,000; 260,000 -> none).
+  Part 80 done 2026-12-30: partnership box 15 code E and box 20 code D (S corporation box 13 code E and box 17 code
+  C), qualified rehabilitation expenditures: combined on Form 3468 Part VII line 1g, line 1j is 4% of them ("the 4%
+  credit ... allowed ratably over a 5-year period", stored Instructions for Form 3468 2024 and 2025, records
+  i3468-2024 and i3468-2025), asked whether this year is in the 5-year period (rehabilitation_credit_period), a
+  specified credit (Form 3800 Part III line 4k). From a passive activity code E goes to Form 8582-CR line 2a (Part
+  III) and code D to line 4a. Refused by name: the 2024 transition rule (lines 1h and 1i). Tests in
+  tests/test_k1_code_e.py. Still refused by name in 13.16: codes AN (reserved), AX and ZZ.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2580,6 +2587,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (K-1 code E, 13.16 part 80):** the rehabilitation credit from K-1s on Form 3468 Part VII.
+  Gate: 2,250 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,149 authorities, 662 snapshots.
 - **2026-12-30 (Form 8582-CR Part III, 13.16 part 79):** rehabilitation and pre-1990 housing credits allowed.
   Gate: 2,246 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,147 authorities, 660 snapshots.
 - **2026-12-30 (section 384, 13.17 part 9):** preacquisition losses kept off recognized built-in gains.

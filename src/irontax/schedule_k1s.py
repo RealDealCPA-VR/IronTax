@@ -112,11 +112,12 @@ from .schedule_k1 import ccf, fold_debt_financed_interest, CREDITS, MONEY as K10
 
 TODO = "TODO 13.16"
 MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8a", "box8b", "box8c", "box9", "box10b_business_loss", "box10b_income_producing_loss",
-         "box10b_gain", "box10c", "box10e", "box10f", "box10g", "box10k_gains", "box10s_short_term", "box10s_long_term", "box10k_losses", "box11", "box12a", "box12b", "box12c", "box12d", "box12e", "box12f", "box12g", "box12h", "box12i", "box12l", "box12ab", "box12ac", "box12ac_personal", "box15a", "box15b", "box15c", "box17a", "box17b",
+         "box10b_gain", "box10c", "box10e", "box10f", "box10g", "box10k_gains", "box10s_short_term", "box10s_long_term", "box10k_losses", "box11", "box12a", "box12b", "box12c", "box12d", "box12e", "box12f", "box12g", "box12h", "box12i", "box12l", "box12ab", "box12ac", "box12ac_personal", "box15a", "box15b", "box15c", "box17a", "box17b", "box17c",
          "box16a", "box16b", "box16c", "box16d", "box16e", "box16f", "beginning_stock_basis", "contributions",
          "wages_from_corporation", "box17aa", "box17ab", "box17ac", "box17an", "box17aj",
          "box17q", "ccf_tax_and_interest")
 BOOLS = ("material_participation", "trading_business", "active_participation", "all_at_risk", "officer_services",
+         "rehabilitation_credit_period", "rehabilitation_transition_rule",
          "transferred_credit_bc_passive",
          "small_agri_biodiesel_statement", "passive_credits_from_rental_real_estate", "low_income_housing_before_1990",
          "qualified_farmer", "property_basis_equals_amount", "foreign_taxes_from_k3_given",
@@ -137,13 +138,13 @@ AS_1065 = {"box12ab": "box13ab", "box12l": "box13l", "box12ac_personal": "box13a
            "box6": "box7", "box7": "box8", "box8a": "box9a", "box8b": "box9b", "box8c": "box9c", "box9": "box10", "box10c": "box11c",
            "box10k_gains": "box11k_gains", "box10k_losses": "box11k_losses", "box10b_gain": "box11b_gain",
            "box10b_business_loss": "box11b_business_loss", "box10b_income_producing_loss": "box11b_income_producing_loss",
-           "box16a": "box18a", "box16f": "box21", "box17a": "box20a", "box17b": "box20b",
+           "box16a": "box18a", "box16f": "box21", "box17a": "box20a", "box17b": "box20b", "box17c": "box20d",
            "box15a": "box17a", "box15b": "box17b", "box15c": "box17c", "box11": "box12",
            **{f"box12{c}": f"box13{c}" for c in "abcdefghi"}}
 # Box 13 credits: the same codes and Form 3800 lines as partnership box 15 (Instructions for Schedule K-1 (Form 1120-S)).
 SCORP_CREDITS = {"box13" + box[5:]: box for box in (*CREDITS, "box15m", "box15o", "box15h", "box15ac", "box15f",
                                                     "box15g", "box15ap", "box15aq", "box15ar", "box15as", "box15at",
-                                                    "box15au", "box15bc")}
+                                                    "box15au", "box15bc", "box15e")}
 MONEY = MONEY + tuple(SCORP_CREDITS)
 AS_1065.update(SCORP_CREDITS)
 # Form 7203 line 42, charitable contributions: one class per box 12 code (named as for partnership box 13).
