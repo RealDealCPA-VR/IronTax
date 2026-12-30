@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.regular_tax",
-    "version": "1.12.0",
+    "version": "1.13.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Regular income tax on taxable income (Form 1040 line 16)",
@@ -672,6 +672,54 @@
             "mfs": 201775,
             "mfj": 403550,
             "hoh": 201750
+          }
+        }
+      },
+      "f8582cr_line9_amount": {
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "mfs": 75000,
+            "other": 150000
+          },
+          "2025": {
+            "mfs": 75000,
+            "other": 150000
+          },
+          "2026": {
+            "mfs": 75000,
+            "other": 150000
+          }
+        }
+      },
+      "f8582cr_line12_limit": {
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "mfs": 12500,
+            "other": 25000
+          },
+          "2025": {
+            "mfs": 12500,
+            "other": 25000
+          },
+          "2026": {
+            "mfs": 12500,
+            "other": 25000
           }
         }
       }
@@ -2212,6 +2260,259 @@
           "i8582cr-2025",
           "i8582cr-2026"
         ]
+      },
+      {
+        "name": "f8582cr_line12",
+        "expr": "min(max(0, f8582cr_line9_amount['mfs' if filing_status == 'mfs' else 'other'] - max(0, f8582_magi)) * 0.50, f8582cr_line12_limit['mfs' if filing_status == 'mfs' else 'other'])",
+        "line": "Form 8582-CR lines 9-12 (line 10, modified adjusted gross income, as for Form 8582)",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_line14",
+        "expr": "max(0, f8582cr_line12 - f8582_line9)",
+        "line": "Form 8582-CR lines 13-14",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_ti_less_line14",
+        "expr": "max(0, taxable_income - f8582cr_line14)",
+        "line": "Form 8582-CR line 15, line D: taxable income less line 14",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_tax_table15",
+        "expr": "0 if f8582cr_ti_less_line14 <= 0 else (tax_table(f8582cr_ti_less_line14, rate_schedule[table_status]) if f8582cr_ti_less_line14 < 100000 else round_cents(bracket_tax(f8582cr_ti_less_line14, rate_schedule[table_status])))",
+        "line": "Form 8582-CR line 15, line E by the Tax Table or Tax Computation Worksheet",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "cr15qd_line5",
+        "expr": "max(0, f8582cr_ti_less_line14 - qd_line4)",
+        "line": "Form 8582-CR line 15, line E: Qualified Dividends and Capital Gain Tax Worksheet QD/CG worksheet, line 5 on line D",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "cr15qd_line7",
+        "expr": "min(f8582cr_ti_less_line14, qd_zero_rate_max[table_status])",
+        "line": "Form 8582-CR line 15, line E: Qualified Dividends and Capital Gain Tax Worksheet QD/CG worksheet, lines 6-7 on line D",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "rp-2023-34-3.03",
+          "rp-2024-40-3.03",
+          "rp-2025-32-4.03"
+        ]
+      },
+      {
+        "name": "cr15qd_line9",
+        "expr": "cr15qd_line7 - min(cr15qd_line5, cr15qd_line7)",
+        "line": "Form 8582-CR line 15, line E: Qualified Dividends and Capital Gain Tax Worksheet QD/CG worksheet, lines 8-9 on line D",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "cr15qd_line10",
+        "expr": "min(f8582cr_ti_less_line14, qd_line4)",
+        "line": "Form 8582-CR line 15, line E: Qualified Dividends and Capital Gain Tax Worksheet QD/CG worksheet, line 10 on line D",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "cr15qd_line12",
+        "expr": "cr15qd_line10 - cr15qd_line9",
+        "line": "Form 8582-CR line 15, line E: Qualified Dividends and Capital Gain Tax Worksheet QD/CG worksheet, lines 11-12 on line D",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "cr15qd_line16",
+        "expr": "max(0, min(f8582cr_ti_less_line14, qd_fifteen_rate_max[table_status]) - (cr15qd_line5 + cr15qd_line9))",
+        "line": "Form 8582-CR line 15, line E: Qualified Dividends and Capital Gain Tax Worksheet QD/CG worksheet, lines 13-16 on line D",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "rp-2023-34-3.03",
+          "rp-2024-40-3.03",
+          "rp-2025-32-4.03"
+        ]
+      },
+      {
+        "name": "cr15qd_line17",
+        "expr": "min(cr15qd_line12, cr15qd_line16)",
+        "line": "Form 8582-CR line 15, line E: Qualified Dividends and Capital Gain Tax Worksheet QD/CG worksheet, line 17 on line D",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "cr15qd_line18",
+        "expr": "round_cents(cr15qd_line17 * 0.15)",
+        "line": "Form 8582-CR line 15, line E: Qualified Dividends and Capital Gain Tax Worksheet QD/CG worksheet, line 18 on line D",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "cr15qd_line21",
+        "expr": "round_cents((cr15qd_line10 - (cr15qd_line9 + cr15qd_line17)) * 0.20)",
+        "line": "Form 8582-CR line 15, line E: Qualified Dividends and Capital Gain Tax Worksheet QD/CG worksheet, lines 19-21 on line D",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "cr15qd_line22",
+        "expr": "(tax_table(cr15qd_line5, rate_schedule[table_status]) if cr15qd_line5 < 100000 else round_cents(bracket_tax(cr15qd_line5, rate_schedule[table_status])))",
+        "line": "Form 8582-CR line 15, line E: Qualified Dividends and Capital Gain Tax Worksheet QD/CG worksheet, line 22 on line D",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i1040tt-2024-table",
+          "i1040gi-2025-table",
+          "i1040gi-2026-table",
+          "i1040tt-2024-tcw",
+          "i1040gi-2025-tcw",
+          "i1040gi-2026-tcw"
+        ]
+      },
+      {
+        "name": "cr15qd_line25",
+        "expr": "min(cr15qd_line18 + cr15qd_line21 + cr15qd_line22, f8582cr_tax_table15)",
+        "line": "Form 8582-CR line 15, line E: Qualified Dividends and Capital Gain Tax Worksheet QD/CG worksheet, lines 23-25 on line D",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "f8582cr_line15",
+        "expr": "0 if f8582cr_line14 <= 0 else (tax_on_taxable_income - f8582cr_tax_table15 if tax_method == 'Tax Table' or tax_method == 'Tax Computation Worksheet' else (qd_line25 - (cr15qd_line25 if f8582cr_ti_less_line14 > 0 else 0) if tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else unsupported('Form 8582-CR line 15 with the Schedule D Tax Worksheet, Form 8615 or the Foreign Earned Income Tax Worksheet: the tax attributable to line 14 is figured only with the Tax Table, the Tax Computation Worksheet or the Qualified Dividends and Capital Gain Tax Worksheet')))",
+        "line": "Form 8582-CR line 15: the tax on taxable income (line B) less the tax on taxable income less line 14 (line E), by the method used for the return",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
       }
     ],
     "outputs": [
@@ -2233,7 +2534,9 @@
       "sdtw_line14",
       "sdtw_line21",
       "schedule_j_line4",
-      "f8582cr_line6"
+      "f8582cr_line6",
+      "f8582cr_line15",
+      "f8582cr_line14"
     ],
     "inputs": {
       "schedule_d_line18_or_19": {

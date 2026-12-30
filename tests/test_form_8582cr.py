@@ -74,7 +74,7 @@ def test_k1_credits_from_a_passive_activity_go_to_line_4a():
 @pytest.mark.parametrize("extra, message", [
     ({"box15c": 100}, "low-income housing"),
     ({"box15l": 100}, "empowerment zone"),
-    ({"box15w": 100, "active_participation": True}, "active participation"),
+    ({"box15w": 100, "active_participation": True}, "passive_credits_from_rental_real_estate"),
 ])
 def test_k1_refusals(extra, message):
     with pytest.raises(ValueError, match=message):
@@ -111,3 +111,41 @@ def test_line_6_with_the_schedule_d_tax_worksheet_is_refused(kb):
                                      "f8582cr_line4a_other": 100},
                  ["f8582cr_line37"])
     assert "Schedule D Tax Worksheet" in r.abstained["f8582cr_line37"]
+
+
+RENTAL = {"active_participation": True, "passive_credits_from_rental_real_estate": True, "box2": -5000, "box15w": 3000}
+
+
+def test_part_ii_special_allowance_for_rental_real_estate_credits(kb):
+    # Rental K-1 with active participation: a 5,000 loss (Form 8582 line 9 allows it all) and a 3,000 credit on line
+    # 1a. Taxable income 60,000 - 5,000 - 15,750 = 39,250. Line 6 0 (net passive loss); lines 7-8 3,000; line 12 =
+    # min(50% x (150,000 - 60,000), 25,000) = 25,000; line 14 = 25,000 - 5,000 = 20,000; line 15 = Tax Table on 39,250
+    # (4,475) less on 19,250 (2,075) = 2,400; line 16 = line 37 = 2,400; 600 carries to line 1b.
+    c = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000}, "partnership_k1s": [k1(**RENTAL)]}
+    v = values(resolve(c, kb))
+    assert v["taxable_income"] == 39250 and v["f8582_line9"] == 5000
+    assert (v["f8582cr_line37"], v["f8582cr_unallowed_other_line1"], v["f8582cr_unallowed_other_line4"]) == (2400, 600, 0)
+    assert v["total_tax"] == 2075
+
+
+def test_worksheets_5_and_8_with_line_1_and_line_4_credits(kb):
+    # A second, non-rental passive K-1 with 2,000 of income and a 1,000 specified credit (line 4a). Form 8582: line 3
+    # -3,000, line 9 3,000, so the whole 5,000 loss is allowed: taxable income 62,000 - 5,000 - 15,750 = 41,250.
+    # Line 5 4,000, line 6 0, line 8 3,000; line 14 = 25,000 - 3,000 = 22,000; line 15 = 4,715 - 2,075 = 2,640 = line
+    # 16 = line 37. Worksheet 5 allows 2,640 of the rental credit (column (d) 360); Worksheet 8 shares the 1,360 not
+    # allowed over the 360 and the 1,000 line 4 credit (all of it unallowed).
+    c = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+         "partnership_k1s": [k1(**RENTAL), k1(partnership="Q", box1=2000, box15j=1000)]}
+    v = values(resolve(c, kb))
+    assert v["taxable_income"] == 41250
+    assert (v["f8582cr_line37"], v["general_business_credit"]) == (2640, 2640)
+    assert (v["f8582cr_unallowed_other_line1"], v["f8582cr_unallowed_specified_line4"]) == (360, 1000)
+    assert v["total_tax"] == 2075
+
+
+def test_married_filing_separately_living_together_gets_no_special_allowance(kb):
+    # Line 16 is zero (and Form 8582 line 9 too, so the loss is suspended): the whole 3,000 carries to line 1b.
+    c = {"tax_year": 2025, "facts": {"filing_status": "mfs", "wages": 60000, "mfs_lived_apart_all_year": False},
+         "partnership_k1s": [k1(**RENTAL)]}
+    v = values(resolve(c, kb))
+    assert (v["f8582cr_line37"], v["f8582cr_unallowed_other_line1"]) == (0, 3000)

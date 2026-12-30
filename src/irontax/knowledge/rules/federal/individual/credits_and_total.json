@@ -2581,7 +2581,7 @@
   },
   {
     "id": "fed.ind.form_8582cr",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "jurisdiction": "US",
@@ -2589,7 +2589,7 @@
       2024,
       2026
     ],
-    "title": "Form 8582-CR, passive activity credit limitations: all other passive activity credits (Parts I and V)",
+    "title": "Form 8582-CR, passive activity credit limitations: rental real estate credits with active participation and all other passive activity credits (Parts I, II and V)",
     "authorities": [
       "f8582cr-2024",
       "f8582cr-2025",
@@ -2599,9 +2599,9 @@
       "i8582cr-2026"
     ],
     "forms": [
-      "Form 8582-CR lines 4a-7 and 37"
+      "Form 8582-CR lines 1a-16 and 37"
     ],
-    "notes": "Line 4 (all other passive activity credits) with no credits on lines 1-3, so Parts II-IV (the special allowances) are not needed: the credit allowed on line 37 is the smaller of line 5 or line 6, the tax attributable to net passive income (rule fed.ind.regular_tax). It is reported on Form 3800 line 3 (credits other than specified credits) or line 33 (specified credits) with any stated passive credits allowed refused alongside it; with both kinds, Worksheets 8 and 9 share the unallowed credit (line 5 less line 37) between them by their part of line 5. An overall loss on an entire disposition is refused by name. The unallowed credit (line 5 less line 37) carries forward to line 4b.",
+    "notes": "Lines 1 (rental real estate credits with active participation) and 4 (all other passive activity credits); lines 2-3 (rehabilitation and low-income housing credits, Parts III-IV) are refused by name. Line 6 is the tax attributable to net passive income and line 15 the tax attributable to the special allowance left after Form 8582 (line 14), both in rule fed.ind.regular_tax; line 16 is the smaller of line 8 or line 15 (zero for married filing separately living with the spouse). Line 37 (lines 6 and 16) goes to Form 3800 line 3 (credits other than specified credits) or line 33 (specified credits). Worksheet 5 shares line 16 among the line 1 credits by their ratios, and Worksheet 8 shares the unallowed credit (line 5 less line 37) among the line 4 credits and the line 1 credits Worksheet 5 did not allow; the unallowed credits carry forward to lines 1b and 4b by kind. Stated passive credits allowed alongside, an overall loss on an entire disposition and a GILTI inclusion with line 1 credits (the modified adjusted gross income of line 10) are refused by name.",
     "inputs": {
       "f8582cr_line4a_other": {
         "type": "money",
@@ -2619,13 +2619,13 @@
         "type": "money",
         "default": 0,
         "assumption": "No prior year unallowed passive activity credits",
-        "description": "Form 8582-CR line 4b: prior year unallowed passive activity credits other than specified credits (Worksheet 4, column (b)), from last year's f8582cr_unallowed_other"
+        "description": "Form 8582-CR line 4b: prior year unallowed passive activity credits other than specified credits (Worksheet 4, column (b)), from last year's f8582cr_unallowed_other_line4"
       },
       "f8582cr_line4b_specified": {
         "type": "money",
         "default": 0,
         "assumption": "No prior year unallowed passive activity specified credits",
-        "description": "Form 8582-CR line 4b: prior year unallowed passive activity specified credits, from last year's f8582cr_unallowed_specified"
+        "description": "Form 8582-CR line 4b: prior year unallowed passive activity specified credits, from last year's f8582cr_unallowed_specified_line4"
       },
       "f8582cr_entire_disposition_loss": {
         "type": "bool",
@@ -2644,13 +2644,164 @@
         "default": 0,
         "assumption": "No passive activity specified credits allowed",
         "description": "Form 3800 Part II line 33: the passive activity specified credits allowed after the passive activity limit (Form 8582-CR), after any credits sold and including credits bought under section 6418"
+      },
+      "f8582cr_line1a_other": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No rental real estate credits with active participation",
+        "description": "Form 8582-CR line 1a: this year's credits (other than specified credits) from rental real estate activities with active participation, other than rehabilitation and low-income housing credits (Worksheet 1, column (a)); added from K-1s with passive_credits_from_rental_real_estate"
+      },
+      "f8582cr_line1a_specified": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No rental real estate specified credits with active participation",
+        "description": "Form 8582-CR line 1a: this year's specified credits from rental real estate activities with active participation (Worksheet 1, column (a))"
+      },
+      "f8582cr_line1b_other": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No prior year unallowed rental real estate credits",
+        "description": "Form 8582-CR line 1b: prior year unallowed credits from rental real estate activities with active participation in both that year and this year (Worksheet 1, column (b)), from last year's f8582cr_unallowed_other_line1"
+      },
+      "f8582cr_line1b_specified": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No prior year unallowed rental real estate specified credits",
+        "description": "Form 8582-CR line 1b: prior year unallowed specified credits from those activities, from last year's f8582cr_unallowed_specified_line1"
+      },
+      "mfs_lived_apart_all_year": {
+        "type": "bool",
+        "description": "Married filing separately: you lived apart from your spouse for all of the year (Form 1040 line 6d; the IRA deduction box on Schedule 1 line 20)"
+      },
+      "section_951a_inclusion": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No section 951A(a) inclusion (Form 8992)",
+        "description": "Schedule 1 line 8o: the section 951A(a) inclusion, Form 8992 Part II line 5 (GILTI, 2024-2025) or line 3 (net CFC tested income, 2026) (figured from the case's cfcs list)"
       }
     },
     "steps": [
       {
+        "name": "f8582cr_line1c_other",
+        "expr": "f8582cr_line1a_other + f8582cr_line1b_other",
+        "line": "Form 8582-CR line 1c, credits other than specified credits",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_line1c_specified",
+        "expr": "f8582cr_line1a_specified + f8582cr_line1b_specified",
+        "line": "Form 8582-CR line 1c, specified credits",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_line1c",
+        "expr": "f8582cr_line1c_other + f8582cr_line1c_specified",
+        "line": "Form 8582-CR line 1c",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_line4c_other",
+        "expr": "f8582cr_line4a_other + f8582cr_line4b_other",
+        "line": "Form 8582-CR line 4c, credits other than specified credits",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_line4c_specified",
+        "expr": "f8582cr_line4a_specified + f8582cr_line4b_specified",
+        "line": "Form 8582-CR line 4c, specified credits",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
         "name": "f8582cr_line5",
-        "expr": "f8582cr_line4a_other + f8582cr_line4b_other + f8582cr_line4a_specified + f8582cr_line4b_specified",
-        "line": "Form 8582-CR lines 4c and 5",
+        "expr": "f8582cr_line1c + f8582cr_line4c_other + f8582cr_line4c_specified",
+        "line": "Form 8582-CR line 5",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_checks",
+        "expr": "0 if f8582cr_line5 <= 0 else (unsupported('Form 8582-CR with passive credits allowed also stated (gbc_passive_allowed or gbc_specified_passive_allowed): give the credits on lines 1 and 4 instead') if gbc_passive_allowed + gbc_specified_passive_allowed > 0 else unsupported('Form 8582-CR with an overall loss on an entire disposition of a passive activity') if f8582cr_entire_disposition_loss else unsupported('Form 8582-CR line 10 with a GILTI inclusion: modified adjusted gross income does not take into account global intangible low-taxed income') if f8582cr_line1c > 0 and section_951a_inclusion > 0 else 0)",
+        "line": "Refusals before line 6",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_line7",
+        "expr": "0 if f8582cr_line5 <= 0 else f8582cr_checks + max(0, f8582cr_line5 - f8582cr_line6)",
+        "line": "Form 8582-CR line 7",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_line8",
+        "expr": "min(f8582cr_line1c, f8582cr_line7)",
+        "line": "Form 8582-CR line 8",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_line16",
+        "expr": "0 if f8582cr_line8 <= 0 or (filing_status == 'mfs' and not mfs_lived_apart_all_year) else min(f8582cr_line8, f8582cr_line15)",
+        "line": "Form 8582-CR line 16 (married filing separately living with the spouse: zero)",
         "authority": [
           "f8582cr-2024",
           "f8582cr-2025",
@@ -2662,8 +2813,34 @@
       },
       {
         "name": "f8582cr_line37",
-        "expr": "0 if f8582cr_line5 <= 0 else (unsupported('Form 8582-CR with passive credits allowed also stated (gbc_passive_allowed or gbc_specified_passive_allowed): give the credits on lines 4a and 4b instead') if gbc_passive_allowed + gbc_specified_passive_allowed > 0 else unsupported('Form 8582-CR line 6 with an overall loss on an entire disposition of a passive activity') if f8582cr_entire_disposition_loss else min(f8582cr_line5, f8582cr_line6))",
-        "line": "Form 8582-CR lines 6, 7 and 37: the smaller of line 5 or the tax attributable to net passive income (no Parts II-IV)",
+        "expr": "0 if f8582cr_line5 <= 0 else f8582cr_checks + min(f8582cr_line5, f8582cr_line6) + f8582cr_line16",
+        "line": "Form 8582-CR line 37: lines 6 and 16 (line 5 when line 7 is zero)",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_ws5_other",
+        "expr": "0 if f8582cr_line1c <= 0 else round_cents(f8582cr_line16 * f8582cr_line1c_other / f8582cr_line1c)",
+        "line": "Worksheet 5 column (c): line 16 times the other line 1 credits' ratio",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_ws8_total",
+        "expr": "f8582cr_line5 - f8582cr_line16",
+        "line": "Worksheet 8 column (a): line 4 credits and Worksheet 5 column (d)",
         "authority": [
           "f8582cr-2024",
           "f8582cr-2025",
@@ -2675,8 +2852,8 @@
       },
       {
         "name": "f8582cr_unallowed_other",
-        "expr": "0 if f8582cr_line5 <= 0 else round_cents((f8582cr_line5 - f8582cr_line37) * (f8582cr_line4a_other + f8582cr_line4b_other) / f8582cr_line5)",
-        "line": "Worksheet 8: the unallowed credit (line 5 less line 37) times the other credits' ratio; carried forward",
+        "expr": "0 if f8582cr_ws8_total <= 0 else round_cents((f8582cr_line5 - f8582cr_line37) * (f8582cr_line4c_other + f8582cr_line1c_other - f8582cr_ws5_other) / f8582cr_ws8_total)",
+        "line": "Worksheet 8 column (c): the unallowed credit (line 5 less line 37) times the other credits' ratio",
         "authority": [
           "f8582cr-2024",
           "f8582cr-2025",
@@ -2689,7 +2866,59 @@
       {
         "name": "f8582cr_unallowed_specified",
         "expr": "f8582cr_line5 - f8582cr_line37 - f8582cr_unallowed_other",
-        "line": "Worksheet 8: the rest of the unallowed credit, for the specified credits; carried forward",
+        "line": "Worksheet 8 column (c): the rest of the unallowed credit, for the specified credits",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_unallowed_other_line1",
+        "expr": "0 if f8582cr_unallowed_other <= 0 else round_cents(f8582cr_unallowed_other * (f8582cr_line1c_other - f8582cr_ws5_other) / (f8582cr_line4c_other + f8582cr_line1c_other - f8582cr_ws5_other))",
+        "line": "Unallowed other credits from line 1, carried to next year's line 1b",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_unallowed_other_line4",
+        "expr": "f8582cr_unallowed_other - f8582cr_unallowed_other_line1",
+        "line": "Unallowed other credits from line 4, carried to next year's line 4b",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_unallowed_specified_line1",
+        "expr": "0 if f8582cr_unallowed_specified <= 0 else round_cents(f8582cr_unallowed_specified * (f8582cr_line1c_specified - (f8582cr_line16 - f8582cr_ws5_other)) / (f8582cr_line4c_specified + f8582cr_line1c_specified - (f8582cr_line16 - f8582cr_ws5_other)))",
+        "line": "Unallowed specified credits from line 1, carried to next year's line 1b",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_unallowed_specified_line4",
+        "expr": "f8582cr_unallowed_specified - f8582cr_unallowed_specified_line1",
+        "line": "Unallowed specified credits from line 4, carried to next year's line 4b",
         "authority": [
           "f8582cr-2024",
           "f8582cr-2025",
@@ -2701,7 +2930,7 @@
       },
       {
         "name": "f8582cr_allowed_other",
-        "expr": "f8582cr_line4a_other + f8582cr_line4b_other - f8582cr_unallowed_other",
+        "expr": "f8582cr_line1c_other + f8582cr_line4c_other - f8582cr_unallowed_other",
         "line": "Worksheet 9: allowed credits to Form 3800 line 3",
         "authority": [
           "f8582cr-2024",
@@ -2714,7 +2943,7 @@
       },
       {
         "name": "f8582cr_allowed_specified",
-        "expr": "f8582cr_line4a_specified + f8582cr_line4b_specified - f8582cr_unallowed_specified",
+        "expr": "f8582cr_line1c_specified + f8582cr_line4c_specified - f8582cr_unallowed_specified",
         "line": "Worksheet 9: allowed specified credits to Form 3800 line 33",
         "authority": [
           "f8582cr-2024",
@@ -2728,11 +2957,16 @@
     ],
     "outputs": [
       "f8582cr_line5",
+      "f8582cr_line16",
       "f8582cr_line37",
       "f8582cr_allowed_other",
       "f8582cr_allowed_specified",
       "f8582cr_unallowed_other",
-      "f8582cr_unallowed_specified"
+      "f8582cr_unallowed_specified",
+      "f8582cr_unallowed_other_line1",
+      "f8582cr_unallowed_other_line4",
+      "f8582cr_unallowed_specified_line1",
+      "f8582cr_unallowed_specified_line4"
     ]
   },
   {

@@ -7236,27 +7236,39 @@
   },
   {
     "id": "f8582cr-2026",
-    "citation": "Form 8582-CR (Rev. December 2024), Parts I and V",
+    "citation": "Form 8582-CR (Rev. December 2024), Parts I, II and V",
     "title": "Passive activity credit limitations: all other passive activity credits (line 4), the tax attributable to net passive income (line 6) and the credit allowed (line 37) (2026)",
     "type": "form",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
     "source_id": "irs-f8582cr-2024",
-    "locator": "Lines 4a-7 and 37",
+    "locator": "Lines 1a-16 and 37",
     "url": "https://www.irs.gov/pub/irs-prior/f8582cr--2024.pdf",
     "excerpts": [
       "All Other Passive Activity Credits (See Lines 4a through 4c in the instructions.) 4a Credits from Worksheet 4, column (a)",
       "b Prior year unallowed credits from Worksheet 4, column (b)",
       "6 Enter the tax attributable to net passive income (see instructions)",
       "7 Subtract line 6 from line 5. If line 6 is more than or equal to line 5, enter -0- and see instructions",
-      "37 Passive Activity Credit Allowed. Add lines 6, 16, 30, and 36."
+      "37 Passive Activity Credit Allowed. Add lines 6, 16, 30, and 36.",
+      "1a Credits from Worksheet 1, column (a)",
+      "b Prior year unallowed credits from Worksheet 1, column (b)",
+      "8 Enter the smaller of line 1c or line 7",
+      "9 Enter $150,000. If married filing separately, see instructions",
+      "10 Enter modified adjusted gross income, but not less than zero (see instructions).",
+      "11 Subtract line 10 from line 9",
+      "12 Multiply line 11 by 50% (0.50). Do not enter more than $25,000.",
+      "13 Enter the amount, if any, from line 9 of Form 8582",
+      "14 Subtract line 13 from line 12",
+      "15 Enter the tax attributable to the amount on line 14 (see instructions)",
+      "16 Enter the smaller of line 8 or line 15",
+      "Note: If your filing status is married filing separately and you lived with your spouse at any time during the year, do not complete Part II, III, or IV. Instead, go to line 37."
     ],
     "verification": "verified",
     "notes": "The Form 8582-CR on IRS.gov (irs-pdf/f8582cr.pdf) was byte-identical to the Rev. December 2024 form on 2026-12-30, so it is the form for 2025 and 2026 too."
   },
   {
     "id": "i8582cr-2026",
-    "citation": "Instructions for Form 8582-CR (Rev. December 2026), lines 4a-4b, 6, 7 and 37, and Worksheets 8-9",
+    "citation": "Instructions for Form 8582-CR (Rev. December 2026), lines 1a-1b, 4a-4b, 6, 7, 9-15 and 37, and Worksheets 5, 8 and 9",
     "title": "Tax attributable to net passive income and the passive activity credit allowed (2026)",
     "type": "form_instructions",
     "effective_from": "2026-01-01",
@@ -7279,7 +7291,15 @@
       "Complete Worksheet 8 if you have credits on Form 8582-CR, line 4c from more than one activity or reported on different forms",
       "Divide each of the credits shown in column (a) by the total of the credits in column (a) and enter the ratio for each of the activities in column (b).",
       "Multiply line C by the ratios in column (b) and enter the results in column (c).",
-      "Subtract column (b) from column (a). These are the allowed credits for the current year."
+      "Subtract column (b) from column (a). These are the allowed credits for the current year.",
+      "Married persons filing separate returns who lived apart from their spouses at all times during the year must enter $75,000 on line 9 instead of $150,000.",
+      "Don’t enter more than $12,500 on line 12 if you are married filing a separate return and you and your spouse lived apart at all times during the year.",
+      "Any passive activity loss as defined in section 469(d) (1),",
+      "C. Enter amount from Form 8582-CR, line 14",
+      "F. Subtract line E from line B and enter the result on Form 8582-CR, line 15",
+      "Use line 1a for credits from rental real estate activities with active participation for the current year",
+      "by the ratios in column (b) and enter the result in column (c).",
+      "Enter the amounts, if any, from column (c) of Worksheet 4 and column (d) of Worksheets 5, 6, and 7."
     ],
     "verification": "verified"
   }

@@ -919,6 +919,14 @@ Global acceptance rules (apply to every task):
   other appropriate method you used to figure your tax"): line D runs the worksheet on taxable income without net
   passive income (steps crqd_*, fed.ind.regular_tax 1.12.0); a hand-worked test gives 9,805 - 5,210 = 4,595. Line 6
   with the Schedule D Tax Worksheet, Form 8615 or the Foreign Earned Income Tax Worksheet stays refused by name.
+  Part 72 done 2026-12-30: Form 8582-CR Part II, the special allowance for rental real estate credits with active
+  participation (fed.ind.form_8582cr 1.2.0): K-1 credits with active_participation and
+  passive_credits_from_rental_real_estate go to line 1a (prior-year line 1b); lines 8-16 with $150,000/$75,000 and
+  $25,000/$12,500 (married filing separately living apart; living together gets no allowance), line 10 the Form 8582
+  modified AGI, line 13 Form 8582 line 9, and line 15 the tax attributable to line 14 by the return's method (rule
+  fed.ind.regular_tax 1.13.0). Worksheet 5 shares line 16 among the line 1 credits and Worksheet 8 the unallowed
+  credit over line 4 and the rest of line 1; carryforwards by line and kind. Hand-worked tests (line 15 2,400; 2,640).
+  Refused by name: a GILTI inclusion with line 1 credits (line 10's modified AGI leaves it out), and Parts III-IV.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2378,6 +2386,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Form 8582-CR Part II, 13.16 part 72):** the $25,000 special allowance for rental real estate credits.
+  Gate: 2,176 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,100 authorities, 654 snapshots.
 - **2026-12-30 (Form 8582-CR line 6 with the QDCG worksheet, 13.16 part 71):** the tax without net passive income.
   Gate: 2,173 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,100 authorities, 654 snapshots.
 - **2026-12-30 (Form 8582-CR Worksheets 8-9, 13.16 part 70):** line 37 shared between specified and other credits.
