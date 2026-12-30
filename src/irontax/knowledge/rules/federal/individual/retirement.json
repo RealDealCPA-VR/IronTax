@@ -1187,7 +1187,7 @@
   },
   {
     "id": "fed.ind.self_employed_plan",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Self-employed SEP, SIMPLE and qualified plan deduction (Schedule 1 line 16)",
@@ -1206,7 +1206,7 @@
       "Pub. 560 Rate Table / Rate Worksheet for Self-Employed",
       "Pub. 560 Deduction Worksheet for Self-Employed"
     ],
-    "notes": "Contributions for yourself from the Schedule C business. SEP and defined contribution plans (profit-sharing, money purchase, 401(k)) follow the Pub. 560 Deduction Worksheet for Self-Employed in whole dollars, as its filled-in example does: the Rate Table (6 places) for a whole-percentage plan rate, else the Rate Worksheet rounded to 3 places. A SIMPLE IRA takes the salary reduction contributions (and catch-up) within the year's limits and your compensation (Schedule SE line 4 before the contributions), plus the employer match (dollar for dollar up to 3% of compensation) or the 2% nonelective contribution. The deduction is the actual contribution, not more than the maximum; designated Roth contributions are not deductible. Defined benefit plans, SARSEP deferrals, plan rates over 25% and the SECURE 2.0 section 117 higher SIMPLE limits abstain. Step 21 (the maximum deductible contribution) is an output for the planner (TODO 9.6).",
+    "notes": "Contributions for yourself from the Schedule C business. SEP and defined contribution plans (profit-sharing, money purchase, 401(k)) follow the Pub. 560 Deduction Worksheet for Self-Employed in whole dollars, as its filled-in example does: the Rate Table (6 places) for a whole-percentage plan rate, else the Rate Worksheet rounded to 3 places. A SIMPLE IRA takes the salary reduction contributions (and catch-up) within the year's limits and your compensation (Schedule SE line 4 before the contributions), plus the employer match (dollar for dollar up to 3% of compensation) or the 2% nonelective contribution. The deduction is the actual contribution, not more than the maximum; designated Roth contributions are not deductible. Defined benefit plans, SARSEP deferrals, plan rates over 25% and the SECURE 2.0 section 117 higher SIMPLE limits abstain. Step 21 (the maximum deductible contribution) is an output for the planner (TODO 9.6). The Deduction Worksheet step 1 is Schedule C line 31 or, for a farm, Schedule F line 34 less any Schedule SE line 1b CRP payments (Pub. 560); a plan with both a Schedule C and a Schedule F is refused by name.",
     "inputs": {
       "se_plan_type": {
         "type": "enum",
@@ -1375,8 +1375,8 @@
       },
       {
         "name": "sep_step3",
-        "expr": "(unsupported('The self-employed retirement plan worksheet with Schedule F farm earnings is not figured') if farm_profit != 0 else schedule_c_net_profit - round_dollar(se_tax_deduction_one_schedule))",
-        "line": "Deduction Worksheet steps 1-3 (net profit less Schedule 1 line 15)",
+        "expr": "(unsupported('The self-employed retirement plan worksheet with both Schedule C and Schedule F earnings is not figured: step 1 is the net profit of the business that has the plan') if farm_profit != 0 and schedule_c_net_profit != 0 else (schedule_c_net_profit if farm_profit == 0 else farm_profit - se_crp_payments)) - round_dollar(se_tax_deduction_one_schedule)",
+        "line": "Deduction Worksheet steps 1-3 (Schedule C line 31 or Schedule F line 34 less Schedule SE line 1b, less Schedule 1 line 15)",
         "authority": [
           "p560-2024",
           "p560-2025",

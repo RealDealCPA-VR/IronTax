@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.schedule_f",
-    "version": "1.1.1",
+    "version": "1.1.2",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule F: net farm profit or loss to Schedule 1 line 6 and Schedule SE line 1a",
@@ -21,7 +21,7 @@
     "forms": [
       "Schedule F (Form 1040)"
     ],
-    "notes": "Line 34 is stated (schedule_f_net_profit), as Schedule C line 31 is. It goes on Schedule 1 line 6 and Schedule SE line 1a, and joins Schedule C profit wherever self-employment earnings count (earned income for the EIC, Form 2441 and IRA compensation; QBI; the Form 461 business losses). CRP payments with social security benefits are Schedule SE line 1b (se_crp_payments). Refused by name: no material participation (line E; passive activity rules, Form 8582), a loss with investment not all at risk (line 36b; Form 6198), and the self-employed retirement plan worksheet with farm earnings. The Schedule SE farm optional method is in fed.ind.se_tax (se_farm_optional_method). Farm income averaging (Schedule J) is an election and is not offered.",
+    "notes": "Line 34 is stated (schedule_f_net_profit), as Schedule C line 31 is. It goes on Schedule 1 line 6 and Schedule SE line 1a, and joins Schedule C profit wherever self-employment earnings count (earned income for the EIC, Form 2441 and IRA compensation; QBI; the Form 461 business losses). CRP payments with social security benefits are Schedule SE line 1b (se_crp_payments). Refused by name: no material participation (line E; passive activity rules, Form 8582) and a loss with investment not all at risk (line 36b; Form 6198). The self-employed plan Deduction Worksheet takes line 34 as step 1 (fed.ind.self_employed_plan). The Schedule SE farm optional method is in fed.ind.se_tax (se_farm_optional_method). Farm income averaging (Schedule J) is an election and is not offered.",
     "inputs": {
       "schedule_f_net_profit": {
         "type": "money",
