@@ -106,6 +106,10 @@ def test_refusals(tmp_path):
     two.write(str(path))
     with pytest.raises(documents.DocumentError, match="different amounts"):
         documents.read_fields(path)
+    bad = tmp_path / "bad.pdf"
+    bad.write_bytes(b"not a pdf")
+    with pytest.raises(documents.DocumentError, match="not a readable PDF"):
+        documents.read_fields(bad)
     with pytest.raises(documents.DocumentError, match="only PDFs"):
         documents.document_text(tmp_path / "w2.png")
 
@@ -165,3 +169,27 @@ def test_mcp_extract(tmp_path):
     assert out["facts"]["wages"] == {"value": Decimal("52000"), "source": "document", "ref": "W-2 box 1, fw2.pdf"}
     names = [t["name"] for t in handle({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})["result"]["tools"]]
     assert "irontax_extract" in names
+
+
+def test_rest_extract_over_http(tmp_path):
+    import base64
+    import json
+    import threading
+    import urllib.request
+    from irontax import rest
+    w2 = fill(tmp_path, "fw2.pdf", {"1.": "52000", "2.": "4100", "13. Retirement plan": "/1"})
+    srv = rest.make_server("127.0.0.1", 0)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        body = json.dumps({"documents": [{"name": "Acme W-2.pdf", "owner": "spouse",
+                                          "data": base64.b64encode(w2.read_bytes()).decode()}]}).encode()
+        assert len(body) > rest.MAX_BODY        # larger than the JSON routes take
+        req = urllib.request.Request(f"http://127.0.0.1:{srv.server_address[1]}/api/extract", data=body,
+                                     headers={"Content-Type": "application/json"})
+        out = json.load(urllib.request.urlopen(req, timeout=120))
+    finally:
+        srv.shutdown()
+        srv.server_close()
+    assert out["facts"]["wages"] == {"value": 52000, "source": "document", "ref": "W-2 box 1, Acme W-2.pdf"}
+    assert out["facts"]["ira_covered_spouse"]["value"] is True
+    assert out["documents"][0]["path"] == "Acme W-2.pdf"      # no server path comes back

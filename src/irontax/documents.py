@@ -98,9 +98,12 @@ def read_fields(path: str | Path) -> dict[str, Any]:
     """The boxes of one fillable IRS form: {"form", "boxes": {box: value}, "box12": [(code, amount)], "checks": [...]}.
     Copies filled with different amounts are refused; one filled copy (or several that agree) is the document."""
     pypdf = _pypdf()
-    reader = pypdf.PdfReader(str(path))
-    caps = captions(reader)
-    fields = reader.get_fields() or {}
+    try:
+        reader = pypdf.PdfReader(str(path))
+        caps = captions(reader)
+        fields = reader.get_fields() or {}
+    except pypdf.errors.PyPdfError as e:
+        raise DocumentError(f"{Path(path).name}: not a readable PDF ({e})") from e
     if not caps or not fields:
         raise DocumentError(f"{path}: not a fillable IRS form (no form fields or captions); give a model to read its "
                             "text, or state the amounts")

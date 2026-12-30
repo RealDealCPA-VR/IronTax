@@ -60,6 +60,13 @@
     <textarea id="lists" placeholder='{"partnership_k1s": [{"partnership": "P", "beginning_basis": 50000, "box1": 20000}]}'></textarea>
     <label for="casefile">Or load a case file (the JSON <code>irontax resolve</code> reads)</label>
     <input id="casefile" type="file" accept=".json,application/json">
+    <label for="docs">Or read tax documents: Forms W-2, 1099-INT, 1099-DIV, 1099-R filled in on the IRS's fillable
+      PDFs (the facts are added to More facts, each with its form, box and file)</label>
+    <div class="row">
+      <div><select id="docowner"><option value="taxpayer">Taxpayer's</option><option value="spouse">Spouse's</option></select></div>
+      <div><label><input id="docira" type="checkbox"> a Form 1099-R from an IRA</label></div>
+    </div>
+    <input id="docs" type="file" multiple accept=".pdf,application/pdf">
     <button id="resolve">Resolve</button>
     <button id="plan" class="secondary">Plan alternatives</button>
     <div id="status"></div>
@@ -199,6 +206,24 @@ $("casefile").onchange = async e => {
     $("lists").value = Object.keys(rest).length ? JSON.stringify(rest, null, 1) : "";
     $("status").textContent = `Loaded ${file.name}.`;
   } catch (err) { $("status").textContent = "Error: " + err.message; }
+};
+$("docs").onchange = async e => {
+  const files = [...e.target.files]; if (!files.length) return;
+  $("status").textContent = "Reading documents…";
+  try {
+    const b64 = buf => { let s = ""; const a = new Uint8Array(buf); for (let i = 0; i < a.length; i += 32768) s += String.fromCharCode(...a.subarray(i, i + 32768)); return btoa(s); };
+    const documents = [];
+    for (const f of files) documents.push({name: f.name, data: b64(await f.arrayBuffer()), owner: $("docowner").value, ira: $("docira").checked});
+    const out = await post("/api/extract", {documents});
+    const more = $("more").value.trim() ? JSON.parse($("more").value) : {};
+    const typed = ["wages", "federal_withholding", "taxable_interest", "ordinary_dividends"].filter(id => $(id).value.trim() !== "");
+    const clash = Object.keys(out.facts).filter(k => k in more || typed.includes(k));
+    if (clash.length) throw new Error(`already given: ${clash.join(", ")} (clear them to take the documents' amounts)`);
+    $("more").value = JSON.stringify({...more, ...out.facts}, null, 1);
+    const left = out.not_placed.map(n => `${n.form} box ${n.box} ${n.amount} (${n.document}): ${n.why}`);
+    $("status").textContent = `Read ${files.length} document(s): ${Object.keys(out.facts).length} facts added.` + (left.length ? " Not placed: " + left.join("; ") : "");
+  } catch (err) { $("status").textContent = "Error: " + err.message; }
+  e.target.value = "";
 };
 fetch("/api/facts").then(r => r.json()).then(schema => {
   SCHEMA = schema;

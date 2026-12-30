@@ -9,6 +9,8 @@ page elsewhere cannot reach it through DNS rebinding. No authentication: it is a
   POST /api/resolve    the whole case (as a case file: tax_year, facts, question?, partnership_k1s?, rentals?, ...),
                        format?: "json"|"markdown"
   POST /api/plan       {tax_year, facts, objective?, max_actions?, as_of?, calendar?}
+  POST /api/extract    {documents: [{name, data: base64 PDF, owner?: "taxpayer"|"spouse", ira?: bool}]} -> facts
+                       from fillable IRS Forms W-2 and 1099 (irontax.documents; needs pypdf)
 """
 from __future__ import annotations
 
@@ -20,6 +22,7 @@ from . import __version__
 from .money import to_jsonable
 
 MAX_BODY = 1_000_000
+MAX_DOCUMENTS_BODY = 25_000_000   # /api/extract: base64 PDFs (a filled IRS W-2 is about 2.3 MB)
 UI_FILE = Path(__file__).parent / "ui" / "index.html"
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "[::1]"}
 
@@ -51,6 +54,8 @@ def route(method: str, path: str, body: dict | None) -> tuple[int, dict | str]:
         return 404, {"error": "not found"}
     if method == "POST":
         body = body or {}
+        if path == "/api/extract":
+            return 200, extract(body)
         if "tax_year" not in body or "facts" not in body:
             return 400, {"error": "tax_year and facts are required"}
         if path == "/api/calculate":
@@ -72,6 +77,29 @@ def route(method: str, path: str, body: dict | None) -> tuple[int, dict | str]:
                              max_actions=int(body.get("max_actions", 2))).to_dict()
         return 404, {"error": "not found"}
     return 405, {"error": "method not allowed"}
+
+
+def extract(body: dict) -> dict:
+    """The uploaded PDFs are written to a temporary folder only while they are read, then deleted."""
+    import base64
+    import re
+    import tempfile
+    from .documents import facts_from
+    docs = body.get("documents")
+    if not isinstance(docs, list) or not docs:
+        raise ValueError("documents: a list of {name, data (base64 PDF), owner?, ira?}")
+    with tempfile.TemporaryDirectory(prefix="irontax-docs-") as tmp:
+        given = []
+        for n, d in enumerate(docs, 1):
+            name = re.sub(r"[^A-Za-z0-9._ -]", "_", Path(str(d.get("name") or f"document-{n}.pdf")).name)[:100]
+            path = Path(tmp) / f"{n}" / name
+            path.parent.mkdir()
+            path.write_bytes(base64.b64decode(str(d.get("data", "")), validate=True))
+            given.append({"path": str(path), **{k: d[k] for k in ("owner", "ira") if k in d}})
+        out = facts_from(given)
+    return {"facts": {k: v.to_dict() for k, v in out["facts"].items()},
+            "documents": [{**r, "path": Path(r["path"]).name} for r in out["documents"]],
+            "not_placed": out["not_placed"]}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -106,7 +134,7 @@ class Handler(BaseHTTPRequestHandler):
         if not self._local():
             return self._send(403, {"error": "non-local Host header refused"})
         length = int(self.headers.get("Content-Length") or 0)
-        if length > MAX_BODY:
+        if length > (MAX_DOCUMENTS_BODY if self.path.split("?")[0] == "/api/extract" else MAX_BODY):
             return self._send(413, {"error": "request too large"})
         try:
             body = json.loads(self.rfile.read(length) or b"{}")
