@@ -333,7 +333,7 @@ Every rule and guard above is placed in this map; `irontax rules validate` fails
 | California individual income tax | Schedule S (Other State Tax Credit) on Form 540NR for a nonresident all year of Arizona, Guam, Oregon or Virginia, one state | computed | 2024–2025 | `ca.ind.form_540nr` |
 | California individual income tax | Form 540 for 2026 (figures not yet published) | guarded | 2026–2026 | `ca.ind.form_540_2026` |
 | California individual income tax | Registered domestic partners (pro forma federal return), a California filing status different from the federal one, FTB 3803 for more than one child, FTB 3800 with a parent filing Form 540NR, form FTB 5805's annualized method and payments made off their due dates, special credits other than joint custody head of household, dependent parent and senior head of household (stated), Schedule P Part III beyond what the TMT leaves (refused) and Schedule CA column B and C differences other than those figured (stated) | out of scope |  | TODO 14.4 |
-| California individual income tax | Business apportionment (Schedule R) for Form 540NR, California AGI by Schedule CA (540NR) column (stated), Schedule S for more than six states (more than one on Form 540NR) and for a group nonresident return, and form FTB 3514 Worksheet 4 | out of scope |  | TODO 14.3 |
+| California individual income tax | Business apportionment (Schedule R) for Form 540NR, California AGI by Schedule CA (540NR) column (stated), Schedule S for more than six states (more than two on Form 540NR) and for a group nonresident return, and form FTB 3514 Worksheet 4 | out of scope |  | TODO 14.3 |
 
 ## Known limits inside implemented rules
 

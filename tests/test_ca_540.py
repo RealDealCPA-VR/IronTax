@@ -610,6 +610,24 @@ def test_schedule_s_for_a_part_year_resident():
     assert "ca_s_part_year_period" in wp.calculation["missing_facts"]
 
 
+def test_schedule_s_540nr_for_two_states():
+    # A part-year resident with a New York credit for the resident part (the first Schedule S, 872 as above) and an
+    # Arizona credit for the nonresident part (a second Schedule S with the same line 2, 2,020.81): line 5 10,000 /
+    # 40,000 = .2500, line 6 505.20; line 10 10,000 / 100,000 = .1000, line 11 1,000 x .1000 = 100. Total 972.
+    part = {**AZ, "ca_nr_nonresident_all_year": False, "ca_other_state": "NY", "ca_s_part_year_period": "resident",
+            "ca_s_more_than_one_state": True, "ca_other_state_2": "AZ", "ca_s2_part_year_period": "nonresident",
+            "ca_s2_line3": 10000, "ca_s2_line7": 1000, "ca_s2_line8": 10000, "ca_s2_line9": 100000}
+    _, v, _ = _nr(2025, **part)
+    assert v["ca_nr_s_line12"] == 972
+    assert v["ca_nr_line63"] == Decimal("1048.81")
+    for extra, words in [({"ca_s2_part_year_period": "resident"}, "General Information C"),
+                         ({"ca_other_state_2": "NY"}, "same state"),
+                         ({"ca_s_more_than_two_states": True}, "more than two states"),
+                         ({"ca_nr_nonresident_all_year": True, "ca_other_state": "OR"}, "only for a part-year resident")]:
+        _, _, abstained = _nr(2025, **{**part, **extra})
+        assert words in abstained["ca_nr_s_line12"], extra
+
+
 def test_schedule_s_for_a_resident_refuses_a_general_information_d_state():
     _, _, abstained = _run(2025, **{**SCHS, "ca_other_state": "AZ"})
     assert "General Information C" in abstained["ca_s_line12"]

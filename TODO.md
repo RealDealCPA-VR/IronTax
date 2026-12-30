@@ -2123,6 +2123,12 @@ Global acceptance rules (apply to every task):
   part-year resident taxed by a state for both parts of the year is two Schedules S and stays refused (more than one
   state). Still open: group nonresident returns, more than one state on Form 540NR, business apportionment and
   Schedule CA (540NR) sourcing.
+  Part 10 done 2026-12-30: a second Schedule S on Form 540NR for a part-year resident (ca.ind.form_540nr 2.12.0):
+  ca_other_state_2 with ca_s2_part_year_period, each state checked against General Information C or D for its part of
+  the year, the same line 2 and line 4, and the line 12 amounts added ("Credit from more than one state"). Hand-worked
+  test (872 + 100 = 972). Refused by name: a second state for a nonresident all year (one state of residence), the
+  same state twice and more than two states on Form 540NR. Still open: group nonresident returns, business
+  apportionment and Schedule CA (540NR) sourcing.
 - [ ] 14.4 California Form 540 remainders (from 14.2): registered domestic partners (pro forma federal return) and a
   California filing status that differs from the federal one (both refused); the special credits on lines 43-45 and
   the rest of Schedule P (540) Part III (stated, refused when the TMT limits them); the other Schedule CA (540)
@@ -2401,6 +2407,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (two Schedules S on Form 540NR, 14.3 part 10):** a part-year resident's credit for two states.
+  Gate: 2,183 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,102 authorities, 654 snapshots.
 - **2026-12-30 (Schedule S for part-year residents, 14.3 part 9):** the other state tax credit on Form 540NR.
   Gate: 2,182 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,102 authorities, 654 snapshots.
 - **2026-12-30 (Form 8582-CR Part IV, 13.16 part 73):** post-1989 low-income housing credits from passive K-1s.

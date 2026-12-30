@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540nr",
-    "version": "2.11.0",
+    "version": "2.12.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California nonresident or part-year resident income tax return (Form 540NR)",
@@ -340,6 +340,14 @@
       "ca_s_limited_tax_qualifies": {
         "type": "bool",
         "description": "For DC, New Hampshire, Tennessee or Virginia: the tax on Schedule S line 7 is one General Information C allows: the DC unincorporated business tax, or DC income tax as a dual resident; the New Hampshire business profits tax; the Tennessee excise tax; Virginia tax as a dual resident (a resident of both California and Virginia under their laws) on Virginia-source income"
+      },
+      "ca_s2_part_year_period": {
+        "type": "enum",
+        "values": [
+          "resident",
+          "nonresident"
+        ],
+        "description": "A part-year resident's second Schedule S: the second state taxed the double-taxed income for the part of the year you were a California resident (General Information C) or a nonresident (General Information D)"
       }
     },
     "params": {
@@ -778,10 +786,32 @@
         "expr": "max(0, ca_nr_line42 - (ca_nr_line50 + ca_nr_line55 + ca_nr_special_credits + ca_nr_line61))"
       },
       {
-        "name": "ca_nr_s_line12",
-        "line": "Schedule S line 12 on Form 540NR (lines 58-59, credit code 187): a nonresident, or a part-year resident by the resident or nonresident rules for the part of the year (General Information E)",
-        "expr": "0 if ca_other_state == 'none' else (unsupported('California allows the other state tax credit for the part of the year you were a California resident only for the states in Schedule S General Information C; a group nonresident return is not figured (TODO 14.3)') if not ca_nr_nonresident_all_year and ca_s_part_year_period == 'resident' and (ca_other_state == 'other' or (ca_other_state not in ca_nr_ostc_resident['states'] and ca_other_state not in ca_nr_ostc_resident['limited'])) else (unsupported('California allows a nonresident the other state tax credit only for a state of residence in Schedule S General Information D: Arizona, Guam, Oregon or Virginia') if (ca_nr_nonresident_all_year or ca_s_part_year_period == 'nonresident') and ca_other_state not in ca_nr_ostc_states else (0 if not ca_nr_nonresident_all_year and ca_s_part_year_period == 'resident' and ca_other_state in ca_nr_ostc_resident['limited'] and not ca_s_limited_tax_qualifies else (unsupported('Schedule S for more than one state is not figured (TODO 14.3)') if ca_s_more_than_one_state else (unsupported('the order of the stated special credits and the other state tax credit is not figured (TODO 14.3)') if ca_nr_special_credits > 0 else min(round_cents(ca_nr_s_line2 * (min(1, round_to(ca_s_line3 / ca_nr_line32, 4)) if ca_nr_line32 > 0 else 0)), round_cents(ca_s_line7 * (min(1, round_to(ca_s_line8 / ca_s_line9, 4)) if ca_s_line9 > 0 else 0))))))))",
+        "name": "ca_nr_s1_line12",
+        "line": "Schedule S line 12 on Form 540NR, the first state: a nonresident, or a part-year resident by the resident or nonresident rules for the part of the year (General Information E)",
+        "expr": "0 if ca_other_state == 'none' else (unsupported('California allows the other state tax credit for the part of the year you were a California resident only for the states in Schedule S General Information C; a group nonresident return is not figured (TODO 14.3)') if not ca_nr_nonresident_all_year and ca_s_part_year_period == 'resident' and (ca_other_state == 'other' or (ca_other_state not in ca_nr_ostc_resident['states'] and ca_other_state not in ca_nr_ostc_resident['limited'])) else (unsupported('California allows a nonresident the other state tax credit only for a state of residence in Schedule S General Information D: Arizona, Guam, Oregon or Virginia') if (ca_nr_nonresident_all_year or ca_s_part_year_period == 'nonresident') and ca_other_state not in ca_nr_ostc_states else (0 if not ca_nr_nonresident_all_year and ca_s_part_year_period == 'resident' and ca_other_state in ca_nr_ostc_resident['limited'] and not ca_s_limited_tax_qualifies else (unsupported('the order of the stated special credits and the other state tax credit is not figured (TODO 14.3)') if ca_nr_special_credits > 0 else min(round_cents(ca_nr_s_line2 * (min(1, round_to(ca_s_line3 / ca_nr_line32, 4)) if ca_nr_line32 > 0 else 0)), round_cents(ca_s_line7 * (min(1, round_to(ca_s_line8 / ca_s_line9, 4)) if ca_s_line9 > 0 else 0)))))))",
         "note": "Line 5 and line 10 are rounded to four places and at most 1.0000, as on Form 540. The credit is not multiplied by line 38.",
+        "authority": [
+          "ftb-540-s-nonresident-2024",
+          "ftb-540-s-nonresident-2025",
+          "ftb-540-s-part-year-2024",
+          "ftb-540-s-part-year-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_s2_line12",
+        "expr": "0 if ca_other_state == 'none' or not ca_s_more_than_one_state else (unsupported('Form 540NR with a Schedule S for more than one state is figured only for a part-year resident: a nonresident all year has one state of residence (General Information D)') if ca_nr_nonresident_all_year else (unsupported('Form 540NR with Schedules S for more than two states is not figured (TODO 14.3)') if ca_s_more_than_two_states else (unsupported('the second Schedule S names the same state as the first: one Schedule S per state') if ca_other_state_2 == ca_other_state else (unsupported('California allows the other state tax credit for the part of the year you were a California resident only for the states in Schedule S General Information C; a group nonresident return is not figured (TODO 14.3)') if ca_s2_part_year_period == 'resident' and (ca_other_state_2 == 'other' or (ca_other_state_2 not in ca_nr_ostc_resident['states'] and ca_other_state_2 not in ca_nr_ostc_resident['limited'])) else (unsupported('California allows a nonresident the other state tax credit only for a state of residence in Schedule S General Information D: Arizona, Guam, Oregon or Virginia') if not (ca_s2_part_year_period == 'resident') and ca_other_state_2 not in ca_nr_ostc_states else (0 if ca_s2_part_year_period == 'resident' and ca_other_state_2 in ca_nr_ostc_resident['limited'] and not ca_s2_limited_tax_qualifies else min(round_cents(ca_nr_s_line2 * (min(1, round_to(ca_s2_line3 / ca_nr_line32, 4)) if ca_nr_line32 > 0 else 0)), round_cents(ca_s2_line7 * (min(1, round_to(ca_s2_line8 / ca_s2_line9, 4)) if ca_s2_line9 > 0 else 0)))))))))",
+        "line": "Schedule S line 12 on Form 540NR, the second state, for a part-year resident (Credit from more than one state: a separate Schedule S for each)",
+        "authority": [
+          "ftb-540-s-nonresident-2024",
+          "ftb-540-s-nonresident-2025",
+          "ftb-540-s-part-year-2024",
+          "ftb-540-s-part-year-2025"
+        ]
+      },
+      {
+        "name": "ca_nr_s_line12",
+        "expr": "ca_nr_s1_line12 + ca_nr_s2_line12",
+        "line": "Schedule S line 12 on Form 540NR (lines 58-59, credit code 187): the line 12 amounts of each state's Schedule S added",
         "authority": [
           "ftb-540-s-nonresident-2024",
           "ftb-540-s-nonresident-2025",
