@@ -109,7 +109,6 @@ def test_guard_only_without_prior_year_tax(kb):
 
 
 @pytest.mark.parametrize("year,extra,needle", [
-    (2025, {"form_2210_waiver": True}, "waiver"),
     (2025, {"form_2210_annualized": True}, "annualized"),
     (2025, {"form_2210_actual_withholding_dates": True}, "box D"),
     (2025, {"estimated_payments_on_due_dates": False}, "after their due dates"),
@@ -131,3 +130,18 @@ def test_waiver_flag_ignored_without_underpayment(kb):
     r = run(kb, 2025, S25 | {"federal_withholding": 30000, "prior_year_tax_2210": 25000,
                              "prior_year_agi_over_150k": False, "form_2210_waiver": True})
     assert r.values["estimated_tax_penalty"] == 0
+
+
+@pytest.mark.parametrize("waiver, penalty, balance", [
+    # Box B: the 605.23 penalty less the 200 asked to be waived (Instructions for Form 2210, Waiver of Penalty).
+    ({"form_2210_waiver_entire": False, "form_2210_waiver_amount": 200}, "405.23", "17472.23"),
+    ({"form_2210_waiver_entire": False, "form_2210_waiver_amount": 1000}, "0", "17067"),
+    # Box A: the whole penalty; only page 1 is completed and line 38 shows none.
+    ({"form_2210_waiver_entire": True}, "0", "17067"),
+])
+def test_waiver_request(kb, waiver, penalty, balance):
+    r = run(kb, 2025, S25 | {"federal_withholding": 20000} | PRIOR | {"form_2210_waiver": True} | waiver,
+            T + ["estimated_tax_penalty_before_waiver"])
+    assert r.values["estimated_tax_penalty_before_waiver"] == Decimal("605.23")
+    assert r.values["estimated_tax_penalty"] == Decimal(penalty)
+    assert r.values["balance_due_with_penalty"] == Decimal(balance)

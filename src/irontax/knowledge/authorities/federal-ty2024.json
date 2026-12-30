@@ -1905,7 +1905,9 @@
       "Rate Period 4: January 1, 2025–April 15, 2025",
       "× 0.08",
       "× 0.07",
-      "Note. Your payments are applied in the order made first to any"
+      "Note. Your payments are applied in the order made first to any",
+      "a. If you checked box A, complete only page 1 of Form 2210 and attach it to your tax return (you aren't required to figure the amount of penalty to be waived).",
+      "b. If you checked box B, complete Form 2210 through line 18 without regard to the waiver. Enter the amount you want waived in parentheses on the dotted line next to line 19. Subtract this amount from the total penalty you figured without regard to the waiver, and enter the result on line 19."
     ],
     "verification": "verified"
   },
@@ -8842,7 +8844,8 @@
       "If you are an individual, estate, or trust and at least two-thirds of your 2023 or 2024 gross income is from farming or fishing, use Form 2210-F to see if you owe a penalty for underpaying your estimated tax.",
       "You may owe the penalty for 2024 if you didn’t pay, by January 15, 2025, at least the smaller of: 1. Two-thirds of the tax shown on your 2024 return, or 2. 100% of the tax shown on your 2023 return.",
       "You file your return and pay the tax due by March 3, 2025.",
-      "If you didn’t file a return for 2023 or if your 2023 tax year was less than 12 months, don’t complete line 10. Instead, enter the amount from line 7 on line 11."
+      "If you didn’t file a return for 2023 or if your 2023 tax year was less than 12 months, don’t complete line 10. Instead, enter the amount from line 7 on line 11.",
+      "Complete Form 2210-F through line 15 without regard to the waiver. Enter the amount you want waived in parentheses on the dotted line to the left of line 16. Subtract this amount from the total penalty you figured without regard to the waiver, and enter the result on line 16."
     ],
     "verification": "verified"
   }

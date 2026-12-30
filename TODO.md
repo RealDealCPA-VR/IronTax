@@ -1876,6 +1876,10 @@ Global acceptance rules (apply to every task):
   risk (Form 6198); the self-employed plan worksheet with farm earnings; the Schedule SE optional methods with two
   Schedules SE, partnership box 14 code A earnings, IRA compensation or Form 7206; a Form 2210-F waiver (box A); and
   the 2026 Form 2210-F (12.19)
+  Part 1 done 2026-12-30: penalty waiver requests (form_2210_waiver), for Form 2210 and Form 2210-F alike: Form 2210
+  box A (form_2210_waiver_entire) leaves the penalty unfigured and line 38 at 0 ("you aren't required to figure the
+  amount of penalty to be waived"); Form 2210 box B and Form 2210-F box A subtract the amount asked to be waived
+  (form_2210_waiver_amount) from the penalty figured without it (estimated_tax_penalty_before_waiver).
 
 ## Phase 14 — State and local
 
@@ -2294,6 +2298,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (penalty waiver requests, 13.32 part 1):** Form 2210 boxes A-B and Form 2210-F box A.
+  Gate: 2,140 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 203 rules, 1,083 authorities, 642 snapshots.
 - **2026-12-30 (Form 2210-F, 13.31 done):** farmers' and fishers' estimated tax penalty; 13.31 ticked, its named
   refusals move to 13.32.
   Gate: 2,137 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 203 rules, 1,083 authorities, 642 snapshots.

@@ -39,7 +39,10 @@ def test_form_2210f_penalty(kb):
 @pytest.mark.parametrize("extra, penalty", [
     (dict(prior_year_tax_2210=5000, form_2210f_line15_days=30), "17.26"),     # 3,000 x 30 / 365 x 0.07 = 17.2603
     (dict(prior_year_tax_2210=5000, form_2210f_filed_by_march_1=True), "0"),  # filed and paid by March 2, 2026
-    (dict(prior_year_tax_2210=1500), "0"),                                    # line 8 2,000 >= line 11 1,500
+    (dict(prior_year_tax_2210=1500), "0"),
+    # Box A of Form 2210-F: the 51.78 penalty less the 20 asked to be waived.
+    (dict(prior_year_tax_2210=5000, form_2210_waiver=True, form_2210_waiver_amount=20),
+     "31.78"),                                    # line 8 2,000 >= line 11 1,500
     (dict(prior_year_tax_2210=5000, estimated_payments=3000, est_payment_q1=0, est_payment_q2=0, est_payment_q3=0,
           est_payment_q4=3000), "0"),                                         # line 12 5,000 = line 11
 ])

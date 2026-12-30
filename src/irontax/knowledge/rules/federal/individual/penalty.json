@@ -665,7 +665,7 @@
   },
   {
     "id": "fed.ind.estimated_tax_penalty",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Estimated tax penalty (Form 1040 line 38) and the balance with it",
@@ -688,11 +688,11 @@
     "forms": [
       "Form 1040, lines 35a, 37 and 38"
     ],
-    "notes": "Zero when Part I shows no penalty (line 4 or line 7 under $1,000, or line 9 not more than the withholding) or no installment was underpaid. Abstains for a waiver (Part II boxes A-B), the annualized income installment method (box C), actual withholding dates (box D), estimated payments not made on their due dates, and a 2026 underpayment (the 2026 instructions with the rates through April 15, 2027 are not published). amount_owed and refund stay the Form 1040 line 37 and line 34 amounts before the penalty; balance_due_with_penalty and refund_after_penalty apply line 38 as the instructions direct. Farmers and fishers (farmer_or_fisherman_2210f) use Form 2210-F (fed.ind.form_2210f): line 16 is the line 13 underpayment x line 15 days / 365 x 7% (2024 and 2025).",
+    "notes": "Zero when Part I shows no penalty (line 4 or line 7 under $1,000, or line 9 not more than the withholding) or no installment was underpaid. Abstains for the annualized income installment method (box C), actual withholding dates (box D), estimated payments not made on their due dates, and a 2026 underpayment (the 2026 instructions with the rates through April 15, 2027 are not published). amount_owed and refund stay the Form 1040 line 37 and line 34 amounts before the penalty; balance_due_with_penalty and refund_after_penalty apply line 38 as the instructions direct. Farmers and fishers (farmer_or_fisherman_2210f) use Form 2210-F (fed.ind.form_2210f): line 16 is the line 13 underpayment x line 15 days / 365 x 7% (2024 and 2025). A waiver request (form_2210_waiver): box A of Form 2210 (form_2210_waiver_entire) leaves the penalty unfigured and line 38 at 0; box B, and box A of Form 2210-F, subtract the amount you ask to have waived (form_2210_waiver_amount) from the penalty figured without it (estimated_tax_penalty_before_waiver), as the instructions say. The IRS decides whether to grant it.",
     "inputs": {
       "form_2210_waiver": {
         "type": "bool",
-        "description": "You request a waiver of all or part of the penalty (Form 2210 Part II, box A or B)",
+        "description": "You request a waiver of all or part of the penalty (Form 2210 Part II, box A or B; Form 2210-F Part I, box A): retirement after age 62 or disability with reasonable cause, or a casualty, disaster or other unusual circumstance. The IRS decides whether to grant it",
         "default": false,
         "assumption": "No penalty waiver requested"
       },
@@ -719,6 +719,14 @@
         "default": true,
         "assumption": "Each estimated tax payment was made on its due date",
         "description": "Each estimated tax payment was made on (not after) the due date it is listed under"
+      },
+      "form_2210_waiver_entire": {
+        "type": "bool",
+        "description": "Form 2210 Part II box A: you request a waiver of your entire penalty (then the penalty is not figured and line 38 shows none). Asked only with a waiver request (Form 2210-F has no such box)"
+      },
+      "form_2210_waiver_amount": {
+        "type": "money",
+        "description": "The amount of the penalty you ask to have waived (Form 2210 box B, entered next to line 19; Form 2210-F box A, next to line 16). Asked only with a partial waiver request"
       }
     },
     "params": {
@@ -740,7 +748,7 @@
     "steps": [
       {
         "name": "etp_supported",
-        "expr": "unsupported('A waiver of the estimated tax penalty (Form 2210 Part II, box A or B) is not implemented') if form_2210_waiver else (unsupported('The annualized income installment method (Schedule AI) is not implemented') if form_2210_annualized else (unsupported('Withholding on its actual dates (Form 2210 box D) is not implemented') if form_2210_actual_withholding_dates else ((unsupported('Estimated payments made after their due dates are not implemented') if not estimated_payments_on_due_dates else (unsupported('Other Schedule 2 taxes (other_taxes) mix amounts Form 2210 line 2 includes and excludes; the penalty is not computed with them') if other_taxes > 0 else True)))))",
+        "expr": "unsupported('The annualized income installment method (Schedule AI) is not implemented') if form_2210_annualized else (unsupported('Withholding on its actual dates (Form 2210 box D) is not implemented') if form_2210_actual_withholding_dates else ((unsupported('Estimated payments made after their due dates are not implemented') if not estimated_payments_on_due_dates else (unsupported('Other Schedule 2 taxes (other_taxes) mix amounts Form 2210 line 2 includes and excludes; the penalty is not computed with them') if other_taxes > 0 else True))))",
         "authority": [
           "f2210-2024",
           "f2210-2025",
@@ -748,7 +756,7 @@
         ]
       },
       {
-        "name": "estimated_tax_penalty",
+        "name": "estimated_tax_penalty_before_waiver",
         "expr": "((0 if f2210f_line13 <= 0 else (f2210f_line16 if etp_supported else 0)) if penalty_rates_published else (0 if f2210_line4 < 1000 or f2210_line4 - f2210_line6 < 1000 else unsupported('The 2026 Form 2210-F is not published yet'))) if farmer_or_fisherman_2210f else ((0 if not f2210_may_owe else (0 if f2210_l17a + f2210_l17b + f2210_l17c + f2210_l17d <= 0 else ((penalty_worksheet_total if penalty_rates_published else unsupported('The 2026 Penalty Worksheet rates (through April 15, 2027) are not published yet')) if etp_supported else 0))))",
         "line": "Form 1040, line 38",
         "authority": [
@@ -758,6 +766,11 @@
           "i2210-2024",
           "i2210-2025"
         ]
+      },
+      {
+        "name": "estimated_tax_penalty",
+        "expr": "estimated_tax_penalty_before_waiver if not form_2210_waiver or estimated_tax_penalty_before_waiver <= 0 else (0 if not farmer_or_fisherman_2210f and form_2210_waiver_entire else max(0, estimated_tax_penalty_before_waiver - form_2210_waiver_amount))",
+        "line": "Form 2210 line 19 (Form 2210-F line 16) less the amount you ask to have waived"
       },
       {
         "name": "balance_due_with_penalty",
@@ -783,7 +796,8 @@
     "outputs": [
       "estimated_tax_penalty",
       "balance_due_with_penalty",
-      "refund_after_penalty"
+      "refund_after_penalty",
+      "estimated_tax_penalty_before_waiver"
     ]
   }
 ]
