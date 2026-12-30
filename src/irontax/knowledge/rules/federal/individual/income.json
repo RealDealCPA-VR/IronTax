@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.income",
-    "version": "1.15.0",
+    "version": "1.16.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total income (Form 1040 line 9) for the supported income types",
@@ -177,7 +177,7 @@
       },
       {
         "name": "additional_income_before_passive",
-        "expr": "schedule_c_net_profit + farm_profit + form_4797_other_gains + schedule_e_nonpassive + other_income + gambling_winnings + pfic_ordinary_income + section_951_inclusion + section_951a_inclusion + form_8814_line12 - (form_2555_line45 if files_form_2555 else 0) - nol_deduction",
+        "expr": "schedule_c_net_profit + farm_profit_before_passive + form_4797_other_gains + schedule_e_nonpassive + other_income + gambling_winnings + pfic_ordinary_income + section_951_inclusion + section_951a_inclusion + form_8814_line12 - (form_2555_line45 if files_form_2555 else 0) - nol_deduction",
         "line": "Schedule 1, line 10 (line 8b: gambling winnings; line 8n: section 951(a) inclusions from Form 5471 Schedule I; line 8o: the section 951A(a) inclusion from Form 8992; line 8z with the Form 8621 ordinary amounts; line 8a: the NOL deduction, and line 8d: the Form 2555 exclusions, as negative amounts)",
         "authority": [
           "f1040s1-2024-8a",
@@ -278,7 +278,7 @@
   },
   {
     "id": "fed.ind.income_with_passive",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule E lines 32 and 41 and Form 1040 income before social security, with the passive partnership amounts Form 8582 allows",
@@ -336,8 +336,8 @@
       },
       {
         "name": "income_before_ss",
-        "expr": "income_before_passive + k1_passive_reported",
-        "line": "Form 1040, lines 1z, 2b, 3b, 4b, 5b, 7(a) and 8 (Schedule 1 line 5 with the passive partnership amounts)"
+        "expr": "income_before_passive + k1_passive_reported + farm_passive_reported",
+        "line": "Form 1040, lines 1z, 2b, 3b, 4b, 5b, 7(a) and 8 (Schedule 1 line 5 with the passive partnership amounts); Schedule 1 line 6 for a farm without material participation"
       }
     ],
     "outputs": [

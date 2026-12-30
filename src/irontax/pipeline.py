@@ -242,8 +242,9 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         facts["other_taxes"] = Fact(Decimal(str(stated)) + interest_453a, "computed",
                                     "Interest on the deferred tax of installment obligations (section 453A, Schedule 2 line 15) "
                                     "plus the stated amount")
-    if partners.get("passive") or rentals.get("passive") or (beneficiary or {}).get("passive"):
-        _form_8582(partners, rentals, year, kb, facts, sale_conflicts)
+    farm = _passive_farm(year, kb, facts)
+    if partners.get("passive") or rentals.get("passive") or (beneficiary or {}).get("passive") or farm:
+        _form_8582(partners, rentals, year, kb, facts, sale_conflicts, farm)
     if rentals and not rentals.get("passive"):   # royalties only: no Form 8582
         from . import rentals as rental_module
         rental_module.finish(rentals, [])
@@ -915,21 +916,65 @@ def _prepare_rentals(case: dict, year: int, facts: dict, conflicts: list) -> dic
     return prepared
 
 
-def _form_8582(partners: dict, rentals: dict, year: int, kb: KnowledgeBase, facts: dict, conflicts: list) -> None:
-    """Form 8582 for the passive activities of the K-1s and the rental real estate held directly: rule
-    fed.ind.form_8582 gives lines 3 and 9-11 (line 6 needs the return's other income, so this runs after Form
-    4797); the allowed and unallowed loss by activity follow (Schedule E line 22 for each rental), and the passive
-    income and allowed losses go to Pub. 596 Worksheet 1 lines 11-12."""
+def _passive_farm(year: int, kb: KnowledgeBase, facts: dict) -> list:
+    """A Schedule F farm without material participation (line E "No") is a passive activity (Instructions for
+    Schedule F, line E and line 34): its line 34 after the at-risk rules (rule fed.ind.schedule_f, farm_at_risk_line34)
+    and its prior-year unallowed loss go on Form 8582 line 2 (Worksheet 2). Returns its activity, or [] with no
+    passive farm or a missing fact (the main evaluation then asks for it)."""
+    mp = facts.get("schedule_f_material_participation")
+    if mp is None or mp.value is not False:
+        return []
+    net = Decimal(str(facts["schedule_f_net_profit"].value)) if "schedule_f_net_profit" in facts else Decimal(0)
+    prior = Decimal(str(facts["schedule_f_prior_unallowed"].value)) if "schedule_f_prior_unallowed" in facts else Decimal(0)
+    if prior < 0:
+        raise ValueError("schedule_f_prior_unallowed is a loss carried forward: give it as a positive amount")
+    if not net and not prior:
+        return []
+    for name in ("schedule_f_passive_line34", "schedule_f_passive_unallowed"):
+        if name in facts:
+            raise ValueError(f"{name} is figured from Form 8582: give schedule_f_net_profit and schedule_f_prior_unallowed")
+    v = Evaluation(kb.registry, year, facts).run(["farm_at_risk_line34"], guards=False).values
+    if "farm_at_risk_line34" not in v:
+        return []
+    amount = Decimal(str(v["farm_at_risk_line34"]))
+    act = {"partnership": None, "property": None, "farm": True, "class": "trade_or_business", "part": "V",
+           "income": max(Decimal(0), amount), "loss": max(Decimal(0), -amount), "prior": prior}
+    for line, value in (("2a", act["income"]), ("2b", act["loss"]), ("2c", act["prior"])):
+        name = f"f8582_line{line}"
+        stated = Decimal(str(facts[name].value)) if name in facts else Decimal(0)
+        facts[name] = Fact(stated + value, "computed", f"Form 8582 line {line} with the Schedule F farm without "
+                                                       "material participation")
+    return [act]
+
+
+def _form_8582(partners: dict, rentals: dict, year: int, kb: KnowledgeBase, facts: dict, conflicts: list,
+               farm: list | None = None) -> None:
+    """Form 8582 for the passive activities of the K-1s, the rental real estate held directly and a Schedule F farm
+    without material participation: rule fed.ind.form_8582 gives lines 3 and 9-11 (line 6 needs the return's other
+    income, so this runs after Form 4797); the allowed and unallowed loss by activity follow (Schedule E line 22 for
+    each rental, Schedule F line 34 for the farm), and the passive income and allowed losses go to Pub. 596 Worksheet
+    1 lines 11-12 (without the farm, whose line 34 is earned income through Schedule SE: "don't take into account
+    ... any income (or loss) included in your earned income")."""
+    farm = farm or []
     names = ["f8582_line3", "f8582_line9", "f8582_line10", "f8582_line11"]
     v = Evaluation(kb.registry, year, facts).run(names, guards=False).values
     if not all(n in v for n in names):
         return  # a fact Form 8582 needs is missing: the main evaluation asks for it
-    activities = schedule_k1.allocate_8582((partners.get("passive") or []) + (rentals.get("passive") or []),
+    activities = schedule_k1.allocate_8582((partners.get("passive") or []) + (rentals.get("passive") or []) + farm,
                                            v["f8582_line3"], v["f8582_line9"])
     lines = {"line3": v["f8582_line3"], "line9": v["f8582_line9"], "line10": v["f8582_line10"],
              "line11": v["f8582_line11"]}
+    farm_row = next((a for a in activities if a.get("farm")), None)
+    farm_income = farm_allowed = Decimal(0)
+    if farm_row:
+        farm_income, farm_allowed = farm_row["income"], farm_row["allowed"]
+        ref = "Form 8582 for the Schedule F farm without material participation"
+        facts["schedule_f_passive_line34"] = Fact(farm_income - farm_allowed, "computed",
+                                                  f"{ref}: its income less the loss allowed (Schedule F line 34)")
+        facts["schedule_f_passive_unallowed"] = Fact(farm_row["unallowed"], "computed", f"{ref}: the unallowed loss")
     if partners.get("passive"):
-        partners["form_8582"] = {**lines, "activities": [a for a in activities if a.get("property") is None]}
+        partners["form_8582"] = {**lines, "activities": [a for a in activities
+                                                         if a.get("property") is None and not a.get("farm")]}
     if rentals.get("passive"):
         from . import rentals as rental_module
         rental_module.finish(rentals, [a for a in activities if a.get("property") is not None])
@@ -937,7 +982,8 @@ def _form_8582(partners: dict, rentals: dict, year: int, kb: KnowledgeBase, fact
         _computed(facts, conflicts, "rental_passive_reported", rentals["rental_passive_reported"],
                   "Schedule E lines 21-22 for the rental real estate after Form 8582", "rentals-and-return-lines")
     ref = "Form 8582 for the passive activities"
-    for name, value in (("eic_ws1_passive_income", v["f8582_line10"]), ("eic_ws1_passive_losses", v["f8582_line11"])):
+    for name, value in (("eic_ws1_passive_income", v["f8582_line10"] - farm_income),
+                        ("eic_ws1_passive_losses", v["f8582_line11"] - farm_allowed)):
         if name in facts:
             stated = facts[name].value
             facts[name] = Fact(Decimal(str(stated)) + value, "computed", f"stated {stated} plus {value} from the {ref}")

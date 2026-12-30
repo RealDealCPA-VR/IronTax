@@ -7145,7 +7145,9 @@
       "You will deduct these payments from your net farm profit or loss on Schedule SE (Form 1040), line 1b.",
       "Some investment isn’t at risk. If some investment isn’t at risk, check box 36b; the at-risk rules apply to your loss.",
       "If you also checked the “Yes” box on line E, complete Form 6198 to determine the amount of your loss.",
-      "At-risk loss deduction. Any loss from this activity not allowed for 2026 only because of the at-risk rules is treated as a deduction allocable to the activity in 2027."
+      "At-risk loss deduction. Any loss from this activity not allowed for 2026 only because of the at-risk rules is treated as a deduction allocable to the activity in 2027.",
+      "Use Form 8582 to figure the amount of prior-year unallowed passive activity losses you may include on line 34",
+      "After you figure the amount of your loss under the at-risk rules, you may need to complete Form 8582 to figure the amount of loss to enter on line 34"
     ],
     "verification": "verified"
   },

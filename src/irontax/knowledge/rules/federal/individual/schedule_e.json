@@ -303,7 +303,7 @@
   },
   {
     "id": "fed.ind.form_8582",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Passive activity loss limitations (Form 8582 Parts I-III): the special allowance for rental real estate with active participation and the passive losses allowed",
@@ -547,7 +547,7 @@
       },
       {
         "name": "k1_passive_reported",
-        "expr": "f8582_line10 - f8582_line11",
+        "expr": "f8582_line10 - f8582_line11 - farm_passive_reported",
         "line": "Schedule E line 28 columns (g) and (h): passive income less the passive losses Form 8582 allows",
         "authority": [
           "f8582-2024",
@@ -556,7 +556,8 @@
           "i1065sk1-2024",
           "i1065sk1-2025",
           "i1065sk1-2026"
-        ]
+        ],
+        "note": "A passive farm's amount is on Form 8582 line 2 but is reported on Schedule F line 34 (farm_passive_reported), not Schedule E."
       }
     ],
     "outputs": [

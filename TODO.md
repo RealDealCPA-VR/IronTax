@@ -2196,6 +2196,16 @@ Global acceptance rules (apply to every task):
   parent's line 2b, and a child's line 2a more than line 14. Still refused: line 2b, and a base year with both Form
   2555 and the Schedule D Tax Worksheet (the Unrecaptured Section 1250 Gain Worksheet). The official Schedule J and
   Schedule D instructions give no rule for removing line 2b's net capital gain from this year's line 4 worksheet.
+  Part 15 done 2026-12-30: Schedule F without material participation (line E "No"; Instructions for Schedule F, line E
+  and line 34). The farm is a passive activity on Form 8582 line 2: its line 34 after the at-risk rules
+  (farm_at_risk_line34, so a loss not all at risk goes through Form 6198 first) and any prior-year unallowed loss
+  (schedule_f_prior_unallowed) join the K-1 and rental activities, and line 34 is what Form 8582 allows the farm
+  (schedule_f_passive_line34, computed by the pipeline); the unallowed loss rolls to next year
+  (schedule_f_unallowed_next). The farm is kept out of the income Form 8582 line 6 starts from and out of Pub. 596
+  Worksheet 1 lines 11-12 (its line 34 is earned income through Schedule SE). fed.ind.schedule_f 1.3.0,
+  fed.ind.form_8582 1.2.0. Hand-worked tests: a 10,000 loss alone is all unallowed; with 7,000 of passive partnership
+  income, 7,000 is allowed and 3,000 carries; a 15,000 profit frees a 10,000 prior loss (line 34 5,000). Refused by
+  name: a former passive farm (material participation this year with a prior-year unallowed loss).
 
 ## Phase 14 — State and local
 
@@ -2653,6 +2663,10 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (passive farm, 13.32 part 15):** Schedule F without material participation goes through Form 8582 with
+  the K-1 and rental activities instead of being refused; its allowed amount is Schedule F line 34 and its unallowed
+  loss carries forward.
+  Gate: 2,291 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,154 authorities, 667 snapshots.
 - **2026-12-30 (section 904(g)(5) election, 13.25 part 8):** 26 U.S.C. 904 stored; an elected overall domestic loss
   recapture percentage up to 100% for pre-2018 unused losses, replacing the blanket refusal; mixed balances refused by name.
   Gate: 2,285 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,154 authorities, 667 snapshots.

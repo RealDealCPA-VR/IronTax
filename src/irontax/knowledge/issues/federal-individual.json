@@ -255,7 +255,9 @@
       ],
       "targets": [
         "farm_profit",
-        "schedule_f_at_risk_carryforward"
+        "schedule_f_at_risk_carryforward",
+        "farm_passive_reported",
+        "schedule_f_unallowed_next"
       ],
       "keywords": [
         "schedule f",

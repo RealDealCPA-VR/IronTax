@@ -44,7 +44,7 @@ def test_farm_loss_reduces_income_and_is_asked_about_risk(kb):
 
 
 @pytest.mark.parametrize("facts, words", [
-    ({"schedule_f_material_participation": False}, "passive activity"),
+    ({"schedule_f_material_participation": True, "schedule_f_prior_unallowed": 5000}, "former passive activity"),
 ])
 def test_schedule_f_refusals_by_name(kb, facts, words):
     wp, _ = run(kb, **{"schedule_f_net_profit": 40000, **facts})

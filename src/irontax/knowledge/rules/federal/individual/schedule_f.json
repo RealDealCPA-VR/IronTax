@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.schedule_f",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule F: net farm profit or loss to Schedule 1 line 6 and Schedule SE line 1a",
@@ -27,7 +27,7 @@
     "forms": [
       "Schedule F (Form 1040)"
     ],
-    "notes": "Line 34 is stated (schedule_f_net_profit), as Schedule C line 31 is. It goes on Schedule 1 line 6 and Schedule SE line 1a, and joins Schedule C profit wherever self-employment earnings count (earned income for the EIC, Form 2441 and IRA compensation; QBI; the Form 461 business losses). CRP payments with social security benefits are Schedule SE line 1b (se_crp_payments). Refused by name: no material participation (line E; passive activity rules, Form 8582). The self-employed plan Deduction Worksheet takes line 34 as step 1 (fed.ind.self_employed_plan). The Schedule SE farm optional method is in fed.ind.se_tax (se_farm_optional_method). Farm income averaging (Schedule J) is an election, figured by fed.ind.schedule_j when schedule_j_elected. A loss with some investment not at risk (line 36b) goes through Form 6198: line 5 is the loss, line 10b the simplified amount at risk (line 6, not below zero, plus line 7 less line 9, not below zero), line 20 the larger of line 10b and the Part III line 19b if stated, and the deductible loss on line 34 is the smaller of the loss and line 20; the rest (schedule_f_at_risk_carryforward) is a deduction allocable to the farm next year.",
+    "notes": "Line 34 is stated (schedule_f_net_profit), as Schedule C line 31 is. It goes on Schedule 1 line 6 and Schedule SE line 1a, and joins Schedule C profit wherever self-employment earnings count (earned income for the EIC, Form 2441 and IRA compensation; QBI; the Form 461 business losses). CRP payments with social security benefits are Schedule SE line 1b (se_crp_payments). Without material participation (line E \"No\") the farm is a passive activity: its line 34 after the at-risk rules goes on Form 8582 line 2 with any prior-year unallowed loss (schedule_f_prior_unallowed), and line 34 is what Form 8582 allows (the pipeline allocates it, schedule_f_passive_line34); the unallowed loss carries to next year. Refused by name: a prior-year unallowed loss of a farm with material participation this year (a former passive activity). The self-employed plan Deduction Worksheet takes line 34 as step 1 (fed.ind.self_employed_plan). The Schedule SE farm optional method is in fed.ind.se_tax (se_farm_optional_method). Farm income averaging (Schedule J) is an election, figured by fed.ind.schedule_j when schedule_j_elected. A loss with some investment not at risk (line 36b) goes through Form 6198: line 5 is the loss, line 10b the simplified amount at risk (line 6, not below zero, plus line 7 less line 9, not below zero), line 20 the larger of line 10b and the Part III line 19b if stated, and the deductible loss on line 34 is the smaller of the loss and line 20; the rest (schedule_f_at_risk_carryforward) is a deduction allocable to the farm next year.",
     "inputs": {
       "schedule_f_net_profit": {
         "type": "money",
@@ -64,6 +64,22 @@
         "default": 0,
         "assumption": "Form 6198 Part III (the detailed computation) is not used for the farm; Part II, the simplified computation, gives the amount at risk",
         "description": "Form 6198 line 19b for the farm, from Part III (the detailed computation), if you complete it; line 20 is the larger of line 10b and line 19b"
+      },
+      "schedule_f_prior_unallowed": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No prior-year unallowed passive activity loss of the farm",
+        "description": "The farm's prior-year unallowed passive activity loss (Form 8582), from a year without material participation"
+      },
+      "schedule_f_passive_line34": {
+        "type": "money",
+        "description": "Schedule F line 34 for a farm without material participation: its profit or at-risk loss as Form 8582 allows it, with any prior-year unallowed loss allowed this year (figured by IronTax from Form 8582)"
+      },
+      "schedule_f_passive_unallowed": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No unallowed passive activity loss of the farm",
+        "description": "The farm's passive activity loss not allowed this year (Form 8582), carried to next year (figured by IronTax from Form 8582)"
       }
     },
     "params": {},
@@ -95,9 +111,68 @@
         ]
       },
       {
+        "name": "farm_at_risk_line34",
+        "expr": "-min(-schedule_f_net_profit, f6198f_line20) if schedule_f_net_profit < 0 and not schedule_f_all_at_risk else schedule_f_net_profit",
+        "line": "Schedule F line 34 after the at-risk rules (Form 6198), before the passive activity rules",
+        "authority": [
+          "f1040sf-2024",
+          "f1040sf-2025",
+          "f1040sf-2026",
+          "i1040sf-2024",
+          "i1040sf-2025",
+          "i1040sf-2026",
+          "f6198-2024",
+          "f6198-2025",
+          "f6198-2026",
+          "i6198-2024",
+          "i6198-2025",
+          "i6198-2026"
+        ]
+      },
+      {
+        "name": "farm_passive_reported",
+        "expr": "0 if schedule_f_net_profit == 0 and schedule_f_prior_unallowed == 0 else (0 if schedule_f_material_participation else schedule_f_passive_line34)",
+        "line": "Schedule F line 34 for a farm without material participation (line E \"No\"): the amount Form 8582 allows",
+        "authority": [
+          "f1040sf-2024",
+          "f1040sf-2025",
+          "f1040sf-2026",
+          "i1040sf-2024",
+          "i1040sf-2025",
+          "i1040sf-2026"
+        ],
+        "note": "The farm is a passive activity on Form 8582 line 2 (Worksheet 2); its line 34 comes after Form 8582, outside the income that Form 8582 line 6 starts from."
+      },
+      {
         "name": "farm_profit",
         "line": "Schedule F line 34; Schedule 1 line 6; Schedule SE line 1a",
-        "expr": "0 if schedule_f_net_profit == 0 else (unsupported('A farm without material participation (Schedule F line E) is a passive activity (Form 8582), which is not figured for Schedule F') if not schedule_f_material_participation else (-min(-schedule_f_net_profit, f6198f_line20) if schedule_f_net_profit < 0 and not schedule_f_all_at_risk else schedule_f_net_profit))",
+        "expr": "0 if schedule_f_net_profit == 0 and schedule_f_prior_unallowed == 0 else (farm_passive_reported if not schedule_f_material_participation else (unsupported('A prior-year unallowed passive activity loss of a farm in which you now materially participate (a former passive activity) is not figured') if schedule_f_prior_unallowed > 0 else farm_at_risk_line34))",
+        "authority": [
+          "f1040sf-2024",
+          "f1040sf-2025",
+          "f1040sf-2026",
+          "i1040sf-2024",
+          "i1040sf-2025",
+          "i1040sf-2026"
+        ]
+      },
+      {
+        "name": "farm_profit_before_passive",
+        "expr": "0 if schedule_f_net_profit == 0 and schedule_f_prior_unallowed == 0 else (farm_profit if schedule_f_material_participation else 0)",
+        "line": "Schedule F line 34 in the income before the passive activity amounts (a farm with material participation)",
+        "authority": [
+          "f1040sf-2024",
+          "f1040sf-2025",
+          "f1040sf-2026",
+          "i1040sf-2024",
+          "i1040sf-2025",
+          "i1040sf-2026"
+        ]
+      },
+      {
+        "name": "schedule_f_unallowed_next",
+        "expr": "0 if schedule_f_net_profit == 0 and schedule_f_prior_unallowed == 0 else (0 if schedule_f_material_participation else schedule_f_passive_unallowed)",
+        "line": "The farm's unallowed passive activity loss carried to next year (Form 8582)",
         "authority": [
           "f1040sf-2024",
           "f1040sf-2025",
@@ -109,7 +184,7 @@
       },
       {
         "name": "schedule_f_at_risk_carryforward",
-        "expr": "max(0, -schedule_f_net_profit + farm_profit) if schedule_f_net_profit < 0 and not schedule_f_all_at_risk else 0",
+        "expr": "max(0, -schedule_f_net_profit + farm_at_risk_line34) if schedule_f_net_profit < 0 and not schedule_f_all_at_risk else 0",
         "line": "Form 6198 (farm): the loss not allowed, a deduction allocable to the activity next year",
         "authority": [
           "f6198-2024",
@@ -126,7 +201,11 @@
     ],
     "outputs": [
       "farm_profit",
-      "schedule_f_at_risk_carryforward"
+      "schedule_f_at_risk_carryforward",
+      "farm_passive_reported",
+      "farm_profit_before_passive",
+      "schedule_f_unallowed_next",
+      "farm_at_risk_line34"
     ]
   }
 ]
