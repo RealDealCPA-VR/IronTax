@@ -91,8 +91,23 @@ def test_form_8582cr_refusals(kb, facts, message):
     assert message in r.abstained["f8582cr_line37"]
 
 
-def test_line_6_with_the_qualified_dividends_worksheet_is_refused(kb):
+def test_line_6_with_the_qualified_dividends_and_capital_gain_tax_worksheet(kb):
+    # "use ... other appropriate method you used to figure your tax": 5,000 of qualified dividends make taxable income
+    # 69,250 and the worksheet the method (2025 single: 0% up to 48,350).
+    # Line B, worksheet on 69,250: line 5 64,250, line 9 0, lines 12 and 17 5,000 -> line 18 750; line 22 Tax Table on
+    # 64,250 = 9,055; line 25 = min(9,805, Tax Table on 69,250 = 10,155) = 9,805.
+    # Line D, worksheet on 49,250: line 5 44,250, line 9 4,100, line 17 900 -> line 18 135; line 22 = 5,075; line 25 =
+    # min(5,210, 5,755) = 5,210. Line 6 = 9,805 - 5,210 = 4,595, so a 5,000 credit leaves 405 unallowed.
+    c = case(5000, ordinary_dividends=5000, qualified_dividends=5000)
+    v = values(resolve(c, kb))
+    assert v["taxable_income"] == 69250 and v["regular_tax"] == 9805
+    assert (v["f8582cr_line37"], v["f8582cr_unallowed_specified"]) == (4595, 405)
+    assert v["total_tax"] == 5210
+
+
+def test_line_6_with_the_schedule_d_tax_worksheet_is_refused(kb):
     r = evaluate(kb.registry, 2025, {"filing_status": "single", "wages": 60000, "f8582_line1a": 20000,
-                                     "ordinary_dividends": 1000, "qualified_dividends": 1000,
-                                     "f8582cr_line4a_other": 100}, ["f8582cr_line37"])
-    assert "Qualified Dividends and Capital Gain Tax Worksheet" in r.abstained["f8582cr_line37"]
+                                     "schedule_d_long_term_transactions": 2000, "collectibles_gain_8949": 2000,
+                                     "f8582cr_line4a_other": 100},
+                 ["f8582cr_line37"])
+    assert "Schedule D Tax Worksheet" in r.abstained["f8582cr_line37"]

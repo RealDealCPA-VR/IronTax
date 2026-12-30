@@ -915,6 +915,10 @@ Global acceptance rules (apply to every task):
   Part 70 done 2026-12-30: Form 8582-CR with both specified and other line 4 credits: Worksheet 8 shares the unallowed
   credit (line 5 less line 37) by each kind's ratio of line 5, and Worksheet 9 allows the rest (fed.ind.form_8582cr
   1.1.0), instead of a refusal.
+  Part 71 done 2026-12-30: Form 8582-CR line 6 with the Qualified Dividends and Capital Gain Tax Worksheet ("use ...
+  other appropriate method you used to figure your tax"): line D runs the worksheet on taxable income without net
+  passive income (steps crqd_*, fed.ind.regular_tax 1.12.0); a hand-worked test gives 9,805 - 5,210 = 4,595. Line 6
+  with the Schedule D Tax Worksheet, Form 8615 or the Foreign Earned Income Tax Worksheet stays refused by name.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2374,6 +2378,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Form 8582-CR line 6 with the QDCG worksheet, 13.16 part 71):** the tax without net passive income.
+  Gate: 2,173 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,100 authorities, 654 snapshots.
 - **2026-12-30 (Form 8582-CR Worksheets 8-9, 13.16 part 70):** line 37 shared between specified and other credits.
   Gate: 2,172 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,100 authorities, 654 snapshots.
 - **2026-12-30 (Form 8582-CR line 4, 13.16 part 69):** passive K-1 credits limited to the tax on net passive income.
