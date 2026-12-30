@@ -165,6 +165,11 @@ Global acceptance rules (apply to every task):
   "Questions to answer": each missing fact with its description, what it is needed for and an input typed from the
   fact schema, then "Add answers and resolve again". Checked in a browser (the K-1 case gives taxable income 64,250;
   answering taxpayer_valid_ssn gives total tax 2,875 = 9,055 - 3,980 - 2,200).
+  Part 4 done 2026-12-30: the CLI interview, `irontax resolve CASE --ask [--save-case FILE]`: each missing fact is
+  asked in the terminal with its description, what it is needed for and its type (yes/no, a listed value or a
+  number; a bad answer is asked again, a blank one skips), recorded as a client statement, and the case is resolved
+  again until nothing is missing or nothing is answered. Questions go to stderr so --json stays clean. Tests
+  tests/test_cli_ask.py (answered: total tax 2,875; unanswered: the fact stays missing).
 - [ ] 7.8 Serve MCP over the tailnet from the office AI server (Ubuntu Linux, local network, no VPS): the MCP streamable
   HTTP transport (stdlib only) bound to the Tailscale address, never 0.0.0.0. Access through `tailscale serve` with
   tailnet identity headers and Tailscale ACLs limiting which devices may connect, plus a token as a fallback. The
@@ -2437,6 +2442,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (CLI interview, 7.7 part 4):** `irontax resolve --ask` asks for missing facts.
+  Gate: 2,194 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,102 authorities, 654 snapshots.
 - **2026-12-30 (GUI questions and case lists, 7.7 part 3):** the GUI asks for missing facts and takes K-1s.
   Gate: 2,192 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,102 authorities, 654 snapshots.
 - **2026-12-30 (K-1 codes F and G, 13.16 part 76):** other rental credits on their stated Form 3800 line.

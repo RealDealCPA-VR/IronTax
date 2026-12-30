@@ -114,12 +114,77 @@ def cmd_payroll(args) -> int:
     return 0 if all(wp.releasable for wp in payroll.work_products(result)) and payroll.reconciled(result) else 3
 
 
+def _answer(spec: dict, raw: str) -> Any:
+    """A typed fact value from what the user typed (the fact schema's type)."""
+    kind = spec.get("type")
+    if kind == "bool":
+        if raw.lower() in ("y", "yes", "true", "t", "1"):
+            return True
+        if raw.lower() in ("n", "no", "false", "f", "0"):
+            return False
+        raise ValueError("answer yes or no")
+    if spec.get("values"):
+        if raw not in spec["values"]:
+            raise ValueError("one of: " + ", ".join(map(str, spec["values"])))
+        return raw
+    if kind in ("money", "number", "rate", "count"):
+        from decimal import Decimal, InvalidOperation
+        try:
+            d = Decimal(raw.replace(",", "").replace("$", ""))
+        except InvalidOperation:
+            raise ValueError("a number") from None
+        return int(d) if kind == "count" or d == d.to_integral_value() else float(d)
+    return raw
+
+
+def ask_missing(case: dict, wp, kb, ask=input, say=print) -> int:
+    """Ask for each missing fact the work product lists (the fact's description and type from the fact schema).
+    Answers go into case["facts"] as client statements; a blank answer skips the fact. Returns how many were given."""
+    from .capabilities import fact_schema
+    schema = fact_schema(kb)
+    given = 0
+    for m in wp.to_dict()["missing_facts"]:
+        name, spec = m["name"], schema.get(m["name"], {})
+        hint = " (yes/no)" if spec.get("type") == "bool" else (
+            " (" + "/".join(map(str, spec["values"])) + ")" if spec.get("values") else "")
+        say(f"\n{name}: {m.get('description') or spec.get('description', '')}")
+        say("  needed for: " + ", ".join(m.get("needed_for", [])))
+        while True:
+            raw = ask(f"  {name}{hint}? ").strip()
+            if not raw:
+                break
+            try:
+                value = _answer(spec, raw)
+            except ValueError as exc:
+                say(f"  {exc}")
+                continue
+            case.setdefault("facts", {})[name] = {"value": value, "source": "client_statement",
+                                                  "ref": "irontax resolve --ask"}
+            given += 1
+            break
+    return given
+
+
 def cmd_resolve(args) -> int:
+    from .knowledge import load_knowledge
     from .pipeline import resolve
     case = _load_json_arg(args.case)
     if args.year:
         case["tax_year"] = args.year
-    wp = resolve(case, assistant=_assistant(args))
+    kb = load_knowledge()
+    wp = resolve(case, kb, assistant=_assistant(args))
+    if getattr(args, "ask", False):
+        # Interview: ask for what IronTax is missing, resolve again, until nothing is missing or nothing is answered.
+        # Questions go to stderr, so --json output on stdout stays clean; end of input answers blank.
+        def ask(prompt):
+            sys.stderr.write(prompt)
+            sys.stderr.flush()
+            return sys.stdin.readline().rstrip("\n")
+        while wp.to_dict()["missing_facts"] and ask_missing(case, wp, kb, ask, lambda m: print(m, file=sys.stderr)):
+            wp = resolve(case, kb, assistant=_assistant(args))
+        if args.save_case:
+            Path(args.save_case).write_text(json.dumps(case, indent=2, default=str), encoding="utf-8")
+            print(f"wrote the case with the answers to {args.save_case}", file=sys.stderr)
     text = wp.to_markdown()
     if args.client:
         from .workspace import Workspace, case_name
@@ -467,6 +532,9 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--year", type=int)
     sp.add_argument("--out")
     sp.add_argument("--client", help="also save the case and work product in this client workspace")
+    sp.add_argument("--ask", action="store_true",
+                    help="ask for each missing fact in the terminal and resolve again (blank skips)")
+    sp.add_argument("--save-case", help="with --ask: write the case, with the answers, to this file")
     sp.add_argument("--model", help="optional LLM: anthropic[:model] (default claude-opus-5-6; needs IRONTAX_ALLOW_REMOTE=1), ollama:<model>, local:<model>")
 
     sp = add("multiyear", cmd_multiyear, "consecutive years, each carrying the state the year before leaves")

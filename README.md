@@ -36,7 +36,7 @@ can't do something, it says so. It does not guess.
 | Benchmark cases (expected values from outside the engine) | **525 / 525**, false certification **0.0** |
 | Authority excerpts verified against stored sources | **1,102 / 1,102**, 0 unverified |
 | Official source snapshots, hash-checked | **654** |
-| Tests | **2,192** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **2,194** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -313,6 +313,7 @@ Python 3.11 or later. The tests also run without installing: `python -m pytest -
 ```
 irontax resolve examples/single-w2.json           # ten-stage work product (Markdown; --json for JSON)
 irontax resolve examples/stock-sales.json         # Form 8949 from sales, Schedule D, the carryover to next year
+irontax resolve case.json --ask --save-case case.json   # asks for each missing fact, then resolves again
 irontax calc --year 2024 --facts '{"filing_status":"single","wages":50000}' --target total_tax --trace
 irontax plan examples/mfj-two-children.json       # ranked, proposed alternatives
 irontax rules list | show <id> | validate
