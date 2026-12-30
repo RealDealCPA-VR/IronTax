@@ -156,3 +156,12 @@ def test_a_pdf_without_fields_is_read_by_a_model_only_with_its_quote(tmp_path, m
     assert found["wages"].value == Decimal("61250.00") and found["wages"].source == "assumption"
     assert "confirm" in found["wages"].ref
     assert "federal_withholding" not in found      # its quote is not in the document's text
+
+
+def test_mcp_extract(tmp_path):
+    from irontax.mcp_server import call_tool, handle
+    w2 = fill(tmp_path, "fw2.pdf", {"1.": "52000", "2.": "4100"})
+    out = call_tool("irontax_extract", {"documents": [{"path": str(w2)}]})
+    assert out["facts"]["wages"] == {"value": Decimal("52000"), "source": "document", "ref": "W-2 box 1, fw2.pdf"}
+    names = [t["name"] for t in handle({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})["result"]["tools"]]
+    assert "irontax_extract" in names

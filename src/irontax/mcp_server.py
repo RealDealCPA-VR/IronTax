@@ -1,6 +1,7 @@
 """Dependency-free MCP server: JSON-RPC 2.0 over stdio, one message per line.
 
-Same engine as the CLI and SDK. Results are JSON. No tool writes files or reaches the network.
+Same engine as the CLI and SDK. Results are JSON. No tool writes files or reaches the network; irontax_extract
+reads the local PDFs it is given.
 """
 from __future__ import annotations
 
@@ -65,6 +66,18 @@ TOOLS = {
             "as_of": {"type": "string", "description": "today's date (YYYY-MM-DD): actions past their deadline are "
                                                        "rejected"},
             "calendar": {"type": "object", "description": "due dates that differ from the defaults (an extension)"}}}},
+    "irontax_extract": {
+        "description": "Facts from Forms W-2, 1099-INT, 1099-DIV and 1099-R filled in on the IRS's fillable PDFs (local "
+                       "files the user names; needs pypdf). Each box is read from the caption the form itself carries; "
+                       "each fact comes back as {value, source: document, ref: form, box and file}, ready for "
+                       "irontax_resolve. Boxes it does not place are listed in not_placed: ask the user about them. A "
+                       "scan or flattened PDF is refused; read it yourself, confirm with the user, and give the facts "
+                       "with source document.",
+        "inputSchema": {"type": "object", "required": ["documents"], "properties": {
+            "documents": {"type": "array", "items": {"type": "object", "required": ["path"], "properties": {
+                "path": {"type": "string"},
+                "owner": {"type": "string", "enum": ["taxpayer", "spouse"]},
+                "ira": {"type": "boolean", "description": "Form 1099-R only: from an IRA (box 7 IRA/SEP/SIMPLE)"}}}}}}},
     "irontax_rules": {
         "description": "List rules, or show one rule's inputs, steps, parameters and authorities.",
         "inputSchema": {"type": "object", "properties": {"rule_id": {"type": "string"}}}},
@@ -104,6 +117,11 @@ def call_tool(name: str, args: dict) -> dict:
         return plan({k: args[k] for k in ("tax_year", "facts", "as_of", "calendar") if k in args}, kb,
                     objective=args.get("objective", "minimize_total_tax"),
                     max_actions=int(args.get("max_actions", 2))).to_dict()
+    if name == "irontax_extract":
+        from .documents import facts_from
+        out = facts_from(list(args["documents"]))
+        return {"facts": {k: v.to_dict() for k, v in out["facts"].items()}, "documents": out["documents"],
+                "not_placed": out["not_placed"]}
     if name == "irontax_rules":
         if args.get("rule_id"):
             r = kb.registry.rules[args["rule_id"]]

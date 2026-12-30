@@ -157,6 +157,10 @@ Global acceptance rules (apply to every task):
   tests/test_documents.py fill the blank IRS forms (tests/fixtures/irs-forms, with URLs and SHA-256). Still open:
   images (OCR), other forms (1099-B, 1099-NEC, 1098, SSA-1099), substitute statements printed by payers, and the
   MCP, REST and GUI routes.
+  Part 2 done 2026-12-30: MCP tool irontax_extract (local PDF paths, owner and the 1099-R IRA flag): the same facts
+  with document provenance and the boxes not placed, ready for irontax_resolve; a scan is refused, and the tool says
+  to read it and confirm with the user. Test in tests/test_documents.py. Still open: images (OCR), other forms,
+  substitute statements, and the REST and GUI routes (an upload).
 - [ ] 7.7 Package the MCP server for others to install: a one-command install (`pip install irontax` / `uvx irontax mcp`), a
   config snippet for Claude Desktop and Claude Code, tool descriptions that walk an agent through asking for missing
   facts, a listing in the MCP registry, and a test that drives the server over stdio exactly as a client would
@@ -2536,6 +2540,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (MCP irontax_extract, 7.6 part 2):** an agent turns the client's W-2 and 1099 PDFs into facts.
+  Gate: 2,232 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,142 authorities, 659 snapshots.
 - **2026-12-30 (irontax extract, 7.6 part 1):** facts from fillable IRS Forms W-2, 1099-INT, 1099-DIV and 1099-R,
   box by box from the forms' own captions, with document provenance.
   Gate: 2,231 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,142 authorities, 659 snapshots.
