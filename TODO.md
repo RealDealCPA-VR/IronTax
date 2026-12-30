@@ -1911,6 +1911,12 @@ Global acceptance rules (apply to every task):
   is not figured", 13.16 part 48): the return elects Schedule J (schedule_j_elected, computed by irontax.pipeline;
   stated false is a conflict) and the partner's share is part of the stated elected farm income on line 2a
   (sj_elected_farm_income), which the code's statement serves ("See section 1301").
+  Part 7 done 2026-12-30: Schedule J line 4 with this year's Qualified Dividends and Capital Gain Tax Worksheet ("Figure
+  the tax on the amount on line 3 using: ... or Qualified Dividends and Capital Gain Tax Worksheet", 2024-2026): the
+  worksheet runs with Schedule J line 3 on its line 1 (fed.ind.regular_tax steps sjqd_line5-25, 1.10.0). The elected
+  farm income has no net capital gain here (line 2b stays refused), so the dividends and gains are as reported. Still
+  refused: line 2b, the Schedule D Tax Worksheet, the Foreign Earned Income Tax Worksheet, Form 8615 and Form 1062
+  with Schedule J, and base years that used a preferential-rate worksheet.
 
 ## Phase 14 — State and local
 
@@ -2329,6 +2335,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Schedule J with the QDCG worksheet, 13.32 part 7):** line 4 on Schedule J line 3.
+  Gate: 2,151 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 203 rules, 1,083 authorities, 644 snapshots.
 - **2026-12-30 (K-1 code AN with farm income averaging, 13.32 part 6):** elects Schedule J.
   Gate: 2,150 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 203 rules, 1,083 authorities, 644 snapshots.
 - **2026-12-30 (Form 7206 with an optional method, 13.32 part 5):** Schedule SE line 4b on Form 7206 lines 4-5.

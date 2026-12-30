@@ -69,3 +69,21 @@ def test_schedule_j_refusals(kb, extra, words):
     wp, _ = run(kb, wages=90000, **BASE, sj_base1_taxable_income=20000, sj_base2_taxable_income=15000,
                 sj_base3_taxable_income=10000, sj_base1_tax=2195, sj_base2_tax=1583, sj_base3_tax=1003, **extra)
     assert any(words in str(u) for u in wp.unsupported), wp.unsupported
+
+
+def test_schedule_j_line4_with_the_qualified_dividends_worksheet(kb):
+    # As test_schedule_j_single with 10,000 of qualified dividends: taxable income 84,250; line 3 54,250. Line 4 is the
+    # 2025 Qualified Dividends and Capital Gain Tax Worksheet with line 3 on its line 1: line 4 10,000; line 5 44,250;
+    # line 7 48,350; line 9 4,100; line 10 10,000; line 12 5,900; line 16 54,250 - 48,350 = 5,900; line 17 5,900;
+    # line 18 885.00; line 21 0; line 22 (Tax Table on 44,250) 5,075; line 24 5,960; line 23 (Tax Table on 54,250,
+    # midpoint 54,275: 5,578.50 + 22% x 5,800) 6,855; line 25 5,960. Line 17 = 5,960 + 3,394.50 + 2,780 + 2,168 =
+    # 14,302.50; line 23 14,302.50 - 4,781 = 9,521.50.
+    # Without Schedule J: the worksheet on 84,250: line 5 74,250, line 9 0, line 17 10,000, line 18 1,500, line 22
+    # 11,255; line 25 12,755.
+    wp, v = run(kb, wages=90000, ordinary_dividends=10000, qualified_dividends=10000, **BASE,
+                sj_elected_farm_income=30000, sj_base1_taxable_income=20000, sj_base2_taxable_income=15000,
+                sj_base3_taxable_income=10000, sj_base1_tax=2195, sj_base2_tax=1583, sj_base3_tax=1003)
+    assert v["taxable_income"] == Decimal("84250")
+    assert (v["sjqd_line9"], v["sjqd_line17"], v["sjqd_line22"]) == (Decimal("4100"), Decimal("5900"), Decimal("5075"))
+    assert v["sj_line4"] == Decimal("5960") and v["sj_line23"] == Decimal("9521.5")
+    assert v["tax_line16_without_schedule_j"] == Decimal("12755")

@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.regular_tax",
-    "version": "1.9.0",
+    "version": "1.10.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Regular income tax on taxable income (Form 1040 line 16)",
@@ -1806,9 +1806,174 @@
         "line": "Schedule J, line 3"
       },
       {
-        "name": "schedule_j_line4",
+        "name": "sj_line4_tax_table",
         "expr": "(0 if sj_line3_for_line4 <= 0 else (tax_table(sj_line3_for_line4, rate_schedule[table_status]) if sj_line3_for_line4 < 100000 else round_cents(bracket_tax(sj_line3_for_line4, rate_schedule[table_status])))) if schedule_j_elected else 0",
-        "line": "Schedule J, line 4 (the Tax Table or Tax Computation Worksheet)",
+        "line": "Schedule J line 4: the Tax Table or Tax Computation Worksheet on line 3",
+        "authority": [
+          "f1040sj-2024",
+          "f1040sj-2025",
+          "f1040sj-2026"
+        ]
+      },
+      {
+        "name": "sjqd_line5",
+        "expr": "max(0, sj_line3_for_line4 - qd_line4)",
+        "line": "Schedule J line 4: QD/CG worksheet, line 5 on Schedule J line 3",
+        "authority": [
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "sjqd_line7",
+        "expr": "min(sj_line3_for_line4, qd_zero_rate_max[table_status])",
+        "line": "Schedule J line 4: QD/CG worksheet, lines 6-7 on Schedule J line 3",
+        "authority": [
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026",
+          "rp-2023-34-3.03",
+          "rp-2024-40-3.03",
+          "rp-2025-32-4.03"
+        ]
+      },
+      {
+        "name": "sjqd_line9",
+        "expr": "sjqd_line7 - min(sjqd_line5, sjqd_line7)",
+        "line": "Schedule J line 4: QD/CG worksheet, lines 8-9 (taxed at 0%) on Schedule J line 3",
+        "authority": [
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "sjqd_line10",
+        "expr": "min(sj_line3_for_line4, qd_line4)",
+        "line": "Schedule J line 4: QD/CG worksheet, line 10 on Schedule J line 3",
+        "authority": [
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "sjqd_line12",
+        "expr": "sjqd_line10 - sjqd_line9",
+        "line": "Schedule J line 4: QD/CG worksheet, lines 11-12 on Schedule J line 3",
+        "authority": [
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "sjqd_line16",
+        "expr": "max(0, min(sj_line3_for_line4, qd_fifteen_rate_max[table_status]) - (sjqd_line5 + sjqd_line9))",
+        "line": "Schedule J line 4: QD/CG worksheet, lines 13-16 on Schedule J line 3",
+        "authority": [
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026",
+          "rp-2023-34-3.03",
+          "rp-2024-40-3.03",
+          "rp-2025-32-4.03"
+        ]
+      },
+      {
+        "name": "sjqd_line17",
+        "expr": "min(sjqd_line12, sjqd_line16)",
+        "line": "Schedule J line 4: QD/CG worksheet, line 17 on Schedule J line 3",
+        "authority": [
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "sjqd_line18",
+        "expr": "round_cents(sjqd_line17 * 0.15)",
+        "line": "Schedule J line 4: QD/CG worksheet, line 18 on Schedule J line 3",
+        "authority": [
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "sjqd_line21",
+        "expr": "round_cents((sjqd_line10 - (sjqd_line9 + sjqd_line17)) * 0.20)",
+        "line": "Schedule J line 4: QD/CG worksheet, lines 19-21 on Schedule J line 3",
+        "authority": [
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "sjqd_line22",
+        "expr": "(tax_table(sjqd_line5, rate_schedule[table_status]) if sjqd_line5 < 100000 else round_cents(bracket_tax(sjqd_line5, rate_schedule[table_status])))",
+        "line": "Schedule J line 4: QD/CG worksheet, line 22 on Schedule J line 3",
+        "authority": [
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2025-table",
+          "i1040gi-2025-tcw",
+          "i1040gi-2026-qdcg",
+          "i1040gi-2026-table",
+          "i1040gi-2026-tcw",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026",
+          "i1040tt-2024-table",
+          "i1040tt-2024-tcw"
+        ]
+      },
+      {
+        "name": "sjqd_line25",
+        "expr": "min(sjqd_line18 + sjqd_line21 + sjqd_line22, sj_line4_tax_table)",
+        "line": "Schedule J line 4: QD/CG worksheet, lines 23-25 on Schedule J line 3",
+        "authority": [
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "schedule_j_line4",
+        "expr": "(sjqd_line25 if sj_line3_for_line4 > 0 else 0) if schedule_j_elected and tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else sj_line4_tax_table",
+        "line": "Schedule J line 4: the tax on line 3",
         "authority": [
           "f1040sj-2024",
           "f1040sj-2025",
