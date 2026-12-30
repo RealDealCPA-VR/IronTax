@@ -53,6 +53,17 @@ def test_prior_year_unallowed_credits_join_line_5(kb):
     assert (v["f8582cr_line37"], v["f8582cr_unallowed_specified"]) == (3980, 40)
 
 
+def test_worksheets_8_and_9_share_line_37_between_credit_types(kb):
+    # 3,000 specified (code J) and 3,000 other (code W): line 5 6,000, line 37 = line 6 3,980; Worksheet 8 puts the
+    # 2,020 unallowed half and half (ratios 0.5), so 1,990 of each is allowed (Worksheet 9). The tentative minimum tax
+    # is zero (AMTI 64,250 under the 88,100 exemption), so Form 3800 allows all 3,980: total tax 9,055 - 3,980.
+    c = case(3000)
+    c["partnership_k1s"][0]["box15w"] = 3000
+    v = values(resolve(c, kb))
+    assert (v["f8582cr_unallowed_other"], v["f8582cr_unallowed_specified"]) == (1010, 1010)
+    assert v["general_business_credit"] == 3980 and v["total_tax"] == 5075
+
+
 def test_k1_credits_from_a_passive_activity_go_to_line_4a():
     f = schedule_k1.prepare([k1(box1=20000, box15j=300, box15w=200, box15m=50,
                                 research_credit_eligible_small_business=False)], 2025)["facts"]
@@ -71,7 +82,6 @@ def test_k1_refusals(extra, message):
 
 
 @pytest.mark.parametrize("facts, message", [
-    ({"f8582cr_line4a_other": 100, "f8582cr_line4a_specified": 100}, "Worksheets 5-9"),
     ({"f8582cr_line4a_other": 100, "gbc_passive_allowed": 50}, "also stated"),
     ({"f8582cr_line4a_other": 100, "f8582cr_entire_disposition_loss": True}, "entire disposition"),
 ])

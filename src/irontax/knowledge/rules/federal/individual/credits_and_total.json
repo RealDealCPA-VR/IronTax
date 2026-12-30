@@ -2581,7 +2581,7 @@
   },
   {
     "id": "fed.ind.form_8582cr",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "jurisdiction": "US",
@@ -2601,7 +2601,7 @@
     "forms": [
       "Form 8582-CR lines 4a-7 and 37"
     ],
-    "notes": "Line 4 (all other passive activity credits) with no credits on lines 1-3, so Parts II-IV (the special allowances) are not needed: the credit allowed on line 37 is the smaller of line 5 or line 6, the tax attributable to net passive income (rule fed.ind.regular_tax). It is reported on Form 3800 line 3 (credits other than specified credits) or line 33 (specified credits) with any stated passive credits allowed refused alongside it; with both kinds, Worksheets 5-9 would allocate line 37, so that is refused by name, as is an overall loss on an entire disposition. The unallowed credit (line 5 less line 37) carries forward to line 4b.",
+    "notes": "Line 4 (all other passive activity credits) with no credits on lines 1-3, so Parts II-IV (the special allowances) are not needed: the credit allowed on line 37 is the smaller of line 5 or line 6, the tax attributable to net passive income (rule fed.ind.regular_tax). It is reported on Form 3800 line 3 (credits other than specified credits) or line 33 (specified credits) with any stated passive credits allowed refused alongside it; with both kinds, Worksheets 8 and 9 share the unallowed credit (line 5 less line 37) between them by their part of line 5. An overall loss on an entire disposition is refused by name. The unallowed credit (line 5 less line 37) carries forward to line 4b.",
     "inputs": {
       "f8582cr_line4a_other": {
         "type": "money",
@@ -2662,7 +2662,7 @@
       },
       {
         "name": "f8582cr_line37",
-        "expr": "0 if f8582cr_line5 <= 0 else (unsupported('Form 8582-CR with passive credits allowed also stated (gbc_passive_allowed or gbc_specified_passive_allowed): give the credits on lines 4a and 4b instead') if gbc_passive_allowed + gbc_specified_passive_allowed > 0 else unsupported('Form 8582-CR line 6 with an overall loss on an entire disposition of a passive activity') if f8582cr_entire_disposition_loss else unsupported('Form 8582-CR with both specified and other passive credits: Worksheets 5-9 allocate line 37') if f8582cr_line4a_other + f8582cr_line4b_other > 0 and f8582cr_line4a_specified + f8582cr_line4b_specified > 0 else min(f8582cr_line5, f8582cr_line6))",
+        "expr": "0 if f8582cr_line5 <= 0 else (unsupported('Form 8582-CR with passive credits allowed also stated (gbc_passive_allowed or gbc_specified_passive_allowed): give the credits on lines 4a and 4b instead') if gbc_passive_allowed + gbc_specified_passive_allowed > 0 else unsupported('Form 8582-CR line 6 with an overall loss on an entire disposition of a passive activity') if f8582cr_entire_disposition_loss else min(f8582cr_line5, f8582cr_line6))",
         "line": "Form 8582-CR lines 6, 7 and 37: the smaller of line 5 or the tax attributable to net passive income (no Parts II-IV)",
         "authority": [
           "f8582cr-2024",
@@ -2674,35 +2674,9 @@
         ]
       },
       {
-        "name": "f8582cr_allowed_other",
-        "expr": "f8582cr_line37 if f8582cr_line4a_other + f8582cr_line4b_other > 0 else 0",
-        "line": "Line 37 to Form 3800 line 3",
-        "authority": [
-          "f8582cr-2024",
-          "f8582cr-2025",
-          "f8582cr-2026",
-          "i8582cr-2024",
-          "i8582cr-2025",
-          "i8582cr-2026"
-        ]
-      },
-      {
-        "name": "f8582cr_allowed_specified",
-        "expr": "f8582cr_line37 if f8582cr_line4a_specified + f8582cr_line4b_specified > 0 else 0",
-        "line": "Line 37 to Form 3800 line 33",
-        "authority": [
-          "f8582cr-2024",
-          "f8582cr-2025",
-          "f8582cr-2026",
-          "i8582cr-2024",
-          "i8582cr-2025",
-          "i8582cr-2026"
-        ]
-      },
-      {
         "name": "f8582cr_unallowed_other",
-        "expr": "f8582cr_line4a_other + f8582cr_line4b_other - f8582cr_allowed_other",
-        "line": "Unallowed credit (line 5 less line 37), carried forward",
+        "expr": "0 if f8582cr_line5 <= 0 else round_cents((f8582cr_line5 - f8582cr_line37) * (f8582cr_line4a_other + f8582cr_line4b_other) / f8582cr_line5)",
+        "line": "Worksheet 8: the unallowed credit (line 5 less line 37) times the other credits' ratio; carried forward",
         "authority": [
           "f8582cr-2024",
           "f8582cr-2025",
@@ -2714,8 +2688,34 @@
       },
       {
         "name": "f8582cr_unallowed_specified",
-        "expr": "f8582cr_line4a_specified + f8582cr_line4b_specified - f8582cr_allowed_specified",
-        "line": "Unallowed specified credit (line 5 less line 37), carried forward",
+        "expr": "f8582cr_line5 - f8582cr_line37 - f8582cr_unallowed_other",
+        "line": "Worksheet 8: the rest of the unallowed credit, for the specified credits; carried forward",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_allowed_other",
+        "expr": "f8582cr_line4a_other + f8582cr_line4b_other - f8582cr_unallowed_other",
+        "line": "Worksheet 9: allowed credits to Form 3800 line 3",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_allowed_specified",
+        "expr": "f8582cr_line4a_specified + f8582cr_line4b_specified - f8582cr_unallowed_specified",
+        "line": "Worksheet 9: allowed specified credits to Form 3800 line 33",
         "authority": [
           "f8582cr-2024",
           "f8582cr-2025",

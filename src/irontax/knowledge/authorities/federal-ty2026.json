@@ -7256,7 +7256,7 @@
   },
   {
     "id": "i8582cr-2026",
-    "citation": "Instructions for Form 8582-CR (Rev. December 2026), lines 4a-4b, 6, 7 and 37",
+    "citation": "Instructions for Form 8582-CR (Rev. December 2026), lines 4a-4b, 6, 7 and 37, and Worksheets 8-9",
     "title": "Tax attributable to net passive income and the passive activity credit allowed (2026)",
     "type": "form_instructions",
     "effective_from": "2026-01-01",
@@ -7275,7 +7275,11 @@
       "If you have only one type of credit, the amount on line 37 is the credit allowed for the year.",
       "Your unallowed credit is line 5 minus line 37.",
       "Enter on Form 3800, line 3, 24, and 33, whichever apply, the passive activity general business credits allowed.",
-      "Use line 4a for all other passive activity credits for the current year and line 4b for prior"
+      "Use line 4a for all other passive activity credits for the current year and line 4b for prior",
+      "Complete Worksheet 8 if you have credits on Form 8582-CR, line 4c from more than one activity or reported on different forms",
+      "Divide each of the credits shown in column (a) by the total of the credits in column (a) and enter the ratio for each of the activities in column (b).",
+      "Multiply line C by the ratios in column (b) and enter the results in column (c).",
+      "Subtract column (b) from column (a). These are the allowed credits for the current year."
     ],
     "verification": "verified"
   }

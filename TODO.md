@@ -912,6 +912,9 @@ Global acceptance rules (apply to every task):
   (line 1, Part II), both kinds of credit together (Worksheets 5-9), stated passive credits allowed alongside, an
   entire disposition with an overall loss, line 6 with the QDCG or Schedule D worksheets, and Form 1041 K-1 passive
   credits.
+  Part 70 done 2026-12-30: Form 8582-CR with both specified and other line 4 credits: Worksheet 8 shares the unallowed
+  credit (line 5 less line 37) by each kind's ratio of line 5, and Worksheet 9 allows the rest (fed.ind.form_8582cr
+  1.1.0), instead of a refusal.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2371,6 +2374,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Form 8582-CR Worksheets 8-9, 13.16 part 70):** line 37 shared between specified and other credits.
+  Gate: 2,172 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,100 authorities, 654 snapshots.
 - **2026-12-30 (Form 8582-CR line 4, 13.16 part 69):** passive K-1 credits limited to the tax on net passive income.
   Gate: 2,172 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,100 authorities, 654 snapshots.
 - **2026-12-30 (K-1 code AC, 13.16 part 68):** the biodiesel and SAF credit through Form 8864 to Form 3800.
