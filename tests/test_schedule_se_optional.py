@@ -81,3 +81,19 @@ def test_crp_payments_stay_in_dependent_earned_income(kb):
                 can_be_claimed_as_dependent=True)
     assert (v["se_tax"], v["se_tax_deduction"]) == (Decimal("141.29"), Decimal("70.65"))
     assert v["standard_deduction"] == Decimal("4379.35")
+
+
+def test_form_7206_with_the_nonfarm_optional_method(kb):
+    # Form 7206 footnote: with an optional method, lines 4 and 5 take the Schedule SE line 4b amount (3,000, as above)
+    # instead of the net profit. Line 6 = 1; line 7 = Schedule 1 line 15 229.50; line 10 = 3,000 - 229.50 = 2,770.50;
+    # line 14 = the smaller of the 2,000 premiums and line 10: 2,000. AGI 20,000 + 2,000 - 229.50 - 2,000 = 19,770.50.
+    wp, v = run(kb, wages=20000, schedule_c_net_profit=2000, se_nonfarm_optional_method=True,
+                se_gross_nonfarm_income=4500, se_regularly_self_employed=True, se_nonfarm_optional_prior_years=0,
+                ss_wages=20000, f7206_premiums=2000, f7206_line4=3000, f7206_line5=3000)
+    assert (v["f7206_line7"], v["f7206_line10"], v["f7206_line14"]) == (Decimal("229.5"), Decimal("2770.5"), Decimal("2000"))
+    assert v["agi"] == Decimal("19770.5")
+    # The self-employed plan worksheet stays refused with an optional method.
+    wp, _ = run(kb, schedule_c_net_profit=2000, se_nonfarm_optional_method=True, se_gross_nonfarm_income=4500,
+                se_regularly_self_employed=True, se_nonfarm_optional_prior_years=0, se_plan_type="sep", se_plan_rate=0.25,
+                se_plan_employer_contributions=300)
+    assert "plan worksheet with a Schedule SE optional method" in str(wp.calculation["abstained"])

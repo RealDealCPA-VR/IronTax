@@ -1898,6 +1898,15 @@ Global acceptance rules (apply to every task):
   Schedule C (or a K-1 business) it sets qbi_multiple_businesses, so above the threshold Form 8995-A is refused by
   name instead of using one business's W-2 wages for both; state qbi_multiple_businesses false when they are
   aggregated (Regulations section 1.199A-4).
+  Part 5 done 2026-12-30: Form 7206 with a Schedule SE optional method: lines 4 and 5 take the business's Schedule SE
+  line 4b amount instead of its net profit, as the form's footnote says (fed.ind.form_7206 1.2.0; the refusal is
+  lifted from se_tax_deduction_one_schedule, fed.ind.se_tax 1.6.2). The self-employed plan worksheet keeps it.
+  Still refused by name in 13.32: a passive farm (Schedule F without material participation needs line 34 to join
+  Form 8582, whose modified AGI excludes it, so line 34 can't be figured before Form 8582 as it is now); Schedule J
+  with net capital gain in the elected farm income or with this year's or a base year's Qualified Dividends and
+  Capital Gain, Schedule D or Foreign Earned Income Tax Worksheet, Form 8615 or Form 1062; the optional methods with
+  two Schedules SE, partnership box 14 code A earnings, IRA compensation or the self-employed plan worksheet; a plan
+  with both a Schedule C and a Schedule F; and the 2026 Form 2210-F (12.19).
 
 ## Phase 14 — State and local
 
@@ -2316,6 +2325,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Form 7206 with an optional method, 13.32 part 5):** Schedule SE line 4b on Form 7206 lines 4-5.
+  Gate: 2,150 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 203 rules, 1,083 authorities, 644 snapshots.
 - **2026-12-30 (farm issues, 13.32 part 4):** Schedule F triggers the SE, QBI and NOL issues and counts as a business.
   Gate: 2,149 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 203 rules, 1,083 authorities, 644 snapshots.
 - **2026-12-30 (farm at-risk loss, 13.32 part 3):** Form 6198 for a Schedule F loss.

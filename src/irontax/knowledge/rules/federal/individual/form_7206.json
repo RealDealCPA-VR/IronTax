@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_7206",
-    "version": "1.1.1",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Self-employed health insurance deduction (Form 7206) for Schedule 1 line 17",
@@ -44,11 +44,11 @@
       },
       "f7206_line4": {
         "type": "money",
-        "description": "Form 7206 line 4: the net profit and any other earned income from the trade or business under which the plan is established (Schedule C line 31, Schedule F line 34 or Schedule K-1 (Form 1065) box 14 code A)"
+        "description": "Form 7206 line 4: the net profit and any other earned income from the trade or business under which the plan is established (Schedule C line 31, Schedule F line 34 or Schedule K-1 (Form 1065) box 14 code A). With a Schedule SE optional method for the business, enter its Schedule SE line 4b amount instead of its net profit"
       },
       "f7206_line5": {
         "type": "money",
-        "description": "Form 7206 line 5: the total of all net profits from Schedule C line 31, Schedule F line 34 and Schedule K-1 (Form 1065) box 14 code A, plus other income allocable to the profitable businesses (no net losses); it includes line 4"
+        "description": "Form 7206 line 5: the total of all net profits from Schedule C line 31, Schedule F line 34 and Schedule K-1 (Form 1065) box 14 code A, plus other income allocable to the profitable businesses (no net losses); it includes line 4. With a Schedule SE optional method for a business, use its Schedule SE line 4b amount instead of its net profit"
       },
       "f7206_line9": {
         "type": "money",

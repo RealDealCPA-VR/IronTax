@@ -1187,7 +1187,7 @@
   },
   {
     "id": "fed.ind.self_employed_plan",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "status": "validated",
     "kind": "calculation",
     "title": "Self-employed SEP, SIMPLE and qualified plan deduction (Schedule 1 line 16)",
@@ -1375,7 +1375,7 @@
       },
       {
         "name": "sep_step3",
-        "expr": "(unsupported('The self-employed retirement plan worksheet with both Schedule C and Schedule F earnings is not figured: step 1 is the net profit of the business that has the plan') if farm_profit != 0 and schedule_c_net_profit != 0 else (schedule_c_net_profit if farm_profit == 0 else farm_profit - se_crp_payments)) - round_dollar(se_tax_deduction_one_schedule)",
+        "expr": "unsupported('The self-employed retirement plan worksheet with a Schedule SE optional method is not figured') if se_optional_elected else ((unsupported('The self-employed retirement plan worksheet with both Schedule C and Schedule F earnings is not figured: step 1 is the net profit of the business that has the plan') if farm_profit != 0 and schedule_c_net_profit != 0 else (schedule_c_net_profit if farm_profit == 0 else farm_profit - se_crp_payments)) - round_dollar(se_tax_deduction_one_schedule))",
         "line": "Deduction Worksheet steps 1-3 (Schedule C line 31 or Schedule F line 34 less Schedule SE line 1b, less Schedule 1 line 15)",
         "authority": [
           "p560-2024",

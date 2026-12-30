@@ -1,6 +1,6 @@
 {
   "id": "fed.ind.se_tax",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "status": "validated",
   "kind": "calculation",
   "title": "Self-employment tax and the deduction for one-half of it (Schedule SE Part I)",
@@ -389,7 +389,7 @@
     },
     {
       "name": "se_tax_deduction_one_schedule",
-      "expr": "unsupported('With a Schedule SE optional method, Form 7206 (which then uses Schedule SE line 4b) and the self-employed retirement plan worksheet are not figured') if se_optional_elected else (unsupported('With two Schedules SE (both spouses self-employed), a deduction figured from one person\\'s Schedule SE line 13 (Form 7206, the self-employed retirement plan worksheet) is not figured') if se_two_schedules else se_tax_deduction)",
+      "expr": "(unsupported('With two Schedules SE (both spouses self-employed), a deduction figured from one person\\'s Schedule SE line 13 (Form 7206, the self-employed retirement plan worksheet) is not figured') if se_two_schedules else se_tax_deduction)",
       "line": "Schedule SE line 13 of the one Schedule SE",
       "authority": [
         "f1040sse-2024",

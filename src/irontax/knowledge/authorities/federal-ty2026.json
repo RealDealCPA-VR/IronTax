@@ -7037,7 +7037,8 @@
       "Subtract line 9 from line 8",
       "Enter your Medicare wages (box 5 of Form W-2) from an S corporation in which you are a more- than-2% shareholder and in which the insurance plan is established",
       "Subtract line 12 from line 10 or 11, whichever applies",
-      "Self-employed health insurance deduction. Enter the smaller of line 3 or line 13 here and on Schedule 1 (Form 1040), line 17."
+      "Self-employed health insurance deduction. Enter the smaller of line 3 or line 13 here and on Schedule 1 (Form 1040), line 17.",
+      "* If you used either optional method to figure your net earnings from self-employment from any business, don’t enter your net profit from the business. Instead, enter the amount attributable to that business from Schedule SE (Form 1040), Part I, line 4b."
     ],
     "verification": "verified"
   },
