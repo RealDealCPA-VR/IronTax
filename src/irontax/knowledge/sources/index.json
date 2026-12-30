@@ -8080,5 +8080,17 @@
   "text_sha256": "e0dc562d126e32dba97ea609d3d381d93924055d116dfe5dae0906d0c8d2fc06",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "usc-26-904-2023",
+  "title": "26 U.S.C. 904, Limitation on credit (2023 main edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/904?link-type=pdf&year=2023",
+  "retrieved": "2026-12-30",
+  "original_sha256": "35db1604eee81281f4a685312abf17899740af5c09b68953a0ad4d14e14a41e8",
+  "original_bytes": 221069,
+  "file": "usc-26-904-2023.txt",
+  "text_sha256": "d2b96704a9a039df68a9b464469f3a20960243b38f5565134f21a8b293809423",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

@@ -4401,7 +4401,8 @@
       "allows for an election to recapture up to 100% of any",
       "pre-2018 unused overall domestic loss from a prior year, as opposed to the 50% stated in the previous paragraph.",
       "The recharacterized income is allocated among and increases foreign source income in separate categories in proportion to the balances of the overall domestic loss accounts for those separate categories.",
-      "If the loss in one category reduces foreign source income in another category and that second category has a separate limitation loss account with respect to the first category, then the two offsetting separate limitation loss account balances are netted for purposes of determining the amount of income in either category that is subject to recharacterization"
+      "If the loss in one category reduces foreign source income in another category and that second category has a separate limitation loss account with respect to the first category, then the two offsetting separate limitation loss account balances are netted for purposes of determining the amount of income in either category that is subject to recharacterization",
+      "pre-2018 unused overall domestic loss from a prior year, as opposed to the 50% stated in the previous paragraph. This election is applicable for any tax year beginning after December 31, 2017, and before January 1, 2028."
     ]
   },
   {
@@ -9550,5 +9551,48 @@
       "$50x ................................................... $400x $450x"
     ],
     "notes": "Line fragments of the two-column CFR page, each verbatim."
+  },
+  {
+    "id": "irc-904-g",
+    "citation": "26 U.S.C. 904(g)(1), (g)(5)",
+    "title": "Overall domestic loss recapture: the lesser of the unused loss or 50% of U.S. source taxable income; the election to substitute up to 100% for a pre-2018 unused overall domestic loss in a year beginning before 2028",
+    "type": "statute",
+    "source_id": "usc-26-904-2023",
+    "locator": "Section 904(g)(1), (g)(5)",
+    "verification": "verified",
+    "excerpts": [
+      "(g) Recharacterization of overall domestic loss",
+      "in the case of any taxpayer who sustains an",
+      "overall domestic loss for any taxable year be-",
+      "ginning after December 31, 2006, that portion",
+      "of the taxpayer’s taxable income from sources",
+      "within the United States for each succeeding",
+      "taxable year which is equal to the lesser of—",
+      "(A) the amount of such loss (to the extent",
+      "not used under this paragraph in prior tax-",
+      "able years), or",
+      "(B) 50 percent of the taxpayer’s taxable in-",
+      "come from sources within the United States",
+      "for such succeeding taxable year,",
+      "shall be treated as income from sources with-",
+      "(5) Election to increase percentage of taxable",
+      "If any pre-2018 unused overall domestic",
+      "loss is taken into account under paragraph",
+      "payer may elect to have such paragraph ap-",
+      "plied to such loss by substituting a percent-",
+      "age greater than 50 percent (but not greater",
+      "than 100 percent) for 50 percent in subpara-",
+      "graph (B) thereof.",
+      "For purposes of this paragraph, the term",
+      "‘‘pre-2018 unused overall domestic loss’’",
+      "means any overall domestic loss which—",
+      "ginning before January 1, 2018, and",
+      "(ii) has not been used under paragraph (1)",
+      "for any taxable year beginning before such",
+      "‘‘applicable taxable year’’ means any taxable",
+      "year of the taxpayer beginning after Decem-",
+      "ber 31, 2017, and before January 1, 2028."
+    ],
+    "notes": "The code prints two columns that the text extraction interleaves, so the provision is quoted as consecutive fragments."
   }
 ]

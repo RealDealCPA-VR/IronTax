@@ -1553,6 +1553,13 @@ Global acceptance rules (apply to every task):
   domestic loss recapture into a loss category (line 17 stayed negative, so the recapture gave no credit) and lifts the
   part 6 refusal. Still open: a section 904(f)(3) disposition, the section 904(g)(5) election, and an overall domestic
   loss recapture in a year with a new overall foreign loss.
+  Part 8 done 2026-12-30: the section 904(g)(5) election (26 U.S.C. 904, stored from govinfo; Instructions for Form
+  1116 caution, 2024-2026): ftc_odl_recapture_pct, more than 50% and up to 100%, replaces 50% of U.S. source taxable
+  income when every overall domestic loss balance is a pre-2018 unused loss (ftc_odl_all_pre2018, asked only with the
+  election; fed.ind.form_1116 1.9.0). Refused by name: the election with balances that are not all pre-2018 (the
+  statute does not say how the two shares combine). Still open: that case, a section 904(f)(3) disposition, and an
+  overall domestic loss recapture in a year with a new overall foreign loss (Treas. Reg. 1.904(g)-2(c) and
+  1.904(g)-3(h) leave open whether the 50% applies before or after the new loss reduces U.S. income).
 - [x] 13.26 What 13.14 refuses or takes as stated: Form 2290 Table II (logging vehicles first used after July), used
   vehicles bought from a private seller (prorated tax), the line 3 additional tax and line 5 credits (stated); Form
   720 abstracts other than the common ones (their tax is stated), the fishing rod $10 cap (IRS No. 110), air
@@ -2646,6 +2653,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (section 904(g)(5) election, 13.25 part 8):** 26 U.S.C. 904 stored; an elected overall domestic loss
+  recapture percentage up to 100% for pre-2018 unused losses, replacing the blanket refusal; mixed balances refused by name.
+  Gate: 2,285 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,154 authorities, 667 snapshots.
 - **2026-12-30 (loss category receiving recharacterized income, 13.25 part 7):** fixed a silent error: an overall
   domestic loss recaptured into a Form 1116 category whose own loss was allocated to the other category left its line 17
   negative, so the recapture gave no credit. Per Treas. Reg. 1.904(g)-3 Example 6 the category starts from zero; the

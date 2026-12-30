@@ -278,10 +278,28 @@ def test_overall_domestic_loss_recapture(balance, recapture):
     assert value(wp, "ftc_general_odl_balance_next") == balance - recapture
 
 
+@pytest.mark.parametrize("pct, recapture", [(0.8, 53920), (1, 60000)])
+def test_section_904g5_election_for_a_pre_2018_overall_domestic_loss(pct, recapture):
+    # 26 U.S.C. 904(g)(5): for a pre-2018 unused overall domestic loss, an elected percentage up to 100% replaces 50%.
+    # U.S. source taxable income 67,400: 80% is 53,920 (less than the 60,000 balance); 100% is 67,400, so the whole
+    # 60,000 balance is recaptured.
+    wp = run(**WAGES, ftc_general_odl_balance=60000, ftc_odl_recapture_pct=pct, ftc_odl_all_pre2018=True)
+    assert value(wp, "ftc_general_line16") == recapture
+    assert value(wp, "ftc_general_line17") == 16850 + recapture
+    assert value(wp, "ftc_general_odl_balance_next") == 60000 - recapture
+
+
+def test_section_904g5_election_asks_whether_the_balances_are_pre_2018():
+    wp = run(**WAGES, ftc_general_odl_balance=60000, ftc_odl_recapture_pct=0.8)
+    assert "ftc_odl_all_pre2018" in str(wp.missing_facts)
+
+
 @pytest.mark.parametrize("facts, step, words", [
     ({"ftc_general_ofl_balance": 1000, "ftc_ofl_recapture_pct": 0.4}, "ftc_ofl_recapture", "50% or more"),
     ({"ftc_ofl_disposition": True}, "ftc_ofl_recapture", "section 904(f)(3)"),
-    ({"ftc_general_odl_balance": 1000, "ftc_odl_election_100": True}, "ftc_odl_recapture", "section 904(g)(5)"),
+    ({"ftc_general_odl_balance": 1000, "ftc_odl_recapture_pct": 0.8, "ftc_odl_all_pre2018": False}, "ftc_odl_recapture",
+     "only to a pre-2018"),
+    ({"ftc_general_odl_balance": 1000, "ftc_odl_recapture_pct": 1.2}, "ftc_odl_recapture", "up to 1"),
 ])
 def test_loss_account_refusals(facts, step, words):
     wp = run(**{**WAGES, **facts})

@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_1116",
-    "version": "1.8.0",
+    "version": "1.9.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Foreign tax credit (Form 1116, passive and general category income; Schedule 3 line 1)",
@@ -352,11 +352,15 @@
         "assumption": "No section 904(f)(3) disposition",
         "description": "A disposition of property used predominantly in a foreign trade or business (or of more-than-50% CFC stock) with an overall foreign loss account in its category (section 904(f)(3))"
       },
-      "ftc_odl_election_100": {
+      "ftc_odl_recapture_pct": {
+        "type": "number",
+        "default": 0.5,
+        "assumption": "Overall domestic loss recaptured at 50% of U.S. source taxable income (no section 904(g)(5) election)",
+        "description": "Share of U.S. source taxable income treated as foreign for overall domestic loss recapture: 50%, or the greater percentage (up to 1) elected under section 904(g)(5) for a pre-2018 unused overall domestic loss"
+      },
+      "ftc_odl_all_pre2018": {
         "type": "bool",
-        "default": false,
-        "assumption": "No section 904(g)(5) election",
-        "description": "The section 904(g)(5) election to recapture up to 100% of a pre-2018 overall domestic loss"
+        "description": "Every overall domestic loss balance is a pre-2018 unused overall domestic loss (arose in a tax year beginning before 2018 and not used in one) - asked only with a section 904(g)(5) election"
       }
     },
     "steps": [
@@ -954,15 +958,16 @@
       },
       {
         "name": "ftc_odl_recapture",
-        "expr": "0 if ftc_passive_odl_balance + ftc_general_odl_balance == 0 else (unsupported('the section 904(g)(5) election to recapture up to 100% of a pre-2018 overall domestic loss is not figured (TODO 13.25)') if ftc_odl_election_100 else unsupported('an overall domestic loss recapture in a year whose foreign loss also exceeds the other category income is not figured (TODO 13.25)') if ftc_passive_ofl_new + ftc_general_ofl_new > 0 else min(ftc_passive_odl_balance + ftc_general_odl_balance, round_cents(0.5 * max(0, ftc_line18 - max(0, ftc_passive_inc5) - max(0, ftc_general_inc5)))))",
-        "line": "Adjustment 6: U.S. source taxable income treated as foreign (the smaller of the overall domestic loss balances or 50% of U.S. source taxable income)",
+        "expr": "0 if ftc_passive_odl_balance + ftc_general_odl_balance == 0 else (unsupported('the overall domestic loss recapture share is 50%, or a greater percentage up to 1 under the section 904(g)(5) election') if ftc_odl_recapture_pct < 0.5 or ftc_odl_recapture_pct > 1 else unsupported('an overall domestic loss recapture in a year whose foreign loss also exceeds the other category income is not figured (TODO 13.25)') if ftc_passive_ofl_new + ftc_general_ofl_new > 0 else (min(ftc_passive_odl_balance + ftc_general_odl_balance, round_cents(0.5 * max(0, ftc_line18 - max(0, ftc_passive_inc5) - max(0, ftc_general_inc5)))) if ftc_odl_recapture_pct == 0.5 else (min(ftc_passive_odl_balance + ftc_general_odl_balance, round_cents(ftc_odl_recapture_pct * max(0, ftc_line18 - max(0, ftc_passive_inc5) - max(0, ftc_general_inc5)))) if ftc_odl_all_pre2018 else unsupported('the section 904(g)(5) percentage applies only to a pre-2018 unused overall domestic loss; with balances that are not all pre-2018 losses, how the elected and 50% shares combine is not figured (TODO 13.25)'))))",
+        "line": "Adjustment 6: U.S. source taxable income treated as foreign (the smaller of the overall domestic loss balances or 50% of U.S. source taxable income, or the percentage elected under section 904(g)(5))",
         "authority": [
           "f1116-2024",
           "f1116-2025",
           "f1116-2026",
           "i1116-2024",
           "i1116-2025",
-          "i1116-2026"
+          "i1116-2026",
+          "irc-904-g"
         ]
       },
       {
