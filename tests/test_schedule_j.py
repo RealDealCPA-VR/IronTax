@@ -64,7 +64,7 @@ def test_schedule_j_married_uses_base_year_rates(kb):
     (dict(sj_elected_farm_income=80000), "can't be more than line 1"),
     (dict(sj_elected_farm_income=30000, sj_elected_net_capital_gain=5000), "net capital gain"),
     (dict(sj_elected_farm_income=30000, sj_base_years_schedule_d_worksheet=True), "Schedule D Tax Worksheet"),
-    (dict(sj_elected_farm_income=30000, sj_base_years_form_2555=True), "Form 2555"),
+    (dict(sj_elected_farm_income=30000, sj_base_years_form_2555=True, sj_base_years_preferential=True), "Form 2555"),
 ])
 def test_schedule_j_refusals(kb, extra, words):
     wp, _ = run(kb, wages=90000, **BASE, sj_base1_taxable_income=20000, sj_base2_taxable_income=15000,
@@ -143,3 +143,38 @@ def test_schedule_j_base_year_amounts_are_asked(kb):
                 sj_base1_tax=2195, sj_base2_tax=1583, sj_base3_tax=1003)
     asked = set(wp.calculation["missing_facts"])
     assert {"sj_base1_qualified_dividends", "sj_base2_capital_gain", "sj_base3_qualified_dividends"} <= asked
+
+
+FE = dict(wages=180000, files_form_2555=True, form_2555_line45=130000, **BASE, sj_elected_farm_income=15000,
+          sj_base1_taxable_income=20000, sj_base2_taxable_income=15000, sj_base3_taxable_income=10000,
+          sj_base1_tax=2195, sj_base2_tax=1583, sj_base3_tax=1003)
+
+
+def test_schedule_j_line4_with_the_foreign_earned_income_tax_worksheet(kb):
+    # 2025 single: wages 180,000 less the 130,000 exclusion = AGI 50,000; taxable income 34,250. Line 2a 15,000, line 3
+    # 19,250. Line 4 ("The 2025 Foreign Earned Income Tax Worksheet") with line 3 on its line 1, as the instructions'
+    # base-year worksheets take Schedule J line 7: line 3 = 19,250 + 130,000 = 149,250; line 4 (Tax Computation
+    # Worksheet) 17,651 + 24% x 45,900 = 28,667; line 5 (130,000) 17,651 + 24% x 26,650 = 24,047; line 6 4,620.
+    # Line 6 5,000: line 8 (2022, 25,000) 1,027.50 + 12% x 14,725 = 2,794.50; line 12 (2023, 20,000) 1,100 + 12% x 9,000
+    # = 2,180; line 16 (2024, 15,000) 1,160 + 12% x 3,400 = 1,568. Line 17 11,162.50; line 23 = 11,162.50 - 4,781 =
+    # 6,381.50. Without Schedule J the worksheet on 34,250: 164,250 -> 32,267 - 24,047 = 8,220.
+    wp, v = run(kb, **FE)
+    assert v["taxable_income"] == Decimal("34250") and v["tax_method"] == "Foreign Earned Income Tax Worksheet"
+    assert (v["sj_line4"], v["sj_line17"], v["sj_line23"]) == (Decimal("4620"), Decimal("11162.5"), Decimal("6381.5"))
+    assert v["regular_tax"] == Decimal("8220")
+
+
+def test_schedule_j_base_year_with_form_2555(kb):
+    # As above, with Form 2555 for the 2023 base year (line 2c 100,000; the other base years 0): the 2023 Foreign Earned
+    # Income Tax Worksheet for line 12: line 3 = 20,000 + 100,000 = 120,000; line 4 (2023 Schedule X) 16,290 + 24% x
+    # 24,625 = 22,200; line 5 (100,000) 16,290 + 24% x 4,625 = 17,400; line 6 4,800. Lines 8 and 16 are unchanged (line
+    # 2c 0). Line 17 = 4,620 + 2,794.50 + 4,800 + 1,568 = 13,782.50; line 23 9,001.50.
+    wp, v = run(kb, **FE, sj_base_years_form_2555=True, sj_base1_form_2555_excluded=0,
+                sj_base2_form_2555_excluded=100000, sj_base3_form_2555_excluded=0)
+    assert (v["sj_line8"], v["sj_line12"], v["sj_line16"]) == (Decimal("2794.5"), Decimal("4800"), Decimal("1568"))
+    assert v["sj_line23"] == Decimal("9001.5")
+
+
+def test_schedule_j_foreign_earned_income_with_dividends_is_refused(kb):
+    wp, _ = run(kb, **FE, ordinary_dividends=5000, qualified_dividends=5000)
+    assert any("Foreign Earned Income Tax Worksheet and qualified dividends" in str(u) for u in wp.unsupported)

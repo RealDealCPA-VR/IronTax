@@ -9086,5 +9086,40 @@
       "Gain or loss from the sale or other disposition of property that was regularly used in the individual’s farming or fishing business for a substantial period of time is treated as attributable to a farming or fishing business.",
       "For this purpose, the term property does not include land, but does include structures affixed to land."
     ]
+  },
+  {
+    "id": "i1040sj-2024-base-feitw",
+    "citation": "Instructions for Schedule J (Form 1040) (2024)",
+    "title": "Schedule J: line 4 with the Foreign Earned Income Tax Worksheet and the base-year Foreign Earned Income Tax Worksheets for lines 8, 12 and 16, tax year 2024",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1040sj-2024",
+    "locator": "Line 4; Foreign Earned Income Tax Worksheets—Lines 8, 12 and 16",
+    "excerpts": [
+      "• The 2024 Foreign Earned Income Tax Worksheet from the 2024 Instructions for Form 1040; or",
+      "2021 Foreign Earned Income Tax Worksheet—Line 8",
+      "if Schedule J, line 7, is zero or less, don",
+      "Enter the amount from your 2024 Schedule J, line 7",
+      "Form 2555, lines 45 and 50",
+      "because they were related to excluded income",
+      "Subtract line 2b from line 2a. If zero or less, enter -0-",
+      "Figure the tax on the amount on line 3. Use the 2021 Tax Rate Schedules",
+      "Figure the tax on the amount on line 2c. Use the 2021 Tax Rate Schedules",
+      "Subtract line 5 from line 4. Enter the result. If zero or less, enter -0-. Also include this amount on your 2024 Schedule J, line 8",
+      "2022 Foreign Earned Income Tax Worksheet—Line 12",
+      "if Schedule J, line 11, is zero or less, don",
+      "Enter the amount from your 2024 Schedule J, line 11",
+      "Figure the tax on the amount on line 3. Use the 2022 Tax Rate Schedules",
+      "Figure the tax on the amount on line 2c. Use the 2022 Tax Rate Schedules",
+      "Subtract line 5 from line 4. Enter the result. If zero or less, enter -0-. Also include this amount on your 2024 Schedule J, line 12",
+      "2023 Foreign Earned Income Tax Worksheet—Line 16",
+      "if Schedule J, line 15, is zero or less, don",
+      "Enter the amount from your 2024 Schedule J, line 15",
+      "Figure the tax on the amount on line 3. Use the 2023 Tax Rate Schedules",
+      "Figure the tax on the amount on line 2c. Use the 2023 Tax Rate Schedules",
+      "Subtract line 5 from line 4. Enter the result. If zero or less, enter -0-. Also include this amount on your 2024 Schedule J, line 16"
+    ],
+    "verification": "verified"
   }
 ]

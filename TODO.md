@@ -2036,6 +2036,15 @@ Global acceptance rules (apply to every task):
   line 8 are refused by name. Hand-worked test (tests/test_form_1062_schedule_j.py): line 14 23,758, line 15 5,939.50.
   Still refused: line 2b, the Foreign Earned Income Tax Worksheet and Form 8615 with Schedule J, and base years that
   needed the Schedule D Tax Worksheet or Form 2555.
+  Part 11 done 2026-12-30: Schedule J with the Foreign Earned Income Tax Worksheet (2024-2026). Line 4 ("The 2025
+  Foreign Earned Income Tax Worksheet") puts Schedule J line 3 on the worksheet's line 1, as the instructions' own
+  base-year worksheets put Schedule J line 7, 11 or 15 there (fed.ind.regular_tax 1.17.0, sjfe_line3-6). A base year
+  with Form 2555 uses the instructions' base-year Foreign Earned Income Tax Worksheet for line 8, 12 or 16 with that
+  year's line 2c (sj_baseN_form_2555_excluded) and Tax Rate Schedules (fed.ind.schedule_j 1.4.0; new records
+  i1040sj-YYYY-base-feitw). Hand-worked tests: line 4 4,620 and line 23 6,381.50; with 2023 Form 2555 (100,000) line
+  12 4,800 and line 23 9,001.50. Refused by name: either worksheet with qualified dividends or capital gain in the
+  same year (its line 4 through the Qualified Dividends and Capital Gain Tax Worksheet and the capital gain excess).
+  Still refused: line 2b, Form 8615 with Schedule J, and base years that needed the Schedule D Tax Worksheet.
 
 ## Phase 14 — State and local
 
@@ -2468,6 +2477,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Schedule J with the Foreign Earned Income Tax Worksheet, 13.32 part 11):** this year and base years.
+  Gate: 2,206 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,109 authorities, 654 snapshots.
 - **2026-12-30 (Form 1062 with Schedule J, 13.32 part 10):** line 9 refigures Schedule J on line 8.
   Gate: 2,203 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,106 authorities, 654 snapshots.
 - **2026-12-30 (Schedule J base-year worksheets, 13.32 part 9):** base years with qualified dividends or capital gain.

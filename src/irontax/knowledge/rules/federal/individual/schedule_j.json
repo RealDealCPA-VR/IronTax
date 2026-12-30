@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.schedule_j",
-    "version": "1.3.1",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule J (Form 1040): income averaging for individuals with income from farming or fishing",
@@ -21,7 +21,7 @@
     "forms": [
       "Schedule J (Form 1040)"
     ],
-    "notes": "An election (schedule_j_elected). Lines 1-23 with the base-year taxable incomes and taxes stated as the lines say (lines 5, 9, 13 and 19-21, including the instructions' Taxable Income Worksheets for a base year at zero or less). Lines 8, 12 and 16 use the base years' Tax Rate Schedules printed in the instructions, for the filing status of each base year. Line 4 uses the Tax Table or Tax Computation Worksheet. Line 23 replaces the regular tax on Form 1040 line 16 (fed.ind.form_1040_line_16); Form 6251 line 10 uses the tax figured without Schedule J. Refused by name: elected farm income over taxable income or below zero, net capital gain in it (lines 2b-2c, the Schedule D Tax Worksheet for each year), this year's tax by the Foreign Earned Income Tax Worksheet or Form 8615, and base years that used the Schedule D Tax Worksheet or Form 2555 (Form 1062 line 9 refigures Schedule J on its line 8, fed.ind.form_1062). The 2025 instructions print the 2023 married-filing-jointly base at $190,750 as 32,528.00; the brackets and rates give 32,580.00, as the 2024 and 2026 instructions print, and the rates are what is applied. Line 4 uses the Qualified Dividends and Capital Gain Tax Worksheet when the return does, with Schedule J line 3 on its line 1 (fed.ind.regular_tax, steps sjqd_*), and the Schedule D Tax Worksheet when the return does (steps sjsd_l14-l47); the elected farm income then has no net capital gain (line 2b is refused), so the dividends and gains stay as the return reports them. A base year with qualified dividends or capital gain (sj_base_years_preferential) figures line 8, 12 or 16 with the instructions' base-year Qualified Dividends and Capital Gain Tax Worksheet (lines 1-27, that year's 0% and 15% limits and Tax Rate Schedules; steps sjb1_-sjb3_), from the stated base-year qualified dividends, capital gain and Form 4952 line 4g.",
+    "notes": "An election (schedule_j_elected). Lines 1-23 with the base-year taxable incomes and taxes stated as the lines say (lines 5, 9, 13 and 19-21, including the instructions' Taxable Income Worksheets for a base year at zero or less). Lines 8, 12 and 16 use the base years' Tax Rate Schedules printed in the instructions, for the filing status of each base year. Line 4 uses the Tax Table or Tax Computation Worksheet. Line 23 replaces the regular tax on Form 1040 line 16 (fed.ind.form_1040_line_16); Form 6251 line 10 uses the tax figured without Schedule J. Refused by name: elected farm income over taxable income or below zero, net capital gain in it (lines 2b-2c, the Schedule D Tax Worksheet for each year), this year's tax by Form 8615, base years that used the Schedule D Tax Worksheet, and Form 2555 with qualified dividends or capital gain in the same year (Form 1062 line 9 refigures Schedule J on its line 8, fed.ind.form_1062). The 2025 instructions print the 2023 married-filing-jointly base at $190,750 as 32,528.00; the brackets and rates give 32,580.00, as the 2024 and 2026 instructions print, and the rates are what is applied. Line 4 uses the Qualified Dividends and Capital Gain Tax Worksheet when the return does, with Schedule J line 3 on its line 1 (fed.ind.regular_tax, steps sjqd_*), and the Schedule D Tax Worksheet when the return does (steps sjsd_l14-l47); the elected farm income then has no net capital gain (line 2b is refused), so the dividends and gains stay as the return reports them. A base year with qualified dividends or capital gain (sj_base_years_preferential) figures line 8, 12 or 16 with the instructions' base-year Qualified Dividends and Capital Gain Tax Worksheet (lines 1-27, that year's 0% and 15% limits and Tax Rate Schedules; steps sjb1_-sjb3_), from the stated base-year qualified dividends, capital gain and Form 4952 line 4g. Line 4 with this year's Foreign Earned Income Tax Worksheet puts Schedule J line 3 on its line 1 (fed.ind.regular_tax sjfe_line3-6, as the instructions' base-year worksheets put Schedule J line 7, 11 or 15 there); with qualified dividends or capital gain it is refused. A base year with Form 2555 (sj_base_years_form_2555) uses the base-year Foreign Earned Income Tax Worksheet with that year's Tax Rate Schedules (steps sjfe1_l6-sjfe3_l6).",
     "params": {
       "sj_base1_rates": {
         "authority": [
@@ -1407,7 +1407,7 @@
         "type": "bool",
         "default": false,
         "assumption": "No Form 2555 was filed for a Schedule J base year",
-        "description": "Form 2555 was filed for a Schedule J base year (its Foreign Earned Income Tax Worksheet; refused by name)"
+        "description": "Form 2555 was filed for a Schedule J base year, so lines 8, 12 and 16 use the instructions' base-year Foreign Earned Income Tax Worksheets (refused by name with sj_base_years_preferential)"
       },
       "sj_base1_qualified_dividends": {
         "type": "money",
@@ -1450,17 +1450,32 @@
         "default": 0,
         "assumption": "No Form 4952 line 4g amount in the third base year",
         "description": "Base-year worksheet line 5: the third base year's Form 4952 line 4g"
+      },
+      "sj_base1_form_2555_excluded": {
+        "type": "money",
+        "description": "Base-year Foreign Earned Income Tax Worksheet line 2c for the first base year: that year's Form 2555 lines 45 and 50 less the itemized deductions or exclusions not claimable because related to excluded income (enter 0 for a base year without Form 2555). Asked when sj_base_years_form_2555"
+      },
+      "sj_base2_form_2555_excluded": {
+        "type": "money",
+        "description": "Base-year Foreign Earned Income Tax Worksheet line 2c for the second base year: that year's Form 2555 lines 45 and 50 less the itemized deductions or exclusions not claimable because related to excluded income (enter 0 for a base year without Form 2555). Asked when sj_base_years_form_2555"
+      },
+      "sj_base3_form_2555_excluded": {
+        "type": "money",
+        "description": "Base-year Foreign Earned Income Tax Worksheet line 2c for the third base year: that year's Form 2555 lines 45 and 50 less the itemized deductions or exclusions not claimable because related to excluded income (enter 0 for a base year without Form 2555). Asked when sj_base_years_form_2555"
       }
     },
     "steps": [
       {
         "name": "sj_ok",
-        "expr": "unsupported('Schedule J line 2a (elected farm income) can\\'t be more than line 1 (taxable income) or less than zero') if sj_elected_farm_income > taxable_income or sj_elected_farm_income < 0 else (unsupported('Schedule J with net capital gain in the elected farm income (lines 2b-2c, which need the Schedule D Tax Worksheet for each year) is not figured') if sj_elected_net_capital_gain > 0 else (unsupported('Schedule J line 4 with the Foreign Earned Income Tax Worksheet or Form 8615 is not figured') if tax_method not in ['Tax Table', 'Tax Computation Worksheet', 'Qualified Dividends and Capital Gain Tax Worksheet', 'Schedule D Tax Worksheet'] else (unsupported('Schedule J base years that used the Schedule D Tax Worksheet are not figured') if sj_base_years_schedule_d_worksheet else (unsupported('Schedule J base years with Form 2555 (the base-year Foreign Earned Income Tax Worksheet) are not figured') if sj_base_years_form_2555 else True))))",
+        "expr": "unsupported('Schedule J line 2a (elected farm income) can\\'t be more than line 1 (taxable income) or less than zero') if sj_elected_farm_income > taxable_income or sj_elected_farm_income < 0 else (unsupported('Schedule J with net capital gain in the elected farm income (lines 2b-2c, which need the Schedule D Tax Worksheet for each year) is not figured') if sj_elected_net_capital_gain > 0 else (unsupported('Schedule J line 4 with Form 8615 is not figured') if tax_method not in ['Tax Table', 'Tax Computation Worksheet', 'Qualified Dividends and Capital Gain Tax Worksheet', 'Schedule D Tax Worksheet', 'Foreign Earned Income Tax Worksheet'] else (unsupported('Schedule J line 4 with the Foreign Earned Income Tax Worksheet and qualified dividends or capital gain (the worksheet\\'s line 4 by the Qualified Dividends and Capital Gain Tax Worksheet) is not figured') if tax_method == 'Foreign Earned Income Tax Worksheet' and uses_preferential_rates else (unsupported('Schedule J base years that used the Schedule D Tax Worksheet are not figured') if sj_base_years_schedule_d_worksheet else (unsupported('Schedule J base years with Form 2555 and qualified dividends or capital gain (the base-year Foreign Earned Income Tax Worksheet line 4 by the Qualified Dividends and Capital Gain Tax Worksheet) are not figured') if sj_base_years_form_2555 and sj_base_years_preferential else True)))))",
         "line": "Schedule J, lines 2a-2c",
         "authority": [
           "i1040sj-2024",
           "i1040sj-2025",
-          "i1040sj-2026"
+          "i1040sj-2026",
+          "i1040sj-2024-base-feitw",
+          "i1040sj-2025-base-feitw",
+          "i1040sj-2026-base-feitw"
         ]
       },
       {
@@ -1597,8 +1612,18 @@
         ]
       },
       {
+        "name": "sjfe1_l6",
+        "expr": "0 if sj_line7 <= 0 else max(0, (0 if (sj_line7 + max(0, sj_base1_form_2555_excluded)) <= 0 else round_cents(bracket_tax((sj_line7 + max(0, sj_base1_form_2555_excluded)), sj_base1_rates[('mfj' if sj_base1_filing_status == 'qss' else sj_base1_filing_status)]))) - (0 if max(0, sj_base1_form_2555_excluded) <= 0 else round_cents(bracket_tax(max(0, sj_base1_form_2555_excluded), sj_base1_rates[('mfj' if sj_base1_filing_status == 'qss' else sj_base1_filing_status)]))))",
+        "line": "Schedule J line 8: base-year Foreign Earned Income Tax Worksheet lines 1-6",
+        "authority": [
+          "i1040sj-2024-base-feitw",
+          "i1040sj-2025-base-feitw",
+          "i1040sj-2026-base-feitw"
+        ]
+      },
+      {
         "name": "sj_line8",
-        "expr": "(sjb1_l27 if sj_line7 > 0 else 0) if sj_base_years_preferential else (0 if sj_line7 <= 0 else round_cents(bracket_tax(sj_line7, sj_base1_rates['mfj' if sj_base1_filing_status == 'qss' else sj_base1_filing_status])))",
+        "expr": "(sjfe1_l6 if sj_base_years_form_2555 else ((sjb1_l27 if sj_line7 > 0 else 0) if sj_base_years_preferential else (0 if sj_line7 <= 0 else round_cents(bracket_tax(sj_line7, sj_base1_rates['mfj' if sj_base1_filing_status == 'qss' else sj_base1_filing_status])))))",
         "line": "Schedule J, line 8",
         "authority": [
           "i1040sj-2024",
@@ -1606,7 +1631,10 @@
           "i1040sj-2026",
           "i1040sj-2024-base-qdcg",
           "i1040sj-2025-base-qdcg",
-          "i1040sj-2026-base-qdcg"
+          "i1040sj-2026-base-qdcg",
+          "i1040sj-2024-base-feitw",
+          "i1040sj-2025-base-feitw",
+          "i1040sj-2026-base-feitw"
         ]
       },
       {
@@ -1690,8 +1718,18 @@
         ]
       },
       {
+        "name": "sjfe2_l6",
+        "expr": "0 if sj_line11 <= 0 else max(0, (0 if (sj_line11 + max(0, sj_base2_form_2555_excluded)) <= 0 else round_cents(bracket_tax((sj_line11 + max(0, sj_base2_form_2555_excluded)), sj_base2_rates[('mfj' if sj_base2_filing_status == 'qss' else sj_base2_filing_status)]))) - (0 if max(0, sj_base2_form_2555_excluded) <= 0 else round_cents(bracket_tax(max(0, sj_base2_form_2555_excluded), sj_base2_rates[('mfj' if sj_base2_filing_status == 'qss' else sj_base2_filing_status)]))))",
+        "line": "Schedule J line 12: base-year Foreign Earned Income Tax Worksheet lines 1-6",
+        "authority": [
+          "i1040sj-2024-base-feitw",
+          "i1040sj-2025-base-feitw",
+          "i1040sj-2026-base-feitw"
+        ]
+      },
+      {
         "name": "sj_line12",
-        "expr": "(sjb2_l27 if sj_line11 > 0 else 0) if sj_base_years_preferential else (0 if sj_line11 <= 0 else round_cents(bracket_tax(sj_line11, sj_base2_rates['mfj' if sj_base2_filing_status == 'qss' else sj_base2_filing_status])))",
+        "expr": "(sjfe2_l6 if sj_base_years_form_2555 else ((sjb2_l27 if sj_line11 > 0 else 0) if sj_base_years_preferential else (0 if sj_line11 <= 0 else round_cents(bracket_tax(sj_line11, sj_base2_rates['mfj' if sj_base2_filing_status == 'qss' else sj_base2_filing_status])))))",
         "line": "Schedule J, line 12",
         "authority": [
           "i1040sj-2024",
@@ -1699,7 +1737,10 @@
           "i1040sj-2026",
           "i1040sj-2024-base-qdcg",
           "i1040sj-2025-base-qdcg",
-          "i1040sj-2026-base-qdcg"
+          "i1040sj-2026-base-qdcg",
+          "i1040sj-2024-base-feitw",
+          "i1040sj-2025-base-feitw",
+          "i1040sj-2026-base-feitw"
         ]
       },
       {
@@ -1783,8 +1824,18 @@
         ]
       },
       {
+        "name": "sjfe3_l6",
+        "expr": "0 if sj_line15 <= 0 else max(0, (0 if (sj_line15 + max(0, sj_base3_form_2555_excluded)) <= 0 else round_cents(bracket_tax((sj_line15 + max(0, sj_base3_form_2555_excluded)), sj_base3_rates[('mfj' if sj_base3_filing_status == 'qss' else sj_base3_filing_status)]))) - (0 if max(0, sj_base3_form_2555_excluded) <= 0 else round_cents(bracket_tax(max(0, sj_base3_form_2555_excluded), sj_base3_rates[('mfj' if sj_base3_filing_status == 'qss' else sj_base3_filing_status)]))))",
+        "line": "Schedule J line 16: base-year Foreign Earned Income Tax Worksheet lines 1-6",
+        "authority": [
+          "i1040sj-2024-base-feitw",
+          "i1040sj-2025-base-feitw",
+          "i1040sj-2026-base-feitw"
+        ]
+      },
+      {
         "name": "sj_line16",
-        "expr": "(sjb3_l27 if sj_line15 > 0 else 0) if sj_base_years_preferential else (0 if sj_line15 <= 0 else round_cents(bracket_tax(sj_line15, sj_base3_rates['mfj' if sj_base3_filing_status == 'qss' else sj_base3_filing_status])))",
+        "expr": "(sjfe3_l6 if sj_base_years_form_2555 else ((sjb3_l27 if sj_line15 > 0 else 0) if sj_base_years_preferential else (0 if sj_line15 <= 0 else round_cents(bracket_tax(sj_line15, sj_base3_rates['mfj' if sj_base3_filing_status == 'qss' else sj_base3_filing_status])))))",
         "line": "Schedule J, line 16",
         "authority": [
           "i1040sj-2024",
@@ -1792,7 +1843,10 @@
           "i1040sj-2026",
           "i1040sj-2024-base-qdcg",
           "i1040sj-2025-base-qdcg",
-          "i1040sj-2026-base-qdcg"
+          "i1040sj-2026-base-qdcg",
+          "i1040sj-2024-base-feitw",
+          "i1040sj-2025-base-feitw",
+          "i1040sj-2026-base-feitw"
         ]
       },
       {
