@@ -1446,6 +1446,16 @@ Global acceptance rules (apply to every task):
   carryforwards, the credit earned in the year, then the carryback). The amount not allowed is reported; it stays
   with the next year's credit. The elective payment's column (i) leaves the carryback out. Rules
   fed.ind.form_3800_part1 1.4.0 and fed.ind.form_3800 1.3.0.
+  Part 13 done 2026-12-29: Form 8839 Part III, employer-provided adoption benefits (W-2 box 12 code T), 2024-2026
+  (lines 17-29 in 2024, 19-31 from 2025). New rule fed.ind.form_8839_part3: per child, line 21 = the maximum
+  exclusion less prior-year benefits; line 24 = the smaller of line 21 or line 22 (line 21 for a special-needs child
+  whose adoption became final, when the employer has a qualified adoption assistance program); line 31, taxable
+  benefits (negative when line 30 is more than line 23), goes on Form 1040 line 1f: total income and the earned
+  income of the EIC, Schedule 8812 and Form 2441 (line 1z). Not IRA compensation (W-2 box 1, Pub. 590-A), the
+  section 179 income limit (Form 1040 line 1a) or the California EITC (wages subject to California withholding). Line 25, MAGI, is AGI plus line 30; over the phase-out start it is refused by name (lines 26-28 change
+  line 31, which is in AGI). Line 30 is added back on Form 8582 line 6, and social security benefits or a covered
+  IRA deduction with an exclusion are refused by name (Pub. 915, Pub. 590-A). California has no Schedule CA
+  adjustment for it. Guard fed.ind.guard.adoption_employer_benefits is retired.
 - [ ] 13.19 What 13.7 guards: partnership special allocations and section 704(c), changes in partners' or
   shareholders' interests during the year (section 706(d); the S corporation per-day allocation), Schedule K items
   other than Form 1065 lines 1-10, 14a and 18-19 and Form 1120-S lines 1-9 and 16a-16d, worksheet line 1b rentals,
@@ -2222,6 +2232,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (Form 8839 Part III, 13.27 part 13):** employer-provided adoption benefits on line 1f.
+  Gate: 2,107 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,064 authorities, 623 snapshots.
 - **2026-12-29 (partnership box 13 code N, 13.16 part 65):** educational assistance on Schedule E line 28.
   Gate: 2,105 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,064 authorities, 623 snapshots.
 - **2026-12-29 (RDPs from a pro forma federal return, 14.4 part 14):** the Form 540 line 13 route for RDPs.

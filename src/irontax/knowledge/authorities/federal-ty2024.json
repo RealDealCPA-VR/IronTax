@@ -5582,7 +5582,14 @@
       "10 Multiply each amount on line 6 by line 9",
       "11 Subtract line 10 from line 6",
       "14 Add lines 12 and 13",
-      "16 Adoption credit. Enter the smaller of line 14 or line 15"
+      "16 Adoption credit. Enter the smaller of line 14 or line 15",
+      "Maximum exclusion per child. Enter $16,810.",
+      "Did you receive employer-provided adoption benefits for a prior year for the same child?",
+      "Employer-provided adoption benefits you received in 2024. This amount should be shown in box 12 of your 2024 Form(s) W-2 with code T",
+      "Enter the smaller of line 19 or line 20. But if the child was a child with special needs and the adoption became final in 2024, enter the amount from line 19.",
+      "Excluded benefits. Subtract line 26 from line 22",
+      "Taxable benefits. Is line 28 more than line 21? } No. Subtract line 28 from line 21. Also, include this amount, if more than",
+      "Subtract line 21 from line 28. Enter the result as a negative number. Also, enter the result on line 1f of Form 1040, 1040-SR, or 1040-NR."
     ],
     "verification": "verified"
   },
@@ -5610,7 +5617,9 @@
       "increased by the total of any: • Exclusion of income from Puerto Rico; • Amounts from Form 2555, lines 45 and 50; and • Amount from Form 4563, line 15.",
       "Special needs adoption. If you adopted a U.S. child with special needs and the adoption became final in 2024, enter on line 5: • $16,810, minus",
       "Expenses reimbursed by your employer under a written ! qualified adoption assistance program aren't qualified CAUTION adoption expenses",
-      "If you and another person (other than your spouse if filing jointly) each paid qualified adoption expenses to adopt the same child, the $16,810 limit must be divided between the two of you. You can divide it in any way you both agree. Enter your share of the $16,810 limit on line 2 for that child."
+      "If you and another person (other than your spouse if filing jointly) each paid qualified adoption expenses to adopt the same child, the $16,810 limit must be divided between the two of you. You can divide it in any way you both agree. Enter your share of the $16,810 limit on line 2 for that child.",
+      "Enter the amount you would enter on line 1z of Form 1040, 1040-SR, or 1040-NR if you could exclude the total amount on Form 8839, line 21",
+      "Expenses reimbursed by your employer under a written ! qualified adoption assistance program aren't qualified CAUTION adoption expenses and must not be entered on line 5."
     ],
     "verification": "verified"
   },

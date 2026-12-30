@@ -81,7 +81,6 @@ def test_a_limit_divided_with_another_person_is_your_share_on_line_2(kb):
 
 
 @pytest.mark.parametrize("facts, message", [
-    ({"adoption_employer_benefits": 4000}, "Part III"),
     ({"adoption_more_than_six_children": True}, "more than six children"),
     ({"adoption_limit_shared": True, "adoption_child1_limit_share": 20000}, "from 0 up to the limit"),
 ])
@@ -105,6 +104,54 @@ def test_more_than_three_children_on_a_second_form(kb):
     assert values(wp, "adoption_refundable_credit") == (10000,)
 
 
-def test_employer_benefits_without_a_credit_are_reported_not_ignored(kb):
-    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000, "adoption_employer_benefits": 4000}}, kb)
-    assert any(i["id"] == "fed.ind.guard.adoption_employer_benefits" for i in wp.issues)
+def trace(wp):
+    return {t["step"]: t["result"] for t in wp.calculation["trace"]}
+
+
+def test_part_iii_employer_benefits_excluded_and_the_rest_on_line_1f(kb):
+    # TODO 13.27 (2025): $20,000 of benefits (W-2 box 12 code T, outside box 1) for one child. Line 21 = 17,280 - 0;
+    # line 24 = smaller of 17,280 or 20,000; line 25 = 100,000 (under 259,190): line 30 = 17,280; line 31 = 2,720 on
+    # line 1f, so AGI = 80,000 + 2,720 = 82,720.
+    wp = resolve(case(adoption_employer_benefits=20000, adoption_child1_benefits=20000), kb)
+    assert trace(wp)["adoption_line30"] == 17280 and trace(wp)["adoption_wages_added"] == 2720
+    assert values(wp, "agi") == (82720,)
+    # $5,000 from a prior year for the same child (line 20): line 21 = 12,280, line 31 = 20,000 - 12,280 = 7,720.
+    wp = resolve(case(adoption_employer_benefits=20000, adoption_child1_benefits=20000,
+                      adoption_child1_prior_benefits=5000), kb)
+    assert values(wp, "agi") == (87720,)
+    # Under the limit: everything is excluded and only child 1's line 22 is asked for.
+    wp = resolve(case(adoption_employer_benefits=4000), kb)
+    assert wp.calculation["missing_facts"] == ["adoption_child1_benefits"]
+    wp = resolve(case(adoption_employer_benefits=4000, adoption_child1_benefits=4000), kb)
+    assert values(wp, "agi") == (80000,)
+
+
+def test_part_iii_special_needs_child_excludes_line_21_with_a_program(kb):
+    # A special-needs child whose adoption became final in 2025: line 24 is line 21 (17,280) when the employer has a
+    # qualified adoption assistance program; line 31 = 5,000 - 17,280 = -12,280 on line 1f; AGI 67,720.
+    facts = dict(adoption_employer_benefits=5000, adoption_child1_benefits=5000, adoption_child1_special_needs_final=True)
+    assert values(resolve(case(adoption_employer_program=True, **facts), kb), "agi") == (67720,)
+    assert values(resolve(case(adoption_employer_program=False, **facts), kb), "agi") == (80000,)
+
+
+def test_part_iii_refusals_by_name(kb):
+    # Line 25 = 250,000 + 17,280 = 267,280, over $259,190: lines 26-28 would change line 31, which is in AGI.
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 250000,
+                                              "adoption_employer_benefits": 17280, "adoption_child1_benefits": 17280}}, kb)
+    assert "over the phase-out start" in str(wp.calculation["abstained"])
+    # The children's line 22 must add up to line 23.
+    wp = resolve(case(adoption_employer_benefits=9000, adoption_child1_benefits=4000), kb)
+    assert "must add up" in str(wp.calculation["abstained"])
+    # Social security benefits with excluded adoption benefits (Pub. 915).
+    wp = resolve(case(adoption_employer_benefits=4000, adoption_child1_benefits=4000, social_security_benefits=10000), kb)
+    assert "excluded adoption benefits" in str(wp.calculation["abstained"])
+
+
+def test_part_iii_taxable_benefits_are_earned_income_for_form_2441(kb):
+    # Form 2441 earned income is "the amount shown on Form 1040 ... line 1z", which holds line 1f. Wages 0 and line 31
+    # of 2,720 (20,000 - 17,280): with $5,000 of care for one person, line 6 is the smallest of 5,000, 3,000 and the
+    # earned income, 2,720.
+    facts = {"filing_status": "single", "wages": 0, "dependent_care_expenses": 5000, "dependent_care_qualifying_persons": 1,
+             "adoption_employer_benefits": 20000, "adoption_child1_benefits": 20000}
+    wp = resolve({"tax_year": 2025, "facts": facts}, kb)
+    assert trace(wp)["dc_line6"] == 2720

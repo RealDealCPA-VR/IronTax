@@ -5284,7 +5284,14 @@
       "b Enter the smaller of the amount on line 11a or $5,000",
       "14 Subtract line 13 from line 12. If zero or less, enter -0-",
       "16 Add lines 14 and 15",
-      "18 Nonrefundable adoption credit. Enter the smaller of line 16 or line 17"
+      "18 Nonrefundable adoption credit. Enter the smaller of line 16 or line 17",
+      "Maximum exclusion per child. Enter $17,280.",
+      "Did you receive employer-provided adoption benefits for a prior year for the same child?",
+      "Employer-provided adoption benefits you received in 2025. This amount should be shown in box 12 of your 2025 Form(s) W-2 with code T",
+      "Enter the smaller of line 21 or line 22. But if the child was a child with special needs and the adoption became final in 2025, enter the amount from line 21 .",
+      "Excluded benefits. Subtract line 28 from line 24",
+      "Taxable benefits. Is line 30 more than line 23? } No. Subtract line 30 from line 23. Also, include this amount, if more than",
+      "Subtract line 23 from line 30. Enter the result as a negative number. Also, enter the result on line 1f of Form 1040, 1040-SR, or 1040-NR."
     ],
     "verification": "verified"
   },
@@ -5314,7 +5321,9 @@
       "Expenses reimbursed by your employer under a written ! qualified adoption assistance program aren't qualified CAUTION adoption expenses",
       "The refundable credit amount is determined per eligible child.",
       "Any credit carryforward can only be a nonrefundable credit.",
-      "If you and another person (other than your spouse if filing jointly) each paid qualified adoption expenses to adopt the same child, the $17,280 limit must be divided between the two of you. You can divide it in any way you both agree. Enter your share of the $17,280 limit on line 2 for that child."
+      "If you and another person (other than your spouse if filing jointly) each paid qualified adoption expenses to adopt the same child, the $17,280 limit must be divided between the two of you. You can divide it in any way you both agree. Enter your share of the $17,280 limit on line 2 for that child.",
+      "Enter the amount you would enter on line 1z of Form 1040, 1040-SR, or 1040-NR if you could exclude the total amount on Form 8839, line 23",
+      "Expenses reimbursed by your employer under a written ! qualified adoption assistance program aren't qualified CAUTION adoption expenses and must not be entered on line 5."
     ],
     "verification": "verified"
   },

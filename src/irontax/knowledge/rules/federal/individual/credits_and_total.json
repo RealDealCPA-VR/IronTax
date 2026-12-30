@@ -903,7 +903,7 @@
   },
   {
     "id": "fed.ind.form_8839",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Adoption credit before the tax limit (Form 8839 Part II lines 2-16), with the refundable part from 2025",
@@ -940,7 +940,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No qualified adoption expenses for child 1",
-        "description": "Form 8839 line 5, child 1: qualified adoption expenses for this year's credit, by the timing rules of the line 5 instructions (expenses paid last year if the adoption was not final by year end, last year's and this year's if it became final this year, this year's if it became final earlier; for a foreign child only once final). Not expenses your employer reimbursed"
+        "description": "Form 8839 line 5, child 1: qualified adoption expenses for this year's credit, by the timing rules of the line 5 instructions (expenses paid last year if the adoption was not final by year end, last year's and this year's if it became final this year, this year's if it became final earlier; for a foreign child only once final). Not expenses your employer reimbursed. Expenses your employer reimbursed under a qualified adoption assistance program are left out"
       },
       "adoption_child1_special_needs_final": {
         "type": "bool",
@@ -958,7 +958,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No qualified adoption expenses for child 2",
-        "description": "Form 8839 line 5, child 2: qualified adoption expenses for this year's credit, by the timing rules of the line 5 instructions (expenses paid last year if the adoption was not final by year end, last year's and this year's if it became final this year, this year's if it became final earlier; for a foreign child only once final). Not expenses your employer reimbursed"
+        "description": "Form 8839 line 5, child 2: qualified adoption expenses for this year's credit, by the timing rules of the line 5 instructions (expenses paid last year if the adoption was not final by year end, last year's and this year's if it became final this year, this year's if it became final earlier; for a foreign child only once final). Not expenses your employer reimbursed. Expenses your employer reimbursed under a qualified adoption assistance program are left out"
       },
       "adoption_child2_special_needs_final": {
         "type": "bool",
@@ -976,7 +976,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No qualified adoption expenses for child 3",
-        "description": "Form 8839 line 5, child 3: qualified adoption expenses for this year's credit, by the timing rules of the line 5 instructions (expenses paid last year if the adoption was not final by year end, last year's and this year's if it became final this year, this year's if it became final earlier; for a foreign child only once final). Not expenses your employer reimbursed"
+        "description": "Form 8839 line 5, child 3: qualified adoption expenses for this year's credit, by the timing rules of the line 5 instructions (expenses paid last year if the adoption was not final by year end, last year's and this year's if it became final this year, this year's if it became final earlier; for a foreign child only once final). Not expenses your employer reimbursed. Expenses your employer reimbursed under a qualified adoption assistance program are left out"
       },
       "adoption_child3_special_needs_final": {
         "type": "bool",
@@ -992,7 +992,7 @@
       },
       "adoption_child4_expenses": {
         "type": "money",
-        "description": "Form 8839 line 5, child 4: qualified adoption expenses for this year's credit, by the timing rules of the line 5 instructions (expenses paid last year if the adoption was not final by year end, last year's and this year's if it became final this year, this year's if it became final earlier; for a foreign child only once final). Not expenses your employer reimbursed (children 4 to 6 go on a second Form 8839)",
+        "description": "Form 8839 line 5, child 4: qualified adoption expenses for this year's credit, by the timing rules of the line 5 instructions (expenses paid last year if the adoption was not final by year end, last year's and this year's if it became final this year, this year's if it became final earlier; for a foreign child only once final). Not expenses your employer reimbursed (children 4 to 6 go on a second Form 8839). Expenses your employer reimbursed under a qualified adoption assistance program are left out",
         "default": 0,
         "assumption": "No qualified adoption expenses for child 4"
       },
@@ -1012,7 +1012,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No qualified adoption expenses for child 5",
-        "description": "Form 8839 line 5, child 5: qualified adoption expenses for this year's credit, by the timing rules of the line 5 instructions (expenses paid last year if the adoption was not final by year end, last year's and this year's if it became final this year, this year's if it became final earlier; for a foreign child only once final). Not expenses your employer reimbursed (children 4 to 6 go on a second Form 8839)"
+        "description": "Form 8839 line 5, child 5: qualified adoption expenses for this year's credit, by the timing rules of the line 5 instructions (expenses paid last year if the adoption was not final by year end, last year's and this year's if it became final this year, this year's if it became final earlier; for a foreign child only once final). Not expenses your employer reimbursed (children 4 to 6 go on a second Form 8839). Expenses your employer reimbursed under a qualified adoption assistance program are left out"
       },
       "adoption_child5_special_needs_final": {
         "type": "bool",
@@ -1030,7 +1030,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No qualified adoption expenses for child 6",
-        "description": "Form 8839 line 5, child 6: qualified adoption expenses for this year's credit, by the timing rules of the line 5 instructions (expenses paid last year if the adoption was not final by year end, last year's and this year's if it became final this year, this year's if it became final earlier; for a foreign child only once final). Not expenses your employer reimbursed (children 4 to 6 go on a second Form 8839)"
+        "description": "Form 8839 line 5, child 6: qualified adoption expenses for this year's credit, by the timing rules of the line 5 instructions (expenses paid last year if the adoption was not final by year end, last year's and this year's if it became final this year, this year's if it became final earlier; for a foreign child only once final). Not expenses your employer reimbursed (children 4 to 6 go on a second Form 8839). Expenses your employer reimbursed under a qualified adoption assistance program are left out"
       },
       "adoption_child6_special_needs_final": {
         "type": "bool",
@@ -1049,12 +1049,6 @@
         "default": false,
         "assumption": "No one other than your spouse paid qualified adoption expenses for the same child",
         "description": "You and another person (other than your spouse if filing jointly) each paid qualified adoption expenses for the same child, so the per-child limit is divided (Form 8839 line 2): give adoption_child1_limit_share (and for children 2 and 3 as claimed)"
-      },
-      "adoption_employer_benefits": {
-        "type": "money",
-        "default": 0,
-        "assumption": "No employer-provided adoption benefits (Form W-2 box 12, code T)",
-        "description": "Employer-provided adoption benefits received this year (Form W-2 box 12, code T; Form 8839 Part III)"
       },
       "adoption_credit_carryforward_5yr": {
         "type": "money",
@@ -1180,6 +1174,20 @@
       }
     },
     "steps": [
+      {
+        "name": "adoption_part3_ok",
+        "line": "Form 8839 Part III line 25 (MAGI) against the phase-out start",
+        "expr": "True if adoption_line30 <= 0 else (unsupported('Form 8839 Part III with modified AGI (line 25) over the phase-out start is not figured: line 25 depends on line 31, which is in AGI') if agi + adoption_line30 + magi_additions + form_2555_exclusions > adoption_phaseout_start else True)",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ],
+        "note": "MAGI (the line 25 worksheet) is AGI figured as if all of line 23 were excluded, plus line 23: AGI less line 31 plus line 23, that is AGI plus line 30."
+      },
       {
         "name": "adoption_c1_line2",
         "expr": "adoption_max_credit if not adoption_limit_shared else (unsupported('adoption_child1_limit_share is your share of the per-child limit: from 0 up to the limit (Form 8839 line 2)') if adoption_child1_limit_share < 0 or adoption_child1_limit_share > adoption_max_credit else adoption_child1_limit_share)",
@@ -1338,7 +1346,7 @@
       },
       {
         "name": "adoption_line9",
-        "expr": "0 if adoption_c1_line6 + adoption_c2_line6 + adoption_c3_line6 + adoption_c4_line6 + adoption_c5_line6 + adoption_c6_line6 <= 0 else (unsupported('Employer-provided adoption benefits (Form 8839 Part III, the exclusion and the expenses it covers) are not implemented (TODO 13.21)') if adoption_employer_benefits > 0 else (unsupported('You claim more than three children: give the second Form 8839 amounts for children 4 to 6 (adoption_child4_expenses and the like)') if adoption_more_than_three_children and adoption_c4_line6 + adoption_c5_line6 + adoption_c6_line6 <= 0 else (unsupported('The adoption credit for more than six children (a third Form 8839) is not implemented (TODO 13.27)') if adoption_more_than_six_children else min(1, round_to(max(0, agi + magi_additions + form_2555_exclusions - adoption_phaseout_start) / adoption_phaseout_range, 3)))))",
+        "expr": "0 if adoption_c1_line6 + adoption_c2_line6 + adoption_c3_line6 + adoption_c4_line6 + adoption_c5_line6 + adoption_c6_line6 <= 0 else (unsupported('You claim more than three children: give the second Form 8839 amounts for children 4 to 6 (adoption_child4_expenses and the like)') if adoption_more_than_three_children and adoption_c4_line6 + adoption_c5_line6 + adoption_c6_line6 <= 0 else (unsupported('The adoption credit for more than six children (a third Form 8839) is not implemented (TODO 13.27)') if adoption_more_than_six_children else min(1, round_to(max(0, agi + magi_additions + form_2555_exclusions - adoption_phaseout_start) / adoption_phaseout_range, 3))))",
         "line": "Form 8839 lines 7-9 (modified AGI: line 11 plus the Puerto Rico, Form 2555 and Form 4563 exclusions)",
         "authority": [
           "f8839-2024",
@@ -1483,8 +1491,279 @@
     "outputs": [
       "adoption_refundable_credit",
       "adoption_line14",
-      "adoption_line16"
+      "adoption_line16",
+      "adoption_part3_ok"
     ]
+  },
+  {
+    "status": "validated",
+    "kind": "calculation",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f8839-2024",
+      "f8839-2025",
+      "f8839-2026",
+      "i8839-2024",
+      "i8839-2025",
+      "i8839-2026"
+    ],
+    "id": "fed.ind.form_8839_part3",
+    "version": "1.0.0",
+    "title": "Form 8839 Part III: employer-provided adoption benefits",
+    "inputs": {
+      "adoption_employer_benefits": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No employer-provided adoption benefits (Form W-2 box 12, code T)",
+        "description": "Form 8839 Part III line 23 (2024: line 21): employer-provided adoption benefits received this year (Form W-2 box 12, code T), the total of the children's adoption_childN_benefits"
+      },
+      "adoption_employer_program": {
+        "type": "bool",
+        "description": "Your employer has a written qualified adoption assistance program (Form 8839 Part III: a child with special needs whose adoption became final excludes the full line 21 only then). Asked only for such a child with employer-provided benefits"
+      },
+      "adoption_child1_benefits": {
+        "type": "money",
+        "description": "Form 8839 Part III line 22 (2024: line 20), child 1: the employer-provided adoption benefits received this year for the child (children 4-6 on a second Form 8839). Asked only with adoption_employer_benefits"
+      },
+      "adoption_child1_prior_benefits": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No employer-provided adoption benefits for child 1 in a prior year",
+        "description": "Form 8839 Part III line 20 (2024: line 18), child 1: the lines 20 and 24 (or corresponding lines) of the last Form 8839 filed for the child"
+      },
+      "adoption_child2_benefits": {
+        "type": "money",
+        "description": "Form 8839 Part III line 22 (2024: line 20), child 2: the employer-provided adoption benefits received this year for the child (children 4-6 on a second Form 8839). Asked only with adoption_employer_benefits",
+        "default": 0,
+        "assumption": "No employer-provided adoption benefits for child 2"
+      },
+      "adoption_child2_prior_benefits": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No employer-provided adoption benefits for child 2 in a prior year",
+        "description": "Form 8839 Part III line 20 (2024: line 18), child 2: the lines 20 and 24 (or corresponding lines) of the last Form 8839 filed for the child"
+      },
+      "adoption_child3_benefits": {
+        "type": "money",
+        "description": "Form 8839 Part III line 22 (2024: line 20), child 3: the employer-provided adoption benefits received this year for the child (children 4-6 on a second Form 8839). Asked only with adoption_employer_benefits",
+        "default": 0,
+        "assumption": "No employer-provided adoption benefits for child 3"
+      },
+      "adoption_child3_prior_benefits": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No employer-provided adoption benefits for child 3 in a prior year",
+        "description": "Form 8839 Part III line 20 (2024: line 18), child 3: the lines 20 and 24 (or corresponding lines) of the last Form 8839 filed for the child"
+      },
+      "adoption_child4_benefits": {
+        "type": "money",
+        "description": "Form 8839 Part III line 22 (2024: line 20), child 4: the employer-provided adoption benefits received this year for the child (children 4-6 on a second Form 8839). Asked only with adoption_employer_benefits",
+        "default": 0,
+        "assumption": "No employer-provided adoption benefits for child 4"
+      },
+      "adoption_child4_prior_benefits": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No employer-provided adoption benefits for child 4 in a prior year",
+        "description": "Form 8839 Part III line 20 (2024: line 18), child 4: the lines 20 and 24 (or corresponding lines) of the last Form 8839 filed for the child"
+      },
+      "adoption_child5_benefits": {
+        "type": "money",
+        "description": "Form 8839 Part III line 22 (2024: line 20), child 5: the employer-provided adoption benefits received this year for the child (children 4-6 on a second Form 8839). Asked only with adoption_employer_benefits",
+        "default": 0,
+        "assumption": "No employer-provided adoption benefits for child 5"
+      },
+      "adoption_child5_prior_benefits": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No employer-provided adoption benefits for child 5 in a prior year",
+        "description": "Form 8839 Part III line 20 (2024: line 18), child 5: the lines 20 and 24 (or corresponding lines) of the last Form 8839 filed for the child"
+      },
+      "adoption_child6_benefits": {
+        "type": "money",
+        "description": "Form 8839 Part III line 22 (2024: line 20), child 6: the employer-provided adoption benefits received this year for the child (children 4-6 on a second Form 8839). Asked only with adoption_employer_benefits",
+        "default": 0,
+        "assumption": "No employer-provided adoption benefits for child 6"
+      },
+      "adoption_child6_prior_benefits": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No employer-provided adoption benefits for child 6 in a prior year",
+        "description": "Form 8839 Part III line 20 (2024: line 18), child 6: the lines 20 and 24 (or corresponding lines) of the last Form 8839 filed for the child"
+      },
+      "adoption_child1_special_needs_final": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Child 1 is not a U.S. child with special needs whose adoption became final this year",
+        "description": "Child 1 is a U.S. child with special needs and the adoption became final this year (line 5 is then the full limit less line 3, whatever was paid)"
+      },
+      "adoption_child2_special_needs_final": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Child 2 is not a U.S. child with special needs whose adoption became final this year",
+        "description": "Child 2 is a U.S. child with special needs and the adoption became final this year (line 5 is then the full limit less line 3, whatever was paid)"
+      },
+      "adoption_child3_special_needs_final": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Child 3 is not a U.S. child with special needs whose adoption became final this year",
+        "description": "Child 3 is a U.S. child with special needs and the adoption became final this year (line 5 is then the full limit less line 3, whatever was paid)"
+      },
+      "adoption_child4_special_needs_final": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Child 4 is not a U.S. child with special needs whose adoption became final this year",
+        "description": "Child 4 is a U.S. child with special needs and the adoption became final this year (line 5 is then the full limit less line 3, whatever was paid) (children 4 to 6 go on a second Form 8839)"
+      },
+      "adoption_child5_special_needs_final": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Child 5 is not a U.S. child with special needs whose adoption became final this year",
+        "description": "Child 5 is a U.S. child with special needs and the adoption became final this year (line 5 is then the full limit less line 3, whatever was paid) (children 4 to 6 go on a second Form 8839)"
+      },
+      "adoption_child6_special_needs_final": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Child 6 is not a U.S. child with special needs whose adoption became final this year",
+        "description": "Child 6 is a U.S. child with special needs and the adoption became final this year (line 5 is then the full limit less line 3, whatever was paid) (children 4 to 6 go on a second Form 8839)"
+      }
+    },
+    "params": {
+      "adoption_max_exclusion": {
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ],
+        "by_year": {
+          "2024": 16810,
+          "2025": 17280,
+          "2026": 17670
+        }
+      }
+    },
+    "steps": [
+      {
+        "name": "adoption_c1_line24",
+        "line": "Form 8839 Part III lines 19-24, child 1 (2024: lines 17-22)",
+        "expr": "0 if adoption_employer_benefits <= 0 else (max(0, adoption_max_exclusion - adoption_child1_prior_benefits) if adoption_child1_special_needs_final and adoption_employer_program else min(max(0, adoption_max_exclusion - adoption_child1_prior_benefits), adoption_child1_benefits))",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_c2_line24",
+        "line": "Form 8839 Part III lines 19-24, child 2 (2024: lines 17-22)",
+        "expr": "0 if adoption_employer_benefits <= 0 else (max(0, adoption_max_exclusion - adoption_child2_prior_benefits) if adoption_child2_special_needs_final and adoption_employer_program else min(max(0, adoption_max_exclusion - adoption_child2_prior_benefits), adoption_child2_benefits))",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_c3_line24",
+        "line": "Form 8839 Part III lines 19-24, child 3 (2024: lines 17-22)",
+        "expr": "0 if adoption_employer_benefits <= 0 else (max(0, adoption_max_exclusion - adoption_child3_prior_benefits) if adoption_child3_special_needs_final and adoption_employer_program else min(max(0, adoption_max_exclusion - adoption_child3_prior_benefits), adoption_child3_benefits))",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_c4_line24",
+        "line": "Form 8839 Part III lines 19-24, child 4 (2024: lines 17-22)",
+        "expr": "0 if adoption_employer_benefits <= 0 else (max(0, adoption_max_exclusion - adoption_child4_prior_benefits) if adoption_child4_special_needs_final and adoption_employer_program else min(max(0, adoption_max_exclusion - adoption_child4_prior_benefits), adoption_child4_benefits))",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_c5_line24",
+        "line": "Form 8839 Part III lines 19-24, child 5 (2024: lines 17-22)",
+        "expr": "0 if adoption_employer_benefits <= 0 else (max(0, adoption_max_exclusion - adoption_child5_prior_benefits) if adoption_child5_special_needs_final and adoption_employer_program else min(max(0, adoption_max_exclusion - adoption_child5_prior_benefits), adoption_child5_benefits))",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_c6_line24",
+        "line": "Form 8839 Part III lines 19-24, child 6 (2024: lines 17-22)",
+        "expr": "0 if adoption_employer_benefits <= 0 else (max(0, adoption_max_exclusion - adoption_child6_prior_benefits) if adoption_child6_special_needs_final and adoption_employer_program else min(max(0, adoption_max_exclusion - adoption_child6_prior_benefits), adoption_child6_benefits))",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_line30",
+        "line": "Form 8839 Part III lines 25-30 (2024: lines 23-28): excluded benefits, with line 25 under the phase-out start",
+        "expr": "0 if adoption_employer_benefits <= 0 else (unsupported('Form 8839 line 23 is the total of the children\\'s line 22: adoption_childN_benefits must add up to adoption_employer_benefits') if adoption_child1_benefits + adoption_child2_benefits + adoption_child3_benefits + adoption_child4_benefits + adoption_child5_benefits + adoption_child6_benefits != adoption_employer_benefits else adoption_c1_line24 + adoption_c2_line24 + adoption_c3_line24 + adoption_c4_line24 + adoption_c5_line24 + adoption_c6_line24)",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      },
+      {
+        "name": "adoption_wages_added",
+        "line": "Form 8839 Part III line 31 (2024: line 29), taxable benefits, on Form 1040 line 1f (negative when line 30 is more than line 23)",
+        "expr": "adoption_employer_benefits - adoption_line30",
+        "authority": [
+          "f8839-2024",
+          "f8839-2025",
+          "f8839-2026",
+          "i8839-2024",
+          "i8839-2025",
+          "i8839-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "adoption_line30",
+      "adoption_wages_added"
+    ],
+    "notes": "Lines 19-31 (2024: 17-29). Line 25, modified AGI, is AGI figured as if all of line 23 were excluded plus line 23, which is AGI plus line 30; rule fed.ind.form_8839 (adoption_part3_ok) refuses by name when it is over the phase-out start (line 26), since lines 26-28 would then change line 31, which is in AGI. Expenses the employer reimbursed under the program are not qualified expenses for Part II: leave them out of adoption_childN_expenses.",
+    "forms": [
+      "Form 8839, Part III"
+    ],
+    "documentation": []
   },
   {
     "id": "fed.ind.form_8839_limit",
@@ -1751,7 +2030,7 @@
   },
   {
     "id": "fed.ind.earned_income_credit",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Earned income credit (Form 1040 line 27; EIC Worksheets A and B)",
@@ -2162,7 +2441,7 @@
       },
       {
         "name": "eic_earned_income",
-        "expr": "wages + dc_wages_added + (nontaxable_combat_pay if eic_include_combat_pay else 0) + schedule_c_net_profit + k1_se_earnings - se_tax_deduction",
+        "expr": "wages + dc_wages_added + adoption_wages_added + (nontaxable_combat_pay if eic_include_combat_pay else 0) + schedule_c_net_profit + k1_se_earnings - se_tax_deduction",
         "line": "EIC Worksheet B, line 4b (Step 5 earned income + Schedule SE line 3 - line 13)",
         "authority": [
           "i1040gi-2024-eic",

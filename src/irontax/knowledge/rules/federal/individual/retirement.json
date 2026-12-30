@@ -816,7 +816,7 @@
   },
   {
     "id": "fed.ind.ira_deduction",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "IRA deduction (Schedule 1 line 20, IRA Deduction Worksheet)",
@@ -1033,7 +1033,7 @@
       },
       {
         "name": "ira_cov_check",
-        "expr": "unsupported('Covered by a retirement plan with Form 2555, Form 8815 or excluded adoption benefits: the IRA deduction comes from Pub. 590-A') if ira_any_covered and (files_form_2555 or ira_8815_or_adoption_exclusion) else True",
+        "expr": "unsupported('Covered by a retirement plan with Form 2555, Form 8815 or excluded adoption benefits: the IRA deduction comes from Pub. 590-A') if ira_any_covered and (files_form_2555 or ira_8815_or_adoption_exclusion or adoption_line30 > 0) else True",
         "authority": [
           "i1040gi-2024-ira",
           "i1040gi-2025-ira",

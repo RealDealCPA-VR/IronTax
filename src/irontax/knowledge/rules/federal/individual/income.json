@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.income",
-    "version": "1.13.0",
+    "version": "1.14.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total income (Form 1040 line 9) for the supported income types",
@@ -239,7 +239,7 @@
       },
       {
         "name": "income_before_passive",
-        "expr": "wages + dc_wages_added + taxable_interest + ordinary_dividends_line3b + retirement_taxable + capital_gain_line7 + additional_income_before_passive",
+        "expr": "wages + dc_wages_added + adoption_wages_added + taxable_interest + ordinary_dividends_line3b + retirement_taxable + capital_gain_line7 + additional_income_before_passive",
         "line": "Form 1040, lines 1z, 2b, 3b, 4b, 5b, 7(a) and 8, without the passive partnership amounts (the starting point of Form 8582 line 6)"
       }
     ],
@@ -747,7 +747,7 @@
   },
   {
     "id": "fed.ind.earned_income",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Earned income (Schedule 8812 Earned Income Worksheet)",
@@ -773,7 +773,7 @@
     "steps": [
       {
         "name": "line3",
-        "expr": "wages + dc_wages_added + nontaxable_combat_pay + schedule_c_net_profit + k1_se_earnings",
+        "expr": "wages + dc_wages_added + adoption_wages_added + nontaxable_combat_pay + schedule_c_net_profit + k1_se_earnings",
         "line": "Earned Income Worksheet, line 3"
       },
       {
@@ -788,7 +788,7 @@
   },
   {
     "id": "fed.ind.social_security",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Taxable social security benefits (Form 1040 lines 6a-6b, Social Security Benefits Worksheet)",
@@ -875,7 +875,7 @@
     "steps": [
       {
         "name": "ss_supported",
-        "expr": "unsupported('Repayments of social security benefits more than $3,000 over the benefits: Pub. 915 (itemized deduction or credit)') if social_security_benefits < -3000 else (True if social_security_benefits <= 0 else (unsupported('The lump-sum election for social security benefits: Pub. 915') if ss_lump_sum_election else (unsupported('Social security benefits with Form 2555, 4563 or 8815, excluded adoption benefits or Puerto Rico income: Pub. 915') if files_form_2555 or ira_8815_or_adoption_exclusion or magi_additions > 0 else True)))",
+        "expr": "unsupported('Repayments of social security benefits more than $3,000 over the benefits: Pub. 915 (itemized deduction or credit)') if social_security_benefits < -3000 else (True if social_security_benefits <= 0 else (unsupported('The lump-sum election for social security benefits: Pub. 915') if ss_lump_sum_election else (unsupported('Social security benefits with Form 2555, 4563 or 8815, excluded adoption benefits or Puerto Rico income: Pub. 915') if files_form_2555 or ira_8815_or_adoption_exclusion or adoption_line30 > 0 or magi_additions > 0 else True)))",
         "authority": [
           "i1040gi-2024-ss",
           "i1040gi-2025-ss",
