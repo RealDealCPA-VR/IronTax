@@ -73,3 +73,17 @@ def test_the_gui_asks_for_missing_facts_and_takes_case_lists():
     for needle in ('id="lists"', 'id="casefile"', "Questions to answer", "askMissing(out, wp.missing_facts)",
                    "...gatherLists()"):
         assert needle in html, needle
+
+
+def test_resolve_points_a_payroll_case_to_irontax_payroll(kb):
+    # A payroll case (employees by quarter) is not an individual return: resolve says where it goes instead of asking
+    # for a filing status.
+    import json
+    from pathlib import Path
+
+    import pytest
+
+    from irontax.pipeline import resolve
+    case = json.loads((Path(__file__).resolve().parents[1] / "examples" / "payroll-employer.json").read_text())
+    with pytest.raises(ValueError, match="irontax payroll"):
+        resolve(case, kb)

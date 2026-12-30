@@ -2485,6 +2485,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (example check):** all 16 examples resolve; `irontax resolve` on a payroll case (employees by quarter)
+  now says to run `irontax payroll` instead of asking for a filing status (tests/test_mcp_cases.py).
+  Gate: 2,207 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,109 authorities, 654 snapshots.
 - **2026-12-30 (Schedule J, Foreign Earned Income with dividends, 13.32 part 12):** the capital gain excess.
   Gate: 2,206 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,109 authorities, 654 snapshots.
 - **2026-12-30 (Schedule J with the Foreign Earned Income Tax Worksheet, 13.32 part 11):** this year and base years.

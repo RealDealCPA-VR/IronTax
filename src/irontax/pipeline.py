@@ -138,6 +138,10 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         raise ValueError('debt_financed_stock is for a corporation return: give the case "return": "1120"')
     if return_type != "709" and (case.get("gifts") or case.get("spouse_gifts") or case.get("split_gifts")):
         raise ValueError('gifts are for a gift tax return: give the case "return": "709"')
+    if case.get("employees") is not None and not case.get("facts"):
+        # A payroll case (an employer's or a household employer's employees by quarter) is run by irontax.payroll,
+        # which figures the employment tax returns and, for a household, Schedule H on the employer's Form 1040.
+        raise ValueError("employees are for a payroll case: run `irontax payroll CASE` (irontax.payroll.figure)")
     coordinated = (case.get("facts") or {}).get("eo_nol_coordinated")
     if (coordinated.get("value") if isinstance(coordinated, dict) else coordinated) is True:
         raise ValueError("eo_nol_coordinated is set when the case's unrelated_trades are figured; leave it out of the facts")
