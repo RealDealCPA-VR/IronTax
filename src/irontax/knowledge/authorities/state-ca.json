@@ -167,7 +167,10 @@
       "Do not claim this credit if someone else can claim you as a dependent on their tax return.",
       "1. Enter your earned income from line 2 of the “Standard Deduction Worksheet for Dependents’’ in the instructions for federal Form 1040 or 1040-SR",
       "2. Minimum standard deduction . . . . . . . . . . . . . . 2 $1,300.00 3. Enter the larger of line 1 or line 2 here",
-      "5. Standard deduction. Enter the smaller of line 3 or line 4 here and on Form 540, line 18"
+      "5. Standard deduction. Enter the smaller of line 3 or line 4 here and on Form 540, line 18",
+      "RDPs who file a California tax return as married/RDP filing jointly and have no RDP adjustments between federal and California, combine their individual AGIs from their federal tax returns filed with the IRS.",
+      "RDPs filing as married/RDP filing separately, former RDPs filing single, and RDPs with RDP adjustments will use the California RDP Adjustments Worksheet in FTB Pub. 737, Tax Information for Registered Domestic Partners, or complete a federal pro forma Form 1040 or 1040-SR. Transfer the amount from the California RDP Adjustments Worksheet, line 27, column D, or federal pro forma Form 1040 or 1040-SR, line 11, to Form 540, line 13.",
+      "For purposes of computing limitations based upon AGI, RDPs recalculate their AGI using a federal pro forma Form 1040 or Form 1040-SR, or California RDP Adjustments Worksheet (located in FTB Pub. 737)."
     ],
     "notes": "The Tax Table rows are not quoted record by record: the bench reads every row of the stored booklet and checks the engine against it (irontax.bench.ca_tax_table_benchmark).",
     "verification": "verified"
@@ -240,7 +243,10 @@
       "Do not claim this credit if someone else can claim you as a dependent on their tax return.",
       "1. Enter your earned income from line 2 of the “Standard Deduction Worksheet for Dependents’’ in the instructions for federal Form 1040 or 1040-SR",
       "2. Minimum standard deduction . . . . . . . . . . . . . . 2 $1,350.00 3. Enter the larger of line 1 or line 2 here",
-      "5. Standard deduction. Enter the smaller of line 3 or line 4 here and on Form 540, line 18"
+      "5. Standard deduction. Enter the smaller of line 3 or line 4 here and on Form 540, line 18",
+      "RDPs who file a California tax return as married/RDP filing jointly and have no RDP adjustments between federal and California, combine their individual AGIs from their federal tax returns filed with the IRS.",
+      "RDPs filing as married/RDP filing separately, former RDPs filing single, and RDPs with RDP adjustments will use the California RDP Adjustments Worksheet in FTB Pub. 737, Tax Information for Registered Domestic Partners, or complete a federal pro forma Form 1040 or 1040-SR. Transfer the amount from the California RDP Adjustments Worksheet, line 27, column D, or federal pro forma Form 1040 or 1040-SR, line 11b, to Form 540, line 13.",
+      "For purposes of computing limitations based upon AGI, RDPs recalculate their AGI using a federal pro forma Form 1040 or Form 1040-SR, or California RDP Adjustments Worksheet (located in FTB Pub. 737)."
     ],
     "notes": "The Tax Table rows are not quoted record by record: the bench reads every row of the stored booklet and checks the engine against it (irontax.bench.ca_tax_table_benchmark).",
     "verification": "verified"

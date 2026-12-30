@@ -2024,6 +2024,12 @@ Global acceptance rules (apply to every task):
   Section A (line 50, then ca_credits_section_a) offsets the excess, Section B (lines 51-55, the rest of the stated
   credits, renter's, Schedule S) the line 11 balance. Still refused by name: the limitation with a stated Schedule P
   (540NR) AMT, and credits over the $5,000,000 business credit limitation.
+  Part 14 done 2026-12-29: registered domestic partners (ca.ind.form_540 2.15.0), 2024-2025. The Form 540 line 13
+  instructions have RDPs "complete a federal pro forma Form 1040" and use its AGI for line 13 and the AGI
+  limitations; the case states that return's facts (the California filing status, both RDPs' amounts for a joint
+  return) with ca_pro_forma_federal true, and IronTax's federal figures are then that pro forma return, not the one
+  filed with the IRS. An RDP case is asked ca_pro_forma_federal; false is refused by name. A California filing
+  status different from the federal one for other reasons stays refused.
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
 
@@ -2211,6 +2217,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (RDPs from a pro forma federal return, 14.4 part 14):** the Form 540 line 13 route for RDPs.
+  Gate: 2,104 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,064 authorities, 623 snapshots.
 - **2026-12-29 (Schedule P (540NR) Part III, 14.4 part 13):** the same credit limitation on Form 540NR.
   Gate: 2,103 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,064 authorities, 623 snapshots.
 - **2026-12-29 (Schedule P Part III, 14.4 part 12):** special credits limited by the tentative minimum tax.

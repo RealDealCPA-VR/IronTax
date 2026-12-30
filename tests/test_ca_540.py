@@ -72,7 +72,7 @@ def test_schedule_ca_amounts_must_be_stated():
 
 
 @pytest.mark.parametrize("facts, words", [
-    ({"ca_rdp": True}, "registered domestic partner"),
+    ({"ca_rdp": True, "ca_pro_forma_federal": False}, "pro forma Form 1040"),
     ({"ca_filing_status_differs": True}, "filing status different"),
     ({"files_form_8814": True, "form_8814_more_than_one": True, "child_taxable_interest_8814": 3000,
       "child_ordinary_dividends_8814": 0}, "more than one child"),
@@ -818,3 +818,13 @@ def test_schedule_p_540nr_part_iii_limits_section_a_credits():
                   ca_withholding=0, ca_nr_special_credits=3000, ca_credits_section_a=1000)
     assert (v["ca_nr_line42"], v["ca_nr_p_line43"]) == (Decimal("4325.8"), Decimal("4105.5"))
     assert (v["ca_nr_line62"], v["ca_nr_line63"]) == (Decimal("2220.3"), Decimal("2105.5"))
+
+
+def test_registered_domestic_partners_figure_california_from_a_pro_forma_federal_return():
+    # TODO 14.4 part 14. Form 540 line 13 instructions: RDPs "complete a federal pro forma Form 1040"; the case's facts
+    # are that return (here a joint one with both RDPs' wages), so California is figured from it as for spouses.
+    wp, _, _ = _run(2025, wages=120000, ca_rdp=True)
+    assert "ca_pro_forma_federal" in wp.calculation["missing_facts"]
+    _, rdp, _ = _run(2025, wages=120000, ca_rdp=True, ca_pro_forma_federal=True)
+    _, spouses, _ = _run(2025, wages=120000)
+    assert rdp["ca_line13"] == rdp["agi"] == 120000 and rdp["ca_line64"] == spouses["ca_line64"]
