@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540nr",
-    "version": "2.10.0",
+    "version": "2.11.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California nonresident or part-year resident income tax return (Form 540NR)",
@@ -328,6 +328,18 @@
       "ca_credits_section_a": {
         "type": "money",
         "description": "Of ca_nr_special_credits, the credits in Schedule P (540NR) Part III Section A, which reduce only the excess of line 42 over the tentative minimum tax (Section A2, credits with carryover provisions, and code 188, the credit for prior year alternative minimum tax); the rest are Section B credits that may reduce tax below it. Asked only when a tentative minimum tax limits the credits"
+      },
+      "ca_s_part_year_period": {
+        "type": "enum",
+        "values": [
+          "resident",
+          "nonresident"
+        ],
+        "description": "A part-year resident's Schedule S: the double-taxed income was taxed by the other state for the part of the year you were a California resident (the resident rules: General Information C) or a nonresident (the nonresident rules: General Information D, your state of residence)"
+      },
+      "ca_s_limited_tax_qualifies": {
+        "type": "bool",
+        "description": "For DC, New Hampshire, Tennessee or Virginia: the tax on Schedule S line 7 is one General Information C allows: the DC unincorporated business tax, or DC income tax as a dual resident; the New Hampshire business profits tax; the Tennessee excise tax; Virginia tax as a dual resident (a resident of both California and Virginia under their laws) on Virginia-source income"
       }
     },
     "params": {
@@ -538,6 +550,118 @@
           "2024": 5000000,
           "2025": 5000000
         }
+      },
+      "ca_nr_ostc_resident": {
+        "authority": [
+          "ftb-540-s-2024",
+          "ftb-540-s-instructions-2024",
+          "ftb-540-s-2025",
+          "ftb-540-s-instructions-2025",
+          "ftb-540-s-part-year-2024",
+          "ftb-540-s-part-year-2025"
+        ],
+        "by_year": {
+          "2024": {
+            "states": {
+              "AL": 1,
+              "AS": 1,
+              "AR": 1,
+              "CO": 1,
+              "CT": 1,
+              "DE": 1,
+              "GA": 1,
+              "HI": 1,
+              "ID": 1,
+              "IL": 1,
+              "IN": 1,
+              "IA": 1,
+              "KS": 1,
+              "KY": 1,
+              "LA": 1,
+              "ME": 1,
+              "MD": 1,
+              "MA": 1,
+              "MI": 1,
+              "MN": 1,
+              "MS": 1,
+              "MO": 1,
+              "MT": 1,
+              "NE": 1,
+              "NJ": 1,
+              "NM": 1,
+              "NY": 1,
+              "NC": 1,
+              "ND": 1,
+              "OH": 1,
+              "OK": 1,
+              "PA": 1,
+              "PR": 1,
+              "RI": 1,
+              "SC": 1,
+              "UT": 1,
+              "VT": 1,
+              "VI": 1,
+              "WV": 1,
+              "WI": 1
+            },
+            "limited": {
+              "DC": 1,
+              "NH": 1,
+              "TN": 1,
+              "VA": 1
+            }
+          },
+          "2025": {
+            "states": {
+              "AL": 1,
+              "AS": 1,
+              "AR": 1,
+              "CO": 1,
+              "CT": 1,
+              "DE": 1,
+              "GA": 1,
+              "HI": 1,
+              "ID": 1,
+              "IL": 1,
+              "IN": 1,
+              "IA": 1,
+              "KS": 1,
+              "KY": 1,
+              "LA": 1,
+              "ME": 1,
+              "MD": 1,
+              "MA": 1,
+              "MI": 1,
+              "MN": 1,
+              "MS": 1,
+              "MO": 1,
+              "MT": 1,
+              "NE": 1,
+              "NJ": 1,
+              "NM": 1,
+              "NY": 1,
+              "NC": 1,
+              "ND": 1,
+              "OH": 1,
+              "OK": 1,
+              "PA": 1,
+              "PR": 1,
+              "RI": 1,
+              "SC": 1,
+              "UT": 1,
+              "VT": 1,
+              "VI": 1,
+              "WV": 1,
+              "WI": 1
+            },
+            "limited": {
+              "DC": 1,
+              "NH": 1,
+              "TN": 1,
+              "VA": 1
+            }
+          }
+        }
       }
     },
     "steps": [
@@ -655,9 +779,15 @@
       },
       {
         "name": "ca_nr_s_line12",
-        "line": "Schedule S line 12 for a nonresident (Form 540NR lines 58-59, credit code 187)",
-        "expr": "0 if ca_other_state == 'none' else (unsupported('the other state tax credit for a part-year resident (resident rules for the resident part of the year) is not figured (TODO 14.3)') if not ca_nr_nonresident_all_year else (unsupported('California allows a nonresident the other state tax credit only for a state of residence in Schedule S General Information D: Arizona, Guam, Oregon or Virginia') if ca_other_state not in ca_nr_ostc_states else (unsupported('Schedule S for more than one state is not figured (TODO 14.3)') if ca_s_more_than_one_state else (unsupported('the order of the stated special credits and the other state tax credit is not figured (TODO 14.3)') if ca_nr_special_credits > 0 else min(round_cents(ca_nr_s_line2 * (min(1, round_to(ca_s_line3 / ca_nr_line32, 4)) if ca_nr_line32 > 0 else 0)), round_cents(ca_s_line7 * (min(1, round_to(ca_s_line8 / ca_s_line9, 4)) if ca_s_line9 > 0 else 0)))))))",
-        "note": "Line 5 and line 10 are rounded to four places and at most 1.0000, as on Form 540. The credit is not multiplied by line 38."
+        "line": "Schedule S line 12 on Form 540NR (lines 58-59, credit code 187): a nonresident, or a part-year resident by the resident or nonresident rules for the part of the year (General Information E)",
+        "expr": "0 if ca_other_state == 'none' else (unsupported('California allows the other state tax credit for the part of the year you were a California resident only for the states in Schedule S General Information C; a group nonresident return is not figured (TODO 14.3)') if not ca_nr_nonresident_all_year and ca_s_part_year_period == 'resident' and (ca_other_state == 'other' or (ca_other_state not in ca_nr_ostc_resident['states'] and ca_other_state not in ca_nr_ostc_resident['limited'])) else (unsupported('California allows a nonresident the other state tax credit only for a state of residence in Schedule S General Information D: Arizona, Guam, Oregon or Virginia') if (ca_nr_nonresident_all_year or ca_s_part_year_period == 'nonresident') and ca_other_state not in ca_nr_ostc_states else (0 if not ca_nr_nonresident_all_year and ca_s_part_year_period == 'resident' and ca_other_state in ca_nr_ostc_resident['limited'] and not ca_s_limited_tax_qualifies else (unsupported('Schedule S for more than one state is not figured (TODO 14.3)') if ca_s_more_than_one_state else (unsupported('the order of the stated special credits and the other state tax credit is not figured (TODO 14.3)') if ca_nr_special_credits > 0 else min(round_cents(ca_nr_s_line2 * (min(1, round_to(ca_s_line3 / ca_nr_line32, 4)) if ca_nr_line32 > 0 else 0)), round_cents(ca_s_line7 * (min(1, round_to(ca_s_line8 / ca_s_line9, 4)) if ca_s_line9 > 0 else 0))))))))",
+        "note": "Line 5 and line 10 are rounded to four places and at most 1.0000, as on Form 540. The credit is not multiplied by line 38.",
+        "authority": [
+          "ftb-540-s-nonresident-2024",
+          "ftb-540-s-nonresident-2025",
+          "ftb-540-s-part-year-2024",
+          "ftb-540-s-part-year-2025"
+        ]
       },
       {
         "name": "ca_nr_p3_excess",

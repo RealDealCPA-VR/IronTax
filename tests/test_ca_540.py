@@ -582,7 +582,9 @@ def test_schedule_s_none_asks_a_nonresident_nothing():
 
 
 @pytest.mark.parametrize("extra, words", [
-    ({"ca_nr_nonresident_all_year": False}, "part-year resident"),
+    ({"ca_nr_nonresident_all_year": False, "ca_s_part_year_period": "nonresident", "ca_other_state": "NY"},
+     "General Information D"),
+    ({"ca_nr_nonresident_all_year": False, "ca_s_part_year_period": "resident"}, "General Information C"),
     ({"ca_other_state": "NY"}, "General Information D"),
     ({"ca_s_more_than_one_state": True}, "more than one state"),
     ({"ca_nr_special_credits": 50}, "order of the stated special credits"),
@@ -590,6 +592,22 @@ def test_schedule_s_none_asks_a_nonresident_nothing():
 def test_schedule_s_540nr_refusals(extra, words):
     _, _, abstained = _nr(2025, **{**AZ, **extra})
     assert words in abstained["ca_nr_s_line12"]
+
+
+def test_schedule_s_for_a_part_year_resident():
+    # General Information E: the resident rules for the resident part of the year (a New York credit, General
+    # Information C), the nonresident rules for the rest (Arizona, General Information D). Lines 2 and 4 come from
+    # Form 540NR (lines 63 and 32) either way, so the AZ figures above repeat: 872.
+    part = {**AZ, "ca_nr_nonresident_all_year": False}
+    _, v, _ = _nr(2025, **{**part, "ca_other_state": "NY", "ca_s_part_year_period": "resident"})
+    assert v["ca_nr_s_line12"] == 872
+    _, v, _ = _nr(2025, **{**part, "ca_s_part_year_period": "nonresident"})
+    assert v["ca_nr_s_line12"] == 872
+    _, v, _ = _nr(2025, **{**part, "ca_other_state": "TN", "ca_s_part_year_period": "resident",
+                           "ca_s_limited_tax_qualifies": False})
+    assert v["ca_nr_s_line12"] == 0                              # a Tennessee tax General Information C does not name
+    wp, _, _ = _nr(2025, **{**part, "ca_other_state": "NY"})
+    assert "ca_s_part_year_period" in wp.calculation["missing_facts"]
 
 
 def test_schedule_s_for_a_resident_refuses_a_general_information_d_state():

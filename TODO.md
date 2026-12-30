@@ -2115,6 +2115,14 @@ Global acceptance rules (apply to every task):
   Schedule S like the second (the same line 2 and line 4), the line 12 amounts added ("Add the credits from each
   state's Schedule S, line 12"). Refused by name: more than six states and a state named twice. Still open:
   part-year residents, group nonresident returns, business apportionment and Schedule CA (540NR) sourcing.
+  Part 9 done 2026-12-30: Schedule S for a part-year resident on Form 540NR (ca.ind.form_540nr 2.11.0), 2024-2025:
+  General Information E ("Follow the instructions for residents for the part of the year that you were a California
+  resident ...") with ca_s_part_year_period: the resident part takes the General Information C states (DC, NH, TN and
+  VA only for the taxes named), the nonresident part the General Information D states; lines 2 and 4 come from Form
+  540NR (lines 63 and 32), as the line instructions give them for that return. Hand-worked test (872 either way). A
+  part-year resident taxed by a state for both parts of the year is two Schedules S and stays refused (more than one
+  state). Still open: group nonresident returns, more than one state on Form 540NR, business apportionment and
+  Schedule CA (540NR) sourcing.
 - [ ] 14.4 California Form 540 remainders (from 14.2): registered domestic partners (pro forma federal return) and a
   California filing status that differs from the federal one (both refused); the special credits on lines 43-45 and
   the rest of Schedule P (540) Part III (stated, refused when the TMT limits them); the other Schedule CA (540)
@@ -2393,6 +2401,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Schedule S for part-year residents, 14.3 part 9):** the other state tax credit on Form 540NR.
+  Gate: 2,182 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,102 authorities, 654 snapshots.
 - **2026-12-30 (Form 8582-CR Part IV, 13.16 part 73):** post-1989 low-income housing credits from passive K-1s.
   Gate: 2,180 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,100 authorities, 654 snapshots.
 - **2026-12-30 (Form 8582-CR Part II, 13.16 part 72):** the $25,000 special allowance for rental real estate credits.

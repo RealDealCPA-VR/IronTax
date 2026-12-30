@@ -1900,5 +1900,37 @@
       "For column (d), enter the amounts from your 2025 Form 540, line 61 and line 62; 2025 Form 540NR, line 71 and line 72"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "ftb-540-s-part-year-2024",
+    "citation": "FTB 2024 Instructions for Schedule S, Other State Tax Credit, General Information E",
+    "title": "Schedule S for California part-year residents (General Information E), tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-540-s-instructions-2024",
+    "locator": "General Information E, California Part-Year Residents",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-540-s-instructions.html",
+    "excerpts": [
+      "California part-year residents: Follow the instructions for residents for the part of the year that you were a California resident. Follow the instructions for nonresidents for the part of the year that you were a nonresident."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540-s-part-year-2025",
+    "citation": "FTB 2025 Instructions for Schedule S, Other State Tax Credit, General Information E",
+    "title": "Schedule S for California part-year residents (General Information E), tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-540-s-instructions-2025",
+    "locator": "General Information E, California Part-Year Residents",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-540-s-instructions.html",
+    "excerpts": [
+      "California part-year residents: Follow the instructions for residents for the part of the year that you were a California resident. Follow the instructions for nonresidents for the part of the year that you were a nonresident."
+    ],
+    "verification": "verified"
   }
 ]
