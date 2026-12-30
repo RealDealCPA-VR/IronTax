@@ -1538,6 +1538,14 @@ Global acceptance rules (apply to every task):
   by name: a section 904(f)(3) disposition, netting offsetting separate limitation loss accounts, the section
   904(g)(5) election, and an overall domestic loss recapture in a year with a new overall foreign loss. The guard no
   longer covers prior-year accounts.
+  Part 6 done 2026-12-30: netting offsetting separate limitation loss accounts (Treas. Reg. 1.904(g)-3(d)(1), stored
+  from govinfo as cfr-26-1.904g-3-2024; the Form 1116 line 16 instructions, 2024-2026). When one category's loss
+  reduces the other's income and that category has a prior account with respect to the loss category, the new account
+  and the prior one offset (ftc_*_sll_netted) before the prior account's recapture is figured; year-end balances
+  carry the net (fed.ind.form_1116 1.7.0). Refused by name: a prior account larger than the new loss, whose rest would
+  be recaptured into this year's loss category (that category then starts from zero, Example 6). Still open: that
+  case, a section 904(f)(3) disposition, the section 904(g)(5) election, and an overall domestic loss recapture in a
+  year with a new overall foreign loss.
 - [x] 13.26 What 13.14 refuses or takes as stated: Form 2290 Table II (logging vehicles first used after July), used
   vehicles bought from a private seller (prorated tax), the line 3 additional tax and line 5 credits (stated); Form
   720 abstracts other than the common ones (their tax is stated), the fishing rod $10 cap (IRS No. 110), air
@@ -2631,6 +2639,11 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (netting separate limitation loss accounts, 13.25 part 6):** Treas. Reg. 1.904(g)-3 stored; a loss
+  in one Form 1116 category that reduces income in the other now nets against that category's prior separate
+  limitation loss account before recapture. Two hand-worked tests (passive loss against a general account, general
+  loss against a passive account); the refusal narrows to a prior account larger than the new loss.
+  Gate: 2,280 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,153 authorities, 666 snapshots.
 - **2026-12-30 (examples resolve completely):** a check of every README example found five owing their whole tax
   with no withholding (so the estimated tax penalty guard fired) and the foreign tax credit example asked for the
   passive category's line 3d with no passive income. Form 1116 line 3f no longer asks line 3d for a category with no

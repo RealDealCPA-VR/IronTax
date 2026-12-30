@@ -283,12 +283,49 @@ def test_overall_domestic_loss_recapture(balance, recapture):
     ({"ftc_ofl_disposition": True}, "ftc_ofl_recapture", "section 904(f)(3)"),
     ({"ftc_general_odl_balance": 1000, "ftc_odl_election_100": True}, "ftc_odl_recapture", "section 904(g)(5)"),
     ({"ftc_passive_income": 3000, "ftc_passive_gross_foreign": 3000, "ftc_gross_income_all": 103000, "ftc_passive_losses": 10000,
-      "ftc_general_sll_balance": 500}, "ftc_general_sll_recap", "netted"),
+      "ftc_general_sll_balance": 10000}, "ftc_general_sll_recap", "starts from zero"),
 ])
 def test_loss_account_refusals(facts, step, words):
     wp = run(**{**WAGES, **facts})
     assert "ftc_credit" in wp.calculation["abstained"]
     assert words in str(wp.calculation["abstained"]["ftc_credit"])
+
+
+# Treas. Reg. 1.904(g)-3(d)(1) and the Form 1116 line 16 instructions: when a loss in one category reduces income in a
+# second category that has a separate limitation loss account with respect to the first, the two accounts are netted
+# before the second category's recapture is figured. 2025, single, standard deduction 15,750 on line 3a.
+NET_PG = {**WAGES, "ftc_passive_income": 3000, "ftc_passive_gross_foreign": 3000, "ftc_passive_losses": 10000,
+          "ftc_gross_income_all": 103500, "ftc_general_sll_balance": 500}
+
+
+def test_passive_loss_nets_the_general_account():
+    # General: line 3f = 20,000 / 103,500 = 0.1932; line 6 = 15,750 x 0.1932 = 3,042.90; line 15 = 16,957.10.
+    # Passive: line 3f = 3,000 / 103,500 = 0.0290; line 6 = 456.75 + 10,000 = 10,456.75; line 15 = -7,456.75.
+    # The passive loss reduces general income by 7,456.75 (a new passive account of 7,456.75 with respect to the
+    # general category); the prior 500 general account with respect to the passive category nets against it, leaving
+    # a 6,956.75 passive account and no general account, so nothing is recaptured: line 17 = 16,957.10 - 7,456.75.
+    wp = run(**NET_PG)
+    assert value(wp, "ftc_general_line16") == Decimal("-7456.75")
+    assert value(wp, "ftc_general_line17") == Decimal("9500.35")
+    assert value(wp, "ftc_passive_sll_new") == Decimal("6956.75")
+    assert value(wp, "ftc_passive_sll_balance_next") == Decimal("6956.75")
+    assert value(wp, "ftc_general_sll_balance_next") == 0
+
+
+def test_general_loss_nets_the_passive_account():
+    # General: line 3f = 2,000 / 110,000 = 0.0182; line 6 = 286.65 + 6,000 = 6,286.65; line 15 = -4,286.65.
+    # Passive: line 3f = 20,000 / 110,000 = 0.1818; line 6 = 2,863.35; line 15 = 17,136.65.
+    # The general loss reduces passive income by 4,286.65; the prior 1,000 passive account nets against the new general
+    # account, leaving a 3,286.65 general account; nothing is recaptured, so line 17 = 17,136.65 - 4,286.65 = 12,850
+    # (without netting 1,000 would have been recharacterized as general income).
+    wp = run(wages=100000, has_foreign_taxes=True, ftc_general_income=2000, ftc_general_gross_foreign=2000,
+             ftc_general_losses=6000, ftc_general_taxes=100, ftc_passive_income=20000, ftc_passive_gross_foreign=20000,
+             ftc_passive_taxes=2000, ftc_gross_income_all=110000, ftc_passive_sll_balance=1000)
+    assert value(wp, "ftc_passive_line16") == Decimal("-4286.65")
+    assert value(wp, "ftc_passive_line17") == Decimal("12850.00")
+    assert value(wp, "ftc_general_sll_new") == Decimal("3286.65")
+    assert value(wp, "ftc_general_sll_balance_next") == Decimal("3286.65")
+    assert value(wp, "ftc_passive_sll_balance_next") == 0
 
 
 AMT_FTC = {"wages": 200000, "has_foreign_taxes": True, "ftc_general_income": 50000, "ftc_general_gross_foreign": 50000,

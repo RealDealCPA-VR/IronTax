@@ -4400,7 +4400,8 @@
       "The part that is treated as foreign source taxable income for the tax year is the smaller of: • The total balance in your overall domestic loss account in each separate category (less amounts recaptured in earlier years), or • 50% of your U.S. source taxable income for the tax year.",
       "allows for an election to recapture up to 100% of any",
       "pre-2018 unused overall domestic loss from a prior year, as opposed to the 50% stated in the previous paragraph.",
-      "The recharacterized income is allocated among and increases foreign source income in separate categories in proportion to the balances of the overall domestic loss accounts for those separate categories."
+      "The recharacterized income is allocated among and increases foreign source income in separate categories in proportion to the balances of the overall domestic loss accounts for those separate categories.",
+      "If the loss in one category reduces foreign source income in another category and that second category has a separate limitation loss account with respect to the first category, then the two offsetting separate limitation loss account balances are netted for purposes of determining the amount of income in either category that is subject to recharacterization"
     ]
   },
   {
@@ -9496,5 +9497,41 @@
       "You may be able to report any non-excludable gain on an installment basis."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "reg-1.904g-3-d",
+    "citation": "Treas. Reg. § 1.904(g)-3(d)(1)",
+    "title": "Separate limitation losses reduce income in the other categories proportionately; offsetting separate limitation loss accounts are netted against each other (Example 6)",
+    "type": "regulation_final",
+    "source_id": "cfr-26-1.904g-3-2024",
+    "locator": "§ 1.904(g)-3(d)(1); (k)(6) Example 6(ii)(A)",
+    "verification": "verified",
+    "excerpts": [
+      "(1) The taxpayer shall allocate its",
+      "separate limitation losses for the tax-",
+      "able year to reduce its separate limita-",
+      "tion income in other separate cat-",
+      "egories on a proportionate basis, and",
+      "increase its separate limitation loss ac-",
+      "counts appropriately. To the extent a",
+      "separate limitation loss in one separate",
+      "category is allocated to reduce sepa-",
+      "rate limitation income in a second sep-",
+      "arate category, and the second cat-",
+      "egory has a separate limitation loss ac-",
+      "count from a prior taxable year with",
+      "respect to the first category, the two",
+      "separate limitation loss accounts shall",
+      "be netted against each other.",
+      "Because there is an offsetting foreign",
+      "branch category SLL account of $200x",
+      "with respect to the passive category",
+      "from a prior taxable year, the two ac-",
+      "counts are netted against each other so",
+      "that all that remains is a $100x foreign",
+      "branch category SLL account with re-",
+      "spect to the passive category."
+    ],
+    "notes": "Line fragments of the two-column CFR page, each verbatim."
   }
 ]

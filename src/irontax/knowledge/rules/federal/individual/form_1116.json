@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_1116",
-    "version": "1.6.2",
+    "version": "1.7.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Foreign tax credit (Form 1116, passive and general category income; Schedule 3 line 1)",
@@ -845,8 +845,20 @@
         ]
       },
       {
+        "name": "ftc_passive_sll_netted",
+        "expr": "min(ftc_passive_sll_balance, -ftc_passive_adj2)",
+        "line": "Separate limitation loss account netting, passive category: the general loss that reduced passive income offsets the passive account with respect to the general category",
+        "authority": [
+          "i1116-2024",
+          "i1116-2025",
+          "i1116-2026",
+          "reg-1.904g-3-d"
+        ],
+        "note": "Treas. Reg. 1.904(g)-3(d)(1): the new general account and the prior passive account are netted; the passive account is netted before its recapture is figured (Form 1116 instructions, line 16)."
+      },
+      {
         "name": "ftc_passive_sll_recap",
-        "expr": "0 if ftc_passive_sll_balance == 0 else (unsupported('offsetting separate limitation loss accounts are netted before recapture, which is not figured (TODO 13.25)') if ftc_passive_adj2 < 0 or ftc_general_adj2 < 0 else min(ftc_passive_sll_balance, max(0, ftc_passive_inc3 + ftc_passive_adj4)))",
+        "expr": "0 if ftc_passive_sll_balance - ftc_passive_sll_netted == 0 else (unsupported('after netting offsetting separate limitation loss accounts, the rest of the passive account would be recaptured into the general category, which has a loss this year; that category then starts from zero (Treas. Reg. 1.904(g)-3(k)(6) Example 6), which is not figured (TODO 13.25)') if ftc_passive_adj2 < 0 else min(ftc_passive_sll_balance - ftc_passive_sll_netted, max(0, ftc_passive_inc3 + ftc_passive_adj4)))",
         "line": "Adjustment 5: passive income recharacterized as general income (the passive separate limitation loss account)",
         "authority": [
           "f1116-2024",
@@ -854,12 +866,25 @@
           "f1116-2026",
           "i1116-2024",
           "i1116-2025",
-          "i1116-2026"
+          "i1116-2026",
+          "reg-1.904g-3-d"
         ]
       },
       {
+        "name": "ftc_general_sll_netted",
+        "expr": "min(ftc_general_sll_balance, -ftc_general_adj2)",
+        "line": "Separate limitation loss account netting, general category: the passive loss that reduced general income offsets the general account with respect to the passive category",
+        "authority": [
+          "i1116-2024",
+          "i1116-2025",
+          "i1116-2026",
+          "reg-1.904g-3-d"
+        ],
+        "note": "Treas. Reg. 1.904(g)-3(d)(1): the new passive account and the prior general account are netted; the general account is netted before its recapture is figured (Form 1116 instructions, line 16)."
+      },
+      {
         "name": "ftc_general_sll_recap",
-        "expr": "0 if ftc_general_sll_balance == 0 else (unsupported('offsetting separate limitation loss accounts are netted before recapture, which is not figured (TODO 13.25)') if ftc_general_adj2 < 0 or ftc_passive_adj2 < 0 else min(ftc_general_sll_balance, max(0, ftc_general_inc3 + ftc_general_adj4)))",
+        "expr": "0 if ftc_general_sll_balance - ftc_general_sll_netted == 0 else (unsupported('after netting offsetting separate limitation loss accounts, the rest of the general account would be recaptured into the passive category, which has a loss this year; that category then starts from zero (Treas. Reg. 1.904(g)-3(k)(6) Example 6), which is not figured (TODO 13.25)') if ftc_general_adj2 < 0 else min(ftc_general_sll_balance - ftc_general_sll_netted, max(0, ftc_general_inc3 + ftc_general_adj4)))",
         "line": "Adjustment 5: general income recharacterized as passive income (the general separate limitation loss account)",
         "authority": [
           "f1116-2024",
@@ -867,7 +892,8 @@
           "f1116-2026",
           "i1116-2024",
           "i1116-2025",
-          "i1116-2026"
+          "i1116-2026",
+          "reg-1.904g-3-d"
         ]
       },
       {
@@ -976,7 +1002,7 @@
       },
       {
         "name": "ftc_passive_sll_balance_next",
-        "expr": "ftc_passive_sll_balance - ftc_passive_sll_recap + ftc_passive_sll_new",
+        "expr": "ftc_passive_sll_balance - ftc_passive_sll_netted - ftc_passive_sll_recap + ftc_passive_sll_new",
         "line": "Separate limitation loss account, passive category, at the end of the year",
         "authority": [
           "f1116-2024",
@@ -1015,7 +1041,7 @@
       },
       {
         "name": "ftc_general_sll_balance_next",
-        "expr": "ftc_general_sll_balance - ftc_general_sll_recap + ftc_general_sll_new",
+        "expr": "ftc_general_sll_balance - ftc_general_sll_netted - ftc_general_sll_recap + ftc_general_sll_new",
         "line": "Separate limitation loss account, general category, at the end of the year",
         "authority": [
           "f1116-2024",
@@ -1054,7 +1080,7 @@
       },
       {
         "name": "ftc_passive_sll_new",
-        "expr": "-ftc_general_adj2",
+        "expr": "-ftc_general_adj2 - ftc_general_sll_netted",
         "line": "Separate limitation loss account created this year: the passive loss that reduced general income (recaptured in later years)",
         "authority": [
           "f1116-2024",
@@ -1062,7 +1088,8 @@
           "f1116-2026",
           "i1116-2024",
           "i1116-2025",
-          "i1116-2026"
+          "i1116-2026",
+          "reg-1.904g-3-d"
         ]
       },
       {
@@ -1106,7 +1133,7 @@
       },
       {
         "name": "ftc_general_sll_new",
-        "expr": "-ftc_passive_adj2",
+        "expr": "-ftc_passive_adj2 - ftc_passive_sll_netted",
         "line": "Separate limitation loss account created this year: the general loss that reduced passive income (recaptured in later years)",
         "authority": [
           "f1116-2024",
@@ -1114,7 +1141,8 @@
           "f1116-2026",
           "i1116-2024",
           "i1116-2025",
-          "i1116-2026"
+          "i1116-2026",
+          "reg-1.904g-3-d"
         ]
       },
       {
@@ -1386,7 +1414,9 @@
       "ftc_general_ofl_balance_next",
       "ftc_general_sll_balance_next",
       "ftc_general_odl_balance_next",
-      "ftc_adjustment_exception_met"
+      "ftc_adjustment_exception_met",
+      "ftc_passive_sll_netted",
+      "ftc_general_sll_netted"
     ]
   },
   {

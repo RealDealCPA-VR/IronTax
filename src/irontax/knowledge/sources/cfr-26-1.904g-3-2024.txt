@@ -1,0 +1,489 @@
+§ 1.904(g)–3                                 26 CFR Ch. I (4–1–24 Edition)
+
+among and increases foreign source in-       § 1.904(g)–3 Ordering rules for the allo-
+come in separate categories in propor-             cation of net operating losses, net
+tion to the balances of the overall do-            capital losses, U.S. source losses,
+mestic loss accounts with respect to               and separate limitation losses, and
+those separate categories. As a result,            for the recapture of separate limita-
+if the taxpayer chooses the benefits of            tion losses, overall foreign losses,
+section 901, the taxpayer’s foreign tax            and overall domestic losses.
+credit limitation is increased. As pro-
+vided in § 1.904(g)–1(e)(2), the balance in     (a) In general. This section provides
+a taxpayer’s overall domestic loss ac-       ordering rules for the allocation of net
+count with respect to a separate cat-        operating losses, net capital losses,
+egory is reduced at the end of each tax-     U.S. source losses, and separate limita-
+able year by the amount of loss recap-       tion losses, and for the recapture of
+tured during that taxable year. Recap-       separate limitation losses, overall for-
+ture continues until the amount of           eign losses, and overall domestic
+U.S. source income recharacterized as        losses. The rules must be applied in the
+foreign source income equals the             order set forth in paragraphs (b)
+amount in the overall domestic loss ac-      through (j) of this section.
+count.
+                                                (b) Step One: Allocation of net oper-
+   (b) Determination of U.S. source taxable  ating loss and net capital loss
+income for purposes of recapture. For        carryovers—(1) In general. Net operating
+purposes of determining the amount of        losses from a current taxable year are
+an overall domestic loss subject to re-      carried forward or back to a taxable
+capture, the taxpayer’s taxable income       year in the following manner. Net oper-
+from U.S. sources shall be computed in       ating losses that are carried forward
+accordance with the rules set forth in       pursuant to section 172 are combined
+§ 1.904(g)–1(c)(4). U.S. source taxable in-  with income or loss in the carryover
+come shall be determined by taking           year in the manner described in this
+into account adjustments for capital         paragraph (b). The combined amounts
+gains and losses and qualified dividend      are then subject to the ordering rules
+income in a similar manner to the ad-        provided in paragraphs (c) through (i)
+justments made to foreign source tax-        of this section. Net operating losses
+able income under section 904(b)(2) and      that are carried back to a prior taxable
+§ 1.904(b)–1, following the principles of    year pursuant to section 172 are allo-
+§ 1.904(b)–1(h)(1)(i).                       cated to income in the carryback year
+                                             in the manner set forth in paragraphs
+   (c) Section 904(g)(1) recapture. The      (b)(2), (b)(3), (c), (d), and (e) of this sec-
+amount of any U.S. source taxable in-        tion. The income in the carryback year
+come subject to recharacterization in a      to which the net operating loss is allo-
+taxable year in which paragraph (a) of       cated is the foreign source income in
+this section applies is the lesser of the    each separate category and the U.S.
+aggregate balance of the taxpayer’s          source income after the application of
+overall domestic loss accounts or 50         sections 904(f) and 904(g) to income and
+percent of the taxpayer’s U.S. source        loss in that previous year, including as
+taxable income (as determined under          a result of net operating loss
+paragraph (b) of this section).              carryovers or carrybacks from taxable
+                                             years prior to the current taxable year.
+   (d) Effective/applicability date. This    See §§ 1.861–8(e)(8), 1.904(b)–3(d)(2), and
+section applies to taxpayers that sus-       1.1502–4(c)(1)(iii) for rules to determine
+tain an overall domestic loss for a tax-     the source and separate category com-
+able year beginning on or after Janu-        ponents of a net operating loss.
+ary 1, 2012. Taxpayers may choose to
+apply this section to overall domestic          (2) Full net operating loss deduction. If
+losses sustained in other taxable years      the full net operating loss (that re-
+beginning after December 31, 2006, in-       mains after carryovers to other taxable
+cluding periods covered by 26 CFR            years) is deducted in computing the
+1.904(g)–2T (revised as of April 1, 2010).   taxable income in a particular year
+                                             (carryover year), so that there is no re-
+[T.D. 9595, 77 FR 37581, June 22, 2012]      maining net operating loss that can be
+                                             carried to other taxable years, U.S.
+                                             source losses and foreign source losses
+
+              988
+Internal Revenue Service, Treasury              § 1.904(g)–3
+
+in separate categories that comprise            extent of such excess and combined
+the net operating loss shall be com-            with the U.S. source loss, if any, in the
+bined with the U.S. source income or            carryover year.
+loss and the foreign source income or
+loss in the same separate categories in            (4) Net capital loss carryovers. Rules
+the carryover year.                             similar to the rules of paragraphs (b)(1)
+                                                through (3) of this section apply for
+   (3) Partial net operating loss deduction.    purposes of determining the compo-
+If the full net operating loss (that re-        nents of a net capital loss carryover to
+mains after carryovers to other taxable         a taxable year.
+years) is not deducted in computing
+the taxable income in a carryover year,            (c) Step Two: Section 904(b) adjust-
+so that there is remaining loss that can        ments. The taxpayer shall make any re-
+be carried to other taxable years, the          quired adjustments to capital gains
+following rules apply:                          and losses and qualified dividend in-
+                                                come under section 904(b)(2). The tax-
+   (i) Any U.S. source loss (not to ex-         payer also takes into account any ad-
+ceed the amount of the net operating            justments required under section
+loss carryover deducted in computing            904(b)(4) and § 1.904(b)–3.
+the taxable income in the carryover
+year (the net operating loss deduction))           (d) Step Three: Allocation of separate
+shall be carried over to the extent of          limitation losses. The taxpayer shall al-
+any U.S. source income in the carry-            locate separate limitation losses sus-
+over year.                                      tained during the taxable year (in-
+                                                creased, if appropriate, by any losses
+   (ii) If the net operating loss deduc-        carried over under paragraph (b) of this
+tion exceeds the U.S. source loss carry-        section), in the following manner—
+over determined under paragraph
+(b)(3)(i) of this section, then separate           (1) The taxpayer shall allocate its
+limitation losses that are part of the          separate limitation losses for the tax-
+net operating loss shall be tentatively         able year to reduce its separate limita-
+carried over to the extent of separate          tion income in other separate cat-
+limitation income in the same separate          egories on a proportionate basis, and
+category in the carryover year. If the          increase its separate limitation loss ac-
+sum of the potential separate limita-           counts appropriately. To the extent a
+tion loss carryovers determined under           separate limitation loss in one separate
+the preceding sentence exceeds the              category is allocated to reduce sepa-
+amount of the net operating loss de-            rate limitation income in a second sep-
+duction reduced by any U.S. source loss         arate category, and the second cat-
+carried over under paragraph (b)(3)(i) of       egory has a separate limitation loss ac-
+this section, then the potential sepa-          count from a prior taxable year with
+rate limitation loss carryovers shall be        respect to the first category, the two
+reduced pro rata so that their sum              separate limitation loss accounts shall
+equals such amount.                             be netted against each other.
+
+   (iii) If the net operating loss deduc-          (2) If the taxpayer’s separate limita-
+tion exceeds the sum of the U.S. and            tion losses for the taxable year exceed
+separate limitation loss carryovers de-         the taxpayer’s separate limitation in-
+termined under paragraphs (b)(3)(i) and         come for the year, so that the taxpayer
+(ii) of this section, then a propor-            has separate limitation losses remain-
+tionate part of the remaining loss from         ing after the application of paragraph
+each separate category shall be carried         (d)(1) of this section, the taxpayer shall
+over to the extent of such excess and           allocate those losses to its U.S. source
+combined with the foreign source loss,          income for the taxable year, to the ex-
+if any, in the same separate categories         tent thereof, and shall increase its
+in the carryover year.                          overall foreign loss accounts to that
+                                                extent in accordance with § 1.904(f)–1.
+   (iv) If the net operating loss deduc-
+tion exceeds the sum of all the loss               (e) Step Four: Allocation of U.S. source
+carryovers determined under para-               losses. The taxpayer shall allocate U.S.
+graphs (b)(3)(i), (ii), and (iii) of this sec-  source losses sustained during the tax-
+tion, then any U.S. source loss not car-        able year (increased, if appropriate, by
+ried over under paragraph (b)(3)(i) of          any losses carried over under para-
+this section shall be carried over to the       graph (b) of this section) to separate
+                                                limitation income on a proportionate
+
+                                    989
+§ 1.904(g)–3                                  26 CFR Ch. I (4–1–24 Edition)
+
+basis, and shall increase its overall do-     with § 1.904(f)–2(d)(4) (not exceeding the
+mestic loss accounts to the extent of         taxpayer’s applicable overall foreign
+such allocation in accordance with            loss account) and then applies § 1.904(f)–
+§ 1.904(g)–1.                                 2(a) and (b) to recapture and reduce its
+                                              overall foreign loss accounts in an
+   (f) Step Five: Recapture of overall for-   amount equal to the gain recognized.
+eign loss accounts. If the taxpayer’s sep-    To the extent this recognition of gain
+arate limitation income for the taxable       in a taxable year reduces the amount
+year (reduced by any losses carried           of a current year net operating loss or
+over under paragraph (b) of this sec-         increases the amount of a net oper-
+tion) exceeds the sum of the taxpayer’s       ating loss carryover to that taxable
+U.S. source loss and separate limita-         year, paragraphs (b) through (e) of this
+tion losses for the year, so that the         section are applied to determine the al-
+taxpayer has separate limitation in-          location of any additional net oper-
+come remaining after the application          ating loss deduction and other deduc-
+of paragraphs (d)(1) and (e) of this sec-     tions or losses and the applicable in-
+tion, then the taxpayer recaptures            creases in the taxpayer’s overall for-
+prior year overall foreign losses, if any,    eign loss, separate limitation loss, and
+in accordance with § 1.904(f)–2, and re-      overall domestic loss accounts, but
+duces overall foreign loss accounts in        only after the applicable overall for-
+accordance with § 1.904(f)–2. The recap-      eign loss account has been recaptured
+ture in this paragraph (f) includes           as provided in this paragraph (i).
+amounts determined under § 1.904(f)–
+2(c) and (d)(3) but not § 1.904(f)–2(d)(4),      (j) Step Nine: Dispositions that result in
+which is covered in paragraph (i) of          additional income recognition under the
+this section.                                 branch loss recapture and dual consoli-
+                                              dated loss recapture rules—(1) In general.
+   (g) Step Six: Recapture of separate limi-  If, after any gain is required to be rec-
+tation loss accounts. To the extent the       ognized under section 904(f)(3) on a
+taxpayer has remaining separate limi-         transaction that is otherwise a non-
+tation income for the year after the ap-      recognition transaction, an additional
+plication of paragraph (f) of this sec-       amount of income is recognized under
+tion, then the taxpayer shall recapture       section 91(d), section 367(a)(3)(C) (as ap-
+prior year separate limitation losses, if     plicable to losses incurred before Janu-
+any, in accordance with § 1.904(f)–8 and      ary 1, 2018), or § 1.1503(d)–6, and that ad-
+reduce separate limitation loss ac-           ditional income amount is determined
+counts in accordance with § 1.904(f)–7.       by taking into account an offset for the
+                                              amount of gain recognized under sec-
+   (h) Step Seven: Recapture of overall do-   tion 904(f)(3) and so is not initially
+mestic loss accounts. If the taxpayer’s       taken into account in applying para-
+U.S. source income for the year (re-          graph (b) of this section, then para-
+duced by any losses carried over under        graphs (b) through (h) of this section
+paragraph (b) of this section or allo-        are applied to determine the allocation
+cated under paragraph (d) of this sec-        of any additional net operating loss de-
+tion, but not increased by any recap-         duction and other deductions or losses
+ture of overall foreign loss accounts         and the applicable increases in the tax-
+under paragraph (f) of this section) ex-      payer’s overall foreign loss, separate
+ceeds the taxpayer’s separate limita-         limitation loss, and overall domestic
+tion losses for the year, so that the         loss accounts, as well as any additional
+taxpayer has U.S. source income re-           recapture and reduction of the tax-
+maining after the application of para-        payer’s separate limitation loss, over-
+graph (d)(2) of this section, then the        all foreign loss, and overall domestic
+taxpayer shall recapture its prior year       loss accounts.
+overall domestic losses, if any, and re-
+duce overall domestic loss accounts in           (2) Rules for additional recapture of loss
+accordance with § 1.904(g)–2.                 accounts. For the purpose of recap-
+                                              turing and reducing loss accounts
+   (i) Step Eight: Dispositions under sec-    under paragraph (j)(1) of this section,
+tion 904(f)(3) in which gain would not        the taxpayer also takes into account
+otherwise be recognized. The taxpayer         any creation of or addition to loss ac-
+determines the amount of gain that            counts that result from the application
+would otherwise not be recognized but
+that must be recognized in accordance
+
+              990
+Internal Revenue Service, Treasury                                                             § 1.904(g)–3
+
+of paragraphs (b) through (i) of this                                     component of the net operating loss is
+section in the current tax year. If any                                   carried back and combined with its
+of the additional income described in                                     same category in Year 1. See paragraph
+paragraph (j)(1) of this section is for-                                  (b)(2) of this section. After allocation
+eign source income in a separate cat-                                     of the net operating loss, USC has the
+egory for which there is a remaining                                      following taxable income and losses for
+balance in an overall foreign loss ac-                                    Year 1:
+count after applying paragraph (i) of
+this section, the section 904(f)(1) recap-                                     TABLE 3 TO PARAGRAPH (k)(1)(ii)(A)
+ture amount under § 1.904(f)–2(c) for
+that additional income is determined                                           Foreign branch  Passive                                   US
+by first computing a hypothetical re-
+capture amount as it would have been                                      $100x ................................................. $200x  ($90x)
+determined prior to the application of
+paragraph (i) of this section but taking                                     (B) Loss allocation. Under paragraph
+into account the additional foreign                                       (e) of this section (Step 4), the ($90x) of
+source income described in this para-                                     U.S. loss is allocated proportionately
+graph (j)(2) and then subtracting the                                     to reduce the foreign branch category
+actual overall foreign loss recapture                                     and passive category income. Accord-
+determined prior to the application of                                    ingly, $30x ($90x × $100x/$300x) of the
+paragraph (i) of this section (that did                                   U.S. loss is allocated to foreign branch
+not take into account the additional                                      category income and $60x ($90x × $200x/
+foreign source income). The remainder                                     $300x) of the U.S. loss is allocated to
+is the overall foreign loss recapture                                     passive category income, with a cor-
+amount with respect to the additional                                     responding creation or increase to
+foreign source income described in this                                   USC’s overall domestic loss accounts.
+paragraph (j)(2).
+                                                                             (2) Example 2—(i) Facts—(A) USC is a
+   (k) Examples. The following examples                                   domestic corporation with foreign
+illustrate the rules of this section. Un-                                 branch operations in Country X. As of
+less otherwise noted, all corporations                                    January 1, Year 1, USC has no loss ac-
+use the calendar year as the U.S. tax-                                    counts subject to recapture. For Year
+able year.                                                                1, USC has a net operating loss of
+                                                                          ($1,400x), determined as follows:
+   (1) Example 1—(i) Facts—(A) USC is a
+domestic corporation with foreign                                              TABLE 4 TO PARAGRAPH (k)(2)(i)(A)
+branch operations in Country X. For
+Year 1, USC had the following taxable                                          Foreign branch  Passive                                   US
+income and losses after application of
+section 904(f) and (g) to income and loss                                 ($400x) .............................................. ($200x) ($800x)
+in Year 1:
+                                                                             (B) For Year 2, USC has the following
+                                                                          taxable income and losses:
+
+TABLE 1 TO PARAGRAPH (k)(1)(i)(A)                                              TABLE 5 TO PARAGRAPH (k)(2)(i)(B)
+
+Foreign branch                                          Passive  US
+
+                                                                               Foreign branch  Passive                                   US
+
+$400x ................................................. $200x    $110x
+
+                                                                          $500x ................................................. ($100x) $1200x
+
+   (B) For Year 2, USC has a net oper-                                       (ii) Analysis—(A) Net operating loss al-
+ating loss of ($500x), determined as fol-                                 location. Under paragraph (b) of this
+lows:                                                                     section (Step 1), because USC’s total
+                                                                          taxable income for Year 2 of $1600x
+TABLE 2 TO PARAGRAPH (k)(1)(i)(B)                                         ($1,200x + $500x ¥ $100x) exceeds the
+                                                                          total Year 1 net operating loss, the full
+Foreign branch                                          Passive  US       $1,400x net operating loss is carried for-
+                                                                          ward. Under paragraph (b)(2) of this
+($300x) ..............................................  $0       ($200x)  section, each component of the net op-
+                                                                          erating loss is carried forward and
+   (ii) Analysis—(A) Net operating loss al-                               combined with its same category in
+location. Because USC’s taxable income                                    Year 2. After allocation of the net oper-
+for Year 1 exceeds its total net oper-                                    ating loss, USC has the following tax-
+ating loss for Year 2, the full net oper-                                 able income and losses:
+ating loss is carried back. Under para-
+graph (b) of this section (Step 1), each
+
+                                                                          991
+§ 1.904(g)–3                                                                 26 CFR Ch. I (4–1–24 Edition)
+
+TABLE 6 TO PARAGRAPH (k)(2)(ii)(A)                                      ing net operating loss carryover is car-
+                                                                        ried over from the foreign branch cat-
+Foreign branch  Passive             US                                  egory for Year 1 and combined with the
+                                                                        foreign branch category income for
+$100x ................................................. ($300x) $400x   Year 2, and $150x ($300x × $200x/$400x) of
+                                                                        the remaining net operating loss carry-
+   (B) Loss allocation. Under paragraph                                 over is carried over from the passive
+(d) of this section (Step 3), $100x of the                              category for Year 1 and combined with
+passive category loss offsets the $100x                                 the passive category loss for Year 2.
+of foreign branch category income, re-                                  After allocation of the net operating
+sulting in a passive category separate                                  loss carryover from Year 1 to the ap-
+limitation loss account with respect to                                 propriate categories for Year 2, USC
+foreign branch category income, and                                     has the following taxable income and
+the other $200x of passive category loss                                losses:
+offsets $200x of the U.S. source taxable
+income, resulting in the creation of an                                      TABLE 8 TO PARAGRAPH (k)(3)(ii)(A)
+overall foreign loss account in the pas-
+sive category.                                                               Foreign branch  Passive             US
+
+   (3) Example 3—(i) Facts. Assume the                                  ($150x) .............................................. ($250x) $400x
+same facts as in paragraph (k)(2)(i) of
+this section (the facts in Example 2), ex-                                 (B) Loss allocation. Under paragraph
+cept that in Year 2, USC had the fol-                                   (d) of this section (Step 3), the losses in
+lowing taxable income and losses:                                       the foreign branch and passive cat-
+                                                                        egories fully offset the U.S. source in-
+TABLE 7 TO PARAGRAPH (k)(3)(i)                                          come, resulting in the creation of for-
+                                                                        eign branch category and passive cat-
+Foreign branch  Passive             US                                  egory overall foreign loss accounts.
+
+$200x ................................................. ($100x) $1200x     (4) Example 4—(i) Facts. Assume the
+                                                                        same facts as in paragraph (k)(2)(i) of
+   (ii) Analysis—(A) Net operating loss al-                             this section (the facts in Example 2), ex-
+location. Under paragraph (b) of this                                   cept that in Year 2, USC has the fol-
+section (Step 1), because the total net                                 lowing taxable income and losses:
+operating loss for Year 1 of ($1,400x) ex-
+ceeds total taxable income for Year 2 of                                     TABLE 9 TO PARAGRAPH (k)(4)(i)
+$1,300x ($1,200x + $200x ¥ $100x), USC
+has a partial net operating loss carry-                                      Foreign branch  Passive             US
+over to Year 2 of $1,300x. Under para-
+graph (b)(3)(i) of this section, first, the                             $200x ................................................. $200x ($200x)
+$800x U.S. source component of the net
+operating loss is allocated to U.S. in-                                    (ii) Analysis—(A) Net operating loss al-
+come for Year 2. The tentative foreign                                  location. Under paragraph (b) of this
+branch category carryover under para-                                   section (Step 1), because the total net
+graph (b)(3)(ii) of this section ($200x)                                operating loss of ($1400x) exceeds total
+does not exceed the remaining net op-                                   taxable income for Year 2 of $200x
+erating loss carryover amount ($500x).                                  ($200x + $200x ¥ $200x), USC has a par-
+Therefore, $200x of the foreign branch                                  tial net operating loss carryover to
+category component of the net oper-                                     Year 2 of $200x. Because USC has no
+ating loss is next allocated to the for-                                U.S. source income in Year 2, under
+eign branch category income for Year                                    paragraph (b)(3)(i) of this section no
+2. Under paragraph (b)(3)(iii) of this                                  portion of the U.S. source component
+section, the remaining $300x of net op-                                 of the net operating loss is initially
+erating loss carryover ($1300x ¥ $800x                                  carried into Year 2. Because the total
+¥ $200x) is carried over proportionally                                 tentative carryover under paragraph
+from the remaining net operating loss                                   (b)(3)(ii) of this section of $400x ($200x
+components in the foreign branch cat-                                   in each of the foreign branch and pas-
+egory ($200x, or $400x total foreign                                    sive categories) exceeds the net oper-
+branch category loss ¥ $200x foreign                                    ating loss carryover amount, the ten-
+branch category loss already allocated)                                 tative carryover from each separate
+and passive category ($200x). Therefore,                                category is reduced proportionately by
+$150x ($300x × $200x/$400x) of the remain-                              $100x ($200x × $200x/$400x). Accordingly,
+                                                                        $100x ($200x ¥ $100x) of the foreign
+
+                                                                        992
+Internal Revenue Service, Treasury                                                          § 1.904(g)–3
+
+branch category component of the net                                   egory component of the net operating
+operating loss is carried forward and                                  loss and combined with the passive cat-
+$100x ($200x ¥ $100x) of the passive cat-                              egory loss for Year 2. Under paragraph
+egory component of the net operating                                   (b)(3)(iv) of this section, the remaining
+loss is carried forward and combined                                   $100x ($300x ¥ $200x) of net operating
+with income in the same respective                                     loss carryover is carried forward from
+categories for Year 2. After allocation                                the U.S. source component of the net
+of the net operating loss carryover                                    operating loss and combined with the
+from Year 1, USC has the following                                     U.S. source income (and the previously
+taxable income and losses:                                             allocated U.S. source component of the
+                                                                       net operating loss) for Year 2. After al-
+TABLE 10 TO PARAGRAPH (k)(4)(ii)(A)                                    location of the net operating loss car-
+                                                                       ryover from Year 1, USC has the fol-
+Foreign branch  Passive              US                                lowing taxable income and losses:
+
+$100x ................................................. $100x ($200x)
+
+   (B) Loss allocation. Under paragraph                                     TABLE 12 TO PARAGRAPH (k)(5)(ii)(A)
+(e) of this section (Step 4), the $200x
+U.S. source loss offsets the remaining                                      Foreign branch  Passive              US
+$100x of foreign branch category in-
+come and $100x of passive category in-                                 $400x ................................................. ($300x) ($100x)
+come, resulting in the creation of over-
+all domestic loss accounts with respect                                   (B) Loss allocation. (1) Under para-
+to the foreign branch and passive cat-                                 graph (d) of this section (Step 3), the
+egories.                                                               $300x passive category loss offsets the
+                                                                       $300x of income in the foreign branch
+   (5) Example 5—(i) Facts. Assume the                                 category, resulting in the creation of a
+same facts as in paragraph (k)(2)(i) of                                passive category separate limitation
+this section (the facts in Example 2), ex-                             loss account with respect to the foreign
+cept that in Year 2, USC has the fol-                                  branch category.
+lowing taxable income and losses:
+                                                                          (2) Under paragraph (e) of this sec-
+TABLE 11 TO PARAGRAPH (k)(5)(i)                                        tion (Step 4), the $100x U.S. source loss
+                                                                       offsets the remaining $100x of the for-
+Foreign branch  Passive              US                                eign branch category income, resulting
+                                                                       in the creation of an overall domestic
+$800x ................................................. ($100x) $100x  loss account with respect to the foreign
+                                                                       branch category.
+   (ii) Analysis—(A) Net operating loss al-
+location. Under paragraph (b) of this                                     (6) Example 6—(i) Facts—(A) USC is a
+section (Step 1), because USC’s total                                  domestic corporation with foreign
+net operating loss in Year 1 of ($1,400x)                              branch operations in Country X. USC
+exceeds its total taxable income for                                   has no net operating losses and does
+Year 2 of $800x ($100x + $800x ¥ $100x),                               not make an election to recapture
+USC has a partial net operating loss                                   more than the required amount of
+carryover to Year 2 of $800x. Under                                    overall foreign losses. As of January 1,
+paragraph (b)(3)(i) of this section, $100x                             Year 1, USC has a ($200x) foreign
+of the U.S. source component of the net                                branch category overall foreign loss
+operating loss is allocated to U.S. in-                                (OFL) account and a ($200x) foreign
+come for Year 2. The tentative foreign                                 branch category separate limitation
+branch category carryover under para-                                  loss (SLL) account with respect to the
+graph (b)(3)(ii) of this section does not                              passive category. For Year 1, USC has
+exceed the remaining net operating                                     $400x of passive category income that
+loss carryover amount. Therefore, $400x                                is fully offset by a ($400x) domestic loss
+of the foreign branch category compo-                                  in that taxable year, giving rise to the
+nent of the net operating loss is allo-                                creation of an overall domestic loss
+cated to reduce foreign branch cat-                                    (ODL) account with respect to the pas-
+egory income in Year 2. Under para-                                    sive category. As of January 1, Year 2,
+graph (b)(3)(iii) of this section, of the                              USC has the following balances in its
+remaining $300x of net operating loss                                  OFL, SLL, and ODL accounts:
+carryover ($800x ¥ $100x ¥ $400x), $200x
+is carried forward from the passive cat-
+
+                                                                       993
+§ 1.904(i)–0                                                                     26 CFR Ch. I (4–1–24 Edition)
+
+TABLE 13 TO PARAGRAPH (k)(6)(i)(A)                                        tion with recapture of the ODL ac-
+                                                                          count.
+ Foreign branch     SLL                                            US
+OFL              (passive)                                                   (E) Results. (1) After the allocation of
+                                                                  ODL     loss and recapture of loss accounts,
+                                                               (passive)  USC has the following taxable income
+                                                                          and losses for Year 2:
+$200x ................................................. $200x  $400x
+
+   (B) In Year 2, USC has the following                                     TABLE 15 TO PARAGRAPH (k)(6)(ii)(E)(1)
+taxable income and losses:
+                                                                            Foreign branch                                     Passive         US
+
+TABLE 14 TO PARAGRAPH (k)(6)(i)(B)                                        $50x ................................................... $400x       $450x
+
+Foreign branch   Passive                                       US            (2) As of January 1, Year 3, USC has
+                                                                          the following balances in its OFL, SLL
+$400x ................................................. ($100x) $600x     and ODL accounts:
+
+   (ii) Analysis—(A) Loss allocation.                                       TABLE 16 TO PARAGRAPH (k)(6)(ii)(E)(2)
+Under paragraph (d) of this section
+(Step 3), the $100x of passive category                                     Foreign branch                                     Passive             US
+loss offsets $100x of the foreign branch
+category income, creating a passive                                         OFL                                    SLL           SLL              ODL
+category SLL account of $100x with re-                                                                          (passive)      (foreign        (passive)
+spect to the foreign branch category.                                                                                          branch)
+Because there is an offsetting foreign
+branch category SLL account of $200x                                      $50x ...............................  $0             $0              $100x
+with respect to the passive category
+from a prior taxable year, the two ac-                                       (l) Applicability date. This section ap-
+counts are netted against each other so                                   plies to taxable years ending on or
+that all that remains is a $100x foreign                                  after November 2, 2020.
+branch category SLL account with re-
+spect to the passive category.                                            [T.D. 9595, 77 FR 37582, June 22, 2012, as
+                                                                          amended by T.D. 9882, 84 FR 69102, Dec. 17,
+   (B) OFL account recapture. Under                                       2019; T.D. 9922, 85 FR 72060, Nov. 12, 2020; 86
+paragraph (f) of this section (Step 5),                                   FR 54368, Oct. 1, 2021]
+50% of the remaining $300x, or $150x, of
+income in the foreign branch category                                     § 1.904(i)–0 Outline of regulation provi-
+is subject to recharacterization as U.S.                                        sions.
+source income as a recapture of part of
+the OFL account in the foreign branch                                        This section lists the headings for
+category.                                                                 § 1.904(i)–1.
+
+   (C) SLL account recapture. Under                                       § 1.904(i)–1 Limitation                          on             use      of
+paragraph (g) of this section (Step 6),
+$100x of the remaining $150x of income                                      deconsolidation to avoid foreign tax credit
+in the foreign branch category is re-
+characterized as passive category in-                                       limitations.
+come as a recapture of the foreign
+branch category SLL account with re-                                         (a) General rule.
+spect to the passive category.                                               (1) Determination of taxable income.
+                                                                             (2) Allocation.
+   (D) ODL account recapture. Under                                          (b) Definitions and special rules.
+paragraph (h) of this section (Step 7),                                      (1) Affiliate.
+50% of the $600, or $300, of U.S. source                                     (i) Generally.
+income is subject to recharacterization                                      (ii) Rules for consolidated groups.
+as foreign source passive category in-                                       (iii) Exception for newly acquired affili-
+come as a recapture of a part of the                                      ates.
+ODL account with respect to the pas-                                         (2) Includible corporation.
+sive category. None of the $150x of for-                                     (c) Taxable years.
+eign branch category income that was                                         (d) Consistent treatment of foreign taxes
+recharacterized as U.S. source income                                     paid.
+under paragraph (f) of this section                                          (e) Effective date.
+(Step 5) is included here as income sub-
+ject to recharacterization in connec-                                     [T.D. 9371, 72 FR 72603, Dec. 21, 2007]
+
+                                                                          § 1.904(i)–1 Limitation on use of
+                                                                                deconsolidation to avoid foreign tax
+                                                                                credit limitations.
+
+                                                                             (a) General rule. If two or more in-
+                                                                          cludible corporations are affiliates,
+                                                                          within the meaning of paragraph (b)(1)
+
+                                                                       994
+

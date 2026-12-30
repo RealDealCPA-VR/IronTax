@@ -8068,5 +8068,17 @@
   "text_sha256": "28067a08b59867ac672c32dc248a125ffce48cc62fbaba6c9ac36d87251bb5c4",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "cfr-26-1.904g-3-2024",
+  "title": "26 CFR 1.904(g)-3, Ordering rules for the allocation of net operating losses, net capital losses, U.S. source losses, and separate limitation losses, and for the recapture of separate limitation losses, overall foreign losses, and overall domestic losses (April 1, 2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol11/pdf/CFR-2024-title26-vol11-sec1-904g-3.pdf",
+  "retrieved": "2026-12-30",
+  "original_sha256": "7e2be85bfbe17baa8945289ed5be6ae59752711956583b6848a48177c0c8eea1",
+  "original_bytes": 182260,
+  "file": "cfr-26-1.904g-3-2024.txt",
+  "text_sha256": "e0dc562d126e32dba97ea609d3d381d93924055d116dfe5dae0906d0c8d2fc06",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]
