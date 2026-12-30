@@ -67,7 +67,7 @@ the Instructions for Schedule K-1 (Form 1041) (2024-2026), the amounts are added
              III, line ..."): codes C (line 4d) and H (4c; 2026: 4z) are specified credits (gbc_specified_current);
              D (1b), E (1gg), L (1q), S (1cc) and T (1u) are not (gbc_current_nonpassive). Asked:
              credits_from_passive_activity; true sends them to Form 8582-CR (rule fed.ind.form_8582cr): code C to
-             line 3a (Part IV; asked: low_income_housing_before_1990, true refused by name as Part III), the others
+             line 3a (Part IV), or line 2a (Part III) when low_income_housing_before_1990, the others
              to line 1a when active_participation is true and passive_credits_from_rental_real_estate (Part II),
              else line 4a. Codes F, G, I-K, M-R and ZZ, whose line
              depends on their source form or the trust's statement, are refused by name
@@ -139,6 +139,7 @@ FACTS = tuple(dict.fromkeys(BOXES.values())) + ("beneficiary_lt_loss_carryover",
                                                 "qualified_reit_ptp_income", "gbc_specified_current",
                                                 "gbc_current_nonpassive", "f8582cr_line1a_other",
                                                 "f8582cr_line1a_specified", "f8582cr_line3a_other",
+                                                "f8582cr_line2a_other", "f8582cr_line2a_specified",
                                                 "f8582cr_line3a_specified", "f8582cr_line4a_other",
                                                 "f8582cr_line4a_specified") + SCHEDULE_A[:4]
 QBI_KEYS = ("amount", "w2_wages", "ubia", "sstb", "section_199a_dividends")
@@ -257,15 +258,12 @@ def prepare(k1s: list, year: int) -> dict:
             if _flag(k1, "credits_from_passive_activity", what):
                 # Form 8582-CR: line 3a (Part IV) for the low-income housing credit, line 1a (Part II) for rental real
                 # estate with active participation, line 4a for all other passive activity credits.
-                if credits["box13c"] and _flag(k1, "low_income_housing_before_1990", what):
-                    raise ValueError(f"{what}: low-income housing credits for property placed in service, or an "
-                                     f"interest acquired, before 1990 go on Form 8582-CR line 2, whose special "
-                                     f"allowance (Part III) is not figured ({TODO})")
+                hl = "2a" if credits["box13c"] and _flag(k1, "low_income_housing_before_1990", what) else "3a"
                 line = "1a" if k1.get("active_participation") is True and any(
                     v for b, v in credits.items() if b != "box13c") and _flag(
                     k1, "passive_credits_from_rental_real_estate", what) else "4a"
-                to = {b: {"gbc_current_nonpassive": f"f8582cr_line{'3a' if b == 'box13c' else line}_other",
-                          "gbc_specified_current": f"f8582cr_line{'3a' if b == 'box13c' else line}_specified"}[fact]
+                to = {b: {"gbc_current_nonpassive": f"f8582cr_line{hl if b == 'box13c' else line}_other",
+                          "gbc_specified_current": f"f8582cr_line{hl if b == 'box13c' else line}_specified"}[fact]
                       for b, fact in CREDITS.items()}
             for box, value in credits.items():
                 facts[to.get(box, CREDITS[box])] += value

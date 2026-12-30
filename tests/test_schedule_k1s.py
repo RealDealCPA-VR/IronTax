@@ -437,9 +437,9 @@ def test_box_13_credits_go_to_form_3800_part_iii():
     f = schedule_k1s.prepare([k1(box1=20000, box13c=1, credits_from_passive_activity=True,
                                  low_income_housing_before_1990=False)], 2025)["totals"]["facts"]
     assert f["f8582cr_line3a_specified"] == 1   # Form 8582-CR line 3a (Part IV)
-    with pytest.raises(ValueError, match="Part III"):
-        schedule_k1s.prepare([k1(box1=20000, box13c=1, credits_from_passive_activity=True,
-                                 low_income_housing_before_1990=True)], 2025)
+    f = schedule_k1s.prepare([k1(box1=20000, box13c=1, credits_from_passive_activity=True,
+                                 low_income_housing_before_1990=True)], 2025)["totals"]["facts"]
+    assert f["f8582cr_line2a_specified"] == 1   # Form 8582-CR line 2a (Part III)
     # Code H: taxes paid on undistributed capital gains by a RIC or REIT, Schedule 3 line 13a.
     f = schedule_k1s.prepare([k1(box1=20000, box13h=75)], 2025)["totals"]["facts"]
     assert f["other_refundable_credits"] == 75

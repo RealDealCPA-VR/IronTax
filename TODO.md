@@ -1020,6 +1020,16 @@ Global acceptance rules (apply to every task):
   (transferred_credit_bc_passive); a passive one goes to Form 8582-CR line 4a. Tests in tests/test_k1_code_bc.py.
   Still refused by name: codes E (qualified rehabilitation expenditures, Form 3468), AN (reserved), AX (carbon oxide
   sequestration credit recapture, Form 8933 Part III) and ZZ (other information).
+  Part 79 done 2026-12-30: Form 8582-CR line 2 and Part III (2024-2026): rehabilitation credits from rental real
+  estate and low-income housing credits for property placed in service (or an interest acquired) before 1990, other
+  and specified (f8582cr_line2a_*, 2b_* carried from f8582cr_unallowed_*_line2). Line 19 (line 7 less 16), line 20,
+  lines 21-26 ($250,000, $125,000 married filing separately living apart; 50%, no more than $25,000 or $12,500; less
+  Form 8582 line 9), line 27 by the instructions' worksheet with the method used for the return (Tax Table, Tax
+  Computation Worksheet, Qualified Dividends and Capital Gain Tax Worksheet or Schedule D Tax Worksheet, as line 15),
+  line 30; Part IV now starts from line 19 less line 30, and line 35 subtracts lines 16 and 30. No Part III for married
+  filing separately living together. Pre-1990 low-income housing credits from partnership, S corporation and
+  estate or trust K-1s go to line 2a instead of being refused. Tests in tests/test_form_8582cr_part3.py (hand-worked:
+  4,000 credit, taxable income 44,250 -> 3,000 allowed; modified AGI 210,000 -> 4,800 of 6,000; 260,000 -> none).
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2570,6 +2580,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Form 8582-CR Part III, 13.16 part 79):** rehabilitation and pre-1990 housing credits allowed.
+  Gate: 2,246 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,147 authorities, 660 snapshots.
 - **2026-12-30 (section 384, 13.17 part 9):** preacquisition losses kept off recognized built-in gains.
   Gate: 2,243 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,147 authorities, 660 snapshots.
 - **2026-12-30 (Form 1099-B sales, 7.6 part 5):** the sale on a 1099-B becomes a Form 8949 transaction.

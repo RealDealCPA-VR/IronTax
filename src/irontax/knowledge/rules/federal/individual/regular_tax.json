@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.regular_tax",
-    "version": "1.19.0",
+    "version": "1.20.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Regular income tax on taxable income (Form 1040 line 16)",
@@ -720,6 +720,30 @@
           "2026": {
             "mfs": 12500,
             "other": 25000
+          }
+        }
+      },
+      "f8582cr_line21_amount": {
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "mfs": 125000,
+            "other": 250000
+          },
+          "2025": {
+            "mfs": 125000,
+            "other": 250000
+          },
+          "2026": {
+            "mfs": 125000,
+            "other": 250000
           }
         }
       }
@@ -3385,6 +3409,420 @@
         ]
       },
       {
+        "name": "f8582cr_line24",
+        "expr": "min(max(0, f8582cr_line21_amount['mfs' if filing_status == 'mfs' else 'other'] - max(0, f8582_magi)) * 0.50, f8582cr_line12_limit['mfs' if filing_status == 'mfs' else 'other'])",
+        "line": "Form 8582-CR lines 21-24: $250,000 ($125,000 married filing separately, living apart) less modified adjusted gross income, times 50%, no more than $25,000 ($12,500)",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_line26",
+        "expr": "max(0, f8582cr_line24 - f8582_line9)",
+        "line": "Form 8582-CR lines 25-26: line 24 less Form 8582 line 9",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_ti_less_line26",
+        "expr": "max(0, taxable_income - f8582cr_line26)",
+        "line": "Form 8582-CR line 27, line D: taxable income less line 26",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_tax_table27",
+        "expr": "0 if f8582cr_ti_less_line26 <= 0 else (tax_table(f8582cr_ti_less_line26, rate_schedule[table_status]) if f8582cr_ti_less_line26 < 100000 else round_cents(bracket_tax(f8582cr_ti_less_line26, rate_schedule[table_status])))",
+        "line": "Form 8582-CR line 27, line E by the Tax Table or Tax Computation Worksheet",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "cr27qd_line5",
+        "expr": "max(0, f8582cr_ti_less_line26 - qd_line4)",
+        "line": "Form 8582-CR line 27, line E: Qualified Dividends and Capital Gain Tax Worksheet QD/CG worksheet, line 5 on line D",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "cr27qd_line7",
+        "expr": "min(f8582cr_ti_less_line26, qd_zero_rate_max[table_status])",
+        "line": "Form 8582-CR line 27, line E: Qualified Dividends and Capital Gain Tax Worksheet QD/CG worksheet, lines 6-7 on line D",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "rp-2023-34-3.03",
+          "rp-2024-40-3.03",
+          "rp-2025-32-4.03"
+        ]
+      },
+      {
+        "name": "cr27qd_line9",
+        "expr": "cr27qd_line7 - min(cr27qd_line5, cr27qd_line7)",
+        "line": "Form 8582-CR line 27, line E: Qualified Dividends and Capital Gain Tax Worksheet QD/CG worksheet, lines 8-9 on line D",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "cr27qd_line10",
+        "expr": "min(f8582cr_ti_less_line26, qd_line4)",
+        "line": "Form 8582-CR line 27, line E: Qualified Dividends and Capital Gain Tax Worksheet QD/CG worksheet, line 10 on line D",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "cr27qd_line12",
+        "expr": "cr27qd_line10 - cr27qd_line9",
+        "line": "Form 8582-CR line 27, line E: Qualified Dividends and Capital Gain Tax Worksheet QD/CG worksheet, lines 11-12 on line D",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "cr27qd_line16",
+        "expr": "max(0, min(f8582cr_ti_less_line26, qd_fifteen_rate_max[table_status]) - (cr27qd_line5 + cr27qd_line9))",
+        "line": "Form 8582-CR line 27, line E: Qualified Dividends and Capital Gain Tax Worksheet QD/CG worksheet, lines 13-16 on line D",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "rp-2023-34-3.03",
+          "rp-2024-40-3.03",
+          "rp-2025-32-4.03"
+        ]
+      },
+      {
+        "name": "cr27qd_line17",
+        "expr": "min(cr27qd_line12, cr27qd_line16)",
+        "line": "Form 8582-CR line 27, line E: Qualified Dividends and Capital Gain Tax Worksheet QD/CG worksheet, line 17 on line D",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "cr27qd_line18",
+        "expr": "round_cents(cr27qd_line17 * 0.15)",
+        "line": "Form 8582-CR line 27, line E: Qualified Dividends and Capital Gain Tax Worksheet QD/CG worksheet, line 18 on line D",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "cr27qd_line21",
+        "expr": "round_cents((cr27qd_line10 - (cr27qd_line9 + cr27qd_line17)) * 0.20)",
+        "line": "Form 8582-CR line 27, line E: Qualified Dividends and Capital Gain Tax Worksheet QD/CG worksheet, lines 19-21 on line D",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "cr27qd_line22",
+        "expr": "(tax_table(cr27qd_line5, rate_schedule[table_status]) if cr27qd_line5 < 100000 else round_cents(bracket_tax(cr27qd_line5, rate_schedule[table_status])))",
+        "line": "Form 8582-CR line 27, line E: Qualified Dividends and Capital Gain Tax Worksheet QD/CG worksheet, line 22 on line D",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i1040tt-2024-table",
+          "i1040gi-2025-table",
+          "i1040gi-2026-table",
+          "i1040tt-2024-tcw",
+          "i1040gi-2025-tcw",
+          "i1040gi-2026-tcw"
+        ]
+      },
+      {
+        "name": "cr27qd_line25",
+        "expr": "min(cr27qd_line18 + cr27qd_line21 + cr27qd_line22, f8582cr_tax_table27)",
+        "line": "Form 8582-CR line 27, line E: Qualified Dividends and Capital Gain Tax Worksheet QD/CG worksheet, lines 23-25 on line D",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "cr27sd_l14",
+        "expr": "max(0, f8582cr_ti_less_line26 - sd_l13)",
+        "line": "Form 8582-CR line 27, line E: Schedule D Tax Worksheet line 26 on f8582cr_ti_less_line26",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "cr27sd_l16",
+        "expr": "min(f8582cr_ti_less_line26, qd_zero_rate_max[table_status])",
+        "line": "Form 8582-CR line 27, line E: Schedule D Tax Worksheet line 16 on f8582cr_ti_less_line26",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "cr27sd_l17",
+        "expr": "min(cr27sd_l14, cr27sd_l16)",
+        "line": "Form 8582-CR line 27, line E: Schedule D Tax Worksheet line 17 on f8582cr_ti_less_line26",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "cr27sd_l21",
+        "expr": "max(max(0, f8582cr_ti_less_line26 - sd_l10), min(cr27sd_l14, min(f8582cr_ti_less_line26, sdtw_below_25_rate_max[table_status])))",
+        "line": "Form 8582-CR line 27, line E: Schedule D Tax Worksheet line 21 on f8582cr_ti_less_line26",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "cr27sd_l22",
+        "expr": "cr27sd_l16 - cr27sd_l17",
+        "line": "Form 8582-CR line 27, line E: Schedule D Tax Worksheet line 22 on f8582cr_ti_less_line26",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "cr27sd_l23",
+        "expr": "min(f8582cr_ti_less_line26, sd_l13)",
+        "line": "Form 8582-CR line 27, line E: Schedule D Tax Worksheet line 23 on f8582cr_ti_less_line26",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "cr27sd_l30",
+        "expr": "0 if f8582cr_ti_less_line26 == cr27sd_l16 else min(max(0, cr27sd_l23 - cr27sd_l22), max(0, min(f8582cr_ti_less_line26, qd_fifteen_rate_max[table_status]) - (cr27sd_l21 + cr27sd_l22)))",
+        "line": "Form 8582-CR line 27, line E: Schedule D Tax Worksheet line 30 on f8582cr_ti_less_line26",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "cr27sd_l32",
+        "expr": "cr27sd_l22 + cr27sd_l30",
+        "line": "Schedule D Tax Worksheet, line 32"
+      },
+      {
+        "name": "cr27sd_l33",
+        "expr": "0 if f8582cr_ti_less_line26 == cr27sd_l16 or f8582cr_ti_less_line26 == cr27sd_l32 else cr27sd_l23 - cr27sd_l32",
+        "line": "Form 8582-CR line 27, line E: Schedule D Tax Worksheet line 33 on f8582cr_ti_less_line26",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "cr27sd_l39",
+        "expr": "0 if f8582cr_ti_less_line26 == cr27sd_l16 or f8582cr_ti_less_line26 == cr27sd_l32 or schedule_d_line19 <= 0 else max(0, min(sd_l9, schedule_d_line19) - max(0, sd_l10 + cr27sd_l21 - f8582cr_ti_less_line26))",
+        "line": "Form 8582-CR line 27, line E: Schedule D Tax Worksheet line 39 on f8582cr_ti_less_line26",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "cr27sd_l42",
+        "expr": "0 if f8582cr_ti_less_line26 == cr27sd_l16 or f8582cr_ti_less_line26 == cr27sd_l32 or schedule_d_line18 <= 0 else f8582cr_ti_less_line26 - (cr27sd_l21 + cr27sd_l22 + cr27sd_l30 + cr27sd_l33 + cr27sd_l39)",
+        "line": "Form 8582-CR line 27, line E: Schedule D Tax Worksheet line 42 on f8582cr_ti_less_line26",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "cr27sd_l44",
+        "expr": "(tax_table(cr27sd_l21, rate_schedule[table_status]) if cr27sd_l21 < 100000 else round_cents(bracket_tax(cr27sd_l21, rate_schedule[table_status])))",
+        "line": "Form 8582-CR line 27, line E: Schedule D Tax Worksheet line 44 on f8582cr_ti_less_line26",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "cr27sd_l47",
+        "expr": "min(round_cents(cr27sd_l30 * 0.15) + round_cents(cr27sd_l33 * 0.20) + round_cents(cr27sd_l39 * 0.25) + round_cents(cr27sd_l42 * 0.28) + cr27sd_l44, f8582cr_tax_table27)",
+        "line": "Form 8582-CR line 27, line E: Schedule D Tax Worksheet line 47 on f8582cr_ti_less_line26",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_line27",
+        "expr": "0 if f8582cr_line26 <= 0 else (tax_on_taxable_income - f8582cr_tax_table27 if tax_method == 'Tax Table' or tax_method == 'Tax Computation Worksheet' else (qd_line25 - (cr27qd_line25 if f8582cr_ti_less_line26 > 0 else 0) if tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else (sd_l47 - (cr27sd_l47 if f8582cr_ti_less_line26 > 0 else 0) if tax_method == 'Schedule D Tax Worksheet' else unsupported('Form 8582-CR line 27 with Form 8615 or the Foreign Earned Income Tax Worksheet: the tax attributable to line 26 is figured only with the Tax Table, the Tax Computation Worksheet, the Qualified Dividends and Capital Gain Tax Worksheet or the Schedule D Tax Worksheet'))))",
+        "line": "Form 8582-CR line 27: the tax on taxable income (line B) less the tax on taxable income less line 26 (line E), by the method used for the return",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
         "name": "f8582cr_line35_e",
         "expr": "max(0, f8582cr_line12_limit['mfs' if filing_status == 'mfs' else 'other'] - f8582_line9)",
         "line": "Form 8582-CR line 35, lines C-E: $25,000 ($12,500 married filing separately) less Form 8582 line 9",
@@ -3812,7 +4250,8 @@
       "uses_preferential_rates",
       "f8615_line13",
       "f8615_line14",
-      "f8615_sj_line4"
+      "f8615_sj_line4",
+      "f8582cr_line27"
     ],
     "inputs": {
       "schedule_d_line18_or_19": {

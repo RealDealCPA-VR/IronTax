@@ -617,7 +617,6 @@ def test_box_15_code_h_on_schedule_3_line_13a(kb):
 
 @pytest.mark.parametrize("extra, message", [
     ({"box15c": 100, "credits_from_passive_activity": True}, "low_income_housing_before_1990"),
-    ({"box15c": 100, "credits_from_passive_activity": True, "low_income_housing_before_1990": True}, "Part III"),
     ({"box15j": -1, "credits_from_passive_activity": False}, "can't be negative"),
     ({"box15e": 100}, "box15e is not supported"),
 ])

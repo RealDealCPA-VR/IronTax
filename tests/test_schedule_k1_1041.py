@@ -367,9 +367,9 @@ def test_passive_credits_go_to_form_8582_cr():
     f = schedule_k1_1041.prepare([_k1(box13e=10, credits_from_passive_activity=True, active_participation=True,
                                       passive_credits_from_rental_real_estate=True)], 2025)["facts"]
     assert f["f8582cr_line1a_other"] == 10
-    with pytest.raises(ValueError, match="Part III"):
-        schedule_k1_1041.prepare([_k1(box13c=10, credits_from_passive_activity=True,
-                                      low_income_housing_before_1990=True)], 2025)
+    f = schedule_k1_1041.prepare([_k1(box13c=10, credits_from_passive_activity=True,
+                                      low_income_housing_before_1990=True)], 2025)["facts"]
+    assert (f["f8582cr_line2a_specified"], f["f8582cr_line3a_specified"]) == (10, 0)   # line 2a (Part III)
 
 
 def test_a_passive_trust_credit_is_limited_by_form_8582_cr(kb):

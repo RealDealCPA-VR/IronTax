@@ -507,7 +507,8 @@ FACTS = ("k1_nonpassive_income", "k1_educational_assistance", "k1_royalties", "k
          "section_951_inclusion", "gambling_winnings", "gambling_losses", "f4684_k1_business_loss",
          "f4684_k1_income_loss", "f4684_k1_gain", "amt_other_adjustments", "gbc_current_nonpassive",
          "gbc_specified_current", "f8582cr_line4a_other", "f8582cr_line4a_specified", "f8582cr_line1a_other",
-         "f8582cr_line1a_specified", "f8582cr_line3a_other", "f8582cr_line3a_specified", "federal_withholding",
+         "f8582cr_line1a_specified", "f8582cr_line3a_other", "f8582cr_line3a_specified", "f8582cr_line2a_other",
+         "f8582cr_line2a_specified", "federal_withholding",
          "other_refundable_credits", "ez_passthrough", "other_taxes", "other_adjustments", "f8912_k1_credits",
          "f8912_k1_qzab", *(f"f8912_creb{n}_{x}" for n in range(1, CREB_SLOTS + 1) for x in ("credit", "taxable_income")),
          "other_itemized_deductions", "f7206_premiums")
@@ -823,8 +824,8 @@ def credits(f: dict, k1: dict, a: dict, what: str, year: int) -> dict:
     Credits from a passive activity go to Form 8582-CR (rule fed.ind.form_8582cr): line 1a when they come from a
     rental real estate activity with active participation (passive_credits_from_rental_real_estate, asked when
     active_participation is true), otherwise line 4a (all other passive activity credits); low-income housing credits
-    (codes A-D) go to line 3a, for property placed in service and an interest acquired after 1989 (Part IV). Before
-    1990 (line 2, Part III) they are refused by name, as is the empowerment zone credit (code L). Codes AP-AU, bond
+    (codes A-D) go to line 3a, for property placed in service and an interest acquired after 1989 (Part IV), or to
+    line 2a before 1990 (Part III). The empowerment zone credit (code L) is refused by name. Codes AP-AU, bond
     credits, go on Form 8912 (BOND_CREDITS; code AP with its interest's taxable income, creb_taxable_income)."""
     amounts = {b: a[b] for b in (*CREDITS, "box15m", "box15o", "box15h", "box15ac", "box15f", "box15g", "box15ap",
                                  *BOND_CREDITS, "box15bc") if a[b]}
@@ -846,11 +847,10 @@ def credits(f: dict, k1: dict, a: dict, what: str, year: int) -> dict:
         f[f"f8912_creb{free[0]}_taxable_income"] = _d(k1["creb_taxable_income"])
     passive = bool(set(amounts) - {"box15o", "box15h", "box15ap", "box15bc", *BOND_CREDITS}) and _flag(
         k1, "credits_from_passive_activity", what)
+    before_1990 = False
     if passive:
-        if set(amounts) & {"box15a", "box15b", "box15c", "box15d"} and _flag(k1, "low_income_housing_before_1990", what):
-            raise ValueError(f"{what}: low-income housing credits for property placed in service, or an interest "
-                             f"acquired, before 1990 go on Form 8582-CR line 2, whose special allowance (Part III) is "
-                             f"not figured ({TODO})")
+        if set(amounts) & {"box15a", "box15b", "box15c", "box15d"}:
+            before_1990 = _flag(k1, "low_income_housing_before_1990", what)   # line 2a (Part III), else line 3a
         if a["box15l"]:
             raise ValueError(f"{what}: the empowerment zone employment credit from a passive activity (Form 3800 line "
                              f"24) is not figured ({TODO})")
@@ -860,8 +860,9 @@ def credits(f: dict, k1: dict, a: dict, what: str, year: int) -> dict:
         k1, "passive_credits_from_rental_real_estate", what) else "4a"
     to = {"gbc_current_nonpassive": f"f8582cr_line{line}_other",
           "gbc_specified_current": f"f8582cr_line{line}_specified"} if passive else {}
-    housing = {"gbc_current_nonpassive": "f8582cr_line3a_other",
-               "gbc_specified_current": "f8582cr_line3a_specified"} if passive else {}
+    hl = "2a" if before_1990 else "3a"
+    housing = {"gbc_current_nonpassive": f"f8582cr_line{hl}_other",
+               "gbc_specified_current": f"f8582cr_line{hl}_specified"} if passive else {}
     for box, fact in CREDITS.items():
         f[(housing if box in ("box15a", "box15b", "box15c", "box15d") else to).get(fact, fact)] += a[box]
     if a["box15m"]:

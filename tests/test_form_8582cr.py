@@ -72,7 +72,6 @@ def test_k1_credits_from_a_passive_activity_go_to_line_4a():
 
 
 @pytest.mark.parametrize("extra, message", [
-    ({"box15c": 100, "low_income_housing_before_1990": True}, "Part III"),
     ({"box15l": 100}, "empowerment zone"),
     ({"box15w": 100, "active_participation": True}, "passive_credits_from_rental_real_estate"),
 ])
