@@ -2012,6 +2012,13 @@ Global acceptance rules (apply to every task):
   G; K = F - H (line 18); line 9 = J x the tax on K / K, at least 0. The worksheet gives no rounding for G and M, so
   they are carried unrounded. Line 10 is the parent's Form 540NR line 37, or with FTB 3803 tax in it, line 35 x
   (line 31 - the FTB 3803 tax) / line 19.
+  Part 12 done 2026-12-29: the Schedule P (540) Part III credit limitation with a tentative minimum tax (ca.ind.form_540
+  2.14.0), 2024-2025. Section A credits (FTB 3506 on line 40, then the stated ca_credits_section_a: Section A2 and the
+  prior year AMT credit) offset only the excess tax (line 3, line 35 less the TMT); Section B credits (joint custody,
+  dependent parent, senior head of household, renter's, the rest of the stated credits, the other state tax credit)
+  offset the line 11 balance. The split is asked only when the credits are more than the excess tax. Refused by
+  name: stated credits over the $5,000,000 business credit limitation (2024-2026), and Section C (the solar credit
+  carryovers against AMT) is not figured. Form 540NR's Schedule P Part III stays refused (TODO 14.3).
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
 
@@ -2199,6 +2206,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (Schedule P Part III, 14.4 part 12):** special credits limited by the tentative minimum tax.
+  Gate: 2,102 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,064 authorities, 623 snapshots.
 - **2026-12-29 (FTB 3800 with a Form 540NR parent, 14.4 part 11):** the two Form 540NR worksheets.
   Gate: 2,101 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,064 authorities, 623 snapshots.
 - **2026-12-29 (FTB 3803 for each child, 14.4 part 10):** California's form for each listed child.

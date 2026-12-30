@@ -748,7 +748,8 @@
       "Line 5 – Miscellaneous itemized deductions Enter on this line the amount from Schedule CA (540), Part II, line 25.",
       "Line 15 – Taxable income Enter on this line the amount from Form 540, line 19. If Form 540, line 19 is zero, subtract Form 540, line 18 from Form 540, line 17 and enter the result as a negative amount.",
       "If you itemized deductions for California purposes and your federal AGI is more than the amount shown on line 18, your California itemized deductions were limited for regular tax. For AMT, this limitation does not apply. Enter the amount from line 9 of the Itemized Deductions Worksheet in the instructions for Schedule CA (540), Part II, line 29.",
-      "You were under age 18 at the end of 2024."
+      "You were under age 18 at the end of 2024.",
+      "For taxable years beginning on or after January 1, 2024, and before January 1, 2027, there is a $5,000,000 limitation on the application of business credits."
     ],
     "verification": "verified"
   },
@@ -770,7 +771,10 @@
       "Regular tax before credits from Form 540, line 31",
       "Alternative Minimum Tax. Subtract line 25 from line 24. If zero or less, enter -0- here and on Form 540, line 61.",
       "If zero or less enter -0- and see instructions. This is your excess tax which may be offset by credits.",
-      "Section A – Credits that reduce excess tax"
+      "Section A – Credits that reduce excess tax",
+      "Section B – Credits that may reduce tax below tentative minimum tax",
+      "If line 3 is more than zero, enter the total of line 2 and the last entry in column (c)",
+      "*If the taxpayer is subject to the business credit limitation, the total of the business credits in Part III, Sections A and B, column (b) cannot exceed $5,000,000."
     ],
     "verification": "verified"
   },
@@ -793,7 +797,8 @@
       "Line 5 – Miscellaneous itemized deductions Enter on this line the amount from Schedule CA (540), Part II, line 25.",
       "Line 15 – Taxable income Enter on this line the amount from Form 540, line 19. If Form 540, line 19 is zero, subtract Form 540, line 18 from Form 540, line 17 and enter the result as a negative amount.",
       "If you itemized deductions for California purposes and your federal AGI is more than the amount shown on line 18, your California itemized deductions were limited for regular tax. For AMT, this limitation does not apply. Enter the amount from line 9 of the Itemized Deductions Worksheet in the instructions for Schedule CA (540), Part II, line 29.",
-      "You were under age 18 at the end of 2025."
+      "You were under age 18 at the end of 2025.",
+      "For taxable years beginning on or after January 1, 2024, and before January 1, 2027, there is a $5,000,000 limitation on the application of business credits."
     ],
     "verification": "verified"
   },
@@ -815,7 +820,10 @@
       "Regular tax before credits from Form 540, line 31",
       "Alternative Minimum Tax. Subtract line 25 from line 24. If zero or less, enter -0- here and on Form 540, line 61.",
       "If zero or less enter -0- and see instructions. This is your excess tax which may be offset by credits.",
-      "Section A – Credits that reduce excess tax"
+      "Section A – Credits that reduce excess tax",
+      "Section B – Credits that may reduce tax below tentative minimum tax",
+      "If line 3 is more than zero, enter the total of line 2 and the last entry in column (c)",
+      "*If the taxpayer is subject to the business credit limitation, the total of the business credits in Part III, Sections A and B, column (b) cannot exceed $5,000,000."
     ],
     "verification": "verified"
   },

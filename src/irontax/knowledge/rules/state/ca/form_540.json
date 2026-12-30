@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540",
-    "version": "2.13.0",
+    "version": "2.14.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California resident income tax (Form 540 lines 7-115)",
@@ -122,7 +122,7 @@
       },
       "ca_nonrefundable_credits": {
         "type": "money",
-        "description": "Form 540 lines 43-45: the other special credits, as figured (line 40 is figured from form FTB 3506, line 46 from the renter's credit record, Schedule S and the joint custody, dependent parent and senior head of household credits are figured)",
+        "description": "Form 540 lines 43-45: the other special credits, as figured (line 40 is figured from form FTB 3506, line 46 from the renter's credit record, Schedule S and the joint custody, dependent parent and senior head of household credits are figured). Over the business credit limit ($5,000,000 for 2024-2026) the Schedule P limitation is refused",
         "default": 0,
         "assumption": "No California special credits on lines 43-45"
       },
@@ -898,6 +898,10 @@
       "ca_parent_540nr_line35_3800": {
         "type": "money",
         "description": "FTB 3800 line 10 worksheet for a Form 540NR parent whose tax includes FTB 3803 tax, line F: the parent's Form 540NR line 35"
+      },
+      "ca_credits_section_a": {
+        "type": "money",
+        "description": "Of ca_nonrefundable_credits, the credits in Schedule P (540) Part III Section A, which reduce only the excess of line 35 over the tentative minimum tax (Section A2, credits with carryover provisions that reduce excess tax, and code 188, the credit for prior year alternative minimum tax); the rest are Section B credits that may reduce tax below it. Asked only when a tentative minimum tax limits the credits"
       }
     },
     "params": {
@@ -7032,6 +7036,18 @@
             }
           }
         }
+      },
+      "ca_business_credit_limit": {
+        "authority": [
+          "ftb-540-p-2024",
+          "ftb-540-p-2025",
+          "ftb-540-p-instructions-2024",
+          "ftb-540-p-instructions-2025"
+        ],
+        "by_year": {
+          "2024": 5000000,
+          "2025": 5000000
+        }
       }
     },
     "steps": [
@@ -7436,10 +7452,32 @@
         "expr": "max(0, ca_p_line24 - ca_line31)"
       },
       {
+        "name": "ca_p3_excess",
+        "line": "Schedule P (540) Part III lines 1-3 (excess tax)",
+        "expr": "max(0, ca_line35 - ca_p_line24)",
+        "authority": [
+          "ftb-540-p-2024",
+          "ftb-540-p-2025",
+          "ftb-540-p-instructions-2024",
+          "ftb-540-p-instructions-2025"
+        ]
+      },
+      {
         "name": "ca_line40",
         "line": "Form 540 line 40 (Schedule P (540) Part III line 5, column b)",
-        "expr": "ca_3506_line12 if ca_p_line24 <= 0 else (unsupported('the Schedule P (540) Part III credit limitation for the stated special credits is not figured: the credits are more than line 35 less the tentative minimum tax (TODO 14.2)') if ca_nonrefundable_credits > 0 and ca_3506_line12 + ca_nonrefundable_credits > max(0, ca_line35 - ca_p_line24) else min(ca_3506_line12, max(0, ca_line35 - ca_p_line24)))",
-        "note": "With a tentative minimum tax, Section A1: the credit offsets only the excess of line 35 over it. With none, credits are not limited (Form 540 booklet, Box C)."
+        "expr": "ca_3506_line12 if ca_p_line24 <= 0 else min(ca_3506_line12, ca_p3_excess)",
+        "note": "With a tentative minimum tax, Section A1: the credit offsets only the excess of line 35 over it (Part III line 3). With none, credits are not limited (Form 540 booklet, Box C)."
+      },
+      {
+        "name": "ca_p3_a2_used",
+        "line": "Schedule P (540) Part III Section A2 and line 10, column (b)",
+        "expr": "min(ca_credits_section_a if ca_credits_section_a <= ca_nonrefundable_credits else unsupported('ca_credits_section_a is part of ca_nonrefundable_credits, so it can not be more'), ca_p3_excess - ca_line40)",
+        "authority": [
+          "ftb-540-p-2024",
+          "ftb-540-p-2025",
+          "ftb-540-p-instructions-2024",
+          "ftb-540-p-instructions-2025"
+        ]
       },
       {
         "name": "ca_line46",
@@ -7485,7 +7523,14 @@
       {
         "name": "ca_line47",
         "line": "Form 540 line 47",
-        "expr": "ca_line40 + ca_custody_parent_credit + ca_senior_hoh_credit + ca_nonrefundable_credits + ca_line46 + ca_s_line12"
+        "expr": "(unsupported('the business credit limitation (Schedule P (540) Part III, $5,000,000) is not figured') if ca_nonrefundable_credits > ca_business_credit_limit else ((ca_line40 + ca_custody_parent_credit + ca_senior_hoh_credit + ca_nonrefundable_credits + ca_line46 + ca_s_line12) if ca_p_line24 <= 0 or ca_3506_line12 + ca_nonrefundable_credits <= ca_p3_excess else ca_line40 + ca_p3_a2_used + min(ca_custody_parent_credit + ca_senior_hoh_credit + ca_line46 + ca_nonrefundable_credits - ca_credits_section_a + ca_s_line12, ca_line35 - ca_line40 - ca_p3_a2_used)))",
+        "authority": [
+          "ftb-540-p-2024",
+          "ftb-540-p-2025",
+          "ftb-540-p-instructions-2024",
+          "ftb-540-p-instructions-2025"
+        ],
+        "note": "Schedule P (540) Part III with a tentative minimum tax: Section A credits (FTB 3506 on line 40, then ca_credits_section_a) offset only the excess tax (line 3); Section B credits (joint custody, dependent parent, senior head of household, renter's, the other stated credits, the other state tax credit) offset the balance on line 11, line 35 less the Section A credits used. When the credits are not more than the excess tax nothing is limited."
       },
       {
         "name": "ca_line48",

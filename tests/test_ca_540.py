@@ -786,3 +786,22 @@ def test_form_ftb_3800_with_a_form_540nr_parent():
     _, v, _ = _run(2025, **CHILD, **NR_PARENT, ca_parent_540nr_3803_tax_3800=14, ca_parent_540nr_line31_3800=9000,
                    ca_parent_540nr_line35_3800=100000)
     assert v["ca_line31"] == Decimal("7317.48") - Decimal("3766.33") + 13
+
+
+def test_schedule_p_part_iii_limits_section_a_credits_to_the_excess_tax():
+    # TODO 14.4 part 12. Line 19 250,000 - (32,000 + 40,000 + 45,000) = 133,000; line 31 3,201.97 + 9.3% of 60,276 =
+    # 8,807.64; exemption credit 153; line 35 8,654.64. TMT (133,000 + 32,000 + 45,000 - 92,749) x 7% = 8,207.57.
+    # Part III line 3: excess tax 447.07. Of 3,000 of stated credits, 1,000 are Section A: 447.07 is used; the
+    # 2,000 Section B credits offset the line 11 balance, 8,207.57. Line 47 2,447.07; line 48 6,207.57.
+    case = {**AMT, "ca_other_miscellaneous_expenses": 50000, "ca_nonrefundable_credits": 3000}
+    _, v, _ = _run(2025, **case, ca_credits_section_a=1000)
+    assert (v["ca_line35"], v["ca_p_line24"]) == (Decimal("8654.64"), Decimal("8207.57"))
+    assert (v["ca_line47"], v["ca_line48"]) == (Decimal("2447.07"), Decimal("6207.57"))
+    # 9,000 of Section B credits: at most the 8,207.57 balance, so line 48 is 0.
+    _, v, _ = _run(2025, **{**case, "ca_nonrefundable_credits": 10000}, ca_credits_section_a=1000)
+    assert (v["ca_line47"], v["ca_line48"]) == (Decimal("8654.64"), 0)
+    # Credits under the excess tax are not split: nothing is asked.
+    wp, v, _ = _run(2025, **{**case, "ca_nonrefundable_credits": 400})
+    assert "ca_credits_section_a" not in wp.calculation["missing_facts"] and v["ca_line47"] == 400
+    _, _, abstained = _run(2025, **case, ca_credits_section_a=4000)
+    assert "can not be more" in abstained["ca_line64"]
