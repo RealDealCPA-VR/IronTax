@@ -46,6 +46,7 @@ CARRY = {
              ("adoption_credit_carryforward_2yr_next_year", "adoption_credit_carryforward_2yr"),
              ("adoption_credit_carryforward_1yr_next_year", "adoption_credit_carryforward_1yr"),
              ("mtc_carryforward_next_year", "mtc_prior_carryforward"),
+             ("f8912_carryforward_next", "f8912_carryforward"),
              ("gbc_carryforward_1yr_next_year", "gbc_carryforward_1yr"),
              ("gbc_carryforward_2yr_next_year", "gbc_carryforward_2yr"),
              ("gbc_carryforward_3yr_next_year", "gbc_carryforward_3yr"),

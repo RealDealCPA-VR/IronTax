@@ -969,6 +969,17 @@ Global acceptance rules (apply to every task):
   credits ("4 Specified credits"). Passive: code F goes to Form 8582-CR line 1a with active participation, else 4a;
   code G to line 4a. A credit not on Form 3800 Part III stays refused by name. Still refused by name: codes E, AN,
   AP-AU, AX, BC and ZZ.
+  Part 77 done 2026-12-30: partnership box 15 and S corporation box 13 codes AP-AU, bond credits, on Form 8912 (Rev.
+  December 2024, stored with its instructions; new rule fed.ind.form_8912): line 2 from the K-1s, line 3 the
+  carryforward of qualified tax credit bond and build America bond credits, line 11 the regular tax and AMT less every
+  other nonrefundable credit, line 12 the smallest of line 4, line 11 and, for a CREB (code AP), line 11 times the
+  interest's share of taxable income (creb_taxable_income, asked; up to three interests). The credit goes to
+  Schedule 3 line 6k; the unused qualified tax credit bond or BAB credit carries forward through irontax
+  carryforward. The entity already reports the credit as interest income, so nothing is added to income; bond credits
+  are not Form 8582-CR credits. Refused by name: the unused CREB or QZAB credit (deductible, by trial and error) and
+  K-1 bond credits together with a stated Schedule 3 line 6k credit. Hand-worked tests (code AQ 1,000 against line 11
+  13,675; code AU 1,000 against 126, 874 carried forward; a CREB limit of 13,675 x 1,000 / 85,250 = 160.41). Still
+  refused by name: codes E, AN, AX, BC and ZZ.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2503,6 +2514,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Form 8912 from K-1 codes AP-AU, 13.16 part 77):** bond credits on Form 8912 lines 2-12 and Schedule 3
+  line 6k, the CREB pass-through limit and the qualified bond carryforward.
+  Gate: 2,219 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,142 authorities, 659 snapshots.
 - **2026-12-30 (Form 8615 with Schedule J, 13.32 part 14):** lines 9, 10, 15, 17 and 18.
   Gate: 2,214 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,124 authorities, 657 snapshots.
 - **2026-12-30 (Schedule J base years on the Schedule D Tax Worksheet, 13.32 part 13):** 2021-2023 Schedule D

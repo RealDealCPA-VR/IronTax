@@ -124,7 +124,8 @@ BOOLS = ("material_participation", "trading_business", "active_participation", "
          "involuntary_conversion_gain_from_income_producing_property", "box17b_capital_or_section_1231",
          "credits_from_passive_activity", "research_credit_eligible_small_business", "form_8990_required")
 OTHER = ("corporation", "loan", "prior_suspended", "prior_passive", "qbi", "at_risk", "prior_at_risk",
-         "debt_financed_distribution_use", "rental_credit_f_form_3800_line", "rental_credit_g_form_3800_line")
+         "debt_financed_distribution_use", "rental_credit_f_form_3800_line", "rental_credit_g_form_3800_line",
+         "creb_taxable_income")
 AT_RISK = ("adjusted_basis_begin", "increases", "decreases", "part_iii")
 LOAN_KEYS = ("balance_begin", "debt_basis_begin", "advances", "repayment", "formal_note", "held_over_one_year")
 # Form 7203 Part III lines for the loss classes (the boxes that feed them use Schedule K-1 (Form 1120-S) numbers).
@@ -140,7 +141,8 @@ AS_1065 = {"box12ab": "box13ab", "box12l": "box13l", "box12ac_personal": "box13a
            **{f"box12{c}": f"box13{c}" for c in "abcdefghi"}}
 # Box 13 credits: the same codes and Form 3800 lines as partnership box 15 (Instructions for Schedule K-1 (Form 1120-S)).
 SCORP_CREDITS = {"box13" + box[5:]: box for box in (*CREDITS, "box15m", "box15o", "box15h", "box15ac", "box15f",
-                                                    "box15g")}
+                                                    "box15g", "box15ap", "box15aq", "box15ar", "box15as", "box15at",
+                                                    "box15au")}
 MONEY = MONEY + tuple(SCORP_CREDITS)
 AS_1065.update(SCORP_CREDITS)
 # Form 7203 line 42, charitable contributions: one class per box 12 code (named as for partnership box 13).

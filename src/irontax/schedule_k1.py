@@ -230,7 +230,8 @@ MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "bo
          "box20af", "box20ag", "box20ay", "box20an", "box20ao", "box20aq",
          "box20x", "box20aa", "box20ax", "box20ai", "box20aj",
          "box20s", "ccf_tax_and_interest", "box21", "box12", "box15a", "box15b", "box15c", "box15d", "box15i", "box15j",
-         "box15k", "box15m", "box15n", "box15o", "box15h", "box15ac", "box15f", "box15g", "contributions",
+         "box15k", "box15m", "box15n", "box15o", "box15h", "box15ac", "box15f", "box15g", "box15ap", "box15aq", "box15ar",
+         "box15as", "box15at", "box15au", "contributions",
          "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
@@ -243,10 +244,18 @@ BOOLS = ("material_participation", "trading_business", "box4b_net_investment_inc
          "se_optional_method", "credits_from_passive_activity", "research_credit_eligible_small_business",
          "form_8990_required", "farm_income_averaging", "social_security_benefits_received", "financial_institution")
 OTHER = ("partnership", "form", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive",
-         "debt_financed_distribution_use", "rental_credit_f_form_3800_line", "rental_credit_g_form_3800_line")
+         "debt_financed_distribution_use", "rental_credit_f_form_3800_line", "rental_credit_g_form_3800_line",
+         "creb_taxable_income")
 # Box 15 codes F (other rental real estate credits) and G (other rental credits): "The partnership will identify the
 # type of credit", so its Form 3800 Part III line is stated: lines 1a-1zz, or 4a-4z ("4 Specified credits").
 RENTAL_CREDIT_LINE = {"box15f": "rental_credit_f_form_3800_line", "box15g": "rental_credit_g_form_3800_line"}
+# Box 15 codes AP-AU, bond credits: "Report this amount on Form 8912" (rule fed.ind.form_8912). The partnership already
+# reports the credit as interest income in box 5 (Instructions for Form 1065, line 5). A CREB credit (code AP) is
+# limited per interest, so each one keeps its interest's taxable income (creb_taxable_income); a QZAB (code AS) is kept
+# apart because its unused credit may be deductible instead of carried forward.
+BOND_CREDITS = {"box15aq": "f8912_k1_credits", "box15ar": "f8912_k1_credits", "box15at": "f8912_k1_credits",
+                "box15au": "f8912_k1_credits", "box15as": "f8912_k1_qzab"}
+CREB_SLOTS = 3
 # Worksheet Part II line 15 loss classes this module carries, with the box that feeds each.
 CLASSES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3", "short_term": "box8",
            "long_term": "box9a", "section_1231": "box10", "other_loss": "box11c"}
@@ -493,7 +502,8 @@ FACTS = ("k1_nonpassive_income", "k1_educational_assistance", "k1_royalties", "k
          "f4684_k1_income_loss", "f4684_k1_gain", "amt_other_adjustments", "gbc_current_nonpassive",
          "gbc_specified_current", "f8582cr_line4a_other", "f8582cr_line4a_specified", "f8582cr_line1a_other",
          "f8582cr_line1a_specified", "f8582cr_line3a_other", "f8582cr_line3a_specified", "federal_withholding",
-         "other_refundable_credits", "ez_passthrough", "other_taxes", "other_adjustments",
+         "other_refundable_credits", "ez_passthrough", "other_taxes", "other_adjustments", "f8912_k1_credits",
+         "f8912_k1_qzab", *(f"f8912_creb{n}_{x}" for n in range(1, CREB_SLOTS + 1) for x in ("credit", "taxable_income")),
          "other_itemized_deductions", "f7206_premiums")
 
 
@@ -808,13 +818,28 @@ def credits(f: dict, k1: dict, a: dict, what: str, year: int) -> dict:
     rental real estate activity with active participation (passive_credits_from_rental_real_estate, asked when
     active_participation is true), otherwise line 4a (all other passive activity credits); low-income housing credits
     (codes A-D) go to line 3a, for property placed in service and an interest acquired after 1989 (Part IV). Before
-    1990 (line 2, Part III) they are refused by name, as is the empowerment zone credit (code L)."""
-    amounts = {b: a[b] for b in (*CREDITS, "box15m", "box15o", "box15h", "box15ac", "box15f", "box15g") if a[b]}
+    1990 (line 2, Part III) they are refused by name, as is the empowerment zone credit (code L). Codes AP-AU, bond
+    credits, go on Form 8912 (BOND_CREDITS; code AP with its interest's taxable income, creb_taxable_income)."""
+    amounts = {b: a[b] for b in (*CREDITS, "box15m", "box15o", "box15h", "box15ac", "box15f", "box15g", "box15ap",
+                                 *BOND_CREDITS) if a[b]}
     if not amounts:
         return {}
     if any(v < 0 for v in amounts.values()):
         raise ValueError(f"{what}: box 15 credits can't be negative")
-    passive = bool(set(amounts) - {"box15o", "box15h"}) and _flag(k1, "credits_from_passive_activity", what)
+    for box, fact in BOND_CREDITS.items():
+        f[fact] += a[box]
+    if a["box15ap"]:
+        if "creb_taxable_income" not in k1:
+            raise ValueError(f"{what}: box 15 code AP (clean renewable energy bond credit) needs creb_taxable_income, the "
+                             f"taxable income for the year attributable to this interest (Form 8912, line 12 limitation)")
+        free = [n for n in range(1, CREB_SLOTS + 1) if not f[f"f8912_creb{n}_credit"]]
+        if not free:
+            raise ValueError(f"{what}: clean renewable energy bond credits from more than {CREB_SLOTS} interests are "
+                             f"not figured ({TODO})")
+        f[f"f8912_creb{free[0]}_credit"] = a["box15ap"]
+        f[f"f8912_creb{free[0]}_taxable_income"] = _d(k1["creb_taxable_income"])
+    passive = bool(set(amounts) - {"box15o", "box15h", "box15ap", *BOND_CREDITS}) and _flag(
+        k1, "credits_from_passive_activity", what)
     if passive:
         if set(amounts) & {"box15a", "box15b", "box15c", "box15d"} and _flag(k1, "low_income_housing_before_1990", what):
             raise ValueError(f"{what}: low-income housing credits for property placed in service, or an interest "

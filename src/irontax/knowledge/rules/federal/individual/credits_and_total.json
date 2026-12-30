@@ -6237,8 +6237,270 @@
     ]
   },
   {
+    "id": "fed.ind.form_8912",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Form 8912: credit to holders of tax credit bonds from Schedules K-1 (Schedule 3 line 6k)",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f8912-2024",
+      "i8912-2024",
+      "f8912-2025",
+      "i8912-2025",
+      "f8912-2026",
+      "i8912-2026",
+      "i1065sk1-2024-bond-credits",
+      "i1065sk1-2025-bond-credits",
+      "i1065sk1-2026-bond-credits",
+      "i1065-2024-bond-credit-interest",
+      "i1065-2025-bond-credit-interest",
+      "i1065-2026-bond-credit-interest",
+      "i1120s-2024-bond-credit-interest",
+      "i1120s-2025-bond-credit-interest",
+      "i1120s-2026-bond-credit-interest",
+      "i8582cr-2024-who-files",
+      "i8582cr-2025-who-files",
+      "i8582cr-2026-who-files"
+    ],
+    "forms": [
+      "Form 8912",
+      "Schedule 3 (Form 1040)"
+    ],
+    "notes": "Bond credits passed through on a partnership's Schedule K-1 box 15 (or an S corporation's box 13) codes AP-AU go on Form 8912 line 2 (or line 1 when the entity also issued Form 1097-BTC; the total is the same, counted once). The entity already reports the credit as interest income in the K-1's interest box, so nothing more is added to income. Line 11 is the regular tax and AMT less every other nonrefundable credit (Form 3800 and Form 8801 leave the Form 8912 credit out of their own limits, so this credit is figured last). A CREB credit (code AP) is limited, per interest, to line 11 times that interest's share of taxable income; up to three such interests are figured. Unused credit for a qualified tax credit bond or a build America bond carries forward (f8912_carryforward_next); an unused CREB or QZAB credit may instead be deductible, refigured by trial and error, which is refused by name. Credits stated in mtc_schedule3_line6k (Form 1097-BTC credits for bonds held directly) are taken as stated, and both together are refused. Bond credits are not among the passive activity credits Form 8582-CR limits (general business credits and the plug-in electric vehicle credit), so they are allowed here whether or not the activity is passive.",
+    "params": {},
+    "inputs": {
+      "f8912_k1_credits": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No bond credits from K-1 codes AQ, AR, AT or AU",
+        "description": "Form 8912 line 2: new clean renewable energy, qualified energy conservation, qualified school construction and build America bond credits from Schedules K-1 (codes AQ, AR, AT, AU), placed by irontax.schedule_k1"
+      },
+      "f8912_k1_qzab": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified zone academy bond credit from a K-1 (code AS)",
+        "description": "Form 8912 line 2: qualified zone academy bond credits from Schedules K-1 (code AS)"
+      },
+      "f8912_creb1_credit": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No clean renewable energy bond credit from interest 1",
+        "description": "Form 8912 line 2: the clean renewable energy bond credit (K-1 code AP) from pass-through interest 1"
+      },
+      "f8912_creb2_credit": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No clean renewable energy bond credit from interest 2",
+        "description": "Form 8912 line 2: the clean renewable energy bond credit (K-1 code AP) from pass-through interest 2"
+      },
+      "f8912_creb3_credit": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No clean renewable energy bond credit from interest 3",
+        "description": "Form 8912 line 2: the clean renewable energy bond credit (K-1 code AP) from pass-through interest 3"
+      },
+      "f8912_creb1_taxable_income": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No taxable income attributable to interest 1",
+        "description": "Form 8912 line 12 limitation: taxable income for the year attributable to pass-through interest 1 (the K-1's creb_taxable_income)"
+      },
+      "f8912_creb2_taxable_income": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No taxable income attributable to interest 2",
+        "description": "Form 8912 line 12 limitation: taxable income for the year attributable to pass-through interest 2 (the K-1's creb_taxable_income)"
+      },
+      "f8912_creb3_taxable_income": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No taxable income attributable to interest 3",
+        "description": "Form 8912 line 12 limitation: taxable income for the year attributable to pass-through interest 3 (the K-1's creb_taxable_income)"
+      },
+      "f8912_carryforward": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No carryforward of qualified tax credit bond or build America bond credits",
+        "description": "Form 8912 line 3: the carryforward from prior years of credits for qualified tax credit bonds and build America bonds (not CREBs or QZABs issued before October 4, 2008)"
+      },
+      "mtc_schedule3_line6k": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No credit to holders of tax credit bonds (Form 8912)",
+        "description": "The part of schedule3_nonrefundable_credits that is the credit to holders of tax credit bonds (Form 8912, Schedule 3 line 6k), which Form 8801 line 22 does not subtract"
+      }
+    },
+    "steps": [
+      {
+        "name": "f8912_creb_total",
+        "expr": "f8912_creb1_credit + f8912_creb2_credit + f8912_creb3_credit",
+        "line": "Form 8912 line 2: the CREB credits from pass-through entities",
+        "authority": [
+          "f8912-2024",
+          "i8912-2024",
+          "f8912-2025",
+          "i8912-2025",
+          "f8912-2026",
+          "i8912-2026"
+        ]
+      },
+      {
+        "name": "f8912_line2",
+        "expr": "f8912_k1_credits + f8912_k1_qzab + f8912_creb_total",
+        "line": "Form 8912 lines 1-2: bond credits from Schedules K-1",
+        "authority": [
+          "f8912-2024",
+          "i8912-2024",
+          "f8912-2025",
+          "i8912-2025",
+          "f8912-2026",
+          "i8912-2026",
+          "i1065sk1-2024-bond-credits",
+          "i1065sk1-2025-bond-credits",
+          "i1065sk1-2026-bond-credits",
+          "i1065-2024-bond-credit-interest",
+          "i1065-2025-bond-credit-interest",
+          "i1065-2026-bond-credit-interest",
+          "i1120s-2024-bond-credit-interest",
+          "i1120s-2025-bond-credit-interest",
+          "i1120s-2026-bond-credit-interest"
+        ]
+      },
+      {
+        "name": "f8912_line4",
+        "expr": "f8912_line2 + max(0, f8912_carryforward)",
+        "line": "Form 8912 line 4: total credit (lines 1-3)",
+        "authority": [
+          "f8912-2024",
+          "i8912-2024",
+          "f8912-2025",
+          "i8912-2025",
+          "f8912-2026",
+          "i8912-2026"
+        ]
+      },
+      {
+        "name": "f8912_line9",
+        "expr": "tax_line16 + excess_aptc_repayment + amt",
+        "line": "Form 8912 lines 7-9: Form 1040 line 16 and Schedule 2 line 1z, plus the AMT",
+        "authority": [
+          "f8912-2024",
+          "i8912-2024",
+          "f8912-2025",
+          "i8912-2025",
+          "f8912-2026",
+          "i8912-2026"
+        ]
+      },
+      {
+        "name": "f8912_line10e",
+        "expr": "ctc_odc_nonrefundable + schedule3_nonrefundable_credits - mtc_schedule3_line6k + schedule3_computed_credits + residential_energy_credit + mortgage_interest_credit + adoption_credit + general_business_credit + minimum_tax_credit",
+        "line": "Form 8912 lines 10a-10e: every other nonrefundable credit (Form 1040 line 19, Schedule 3 lines 1-6z other than 6k)",
+        "authority": [
+          "f8912-2024",
+          "i8912-2024",
+          "f8912-2025",
+          "i8912-2025",
+          "f8912-2026",
+          "i8912-2026"
+        ]
+      },
+      {
+        "name": "f8912_line11",
+        "expr": "max(0, f8912_line9 - f8912_line10e)",
+        "line": "Form 8912 line 11: net income tax",
+        "authority": [
+          "f8912-2024",
+          "i8912-2024",
+          "f8912-2025",
+          "i8912-2025",
+          "f8912-2026",
+          "i8912-2026"
+        ]
+      },
+      {
+        "name": "f8912_creb_limited",
+        "expr": "(0 if f8912_creb1_credit <= 0 or f8912_creb1_taxable_income <= 0 or taxable_income <= 0 else min(f8912_creb1_credit, round_cents(f8912_line11 * min(1, f8912_creb1_taxable_income / taxable_income)))) + (0 if f8912_creb2_credit <= 0 or f8912_creb2_taxable_income <= 0 or taxable_income <= 0 else min(f8912_creb2_credit, round_cents(f8912_line11 * min(1, f8912_creb2_taxable_income / taxable_income)))) + (0 if f8912_creb3_credit <= 0 or f8912_creb3_taxable_income <= 0 or taxable_income <= 0 else min(f8912_creb3_credit, round_cents(f8912_line11 * min(1, f8912_creb3_taxable_income / taxable_income))))",
+        "line": "Form 8912 line 12: each interest's CREB credit, limited to line 11 times its share of taxable income",
+        "authority": [
+          "f8912-2024",
+          "i8912-2024",
+          "f8912-2025",
+          "i8912-2025",
+          "f8912-2026",
+          "i8912-2026"
+        ]
+      },
+      {
+        "name": "f8912_line12",
+        "expr": "0 if f8912_line4 <= 0 else (unsupported('Form 8912 credits from Schedules K-1 together with a stated Schedule 3 line 6k credit (mtc_schedule3_line6k) would count the credit twice') if mtc_schedule3_line6k > 0 else min(f8912_line4, f8912_line11, f8912_line4 - f8912_creb_total + f8912_creb_limited))",
+        "line": "Form 8912 line 12: the smallest of line 4, line 11 or the CREB limitation",
+        "authority": [
+          "f8912-2024",
+          "i8912-2024",
+          "f8912-2025",
+          "i8912-2025",
+          "f8912-2026",
+          "i8912-2026"
+        ]
+      },
+      {
+        "name": "f8912_unused",
+        "expr": "f8912_line4 - f8912_line12",
+        "line": "Form 8912: the credit line 12 does not allow",
+        "authority": [
+          "f8912-2024",
+          "i8912-2024",
+          "f8912-2025",
+          "i8912-2025",
+          "f8912-2026",
+          "i8912-2026"
+        ]
+      },
+      {
+        "name": "bond_credit",
+        "expr": "0 if f8912_line12 <= 0 else (unsupported('Form 8912: unused clean renewable energy bond or qualified zone academy bond credit, which may be deducted (the instructions refigure the deduction and the tax liability limit by trial and error), is not figured') if f8912_unused > 0 and f8912_creb_total + f8912_k1_qzab > 0 else f8912_line12)",
+        "line": "Schedule 3 line 6k: credit to holders of tax credit bonds",
+        "authority": [
+          "f8912-2024",
+          "i8912-2024",
+          "f8912-2025",
+          "i8912-2025",
+          "f8912-2026",
+          "i8912-2026"
+        ]
+      },
+      {
+        "name": "f8912_carryforward_next",
+        "expr": "f8912_unused if f8912_creb_total + f8912_k1_qzab <= 0 else 0",
+        "line": "Form 8912 line 12 instructions: the unused credit of a qualified tax credit bond or a build America bond carried to next year",
+        "authority": [
+          "f8912-2024",
+          "i8912-2024",
+          "f8912-2025",
+          "i8912-2025",
+          "f8912-2026",
+          "i8912-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "bond_credit",
+      "f8912_line2",
+      "f8912_line4",
+      "f8912_line11",
+      "f8912_line12",
+      "f8912_carryforward_next"
+    ]
+  },
+  {
     "id": "fed.ind.total_tax",
-    "version": "1.12.0",
+    "version": "1.13.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total tax, payments, refund or amount owed (Form 1040 lines 18-37)",
@@ -6305,8 +6567,16 @@
       },
       {
         "name": "nonrefundable_credits",
-        "expr": "ctc_odc_nonrefundable + schedule3_nonrefundable_credits + schedule3_computed_credits + residential_energy_credit + mortgage_interest_credit + adoption_credit + general_business_credit + minimum_tax_credit",
-        "line": "Form 1040, line 21"
+        "expr": "ctc_odc_nonrefundable + schedule3_nonrefundable_credits + schedule3_computed_credits + residential_energy_credit + mortgage_interest_credit + adoption_credit + general_business_credit + minimum_tax_credit + bond_credit",
+        "line": "Form 1040, line 21",
+        "authority": [
+          "f8912-2024",
+          "i8912-2024",
+          "f8912-2025",
+          "i8912-2025",
+          "f8912-2026",
+          "i8912-2026"
+        ]
       },
       {
         "name": "income_tax_after_credits",

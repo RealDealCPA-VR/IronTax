@@ -731,7 +731,8 @@ _K1_ADDED = ("taxable_interest", "tax_exempt_interest", "ordinary_dividends", "q
              "other_adjustments", "other_itemized_deductions", "f7206_premiums")
 _K1_COMPUTED = ("k1_nonpassive_income", "k1_educational_assistance", "k1_royalties", "k1_business_losses", "k1_se_earnings", "k1_qbi",
                 "f8960_line4_k1", "f8582_line1a", "f8582_line1b", "f8582_line1c", "f8582_line2a", "f8582_line2b",
-                "f8582_line2c")
+                "f8582_line2c", "f8912_k1_credits", "f8912_k1_qzab",
+                *(f"f8912_creb{n}_{x}" for n in (1, 2, 3) for x in ("credit", "taxable_income")))   # Form 8912 line 2
 
 
 def _prepare_estate_trust_k1s(case: dict, year: int, facts: dict, partners: dict | None = None,

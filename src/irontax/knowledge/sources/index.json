@@ -7972,5 +7972,29 @@
   "text_sha256": "22c0a4661e2a420684226818b90ca1d65f9261a7fd3a4e6bc21b42a9fb501166",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8912-rev2024",
+  "title": "Form 8912 (Rev. December 2024), Credit to Holders of Tax Credit Bonds",
+  "url": "https://www.irs.gov/pub/irs-pdf/f8912.pdf",
+  "retrieved": "2026-12-30",
+  "original_sha256": "0c083a7452a2d973a2a9d7fcecacbb1c0db1157bfcc30968b0b1b97c3430d912",
+  "original_bytes": 112854,
+  "file": "irs-f8912-rev2024.txt",
+  "text_sha256": "37f1c6f844d090c5b6337a3c0cbf051d84ce91357e6a42a8e4e99f3b11ff664a",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8912-rev2024",
+  "title": "Instructions for Form 8912 (Rev. December 2024)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i8912.pdf",
+  "retrieved": "2026-12-30",
+  "original_sha256": "8d4a48b71c4c1d3873b6488b5a4684d87d510d584d9f30a2beb353d0896343bd",
+  "original_bytes": 171201,
+  "file": "irs-i8912-rev2024.txt",
+  "text_sha256": "ae3dacfc6c19dd4b4f2784d28ad2ba7f13ff6ee9958b7bf2e64d1f4b40b30b00",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]
