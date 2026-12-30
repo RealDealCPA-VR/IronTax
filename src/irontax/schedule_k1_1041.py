@@ -66,8 +66,10 @@ the Instructions for Schedule K-1 (Form 1041) (2024-2026), the amounts are added
              pass-through entity, such as an estate or trust, you can report the amount directly on Form 3800, Part
              III, line ..."): codes C (line 4d) and H (4c; 2026: 4z) are specified credits (gbc_specified_current);
              D (1b), E (1gg), L (1q), S (1cc) and T (1u) are not (gbc_current_nonpassive). Asked:
-             credits_from_passive_activity; true needs Form 8582-CR, which is refused by name (state the allowed
-             credit as gbc_passive_allowed or gbc_specified_passive_allowed). Codes F, G, I-K, M-R and ZZ, whose line
+             credits_from_passive_activity; true sends them to Form 8582-CR (rule fed.ind.form_8582cr): code C to
+             line 3a (Part IV; asked: low_income_housing_before_1990, true refused by name as Part III), the others
+             to line 1a when active_participation is true and passive_credits_from_rental_real_estate (Part II),
+             else line 4a. Codes F, G, I-K, M-R and ZZ, whose line
              depends on their source form or the trust's statement, are refused by name
     box14a   tax-exempt interest: Form 1040 line 2a (page 2 of the K-1), with the other tax-exempt interest
     box14b   foreign taxes: Schedule 3 line 1 (the foreign tax credit) or Schedule A line 6. The credit needs Form
@@ -116,20 +118,29 @@ AMT_GAIN_PARTS = ("box12b", "box12c", "box12d", "box12e", "box12f")
 # Boxes 6-8: business and rental income, placed by whether it is passive.
 ACTIVITY = ("box6", "box7", "box8")
 FLAGS = ("nol_from_years_after_2017", "material_participation", "trading_business", "active_participation",
-         "real_estate_professional", "foreign_taxes_given_on_return", "credits_from_passive_activity")
+         "real_estate_professional", "foreign_taxes_given_on_return", "credits_from_passive_activity",
+         "low_income_housing_before_1990", "passive_credits_from_rental_real_estate")
 ASK = {"material_participation": "you materially participated in the trade or business in box 6",
        "trading_business": "the box 6 trade or business is trading in financial instruments or commodities",
        "active_participation": "you actively participated in the rental real estate in box 7",
        "real_estate_professional": "you qualified as a real estate professional and materially participated in the "
                                    "rental real estate in box 7",
        "credits_from_passive_activity": "the box 13 credits come from a passive activity of yours",
+       "low_income_housing_before_1990": "the box 13 code C low-income housing credit is for property placed in "
+                                         "service, or an interest in the estate or trust acquired, before 1990 "
+                                         "(Form 8582-CR line 2, Part III)",
+       "passive_credits_from_rental_real_estate": "the passive box 13 credits come from the rental real estate in "
+                                                  "which you actively participated (Form 8582-CR line 1)",
        "foreign_taxes_given_on_return": "the box 14 code B foreign taxes are given on the return's Form 1116 lines "
                                         "(ftc_passive_taxes, ftc_general_taxes), in the credit taken without Form 1116 "
                                         "or with the deducted taxes"}
 FACTS = tuple(dict.fromkeys(BOXES.values())) + ("beneficiary_lt_loss_carryover", "est_payment_q4",
                                                 "k1_nonpassive_income", "f8582_line1a", "f8582_line2a", "k1_qbi",
                                                 "qualified_reit_ptp_income", "gbc_specified_current",
-                                                "gbc_current_nonpassive") + SCHEDULE_A[:4]
+                                                "gbc_current_nonpassive", "f8582cr_line1a_other",
+                                                "f8582cr_line1a_specified", "f8582cr_line3a_other",
+                                                "f8582cr_line3a_specified", "f8582cr_line4a_other",
+                                                "f8582cr_line4a_specified") + SCHEDULE_A[:4]
 QBI_KEYS = ("amount", "w2_wages", "ubia", "sstb", "section_199a_dividends")
 
 
@@ -242,12 +253,22 @@ def prepare(k1s: list, year: int) -> dict:
         if any(v < 0 for v in credits.values()):
             raise ValueError(f"{what}: box 13 credits can't be negative (recapture is code R)")
         if any(credits.values()):
+            to = {}
             if _flag(k1, "credits_from_passive_activity", what):
-                raise ValueError(f"{what}: credits from a passive activity are limited on Form 8582-CR, which is not "
-                                 f"figured: state the allowed credit as gbc_passive_allowed or "
-                                 f"gbc_specified_passive_allowed and leave it off the K-1 ({TODO})")
+                # Form 8582-CR: line 3a (Part IV) for the low-income housing credit, line 1a (Part II) for rental real
+                # estate with active participation, line 4a for all other passive activity credits.
+                if credits["box13c"] and _flag(k1, "low_income_housing_before_1990", what):
+                    raise ValueError(f"{what}: low-income housing credits for property placed in service, or an "
+                                     f"interest acquired, before 1990 go on Form 8582-CR line 2, whose special "
+                                     f"allowance (Part III) is not figured ({TODO})")
+                line = "1a" if k1.get("active_participation") is True and any(
+                    v for b, v in credits.items() if b != "box13c") and _flag(
+                    k1, "passive_credits_from_rental_real_estate", what) else "4a"
+                to = {b: {"gbc_current_nonpassive": f"f8582cr_line{'3a' if b == 'box13c' else line}_other",
+                          "gbc_specified_current": f"f8582cr_line{'3a' if b == 'box13c' else line}_specified"}[fact]
+                      for b, fact in CREDITS.items()}
             for box, value in credits.items():
-                facts[CREDITS[box]] += value
+                facts[to.get(box, CREDITS[box])] += value
             a.update({box: value for box, value in credits.items() if value})
         b11 = k1.get("box11b")
         if b11 is not None:

@@ -360,9 +360,36 @@ def test_credits_go_to_their_form_3800_lines(kb, box, allowed, carried, tax):
     assert schedule_k1_1041.prepare([_k1(**{box: 9000}, credits_from_passive_activity=False)], 2025)["rows"][0][box] == 9000
 
 
-def test_passive_and_unmapped_credits_are_refused():
-    with pytest.raises(ValueError, match="Form 8582-CR"):
-        schedule_k1_1041.prepare([_k1(box13e=10, credits_from_passive_activity=True)], 2025)
+def test_passive_credits_go_to_form_8582_cr():
+    f = schedule_k1_1041.prepare([_k1(box13e=10, box13c=20, credits_from_passive_activity=True,
+                                      low_income_housing_before_1990=False)], 2025)["facts"]
+    assert (f["f8582cr_line4a_other"], f["f8582cr_line3a_specified"], f["gbc_current_nonpassive"]) == (10, 20, 0)
+    f = schedule_k1_1041.prepare([_k1(box13e=10, credits_from_passive_activity=True, active_participation=True,
+                                      passive_credits_from_rental_real_estate=True)], 2025)["facts"]
+    assert f["f8582cr_line1a_other"] == 10
+    with pytest.raises(ValueError, match="Part III"):
+        schedule_k1_1041.prepare([_k1(box13c=10, credits_from_passive_activity=True,
+                                      low_income_housing_before_1990=True)], 2025)
+
+
+def test_a_passive_trust_credit_is_limited_by_form_8582_cr(kb):
+    # 2025 single, wages 60,000, and a passive 3,000 credit (code E) with no passive income: Form 8582-CR line 6 is
+    # zero, so nothing is allowed and the 3,000 carries to next year's line 4b.
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+                  "estate_trust_k1s": [_k1(box13e=3000, credits_from_passive_activity=True)]}, kb)
+    v = {**wp.calculation["values"], **{c.name: c.value for c in wp.conclusions}}
+    assert (v["f8582cr_line37"], v["general_business_credit"], v["f8582cr_unallowed_other_line4"]) == (0, 0, 3000)
+    # With 20,000 of passive business income (box 6) the figures of tests/test_form_8582cr.py repeat: taxable income
+    # 64,250 (tax 9,055), 44,250 without it (5,075): line 6 3,980 of a 5,000 credit, 1,020 carried.
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+                  "estate_trust_k1s": [_k1(box6=20000, material_participation=False, trading_business=False,
+                                           box13e=5000, credits_from_passive_activity=True)]}, kb)
+    v = {**wp.calculation["values"], **{c.name: c.value for c in wp.conclusions}}
+    assert v["taxable_income"] == 64250
+    assert (v["f8582cr_line37"], v["general_business_credit"], v["f8582cr_unallowed_other_line4"]) == (3980, 3980, 1020)
+
+
+def test_unmapped_credits_are_refused():
     with pytest.raises(ValueError, match="credits_from_passive_activity"):
         schedule_k1_1041.prepare([_k1(box13e=10)], 2025)
     with pytest.raises(ValueError, match="box 13 codes F, G, I-K, M-R and ZZ"):
