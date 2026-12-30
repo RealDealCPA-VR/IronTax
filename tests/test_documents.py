@@ -206,3 +206,36 @@ def test_1098_1099g_and_1099nec(tmp_path):
     left = {(x["form"], x["box"]): x["why"] for x in out["not_placed"]}
     assert set(left) == {("1098", "2"), ("1098", "5"), ("1099-G", "2"), ("1099-NEC", "1a")}
     assert "from 2026 only" in left[("1098", "5")] and "Schedule C" in left[("1099-NEC", "1a")]
+
+
+def test_1099b_sale_becomes_a_form_8949_transaction(tmp_path):
+    b = fill(tmp_path, "f1099b.pdf", {"1a.": "100 sh. XYZ Co.", "1b.": "03/15/2024", "1c.": "06/20/2025",
+                                      "1d.": "10,000.00", "1e.": "6,000.00", "2.": "/2", "4.": "150",
+                                      "12.": "/1"}, part=None)
+    w = fill(tmp_path, "f1099b.pdf", {"1a.": "50 sh. ABC", "1b.": "01/10/2025", "1c.": "02/03/2025",
+                                      "1d.": "3,000", "1e.": "4,000", "1g.": "500", "2.": "/1"},
+             part=None, name="wash.pdf")
+    out = documents.facts_from([{"path": b}, {"path": w}])
+    assert out["facts"]["federal_withholding"].value == 150 and out["not_placed"] == []
+    first, wash = out["transactions"]
+    assert first == {"description": "100 sh. XYZ Co.", "date_acquired": "2024-03-15", "date_sold": "2025-06-20",
+                     "proceeds": 10000, "cost": 6000, "reported_on": "1099-B", "basis_reported": True,
+                     "source": "1099-B boxes 1a-1g, f1099b.pdf", "term": "long"}
+    assert wash["adjustment"] == 500 and wash["code"] == "W" and wash["basis_reported"] is False
+    # Hand-worked: Form 8949 box D, 10,000 - 6,000 = 4,000 long-term; box B, 3,000 - 4,000 + 500 = -500 short-term.
+    from irontax.form8949 import prepare
+    p = prepare(out["transactions"], 2025)
+    assert {r["box"]: r["gain_or_loss"] for r in p["rows"]} == {"D": 4000, "B": -500}
+
+
+def test_1099b_sales_not_placed_say_why(tmp_path):
+    cases = {"ordinary.pdf": ({"2.": "/3"}, "Ordinary"), "md.pdf": ({"1f.": "40"}, "market discount"),
+             "nobasis.pdf": ({"1e.": None}, "no cost or other basis"), "qof.pdf": ({"3.": "/2"}, "8997")}
+    base = {"1a.": "10 sh. Q", "1b.": "01/02/2024", "1c.": "05/06/2025", "1d.": "900", "1e.": "800"}
+    for name, (extra, why) in cases.items():
+        vals = {k: v for k, v in {**base, **extra}.items() if v is not None}
+        out = documents.facts_from([{"path": fill(tmp_path, "f1099b.pdf", vals, part=None, name=name)}])
+        assert out["transactions"] == [] and why in out["not_placed"][-1]["why"], name
+    f = fill(tmp_path, "f1099b.pdf", {"11.": "1,250"}, part=None, name="futures.pdf")
+    out = documents.facts_from([{"path": f}])
+    assert out["transactions"] == [] and "Form 6781" in out["not_placed"][0]["why"]

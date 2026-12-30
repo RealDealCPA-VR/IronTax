@@ -60,7 +60,7 @@
     <textarea id="lists" placeholder='{"partnership_k1s": [{"partnership": "P", "beginning_basis": 50000, "box1": 20000}]}'></textarea>
     <label for="casefile">Or load a case file (the JSON <code>irontax resolve</code> reads)</label>
     <input id="casefile" type="file" accept=".json,application/json">
-    <label for="docs">Or read tax documents: Forms W-2, 1098, 1099-INT, 1099-DIV, 1099-G, 1099-NEC, 1099-R filled in on the IRS's fillable
+    <label for="docs">Or read tax documents: Forms W-2, 1098, 1099-INT, 1099-DIV, 1099-G, 1099-NEC, 1099-R, and 1099-B sales, filled in on the IRS's fillable
       PDFs (the facts are added to More facts, each with its form, box and file)</label>
     <div class="row">
       <div><select id="docowner"><option value="taxpayer">Taxpayer's</option><option value="spouse">Spouse's</option></select></div>
@@ -220,8 +220,13 @@ $("docs").onchange = async e => {
     const clash = Object.keys(out.facts).filter(k => k in more || typed.includes(k));
     if (clash.length) throw new Error(`already given: ${clash.join(", ")} (clear them to take the documents' amounts)`);
     $("more").value = JSON.stringify({...more, ...out.facts}, null, 1);
+    if (out.transactions.length) {
+      const lists = $("lists").value.trim() ? JSON.parse($("lists").value) : {};
+      lists.transactions = [...(lists.transactions || []), ...out.transactions];
+      $("lists").value = JSON.stringify(lists, null, 1);
+    }
     const left = out.not_placed.map(n => `${n.form} box ${n.box} ${n.amount} (${n.document}): ${n.why}`);
-    $("status").textContent = `Read ${files.length} document(s): ${Object.keys(out.facts).length} facts added.` + (left.length ? " Not placed: " + left.join("; ") : "");
+    $("status").textContent = `Read ${files.length} document(s): ${Object.keys(out.facts).length} facts added` + (out.transactions.length ? `, ${out.transactions.length} sale(s) added to the case lists.` : ".") + (left.length ? " Not placed: " + left.join("; ") : "");
   } catch (err) { $("status").textContent = "Error: " + err.message; }
   e.target.value = "";
 };

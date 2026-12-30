@@ -115,7 +115,8 @@ def cmd_payroll(args) -> int:
 
 
 def cmd_extract(args) -> int:
-    """Facts from Forms W-2, 1098, 1099-INT, 1099-DIV, 1099-G, 1099-NEC and 1099-R (fillable IRS PDFs; others through --model)."""
+    """Facts from Forms W-2, 1098, 1099-INT, 1099-DIV, 1099-G, 1099-NEC and 1099-R, and Form 1099-B sales as transactions
+    (fillable IRS PDFs; others through --model)."""
     from . import documents
     from .knowledge import load_knowledge
     docs = [{"path": p} for p in args.documents] + [{"path": p, "owner": "spouse"} for p in args.spouse or []]
@@ -139,14 +140,15 @@ def cmd_extract(args) -> int:
     if refused:
         print("\n".join(f"error: {r}" for r in refused), file=sys.stderr)
         return 2
-    out = documents.facts_from(fielded) if fielded else {"facts": {}, "documents": [], "not_placed": []}
+    out = documents.facts_from(fielded) if fielded else {"facts": {}, "documents": [], "not_placed": [],
+                                                          "transactions": []}
     clash = sorted(set(out["facts"]) & set(by_model))
     if clash:
         print(f"error: {', '.join(clash)} come from both a fillable form and a model reading: give one", file=sys.stderr)
         return 2
     facts = {**out["facts"], **by_model}
     data = {"facts": {k: v.to_dict() for k, v in facts.items()}, "documents": out["documents"],
-            "not_placed": out["not_placed"]}
+            "transactions": out["transactions"], "not_placed": out["not_placed"]}
     if args.case:
         case = _load_json_arg(args.case)
         stated = sorted(set(case.get("facts") or {}) & set(facts))
@@ -155,9 +157,13 @@ def cmd_extract(args) -> int:
                   file=sys.stderr)
             return 2
         case.setdefault("facts", {}).update(data["facts"])
+        case.setdefault("transactions", []).extend(out["transactions"])
         Path(args.save_case or args.case).write_text(json.dumps(to_jsonable(case), indent=2) + "\n", encoding="utf-8")
-        print(f"wrote {args.save_case or args.case} ({len(facts)} facts from {len(docs)} documents)", file=sys.stderr)
+        print(f"wrote {args.save_case or args.case} ({len(facts)} facts and {len(out['transactions'])} sales "
+              f"from {len(docs)} documents)", file=sys.stderr)
     lines = [f"{k}: {v.value}  ({v.ref})" for k, v in sorted(facts.items())]
+    lines += [f"sale: {t['description']}, {t['date_acquired']} to {t['date_sold']}, proceeds {t['proceeds']}, "
+              f"cost {t['cost']}  ({t['source']})" for t in out["transactions"]]
     lines += [f"not placed: {n['form']} box {n['box']} {n['amount']} ({n['document']}): {n['why']}"
               for n in out["not_placed"]]
     _out(data, args.json, "\n".join(lines) or "no facts")
@@ -606,7 +612,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--year", type=int)
     sp.add_argument("--out")
 
-    sp = add("extract", cmd_extract, "facts from Forms W-2, 1098, 1099-INT, 1099-DIV, 1099-G, 1099-NEC and 1099-R (fillable IRS PDFs)")
+    sp = add("extract", cmd_extract, "facts from Forms W-2, 1098, 1099-INT, 1099-DIV, 1099-G, 1099-NEC and 1099-R, "
+                                       "and 1099-B sales (fillable IRS PDFs)")
     sp.add_argument("documents", nargs="*", help="the taxpayer's PDFs")
     sp.add_argument("--spouse", nargs="+", help="the spouse's PDFs")
     sp.add_argument("--ira", nargs="+", help="Forms 1099-R from an IRA (box 7 IRA/SEP/SIMPLE checked)")

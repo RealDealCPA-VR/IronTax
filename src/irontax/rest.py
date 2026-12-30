@@ -10,7 +10,8 @@ page elsewhere cannot reach it through DNS rebinding. No authentication: it is a
                        format?: "json"|"markdown"
   POST /api/plan       {tax_year, facts, objective?, max_actions?, as_of?, calendar?}
   POST /api/extract    {documents: [{name, data: base64 PDF, owner?: "taxpayer"|"spouse", ira?: bool}]} -> facts
-                       from fillable IRS Forms W-2 and 1099 (irontax.documents; needs pypdf)
+                       and Form 1099-B transactions from fillable IRS Forms W-2, 1098 and 1099 (irontax.documents;
+                       needs pypdf)
 """
 from __future__ import annotations
 
@@ -99,7 +100,7 @@ def extract(body: dict) -> dict:
         out = facts_from(given)
     return {"facts": {k: v.to_dict() for k, v in out["facts"].items()},
             "documents": [{**r, "path": Path(r["path"]).name} for r in out["documents"]],
-            "not_placed": out["not_placed"]}
+            "transactions": out["transactions"], "not_placed": out["not_placed"]}
 
 
 class Handler(BaseHTTPRequestHandler):

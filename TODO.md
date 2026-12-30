@@ -173,6 +173,14 @@ Global acceptance rules (apply to every task):
   interest deducted earlier) and box 5 (mortgage insurance premiums, deductible from 2026 only); 1099-G box 2 (the
   tax benefit rule); 1099-NEC box 1a (Schedule C or other income). Still open: images (OCR), Form 1099-B (each sale
   through Form 8949), SSA-1099 (not an IRS fillable form) and substitute statements printed by payers.
+  Part 5 done 2026-12-30: Form 1099-B (the IRS fillable PDF; fixture with URL and SHA-256): the sale becomes a
+  Form 8949 transaction (1a description, 1b/1c dates as MM/DD/YYYY, 1d proceeds, 1e cost, 1g wash sale as a code W
+  adjustment, box 2 short/long as the term where 1b is blank or VARIOUS, box 3 collectibles, box 12 basis reported),
+  box 4 is withholding; through irontax extract (--case adds the transactions), MCP, REST and the GUI (added to the case
+  lists). Not placed, each with why: box 2 Ordinary, 1f market discount, no basis in 1e, box 3 QOF, box 7, boxes 8-11
+  (Form 6781), box 13 bartering. Checked end to end: an extracted long-term sale of 10,000 less 6,000 with wages 60,000
+  for 2025 gives taxable income 48,250 and total tax 5,075 (the 4,000 gain at 0%). Still open: images (OCR), SSA-1099,
+  substitute statements printed by payers (a broker's composite statement).
 - [ ] 7.7 Package the MCP server for others to install: a one-command install (`pip install irontax` / `uvx irontax mcp`), a
   config snippet for Claude Desktop and Claude Code, tool descriptions that walk an agent through asking for missing
   facts, a listing in the MCP registry, and a test that drives the server over stdio exactly as a client would
@@ -2552,6 +2560,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Form 1099-B sales, 7.6 part 5):** the sale on a 1099-B becomes a Form 8949 transaction.
+  Gate: 2,236 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,142 authorities, 659 snapshots.
 - **2026-12-30 (Forms 1098, 1099-G and 1099-NEC, 7.6 part 4):** three more documents read box by box.
   Gate: 2,234 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,142 authorities, 659 snapshots.
 - **2026-12-30 (document upload in the GUI and REST, 7.6 part 3):** POST /api/extract and a document picker.

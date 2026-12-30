@@ -1,4 +1,5 @@
-"""Facts from tax documents: Forms W-2, 1099-INT, 1099-DIV, 1099-R, 1099-G, 1099-NEC and 1098 (TODO 7.6).
+"""Facts from tax documents: Forms W-2, 1099-INT, 1099-DIV, 1099-R, 1099-G, 1099-NEC and 1098 (TODO 7.6), and
+the sale on a Form 1099-B as a Form 8949 transaction.
 
 A fillable IRS PDF (the form the IRS publishes, filled in by a payroll system, a payer or by hand) is read without any
 guessing: each field's box comes from the form's own caption (the ``<speak>`` text of its XFA template, such as "1.
@@ -15,6 +16,7 @@ from __future__ import annotations
 import re
 import shutil
 import subprocess
+from datetime import date
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
@@ -39,6 +41,8 @@ FORMS = {
     "1099-G": {"marker": "Unemployment compensation", "boxes": {"1": "other_income", "4": "federal_withholding"}},
     "1099-NEC": {"marker": "Nonemployee compensation", "boxes": {"4": "federal_withholding"}},
     # Schedule A line 8a: "home mortgage interest and points reported on Form 1098" (boxes 1 and 6).
+    # One sale per form: boxes 1a-1g and 2, 3, 5 and 12 become a transaction for Form 8949 (see _sale).
+    "1099-B": {"marker": "Cost or other basis", "boxes": {"4": "federal_withholding"}},
     "1098": {"marker": "Mortgage interest received from payer", "boxes": {
         "1": "mortgage_interest_form_1098", "6": "mortgage_interest_form_1098"}},
 }
@@ -58,7 +62,18 @@ WHY = {("1099-R", "2a"): "the taxable amount (Form 1040 line 4b or 5b) is box 2a
        ("1098", "4"): "a refund of mortgage interest deducted in an earlier year is income for that part: state it",
        ("1098", "5"): "mortgage insurance premiums are deductible from 2026 only: state mortgage_insurance_premiums "
                       "for a 2026 return",
-       ("1098", "2"): "the outstanding principal is for the Pub. 936 limits, which IronTax flags"}
+       ("1098", "2"): "the outstanding principal is for the Pub. 936 limits, which IronTax flags",
+       ("1099-B", "13"): "bartering income is Schedule C or other income: state it",
+       ("1099-B", "1256"): "regulated futures, foreign currency contracts and section 1256 options (boxes 8-11) go "
+                           "on Form 6781, which this reading does not prepare: state them",
+       ("1099-B", "1f"): "accrued market discount is interest income and a code D adjustment: state the sale "
+                         "and the interest",
+       ("1099-B", "ordinary"): "box 2 'Ordinary': the gain or loss is ordinary, not a Form 8949 sale: state it",
+       ("1099-B", "QOF"): "box 3 'QOF': a qualified opportunity fund investment also needs Form 8997: state the sale",
+       ("1099-B", "7"): "box 7: the loss is not allowed on the amount in box 1d: state the sale as allowed",
+       ("1099-B", "1e"): "no cost or other basis in box 1e: state the sale with its basis",
+       ("1099-B", "dates"): "box 1b or 1c is not a date (MM/DD/YYYY) and box 2 does not say the term: state the sale"}
+SALE_BOXES = {"1d", "1e", "1f", "1g", "8", "9", "10", "11"}
 
 
 class DocumentError(ValueError):
@@ -123,7 +138,8 @@ def read_fields(path: str | Path) -> dict[str, Any]:
                             "text, or state the amounts")
     form = next((f for f, spec in FORMS.items() if any(spec["marker"] in c for c in caps.values())), None)
     if form is None:
-        raise DocumentError(f"{path}: not a Form W-2, 1099-INT, 1099-DIV, 1099-R, 1099-G, 1099-NEC or 1098 ({TODO})")
+        raise DocumentError(f"{path}: not a Form W-2, 1098, 1099-B, 1099-DIV, 1099-G, 1099-INT, 1099-NEC or 1099-R "
+                            f"({TODO})")
     copies: dict[str, dict] = {}
     for full, field in fields.items():
         short = full.rsplit(".", 1)[-1].split("[")[0]
@@ -158,6 +174,8 @@ def _copy(form: str, fields: dict, where: str) -> dict:
     boxes: dict[str, Decimal] = {}
     box12: dict[str, list] = {}
     checks: list[str] = []
+    text: dict[str, str] = {}      # Form 1099-B: boxes 1a-1c
+    states: dict[str, str] = {}    # Form 1099-B: which choice of a checkbox group (box 2: /1 short, /2 long, /3 ordinary)
     for short, (caption, value) in sorted(fields.items()):
         parsed = _box(caption)
         if parsed is None:
@@ -165,6 +183,11 @@ def _copy(form: str, fields: dict, where: str) -> dict:
         box, rest = parsed
         if value.startswith("/"):   # a checkbox: on
             checks.append(f"{box}. {rest}".strip())
+            if form == "1099-B":
+                states[box] = value
+            continue
+        if form == "1099-B" and box in ("1a", "1b", "1c"):
+            text[box] = value.strip()
             continue
         if form == "W-2" and box.startswith("12"):
             slot = box12.setdefault(box, [None, None])
@@ -182,7 +205,58 @@ def _copy(form: str, fields: dict, where: str) -> dict:
             boxes[key] = boxes.get(key, Decimal(0)) + _amount(value, f"{where} box {box}")
         except DocumentError:
             continue
-    return {"boxes": boxes, "box12": sorted((c, a) for c, a in box12.values() if c or a), "checks": sorted(checks)}
+    out = {"boxes": boxes, "box12": sorted((c, a) for c, a in box12.values() if c or a), "checks": sorted(checks)}
+    return {**out, "text": text, "states": states} if form == "1099-B" else out
+
+
+def _iso(raw: str) -> str | None:
+    """MM/DD/YYYY (as payers print it) or YYYY-MM-DD -> YYYY-MM-DD; VARIOUS and INHERITED as they are."""
+    raw = raw.strip().upper()
+    if raw in ("VARIOUS", "INHERITED"):
+        return raw
+    m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", raw)
+    if m:
+        raw = f"{m[3]}-{int(m[1]):02d}-{int(m[2]):02d}"
+    try:
+        return date.fromisoformat(raw).isoformat()
+    except ValueError:
+        return None
+
+
+def _sale(r: dict, name: str) -> tuple[dict | None, list[dict]]:
+    """The sale on one Form 1099-B as a Form 8949 transaction (form8949.py), or why it is not placed."""
+    b, text, st = r["boxes"], r["text"], r["states"]
+    left = [{"document": name, "form": "1099-B", "box": box, "amount": str(b[box]), "why": WHY[("1099-B", "1256")]}
+            for box in ("8", "9", "10", "11") if b.get(box)]
+    term = {"/1": "short", "/2": "long"}.get(st.get("2", ""))
+    why = (WHY[("1099-B", "ordinary")] if st.get("2") == "/3" else
+           WHY[("1099-B", "QOF")] if st.get("3") == "/2" else
+           WHY[("1099-B", "7")] if "7" in st else
+           WHY[("1099-B", "1f")] if b.get("1f") else None)
+    if why is None and ("1d" in b or "1c" in text):
+        if "1e" not in b:
+            why = WHY[("1099-B", "1e")]
+        else:
+            sold, acquired = _iso(text.get("1c", "")), _iso(text.get("1b", "")) if text.get("1b") else None
+            if acquired is None and term:
+                acquired = "VARIOUS"
+            if sold is None or sold in ("VARIOUS", "INHERITED") or acquired is None or "1d" not in b:
+                why = WHY[("1099-B", "dates")]
+    if why:
+        return None, left + [{"document": name, "form": "1099-B", "box": "1a-1g", "amount": str(b.get("1d", "")),
+                              "why": why}]
+    if "1d" not in b:
+        return None, left
+    sale = {"description": text.get("1a") or f"sale reported on {name}", "date_acquired": acquired,
+            "date_sold": sold, "proceeds": b["1d"], "cost": b["1e"], "reported_on": "1099-B",
+            "basis_reported": "12" in st, "source": f"1099-B boxes 1a-1g, {name}"}
+    if b.get("1g"):
+        sale.update(adjustment=b["1g"], code="W")
+    if term:
+        sale["term"] = term
+    if st.get("3") == "/1":
+        sale["collectible"] = True
+    return sale, left
 
 
 def facts_from(documents: list[dict]) -> dict[str, Any]:
@@ -191,7 +265,7 @@ def facts_from(documents: list[dict]) -> dict[str, Any]:
     totals: dict[str, Decimal] = {}
     refs: dict[str, list[str]] = {}
     flags: dict[str, bool] = {}
-    read, not_placed = [], []
+    read, not_placed, sales = [], [], []
 
     def put(fact: str, amount: Decimal, ref: str):
         totals[fact] = totals.get(fact, Decimal(0)) + amount
@@ -206,6 +280,11 @@ def facts_from(documents: list[dict]) -> dict[str, Any]:
         read.append({"path": path, "form": form, "owner": owner, "boxes": {k: str(v) for k, v in r["boxes"].items()},
                      "box12": [[c, str(a)] for c, a in r["box12"]], "checks": r["checks"]})
         mapping = dict(FORMS[form]["boxes"])
+        if form == "1099-B":
+            sale, left = _sale(r, name)
+            not_placed += left
+            if sale:
+                sales.append(sale)
         if form == "1099-R":
             if "ira" not in doc:
                 raise DocumentError(f"{path}: say whether the Form 1099-R is from an IRA (box 7 'IRA/SEP/SIMPLE' "
@@ -213,6 +292,8 @@ def facts_from(documents: list[dict]) -> dict[str, Any]:
             mapping["1"] = "ira_distributions" if doc["ira"] else "pensions_annuities"
         for box, amount in r["boxes"].items():
             fact = mapping.get(box)
+            if form == "1099-B" and box in SALE_BOXES:
+                continue
             if fact is None:
                 if amount:
                     not_placed.append({"document": name, "form": form, "box": box, "amount": str(amount),
@@ -233,7 +314,7 @@ def facts_from(documents: list[dict]) -> dict[str, Any]:
                 f"W-2 box 13 'Retirement plan', {name}")
     facts = {k: Fact(v, "document", "; ".join(refs[k])) for k, v in totals.items()}
     facts.update({k: Fact(v, "document", "; ".join(refs[k])) for k, v in flags.items()})
-    return {"facts": facts, "documents": read, "not_placed": not_placed}
+    return {"facts": facts, "documents": read, "not_placed": not_placed, "transactions": sales}
 
 
 def document_text(path: str | Path) -> str:

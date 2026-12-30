@@ -67,7 +67,9 @@ TOOLS = {
                                                        "rejected"},
             "calendar": {"type": "object", "description": "due dates that differ from the defaults (an extension)"}}}},
     "irontax_extract": {
-        "description": "Facts from Forms W-2, 1098, 1099-INT, 1099-DIV, 1099-G, 1099-NEC and 1099-R filled in on the IRS's fillable PDFs (local "
+        "description": "Facts from Forms W-2, 1098, 1099-INT, 1099-DIV, 1099-G, 1099-NEC and 1099-R, and the sale on a Form "
+                       "1099-B as a transaction (pass transactions to irontax_resolve for Form 8949), filled in on the "
+                       "IRS's fillable PDFs (local "
                        "files the user names; needs pypdf). Each box is read from the caption the form itself carries; "
                        "each fact comes back as {value, source: document, ref: form, box and file}, ready for "
                        "irontax_resolve. Boxes it does not place are listed in not_placed: ask the user about them. A "
@@ -121,7 +123,7 @@ def call_tool(name: str, args: dict) -> dict:
         from .documents import facts_from
         out = facts_from(list(args["documents"]))
         return {"facts": {k: v.to_dict() for k, v in out["facts"].items()}, "documents": out["documents"],
-                "not_placed": out["not_placed"]}
+                "transactions": out["transactions"], "not_placed": out["not_placed"]}
     if name == "irontax_rules":
         if args.get("rule_id"):
             r = kb.registry.rules[args["rule_id"]]

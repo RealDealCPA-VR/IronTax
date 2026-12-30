@@ -13,3 +13,4 @@ template (for example "1. Wages, tips, other compensation."). No tax figure come
 | f1098.pdf | Form 1098, Mortgage Interest Statement (Rev. April 2025) | https://www.irs.gov/pub/irs-pdf/f1098.pdf | 304da9c0f67a46ff04ba831359185dc13dde335199cbf7c413dc879e5410dd87 |
 | f1099g.pdf | Form 1099-G (Rev. December 2026) | https://www.irs.gov/pub/irs-pdf/f1099g.pdf | 65a416c52508d8a3d77ee1734194767d1e1c8a607c778fd1914dd1a62da569a2 |
 | f1099nec.pdf | Form 1099-NEC (Rev. December 2026) | https://www.irs.gov/pub/irs-pdf/f1099nec.pdf | 68a8f00078be6dd6a4912cc4209df317b31840d5fe19560222d39df9f2f7ff49 |
+| f1099b.pdf | Form 1099-B (the form posted for 2027) | https://www.irs.gov/pub/irs-pdf/f1099b.pdf | af28f32c74b5d7a8604024adaffc768de351a32c1818dc8d952e46d85942f5d0 |
