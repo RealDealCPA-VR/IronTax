@@ -910,7 +910,14 @@ Global acceptance rules (apply to every task):
   2026-12-27: line 3 from a debt_financed_stock list, figured stock by stock (foreign corporations on the U.S.-source
   portion, section 245(a)(1)), with the per-stock statement in the work paper. Part 7 done 2026-12-27: line 21, the
   section 247 deduction (40% of the smaller of preferred dividends paid or taxable income without it; refused by name
-  with an NOL carryover), and guard fed.corp.guard.other_dividends removed: every Schedule C line is computed.)
+  with an NOL carryover), and guard fed.corp.guard.other_dividends removed: every Schedule C line is computed. Part 8 done
+  2026-12-30: the section 382 limitation in a post-change year (26 U.S.C. 382(a), (b)(1)-(2), (c)(1), (d)(1),
+  (e)(1), stored as usc-26-382-2023): the value of the old loss corporation times the long-term tax-exempt rate (both
+  stated), plus the unused limitation carried in, caps the pre-2018 and then the post-2017 NOLs used (with the 80%
+  limit); zero when the business enterprise was not continued; the unused limitation is carried out
+  (corp_s382_unused_limitation_out). Refused by name: the year that includes the change date (382(b)(3)), built-in
+  gains or losses (382(h)), carryovers not all pre-change losses, and 382(c)(2). Guard fed.corp.guard.ownership_change
+  became fed.corp.guard.section_384 (input corp_section_384_acquisition), still open.)
 - [ ] 13.18 What 13.6 refuses or guards: Schedule K-1 (Form 1041) for each beneficiary (DNI by class of income, and
   the beneficiary side, now guarded by fed.ind.guard.k1), the Schedule D Tax Worksheet, Schedule I alternative
   minimum tax (stated today), the net operating loss of an estate or trust, grantor trusts, ESBTs and other special
@@ -2343,6 +2350,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (section 382 limitation, 13.17 part 8):** pre-change NOLs capped by value x long-term tax-exempt rate.
+  Gate: 2,160 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 203 rules, 1,087 authorities, 645 snapshots.
 - **2026-12-30 (K-1 code H, 13.16 part 66):** the undistributed capital gains credit on Schedule 3 line 13a.
   Gate: 2,152 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 203 rules, 1,083 authorities, 644 snapshots.
 - **2026-12-30 (Schedule J with the QDCG worksheet, 13.32 part 7):** line 4 on Schedule J line 3.

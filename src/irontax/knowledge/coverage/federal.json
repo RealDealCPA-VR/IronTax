@@ -320,7 +320,7 @@
         {
           "form": "Sections 382 and 384 on Form 1120, and consolidated returns and special computations",
           "guards": [
-            "fed.corp.guard.ownership_change",
+            "fed.corp.guard.section_384",
             "fed.corp.guard.consolidated_return"
           ]
         },

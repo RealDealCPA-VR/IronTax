@@ -68,6 +68,45 @@ def test_the_80_percent_limit_applies_to_post_2017_nols_after_pre_2018_nols(kb):
     assert r.values["corp_nol_carryover_out"] == 120000 and r.values["corp_sch_j_line1a"] == 4200
 
 
+S382 = {"corp_section_382_ownership_change": True, "corp_nol_all_pre_change": True,
+        "corp_section_382_old_loss_corp_value": 1000000, "corp_section_382_rate": 0.035}
+
+
+@pytest.mark.parametrize("extra, line29a, carry_out, unused_out", [
+    # Section 382(b)(1): limitation 1,000,000 x 3.5% = 35,000. Taxable income 150,000, carryovers pre-2018 50,000 and
+    # post-2017 200,000: pre-2018 used 35,000, post-2017 nothing (no limitation left).
+    ({}, 35000, 215000, 0),
+    # Section 382(b)(2): 20,000 unused from last year makes the limitation 55,000; pre-2018 50,000, then post-2017 5,000.
+    ({"corp_section_382_unused_limitation_in": 20000}, 55000, 195000, 0),
+    # A limitation above what the 80% rule allows: 1,000,000 x 15% = 150,000 -> pre-2018 50,000 and post-2017 80,000
+    # (80% of 100,000), 20,000 of the limitation unused and carried forward.
+    ({"corp_section_382_rate": 0.15}, 130000, 120000, 20000),
+    # Section 382(c)(1): the business enterprise not continued -> limitation zero.
+    ({"corp_section_382_continuity_met": False}, 0, 250000, 0),
+])
+def test_the_section_382_limitation_caps_pre_change_losses(kb, extra, line29a, carry_out, unused_out):
+    facts = {"corp_gross_receipts": 400000, "corp_deductions": 250000, "corp_nol_carryover_pre2018": 50000,
+             "corp_nol_carryover_post2017": 200000, **S382, **extra}
+    r = calc(kb, 2025, facts, ["corp_line29a", "corp_line30", "corp_nol_carryover_out",
+                               "corp_s382_unused_limitation_out"])
+    assert r.values["corp_line29a"] == line29a and r.values["corp_line30"] == 150000 - line29a
+    assert r.values["corp_nol_carryover_out"] == carry_out
+    assert r.values["corp_s382_unused_limitation_out"] == unused_out
+
+
+@pytest.mark.parametrize("extra, message", [
+    ({"corp_section_382_change_year": True}, "382(b)(3)"),
+    ({"corp_section_382_built_in_items": True}, "382(h)"),
+    ({"corp_nol_all_pre_change": False}, "not all pre-change"),
+    ({"corp_section_382_continuity_met": False, "corp_section_382_unused_limitation_in": 1}, "382(c)(2)"),
+])
+def test_section_382_refusals(kb, extra, message):
+    facts = {"corp_gross_receipts": 400000, "corp_deductions": 250000, "corp_nol_carryover_post2017": 200000,
+             **S382, **extra}
+    r = calc(kb, 2026, facts, ["corp_line30"])
+    assert "corp_line30" not in r.values and message in r.abstained["corp_line30"]
+
+
 def test_a_loss_year_creates_an_nol_carryover(kb):
     r = calc(kb, 2025, {"corp_gross_receipts": 100000, "corp_deductions": 130000, "corp_nol_carryover_post2017": 5000},
              ["corp_line29a", "corp_line30", "corp_nol_generated", "corp_nol_carryover_out", "corp_sch_j_line1a"])
@@ -118,15 +157,15 @@ def test_schedule_j_and_payments(kb):
 
 
 def test_a_corporation_case_runs_only_its_own_issues_and_guards(kb):
-    wp, v = corp(kb, 2026, {"corp_gross_receipts": 50000, "corp_nol_limited_by_ownership_change": True})
+    wp, v = corp(kb, 2026, {"corp_gross_receipts": 50000, "corp_section_384_acquisition": True})
     assert v["corp_line31"] == 10500 and "total_income" not in v
-    assert [g["rule"] for g in wp.calculation["guards_fired"]] == ["fed.corp.guard.ownership_change"]
+    assert [g["rule"] for g in wp.calculation["guards_fired"]] == ["fed.corp.guard.section_384"]
     assert not wp.calculation.get("guards_undetermined")
     assert "(Form 1120)" in render_markdown(wp).splitlines()[0]
 
 
 def test_an_individual_case_does_not_run_corporation_guards(kb):
-    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 1000, "corp_nol_limited_by_ownership_change": True}}, kb)
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 1000, "corp_section_384_acquisition": True}}, kb)
     assert not [g for g in wp.calculation["guards_fired"] if g["rule"].startswith("fed.corp.")]
 
 

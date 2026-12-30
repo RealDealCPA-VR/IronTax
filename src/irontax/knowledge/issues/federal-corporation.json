@@ -36,6 +36,7 @@
       ],
       "targets": [
         "corp_nol_carryover_out",
+        "corp_s382_unused_limitation_out",
         "corp_nol_generated",
         "corp_line19",
         "corp_charitable_carryover_out"

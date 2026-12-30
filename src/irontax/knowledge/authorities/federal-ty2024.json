@@ -8858,5 +8858,63 @@
       "Complete Form 2210-F through line 15 without regard to the waiver. Enter the amount you want waived in parentheses on the dotted line to the left of line 16. Subtract this amount from the total penalty you figured without regard to the waiver, and enter the result on line 16."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "irc-382-a",
+    "citation": "IRC §382(a)",
+    "title": "26 U.S.C. 382(a): the general rule",
+    "type": "statute",
+    "source_id": "usc-26-382-2023",
+    "locator": "26 U.S.C. §382(a)",
+    "url": "https://www.govinfo.gov/link/uscode/26/382?link-type=pdf&year=2023",
+    "excerpts": [
+      "The amount of the taxable income of any new loss corporation for any post-change year which may be offset by pre-change losses shall not exceed the section 382 limitation for such year."
+    ],
+    "verification": "verified",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo)."
+  },
+  {
+    "id": "irc-382-b",
+    "citation": "IRC §382(b)(1)-(2)",
+    "title": "26 U.S.C. 382(b)(1)-(2): the section 382 limitation and its carryforward",
+    "type": "statute",
+    "source_id": "usc-26-382-2023",
+    "locator": "26 U.S.C. §382(b)",
+    "url": "https://www.govinfo.gov/link/uscode/26/382?link-type=pdf&year=2023",
+    "excerpts": [
+      "the section 382 limitation for any post-change year is an amount equal to— (A) the value of the old loss corporation, multiplied by (B) the long-term tax-exempt rate.",
+      "If the section 382 limitation for any postchange year exceeds the taxable income of the new loss corporation for such year which was offset by pre-change losses, the section 382 limitation for the next post-change year shall be increased by the amount of such excess."
+    ],
+    "verification": "verified",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo)."
+  },
+  {
+    "id": "irc-382-c",
+    "citation": "IRC §382(c)(1)",
+    "title": "26 U.S.C. 382(c)(1): continuity of business enterprise",
+    "type": "statute",
+    "source_id": "usc-26-382-2023",
+    "locator": "26 U.S.C. §382(c)(1)",
+    "url": "https://www.govinfo.gov/link/uscode/26/382?link-type=pdf&year=2023",
+    "excerpts": [
+      "if the new loss corporation does not continue the business enterprise of the old loss corporation at all times during the 2-year period beginning on the change date, the section 382 limitation for any post-change year shall be zero."
+    ],
+    "verification": "verified",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo)."
+  },
+  {
+    "id": "irc-382-d",
+    "citation": "IRC §382(d)(1) and (e)(1)",
+    "title": "26 U.S.C. 382(d)(1) and (e)(1): pre-change loss and value of the old loss corporation",
+    "type": "statute",
+    "source_id": "usc-26-382-2023",
+    "locator": "26 U.S.C. §382(d)-(e)",
+    "url": "https://www.govinfo.gov/link/uscode/26/382?link-type=pdf&year=2023",
+    "excerpts": [
+      "The term ‘‘pre-change loss’’ means— (A) any net operating loss carryforward of the old loss corporation to the taxable year ending with the ownership change or in which the change date occurs",
+      "the value of the old loss corporation is the value of the stock of such corporation (including any stock described in section 1504(a)(4)) immediately before the ownership change."
+    ],
+    "verification": "verified",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo)."
   }
 ]

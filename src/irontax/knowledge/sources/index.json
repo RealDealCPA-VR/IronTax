@@ -7816,5 +7816,17 @@
   "text_sha256": "f011edf43ba0f51070f2e8584d827c54445503c36b81799ef36abbd6e3549c8f",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "usc-26-382-2023",
+  "title": "26 U.S.C. 382: Limitation on net operating loss carryforwards and certain built-in losses following ownership change (2023 edition)",
+  "url": "https://www.govinfo.gov/link/uscode/26/382?link-type=pdf&year=2023",
+  "retrieved": "2026-12-30",
+  "original_sha256": "5bedd870d249c2c0789e66f6f71de9e98a3e11884a783965812f46c3a21bdd59",
+  "original_bytes": 183305,
+  "file": "usc-26-382-2023.txt",
+  "text_sha256": "dfcdd6dda3d26738b24908d1cfa2cc7886f8edf6ee393e56701d1631fb0bd4ee",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]
