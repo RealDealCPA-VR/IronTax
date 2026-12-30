@@ -282,8 +282,6 @@ def test_overall_domestic_loss_recapture(balance, recapture):
     ({"ftc_general_ofl_balance": 1000, "ftc_ofl_recapture_pct": 0.4}, "ftc_ofl_recapture", "50% or more"),
     ({"ftc_ofl_disposition": True}, "ftc_ofl_recapture", "section 904(f)(3)"),
     ({"ftc_general_odl_balance": 1000, "ftc_odl_election_100": True}, "ftc_odl_recapture", "section 904(g)(5)"),
-    ({"ftc_passive_income": 3000, "ftc_passive_gross_foreign": 3000, "ftc_gross_income_all": 103000, "ftc_passive_losses": 10000,
-      "ftc_general_sll_balance": 10000}, "ftc_general_sll_recap", "starts from zero"),
 ])
 def test_loss_account_refusals(facts, step, words):
     wp = run(**{**WAGES, **facts})
@@ -326,6 +324,33 @@ def test_general_loss_nets_the_passive_account():
     assert value(wp, "ftc_general_sll_new") == Decimal("3286.65")
     assert value(wp, "ftc_general_sll_balance_next") == Decimal("3286.65")
     assert value(wp, "ftc_passive_sll_balance_next") == 0
+
+
+def test_rest_of_a_netted_account_is_recaptured_into_the_loss_category():
+    # NET_PG with a 10,000 general account: 7,456.75 of it nets against the new passive account, and the other
+    # 2,543.25 is recaptured out of the 9,500.35 of general income left (Step Six) into the passive category. The passive
+    # loss was allocated to general income, so the passive category starts from zero (Treas. Reg. 1.904(g)-3(k)(6)
+    # Example 6) and ends with 2,543.25: line 16 = 7,456.75 + 2,543.25. General: 16,957.10 - 7,456.75 - 2,543.25.
+    wp = run(**{**NET_PG, "ftc_general_sll_balance": 10000})
+    assert value(wp, "ftc_general_line16") == Decimal("-10000.00")
+    assert value(wp, "ftc_general_line17") == Decimal("6957.10")
+    assert value(wp, "ftc_passive_line16") == Decimal("10000.00")
+    assert value(wp, "ftc_passive_line17") == Decimal("2543.25")
+    assert value(wp, "ftc_passive_sll_new") == 0
+    assert value(wp, "ftc_general_sll_balance_next") == 0 and value(wp, "ftc_passive_sll_balance_next") == 0
+
+
+def test_overall_domestic_loss_recaptured_into_the_loss_category():
+    # The NET_PG passive loss (no separate limitation loss accounts) with a 5,000 passive overall domestic loss
+    # account. U.S. source taxable income is 84,250 - 9,500.35 = 74,749.65; half is more than 5,000, so all 5,000 is
+    # passive income (Step Seven). The passive loss went to general income, so the passive category starts from zero
+    # and line 17 is 5,000 (line 16 = 7,456.75 + 5,000).
+    wp = run(**{**NET_PG, "ftc_general_sll_balance": 0, "ftc_passive_odl_balance": 5000})
+    assert value(wp, "ftc_passive_line16") == Decimal("12456.75")
+    assert value(wp, "ftc_passive_line17") == Decimal("5000.00")
+    assert value(wp, "ftc_general_line17") == Decimal("9500.35")
+    assert value(wp, "ftc_passive_odl_balance_next") == 0
+    assert value(wp, "ftc_passive_sll_balance_next") == Decimal("7456.75")
 
 
 AMT_FTC = {"wages": 200000, "has_foreign_taxes": True, "ftc_general_income": 50000, "ftc_general_gross_foreign": 50000,

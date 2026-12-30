@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_1116",
-    "version": "1.7.0",
+    "version": "1.8.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Foreign tax credit (Form 1116, passive and general category income; Schedule 3 line 1)",
@@ -858,7 +858,7 @@
       },
       {
         "name": "ftc_passive_sll_recap",
-        "expr": "0 if ftc_passive_sll_balance - ftc_passive_sll_netted == 0 else (unsupported('after netting offsetting separate limitation loss accounts, the rest of the passive account would be recaptured into the general category, which has a loss this year; that category then starts from zero (Treas. Reg. 1.904(g)-3(k)(6) Example 6), which is not figured (TODO 13.25)') if ftc_passive_adj2 < 0 else min(ftc_passive_sll_balance - ftc_passive_sll_netted, max(0, ftc_passive_inc3 + ftc_passive_adj4)))",
+        "expr": "0 if ftc_passive_sll_balance - ftc_passive_sll_netted == 0 else min(ftc_passive_sll_balance - ftc_passive_sll_netted, max(0, ftc_passive_inc3 + ftc_passive_adj4))",
         "line": "Adjustment 5: passive income recharacterized as general income (the passive separate limitation loss account)",
         "authority": [
           "f1116-2024",
@@ -884,7 +884,7 @@
       },
       {
         "name": "ftc_general_sll_recap",
-        "expr": "0 if ftc_general_sll_balance - ftc_general_sll_netted == 0 else (unsupported('after netting offsetting separate limitation loss accounts, the rest of the general account would be recaptured into the passive category, which has a loss this year; that category then starts from zero (Treas. Reg. 1.904(g)-3(k)(6) Example 6), which is not figured (TODO 13.25)') if ftc_general_adj2 < 0 else min(ftc_general_sll_balance - ftc_general_sll_netted, max(0, ftc_general_inc3 + ftc_general_adj4)))",
+        "expr": "0 if ftc_general_sll_balance - ftc_general_sll_netted == 0 else min(ftc_general_sll_balance - ftc_general_sll_netted, max(0, ftc_general_inc3 + ftc_general_adj4))",
         "line": "Adjustment 5: general income recharacterized as passive income (the general separate limitation loss account)",
         "authority": [
           "f1116-2024",
@@ -924,7 +924,7 @@
       },
       {
         "name": "ftc_passive_inc5",
-        "expr": "ftc_passive_inc3 + ftc_passive_adj4 + ftc_passive_adj5",
+        "expr": "ftc_passive_inc3 + ftc_passive_adj4 + ftc_passive_adj5 + (-ftc_passive_line15a if ftc_passive_line15a < 0 and ftc_passive_adj5 > 0 else 0)",
         "line": "Line 15, passive category, after adjustments 1-5",
         "authority": [
           "f1116-2024",
@@ -932,12 +932,14 @@
           "f1116-2026",
           "i1116-2024",
           "i1116-2025",
-          "i1116-2026"
-        ]
+          "i1116-2026",
+          "reg-1.904g-3-d"
+        ],
+        "note": "A passive loss allocated to general income leaves the passive category at zero, so income recharacterized into it is foreign income in full (Treas. Reg. 1.904(g)-3(k)(6) Example 6)."
       },
       {
         "name": "ftc_general_inc5",
-        "expr": "ftc_general_inc3 + ftc_general_adj4 + ftc_general_adj5",
+        "expr": "ftc_general_inc3 + ftc_general_adj4 + ftc_general_adj5 + (-ftc_general_line15a if ftc_general_line15a < 0 and ftc_general_adj5 > 0 else 0)",
         "line": "Line 15, general category, after adjustments 1-5",
         "authority": [
           "f1116-2024",
@@ -945,8 +947,10 @@
           "f1116-2026",
           "i1116-2024",
           "i1116-2025",
-          "i1116-2026"
-        ]
+          "i1116-2026",
+          "reg-1.904g-3-d"
+        ],
+        "note": "A general loss allocated to passive income leaves the general category at zero, so income recharacterized into it is foreign income in full (Treas. Reg. 1.904(g)-3(k)(6) Example 6)."
       },
       {
         "name": "ftc_odl_recapture",
@@ -1066,8 +1070,20 @@
         ]
       },
       {
+        "name": "ftc_passive_loss_restored",
+        "expr": "-ftc_passive_line15a if ftc_passive_line15a < 0 and (ftc_passive_adj5 > 0 or ftc_passive_adj6 > 0) else 0",
+        "line": "Form 1116 line 16, passive category: a loss category that receives recharacterized income starts from zero, its loss having been allocated to the general category (statement)",
+        "authority": [
+          "i1116-2024",
+          "i1116-2025",
+          "i1116-2026",
+          "reg-1.904g-3-d"
+        ],
+        "note": "The instructions net every adjustment on line 16 with a statement. Treas. Reg. 1.904(g)-3(k)(6) Example 6: the passive loss offsets the other category's income, and the passive category ends the year with the recaptured separate limitation loss and overall domestic loss income ($400x)."
+      },
+      {
         "name": "ftc_passive_line16",
-        "expr": "ftc_passive_adjustments + ftc_passive_adj2 + ftc_passive_adj3 + ftc_passive_adj4 + ftc_passive_adj5 + ftc_passive_adj6",
+        "expr": "ftc_passive_adjustments + ftc_passive_adj2 + ftc_passive_adj3 + ftc_passive_adj4 + ftc_passive_adj5 + ftc_passive_adj6 + ftc_passive_loss_restored",
         "line": "Form 1116 line 16, passive category (adjustments 1-6)",
         "authority": [
           "f1116-2024",
@@ -1119,8 +1135,20 @@
         ]
       },
       {
+        "name": "ftc_general_loss_restored",
+        "expr": "-ftc_general_line15a if ftc_general_line15a < 0 and (ftc_general_adj5 > 0 or ftc_general_adj6 > 0) else 0",
+        "line": "Form 1116 line 16, general category: a loss category that receives recharacterized income starts from zero, its loss having been allocated to the passive category (statement)",
+        "authority": [
+          "i1116-2024",
+          "i1116-2025",
+          "i1116-2026",
+          "reg-1.904g-3-d"
+        ],
+        "note": "The instructions net every adjustment on line 16 with a statement. Treas. Reg. 1.904(g)-3(k)(6) Example 6: the passive loss offsets the other category's income, and the passive category ends the year with the recaptured separate limitation loss and overall domestic loss income ($400x)."
+      },
+      {
         "name": "ftc_general_line16",
-        "expr": "ftc_general_adjustments + ftc_general_adj2 + ftc_general_adj3 + ftc_general_adj4 + ftc_general_adj5 + ftc_general_adj6",
+        "expr": "ftc_general_adjustments + ftc_general_adj2 + ftc_general_adj3 + ftc_general_adj4 + ftc_general_adj5 + ftc_general_adj6 + ftc_general_loss_restored",
         "line": "Form 1116 line 16, general category (adjustments 1-6)",
         "authority": [
           "f1116-2024",

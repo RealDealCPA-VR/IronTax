@@ -1546,6 +1546,13 @@ Global acceptance rules (apply to every task):
   be recaptured into this year's loss category (that category then starts from zero, Example 6). Still open: that
   case, a section 904(f)(3) disposition, the section 904(g)(5) election, and an overall domestic loss recapture in a
   year with a new overall foreign loss.
+  Part 7 done 2026-12-30: a loss category that receives recharacterized income in the year of its loss starts from
+  zero (Treas. Reg. 1.904(g)-3(k)(6) Example 6, where the passive category ends with $400x): line 16 restores the loss
+  allocated to the other category (ftc_*_loss_restored, on the line 16 statement), and the overall domestic loss base
+  counts that category's recaptured income as foreign (fed.ind.form_1116 1.8.0). This was a silent error for an overall
+  domestic loss recapture into a loss category (line 17 stayed negative, so the recapture gave no credit) and lifts the
+  part 6 refusal. Still open: a section 904(f)(3) disposition, the section 904(g)(5) election, and an overall domestic
+  loss recapture in a year with a new overall foreign loss.
 - [x] 13.26 What 13.14 refuses or takes as stated: Form 2290 Table II (logging vehicles first used after July), used
   vehicles bought from a private seller (prorated tax), the line 3 additional tax and line 5 credits (stated); Form
   720 abstracts other than the common ones (their tax is stated), the fishing rod $10 cap (IRS No. 110), air
@@ -2639,6 +2646,11 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (loss category receiving recharacterized income, 13.25 part 7):** fixed a silent error: an overall
+  domestic loss recaptured into a Form 1116 category whose own loss was allocated to the other category left its line 17
+  negative, so the recapture gave no credit. Per Treas. Reg. 1.904(g)-3 Example 6 the category starts from zero; the
+  rest of a netted separate limitation loss account is now recaptured the same way instead of being refused.
+  Gate: 2,281 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,153 authorities, 666 snapshots.
 - **2026-12-30 (netting separate limitation loss accounts, 13.25 part 6):** Treas. Reg. 1.904(g)-3 stored; a loss
   in one Form 1116 category that reduces income in the other now nets against that category's prior separate
   limitation loss account before recapture. Two hand-worked tests (passive loss against a general account, general

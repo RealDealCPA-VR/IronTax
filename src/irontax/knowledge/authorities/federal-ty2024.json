@@ -9501,10 +9501,10 @@
   {
     "id": "reg-1.904g-3-d",
     "citation": "Treas. Reg. § 1.904(g)-3(d)(1)",
-    "title": "Separate limitation losses reduce income in the other categories proportionately; offsetting separate limitation loss accounts are netted against each other (Example 6)",
+    "title": "Separate limitation losses reduce income in the other categories proportionately; offsetting separate limitation loss accounts are netted; in Example 6 the loss category, its loss allocated, ends the year with only the income recharacterized into it",
     "type": "regulation_final",
     "source_id": "cfr-26-1.904g-3-2024",
-    "locator": "§ 1.904(g)-3(d)(1); (k)(6) Example 6(ii)(A)",
+    "locator": "§ 1.904(g)-3(d)(1); (k)(6) Example 6(ii)(A), (C)-(E)",
     "verification": "verified",
     "excerpts": [
       "(1) The taxpayer shall allocate its",
@@ -9530,7 +9530,24 @@
       "counts are netted against each other so",
       "that all that remains is a $100x foreign",
       "branch category SLL account with re-",
-      "spect to the passive category."
+      "spect to the passive category.",
+      "(C) SLL account recapture. Under",
+      "paragraph (g) of this section (Step 6),",
+      "$100x of the remaining $150x of income",
+      "in the foreign branch category is re-",
+      "characterized as passive category in-",
+      "come as a recapture of the foreign",
+      "(D) ODL account recapture. Under",
+      "paragraph (h) of this section (Step 7),",
+      "50% of the $600, or $300, of U.S. source",
+      "income is subject to recharacterization",
+      "as foreign source passive category in-",
+      "(E) Results. (1) After the allocation of",
+      "loss and recapture of loss accounts,",
+      "USC has the following taxable income",
+      "and losses for Year 2:",
+      "TABLE 15 TO PARAGRAPH (k)(6)(ii)(E)(1)",
+      "$50x ................................................... $400x $450x"
     ],
     "notes": "Line fragments of the two-column CFR page, each verbatim."
   }
