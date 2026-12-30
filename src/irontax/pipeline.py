@@ -207,6 +207,9 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     partners = _prepare_k1s(case, year, facts, sale_conflicts, s_corps, kb)
     beneficiary = _prepare_estate_trust_k1s(case, year, facts, partners, sale_conflicts)
     rentals = _prepare_rentals(case, year, facts, sale_conflicts)
+    if "qbi_multiple_businesses" not in facts and _own_businesses(facts) > 1:
+        # Schedule C and Schedule F are two trades or businesses unless aggregated (state false for that).
+        facts["qbi_multiple_businesses"] = Fact(True, "computed", "Schedule C and Schedule F: two trades or businesses")
     casualties = {}
     k1_line34 = {k: (partners or {}).get("facts", {}).get(f"f4684_k1_{k}", Decimal(0))
                  for k in ("business_loss", "income_loss", "gain")}   # K-1 box 11 (S corporation box 10) code B
@@ -695,6 +698,12 @@ def _prepare_form_4562(case: dict, year: int, kb: KnowledgeBase, facts: dict, co
     return prepared
 
 
+def _own_businesses(facts: dict) -> int:
+    """The trades or businesses on the return's own schedules: Schedule C and Schedule F, each counted when its net
+    profit or loss is stated and not zero (for the QBI deduction's one-business or Form 8995-A question)."""
+    return sum(1 for name in ("schedule_c_net_profit", "schedule_f_net_profit") if name in facts and facts[name].value)
+
+
 def _computed(facts: dict, conflicts: list, name: str, value, ref: str, cid: str) -> None:
     if name in facts:
         conflicts.append({"id": cid, "facts": [name], "message": f"{name} was stated and also figured from the case; "
@@ -746,7 +755,7 @@ def _prepare_estate_trust_k1s(case: dict, year: int, facts: dict, partners: dict
     qbi = prepared["qbi"]
     if qbi:   # box 14 code I: one more trade or business for each K-1 that gives QBI
         businesses = len(qbi) + len((partners or {}).get("qbi") or []) + (
-            1 if "schedule_c_net_profit" in facts and facts["schedule_c_net_profit"].value else 0)
+            _own_businesses(facts))
         if businesses > 1:
             if "qbi_multiple_businesses" not in facts:
                 facts["qbi_multiple_businesses"] = Fact(True, "computed", f"{ref}: {businesses} trades or businesses")
@@ -832,7 +841,7 @@ def _prepare_k1s(case: dict, year: int, facts: dict, conflicts: list, s_corps: d
                              f"(line 13) is not supported (TODO 13.16)")
     qbi = prepared["qbi"]
     if qbi:
-        businesses = len(qbi) + (1 if "schedule_c_net_profit" in facts and facts["schedule_c_net_profit"].value else 0)
+        businesses = len(qbi) + _own_businesses(facts)
         if businesses > 1:
             if "qbi_multiple_businesses" not in facts:
                 facts["qbi_multiple_businesses"] = Fact(True, "computed", f"{ref}: {businesses} trades or businesses")

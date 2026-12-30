@@ -228,6 +228,7 @@
       "title": "Self-employment tax and the deduction for one-half of it",
       "trigger": [
         "schedule_c_net_profit != 0",
+        "schedule_f_net_profit != 0",
         "k1_se_earnings != 0"
       ],
       "targets": [
@@ -241,7 +242,9 @@
         "1099-nec",
         "freelance",
         "contractor",
-        "business income"
+        "business income",
+        "schedule f",
+        "farm"
       ]
     },
     {
@@ -268,6 +271,7 @@
       "title": "Qualified business income deduction (Form 8995, or Form 8995-A above the threshold)",
       "trigger": [
         "schedule_c_net_profit != 0",
+        "schedule_f_net_profit != 0",
         "k1_qbi != 0",
         "rental_qbi != 0",
         "qualified_reit_ptp_income != 0",
@@ -918,6 +922,7 @@
       "title": "Net operating loss: the year's NOL (Form 172), the NOL deduction (Schedule 1 line 8a) and the NOL carried to the next year",
       "trigger": [
         "schedule_c_net_profit < 0",
+        "schedule_f_net_profit < 0",
         "form_4797_other_gains < 0",
         "other_income < 0",
         "k1_nonpassive_income < 0",

@@ -1892,6 +1892,12 @@ Global acceptance rules (apply to every task):
   neither the Schedule J instructions, Pub. 225 (2026; stored as irs-p225-2026) nor Treas. Reg. 1.1301-1 (stored as
   cfr-26-1.1301-1-2024) says how the election-year Qualified Dividends and Capital Gain Tax Worksheet treats line 2b,
   so it stays refused.
+  Part 4 done 2026-12-30: a farm raises the issues a Schedule C does: self-employment tax and the QBI deduction
+  (schedule_f_net_profit != 0) and, for a loss, the net operating loss (Form 172 already starts from AGI, which
+  includes line 34). Schedule F now counts as a trade or business for the QBI deduction (irontax.pipeline): with a
+  Schedule C (or a K-1 business) it sets qbi_multiple_businesses, so above the threshold Form 8995-A is refused by
+  name instead of using one business's W-2 wages for both; state qbi_multiple_businesses false when they are
+  aggregated (Regulations section 1.199A-4).
 
 ## Phase 14 — State and local
 
@@ -2310,6 +2316,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (farm issues, 13.32 part 4):** Schedule F triggers the SE, QBI and NOL issues and counts as a business.
+  Gate: 2,149 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 203 rules, 1,083 authorities, 644 snapshots.
 - **2026-12-30 (farm at-risk loss, 13.32 part 3):** Form 6198 for a Schedule F loss.
   Gate: 2,147 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 203 rules, 1,083 authorities, 644 snapshots.
 - **2026-12-30 (farm plan worksheet, 13.32 part 2):** Pub. 560 step 1 from Schedule F.
