@@ -68,4 +68,4 @@ def test_premiums_over_the_limit_go_to_schedule_a():
     # Schedule A 20,000 of mortgage interest + 2,071.92.
     _, v, _ = _run(f7206_premiums=25000, f7206_line4=20000, f7206_line5=50000, mortgage_interest_form_1098=20000)
     assert v["f7206_to_schedule_a"] == Decimal("6412.96") and v["agi"] == Decimal("57880.57")
-    assert v["schedule_a_total"].quantize(Decimal("0.01")) == Decimal("22071.92")   # line 3 is carried unrounded
+    assert v["schedule_a_total"] == Decimal("22071.92")

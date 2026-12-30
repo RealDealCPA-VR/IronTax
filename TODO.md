@@ -2179,6 +2179,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (Schedule A line 3 in cents):** the 7.5% medical floor was carried unrounded (a medical deduction of
+  2,071.91725 on the part 64 case); it is now rounded to cents like the other worksheet lines (fed.ind.schedule_a 1.8.1).
+  Gate: 2,095 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,064 authorities, 623 snapshots.
 - **2026-12-29 (partnership box 13 code M, 13.16 part 64):** medical insurance to Form 7206, the rest to Schedule A.
   Gate: 2,095 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,064 authorities, 623 snapshots.
 - **2026-12-29 (Form 7206 self-employed health insurance, 13.16 part 63):** Schedule 1 line 17 figured.

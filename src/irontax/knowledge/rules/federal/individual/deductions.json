@@ -1101,7 +1101,7 @@
   },
   {
     "id": "fed.ind.schedule_a",
-    "version": "1.8.0",
+    "version": "1.8.1",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule A itemized deductions computed from its lines (before the 2026 overall limitation)",
@@ -1345,7 +1345,7 @@
     "steps": [
       {
         "name": "medical_floor",
-        "expr": "agi * medical_floor_rate",
+        "expr": "round_cents(agi * medical_floor_rate)",
         "line": "Schedule A, line 3",
         "authority": [
           "f1040sa-2024",
