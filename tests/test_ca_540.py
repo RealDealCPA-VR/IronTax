@@ -74,7 +74,6 @@ def test_schedule_ca_amounts_must_be_stated():
 @pytest.mark.parametrize("facts, words", [
     ({"ca_rdp": True}, "registered domestic partner"),
     ({"ca_filing_status_differs": True}, "filing status different"),
-    ({"files_form_8615": True, "ca_parent_files_540nr_3800": True}, "FTB 3800"),
     ({"files_form_8814": True, "form_8814_more_than_one": True, "child_taxable_interest_8814": 3000,
       "child_ordinary_dividends_8814": 0}, "more than one child"),
 ])
@@ -768,3 +767,22 @@ def test_form_540nr_ftb_5805_return_filed_before_february_1():
                   ca_5805_withheld_q3=0, ca_5805_withheld_q4=0, ca_5805_paid_before_feb_1=True,
                   ca_5805_return_payment=400, ca_5805_return_days=5)
     assert v["ca_nr_line123"] == Decimal("0.61")
+
+
+NR_PARENT = {"ca_parent_files_540nr_3800": True, "ca_parent_taxable_income_3800": 238588,
+             "ca_parent_540nr_ca_agi_3800": 100000, "ca_parent_540nr_agi_3800": 250000,
+             "ca_parent_540nr_deduction_3800": 11412}
+
+
+def test_form_ftb_3800_with_a_form_540nr_parent():
+    # TODO 14.4 part 11, the FTB 3800 instructions' Form 540NR worksheets (2025). Line 5 17,300.
+    # Line 9 worksheet: C 17,300 + 100,000 = 117,300; F 17,300 + 250,000 = 267,300; G .438833 (unrounded);
+    # I 11,412 x G = 5,007.96; J 112,292.04; K 267,300 - 11,412 = 255,888; L Schedule Y on 255,888 =
+    # 11,477.28 + 55,888 x 9.3% = 16,674.86; M = L / K; line 9 J x M = 7,317.48.
+    # Line 10 is the parent's Form 540NR line 37, 7,000: line 11 317.48, line 13 the same; line 31 adds 13 (line 14).
+    _, v, _ = _run(2025, **CHILD, **NR_PARENT, ca_parent_540nr_line37_3800=7000)
+    assert v["ca_line31"] == Decimal("317.48") + 13
+    # With 14 of FTB 3803 tax in the parent's tax, line 10 is 100,000 (line 35) x (9,000 - 14) / 238,588 = 3,766.33.
+    _, v, _ = _run(2025, **CHILD, **NR_PARENT, ca_parent_540nr_3803_tax_3800=14, ca_parent_540nr_line31_3800=9000,
+                   ca_parent_540nr_line35_3800=100000)
+    assert v["ca_line31"] == Decimal("7317.48") - Decimal("3766.33") + 13

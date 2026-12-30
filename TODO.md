@@ -2005,6 +2005,13 @@ Global acceptance rules (apply to every task):
   each form FTB 3803, line 9"), and the difference of its FTB 3803 line 6 from its federal Form 8814 line 6 goes to
   Schedule CA line 8z (new steps ca_3803_subtraction and ca_3803_addition, ca_3803_tax). FTB 3803 line 6 is now
   compared with federal line 6 itself (fed.ind.form_8814 1.3.0 exports f8814_line6).
+  Part 11 done 2026-12-29: form FTB 3800 with a parent who files Form 540NR (ca.ind.form_540 2.13.0), 2024-2025,
+  from the instructions' two Form 540NR worksheets. Line 9: C = the child's net unearned income (all of it in a
+  resident child's California AGI) + the parent's Form 540NR line 32 (+ the other children's California-sourced
+  net unearned income); F = line 5 + the parent's line 17 (+ the other children's); G = C / F, at most 1.0; J = C - H x
+  G; K = F - H (line 18); line 9 = J x the tax on K / K, at least 0. The worksheet gives no rounding for G and M, so
+  they are carried unrounded. Line 10 is the parent's Form 540NR line 37, or with FTB 3803 tax in it, line 35 x
+  (line 31 - the FTB 3803 tax) / line 19.
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
 
@@ -2192,6 +2199,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (FTB 3800 with a Form 540NR parent, 14.4 part 11):** the two Form 540NR worksheets.
+  Gate: 2,101 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,064 authorities, 623 snapshots.
 - **2026-12-29 (FTB 3803 for each child, 14.4 part 10):** California's form for each listed child.
   Gate: 2,101 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,064 authorities, 623 snapshots.
 - **2026-12-29 (Form 8814 for more than one child, 14.4 part 9):** form_8814_children, one form each, added.

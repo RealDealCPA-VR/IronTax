@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540",
-    "version": "2.12.0",
+    "version": "2.13.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California resident income tax (Form 540 lines 7-115)",
@@ -234,7 +234,7 @@
       },
       "ca_parent_taxable_income_3800": {
         "type": "money",
-        "description": "Form FTB 3800 line 6: the parent's California taxable income (the parent's Form 540 line 19)"
+        "description": "Form FTB 3800 line 6: the parent's California taxable income (Form 540 line 19), or the parent's total taxable income (Form 540NR line 19)"
       },
       "ca_other_children_net_unearned_3800": {
         "type": "money",
@@ -862,6 +862,42 @@
         "default": false,
         "assumption": "The child's amounts are stated as facts, not listed",
         "description": "Set by IronTax when the case lists the children in form_8814_children (one Form 8814 and one form FTB 3803 for each)"
+      },
+      "ca_parent_540nr_ca_agi_3800": {
+        "type": "money",
+        "description": "FTB 3800 line 9 worksheet for a Form 540NR parent, line B: the parent's California adjusted gross income (Form 540NR line 32)"
+      },
+      "ca_other_children_ca_net_unearned_3800": {
+        "type": "money",
+        "description": "FTB 3800 line 9 worksheet for a Form 540NR parent, line B: the California-sourced net unearned income of the parent's other children with a form FTB 3800",
+        "default": 0,
+        "assumption": "No other child of the parent has a form FTB 3800"
+      },
+      "ca_parent_540nr_agi_3800": {
+        "type": "money",
+        "description": "FTB 3800 line 9 worksheet for a Form 540NR parent, line E: the parent's adjusted gross income from all sources (Form 540NR line 17)"
+      },
+      "ca_parent_540nr_deduction_3800": {
+        "type": "money",
+        "description": "FTB 3800 line 9 worksheet for a Form 540NR parent, line H: the parent's itemized or standard deduction (Form 540NR line 18)"
+      },
+      "ca_parent_540nr_3803_tax_3800": {
+        "type": "money",
+        "description": "FTB 3800 line 10 for a Form 540NR parent: the form FTB 3803 tax included in the parent's Form 540NR line 37",
+        "default": 0,
+        "assumption": "The parent's Form 540NR tax includes no form FTB 3803 tax"
+      },
+      "ca_parent_540nr_line37_3800": {
+        "type": "money",
+        "description": "FTB 3800 line 10 for a Form 540NR parent whose tax includes no FTB 3803 tax: the parent's Form 540NR line 37"
+      },
+      "ca_parent_540nr_line31_3800": {
+        "type": "money",
+        "description": "FTB 3800 line 10 worksheet for a Form 540NR parent whose tax includes FTB 3803 tax, line A: the parent's Form 540NR line 31"
+      },
+      "ca_parent_540nr_line35_3800": {
+        "type": "money",
+        "description": "FTB 3800 line 10 worksheet for a Form 540NR parent whose tax includes FTB 3803 tax, line F: the parent's Form 540NR line 35"
       }
     },
     "params": {
@@ -7001,7 +7037,7 @@
     "steps": [
       {
         "name": "ca_supported",
-        "expr": "unsupported('a registered domestic partner figures California from a pro forma federal return, which is not prepared (TODO 14.2)') if ca_rdp else (unsupported('a California filing status different from the federal one is not figured (TODO 14.2)') if ca_filing_status_differs else (unsupported('form FTB 3800 with a parent who files Form 540NR is not figured (TODO 14.2)') if files_form_8615 and ca_parent_files_540nr_3800 else (unsupported('form FTB 3803 for more than one child: list each child in the case\\'s form_8814_children') if files_form_8814 and form_8814_more_than_one and not f8814_listed else True)))"
+        "expr": "unsupported('a registered domestic partner figures California from a pro forma federal return, which is not prepared (TODO 14.2)') if ca_rdp else (unsupported('a California filing status different from the federal one is not figured (TODO 14.2)') if ca_filing_status_differs else (unsupported('form FTB 3803 for more than one child: list each child in the case\\'s form_8814_children') if files_form_8814 and form_8814_more_than_one and not f8814_listed else True))"
       },
       {
         "name": "ca_joint",
@@ -7211,10 +7247,77 @@
         "expr": "ca_3800_line5 + max(0, ca_parent_taxable_income_3800) + ca_other_children_net_unearned_3800"
       },
       {
+        "name": "ca_3800_nr_c",
+        "expr": "ca_3800_line5 + ca_parent_540nr_ca_agi_3800 + ca_other_children_ca_net_unearned_3800",
+        "line": "FTB 3800 line 9 worksheet (Form 540NR parent), lines A-C: the child's net unearned income (all of it in a resident child's California AGI) plus the parent's California AGI",
+        "authority": [
+          "ftb-3800-instructions-2024",
+          "ftb-3800-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_3800_nr_f",
+        "expr": "ca_3800_line5 + ca_parent_540nr_agi_3800 + ca_other_children_net_unearned_3800",
+        "line": "FTB 3800 line 9 worksheet (Form 540NR parent), lines D-F",
+        "authority": [
+          "ftb-3800-instructions-2024",
+          "ftb-3800-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_3800_nr_g",
+        "expr": "min(1, ca_3800_nr_c / ca_3800_nr_f) if ca_3800_nr_f > 0 else 0",
+        "line": "FTB 3800 line 9 worksheet (Form 540NR parent), line G (not to exceed 1.0)",
+        "authority": [
+          "ftb-3800-instructions-2024",
+          "ftb-3800-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_3800_nr_j",
+        "expr": "ca_3800_nr_c - round_cents(ca_parent_540nr_deduction_3800 * ca_3800_nr_g)",
+        "line": "FTB 3800 line 9 worksheet (Form 540NR parent), lines H-J",
+        "authority": [
+          "ftb-3800-instructions-2024",
+          "ftb-3800-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_3800_nr_k",
+        "expr": "ca_3800_nr_f - ca_parent_540nr_deduction_3800",
+        "line": "FTB 3800 line 9 worksheet (Form 540NR parent), line K",
+        "authority": [
+          "ftb-3800-instructions-2024",
+          "ftb-3800-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_3800_nr_line9",
+        "expr": "max(0, round_cents(ca_3800_nr_j * (ca_tax(ca_3800_nr_k, ca_rates[('y' if parent_filing_status_8615 in ('mfj', 'qss') else ('z' if parent_filing_status_8615 == 'hoh' else 'x'))]) / ca_3800_nr_k))) if ca_3800_nr_k > 0 else 0",
+        "line": "FTB 3800 line 9 worksheet (Form 540NR parent), lines L-M and line 9 (if zero or less, 0)",
+        "authority": [
+          "ftb-3800-instructions-2024",
+          "ftb-3800-instructions-2025"
+        ]
+      },
+      {
+        "name": "ca_3800_nr_line10",
+        "expr": "ca_parent_540nr_line37_3800 if ca_parent_540nr_3803_tax_3800 <= 0 else round_cents(ca_parent_540nr_line35_3800 * ((ca_parent_540nr_line31_3800 - ca_parent_540nr_3803_tax_3800) / ca_parent_taxable_income_3800))",
+        "line": "FTB 3800 line 10 (Form 540NR parent): Form 540NR line 37, or the line 10 worksheet when it includes FTB 3803 tax",
+        "authority": [
+          "ftb-3800-instructions-2024",
+          "ftb-3800-instructions-2025"
+        ]
+      },
+      {
         "name": "ca_3800_line11",
         "line": "Form FTB 3800 line 11",
-        "expr": "ca_tax(ca_3800_line8, ca_rates[('y' if parent_filing_status_8615 in ('mfj', 'qss') else ('z' if parent_filing_status_8615 == 'hoh' else 'x'))]) - ca_tax(max(0, ca_parent_taxable_income_3800), ca_rates[('y' if parent_filing_status_8615 in ('mfj', 'qss') else ('z' if parent_filing_status_8615 == 'hoh' else 'x'))])",
-        "note": "Line 9 (tax on line 8) less line 10 (the parent's line 31 tax on the parent's taxable income), both at the parent's filing status."
+        "expr": "(ca_3800_nr_line9 - ca_3800_nr_line10) if ca_parent_files_540nr_3800 else (ca_tax(ca_3800_line8, ca_rates[('y' if parent_filing_status_8615 in ('mfj', 'qss') else ('z' if parent_filing_status_8615 == 'hoh' else 'x'))]) - ca_tax(max(0, ca_parent_taxable_income_3800), ca_rates[('y' if parent_filing_status_8615 in ('mfj', 'qss') else ('z' if parent_filing_status_8615 == 'hoh' else 'x'))]))",
+        "note": "Line 9 (tax on line 8) less line 10 (the parent's line 31 tax on the parent's taxable income), both at the parent's filing status.",
+        "authority": [
+          "ftb-3800-instructions-2024",
+          "ftb-3800-instructions-2025"
+        ]
       },
       {
         "name": "ca_3800_line13",
