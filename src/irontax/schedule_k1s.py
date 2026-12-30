@@ -117,6 +117,7 @@ MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8
          "wages_from_corporation", "box17aa", "box17ab", "box17ac", "box17an", "box17aj",
          "box17q", "ccf_tax_and_interest")
 BOOLS = ("material_participation", "trading_business", "active_participation", "all_at_risk", "officer_services",
+         "small_agri_biodiesel_statement",
          "qualified_farmer", "property_basis_equals_amount", "foreign_taxes_from_k3_given",
          "stock_held_over_one_year", "note_held_over_one_year", "section_1367_1g_election",
          "gambling_trade_or_business", "involuntary_conversion_passive",
@@ -138,7 +139,7 @@ AS_1065 = {"box12ab": "box13ab", "box12l": "box13l", "box12ac_personal": "box13a
            "box15a": "box17a", "box15b": "box17b", "box15c": "box17c", "box11": "box12",
            **{f"box12{c}": f"box13{c}" for c in "abcdefghi"}}
 # Box 13 credits: the same codes and Form 3800 lines as partnership box 15 (Instructions for Schedule K-1 (Form 1120-S)).
-SCORP_CREDITS = {"box13" + box[5:]: box for box in (*CREDITS, "box15m", "box15o", "box15h")}
+SCORP_CREDITS = {"box13" + box[5:]: box for box in (*CREDITS, "box15m", "box15o", "box15h", "box15ac")}
 MONEY = MONEY + tuple(SCORP_CREDITS)
 AS_1065.update(SCORP_CREDITS)
 # Form 7203 line 42, charitable contributions: one class per box 12 code (named as for partnership box 13).
@@ -397,7 +398,7 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
                     raise ValueError(f"{what}: all_at_risk is true, so at_risk and prior_at_risk can't be given")
             return None
         placed = place(t, k1, what, a, w["allowed"], w["wanted"], at_risk_rule)
-        placed["credits"] = {"box13" + b[5:]: v for b, v in credits(t["facts"], k1, a, what).items()}
+        placed["credits"] = {"box13" + b[5:]: v for b, v in credits(t["facts"], k1, a, what, year).items()}
         # Box 17 codes AA-AC: Form 8990 "if you are required to file Form 8990" (and its section 448(c) test).
         if (a7["box17aa"] or a7["box17ab"] or a7["box17ac"]) and _flag(k1, "form_8990_required", what):
             raise ValueError(f"{what}: box 17 codes AA, AB and AC are for Form 8990 (the business interest expense "

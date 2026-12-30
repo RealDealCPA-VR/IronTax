@@ -2735,7 +2735,8 @@
       "Code R. Unused investment credit from the advanced manufacturing investment credit allocated from cooperatives. Report this amount on Form 3468, Part IV, line 2.",
       "Code S. Unused investment credit from the clean electricity investment credit allocated from cooperatives. Report this amount on Form 3468, Part V, Section C, line 10.",
       "Code T. Unused investment credit from the energy credit allocated from cooperatives. Report this amount on Form 3468, Part VI, Section N, line 31.",
-      "Code U. Unused investment credit from the rehabilitation credit allocated from cooperatives. Report this amount on Form 3468, Part VII, line 2."
+      "Code U. Unused investment credit from the rehabilitation credit allocated from cooperatives. Report this amount on Form 3468, Part VII, line 2.",
+      "Code AC. Biodiesel, renewable diesel, or sustainable aviation fuels credit. If this credit includes the small agri-biodiesel producer credit, the partnership will provide additional information on an attached statement."
     ],
     "verification": "verified"
   },
@@ -3013,7 +3014,8 @@
       "Code R. Unused investment credit from the advanced manufacturing investment credit allocated from cooperatives. Report this amount on Form 3468, Part IV, line 2.",
       "Code S. Unused investment credit from clean electricity credit allocated from cooperatives. Report this amount on Form 3468, Part V, line 10.",
       "Code T. Unused investment credit from the energy credit allocated from cooperatives. Report this amount on Form 3468, Part VI, line 31.",
-      "Code U. Unused investment credit from the rehabilitation credit allocated from cooperatives. Report this amount on Form 3468, Part VII, line 2."
+      "Code U. Unused investment credit from the rehabilitation credit allocated from cooperatives. Report this amount on Form 3468, Part VII, line 2.",
+      "Code AC. Biodiesel, renewable diesel, or sustainable aviation fuels credit. If this credit includes the small agri-biodiesel producer credit or the sustainable aviation fuels credit, the corporation will provide additional information on an attached statement."
     ],
     "verification": "verified"
   },
@@ -7487,6 +7489,39 @@
       "Report this amount on Form 3800, Part III, line 4a",
       "Report this amount on Form 3800, Part III, line 4k",
       "Enter the applicable unused investment credit from cooperatives."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i8864-2025",
+    "citation": "Instructions for Form 8864 (Rev. December 2025), lines 10-11",
+    "title": "A pass-through biodiesel, renewable diesel or SAF credit on Form 8864 line 10, reported on Form 3800 Part III line 1l or 1ff",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i8864-2025",
+    "locator": "Line 10; Line 11",
+    "url": "https://www.irs.gov/pub/irs-pdf/i8864.pdf",
+    "excerpts": [
+      "Use line 10 only if you’ve received a credit that was allocated to you from a pass-through entity (an S corporation, partnership, estate, trust, or cooperative).",
+      "Report this amount on Form 3800, Part III, line 1l. However, if the amount on line 10 includes the SAF credit, report the amount of the SAF credit on Form 3800, Part III, line 1ff.",
+      "You, as a shareholder, partner, beneficiary, or patron are subject to the 15-million-gallon limitation"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f8864-2025",
+    "citation": "Form 8864 (Rev. December 2025), lines 10-11",
+    "title": "Form 8864 line 10, credit from pass-through entities, added on line 11",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f8864-2025",
+    "locator": "Lines 10-11",
+    "url": "https://www.irs.gov/pub/irs-prior/f8864--2025.pdf",
+    "excerpts": [
+      "Biodiesel, renewable diesel, or sustainable aviation fuel credit from partnerships, S corporations, cooperatives, estates, and trusts (see instructions)",
+      "Add lines 9 and 10."
     ],
     "verification": "verified"
   }

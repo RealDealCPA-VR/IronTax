@@ -229,9 +229,10 @@ MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "bo
          "box20af", "box20ag", "box20ay", "box20an", "box20ao", "box20aq",
          "box20x", "box20aa", "box20ax", "box20ai", "box20aj",
          "box20s", "ccf_tax_and_interest", "box21", "box12", "box15a", "box15b", "box15c", "box15d", "box15i", "box15j",
-         "box15k", "box15m", "box15n", "box15o", "box15h", "contributions", "liabilities_begin",
+         "box15k", "box15m", "box15n", "box15o", "box15h", "box15ac", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
+         "small_agri_biodiesel_statement",
          "active_participation", "interest_held_over_one_year", "unrealized_receivables_or_inventory",
          "qualified_farmer", "property_basis_equals_amount", "foreign_taxes_from_k3_given",
          "cod_debt_allocable_to_passive", "cod_excluded_under_section_108", "gambling_trade_or_business",
@@ -792,11 +793,12 @@ def finish(t: dict, rows: list) -> dict:
             "farm_income_averaging": t["farm_income_averaging"]}
 
 
-def credits(f: dict, k1: dict, a: dict, what: str) -> dict:
+def credits(f: dict, k1: dict, a: dict, what: str, year: int) -> dict:
     """Box 15 codes on Form 3800 Part III (CREDITS, and code M), code O (backup withholding) on Form 1040 line 25c,
-    code H (taxes paid on undistributed capital gains by a RIC or REIT) on Schedule 3 line 13a. Credits from a
-    passive activity need Form 8582-CR, which is refused by name."""
-    amounts = {b: a[b] for b in (*CREDITS, "box15m", "box15o", "box15h") if a[b]}
+    code H (taxes paid on undistributed capital gains by a RIC or REIT) on Schedule 3 line 13a, code AC (biodiesel,
+    renewable diesel or sustainable aviation fuels) through Form 8864 line 10 to Form 3800 Part III line 1l or 1ff.
+    Credits from a passive activity need Form 8582-CR, which is refused by name."""
+    amounts = {b: a[b] for b in (*CREDITS, "box15m", "box15o", "box15h", "box15ac") if a[b]}
     if not amounts:
         return {}
     if any(v < 0 for v in amounts.values()):
@@ -812,6 +814,17 @@ def credits(f: dict, k1: dict, a: dict, what: str) -> dict:
         f["gbc_specified_current" if small else "gbc_current_nonpassive"] += a["box15m"]
     f["federal_withholding"] += a["box15o"]
     f["other_refundable_credits"] += a["box15h"]   # Schedule 3 line 13a (Form 1040 line 31)
+    if a["box15ac"]:
+        # Instructions for Form 8864 (Rev. December 2025), line 11: line 1l, or 1ff for the SAF credit; both are
+        # Part III lines 1a-1zz. The small agri-biodiesel producer credit (its 15-million-gallon limitation) is not
+        # figured, and the revision for 2024 is not stored.
+        if year < 2025:
+            raise ValueError(f"{what}: box 15 code AC (S corporation box 13 code AC) for {year}: the Form 8864 "
+                             f"instructions for that year are not stored ({TODO})")
+        if _flag(k1, "small_agri_biodiesel_statement", what):
+            raise ValueError(f"{what}: box 15 code AC with a small agri-biodiesel producer credit statement: the "
+                             f"15-million-gallon limitation (Form 8864, line 10) is not figured ({TODO})")
+        f["gbc_current_nonpassive"] += a["box15ac"]
     return amounts
 
 
@@ -869,7 +882,7 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
                     raise ValueError(f"{what}: all_at_risk is true, so at_risk and prior_at_risk can't be given")
             return None
         placed = place(t, k1, what, a, w["line15d"], w["line15c"], at_risk_rule)
-        placed["credits"] = credits(t["facts"], k1, a, what)
+        placed["credits"] = credits(t["facts"], k1, a, what, year)
         ccf(t, k1, a["box20s"], a["ccf_tax_and_interest"], "box 20 code S", what)
         if a["box20ai"]:   # box 20 code AI: section 409A interest and additional tax, Schedule 2 line 17h
             if a["box20ai"] < 0:

@@ -441,6 +441,9 @@ def test_box_13_credits_go_to_form_3800_part_iii():
     f = schedule_k1s.prepare([k1(box1=20000, box13p=10, box13u=5, credits_from_passive_activity=False)],
                              2026)["totals"]["facts"]
     assert (f["gbc_current_nonpassive"], f["gbc_specified_current"]) == (10, 5)
+    f = schedule_k1s.prepare([k1(box1=20000, box13ac=40, credits_from_passive_activity=False,
+                                 small_agri_biodiesel_statement=False)], 2026)["totals"]["facts"]
+    assert f["gbc_current_nonpassive"] == 40
 
 
 # TODO 13.16 part 47: box 17 codes AA-AC (Form 8990 information) and AN (farming and fishing income, Schedule E line 42).

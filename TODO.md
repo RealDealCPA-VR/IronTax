@@ -895,6 +895,12 @@ Global acceptance rules (apply to every task):
   each goes on the Form 3468 line its Part adds into the total for Form 3800 Part III (Form 3468 2024-2026 stored and
   quoted as f3468-YYYY): P line 1a, Q 1d, R 1o, S 1v (other credits), T 4a and U 4k (specified credits), with the
   same Form 8582-CR refusal for a passive activity. Still refused by name: codes E-G, AC, AN, AP-AU, AX, BC and ZZ.
+  Part 68 done 2026-12-30: code AC, the biodiesel, renewable diesel or sustainable aviation fuels credit (2025-2026,
+  both K-1s): Form 8864 line 10, then line 11 to Form 3800 Part III line 1l, or 1ff for the SAF credit (Form 8864 and
+  its instructions, Rev. December 2025, stored and quoted). With a small agri-biodiesel producer credit statement (the
+  15-million-gallon limitation) and for 2024 (no Form 8864 revision for 2024 is stored: the Rev. January 2023
+  instructions name only the 2022 Form 3800 line) it is refused by name. A K-1 with code AC must say
+  small_agri_biodiesel_statement. Still refused by name: codes E-G, AN, AP-AU, AX, BC, ZZ and AC for 2024.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2354,6 +2360,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (K-1 code AC, 13.16 part 68):** the biodiesel and SAF credit through Form 8864 to Form 3800.
+  Gate: 2,160 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 203 rules, 1,094 authorities, 650 snapshots.
 - **2026-12-30 (K-1 codes P-U, 13.16 part 67):** cooperative investment credits through Form 3468 to Form 3800.
   Gate: 2,160 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 203 rules, 1,090 authorities, 648 snapshots.
 - **2026-12-30 (section 382 limitation, 13.17 part 8):** pre-change NOLs capped by value x long-term tax-exempt rate.

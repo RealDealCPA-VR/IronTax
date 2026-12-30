@@ -583,6 +583,16 @@ def test_box_15_credits_go_to_form_3800_part_iii():
     assert (f["gbc_current_nonpassive"], f["gbc_specified_current"]) == (15, 48)
     with pytest.raises(ValueError, match="Form 8582-CR"):
         schedule_k1.prepare([k1(box1=20000, box15t=16, credits_from_passive_activity=True)], 2024)
+    # Code AC: Form 8864 line 10, then line 11 to Form 3800 Part III line 1l (or 1ff for SAF), 2025 onward.
+    f = schedule_k1.prepare([k1(box1=20000, box15ac=250, credits_from_passive_activity=False,
+                                small_agri_biodiesel_statement=False)], 2025)["facts"]
+    assert f["gbc_current_nonpassive"] == 250
+    with pytest.raises(ValueError, match="15-million-gallon"):
+        schedule_k1.prepare([k1(box1=20000, box15ac=250, credits_from_passive_activity=False,
+                                small_agri_biodiesel_statement=True)], 2026)
+    with pytest.raises(ValueError, match="Form 8864 instructions for that year"):
+        schedule_k1.prepare([k1(box1=20000, box15ac=250, credits_from_passive_activity=False,
+                                small_agri_biodiesel_statement=False)], 2024)
 
 def test_box_15_credits_reach_the_return(kb):
     # 2025 single, wages 60,000 and box 1 20,000; a 1,000 work opportunity credit (code J, a specified credit) and 50

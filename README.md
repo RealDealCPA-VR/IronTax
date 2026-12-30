@@ -34,8 +34,8 @@ can't do something, it says so. It does not guess.
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
 | California Tax Table values reproduced exactly | **6,006 / 6,006** (1,001 rows × 3 columns × 2024, 2025) |
 | Benchmark cases (expected values from outside the engine) | **525 / 525**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **1,090 / 1,090**, 0 unverified |
-| Official source snapshots, hash-checked | **648** |
+| Authority excerpts verified against stored sources | **1,094 / 1,094**, 0 unverified |
+| Official source snapshots, hash-checked | **650** |
 | Tests | **2,160** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
