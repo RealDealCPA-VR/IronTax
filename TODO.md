@@ -939,6 +939,11 @@ Global acceptance rules (apply to every task):
   Part III), the other mapped codes to line 1a with active participation in rental real estate
   (passive_credits_from_rental_real_estate) or line 4a. Hand-worked tests (no passive income: 0 allowed; 20,000 of
   passive box 6 income: 3,980 of 5,000).
+  Part 75 done 2026-12-30: Form 8582-CR lines 6, 15 and 35 with the Schedule D Tax Worksheet (fed.ind.regular_tax
+  1.15.0): the worksheet's lines 14-47 run again on taxable income less net passive income, less line 14 and less
+  line 35's line E (steps crsd_, cr15sd_, cr35sd_), each against the Tax Table or rate schedule tax on that amount;
+  only Form 8615 and the Foreign Earned Income Tax Worksheet stay refused by name. Hand-worked tests (a collectibles
+  gain: line 6 9,495 - 5,315 = 4,180; line 15 4,715 - 2,315 = 2,400).
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2412,6 +2417,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Form 8582-CR with the Schedule D Tax Worksheet, 13.16 part 75):** lines 6, 15 and 35.
+  Gate: 2,186 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,102 authorities, 654 snapshots.
 - **2026-12-30 (estate and trust passive credits, 13.16 part 74):** Form 1041 K-1 credits through Form 8582-CR.
   Gate: 2,185 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,102 authorities, 654 snapshots.
 - **2026-12-30 (two Schedules S on Form 540NR, 14.3 part 10):** a part-year resident's credit for two states.

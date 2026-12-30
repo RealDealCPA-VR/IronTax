@@ -105,12 +105,20 @@ def test_line_6_with_the_qualified_dividends_and_capital_gain_tax_worksheet(kb):
     assert v["total_tax"] == 5210
 
 
-def test_line_6_with_the_schedule_d_tax_worksheet_is_refused(kb):
+def test_line_6_with_the_schedule_d_tax_worksheet(kb):
+    # A 2,000 collectibles (28%) gain puts the return on the Schedule D Tax Worksheet. Taxable income 60,000 +
+    # 20,000 + 2,000 - 15,750 = 66,250. Worksheet: line 13 = 2,000 - min(2,000, 2,000) = 0, so line 21 = max(64,250,
+    # min(66,250, 66,250)) = 66,250 and every rate line is zero: line 44 = Tax Table on 66,250 (midpoint 66,275:
+    # 1,192.50 + 4,386 + 22% x 17,800 = 9,494.50 -> 9,495) = line 47. Without the net passive income (line D 46,250):
+    # line 16 = 46,250 = line 1, so line 47 = Tax Table on 46,250 (1,192.50 + 12% x 34,350 = 5,314.50 -> 5,315).
+    # Line 6 = 9,495 - 5,315 = 4,180 of a 5,000 credit.
     r = evaluate(kb.registry, 2025, {"filing_status": "single", "wages": 60000, "f8582_line1a": 20000,
                                      "schedule_d_long_term_transactions": 2000, "collectibles_gain_8949": 2000,
-                                     "f8582cr_line4a_other": 100},
-                 ["f8582cr_line37"])
-    assert "Schedule D Tax Worksheet" in r.abstained["f8582cr_line37"]
+                                     "f8582cr_line4a_other": 5000},
+                 ["f8582cr_line37", "taxable_income", "tax_method", "regular_tax", "f8582cr_unallowed_other"])
+    v = r.values
+    assert (v["taxable_income"], v["tax_method"], v["regular_tax"]) == (66250, "Schedule D Tax Worksheet", 9495)
+    assert (v["f8582cr_line37"], v["f8582cr_unallowed_other"]) == (4180, 820)
 
 
 RENTAL = {"active_participation": True, "passive_credits_from_rental_real_estate": True, "box2": -5000, "box15w": 3000}
@@ -182,3 +190,15 @@ def test_part_iv_takes_what_part_ii_left(kb):
 def test_part_iv_is_refused_for_2024(kb):
     c = {"tax_year": 2024, "facts": {"filing_status": "single", "wages": 60000}, "partnership_k1s": [k1(**HOUSING)]}
     assert "Part IV for 2024" in resolve(c, kb).calculation["abstained"]["total_tax"]
+
+
+def test_line_15_with_the_schedule_d_tax_worksheet(kb):
+    # The Part II rental case with a 2,000 collectibles gain: taxable income 41,250, below the 0% line (48,350), so
+    # Schedule D Tax Worksheet line 16 is line 1 and line 47 is the Tax Table on 41,250 (4,715); line 14 20,000 leaves
+    # 21,250 (midpoint 21,275: 1,192.50 + 12% x 9,350 = 2,314.50 -> 2,315). Line 15 = 2,400 = line 16 = line 37.
+    c = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000, "schedule_d_long_term_transactions": 2000,
+                                     "collectibles_gain_8949": 2000},
+         "partnership_k1s": [k1(**RENTAL)]}
+    v = values(resolve(c, kb))
+    assert v["taxable_income"] == 41250
+    assert (v["f8582cr_line37"], v["f8582cr_unallowed_other_line1"]) == (2400, 600)
