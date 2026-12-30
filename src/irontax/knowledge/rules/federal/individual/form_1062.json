@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_1062",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Section 1062 installment election for the tax on a sale of qualified farmland to a qualified farmer (Form 1062)",
@@ -20,7 +20,7 @@
     "forms": [
       "Form 1062"
     ],
-    "notes": "Lines 1-15 for a Form 1040 filer. Line 9 refigures the tax on line 8 with the method used on line 16: the Tax Table, the Tax Computation Worksheet or the Qualified Dividends and Capital Gain Tax Worksheet, where the part of the section 1062 gain that is net capital gain comes out of worksheet line 3. The other Form 1040 line 16 taxes (Forms 8814 and 4972, box 3) do not depend on taxable income and are carried unchanged. Lines 4 and 12 are the credits IronTax computes, each limited by the tax, so line 12z is the smaller of line 4z and line 11. IronTax abstains with the Schedule D Tax Worksheet, Form 8615 or the Foreign Earned Income Tax Worksheet, with line 2 additions (alternative minimum tax or an excess advance premium tax credit repayment), and with Schedule 3 credits stated as a total. Form 1040 line 34 is figured as printed; the 2026 instructions apply a payment above the installment to the next installment.",
+    "notes": "Lines 1-15 for a Form 1040 filer. Line 9 refigures the tax on line 8 with the method used on line 16: the Tax Table, the Tax Computation Worksheet or the Qualified Dividends and Capital Gain Tax Worksheet, where the part of the section 1062 gain that is net capital gain comes out of worksheet line 3. The other Form 1040 line 16 taxes (Forms 8814 and 4972, box 3) do not depend on taxable income and are carried unchanged. Lines 4 and 12 are the credits IronTax computes, each limited by the tax, so line 12z is the smaller of line 4z and line 11. IronTax abstains with the Schedule D Tax Worksheet, Form 8615 or the Foreign Earned Income Tax Worksheet, with line 2 additions (alternative minimum tax or an excess advance premium tax credit repayment), and with Schedule 3 credits stated as a total. Form 1040 line 34 is figured as printed; the 2026 instructions apply a payment above the installment to the next installment. With Schedule J, line 9 is Schedule J refigured with line 8 as its line 1: line 3 is line 8 less the elected farm income, line 4 the tax on it by the return's method (steps f1062_sj_line3, rj_l5-rj_l25, f1062_sj_line4), and lines 8, 12, 16 and 22 are unchanged; the section 1062 gain is taken as outside the elected farm income (land is not property for section 1301, Treas. Reg. 1.1301-1(b)(1)(ii)(A)); a gain on structures in it is refused by name.",
     "inputs": {
       "files_form_1062": {
         "type": "bool",
@@ -35,6 +35,12 @@
       "form_1062_capital_gain_part": {
         "type": "money",
         "description": "The part of Form 1062 line 7 that is in net capital gain (Schedule D lines 15 and 16 and Form 1040 line 7); 0 if the gain is all ordinary income. Asked only when there is net capital gain"
+      },
+      "f1062_gain_in_elected_farm_income": {
+        "type": "bool",
+        "default": false,
+        "assumption": "None of the section 1062 gain is in the Schedule J elected farm income (land is not property for that purpose; Treas. Reg. 1.1301-1(b)(1)(ii)(A))",
+        "description": "Part of the section 1062 gain (on structures affixed to the farmland) is in the Schedule J elected farm income (refused by name)"
       }
     },
     "params": {
@@ -340,15 +346,138 @@
         ]
       },
       {
+        "name": "f1062_sj_line3",
+        "expr": "max(0, f1062_line8 - sj_line2a) if schedule_j_elected else 0",
+        "line": "Form 1062 line 9 with Schedule J: Schedule J line 3 with line 8 as line 1",
+        "authority": [
+          "i1062-2026",
+          "f1062-2026",
+          "f1040sj-2026",
+          "i1040sj-2026",
+          "i1040gi-2026-qdcg",
+          "i1040gi-2026-table",
+          "i1040gi-2026-tcw",
+          "reg-1.1301-1-property"
+        ]
+      },
+      {
+        "name": "rj_l5",
+        "expr": "max(0, f1062_sj_line3 - r_l4)",
+        "line": "Form 1062 line 9 with Schedule J: Qualified Dividends and Capital Gain Tax Worksheet line 5 on Schedule J line 3",
+        "authority": [
+          "i1062-2026",
+          "f1062-2026",
+          "f1040sj-2026",
+          "i1040sj-2026",
+          "i1040gi-2026-qdcg",
+          "i1040gi-2026-table",
+          "i1040gi-2026-tcw",
+          "reg-1.1301-1-property"
+        ]
+      },
+      {
+        "name": "rj_l7",
+        "expr": "min(f1062_sj_line3, qd_zero_rate_max[st])",
+        "line": "Form 1062 line 9 with Schedule J: Qualified Dividends and Capital Gain Tax Worksheet line 7 on Schedule J line 3",
+        "authority": [
+          "i1062-2026",
+          "f1062-2026",
+          "f1040sj-2026",
+          "i1040sj-2026",
+          "i1040gi-2026-qdcg",
+          "i1040gi-2026-table",
+          "i1040gi-2026-tcw",
+          "reg-1.1301-1-property"
+        ]
+      },
+      {
+        "name": "rj_l9",
+        "expr": "rj_l7 - min(rj_l5, rj_l7)",
+        "line": "Form 1062 line 9 with Schedule J: Qualified Dividends and Capital Gain Tax Worksheet line 9 on Schedule J line 3",
+        "authority": [
+          "i1062-2026",
+          "f1062-2026",
+          "f1040sj-2026",
+          "i1040sj-2026",
+          "i1040gi-2026-qdcg",
+          "i1040gi-2026-table",
+          "i1040gi-2026-tcw",
+          "reg-1.1301-1-property"
+        ]
+      },
+      {
+        "name": "rj_l10",
+        "expr": "min(f1062_sj_line3, r_l4)",
+        "line": "Form 1062 line 9 with Schedule J: Qualified Dividends and Capital Gain Tax Worksheet line 10 on Schedule J line 3",
+        "authority": [
+          "i1062-2026",
+          "f1062-2026",
+          "f1040sj-2026",
+          "i1040sj-2026",
+          "i1040gi-2026-qdcg",
+          "i1040gi-2026-table",
+          "i1040gi-2026-tcw",
+          "reg-1.1301-1-property"
+        ]
+      },
+      {
+        "name": "rj_l17",
+        "expr": "min(rj_l10 - rj_l9, max(0, min(f1062_sj_line3, qd_fifteen_rate_max[st]) - (rj_l5 + rj_l9)))",
+        "line": "Form 1062 line 9 with Schedule J: Qualified Dividends and Capital Gain Tax Worksheet line 17 on Schedule J line 3",
+        "authority": [
+          "i1062-2026",
+          "f1062-2026",
+          "f1040sj-2026",
+          "i1040sj-2026",
+          "i1040gi-2026-qdcg",
+          "i1040gi-2026-table",
+          "i1040gi-2026-tcw",
+          "reg-1.1301-1-property"
+        ]
+      },
+      {
+        "name": "rj_l25",
+        "expr": "min(round_cents(rj_l17 * 0.15) + round_cents((rj_l10 - (rj_l9 + rj_l17)) * 0.20) + (0 if rj_l5 <= 0 else (tax_table(rj_l5, rate_schedule[st]) if rj_l5 < 100000 else round_cents(bracket_tax(rj_l5, rate_schedule[st])))), (0 if f1062_sj_line3 <= 0 else (tax_table(f1062_sj_line3, rate_schedule[st]) if f1062_sj_line3 < 100000 else round_cents(bracket_tax(f1062_sj_line3, rate_schedule[st])))))",
+        "line": "Form 1062 line 9 with Schedule J: Qualified Dividends and Capital Gain Tax Worksheet line 25 on Schedule J line 3",
+        "authority": [
+          "i1062-2026",
+          "f1062-2026",
+          "f1040sj-2026",
+          "i1040sj-2026",
+          "i1040gi-2026-qdcg",
+          "i1040gi-2026-table",
+          "i1040gi-2026-tcw",
+          "reg-1.1301-1-property"
+        ]
+      },
+      {
+        "name": "f1062_sj_line4",
+        "expr": "(rj_l25 if r_l4 > 0 else (0 if f1062_sj_line3 <= 0 else (tax_table(f1062_sj_line3, rate_schedule[st]) if f1062_sj_line3 < 100000 else round_cents(bracket_tax(f1062_sj_line3, rate_schedule[st]))))) if f1062_sj_line3 > 0 else 0",
+        "line": "Form 1062 line 9 with Schedule J: Schedule J line 4, the tax on line 3",
+        "authority": [
+          "i1062-2026",
+          "f1062-2026",
+          "f1040sj-2026",
+          "i1040sj-2026",
+          "i1040gi-2026-qdcg",
+          "i1040gi-2026-table",
+          "i1040gi-2026-tcw",
+          "reg-1.1301-1-property"
+        ]
+      },
+      {
         "name": "f1062_line9",
-        "expr": "unsupported('Form 1062 with Schedule J (the line 9 tax refigured with income averaging) is not figured') if schedule_j_elected else ((r_l25 if r_l4 > 0 else (0 if f1062_line8 <= 0 else (tax_table(f1062_line8, rate_schedule[st]) if f1062_line8 < 100000 else round_cents(bracket_tax(f1062_line8, rate_schedule[st]))))) + (tax_line16 - regular_tax) if f1062_method_ok else 0)",
+        "expr": "((unsupported('Form 1062 with part of the section 1062 gain in the Schedule J elected farm income is not figured') if f1062_gain_in_elected_farm_income else (unsupported('Form 1062 with Schedule J: the elected farm income (Schedule J line 2a) is more than Form 1062 line 8') if sj_line2a > f1062_line8 else f1062_sj_line4 + sj_line8 + sj_line12 + sj_line16 - sj_line22 + (tax_line16 - sj_line23))) if f1062_method_ok else 0) if schedule_j_elected else ((r_l25 if r_l4 > 0 else (0 if f1062_line8 <= 0 else (tax_table(f1062_line8, rate_schedule[st]) if f1062_line8 < 100000 else round_cents(bracket_tax(f1062_line8, rate_schedule[st]))))) + (tax_line16 - regular_tax) if f1062_method_ok else 0)",
         "line": "Form 1062, lines 9 and 11 (line 1 refigured on line 8; the other Form 1040 line 16 taxes do not depend on taxable income)",
         "authority": [
           "i1062-2026",
           "f1062-2026",
           "i1040gi-2026-qdcg",
           "i1040gi-2026-table",
-          "i1040gi-2026-tcw"
+          "i1040gi-2026-tcw",
+          "f1040sj-2026",
+          "i1040sj-2026",
+          "reg-1.1301-1-property"
         ]
       },
       {

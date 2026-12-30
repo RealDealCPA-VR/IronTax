@@ -9071,5 +9071,20 @@
       "Enter the smaller of line 25 or line 26 here"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "reg-1.1301-1-property",
+    "citation": "26 CFR 1.1301-1(b)(1)(ii)(A)",
+    "title": "Averaging of farm income: gain from property regularly used in farming, not including land",
+    "type": "regulation_final",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol13/pdf/CFR-2024-title26-vol13-sec1-1301-1.pdf",
+    "source_id": "cfr-26-1.1301-1-2024",
+    "locator": "Section 1.1301-1(b)(1)(ii)(A)",
+    "verification": "verified",
+    "notes": "Quoted from the Code of Federal Regulations, April 1, 2024 edition (govinfo). Gain on land is not elected farm income; gain on structures affixed to land can be.",
+    "excerpts": [
+      "Gain or loss from the sale or other disposition of property that was regularly used in the individual’s farming or fishing business for a substantial period of time is treated as attributable to a farming or fishing business.",
+      "For this purpose, the term property does not include land, but does include structures affixed to land."
+    ]
   }
 ]
