@@ -2704,7 +2704,9 @@
       "Code S. Unused investment credit from the clean electricity investment credit allocated from coop­ eratives. Report this amount on Form 3468, Part V, Section C, line 10.",
       "Code T. Unused investment credit from the energy credit allocated from cooperatives. Report this amount on Form 3468, Part VI, Section N, line 31.",
       "Code U. Unused investment credit from the rehabili­ tation credit allocated from cooperatives. Report this amount on Form 3468, Part VII, line 2.",
-      "Code AC. Biodiesel, renewable diesel, or sustaina­ ble aviation fuels credit. If a credit includes the small agri-biodiesel producer credit, the partnership will provide additional information on an attached statement; see the instructions for Form 8864, line 10."
+      "Code AC. Biodiesel, renewable diesel, or sustaina­ ble aviation fuels credit. If a credit includes the small agri-biodiesel producer credit, the partnership will provide additional information on an attached statement; see the instructions for Form 8864, line 10.",
+      "Code F. Other rental real estate credits. The partnership will identify the type of credit and any other information you need to figure these credits from rental real estate activities (other than the low-income housing credit and qualified rehabilitation expenditures).",
+      "Code G. Other rental credits. The partnership will identify the type of credit and any other information you need to figure these rental credits."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
@@ -2986,7 +2988,9 @@
       "Code S. Unused investment credit from clean elec­ tricity credit allocated from cooperatives. Report this amount on Form 3468, Part V, line 10.",
       "Code T. Unused investment credit from the energy credit allocated from cooperatives. Report this amount on Form 3468, Part VI, line 31.",
       "Code U. Unused investment credit from the rehabili­ tation credit allocated from cooperatives. Report this amount on Form 3468, Part VII, line 2.",
-      "Code AC. Biodiesel, renewable diesel, or sustaina­ ble aviation fuels credit. If this credit includes the small agri-biodiesel producer credit or the sustainable Instructions for Schedule K-1 (Form 1120-S) (2026) 13 DRAFT DRAFT TREASURY/IRS AND OMB USE ONLY DRAFT aviation fuels credit, the corporation will provide additional information on an attached statement."
+      "Code AC. Biodiesel, renewable diesel, or sustaina­ ble aviation fuels credit. If this credit includes the small agri-biodiesel producer credit or the sustainable Instructions for Schedule K-1 (Form 1120-S) (2026) 13 DRAFT DRAFT TREASURY/IRS AND OMB USE ONLY DRAFT aviation fuels credit, the corporation will provide additional information on an attached statement.",
+      "Code F. Other rental real estate credits. The corporation will identify the type of credit and any other information you need to figure these credits from rental real estate activities (other than the low-income housing credit and qualified rehabilitation expenditures).",
+      "Code G. Other rental credits. The corporation will identify the type of credit and any other information you need to figure these rental credits."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
@@ -5327,7 +5331,8 @@
       "19 Enter the greater of line 13 or line 18",
       "20 Subtract line 19 from line 11. If zero or less, enter -0-",
       "21 Subtract line 17 from line 20. If zero or less, enter -0-",
-      "26 Empowerment zone and renewal community employment credit allowed. Enter the smaller of line 21 or line 25"
+      "26 Empowerment zone and renewal community employment credit allowed. Enter the smaller of line 21 or line 25",
+      "z Other specified credits 5 Add lines 4a–4z"
     ],
     "verification": "verified"
   },

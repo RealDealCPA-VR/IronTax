@@ -220,6 +220,7 @@ self-employment loss of a K-1 whose losses are limited.
 """
 from __future__ import annotations
 
+import re
 from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
@@ -229,7 +230,8 @@ MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "bo
          "box20af", "box20ag", "box20ay", "box20an", "box20ao", "box20aq",
          "box20x", "box20aa", "box20ax", "box20ai", "box20aj",
          "box20s", "ccf_tax_and_interest", "box21", "box12", "box15a", "box15b", "box15c", "box15d", "box15i", "box15j",
-         "box15k", "box15m", "box15n", "box15o", "box15h", "box15ac", "contributions", "liabilities_begin",
+         "box15k", "box15m", "box15n", "box15o", "box15h", "box15ac", "box15f", "box15g", "contributions",
+         "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
          "small_agri_biodiesel_statement", "passive_credits_from_rental_real_estate", "low_income_housing_before_1990",
@@ -241,7 +243,10 @@ BOOLS = ("material_participation", "trading_business", "box4b_net_investment_inc
          "se_optional_method", "credits_from_passive_activity", "research_credit_eligible_small_business",
          "form_8990_required", "farm_income_averaging", "social_security_benefits_received", "financial_institution")
 OTHER = ("partnership", "form", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive",
-         "debt_financed_distribution_use")
+         "debt_financed_distribution_use", "rental_credit_f_form_3800_line", "rental_credit_g_form_3800_line")
+# Box 15 codes F (other rental real estate credits) and G (other rental credits): "The partnership will identify the
+# type of credit", so its Form 3800 Part III line is stated: lines 1a-1zz, or 4a-4z ("4 Specified credits").
+RENTAL_CREDIT_LINE = {"box15f": "rental_credit_f_form_3800_line", "box15g": "rental_credit_g_form_3800_line"}
 # Worksheet Part II line 15 loss classes this module carries, with the box that feeds each.
 CLASSES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3", "short_term": "box8",
            "long_term": "box9a", "section_1231": "box10", "other_loss": "box11c"}
@@ -804,7 +809,7 @@ def credits(f: dict, k1: dict, a: dict, what: str, year: int) -> dict:
     active_participation is true), otherwise line 4a (all other passive activity credits); low-income housing credits
     (codes A-D) go to line 3a, for property placed in service and an interest acquired after 1989 (Part IV). Before
     1990 (line 2, Part III) they are refused by name, as is the empowerment zone credit (code L)."""
-    amounts = {b: a[b] for b in (*CREDITS, "box15m", "box15o", "box15h", "box15ac") if a[b]}
+    amounts = {b: a[b] for b in (*CREDITS, "box15m", "box15o", "box15h", "box15ac", "box15f", "box15g") if a[b]}
     if not amounts:
         return {}
     if any(v < 0 for v in amounts.values()):
@@ -845,6 +850,22 @@ def credits(f: dict, k1: dict, a: dict, what: str, year: int) -> dict:
             raise ValueError(f"{what}: box 15 code AC with a small agri-biodiesel producer credit statement: the "
                              f"15-million-gallon limitation (Form 8864, line 10) is not figured ({TODO})")
         f[to.get("gbc_current_nonpassive", "gbc_current_nonpassive")] += a["box15ac"]
+    for box, key in RENTAL_CREDIT_LINE.items():
+        if not a[box]:
+            continue
+        stated = str(k1.get(key, "")).strip().lower()
+        if not re.fullmatch(r"1[a-z]{1,2}|4[a-z]", stated):
+            raise ValueError(f"{what}: {box} (S corporation box 13 code {box[-1].upper()}): give {key}, the Form "
+                             f"3800 Part III line of the credit the statement identifies (1a-1zz, or 4a-4z for a "
+                             f"specified credit); a credit not on Form 3800 Part III is not supported ({TODO})")
+        fact = "gbc_specified_current" if stated.startswith("4") else "gbc_current_nonpassive"
+        if passive:
+            # Form 8582-CR: code F is rental real estate (line 1a with active participation, else line 4a); code G,
+            # other rental credits, is line 4a.
+            rre = box == "box15f" and _flag(k1, "active_participation", what)
+            fact = {"gbc_current_nonpassive": f"f8582cr_line{'1a' if rre else '4a'}_other",
+                    "gbc_specified_current": f"f8582cr_line{'1a' if rre else '4a'}_specified"}[fact]
+        f[fact] += a[box]
     return amounts
 
 

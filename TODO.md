@@ -953,6 +953,12 @@ Global acceptance rules (apply to every task):
   line 35's line E (steps crsd_, cr15sd_, cr35sd_), each against the Tax Table or rate schedule tax on that amount;
   only Form 8615 and the Foreign Earned Income Tax Worksheet stay refused by name. Hand-worked tests (a collectibles
   gain: line 6 9,495 - 5,315 = 4,180; line 15 4,715 - 2,315 = 2,400).
+  Part 76 done 2026-12-30: partnership box 15 and S corporation box 13 codes F (other rental real estate credits) and G
+  (other rental credits): "The partnership will identify the type of credit", so the K-1 states the Form 3800 Part
+  III line (rental_credit_f_form_3800_line, rental_credit_g_form_3800_line): 1a-1zz other credits, 4a-4z specified
+  credits ("4 Specified credits"). Passive: code F goes to Form 8582-CR line 1a with active participation, else 4a;
+  code G to line 4a. A credit not on Form 3800 Part III stays refused by name. Still refused by name: codes E, AN,
+  AP-AU, AX, BC and ZZ.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2426,6 +2432,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (K-1 codes F and G, 13.16 part 76):** other rental credits on their stated Form 3800 line.
+  Gate: 2,191 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,102 authorities, 654 snapshots.
 - **2026-12-30 (REST whole cases, 7.7 part 2):** POST /api/resolve takes the whole case.
   Gate: 2,189 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,102 authorities, 654 snapshots.
 - **2026-12-30 (MCP whole cases and agent instructions, 7.7 part 1):** K-1s and other case lists over MCP.

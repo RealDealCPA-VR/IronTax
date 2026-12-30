@@ -509,3 +509,10 @@ def test_box_12_code_l_portfolio_deductions_other():
         r = schedule_k1s.prepare([k1(beginning_stock_basis=5000, box12l=800)], year)
         assert r["rows"][0]["form_7203"]["line45"]["c"] == 800
         assert r["totals"]["facts"]["other_itemized_deductions"] == 800
+
+
+def test_box_13_codes_f_and_g_on_the_stated_form_3800_line():
+    f = schedule_k1s.prepare([k1(box1=20000, box13f=300, box13g=200, credits_from_passive_activity=False,
+                                 rental_credit_f_form_3800_line="1b", rental_credit_g_form_3800_line="4z")],
+                             2025)["totals"]["facts"]
+    assert (f["gbc_current_nonpassive"], f["gbc_specified_current"]) == (300, 200)

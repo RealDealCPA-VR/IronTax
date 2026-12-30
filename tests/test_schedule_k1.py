@@ -852,3 +852,24 @@ def test_box_13_code_n_educational_assistance_on_schedule_e(kb):
         schedule_k1.prepare([k1(box1=40000, box13n=6000, material_participation=False)], 2025)
     with pytest.raises(ValueError, match="box13n .* can't be negative"):
         schedule_k1.prepare([k1(box1=40000, box13n=-1)], 2025)
+
+
+# TODO 13.16 part 76: box 15 codes F and G (other rental real estate and other rental credits), on the Form 3800
+# Part III line the partnership's statement identifies.
+def test_box_15_codes_f_and_g_on_the_stated_form_3800_line():
+    f = schedule_k1.prepare([k1(box1=20000, box15f=300, box15g=200, credits_from_passive_activity=False,
+                                rental_credit_f_form_3800_line="1B", rental_credit_g_form_3800_line="4z")],
+                            2025)["facts"]
+    assert (f["gbc_current_nonpassive"], f["gbc_specified_current"]) == (300, 200)
+    f = schedule_k1.prepare([k1(box2=1000, box15f=300, box15g=200, credits_from_passive_activity=True,
+                                material_participation=False, active_participation=True,
+                                passive_credits_from_rental_real_estate=False,
+                                rental_credit_f_form_3800_line="1b", rental_credit_g_form_3800_line="4d")],
+                            2025)["facts"]
+    # Code F is rental real estate: line 1a with active participation; code G stays on line 4a.
+    assert (f["f8582cr_line1a_other"], f["f8582cr_line4a_specified"], f["gbc_current_nonpassive"]) == (300, 200, 0)
+    with pytest.raises(ValueError, match="rental_credit_f_form_3800_line"):
+        schedule_k1.prepare([k1(box1=20000, box15f=300, credits_from_passive_activity=False)], 2025)
+    with pytest.raises(ValueError, match="rental_credit_g_form_3800_line"):
+        schedule_k1.prepare([k1(box1=20000, box15g=300, credits_from_passive_activity=False,
+                                rental_credit_g_form_3800_line="3")], 2025)
