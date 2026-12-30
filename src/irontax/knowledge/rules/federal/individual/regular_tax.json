@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.regular_tax",
-    "version": "1.10.0",
+    "version": "1.11.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Regular income tax on taxable income (Form 1040 line 16)",
@@ -48,7 +48,13 @@
       "i1040sd-2026-sdtw",
       "i1040gi-2024-feitw",
       "i1040gi-2025-feitw",
-      "i1040gi-2026-feitw"
+      "i1040gi-2026-feitw",
+      "f8582cr-2024",
+      "f8582cr-2025",
+      "f8582cr-2026",
+      "i8582cr-2024",
+      "i8582cr-2025",
+      "i8582cr-2026"
     ],
     "forms": [
       "Form 1040, line 16"
@@ -1979,6 +1985,19 @@
           "f1040sj-2025",
           "f1040sj-2026"
         ]
+      },
+      {
+        "name": "f8582cr_line6",
+        "expr": "0 if f8582_line3 <= 0 else (unsupported('Form 8582-CR line 6 with the Qualified Dividends and Capital Gain Tax Worksheet, the Schedule D Tax Worksheet, Form 8615 or the Foreign Earned Income Tax Worksheet: the tax on taxable income without net passive income is figured only with the Tax Table or the Tax Computation Worksheet') if tax_method != 'Tax Table' and tax_method != 'Tax Computation Worksheet' else tax_on_taxable_income - (0 if taxable_income - f8582_line3 <= 0 else (tax_table(taxable_income - f8582_line3, rate_schedule[table_status]) if taxable_income - f8582_line3 < 100000 else round_cents(bracket_tax(taxable_income - f8582_line3, rate_schedule[table_status])))))",
+        "line": "Form 8582-CR line 6: the tax on taxable income (line B) less the tax on taxable income without the net passive income on Form 8582 line 3 (line D), by the Tax Table or Tax Computation Worksheet; zero with a net passive activity loss",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
       }
     ],
     "outputs": [
@@ -1999,7 +2018,8 @@
       "sdtw_line13",
       "sdtw_line14",
       "sdtw_line21",
-      "schedule_j_line4"
+      "schedule_j_line4",
+      "f8582cr_line6"
     ],
     "inputs": {
       "schedule_d_line18_or_19": {

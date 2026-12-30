@@ -486,7 +486,8 @@ FACTS = ("k1_nonpassive_income", "k1_educational_assistance", "k1_royalties", "k
          "f4952_k1_line4a", "f4952_k1_line5", "f6781_k1_line1", "other_income", "section_951a_inclusion",
          "section_951_inclusion", "gambling_winnings", "gambling_losses", "f4684_k1_business_loss",
          "f4684_k1_income_loss", "f4684_k1_gain", "amt_other_adjustments", "gbc_current_nonpassive",
-         "gbc_specified_current", "federal_withholding", "other_refundable_credits", "ez_passthrough", "other_taxes", "other_adjustments",
+         "gbc_specified_current", "f8582cr_line4a_other", "f8582cr_line4a_specified", "federal_withholding",
+         "other_refundable_credits", "ez_passthrough", "other_taxes", "other_adjustments",
          "other_itemized_deductions", "f7206_premiums")
 
 
@@ -797,21 +798,34 @@ def credits(f: dict, k1: dict, a: dict, what: str, year: int) -> dict:
     """Box 15 codes on Form 3800 Part III (CREDITS, and code M), code O (backup withholding) on Form 1040 line 25c,
     code H (taxes paid on undistributed capital gains by a RIC or REIT) on Schedule 3 line 13a, code AC (biodiesel,
     renewable diesel or sustainable aviation fuels) through Form 8864 line 10 to Form 3800 Part III line 1l or 1ff.
-    Credits from a passive activity need Form 8582-CR, which is refused by name."""
+    Credits from a passive activity go to Form 8582-CR line 4a (all other passive activity credits; rule
+    fed.ind.form_8582cr): low-income housing credits (codes A-D, lines 2-3), the empowerment zone credit (code L)
+    and credits from a rental real estate activity with active participation (line 1) are refused by name."""
     amounts = {b: a[b] for b in (*CREDITS, "box15m", "box15o", "box15h", "box15ac") if a[b]}
     if not amounts:
         return {}
     if any(v < 0 for v in amounts.values()):
         raise ValueError(f"{what}: box 15 credits can't be negative")
-    if set(amounts) - {"box15o", "box15h"} and _flag(k1, "credits_from_passive_activity", what):
-        raise ValueError(f"{what}: credits from a passive activity are limited on Form 8582-CR, which is not figured: "
-                         f"state the allowed credit as gbc_passive_allowed or gbc_specified_passive_allowed and leave "
-                         f"it off the K-1 ({TODO})")
+    passive = bool(set(amounts) - {"box15o", "box15h"}) and _flag(k1, "credits_from_passive_activity", what)
+    if passive:
+        if set(amounts) & {"box15a", "box15b", "box15c", "box15d"}:
+            raise ValueError(f"{what}: low-income housing credits from a passive activity go on Form 8582-CR lines 2 "
+                             f"and 3, whose special allowances (Parts III and IV) are not figured ({TODO})")
+        if a["box15l"]:
+            raise ValueError(f"{what}: the empowerment zone employment credit from a passive activity (Form 3800 line "
+                             f"24) is not figured ({TODO})")
+        if k1.get("active_participation") is True:
+            raise ValueError(f"{what}: credits from a rental real estate activity with active participation go on "
+                             f"Form 8582-CR line 1, whose special allowance (Part II) is not figured ({TODO})")
+    # Form 8582-CR line 4a, "All Other Passive Activity Credits", by the Form 3800 line they are allowed on.
+    to = {"gbc_current_nonpassive": "f8582cr_line4a_other",
+          "gbc_specified_current": "f8582cr_line4a_specified"} if passive else {}
     for box, fact in CREDITS.items():
-        f[fact] += a[box]
+        f[to.get(fact, fact)] += a[box]
     if a["box15m"]:
         small = _flag(k1, "research_credit_eligible_small_business", what)
-        f["gbc_specified_current" if small else "gbc_current_nonpassive"] += a["box15m"]
+        fact = "gbc_specified_current" if small else "gbc_current_nonpassive"
+        f[to.get(fact, fact)] += a["box15m"]
     f["federal_withholding"] += a["box15o"]
     f["other_refundable_credits"] += a["box15h"]   # Schedule 3 line 13a (Form 1040 line 31)
     if a["box15ac"]:
@@ -824,7 +838,7 @@ def credits(f: dict, k1: dict, a: dict, what: str, year: int) -> dict:
         if _flag(k1, "small_agri_biodiesel_statement", what):
             raise ValueError(f"{what}: box 15 code AC with a small agri-biodiesel producer credit statement: the "
                              f"15-million-gallon limitation (Form 8864, line 10) is not figured ({TODO})")
-        f["gbc_current_nonpassive"] += a["box15ac"]
+        f[to.get("gbc_current_nonpassive", "gbc_current_nonpassive")] += a["box15ac"]
     return amounts
 
 

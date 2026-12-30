@@ -7233,5 +7233,50 @@
       "Add lines 9 and 10."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f8582cr-2026",
+    "citation": "Form 8582-CR (Rev. December 2024), Parts I and V",
+    "title": "Passive activity credit limitations: all other passive activity credits (line 4), the tax attributable to net passive income (line 6) and the credit allowed (line 37) (2026)",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f8582cr-2024",
+    "locator": "Lines 4a-7 and 37",
+    "url": "https://www.irs.gov/pub/irs-prior/f8582cr--2024.pdf",
+    "excerpts": [
+      "All Other Passive Activity Credits (See Lines 4a through 4c in the instructions.) 4a Credits from Worksheet 4, column (a)",
+      "b Prior year unallowed credits from Worksheet 4, column (b)",
+      "6 Enter the tax attributable to net passive income (see instructions)",
+      "7 Subtract line 6 from line 5. If line 6 is more than or equal to line 5, enter -0- and see instructions",
+      "37 Passive Activity Credit Allowed. Add lines 6, 16, 30, and 36."
+    ],
+    "verification": "verified",
+    "notes": "The Form 8582-CR on IRS.gov (irs-pdf/f8582cr.pdf) was byte-identical to the Rev. December 2024 form on 2026-12-30, so it is the form for 2025 and 2026 too."
+  },
+  {
+    "id": "i8582cr-2026",
+    "citation": "Instructions for Form 8582-CR (Rev. December 2026), lines 4a-4b, 6, 7 and 37",
+    "title": "Tax attributable to net passive income and the passive activity credit allowed (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i8582cr-2026",
+    "locator": "Lines 4a and 4b; Line 6; Line 7; Line 37",
+    "url": "https://www.irs.gov/pub/irs-pdf/i8582cr.pdf",
+    "excerpts": [
+      "If Form 8582, line 3, shows net income or you didn’t complete Form 8582 because you had net passive income, you must figure the tax on the net passive income.",
+      "If you had a net passive activity loss, enter -0- on line 6 and go to line 7.",
+      "A. Taxable income including net passive income",
+      "C. Taxable income without net passive income",
+      "E. Subtract line D from line B and enter the result on Form 8582-CR, line 6",
+      "For Form 1040 or 1040-SR, use the Tax Table, Tax Computation Worksheet, or other appropriate method you used to figure your tax.",
+      "If line 7 is zero because the tax on the net passive income on line 6 is greater than your credits from passive activities on line 5, all your credits from passive activities are allowed.",
+      "If you have only one type of credit, the amount on line 37 is the credit allowed for the year.",
+      "Your unallowed credit is line 5 minus line 37.",
+      "Enter on Form 3800, line 3, 24, and 33, whichever apply, the passive activity general business credits allowed.",
+      "Use line 4a for all other passive activity credits for the current year and line 4b for prior"
+    ],
+    "verification": "verified"
   }
 ]

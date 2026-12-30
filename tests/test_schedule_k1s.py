@@ -431,8 +431,11 @@ def test_box_13_credits_go_to_form_3800_part_iii():
                                  credits_from_passive_activity=False,
                                  research_credit_eligible_small_business=True)], 2025)["totals"]["facts"]
     assert (f["gbc_current_nonpassive"], f["gbc_specified_current"], f["federal_withholding"]) == (460, 1500, 25)
-    with pytest.raises(ValueError, match="Form 8582-CR"):
-        schedule_k1s.prepare([k1(box1=20000, box13j=1, credits_from_passive_activity=True)], 2025)
+    f = schedule_k1s.prepare([k1(box1=20000, box13j=1, credits_from_passive_activity=True)],
+                             2025)["totals"]["facts"]
+    assert f["f8582cr_line4a_specified"] == 1   # Form 8582-CR line 4a
+    with pytest.raises(ValueError, match="Form 8582-CR lines 2"):
+        schedule_k1s.prepare([k1(box1=20000, box13c=1, credits_from_passive_activity=True)], 2025)
     # Code H: taxes paid on undistributed capital gains by a RIC or REIT, Schedule 3 line 13a.
     f = schedule_k1s.prepare([k1(box1=20000, box13h=75)], 2025)["totals"]["facts"]
     assert f["other_refundable_credits"] == 75

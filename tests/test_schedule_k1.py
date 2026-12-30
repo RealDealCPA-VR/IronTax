@@ -581,8 +581,8 @@ def test_box_15_credits_go_to_form_3800_part_iii():
     f = schedule_k1.prepare([k1(box1=20000, box15p=1, box15q=2, box15r=4, box15s=8, box15t=16, box15u=32,
                                 credits_from_passive_activity=False)], 2024)["facts"]
     assert (f["gbc_current_nonpassive"], f["gbc_specified_current"]) == (15, 48)
-    with pytest.raises(ValueError, match="Form 8582-CR"):
-        schedule_k1.prepare([k1(box1=20000, box15t=16, credits_from_passive_activity=True)], 2024)
+    f = schedule_k1.prepare([k1(box1=20000, box15t=16, credits_from_passive_activity=True)], 2024)["facts"]
+    assert (f["f8582cr_line4a_specified"], f["gbc_specified_current"]) == (16, 0)   # Form 8582-CR line 4a
     # Code AC: Form 8864 line 10, then line 11 to Form 3800 Part III line 1l (or 1ff for SAF), 2025 onward.
     f = schedule_k1.prepare([k1(box1=20000, box15ac=250, credits_from_passive_activity=False,
                                 small_agri_biodiesel_statement=False)], 2025)["facts"]

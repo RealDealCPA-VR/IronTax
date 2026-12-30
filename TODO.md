@@ -901,6 +901,17 @@ Global acceptance rules (apply to every task):
   15-million-gallon limitation) and for 2024 (no Form 8864 revision for 2024 is stored: the Rev. January 2023
   instructions name only the 2022 Form 3800 line) it is refused by name. A K-1 with code AC must say
   small_agri_biodiesel_statement. Still refused by name: codes E-G, AN, AP-AU, AX, BC, ZZ and AC for 2024.
+  Part 69 done 2026-12-30: Form 8582-CR for passive activity credits on line 4 (all other passive activity credits;
+  new rule fed.ind.form_8582cr, 2024-2026; Form 8582-CR Rev. December 2024 and its 2024-2026 instructions stored and
+  quoted). K-1 credits with credits_from_passive_activity go to line 4a by their Form 3800 line (other or specified)
+  instead of being refused; prior-year unallowed credits are line 4b (rolled forward by `irontax carryforward`). Line
+  6, the tax attributable to net passive income, is the tax on taxable income less the tax on it without Form 8582
+  line 3 (Tax Table or Tax Computation Worksheet; rule fed.ind.regular_tax 1.11.0), zero with a net passive loss;
+  line 37 is the smaller of lines 5 and 6, added to Form 3800 line 3 or 33. Refused by name: passive low-income
+  housing credits (codes A-D, Parts III-IV), the empowerment zone credit (code L), credits with active participation
+  (line 1, Part II), both kinds of credit together (Worksheets 5-9), stated passive credits allowed alongside, an
+  entire disposition with an overall loss, line 6 with the QDCG or Schedule D worksheets, and Form 1041 K-1 passive
+  credits.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2360,6 +2371,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Form 8582-CR line 4, 13.16 part 69):** passive K-1 credits limited to the tax on net passive income.
+  Gate: 2,172 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,100 authorities, 654 snapshots.
 - **2026-12-30 (K-1 code AC, 13.16 part 68):** the biodiesel and SAF credit through Form 8864 to Form 3800.
   Gate: 2,160 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 203 rules, 1,094 authorities, 650 snapshots.
 - **2026-12-30 (K-1 codes P-U, 13.16 part 67):** cooperative investment credits through Form 3468 to Form 3800.

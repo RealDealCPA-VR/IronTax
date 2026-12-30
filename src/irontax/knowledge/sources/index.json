@@ -7888,5 +7888,53 @@
   "text_sha256": "e24696495d5fd65e410b9d8b2aed1a3bf595abfc256e7446a6665f778c43e18d",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "IRS"
+ },
+ {
+  "id": "irs-f8582cr-2024",
+  "title": "Form 8582-CR, Passive Activity Credit Limitations (Rev. December 2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/f8582cr--2024.pdf",
+  "retrieved": "2026-12-30",
+  "original_sha256": "1aee00af8e65a87974fec5f5c7b4e35be22cdb522fcc993014791196a82bccc1",
+  "original_bytes": 87914,
+  "file": "irs-f8582cr-2024.txt",
+  "text_sha256": "819336c944262a3e85d948b9d0703d4b43c7994a8a4245f54401c591af776f5a",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i8582cr-2024",
+  "title": "Instructions for Form 8582-CR (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i8582cr--2024.pdf",
+  "retrieved": "2026-12-30",
+  "original_sha256": "e66c2587233cb315d2800ced16f9afe07ad4963855be0c592516a4df15575272",
+  "original_bytes": 254454,
+  "file": "irs-i8582cr-2024.txt",
+  "text_sha256": "2d7b834ea01538a61f846d24f805aea341a29711c210dcbf5b626566c9428623",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i8582cr-2025",
+  "title": "Instructions for Form 8582-CR (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/i8582cr--2025.pdf",
+  "retrieved": "2026-12-30",
+  "original_sha256": "5bd415f89eab6b370f8e42f549641413cf5c060b2fedd7d542bdec04acf25bd5",
+  "original_bytes": 246482,
+  "file": "irs-i8582cr-2025.txt",
+  "text_sha256": "65779a62354a0f9368e5de946b88e236739b30cf825e570ce9ad345204578f51",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i8582cr-2026",
+  "title": "Instructions for Form 8582-CR (2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i8582cr.pdf",
+  "retrieved": "2026-12-30",
+  "original_sha256": "01a70cf1091c641277369badd7bb12f6c174f6a5267e22cbdd396f239210ce5e",
+  "original_bytes": 293589,
+  "file": "irs-i8582cr-2026.txt",
+  "text_sha256": "45b29e3b492f4f30bb6b188453599b768acf0ab4dfde91218f562663b1d3cdd8",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
  }
 ]

@@ -2580,8 +2580,164 @@
     ]
   },
   {
+    "id": "fed.ind.form_8582cr",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Form 8582-CR, passive activity credit limitations: all other passive activity credits (Parts I and V)",
+    "authorities": [
+      "f8582cr-2024",
+      "f8582cr-2025",
+      "f8582cr-2026",
+      "i8582cr-2024",
+      "i8582cr-2025",
+      "i8582cr-2026"
+    ],
+    "forms": [
+      "Form 8582-CR lines 4a-7 and 37"
+    ],
+    "notes": "Line 4 (all other passive activity credits) with no credits on lines 1-3, so Parts II-IV (the special allowances) are not needed: the credit allowed on line 37 is the smaller of line 5 or line 6, the tax attributable to net passive income (rule fed.ind.regular_tax). It is reported on Form 3800 line 3 (credits other than specified credits) or line 33 (specified credits) with any stated passive credits allowed refused alongside it; with both kinds, Worksheets 5-9 would allocate line 37, so that is refused by name, as is an overall loss on an entire disposition. The unallowed credit (line 5 less line 37) carries forward to line 4b.",
+    "inputs": {
+      "f8582cr_line4a_other": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No passive activity credits on Form 8582-CR line 4a",
+        "description": "Form 8582-CR line 4a: this year's passive activity credits reported on Form 3800 Part III lines 1a-1zz (Worksheet 4, column (a)); added from the case's K-1s with credits_from_passive_activity"
+      },
+      "f8582cr_line4a_specified": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No passive activity specified credits on Form 8582-CR line 4a",
+        "description": "Form 8582-CR line 4a: this year's passive activity specified credits (Form 3800 Part III line 4); added from the case's K-1s with credits_from_passive_activity"
+      },
+      "f8582cr_line4b_other": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No prior year unallowed passive activity credits",
+        "description": "Form 8582-CR line 4b: prior year unallowed passive activity credits other than specified credits (Worksheet 4, column (b)), from last year's f8582cr_unallowed_other"
+      },
+      "f8582cr_line4b_specified": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No prior year unallowed passive activity specified credits",
+        "description": "Form 8582-CR line 4b: prior year unallowed passive activity specified credits, from last year's f8582cr_unallowed_specified"
+      },
+      "f8582cr_entire_disposition_loss": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No overall loss on an entire disposition of a passive activity",
+        "description": "You have an overall loss on an entire disposition of your interest in a passive activity (it reduces the net passive income for line 6)"
+      },
+      "gbc_passive_allowed": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No passive activity general business credits allowed",
+        "description": "Form 3800 Part I line 3: the part of this year's passive activity credits (other than specified credits) allowed after the passive activity limit (Form 8582-CR), after any credits sold and including credits bought under section 6418 (a noncorporate transferee figures them on Form 8582-CR); the rest stays suspended under Form 8582-CR, not here"
+      },
+      "gbc_specified_passive_allowed": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No passive activity specified credits allowed",
+        "description": "Form 3800 Part II line 33: the passive activity specified credits allowed after the passive activity limit (Form 8582-CR), after any credits sold and including credits bought under section 6418"
+      }
+    },
+    "steps": [
+      {
+        "name": "f8582cr_line5",
+        "expr": "f8582cr_line4a_other + f8582cr_line4b_other + f8582cr_line4a_specified + f8582cr_line4b_specified",
+        "line": "Form 8582-CR lines 4c and 5",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_line37",
+        "expr": "0 if f8582cr_line5 <= 0 else (unsupported('Form 8582-CR with passive credits allowed also stated (gbc_passive_allowed or gbc_specified_passive_allowed): give the credits on lines 4a and 4b instead') if gbc_passive_allowed + gbc_specified_passive_allowed > 0 else unsupported('Form 8582-CR line 6 with an overall loss on an entire disposition of a passive activity') if f8582cr_entire_disposition_loss else unsupported('Form 8582-CR with both specified and other passive credits: Worksheets 5-9 allocate line 37') if f8582cr_line4a_other + f8582cr_line4b_other > 0 and f8582cr_line4a_specified + f8582cr_line4b_specified > 0 else min(f8582cr_line5, f8582cr_line6))",
+        "line": "Form 8582-CR lines 6, 7 and 37: the smaller of line 5 or the tax attributable to net passive income (no Parts II-IV)",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_allowed_other",
+        "expr": "f8582cr_line37 if f8582cr_line4a_other + f8582cr_line4b_other > 0 else 0",
+        "line": "Line 37 to Form 3800 line 3",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_allowed_specified",
+        "expr": "f8582cr_line37 if f8582cr_line4a_specified + f8582cr_line4b_specified > 0 else 0",
+        "line": "Line 37 to Form 3800 line 33",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_unallowed_other",
+        "expr": "f8582cr_line4a_other + f8582cr_line4b_other - f8582cr_allowed_other",
+        "line": "Unallowed credit (line 5 less line 37), carried forward",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      },
+      {
+        "name": "f8582cr_unallowed_specified",
+        "expr": "f8582cr_line4a_specified + f8582cr_line4b_specified - f8582cr_allowed_specified",
+        "line": "Unallowed specified credit (line 5 less line 37), carried forward",
+        "authority": [
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "f8582cr_line5",
+      "f8582cr_line37",
+      "f8582cr_allowed_other",
+      "f8582cr_allowed_specified",
+      "f8582cr_unallowed_other",
+      "f8582cr_unallowed_specified"
+    ]
+  },
+  {
     "id": "fed.ind.form_3800_part1",
-    "version": "1.8.2",
+    "version": "1.9.0",
     "status": "validated",
     "kind": "calculation",
     "title": "General business credits available this year (Form 3800 Part I line 6 and Part II line 36)",
@@ -2973,7 +3129,7 @@
       },
       {
         "name": "gbc_line6",
-        "expr": "gbc_current_net + gbc_passive_allowed + gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr + gbc_carryforward_8yr + gbc_carryforward_7yr + gbc_carryforward_6yr + gbc_carryforward_5yr + gbc_carryforward_4yr + gbc_carryforward_3yr + gbc_carryforward_2yr + gbc_carryforward_1yr + gbc_carryback_in",
+        "expr": "gbc_current_net + (gbc_passive_allowed + f8582cr_allowed_other) + gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr + gbc_carryforward_8yr + gbc_carryforward_7yr + gbc_carryforward_6yr + gbc_carryforward_5yr + gbc_carryforward_4yr + gbc_carryforward_3yr + gbc_carryforward_2yr + gbc_carryforward_1yr + gbc_carryback_in",
         "line": "Part I lines 1, 3, 4 and 6; line 5, the carryback from next year",
         "authority": [
           "f3800-2024",
@@ -2981,12 +3137,18 @@
           "f3800-2026",
           "i3800-2024",
           "i3800-2025",
-          "i3800-2026"
+          "i3800-2026",
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
         ]
       },
       {
         "name": "gbc_line36",
-        "expr": "gbc_specified_current_net + gbc_specified_passive_allowed + gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr + gbc_specified_carryforward_8yr + gbc_specified_carryforward_7yr + gbc_specified_carryforward_6yr + gbc_specified_carryforward_5yr + gbc_specified_carryforward_4yr + gbc_specified_carryforward_3yr + gbc_specified_carryforward_2yr + gbc_specified_carryforward_1yr + gbc_specified_carryback_in",
+        "expr": "gbc_specified_current_net + (gbc_specified_passive_allowed + f8582cr_allowed_specified) + gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr + gbc_specified_carryforward_8yr + gbc_specified_carryforward_7yr + gbc_specified_carryforward_6yr + gbc_specified_carryforward_5yr + gbc_specified_carryforward_4yr + gbc_specified_carryforward_3yr + gbc_specified_carryforward_2yr + gbc_specified_carryforward_1yr + gbc_specified_carryback_in",
         "line": "Part II lines 30, 33, 34 and 36; line 35, the carryback from next year",
         "authority": [
           "f3800-2024",
@@ -2994,7 +3156,13 @@
           "f3800-2026",
           "i3800-2024",
           "i3800-2025",
-          "i3800-2026"
+          "i3800-2026",
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
         ]
       },
       {
@@ -3091,7 +3259,7 @@
   },
   {
     "id": "fed.ind.form_3800",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "calculation",
     "title": "General business credit allowed (Form 3800 Part II, Schedule 3 line 6a)",
@@ -3327,7 +3495,7 @@
       },
       {
         "name": "gbc_epe_net",
-        "expr": "0 if gbc_epe_credit <= 0 else (unsupported('An elective payment election alongside other current-year credits (other than specified credits) or passive credits allowed is not figured: column (i) would follow the order in which credits are used (TODO 13.27)') if gbc_epe_credit != gbc_current_net or gbc_passive_allowed > 0 else gbc_epe_credit - min(gbc_epe_credit, max(0, gbc_line17 - (gbc_line6 - gbc_current_net - gbc_line5))))",
+        "expr": "0 if gbc_epe_credit <= 0 else (unsupported('An elective payment election alongside other current-year credits (other than specified credits) or passive credits allowed is not figured: column (i) would follow the order in which credits are used (TODO 13.27)') if gbc_epe_credit != gbc_current_net or (gbc_passive_allowed + f8582cr_allowed_other) > 0 else gbc_epe_credit - min(gbc_epe_credit, max(0, gbc_line17 - (gbc_line6 - gbc_current_net - gbc_line5))))",
         "line": "Part III line 6, column (j): the net elective payment, the smaller of column (h) or column (g) less column (i) (line 17 less the carryforwards applied first)",
         "authority": [
           "f3800-2024",
@@ -3335,7 +3503,13 @@
           "f3800-2026",
           "i3800-2024",
           "i3800-2025",
-          "i3800-2026"
+          "i3800-2026",
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
         ]
       },
       {
@@ -3378,7 +3552,7 @@
   },
   {
     "id": "fed.ind.form_3800_carryforward",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "General business credit carryforward by year (Form 3800 Part IV, 20 years)",
@@ -3949,7 +4123,7 @@
       },
       {
         "name": "gbc_current_left",
-        "expr": "0 if gbc_current_net + gbc_passive_allowed <= 0 else max(0, (gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr + gbc_carryforward_8yr + gbc_carryforward_7yr + gbc_carryforward_6yr + gbc_carryforward_5yr + gbc_carryforward_4yr + gbc_carryforward_3yr + gbc_carryforward_2yr + gbc_carryforward_1yr) + gbc_current_net + gbc_passive_allowed - max(gbc_line17, gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr + gbc_carryforward_8yr + gbc_carryforward_7yr + gbc_carryforward_6yr + gbc_carryforward_5yr + gbc_carryforward_4yr + gbc_carryforward_3yr + gbc_carryforward_2yr + gbc_carryforward_1yr))",
+        "expr": "0 if gbc_current_net + (gbc_passive_allowed + f8582cr_allowed_other) <= 0 else max(0, (gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr + gbc_carryforward_8yr + gbc_carryforward_7yr + gbc_carryforward_6yr + gbc_carryforward_5yr + gbc_carryforward_4yr + gbc_carryforward_3yr + gbc_carryforward_2yr + gbc_carryforward_1yr) + gbc_current_net + (gbc_passive_allowed + f8582cr_allowed_other) - max(gbc_line17, gbc_carryforward_20yr + gbc_carryforward_19yr + gbc_carryforward_18yr + gbc_carryforward_17yr + gbc_carryforward_16yr + gbc_carryforward_15yr + gbc_carryforward_14yr + gbc_carryforward_13yr + gbc_carryforward_12yr + gbc_carryforward_11yr + gbc_carryforward_10yr + gbc_carryforward_9yr + gbc_carryforward_8yr + gbc_carryforward_7yr + gbc_carryforward_6yr + gbc_carryforward_5yr + gbc_carryforward_4yr + gbc_carryforward_3yr + gbc_carryforward_2yr + gbc_carryforward_1yr))",
         "line": "This year's credit left after the carryforwards are used",
         "authority": [
           "f3800-2024",
@@ -3958,7 +4132,13 @@
           "i3800-2024",
           "i3800-2025",
           "i3800-2026",
-          "irc-39-a"
+          "irc-39-a",
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
         ]
       },
       {
@@ -4551,7 +4731,7 @@
       },
       {
         "name": "gbc_specified_current_left",
-        "expr": "0 if gbc_specified_current_net + gbc_specified_passive_allowed <= 0 else max(0, (gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr + gbc_specified_carryforward_8yr + gbc_specified_carryforward_7yr + gbc_specified_carryforward_6yr + gbc_specified_carryforward_5yr + gbc_specified_carryforward_4yr + gbc_specified_carryforward_3yr + gbc_specified_carryforward_2yr + gbc_specified_carryforward_1yr) + gbc_specified_current_net + gbc_specified_passive_allowed - max(gbc_line37, gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr + gbc_specified_carryforward_8yr + gbc_specified_carryforward_7yr + gbc_specified_carryforward_6yr + gbc_specified_carryforward_5yr + gbc_specified_carryforward_4yr + gbc_specified_carryforward_3yr + gbc_specified_carryforward_2yr + gbc_specified_carryforward_1yr))",
+        "expr": "0 if gbc_specified_current_net + (gbc_specified_passive_allowed + f8582cr_allowed_specified) <= 0 else max(0, (gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr + gbc_specified_carryforward_8yr + gbc_specified_carryforward_7yr + gbc_specified_carryforward_6yr + gbc_specified_carryforward_5yr + gbc_specified_carryforward_4yr + gbc_specified_carryforward_3yr + gbc_specified_carryforward_2yr + gbc_specified_carryforward_1yr) + gbc_specified_current_net + (gbc_specified_passive_allowed + f8582cr_allowed_specified) - max(gbc_line37, gbc_specified_carryforward_20yr + gbc_specified_carryforward_19yr + gbc_specified_carryforward_18yr + gbc_specified_carryforward_17yr + gbc_specified_carryforward_16yr + gbc_specified_carryforward_15yr + gbc_specified_carryforward_14yr + gbc_specified_carryforward_13yr + gbc_specified_carryforward_12yr + gbc_specified_carryforward_11yr + gbc_specified_carryforward_10yr + gbc_specified_carryforward_9yr + gbc_specified_carryforward_8yr + gbc_specified_carryforward_7yr + gbc_specified_carryforward_6yr + gbc_specified_carryforward_5yr + gbc_specified_carryforward_4yr + gbc_specified_carryforward_3yr + gbc_specified_carryforward_2yr + gbc_specified_carryforward_1yr))",
         "line": "This year's credit left after the carryforwards are used",
         "authority": [
           "f3800-2024",
@@ -4560,7 +4740,13 @@
           "i3800-2024",
           "i3800-2025",
           "i3800-2026",
-          "irc-39-a"
+          "irc-39-a",
+          "f8582cr-2024",
+          "f8582cr-2025",
+          "f8582cr-2026",
+          "i8582cr-2024",
+          "i8582cr-2025",
+          "i8582cr-2026"
         ]
       },
       {
