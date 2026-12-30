@@ -97,6 +97,11 @@ TOOLS = {
 
 
 def call_tool(name: str, args: dict) -> dict:
+    if name not in TOOLS:
+        raise ValueError(f"unknown tool {name!r}; tools/list gives {', '.join(TOOLS)}")
+    missing = [k for k in TOOLS[name]["inputSchema"].get("required", ()) if k not in args]
+    if missing:
+        raise ValueError(f"{name} needs the argument(s) {', '.join(missing)} (tools/list gives the input schema)")
     from .capabilities import capabilities, fact_schema
     from .knowledge import load_knowledge
     kb = load_knowledge()

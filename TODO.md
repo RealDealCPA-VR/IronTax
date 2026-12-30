@@ -203,6 +203,13 @@ Global acceptance rules (apply to every task):
   number; a bad answer is asked again, a blank one skips), recorded as a client statement, and the case is resolved
   again until nothing is missing or nothing is answered. Questions go to stderr so --json stays clean. Tests
   tests/test_cli_ask.py (answered: total tax 2,875; unanswered: the fact stays missing).
+  Part 5 done 2026-12-30: release check. A wheel built from the repository (`pip wheel .`) holds all 818 tracked
+  package files; installed into a clean virtual environment with no repository on the path, `irontax rules
+  validate`, `authorities verify` and `sources check` pass and `irontax mcp` answers initialize, tools/list and
+  irontax_resolve over stdio. Test tests/test_packaging.py keeps the pyproject package-data patterns covering every
+  data file (a new knowledge folder cannot drop out of the wheel). The MCP server now names an unknown tool or a
+  missing required argument instead of a bare KeyError. Still open: the PyPI release and the MCP registry listing
+  (the user's accounts).
 - [ ] 7.8 Serve MCP over the tailnet from the office AI server (Ubuntu Linux, local network, no VPS): the MCP streamable
   HTTP transport (stdlib only) bound to the Tailscale address, never 0.0.0.0. Access through `tailscale serve` with
   tailnet identity headers and Tailscale ACLs limiting which devices may connect, plus a token as a fallback. The
@@ -2587,6 +2594,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (release check, 7.7 part 5):** the built wheel installs and runs on its own; packaging test.
+  Gate: 2,252 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,149 authorities, 662 snapshots.
 - **2026-12-30 (K-1 code E, 13.16 part 80):** the rehabilitation credit from K-1s on Form 3468 Part VII.
   Gate: 2,250 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,149 authorities, 662 snapshots.
 - **2026-12-30 (Form 8582-CR Part III, 13.16 part 79):** rehabilitation and pre-1990 housing credits allowed.
