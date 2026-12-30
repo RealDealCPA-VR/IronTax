@@ -7494,5 +7494,30 @@
       "4. Include your capital gain excess as a loss on line 16 of your"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i8615-2026-schedule-j",
+    "citation": "Instructions for Form 8615 (2026)",
+    "title": "Form 8615 with Schedule J: line 9 on a worksheet Schedule J with the parent's, lines 15 and 17 with the child's (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i8615-2026-draft",
+    "locator": "Line 9, Using Schedule J (Form 1040) for line 9 tax; Line 10; Line 15, Using Schedule J (Form 1040) for line 15 tax; Line 17",
+    "excerpts": [
+      "Use Schedule J to figure the line 9 tax on Form 8615 if Schedule J is used to figure the tax on the parent’s return.",
+      "1. On line 1, enter the amount from Form 8615, line 8.",
+      "2. On lines 2a, 2b, and 2c, enter the amounts from the parent’s Schedule J, lines 2a, 2b, and 2c.",
+      "3. Complete line 3 following the Schedule J instructions.",
+      "except use the amount from line 3 of this worksheet Schedule J (Form 1040) instead of the amount on Form 8615, line 8",
+      "5. On lines 5 through 16, enter the amounts from the parent’s Schedule J, lines 5 through 16.",
+      "7. On lines 19 through 22, enter the amounts from the parent’s Schedule J, lines 19 through 22.",
+      "Enter the amount from line 23 of this worksheet Schedule J on Form 8615, line 9",
+      "Enter on line 10 the amount from Form 1040, 1040-SR, or 1040-NR, line 16.",
+      "If Schedule J applies, use it as a worksheet to figure the tax to enter on Form 8615, line 15. On line 1 of this worksheet, enter the amount from Form 8615, line 14. Complete lines 2a through 23 following the Schedule J instructions. Use the child’s filing status to complete lines 4, 8, 12, and 16.",
+      "or the child’s actual Schedule J (Form 1040), whichever applies"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

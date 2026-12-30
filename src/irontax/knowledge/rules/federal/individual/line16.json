@@ -715,7 +715,7 @@
   },
   {
     "id": "fed.ind.form_1040_line_16",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Form 1040 line 16: the tax on taxable income plus the other line 16 taxes",
@@ -777,7 +777,7 @@
       },
       {
         "name": "tax_line16",
-        "expr": "(sj_line23 if schedule_j_elected else regular_tax) + form_8814_tax + form_4972_tax + line16_box3_taxes",
+        "expr": "(sj_tax if schedule_j_elected else regular_tax) + form_8814_tax + form_4972_tax + line16_box3_taxes",
         "line": "Form 1040, line 16",
         "authority": [
           "i1040gi-2024-16",

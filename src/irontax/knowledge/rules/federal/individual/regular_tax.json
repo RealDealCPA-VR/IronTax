@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.regular_tax",
-    "version": "1.18.0",
+    "version": "1.19.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Regular income tax on taxable income (Form 1040 line 16)",
@@ -59,7 +59,7 @@
     "forms": [
       "Form 1040, line 16"
     ],
-    "notes": "Under $100,000 the Tax Table amount (row midpoint, whole dollars); from $100,000 the exact schedule amount in cents. Qualifying surviving spouses use Table 1. Qualified dividends and net capital gain use the Qualified Dividends and Capital Gain Tax Worksheet. Form 8615 (a child's net unearned income taxed at the parent's rate): lines 9, 10 and 15 use the Tax Table, the Tax Computation Worksheet or the Qualified Dividends and Capital Gain Tax Worksheet at the parent's or the child's filing status; the child's qualified dividends and net capital gain are split between lines 5 and 14 with Line 5 Worksheet #1 or #3. Line 10 is figured from the parent's taxable income, qualified dividends and net capital gain. It abstains for 28% rate gain or unrecaptured section 1250 gain, a parent using Schedule J or Form 2555, and a child with qualified dividends or net capital gain who itemizes (Line 5 Worksheets #2 and #3 with itemized deductions) or has a Form 4952 line 4g election. With Form 2555 the Foreign Earned Income Tax Worksheet adds the exclusions back to figure the rate (lines 1-6), with the capital gain excess footnote when the QDCG worksheet applies; it abstains with the Schedule D Tax Worksheet or Form 8615.",
+    "notes": "Under $100,000 the Tax Table amount (row midpoint, whole dollars); from $100,000 the exact schedule amount in cents. Qualifying surviving spouses use Table 1. Qualified dividends and net capital gain use the Qualified Dividends and Capital Gain Tax Worksheet. Form 8615 (a child's net unearned income taxed at the parent's rate): lines 9, 10 and 15 use the Tax Table, the Tax Computation Worksheet or the Qualified Dividends and Capital Gain Tax Worksheet at the parent's or the child's filing status; the child's qualified dividends and net capital gain are split between lines 5 and 14 with Line 5 Worksheet #1 or #3. Line 10 is figured from the parent's taxable income, qualified dividends and net capital gain. It abstains for 28% rate gain or unrecaptured section 1250 gain, a parent using Schedule J or Form 2555, and a child with qualified dividends or net capital gain who itemizes (Line 5 Worksheets #2 and #3 with itemized deductions) or has a Form 4952 line 4g election. With Form 2555 the Foreign Earned Income Tax Worksheet adds the exclusions back to figure the rate (lines 1-6), with the capital gain excess footnote when the QDCG worksheet applies; it abstains with the Schedule D Tax Worksheet or Form 8615. Form 8615 with Schedule J: when the parent's tax was figured on Schedule J, line 9 is a worksheet Schedule J (line 1 = line 8, the parent's lines 2a and 5-22) and line 10 the parent's Schedule J tax, so both are the tax on the amount less the parent's line 2a plus the parent's lines 8, 12 and 16 less line 22 (f8615_k9_line1, f8615_k10_line1); when the child elects Schedule J, line 15 is a worksheet Schedule J on line 14 (k15j_*, f8615_sj_line4; assembled in fed.ind.schedule_j) and line 17 the child's actual Schedule J, whose line 4 is figured as the return would be without Form 8615.",
     "params": {
       "kiddie_base": {
         "authority": [
@@ -1396,6 +1396,46 @@
         ]
       },
       {
+        "name": "f8615_parent_sj_2a",
+        "expr": "(unsupported('Form 8615 line 9 with net capital gain in the parent\\'s Schedule J elected farm income (line 2b) is not figured') if parent_sj_net_capital_gain_8615 > 0 else (unsupported('Form 8615: the parent\\'s Schedule J line 2a (elected farm income) can\\'t be more than the parent\\'s taxable income or less than zero') if parent_sj_elected_farm_income_8615 > f8615_line6 or parent_sj_elected_farm_income_8615 < 0 else parent_sj_elected_farm_income_8615)) if parent_uses_schedule_j_8615 else 0",
+        "line": "Form 8615 line 9 worksheet Schedule J lines 2a-2c: the parent's",
+        "authority": [
+          "i8615-2024-schedule-j",
+          "i8615-2025-schedule-j",
+          "i8615-2026-schedule-j"
+        ]
+      },
+      {
+        "name": "f8615_parent_sj_rest",
+        "expr": "(parent_sj_lines_8_12_16_8615 - parent_sj_line22_8615) if parent_uses_schedule_j_8615 else 0",
+        "line": "Form 8615 lines 9 and 10: the parent's Schedule J lines 8, 12 and 16 less line 22 (the same on both)",
+        "authority": [
+          "i8615-2024-schedule-j",
+          "i8615-2025-schedule-j",
+          "i8615-2026-schedule-j"
+        ]
+      },
+      {
+        "name": "f8615_k9_line1",
+        "expr": "f8615_line8 - f8615_parent_sj_2a",
+        "line": "Form 8615 line 9: worksheet Schedule J line 3 (line 8 less the parent's line 2a), or line 8",
+        "authority": [
+          "i8615-2024-schedule-j",
+          "i8615-2025-schedule-j",
+          "i8615-2026-schedule-j"
+        ]
+      },
+      {
+        "name": "f8615_k10_line1",
+        "expr": "f8615_line6 - f8615_parent_sj_2a",
+        "line": "Form 8615 line 10: the parent's Schedule J line 3, or line 6",
+        "authority": [
+          "i8615-2024-schedule-j",
+          "i8615-2025-schedule-j",
+          "i8615-2026-schedule-j"
+        ]
+      },
+      {
         "name": "k9_l4",
         "expr": "f8615_qd8 + f8615_ncg8",
         "line": "Form 8615 line 9: QDCG worksheet lines 2-4",
@@ -1410,7 +1450,7 @@
       },
       {
         "name": "k9_l5",
-        "expr": "max(0, f8615_line8 - k9_l4)",
+        "expr": "max(0, f8615_k9_line1 - k9_l4)",
         "line": "Form 8615 line 9: QDCG worksheet line 5",
         "authority": [
           "i8615-2024",
@@ -1423,7 +1463,7 @@
       },
       {
         "name": "k9_l7",
-        "expr": "min(f8615_line8, qd_zero_rate_max[f8615_parent_status])",
+        "expr": "min(f8615_k9_line1, qd_zero_rate_max[f8615_parent_status])",
         "line": "Form 8615 line 9: QDCG worksheet lines 6-7",
         "authority": [
           "i8615-2024",
@@ -1449,7 +1489,7 @@
       },
       {
         "name": "k9_l10",
-        "expr": "min(f8615_line8, k9_l4)",
+        "expr": "min(f8615_k9_line1, k9_l4)",
         "line": "Form 8615 line 9: QDCG worksheet line 10",
         "authority": [
           "i8615-2024",
@@ -1462,7 +1502,7 @@
       },
       {
         "name": "k9_l17",
-        "expr": "min(k9_l10 - k9_l9, max(0, min(f8615_line8, qd_fifteen_rate_max[f8615_parent_status]) - (k9_l5 + k9_l9)))",
+        "expr": "min(k9_l10 - k9_l9, max(0, min(f8615_k9_line1, qd_fifteen_rate_max[f8615_parent_status]) - (k9_l5 + k9_l9)))",
         "line": "Form 8615 line 9: QDCG worksheet lines 11-17",
         "authority": [
           "i8615-2024",
@@ -1475,7 +1515,7 @@
       },
       {
         "name": "k9_l25",
-        "expr": "min(round_cents(k9_l17 * 0.15) + round_cents((k9_l10 - (k9_l9 + k9_l17)) * 0.20) + (0 if k9_l5 <= 0 else (tax_table(k9_l5, rate_schedule[f8615_parent_status]) if k9_l5 < 100000 else round_cents(bracket_tax(k9_l5, rate_schedule[f8615_parent_status])))), (0 if f8615_line8 <= 0 else (tax_table(f8615_line8, rate_schedule[f8615_parent_status]) if f8615_line8 < 100000 else round_cents(bracket_tax(f8615_line8, rate_schedule[f8615_parent_status])))))",
+        "expr": "min(round_cents(k9_l17 * 0.15) + round_cents((k9_l10 - (k9_l9 + k9_l17)) * 0.20) + (0 if k9_l5 <= 0 else (tax_table(k9_l5, rate_schedule[f8615_parent_status]) if k9_l5 < 100000 else round_cents(bracket_tax(k9_l5, rate_schedule[f8615_parent_status])))), (0 if f8615_k9_line1 <= 0 else (tax_table(f8615_k9_line1, rate_schedule[f8615_parent_status]) if f8615_k9_line1 < 100000 else round_cents(bracket_tax(f8615_k9_line1, rate_schedule[f8615_parent_status])))))",
         "line": "Form 8615 line 9: QDCG worksheet lines 18-25",
         "authority": [
           "i8615-2024",
@@ -1501,7 +1541,7 @@
       },
       {
         "name": "k10_l5",
-        "expr": "max(0, f8615_line6 - k10_l4)",
+        "expr": "max(0, f8615_k10_line1 - k10_l4)",
         "line": "Form 8615 line 10 (the parent's line 16): QDCG worksheet line 5",
         "authority": [
           "i8615-2024",
@@ -1514,7 +1554,7 @@
       },
       {
         "name": "k10_l7",
-        "expr": "min(f8615_line6, qd_zero_rate_max[f8615_parent_status])",
+        "expr": "min(f8615_k10_line1, qd_zero_rate_max[f8615_parent_status])",
         "line": "Form 8615 line 10 (the parent's line 16): QDCG worksheet lines 6-7",
         "authority": [
           "i8615-2024",
@@ -1540,7 +1580,7 @@
       },
       {
         "name": "k10_l10",
-        "expr": "min(f8615_line6, k10_l4)",
+        "expr": "min(f8615_k10_line1, k10_l4)",
         "line": "Form 8615 line 10 (the parent's line 16): QDCG worksheet line 10",
         "authority": [
           "i8615-2024",
@@ -1553,7 +1593,7 @@
       },
       {
         "name": "k10_l17",
-        "expr": "min(k10_l10 - k10_l9, max(0, min(f8615_line6, qd_fifteen_rate_max[f8615_parent_status]) - (k10_l5 + k10_l9)))",
+        "expr": "min(k10_l10 - k10_l9, max(0, min(f8615_k10_line1, qd_fifteen_rate_max[f8615_parent_status]) - (k10_l5 + k10_l9)))",
         "line": "Form 8615 line 10 (the parent's line 16): QDCG worksheet lines 11-17",
         "authority": [
           "i8615-2024",
@@ -1566,7 +1606,7 @@
       },
       {
         "name": "k10_l25",
-        "expr": "min(round_cents(k10_l17 * 0.15) + round_cents((k10_l10 - (k10_l9 + k10_l17)) * 0.20) + (0 if k10_l5 <= 0 else (tax_table(k10_l5, rate_schedule[f8615_parent_status]) if k10_l5 < 100000 else round_cents(bracket_tax(k10_l5, rate_schedule[f8615_parent_status])))), (0 if f8615_line6 <= 0 else (tax_table(f8615_line6, rate_schedule[f8615_parent_status]) if f8615_line6 < 100000 else round_cents(bracket_tax(f8615_line6, rate_schedule[f8615_parent_status])))))",
+        "expr": "min(round_cents(k10_l17 * 0.15) + round_cents((k10_l10 - (k10_l9 + k10_l17)) * 0.20) + (0 if k10_l5 <= 0 else (tax_table(k10_l5, rate_schedule[f8615_parent_status]) if k10_l5 < 100000 else round_cents(bracket_tax(k10_l5, rate_schedule[f8615_parent_status])))), (0 if f8615_k10_line1 <= 0 else (tax_table(f8615_k10_line1, rate_schedule[f8615_parent_status]) if f8615_k10_line1 < 100000 else round_cents(bracket_tax(f8615_k10_line1, rate_schedule[f8615_parent_status])))))",
         "line": "Form 8615 line 10 (the parent's line 16): QDCG worksheet lines 18-25",
         "authority": [
           "i8615-2024",
@@ -1680,7 +1720,7 @@
       },
       {
         "name": "f8615_line9",
-        "expr": "k9_l25 if f8615_qd8 + f8615_ncg8 > 0 else (0 if f8615_line8 <= 0 else (tax_table(f8615_line8, rate_schedule[f8615_parent_status]) if f8615_line8 < 100000 else round_cents(bracket_tax(f8615_line8, rate_schedule[f8615_parent_status]))))",
+        "expr": "(k9_l25 if f8615_qd8 + f8615_ncg8 > 0 else (0 if f8615_k9_line1 <= 0 else (tax_table(f8615_k9_line1, rate_schedule[f8615_parent_status]) if f8615_k9_line1 < 100000 else round_cents(bracket_tax(f8615_k9_line1, rate_schedule[f8615_parent_status]))))) + f8615_parent_sj_rest",
         "line": "Form 8615, line 9 (Tax Table, Tax Computation Worksheet or the QDCG worksheet at the parent's filing status)",
         "authority": [
           "f8615-2024",
@@ -1691,12 +1731,15 @@
           "i8615-2026",
           "i1040gi-2024-qdcg",
           "i1040gi-2025-qdcg",
-          "i1040gi-2026-qdcg"
+          "i1040gi-2026-qdcg",
+          "i8615-2024-schedule-j",
+          "i8615-2025-schedule-j",
+          "i8615-2026-schedule-j"
         ]
       },
       {
         "name": "f8615_line10",
-        "expr": "k10_l25 if parent_qualified_dividends_8615 + parent_net_capital_gain_8615 > 0 else (0 if f8615_line6 <= 0 else (tax_table(f8615_line6, rate_schedule[f8615_parent_status]) if f8615_line6 < 100000 else round_cents(bracket_tax(f8615_line6, rate_schedule[f8615_parent_status]))))",
+        "expr": "(k10_l25 if parent_qualified_dividends_8615 + parent_net_capital_gain_8615 > 0 else (0 if f8615_k10_line1 <= 0 else (tax_table(f8615_k10_line1, rate_schedule[f8615_parent_status]) if f8615_k10_line1 < 100000 else round_cents(bracket_tax(f8615_k10_line1, rate_schedule[f8615_parent_status]))))) + f8615_parent_sj_rest",
         "line": "Form 8615, line 10 (the parent's Form 1040 line 16, figured with the same table)",
         "authority": [
           "f8615-2024",
@@ -1707,7 +1750,10 @@
           "i8615-2026",
           "i1040gi-2024-qdcg",
           "i1040gi-2025-qdcg",
-          "i1040gi-2026-qdcg"
+          "i1040gi-2026-qdcg",
+          "i8615-2024-schedule-j",
+          "i8615-2025-schedule-j",
+          "i8615-2026-schedule-j"
         ]
       },
       {
@@ -1737,6 +1783,138 @@
           "i1040gi-2024-qdcg",
           "i1040gi-2025-qdcg",
           "i1040gi-2026-qdcg"
+        ]
+      },
+      {
+        "name": "f8615_sj_line3",
+        "expr": "max(0, f8615_line14 - sj_elected_farm_income) if schedule_j_elected else 0",
+        "line": "Form 8615 line 15 worksheet Schedule J line 3: line 14 less the child's line 2a",
+        "authority": [
+          "i8615-2024-schedule-j",
+          "i8615-2025-schedule-j",
+          "i8615-2026-schedule-j"
+        ]
+      },
+      {
+        "name": "k15j_l4",
+        "expr": "(f8615_child_qd - f8615_qd5) + (f8615_child_ncg - f8615_ncg5)",
+        "line": "Form 8615 line 15 worksheet Schedule J line 4: Form 8615 line 15: QDCG worksheet lines 2-4",
+        "authority": [
+          "i8615-2024",
+          "i8615-2025",
+          "i8615-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i8615-2024-schedule-j",
+          "i8615-2025-schedule-j",
+          "i8615-2026-schedule-j"
+        ]
+      },
+      {
+        "name": "k15j_l5",
+        "expr": "max(0, f8615_sj_line3 - k15j_l4)",
+        "line": "Form 8615 line 15 worksheet Schedule J line 4: Form 8615 line 15: QDCG worksheet line 5",
+        "authority": [
+          "i8615-2024",
+          "i8615-2025",
+          "i8615-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i8615-2024-schedule-j",
+          "i8615-2025-schedule-j",
+          "i8615-2026-schedule-j"
+        ]
+      },
+      {
+        "name": "k15j_l7",
+        "expr": "min(f8615_sj_line3, qd_zero_rate_max[table_status])",
+        "line": "Form 8615 line 15 worksheet Schedule J line 4: Form 8615 line 15: QDCG worksheet lines 6-7",
+        "authority": [
+          "i8615-2024",
+          "i8615-2025",
+          "i8615-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i8615-2024-schedule-j",
+          "i8615-2025-schedule-j",
+          "i8615-2026-schedule-j"
+        ]
+      },
+      {
+        "name": "k15j_l9",
+        "expr": "k15j_l7 - min(k15j_l5, k15j_l7)",
+        "line": "Form 8615 line 15 worksheet Schedule J line 4: Form 8615 line 15: QDCG worksheet lines 8-9",
+        "authority": [
+          "i8615-2024",
+          "i8615-2025",
+          "i8615-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i8615-2024-schedule-j",
+          "i8615-2025-schedule-j",
+          "i8615-2026-schedule-j"
+        ]
+      },
+      {
+        "name": "k15j_l10",
+        "expr": "min(f8615_sj_line3, k15j_l4)",
+        "line": "Form 8615 line 15 worksheet Schedule J line 4: Form 8615 line 15: QDCG worksheet line 10",
+        "authority": [
+          "i8615-2024",
+          "i8615-2025",
+          "i8615-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i8615-2024-schedule-j",
+          "i8615-2025-schedule-j",
+          "i8615-2026-schedule-j"
+        ]
+      },
+      {
+        "name": "k15j_l17",
+        "expr": "min(k15j_l10 - k15j_l9, max(0, min(f8615_sj_line3, qd_fifteen_rate_max[table_status]) - (k15j_l5 + k15j_l9)))",
+        "line": "Form 8615 line 15 worksheet Schedule J line 4: Form 8615 line 15: QDCG worksheet lines 11-17",
+        "authority": [
+          "i8615-2024",
+          "i8615-2025",
+          "i8615-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i8615-2024-schedule-j",
+          "i8615-2025-schedule-j",
+          "i8615-2026-schedule-j"
+        ]
+      },
+      {
+        "name": "k15j_l25",
+        "expr": "min(round_cents(k15j_l17 * 0.15) + round_cents((k15j_l10 - (k15j_l9 + k15j_l17)) * 0.20) + (0 if k15j_l5 <= 0 else (tax_table(k15j_l5, rate_schedule[table_status]) if k15j_l5 < 100000 else round_cents(bracket_tax(k15j_l5, rate_schedule[table_status])))), (0 if f8615_sj_line3 <= 0 else (tax_table(f8615_sj_line3, rate_schedule[table_status]) if f8615_sj_line3 < 100000 else round_cents(bracket_tax(f8615_sj_line3, rate_schedule[table_status])))))",
+        "line": "Form 8615 line 15 worksheet Schedule J line 4: Form 8615 line 15: QDCG worksheet lines 18-25",
+        "authority": [
+          "i8615-2024",
+          "i8615-2025",
+          "i8615-2026",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i8615-2024-schedule-j",
+          "i8615-2025-schedule-j",
+          "i8615-2026-schedule-j"
+        ]
+      },
+      {
+        "name": "f8615_sj_line4",
+        "expr": "(k15j_l25 if k15j_l4 > 0 else (0 if f8615_sj_line3 <= 0 else (tax_table(f8615_sj_line3, rate_schedule[table_status]) if f8615_sj_line3 < 100000 else round_cents(bracket_tax(f8615_sj_line3, rate_schedule[table_status]))))) if schedule_j_elected and tax_method == 'Form 8615' else 0",
+        "line": "Form 8615 line 15 worksheet Schedule J line 4: the tax on its line 3, with the child's filing status",
+        "authority": [
+          "i8615-2024-schedule-j",
+          "i8615-2025-schedule-j",
+          "i8615-2026-schedule-j"
         ]
       },
       {
@@ -2384,7 +2562,7 @@
       },
       {
         "name": "schedule_j_line4",
-        "expr": "(sjqd_line25 if sj_line3_for_line4 > 0 else 0) if schedule_j_elected and tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else ((sjsd_l47 if sj_line3_for_line4 > 0 else 0) if schedule_j_elected and tax_method == 'Schedule D Tax Worksheet' else (sjfe_line6 if schedule_j_elected and tax_method == 'Foreign Earned Income Tax Worksheet' else sj_line4_tax_table))",
+        "expr": "(sjqd_line25 if sj_line3_for_line4 > 0 else 0) if schedule_j_elected and tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else ((sjsd_l47 if sj_line3_for_line4 > 0 else 0) if schedule_j_elected and tax_method == 'Schedule D Tax Worksheet' else (sjfe_line6 if schedule_j_elected and tax_method == 'Foreign Earned Income Tax Worksheet' else (((sjqd_line25 if sj_line3_for_line4 > 0 else 0) if uses_preferential_rates else sj_line4_tax_table) if schedule_j_elected and tax_method == 'Form 8615' else sj_line4_tax_table)))",
         "line": "Schedule J line 4: the tax on line 3",
         "authority": [
           "f1040sj-2024",
@@ -2398,7 +2576,10 @@
           "i1040gi-2026-feitw",
           "i1040sj-2024-base-feitw",
           "i1040sj-2025-base-feitw",
-          "i1040sj-2026-base-feitw"
+          "i1040sj-2026-base-feitw",
+          "i8615-2024-schedule-j",
+          "i8615-2025-schedule-j",
+          "i8615-2026-schedule-j"
         ]
       },
       {
@@ -3628,7 +3809,10 @@
       "f8582cr_line15",
       "f8582cr_line14",
       "f8582cr_line35h",
-      "uses_preferential_rates"
+      "uses_preferential_rates",
+      "f8615_line13",
+      "f8615_line14",
+      "f8615_sj_line4"
     ],
     "inputs": {
       "schedule_d_line18_or_19": {
@@ -3723,6 +3907,30 @@
       "sj_elected_farm_income": {
         "type": "money",
         "description": "Schedule J line 2a: your elected farm income, the part of your taxable income from farming or fishing you elect to average (not more than taxable income). Asked only when Schedule J is elected"
+      },
+      "parent_uses_schedule_j_8615": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The parent's tax was not figured on Schedule J",
+        "description": "Form 8615: the parent's tax was figured with Schedule J (farm income averaging), so line 9 is figured on a worksheet Schedule J with the parent's Schedule J amounts and line 10 is the parent's Schedule J tax"
+      },
+      "parent_sj_elected_farm_income_8615": {
+        "type": "money",
+        "description": "Form 8615 line 9: the parent's Schedule J line 2a (elected farm income). Asked when parent_uses_schedule_j_8615"
+      },
+      "parent_sj_net_capital_gain_8615": {
+        "type": "money",
+        "default": 0,
+        "assumption": "The parent's Schedule J line 2b is blank",
+        "description": "Form 8615 line 9: the parent's Schedule J line 2b (net capital gain in the elected farm income; refused if more than zero)"
+      },
+      "parent_sj_lines_8_12_16_8615": {
+        "type": "money",
+        "description": "Form 8615 line 9: the parent's Schedule J lines 8, 12 and 16 added together (the base years' tax with the elected farm income). Asked when parent_uses_schedule_j_8615"
+      },
+      "parent_sj_line22_8615": {
+        "type": "money",
+        "description": "Form 8615 line 9: the parent's Schedule J line 22 (the base years' tax). Asked when parent_uses_schedule_j_8615"
       }
     }
   },

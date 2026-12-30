@@ -2061,6 +2061,16 @@ Global acceptance rules (apply to every task):
   66,136.50 (30,000 of 28% and unrecaptured section 1250 gain at 25% and 28%), line 23 13,008. Refused by name: a base
   year with both Form 2555 and the Schedule D Tax Worksheet (the capital gain excess goes on its Unrecaptured Section
   1250 Gain Worksheet). Still refused: line 2b and Form 8615 with Schedule J.
+  Part 14 done 2026-12-30: Form 8615 with Schedule J (fed.ind.regular_tax 1.19.0, fed.ind.schedule_j 1.7.0), from the
+  Form 8615 instructions' "Using Schedule J (Form 1040) for line 9 tax" and "for line 15 tax" and line 17 ("the
+  child's actual Schedule J"). A parent who used Schedule J: line 9 is a worksheet Schedule J on line 8 with the
+  parent's lines 2a and 5-22, and line 10 the parent's Schedule J tax (parent_uses_schedule_j_8615 and its amounts). A
+  child who elects Schedule J: line 15 is a worksheet Schedule J on line 14, line 17 the child's Schedule J with line 4
+  figured as without Form 8615, and Form 1040 line 16 takes line 18 (sj_tax). Hand-worked tests: the child's tax
+  3,302 (3,405 without Schedule J); a parent's Schedule J brings line 13 from 1,606 to 876. Refused by name: the
+  parent's line 2b, and a child's line 2a more than line 14. Still refused: line 2b, and a base year with both Form
+  2555 and the Schedule D Tax Worksheet (the Unrecaptured Section 1250 Gain Worksheet). The official Schedule J and
+  Schedule D instructions give no rule for removing line 2b's net capital gain from this year's line 4 worksheet.
 
 ## Phase 14 — State and local
 
@@ -2493,6 +2503,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Form 8615 with Schedule J, 13.32 part 14):** lines 9, 10, 15, 17 and 18.
+  Gate: 2,214 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,124 authorities, 657 snapshots.
 - **2026-12-30 (Schedule J base years on the Schedule D Tax Worksheet, 13.32 part 13):** 2021-2023 Schedule D
   instructions stored; 12 authority records.
   Gate: 2,209 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,121 authorities, 657 snapshots.
