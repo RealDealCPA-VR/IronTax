@@ -7323,5 +7323,40 @@
       "J. Tax attributable to the remaining special allowance. Subtract line I from line H."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i1040sj-2026-base-qdcg",
+    "citation": "Instructions for Schedule J (Form 1040) (2026)",
+    "title": "Schedule J: the base-year Qualified Dividends and Capital Gain Tax Worksheets for lines 8, 12 and 16, tax year 2026",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040sj-2026",
+    "locator": "Qualified Dividends and Capital Gain Tax Worksheets—Lines 8, 12 and 16",
+    "excerpts": [
+      "2023 Qualified Dividends and Capital Gain Tax Worksheet—Line 8",
+      "8. Enter one of the following three amounts depending on your filing status. • $44,625 if single or married filing separately. • $89,250 if married filing jointly or qualifying surviving spouse. • $59,750 if head of household",
+      "15. Enter one of the following amounts depending on your filing status. • $492,300 if single. • $276,900 if married filing separately. • $553,850 if married filing jointly or qualifying surviving spouse. • $523,050 if head of household",
+      "Figure the tax on the amount on line 7. Use the 2023 Tax Rate Schedules",
+      "Figure the tax on the amount on line 1. Use the 2023 Tax Rate Schedules",
+      "2024 Qualified Dividends and Capital Gain Tax Worksheet—Line 12",
+      "8. Enter one of the following three amounts depending on your filing status. • $47,025 if single or married filing separately. • $94,050 if married filing jointly or qualifying surviving spouse. • $63,000 if head of household",
+      "15. Enter one of the following amounts depending on your filing status. • $518,900 if single. • $291,850 if married filing separately. • $583,750 if married filing jointly or qualifying surviving spouse. • $551,350 if head of household",
+      "Figure the tax on the amount on line 7. Use the 2024 Tax Rate Schedules",
+      "Figure the tax on the amount on line 1. Use the 2024 Tax Rate Schedules",
+      "2025 Qualified Dividends and Capital Gain Tax Worksheet—Line 16",
+      "8. Enter one of the following three amounts depending on your filing status. • $48,350 if single or married filing separately. • $96,700 if married filing jointly or qualifying surviving spouse. • $64,750 if head of household",
+      "15. Enter one of the following amounts depending on your filing status. • $533,400 if single. • $300,000 if married filing separately. • $600,050 if married filing jointly or qualifying surviving spouse. • $566,700 if head of household",
+      "Figure the tax on the amount on line 7. Use the 2025 Tax Rate Schedules",
+      "Figure the tax on the amount on line 1. Use the 2025 Tax Rate Schedules",
+      "Subtract line 6 from line 1. If zero or less, enter -0-",
+      "Subtract line 10 from line 9. This amount is taxed at 0%",
+      "Subtract line 17 from line 16. If zero or less, enter -0-",
+      "Multiply line 19 by 15% (0.15)",
+      "Multiply line 22 by 20% (0.20)",
+      "Add lines 20, 23, and 24",
+      "Enter the smaller of line 25 or line 26 here"
+    ],
+    "verification": "verified"
   }
 ]

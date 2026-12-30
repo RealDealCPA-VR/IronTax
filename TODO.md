@@ -2018,6 +2018,14 @@ Global acceptance rules (apply to every task):
   matters in the 20% bracket (new tests: line 6 = 8,000 at taxable income 555,250; line 35 = 8,792.50 at 535,250).
   Still refused: line 2b, the Foreign Earned Income Tax Worksheet, Form 8615 and Form 1062 with Schedule J, and base
   years that used a preferential-rate worksheet.
+  Part 9 done 2026-12-30: Schedule J base years with qualified dividends or capital gain (fed.ind.schedule_j 1.3.0,
+  2024-2026): lines 8, 12 and 16 use the instructions' base-year Qualified Dividends and Capital Gain Tax Worksheets
+  (lines 1-27, each base year's printed 0% and 15% limits and its Tax Rate Schedules; new records
+  i1040sj-YYYY-base-qdcg). With sj_base_years_preferential each base year's qualified dividends (line 2), capital gain
+  (line 3) and Form 4952 line 4g (line 5) are asked. Hand-worked test (2025: lines 8, 12 and 16 = 2,794.50, 1,580 and
+  6,514.25; line 23 8,185.75). Refused by name now: a base year that needs the Schedule D Tax Worksheet
+  (sj_base_years_schedule_d_worksheet) or Form 2555 (sj_base_years_form_2555). Still refused: line 2b, the Foreign
+  Earned Income Tax Worksheet, Form 8615 and Form 1062 with Schedule J.
 
 ## Phase 14 — State and local
 
@@ -2450,6 +2458,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Schedule J base-year worksheets, 13.32 part 9):** base years with qualified dividends or capital gain.
+  Gate: 2,200 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,105 authorities, 654 snapshots.
 - **2026-12-30 (Schedule J with the Schedule D Tax Worksheet, 13.32 part 8):** also fixes line 32 in the Form 8582-CR worksheet copies.
   Gate: 2,197 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,102 authorities, 654 snapshots.
 - **2026-12-30 (CLI interview, 7.7 part 4):** `irontax resolve --ask` asks for missing facts.

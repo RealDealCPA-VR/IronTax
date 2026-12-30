@@ -63,7 +63,8 @@ def test_schedule_j_married_uses_base_year_rates(kb):
 @pytest.mark.parametrize("extra, words", [
     (dict(sj_elected_farm_income=80000), "can't be more than line 1"),
     (dict(sj_elected_farm_income=30000, sj_elected_net_capital_gain=5000), "net capital gain"),
-    (dict(sj_elected_farm_income=30000, sj_base_years_preferential=True), "base years"),
+    (dict(sj_elected_farm_income=30000, sj_base_years_schedule_d_worksheet=True), "Schedule D Tax Worksheet"),
+    (dict(sj_elected_farm_income=30000, sj_base_years_form_2555=True), "Form 2555"),
 ])
 def test_schedule_j_refusals(kb, extra, words):
     wp, _ = run(kb, wages=90000, **BASE, sj_base1_taxable_income=20000, sj_base2_taxable_income=15000,
@@ -107,3 +108,38 @@ def test_schedule_j_line4_with_the_schedule_d_tax_worksheet(kb):
     assert (v["sjsd_l21"], v["sjsd_l22"], v["sjsd_l30"]) == (Decimal("46250"), Decimal("2100"), Decimal("7900"))
     assert v["sj_line4"] == Decimal("6500") and v["sj_line23"] == Decimal("10061.5")
     assert v["tax_line16_without_schedule_j"] == Decimal("13195")
+
+
+def test_schedule_j_base_years_with_qualified_dividends_and_capital_gain(kb):
+    # As test_schedule_j_single (line 4 5,075, line 6 10,000) with the third base year's taxable income 50,000, and each
+    # base year's tax on lines 8, 12 and 16 figured with the 2025 instructions' base-year Qualified Dividends and Capital
+    # Gain Tax Worksheets ("2022 Qualified Dividends and Capital Gain Tax Worksheet—Line 8" and so on).
+    # Line 8 (2022, line 7 30,000, qualified dividends 5,000): line 6 5,000, line 7 25,000, line 9 = min(30,000,
+    # 41,675) = 30,000, line 11 5,000 at 0%, line 12 5,000, line 19 0, line 22 0; line 24 (2022 Schedule X on 25,000):
+    # 1,027.50 + 12% x 14,725 = 2,794.50; line 26 3,394.50; line 27 2,794.50.
+    # Line 12 (2023, line 11 25,000, capital gain 10,000): line 7 15,000, line 9 25,000, line 11 10,000 at 0%; line 24
+    # (2023 Schedule X on 15,000): 1,100 + 12% x 4,000 = 1,580.00; line 27 1,580.00.
+    # Line 16 (2024, line 15 60,000, qualified dividends 20,000): line 7 40,000, line 9 = min(60,000, 47,025) = 47,025,
+    # line 11 7,025, line 12 20,000, line 14 12,975, line 18 = 60,000 - 47,025 = 12,975, line 19 12,975 (1,946.25),
+    # line 22 0; line 24 (2024 Schedule X on 40,000): 1,160 + 12% x 28,400 = 4,568.00; line 25 6,514.25; line 26
+    # 5,426 + 22% x 12,850 = 8,253.00; line 27 6,514.25.
+    # Line 17 = 5,075 + 2,794.50 + 1,580 + 6,514.25 = 15,963.75; line 22 2,195 + 1,583 + 4,000; line 23 8,185.75.
+    wp, v = run(kb, wages=90000, **BASE, sj_elected_farm_income=30000, sj_base_years_preferential=True,
+                sj_base1_taxable_income=20000, sj_base2_taxable_income=15000, sj_base3_taxable_income=50000,
+                sj_base1_tax=2195, sj_base2_tax=1583, sj_base3_tax=4000,
+                sj_base1_qualified_dividends=5000, sj_base1_capital_gain=0,
+                sj_base2_qualified_dividends=0, sj_base2_capital_gain=10000,
+                sj_base3_qualified_dividends=20000, sj_base3_capital_gain=0)
+    assert [v[k] for k in ("sj_line4", "sj_line8", "sj_line12", "sj_line16", "sj_line17")] == \
+        [Decimal("5075"), Decimal("2794.5"), Decimal("1580"), Decimal("6514.25"), Decimal("15963.75")]
+    assert (v["sjb3_l11"], v["sjb3_l19"]) == (Decimal("7025"), Decimal("12975"))
+    assert v["sj_line23"] == Decimal("8185.75")
+    assert not any("Schedule J" in str(u) for u in wp.unsupported)
+
+
+def test_schedule_j_base_year_amounts_are_asked(kb):
+    wp, _ = run(kb, wages=90000, **BASE, sj_elected_farm_income=30000, sj_base_years_preferential=True,
+                sj_base1_taxable_income=20000, sj_base2_taxable_income=15000, sj_base3_taxable_income=10000,
+                sj_base1_tax=2195, sj_base2_tax=1583, sj_base3_tax=1003)
+    asked = set(wp.calculation["missing_facts"])
+    assert {"sj_base1_qualified_dividends", "sj_base2_capital_gain", "sj_base3_qualified_dividends"} <= asked
