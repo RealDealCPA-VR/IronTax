@@ -362,6 +362,9 @@ Global acceptance rules (apply to every task):
   1.4.0 asks f5329_trump_value when line 60 is more than zero. Nine Form 5329 excerpts were requoted for reworded
   lines (14, 22, 30, 38, 46, 59-62). Still drafts: the rest of the 2026 irs-dft snapshots, whose final URLs still
   serve the 2025 editions.
+  Checked 2026-12-30: the final URLs of all 42 draft snapshots still cited (and of Pub. 936, Pub. 526, Pub. 537, the
+  Instructions for Form 2210 and Form 2210-F and Form 2210-F) still serve the 2025 editions; the Instructions for
+  Form 8606 URL is a placeholder page and Schedule 3-A has no final URL. Nothing to replace yet.
 - [x] 12.20 Form 1062 (2026): section 1062 installment of the tax on a sale of qualified farmland property to a
   qualified farmer (Form 1040 line 24b, Schedule 3 line 13e) — a guard flags it
   (computed: fed.ind.form_1062 lines 1-15; line 24b, line 24c and Schedule 3 line 13e in fed.ind.payments; abstains
