@@ -1853,7 +1853,16 @@ Global acceptance rules (apply to every task):
   income follows: EIC Worksheet B and Form 2441 use Schedule SE lines 3 and 4b; the Schedule 8812 Earned Income
   Worksheet line 2e is the smaller of the farm profit and line 15. Refused by name with an optional method: two
   Schedules SE, partnership box 14 code A earnings, IRA compensation, Form 7206 and the self-employed plan worksheet.
-  Still open: Schedule J and Form 2210-F.
+  Part 4 done 2026-12-30: Schedule J (Form 1040), income averaging, 2024-2026 (fed.ind.schedule_j), as an election
+  (schedule_j_elected). Base-year taxable incomes and taxes are stated as lines 5, 9, 13 and 19-21 say; lines 8, 12
+  and 16 use the base years' Tax Rate Schedules printed in the instructions (2021-2025, checked against their printed
+  base amounts) for each base year's filing status; line 4 uses the Tax Table or Tax Computation Worksheet. Line 23
+  is the regular tax on Form 1040 line 16, and Form 6251 line 10 uses the tax figured without it (Instructions for
+  Form 6251). The 2025 instructions misprint the 2023 married-filing-jointly base at $190,750 as 32,528.00 (32,580.00
+  in the 2024 and 2026 instructions and by the brackets); the rates are applied. Refused by name: net capital gain in
+  the elected farm income (lines 2b-2c), this year's or a base year's Qualified Dividends and Capital Gain, Schedule D
+  or Foreign Earned Income Tax Worksheet, Form 8615, and Form 1062. Still open: those Schedule J worksheets and Form
+  2210-F (which needs Form 2210, not figured).
 
 ## Phase 14 — State and local
 
@@ -2272,6 +2281,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Schedule J, 13.31 part 4):** income averaging for farming and fishing income.
+  Gate: 2,132 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 201 rules, 1,079 authorities, 638 snapshots.
 - **2026-12-30 (Schedule SE optional methods, 13.31 part 3):** Part II, with earned income; CRP payments kept in
   the California EITC and the dependent standard deduction.
   Gate: 2,127 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 200 rules, 1,073 authorities, 632 snapshots.

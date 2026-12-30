@@ -7672,5 +7672,77 @@
   "text_sha256": "b2da40ace17b934d124818511698c81a05b16041b1e7e99741d61852ff54184e",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "IRS"
+ },
+ {
+  "id": "irs-f1040sj-2024",
+  "title": "2024 Schedule J (Form 1040), Income Averaging for Farmers and Fishermen",
+  "url": "https://www.irs.gov/pub/irs-prior/f1040sj--2024.pdf",
+  "retrieved": "2026-12-30",
+  "original_sha256": "7342b32aa2f462b66c54ab8753de55d7d5d342c3de3b9b4cdc02be8958aa569a",
+  "original_bytes": 75815,
+  "file": "irs-f1040sj-2024.txt",
+  "text_sha256": "c83d95a42f774aeb51032d3a1d630b7a85d341543fad79bb929a09a17632bab4",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i1040sj-2024",
+  "title": "2024 Instructions for Schedule J (Form 1040)",
+  "url": "https://www.irs.gov/pub/irs-prior/i1040sj--2024.pdf",
+  "retrieved": "2026-12-30",
+  "original_sha256": "9bd6f1a785be665607ecc360bb8ca615abd0ec90fee52506d30a7b80794aeae7",
+  "original_bytes": 389535,
+  "file": "irs-i1040sj-2024.txt",
+  "text_sha256": "a94129e796eb4350e632b0389a2ff4658fa203cbd1daea4fa489edb5d1d79ca0",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-f1040sj-2025",
+  "title": "2025 Schedule J (Form 1040), Income Averaging for Farmers and Fishermen",
+  "url": "https://www.irs.gov/pub/irs-prior/f1040sj--2025.pdf",
+  "retrieved": "2026-12-30",
+  "original_sha256": "5c888d02d8f12d997a6f3bcfc07896e28a6914f99b5732610619d60e49dc821f",
+  "original_bytes": 75777,
+  "file": "irs-f1040sj-2025.txt",
+  "text_sha256": "eb03d99b5e25a808ec1c97613f320526ad5c533d1aa8bd8b46a1b457bf1e2cc4",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i1040sj-2025",
+  "title": "2025 Instructions for Schedule J (Form 1040)",
+  "url": "https://www.irs.gov/pub/irs-prior/i1040sj--2025.pdf",
+  "retrieved": "2026-12-30",
+  "original_sha256": "c5152385331a2ed517245a89a1ba597f0493b240dfe57edec1416e16baa3f870",
+  "original_bytes": 307306,
+  "file": "irs-i1040sj-2025.txt",
+  "text_sha256": "7222ae0f98123fde7e662fadc92b92f695037070d5d94237071f43cbb9811a91",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-f1040sj-2026",
+  "title": "2026 Schedule J (Form 1040), Income Averaging for Farmers and Fishermen",
+  "url": "https://www.irs.gov/pub/irs-pdf/f1040sj.pdf",
+  "retrieved": "2026-12-30",
+  "original_sha256": "8555c3bef6213007bd6c9bafd92f228ead78e5aaf14600345a826ce3693b5d5f",
+  "original_bytes": 72500,
+  "file": "irs-f1040sj-2026.txt",
+  "text_sha256": "fd29b7f6861b726a9c57f716f32631612a82cda2367da841b7db283934394b5f",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i1040sj-2026",
+  "title": "2026 Instructions for Schedule J (Form 1040)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i1040sj.pdf",
+  "retrieved": "2026-12-30",
+  "original_sha256": "be10f0ea9490da80984a72b18a7005cfcbf81b82ad439a3e1992030fe794e024",
+  "original_bytes": 380369,
+  "file": "irs-i1040sj-2026.txt",
+  "text_sha256": "3064a79fd86072dc46dd087d8661c9df60f9ee955fe1fe5d501e50ea072ac14b",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
  }
 ]

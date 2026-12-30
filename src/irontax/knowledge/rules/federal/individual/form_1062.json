@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_1062",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "status": "validated",
     "kind": "calculation",
     "title": "Section 1062 installment election for the tax on a sale of qualified farmland to a qualified farmer (Form 1062)",
@@ -341,7 +341,7 @@
       },
       {
         "name": "f1062_line9",
-        "expr": "(r_l25 if r_l4 > 0 else (0 if f1062_line8 <= 0 else (tax_table(f1062_line8, rate_schedule[st]) if f1062_line8 < 100000 else round_cents(bracket_tax(f1062_line8, rate_schedule[st]))))) + (tax_line16 - regular_tax) if f1062_method_ok else 0",
+        "expr": "unsupported('Form 1062 with Schedule J (the line 9 tax refigured with income averaging) is not figured') if schedule_j_elected else ((r_l25 if r_l4 > 0 else (0 if f1062_line8 <= 0 else (tax_table(f1062_line8, rate_schedule[st]) if f1062_line8 < 100000 else round_cents(bracket_tax(f1062_line8, rate_schedule[st]))))) + (tax_line16 - regular_tax) if f1062_method_ok else 0)",
         "line": "Form 1062, lines 9 and 11 (line 1 refigured on line 8; the other Form 1040 line 16 taxes do not depend on taxable income)",
         "authority": [
           "i1062-2026",

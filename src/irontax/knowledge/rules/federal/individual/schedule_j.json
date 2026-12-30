@@ -1,0 +1,1398 @@
+[
+  {
+    "id": "fed.ind.schedule_j",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Schedule J (Form 1040): income averaging for individuals with income from farming or fishing",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f1040sj-2024",
+      "f1040sj-2025",
+      "f1040sj-2026",
+      "i1040sj-2024",
+      "i1040sj-2025",
+      "i1040sj-2026"
+    ],
+    "forms": [
+      "Schedule J (Form 1040)"
+    ],
+    "notes": "An election (schedule_j_elected). Lines 1-23 with the base-year taxable incomes and taxes stated as the lines say (lines 5, 9, 13 and 19-21, including the instructions' Taxable Income Worksheets for a base year at zero or less). Lines 8, 12 and 16 use the base years' Tax Rate Schedules printed in the instructions, for the filing status of each base year. Line 4 uses the Tax Table or Tax Computation Worksheet. Line 23 replaces the regular tax on Form 1040 line 16 (fed.ind.form_1040_line_16); Form 6251 line 10 uses the tax figured without Schedule J. Refused by name: elected farm income over taxable income or below zero, net capital gain in it (lines 2b-2c, the Schedule D Tax Worksheet for each year), this year's tax by the Qualified Dividends and Capital Gain Tax Worksheet, Schedule D Tax Worksheet, Foreign Earned Income Tax Worksheet or Form 8615, base years that used those worksheets, and Form 1062. The 2025 instructions print the 2023 married-filing-jointly base at $190,750 as 32,528.00; the brackets and rates give 32,580.00, as the 2024 and 2026 instructions print, and the rates are what is applied.",
+    "params": {
+      "sj_base1_rates": {
+        "authority": [
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "single": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 9950,
+                "rate": 0.12
+              },
+              {
+                "over": 40525,
+                "rate": 0.22
+              },
+              {
+                "over": 86375,
+                "rate": 0.24
+              },
+              {
+                "over": 164925,
+                "rate": 0.32
+              },
+              {
+                "over": 209425,
+                "rate": 0.35
+              },
+              {
+                "over": 523600,
+                "rate": 0.37
+              }
+            ],
+            "mfs": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 9950,
+                "rate": 0.12
+              },
+              {
+                "over": 40525,
+                "rate": 0.22
+              },
+              {
+                "over": 86375,
+                "rate": 0.24
+              },
+              {
+                "over": 164925,
+                "rate": 0.32
+              },
+              {
+                "over": 209425,
+                "rate": 0.35
+              },
+              {
+                "over": 314150,
+                "rate": 0.37
+              }
+            ],
+            "mfj": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 19900,
+                "rate": 0.12
+              },
+              {
+                "over": 81050,
+                "rate": 0.22
+              },
+              {
+                "over": 172750,
+                "rate": 0.24
+              },
+              {
+                "over": 329850,
+                "rate": 0.32
+              },
+              {
+                "over": 418850,
+                "rate": 0.35
+              },
+              {
+                "over": 628300,
+                "rate": 0.37
+              }
+            ],
+            "hoh": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 14200,
+                "rate": 0.12
+              },
+              {
+                "over": 54200,
+                "rate": 0.22
+              },
+              {
+                "over": 86350,
+                "rate": 0.24
+              },
+              {
+                "over": 164900,
+                "rate": 0.32
+              },
+              {
+                "over": 209400,
+                "rate": 0.35
+              },
+              {
+                "over": 523600,
+                "rate": 0.37
+              }
+            ]
+          },
+          "2025": {
+            "single": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 10275,
+                "rate": 0.12
+              },
+              {
+                "over": 41775,
+                "rate": 0.22
+              },
+              {
+                "over": 89075,
+                "rate": 0.24
+              },
+              {
+                "over": 170050,
+                "rate": 0.32
+              },
+              {
+                "over": 215950,
+                "rate": 0.35
+              },
+              {
+                "over": 539900,
+                "rate": 0.37
+              }
+            ],
+            "mfs": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 10275,
+                "rate": 0.12
+              },
+              {
+                "over": 41775,
+                "rate": 0.22
+              },
+              {
+                "over": 89075,
+                "rate": 0.24
+              },
+              {
+                "over": 170050,
+                "rate": 0.32
+              },
+              {
+                "over": 215950,
+                "rate": 0.35
+              },
+              {
+                "over": 323925,
+                "rate": 0.37
+              }
+            ],
+            "mfj": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 20550,
+                "rate": 0.12
+              },
+              {
+                "over": 83550,
+                "rate": 0.22
+              },
+              {
+                "over": 178150,
+                "rate": 0.24
+              },
+              {
+                "over": 340100,
+                "rate": 0.32
+              },
+              {
+                "over": 431900,
+                "rate": 0.35
+              },
+              {
+                "over": 647850,
+                "rate": 0.37
+              }
+            ],
+            "hoh": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 14650,
+                "rate": 0.12
+              },
+              {
+                "over": 55900,
+                "rate": 0.22
+              },
+              {
+                "over": 89050,
+                "rate": 0.24
+              },
+              {
+                "over": 170050,
+                "rate": 0.32
+              },
+              {
+                "over": 215950,
+                "rate": 0.35
+              },
+              {
+                "over": 539900,
+                "rate": 0.37
+              }
+            ]
+          },
+          "2026": {
+            "single": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 11000,
+                "rate": 0.12
+              },
+              {
+                "over": 44725,
+                "rate": 0.22
+              },
+              {
+                "over": 95375,
+                "rate": 0.24
+              },
+              {
+                "over": 182100,
+                "rate": 0.32
+              },
+              {
+                "over": 231250,
+                "rate": 0.35
+              },
+              {
+                "over": 578125,
+                "rate": 0.37
+              }
+            ],
+            "mfs": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 11000,
+                "rate": 0.12
+              },
+              {
+                "over": 44725,
+                "rate": 0.22
+              },
+              {
+                "over": 95375,
+                "rate": 0.24
+              },
+              {
+                "over": 182100,
+                "rate": 0.32
+              },
+              {
+                "over": 231250,
+                "rate": 0.35
+              },
+              {
+                "over": 346875,
+                "rate": 0.37
+              }
+            ],
+            "mfj": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 22000,
+                "rate": 0.12
+              },
+              {
+                "over": 89450,
+                "rate": 0.22
+              },
+              {
+                "over": 190750,
+                "rate": 0.24
+              },
+              {
+                "over": 364200,
+                "rate": 0.32
+              },
+              {
+                "over": 462500,
+                "rate": 0.35
+              },
+              {
+                "over": 693750,
+                "rate": 0.37
+              }
+            ],
+            "hoh": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 15700,
+                "rate": 0.12
+              },
+              {
+                "over": 59850,
+                "rate": 0.22
+              },
+              {
+                "over": 95350,
+                "rate": 0.24
+              },
+              {
+                "over": 182100,
+                "rate": 0.32
+              },
+              {
+                "over": 231250,
+                "rate": 0.35
+              },
+              {
+                "over": 578100,
+                "rate": 0.37
+              }
+            ]
+          }
+        }
+      },
+      "sj_base2_rates": {
+        "authority": [
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "single": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 10275,
+                "rate": 0.12
+              },
+              {
+                "over": 41775,
+                "rate": 0.22
+              },
+              {
+                "over": 89075,
+                "rate": 0.24
+              },
+              {
+                "over": 170050,
+                "rate": 0.32
+              },
+              {
+                "over": 215950,
+                "rate": 0.35
+              },
+              {
+                "over": 539900,
+                "rate": 0.37
+              }
+            ],
+            "mfs": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 10275,
+                "rate": 0.12
+              },
+              {
+                "over": 41775,
+                "rate": 0.22
+              },
+              {
+                "over": 89075,
+                "rate": 0.24
+              },
+              {
+                "over": 170050,
+                "rate": 0.32
+              },
+              {
+                "over": 215950,
+                "rate": 0.35
+              },
+              {
+                "over": 323925,
+                "rate": 0.37
+              }
+            ],
+            "mfj": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 20550,
+                "rate": 0.12
+              },
+              {
+                "over": 83550,
+                "rate": 0.22
+              },
+              {
+                "over": 178150,
+                "rate": 0.24
+              },
+              {
+                "over": 340100,
+                "rate": 0.32
+              },
+              {
+                "over": 431900,
+                "rate": 0.35
+              },
+              {
+                "over": 647850,
+                "rate": 0.37
+              }
+            ],
+            "hoh": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 14650,
+                "rate": 0.12
+              },
+              {
+                "over": 55900,
+                "rate": 0.22
+              },
+              {
+                "over": 89050,
+                "rate": 0.24
+              },
+              {
+                "over": 170050,
+                "rate": 0.32
+              },
+              {
+                "over": 215950,
+                "rate": 0.35
+              },
+              {
+                "over": 539900,
+                "rate": 0.37
+              }
+            ]
+          },
+          "2025": {
+            "single": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 11000,
+                "rate": 0.12
+              },
+              {
+                "over": 44725,
+                "rate": 0.22
+              },
+              {
+                "over": 95375,
+                "rate": 0.24
+              },
+              {
+                "over": 182100,
+                "rate": 0.32
+              },
+              {
+                "over": 231250,
+                "rate": 0.35
+              },
+              {
+                "over": 578125,
+                "rate": 0.37
+              }
+            ],
+            "mfs": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 11000,
+                "rate": 0.12
+              },
+              {
+                "over": 44725,
+                "rate": 0.22
+              },
+              {
+                "over": 95375,
+                "rate": 0.24
+              },
+              {
+                "over": 182100,
+                "rate": 0.32
+              },
+              {
+                "over": 231250,
+                "rate": 0.35
+              },
+              {
+                "over": 346875,
+                "rate": 0.37
+              }
+            ],
+            "mfj": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 22000,
+                "rate": 0.12
+              },
+              {
+                "over": 89450,
+                "rate": 0.22
+              },
+              {
+                "over": 190750,
+                "rate": 0.24
+              },
+              {
+                "over": 364200,
+                "rate": 0.32
+              },
+              {
+                "over": 462500,
+                "rate": 0.35
+              },
+              {
+                "over": 693750,
+                "rate": 0.37
+              }
+            ],
+            "hoh": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 15700,
+                "rate": 0.12
+              },
+              {
+                "over": 59850,
+                "rate": 0.22
+              },
+              {
+                "over": 95350,
+                "rate": 0.24
+              },
+              {
+                "over": 182100,
+                "rate": 0.32
+              },
+              {
+                "over": 231250,
+                "rate": 0.35
+              },
+              {
+                "over": 578100,
+                "rate": 0.37
+              }
+            ]
+          },
+          "2026": {
+            "single": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 11600,
+                "rate": 0.12
+              },
+              {
+                "over": 47150,
+                "rate": 0.22
+              },
+              {
+                "over": 100525,
+                "rate": 0.24
+              },
+              {
+                "over": 191950,
+                "rate": 0.32
+              },
+              {
+                "over": 243725,
+                "rate": 0.35
+              },
+              {
+                "over": 609350,
+                "rate": 0.37
+              }
+            ],
+            "mfs": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 11600,
+                "rate": 0.12
+              },
+              {
+                "over": 47150,
+                "rate": 0.22
+              },
+              {
+                "over": 100525,
+                "rate": 0.24
+              },
+              {
+                "over": 191950,
+                "rate": 0.32
+              },
+              {
+                "over": 243725,
+                "rate": 0.35
+              },
+              {
+                "over": 365600,
+                "rate": 0.37
+              }
+            ],
+            "mfj": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 23200,
+                "rate": 0.12
+              },
+              {
+                "over": 94300,
+                "rate": 0.22
+              },
+              {
+                "over": 201050,
+                "rate": 0.24
+              },
+              {
+                "over": 383900,
+                "rate": 0.32
+              },
+              {
+                "over": 487450,
+                "rate": 0.35
+              },
+              {
+                "over": 731200,
+                "rate": 0.37
+              }
+            ],
+            "hoh": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 16550,
+                "rate": 0.12
+              },
+              {
+                "over": 63100,
+                "rate": 0.22
+              },
+              {
+                "over": 100500,
+                "rate": 0.24
+              },
+              {
+                "over": 191950,
+                "rate": 0.32
+              },
+              {
+                "over": 243700,
+                "rate": 0.35
+              },
+              {
+                "over": 609350,
+                "rate": 0.37
+              }
+            ]
+          }
+        }
+      },
+      "sj_base3_rates": {
+        "authority": [
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "single": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 11000,
+                "rate": 0.12
+              },
+              {
+                "over": 44725,
+                "rate": 0.22
+              },
+              {
+                "over": 95375,
+                "rate": 0.24
+              },
+              {
+                "over": 182100,
+                "rate": 0.32
+              },
+              {
+                "over": 231250,
+                "rate": 0.35
+              },
+              {
+                "over": 578125,
+                "rate": 0.37
+              }
+            ],
+            "mfs": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 11000,
+                "rate": 0.12
+              },
+              {
+                "over": 44725,
+                "rate": 0.22
+              },
+              {
+                "over": 95375,
+                "rate": 0.24
+              },
+              {
+                "over": 182100,
+                "rate": 0.32
+              },
+              {
+                "over": 231250,
+                "rate": 0.35
+              },
+              {
+                "over": 346875,
+                "rate": 0.37
+              }
+            ],
+            "mfj": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 22000,
+                "rate": 0.12
+              },
+              {
+                "over": 89450,
+                "rate": 0.22
+              },
+              {
+                "over": 190750,
+                "rate": 0.24
+              },
+              {
+                "over": 364200,
+                "rate": 0.32
+              },
+              {
+                "over": 462500,
+                "rate": 0.35
+              },
+              {
+                "over": 693750,
+                "rate": 0.37
+              }
+            ],
+            "hoh": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 15700,
+                "rate": 0.12
+              },
+              {
+                "over": 59850,
+                "rate": 0.22
+              },
+              {
+                "over": 95350,
+                "rate": 0.24
+              },
+              {
+                "over": 182100,
+                "rate": 0.32
+              },
+              {
+                "over": 231250,
+                "rate": 0.35
+              },
+              {
+                "over": 578100,
+                "rate": 0.37
+              }
+            ]
+          },
+          "2025": {
+            "single": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 11600,
+                "rate": 0.12
+              },
+              {
+                "over": 47150,
+                "rate": 0.22
+              },
+              {
+                "over": 100525,
+                "rate": 0.24
+              },
+              {
+                "over": 191950,
+                "rate": 0.32
+              },
+              {
+                "over": 243725,
+                "rate": 0.35
+              },
+              {
+                "over": 609350,
+                "rate": 0.37
+              }
+            ],
+            "mfs": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 11600,
+                "rate": 0.12
+              },
+              {
+                "over": 47150,
+                "rate": 0.22
+              },
+              {
+                "over": 100525,
+                "rate": 0.24
+              },
+              {
+                "over": 191950,
+                "rate": 0.32
+              },
+              {
+                "over": 243725,
+                "rate": 0.35
+              },
+              {
+                "over": 365600,
+                "rate": 0.37
+              }
+            ],
+            "mfj": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 23200,
+                "rate": 0.12
+              },
+              {
+                "over": 94300,
+                "rate": 0.22
+              },
+              {
+                "over": 201050,
+                "rate": 0.24
+              },
+              {
+                "over": 383900,
+                "rate": 0.32
+              },
+              {
+                "over": 487450,
+                "rate": 0.35
+              },
+              {
+                "over": 731200,
+                "rate": 0.37
+              }
+            ],
+            "hoh": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 16550,
+                "rate": 0.12
+              },
+              {
+                "over": 63100,
+                "rate": 0.22
+              },
+              {
+                "over": 100500,
+                "rate": 0.24
+              },
+              {
+                "over": 191950,
+                "rate": 0.32
+              },
+              {
+                "over": 243700,
+                "rate": 0.35
+              },
+              {
+                "over": 609350,
+                "rate": 0.37
+              }
+            ]
+          },
+          "2026": {
+            "single": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 11925,
+                "rate": 0.12
+              },
+              {
+                "over": 48475,
+                "rate": 0.22
+              },
+              {
+                "over": 103350,
+                "rate": 0.24
+              },
+              {
+                "over": 197300,
+                "rate": 0.32
+              },
+              {
+                "over": 250525,
+                "rate": 0.35
+              },
+              {
+                "over": 626350,
+                "rate": 0.37
+              }
+            ],
+            "mfs": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 11925,
+                "rate": 0.12
+              },
+              {
+                "over": 48475,
+                "rate": 0.22
+              },
+              {
+                "over": 103350,
+                "rate": 0.24
+              },
+              {
+                "over": 197300,
+                "rate": 0.32
+              },
+              {
+                "over": 250525,
+                "rate": 0.35
+              },
+              {
+                "over": 375800,
+                "rate": 0.37
+              }
+            ],
+            "mfj": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 23850,
+                "rate": 0.12
+              },
+              {
+                "over": 96950,
+                "rate": 0.22
+              },
+              {
+                "over": 206700,
+                "rate": 0.24
+              },
+              {
+                "over": 394600,
+                "rate": 0.32
+              },
+              {
+                "over": 501050,
+                "rate": 0.35
+              },
+              {
+                "over": 751600,
+                "rate": 0.37
+              }
+            ],
+            "hoh": [
+              {
+                "over": 0,
+                "rate": 0.1
+              },
+              {
+                "over": 17000,
+                "rate": 0.12
+              },
+              {
+                "over": 64850,
+                "rate": 0.22
+              },
+              {
+                "over": 103350,
+                "rate": 0.24
+              },
+              {
+                "over": 197300,
+                "rate": 0.32
+              },
+              {
+                "over": 250500,
+                "rate": 0.35
+              },
+              {
+                "over": 626350,
+                "rate": 0.37
+              }
+            ]
+          }
+        }
+      }
+    },
+    "inputs": {
+      "schedule_j_elected": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Schedule J farm income averaging is not elected",
+        "description": "You elect to figure the tax on Schedule J (Form 1040), averaging elected farm or fishing income over the 3 prior years"
+      },
+      "sj_elected_farm_income": {
+        "type": "money",
+        "description": "Schedule J line 2a: your elected farm income, the part of your taxable income from farming or fishing you elect to average (not more than taxable income). Asked only when Schedule J is elected"
+      },
+      "sj_elected_net_capital_gain": {
+        "type": "money",
+        "default": 0,
+        "assumption": "The Schedule J elected farm income includes no net capital gain (lines 2b-2c)",
+        "description": "Schedule J line 2b: the part of the elected farm income that is net capital gain"
+      },
+      "sj_base_years_preferential": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No Schedule J base year used the Qualified Dividends and Capital Gain Tax Worksheet, the Schedule D Tax Worksheet or the Foreign Earned Income Tax Worksheet",
+        "description": "A Schedule J base year (the 3 prior years) had qualified dividends, capital gain distributions, a Schedule D net capital gain, or Form 2555"
+      },
+      "sj_base1_taxable_income": {
+        "type": "money",
+        "description": "Schedule J line 5: the first (3 years before) base year's taxable income as the line says (from that year's return or earlier Schedule J; if zero or less, from the instructions' Taxable Income Worksheet, which may be negative). Asked only when Schedule J is elected"
+      },
+      "sj_base1_tax": {
+        "type": "money",
+        "description": "Schedule J line 19: the first (3 years before) base year's tax as the line says (from that year's return, section 1 tax only, or earlier Schedule J). Asked only when Schedule J is elected"
+      },
+      "sj_base1_filing_status": {
+        "type": "enum",
+        "values": [
+          "single",
+          "mfj",
+          "mfs",
+          "hoh",
+          "qss"
+        ],
+        "description": "Your filing status in the first (3 years before) Schedule J base year, which picks its Tax Rate Schedule. Asked only when Schedule J is elected"
+      },
+      "sj_base2_taxable_income": {
+        "type": "money",
+        "description": "Schedule J line 9: the second (2 years before) base year's taxable income as the line says (from that year's return or earlier Schedule J; if zero or less, from the instructions' Taxable Income Worksheet, which may be negative). Asked only when Schedule J is elected"
+      },
+      "sj_base2_tax": {
+        "type": "money",
+        "description": "Schedule J line 20: the second (2 years before) base year's tax as the line says (from that year's return, section 1 tax only, or earlier Schedule J). Asked only when Schedule J is elected"
+      },
+      "sj_base2_filing_status": {
+        "type": "enum",
+        "values": [
+          "single",
+          "mfj",
+          "mfs",
+          "hoh",
+          "qss"
+        ],
+        "description": "Your filing status in the second (2 years before) Schedule J base year, which picks its Tax Rate Schedule. Asked only when Schedule J is elected"
+      },
+      "sj_base3_taxable_income": {
+        "type": "money",
+        "description": "Schedule J line 13: the third (the prior year) base year's taxable income as the line says (from that year's return or earlier Schedule J; if zero or less, from the instructions' Taxable Income Worksheet, which may be negative). Asked only when Schedule J is elected"
+      },
+      "sj_base3_tax": {
+        "type": "money",
+        "description": "Schedule J line 21: the third (the prior year) base year's tax as the line says (from that year's return, section 1 tax only, or earlier Schedule J). Asked only when Schedule J is elected"
+      },
+      "sj_base3_filing_status": {
+        "type": "enum",
+        "values": [
+          "single",
+          "mfj",
+          "mfs",
+          "hoh",
+          "qss"
+        ],
+        "description": "Your filing status in the third (the prior year) Schedule J base year, which picks its Tax Rate Schedule. Asked only when Schedule J is elected"
+      }
+    },
+    "steps": [
+      {
+        "name": "sj_ok",
+        "expr": "unsupported('Schedule J line 2a (elected farm income) can\\'t be more than line 1 (taxable income) or less than zero') if sj_elected_farm_income > taxable_income or sj_elected_farm_income < 0 else (unsupported('Schedule J with net capital gain in the elected farm income (lines 2b-2c, which need the Schedule D Tax Worksheet for each year) is not figured') if sj_elected_net_capital_gain > 0 else (unsupported('Schedule J line 4 with the Qualified Dividends and Capital Gain Tax Worksheet, the Schedule D Tax Worksheet, the Foreign Earned Income Tax Worksheet or Form 8615 is not figured') if tax_method not in ['Tax Table', 'Tax Computation Worksheet'] else (unsupported('Schedule J base years that used the Qualified Dividends and Capital Gain Tax Worksheet, the Schedule D Tax Worksheet or the Foreign Earned Income Tax Worksheet are not figured') if sj_base_years_preferential else True)))",
+        "line": "Schedule J, lines 2a-2c",
+        "authority": [
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "sj_line1",
+        "expr": "taxable_income",
+        "line": "Schedule J, line 1",
+        "authority": [
+          "f1040sj-2024",
+          "f1040sj-2025",
+          "f1040sj-2026"
+        ]
+      },
+      {
+        "name": "sj_line2a",
+        "expr": "sj_elected_farm_income if sj_ok else 0",
+        "line": "Schedule J, line 2a",
+        "authority": [
+          "f1040sj-2024",
+          "f1040sj-2025",
+          "f1040sj-2026",
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "sj_line3",
+        "expr": "sj_line1 - sj_line2a",
+        "line": "Schedule J, line 3",
+        "authority": [
+          "f1040sj-2024",
+          "f1040sj-2025",
+          "f1040sj-2026"
+        ]
+      },
+      {
+        "name": "sj_line4",
+        "expr": "schedule_j_line4",
+        "line": "Schedule J, line 4",
+        "authority": [
+          "f1040sj-2024",
+          "f1040sj-2025",
+          "f1040sj-2026"
+        ]
+      },
+      {
+        "name": "sj_line6",
+        "expr": "round_cents(sj_line2a / 3)",
+        "line": "Schedule J, line 6",
+        "authority": [
+          "f1040sj-2024",
+          "f1040sj-2025",
+          "f1040sj-2026"
+        ]
+      },
+      {
+        "name": "sj_line7",
+        "expr": "max(0, sj_base1_taxable_income + sj_line6)",
+        "line": "Schedule J, lines 5-7",
+        "authority": [
+          "f1040sj-2024",
+          "f1040sj-2025",
+          "f1040sj-2026"
+        ]
+      },
+      {
+        "name": "sj_line8",
+        "expr": "0 if sj_line7 <= 0 else round_cents(bracket_tax(sj_line7, sj_base1_rates['mfj' if sj_base1_filing_status == 'qss' else sj_base1_filing_status]))",
+        "line": "Schedule J, line 8",
+        "authority": [
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "sj_line11",
+        "expr": "sj_base2_taxable_income + sj_line6",
+        "line": "Schedule J, lines 9-11",
+        "authority": [
+          "f1040sj-2024",
+          "f1040sj-2025",
+          "f1040sj-2026"
+        ]
+      },
+      {
+        "name": "sj_line12",
+        "expr": "0 if sj_line11 <= 0 else round_cents(bracket_tax(sj_line11, sj_base2_rates['mfj' if sj_base2_filing_status == 'qss' else sj_base2_filing_status]))",
+        "line": "Schedule J, line 12",
+        "authority": [
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "sj_line15",
+        "expr": "sj_base3_taxable_income + sj_line6",
+        "line": "Schedule J, lines 13-15",
+        "authority": [
+          "f1040sj-2024",
+          "f1040sj-2025",
+          "f1040sj-2026"
+        ]
+      },
+      {
+        "name": "sj_line16",
+        "expr": "0 if sj_line15 <= 0 else round_cents(bracket_tax(sj_line15, sj_base3_rates['mfj' if sj_base3_filing_status == 'qss' else sj_base3_filing_status]))",
+        "line": "Schedule J, line 16",
+        "authority": [
+          "i1040sj-2024",
+          "i1040sj-2025",
+          "i1040sj-2026"
+        ]
+      },
+      {
+        "name": "sj_line17",
+        "expr": "sj_line4 + sj_line8 + sj_line12 + sj_line16",
+        "line": "Schedule J, lines 17-18",
+        "authority": [
+          "f1040sj-2024",
+          "f1040sj-2025",
+          "f1040sj-2026"
+        ]
+      },
+      {
+        "name": "sj_line22",
+        "expr": "sj_base1_tax + sj_base2_tax + sj_base3_tax",
+        "line": "Schedule J, lines 19-22",
+        "authority": [
+          "f1040sj-2024",
+          "f1040sj-2025",
+          "f1040sj-2026"
+        ]
+      },
+      {
+        "name": "sj_line23",
+        "expr": "sj_line17 - sj_line22",
+        "line": "Schedule J, line 23",
+        "authority": [
+          "f1040sj-2024",
+          "f1040sj-2025",
+          "f1040sj-2026"
+        ]
+      }
+    ],
+    "outputs": [
+      "sj_line23",
+      "sj_line3",
+      "sj_line4",
+      "sj_line11",
+      "sj_line12",
+      "sj_line15",
+      "sj_line16"
+    ]
+  }
+]

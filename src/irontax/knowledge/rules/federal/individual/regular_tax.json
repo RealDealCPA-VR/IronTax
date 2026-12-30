@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.regular_tax",
-    "version": "1.8.0",
+    "version": "1.9.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Regular income tax on taxable income (Form 1040 line 16)",
@@ -1799,6 +1799,21 @@
         "name": "sdtw_line21",
         "expr": "sd_l21",
         "line": "Exposed for Form 6251 Part III"
+      },
+      {
+        "name": "sj_line3_for_line4",
+        "expr": "max(0, taxable_income - sj_elected_farm_income) if schedule_j_elected else 0",
+        "line": "Schedule J, line 3"
+      },
+      {
+        "name": "schedule_j_line4",
+        "expr": "(0 if sj_line3_for_line4 <= 0 else (tax_table(sj_line3_for_line4, rate_schedule[table_status]) if sj_line3_for_line4 < 100000 else round_cents(bracket_tax(sj_line3_for_line4, rate_schedule[table_status])))) if schedule_j_elected else 0",
+        "line": "Schedule J, line 4 (the Tax Table or Tax Computation Worksheet)",
+        "authority": [
+          "f1040sj-2024",
+          "f1040sj-2025",
+          "f1040sj-2026"
+        ]
       }
     ],
     "outputs": [
@@ -1818,7 +1833,8 @@
       "sdtw_line10",
       "sdtw_line13",
       "sdtw_line14",
-      "sdtw_line21"
+      "sdtw_line21",
+      "schedule_j_line4"
     ],
     "inputs": {
       "schedule_d_line18_or_19": {
@@ -1903,6 +1919,16 @@
         "default": 0,
         "assumption": "No itemized deductions or exclusions disallowed because they relate to excluded income",
         "description": "Foreign Earned Income Tax Worksheet line 2b: itemized deductions or exclusions you couldn't claim because they relate to excluded income"
+      },
+      "schedule_j_elected": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Schedule J farm income averaging is not elected",
+        "description": "You elect to figure the tax on Schedule J (Form 1040), averaging elected farm or fishing income over the 3 prior years"
+      },
+      "sj_elected_farm_income": {
+        "type": "money",
+        "description": "Schedule J line 2a: your elected farm income, the part of your taxable income from farming or fishing you elect to average (not more than taxable income). Asked only when Schedule J is elected"
       }
     }
   },

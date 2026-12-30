@@ -11,6 +11,7 @@
             "fed.ind.total_income",
             "fed.ind.income",
             "fed.ind.schedule_f",
+            "fed.ind.schedule_j",
             "fed.ind.agi",
             "fed.ind.deduction",
             "fed.ind.deduction_before_overall_limit",
@@ -237,7 +238,7 @@
           "todo": "13.30"
         },
         {
-          "form": "Schedule F farm income averaging (Schedule J) and Form 2210-F; Form 1040-NR",
+          "form": "Form 2210-F (farmers and fishermen); Form 1040-NR",
           "note": "no TODO item yet"
         },
         {
