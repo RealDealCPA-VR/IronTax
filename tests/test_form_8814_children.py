@@ -71,3 +71,22 @@ def test_refusals():
         _run([A], child_taxable_interest_8814=10)
     with pytest.raises(ValueError, match="unknown wages"):
         _run([{"wages": 1}])
+
+
+CA = {"filing_status": "mfj", "ca_resident": True, "ca_other_subtractions": 0, "ca_line16_additions": 0}
+
+
+def test_california_form_ftb_3803_for_each_child():
+    # TODO 14.4 part 10, from the 2025 form FTB 3803 and its instructions. Child 1: interest 3,000, dividends 1,000.
+    # Federal and FTB 3803 line 6 both 4,000 - 2,700 = 1,300; FTB 3803 line 8 2,650 is not less than $1,350: $14.
+    # Child 2: interest 4,000, of which 500 is U.S. savings bond interest (ca_interest_difference -500). Federal line 6
+    # 1,300; FTB 3803 line 4 3,500, line 6 800: 500 comes off on Schedule CA line 8z; line 8 2,150: $14.
+    # Federal AGI 90,000 + 1,300 + 1,300 = 92,600; California line 17 92,100; line 31 adds 14 + 14.
+    kids = [{"taxable_interest": 3000, "ordinary_dividends": 1000},
+            {"taxable_interest": 4000, "ca_interest_difference": -500}]
+    _, v = _run(kids, **CA, wages=90000)
+    _, plain = _run(None, **CA, wages=92100)
+    assert (Decimal(str(v["agi"])), Decimal(str(v["ca_line14"])), Decimal(str(v["ca_line17"]))) == (92600, 500, 92100)
+    assert Decimal(str(v["ca_line31"])) == Decimal(str(plain["ca_line31"])) + 28
+    with pytest.raises(ValueError, match="give the children or the facts"):
+        _run(kids, **CA, wages=90000, ca_child_interest_difference_3803=-500)

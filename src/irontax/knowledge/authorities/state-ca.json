@@ -303,7 +303,9 @@
     "excerpts": [
       "If the total amount on line 6 of all form(s) FTB 3803 is less than the total amount on line 6 of all your federal Form(s) 8814, enter the difference on Schedule CA (540), Part I or Schedule CA (540NR), Part II, Section B, line 8z, column B",
       "If the total amount on line 6 of all form(s) FTB 3803 is more than the total amount on line 6 of all your federal Form(s) 8814, enter the difference on Schedule CA (540), Part I or Schedule CA (540NR), Part II, Section B, line 8z, column C",
-      "Enter all interest income taxable by California and received by your child in 2024."
+      "Enter all interest income taxable by California and received by your child in 2024.",
+      "File a separate form FTB 3803 for each child whose income you choose to report on your return.",
+      "Add the amount of tax from each form FTB 3803, line 9 to any tax you enter on Form 540 or Form 540NR, line 31"
     ],
     "verification": "verified"
   },
@@ -345,7 +347,9 @@
     "excerpts": [
       "If the total amount on line 6 of all form(s) FTB 3803 is less than the total amount on line 6 of all your federal Form(s) 8814, enter the difference on Schedule CA (540), Part I or Schedule CA (540NR), Part II, Section B, line 8z, column B",
       "If the total amount on line 6 of all form(s) FTB 3803 is more than the total amount on line 6 of all your federal Form(s) 8814, enter the difference on Schedule CA (540), Part I or Schedule CA (540NR), Part II, Section B, line 8z, column C",
-      "Enter all interest income taxable by California and received by your child in 2025."
+      "Enter all interest income taxable by California and received by your child in 2025.",
+      "File a separate form FTB 3803 for each child whose income you choose to report on your return.",
+      "Add the amount of tax from each form FTB 3803, line 9 to any tax you enter on Form 540 or Form 540NR, line 31"
     ],
     "verification": "verified"
   },

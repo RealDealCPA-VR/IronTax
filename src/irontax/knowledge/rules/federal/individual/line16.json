@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_8814",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Parents' election to report a child's interest and dividends (Form 8814)",
@@ -346,7 +346,8 @@
       "form_8814_line12",
       "form_8814_tax",
       "form_8814_nii_ok",
-      "form_8814_line1b"
+      "form_8814_line1b",
+      "f8814_line6"
     ]
   },
   {

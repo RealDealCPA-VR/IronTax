@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540",
-    "version": "2.11.0",
+    "version": "2.12.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California resident income tax (Form 540 lines 7-115)",
@@ -230,7 +230,7 @@
         "type": "money",
         "default": 0,
         "assumption": "The child's interest taxable by California equals the federally taxable interest",
-        "description": "Form FTB 3803 line 1a less federal Form 8814 line 1a: interest taxable by California minus interest taxable federally (for example, less U.S. savings bond interest, plus other states' municipal bond interest)"
+        "description": "Form FTB 3803 line 1a less federal Form 8814 line 1a: interest taxable by California minus interest taxable federally (for example, less U.S. savings bond interest, plus other states' municipal bond interest). With form_8814_children, give it for each child as ca_interest_difference"
       },
       "ca_parent_taxable_income_3800": {
         "type": "money",
@@ -838,6 +838,30 @@
       "ca_5805_return_days": {
         "type": "number",
         "description": "The number of days after January 15 that the return was filed and its tax paid: 0 to 16, before February 1 (asked only when ca_5805_paid_before_feb_1)"
+      },
+      "ca_3803_more_line9": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other form FTB 3803",
+        "description": "Figured by IronTax from form_8814_children: the total of form FTB 3803 line 9 (tax) of the children after the first"
+      },
+      "ca_3803_more_subtraction": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other form FTB 3803",
+        "description": "Figured by IronTax from form_8814_children: the total of federal Form 8814 line 6 over FTB 3803 line 6 (Schedule CA line 8z, column B) of the children after the first"
+      },
+      "ca_3803_more_addition": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other form FTB 3803",
+        "description": "Figured by IronTax from form_8814_children: the total of FTB 3803 line 6 over federal Form 8814 line 6 (Schedule CA line 8z, column C) of the children after the first"
+      },
+      "f8814_listed": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The child's amounts are stated as facts, not listed",
+        "description": "Set by IronTax when the case lists the children in form_8814_children (one Form 8814 and one form FTB 3803 for each)"
       }
     },
     "params": {
@@ -6977,7 +7001,7 @@
     "steps": [
       {
         "name": "ca_supported",
-        "expr": "unsupported('a registered domestic partner figures California from a pro forma federal return, which is not prepared (TODO 14.2)') if ca_rdp else (unsupported('a California filing status different from the federal one is not figured (TODO 14.2)') if ca_filing_status_differs else (unsupported('form FTB 3800 with a parent who files Form 540NR is not figured (TODO 14.2)') if files_form_8615 and ca_parent_files_540nr_3800 else (unsupported('form FTB 3803 for more than one child is not figured (TODO 14.2)') if files_form_8814 and form_8814_more_than_one else True)))"
+        "expr": "unsupported('a registered domestic partner figures California from a pro forma federal return, which is not prepared (TODO 14.2)') if ca_rdp else (unsupported('a California filing status different from the federal one is not figured (TODO 14.2)') if ca_filing_status_differs else (unsupported('form FTB 3800 with a parent who files Form 540NR is not figured (TODO 14.2)') if files_form_8615 and ca_parent_files_540nr_3800 else (unsupported('form FTB 3803 for more than one child: list each child in the case\\'s form_8814_children') if files_form_8814 and form_8814_more_than_one and not f8814_listed else True)))"
       },
       {
         "name": "ca_joint",
@@ -7036,7 +7060,19 @@
       {
         "name": "ca_3803_federal_line6",
         "line": "Federal Form 8814 line 6",
-        "expr": "(form_8814_line9 + form_8814_line10 + form_8814_line12) if files_form_8814 else 0"
+        "expr": "f8814_line6 if files_form_8814 else 0"
+      },
+      {
+        "name": "ca_3803_subtraction",
+        "expr": "max(0, ca_3803_federal_line6 - ca_3803_line6)",
+        "line": "Form FTB 3803 line 6 less than federal Form 8814 line 6 (Schedule CA (540) line 8z, column B)",
+        "authority": []
+      },
+      {
+        "name": "ca_3803_addition",
+        "expr": "max(0, ca_3803_line6 - ca_3803_federal_line6)",
+        "line": "Form FTB 3803 line 6 more than federal Form 8814 line 6 (Schedule CA (540) line 8z, column C)",
+        "authority": []
       },
       {
         "name": "ca_3803_line8",
@@ -7049,9 +7085,18 @@
         "expr": "(ca_3803['cap'] if ca_3803_line8 >= ca_3803['not_taxed'] else round_cents(ca_3803_line8 * ca_3803['rate'])) if files_form_8814 else 0"
       },
       {
+        "name": "ca_3803_tax",
+        "expr": "ca_3803_line9 + ca_3803_more_line9",
+        "line": "Form FTB 3803 line 9, all forms (Form 540 line 31)",
+        "authority": [
+          "ftb-3803-instructions-2024",
+          "ftb-3803-instructions-2025"
+        ]
+      },
+      {
         "name": "ca_line14",
         "line": "Form 540 line 14 (Schedule CA (540) Part I line 27, column B)",
-        "expr": "ca_state_tax_refund + taxable_social_security + ca_unemployment_compensation + max(0, ca_3803_federal_line6 - ca_3803_line6) + ca_us_obligation_interest - (0 if other_adjustments <= 0 else (unsupported('the California nonconforming adjustments are more than the federal other adjustments') if ca_nonconforming_adjustments > other_adjustments else ca_nonconforming_adjustments)) + ca_other_subtractions",
+        "expr": "ca_state_tax_refund + taxable_social_security + ca_unemployment_compensation + ca_3803_subtraction + ca_3803_more_subtraction + ca_us_obligation_interest - (0 if other_adjustments <= 0 else (unsupported('the California nonconforming adjustments are more than the federal other adjustments') if ca_nonconforming_adjustments > other_adjustments else ca_nonconforming_adjustments)) + ca_other_subtractions",
         "note": "Column B line 1 (state refund), line 6 (taxable social security from Form 1040 line 6b) and line 7 (unemployment compensation), plus the other subtractions as stated. Line 8z: the amount by which federal Form 8814 line 6 exceeds form FTB 3803 line 6. Line 2 column B: U.S. obligation interest; lines 11 and 13 column B: the federal educator expense and HSA deductions, which lower the subtractions."
       },
       {
@@ -7062,7 +7107,7 @@
       {
         "name": "ca_line16",
         "line": "Form 540 line 16 (Schedule CA (540) Part I line 27, column C)",
-        "expr": "ca_line16_additions + (0 if tax_exempt_interest <= 0 else (unsupported('the non-California exempt interest is more than the federal tax-exempt interest') if ca_non_california_exempt_interest > tax_exempt_interest else ca_non_california_exempt_interest)) + ca_employer_hsa_contributions + ca_hsa_earnings + max(0, ca_3803_line6 - ca_3803_federal_line6)",
+        "expr": "ca_line16_additions + (0 if tax_exempt_interest <= 0 else (unsupported('the non-California exempt interest is more than the federal tax-exempt interest') if ca_non_california_exempt_interest > tax_exempt_interest else ca_non_california_exempt_interest)) + ca_employer_hsa_contributions + ca_hsa_earnings + ca_3803_addition + ca_3803_more_addition",
         "note": "Line 8z: the amount by which form FTB 3803 line 6 exceeds federal Form 8814 line 6, plus the other additions as stated. Line 1h column C: employer HSA contributions; line 2 column C: other states' municipal bond interest and HSA earnings."
       },
       {
@@ -7185,7 +7230,7 @@
       {
         "name": "ca_line31",
         "line": "Form 540 line 31",
-        "expr": "(ca_3800_line18 if ca_3800_line5 > 0 else ca_regular_tax) + ca_3803_line9",
+        "expr": "(ca_3800_line18 if ca_3800_line5 > 0 else ca_regular_tax) + ca_3803_tax",
         "note": "The Tax Table or Tax Rate Schedule (ca_tax), or form FTB 3800 line 18 for a child with net unearned income; plus form FTB 3803 line 9."
       },
       {
@@ -7687,7 +7732,7 @@
       {
         "name": "ca_5805ai_tax_ok",
         "line": "Form FTB 5805 Part III line 10 (the tax from form FTB 3803)",
-        "expr": "unsupported('form FTB 5805 Part III line 10 with the FTB 3800 or FTB 3803 tax of a child is not figured (TODO 14.4)') if ca_3803_line9 > 0 or ca_3800_line5 > 0 else True"
+        "expr": "unsupported('form FTB 5805 Part III line 10 with the FTB 3800 or FTB 3803 tax of a child is not figured (TODO 14.4)') if ca_3803_tax > 0 or ca_3800_line5 > 0 else True"
       },
       {
         "name": "ca_5805ai_3a",
@@ -8256,7 +8301,12 @@
       "ca_line113",
       "ca_line114",
       "ca_line115",
-      "ca_3506_line12"
+      "ca_3506_line12",
+      "ca_3803_line6",
+      "ca_3803_line9",
+      "ca_3803_tax",
+      "ca_3803_subtraction",
+      "ca_3803_addition"
     ]
   },
   {

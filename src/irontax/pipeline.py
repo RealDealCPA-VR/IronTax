@@ -172,7 +172,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         stated = [n for n in form8814.STATED if n in facts]
         if stated:
             raise ValueError(f"form_8814_children replaces {', '.join(stated)}: give the children or the facts, not both")
-        children = form8814.prepare(case["form_8814_children"], year, reg)
+        children = form8814.prepare(case["form_8814_children"], year, reg,
+                                    california=bool(facts["ca_resident"].value) if "ca_resident" in facts else False)
         for name, value in children["facts"].items():
             facts[name] = Fact(value, "computed", f"Form 8814 for each of {children['children']} children")
     # Form 8949 from the case's sales, totaled into the Schedule D lines; a line also stated directly is a conflict.

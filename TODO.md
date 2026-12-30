@@ -1999,6 +1999,12 @@ Global acceptance rules (apply to every task):
   line C checked). Line 1b of all forms is EIC investment income and in the FTB 3514 line 4. Line C stated without
   the list, Alaska Permanent Fund dividends with more than one child, and a second child at the gross income limit
   are refused by name. California still refuses FTB 3803 for more than one child.
+  Part 10 done 2026-12-29: form FTB 3803 for each child ("File a separate form FTB 3803 for each child"), 2024-2025.
+  For a California resident, each child after the first in form_8814_children (with its own ca_interest_difference)
+  is figured by ca.ind.form_540 (2.12.0) on its own: its line 9 tax is added to line 31 ("Add the amount of tax from
+  each form FTB 3803, line 9"), and the difference of its FTB 3803 line 6 from its federal Form 8814 line 6 goes to
+  Schedule CA line 8z (new steps ca_3803_subtraction and ca_3803_addition, ca_3803_tax). FTB 3803 line 6 is now
+  compared with federal line 6 itself (fed.ind.form_8814 1.3.0 exports f8814_line6).
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
 
@@ -2186,6 +2192,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (FTB 3803 for each child, 14.4 part 10):** California's form for each listed child.
+  Gate: 2,101 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,064 authorities, 623 snapshots.
 - **2026-12-29 (Form 8814 for more than one child, 14.4 part 9):** form_8814_children, one form each, added.
   Gate: 2,100 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,064 authorities, 623 snapshots.
 - **2026-12-29 (Schedule A line 3 in cents):** the 7.5% medical floor was carried unrounded (a medical deduction of
