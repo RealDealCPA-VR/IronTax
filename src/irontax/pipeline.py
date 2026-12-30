@@ -721,7 +721,7 @@ _K1_ADDED = ("taxable_interest", "tax_exempt_interest", "ordinary_dividends", "q
              "f4952_k1_line4a", "f4952_k1_line5", "f6781_k1_line1", "other_income", "section_951a_inclusion",
              "section_951_inclusion", "gambling_winnings", "gambling_losses", "amt_other_adjustments",
              "gbc_current_nonpassive", "gbc_specified_current", "f8582cr_line4a_other", "f8582cr_line4a_specified",
-             "f8582cr_line1a_other", "f8582cr_line1a_specified",
+             "f8582cr_line1a_other", "f8582cr_line1a_specified", "f8582cr_line3a_other", "f8582cr_line3a_specified",
              "federal_withholding", "other_refundable_credits",
              "ez_passthrough", "other_taxes",
              "other_adjustments", "other_itemized_deductions", "f7206_premiums")

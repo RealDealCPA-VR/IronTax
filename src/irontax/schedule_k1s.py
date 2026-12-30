@@ -117,7 +117,7 @@ MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8
          "wages_from_corporation", "box17aa", "box17ab", "box17ac", "box17an", "box17aj",
          "box17q", "ccf_tax_and_interest")
 BOOLS = ("material_participation", "trading_business", "active_participation", "all_at_risk", "officer_services",
-         "small_agri_biodiesel_statement", "passive_credits_from_rental_real_estate",
+         "small_agri_biodiesel_statement", "passive_credits_from_rental_real_estate", "low_income_housing_before_1990",
          "qualified_farmer", "property_basis_equals_amount", "foreign_taxes_from_k3_given",
          "stock_held_over_one_year", "note_held_over_one_year", "section_1367_1g_election",
          "gambling_trade_or_business", "involuntary_conversion_passive",

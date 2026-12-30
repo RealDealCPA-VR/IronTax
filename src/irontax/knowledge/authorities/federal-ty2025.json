@@ -7527,13 +7527,13 @@
   },
   {
     "id": "f8582cr-2025",
-    "citation": "Form 8582-CR (Rev. December 2024), Parts I, II and V",
+    "citation": "Form 8582-CR (Rev. December 2024), Parts I, II, IV and V",
     "title": "Passive activity credit limitations: all other passive activity credits (line 4), the tax attributable to net passive income (line 6) and the credit allowed (line 37) (2025)",
     "type": "form",
     "effective_from": "2025-01-01",
     "effective_to": "2025-12-31",
     "source_id": "irs-f8582cr-2024",
-    "locator": "Lines 1a-16 and 37",
+    "locator": "Lines 1a-16 and 31-37",
     "url": "https://www.irs.gov/pub/irs-prior/f8582cr--2024.pdf",
     "excerpts": [
       "All Other Passive Activity Credits (See Lines 4a through 4c in the instructions.) 4a Credits from Worksheet 4, column (a)",
@@ -7552,14 +7552,21 @@
       "14 Subtract line 13 from line 12",
       "15 Enter the tax attributable to the amount on line 14 (see instructions)",
       "16 Enter the smaller of line 8 or line 15",
-      "Note: If your filing status is married filing separately and you lived with your spouse at any time during the year, do not complete Part II, III, or IV. Instead, go to line 37."
+      "Note: If your filing status is married filing separately and you lived with your spouse at any time during the year, do not complete Part II, III, or IV. Instead, go to line 37.",
+      "3a Credits from Worksheet 3, column (a)",
+      "b Prior year unallowed credits from Worksheet 3, column (b)",
+      "31 If you completed Part III, enter the amount from line 19. Otherwise, subtract line 16 from line 7",
+      "33 Subtract line 32 from line 31. If zero, enter -0- here and on line 36",
+      "34 Enter the smaller of line 3c or line 33",
+      "35 Tax attributable to the remaining special allowance (see instructions)",
+      "36 Enter the smaller of line 34 or line 35"
     ],
     "verification": "verified",
     "notes": "The Form 8582-CR on IRS.gov (irs-pdf/f8582cr.pdf) was byte-identical to the Rev. December 2024 form on 2026-12-30, so it is the form for 2025 and 2026 too."
   },
   {
     "id": "i8582cr-2025",
-    "citation": "Instructions for Form 8582-CR (Rev. December 2025), lines 1a-1b, 4a-4b, 6, 7, 9-15 and 37, and Worksheets 5, 8 and 9",
+    "citation": "Instructions for Form 8582-CR (Rev. December 2025), lines 1a-1b, 4a-4b, 6, 7, 9-15, 35 and 37, and Worksheets 5, 7, 8 and 9",
     "title": "Tax attributable to net passive income and the passive activity credit allowed (2025)",
     "type": "form_instructions",
     "effective_from": "2025-01-01",
@@ -7590,7 +7597,16 @@
       "F. Subtract line E from line B and enter the result on Form 8582-CR, line 15",
       "Use line 1a for credits from rental real estate activities with active participation for the current year",
       "by the ratios in column (b) and enter the result in column (c).",
-      "Enter the amounts, if any, from column (c) of Worksheet 4 and column (d) of Worksheets 5, 6, and 7."
+      "Enter the amounts, if any, from column (c) of Worksheet 4 and column (d) of Worksheets 5, 6, and 7.",
+      "Use Part IV to figure the credit allowed if you have any low-income housing credits for property placed in service after 1989.",
+      "If you held an indirect interest in the property through a partnership, S corporation, or other pass-through entity, use Part IV only if your interest in the pass-through entity was also acquired after 1989.",
+      "C. Enter $25,000 ($12,500 if married filing a separate return and you and your spouse lived apart at all times during the year)",
+      "Multiply Form 8582-CR, line 36",
+      "D. Enter amount, if any, from Form 8582, line 9",
+      "E. Subtract line D from line C",
+      "F. Subtract line E from line A",
+      "H. Subtract line G from line B",
+      "J. Tax attributable to the remaining special allowance. Subtract line I from line H."
     ],
     "verification": "verified"
   }

@@ -34,6 +34,8 @@ CARRY = {
              ("f8582cr_unallowed_specified_line4", "f8582cr_line4b_specified"),
              ("f8582cr_unallowed_other_line1", "f8582cr_line1b_other"),
              ("f8582cr_unallowed_specified_line1", "f8582cr_line1b_specified"),
+             ("f8582cr_unallowed_other_line3", "f8582cr_line3b_other"),
+             ("f8582cr_unallowed_specified_line3", "f8582cr_line3b_specified"),
              ("residential_energy_carryforward_next_year", "residential_energy_carryforward"),
              ("mortgage_credit_carryforward_3yr_next_year", "mortgage_credit_carryforward_3yr"),
              ("mortgage_credit_carryforward_2yr_next_year", "mortgage_credit_carryforward_2yr"),

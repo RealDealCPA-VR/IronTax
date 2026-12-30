@@ -72,7 +72,7 @@ def test_k1_credits_from_a_passive_activity_go_to_line_4a():
 
 
 @pytest.mark.parametrize("extra, message", [
-    ({"box15c": 100}, "low-income housing"),
+    ({"box15c": 100, "low_income_housing_before_1990": True}, "Part III"),
     ({"box15l": 100}, "empowerment zone"),
     ({"box15w": 100, "active_participation": True}, "passive_credits_from_rental_real_estate"),
 ])
@@ -149,3 +149,36 @@ def test_married_filing_separately_living_together_gets_no_special_allowance(kb)
          "partnership_k1s": [k1(**RENTAL)]}
     v = values(resolve(c, kb))
     assert (v["f8582cr_line37"], v["f8582cr_unallowed_other_line1"]) == (0, 3000)
+
+
+HOUSING = {"box2": -3000, "box15c": 4000, "low_income_housing_before_1990": False, "active_participation": False}
+
+
+def test_part_iv_special_allowance_for_low_income_housing_credits(kb):
+    # A passive rental loss without active participation (Form 8582 line 9 is zero, so the 3,000 loss is suspended)
+    # and a 4,000 post-1989 low-income housing credit (a specified credit) on line 3a: no active participation or
+    # modified AGI test for Part IV. Taxable income 60,000 - 15,750 = 44,250 (Tax Table 5,075). Lines 6 and 16 zero;
+    # line 34 = 4,000. Line 35: C 25,000, D 0, E 25,000, F 19,250, G 2,075, H 3,000, I 0, J 3,000; line 36 = 3,000 =
+    # line 37; 1,000 carries to line 3b.
+    c = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000}, "partnership_k1s": [k1(**HOUSING)]}
+    v = values(resolve(c, kb))
+    assert v["taxable_income"] == 44250
+    assert (v["f8582cr_line37"], v["general_business_credit"], v["f8582cr_unallowed_specified_line3"]) == (3000, 3000, 1000)
+    assert v["total_tax"] == 2075
+
+
+def test_part_iv_takes_what_part_ii_left(kb):
+    # The rental K-1 of the Part II test (line 16 2,400 of its 3,000) and the housing K-1: Form 8582 allows the 5,000
+    # rental loss (line 9 5,000) but not the 3,000 loss without active participation. Taxable income 39,250 (4,475).
+    # Line 34 = min(4,000, 7,000 - 2,400) = 4,000. Line 35: E = 25,000 - 5,000 = 20,000, F 19,250 (2,075), H 2,400,
+    # J = 2,400 - 2,400 = 0. Line 37 2,400; 600 of the rental credit and all 4,000 of the housing credit carry forward.
+    c = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+         "partnership_k1s": [k1(**RENTAL), k1(partnership="H", **HOUSING)]}
+    v = values(resolve(c, kb))
+    assert v["taxable_income"] == 39250
+    assert (v["f8582cr_line37"], v["f8582cr_unallowed_other_line1"], v["f8582cr_unallowed_specified_line3"]) == (2400, 600, 4000)
+
+
+def test_part_iv_is_refused_for_2024(kb):
+    c = {"tax_year": 2024, "facts": {"filing_status": "single", "wages": 60000}, "partnership_k1s": [k1(**HOUSING)]}
+    assert "Part IV for 2024" in resolve(c, kb).calculation["abstained"]["total_tax"]

@@ -927,6 +927,13 @@ Global acceptance rules (apply to every task):
   fed.ind.regular_tax 1.13.0). Worksheet 5 shares line 16 among the line 1 credits and Worksheet 8 the unallowed
   credit over line 4 and the rest of line 1; carryforwards by line and kind. Hand-worked tests (line 15 2,400; 2,640).
   Refused by name: a GILTI inclusion with line 1 credits (line 10's modified AGI leaves it out), and Parts III-IV.
+  Part 73 done 2026-12-30: Form 8582-CR Part IV, low-income housing credits for property placed in service (and a
+  pass-through interest acquired) after 1989 (fed.ind.form_8582cr 1.3.0): passive K-1 codes A-D go to line 3a when
+  low_income_housing_before_1990 is false; lines 31-36 (no active participation or modified AGI test), line 35 by the
+  line A-J worksheet with Form 8582 line 9 and the return's tax method (fed.ind.regular_tax 1.14.0); Worksheet 7 and
+  Worksheet 8 by kind, carryforward to line 3b. Hand-worked tests (line 36 3,000; Part IV after Part II 0). Refused
+  by name: Part III (line 2, pre-1990 housing and rehabilitation credits) and Part IV for 2024, whose instructions
+  figure line 35 from Form 8582 lines 10 and 14.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2386,6 +2393,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Form 8582-CR Part IV, 13.16 part 73):** post-1989 low-income housing credits from passive K-1s.
+  Gate: 2,180 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,100 authorities, 654 snapshots.
 - **2026-12-30 (Form 8582-CR Part II, 13.16 part 72):** the $25,000 special allowance for rental real estate credits.
   Gate: 2,176 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,100 authorities, 654 snapshots.
 - **2026-12-30 (Form 8582-CR line 6 with the QDCG worksheet, 13.16 part 71):** the tax without net passive income.
