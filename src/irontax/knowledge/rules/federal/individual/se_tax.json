@@ -1,6 +1,6 @@
 {
   "id": "fed.ind.se_tax",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "status": "validated",
   "kind": "calculation",
   "title": "Self-employment tax and the deduction for one-half of it (Schedule SE Part I)",
@@ -260,7 +260,7 @@
     },
     {
       "name": "sp_line3",
-      "expr": "spouse_schedule_f_net_profit + spouse_schedule_c_net_profit + spouse_k1_se_earnings",
+      "expr": "(unsupported('The spouse\\'s part of a farm loss limited by the at-risk rules (Form 6198) on a second Schedule SE is not figured') if spouse_schedule_f_net_profit != 0 and schedule_f_at_risk_carryforward > 0 else spouse_schedule_f_net_profit) + spouse_schedule_c_net_profit + spouse_k1_se_earnings",
       "line": "The spouse's Schedule SE, lines 2-3",
       "authority": [
         "i1040sse-2024",

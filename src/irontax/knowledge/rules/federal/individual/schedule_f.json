@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.schedule_f",
-    "version": "1.1.2",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule F: net farm profit or loss to Schedule 1 line 6 and Schedule SE line 1a",
@@ -16,18 +16,24 @@
       "f1040sf-2026",
       "i1040sf-2024",
       "i1040sf-2025",
-      "i1040sf-2026"
+      "i1040sf-2026",
+      "f6198-2024",
+      "f6198-2025",
+      "f6198-2026",
+      "i6198-2024",
+      "i6198-2025",
+      "i6198-2026"
     ],
     "forms": [
       "Schedule F (Form 1040)"
     ],
-    "notes": "Line 34 is stated (schedule_f_net_profit), as Schedule C line 31 is. It goes on Schedule 1 line 6 and Schedule SE line 1a, and joins Schedule C profit wherever self-employment earnings count (earned income for the EIC, Form 2441 and IRA compensation; QBI; the Form 461 business losses). CRP payments with social security benefits are Schedule SE line 1b (se_crp_payments). Refused by name: no material participation (line E; passive activity rules, Form 8582) and a loss with investment not all at risk (line 36b; Form 6198). The self-employed plan Deduction Worksheet takes line 34 as step 1 (fed.ind.self_employed_plan). The Schedule SE farm optional method is in fed.ind.se_tax (se_farm_optional_method). Farm income averaging (Schedule J) is an election and is not offered.",
+    "notes": "Line 34 is stated (schedule_f_net_profit), as Schedule C line 31 is. It goes on Schedule 1 line 6 and Schedule SE line 1a, and joins Schedule C profit wherever self-employment earnings count (earned income for the EIC, Form 2441 and IRA compensation; QBI; the Form 461 business losses). CRP payments with social security benefits are Schedule SE line 1b (se_crp_payments). Refused by name: no material participation (line E; passive activity rules, Form 8582). The self-employed plan Deduction Worksheet takes line 34 as step 1 (fed.ind.self_employed_plan). The Schedule SE farm optional method is in fed.ind.se_tax (se_farm_optional_method). Farm income averaging (Schedule J) is an election, figured by fed.ind.schedule_j when schedule_j_elected. A loss with some investment not at risk (line 36b) goes through Form 6198: line 5 is the loss, line 10b the simplified amount at risk (line 6, not below zero, plus line 7 less line 9, not below zero), line 20 the larger of line 10b and the Part III line 19b if stated, and the deductible loss on line 34 is the smaller of the loss and line 20; the rest (schedule_f_at_risk_carryforward) is a deduction allocable to the farm next year.",
     "inputs": {
       "schedule_f_net_profit": {
         "type": "money",
         "default": 0,
         "assumption": "No Schedule F farming business",
-        "description": "Schedule F line 34: net farm profit or (loss), carried to Schedule 1 line 6 and Schedule SE line 1a"
+        "description": "Schedule F line 34: net farm profit or (loss), carried to Schedule 1 line 6 and Schedule SE line 1a Before the at-risk limit; a loss not allowed in an earlier year only because of the at-risk rules is included as a deduction (Instructions for Schedule F, line 36)."
       },
       "schedule_f_material_participation": {
         "type": "bool",
@@ -36,14 +42,62 @@
       "schedule_f_all_at_risk": {
         "type": "bool",
         "description": "Schedule F line 36a: all investment in the farming activity is at risk. Asked only with a loss"
+      },
+      "schedule_f_at_risk_basis": {
+        "type": "money",
+        "description": "Form 6198 line 6 for the farm: your adjusted basis in the activity on the first day of the tax year (not less than zero). Asked for a loss with box 36b checked (some investment not at risk)"
+      },
+      "schedule_f_at_risk_increases": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Form 6198 line 7 increases for the farm",
+        "description": "Form 6198 line 7 for the farm: increases for the tax year (cash and property contributed, recourse loans and qualified nonrecourse financing)"
+      },
+      "schedule_f_at_risk_decreases": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Form 6198 line 9 decreases for the farm",
+        "description": "Form 6198 line 9 for the farm: decreases for the tax year (withdrawals and distributions)"
+      },
+      "schedule_f_at_risk_line19b": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Form 6198 Part III (the detailed computation) is not used for the farm; Part II, the simplified computation, gives the amount at risk",
+        "description": "Form 6198 line 19b for the farm, from Part III (the detailed computation), if you complete it; line 20 is the larger of line 10b and line 19b"
       }
     },
     "params": {},
     "steps": [
       {
+        "name": "f6198f_line10b",
+        "expr": "max(0, max(0, schedule_f_at_risk_basis) + schedule_f_at_risk_increases - schedule_f_at_risk_decreases)",
+        "line": "Form 6198 (farm), lines 6-10b",
+        "authority": [
+          "f6198-2024",
+          "f6198-2025",
+          "f6198-2026",
+          "i6198-2024",
+          "i6198-2025",
+          "i6198-2026"
+        ]
+      },
+      {
+        "name": "f6198f_line20",
+        "expr": "max(f6198f_line10b, schedule_f_at_risk_line19b)",
+        "line": "Form 6198 (farm), line 20",
+        "authority": [
+          "f6198-2024",
+          "f6198-2025",
+          "f6198-2026",
+          "i6198-2024",
+          "i6198-2025",
+          "i6198-2026"
+        ]
+      },
+      {
         "name": "farm_profit",
         "line": "Schedule F line 34; Schedule 1 line 6; Schedule SE line 1a",
-        "expr": "0 if schedule_f_net_profit == 0 else (unsupported('A farm without material participation (Schedule F line E) is a passive activity (Form 8582), which is not figured for Schedule F') if not schedule_f_material_participation else (unsupported('A farm loss with some investment not at risk (Schedule F line 36b) goes through Form 6198, which is not figured for Schedule F') if schedule_f_net_profit < 0 and not schedule_f_all_at_risk else schedule_f_net_profit))",
+        "expr": "0 if schedule_f_net_profit == 0 else (unsupported('A farm without material participation (Schedule F line E) is a passive activity (Form 8582), which is not figured for Schedule F') if not schedule_f_material_participation else (-min(-schedule_f_net_profit, f6198f_line20) if schedule_f_net_profit < 0 and not schedule_f_all_at_risk else schedule_f_net_profit))",
         "authority": [
           "f1040sf-2024",
           "f1040sf-2025",
@@ -52,10 +106,27 @@
           "i1040sf-2025",
           "i1040sf-2026"
         ]
+      },
+      {
+        "name": "schedule_f_at_risk_carryforward",
+        "expr": "max(0, -schedule_f_net_profit + farm_profit) if schedule_f_net_profit < 0 and not schedule_f_all_at_risk else 0",
+        "line": "Form 6198 (farm): the loss not allowed, a deduction allocable to the activity next year",
+        "authority": [
+          "f6198-2024",
+          "f6198-2025",
+          "f6198-2026",
+          "i6198-2024",
+          "i6198-2025",
+          "i6198-2026",
+          "i1040sf-2024",
+          "i1040sf-2025",
+          "i1040sf-2026"
+        ]
       }
     ],
     "outputs": [
-      "farm_profit"
+      "farm_profit",
+      "schedule_f_at_risk_carryforward"
     ]
   }
 ]

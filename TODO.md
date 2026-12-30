@@ -1883,6 +1883,15 @@ Global acceptance rules (apply to every task):
   Part 2 done 2026-12-30: the self-employed plan Deduction Worksheet (Pub. 560) with a farm: step 1 is Schedule F
   line 34 less any Schedule SE line 1b CRP payments (fed.ind.self_employed_plan 1.2.0). A plan with both a Schedule C
   and a Schedule F stays refused by name (step 1 is the net profit of the business that has the plan).
+  Part 3 done 2026-12-30: a farm loss with some investment not at risk (Schedule F box 36b) goes through Form 6198
+  (fed.ind.schedule_f 1.2.0): line 10b is the simplified amount at risk (line 6, not below zero, plus line 7 less
+  line 9), line 20 the larger of line 10b and a stated Part III line 19b, and line 34 the smaller of the loss and line
+  20; the rest is schedule_f_at_risk_carryforward, a deduction allocable to the farm next year (Instructions for
+  Schedule F, line 36). New issue fed.ind.schedule_f reports both. The spouse's part of such a loss on a second
+  Schedule SE is refused by name. Checked for Schedule J line 4 with net capital gain in the elected farm income:
+  neither the Schedule J instructions, Pub. 225 (2026; stored as irs-p225-2026) nor Treas. Reg. 1.1301-1 (stored as
+  cfr-26-1.1301-1-2024) says how the election-year Qualified Dividends and Capital Gain Tax Worksheet treats line 2b,
+  so it stays refused.
 
 ## Phase 14 — State and local
 
@@ -2301,6 +2310,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (farm at-risk loss, 13.32 part 3):** Form 6198 for a Schedule F loss.
+  Gate: 2,147 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 203 rules, 1,083 authorities, 644 snapshots.
 - **2026-12-30 (farm plan worksheet, 13.32 part 2):** Pub. 560 step 1 from Schedule F.
   Gate: 2,143 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 203 rules, 1,083 authorities, 642 snapshots.
 - **2026-12-30 (penalty waiver requests, 13.32 part 1):** Form 2210 boxes A-B and Form 2210-F box A.

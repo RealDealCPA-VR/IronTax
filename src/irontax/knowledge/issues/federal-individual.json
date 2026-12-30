@@ -245,6 +245,25 @@
       ]
     },
     {
+      "id": "fed.ind.schedule_f",
+      "title": "Schedule F farm profit or loss (line 34) and the Form 6198 at-risk limit on a farm loss",
+      "trigger": [
+        "schedule_f_net_profit != 0"
+      ],
+      "targets": [
+        "farm_profit",
+        "schedule_f_at_risk_carryforward"
+      ],
+      "keywords": [
+        "schedule f",
+        "farm",
+        "farming",
+        "rancher",
+        "at-risk",
+        "form 6198"
+      ]
+    },
+    {
       "id": "fed.ind.qbi",
       "title": "Qualified business income deduction (Form 8995, or Form 8995-A above the threshold)",
       "trigger": [

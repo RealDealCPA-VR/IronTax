@@ -35,8 +35,8 @@ can't do something, it says so. It does not guess.
 | California Tax Table values reproduced exactly | **6,006 / 6,006** (1,001 rows × 3 columns × 2024, 2025) |
 | Benchmark cases (expected values from outside the engine) | **525 / 525**, false certification **0.0** |
 | Authority excerpts verified against stored sources | **1,083 / 1,083**, 0 unverified |
-| Official source snapshots, hash-checked | **642** |
-| Tests | **2,143** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Official source snapshots, hash-checked | **644** |
+| Tests | **2,147** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work

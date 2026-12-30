@@ -7792,5 +7792,29 @@
   "text_sha256": "78493e1fd3c091714eb55c525859f84ca263e36ab4f11aeaa6898de7f94af26f",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "IRS"
+ },
+ {
+  "id": "irs-p225-2026",
+  "title": "Publication 225 (2026), Farmer's Tax Guide",
+  "url": "https://www.irs.gov/pub/irs-pdf/p225.pdf",
+  "retrieved": "2026-12-30",
+  "original_sha256": "737e52e24d75ea071a3b2af9a2d35b37257043f880e5652b8955be48a8a8a0ac",
+  "original_bytes": 2201906,
+  "file": "irs-p225-2026.txt",
+  "text_sha256": "97ef9aa96d647c12b6f4424b52430dd65415bed6433c72a388ccdd52fb1beb49",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "cfr-26-1.1301-1-2024",
+  "title": "26 CFR 1.1301-1, Averaging of farm income (April 1, 2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol13/pdf/CFR-2024-title26-vol13-sec1-1301-1.pdf",
+  "retrieved": "2026-12-30",
+  "original_sha256": "537fc2d2681a2421c6c143354ee986d6ac743bd1570f6a4fa14e098071445bfd",
+  "original_bytes": 233297,
+  "file": "cfr-26-1.1301-1-2024.txt",
+  "text_sha256": "f011edf43ba0f51070f2e8584d827c54445503c36b81799ef36abbd6e3549c8f",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

@@ -45,8 +45,6 @@ def test_farm_loss_reduces_income_and_is_asked_about_risk(kb):
 
 @pytest.mark.parametrize("facts, words", [
     ({"schedule_f_material_participation": False}, "passive activity"),
-    ({"schedule_f_material_participation": True, "schedule_f_net_profit": -5000, "schedule_f_all_at_risk": False},
-     "Form 6198"),
 ])
 def test_schedule_f_refusals_by_name(kb, facts, words):
     wp, _ = run(kb, **{"schedule_f_net_profit": 40000, **facts})
@@ -85,3 +83,35 @@ def test_crp_payments_on_line_1b_are_not_earned_income(kb):
     wp, v = run(kb, schedule_f_net_profit=20000, schedule_f_material_participation=True, se_crp_payments=5000)
     assert v["se_tax"] == Decimal("2119.43")
     assert v["eic_earned_income"] == Decimal("13940.28")
+
+
+@pytest.mark.parametrize("facts, line34, carry", [
+    # Form 6198: line 5 -30,000; line 6 8,000 + line 7 4,000 - line 9 2,000 = line 10b 10,000 = line 20; deductible
+    # loss 10,000, 20,000 carried to next year.
+    ({"schedule_f_at_risk_basis": 8000, "schedule_f_at_risk_increases": 4000, "schedule_f_at_risk_decreases": 2000},
+     "-10000", "20000"),
+    # Line 6 can't be less than zero: -5,000 -> 0; + 3,000 = 3,000.
+    ({"schedule_f_at_risk_basis": -5000, "schedule_f_at_risk_increases": 3000}, "-3000", "27000"),
+    # Part III line 19b 35,000 is larger than line 10b: the whole 30,000 loss.
+    ({"schedule_f_at_risk_basis": 8000, "schedule_f_at_risk_line19b": 35000}, "-30000", "0"),
+])
+def test_farm_loss_not_all_at_risk(kb, facts, line34, carry):
+    wp, v = run(kb, wages=80000, schedule_f_net_profit=-30000, schedule_f_material_participation=True,
+                schedule_f_all_at_risk=False, **facts)
+    assert v["farm_profit"] == Decimal(line34)
+    assert v["schedule_f_at_risk_carryforward"] == Decimal(carry)
+    assert v["agi"] == 80000 + Decimal(line34)
+
+
+def test_at_risk_basis_is_asked(kb):
+    wp, _ = run(kb, wages=80000, schedule_f_net_profit=-30000, schedule_f_material_participation=True,
+                schedule_f_all_at_risk=False)
+    assert "schedule_f_at_risk_basis" in wp.calculation["missing_facts"]
+
+
+def test_spouse_part_of_an_at_risk_limited_loss_refused(kb):
+    wp, _ = run(kb, filing_status="mfj", wages=80000, schedule_f_net_profit=-30000,
+                schedule_f_material_participation=True, schedule_f_all_at_risk=False, schedule_f_at_risk_basis=10000,
+                both_spouses_self_employed=True, spouse_schedule_f_net_profit=-10000, spouse_schedule_c_net_profit=0,
+                spouse_k1_se_earnings=0)
+    assert "at-risk rules (Form 6198) on a second Schedule SE" in str(wp.calculation["abstained"])
